@@ -24,7 +24,7 @@ def test_the_glance_page_opens_with_name_vision_coherence_and_the_diagram_and_ke
                  "## Metrics and their leaders", "## Where to go next"):
         assert part in top
     assert top.index("## How the solutions fit together") < top.index("## Diagram") < top.index("## Solutions at a glance")
-    assert "### Problems" in record and "### Implementations" in record and "### Solutions" in record and "| Implementation |" not in top
+    assert "### Problems" in record and "### Implementations" in record and "### Solutions" in record and "| Implementation | Handle | Where |" not in top and "### Top implementations of" in top
 
 
 def test_a_solution_row_carries_its_entry_call_or_says_none_is_declared_and_its_selected_implementation(cfg):

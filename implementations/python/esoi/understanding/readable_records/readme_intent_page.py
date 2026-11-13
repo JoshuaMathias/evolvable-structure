@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import List, Optional
-from esoi.understanding.readable_records import diagram, readme_adopted, readme_trail
+from esoi.understanding.readable_records import diagram, readme_adopted, readme_top_implementations, readme_trail
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
 from esoi.understanding.readable_records.readme_view import DIVIDER, FILE, LIST_LIMIT, NOTE, RECORD_FILES, View, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line, vision_lines
@@ -209,6 +209,20 @@ def render_full(registry: Registry, intent: Intent, view: View) -> str:
     return "\n".join(lines + record_tables(registry, intent, "##", view) + [NOTE]).rstrip() + "\n"
 
 
+def own_comparisons(view: View, registry: Registry, intent: Intent) -> List[str]:
+    """The top-implementations table of each solution that has no page of its own: not refined by a sub-intent and not held by a solution
+    folder below (those pages carry the table), so no solution is left without its comparison."""
+    refined = {i.row.get("implements", "").partition(":")[0].strip() for i in view.intents if i.parent == intent.intent_id}
+    held = readme_trail.solution_folders(view)
+    lines: List[str] = []
+    for r in mine(registry.every_solution(), intent.intent_id):
+        sid, folder = r.get("solution_id", ""), held.get(r.get("solution_id", ""))
+        if sid in refined or (folder is not None and folder.resolve() != intent.folder.resolve()):
+            continue
+        lines += readme_top_implementations.section(registry, view, r)
+    return lines
+
+
 def render_glance(registry: Registry, intent: Intent, view: View) -> str:
     """The at-a-glance page: the summary a reader needs first, a divider, then the full record."""
     lines = heading(intent, view)
@@ -228,6 +242,7 @@ def render_glance(registry: Registry, intent: Intent, view: View) -> str:
     table = solutions_table(view, registry, intent)
     if table:
         lines += ["## Solutions at a glance", ""] + table + [""]
+    lines += own_comparisons(view, registry, intent)
     lines += readme_adopted.lines(view, registry, intent)
     shorts = short_lists(registry, intent)
     if shorts:

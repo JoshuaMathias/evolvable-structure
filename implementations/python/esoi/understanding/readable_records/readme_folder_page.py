@@ -176,6 +176,12 @@ def render_folder(registry: Registry, view: View, owner: str, folder: Path) -> s
     for r in solutions:
         lines += solution_section(registry, view, folder, r, not (single and parent_shown))
         lines += readme_top_implementations.section(registry, view, r)
+    if not solutions:
+        # A folder that holds only the implementations of a solution recorded elsewhere still shows how they compare.
+        held = set(ids_in(folder, "implementations.csv", "solution_id"))
+        for r in registry.every_solution():
+            if r.get("solution_id", "") in held:
+                lines += readme_top_implementations.section(registry, view, r)
     lines += one_level_below(registry, view, folder)
     picture = folder_diagram(registry, view, owner, folder)
     if picture:
