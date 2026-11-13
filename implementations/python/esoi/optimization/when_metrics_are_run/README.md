@@ -15,6 +15,17 @@ Part of [Implementations Chosen on Evidence](../README.md)
 - Metric: Decisions backed by current results
 - Implemented by: [`implementations/python/esoi/optimization/when_metrics_are_run/interface.py`](interface.py), [`implementations/python/evaluation/components/know_stale_results/__init__.py`](../../../evaluation/components/know_stale_results/__init__.py), [`implementations/python/evaluation/components/know_stale_results/broken/__init__.py`](../../../evaluation/components/know_stale_results/broken/__init__.py), [`implementations/python/evaluation/components/know_stale_results/broken/never_stale.py`](../../../evaluation/components/know_stale_results/broken/never_stale.py), [`implementations/python/evaluation/components/know_stale_results/cases.json`](../../../evaluation/components/know_stale_results/cases.json), [`implementations/python/evaluation/components/know_stale_results/impls/__init__.py`](../../../evaluation/components/know_stale_results/impls/__init__.py), [`implementations/python/evaluation/components/know_stale_results/impls/live_checker.py`](../../../evaluation/components/know_stale_results/impls/live_checker.py), [`implementations/python/evaluation/components/know_stale_results/interface.py`](../../../evaluation/components/know_stale_results/interface.py) and 20 more
 
+### Top implementations of When Metrics Are Run
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | `live_checker` | 100% (16 of 16 cases) | free |  |
+
+The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
+
+**How it is scored:** Decisions backed by current results. Measures the share of selection decisions that cited a current result, and the spend per decision.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## One level below
 
 - [Know What a Result Measures](know_what_a_result_measures/README.md) (solution with implementations): Tell, for one recorded result, whether the code, cases or circumstances it measures changed since its commit, and say which changed file and which component's ownership explains the answer.

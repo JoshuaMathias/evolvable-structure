@@ -15,6 +15,19 @@ Part of [How People and Agents Come to Apply ESOI](../README.md)
 - Metric: Relevant solutions named, recall first
 - Implemented by: [`implementations/python/esoi/understanding/solution_relevance/relevance.py`](relevance.py), [`implementations/python/esoi/understanding/solution_relevance/relevance_cases.py`](relevance_cases.py), [`implementations/python/evaluation/components/solution_relevance/__init__.py`](../../../evaluation/components/solution_relevance/__init__.py), [`implementations/python/evaluation/components/solution_relevance/build_cases.py`](../../../evaluation/components/solution_relevance/build_cases.py), [`implementations/python/evaluation/components/solution_relevance/cases.json`](../../../evaluation/components/solution_relevance/cases.json), [`implementations/python/evaluation/components/solution_relevance/hand_cases.json`](../../../evaluation/components/solution_relevance/hand_cases.json), [`implementations/python/evaluation/components/solution_relevance/impls/__init__.py`](../../../evaluation/components/solution_relevance/impls/__init__.py), [`implementations/python/evaluation/components/solution_relevance/impls/index_with_links.py`](../../../evaluation/components/solution_relevance/impls/index_with_links.py) and 5 more
 
+### Top implementations of Solution Relevance
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Index with links (`index_with_links`) | score 0.63 (53 of 86 cases) | free | selected |
+| 2 | Lexical index (`lexical_index`) | score 0.62 (53 of 86 cases) | free |  |
+| 3 | Lexical candidates, then a cheap model (`lexical_then_model`) | score 0.50 (64 of 86 cases) | $0.0001 |  |
+
+1 more compared; the full list is in the results log.
+
+**How it is scored:** Relevant solutions named, recall first. Measures whether, for a change, a candidate or a request, every solution that needed its own consideration is named, and how few that did not, at what cost: on cases mined from a repository's history (a commit's subject in, the solutions whose code it changed out) and hand-labelled cases for requests, outside candidates and bug reports, with a held-out share.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |

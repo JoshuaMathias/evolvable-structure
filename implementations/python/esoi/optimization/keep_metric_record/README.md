@@ -15,6 +15,17 @@ Part of [Implementations Chosen on Evidence](../README.md)
 - Metric: Metric record kept
 - Implemented by: [`implementations/python/esoi/optimization/keep_metric_record/interface.py`](interface.py), [`implementations/python/esoi/optimization/keep_metric_record/iteration.py`](iteration.py), [`implementations/python/esoi/optimization/keep_metric_record/metric_meter.py`](metric_meter.py), [`implementations/python/esoi/optimization/keep_metric_record/metric_results.py`](metric_results.py), [`implementations/python/esoi/optimization/keep_metric_record/spec_slice.py`](spec_slice.py), [`implementations/python/evaluation/components/keep_metric_record/__init__.py`](../../../evaluation/components/keep_metric_record/__init__.py), [`implementations/python/evaluation/components/keep_metric_record/broken/__init__.py`](../../../evaluation/components/keep_metric_record/broken/__init__.py), [`implementations/python/evaluation/components/keep_metric_record/broken/naive_claims.py`](../../../evaluation/components/keep_metric_record/broken/naive_claims.py) and 5 more
 
+### Top implementations of Keep a Metric Record
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | `live_record` | 100% (67 of 67 cases) | free |  |
+
+The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
+
+**How it is scored:** Metric record kept. Measures whether a piece of work records its metric before and after, as rows in the results log pinned to the commit, so the change can be judged later.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |

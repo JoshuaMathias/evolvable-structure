@@ -15,6 +15,17 @@ Part of [When Metrics Are Run](../README.md)
 - Metric: Staleness precision
 - Implemented by: [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/attest.py`](attest.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/import_scan.py`](import_scan.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/import_world.py`](import_world.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/interface.py`](interface.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/ownership_index.py`](ownership_index.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/stale_scope.py`](stale_scope.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py`](staleness.py), [`implementations/python/esoi/optimization/when_metrics_are_run/public_evidence/evidence_grading.py`](../public_evidence/evidence_grading.py) and 16 more
 
+### Top implementations of Know What a Result Measures
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Import closure (`import_closure`) | 84% (46 of 55 cases) | free | selected |
+| 2 | Component paths (`component_paths`) | 62% (34 of 55 cases) | free |  |
+| 3 | Repo wide (`repo_wide`) | 22% (12 of 55 cases) | free |  |
+
+**How it is scored:** Staleness precision. Measures, over a fixture of commits to a small repository with several components, whether each rule keeps a result whose measured code changed (false-fresh, a hard fail) and how often it calls a result stale when nothing it measures changed (false-stale).
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |

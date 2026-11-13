@@ -15,6 +15,13 @@ Part of [A Project's Records and Code as One Structure](../README.md)
 - Metric: Adoption clarity
 - Implemented by: [`implementations/python/esoi/structure/library_adoption/interface.py`](interface.py), [`implementations/python/esoi/structure/library_adoption/resolve.py`](resolve.py), [`implementations/python/esoi/structure/structure_check/rules/adoption_rules.py`](../structure_check/rules/adoption_rules.py), [`implementations/python/esoi/understanding/readable_records/readme_adopted.py`](../../understanding/readable_records/readme_adopted.py)
 
+### Top implementations of Library Adoption
+
+No implementation has a recorded result yet, so the choice is not backed by a measurement.
+
+**How it is scored:** Adoption clarity. Whether a reader can tell, for each solution of an adopting repository, if it is adopted, specialized or its own, and whether no adopted solution restates its library.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |

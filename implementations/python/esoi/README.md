@@ -14,6 +14,13 @@ Turn a project's intent into specifications that are checked, measured and selec
 - Metric: Adoption effort, Intents whose solutions one paragraph and one diagram explain as the code builds them
 - Implemented by: [`implementations/python/esoi/apply_esoi.py`](apply_esoi.py), [`implementations/python/esoi/esoi_selection.json`](esoi_selection.json), [`implementations/python/esoi/optimization/__init__.py`](optimization/__init__.py), [`implementations/python/esoi/optimization/keep_metric_record/__init__.py`](optimization/keep_metric_record/__init__.py), [`implementations/python/esoi/optimization/leaderboard/__init__.py`](optimization/leaderboard/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/__init__.py`](optimization/measurement_harness/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/__init__.py`](optimization/measurement_harness/discriminating_cases/__init__.py), [`implementations/python/esoi/optimization/promote_the_winner/__init__.py`](optimization/promote_the_winner/__init__.py) and 77 more
 
+### Top implementations of Apply ESOI to a Project
+
+No implementation has a recorded result yet, so the choice is not backed by a measurement.
+
+**How it is scored:** Adoption effort. Steps and files needed for a newcomer, following only the standard, to add a passing solution or a passing new repository.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Understanding (`esoi-understanding`)
 
 Bring ESOI to the people and agents who apply it, in the author's own words, and let each of them find, read and steer the part of a structure in front of them.
@@ -24,6 +31,13 @@ Bring ESOI to the people and agents who apply it, in the author's own words, and
 - Selected implementation: Calls each part in the order the work happens (`composition`)
 - Metric: Intents whose solutions one paragraph and one diagram explain as the code builds them
 - Implemented by: [`implementations/python/esoi/understanding/flow.py`](understanding/flow.py), [`implementations/python/esoi/understanding/interface.py`](understanding/interface.py)
+
+### Top implementations of Understanding
+
+No implementation has a recorded result yet, so the choice is not backed by a measurement.
+
+**How it is scored:** Intents whose solutions one paragraph and one diagram explain as the code builds them. Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Structure (`esoi-structure`)
 
@@ -36,6 +50,13 @@ Keep a project's records and code one true and lean structure that says why ever
 - Metric: Intents whose solutions one paragraph and one diagram explain as the code builds them
 - Implemented by: [`implementations/python/esoi/structure/flow.py`](structure/flow.py), [`implementations/python/esoi/structure/interface.py`](structure/interface.py)
 
+### Top implementations of Structure
+
+No implementation has a recorded result yet, so the choice is not backed by a measurement.
+
+**How it is scored:** Intents whose solutions one paragraph and one diagram explain as the code builds them. Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Optimization (`esoi-optimization`)
 
 Make each solution run the implementation the evidence shows is best, with evidence that is trustworthy, current and worth what it cost.
@@ -47,6 +68,13 @@ Make each solution run the implementation the evidence shows is best, with evide
 - Metric: Intents whose solutions one paragraph and one diagram explain as the code builds them
 - Implemented by: [`implementations/python/esoi/optimization/flow.py`](optimization/flow.py), [`implementations/python/esoi/optimization/interface.py`](optimization/interface.py)
 
+### Top implementations of Optimization
+
+No implementation has a recorded result yet, so the choice is not backed by a measurement.
+
+**How it is scored:** Intents whose solutions one paragraph and one diagram explain as the code builds them. Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Runtime (`esoi-runtime`)
 
 Carry ESOI into other people's running programs, so a better measurement changes what runs without anyone editing a call site.
@@ -57,6 +85,13 @@ Carry ESOI into other people's running programs, so a better measurement changes
 - Selected implementation: Calls each part in the order the work happens (`composition`)
 - Metric: Intents whose solutions one paragraph and one diagram explain as the code builds them
 - Implemented by: [`implementations/python/esoi/runtime/flow.py`](runtime/flow.py), [`implementations/python/esoi/runtime/interface.py`](runtime/interface.py)
+
+### Top implementations of Runtime
+
+No implementation has a recorded result yet, so the choice is not backed by a measurement.
+
+**How it is scored:** Intents whose solutions one paragraph and one diagram explain as the code builds them. Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
 

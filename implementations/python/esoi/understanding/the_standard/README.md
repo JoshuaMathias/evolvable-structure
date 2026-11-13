@@ -15,6 +15,13 @@ Part of [How People and Agents Come to Apply ESOI](../README.md)
 - Metric: Adoption effort, Newcomer effort
 - Implemented by: [`.gitignore`](../../../../../.gitignore), [`CHANGELOG.md`](../../../../../CHANGELOG.md), [`CLAUDE.md`](../../../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../../../CONTRIBUTING.md), [`LICENSE`](../../../../../LICENSE), [`NOTICE`](../../../../../NOTICE), [`SECURITY.md`](../../../../../SECURITY.md), [`docs/assets/esoi-structure.svg`](../../../../../docs/assets/esoi-structure.svg) and 107 more
 
+### Top implementations of The Standard
+
+No implementation has a recorded result yet, so the choice is not backed by a measurement.
+
+**How it is scored:** Adoption effort. Steps and files needed for a newcomer, following only the standard, to add a passing solution or a passing new repository.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## One level below
 
 - [Skill Distribution](skill_distribution/README.md) (solution with implementations): Publish an author's skill from the private folder where it is maintained as a complete public folder that people install without anything else.

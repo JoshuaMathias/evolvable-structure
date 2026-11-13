@@ -14,6 +14,13 @@ Part of [Measurement Harness](../README.md)
 - Metric: Case discrimination
 - Implemented by: [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/interface.py`](interface.py)
 
+### Top implementations of Discriminating Cases
+
+No implementation has a recorded result yet, so the choice is not backed by a measurement.
+
+**How it is scored:** Case discrimination. Share of solutions with a single implementation whose naive baselines all fail the cases.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |

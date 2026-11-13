@@ -15,6 +15,13 @@ Part of [A Project's Records and Code as One Structure](../README.md)
 - Metric: Structure cost against catches
 - Implemented by: [`implementations/python/esoi/structure/structure_budget/interface.py`](interface.py)
 
+### Top implementations of Structure Budget
+
+No implementation has a recorded result yet, so the choice is not backed by a measurement.
+
+**How it is scored:** Structure cost against catches. Time and files the structure adds per change, against real violations it caught.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |

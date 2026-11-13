@@ -15,6 +15,19 @@ Part of [How People and Agents Come to Apply ESOI](../README.md)
 - Metric: Deciding records reach the pass
 - Implemented by: [`implementations/python/esoi/structure/structure_check/rules/consideration_rules.py`](../../structure/structure_check/rules/consideration_rules.py), [`implementations/python/esoi/understanding/solution_consideration/experiments.py`](experiments.py), [`implementations/python/esoi/understanding/solution_consideration/fan_out.py`](fan_out.py), [`implementations/python/esoi/understanding/solution_consideration/investigations.py`](investigations.py), [`implementations/python/esoi/understanding/solution_consideration/knowledge.py`](knowledge.py), [`implementations/python/esoi/understanding/solution_consideration/network_records.py`](network_records.py), [`implementations/python/esoi/understanding/solution_consideration/solution_prompt.py`](solution_prompt.py), [`implementations/python/evaluation/components/consideration_verdicts/__init__.py`](../../../evaluation/components/consideration_verdicts/__init__.py) and 17 more
 
+### Top implementations of Solution Consideration
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Network by tiers (`network_tiered`) | score 1.00 (22 of 22 cases) | free | selected |
+| 2 | No knowledge (`no_knowledge`) | score 0.68 (12 of 22 cases) | free |  |
+| 3 | Every knowledge item written in (`all_knowledge`) | score 0.68 (12 of 22 cases) | free |  |
+
+1 more compared; the full list is in the results log.
+
+**How it is scored:** Deciding records reach the pass. Measures whether a pass of AI that considers one solution is given the records its verdict depends on, the ones held only in the network (a recorded result, a finding, the parent, the children's coherence, a dependency's interface) included, within a size budget, closest first; and, at the paid stages, whether such a pass reaches the verdict the records support where a pass without them does not.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
