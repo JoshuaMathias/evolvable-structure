@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List, Tuple
 from esoi.structure.intent_registry import besidecode, intents
-from esoi.understanding.readable_records import diagram, readme_trail
+from esoi.understanding.readable_records import diagram, readme_top_implementations, readme_trail
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
@@ -175,6 +175,7 @@ def render_folder(registry: Registry, view: View, owner: str, folder: Path) -> s
     single, parent_shown = len(solutions) == 1, parent is not None and parent.folder.resolve() != folder.resolve()
     for r in solutions:
         lines += solution_section(registry, view, folder, r, not (single and parent_shown))
+        lines += readme_top_implementations.section(registry, view, r)
     lines += one_level_below(registry, view, folder)
     picture = folder_diagram(registry, view, owner, folder)
     if picture:

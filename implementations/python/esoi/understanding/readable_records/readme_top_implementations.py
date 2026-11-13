@@ -1,0 +1,92 @@
+"""The "Top implementations" table of a solution's README: the best-scoring alternatives with their recorded results, and what the metric measures.
+
+A person reading a solution's folder wants to know which alternatives compete, which one wins and by how much, and what the score means. The table
+is generated from the metric records and the results log the leader line uses, so it cannot disagree with them: alternatives are ranked best first
+by ``ranking.rank`` (pass rate or balanced score, then cost), the top ``TOP`` are shown with the selected one always included, and a short note says
+what the metric measures (its ``purpose``). A solution whose metric has no recorded result says so instead of showing an empty table.
+"""
+from __future__ import annotations
+
+from typing import Dict, List
+
+from esoi.optimization.leaderboard import ranking
+from esoi.structure.intent_registry.registry import Registry, harness_arms
+from esoi.understanding.readable_records.readme_view import View, first_sentence, one_line
+
+TOP = 3
+
+
+def metrics_of(registry: Registry, solution: Dict[str, str]) -> List[Dict[str, str]]:
+    """The metric records a solution names (by name or id), else those whose ``solution_ids`` hold it, in record order."""
+    sid = solution.get("solution_id", "")
+    named = {one_line(part).lower() for part in (solution.get("metric", "") or "").split(";") if one_line(part)}
+    found = [m for m in registry.metrics if one_line(m.get("name", "")).lower() in named or m.get("metric_id", "").lower() in named]
+    return found or [m for m in registry.metrics if sid in [s.strip() for s in (m.get("solution_ids", "") or "").split(";")]]
+
+
+def impl_name(registry: Registry, solution_id: str, impl: str) -> str:
+    """An alternative as a person reads it: its record name with its handle in code font, or the handle alone."""
+    base = impl.split("@")[0]
+    for row in registry.implementations:
+        ident = row.get("implementation_id", "")
+        if row.get("solution_id") == solution_id and ident in (base, f"{solution_id}:{base}"):
+            name = one_line(row.get("name", ""))
+            if name and name.lower() != impl.lower():
+                return f"{name} (`{impl}`)"
+    return f"`{impl}`"
+
+
+def result_cell(row: Dict[str, str]) -> str:
+    """``94% (31 of 33 cases)``, or the balanced score when the run has one."""
+    try:
+        cases, passed = int(float(row.get("cases") or 0)), int(float(row.get("passed") or 0))
+    except ValueError:
+        return "recorded, unreadable"
+    if str(row.get("balanced") or "").strip():
+        return f"score {ranking.pass_rate(row):.2f} ({passed} of {cases} cases)"
+    return f"{100 * ranking.pass_rate(row):.0f}% ({passed} of {cases} cases)" if cases else "no cases"
+
+
+def cost_cell(row: Dict[str, str]) -> str:
+    per = ranking.cost_per_passing(row)
+    if per is None:
+        return "n/a"
+    unit, amount = per
+    if unit != "usd":
+        return f"{amount:.1f} calls"
+    return "free" if amount == 0 else f"${amount:.4f}" if amount < 0.1 else f"${amount:.2f}"
+
+
+def shown(ranked: List[Dict[str, str]], picked: str) -> List[Dict[str, str]]:
+    """The top ``TOP`` rows, plus the selected arm when it ranks lower, so the reader always sees what is in use."""
+    return ranked[:TOP] + [r for r in ranked[TOP:] if r.get("impl", "").split("@")[0] == picked]
+
+
+def section(registry: Registry, view: View, solution: Dict[str, str]) -> List[str]:
+    """The heading, table and metric note of one solution ([] when it has no metric record at all)."""
+    sid = solution.get("solution_id", "")
+    picked = one_line(solution.get("selected", "")).split(":")[-1].split("@")[0]
+    lines: List[str] = []
+    for metric in metrics_of(registry, solution)[:1]:
+        arms = harness_arms(view.config, metric.get("command", "")) if view.config is not None else []
+        rows = view.results.get(arms[0][0], {}) if arms else {}
+        ranked = ranking.rank(rows) if rows else []
+        lines += [f"### Top implementations of {one_line(solution.get('name', '')) or sid}", ""]
+        if ranked:
+            lines += ["| # | Implementation | Result | Cost per pass | In use |", "|---|---|---|---|---|"]
+            for row in shown(ranked, picked):
+                lines.append(f"| {ranked.index(row) + 1} | {impl_name(registry, sid, row['impl'])} | {result_cell(row)} | {cost_cell(row)} | "
+                             f"{'selected' if row['impl'].split('@')[0] == picked else ''} |")
+            if picked and ranked[0]["impl"].split("@")[0] != picked:
+                lines += ["", "The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here."]
+            more = len(ranked) - len(shown(ranked, picked))
+            if more > 0:
+                lines += ["", f"{more} more compared; the full list is in the results log."]
+        else:
+            lines.append("No implementation has a recorded result yet, so the choice is not backed by a measurement.")
+        name = one_line(metric.get("name", "")) or metric.get("metric_id", "")
+        what = first_sentence(metric.get("purpose", "")) or first_sentence(metric.get("record", ""))
+        lines += ["", f"**How it is scored:** {name}." + (f" {what}" if what and what.rstrip('.') != name.rstrip('.') else ""),
+                  "Result is the share of the metric's cases an implementation passes (its balanced score when it has one); "
+                  "cost per pass is dollars per passing case.", ""]
+    return lines
