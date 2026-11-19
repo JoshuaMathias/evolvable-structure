@@ -417,3 +417,23 @@ def skill_file(project: str, name: str) -> Path:
     if not config.skill:       # a project that keeps no copy of the skill has no such file; reading it gives no lines
         return config.root / name
     return config.root / settings_from(config).dir / name
+
+
+DEFAULT_SKILL = "evolvable-structure"
+
+
+def skill_dir(name: str = DEFAULT_SKILL) -> Path:
+    """The folder of the skill ``name`` in the copy packaged with esoi (its ``SKILL.md`` and the files it points to).
+    Raises ``SkillError`` when the name is not a plain folder name or the package carries no such skill."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", str(name or "")):
+        raise SkillError(f"not a skill name: {name!r}")
+    folder = BUNDLED / name
+    if not (folder / SKILL_FILE).is_file():
+        raise SkillError(f"the package carries no skill {name!r}")
+    return folder
+
+
+def skill_text(name: str = DEFAULT_SKILL) -> str:
+    """The text of the packaged skill ``name``'s ``SKILL.md`` exactly as shipped (frontmatter and generated notice included), so an agent
+    on any install can be handed the skill without a skills folder on disk. Raises ``SkillError`` as ``skill_dir`` does."""
+    return (skill_dir(name) / SKILL_FILE).read_text(encoding="utf-8")

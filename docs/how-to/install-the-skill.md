@@ -36,6 +36,12 @@ esoi skill install --dest DIR           # into DIR/evolvable-structure, for an a
 
 The command installs the copy bundled in the package. It stops if a different skill is already there; `--force` replaces it.
 
+## 4. From Python (no skills folder)
+
+A program that hands the skill to an agent reads it from the installed package: `esoi.skill_text()` returns `SKILL.md` of the
+`evolvable-structure` skill and `esoi.skill_dir()` the folder holding it and the files it points to (both take a skill name and raise
+`SkillError` when the package carries no such skill). See [the skill text API](../reference/skill-text.md).
+
 ## Other agents
 
 The skill is plain markdown. An agent that reads a skills folder can use it where it is; any other agent can be pointed at

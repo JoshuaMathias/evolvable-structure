@@ -195,3 +195,13 @@ def test_the_published_copies_agree_and_hold_no_generic_leak():
 
 def test_the_bundled_copy_is_what_install_uses():
     assert (skill.BUNDLED / "evolvable-structure" / "SKILL.md").is_file()
+
+
+def test_the_packaged_skill_is_readable_by_name_without_a_skills_folder():
+    import esoi
+    folder = esoi.skill_dir()
+    assert (folder / "SKILL.md").is_file() and esoi.skill_text() == (folder / "SKILL.md").read_text(encoding="utf-8")
+    assert esoi.skill_text("evolvable-structure").startswith("---\nname: evolvable-structure")
+    for bad in ("../x", "", "no-such-skill"):
+        with pytest.raises(skill.SkillError):
+            esoi.skill_text(bad)

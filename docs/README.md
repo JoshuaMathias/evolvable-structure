@@ -100,6 +100,7 @@ Why it is built this way. Start with the idea, then the pieces.
 Facts to look up.
 
 - [Requirements: every kind, its fields, and the commands](reference/requirements.md): includes `esoi install`.
+- [The skill text API](reference/skill-text.md): `esoi.skill_text` and `esoi.skill_dir`, the packaged skill read from Python.
 - [The lock: file, API, command line and exit codes](reference/lock.md): `esoi lock`, `esoi.runtime.implementation_selection.lock`, the status plan.
 - [Scope the role of a solution](how-to/scope-the-role-of-a-solution.md): purpose, exclusions and who owns them, delegation, the change driver of a container; rules S48 and S49.
 - [A solution holds alternatives of one job](explanation/a-solution-holds-alternatives-of-one-job.md): read the implementation list for purpose and specificity; split by purpose.
