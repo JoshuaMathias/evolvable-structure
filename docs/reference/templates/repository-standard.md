@@ -65,7 +65,7 @@ meant for a solution that is technology).
 
 What it is not: A general category like "parenting" or "career." An intent is also not an organization itself, rather the container of specification that clarifies why the organization exists (as a solution and implementation within an intent). In this example, different versions of the same organization can be documented as separate alternative implementations.
 
-**Problem**: A description of what motivated the intent. A challenge, difficulty, or description of how an ideal is not reached.
+**Problem**: A description of what motivated the intent. A challenge, difficulty, or description of how an ideal is not reached. Exists to answer: What problems motivated the intent to change from the current state? (Not what challenges must be overcome, unless they were why the intent was created or why it still exists)
 
 | Column | Required | Question |
 |---|---|---|
@@ -79,7 +79,7 @@ What it is not: A decision, task, recommendation, or component, but all of these
 
 Connects to: Ideals that oppose at least one aspect of the problem, Solutions that would solve at least one aspect of the problem
 
-**Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent.
+**Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent. Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals?
 
 | Column | Required | Question |
 |---|---|---|
@@ -103,7 +103,7 @@ What it is not: Fully functional code or solution, but it can be an abstract cla
 
 Connects to: Implementations that build what the solution defines, Metrics that define and implement the solution's measures of success, Problems the solution addresses.
 
-**Implementation**: The built structure which carries out its associated solution; also known as an alternative.
+**Implementation**: The built structure which carries out its associated solution; also known as an alternative. Exists to answer: What are alternative implementations of the solution?
 
 | Column | Required | Question |
 |---|---|---|
@@ -115,7 +115,7 @@ Connects to: Implementations that build what the solution defines, Metrics that 
 
 What it is not: What end users of the relevant solution directly interact with. The solution provides an interface on top of the implementation. A structure solution defines how solutions will define interfaces.
 
-**Ideal**: A definition of the future state implied by the intent, in a particular dimension or aspect. Ideals describe preferences which solutions are expected to apply.
+**Ideal**: A definition of the future state implied by the intent, in a particular dimension or aspect. Ideals describe preferences which solutions are expected to apply. Exists to answer: What ideals represent the intended future state?
 
 | Column | Required | Question |
 |---|---|---|
@@ -128,7 +128,7 @@ What it is not: A practical metric or solution, or technology.
 
 Connects to: Problems the ideal opposes.
 
-**Metric**: A practical way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose. Note: Metrics can also be solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions). For metrics that cost resources to run, it's recommended to define cascading conditionals.
+**Metric**: A practical way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose. Exists to answer: What metrics ensure that all decision-making factors are taken into account when choosing the best implementation of the solution? Note: Metrics can also be solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions). For metrics that cost resources to run, it's recommended to define cascading conditionals.
 
 | Column | Required | Question |
 |---|---|---|

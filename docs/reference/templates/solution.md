@@ -2,7 +2,7 @@
 
 # Solution (template)
 
-> A strategic definition of how one or more problems can be addressed to fulfill the intent.
+> A strategic definition of how one or more problems can be addressed to fulfill the intent. Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals?
 
 Copy this file once per record. Answer every question; leave none empty. Give the record a short stable id (a few lowercase words joined by hyphens) so other records can link to it.
 

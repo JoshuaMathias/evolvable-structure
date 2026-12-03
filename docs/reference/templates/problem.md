@@ -2,7 +2,7 @@
 
 # Problem (template)
 
-> A description of what motivated the intent. A challenge, difficulty, or description of how an ideal is not reached.
+> A description of what motivated the intent. A challenge, difficulty, or description of how an ideal is not reached. Exists to answer: What problems motivated the intent to change from the current state? (Not what challenges must be overcome, unless they were why the intent was created or why it still exists)
 
 Copy this file once per record. Answer every question; leave none empty. Give the record a short stable id (a few lowercase words joined by hyphens) so other records can link to it.
 

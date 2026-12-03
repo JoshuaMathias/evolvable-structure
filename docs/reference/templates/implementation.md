@@ -2,7 +2,7 @@
 
 # Implementation (template)
 
-> The built structure which carries out its associated solution; also known as an alternative.
+> The built structure which carries out its associated solution; also known as an alternative. Exists to answer: What are alternative implementations of the solution?
 
 Copy this file once per record. Answer every question; leave none empty. Give the record a short stable id (a few lowercase words joined by hyphens) so other records can link to it.
 
