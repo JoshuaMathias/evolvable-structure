@@ -19,6 +19,11 @@ examples last.
 - **AI drafts, the person decides.** AI drafts each answer from the implementation it currently proposes; the person
   edits or replaces it. A restructuring or experiment result proposes changes to answers first, and the changes to
   implementations, habits and experiments that follow from an answer are shown with it.
+- **The question asks about the subject, never about choosing.** Ask openly about the thing the solution decides, in
+  the person's terms: "What is your unifying technique?". The person never sees implementations as a list, and a
+  selection question would fit any solution. **"Which" is a red flag** (Joshua, 2026-11-11): it presupposes options.
+  A good answer reads as a statement about the person's own situation, not the name of an option; for a solution named
+  after a method, ask what their version of it is or does.
 - **Questions are simple.** They do not restate the ideals or metrics; they ask for the choice. They simplify by
   consolidating: one question may cover several ideals of its solution (a question about developing discernment can
   cover several related ideals at once), and whether each ideal needs

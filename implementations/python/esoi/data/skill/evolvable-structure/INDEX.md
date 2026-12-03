@@ -1,20 +1,15 @@
 # evolvable-structure: index
 
 `SKILL.md` is Joshua's own words and the authority; read it first. **AI never edits `SKILL.md`**, not even a typo:
-Joshua's further guidance goes in the other files here (e.g. `principles/application_questions.md`), and a change to
-`SKILL.md` is proposed to him as exact wording. The template version (`esoi template sync`) goes up at most once per push
-of the ESOI repository to main, and only when a field is added, removed or renamed; rewording never raises it, so a
-repository's `template_version` is compared with the released version before it is changed.
+propose exact wording to him, and put further guidance in the other files here. The template version goes up at most once
+per push of the ESOI repository to main, and only when a field is added, removed or renamed (`esoi template sync`).
 
-**Never add a specification field without the owner's approval.** Every human-readable field of an intent, problem,
-ideal, solution, implementation or metric comes from the template in `SKILL.md`. An AI may add only technical columns
-that hold no prose: ids, links to other records (`*_id`, `*_ids`), file paths and machine-run commands. A new
-descriptive field, a renamed one, or a column that classifies records is proposed to the person who owns the
-specification, with its name and question, and added only once they approve it: in the project's own configuration
-for that project, or in `SKILL.md` for the template itself. Every other file is AI-maintained
-detail that serves it. Open a file only when its row matches your task, and stop once you have what
-you need: most tasks need `SKILL.md` plus one or two rows. "Pattern N" means row N of the patterns
-table in `principles.md`, which also gives that pattern's "reached when" test.
+**Never add a specification field without the owner's approval.** An AI may add only technical columns that hold no prose
+(ids, `*_id`/`*_ids` links, file paths, machine-run commands). A new, renamed or classifying field is proposed with its
+name and question, and added only once the owner approves: in the project's configuration, or in `SKILL.md` for the
+template itself. Every other file is AI-maintained detail that serves `SKILL.md`. Open a file only when its row matches
+your task and stop once you have what you need; most tasks need `SKILL.md` plus one or two rows. "Pattern N" means row N
+of the patterns table in `principles.md`, which gives its "reached when" test.
 
 ## First
 
@@ -40,6 +35,7 @@ list projects: it routes by kind of task, and which projects exist is the user's
 | Your task | Read | Only if needed |
 |---|---|---|
 | Writing Application Questions, applying a spec to a person, ordering or generating solutions | `principles/application_questions.md` | |
+| Setting up, writing instructions for, or reviewing work an AI repeats unattended (an autopilot, a scheduled run), or dividing work between people and AI | `principles/standing_work.md` | |
 | A data model, fields, where data lives | patterns 1, 4; `coding/pipelines_and_experiments.md` (examples 4, 5) | |
 | Pipelines, stages, one function for notebook, CLI, pipeline and test | pattern 8; `coding/pipelines_and_experiments.md` (examples 3, 7); `coding/writealyze.md` (examples 13, 15) | |
 | Experiments, tuning, evals, choosing the best implementation by a metric | pattern 9; `principles/documenting.md`; `coding/pipelines_and_experiments.md` (example 6) | `principles/patterns_change.md` |

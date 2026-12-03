@@ -13,10 +13,8 @@ checked before anyone trusts it.
 Steps marked **(human)** are where a conscious intent has to be stated or confirmed. An AI drafts them and asks; it
 doesn't settle them alone. An AI can carry out every other step and report it.
 
-Ask at the level of the intent first. When simplifying or re-scoping, the human questions are about what belongs in
-the work at all and why (its core claim, which components the purpose truly needs, what is worth its cost in time);
-settle those before asking about parameters such as sizes, dates or budgets, which follow from the answers or have a
-sensible default. Offer inventive restructurings as options, not only cuts.
+Ask at the level of the intent first: what belongs in the work and why, before parameters such as sizes, dates or
+budgets, which follow or have a default. Offer inventive restructurings as options, not only cuts.
 
 ## Part 1: Understand the intent
 
@@ -60,36 +58,14 @@ sensible default. Offer inventive restructurings as options, not only cuts.
 
 ## Part 3: Define the solutions and how they are judged
 
-11. **Write the solutions.** Fill in the intent's main solution, then give a part its own solution if and only if it
-    has a different definition of best that could impact the success of the intent. SKILL.md recommends specifying an implementation as a
-    sub-intent (a container of its own) "if and only if that intent brings insights on opportunities that don't emerge
-    directly from the parent intent or solution that the sub-intent is implementing" (2). Also consider practicality:
-    whether the resources to create and maintain it outweigh the benefit of defining it, within the timeframe up to the
-    next highest priority milestone (step 1). Risks and uncertainties alone do not justify one: "Risks are addressed by
-    considering disadvantages of Implementations and Metrics, uncertainties are addressed by Metrics". Where a solution elsewhere
-    already serves a need, record that the implementation builds on it. A solution holds alternatives that do the SAME job: read
-    its implementation list for purpose and specificity, and if the arms serve different purposes (a one-call file edit beside
-    coding-agent runners under one "Acting"), split by purpose into a general solution with general arms and specific solutions
-    nested beneath or composed by it, and name the general alternatives that are missing. Scope the solution's ROLE against its
-    siblings, which is specialization and delegation of responsibility: purpose (what it is responsible for), out of scope (what it
-    is not) and `delegates_to` (which sibling owns that, or `none`); if its only justification is a capability a sibling or the
-    world already provides, it is not a solution; for a container, name the `change_driver` (outside systems, the system's own data
-    model or code, ML task accuracy, alignment with humans or policies). Each Solution record names its problems and ideals, a description, purpose, approach and out of scope,
-    milestones, knowledge, measures of success and tags. The description is its unique value proposition, never a
-    restatement of its knowledge. The purpose is the niche of utility it serves; the approach is how it solves problems,
-    true of every implementation, and is the strategy statement people see in the app (start with a verb, name no actor).
-    Out of scope holds only exclusions that are not otherwise apparent: what it could plausibly be confused with (a
-    neighbouring solution in the same intent, a solution in another intent, or a familiar idea that sounds the same).
-    The key is intelligent specificity: say what only this solution is for. Out of scope is never a place for generic
-    disclaimers that could sit on any solution ("it does not prescribe techniques, promise a result by a date, or replace
-    a teacher's accountability", "not every ideal is necessary"); leave it empty rather than fill it with those. Knowledge
-    carries the person's own principles word for word (for a map proposition, the original proposition sentence). Each
-    tag names the risk it mitigates, a linked problem such as R1-R4. (Joshua, 2026-10-26, on the Developmental Map spec.) Milestones are the solution's priorities in
-    order. Each is a value of one or more metrics that relate to the solution's authoritative metric (a pass rate of
-    100% on an end-to-end test counts), optionally with the condition (a date or a circumstance) after which it is no
-    longer a priority and is archived. A condition that must keep holding is not a milestone: it belongs in measures of success
-    or, when it is shared, in its own intent (step 10). Long-term direction is the ideals' job (step 8). Before writing a new one, check whether an existing
-    solution elsewhere already serves it (8, 9).
+11. **Write the solutions.** Fill in the intent's main solution, then give a part its own solution only when it has a
+    different definition of best that could impact the intent's success. A sub-intent also needs an opportunity that
+    does not emerge from its parent, worth its upkeep before the next milestone (SKILL.md, "When to split into
+    sub-intents"; step 1); risks and uncertainties alone never justify one. Build on a solution that already serves the
+    need. A solution holds alternatives that do the SAME job; arms with different purposes split by purpose. Scope its
+    role against its siblings, and name the `change_driver` for a container. Fill each field as SKILL.md asks, aimed at its core; knowledge carries the person's own principles word for word (Joshua, 2026-10-26). Milestones are ordered priorities, each a value of a metric related to the authoritative one; a condition that
+    must keep holding belongs in measures of success, or in its own intent when shared (step 10). Direction is the
+    ideals' job (step 8).
 12. **Define the interfaces, and what stays stable.** For each solution, write its interface (parameters, inputs,
     outputs, effects) so implementations can change behind it without breaking what depends on it (3). Decide which
     parts are meant to stay stable and which are meant to change, from the purpose and what is likely to change next:
@@ -103,9 +79,7 @@ sensible default. Offer inventive restructurings as options, not only cuts.
     cascading conditionals cheapest first, each with the value needed to move on: a stage that costs nothing (a unit
     test, or qualitative questions scored as a number), then one case or an end-to-end run (simulated if needed), then
     more cases, and last the most objective measure. Each later stage includes what is useful from the earlier ones
-    without rerunning cases already run. Every stage is the SAME single number (best across all
-    factors, weights fixed beforehand) estimated at higher fidelity, never a different criterion
-    (patterns_change.md, the cascade lesson of 2026-11-04). A person confirms each metric and its
+    without rerunning cases already run. Every stage is the same single number at higher fidelity (patterns_change.md 9). A person confirms each metric and its
     cases, since this is where people steer from (4).
 14. **Check the metric before trusting it.** A metric is a solution too, with its own best: agreeing with what a
     person would judge. Show it can tell good from bad: a known-good result passes, a known-bad one and a do-nothing
@@ -182,13 +156,9 @@ This process is an implementation of a solution, and is improved the same way.
 
 ## Where this came from
 
-The order started from the "Steps to project completion" checklist on Joshua's 2020 Project Documentation Trello board
-(`sources/trello_project_documentation.md`). Kept: purpose first, brainstorming before separate cards, the audience,
-problems, gathering knowledge and then reviewing problems again, ideals, checking coverage, difficulties, solution
-definitions, implementations with alternatives, carrying them out, trying better alternatives, checking every goal,
-and keep improving. Added for ESOI, because the board left them out: a named timeframe, a single top intent with a vision statement; the
-separate-solution and sub-intent tests; interfaces and the choice of what stays stable; metrics and their cases written before implementations,
-with a real-world measure at the top and their limits stated; checking the metric itself and its cost before trusting
-it; a review from other perspectives; a baseline whenever there is no second idea; selection by metric recorded in
-one place; retiring what isn't useful; the human steps marked; a map of where to loop back to; and this section,
-which applies the steps to themselves. Dropped: deciding what labels mean, which ESOI covers with record ids and links.
+The order grew from the "Steps to project completion" checklist on Joshua's 2020 Project Documentation Trello board
+(`sources/trello_project_documentation.md`). Kept: purpose first, brainstorming before cards, audience, problems,
+knowledge, ideals, coverage, difficulties, solutions, alternatives, improving. Added for ESOI: a timeframe and single top
+intent, the separate-solution and sub-intent tests, interfaces and stability, metrics written before implementations
+and checked before use, review from other perspectives, a baseline, selection by metric, retirement, the human steps and
+the loop-back map. Dropped: deciding what labels mean, which record ids and links cover.

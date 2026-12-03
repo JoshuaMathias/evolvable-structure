@@ -21,8 +21,9 @@ framework examples in a final section, so a principle never depends on one frame
 | `principles/difficulties.md` | someone proposes an abstraction, scope is unclear, or a built structure failed |
 | `principles/research.md` | you search for knowledge or scope an experiment (the research standard, which points to the ESOI repository), or you need outside support or counter-evidence, or how strong the evidence is |
 | `principles/patterns_consideration.md` | evidence for pattern 16 (each solution gets its own consideration; depth reaches completion quality) |
-| `principles/documenting.md` | writing or reviewing problems, ideals, vision statements, intents, a restructuring, or deciding whether to add a solution; deciding what the owner decides and what AI decides (placement, links, selection, fields), or where a standing rule is kept: the method and Joshua's dated lessons |
-| `principles/application_questions.md` | a person applies a specification, or you write Application Questions, order solutions, elaborate a solution into a sub-intent, or generate solutions: completeness, sub-intent questions, priority order, ideals as preferences (Joshua, 2026-11-10) |
+| `principles/documenting.md` | writing or reviewing any specification record, a restructuring, or who decides what; where a standing rule is kept |
+| `principles/application_questions.md` | a person applies a specification, or you write Application Questions, order or elaborate solutions |
+| `principles/standing_work.md` | you set up, write or review instructions for work an AI repeats unattended |
 
 The table below is usually enough; open a pattern's subfile only for its evidence or examples.
 
@@ -54,33 +55,15 @@ those ideals in the old order, mapped in `sources/INDEX.md`.)
 
 Pattern 16 in full, with the depth rule and the evidence: `principles/patterns_consideration.md`.
 
-From a principle to its patterns: 1 → `principles/purpose.md` (sizing the structure to the intent and its
-timeframe); 2 → 1, 2, 6, 7, 9, 13, 15; 3 → 4, 13; 4 → 2, 8, 9, 15; 5 → 8, 14 and `principles/purpose.md`;
-6 → `principles/documenting.md`; 7 → 3, 5, 9, 11, 12; 8 → 6, 11, 15; 9 → 1, 4, 6, 15, with
-`principles/difficulties.md` (copies drift; generality the purpose does not call for) as its limit; 10 → 8, 9
-and `principles/difficulties.md` (a general claim needs a real case; an extension point counts once built
-and tested): verify in the real system and against the outcome metric, not only in unit tests; 11 → 4, 8 and
-`principles/purpose.md` (one source of truth refined in place; lessons carried to the next round), the
-same idea one project's goal folders apply with a source-of-truth file; 12 → 1, 3, 4, 5, 10; 13 → 2, 7, 10
-and `INDEX.md`'s read-when routing.
+From a principle to its patterns: read the "Serves principle" column above. Principles with a home file instead: 1 and 5 in `principles/purpose.md`; 6 in `principles/documenting.md`; 9 and 10 in `principles/difficulties.md` (copies drift; a general claim needs a real case, verified in the real system and against the outcome metric); 11 in `principles/purpose.md` (one source of truth refined in place); 13 in `INDEX.md`'s read-when routing.
 
 ## Difficulties
 
-When generality is the wrong move, with evidence, in `principles/difficulties.md`:
-- Structure is justified by a predicted change that matters to the purpose, not by speculation;
-  scope wins most of Joshua's corrections, but a general goal he already named is the need.
-- Being generic is no reason to keep a feature.
-- A default that acts at scale needs a setting the person can change.
-- A measured value must not be overridable by callers.
-- The right level matters, and a general structure still gives a specific answer.
-- A general claim needs a real second case, and flexibility is hard to check.
-- Copies drift, and silent fallbacks hide that the structure broke.
-- An extension point counts once it is built and tested.
-- Some things stay outside the standard set, and people set the AI's direction.
+When generality is the wrong move, with evidence, open `principles/difficulties.md`. Its bold lead-ins are the list.
 
 ## How to think and document
 
-Follow Joshua's Project Documentation board: state the problem and the ideals, each with a practical metric; keep the definition apart from its implementations; the best by the measure is the default; note the difficulties; keep improving and save each round's lessons where the next will find them. The method and every dated lesson (problems say what is true, ideals are states, vision statements, hierarchy is intents, restructurings are measured, extend before adding a solution, and more) are in `principles/documenting.md`.
+Follow Joshua's Project Documentation board: state the problem and the ideals, each with a practical metric; keep the definition apart from its implementations; the best by the measure is the default; note the difficulties; keep improving and save each round's lessons where the next will find them. The method and Joshua's dated lessons are in `principles/documenting.md`.
 
 ## Upkeep of this skill
 

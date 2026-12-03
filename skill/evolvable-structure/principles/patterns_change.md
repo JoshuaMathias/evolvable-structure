@@ -11,56 +11,33 @@ Part of `../principles.md`. Patterns 8, 9, 13, 14 and 15: one path from experime
    from the interface: one consistent input and output format across all operations, with one example
    call per class.
 
-9. **Alternatives are comparable.** The work is structured so options can run side by side: a frozen
-   dataset, parameters saved with every result, the metric as a fixed or swappable part, a baseline to
-   beat. Weights and defaults come from measurement, not guesses, and a part that has not been
-   measured contributes nothing until it is. Default constants are measured from a corpus, and any
-   set of parameters is tuned against one fixed metric. Re-measurement is enforced by a check, not
-   left as advice. A general claim has to beat the real baseline
-   before it counts. **The highest-scoring implementation is used by default**, labelled with whether
-   its lead is statistically significant (a paired test on shared cases) or a best guess, so better
-   solutions are adopted right away, especially for a new solution without end users or before the
-   higher cascade stages run; the highest stage should be sized so a real difference can reach
-   significance. Requiring significance before switching is opt-in per solution or project (for
-   solutions with production end users), and consumers can lock selections and update on their own
-   schedule (Joshua, 2026-10-31: "where there isn't statistical significance, the highest scoring
-   implementation should still be used by default"). **Which alternatives to build
-   and compare** is guided first by public research and public evaluations on similar tasks (Joshua,
-   2026-10-31: "leverage public research and evals for what methods or combination of methods are most
-   likely effective on similar tasks to guide what implementations are compared or considered or
-   improved"), graded by who ran them, and never mixed into our own numbers. **Run our own evaluation
-   only where it differs from what is public**: when an independent public evaluation already measured
-   the same implementation on the same metric, use it as the stage instead of re-running it; run ours
-   only when our implementation, method (prompt, harness, settings) or metric differs. And **stop a
-   cascade at the ceiling**: once a cheaper arm passes every case, a costlier arm cannot win on that
-   metric and is not run (Joshua, 2026-10-31: "if haiku has perfect score then higher tier models aren't
-   necessary to consider ... you only need to do eval if the implementation/method or metric is
-   different than what's known publicly"). Never invent a fixed margin
-   or tie-break threshold: Joshua, 2026-10-31, on finding the library used one: "i never authorized
-   that ... it should be pragmatic for individual cases, metrics can be best guesses but
-   statistically significant improvement where possible to justify switching".
-   **A cascade runs ONE criterion at rising cost; it never changes the criterion.** Every stage's
-   metric is a single number that says which alternative is best across all factors (accuracy, cost,
-   time, size), with the weights fixed and written down before any alternative is scored. Later
-   stages estimate the same number more faithfully (more cases, real inputs, a live model), and a
-   cheap stage may exclude an alternative only on that number, never on a different criterion.
-   Different kinds of cases (a single file, a whole topic, real inputs) are case sources of the one
-   metric, mixed in proportion to how real inputs occur, not stages with their own pass tests and
-   not separate leaderboards. A "must not regress" guard from one stage into the next is a second
-   criterion in disguise. Joshua, 2026-11-04, after an AI laid file finding, topic needs and real
-   inputs out as sequential stages and reported three leaderboards: "that's not how cascade is used,
-   that could cause huge problems, every stage metric must be a single number which represents
-   what alternative is best across all factors".
-   **Aim the metric at what the solution is for, not at what is easy to score.** Context cards
-   group information on one topic from many files and sources; a card per file is a file index, a
-   different thing. Scoring cards only on single-file lookup picked the file index and would have
-   put a card per file in the Quest database (Joshua, 2026-11-04). Before trusting a leaderboard,
-   ask whether the cases look like the real inputs (use real inputs to calibrate the case mix),
-   whether the unit being scored is the thing the solution produces. No arm is excluded by a mark
-   (Joshua, 2026-11-04: "a metric should determine whether something is used, not marking as
-   baseline"): every implementation competes on the one balanced metric, and if a trivial arm (one
-   card per file) wins, the metric lacks a factor (cost, size, efficiency, accessibility), so put it
-   into the number.
+9. **Alternatives are comparable.** Structure the work so options run side by side: a frozen
+   dataset, parameters saved with every result, a fixed or swappable metric, a baseline to beat.
+   Weights and defaults come from measurement, not guesses, and an unmeasured part contributes nothing
+   until it is; a check enforces re-measurement. A general claim must beat the real baseline.
+   - **The highest-scoring implementation is used by default**, labelled significant (paired test on
+     shared cases) or best guess, so better solutions are adopted at once. Requiring significance
+     before switching is opt-in per solution; consumers may lock selections. Never invent a fixed
+     margin or tie-break threshold (Joshua, 2026-10-31: "it should be pragmatic for individual cases,
+     metrics can be best guesses but statistically significant improvement where possible to justify
+     switching").
+   - **Choose what to compare from public research and evaluations** on similar tasks, graded by who
+     ran them and never mixed into our numbers. Run our own evaluation only where our implementation,
+     method or metric differs from what is public, and stop a cascade at the ceiling: once a cheaper
+     arm passes every case, a costlier arm cannot win on that metric.
+   - **A cascade runs ONE criterion at rising cost; it never changes the criterion.** Each stage's
+     metric is a single number for which alternative is best across all factors (accuracy, cost, time,
+     size), weights fixed and written before scoring. Later stages estimate the same number more
+     faithfully. Kinds of cases are case sources of that one metric, mixed as real inputs occur, not
+     stages with their own pass tests or leaderboards; a "must not regress" guard is a second
+     criterion in disguise (Joshua, 2026-11-04: "every stage metric must be a single number which
+     represents what alternative is best across all factors").
+   - **Aim the metric at what the solution is for, not at what is easy to score.** A card per file
+     is a file index, not a context card; scoring only single-file lookup picked it (Joshua,
+     2026-11-04). Check that the cases look like real inputs and that the unit scored is what the
+     solution produces. No arm is excluded by a mark ("a metric should determine whether something
+     is used, not marking as baseline"); if a trivial arm wins, the metric lacks a factor (cost,
+     size, efficiency, accessibility), so put it into the number.
 
 13. **A stable interface, with changes announced.** What lets an implementation be swapped is a
     contract that does not move: the same inputs, outputs and style rules. Tests pin it, the author
@@ -104,10 +81,9 @@ Part of `../principles.md`. Patterns 8, 9, 13, 14 and 15: one path from experime
       to build and own (Mohagheghi and Conradi; Lim; Krüger and Berger). Do not promise savings, and
       do not componentize a one-off.
     In his work, a definition is found by name, so a function can become an interface without
-    changing callers. Versioned parts are composed, latest by default and pinnable. Writing a reusable
-    part is as simple as writing a normal function. A pipeline stage runs standalone with no database.
-    A shared library holds no consumer logic. A component passes tests before it is published, and the
-    default install stays small.
+    changing callers. Versioned parts are composed, latest by default and pinnable. A pipeline stage
+    runs standalone with no database, and a shared library holds no consumer logic (writing a
+    reusable part stays as simple as pattern 8 says).
     Sources: `components_research.md > Heineman and Councill (eds.), 2001`, `> McIlroy, 1968`,
     `> Wright (named by Winters), "Hyrum's Law"`, `> Raemaekers, van Deursen, Visser, 2017`,
     `> Liskov and Wing, 1994`, `> Dietrich, Pearce, Stringer, Tahir, Blincoe, 2019`,
@@ -143,11 +119,10 @@ A principle above must not depend on any of these, and each stays true if the fr
 **Pattern 15**
 - A name-keyed registry library of his: a definition is a folder found by name, so a function can become an interface
   without changing callers.
-- Writealyze: atoms are versioned and composed, with latest by default and pinning, and a molecule is
-  the best atom for a task so callers do not change when the winner changes; "Writing a molecule must
-  be as simple or simpler than writing a normal function".
-- Writealyze: "Molecules have specific requirements, including a well-defined metric. Metrics
-  themselves may be molecules, to determine the best metric for a particular task."
+- Writealyze: atoms are versioned and composed (latest by default, or pinned), and a molecule is the best atom for a
+  task, so callers do not change when the winner changes. Its standard (see Pattern 8) applies. "Molecules have
+  specific requirements, including a well-defined metric. Metrics themselves may be molecules, to determine the best
+  metric for a particular task."
 - Project Documentation board: "Measures of Success: ... a way to know whether one implementation is
   better than another in achieving the Definition's goals." Source: `trello_project_documentation.md
   > Definition Template`.
@@ -156,20 +131,6 @@ A principle above must not depend on any of these, and each stays true if the fr
 - Writealyze: McIlroy's 1968 family of components is an early form of atoms and molecules. Both have
   one named family whose members differ by parameters, and a cheap swap to another member.
   Source: `components_research.md > McIlroy, 1968`.
-
-**Pattern 8 and 9 (collaborative innovation)**
-- Cantr governance: an idea is approved before details ("This vote is for a general idea, before too
-  much effort is spent working out the details."), a changed proposal gets a new vote without waiting,
-  and a rejection must yield "a related alternative suggestion" within a month. Marketing sets
-  "measurable goals regarding new players and retaining players." Sources: `cantr_governance_proposals.md > Revising a proposal
-  without restarting the process`, `> Silence and rejection have defined outcomes`, `> Measuring what
-  works`.
-
-
-**Pattern 13 (collaborative innovation)**
-- Cantr governance: the Player Board is notified of staff proposals, and staff "will be notified if
-  the owner overruled the decision". Sources: `cantr_governance_proposals.md > A standard workflow, written down`,
-  `> Accountability for the owner's override`.
 
 
 **Staleness of a measured result (Joshua, 2026-11-04)**
