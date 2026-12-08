@@ -113,3 +113,25 @@ def test_optional_marker_may_carry_a_note_after_a_semicolon():
     got = {r["field_key"]: (r["required"], r["question"]) for r in rows if r["entity"] == "metric"}
     assert got["cascading_conditionals"] == ("no", "If given, run in order.")
     assert not [n for n in notes if "BARE_KEYS" in n]
+
+
+def test_a_fields_line_reuses_the_named_fields_of_another_entity():
+    text = """Intent specification:
+- **Intent**: An intent.
+    - Specify:
+        - Name: What is it called?
+        - Implementation fields: Description, Advantages. Intents implement solutions of parent intents.
+- **Implementation**: An implementation.
+    - Specify:
+        - Name: What distinguishes it?
+        - Description: What is its value?
+        - Advantages
+        - Disadvantages
+"""
+    from esoi.structure.intent_registry.template_sync import template
+    rows, _ = template.parse(text)
+    mine = {r["field_key"]: r for r in rows if r["entity"] == "intent"}
+    assert mine["description"]["question"] == "What is its value?"
+    assert mine["advantages"]["required"] == "implements" and "disadvantages" not in mine
+    assert mine["implementation_fields"]["group"] == "meta"
+    assert mine["implementation_fields"]["question"] == "Intents implement solutions of parent intents."

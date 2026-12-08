@@ -11,7 +11,7 @@ from collections import defaultdict
 from typing import Dict, List
 
 from esoi.structure.intent_registry import intents
-from esoi.structure.intent_registry.records import FILES, MAY_BE_EMPTY
+from esoi.structure.intent_registry.records import CONDITIONAL_REQUIRED, FILES, MAY_BE_EMPTY
 from esoi.structure.intent_registry.registry import adopts
 from esoi.structure.intent_registry.tables import ids
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
@@ -222,6 +222,17 @@ def field_problems(intent, template: List[str], where: str) -> List[str]:
     return bad
 
 
+def implementation_field_problems(intent, rows: List[Dict[str, str]]) -> List[str]:
+    """S28 for the fields an intent carries as the implementation of its parent's solution (the template's ``required`` = ``implements``
+    rows): filled when the intent implements a solution, never demanded of a top intent."""
+    if not intent.row.get("implements", "").strip() or intent.is_top:
+        return []
+    keys = [r["field_key"] for r in rows if r["group"] == "specify" and r["required"] == CONDITIONAL_REQUIRED]
+    empty = [k for k in keys if not intent.row.get(k, "").strip()]
+    return [f"S28 {intent.intent_id}: an intent is the implementation of the solution it implements; its {', '.join(empty)} "
+            "state that implementation (they live here, not in a separate implementation record)"] if empty else []
+
+
 def intent_problems(ctx: Context, intent, template: List[str], by_id: Dict[str, "intents.Intent"]) -> List[str]:
     """S28 for one intent folder: one record, an id used once, the template filled, `implements` and `opportunities` as its level needs."""
     bad: List[str] = []
@@ -234,6 +245,7 @@ def intent_problems(ctx: Context, intent, template: List[str], by_id: Dict[str, 
         bad.append(f"S28 {where}: intent_id {intent.intent_id} is already used by another intent")
     by_id[intent.intent_id] = intent
     bad += field_problems(intent, template, where)
+    bad += implementation_field_problems(intent, ctx.template.get("intent", []))
     implements = intent.row.get("implements", "").strip()
     if intent.is_top:
         if implements and not CROSS_PROJECT_IMPLEMENTS.match(implements):

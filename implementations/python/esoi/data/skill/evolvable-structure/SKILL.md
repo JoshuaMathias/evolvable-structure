@@ -34,14 +34,15 @@ Intent specification:
     - Specify:
         - Name: What is a specific phrase which distinguishes the topic of the intent from other intents?
         - Vision Statement: What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used.
-        - Opportunities: What are potentials inspired by this intent?
+        - Opportunities (optional): What potential or creativity is inspired by this intent?
+        - Implementation fields: Description, Advantages, Disadvantages. Intents implement solutions of parent intents.
         - Solution Coherence: What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement?
         - Solution Diagram (optional): How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction?
     - What it's not: A general category like "parenting" or "career." An intent is also not an organization itself, rather the container of specification that clarifies why the organization exists (as a solution and implementation within an intent). In this example, different versions of the same organization can be documented as separate alternative implementations.
 
 The five specification templates within an intent (each intent can have multiple of the below items, which relate to each other in a network):
-- **Problem**: A description of what motivated the intent. A challenge, difficulty, or description of how an ideal is not reached.
-    - Exists to answer: What problems motivated the intent to change from the current state? (Not what challenges must be overcome, unless they were why the intent was created or why it still exists)
+- **Problem**: A current state, challenge, difficulty, or description of how an ideal is not reached.
+    - Exists to answer: What problems motivated the intent to change from the current state, or what problems emerge from the intent's design choices? (Challenges inherent to the intent which motivate solutions, avoiding problems that depend on how a solution is implemented)
     - Specify:
         - Name (optional): What's a phrase that would remind you of this problem?
         - Description: What is the problem?
@@ -88,7 +89,7 @@ The five specification templates within an intent (each intent can have multiple
     - Exists to answer: What are alternative implementations of the solution?
     - Specify:
         - Name: What's a name that distinguishes this implementation from other alternatives?
-        - Description: What is the implementation's unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)
+        - Description: What are the implementation's design choices and unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)
         - Advantages
         - Disadvantages
         - Dependencies (optional): Solutions that the implementation uses.
@@ -124,7 +125,7 @@ The below principles are ordered such that conflict can be effectively resolved 
     - Comprehensiveness: Everything implemented falls under a solution.
     - Start with one at the top: Every project, repository, organization, big goal, etc. has a single intent which encapsulates sub-intents for more specific components as needed.
     - Note on hierarchy: An intent is like a folder containing the files of the other five specification types. The other specification types do not have direct children (except as a way to elaborate on the conceptual details, such as describing different areas of a problem as sub-problems) and hierarchy is in terms of intents and sub-intents. Sub-intents are not directly children of intents, however. Instead, they arise as implementations of a solution in the parent intent. This ensures that the role of the sub-intent is clear.
-    - When to split into sub-intents: I recommend specifying a sub-intent if and only if that intent brings insights on opportunities that don't emerge directly from the parent intent or solution that the sub-intent is implementing. Opportunities suggest that there may be creative value in the implementation, which goes outside the scope of the solution or is sufficiently meaningful to consciousness that they desire to bring focused attention into that implementation to specify it further.
+    - When to split into sub-intents: I recommend specifying a sub-intent if and only if that intent brings insights on opportunities that don't emerge directly from the parent intent or solution that the sub-intent is implementing. Opportunities suggest that there may be creative value in the implementation, which goes outside the scope of the solution or is sufficiently meaningful to consciousness that they desire to bring focused attention into that implementation to specify it further. The added depth of focused attention is represented as the creation of specs within the sub-intent.
         - Consider also practicality: Do the resources required to create and maintain the solution infrastructure and specifications for a sub-intent outweigh the potential benefits of clearly defining the sub-intent, within the timeframe currently prioritized by the larger solution (in other words, the due date of the next highest priority milestone)? Fortunately, with AI the resources required tend to be minimal, but infinite hierarchy is a trap, so every sub-intent that AI creates should be justified by an insightful opportunity.
         - Consider groupings: Notice opportunities to break down an intent that has too many specifications for optimized access patterns (analogous to working memory, but not specifically 4 items), where some clusters of problems and solutions are independent as indicated by the intent's network of connections. The parent of the intent could be restructured or created to improve organization based on what such clustering reveals.
     - Allow benefits outside hierarchy: While there can be hierarchy, solutions may be useful as dependencies outside its containing intent. **Implementations are expected to build through connecting solution interfaces**, where such solutions are available. This is the magic of ESOI: a web of interweaving dependencies refines itself over time (while mitigating risk of dependency failure through solution abstractions, alternative implementations, and metrics).

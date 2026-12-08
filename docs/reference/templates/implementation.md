@@ -18,7 +18,7 @@ _What's a name that distinguishes this implementation from other alternatives?_
 
 ## Description
 
-_What is the implementation's unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)_
+_What are the implementation's design choices and unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)_
 
 <!-- your answer -->
 

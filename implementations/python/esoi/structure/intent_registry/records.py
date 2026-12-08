@@ -50,6 +50,8 @@ FILES = {"problem": ("problems.csv", "problem_id"), "ideal": ("ideals.csv", "ide
 #: Template fields a record may leave empty even though the template requires them: an intent need not state
 #: opportunities. (A solution states at least one milestone; a field the template marks "(optional)" is not checked.)
 #: Every other template field of a record is required.
+#: The ``required`` value of a template field that only a record implementing a parent's solution must fill (an intent's implementation fields).
+CONDITIONAL_REQUIRED = "implements"
 MAY_BE_EMPTY: Dict[str, Set[str]] = {"intent": {"opportunities"}}
 #: Template fields that records carry in another column: an implementation's `dependencies` are its `uses_solution_ids`.
 CARRIED_ELSEWHERE: Dict[str, Set[str]] = {"implementation": {"dependencies"}}
@@ -213,7 +215,7 @@ def fields(template: Template, entity: str, interface_required: bool) -> List[st
 def checked_fields(template: Template, entity: str, interface_required: bool) -> List[str]:
     """The fields a record must carry and fill: ``fields`` without the ones the template marks ``(optional)``
     (``required`` = ``no`` on a ``specify`` row). An interface field is checked only when ``interface_required``."""
-    optional = {r["field_key"] for r in template.get(entity, []) if r["group"] == "specify" and r["required"] != "yes"}
+    optional = {r["field_key"] for r in template.get(entity, []) if r["group"] == "specify" and r["required"] not in ("yes", CONDITIONAL_REQUIRED)}
     return [k for k in fields(template, entity, interface_required) if k not in optional]
 
 

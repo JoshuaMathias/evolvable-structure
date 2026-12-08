@@ -15,6 +15,11 @@ so ``BARE_KEYS`` maps each to a short stable key by the words that identify it; 
 question keeps its key as long as those words stay. An unmapped bare question gets a key from its first words
 and is reported.
 
+A field line written ``<Entity> fields: A, B, C. <note>`` makes the entity carry those fields of the other entity's template
+(same keys and questions, e.g. the Intent's ``Implementation fields: Description, Advantages, Disadvantages``); their ``required``
+is ``implements``, meaning required only where the record implements a parent's solution (a sub-intent, not the top intent);
+the note is kept as a meta row ``<entity>_fields``.
+
 A field line written ``Name (optional): ...`` is optional: its row has ``required`` = ``no`` (an interface field is always
 ``no``), the generated record-headers still list its column, and the checks (S26) neither demand it nor its text.
 
@@ -165,6 +170,20 @@ def read_line(items: List[dict], state: dict, raw: str) -> None:
         add_to_section(current, state, raw, line, stripped)
 
 
+REUSE = re.compile(r"^(\w+) fields:\s*([^.]*)\.\s*(.*)$", re.I)
+CONDITIONAL = "implements"
+
+
+def reuse_line(entity: str, text: str) -> Optional[Dict[str, object]]:
+    """A ``Specify`` line of the form ``<Entity> fields: A, B, C. <note>`` asks the entity to carry fields of another
+    entity's template, by name. None for any other line. The rows come later (``resolve_reuse``), once the other entity is read."""
+    found = REUSE.match(text.strip())
+    if not found or found.group(1).lower() not in ENTITIES or found.group(1).lower() == entity:
+        return None
+    return {"source": found.group(1).lower(), "names": [snake(n) for n in found.group(2).split(",") if snake(n)],
+            "note": clean(found.group(3))}
+
+
 def question_row(entity: str, group: str, text: str, keys: set, notes: List[str]) -> Optional[Dict[str, str]]:
     """The template row of one question, or None for a duplicate key (noted); a guessed key is noted too."""
     text, optional = split_optional(text)
@@ -186,6 +205,10 @@ def item_rows(item: dict, notes: List[str]) -> List[Dict[str, str]]:
     keys: set = set()
     for group in ("specify", "interface"):
         for text in item[group]:
+            reuse = reuse_line(entity, text) if group == "specify" else None
+            if reuse is not None:
+                rows.append({"entity": entity, "field_key": "", "question": "", "group": "reuse", "required": CONDITIONAL, **reuse})
+                continue
             row = question_row(entity, group, text, keys, notes)
             if row is not None:
                 rows.append(row)
@@ -217,7 +240,32 @@ def parse(skill_text: str) -> Tuple[List[Dict[str, str]], List[str]]:
         notes.append(f"{missing}: section missing from the source")
     for item in items:
         rows += item_rows(item, notes)
-    return rows, notes
+    return resolve_reuse(rows, notes), notes
+
+
+def resolve_reuse(rows: List[Dict[str, object]], notes: List[str]) -> List[Dict[str, str]]:
+    """Replace each reuse placeholder by the named fields of the source entity (same keys and questions, group ``specify``,
+    required ``implements``: only an intent that implements a parent's solution must fill them), followed by a meta row
+    ``<source>_fields`` that keeps the line's note as guidance."""
+    out: List[Dict[str, str]] = []
+    for row in rows:
+        if row["group"] != "reuse":
+            out.append(row)
+            continue
+        source = {r["field_key"]: r for r in rows if r["entity"] == row["source"] and r["group"] == "specify"}
+        keys = set()
+        for name in row["names"]:
+            if name not in source:
+                notes.append(f"{row['entity']}: {row['source']} fields names {name!r}, which {row['source']} does not specify")
+            elif name not in {r["field_key"] for r in out if r["entity"] == row["entity"]}:
+                out.append({"entity": row["entity"], "field_key": name, "question": source[name]["question"],
+                            "group": "specify", "required": row["required"]})
+                keys.add(name)
+        if row["note"]:
+            out.append({"entity": row["entity"], "field_key": f"{row['source']}_fields", "question": row["note"],
+                        "group": "meta", "required": "no"})
+        notes.append(f"{row['entity']}: reuses {', '.join(sorted(keys))} from {row['source']}")
+    return out
 
 
 def render_template_csv(rows: List[Dict[str, str]]) -> str:
@@ -241,6 +289,9 @@ def render_section(rows: List[Dict[str, str]]) -> str:
         for r in mine:
             if r["group"] != "meta":
                 out.append(f"| `{r['field_key']}` | {r['required']} | {r['question'].replace('|', '/')} |")
+        for key in sorted(k for k in meta if k.endswith("_fields")):
+            out.append("")
+            out.append(f"Fields of {key[:-7]} (stored on the {entity}, not in a separate {key[:-7]} record): {meta[key]}")
         for key, label in (("what_it_is_not", "What it is not"), ("connects_to", "Connects to")):
             if key in meta:
                 out.append("")

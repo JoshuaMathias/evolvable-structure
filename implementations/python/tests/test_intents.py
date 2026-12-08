@@ -17,9 +17,9 @@ def add_sub_intent(cfg, opportunities="A creative space the parent solution does
     """A sub-intent folder that arises from the scaffold's greet-a-person:live implementation."""
     sub = cfg.structure / "voices"
     sub.mkdir()
-    tables.write_csv(sub / "intent.csv", ["intent_id", "name", "vision_statement", "implements", "opportunities", "solution_coherence"],
+    tables.write_csv(sub / "intent.csv", ["intent_id", "name", "vision_statement", "implements", "opportunities", "description", "advantages", "disadvantages", "solution_coherence"],
                      [dict(intent_id="voices", name="Greeting voices", vision_statement="Every greeting is spoken warmly.",
-                           implements="greet-a-person:live", opportunities=opportunities, solution_coherence="Its solutions fit together as one.")])
+                           implements="greet-a-person:live", opportunities=opportunities, description="Spoken.", advantages="Warm.", disadvantages="Slower.", solution_coherence="Its solutions fit together as one.")])
     rewrite(cfg.structure / "implementations.csv",
             lambda rows, cols: [r.update(sub_intent="voices" if r["implementation_id"] == "greet-a-person:live" else "")
                                 for r in rows])
@@ -28,9 +28,9 @@ def add_sub_intent(cfg, opportunities="A creative space the parent solution does
 
 def write_intent(folder, intent_id, implements, opportunities="A creative space the parent solution does not cover."):
     folder.mkdir(exist_ok=True)
-    tables.write_csv(folder / "intent.csv", ["intent_id", "name", "vision_statement", "implements", "opportunities", "solution_coherence"],
+    tables.write_csv(folder / "intent.csv", ["intent_id", "name", "vision_statement", "implements", "opportunities", "description", "advantages", "disadvantages", "solution_coherence"],
                      [dict(intent_id=intent_id, name=intent_id.title(), vision_statement=f"The {intent_id} are spoken well.",
-                           implements=implements, opportunities=opportunities, solution_coherence="Its solutions fit together as one.")])
+                           implements=implements, opportunities=opportunities, description="Spoken.", advantages="Warm.", disadvantages="Slower.", solution_coherence="Its solutions fit together as one.")])
 
 
 def add_solution(cfg, folder, solution_id, implementation, sub_intent=""):
@@ -112,6 +112,13 @@ def test_a_top_intent_may_leave_opportunities_empty(cfg):
 def test_a_sub_intent_needs_an_opportunity(cfg):
     add_sub_intent(cfg, opportunities="")
     assert any("opportunities" in line for line in lines(cfg, "S28"))
+
+
+def test_a_sub_intent_states_the_implementation_fields_a_top_intent_need_not(cfg):
+    sub = add_sub_intent(cfg)
+    assert not any("is the implementation" in line for line in lines(cfg, "S28"))
+    rewrite(sub / "intent.csv", lambda rows, cols: [r.update(advantages="") for r in rows])
+    assert any("its advantages state that implementation" in line for line in lines(cfg, "S28"))
 
 
 def test_a_sub_intent_must_implement_an_implementation_that_names_it_back(cfg):

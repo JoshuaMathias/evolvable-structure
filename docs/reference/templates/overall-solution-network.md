@@ -53,7 +53,7 @@ Write each item as a heading with the id and a short title, then one bullet per 
 
 ### A1 Short title
 - **What's a name that distinguishes this implementation from other alternatives?** <!-- Name -->
-- **What is the implementation's unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)** <!-- Description -->
+- **What are the implementation's design choices and unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)** <!-- Description -->
 - **Advantages** <!-- Advantages -->
 - **Disadvantages** <!-- Disadvantages -->
 - **Solutions that the implementation uses. Note: Ideally the ESOI framework used enables automatic dependency awareness.** <!-- Dependencies -->

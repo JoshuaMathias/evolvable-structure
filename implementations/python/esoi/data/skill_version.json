@@ -64,14 +64,21 @@
   }
  ],
  "skill": {
-  "commit": "bb2442bd5828f123cad1624bd930395079abce90",
+  "commit": "6ceab2c672e72c102c3e2c3c91d262e77aaef435",
   "committed": true,
-  "copy_sha256": "74a3b6cc5efc2a42ece8c32b56796eab6f92ec451befb3cf15dc2505ae953b7a",
-  "date": "2026-12-07",
-  "skill_md_sha256": "cc017757e80648405f68e15a604a240801b3cafb165806b0ed2574f57914025f"
+  "copy_sha256": "ba4673c3e085280d60e889887557ca1f1b39f76481e2432698a7f4d8b3eb825c",
+  "date": "2026-12-08",
+  "skill_md_sha256": "a980821f84645400fc2c8b57be8439163caad0f18f8409e62e6f511fffaae154"
  },
  "template": {
   "changes": [
+   "intent.opportunities: made optional",
+   "intent.opportunities: question reworded",
+   "intent.description: added (optional)",
+   "intent.advantages: added (optional)",
+   "intent.disadvantages: added (optional)",
+   "intent.implementation_fields: added (optional)",
+   "problem.definition: question reworded",
    "problem.name: added (optional)",
    "problem.description: added (required)",
    "problem.who_has_it: question reworded",
@@ -79,16 +86,17 @@
    "problem.impediment: added (optional)",
    "problem.constraints: added (optional)",
    "problem.workarounds: added (optional)",
+   "implementation.description: question reworded",
    "problem.problem: removed",
    "problem.why_it_matters: removed",
    "problem.why_hard: removed",
    "problem.existing_attempts: removed"
   ],
-  "date": "2026-12-07",
-  "sha256": "47f7eaae08b3",
-  "skill_commit": "31e21dfb8a6099b7d8c51b08a59d4d3383de0700",
+  "date": "2026-12-08",
+  "sha256": "a3e3ed7e867d",
+  "skill_commit": "6ceab2c672e72c102c3e2c3c91d262e77aaef435",
   "skill_committed": true,
-  "skill_md_sha256": "cc017757e80648405f68e15a604a240801b3cafb165806b0ed2574f57914025f",
+  "skill_md_sha256": "a980821f84645400fc2c8b57be8439163caad0f18f8409e62e6f511fffaae154",
   "version": 6
  }
 }

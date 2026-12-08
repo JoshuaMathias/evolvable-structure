@@ -2,11 +2,15 @@ entity,field_key,question,group,required
 intent,definition,"In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as an organization.",meta,no
 intent,name,What is a specific phrase which distinguishes the topic of the intent from other intents?,specify,yes
 intent,vision_statement,"What is this intent manifesting in present tense? e.g. ""I am ..."" or ""The world is ..."" Any subject and verb can be used.",specify,yes
-intent,opportunities,What are potentials inspired by this intent?,specify,yes
+intent,opportunities,What potential or creativity is inspired by this intent?,specify,no
+intent,description,"What are the implementation's design choices and unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)",specify,implements
+intent,advantages,Advantages,specify,implements
+intent,disadvantages,Disadvantages,specify,implements
+intent,implementation_fields,Intents implement solutions of parent intents.,meta,no
 intent,solution_coherence,What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement?,specify,yes
 intent,solution_diagram,"How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction?",specify,no
 intent,what_it_is_not,"A general category like ""parenting"" or ""career."" An intent is also not an organization itself, rather the container of specification that clarifies why the organization exists (as a solution and implementation within an intent). In this example, different versions of the same organization can be documented as separate alternative implementations.",meta,no
-problem,definition,"A description of what motivated the intent. A challenge, difficulty, or description of how an ideal is not reached. Exists to answer: What problems motivated the intent to change from the current state? (Not what challenges must be overcome, unless they were why the intent was created or why it still exists)",meta,no
+problem,definition,"A current state, challenge, difficulty, or description of how an ideal is not reached. Exists to answer: What problems motivated the intent to change from the current state, or what problems emerge from the intent's design choices? (Challenges inherent to the intent which motivate solutions, avoiding problems that depend on how a solution is implemented)",meta,no
 problem,name,What's a phrase that would remind you of this problem?,specify,no
 problem,description,What is the problem?,specify,yes
 problem,who_has_it,Who or what has the problem?,specify,yes
@@ -36,7 +40,7 @@ solution,what_it_is_not,"Fully functional code or solution, but it can be an abs
 solution,connects_to,"Implementations that build what the solution defines, Metrics that define and implement the solution's measures of success, Problems the solution addresses.",meta,no
 implementation,definition,The built structure which carries out its associated solution; also known as an alternative. Exists to answer: What are alternative implementations of the solution?,meta,no
 implementation,name,What's a name that distinguishes this implementation from other alternatives?,specify,yes
-implementation,description,"What is the implementation's unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)",specify,yes
+implementation,description,"What are the implementation's design choices and unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)",specify,yes
 implementation,advantages,Advantages,specify,yes
 implementation,disadvantages,Disadvantages,specify,yes
 implementation,dependencies,Solutions that the implementation uses. Note: Ideally the ESOI framework used enables automatic dependency awareness.,specify,no
