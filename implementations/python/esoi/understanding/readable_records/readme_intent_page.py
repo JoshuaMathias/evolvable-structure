@@ -102,7 +102,7 @@ def short_lists(registry: Registry, intent: Intent) -> List[str]:
     if problems:
         out += ["**Problems**", ""]
         for r in problems[:LIST_LIMIT]:
-            out.append(list_item(r, "problem_id", "problem"))
+            out.append(list_item(r, "problem_id", "description"))
         out += more(len(problems), "problems") + [""]
     ideals = mine(registry.ideals, intent.intent_id)
     if ideals:

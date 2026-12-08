@@ -346,7 +346,7 @@ def problems_ideals_section(network: Network, sid: str) -> Section:
     ideals = {i.get("ideal_id", ""): i for i in network.registry.ideals}
     for pid in ids(row.get("problem_ids", "")):
         p = problems.get(pid, {})
-        lines.append(f"Problem {pid}: {clip(p.get('problem', ''), 500)} Why it matters: {clip(p.get('why_it_matters', ''), 300)}")
+        lines.append(f"Problem {pid}: {clip(p.get('description', ''), 500)} Why it matters: {clip(p.get('significance', ''), 300)}")
     for iid in ids(row.get("ideal_ids", "")):
         i = ideals.get(iid, {})
         lines.append(f"Ideal {iid} ({i.get('name', '')}): {clip(i.get('principle', ''), 300)} Reached when: {clip(i.get('hints_of_measurement', ''), 300)}")

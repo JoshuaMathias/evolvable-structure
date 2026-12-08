@@ -2,7 +2,7 @@
 reads the text, so it cannot follow a refinement, a new field, an unfinished section or a missing section."""
 
 FIELDS = {
-    "problem": {"required": ["problem", "who_has_it", "why_it_matters", "why_hard", "existing_attempts"], "interface": []},
+    "problem": {"required": ["description", "who_has_it", "significance", "impediment", "workarounds"], "interface": []},
     "solution": {"required": ["name", "scoped_purpose", "goals", "knowledge", "measures_of_success"],
                  "interface": ["parameters", "inputs", "outputs", "effects", "usage_notes"]},
     "implementation": {"required": ["name", "description", "advantages", "disadvantages"], "interface": []},

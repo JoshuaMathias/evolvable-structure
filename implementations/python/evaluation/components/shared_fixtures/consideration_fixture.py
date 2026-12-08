@@ -32,7 +32,7 @@ SOLUTION = ["solution_id", "name", "description", "purpose", "approach", "out_of
             "problem_ids", "ideal_ids", "metric_ids", "implementations", "selected", "delegates_to"]
 IMPLEMENTATION = ["implementation_id", "solution_id", "filepath", "name", "description", "advantages", "disadvantages", "uses_solution_ids"]
 METRIC = ["metric_id", "name", "purpose", "record", "cascading_conditionals", "solution_ids", "command"]
-PROBLEM = ["problem_id", "name", "problem", "why_it_matters", "solution_ids", "ideal_ids"]
+PROBLEM = ["problem_id", "name", "description", "significance", "solution_ids", "ideal_ids"]
 IDEAL = ["ideal_id", "name", "principle", "hints_of_measurement", "problem_ids"]
 RESULT = ["date", "component", "impl", "cases", "passed", "dev", "heldout", "model_calls", "tokens_in", "tokens_out", "cost_usd",
           "seconds", "git_sha", "cases_sha", "model", "details", "sample", "balanced"]
@@ -97,8 +97,8 @@ FILES = {
         "metric_id": "metric-card-builder", "name": "Cards that hold the needed file", "purpose": "Whether the cards serve a task.",
         "record": "Cases passed of 63.", "solution_ids": "card-builder",
         "command": "esoi run card_builder --impl import_cards; esoi run card_builder --impl graph_groups"}]),
-    "esoi/recall_parts/problems.csv": table(PROBLEM, [{"problem_id": "prob-no-cards", "name": "No cards", "problem": "Files have no cards.",
-                                                       "why_it_matters": "Recall returns nothing.", "solution_ids": "card-builder", "ideal_ids": "ideal-cards"}]),
+    "esoi/recall_parts/problems.csv": table(PROBLEM, [{"problem_id": "prob-no-cards", "name": "No cards", "description": "Files have no cards.",
+                                                       "significance": "Recall returns nothing.", "solution_ids": "card-builder", "ideal_ids": "ideal-cards"}]),
     "esoi/recall_parts/ideals.csv": table(IDEAL, [{"ideal_id": "ideal-cards", "name": "Current cards", "principle": "Cards cover the files.",
                                                    "hints_of_measurement": "The needed file is in the first cards.", "problem_ids": "prob-no-cards"}]),
     "esoi/results.csv": table(RESULT, [

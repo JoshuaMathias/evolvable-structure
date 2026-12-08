@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Applied structure is rediscovered (`prob-applied-structure-is-rediscovered`): Where ESOI is already applied, how those projects relate and where to look in each is rediscovered in every session.
+- Applied structure is rediscovered (`prob-applied-structure-is-rediscovered`)
 
 ## Ideals
 

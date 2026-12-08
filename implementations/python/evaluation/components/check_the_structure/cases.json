@@ -1057,7 +1057,7 @@
      "path": "esoi/problems.csv",
      "key_col": "problem_id",
      "key": "greeting-by-hand",
-     "col": "why_it_matters",
+     "col": "significance",
      "value": "It costs 30% of the day."
     },
     {
@@ -1157,7 +1157,7 @@
      "path": "esoi/problems.csv",
      "key_col": "problem_id",
      "key": "greeting-by-hand",
-     "col": "problem",
+     "col": "description",
      "value": "Add a greeting function for people."
     },
     {

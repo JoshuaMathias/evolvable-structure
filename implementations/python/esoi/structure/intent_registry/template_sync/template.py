@@ -38,13 +38,14 @@ END = "<!-- esoi-template:end -->"
 MARKER = re.compile(r"<!-- esoi-template:start[^>]*-->")
 
 # (entity, regex on the lowercased question, key). First match wins. Keep these as keywords of the idea,
-# not of the wording, so refining a question does not rename its column.
+# not of the wording, so refining a question does not rename its column. (The skill now labels every problem field, so
+# the problem entries only serve an older SKILL.md whose problem questions are bare.)
 BARE_KEYS = [
-    ("problem", r"what is the problem", "problem"),
+    ("problem", r"what is the problem", "description"),
     ("problem", r"\bwho\b", "who_has_it"),
-    ("problem", r"\bmatter", "why_it_matters"),
-    ("problem", r"\bhard\b|difficult", "why_hard"),
-    ("problem", r"workaround|already attempt|existing", "existing_attempts"),
+    ("problem", r"\bmatter", "significance"),
+    ("problem", r"\bhard\b|difficult|not already resolved", "impediment"),
+    ("problem", r"workaround|already attempt|existing", "workarounds"),
     ("solution", r"when and how|other information", "usage_notes"),
     ("solution", r"effects", "effects"),
 ]

@@ -14,7 +14,7 @@ A problem must be true today. An ideal must be the state you want, not a way of 
 5. **Read every absolute aloud.** Never, nobody, no one, always, everyone, none, nothing, impossible, the only way. For each ask: is
    this literally true? Would someone who works in this field agree? If not, replace it with what is true (rarely, few teams, by hand,
    not in one shared place).
-6. **Check the existing attempts honestly.** Name what people already do and where it falls short. If it works well for some people,
+6. **Check the workarounds honestly.** Name what people already do and where it falls short. If it works well for some people,
    say so: the problem is then narrower than you thought.
 7. **Keep it plain.** Short sentences, everyday words, no jargon a reader has to unpack. Nuance comes from precise words, not from
    longer sentences.

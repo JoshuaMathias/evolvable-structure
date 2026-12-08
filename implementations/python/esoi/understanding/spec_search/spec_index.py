@@ -32,11 +32,11 @@ VERSION = 1
 KINDS = {"intent": "intent", "problem": "problem_id", "ideal": "ideal_id", "solution": "solution_id",
          "implementation": "implementation_id", "metric": "metric_id"}
 # Columns that carry the words a person would use for the record, by weight. The first non-empty one is the title.
-TITLE = {"intent": ["name"], "problem": ["problem"], "ideal": ["name", "principle"], "solution": ["name"],
+TITLE = {"intent": ["name"], "problem": ["name", "description"], "ideal": ["name", "principle"], "solution": ["name"],
          "implementation": ["name"], "metric": ["name"]}
-SUMMARY = {"intent": ["vision_statement"], "problem": ["problem", "why_it_matters"], "ideal": ["principle", "state_description"],
+SUMMARY = {"intent": ["vision_statement"], "problem": ["description", "significance"], "ideal": ["principle", "state_description"],
            "solution": ["approach", "purpose", "milestones"], "implementation": ["description"], "metric": ["purpose"]}
-BODY = {"intent": ["opportunities"], "problem": ["who_has_it", "why_hard"], "ideal": ["hints_of_measurement"],
+BODY = {"intent": ["opportunities"], "problem": ["who_has_it", "impediment", "constraints", "workarounds"], "ideal": ["hints_of_measurement"],
         "solution": ["description", "out_of_scope", "knowledge", "usage_notes", "inputs", "outputs"], "implementation": ["advantages"],
         "metric": ["record"]}
 WEIGHTS = {"id": 3.0, "title": 3.0, "summary": 2.0, "body": 1.0}

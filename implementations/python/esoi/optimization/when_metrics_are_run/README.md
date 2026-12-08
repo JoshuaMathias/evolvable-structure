@@ -59,7 +59,7 @@ flowchart LR
 
 ## Problems
 
-- Metrics run at the wrong time (`prob-metrics-run-at-the-wrong-time`): Results are stale when a choice depends on them, or paid runs happen with no decision behind them, so people either decide on numbers that no longer describe the code or stop running the metrics at all.
+- Metrics run at the wrong time (`prob-metrics-run-at-the-wrong-time`)
 
 ## Ideals
 

@@ -18,6 +18,15 @@ Migration (mechanical, no invented wording)
 ``upgrade_row`` is applied when records are read, so a file that still has ``scoped_purpose`` keeps loading (``esoi check``
 reports its old header until it is migrated). ``migrate_folder`` rewrites a records folder in place; ``esoi fields migrate``
 runs it. Standard library only.
+
+Renaming and adding columns (every later template change)
+---------------------------------------------------------
+The columns the template renamed or added are kept as data in ``data/column_renames.csv`` (``file,old,new``; an empty ``old``
+is a column added empty). A future rename is one more row there, and ``esoi fields rename [--apply]`` applies the whole map
+to every records folder: a renamed column keeps its cells and its place, an added column starts empty and sits after the
+template field that precedes it, and an old column is renamed only where the new one is not already present. Rows of the
+map that already hold are skipped, so running it again changes nothing. The same map makes ``esoi check`` (R1) name the new
+column for a file that still has the old header.
 """
 from __future__ import annotations
 
@@ -276,3 +285,68 @@ def migrate_tree(folders: Iterable[Path], apply: bool = True) -> List[str]:
     for folder in folders:
         out += migrate_folder(folder, apply)
     return out
+
+
+# ---- renaming and adding columns, from the map kept as data -------------------------------------------------------
+
+RENAMES_DATA = Path(__file__).resolve().parents[2] / "data" / "column_renames.csv"
+FILE_ENTITY = {"problems.csv": "problem", "ideals.csv": "ideal", "solutions.csv": "solution",
+               "implementations.csv": "implementation", "metrics.csv": "metric", "intent.csv": "intent"}
+
+
+def load_renames(path: Optional[Path] = None) -> Dict[str, List[Tuple[str, str]]]:
+    """The rename map by records file: ``{"problems.csv": [(old, new), ...]}``, in file order. An empty ``old`` is a column added empty."""
+    out: Dict[str, List[Tuple[str, str]]] = {}
+    for row in read_csv(Path(path) if path else RENAMES_DATA):
+        out.setdefault(row.get("file", ""), []).append((row.get("old", "").strip(), row.get("new", "").strip()))
+    return out
+
+
+def renamed_header(name: str, header: List[str], renames: Dict[str, List[Tuple[str, str]]],
+                   order: Iterable[str] = ()) -> Tuple[List[str], Dict[str, str]]:
+    """``(new header, {old: new})`` for one records file. A renamed column keeps its place; an added column goes after the nearest
+    earlier field of ``order`` (the template's field keys) that the file has, else after the first column. A rename whose new
+    column is already there, or whose old column is not, does nothing; an added column already there is not added twice."""
+    out, moved = list(header), {}
+    template_order = list(order)
+    for old, new in renames.get(name, []):
+        if new in out:
+            continue
+        if old:
+            if old in out:
+                out[out.index(old)] = new
+                moved[old] = new
+            continue
+        before = template_order[:template_order.index(new)] if new in template_order else []
+        anchor = next((out.index(k) for k in reversed(before) if k in out), 0)
+        out.insert(min(anchor + 1, len(out)), new)
+    return out, moved
+
+
+def rename_folder(folder: Path, renames: Dict[str, List[Tuple[str, str]]], template: Dict[str, List[Dict[str, str]]],
+                  apply: bool = True) -> List[str]:
+    """Apply the rename map to the records files of one folder. Returns one line per file that changed or would change."""
+    done: List[str] = []
+    for name in sorted(renames):
+        path = Path(folder) / name
+        if not path.is_file():
+            continue
+        header = read_header(path)
+        order = [r["field_key"] for r in template.get(FILE_ENTITY.get(name, ""), []) if r["group"] != "meta"]
+        new_header, moved = renamed_header(name, header, renames, order)
+        if new_header == header:
+            continue
+        if apply:
+            rows = [{moved.get(k, k): v for k, v in row.items()} for row in read_csv(path)]
+            write_csv(path, new_header, rows)
+        added = [c for c in new_header if c not in header and c not in moved.values()]
+        done.append(f"{path}: " + "; ".join([f"{o} -> {n}" for o, n in moved.items()] + [f"+{c} (empty)" for c in added])
+                    + ("" if apply else " (dry run)"))
+    return done
+
+
+def rename_tree(folders: Iterable[Path], template: Dict[str, List[Dict[str, str]]], apply: bool = True,
+                renames: Optional[Dict[str, List[Tuple[str, str]]]] = None) -> List[str]:
+    """``rename_folder`` over every records folder, with the shipped rename map unless one is given."""
+    renames = load_renames() if renames is None else renames
+    return [line for folder in folders for line in rename_folder(folder, renames, template, apply)]

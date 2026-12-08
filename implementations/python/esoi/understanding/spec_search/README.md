@@ -42,8 +42,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Specifications not found for new input (`prob-intent-specs-not-found-for-new-input`): A new use case or input arrives, and it is hard for a person or an AI to tell which of a project's problems, ideals, solutions, implementations and metrics apply without reading most of them.
-- Specifications hard to search (`prob-spec-search`): A system that finds a repository's records for a request, or finds them together with its own notes or documents, rebuilds the same stages inside its own code: lexical scoring, a semantic search, rank fusion, a confidence gate, one judging call and the way a ranked record brings its links.
+- Specifications not found for new input (`prob-intent-specs-not-found-for-new-input`)
+- Specifications hard to search (`prob-spec-search`)
 
 ## Ideals
 

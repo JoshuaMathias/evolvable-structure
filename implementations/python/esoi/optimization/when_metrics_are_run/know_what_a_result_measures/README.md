@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Results called stale when what they measure did not change (`prob-results-stale-when-nothing-measured-changed`): A recorded result is called stale when any file of the repository's measured code changed, so every component's metrics are re-run after every commit although what most of them measure did not change.
+- Results called stale when what they measure did not change (`prob-results-stale-when-nothing-measured-changed`)
 
 ## Ideals
 

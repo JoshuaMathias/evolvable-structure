@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Selection default kept twice (`prob-selection-default-kept-twice`): The default implementation of a solution is written in the selection table and again in the records, and only a check holds the two equal.
+- Selection default kept twice (`prob-selection-default-kept-twice`)
 
 ## Where to go next
 

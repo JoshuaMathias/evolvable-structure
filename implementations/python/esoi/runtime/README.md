@@ -71,9 +71,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- Swappable needs ceremony (`prob-swappable-needs-ceremony`): Making a part swappable takes a port class, a table entry with an import path for every alternative, a wrapper file to measure each one, and edits wherever the choice is made, so many parts are left fixed.
-- Embedding soundness unknown (`prob-embedding-soundness-unknown`): A system builds on a library's solutions with its own stores and prompts, but cannot see which library solution each of its parts serves, whether its parts meet the library's own cases, or how far its pinned version lags.
-- Selection default kept twice (`prob-selection-default-kept-twice`): The default implementation of a solution is written in the selection table and again in the records, and only a check holds the two equal.
+- Swappable needs ceremony (`prob-swappable-needs-ceremony`)
+- Embedding soundness unknown (`prob-embedding-soundness-unknown`)
+- Selection default kept twice (`prob-selection-default-kept-twice`)
 
 ### Ideals
 

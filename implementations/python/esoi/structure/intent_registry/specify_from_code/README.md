@@ -38,7 +38,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Records copy the code (`prob-records-copy-the-code`): The records repeat what the code already says: which alternatives of a solution exist, the file each lives in, and an interface's signature.
+- Records copy the code (`prob-records-copy-the-code`)
 
 ## Where to go next
 

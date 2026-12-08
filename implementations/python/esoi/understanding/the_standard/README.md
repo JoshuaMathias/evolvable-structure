@@ -55,7 +55,7 @@ flowchart LR
 
 ## Problems
 
-- Others cannot adopt (`prob-others-cannot-adopt`): There is no worked, checked example of evolvable structure in code, so each team that wants it designs its own from prose.
+- Others cannot adopt (`prob-others-cannot-adopt`)
 
 ## Ideals
 

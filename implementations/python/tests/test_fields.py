@@ -66,3 +66,27 @@ def test_in_order_reads_a_numbered_list_only_when_it_runs_from_one_in_sequence()
     assert [m["text"] for m in fields.parse_milestones("1. a 3. b")] == ["a", "b"]   # the default reads any number as a mark
     assert [m["text"] for m in fields.parse_milestones("Intro. 1. a 2. b", in_order=True)] == ["Intro. 1. a 2. b"]
     assert [m["text"] for m in fields.parse_milestones("2. a 3. b", in_order=True)] == ["2. a 3. b"]
+
+
+def test_rename_map_renames_keeps_cells_and_adds_empty_columns_in_template_order(tmp_path):
+    template = {"problem": [{"entity": "problem", "field_key": k, "group": "specify", "required": "yes"}
+                            for k in ("name", "description", "who_has_it", "significance", "impediment", "constraints", "workarounds")]}
+    tables.write_csv(tmp_path / "problems.csv", ["problem_id", "problem", "who_has_it", "why_it_matters", "why_hard", "existing_attempts", "solution_ids"],
+                     [{"problem_id": "p", "problem": "P text", "who_has_it": "W", "why_it_matters": "M", "why_hard": "H",
+                       "existing_attempts": "E", "solution_ids": "s"}])
+    renames = fields.load_renames()
+    assert len(fields.rename_folder(tmp_path, renames, template, apply=False)) == 1
+    assert "problem" in tables.read_header(tmp_path / "problems.csv")
+    assert len(fields.rename_folder(tmp_path, renames, template)) == 1
+    assert tables.read_header(tmp_path / "problems.csv") == ["problem_id", "name", "description", "who_has_it", "significance", "impediment",
+                                                             "constraints", "workarounds", "solution_ids"]
+    row = tables.read_csv(tmp_path / "problems.csv")[0]
+    assert (row["description"], row["significance"], row["impediment"], row["workarounds"]) == ("P text", "M", "H", "E")
+    assert row["name"] == row["constraints"] == ""
+    assert fields.rename_folder(tmp_path, renames, template) == []
+
+
+def test_rename_leaves_an_existing_new_column_alone(tmp_path):
+    tables.write_csv(tmp_path / "problems.csv", ["problem_id", "name", "problem", "description"], [{"problem_id": "p", "name": "N", "problem": "old", "description": "new"}])
+    fields.rename_folder(tmp_path, {"problems.csv": [("problem", "description"), ("", "name")]}, {})
+    assert tables.read_header(tmp_path / "problems.csv") == ["problem_id", "name", "problem", "description"]

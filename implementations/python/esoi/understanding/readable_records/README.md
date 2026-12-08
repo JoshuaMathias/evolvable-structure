@@ -42,7 +42,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Records unreadable at a glance (`prob-records-unreadable-at-a-glance`): An intent's folder of CSV files states it completely, but a person clicking into it cannot tell at a glance what the intent is for, how its solutions fit or where to go next: that takes opening several files and following ids between them.
+- Records unreadable at a glance (`prob-records-unreadable-at-a-glance`)
 
 ## Ideals
 

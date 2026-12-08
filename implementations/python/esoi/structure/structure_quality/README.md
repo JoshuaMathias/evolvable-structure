@@ -39,7 +39,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Scope and modularity drift (`prob-scope-and-modularity-drift`): Code and records that were divided well when written lose their shape as people and AI add to them: a package tree reached about a thousand files in one folder, a solution list of 74 records held 33 functions over 150 lines, a merge left a family of arms that define no method of their solution's interface, a library came to name its one consumer, and the same due-date arithmetic was written out in six places.
+- Scope and modularity drift (`prob-scope-and-modularity-drift`)
 
 ## Ideals
 

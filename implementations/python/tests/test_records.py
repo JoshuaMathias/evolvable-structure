@@ -25,17 +25,17 @@ def test_the_scaffold_is_clean(cfg):
 
 
 def test_an_empty_required_field_is_reported(cfg):
-    edit(cfg, "problems.csv", "problem_id", "greeting-by-hand", "why_hard", "")
-    assert any(p.startswith("R2 greeting-by-hand") and "why_hard" in p for p in check(cfg))
+    edit(cfg, "problems.csv", "problem_id", "greeting-by-hand", "significance", "")
+    assert any(p.startswith("R2 greeting-by-hand") and "significance" in p for p in check(cfg))
 
 
 def test_a_problem_phrased_as_a_task_is_reported(cfg):
-    edit(cfg, "problems.csv", "problem_id", "greeting-by-hand", "problem", "Build a greeting function.")
+    edit(cfg, "problems.csv", "problem_id", "greeting-by-hand", "description", "Build a greeting function.")
     assert any(p.startswith("R4") and "reads as a task" in p for p in check(cfg))
 
 
 def test_a_problem_naming_its_own_solution_is_reported(cfg):
-    edit(cfg, "problems.csv", "problem_id", "greeting-by-hand", "problem", "People lack greet-a-person badly.")
+    edit(cfg, "problems.csv", "problem_id", "greeting-by-hand", "description", "People lack greet-a-person badly.")
     assert any(p.startswith("R4") and "names its own solution" in p for p in check(cfg))
 
 

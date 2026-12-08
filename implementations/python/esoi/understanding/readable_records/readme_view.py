@@ -76,7 +76,7 @@ def named(row: Dict[str, str], key: str) -> str:
     ident = row.get(key, "")
     name = without_id_prefix(one_line(row.get("name", "")), ident)
     if not name or name.lower() == ident.lower():
-        sentence = first_sentence(row.get("problem", "") or row.get("principle", ""))   # until a record has a name its sentence leads, never the id
+        sentence = first_sentence(row.get("description", "") or row.get("principle", ""))   # until a record has a name its sentence leads, never the id
         name = sentence if sentence and key in ("problem_id", "ideal_id") else ""
     return f"{name} (`{ident}`)" if name and name.lower() != ident.lower() else f"`{ident}`"
 

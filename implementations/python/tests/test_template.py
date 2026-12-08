@@ -38,7 +38,7 @@ def keys(rows, entity, group="specify"):
 
 def test_parse_reads_fields_groups_and_meta():
     rows, notes = template.parse(SAMPLE)
-    assert keys(rows, "problem") == ["problem", "who_has_it", "why_it_matters"]
+    assert keys(rows, "problem") == ["description", "who_has_it", "significance"]
     assert keys(rows, "solution") == ["name", "milestones"] and keys(rows, "solution", "interface") == ["parameters", "inputs"]
     meta = {r["field_key"]: r["question"] for r in rows if r["entity"] == "problem" and r["group"] == "meta"}
     assert meta["what_it_is_not"] == "A task." and "Ideals" in meta["connects_to"]

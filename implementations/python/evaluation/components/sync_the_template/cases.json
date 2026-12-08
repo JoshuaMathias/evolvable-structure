@@ -12,11 +12,11 @@
     "keys": {
      "problem": {
       "required": [
-       "problem",
+       "description",
        "who_has_it",
-       "why_it_matters",
-       "why_hard",
-       "existing_attempts"
+       "significance",
+       "impediment",
+       "workarounds"
       ],
       "interface": []
      },
@@ -79,11 +79,11 @@
     "keys": {
      "problem": {
       "required": [
-       "problem",
+       "description",
        "who_has_it",
-       "why_it_matters",
-       "why_hard",
-       "existing_attempts"
+       "significance",
+       "impediment",
+       "workarounds"
       ],
       "interface": []
      },
@@ -149,11 +149,11 @@
     "keys": {
      "problem": {
       "required": [
-       "problem",
+       "description",
        "who_has_it",
-       "why_it_matters",
-       "why_hard",
-       "existing_attempts"
+       "significance",
+       "impediment",
+       "workarounds"
       ],
       "interface": []
      },
@@ -216,11 +216,11 @@
     "keys": {
      "problem": {
       "required": [
-       "problem",
+       "description",
        "who_has_it",
-       "why_it_matters",
-       "why_hard",
-       "existing_attempts"
+       "significance",
+       "impediment",
+       "workarounds"
       ],
       "interface": []
      },
@@ -298,11 +298,11 @@
     "keys": {
      "problem": {
       "required": [
-       "problem",
+       "description",
        "who_has_it",
-       "why_it_matters",
-       "why_hard",
-       "existing_attempts"
+       "significance",
+       "impediment",
+       "workarounds"
       ],
       "interface": []
      },
@@ -377,11 +377,11 @@
     "keys": {
      "problem": {
       "required": [
-       "problem",
+       "description",
        "who_has_it",
-       "why_it_matters",
-       "why_hard",
-       "existing_attempts"
+       "significance",
+       "impediment",
+       "workarounds"
       ],
       "interface": []
      },
@@ -444,11 +444,11 @@
     "keys": {
      "problem": {
       "required": [
-       "problem",
+       "description",
        "who_has_it",
-       "why_it_matters",
-       "why_hard",
-       "existing_attempts"
+       "significance",
+       "impediment",
+       "workarounds"
       ],
       "interface": []
      },

@@ -7,11 +7,13 @@ intent,solution_coherence,What is a paragraph which describes how all the intent
 intent,solution_diagram,"How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction?",specify,no
 intent,what_it_is_not,"A general category like ""parenting"" or ""career."" An intent is also not an organization itself, rather the container of specification that clarifies why the organization exists (as a solution and implementation within an intent). In this example, different versions of the same organization can be documented as separate alternative implementations.",meta,no
 problem,definition,"A description of what motivated the intent. A challenge, difficulty, or description of how an ideal is not reached. Exists to answer: What problems motivated the intent to change from the current state? (Not what challenges must be overcome, unless they were why the intent was created or why it still exists)",meta,no
-problem,problem,What is the problem?,specify,yes
-problem,who_has_it,Who or what type of person has the problem?,specify,yes
-problem,why_it_matters,Why does this problem matter?,specify,yes
-problem,why_hard,Why is the problem hard to resolve?,specify,yes
-problem,existing_attempts,What solutions or workarounds already attempt to address the problem?,specify,yes
+problem,name,What's a phrase that would remind you of this problem?,specify,no
+problem,description,What is the problem?,specify,yes
+problem,who_has_it,Who or what has the problem?,specify,yes
+problem,significance,Why does this problem matter and what is the size or degree of impact?,specify,yes
+problem,impediment,Why was the problem not already resolved?,specify,no
+problem,constraints,What do solutions to this problem have to satisfy?,specify,no
+problem,workarounds,What solutions or workarounds already attempt to address the problem?,specify,no
 problem,what_it_is_not,"A decision, task, recommendation, or component, but all of these can *have* problems.",meta,no
 problem,connects_to,"Ideals that oppose at least one aspect of the problem, Solutions that would solve at least one aspect of the problem",meta,no
 solution,definition,A strategic definition of how one or more problems can be addressed to fulfill the intent. Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals?,meta,no

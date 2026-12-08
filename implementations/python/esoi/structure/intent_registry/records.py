@@ -41,7 +41,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
-from esoi.structure.intent_registry.fields import upgrade_rows
+from esoi.structure.intent_registry.fields import load_renames, upgrade_rows
 from esoi.structure.intent_registry.tables import DEFAULT_METRIC_COMMAND, ids, is_command, overflow_rows, read_csv, read_header
 
 FILES = {"problem": ("problems.csv", "problem_id"), "ideal": ("ideals.csv", "ideal_id"),
@@ -64,7 +64,8 @@ IMPERATIVE = {"add", "allow", "avoid", "build", "call", "change", "check", "choo
 Template = Dict[str, List[Dict[str, str]]]
 # optional parent columns on any record, and the kind of overall-network record each one names
 # Columns that were renamed: a file that still has the old header is reported by R1 with the new name, never a crash.
-RENAMED_COLUMNS = {"solutions.csv": {"port": "interface_name"}, "implementations.csv": {"path": "filepath"}}
+# The map is data (``data/column_renames.csv``); ``esoi fields rename`` applies it.
+RENAMED_COLUMNS = {name: {old: new for old, new in pairs if old} for name, pairs in load_renames().items()}
 
 
 #: Columns that no longer exist, with where their content goes now.
@@ -544,7 +545,7 @@ def check_problem_phrasing(rs: RecordSet) -> None:
     solution_texts = {re.sub(r"\W+", " ", row.get(k, "").lower()).strip()
                       for row in solutions.values() for k in ("name", "purpose", "approach", "milestones") if row.get(k)}
     for pid, row in rs.index["problem"].items():
-        text = row.get("problem", "").strip()
+        text = row.get("description", "").strip()
         if not text:
             continue
         first = re.sub(r"[^a-z]", "", text.split()[0].lower())

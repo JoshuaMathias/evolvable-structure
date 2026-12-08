@@ -39,7 +39,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Embedding soundness unknown (`prob-embedding-soundness-unknown`): A system builds on a library's solutions with its own stores and prompts, but cannot see which library solution each of its parts serves, whether its parts meet the library's own cases, or how far its pinned version lags.
+- Embedding soundness unknown (`prob-embedding-soundness-unknown`)
 
 ## Ideals
 

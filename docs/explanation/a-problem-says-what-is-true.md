@@ -61,7 +61,7 @@ Both make the structure less evolvable, which is the opposite of what the record
 
 Two advisory rules inform and never fail the check:
 
-- **S51** reads a problem's text (name, problem, who has it, why it matters, why it is hard, existing attempts) and points at sweeping
+- **S51** reads a problem's text (name, description, who has it, significance, impediment, constraints, workarounds) and points at sweeping
   absolutes (never, nobody, no one, always, everyone, none, nothing, impossible, the only way, every time), asking whether each is
   literally true. Ideals are not read. A true absolute is waived as `problem_id:field` with the reason.
 - **S52** reads an ideal's name, principle and state description and points at text that opens with an instruction to build or use

@@ -54,7 +54,7 @@ flowchart LR
 
 ## Problems
 
-- Evaluation detached from shipped code (`prob-evaluation-detached-from-shipped-code`): Evaluations built beside production code test copies, stubs or scripts of their own, so their results describe something that does not run.
+- Evaluation detached from shipped code (`prob-evaluation-detached-from-shipped-code`)
 
 ## Where to go next
 

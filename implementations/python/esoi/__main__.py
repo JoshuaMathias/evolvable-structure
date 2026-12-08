@@ -22,6 +22,7 @@
     esoi tracker build|check               build or verify the review tracker tabs
     esoi consumer check --registry CSV     check a consuming repository's integration registry
     esoi fields migrate [--apply]          split scoped_purpose into the new solution and metric fields in every records folder (dry run without --apply)
+    esoi fields rename [--apply]           rename or add record columns as the template renamed or added them (the map is data/column_renames.csv; dry run without --apply)
     esoi intent migrate [--apply]          move a legacy overall layout to the intent layout (dry run without --apply)
     esoi spec index [--out FILE]|find TEXT [-k N] [--expand N]|show ID [--tier 0|1|2]|related ID [--depth N]|intent [ID] [--cache FILE]   the specification index: find the few records a new use case needs
     esoi spec prompt SOLUTION [--task T] [--budget N] [--with CSV] [--json]   the prompt for one solution's own consideration, formed from its network of records

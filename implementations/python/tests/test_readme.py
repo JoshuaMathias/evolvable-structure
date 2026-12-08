@@ -80,7 +80,7 @@ def test_generating_twice_gives_the_same_text_and_the_page_has_no_em_dash_or_mac
 
 
 def test_a_cell_that_holds_only_an_unconfirmed_marker_is_left_out_of_the_page(cfg):
-    rewrite(cfg.structure / "problems.csv", lambda rows, cols: [r.update(problem="unconfirmed: for a person to confirm.") for r in rows])
+    rewrite(cfg.structure / "problems.csv", lambda rows, cols: [r.update(description="unconfirmed: for a person to confirm.") for r in rows])
     rewrite(cfg.structure / "ideals.csv", lambda rows, cols: [r.update(principle="Unconfirmed, from the call: Greet by name.") for r in rows])
     text = page(cfg)
     assert "unconfirmed" not in text.lower() and "Greet by name." in text
@@ -91,7 +91,7 @@ def test_a_long_short_list_is_capped_and_points_at_the_full_record(cfg):
     path = cfg.structure / "problems.csv"
     rows, cols = tables.read_csv(path), tables.read_header(path)
     for n in range(readme_view.LIST_LIMIT + 3):
-        rows.append(dict(rows[0], problem_id=f"extra-{n}", problem=f"Extra problem {n}. More."))
+        rows.append(dict(rows[0], problem_id=f"extra-{n}", description=f"Extra problem {n}. More."))
     tables.write_csv(path, cols, rows)
     top = page(cfg).partition("\n---\n")[0]
     assert "more: all" in top and "(#problems)" in top and top.count("- `extra-") <= readme_view.LIST_LIMIT
@@ -145,13 +145,13 @@ def test_the_selected_implementation_leads_with_its_name_and_the_handle_follows_
 def test_a_problem_leads_with_its_name_or_failing_that_its_sentence_never_the_id():
     from esoi.understanding.readable_records import readme
     from esoi.understanding.readable_records import readme_view
-    named = {"problem_id": "hprob-1", "name": "Slow lookups", "problem": "Finding a record takes far too long for a person."}
-    bare = {"problem_id": "hprob-2", "problem": "Nobody can tell which record is current."}
-    assert readme_view.list_item(named, "problem_id", "problem") == "- Slow lookups (`hprob-1`): Finding a record takes far too long for a person."
-    assert readme_view.list_item(bare, "problem_id", "problem") == "- Nobody can tell which record is current. (`hprob-2`)"
-    assert not readme_view.list_item(bare, "problem_id", "problem").startswith("- `")
-    handle = {"problem_id": "hprob-3", "name": "hprob-3", "problem": "A sentence."}
-    assert readme_view.list_item(handle, "problem_id", "problem").startswith("- A sentence.")
+    named = {"problem_id": "hprob-1", "name": "Slow lookups", "description": "Finding a record takes far too long for a person."}
+    bare = {"problem_id": "hprob-2", "description": "Nobody can tell which record is current."}
+    assert readme_view.list_item(named, "problem_id", "description") == "- Slow lookups (`hprob-1`): Finding a record takes far too long for a person."
+    assert readme_view.list_item(bare, "problem_id", "description") == "- Nobody can tell which record is current. (`hprob-2`)"
+    assert not readme_view.list_item(bare, "problem_id", "description").startswith("- `")
+    handle = {"problem_id": "hprob-3", "name": "hprob-3", "description": "A sentence."}
+    assert readme_view.list_item(handle, "problem_id", "description").startswith("- A sentence.")
 
 
 def test_the_components_page_leads_with_the_name_and_shows_the_id_as_a_handle():

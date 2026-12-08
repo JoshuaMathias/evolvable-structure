@@ -28,7 +28,7 @@ SUMMARIES = {
 }
 
 #: The problem fields a reader takes as a description of today; the ids and links are not prose.
-PROBLEM_FIELDS = ("name", "problem", "who_has_it", "why_it_matters", "why_hard", "existing_attempts")
+PROBLEM_FIELDS = ("name", "description", "who_has_it", "significance", "impediment", "constraints", "workarounds")
 #: The ideal fields that describe the wanted state; hints of measurement may name how it is checked, so they are not read.
 IDEAL_FIELDS = ("name", "principle", "state_description")
 

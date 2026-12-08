@@ -141,7 +141,7 @@
      "path": "esoi/problems.csv",
      "key_col": "problem_id",
      "key": "greeting-by-hand",
-     "col": "problem",
+     "col": "description",
      "value": "People are greeted by hand, and the greetings come out inconsistent."
     }
    ]

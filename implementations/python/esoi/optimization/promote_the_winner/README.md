@@ -39,7 +39,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Winner not adopted (`prob-winner-not-adopted`): A rival that clearly beats the selected implementation on the solution's own metric stays unadopted until someone notices and edits the selection, the metric's command and the record of why, by hand.
+- Winner not adopted (`prob-winner-not-adopted`)
 
 ## Where to go next
 

@@ -35,7 +35,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Copies of a library's solutions in an application (`prob-copied-library-solutions`): An application that needs jobs a shared library already defines tends to copy the library's solution records into its own.
+- Copies of a library's solutions in an application (`prob-copied-library-solutions`)
 
 ## Ideals
 

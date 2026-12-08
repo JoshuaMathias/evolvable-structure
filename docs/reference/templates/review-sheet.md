@@ -9,11 +9,13 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | Column | Kind |
 |---|---|
 | `problem_id` | key |
-| `problem` | generated |
+| `name` | generated |
+| `description` | generated |
 | `who_has_it` | generated |
-| `why_it_matters` | generated |
-| `why_hard` | generated |
-| `existing_attempts` | generated |
+| `significance` | generated |
+| `impediment` | generated |
+| `constraints` | generated |
+| `workarounds` | generated |
 | `solution_ids` | generated |
 | `ideal_ids` | generated |
 | `component_ids` | generated |

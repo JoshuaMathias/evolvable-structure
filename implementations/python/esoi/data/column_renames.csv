@@ -1,0 +1,9 @@
+file,old,new
+problems.csv,,name
+problems.csv,problem,description
+problems.csv,why_it_matters,significance
+problems.csv,why_hard,impediment
+problems.csv,,constraints
+problems.csv,existing_attempts,workarounds
+solutions.csv,port,interface_name
+implementations.csv,path,filepath

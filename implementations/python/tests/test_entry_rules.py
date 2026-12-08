@@ -95,15 +95,15 @@ def test_the_check_prints_a_to_do_count_and_exits_zero_for_findings(project, cap
 
 def test_s36_rejects_a_placeholder_empty_or_id_text_on_a_linked_record(project):
     for text in ("unconfirmed: for Joshua to confirm.", "", "greeting-by-hand"):
-        rewrite(project / "esoi" / "problems.csv", lambda r: r["problem_id"] == "greeting-by-hand" and r.update(problem=text))
+        rewrite(project / "esoi" / "problems.csv", lambda r: r["problem_id"] == "greeting-by-hand" and r.update(description=text))
         problems, advisory = findings(project, "S36")
-        assert any("greeting-by-hand" in line and "no real problem text" in line for line in advisory), text
-    rewrite(project / "esoi" / "problems.csv", lambda r: r["problem_id"] == "greeting-by-hand" and r.update(problem="Greetings come out wrong."))
+        assert any("greeting-by-hand" in line and "no real description text" in line for line in advisory), text
+    rewrite(project / "esoi" / "problems.csv", lambda r: r["problem_id"] == "greeting-by-hand" and r.update(description="Greetings come out wrong."))
     assert findings(project, "S36")[1] == []
 
 
 def test_s36_waives_a_record_by_its_id(project):
-    rewrite(project / "esoi" / "problems.csv", lambda r: r["problem_id"] == "greeting-by-hand" and r.update(problem=""))
+    rewrite(project / "esoi" / "problems.csv", lambda r: r["problem_id"] == "greeting-by-hand" and r.update(description=""))
     tables.write_csv(project / "esoi" / "waivers.csv", ["rule", "path", "reason"],
                      [dict(rule="S36", path="greeting-by-hand", reason="the owner has not decided yet")])
     assert findings(project, "S36")[1] == []

@@ -43,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- The solutions a matter concerns are not named (`prob-relevant-solutions-not-named`): A change, an outside candidate, a request or a bug report concerns some of a project's solutions, and no step of the work names which.
+- The solutions a matter concerns are not named (`prob-relevant-solutions-not-named`)
 
 ## Ideals
 

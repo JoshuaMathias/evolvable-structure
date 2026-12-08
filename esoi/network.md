@@ -123,86 +123,86 @@ The records below were first written as prose; they are kept as a reading view o
 
 ### PR1 Intent is lost between the person and the code
 - **What is the problem?** What someone meant when they asked for a capability lives in their head, a chat or a task, and the code that answers it carries none of that meaning. Months later nobody, human or AI, can tell what a module was for, which use cases it must serve, or what "better" would mean for it.
-- **Who or what type of person has the problem?** The person who set the direction (Joshua, a Director), the developers and AI agents who change the code later, and anyone deciding whether a part is still needed.
-- **Why does this problem matter?** Code drifts from its purpose, work is redone, and the only way to judge a change is to read the implementation, which does not scale with AI writing most of the code.
-- **Why is the problem hard to resolve?** Words only approximate intent, intent changes over time, and many agents with no memory between sessions change the code faster than any document is kept current.
+- **Who or what has the problem?** The person who set the direction (Joshua, a Director), the developers and AI agents who change the code later, and anyone deciding whether a part is still needed.
+- **Why does this problem matter and what is the size or degree of impact?** Code drifts from its purpose, work is redone, and the only way to judge a change is to read the implementation, which does not scale with AI writing most of the code.
+- **Why was the problem not already resolved?** Words only approximate intent, intent changes over time, and many agents with no memory between sessions change the code faster than any document is kept current.
 - **What solutions or workarounds already attempt to address the problem?** Product requirement documents, architecture decision records, issue trackers, CLAUDE.md files and playbooks, code comments. They hold intent as prose that nothing checks against the code.
 
 ### PR2 Nobody knows which alternative is best, so choices are made by opinion or habit
 - **What is the problem?** Most parts of a system can be done several ways (a model tier, a router, a retrieval method), and the one in use was chosen by whoever wrote it, not by evidence. When a better alternative appears, nothing shows that it is better or makes it the default.
-- **Who or what type of person has the problem?** Maintainers and AI agents choosing or changing an implementation; Joshua, who wants the best implementation used automatically.
-- **Why does this problem matter?** Quality and cost depend on these choices. Real examples found once measured: a model priced at the wrong rate, a router kept although a cheaper one scored as well.
-- **Why is the problem hard to resolve?** Model output is noisy, costs swing with caching, good test cases are expensive to write, live runs cost money, and "best" differs per use case.
+- **Who or what has the problem?** Maintainers and AI agents choosing or changing an implementation; Joshua, who wants the best implementation used automatically.
+- **Why does this problem matter and what is the size or degree of impact?** Quality and cost depend on these choices. Real examples found once measured: a model priced at the wrong rate, a router kept although a cheaper one scored as well.
+- **Why was the problem not already resolved?** Model output is noisy, costs swing with caching, good test cases are expensive to write, live runs cost money, and "best" differs per use case.
 - **What solutions or workarounds already attempt to address the problem?** Ad hoc evaluation scripts, public benchmarks, eval tools (promptfoo, OpenAI Evals, LangSmith), A/B testing platforms, experiment trackers. They measure, but do not tie the result to which implementation runs.
 
 ### PR3 Measurements cannot be trusted or compared
 - **What is the problem?** A number recorded on uncommitted code, on a different case set, typed by hand, or copied into prose that is never updated looks like evidence but proves nothing. Two numbers from different conditions get compared as if they were alike.
-- **Who or what type of person has the problem?** Anyone deciding from a result: reviewers, Joshua, the selection itself.
-- **Why does this problem matter?** A wrong number leads to the wrong default, and once people notice untrustworthy numbers they stop reading metrics and go back to reading code.
-- **Why is the problem hard to resolve?** Provenance needs discipline every single time, several agents edit the same working copy at once, and noise makes small differences look real.
+- **Who or what has the problem?** Anyone deciding from a result: reviewers, Joshua, the selection itself.
+- **Why does this problem matter and what is the size or degree of impact?** A wrong number leads to the wrong default, and once people notice untrustworthy numbers they stop reading metrics and go back to reading code.
+- **Why was the problem not already resolved?** Provenance needs discipline every single time, several agents edit the same working copy at once, and noise makes small differences look real.
 - **What solutions or workarounds already attempt to address the problem?** Experiment trackers (MLflow, Weights and Biases), CI artifacts, lab notebooks, statistical significance tests.
 
 ### PR4 Changing which implementation runs means editing code
 - **What is the problem?** Switching a provider, runner or backend means finding and editing the call sites, often an `if` chain, and an embedding system cannot switch without forking.
-- **Who or what type of person has the problem?** Developers, operators configuring a deployment, and systems that embed a library built on this structure.
-- **Why does this problem matter?** Measuring an alternative is pointless if adopting it is risky and slow, so the measured winner never ships.
-- **Why is the problem hard to resolve?** Implementations need different configuration and optional dependencies, and a typo in a name must fail loudly rather than fall back silently.
+- **Who or what has the problem?** Developers, operators configuring a deployment, and systems that embed a library built on this structure.
+- **Why does this problem matter and what is the size or degree of impact?** Measuring an alternative is pointless if adopting it is risky and slow, so the measured winner never ships.
+- **Why was the problem not already resolved?** Implementations need different configuration and optional dependencies, and a typo in a name must fail loudly rather than fall back silently.
 - **What solutions or workarounds already attempt to address the problem?** Dependency-injection containers, plugin entry points, feature-flag services, factory functions.
 
 ### PR5 Code accumulates that serves no purpose and grows past understanding
 - **What is the problem?** Files no one can attribute to a purpose stay because deleting feels risky, and modules grow until no one reads them whole (one adapter file reached thousands of lines).
-- **Who or what type of person has the problem?** Maintainers, and AI agents whose context fills with code that does not matter to the task.
-- **Why does this problem matter?** Every unowned line costs reading, testing and risk, and hides the parts that matter.
-- **Why is the problem hard to resolve?** AI writes code faster than anyone prunes it, and without a record of purpose there is no basis to delete.
+- **Who or what has the problem?** Maintainers, and AI agents whose context fills with code that does not matter to the task.
+- **Why does this problem matter and what is the size or degree of impact?** Every unowned line costs reading, testing and risk, and hides the parts that matter.
+- **Why was the problem not already resolved?** AI writes code faster than anyone prunes it, and without a record of purpose there is no basis to delete.
 - **What solutions or workarounds already attempt to address the problem?** Dead-code finders (vulture), code owners files, size linters, periodic clean-up passes.
 
 ### PR6 Structure rules decay silently
 - **What is the problem?** Rules written in prose (where files go, which way imports point, what must be documented) are followed by whoever read them and broken by the next agent, and generated documents drift from what they describe.
-- **Who or what type of person has the problem?** Maintainers and every agent working in the repository.
-- **Why does this problem matter?** The structure only gives its benefits while it holds; a rule broken once is copied.
-- **Why is the problem hard to resolve?** Agents start without memory, rules multiply, and a check that is slow or noisy gets skipped.
+- **Who or what has the problem?** Maintainers and every agent working in the repository.
+- **Why does this problem matter and what is the size or degree of impact?** The structure only gives its benefits while it holds; a rule broken once is copied.
+- **Why was the problem not already resolved?** Agents start without memory, rules multiply, and a check that is slow or noisy gets skipped.
 - **What solutions or workarounds already attempt to address the problem?** Linters, pre-commit hooks, architecture tests (import-linter, ArchUnit), code review.
 
 ### PR7 Humans cannot review at the level of intent
 - **What is the problem?** A person who wants to steer quality has to read implementations, because ideals, metrics and current results are not gathered anywhere they can read and correct.
-- **Who or what type of person has the problem?** Joshua and the people who direct the work, who should be able to steer by reviewing metrics without having to read implementations.
-- **Why does this problem matter?** Review either does not happen or consumes the time it was meant to save, and human judgment never reaches the definition of "best".
-- **Why is the problem hard to resolve?** Results live across folders and repositories, a metric is only worth reviewing if it measures its ideal, and edits made in a review must flow back to the source.
+- **Who or what has the problem?** Joshua and the people who direct the work, who should be able to steer by reviewing metrics without having to read implementations.
+- **Why does this problem matter and what is the size or degree of impact?** Review either does not happen or consumes the time it was meant to save, and human judgment never reaches the definition of "best".
+- **Why was the problem not already resolved?** Results live across folders and repositories, a metric is only worth reviewing if it measures its ideal, and edits made in a review must flow back to the source.
 - **What solutions or workarounds already attempt to address the problem?** Dashboards, shared spreadsheets, pull-request review, status reports.
 
 ### PR8 Evaluation is detached from the code that ships
 - **What is the problem?** Evaluations built beside production code test copies, stubs or scripts of their own, so their results describe something that does not run.
-- **Who or what type of person has the problem?** Joshua (who named this), maintainers deciding from results.
-- **Why does this problem matter?** A detached evaluation gives false confidence and decays as the real code changes.
-- **Why is the problem hard to resolve?** Driving real code needs realistic inputs, fakes for external services, and isolation from real data and spend.
+- **Who or what has the problem?** Joshua (who named this), maintainers deciding from results.
+- **Why does this problem matter and what is the size or degree of impact?** A detached evaluation gives false confidence and decays as the real code changes.
+- **Why was the problem not already resolved?** Driving real code needs realistic inputs, fakes for external services, and isolation from real data and spend.
 - **What solutions or workarounds already attempt to address the problem?** Integration tests, shadow traffic, canary releases, end-to-end tests against staging.
 
 ### PR9 A system that embeds a library cannot tell whether its use is sound
 - **What is the problem?** A system builds on a library's solutions with its own stores and prompts, but cannot see which library solution each of its parts serves, whether its parts meet the library's own cases, or how far its pinned version lags.
-- **Who or what type of person has the problem?** Developers of any system built on a library that uses this structure.
-- **Why does this problem matter?** The embedding is where users meet the library, so an unsound integration undoes the library's quality.
-- **Why is the problem hard to resolve?** Two repositories, one public and one private, change at different rates under different rules.
+- **Who or what has the problem?** Developers of any system built on a library that uses this structure.
+- **Why does this problem matter and what is the size or degree of impact?** The embedding is where users meet the library, so an unsound integration undoes the library's quality.
+- **Why was the problem not already resolved?** Two repositories, one public and one private, change at different rates under different rules.
 - **What solutions or workarounds already attempt to address the problem?** Version pins, changelogs, contract tests, integration test suites.
 
 ### PR10 The template evolves and its copies drift
 - **What is the problem?** The intent template is being refined in the skill, and every registry and checker that copied its fields falls out of date.
-- **Who or what type of person has the problem?** Joshua as the template's author, and every AI filling records.
-- **Why does this problem matter?** Records then follow an old idea of intent, and the author's refinements never reach the work.
-- **Why is the problem hard to resolve?** The template is prose written for people, and changing a field means changing every record that uses it.
+- **Who or what has the problem?** Joshua as the template's author, and every AI filling records.
+- **Why does this problem matter and what is the size or degree of impact?** Records then follow an old idea of intent, and the author's refinements never reach the work.
+- **Why was the problem not already resolved?** The template is prose written for people, and changing a field means changing every record that uses it.
 - **What solutions or workarounds already attempt to address the problem?** Copy and paste, schema documents, form builders.
 
 ### PR11 Others cannot apply ESOI to their own code
 - **What is the problem?** There is no worked, checked example of evolvable structure in code, so each team that wants it designs its own from prose.
-- **Who or what type of person has the problem?** Other developers and teams, open-source users of this library, AI agents asked to apply ESOI elsewhere.
-- **Why does this problem matter?** The approach only produces progress at scale if it is easy to copy.
-- **Why is the problem hard to resolve?** A standard has to be general enough for other repositories and concrete enough to follow without its author.
+- **Who or what has the problem?** Other developers and teams, open-source users of this library, AI agents asked to apply ESOI elsewhere.
+- **Why does this problem matter and what is the size or degree of impact?** The approach only produces progress at scale if it is easy to copy.
+- **Why was the problem not already resolved?** A standard has to be general enough for other repositories and concrete enough to follow without its author.
 - **What solutions or workarounds already attempt to address the problem?** Articles, framework conventions, project templates (cookiecutter).
 
 ### PR12 Structure costs more than it returns
 - **What is the problem?** Every rule, record and check adds work to each change, and past a point contributors spend more time satisfying the structure than improving the code.
-- **Who or what type of person has the problem?** Contributors making small changes, and Joshua weighing the structure's value.
-- **Why does this problem matter?** Overbuilt structure gets bypassed, faked or abandoned, which loses its benefits entirely.
-- **Why is the problem hard to resolve?** The value of structure shows up later and spread out, while its cost is felt now on each change.
+- **Who or what has the problem?** Contributors making small changes, and Joshua weighing the structure's value.
+- **Why does this problem matter and what is the size or degree of impact?** Overbuilt structure gets bypassed, faked or abandoned, which loses its benefits entirely.
+- **Why was the problem not already resolved?** The value of structure shows up later and spread out, while its cost is felt now on each change.
 - **What solutions or workarounds already attempt to address the problem?** Lightweight conventions, opt-in tooling, waivers.
 
 ## Ideals

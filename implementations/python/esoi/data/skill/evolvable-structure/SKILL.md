@@ -43,11 +43,13 @@ The five specification templates within an intent (each intent can have multiple
 - **Problem**: A description of what motivated the intent. A challenge, difficulty, or description of how an ideal is not reached.
     - Exists to answer: What problems motivated the intent to change from the current state? (Not what challenges must be overcome, unless they were why the intent was created or why it still exists)
     - Specify:
-        - What is the problem?
-        - Who or what type of person has the problem?
-        - Why does this problem matter?
-        - Why is the problem hard to resolve?
-        - What solutions or workarounds already attempt to address the problem?
+        - Name (optional): What's a phrase that would remind you of this problem?
+        - Description: What is the problem?
+        - Who has it: Who or what has the problem?
+        - Significance: Why does this problem matter and what is the size or degree of impact?
+        - Impediment (optional): Why was the problem not already resolved?
+        - Constraints (optional): What do solutions to this problem have to satisfy?
+        - Workarounds (optional): What solutions or workarounds already attempt to address the problem?
     - What it's not: A decision, task, recommendation, or component, but all of these can *have* problems.
     - Connects to: **Ideals** that oppose at least one aspect of the problem, **Solutions** that would solve at least one aspect of the problem
 - **Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent.

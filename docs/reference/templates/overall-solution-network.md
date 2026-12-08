@@ -11,11 +11,13 @@ Write each item as a heading with the id and a short title, then one bullet per 
 ## Problems
 
 ### P1 Short title
-- **What is the problem?** <!-- Problem -->
-- **Who or what type of person has the problem?** <!-- Who has it -->
-- **Why does this problem matter?** <!-- Why it matters -->
-- **Why is the problem hard to resolve?** <!-- Why hard -->
-- **What solutions or workarounds already attempt to address the problem?** <!-- Existing attempts -->
+- **What's a phrase that would remind you of this problem?** <!-- Name -->
+- **What is the problem?** <!-- Description -->
+- **Who or what has the problem?** <!-- Who has it -->
+- **Why does this problem matter and what is the size or degree of impact?** <!-- Significance -->
+- **Why was the problem not already resolved?** <!-- Impediment -->
+- **What do solutions to this problem have to satisfy?** <!-- Constraints -->
+- **What solutions or workarounds already attempt to address the problem?** <!-- Workarounds -->
 - **Addressed by:** <!-- solution ids -->  **Opposed by:** <!-- ideal ids -->
 
 ## Ideals

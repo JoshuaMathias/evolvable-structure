@@ -91,7 +91,7 @@ def declarations(ctx: Context) -> Dict[str, Dict[str, object]]:
     return out
 
 
-TEXT_FIELD = {"problem": "problem", "ideal": "principle", "metric": "purpose"}   # the main text field of each record kind
+TEXT_FIELD = {"problem": "description", "ideal": "principle", "metric": "purpose"}   # the main text field of each record kind
 MARKER = regex.compile(r"^\s*unconfirmed:\s*(for\b.*\bto confirm\.?)?\s*$", regex.I | regex.S)   # the placeholder the library itself writes
 
 

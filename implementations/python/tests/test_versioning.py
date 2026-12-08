@@ -157,7 +157,7 @@ def test_template_sync_writes_the_stamp_and_a_second_sync_changes_nothing(tmp_pa
     assert templates.sync(cfg, say=lambda text: None) == 0
     changed = json.loads((tmp_path / "stamp.json").read_text())
     assert changed["template"]["version"] == 2 and changed["template"]["changes"] == [
-        "problem.exactly_problem: added (required)", "problem.problem: removed"]   # a field key comes from its question
+        "problem.exactly_problem: added (required)", "problem.description: removed"]   # a field key comes from its question
     assert changed["history"][0]["version"] == 1
 
 

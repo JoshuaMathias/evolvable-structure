@@ -43,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- A solution's own records skipped in a broad pass (`prob-solution-skipped-in-a-broad-pass`): One pass of AI judges a change, a candidate or a finding across many solutions from general knowledge, and the records a solution already holds (a measured result that lost, a finding, its Knowledge) are not in front of it.
+- A solution's own records skipped in a broad pass (`prob-solution-skipped-in-a-broad-pass`)
 
 ## Ideals
 

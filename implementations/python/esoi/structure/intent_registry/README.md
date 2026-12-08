@@ -59,8 +59,8 @@ flowchart LR
 
 ## Problems
 
-- Specification far from the code (`prob-spec-far-from-code`): A person reading the code of a solution cannot find its specification without leaving the code tree: the records sit in a separate folder, a code folder carries no page that says what it is for, and a change to the code and to its spec happen in two places.
-- Who reviewed a record is not recorded (`prob-review-not-recorded`): A record does not say whether a person reviewed it or the AI kept it, so a program that changes structure is told by its caller which records a person owns, and a record nobody told it about may be changed as if it were the AI's.
+- Specification far from the code (`prob-spec-far-from-code`)
+- Who reviewed a record is not recorded (`prob-review-not-recorded`)
 
 ## Ideals
 

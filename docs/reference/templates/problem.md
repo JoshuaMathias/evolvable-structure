@@ -10,7 +10,13 @@ Copy this file once per record. Answer every question; leave none empty. Give th
 
 <!-- the record's id -->
 
-## Problem
+## Name
+
+_What's a phrase that would remind you of this problem?_
+
+<!-- your answer -->
+
+## Description
 
 _What is the problem?_
 
@@ -18,23 +24,29 @@ _What is the problem?_
 
 ## Who has it
 
-_Who or what type of person has the problem?_
+_Who or what has the problem?_
 
 <!-- your answer -->
 
-## Why it matters
+## Significance
 
-_Why does this problem matter?_
-
-<!-- your answer -->
-
-## Why hard
-
-_Why is the problem hard to resolve?_
+_Why does this problem matter and what is the size or degree of impact?_
 
 <!-- your answer -->
 
-## Existing attempts
+## Impediment
+
+_Why was the problem not already resolved?_
+
+<!-- your answer -->
+
+## Constraints
+
+_What do solutions to this problem have to satisfy?_
+
+<!-- your answer -->
+
+## Workarounds
 
 _What solutions or workarounds already attempt to address the problem?_
 

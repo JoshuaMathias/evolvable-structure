@@ -35,8 +35,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Structure costs more than it returns (`prob-structure-costs-more-than-it-returns`): Every rule, record and check adds work to each change, and past a point contributors spend more time satisfying the structure than improving the code.
-- Rules unjustified (`prob-rules-unjustified`): A rule is kept in code with no record of the mistake that justified it or of what it has caught since, so whether it still earns its place, or why its limit has its value, cannot be told without asking its author.
+- Structure costs more than it returns (`prob-structure-costs-more-than-it-returns`)
+- Rules unjustified (`prob-rules-unjustified`)
 
 ## Ideals
 

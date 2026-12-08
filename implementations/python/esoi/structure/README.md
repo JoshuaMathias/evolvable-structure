@@ -71,6 +71,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Scope and modularity drift (`prob-scope-and-modularity-drift`): Code and records that were divided well when written lose their shape as people and AI add to them: a package tree reached about a thousand files in one folder, a solution list of 74 records held 33 functions over 150 lines, a merge left a family of arms that define no method of their solution's interface, a library came to name its one consumer, and the same due-date arithmetic was written out in six places.
 - Records copy the code (`prob-records-copy-the-code`): The records repeat what the code already says: which alternatives of a solution exist, the file each lives in, and an interface's signature.
 - Template copies drift (`prob-template-copies-drift`): The intent template is being refined in the skill, and every registry and checker that copied its fields falls out of date.
+- and 1 more: all 11 are in [problems](#problems) of the full record below
 
 **Ideals**
 
@@ -110,16 +111,17 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- Purposeless, oversized code (`prob-purposeless-oversized-code`): Files that cannot be traced to a purpose stay because deleting them feels risky, and modules grow until they are too long to read whole (one adapter file reached thousands of lines).
-- Specification far from the code (`prob-spec-far-from-code`): A person reading the code of a solution cannot find its specification without leaving the code tree: the records sit in a separate folder, a code folder carries no page that says what it is for, and a change to the code and to its spec happen in two places.
-- Who reviewed a record is not recorded (`prob-review-not-recorded`): A record does not say whether a person reviewed it or the AI kept it, so a program that changes structure is told by its caller which records a person owns, and a record nobody told it about may be changed as if it were the AI's.
-- Copies of a library's solutions in an application (`prob-copied-library-solutions`): An application that needs jobs a shared library already defines tends to copy the library's solution records into its own.
-- Structure costs more than it returns (`prob-structure-costs-more-than-it-returns`): Every rule, record and check adds work to each change, and past a point contributors spend more time satisfying the structure than improving the code.
-- Rules unjustified (`prob-rules-unjustified`): A rule is kept in code with no record of the mistake that justified it or of what it has caught since, so whether it still earns its place, or why its limit has its value, cannot be told without asking its author.
-- Structure rules decay (`prob-structure-rules-decay`): Rules written in prose (where files go, which way imports point, what must be documented) are followed by whoever read them and broken by the next agent, and generated documents drift from what they describe.
-- Scope and modularity drift (`prob-scope-and-modularity-drift`): Code and records that were divided well when written lose their shape as people and AI add to them: a package tree reached about a thousand files in one folder, a solution list of 74 records held 33 functions over 150 lines, a merge left a family of arms that define no method of their solution's interface, a library came to name its one consumer, and the same due-date arithmetic was written out in six places.
-- Records copy the code (`prob-records-copy-the-code`): The records repeat what the code already says: which alternatives of a solution exist, the file each lives in, and an interface's signature.
-- Template copies drift (`prob-template-copies-drift`): The intent template is being refined in the skill, and every registry and checker that copied its fields falls out of date.
+- Purposeless, oversized code (`prob-purposeless-oversized-code`)
+- Specification far from the code (`prob-spec-far-from-code`)
+- Who reviewed a record is not recorded (`prob-review-not-recorded`)
+- Copies of a library's solutions in an application (`prob-copied-library-solutions`)
+- Structure costs more than it returns (`prob-structure-costs-more-than-it-returns`)
+- Rules unjustified (`prob-rules-unjustified`)
+- Structure rules decay (`prob-structure-rules-decay`)
+- Scope and modularity drift (`prob-scope-and-modularity-drift`)
+- Records copy the code (`prob-records-copy-the-code`)
+- Template copies drift (`prob-template-copies-drift`)
+- Records lag a template rename (`prob-records-lag-template-renames`)
 
 ### Ideals
 

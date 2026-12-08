@@ -41,7 +41,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Structure rules decay (`prob-structure-rules-decay`): Rules written in prose (where files go, which way imports point, what must be documented) are followed by whoever read them and broken by the next agent, and generated documents drift from what they describe.
+- Structure rules decay (`prob-structure-rules-decay`)
 
 ## Ideals
 

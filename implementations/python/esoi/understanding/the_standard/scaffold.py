@@ -35,11 +35,11 @@ COMPONENT = "greet_a_person"
 
 SAMPLE: Dict[str, Dict[str, str]] = {
     "problem": {
-        "problem": "People are greeted by hand, so greetings come out inconsistent and sometimes use the wrong name.",
+        "description": "People are greeted by hand, so greetings come out inconsistent and sometimes use the wrong name.",
         "who_has_it": "Anyone who sends a greeting to many people.",
-        "why_it_matters": "A greeting that gets the name wrong or reads differently each time makes the sender look careless.",
-        "why_hard": "Names arrive in many shapes, and a quick fix for one shape breaks another.",
-        "existing_attempts": "Typing each greeting by hand, and copy and paste from the last one."},
+        "significance": "A greeting that gets the name wrong or reads differently each time makes the sender look careless.",
+        "impediment": "Names arrive in many shapes, and a quick fix for one shape breaks another.",
+        "workarounds": "Typing each greeting by hand, and copy and paste from the last one."},
     "ideal": {
         "name": "Consistent greeting",
         "principle": "Every person is greeted the same way, by their own name.",
@@ -88,11 +88,11 @@ SAMPLE["intent"] = {"name": "", "vision_statement": "", "opportunities": ""}
 # solutions, and whatever is specific to this project belongs in the project's own solutions.
 STRUCTURE = {
     "problem": {
-        "problem": "What this project is for has no single written statement, so its parts drift from any shared intent.",
+        "description": "What this project is for has no single written statement, so its parts drift from any shared intent.",
         "who_has_it": "People and AI agents who change the project.",
-        "why_it_matters": "Without a stated purpose, people judge a change by their own guess at what the project is for, and they disagree.",
-        "why_hard": "Intent is held in people's heads and changes over time.",
-        "existing_attempts": "A README and chat history."},
+        "significance": "Without a stated purpose, people judge a change by their own guess at what the project is for, and they disagree.",
+        "impediment": "Intent is held in people's heads and changes over time.",
+        "workarounds": "A README and chat history."},
     "ideal": {
         "name": "Explicit purpose",
         "principle": "Every part of the project traces up to a stated problem and ideal.",
@@ -266,7 +266,7 @@ def files_for(package: str, template) -> Dict[str, str]:
         ["intent_id"] + fields(template, "intent", True) + ["implements"],
         [record("intent", template, SAMPLE["intent"], intent_id=package.replace("_", "-"))])
     out[f"{structure}/problems.csv"] = render_csv(
-        ["problem_id", "name"] + fields(template, "problem", True) + ["solution_ids", "ideal_ids", "parent_problem_ids", "parent_ideal_ids"],
+        list(dict.fromkeys(["problem_id", "name"] + fields(template, "problem", True))) + ["solution_ids", "ideal_ids", "parent_problem_ids", "parent_ideal_ids"],
         [record("problem", template, SAMPLE["problem"], problem_id="greeting-by-hand", name="Greetings written by hand",
                 solution_ids=SOLUTION, ideal_ids="consistent-greeting"),
          record("problem", template, STRUCTURE["problem"], problem_id="purpose-unrecorded", name="Purpose not written in one place",

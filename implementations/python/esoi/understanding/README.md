@@ -122,18 +122,18 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- AI behaviour drifts from the principles (`prob-ai-behaviour-drifts-from-principles`): An AI agent asked to do work applies the principles inconsistently, and how often is rarely measured.
-- Applied structure is rediscovered (`prob-applied-structure-is-rediscovered`): Where ESOI is already applied, how those projects relate and where to look in each is rediscovered in every session.
-- Records unreadable at a glance (`prob-records-unreadable-at-a-glance`): An intent's folder of CSV files states it completely, but a person clicking into it cannot tell at a glance what the intent is for, how its solutions fit or where to go next: that takes opening several files and following ids between them.
-- Review needs implementations (`prob-review-needs-implementations`): A person who wants to steer quality has to read implementations, because ideals, metrics and current results are not gathered anywhere they can read and correct.
-- A solution's own records skipped in a broad pass (`prob-solution-skipped-in-a-broad-pass`): One pass of AI judges a change, a candidate or a finding across many solutions from general knowledge, and the records a solution already holds (a measured result that lost, a finding, its Knowledge) are not in front of it.
-- The solutions a matter concerns are not named (`prob-relevant-solutions-not-named`): A change, an outside candidate, a request or a bug report concerns some of a project's solutions, and no step of the work names which.
-- Specifications not found for new input (`prob-intent-specs-not-found-for-new-input`): A new use case or input arrives, and it is hard for a person or an AI to tell which of a project's problems, ideals, solutions, implementations and metrics apply without reading most of them.
-- Specifications hard to search (`prob-spec-search`): A system that finds a repository's records for a request, or finds them together with its own notes or documents, rebuilds the same stages inside its own code: lexical scoring, a semantic search, rank fusion, a confidence gate, one judging call and the way a ranked record brings its links.
-- Others cannot adopt (`prob-others-cannot-adopt`): There is no worked, checked example of evolvable structure in code, so each team that wants it designs its own from prose.
-- Behaviour verdicts uncalibrated (`prob-behaviour-verdicts-uncalibrated`): A model that grades whether a reply acts by the principles can disagree with the people whose intent the principles express, can favour its own phrasing when it wrote the reply, and can pass a reply that uses the right words while doing the opposite.
-- Skill cannot be reached safely (`prob-skill-cannot-be-reached-safely`): A person who wants to use the author's skill cannot get it in a form that is both complete and safe to publish.
-- No order to follow (`prob-no-order-to-follow`): People who want to apply ESOI have the five record types and the principles but no order to follow.
+- AI behaviour drifts from the principles (`prob-ai-behaviour-drifts-from-principles`)
+- Applied structure is rediscovered (`prob-applied-structure-is-rediscovered`)
+- Records unreadable at a glance (`prob-records-unreadable-at-a-glance`)
+- Review needs implementations (`prob-review-needs-implementations`)
+- A solution's own records skipped in a broad pass (`prob-solution-skipped-in-a-broad-pass`)
+- The solutions a matter concerns are not named (`prob-relevant-solutions-not-named`)
+- Specifications not found for new input (`prob-intent-specs-not-found-for-new-input`)
+- Specifications hard to search (`prob-spec-search`)
+- Others cannot adopt (`prob-others-cannot-adopt`)
+- Behaviour verdicts uncalibrated (`prob-behaviour-verdicts-uncalibrated`)
+- Skill cannot be reached safely (`prob-skill-cannot-be-reached-safely`)
+- No order to follow (`prob-no-order-to-follow`)
 
 ### Ideals
 

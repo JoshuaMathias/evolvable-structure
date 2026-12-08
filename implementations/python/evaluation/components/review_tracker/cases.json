@@ -51,7 +51,7 @@
      "path": "esoi/problems.csv",
      "key_col": "problem_id",
      "key": "greeting-by-hand",
-     "col": "why_hard",
+     "col": "impediment",
      "value": "Names arrive in new shapes."
     }
    ]
@@ -131,7 +131,7 @@
      "path": "esoi/problems.csv",
      "key_col": "problem_id",
      "key": "greeting-by-hand",
-     "col": "why_hard",
+     "col": "impediment",
      "value": "Names arrive in new shapes."
     }
    ],

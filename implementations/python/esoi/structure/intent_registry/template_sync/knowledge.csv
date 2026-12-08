@@ -1,3 +1,4 @@
 knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
 k-template-sync-1,The skill's `SKILL.md` as the source of truth.,best guess,"the solution's knowledge field of template-sync, migrated 2026-11-08",template-sync,active,,2026-11-08,
 k-template-sync-2,derived-copy practice already used for the standing instructions.,best guess,"the solution's knowledge field of template-sync, migrated 2026-11-08",template-sync,active,,2026-11-08,
+k-template-sync-3,"A template rename is kept as one row of data (file, old column, new column; an empty old column is an added column) beside the template, and one command applies the whole map, so the next rename is a row and not new code.",best guess,"the 2026-12-07 Problem field rename (name, description, significance, impediment, constraints, workarounds)",template-sync,active,,2026-12-07,

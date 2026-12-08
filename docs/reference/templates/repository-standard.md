@@ -69,11 +69,13 @@ What it is not: A general category like "parenting" or "career." An intent is al
 
 | Column | Required | Question |
 |---|---|---|
-| `problem` | yes | What is the problem? |
-| `who_has_it` | yes | Who or what type of person has the problem? |
-| `why_it_matters` | yes | Why does this problem matter? |
-| `why_hard` | yes | Why is the problem hard to resolve? |
-| `existing_attempts` | yes | What solutions or workarounds already attempt to address the problem? |
+| `name` | no | What's a phrase that would remind you of this problem? |
+| `description` | yes | What is the problem? |
+| `who_has_it` | yes | Who or what has the problem? |
+| `significance` | yes | Why does this problem matter and what is the size or degree of impact? |
+| `impediment` | no | Why was the problem not already resolved? |
+| `constraints` | no | What do solutions to this problem have to satisfy? |
+| `workarounds` | no | What solutions or workarounds already attempt to address the problem? |
 
 What it is not: A decision, task, recommendation, or component, but all of these can *have* problems.
 

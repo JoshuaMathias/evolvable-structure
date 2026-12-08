@@ -157,10 +157,10 @@ flowchart LR
 
 ## Problems
 
-- Intent lost between person and code (`prob-intent-lost-between-person-and-code`): What someone meant when they asked for a capability lives in their head, a chat or a task, and the code that answers it carries little of that meaning.
-- Best alternative unknown (`prob-best-alternative-unknown`): Most parts of a system can be done several ways (a model tier, a router, a retrieval method), and the one in use was chosen by whoever wrote it, not by evidence.
-- Switching means editing code (`prob-switching-means-editing-code`): Switching a provider, runner or backend means finding and editing the call sites, often an `if` chain, and an embedding system cannot switch without forking.
-- Metric measures a stand-in (`prob-metric-measures-a-stand-in`): A metric scores a scripted judge, a mocked model or a canned answer instead of the real thing, so its number measures the plumbing around the thing and not the thing.
+- Intent lost between person and code (`prob-intent-lost-between-person-and-code`)
+- Best alternative unknown (`prob-best-alternative-unknown`)
+- Switching means editing code (`prob-switching-means-editing-code`)
+- Metric measures a stand-in (`prob-metric-measures-a-stand-in`)
 
 ## Ideals
 
