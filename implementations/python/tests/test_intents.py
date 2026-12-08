@@ -114,10 +114,20 @@ def test_a_sub_intent_needs_an_opportunity(cfg):
     assert any("opportunities" in line for line in lines(cfg, "S28"))
 
 
+def test_a_sub_intent_carries_dependencies_and_every_implementation_field(cfg):
+    sub = add_sub_intent(cfg)
+    rewrite(sub / "intent.csv", lambda rows, cols: (cols.append("uses_solution_ids"), [r.update(implements="greet-a-person", uses_solution_ids="@lib/other") for r in rows]))
+    derived = {r["implementation_id"]: r for r in registry.load(cfg).implementations}["greet-a-person:voices"]
+    assert derived["uses_solution_ids"] == "@lib/other" and derived["name"] == "Greeting voices"
+    from esoi.structure.intent_registry import sub_intents
+    assert any(r["implementation_id"] == "greet-a-person:voices" for r in sub_intents.derived_implementations(cfg))
+
+
 def test_a_sub_intent_states_the_implementation_fields_a_top_intent_need_not(cfg):
     sub = add_sub_intent(cfg)
     assert not any("is the implementation" in line for line in lines(cfg, "S28"))
-    rewrite(sub / "intent.csv", lambda rows, cols: [r.update(advantages="") for r in rows])
+    rewrite(sub / "intent.csv", lambda rows, cols: [r.update(implements="greet-a-person", advantages="") for r in rows])
+    rewrite(cfg.structure / "implementations.csv", lambda rows, cols: [r.update(sub_intent="") for r in rows])
     assert any("its advantages state that implementation" in line for line in lines(cfg, "S28"))
 
 

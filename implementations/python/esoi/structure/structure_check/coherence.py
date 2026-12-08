@@ -67,6 +67,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from esoi.structure.intent_registry import config as esoi_config
 from esoi.structure.intent_registry import intents as esoi_intents
 from esoi.structure.intent_registry import sub_intents as esoi_sub_intents
+from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.structure.structure_check.coherence_code_evidence import Code
 from esoi.structure.structure_check.coherence_paragraph import SOLUTION_NAMES, check_paragraph
 from esoi.structure.structure_check.coherence_records import ids, selected_record
@@ -121,7 +122,7 @@ def load_hierarchy(cfg) -> Hierarchy:
             every_solution[r["solution_id"]] = r
             home[r["solution_id"]] = intent_id
         every_impl += read_csv(folder / "implementations.csv")
-    every_impl += esoi_sub_intents.implementation_rows(esoi_intents.discover(cfg), [dict(r, intent_id=home[k]) for k, r in every_solution.items()])
+    every_impl += esoi_sub_intents.implementation_rows(esoi_intents.discover(cfg), [dict(r, intent_id=home[k]) for k, r in every_solution.items()], load_for(cfg))
     SOLUTION_NAMES.clear()
     SOLUTION_NAMES.update({sid: r.get("name", "") for sid, r in every_solution.items()})
     selected = {sid: selected_record(sid, r, every_impl) for sid, r in every_solution.items()}

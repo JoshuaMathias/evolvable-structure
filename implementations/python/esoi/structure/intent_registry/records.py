@@ -50,8 +50,6 @@ FILES = {"problem": ("problems.csv", "problem_id"), "ideal": ("ideals.csv", "ide
 #: Template fields a record may leave empty even though the template requires them: an intent need not state
 #: opportunities. (A solution states at least one milestone; a field the template marks "(optional)" is not checked.)
 #: Every other template field of a record is required.
-#: The ``required`` value of a template field that only a record implementing a parent's solution must fill (an intent's implementation fields).
-CONDITIONAL_REQUIRED = "implements"
 MAY_BE_EMPTY: Dict[str, Set[str]] = {"intent": {"opportunities"}}
 #: Template fields that records carry in another column: an implementation's `dependencies` are its `uses_solution_ids`.
 CARRIED_ELSEWHERE: Dict[str, Set[str]] = {"implementation": {"dependencies"}}
@@ -164,6 +162,9 @@ def unapproved_column_problems(name: str, header: Iterable[str], template: Templ
     if not entity:
         return []
     allowed = {r["field_key"] for r in template.get(entity, []) if r["group"] != "meta"}
+    if entity == "intent":     # a sub-intent is an implementation by type: it carries the Implementation template's fields
+        from esoi.structure.intent_registry.sub_intents import field_keys
+        allowed |= set(field_keys(template))
     allowed |= TECHNICAL_COLUMNS.get(name, set()) | (approved or {}).get(name, set())
     removed = set(REMOVED_COLUMNS.get(name, {})) | set(RENAMED_COLUMNS.get(name, {})) | {"intent": {"opportunity"}}.get(entity, set())
     return [f"R7 {label}: column `{column}` is not in the template, is not a technical column (an id, a link, a file path "
@@ -215,7 +216,7 @@ def fields(template: Template, entity: str, interface_required: bool) -> List[st
 def checked_fields(template: Template, entity: str, interface_required: bool) -> List[str]:
     """The fields a record must carry and fill: ``fields`` without the ones the template marks ``(optional)``
     (``required`` = ``no`` on a ``specify`` row). An interface field is checked only when ``interface_required``."""
-    optional = {r["field_key"] for r in template.get(entity, []) if r["group"] == "specify" and r["required"] not in ("yes", CONDITIONAL_REQUIRED)}
+    optional = {r["field_key"] for r in template.get(entity, []) if r["group"] == "specify" and r["required"] != "yes"}
     return [k for k in fields(template, entity, interface_required) if k not in optional]
 
 

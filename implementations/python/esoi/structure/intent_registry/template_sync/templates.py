@@ -107,8 +107,10 @@ def intent_layout_template(entities: Dict[str, Dict[str, object]]) -> str:
     for row in intent["specify"] + intent["interface"]:
         out.append(f"| `{row['field_key']}` | you | {row['question'].replace('|', '/')} |")
     out += ["| `implements` | you | Sub-intent only: the id of the parent intent's solution it implements "
-            "(the sub-intent is that solution's implementation, with its description, advantages and disadvantages stored here). Empty for the top intent. |",
-            f"| `filepath` | you | Optional, sub-intent only: the code that runs the sub-intent as an implementation (`path::Class`). |",
+            "(the sub-intent is that solution's implementation). Empty for the top intent. |",
+            "| *the Implementation fields* | you | Sub-intent only: a sub-intent is an implementation by type, so its row also holds every field of the "
+            "[implementation template](implementation.md) (`description`, `advantages`, `disadvantages`, and any field added later), required or optional as that template marks them, plus "
+            "`filepath` (the code that runs it) and `uses_solution_ids` (the solutions of other intents it uses). Its `name` is the implementation's name. |",
             f"| `{OVERALL_COLUMN}` | you | Optional: the id of the solution that stands for the whole intent (the overall solution, where an investigation no narrower solution holds is filed). "
             "Empty means its only solution, when it has exactly one. |",
             f"| `{REVIEW_COLUMN}` | you | Optional, on every record file: who last reviewed the record and when, `<who> <date>` (`ai <date>` for a record the AI kept and no "
@@ -117,9 +119,9 @@ def intent_layout_template(entities: Dict[str, Dict[str, object]]) -> str:
         out += ["## What it is not", "", str(meta["what_it_is_not"]), ""]
     out += ["## The link from the parent", "",
             "A sub-intent is the implementation of a solution of its parent intent: `implements` names that solution, and the "
-            "implementation's description, advantages and disadvantages are stored once, on the intent, never as a second record "
+            "implementation's fields (every field of the implementation template) are stored once, on the intent, never as a second record "
             "in the parent. Everything that lists a solution's implementations lists the sub-intent among them (id `<solution_id>:<intent_id>`), "
-            "and the solutions of the sub-intent are what it uses. (The older form, an implementation record in the parent naming the intent in "
+            "and its own `uses_solution_ids` plus the solutions of the sub-intent are what it uses. (The older form, an implementation record in the parent naming the intent in "
             "`sub_intent` and `implements` naming that record, is still read; `esoi fields sub-intents --apply` migrates it.) "
             "Record ids are unique across the whole tree, so any link can name a record in another intent.", "",
             "## When to add a sub-intent", "",

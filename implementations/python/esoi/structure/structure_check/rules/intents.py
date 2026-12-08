@@ -11,7 +11,7 @@ from collections import defaultdict
 from typing import Dict, List
 
 from esoi.structure.intent_registry import intents
-from esoi.structure.intent_registry.records import CONDITIONAL_REQUIRED, FILES, MAY_BE_EMPTY
+from esoi.structure.intent_registry.records import FILES, MAY_BE_EMPTY
 from esoi.structure.intent_registry import sub_intents
 from esoi.structure.intent_registry.registry import adopts
 from esoi.structure.intent_registry.tables import ids
@@ -223,15 +223,14 @@ def field_problems(intent, template: List[str], where: str) -> List[str]:
     return bad
 
 
-def implementation_field_problems(intent, rows: List[Dict[str, str]]) -> List[str]:
-    """S28 for the fields an intent carries as the implementation of its parent's solution (the template's ``required`` = ``implements``
-    rows): filled when the intent implements a solution, never demanded of a top intent."""
-    if not intent.row.get("implements", "").strip() or intent.is_top:
+def implementation_field_problems(intent, template: Dict[str, List[Dict[str, str]]]) -> List[str]:
+    """S28 for a sub-intent, which is an implementation by type: every field the Implementation template requires is filled on the intent
+    (the template's own marks decide; a top intent is never asked)."""
+    if intent.is_top or not sub_intents.solution_of(intent.row.get("implements", "")):
         return []
-    keys = [r["field_key"] for r in rows if r["group"] == "specify" and r["required"] == CONDITIONAL_REQUIRED]
-    empty = [k for k in keys if not intent.row.get(k, "").strip()]
-    return [f"S28 {intent.intent_id}: an intent is the implementation of the solution it implements; its {', '.join(empty)} "
-            "state that implementation (they live here, not in a separate implementation record)"] if empty else []
+    empty = [k for k in sub_intents.required_keys(template) if not intent.row.get(k, "").strip()]
+    return [f"S28 {intent.intent_id}: a sub-intent is an implementation of the solution it implements; its {', '.join(empty)} "
+            "state that implementation (they are columns of its intent.csv, not a separate implementation record)"] if empty else []
 
 
 def intent_problems(ctx: Context, intent, template: List[str], by_id: Dict[str, "intents.Intent"]) -> List[str]:
@@ -246,7 +245,7 @@ def intent_problems(ctx: Context, intent, template: List[str], by_id: Dict[str, 
         bad.append(f"S28 {where}: intent_id {intent.intent_id} is already used by another intent")
     by_id[intent.intent_id] = intent
     bad += field_problems(intent, template, where)
-    bad += implementation_field_problems(intent, ctx.template.get("intent", []))
+    bad += implementation_field_problems(intent, ctx.template)
     implements = intent.row.get("implements", "").strip()
     if intent.is_top:
         if implements and not CROSS_PROJECT_IMPLEMENTS.match(implements):

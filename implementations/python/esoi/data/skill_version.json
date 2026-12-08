@@ -61,6 +61,15 @@
    "skill_committed": false,
    "skill_md_sha256": "cac945a7618d36488a2f28a3392fa403f04ca047cfe21c874b826668147e82f1",
    "version": 5
+  },
+  {
+   "changes": [],
+   "date": "2026-12-08",
+   "sha256": "a3e3ed7e867d",
+   "skill_commit": "6ceab2c672e72c102c3e2c3c91d262e77aaef435",
+   "skill_committed": true,
+   "skill_md_sha256": "a980821f84645400fc2c8b57be8439163caad0f18f8409e62e6f511fffaae154",
+   "version": 6
   }
  ],
  "skill": {
@@ -71,12 +80,17 @@
   "skill_md_sha256": "a980821f84645400fc2c8b57be8439163caad0f18f8409e62e6f511fffaae154"
  },
  "template": {
-  "changes": [],
+  "changes": [
+   "intent.description: removed",
+   "intent.advantages: removed",
+   "intent.disadvantages: removed",
+   "intent.implementation_fields: removed"
+  ],
   "date": "2026-12-08",
-  "sha256": "a3e3ed7e867d",
+  "sha256": "a4abcce9c6f7",
   "skill_commit": "6ceab2c672e72c102c3e2c3c91d262e77aaef435",
   "skill_committed": true,
   "skill_md_sha256": "a980821f84645400fc2c8b57be8439163caad0f18f8409e62e6f511fffaae154",
-  "version": 6
+  "version": 7
  }
 }

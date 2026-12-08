@@ -102,6 +102,7 @@ PUBLIC: Dict[str, Tuple[str, str]] = {
     "parse_tags": ("esoi.structure.intent_registry.fields", "parse_tags"),
     "payload_of": ("esoi.optimization.keep_metric_record.metric_results", "payload_of"),
     "read_csv": ("esoi.structure.intent_registry.tables", "read_csv"),
+    "read_implementations": ("esoi.structure.intent_registry.sub_intents", "read_implementations"),
     "read_tree": ("esoi.structure.intent_registry.intents", "read_tree"),
     "reconcile": ("esoi.optimization.keep_metric_record.metric_results", "reconcile"),
     "record_fields": ("esoi.structure.intent_registry.records", "fields"),
@@ -173,6 +174,9 @@ NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
     },
     "hygiene": {
         "esoi.structure.structure_check.hygiene": ('repo_files', 'scan_repo', 'scan_text'),
+    },
+    "sub_intents": {
+        "esoi.structure.intent_registry.sub_intents": ('derived_implementations', 'read_implementations'),
     },
     "intents": {
         "esoi.structure.intent_registry.intents": ('RECORD_FILES', 'discover', 'folders', 'read_rows', 'read_tree', 'tree_folders'),

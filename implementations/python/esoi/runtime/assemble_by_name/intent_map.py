@@ -10,6 +10,7 @@ from esoi.runtime.implementation_selection import selection_cascade
 from esoi.optimization.leaderboard.interface import lock_evidence_attach_evidence
 from esoi.runtime.implementation_selection import selection_registry
 from esoi.structure.intent_registry import sub_intents
+from esoi.structure.intent_registry.template_sync.template import load_for
 
 
 INTENT_KEY = "@intents"   # where esoi_selection.json keeps the intent map (see ``intent_map``)
@@ -38,7 +39,7 @@ def tree(root: Path) -> Tuple[Dict[str, Any], Dict[str, Dict[str, str]], List[Di
         for row in read_csv(folder / "solutions.csv"):
             solutions[row["solution_id"]] = dict(row, intent_id=intent_id)
         implementations += read_csv(folder / "implementations.csv")
-    implementations += sub_intents.implementation_rows(list(found.values()), list(solutions.values()))
+    implementations += sub_intents.implementation_rows(list(found.values()), list(solutions.values()), load_for(cfg))
     return found, solutions, implementations
 
 

@@ -115,23 +115,18 @@ def test_optional_marker_may_carry_a_note_after_a_semicolon():
     assert not [n for n in notes if "BARE_KEYS" in n]
 
 
-def test_a_fields_line_reuses_the_named_fields_of_another_entity():
-    text = """Intent specification:
+def test_the_implementation_fields_line_is_only_a_note():
+    base = """Intent specification:
 - **Intent**: An intent.
     - Specify:
         - Name: What is it called?
-        - Implementation fields: Description, Advantages. Intents implement solutions of parent intents.
-- **Implementation**: An implementation.
+%s- **Implementation**: An implementation.
     - Specify:
         - Name: What distinguishes it?
         - Description: What is its value?
-        - Advantages
-        - Disadvantages
 """
-    from esoi.structure.intent_registry.template_sync import template
-    rows, _ = template.parse(text)
-    mine = {r["field_key"]: r for r in rows if r["entity"] == "intent"}
-    assert mine["description"]["question"] == "What is its value?"
-    assert mine["advantages"]["required"] == "implements" and "disadvantages" not in mine
-    assert mine["implementation_fields"]["group"] == "meta"
-    assert mine["implementation_fields"]["question"] == "Intents implement solutions of parent intents."
+    line = "        - Implementation fields: Description. Intents implement solutions of parent intents.\n"
+    with_line, _ = template.parse(base % line)
+    without_line, _ = template.parse(base % "")
+    assert with_line == without_line
+    assert [r["field_key"] for r in without_line if r["entity"] == "intent" and r["group"] == "specify"] == ["name"]

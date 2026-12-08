@@ -28,24 +28,6 @@ _What potential or creativity is inspired by this intent?_
 
 <!-- your answer -->
 
-## Description
-
-_What are the implementation's design choices and unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)_
-
-<!-- your answer -->
-
-## Advantages
-
-_Advantages_
-
-<!-- your answer -->
-
-## Disadvantages
-
-_Disadvantages_
-
-<!-- your answer -->
-
 ## Solution coherence
 
 _What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement?_

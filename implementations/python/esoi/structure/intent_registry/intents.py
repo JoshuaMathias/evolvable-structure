@@ -192,7 +192,8 @@ def read_rows(config: Config, name: str) -> List[Row]:
             rows.append(row)
     if name == "implementations.csv":
         from esoi.structure.intent_registry.sub_intents import implementation_rows
-        rows += implementation_rows(discover(config), read_rows(config, "solutions.csv"))
+        from esoi.structure.intent_registry.template_sync.template import load_for
+        rows += implementation_rows(discover(config), read_rows(config, "solutions.csv"), load_for(config))
     return rows
 
 
