@@ -4,7 +4,7 @@
 
 Breadcrumb: [Top](../../../../esoi/README.md) > ESOI Inside Other People's Running Code
 
-This sub-intent arises as the implementation `esoi-runtime:composition` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: The Python package can become a runtime dependency inside other people's production code, not only a tool run on a repository: selection at run time, graceful declarations of alternatives (decorators, for example) and embedding without forking. That is a creative space beyond selecting an implementation from a table in one repository.
+This sub-intent is an implementation of the solution `esoi-runtime` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: The Python package can become a runtime dependency inside other people's production code, not only a tool run on a repository: selection at run time, graceful declarations of alternatives (decorators, for example) and embedding without forking. That is a creative space beyond selecting an implementation from a table in one repository.
 
 ## How the solutions fit together
 

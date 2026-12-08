@@ -4,7 +4,7 @@
 
 Breadcrumb: [Top](../../../../esoi/README.md) > Implementations Chosen on Evidence
 
-This sub-intent arises as the implementation `esoi-optimization:composition` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: An evidence engine for any project's evaluations: public evidence before paying, selection per circumstance, replayed model calls, ranking by probability. This creative space goes beyond picking one arm in one repository.
+This sub-intent is an implementation of the solution `esoi-optimization` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: An evidence engine for any project's evaluations: public evidence before paying, selection per circumstance, replayed model calls, ranking by probability. This creative space goes beyond picking one arm in one repository.
 
 ## How the solutions fit together
 

@@ -16,7 +16,7 @@ from esoi.structure.structure_check.interface import StructureChecking
 from esoi.structure.structure_budget.interface import StructureBudgeting
 
 
-@implementation("esoi-structure", "composition")
+@implementation("esoi-structure", "structure")
 @dataclass
 class StructureFlow:
     """Hands the call to each part of Structure in turn and gathers what each reports; the parts are typed needs, so each one can be

@@ -118,9 +118,9 @@ def linked(row: Mapping[str, str], kind: str = "") -> List[str]:
 
 
 def parent_solution(intent_row: Mapping[str, str]) -> str:
-    """The solution an intent implements in its parent intent (its ``implements`` cell, ``solution:implementation``), or empty."""
+    """The solution an intent implements in its parent intent (its ``implements`` cell: a solution id, or in the older form ``solution:implementation``), or empty."""
     text = (intent_row.get("implements") or "").strip()
-    return text.split(":", 1)[0].strip() if ":" in text and not text.startswith("@") else ""
+    return text.split(":", 1)[0].strip() if text and not text.startswith("@") else ""
 
 
 def solution_parents(config) -> Dict[str, str]:

@@ -26,7 +26,8 @@ An intent is a folder. Its record is `intent.csv` (one row) and its specificatio
 | `disadvantages` | you | Disadvantages |
 | `solution_coherence` | you | What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement? |
 | `solution_diagram` | you | How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction? |
-| `implements` | you | Sub-intent only: the full id of the parent intent's implementation it arises from (`<solution_id>:<name>`). Empty for the top intent. |
+| `implements` | you | Sub-intent only: the id of the parent intent's solution it implements (the sub-intent is that solution's implementation, with its description, advantages and disadvantages stored here). Empty for the top intent. |
+| `filepath` | you | Optional, sub-intent only: the code that runs the sub-intent as an implementation (`path::Class`). |
 | `overall_solution_id` | you | Optional: the id of the solution that stands for the whole intent (the overall solution, where an investigation no narrower solution holds is filed). Empty means its only solution, when it has exactly one. |
 | `reviewed_by` | you | Optional, on every record file: who last reviewed the record and when, `<who> <date>` (`ai <date>` for a record the AI kept and no person reviewed). Empty means a person's. Not a question of the template: a mark beside it. |
 
@@ -36,7 +37,7 @@ A general category like "parenting" or "career." An intent is also not an organi
 
 ## The link from the parent
 
-In the parent intent's `implementations.csv`, the implementation the sub-intent arises from names it back in `sub_intent`. An implementation that builds on solutions of other intents lists them in `uses_solution_ids`. Record ids are unique across the whole tree, so any link can name a record in another intent.
+A sub-intent is the implementation of a solution of its parent intent: `implements` names that solution, and the implementation's description, advantages and disadvantages are stored once, on the intent, never as a second record in the parent. Everything that lists a solution's implementations lists the sub-intent among them (id `<solution_id>:<intent_id>`), and the solutions of the sub-intent are what it uses. (The older form, an implementation record in the parent naming the intent in `sub_intent` and `implements` naming that record, is still read; `esoi fields sub-intents --apply` migrates it.) Record ids are unique across the whole tree, so any link can name a record in another intent.
 
 ## When to add a sub-intent
 

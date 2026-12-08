@@ -37,7 +37,7 @@ Any language works: records point to code by `filepath`, and a repository withou
 ## A sub-intent beside its code
 
 Make a folder named by the sub-intent's id inside a code folder that `beside_code` lists, put its `intent.csv` there (its `implements`
-names the parent implementation, which names the folder back in `sub_intent`), and give it the record files for what it holds. Add a
+names the parent's solution it implements; its description, advantages and disadvantages are columns of the same row), and give it the record files for what it holds. Add a
 sub-intent only when it states opportunities that do not emerge from its parent
 ([when to create a sub-intent](../explanation/when-to-create-a-sub-intent.md)); otherwise a code folder is a solution folder.
 

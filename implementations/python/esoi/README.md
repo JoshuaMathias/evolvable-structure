@@ -28,7 +28,7 @@ Bring ESOI to the people and agents who apply it, in the author's own words, and
 - Out of scope: Keeping records true to the code; measuring alternatives and choosing between them; serving an implementation inside a running program.
 - Delegates to: esoi-structure, esoi-optimization, esoi-runtime
 - Entry call: `esoi.run("esoi-understanding", '.')`
-- Selected implementation: Calls each part in the order the work happens (`composition`)
+- Selected implementation: How People and Agents Come to Apply ESOI (`understanding`)
 - Metric: Intents whose solutions one paragraph and one diagram explain as the code builds them
 - Implemented by: [`implementations/python/esoi/understanding/flow.py`](understanding/flow.py), [`implementations/python/esoi/understanding/interface.py`](understanding/interface.py)
 
@@ -46,7 +46,7 @@ Keep a project's records and code one true and lean structure that says why ever
 - Out of scope: Teaching ESOI and showing records to readers; measuring and selecting implementations; choosing at run time.
 - Delegates to: esoi-understanding, esoi-optimization, esoi-runtime
 - Entry call: `esoi.run("esoi-structure", '.')`
-- Selected implementation: Calls each part in the order the work happens (`composition`)
+- Selected implementation: A Project's Records and Code as One Structure (`structure`)
 - Metric: Intents whose solutions one paragraph and one diagram explain as the code builds them
 - Implemented by: [`implementations/python/esoi/structure/flow.py`](structure/flow.py), [`implementations/python/esoi/structure/interface.py`](structure/interface.py)
 
@@ -64,7 +64,7 @@ Make each solution run the implementation the evidence shows is best, with evide
 - Out of scope: Keeping records true; serving the selected implementation inside a program; teaching.
 - Delegates to: esoi-structure, esoi-runtime, esoi-understanding
 - Entry call: `esoi.run("esoi-optimization", '.')`
-- Selected implementation: Calls each part in the order the work happens (`composition`)
+- Selected implementation: Implementations Chosen on Evidence (`optimization`)
 - Metric: Intents whose solutions one paragraph and one diagram explain as the code builds them
 - Implemented by: [`implementations/python/esoi/optimization/flow.py`](optimization/flow.py), [`implementations/python/esoi/optimization/interface.py`](optimization/interface.py)
 
@@ -82,7 +82,7 @@ Carry ESOI into other people's running programs, so a better measurement changes
 - Out of scope: Deciding which implementation is best; keeping the records; teaching.
 - Delegates to: esoi-optimization, esoi-structure
 - Entry call: `esoi.run("esoi-runtime", 'structure-check')`
-- Selected implementation: Calls each part in the order the work happens (`composition`)
+- Selected implementation: ESOI Inside Other People's Running Code (`runtime`)
 - Metric: Intents whose solutions one paragraph and one diagram explain as the code builds them
 - Implemented by: [`implementations/python/esoi/runtime/flow.py`](runtime/flow.py), [`implementations/python/esoi/runtime/interface.py`](runtime/interface.py)
 
@@ -145,10 +145,6 @@ flowchart LR
 |---|---|---|---|---|
 | Documents only, applied by hand | `apply-esoi:documents-only` | Understanding alone: the same explanation, templates and steps, with records kept as documents, a sheet or a board by a person or an agent, and metrics read from whatever notes someone keeps. Nothing is installed. | [`implementations/python/esoi/apply_esoi.py`](apply_esoi.py) |  |
 | Through the four containers | `apply-esoi:through-the-four-containers` | The root calls Understanding, Structure, Optimization and Runtime, each through its one-line entry, in the order the work happens: explanation and templates, steps and the author's skill, read by people and agents, with the esoi tools beside them. The records are checked on every change, alternatives are measured, and the implementation the metric ranks best is the one selected. The documents carry what a person must decide; the tools carry what can be checked. | [`implementations/python/esoi/apply_esoi.py`](apply_esoi.py) | selected |
-| Calls each part in the order the work happens | `esoi-understanding:composition` | The flow calls the one-line entry of each part of Understanding in turn and gathers what each reports; the parts are typed needs, so each one can be replaced without changing the flow. | [`implementations/python/esoi/understanding/flow.py`](understanding/flow.py) | selected |
-| Calls each part in the order the work happens | `esoi-structure:composition` | The flow calls the one-line entry of each part of Structure in turn and gathers what each reports; the parts are typed needs, so each one can be replaced without changing the flow. | [`implementations/python/esoi/structure/flow.py`](structure/flow.py) | selected |
-| Calls each part in the order the work happens | `esoi-optimization:composition` | The flow calls the one-line entry of each part of Optimization in turn and gathers what each reports; the parts are typed needs, so each one can be replaced without changing the flow. | [`implementations/python/esoi/optimization/flow.py`](optimization/flow.py) | selected |
-| Calls each part in the order the work happens | `esoi-runtime:composition` | The flow calls the one-line entry of each part of Runtime in turn and gathers what each reports; the parts are typed needs, so each one can be replaced without changing the flow. | [`implementations/python/esoi/runtime/flow.py`](runtime/flow.py) | selected |
 
 ## Metrics
 

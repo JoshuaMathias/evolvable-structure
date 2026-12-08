@@ -13,7 +13,7 @@ from esoi.optimization.promote_the_winner.interface import WinnerPromoting
 from esoi.optimization.keep_metric_record.interface import MetricRecordKeeping
 
 
-@implementation("esoi-optimization", "composition")
+@implementation("esoi-optimization", "optimization")
 @dataclass
 class OptimizationFlow:
     """Hands the call to each part of Optimization in turn and gathers what each reports; the parts are typed needs, so each one can be

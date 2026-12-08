@@ -15,11 +15,18 @@ def heading(intent: Intent, view: View) -> List[str]:
         [readme_trail.breadcrumb(intent.folder, readme_trail.intent_steps(view, intent)), ""]
 
 
+def arising(intent: Intent) -> str:
+    """How a sub-intent is named in its page's sentence: an implementation of a solution (the solution id is its `implements`)."""
+    implements = intent.row.get("implements", "")
+    return f"is an implementation of the solution `{implements}`" if implements and ":" not in implements else \
+        f"arises as the implementation `{implements}`"
+
+
 def arises(view: View, intent: Intent) -> str:
     """The sentence saying which implementation of which parent intent a sub-intent is."""
     parent = view.intent(intent.parent)
     where = f"[`{intent.parent}`]({link(intent.folder, parent.folder / FILE)})" if parent and view.config else f"`{intent.parent}`"
-    return f"This sub-intent arises as the implementation `{intent.row.get('implements', '')}` of its parent intent {where}."
+    return f"This sub-intent {arising(intent)} of its parent intent {where}."
 
 
 def record_links(view: View, registry: Registry, intent: Intent) -> List[str]:
@@ -201,7 +208,7 @@ def render_full(registry: Registry, intent: Intent, view: View) -> str:
     """The record tables only (the page as it was before the at-a-glance standard)."""
     lines = heading(intent, view)
     if not intent.is_top:
-        lines += [f"This sub-intent arises as the implementation `{intent.row.get('implements', '')}` of its parent "
+        lines += [f"This sub-intent {arising(intent)} of its parent "
                   f"intent `{intent.parent}`. Opportunities: {one_line(intent.row.get('opportunities', ''))}", ""]
     if intent.row.get("solution_coherence", "").strip():
         lines += ["## How the solutions fit together", "", one_line(intent.row["solution_coherence"]), ""]

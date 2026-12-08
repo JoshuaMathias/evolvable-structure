@@ -11,7 +11,7 @@ from esoi.runtime.assemble_by_name.interface import AssemblingByName
 from esoi.runtime.consumer_check.interface import ConsumerChecking
 
 
-@implementation("esoi-runtime", "composition")
+@implementation("esoi-runtime", "runtime")
 @dataclass
 class RuntimeFlow:
     """Hands the call to each part of Runtime in turn and gathers what each reports; the parts are typed needs, so each one can be

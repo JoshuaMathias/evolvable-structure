@@ -106,8 +106,9 @@ def intent_layout_template(entities: Dict[str, Dict[str, object]]) -> str:
            "A short stable id, unique across the tree. |"]
     for row in intent["specify"] + intent["interface"]:
         out.append(f"| `{row['field_key']}` | you | {row['question'].replace('|', '/')} |")
-    out += ["| `implements` | you | Sub-intent only: the full id of the parent intent's implementation it arises from "
-            "(`<solution_id>:<name>`). Empty for the top intent. |",
+    out += ["| `implements` | you | Sub-intent only: the id of the parent intent's solution it implements "
+            "(the sub-intent is that solution's implementation, with its description, advantages and disadvantages stored here). Empty for the top intent. |",
+            f"| `filepath` | you | Optional, sub-intent only: the code that runs the sub-intent as an implementation (`path::Class`). |",
             f"| `{OVERALL_COLUMN}` | you | Optional: the id of the solution that stands for the whole intent (the overall solution, where an investigation no narrower solution holds is filed). "
             "Empty means its only solution, when it has exactly one. |",
             f"| `{REVIEW_COLUMN}` | you | Optional, on every record file: who last reviewed the record and when, `<who> <date>` (`ai <date>` for a record the AI kept and no "
@@ -115,8 +116,11 @@ def intent_layout_template(entities: Dict[str, Dict[str, object]]) -> str:
     if "what_it_is_not" in meta:
         out += ["## What it is not", "", str(meta["what_it_is_not"]), ""]
     out += ["## The link from the parent", "",
-            "In the parent intent's `implementations.csv`, the implementation the sub-intent arises from names it back in "
-            "`sub_intent`. An implementation that builds on solutions of other intents lists them in `uses_solution_ids`. "
+            "A sub-intent is the implementation of a solution of its parent intent: `implements` names that solution, and the "
+            "implementation's description, advantages and disadvantages are stored once, on the intent, never as a second record "
+            "in the parent. Everything that lists a solution's implementations lists the sub-intent among them (id `<solution_id>:<intent_id>`), "
+            "and the solutions of the sub-intent are what it uses. (The older form, an implementation record in the parent naming the intent in "
+            "`sub_intent` and `implements` naming that record, is still read; `esoi fields sub-intents --apply` migrates it.) "
             "Record ids are unique across the whole tree, so any link can name a record in another intent.", "",
             "## When to add a sub-intent", "",
             "Only when it brings insights on opportunities that do not emerge directly from the parent intent or the solution "
@@ -296,7 +300,7 @@ enforce it are a reference.
   folder that holds it: <!-- path -->.
 - **Sub-intents**: a subfolder named by its `intent_id`, with its own `intent.csv`, only where it brings insights on
   opportunities that do not emerge directly from the parent intent or the solution it implements. It arises as an
-  implementation of a solution in the parent intent and says which in `implements`.
+  implementation of a solution in the parent intent and names that solution in `implements`.
 - **Solutions** are recorded in the intent they serve; an implementation that builds on solutions of other intents lists
   them in `uses_solution_ids`.
 - **Folders** are how this layout carries intents: it is the selected implementation of the `intent-registry` solution,

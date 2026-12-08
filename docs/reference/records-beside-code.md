@@ -59,7 +59,7 @@ A folder is one of three kinds:
 |---|---|---|
 | Top intent folder | `intent.csv`, in the structure folder | The top intent's record and the files that are not records (components, waivers, results). It holds no solution row once the records are placed. |
 | Solution folder | any of the five record files, no `intent.csv` | The records of the solutions whose code it holds, and a generated README. Its rows belong to the nearest folder above it that has an `intent.csv`, else the top intent. |
-| Sub-intent folder | `intent.csv` | A sub-intent: its own record, its `implements` naming the parent intent's implementation it arises from, its record files and a generated README. Its folder is named by its `intent_id`. A folder below it that has no `intent.csv` is a solution folder of that sub-intent. |
+| Sub-intent folder | `intent.csv` | A sub-intent: its own record, its `implements` naming the parent intent's solution it implements (it carries that implementation's description, advantages and disadvantages), its record files and a generated README. Its folder is named by its `intent_id`. A folder below it that has no `intent.csv` is a solution folder of that sub-intent. |
 
 A folder with no record file and no `intent.csv` is just code and is not read as records.
 

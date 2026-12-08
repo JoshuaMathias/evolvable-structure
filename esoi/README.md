@@ -44,10 +44,10 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
 | Apply ESOI to a Project | `apply-esoi` | `esoi.run("apply-esoi", '.')` | Through the four containers (`through-the-four-containers`) | Adoption effort, Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Understanding | `esoi-understanding` | `esoi.run("esoi-understanding", '.')` | Calls each part in the order the work happens (`composition`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Structure | `esoi-structure` | `esoi.run("esoi-structure", '.')` | Calls each part in the order the work happens (`composition`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Optimization | `esoi-optimization` | `esoi.run("esoi-optimization", '.')` | Calls each part in the order the work happens (`composition`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Runtime | `esoi-runtime` | `esoi.run("esoi-runtime", 'structure-check')` | Calls each part in the order the work happens (`composition`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Understanding | `esoi-understanding` | `esoi.run("esoi-understanding", '.')` | How People and Agents Come to Apply ESOI (`understanding`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Structure | `esoi-structure` | `esoi.run("esoi-structure", '.')` | A Project's Records and Code as One Structure (`structure`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Optimization | `esoi-optimization` | `esoi.run("esoi-optimization", '.')` | Implementations Chosen on Evidence (`optimization`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Runtime | `esoi-runtime` | `esoi.run("esoi-runtime", 'structure-check')` | ESOI Inside Other People's Running Code (`runtime`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
 
 ## Problems and ideals
 
@@ -110,10 +110,10 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
 | Apply ESOI to a Project | `apply-esoi` | Through the four containers (`through-the-four-containers`) | Adoption effort, Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Understanding | `esoi-understanding` | Calls each part in the order the work happens (`composition`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Structure | `esoi-structure` | Calls each part in the order the work happens (`composition`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Optimization | `esoi-optimization` | Calls each part in the order the work happens (`composition`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Runtime | `esoi-runtime` | Calls each part in the order the work happens (`composition`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Understanding | `esoi-understanding` | How People and Agents Come to Apply ESOI (`understanding`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Structure | `esoi-structure` | A Project's Records and Code as One Structure (`structure`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Optimization | `esoi-optimization` | Implementations Chosen on Evidence (`optimization`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Runtime | `esoi-runtime` | ESOI Inside Other People's Running Code (`runtime`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
 
 ### Implementations
 
@@ -121,10 +121,10 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 |---|---|---|---|
 | Documents only, applied by hand | `apply-esoi:documents-only` | [implementations/python/esoi/apply_esoi.py::DocumentsOnly](../implementations/python/esoi/apply_esoi.py) |  |
 | Through the four containers | `apply-esoi:through-the-four-containers` | [implementations/python/esoi/apply_esoi.py::ThroughTheFourContainers](../implementations/python/esoi/apply_esoi.py) |  |
-| Calls each part in the order the work happens | `esoi-understanding:composition` | [implementations/python/esoi/understanding/flow.py::UnderstandingFlow](../implementations/python/esoi/understanding/flow.py) | [understanding](../implementations/python/esoi/understanding/README.md) |
-| Calls each part in the order the work happens | `esoi-structure:composition` | [implementations/python/esoi/structure/flow.py::StructureFlow](../implementations/python/esoi/structure/flow.py) | [structure](../implementations/python/esoi/structure/README.md) |
-| Calls each part in the order the work happens | `esoi-optimization:composition` | [implementations/python/esoi/optimization/flow.py::OptimizationFlow](../implementations/python/esoi/optimization/flow.py) | [optimization](../implementations/python/esoi/optimization/README.md) |
-| Calls each part in the order the work happens | `esoi-runtime:composition` | [implementations/python/esoi/runtime/flow.py::RuntimeFlow](../implementations/python/esoi/runtime/flow.py) | [runtime](../implementations/python/esoi/runtime/README.md) |
+| Implementations Chosen on Evidence | `esoi-optimization:optimization` | [implementations/python/esoi/optimization/flow.py::OptimizationFlow](../implementations/python/esoi/optimization/flow.py) | [optimization](../implementations/python/esoi/optimization/README.md) |
+| ESOI Inside Other People's Running Code | `esoi-runtime:runtime` | [implementations/python/esoi/runtime/flow.py::RuntimeFlow](../implementations/python/esoi/runtime/flow.py) | [runtime](../implementations/python/esoi/runtime/README.md) |
+| A Project's Records and Code as One Structure | `esoi-structure:structure` | [implementations/python/esoi/structure/flow.py::StructureFlow](../implementations/python/esoi/structure/flow.py) | [structure](../implementations/python/esoi/structure/README.md) |
+| How People and Agents Come to Apply ESOI | `esoi-understanding:understanding` | [implementations/python/esoi/understanding/flow.py::UnderstandingFlow](../implementations/python/esoi/understanding/flow.py) | [understanding](../implementations/python/esoi/understanding/README.md) |
 
 ### Metrics
 

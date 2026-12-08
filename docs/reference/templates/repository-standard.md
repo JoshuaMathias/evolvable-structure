@@ -15,7 +15,7 @@ enforce it are a reference.
   folder that holds it: <!-- path -->.
 - **Sub-intents**: a subfolder named by its `intent_id`, with its own `intent.csv`, only where it brings insights on
   opportunities that do not emerge directly from the parent intent or the solution it implements. It arises as an
-  implementation of a solution in the parent intent and says which in `implements`.
+  implementation of a solution in the parent intent and names that solution in `implements`.
 - **Solutions** are recorded in the intent they serve; an implementation that builds on solutions of other intents lists
   them in `uses_solution_ids`.
 - **Folders** are how this layout carries intents: it is the selected implementation of the `intent-registry` solution,

@@ -41,10 +41,11 @@ For each sub-intent:
 
 1. Create the subfolder, named by the sub-intent's `intent_id` (the check requires it), move its records into it, and add
    its `intent.csv`.
-2. Set `implements` to the full id of the implementation in the parent intent it arises from. If no such implementation
-   exists yet, add one to the parent's `implementations.csv` first.
+2. Set `implements` to the id of the solution in the parent intent it implements, and fill the intent's `description`,
+   `advantages` and `disadvantages` (the implementation's fields, stored once, on the intent). If the parent has the older form (an
+   implementation record naming the intent in `sub_intent`), run `esoi fields sub-intents --apply`: it moves the record onto the intent and removes it.
 3. Write the `opportunities` in one line: the ones that do not emerge from the parent intent or the solution.
-4. Put the sub-intent's id in the parent implementation's `sub_intent` column, so the link reads both ways.
+4. Nothing to add in the parent: the sub-intent is listed among the solution's implementations from its own record.
 
 ## 3. Replace `overall_solution_ids` with `uses_solution_ids`
 

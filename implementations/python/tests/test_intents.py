@@ -338,3 +338,25 @@ def test_s46_covers_problems_and_components_and_the_scaffold_names_them(repo):
         assert not [p for p in problems_out if p.startswith("R7")]
     finally:
         tables.write_csv(path, header, keep)
+
+
+def test_a_sub_intent_may_implement_a_solution_directly(cfg):
+    sub = add_sub_intent(cfg)
+    rewrite(sub / "intent.csv", lambda rows, cols: [r.update(implements="greet-a-person") for r in rows])
+    rewrite(cfg.structure / "implementations.csv", lambda rows, cols: [r.update(sub_intent="") for r in rows])
+    assert not lines(cfg, "S28")
+    derived = {r["implementation_id"]: r for r in registry.load(cfg).implementations}["greet-a-person:voices"]
+    assert derived["sub_intent"] == "voices" and derived["advantages"] == "Warm."
+    rewrite(sub / "intent.csv", lambda rows, cols: [r.update(implements="no-such-solution") for r in rows])
+    assert any("not a solution" in line for line in lines(cfg, "S28"))
+
+
+def test_fields_sub_intents_moves_the_implementation_onto_the_intent(cfg):
+    from esoi.structure.intent_registry import sub_intents
+    sub = add_sub_intent(cfg)
+    assert sub_intents.fold_tree(cfg, apply=False) and "implements" in tables.read_csv(sub / "intent.csv")[0]
+    assert tables.read_csv(sub / "intent.csv")[0]["implements"] == "greet-a-person:live"
+    sub_intents.fold_tree(cfg, apply=True)
+    assert tables.read_csv(sub / "intent.csv")[0]["implements"] == "greet-a-person"
+    assert "greet-a-person:live" not in {r["implementation_id"] for r in tables.read_csv(cfg.structure / "implementations.csv")}
+    assert not sub_intents.fold_tree(cfg, apply=True)

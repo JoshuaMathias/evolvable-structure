@@ -12,6 +12,7 @@ from typing import Dict, List
 
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.records import CONDITIONAL_REQUIRED, FILES, MAY_BE_EMPTY
+from esoi.structure.intent_registry import sub_intents
 from esoi.structure.intent_registry.registry import adopts
 from esoi.structure.intent_registry.tables import ids
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
@@ -256,9 +257,23 @@ def intent_problems(ctx: Context, intent, template: List[str], by_id: Dict[str, 
     return bad + sub_intent_shape_problems(intent)
 
 
-def implements_problems(intent, records: Dict[str, Dict[str, str]]) -> List[str]:
-    """S28 for one sub-intent: the implementation it says it arises from exists, lives in its parent, and names it back."""
+def solution_problems(intent, implements: str, solutions: Dict[str, Dict[str, str]]) -> List[str]:
+    """S28 for a sub-intent whose ``implements`` is a solution id: the solution exists and lives in the parent intent."""
+    record = solutions.get(implements)
+    if record is None:
+        return [f"S28 {intent.intent_id}: implements {implements!r}, which is not a solution"]
+    if record.get("intent_id", "") != intent.parent:
+        return [f"S28 {intent.intent_id}: implements {implements}, which lives in {record.get('intent_id', '')!r}, "
+                f"not in its parent intent {intent.parent!r}"]
+    return []
+
+
+def implements_problems(intent, records: Dict[str, Dict[str, str]], solutions: Dict[str, Dict[str, str]]) -> List[str]:
+    """S28 for one sub-intent: it implements a solution of its parent (or, in the older form, an implementation record that
+    names it back in `sub_intent`)."""
     implements = intent.row.get("implements", "").strip()
+    if sub_intents.solution_of(implements):
+        return solution_problems(intent, implements, solutions)
     record = records.get(implements)
     if record is None:
         return [f"S28 {intent.intent_id}: implements {implements!r}, which is not an implementation record"]
@@ -272,19 +287,28 @@ def implements_problems(intent, records: Dict[str, Dict[str, str]]) -> List[str]
     return bad
 
 
-def sub_intent_link_problems(found: list, records: Dict[str, Dict[str, str]], by_id) -> List[str]:
+def old_form_findings(found: list, records: Dict[str, Dict[str, str]]) -> List[str]:
+    """Advice for each sub-intent still written the older way (`implements` names an implementation record of the parent)."""
+    return [f"S28 {i.intent_id}: implements {i.row.get('implements', '').strip()!r}, an implementation record; a sub-intent is the "
+            "implementation of its parent's solution, so its `implements` names the solution and its description, advantages and "
+            "disadvantages live on the intent; run `esoi fields sub-intents --apply`"
+            for i in found if not i.is_top and ":" in i.row.get("implements", "") and i.row.get("implements", "").strip() in records]
+
+
+def sub_intent_link_problems(found: list, records: Dict[str, Dict[str, str]], by_id,
+                             solutions: Dict[str, Dict[str, str]]) -> List[str]:
     """S28 for the link between a sub-intent and the implementation it arises from, in both directions."""
     bad: List[str] = []
     for intent in found:
         if not intent.is_top and intent.intent_id:
-            bad += implements_problems(intent, records)
+            bad += implements_problems(intent, records, solutions)
     for iid, record in records.items():
         sub = record.get("sub_intent", "").strip()
         if not sub:
             continue
         if sub not in by_id:
             bad.append(f"S28 {iid}: sub_intent names {sub!r}, which is not an intent")
-        elif by_id[sub].row.get("implements", "").strip() != iid:
+        elif by_id[sub].row.get("implements", "").strip() not in (iid, record.get("solution_id", "") if iid == f"{record.get('solution_id', '')}:{sub}" else iid):
             bad.append(f"S28 {iid}: sub_intent names {sub}, whose intent.csv implements "
                        f"{by_id[sub].row.get('implements', '').strip()!r}")
     return bad
@@ -337,7 +361,9 @@ def run(ctx: Context) -> List[str]:
     for intent in found:
         bad += intent_problems(ctx, intent, template, by_id)
     records = {r.get("implementation_id", ""): r for r in ctx.registry.implementations}
-    bad += sub_intent_link_problems(found, records, by_id)
+    solutions = {r.get("solution_id", ""): r for r in ctx.registry.every_solution()}
+    bad += sub_intent_link_problems(found, records, by_id, solutions)
+    ctx.advisory.extend(old_form_findings(found, records))
     bad += shared_id_problems(ctx, by_id)
     bad += uses_problems(ctx, records)
     if not config.is_disabled("S46"):

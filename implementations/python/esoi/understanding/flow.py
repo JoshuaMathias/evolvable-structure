@@ -13,7 +13,7 @@ from esoi.understanding.review_tracker.interface import ReviewTracking
 from esoi.understanding.local_application_index.interface import LocalApplicationIndexing
 
 
-@implementation("esoi-understanding", "composition")
+@implementation("esoi-understanding", "understanding")
 @dataclass
 class UnderstandingFlow:
     """Hands the call to each part of Understanding in turn and gathers what each reports; the parts are typed needs, so each one can be

@@ -21,7 +21,7 @@ implementations/python/esoi/
 A container folder holds one folder for each of its second-level solutions, an `intent.csv` (the container is a sub-intent of
 the top intent), its own `solutions.csv` and the other record files where they have rows, the generated `README.md` (an intent page lists its children with their kinds; a leaf solution page lists only its implementations) and
 `diagram.md`, its `interface.py` (the Protocol of the container, entry `review`) and its `flow.py`, which holds the container's
-`composition` arm: the order in which it calls its parts, each one a typed `Lazy` need on the part's interface.
+arm named by the sub-intent's id (the sub-intent is the implementation of its parent's solution): the order in which it calls its parts, each one a typed `Lazy` need on the part's interface.
 
 A solution's folder holds its records, the generated `README.md`, its `interface.py` (the Protocol the solution declares with
 `@solution`, and the arm it ships) and the code of its arms, beside the records that name them in `filepath`. A solution that a

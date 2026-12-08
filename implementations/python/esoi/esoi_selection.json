@@ -6,19 +6,19 @@
     "root": "apply-esoi"
    },
    "optimization": {
-    "arm": "composition",
+    "arm": "optimization",
     "root": "esoi-optimization"
    },
    "runtime": {
-    "arm": "composition",
+    "arm": "runtime",
     "root": "esoi-runtime"
    },
    "structure": {
-    "arm": "composition",
+    "arm": "structure",
     "root": "esoi-structure"
    },
    "understanding": {
-    "arm": "composition",
+    "arm": "understanding",
     "root": "esoi-understanding"
    }
   },
@@ -118,27 +118,27 @@
   }
  },
  "esoi-optimization": {
-  "default": "composition",
+  "default": "optimization",
   "modules": {
-   "composition": "esoi.optimization.flow"
+   "optimization": "esoi.optimization.flow"
   }
  },
  "esoi-runtime": {
-  "default": "composition",
+  "default": "runtime",
   "modules": {
-   "composition": "esoi.runtime.flow"
+   "runtime": "esoi.runtime.flow"
   }
  },
  "esoi-structure": {
-  "default": "composition",
+  "default": "structure",
   "modules": {
-   "composition": "esoi.structure.flow"
+   "structure": "esoi.structure.flow"
   }
  },
  "esoi-understanding": {
-  "default": "composition",
+  "default": "understanding",
   "modules": {
-   "composition": "esoi.understanding.flow"
+   "understanding": "esoi.understanding.flow"
   }
  },
  "implementation-selection": {

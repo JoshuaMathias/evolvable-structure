@@ -56,6 +56,14 @@ def run_fields(config, args: argparse.Namespace) -> int:
         print(f"esoi fields rename: {len(done)} file(s) " + ("renamed" if args.apply else "would change (dry run; pass --apply)") if done
               else "esoi fields rename: records already use the current column names")
         return 0
+    if args.action == "sub-intents":
+        from esoi.structure.intent_registry import sub_intents
+        done = sub_intents.fold_tree(config, args.apply)
+        for line in done:
+            print(line)
+        print("esoi fields sub-intents: " + (f"{len(done)} change(s) " + ("made" if args.apply else "planned (dry run; pass --apply)") if done
+              else "every sub-intent already implements its parent's solution directly"))
+        return 0
     done = fields.migrate_tree([folder for _, folder in intents.folders(config)], args.apply)
     for line in done:
         print(line)
@@ -228,8 +236,8 @@ intent | | the intent layout
     action | choices=migrate |
     --apply | action=store_true | migrate: write the files (without it, only report the plan)
 fields | | change the columns of the records: the 2026-10-26 split, and the renames kept in data/column_renames.csv
-    action | choices=migrate,rename |
-    --apply | action=store_true | migrate, rename: write the files (without it, only report the plan)
+    action | choices=migrate,rename,sub-intents |
+    --apply | action=store_true | migrate, rename, sub-intents: write the files (without it, only report the plan)
 version | needs_config=False | the package, skill and template versions
     --record | action=store_true | record the library's template version under [records] in esoi.toml
 hygiene | needs_config=False | scan for secrets and private data

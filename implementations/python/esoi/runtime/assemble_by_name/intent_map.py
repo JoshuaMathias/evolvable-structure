@@ -9,6 +9,7 @@ from esoi.runtime.assemble_by_name.entry_types import EntryError, Target
 from esoi.runtime.implementation_selection import selection_cascade
 from esoi.optimization.leaderboard.interface import lock_evidence_attach_evidence
 from esoi.runtime.implementation_selection import selection_registry
+from esoi.structure.intent_registry import sub_intents
 
 
 INTENT_KEY = "@intents"   # where esoi_selection.json keeps the intent map (see ``intent_map``)
@@ -37,6 +38,7 @@ def tree(root: Path) -> Tuple[Dict[str, Any], Dict[str, Dict[str, str]], List[Di
         for row in read_csv(folder / "solutions.csv"):
             solutions[row["solution_id"]] = dict(row, intent_id=intent_id)
         implementations += read_csv(folder / "implementations.csv")
+    implementations += sub_intents.implementation_rows(list(found.values()), list(solutions.values()))
     return found, solutions, implementations
 
 
@@ -68,6 +70,8 @@ def intent_target(intent_id: str, root: Path) -> Target:
     if len(roots) == 1:
         return Target(intent_id, roots[0], "intent")
     implements = (intent.row.get("implements") or "").strip()
+    if sub_intents.solution_of(implements):
+        return Target(intent_id, implements, "intent", intent_id)
     if implements and ":" in implements and not implements.startswith("@"):
         return Target(intent_id, implements.split(":", 1)[0], "intent", implements.split(":", 1)[1])
     raise EntryError(f"intent {intent_id} has {len(roots)} root solutions ({', '.join(roots) or 'none'}) and implements no local "

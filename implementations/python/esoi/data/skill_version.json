@@ -71,27 +71,7 @@
   "skill_md_sha256": "a980821f84645400fc2c8b57be8439163caad0f18f8409e62e6f511fffaae154"
  },
  "template": {
-  "changes": [
-   "intent.opportunities: made optional",
-   "intent.opportunities: question reworded",
-   "intent.description: added (optional)",
-   "intent.advantages: added (optional)",
-   "intent.disadvantages: added (optional)",
-   "intent.implementation_fields: added (optional)",
-   "problem.definition: question reworded",
-   "problem.name: added (optional)",
-   "problem.description: added (required)",
-   "problem.who_has_it: question reworded",
-   "problem.significance: added (required)",
-   "problem.impediment: added (optional)",
-   "problem.constraints: added (optional)",
-   "problem.workarounds: added (optional)",
-   "implementation.description: question reworded",
-   "problem.problem: removed",
-   "problem.why_it_matters: removed",
-   "problem.why_hard: removed",
-   "problem.existing_attempts: removed"
-  ],
+  "changes": [],
   "date": "2026-12-08",
   "sha256": "a3e3ed7e867d",
   "skill_commit": "6ceab2c672e72c102c3e2c3c91d262e77aaef435",
