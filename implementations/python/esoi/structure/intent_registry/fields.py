@@ -23,7 +23,7 @@ Renaming and adding columns (every later template change)
 ---------------------------------------------------------
 The columns the template renamed or added are kept as data in ``data/column_renames.csv`` (``file,old,new``; an empty ``old``
 is a column added empty). A future rename is one more row there, and ``esoi fields rename [--apply]`` applies the whole map
-to every records folder: a renamed column keeps its cells and its place, an added column starts empty and sits after the
+to every records folder (ordered by the template shipped with the library, which the map goes with): a renamed column keeps its cells and its place, an added column starts empty and sits after the
 template field that precedes it, and an old column is renamed only where the new one is not already present. Rows of the
 map that already hold are skipped, so running it again changes nothing. The same map makes ``esoi check`` (R1) name the new
 column for a file that still has the old header.

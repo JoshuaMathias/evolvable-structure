@@ -32,8 +32,9 @@ budgets, which follow or have a default. Offer inventive restructurings as optio
    visible and movable.
 4. **Describe who it serves.** For each kind of person (or system) the work is for: why they'd use it, what makes them
    different, how serving them changes the way the work is done, and what may make it hard for them to use.
-5. **Write the problems.** One Problem record each: what it is, who has it, why it matters, why it is hard, and the
-   current workarounds. Give each record a short, clear id (13). A problem describes today, so every sentence must be
+5. **Write the problems.** One Problem record each: a name (optional), what it is, who has it, its significance (why it
+   matters and how large the impact is), the impediment (why it was not already resolved, optional), the constraints a
+   solution has to satisfy (optional) and the current workarounds (optional). Give each record a short, clear id (13). A problem describes today, so every sentence must be
    true: no sweeping "never", "nobody" or "always" a person who knows the field would call false, and no strawman written
    to make a solution look needed. Say what is missing, for whom, how often and at what cost, in plain words (7, 13).
 6. **Gather what is already known, and what already exists.** Collect knowledge about these people and problems, and

@@ -64,9 +64,9 @@
   }
  ],
  "skill": {
-  "commit": "31e21dfb8a6099b7d8c51b08a59d4d3383de0700",
+  "commit": "bb2442bd5828f123cad1624bd930395079abce90",
   "committed": true,
-  "copy_sha256": "41ec6705785ebfd5f916e2cc12d0b5079fb04754a2436dc6acb8b7ddbfffcd5f",
+  "copy_sha256": "74a3b6cc5efc2a42ece8c32b56796eab6f92ec451befb3cf15dc2505ae953b7a",
   "date": "2026-12-07",
   "skill_md_sha256": "cc017757e80648405f68e15a604a240801b3cafb165806b0ed2574f57914025f"
  },

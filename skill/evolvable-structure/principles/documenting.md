@@ -5,8 +5,8 @@ Part of `../principles.md`. The documentation method, and the dated lessons from
 ## How to think and document
 
 Follow Joshua's Project Documentation board (`sources/trello_project_documentation.md >
-Documentation`, `> Solution Definitions`). State the **problem** (who, why it matters, why it is
-hard) and the **ideals**, each with a practical metric. Keep the **definition** (what it does, its
+Documentation`, `> Solution Definitions`). State the **problem** (who has it, its significance, why it was not
+already resolved) and the **ideals**, each with a practical metric. Keep the **definition** (what it does, its
 interface, its measure of success) apart from its **implementations**, the alternatives. The best by
 the measure is the default, chosen by the structure where it can be, so people need only review metrics, not
 implementations (they can still add value to implementations); park the rest rather than delete them. Note the **difficulties** and what the

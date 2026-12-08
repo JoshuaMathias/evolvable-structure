@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import List
 
 from esoi.structure.intent_registry import fields, intents
-from esoi.structure.intent_registry.template_sync import template
+from esoi.structure.intent_registry.records import load_template
 from esoi.structure.intent_registry.template_sync.interface import bundled_stamp, describe_version, recorded_version, versions_since, template_version
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
@@ -36,7 +36,7 @@ def run(ctx: Context) -> List[str]:
            + describe_version(entry) for entry in versions_since(stamp, recorded)]
     folders = [folder for _, folder in intents.folders(ctx.config)] if ctx.config.intent_mode else []
     pending = fields.migrate_tree(folders, False)
-    renaming = fields.rename_tree(folders, template.load_for(ctx.config), False)
+    renaming = fields.rename_tree(folders, load_template(), False)
     bad.append("S34 esoi.toml: " + ("run `esoi fields migrate --apply`, then " if pending else
                "run `esoi fields rename --apply`, then " if renaming else "update the records by hand where a "
                "change above affects them, then ") + f"run `esoi version --record` to record version {current}")

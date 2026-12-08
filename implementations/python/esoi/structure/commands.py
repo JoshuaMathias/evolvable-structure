@@ -48,8 +48,9 @@ def run_template(config, args: argparse.Namespace) -> int:
 def run_fields(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry import fields, intents
     if args.action == "rename":
-        from esoi.structure.intent_registry.template_sync import template
-        done = fields.rename_tree([folder for _, folder in intents.folders(config)], template.load_for(config), args.apply)
+        from esoi.structure.intent_registry.records import load_template
+        # the shipped template matches the shipped rename map, so a repository whose own template copy is older still gets the new order
+        done = fields.rename_tree([folder for _, folder in intents.folders(config)], load_template(), args.apply)
         for line in done:
             print(line)
         print(f"esoi fields rename: {len(done)} file(s) " + ("renamed" if args.apply else "would change (dry run; pass --apply)") if done
