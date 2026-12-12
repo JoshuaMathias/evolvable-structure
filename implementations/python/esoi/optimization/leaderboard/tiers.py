@@ -184,8 +184,8 @@ def stage_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
 
 
 def tier_one_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
-    """Tier 1: the owner's explicit choice (a decision with its reason), or the counted rating's score reaching the scale's ``pass`` level on
-    balance; else a higher tier that passed overrides it. Where a person is required (``by=human`` on the stage, or ``[tier_one] owner =
+    """Tier 1: the judgement that counts (a person's over an AI's, the newest within each) is the owner's explicit choice, or a rating that passes
+    (no n/a, none below the floor, on balance at least the pass level); else a higher tier that passed overrides it. Where a person is required (``by=human`` on the stage, or ``[tier_one] owner =
     "human"``), only a person's decision in the owner role counts, and no result stands in for it."""
     from esoi.optimization.leaderboard import provenance, rating_scale, tier_one
     stage = c.stages[index]
@@ -193,15 +193,14 @@ def tier_one_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
     if stage.by == "human":
         provenance.checked(c.config, "by=human on a tier 1 stage")
     metric_id = c.metric.get("metric_id", "")
-    choice = tier_one.chosen(c.config, metric_id, arm, c.loaded, person)
-    if choice is not None:
-        return True, f"the owner chose it ({provenance.judge_of(choice)}: {choice.get('note', '')})"
-    rating, why = tier_one.counted(c.config, metric_id, arm, c.loaded, person)
-    if rating is not None:
-        if person and not provenance.decides(c.config, rating, person)[0]:
+    found, why = tier_one.judgement(c.config, metric_id, arm, c.loaded, person)
+    if found is not None and found.get("decision") == tier_one.CHOOSE:
+        return True, f"the owner chose it ({provenance.judge_of(found)}: {found.get('note', '')})"
+    if found is not None:
+        if person and not provenance.decides(c.config, found, person)[0]:
             why = "a person's decision in the owner role is required, and the rating that counts is not one"
         else:
-            met, why = rating_scale.passes(tier_one.scale_of(c.config, c.metric), float(rating.get("score") or 0))
+            met, why = rating_scale.passes(tier_one.scale_of(c.config, c.metric), tier_one.answers_of(c.config, c.metric, found))
             if met:
                 return True, ""
     if person:   # a required person's decision is not stood in for by results
@@ -215,8 +214,9 @@ def tier_one_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
 
 def validity(config, solution_id: str, today: Optional[datetime.date] = None) -> Tuple[Optional[float], int]:
     """``(Spearman's rho, implementations compared)`` between each implementation's tier 1 score and the highest tier above tier 1 it went on to
-    pass: whether tier 1 predicted what the built implementations showed (predictive validity). ``None`` below three implementations with both,
-    or with no variation: then tier 1's validity is untested for this solution."""
+    pass, over the implementations that ran above tier 1 (one the gate kept back would be scored by the gate itself): whether tier 1 predicted
+    what the built implementations showed (predictive validity). ``None`` below three such implementations, or with no variation: then tier 1's
+    validity is untested for this solution, and under a gate that runs only what tier 1 passed it stays restricted to those."""
     from esoi.optimization.leaderboard import tier_one
     c, _ = load_cascade(config, solution_id, today)
     if c is None:
@@ -227,8 +227,10 @@ def validity(config, solution_id: str, today: Optional[datetime.date] = None) ->
     for arm in sorted({(r.get("implementation_id") or "").rsplit(":", 1)[-1].strip() for r in c.loaded.implementations
                        if r.get("solution_id") == solution_id}):
         rating, _ = tier_one.counted(config, metric_id, arm, c.loaded)
-        if rating is None or resolve(c.loaded, solution_id, arm)[1]:
-            continue
+        mine = c.standing.get(arm)
+        ran_above = mine is not None and any(c.tiers[i] and c.tiers[i] > 1 for i in list(mine.rows) + list(mine.expired))
+        if rating is None or resolve(c.loaded, solution_id, arm)[1] or not ran_above:
+            continue   # an implementation the tier 1 gate kept from running says nothing about whether tier 1 predicted its results
         status = status_of(c, arm)
         above = [t for name, t, how in status.stages if t and t > 1 and how.startswith("passed")]
         scores.append(float(rating.get("score") or 0))
@@ -296,6 +298,40 @@ def resolve(loaded, solution_id: str, impl: str) -> Tuple[str, str]:
     return arm, ""
 
 
+STALE_KEYS = ("impl", "git_sha", "cases_sha", "sample", "builds_on", "code_shas")   # what a row's staleness depends on (stale_reasons.stale_reason)
+
+
+KNOWN_STALE: Dict[Tuple, str] = {}   # (project root, the tree's state, component, row key) -> why the row is stale, for this process
+
+
+def tree_state(config) -> str:
+    """The repository's state as staleness sees it: HEAD and the working tree's changes. Any edit or commit changes it."""
+    import hashlib
+    import subprocess
+    try:
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=config.root, capture_output=True, text=True, timeout=30).stdout
+        changes = subprocess.run(["git", "status", "--porcelain"], cwd=config.root, capture_output=True, text=True, timeout=30).stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return hashlib.sha256((head + changes).encode()).hexdigest()
+
+
+def remembered(stale: Callable[[Dict[str, str]], str], config=None, component: str = "") -> Callable[[Dict[str, str]], str]:
+    """``stale`` asked once per distinct arm, commit, case set and sample, and remembered for the process while the repository's state is the
+    same (``tree_state``): each answer walks the records and git, and a gate asks many times while nothing changes. Without a readable state
+    nothing is remembered beyond this call."""
+    state = tree_state(config) if config is not None else ""
+    local: Dict[Tuple, str] = {}
+
+    def ask(row: Dict[str, str]) -> str:
+        key = tuple((row.get(k) or "") for k in STALE_KEYS)
+        store, full = (KNOWN_STALE, (str(config.root), state, component) + key) if state else (local, key)
+        if full not in store:
+            store[full] = stale(row)
+        return store[full]
+    return ask
+
+
 def load_cascade(config, solution_id: str, today: Optional[datetime.date], loaded=None) -> Tuple[Optional[Cascade], str]:
     """The solution's cascade with its results read, or a reason there is none."""
     from esoi.optimization.leaderboard import cascade_report, inherited_gate, results_log, stage_standings
@@ -308,7 +344,8 @@ def load_cascade(config, solution_id: str, today: Optional[datetime.date], loade
     component, _ = cascade_report.metric_arm(config, loaded, metric, [solution_id])
     history = results_log.all_results(config.results_path).get(component, {}) if component else {}
     stopped = results_log.all_results(config.results_path, stopped=True).get(component, {}) if component else {}
-    standing = stage_standings.standings(stages, history, today, lambda row: stale_reason(config, component, row, True), config.evaluation)
+    standing = stage_standings.standings(stages, history, today, remembered(lambda row: stale_reason(config, component, row, True), config, component),
+                                         config.evaluation)
     return Cascade(config, loaded, solution_id, metric, stages, stage_tiers(stages), component, standing, stopped), ""
 
 

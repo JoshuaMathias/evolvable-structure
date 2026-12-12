@@ -466,7 +466,7 @@ def test_validity_is_the_rank_correlation_of_tier_one_with_what_the_implementati
     for arm, level in (("live", 1), ("greet", 0.75), ("shout", 0.25)):
         rate(cfg, arm, level, judge="ai", role="owner", by="the AI acting as owner")
     rho, n = tiers.validity(cfg, SOLUTION)
-    assert n == 3 and (rho is None or -1 <= rho <= 1)
+    assert n == 2 and rho is None      # greet never ran above tier 1, so only live and shout count, and two say nothing: untested
 
 
 def test_the_docs_level_table_is_the_codes():
@@ -475,3 +475,48 @@ def test_the_docs_level_table_is_the_codes():
     doc = (Path(__file__).resolve().parents[3] / "docs" / "explanation" / "choosing-by-metric.md").read_text()
     for value, meaning in rating_scale.parse("default").levels:
         assert f"| {value:g} | {meaning[0].upper() + meaning[1:]}. |" in doc, (value, meaning)
+
+
+def test_a_persons_later_rating_undoes_an_ais_choice_and_a_choice_over_a_failing_rating_is_listed(cfg):
+    from esoi.structure.structure_check import check
+    cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
+    set_cascade(cfg, "idea [kind=idea | scale=default; pass: 0.75] > whole [sample=full | real=no | gate=all-pass]")
+    rate(cfg, "greet", 0.25, judge="ai", role="owner", by="the AI acting as owner")
+    row = tier_one.choose(cfg, METRIC, "greet", "good enough", judge="ai", by="the AI acting as owner")
+    assert row["note"].startswith(tier_one.OVERRIDES) and tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
+    rate(cfg, "greet", 0.25, judge="human", role="owner", by="the owner", evidence="message m-9")
+    assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                         # the person's later rating undoes the AI's choice
+
+
+def test_not_applicable_never_passes_and_the_floor_is_not_averaged_away(cfg):
+    from esoi.optimization.leaderboard import rating_scale
+    scale = rating_scale.parse("default; pass: 0.75; floor: 0.5")
+    asked = [("purpose", 0.5), ("problem", 0.25), ("ideal", 0.25)]
+    hidden_zero = rating_scale.answers(scale, asked, [(1, "a"), (0, "nothing in it"), (1, "b")])
+    assert rating_scale.score(scale, hidden_zero) >= 0.75 and not rating_scale.passes(scale, hidden_zero)[0]   # the floor holds
+    unjudged = rating_scale.answers(scale, asked, [(1, "a"), ("n/a", "too little"), ("n/a", "too little")])
+    met, why = rating_scale.passes(scale, unjudged)
+    assert not met and "cannot judge" in why
+    assert rating_scale.passes(scale, rating_scale.answers(scale, asked, [(0.75, "a"), (0.75, "b"), (0.75, "c")]))[0]
+
+
+def test_a_metrics_metric_brief_shows_the_runs_its_domain_names(cfg):
+    import csv as csv_module
+    path = cfg.structure / "metrics.csv"
+    rows, cols = tables.read_csv(path), tables.read_header(path)
+    fit = {c: "" for c in cols}
+    fit.update(metric_id="fit", name="Fit", purpose="p", record="r", solution_ids="greet-a-person",
+               cascading_conditionals="idea [kind=idea | scale=metric-fit]")
+    tables.write_csv(path, cols + ["measures_metric_ids"], rows + [dict(fit, measures_metric_ids=METRIC)])
+    text = tier_one.brief(cfg, "fit", METRIC)
+    assert "Recorded runs of the metric rated" in text and "cases, sample" in text
+
+
+def test_case_kinds_ask_one_question_per_kind_weighted_by_share(cfg):
+    from esoi.optimization.leaderboard import rating_scale
+    scale_text = ("construct: how many cases a proposal would pass; object: the cases of one kind; domain: the proposal; levels because: share "
+                  "of cases; 0 means none; 1 means some; 2 means all; questions: case kinds; weights because: share of cases; pass: 1")
+    set_cascade(cfg, f"idea [kind=idea | scale={scale_text}] > whole [sample=full | real=no | gate=all-pass]")
+    loaded = registry.load(cfg)
+    asked = tier_one.asked_for(cfg, loaded, tier_one.metric_row(loaded, METRIC))
+    assert asked and all(qid.startswith("kind:") for qid, _, _ in asked) and abs(sum(w for _, _, w in asked) - 1) < 1e-3

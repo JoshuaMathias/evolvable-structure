@@ -29,7 +29,7 @@ from esoi.understanding.spec_search.spec_index import tokens
 SOLUTION_COLUMNS = ("solution_id", "solution_ids", "solution")
 CANDIDATE_COLUMNS = ("candidate",)
 CHECKED_KINDS = ("finding", "candidate")
-RATING_COLUMNS = ("rating", "score", "confidence", "probability", "likelihood")
+RATING_COLUMNS = ("rating", "score", "confidence", "probability", "likelihood", "weight", "priority", "relevance", "rank")
 
 
 @dataclass

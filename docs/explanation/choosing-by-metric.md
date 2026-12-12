@@ -180,12 +180,40 @@ solution's problems and ideals), and `pass: <level>`. `default` and `metric-fit`
 | 1 | Its specification gives a concrete mechanism for every part of what the question names and shows, within the domain, why it works. |
 | n/a | Not scored: the records in the domain say too little about what the question names to judge it. |
 
-**Passing tier 1 is a defined level or a decision, never a free number.** The stage passes when the weighted answers reach the scale's
-`pass:` level on balance (the bar is a level, so its meaning is that level's meaning), or when the intent owner records an explicit
-choice: `esoi.tier_one_choose(cfg, metric_id, arm, reason, ...)`, a decision with its reason that claims no likelihood. An idea stage with
-`min-pass-rate` is rule S32's finding. A metric's metric rates on the `metric-fit` scale: construct validity (coverage of the
-solution's purpose, resistance to being won without doing the job, representative cases), its domain including the status of the
-metric's runs, four levels and a pass at "valid in design but not yet shown".
+**Passing tier 1 is defined levels or a decision, never a free number.** The judgement that counts is a person's over an AI's, and
+within each the newest, rating or choice alike, so a person's later rating undoes an AI's choice. It passes when it is a rating with no
+answer `n/a` (that means "cannot judge yet"), no answer below the scale's `floor:` level (so a weak answer cannot hide in the average),
+and the weighted answers at least the `pass:` level's position on balance; or when it is the intent owner's explicit choice,
+`esoi.tier_one_choose(cfg, metric_id, arm, reason, ...)`, a decision with its reason that claims no likelihood. A choice made over a
+counted rating that does not pass records that it overrides it, and rule S63 lists it. An idea stage with `min-pass-rate` is rule S32's
+finding. A metric's metric rates on the `metric-fit` scale: one holistic question on construct validity (the solution's purpose covered,
+resistance to being won without doing the job, cases like the ones the solution meets), four levels each describing all of it, its
+domain including the metric's recorded runs (the brief lists them), and a pass at "valid in design but not yet shown".
+
+**Every rating has a scope, and every level covers all of it.** A scale states what psychometrics asks of a rating scale before its
+levels, and each level is an anchor that describes the whole construct at that level for the object, not one facet of it, so two raters
+reading the same level picture the same overall state. A scale with no construct is refused; one missing its object, domain or
+`levels because:` is rule S32's finding.
+
+| Psychometrics expects | Where ESOI specifies it |
+|---|---|
+| Construct definition | `construct:` in the scale |
+| Object of measurement | `object:` in the scale |
+| Content domain | `domain:` in the scale, and the brief, which shows the rater exactly that evidence |
+| Anchored levels, holistic | every value with a meaning written for the whole construct; no other value accepted; `n/a` unscored |
+| Rater instructions | the brief: construct, object, domain, every level, the metric's questions with their weights and the reason for them |
+| Granularity | `levels because:`, the fewest levels that separate the implementations selection must choose between (S63 finds ties) |
+| Reliability | `tier_one.agreement_detail`: quadratic weighted kappa, with a 90 percent bootstrap interval, between the AI's levels and a person's blind rating of the same record (made without seeing the AI's answers, `blind=True`, with the evidence any person's judgement needs). S63 lists a metric whose ratings count but that no one has rated blind (reliability untested), and one below 0.4 once ten questions are compared. An override made after seeing the AI's answers is a correction, not a reliability test |
+| Validity | `esoi.tier_one_validity`: Spearman's rank correlation between tier 1 scores and the highest tier each implementation reached, over the implementations that ran above tier 1 (one the tier 1 gate held back would be scored by the gate itself). Below three such implementations, validity is untested and reported as such; under a gate that runs only what tier 1 passed, it is restricted to those. A metric's metric has no higher tier, so its validity is untested |
+
+**What a rating costs.** Writing a scale is a one-time cost per metric, and most metrics write none: `default` (an implementation's
+specification) and `metric-fit` (a metric's validity) are named scales a metric names, adding only its `pass:` and, where it matters,
+`floor:`. A rating costs one answer per question: ESOI's default questions are one per linked problem and ideal plus the purpose,
+`metric-fit` is one, and a metric whose levels describe a share of its cases asks one question per kind of case (`questions: case
+kinds`), not one per case. An AI rating reads a brief of a few thousand tokens. A person rates only to override, or blind for
+reliability on a few implementations, never every rating. The checks add well under a tenth of a second to `esoi check`; a gate
+decision reads results and their staleness once per state of the repository (`tiers.remembered`), so repeated decisions in one process
+take a fraction of a second.
 
 **How many levels a scale has is chosen, not fixed.** The right number is the fewest that separate the implementations the metric
 must choose between. Too few, and implementations that differ land on one level, so the rating cannot choose; too many, and the levels

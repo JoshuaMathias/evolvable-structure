@@ -6,9 +6,11 @@ metric's purpose, half shared by the problems and ideals the solution links to, 
 person, writes the number: each question is answered with a level the scale defines (``rating_scale``) and a reason, and the score is computed
 from them. A rating that answers other questions or weights than the metric's own does not count.
 
-Tier 1 passes in one of two ways, never by a free number: the score reaches the scale's ``pass`` level on balance, or the intent owner records
-an explicit choice (``choose``: a decision with its reason, not a rating). In most work an AI acts as the intent owner; a person can override
-any of it. A higher tier that passed overrides tier 1 too.
+Tier 1 passes in one of two ways, never by a free number: the judgement that counts is a rating that passes (no answer n/a, none below the
+scale's ``floor``, and on balance at least its ``pass`` level), or it is the intent owner's explicit choice (``choose``: a decision with its
+reason, not a rating). Which judgement counts (``judgement``): a person's over an AI's, and within each, the newest, whether rating or choice,
+so a person's later rating undoes an AI's choice. A choice made over a counted rating that does not pass says so in its note, and rule S63
+lists it. In most work an AI acts as the intent owner; a person can override any of it. A higher tier that passed overrides tier 1 too.
 
 Ratings and choices live in ``tier_one_ratings.csv`` beside the results log, one row each with whose judgement it is (``provenance``: ``judge``
 ``ai`` or ``human``, ``role`` ``owner`` or ``rater``, ``by``, ``evidence``), the digest of the record rated (a rating counts only while that
@@ -39,6 +41,7 @@ IDEAL_QUESTION = "How likely would the implementation bring about this ideal: {}
 RATINGS_FILE = "tier_one_ratings.csv"
 RATING_FIELDS = ("date", "metric_id", "impl", "score", "judge", "by", "note", "record_sha", "evidence", "role", "answers", "decision", "blind")
 CHOOSE = "choose"
+OVERRIDES = "chosen over a counted rating that does not pass"
 UNREVIEWED = ("reviewed_by",)   # a review mark is not the content rated
 KAPPA_FLOOR = 0.4               # below it agreement is "fair" at best (Landis and Koch's bands); the anchors do not hold raters together
 KAPPA_EVIDENCE = 10             # questions compared before a kappa says anything about a scale
@@ -96,21 +99,27 @@ def asked_for(config, loaded, metric: Dict[str, str]) -> List[Asked]:
     """The questions every rating under ``metric`` answers, with their ids and weights, all owned by the metric (see the module docstring)."""
     from esoi.structure.intent_registry.tables import ids
     scale = scale_of(config, metric)
-    if scale.questions == (("cases", 1.0),):
-        return case_questions(config, metric)
+    if scale.questions in ((("cases", 1.0),), (("case kinds", 1.0),)):
+        return case_questions(config, metric, by_kind=scale.questions[0][0] == "case kinds")
     if scale.questions:
         return [(q, q, w) for q, w in scale.questions]
     return solution_asked(loaded, next(iter(ids(metric.get("solution_ids", ""))), ""))
 
 
-def case_questions(config, metric: Dict[str, str]) -> List[Asked]:
-    """One equally weighted question per case of the component the metric's command runs (``questions: cases``)."""
+def case_questions(config, metric: Dict[str, str], by_kind: bool = False) -> List[Asked]:
+    """One equally weighted question per case of the component the metric's command runs (``questions: cases``), or with ``by_kind`` one per
+    kind of case weighted by its share of the cases (``questions: case kinds``)."""
     from esoi.optimization.measurement_harness.case_loading import written_cases
     from esoi.structure.intent_registry.registry import harness_arms
     component = next((c for c, _ in harness_arms(config, metric.get("command", ""))), "")
     if not component:
         raise rating_scale.ScaleError(f"{metric.get('metric_id')} says `questions: cases` but its command runs no component")
     cases = written_cases(component, config)
+    if by_kind:
+        kinds: Dict[str, int] = {}
+        for case in cases:
+            kinds[str(case.get("kind") or "case")] = kinds.get(str(case.get("kind") or "case"), 0) + 1
+        return [(f"kind:{kind}", f"The {count} case(s) of kind {kind}", round(count / len(cases), 4)) for kind, count in sorted(kinds.items())]
     return [(str(c.get("id")), f"Case {c.get('id')}", 1.0) for c in cases]
 
 
@@ -226,11 +235,45 @@ def choose(config, metric_id: str, arm: str, reason: str, judge: str = "ai", by:
         raise ValueError("an explicit choice gives its reason")
     loaded = loaded or registry_module.load(config)
     arm = (arm or "").rsplit(":", 1)[-1].strip()
-    _, rated = judged(config, loaded, metric_id, arm, judge, role, by, evidence)
+    metric, rated = judged(config, loaded, metric_id, arm, judge, role, by, evidence)
+    note = reason.strip()
+    rating, _ = counted(config, metric_id, arm, loaded)
+    if rating is not None:
+        met, why = rating_scale.passes(scale_of(config, metric), answers_of(config, metric, rating))
+        if not met:
+            note = f"{OVERRIDES} ({provenance.judge_of(rating)} {rating.get('date')}: {why}): {note}"
     row = dict(date=(today or datetime.date.today()).isoformat(), metric_id=metric_id, impl=arm, score="", answers="",
-               judge=provenance.judge_of(dict(judge=judge)), by=by, note=reason.strip(), record_sha=record_sha(rated), evidence=evidence,
+               judge=provenance.judge_of(dict(judge=judge)), by=by, note=note, record_sha=record_sha(rated), evidence=evidence,
                role=role, decision=CHOOSE, blind="")
     return finish(config, row)
+
+
+def answers_of(config, metric: Dict[str, str], row: Dict[str, str]) -> List[rating_scale.Answer]:
+    """A recorded rating's answers, read back on the metric's scale."""
+    scale = scale_of(config, metric)
+    return [rating_scale.answer(scale, a["question"], float(a["weight"]), a["level"], a["reason"], a.get("question_id", ""))
+            for a in json.loads(row.get("answers") or "[]")]
+
+
+def judgement(config, metric_id: str, arm: str, loaded=None, person: bool = False) -> Tuple[Optional[Dict[str, str]], str]:
+    """``(row, why none)``: the judgement that counts on the record as it is now, rating or explicit choice alike: the newest by a verified person,
+    else (unless a person is required) the newest by the AI. A rating counts only when it answers the metric's own questions on its scale; a
+    choice only when its judge decides (``provenance.decides``)."""
+    from esoi.structure.intent_registry import registry as registry_module
+    loaded = loaded or registry_module.load(config)
+    current, rows = current_rows(config, loaded, metric_id, arm)
+    if not rows:
+        return None, "no tier 1 rating or choice is recorded"
+    if not current:
+        return None, "its tier 1 rating was of an earlier version of its record; rate it again"
+    metric = metric_row(loaded, metric_id)
+    valid = [r for r in current if (r.get("decision") == CHOOSE and provenance.decides(config, r, person)[0])
+             or (r.get("decision") != CHOOSE and answered_on_scale(config, loaded, metric, r))]
+    found = newest_that_counts(config, valid, person)
+    if found is None:
+        return None, ("a person's judgement is required and none counts" if person or provenance.person_required(config) else
+                      "its tier 1 rating does not answer the metric's own questions with defined levels and reasons; rate it again")
+    return found, ""
 
 
 def current_rows(config, loaded, metric_id: str, arm: str) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
@@ -300,7 +343,12 @@ def levels_of(row: Dict[str, str]) -> Dict[str, object]:
 
 def agreement(config, loaded=None, metric_id: str = "") -> Dict[str, Tuple[Optional[float], int]]:
     """``{metric id: (weighted kappa, questions compared)}`` between the AI's levels and a person's blind rating of the same record, question by
-    question (n/a answers left out): the inter-rater reliability of the metric's scale."""
+    question (n/a answers left out): the inter-rater reliability of the metric's scale. ``agreement_pairs`` gives the pairs, for an interval."""
+    return {mid: (kappa, n) for mid, (kappa, n, _) in agreement_detail(config, loaded, metric_id).items()}
+
+
+def agreement_detail(config, loaded=None, metric_id: str = "") -> Dict[str, Tuple[Optional[float], int, Optional[Tuple[float, float]]]]:
+    """``{metric id: (weighted kappa, questions compared, its 90 percent bootstrap interval)}`` (see ``agreement``)."""
     from esoi.structure.intent_registry import registry as registry_module
     loaded = loaded or registry_module.load(config)
     pairs: Dict[str, List[Tuple[float, float]]] = {}
@@ -316,13 +364,21 @@ def agreement(config, loaded=None, metric_id: str = "") -> Dict[str, Tuple[Optio
         ai, mine = levels_of(before[-1]), levels_of(person)
         pairs.setdefault(person["metric_id"], []).extend(
             (ai[q], mine[q]) for q in mine if q in ai and not isinstance(ai[q], str) and not isinstance(mine[q], str))
-    out: Dict[str, Tuple[Optional[float], int]] = {}
+    out: Dict[str, Tuple[Optional[float], int, Optional[Tuple[float, float]]]] = {}
     for mid, found in pairs.items():
         try:
-            out[mid] = (rating_scale.weighted_kappa(found, scale_of(config, metric_row(loaded, mid))), len(found))
+            scale = scale_of(config, metric_row(loaded, mid))
+            out[mid] = (rating_scale.weighted_kappa(found, scale), len(found), rating_scale.bootstrap_interval(found, scale))
         except (ValueError, rating_scale.ScaleError):
             continue
     return out
+
+
+def unreliable_untested(config, loaded) -> List[str]:
+    """The metrics whose tier 1 ratings count somewhere but that no person has rated blind: their scale's reliability is untested."""
+    blind = {r.get("metric_id") for r in read_ratings(config) if r.get("blind") == "yes"}
+    rated = {r.get("metric_id") for r in read_ratings(config) if r.get("answers") and provenance.judge_of(r) == "ai"}
+    return sorted(m for m in rated - blind if m)
 
 
 def undistinguished(config, loaded) -> List[Tuple[str, Tuple[str, ...]]]:
@@ -373,6 +429,20 @@ def corrections(config, metric_id: str = "") -> List[Dict[str, object]]:
     return out
 
 
+def recorded_runs(config, metric: Dict[str, str]) -> List[str]:
+    """The newest recorded run of each arm of each component a metric's command runs, as lines: the run evidence a metric's metric judges from."""
+    from esoi.optimization.leaderboard import results_log
+    from esoi.structure.intent_registry.registry import harness_arms
+    history = results_log.all_results(config.results_path)
+    lines = []
+    for component in dict.fromkeys(c for c, _ in harness_arms(config, metric.get("command", ""))):
+        for arm, rows in sorted(history.get(component, {}).items()):
+            r = rows[-1]
+            lines.append(f"- {component}/{arm}: {r.get('passed')} of {r.get('cases')} cases, sample {r.get('sample') or 'whole set'}, "
+                         f"{r.get('model_calls') or 0} model calls, {r.get('date')}")
+    return lines
+
+
 def brief(config, metric_id: str, arm: str, loaded=None) -> str:
     """Everything a tier 1 rater needs, as text: the intent, the solution with its problems and ideals, the record rated, the metric, the scale
     (construct, object, domain, every level), the questions with their weights and the reason for them, and the corrections people made to
@@ -399,6 +469,9 @@ def brief(config, metric_id: str, arm: str, loaded=None) -> str:
     lines += ["", "Rated record: " + json.dumps({k: v for k, v in rated.items() if v}, ensure_ascii=False), "", "The scale:", scale.text(), "",
               "Questions (weight):"]
     lines += [f"- ({w:.3f}) {q}" for _, q, w in asked_for(config, loaded, metric)]
+    if ids(metric.get("measures_metric_ids", "")):
+        lines += ["", "Recorded runs of the metric rated (inside the domain: arm, cases passed, sample, model calls, date, newest per arm):"]
+        lines += recorded_runs(config, rated) or ["- none recorded"]
     lines += [f"Why these weights: {scale.weights_because or rating_scale.DEFAULT_QUESTIONS_BECAUSE}", "",
               "Answer every question with exactly one level of the scale (or n/a where the domain says too little) and a one-sentence reason "
               "grounded in the domain; never another number. The score is computed from your levels. Judge only from the domain. If this "

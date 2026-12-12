@@ -129,11 +129,19 @@ def run(ctx: Context) -> list:
         ctx.advisory.extend(f"S63 {mid}: {', '.join(arms)} are answered at the same level on every question, so its scale cannot choose "
                             "between them; if they differ in a way that matters, define a level that separates them"
                             for mid, arms in tier_one.undistinguished(ctx.config, ctx.registry) if not ctx.waived("S63", mid))
-        ctx.advisory.extend(f"S63 {mid}: a person's blind ratings agree with the AI's at weighted kappa {kappa:g} over {n} questions, below "
-                            f"{tier_one.KAPPA_FLOOR:g}, so its anchors leave raters choosing differently; rewrite the levels so each describes the "
-                            "whole construct unmistakably"
-                            for mid, (kappa, n) in tier_one.agreement(ctx.config, ctx.registry).items()
+        ctx.advisory.extend(f"S63 {mid}: a person's blind ratings agree with the AI's at weighted kappa {kappa:g} over {n} questions "
+                            f"(90 percent interval {interval[0]:g} to {interval[1]:g}), below {tier_one.KAPPA_FLOOR:g}, so its anchors leave raters "
+                            "choosing differently; rewrite the levels so each describes the whole construct unmistakably"
+                            if interval else f"S63 {mid}: blind agreement weighted kappa {kappa:g} over {n} questions, below {tier_one.KAPPA_FLOOR:g}"
+                            for mid, (kappa, n, interval) in tier_one.agreement_detail(ctx.config, ctx.registry).items()
                             if kappa is not None and n >= tier_one.KAPPA_EVIDENCE and kappa < tier_one.KAPPA_FLOOR and not ctx.waived("S63", mid))
+        ctx.advisory.extend(f"S63 {mid}: its tier 1 ratings count but no person has rated blind, so its scale's reliability is untested; ask a "
+                            "person (or a second rater) to rate a few implementations without seeing the AI's answers (blind=True)"
+                            for mid in tier_one.unreliable_untested(ctx.config, ctx.registry) if not ctx.waived("S63", mid))
+        ctx.advisory.extend(f"S63 {r.get('metric_id')}: {r.get('impl')} passes tier 1 by an explicit choice made over a rating that does not pass "
+                            f"({r.get('note', '')[:160]})" for r in tier_one.read_ratings(ctx.config)
+                            if r.get("decision") == tier_one.CHOOSE and (r.get("note") or "").startswith(tier_one.OVERRIDES)
+                            and not ctx.waived("S63", r.get("metric_id", "")))
     if not ctx.config.is_disabled("S62"):
         from esoi.optimization.leaderboard import metric_recursion
         ctx.advisory.extend(f"S62 {mid}: {note}" for mid, note in metric_recursion.notes(ctx.config, ctx.registry) if not ctx.waived("S62", mid))

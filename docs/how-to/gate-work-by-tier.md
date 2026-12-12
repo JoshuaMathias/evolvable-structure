@@ -33,7 +33,8 @@ Tier 1: show the rater `esoi.tier_one_brief(cfg, metric_id, arm)` (the scale's c
 questions with their weights), then record one level and a reason per question with
 `esoi.record_tier_one(cfg, metric_id, arm, [(level, reason), ...], judge="ai" | "human", role="owner" | "rater", by=..., note=...,
 evidence=...)`. The score is computed from the levels; a bare number is refused, and a row that answers other questions or weights never
-counts. Tier 1 passes when the score reaches the scale's `pass:` level, or on the owner's explicit choice,
+counts. Tier 1 passes when the rating that counts has no `n/a`, no answer below the scale's `floor:`, and reaches its `pass:` level
+on balance, or on the owner's explicit choice,
 `esoi.tier_one_choose(cfg, metric_id, arm, reason, judge=..., by=...)`. Usually an AI acting as the intent owner records `role="owner"`; a person overrides with `judge="human"`, which needs `by` and
 `evidence`. A gate that must not take a person's written claim on trust names a verifier that checks the evidence at its source (a
 decision system, a signed commit); with none, a person's rating with `by` and `evidence` counts:
@@ -47,6 +48,6 @@ owner = "human"                            # this gate needs a person's decision
 Or write `by=human` on the cascade's tier 1 stage to require a person there only (it also needs the `verifier`). A configuration the
 tiers cannot be read under is refused by `tier_allowed` and `stage_allowed` with the reason, never raised.
  The questions and weights
-alone are `esoi.tier_one_solution_questions(loaded_registry, solution_id)`. A person's explicit choice is a rating of 1.
+alone are `esoi.tier_one_solution_questions(loaded_registry, solution_id)`. An explicit choice is `esoi.tier_one_choose`, never a top rating.
 
 Policy beyond the cascade (a study clock, a freeze) belongs to the program: it calls `tier_allowed` and adds its own refusals.
