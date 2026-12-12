@@ -55,12 +55,6 @@ allow_mailboxes = ["joshuamonkey", "joshuaamathias"]
 # the message of e8f20a6 (2026-11-11), and the author's work address on the first commit 8a03b6b (2026-10-17); reviewed 2026-12-11.
 accepted_commits = ["e8f20a6568", "8a03b6be0e"]
 
-[tier_one]
-# Who may vouch for a person's tier 1 rating here. Only the owner, or an AI acting on his own prompt, may edit this repository (CLAUDE.md), and
-# its tiers gate no irreversible act, so written evidence in a committed rating is taken on trust. A program that gates a study or a release
-# names a verifier that checks the evidence at its source instead.
-verifier = "esoi.optimization.leaderboard.tier_one:accept_evidence"
-
 [records]
 # This repository keeps each solution's records beside its code (docs/reference/records-beside-code.md): the package folder holds the
 # root and the four containers, and each container (understanding, structure, optimization, runtime) is a sub-intent with its own

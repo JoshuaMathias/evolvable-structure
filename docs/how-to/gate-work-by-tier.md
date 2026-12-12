@@ -30,10 +30,10 @@ What is refused, so a gate built on it fails closed:
 - a solution whose `authoritative_metric_id` has no readable cascade.
 
 Tier 1: show the rater `esoi.tier_one_brief(cfg, metric_id, arm)`, then record the score with
-`esoi.record_tier_one(cfg, metric_id, arm, score, judge="ai" | "owner" | "human", by=..., note=..., evidence=...)`. A person's
-rating needs `by` and `evidence`, and counts only when the project names a verifier that accepts it; with none, no person's rating
-counts. A gate that must not take a written claim on trust names a verifier that checks the evidence at its source (a decision
-system, a signed commit); a project that trusts written evidence names `esoi.optimization.leaderboard.tier_one:accept_evidence`:
+`esoi.record_tier_one(cfg, metric_id, arm, score, judge="ai" | "human", role="owner" | "rater", by=..., note=..., evidence=...)`.
+Usually an AI acting as the intent owner records `role="owner"`; a person overrides with `judge="human"`, which needs `by` and
+`evidence`. A gate that must not take a person's written claim on trust names a verifier that checks the evidence at its source (a
+decision system, a signed commit); with none, a person's rating with `by` and `evidence` counts:
 
 ```toml
 [tier_one]

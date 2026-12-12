@@ -183,18 +183,23 @@ so a cascade that should gate work writes one on every stage, the final one incl
 none). An expired or stale result counts as not run. Stages that share a tier gate each other in order: a stage may run only when
 every stage before it passed. A solution that names an `authoritative_metric_id` is gated by that metric alone.
 
-**Tier 1** is the intent owner's perspective with the full specification in view. `esoi.tier_one_brief(cfg, metric_id, arm)` gives
-the rater the intent, the solution with its problems and ideals, the record rated, the questions with their weights and the scale,
-and the corrections people made to earlier AI ratings of the metric, so an AI rater learns from them. A rating is recorded with
-`esoi.record_tier_one(cfg, metric_id, arm, score, judge="ai" | "owner" | "human")` in `tier_one_ratings.csv` beside the results
-log, with the digest of the record rated: it counts only while that record is unchanged. A person's rating is a correction kept
-beside the AI's, never over it, and the newest person's rating counts. Since anyone can write `owner` in a file, a person's rating
-names who rated (`by`) and where their own words are (`evidence`: a decision id, a link, a commit), and counts only when the
-project's verifier accepts it (`[tier_one] verifier = "module:function"` in `esoi.toml`, or `[tool.esoi.tier_one]`). With no
-verifier, no person's rating counts; a project that takes written evidence on trust names
-`esoi.optimization.leaderboard.tier_one:accept_evidence`. Tier 1 passes when the counted rating clears the idea stage's
-`min-pass-rate`, or, with none written, when a person chose the implementation explicitly (a rating of 1). It is overridden only by
-a higher tier that passed: a failing result above it does not override an owner's rejection.
+**Tier 1** is the intent owner's perspective with the full specification in view. In most work an AI acts as the intent owner and
+makes the call; a person can override it. `esoi.tier_one_brief(cfg, metric_id, arm)` gives the rater the intent, the solution with
+its problems and ideals, the record rated, the questions with their weights and the scale, and the overrides people made to
+earlier AI ratings of the metric, so the AI learns from them. A rating is recorded with
+`esoi.record_tier_one(cfg, metric_id, arm, score, judge="ai" | "human", role="owner" | "rater", by=..., evidence=...)` in
+`tier_one_ratings.csv` beside the results log, with the digest of the record rated: it counts only while that record is unchanged.
+Tier 1 passes when the counted rating clears the idea stage's `min-pass-rate`, or, with none written, when the owner chose the
+implementation explicitly (a rating of 1 in the `owner` role, an AI's or a person's). It is overridden only by a higher tier that
+passed: a failing result above it does not override the owner's rejection.
+
+**Whose judgement it is.** Every judgement recorded for a metric, a tier 1 rating or a correction of a case, carries the same
+provenance, so what came from a person and what came from an AI are always told apart (`esoi.optimization.leaderboard.provenance`):
+`judge` (`ai` or `human`), `role` (`owner` or `rater`), `by`, `evidence` and `date`. A person's judgement overrides an AI's and
+counts when it names who (`by`) and where their own words are (`evidence`). A program that must not take a written claim on trust,
+such as a study's policy gate, names a verifier that checks a person's evidence at its source (`[tier_one] verifier =
+"module:function"` in `esoi.toml` or `[tool.esoi.tier_one]`); only an answer of exactly `(True, ...)` accepts.
+`provenance.counts(rows)` says how much came from people and how much from an AI.
 
 **Stopping and who performs a stage.** `stop=failure`, `stop=failures:N` (after N failing cases), `stop=failure-if-one` or
 `stop=never` overrides the stop default. `by=ai`, `by=human` or `by=both` says who performs a stage; `esoi cascade` shows it. A recorded run (`esoi run --record`)
@@ -218,13 +223,12 @@ solution. It needs no command and no `solution_ids`. Where recursion stops depen
 - A solution that calls no model stops at a single metric, with no metric's metric.
 
 Owners and people also improve a metric through its dataset, by labelling cases and choosing which cases count. They record it in
-`case_corrections.csv` beside the component's cases, one row per correction (`case_id,field,value,by,evidence,date`): a `field`
+`case_corrections.csv` beside the component's cases, one row per correction (`case_id,field,value,judge,role,by,evidence,date`,
+the standard provenance above, so an AI's relabelling and a person's are told apart): a `field`
 (dotted for a nested one, such as `expect.eq.answer`) takes the person's `value` when the cases load, and `field=include` with
 `no` takes a case out of the metric. The labels as written stay in the case file, so the AI's labels and the people's corrections
-are both kept (`case_corrections.pairs` lists them side by side for whatever learns to label better). A correction counts only
-when the project's verifier of a person's word accepts its evidence (`[tier_one] verifier`, as for tier 1 ratings; with none, no
-correction applies), so no process can drop a failing case to pass a tier, and `esoi.tier_status` lists the cases people took out.
-A correction names a field the case already has; one that adds a field says so with a leading `+`. The file is part of the case
+are both kept (`case_corrections.pairs` lists them side by side for whatever learns to label better). A person's correction counts
+under the same rule as any person's judgement, and `esoi.tier_status` lists the cases taken out. A correction names a field the case already has; one that adds a field says so with a leading `+`. The file is part of the case
 set, so a correction stales every result recorded before it; a row that fails any of this stops the run.
 Advisory rule S62 informs where the
 records depart from this default, and when the owner has not rated a metric a metric's metric names; it never fails the check.

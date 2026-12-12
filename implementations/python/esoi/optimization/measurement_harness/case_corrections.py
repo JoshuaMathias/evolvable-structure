@@ -3,17 +3,18 @@ labeling or dataset choice"), recorded apart from the labels an AI wrote.
 
 A component may keep ``case_corrections.csv`` beside its cases, one row per correction:
 
-    case_id,field,value,by,evidence,date
-    c12,expect.eq.answer,Paris,the intent owner,decision d-41,2026-12-11
-    c19,include,no,the intent owner,decision d-42,2026-12-11
+    case_id,field,value,judge,by,evidence,date
+    c12,expect.eq.answer,Paris,owner,the intent owner,decision d-41,2026-12-11
+    c19,include,no,owner,the intent owner,decision d-42,2026-12-11
 
 * **Labelling.** ``field`` names a field of the case, dotted for a nested one (``expect.eq.answer``); ``value`` is JSON when it reads as JSON,
   else the text. The correction replaces that field when the cases load, and the case says who corrected it (``corrected_by``).
 * **Choice.** ``field=include`` with ``value=no`` takes a case out of the metric; ``yes`` puts back one a person took out before.
-* A row counts only with ``by`` (who) and ``evidence`` (where their own words are) that the project's verifier of a person's word accepts
-  (``[tier_one] verifier``, the same one tier 1 ratings need; with none configured, no correction applies). A row that fails, names a case
-  that does not exist, or names a field the case does not have stops the run with the reason, since a silent half-applied dataset would
-  mismeasure every arm. A correction that adds a field the case lacks says so with ``field`` prefixed ``+`` (``+expect.contains``).
+* Every row says whose judgement it is, the standard way (``provenance``: ``judge`` ``ai``, ``owner`` or ``human``, ``by``, ``evidence``,
+  ``date``), so the labels people gave and the ones an AI gave stay told apart. A person's row counts when it names who and where their words
+  are, and passes the project's verifier when one is named (``[tier_one] verifier``). A row that fails, names a case that does not exist, or
+  names a field the case does not have stops the run with the reason, since a silent half-applied dataset would mismeasure every arm. A
+  correction that adds a field the case lacks says so with ``field`` prefixed ``+`` (``+expect.contains``).
 * The file is part of the case set (``case_identity.cases_files``), so a correction stales every result recorded before it, as a changed case
   would. The original labels stay in the case file, so the AI's labels and the people's corrections are both kept, and ``pairs`` lists them
   side by side for whatever learns to label better."""
@@ -26,7 +27,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 FILE = "case_corrections.csv"
-FIELDS = ("case_id", "field", "value", "by", "evidence", "date")
+FIELDS = ("case_id", "field", "value", "judge", "by", "evidence", "date", "role")   # judge, by, evidence, date: the standard provenance (leaderboard.provenance)
 INCLUDE = "include"
 
 
@@ -79,10 +80,10 @@ def put(case: Dict[str, Any], dotted: str, value: Any) -> None:
     target[keys[-1]] = value
 
 
-def apply(cases: List[Dict[str, Any]], rows: List[Dict[str, str]], config=None) -> List[Dict[str, Any]]:
-    """The cases with people's corrections applied in file order and the cases a person took out left out. The input is not changed. Each
-    row must pass the project's verifier of a person's word (``tier_one.verified``) when ``config`` is given."""
-    from esoi.optimization.leaderboard import tier_one
+def apply(cases: List[Dict[str, Any]], rows: List[Dict[str, str]], config) -> List[Dict[str, Any]]:
+    """The cases with the recorded corrections applied in file order and the cases taken out left out. The input is not changed. Every row
+    says whose judgement it is (``provenance``); a person's must count (``provenance.verified``, which reads the project's verifier from ``config``)."""
+    from esoi.optimization.leaderboard import provenance
     if not rows:
         return cases
     out = [copy.deepcopy(c) for c in cases]
@@ -90,12 +91,12 @@ def apply(cases: List[Dict[str, Any]], rows: List[Dict[str, str]], config=None) 
     left_out = set()
     for number, row in enumerate(rows, 2):
         case_id, field = (row.get("case_id") or "").strip(), (row.get("field") or "").strip()
-        if not ((row.get("by") or "").strip() and (row.get("evidence") or "").strip()):
-            raise CorrectionError(f"{FILE} line {number}: a correction names who made it (by) and where their words are (evidence)")
-        if config is not None:
-            ok, why = tier_one.verified(config, row)
+        if (missing := provenance.problem(row)):
+            raise CorrectionError(f"{FILE} line {number}: {missing}")
+        if provenance.is_person(row):
+            ok, why = provenance.verified(config, row)
             if not ok:
-                raise CorrectionError(f"{FILE} line {number}: the person's word is not verified: {why}")
+                raise CorrectionError(f"{FILE} line {number}: the person's word does not count: {why}")
         adds = field.startswith("+")
         field = field.lstrip("+")
         if case_id not in by_id or not field:
@@ -111,8 +112,9 @@ def apply(cases: List[Dict[str, Any]], rows: List[Dict[str, str]], config=None) 
         else:
             put(case, field, parsed(row.get("value") or ""))
         case.setdefault("corrected_by", [])
-        if row["by"].strip() not in case["corrected_by"]:
-            case["corrected_by"].append(row["by"].strip())
+        mark = f"{row['judge'].strip()}: {(row.get('by') or '').strip() or 'unnamed'}"
+        if mark not in case["corrected_by"]:
+            case["corrected_by"].append(mark)
     return [c for c in out if str(c.get("id")) not in left_out]
 
 
@@ -124,7 +126,7 @@ def pairs(cases: List[Dict[str, Any]], rows: List[Dict[str, str]]) -> List[Tuple
 
 
 def left_out(rows: List[Dict[str, str]]) -> List[str]:
-    """The case ids people took out of the metric, after every include row in file order."""
+    """The case ids taken out of the metric, after every include row in file order."""
     out: Dict[str, bool] = {}
     for r in rows:
         if (r.get("field") or "").strip() == INCLUDE:

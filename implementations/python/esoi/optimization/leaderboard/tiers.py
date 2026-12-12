@@ -15,8 +15,9 @@ A tier is a quality gate. A stage is passed when its result clears an absolute b
 other condition its gate states: ``competitive`` means no other implementation has a strictly better comparable result at the stage, and
 ``inherits`` means the foundation's stage passed. A stage that states no absolute bar is never passed, whatever its result, and the reason
 says so: a cascade that should gate work writes one. Tier 1 is passed when the rating that counts clears the idea stage's
-``min-pass-rate``, or, with none written, when a person chose it explicitly (a rating of 1). Tier 1 is the owner's preference and is
-overridden only by a higher tier that passed. A tier is passed when every stage of it passed, in order.
+``min-pass-rate``, or, with none written, when the intent owner chose it explicitly (a rating of 1 in the owner role; the owner is usually
+an AI acting for the intent). A person's rating overrides an AI's. Tier 1 is the owner's preference and is overridden only by a higher tier
+that passed. A tier is passed when every stage of it passed, in order.
 
 A run stopped by its stage's stop rule (``stops_on_failure``: by default at tier 4 while one implementation is under consideration) is
 recorded apart (``results_log.is_stopped``) and is never a stage's result, so its stage is not passed.
@@ -183,16 +184,16 @@ def stage_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
 def tier_one_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
     """Tier 1: the counted rating clears the idea stage's floor (with none, only a person's explicit choice, a rating of 1, passes); else a
     higher tier that passed overrides it."""
-    from esoi.optimization.leaderboard import tier_one
+    from esoi.optimization.leaderboard import provenance, tier_one
     stage = c.stages[index]
     rating, why = tier_one.counted(c.config, c.metric.get("metric_id", ""), arm, c.loaded)
     if rating is not None:
         value = float(rating.get("score") or 0)
-        explicit = rating.get("judge") in tier_one.PEOPLE and value >= 1
+        explicit = provenance.is_owner(rating) and value >= 1   # the owner's explicit choice, an AI's or a person's
         if (stage.min_pass_rate is not None and value >= stage.min_pass_rate) or explicit:
             return True, ""
         why = (f"its tier 1 score {value:g} ({rating.get('judge')}) is below {stage.min_pass_rate:g}" if stage.min_pass_rate is not None else
-               "the idea stage writes no min-pass-rate, so only a person's explicit choice (a rating of 1) passes it")
+               "the idea stage writes no min-pass-rate, so only the owner's explicit choice (a rating of 1 in the owner role) passes it")
     higher = next((i for i in range(index + 1, len(c.stages)) if c.tiers[i] and c.tiers[i] > 1 and not c.stages[i].unrun
                    and stage_passed(c, arm, i)[0]), None)
     if higher is not None:

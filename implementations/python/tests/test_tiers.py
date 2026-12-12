@@ -94,7 +94,7 @@ def test_a_person_correction_counts_over_the_ai_and_a_rating_goes_stale_with_its
     tier_one.record(cfg, METRIC, "shout", 0.9, judge="owner", by="the intent owner", note="loud is the point", evidence="decision d-1")
     tier_one.record(cfg, METRIC, "shout", 0.1, judge="ai")
     rating, _ = tier_one.counted(cfg, METRIC, "shout")
-    assert (rating["score"], rating["judge"]) == ("0.9", "owner")
+    assert (rating["score"], rating["judge"], rating["role"]) == ("0.9", "human", "owner")
     assert tier_one.corrections(cfg, METRIC) == [dict(metric_id=METRIC, impl="shout", ai="0.2", person="0.9", by="the intent owner",
                                                     note="loud is the point")]
     assert "AI 0.2, the intent owner 0.9" in tier_one.brief(cfg, METRIC, "shout")       # the next AI rater sees the correction
@@ -134,7 +134,7 @@ def test_tier_one_needs_a_floor_or_an_explicit_choice_and_only_a_passed_higher_t
     assert status.passed == 4 and "overridden by whole" in status.stages[0][2]       # no rating, but a passed higher tier overrides it
     edit_implementation(cfg, "greet", description="A greeting not built yet.")
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
-    tier_one.record(cfg, METRIC, "greet", 1, judge="human", note="explicit choice", by="a person", evidence="decision d-3")
+    tier_one.record(cfg, METRIC, "greet", 1, judge="human", role="owner", note="explicit choice", by="a person", evidence="decision d-3")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
     assert not tiers.tier_allowed(cfg, SOLUTION, 4, "greet")[0]
 
@@ -212,21 +212,25 @@ def test_metric_recursion_follows_the_solutions_determinism(cfg):
     assert any("gone" in n for n in mine) and any("tier(s) 2" in n for n in mine) and any("not rated" in n for n in mine)
 
 
-def test_a_persons_rating_counts_only_with_a_configured_verifier_that_accepts_its_evidence(cfg, tmp_path, monkeypatch):
+def test_a_persons_rating_counts_with_who_and_evidence_and_a_named_verifier_can_refuse_it(cfg, tmp_path, monkeypatch):
+    from esoi.optimization.leaderboard import provenance
     from esoi.structure.intent_registry import config as config_module
     set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass]")
     with pytest.raises(ValueError):
-        tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="anyone", evidence="x")    # no verifier: fails closed
-    assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
-    (tmp_path / "approvals_probe.py").write_text("def verify(config, row):\n    return row['evidence'] == 'decision d-1', 'not a known decision'\n")
+        tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="anyone")              # no evidence of the person's words
+    tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="the owner", evidence="message of 2026-12-11")
+    assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                             # recorded human input counts by default
+    assert tier_one.read_ratings(cfg)[-1]["judge"] == "human" and tier_one.read_ratings(cfg)[-1]["role"] == "owner"
+    tier_one.record(cfg, METRIC, "shout", 0.4, judge="ai", by="a rater")
+    assert provenance.counts(tier_one.read_ratings(cfg)) == {"person": 1, "ai": 1}      # who judged is tracked
+    (tmp_path / "approvals_probe.py").write_text("def verify(config, row):\n    return (row['evidence'] == 'decision d-1', 'not a known decision')\n")
     monkeypatch.syspath_prepend(str(tmp_path))
     cfg.source.write_text(cfg.source.read_text() + '\n[tier_one]\nverifier = "approvals_probe:verify"\n')
-    cfg = config_module.load(cfg.source)                                            # the table loads with the configuration
+    cfg = config_module.load(cfg.source)                                                # a gate that must not take written claims on trust
     assert cfg.tier_one == {"verifier": "approvals_probe:verify"}
+    assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                         # its verifier refuses the earlier rating
     with pytest.raises(ValueError):
         tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="anyone", evidence="decision d-9")
-    with pytest.raises(ValueError):
-        tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="anyone")          # no evidence
     tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="the owner", evidence="decision d-1")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
 
@@ -271,4 +275,15 @@ def test_a_verifier_that_answers_anything_but_true_refuses(cfg, tmp_path, monkey
     cfg.tier_one = {"verifier": "loose_probe:verify"}
     with pytest.raises(ValueError):
         tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="anyone", evidence="x")
-    assert tier_one.verified(cfg, {"evidence": "x"}) == (False, "the verifier answered 'no', not (True, why)")
+    assert tier_one.verified(cfg, {"judge": "human", "by": "anyone", "evidence": "x"}) == (False, "the verifier answered 'no', not (True, why)")
+
+
+def test_an_ai_acting_as_owner_decides_tier_one_and_a_person_overrides_it(cfg):
+    cfg.tier_one = {}
+    set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass]")
+    tier_one.record(cfg, METRIC, "greet", 1, judge="ai", role="owner", by="the AI acting as intent owner")
+    assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                             # the AI as owner chose it
+    tier_one.record(cfg, METRIC, "greet", 0.2, judge="human", role="owner", by="the owner", evidence="message m-7")
+    assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                         # the person's override counts
+    tier_one.record(cfg, METRIC, "shout", 1, judge="ai", by="an AI rater")              # a rater's 1 is not the owner's choice
+    assert not tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0] or tiers.passed_tier(cfg, SOLUTION, "shout") is not None

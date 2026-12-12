@@ -235,25 +235,29 @@ def test_people_correct_and_choose_cases_apart_from_the_written_labels(tmp_path,
     cfg, score = make(tmp_path, "rl_corrected")
     folder = cfg.evaluation / "rl_corrected"
     before = case_identity.cases_digest("rl_corrected", cfg.evaluation)
-    (folder / "case_corrections.csv").write_text("case_id,field,value,by,evidence,date\n"
-                                                 "C2,expect.eq.n,0,the owner,decision d-1,2026-12-11\n"
-                                                 "C3,include,no,the owner,decision d-2,2026-12-11\n")
-    with pytest.raises(case_corrections.CorrectionError):
-        case_loading.load_cases("rl_corrected", cfg)                                        # no verifier of a person's word: nothing applies
-    cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
+    (folder / "case_corrections.csv").write_text("case_id,field,value,judge,by,evidence,date\n"
+                                                 "C2,expect.eq.n,0,owner,the owner,decision d-1,2026-12-11\n"
+                                                 "C3,include,no,owner,the owner,decision d-2,2026-12-11\n")
     assert case_identity.cases_digest("rl_corrected", cfg.evaluation) != before           # results recorded before go stale
     cases = case_loading.load_cases("rl_corrected", cfg)
-    assert [c["id"] for c in cases] == ["C1", "C2"] and cases[1]["expect"]["eq"]["n"] == 0 and cases[1]["corrected_by"] == ["the owner"]
+    assert [c["id"] for c in cases] == ["C1", "C2"] and cases[1]["expect"]["eq"]["n"] == 0 and cases[1]["corrected_by"] == ["owner: the owner"]
     assert case_corrections.pairs(case_loading.written_cases("rl_corrected", cfg), case_corrections.read(folder)) == [
         ("C2", "expect.eq.n", 2, 0, "the owner")]                                           # the written label is kept beside the correction
     _, rows, _ = run(cfg, score, "rl_corrected", "--keep-going")
     assert [r["ok"] for r in rows] == [True, True]                                          # C2 now expects what the arm returns
     assert case_corrections.left_out(case_corrections.read(folder)) == ["C3"]
-    (folder / "case_corrections.csv").write_text("case_id,field,value,by,evidence,date\nC2,expect.eq.n,0,,,\n")
+    (folder / "case_corrections.csv").write_text("case_id,field,value,judge,by,evidence,date\nC2,expect.eq.n,0,owner,,,\n")
     with pytest.raises(case_corrections.CorrectionError):
         case_loading.load_cases("rl_corrected", cfg)
-    (folder / "case_corrections.csv").write_text("case_id,field,value,by,evidence,date\nC2,expect.eq.nn,0,the owner,decision d-3,2026-12-11\n")
+    (folder / "case_corrections.csv").write_text("case_id,field,value,judge,by,evidence,date\nC2,expect.eq.nn,0,owner,the owner,decision d-3,2026-12-11\n")
     with pytest.raises(case_corrections.CorrectionError):
         case_loading.load_cases("rl_corrected", cfg)                                        # a mistyped field is refused, never added
-    (folder / "case_corrections.csv").write_text("case_id,field,value,by,evidence,date\nC2,+expect.note,\"\"\"checked\"\"\",the owner,decision d-4,2026-12-11\n")
+    (folder / "case_corrections.csv").write_text("case_id,field,value,judge,by,evidence,date\nC2,+expect.note,\"\"\"checked\"\"\",owner,the owner,decision d-4,2026-12-11\n")
     assert case_loading.load_cases("rl_corrected", cfg)[1]["expect"]["note"] == "checked"   # adding a field says so with +
+    (folder / "case_corrections.csv").write_text("case_id,field,value,judge,by,evidence,date\nC1,expect.eq.n,5,ai,a labeller,,2026-12-11\n")
+    assert case_loading.load_cases("rl_corrected", cfg)[0]["corrected_by"] == ["ai: a labeller"]   # an AI's label is applied and marked as the AI's
+    (folder / "case_corrections.csv").write_text("case_id,field,value,judge,by,evidence,date\nC1,expect.eq.n,5,,a labeller,,2026-12-11\n")
+    with pytest.raises(case_corrections.CorrectionError):
+        case_loading.load_cases("rl_corrected", cfg)                                        # every row says whose judgement it is
+    with pytest.raises(TypeError):
+        case_corrections.apply([], [])                                                      # config is required

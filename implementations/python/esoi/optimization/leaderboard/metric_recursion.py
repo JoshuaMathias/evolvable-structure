@@ -89,9 +89,10 @@ def evaluator_notes(config, loaded, m, by_id, tier_one, load_stages, label, stag
     if above:
         out.append((mid, f"it evaluates metrics, and by default that stops at tier 1 (the intent owner's rating), yet it has tier(s) "
                          f"{', '.join(above)}; keep them only when they are worth their cost"))
-    unrated = [t for t in measures(m) if t in by_id and not any(r.get("judge") in tier_one.PEOPLE and tier_one.verified(config, r)[0]
+    from esoi.optimization.leaderboard import provenance
+    unrated = [t for t in measures(m) if t in by_id and not any(provenance.is_owner(r) and provenance.verified(config, r)[0]
                                                               for r in tier_one.read_ratings(config) if r.get("metric_id") == mid and r.get("impl") == t)]
     if unrated:
-        out.append((mid, f"the intent owner has not rated {', '.join(unrated)} yet (tier 1: esoi.tier_one_brief, then "
-                         "esoi.record_tier_one with judge=owner)"))
+        out.append((mid, f"the intent owner (an AI acting as owner, or a person) has not rated {', '.join(unrated)} yet (tier 1: "
+                         "esoi.tier_one_brief, then esoi.record_tier_one with role=owner)"))
     return out

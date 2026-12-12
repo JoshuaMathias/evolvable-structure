@@ -1,0 +1,99 @@
+"""Whose judgement a record holds: the one standard way ESOI tracks what came from a person and what came from an AI (the skill's principle 10:
+"human input and corrections are recorded separately and learned from").
+
+In most work an AI acts as the intent owner and makes the decisions; a person can override any of them. Every judgement recorded for a metric
+(a tier 1 rating, ``tier_one``; a correction or choice of a case, ``case_corrections``) carries the same cells:
+
+* ``judge``: who judged, ``ai`` or ``human`` (the line between AI and human input is always kept);
+* ``role``: in what capacity, ``owner`` (deciding for the intent, which an AI usually does) or ``rater`` (an assessment the owner weighs);
+* ``by``: who, by name or role, or the AI and what it judged from;
+* ``evidence``: for a person, where their own words are (a decision id, a link, a commit, a message); for an AI, optional;
+* ``date``.
+
+A person's judgement counts over an AI's (the override), when it names ``by`` and ``evidence``: recorded human input is never ignored by default.
+A program that must not take a written claim on trust (a study's policy gate, a release gate) names a verifier that checks a person's evidence at
+its source:
+
+    [tier_one]
+    verifier = "mypackage.approvals:verify"   # verify(config, row) -> (True, "") or (False, why)
+
+Only an answer of exactly ``(True, ...)`` accepts. A row written before ``role`` existed with ``judge=owner`` reads as a person acting as owner.
+``counts`` says how much of a set of records came from people and how much from an AI."""
+from __future__ import annotations
+
+from typing import Dict, Iterable, Tuple
+
+JUDGES = ("ai", "human")
+ROLES = ("owner", "rater")
+LEGACY = {"owner": ("human", "owner")}   # judge=owner, from before role existed
+PEOPLE = ("human", "owner")              # judge values that mean a person (owner only in older rows)
+
+
+def judge_of(row: Dict[str, str]) -> str:
+    judge = (row.get("judge") or "").strip()
+    return LEGACY[judge][0] if judge in LEGACY else judge
+
+
+def role_of(row: Dict[str, str]) -> str:
+    """The capacity of the judgement: its ``role``, else ``owner`` for an older ``judge=owner`` row, else ``rater``."""
+    role = (row.get("role") or "").strip()
+    if role:
+        return role
+    judge = (row.get("judge") or "").strip()
+    return LEGACY[judge][1] if judge in LEGACY else "rater"
+
+
+def is_person(row: Dict[str, str]) -> bool:
+    return judge_of(row) == "human"
+
+
+def is_owner(row: Dict[str, str]) -> bool:
+    return role_of(row) == "owner"
+
+
+def problem(row: Dict[str, str]) -> str:
+    """What is missing from a record's provenance, or an empty string."""
+    if judge_of(row) not in JUDGES:
+        return f"judge {(row.get('judge') or '').strip()!r} is not one of {', '.join(JUDGES)}"
+    if role_of(row) not in ROLES:
+        return f"role {(row.get('role') or '').strip()!r} is not one of {', '.join(ROLES)}"
+    if is_person(row) and not ((row.get("by") or "").strip() and (row.get("evidence") or "").strip()):
+        return "a person's judgement names who (by) and where their own words are (evidence)"
+    return ""
+
+
+def verifier(config):
+    """The project's verifier of a person's word (``[tier_one] verifier``, ``module:function``, from the loaded configuration), or ``None``."""
+    import importlib
+    name = str((getattr(config, "tier_one", None) or {}).get("verifier") or "").strip()
+    if not name:
+        return None
+    module, _, function = name.partition(":")
+    return getattr(importlib.import_module(module), function)
+
+
+def verified(config, row: Dict[str, str]) -> Tuple[bool, str]:
+    """Whether a person's judgement counts: it names ``by`` and ``evidence``, and the project's verifier, when it names one, answers ``(True, ...)``.
+    An AI's judgement needs no verifying: it is marked as the AI's and a person's overrides it."""
+    if not is_person(row):
+        return True, ""
+    if not (row.get("evidence") or "").strip():
+        return False, "it has no evidence of the person's own words"
+    if not (row.get("by") or "").strip():
+        return False, "it does not say who (by)"
+    check = verifier(config) if config is not None else None
+    if check is None:
+        return True, ""
+    answer = check(config, row)
+    if isinstance(answer, tuple) and len(answer) == 2 and answer[0] is True:
+        return True, ""
+    why = answer[1] if isinstance(answer, tuple) and len(answer) == 2 else f"the verifier answered {answer!r}, not (True, why)"
+    return False, str(why or "the verifier refused it")
+
+
+def counts(rows: Iterable[Dict[str, str]]) -> Dict[str, int]:
+    """``{"person": n, "ai": n}``: how many of the records came from people and how many from an AI."""
+    found = {"person": 0, "ai": 0}
+    for row in rows:
+        found["person" if is_person(row) else "ai"] += 1
+    return found
