@@ -771,10 +771,10 @@ def specification_brief(config, loaded, metric: Dict[str, str], arm: str, owner_
     lines = ["# Tier 1 rating", f"Metric: {metric.get('metric_id')}: {metric.get('purpose', '')}",
              perspective_line(config, metric, rated, perspective), "",
              f"Rated record ({entity}): " + json.dumps({k: v for k, v in rated.items() if v}, ensure_ascii=False)]
-    lines += [f"Linked {kind} {row.get(dict(ENTITY_KEYS)[kind])} ({row.get('name', '')}): " + " ".join(row[f].strip() for f in GIST[kind] if (row.get(f) or "").strip())
+    lines += [f"Connected {kind} {row.get(dict(ENTITY_KEYS)[kind])} ({row.get('name', '')}): " + " ".join(row[f].strip() for f in GIST[kind] if (row.get(f) or "").strip())
               for kind, row in linked_records(config, loaded, entity, rated)]
     asks = [r for r in records.load_template().get(entity, []) if r.get("group") == "specify"]
-    lines += ["", f"The template's questions for a {entity}:"] + [f"- {r['field_key']}: {one_liner.guidance(r)}" for r in asks]
+    lines += ["", f"The template's prompt for each field of a {entity}:"] + [f"- {r['field_key']}: {one_liner.guidance(r)}" for r in asks]
     lines += ["", "The owner's own words", owner_words.strip() or "none given"]
     lines += ["", "The scale:", scale.text(), "", "Questions (weight):"]
     lines += [f"- ({w:.3f}) {q}" for _, q, w in asked_for(config, loaded, metric)]

@@ -44,7 +44,7 @@ def test_the_scale_parses_and_its_questions_name_this_repositorys_own_records():
     assert scale.phrase("n/a") == "Unknown" and [dict(scale.area_levels)[a][0][0] for a in scale.areas] == [0.0, 0.0, 0.0]
     assert [scale.phrase(v, "Precision") for v in scale.values] == ["Wrong", "Mostly off", "Partly off", "Loosely right", "Exact"]
     assert [scale.phrase(v, "Efficiency") for v in scale.values] == ["Hollow", "Thin", "Uneven", "Dense", "Distilled"]
-    assert scale.meaning(1, "Efficiency") == "every word carries meaning, and no fewer words could say the same" and scale.meaning(1) == "it has the quality throughout, and nothing remains to improve"
+    assert all(scale.meaning(v, area) != scale.meaning(v) for v in scale.values for area in scale.areas)   # each area describes every value itself
     assert "intent lost in its specification" in scale.questions[1][0].lower()
     assert "exact specification" in scale.questions[2][0].lower()
 
@@ -106,7 +106,7 @@ def test_the_brief_holds_the_owners_words_the_links_and_the_template_questions(s
     assert "The owner's own words\nI want every greeting" in text
     assert "The owner's own words\nnone given" in interface.brief(cfg, solution)
     assert "the reason quotes the words in the rated record that hold it at its level" in text
-    assert "Linked problem" in text or "Linked ideal" in text
+    assert "Connected problem" in text or "Connected ideal" in text
     for row in records.load_template()["solution"]:
         if row["group"] == "specify":
             assert row["question"] in text
