@@ -1,9 +1,8 @@
-"""Archived implementations: the arms no longer under consideration (``archived`` on ``implementations.csv``, ``records.is_archived``).
+"""Archived implementations: the ones no longer under consideration (``archived`` on ``implementations.csv``, ``records.is_archived``).
 
-The cascade's decision, the tiers and the stale rerun plan leave them out, and rule S33 reports a solution whose ``selected`` is archived. An
-arm is matched by name: it is archived when every implementation record naming it is archived, so an archived arm of one solution does not hide
-an active arm of the same name elsewhere. The tiers decide per solution instead (``tiers.resolve``), so a gate never takes another solution's
-record for this one's. A new implementations.csv file appears here in a later process (the file list is found once per process)."""
+The tiers refuse them, decided per solution (``tiers.resolve``). The cascade's choice, rule S10 and the stale rerun plan leave out an arm of a
+component when every implementation record naming that arm, among the solutions whose metrics run the component, is archived
+(``component_archived``); rule S33 reports a solution whose ``selected`` is archived. Records are read again whenever a record file changes."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -11,8 +10,7 @@ from typing import Dict, FrozenSet, Optional, Tuple
 
 from esoi.structure.intent_registry.records import is_archived
 
-KNOWN: Dict[Tuple[str, Tuple], FrozenSet[str]] = {}   # (project root, records signature) -> archived arm names
-FILES: Dict[str, Tuple[str, ...]] = {}                 # project root -> its implementations.csv files, found once per process
+KNOWN: Dict[Tuple, FrozenSet[str]] = {}   # (project root, component, records signature) -> archived arm names
 
 
 def arm_of(implementation_id: str) -> str:
@@ -26,24 +24,41 @@ def from_rows(rows) -> FrozenSet[str]:
     return frozenset(archived - active - {""})
 
 
-def signature(config) -> Tuple:
-    """What the records of the project look like on disk: each implementations file and when it changed."""
-    key = str(config.root)
-    if key not in FILES:
-        roots = [p for p in (getattr(config, "structure", None), config.root / config.package_dir) if p and p.exists()]
-        FILES[key] = tuple(sorted({str(p) for root in roots for p in root.rglob("implementations.csv")}))
-    return tuple((path, Path(path).stat().st_mtime_ns if Path(path).exists() else 0) for path in FILES[key])
+def signature(config, name: str = "implementations.csv") -> Tuple:
+    """Each record file of that name in the project and when it changed (found afresh on every call, a few milliseconds)."""
+    roots = [p for p in (getattr(config, "structure", None), config.root / config.package_dir) if p and p.exists()]
+    found = sorted({p for root in roots for p in root.rglob(name)})
+    return tuple((str(p), p.stat().st_mtime_ns) for p in found)
+
+
+def owners_of(config, loaded, component: str) -> set:
+    """The solutions whose metrics run ``component``."""
+    from esoi.structure.intent_registry.registry import harness_arms
+    from esoi.structure.intent_registry.tables import ids
+    return {sid for m in loaded.metrics if component in [c for c, _ in harness_arms(config, m.get("command", ""))]
+            for sid in ids(m.get("solution_ids", ""))}
+
+
+def component_archived(config, component: str, loaded=None) -> FrozenSet[str]:
+    """The archived arm names of a component, from the records of the solutions whose metrics run it."""
+    key = (str(config.root), component, signature(config))
+    if loaded is not None or key not in KNOWN:
+        from esoi.structure.intent_registry import registry as registry_module
+        records = loaded or registry_module.load(config)
+        owners = owners_of(config, records, component)
+        found = from_rows([r for r in records.implementations if r.get("solution_id") in owners])
+        if loaded is not None:
+            return found
+        KNOWN[key] = found
+    return KNOWN[key]
 
 
 def archived_arms(config, loaded=None) -> FrozenSet[str]:
-    """The archived arm names of the project, read from the records (``loaded`` when given) and remembered until the records change."""
-    if loaded is not None:
-        return from_rows(loaded.implementations)
-    key = (str(config.root), signature(config))
-    if key not in KNOWN:
+    """Every archived arm name of the project (an arm is archived when every record naming it is): for the stale rerun plan and rule S33."""
+    if loaded is None:
         from esoi.structure.intent_registry import registry as registry_module
-        KNOWN[key] = from_rows(registry_module.load(config).implementations)
-    return KNOWN[key]
+        loaded = registry_module.load(config)
+    return from_rows(loaded.implementations)
 
 
 def considered(config, solution_id: str, loaded=None) -> int:
@@ -54,7 +69,7 @@ def considered(config, solution_id: str, loaded=None) -> int:
     return sum(1 for r in loaded.implementations if r.get("solution_id") == solution_id and not is_archived(r))
 
 
-def without_archived(config, history: Dict, keep: Optional[str] = "") -> Dict:
-    """``history`` ({arm: rows}) without the archived arms (``keep`` stays whatever it is, so a report can still name it)."""
-    gone = archived_arms(config)
+def without_archived(config, history: Dict, keep: Optional[str] = "", component: str = "") -> Dict:
+    """``history`` ({arm: rows}) without the component's archived arms (``keep`` stays whatever it is, so a report can still name it)."""
+    gone = component_archived(config, component) if component else frozenset()
     return {arm: rows for arm, rows in history.items() if arm not in gone or arm == keep} if gone else history

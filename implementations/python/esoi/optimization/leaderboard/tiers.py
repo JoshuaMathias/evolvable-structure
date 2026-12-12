@@ -112,6 +112,7 @@ class TierStatus:
     next_tier: Optional[int] = None         # the first tier not passed, or None when every tier passed
     why: str = ""                           # why the next tier is not passed
     stages: List[Tuple[str, Optional[int], str]] = field(default_factory=list)   # (stage, tier, "passed" or why not)
+    reached: int = 0                        # the index of the first stage not passed (the number of stages when all passed)
 
     @property
     def passed_label(self) -> str:
@@ -145,10 +146,11 @@ def bar_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
         return False, f"expired: {mine.expired[index][1]}" if mine and index in mine.expired else "not run"
     if not has_bar(stage):
         return False, "the stage states no absolute bar (gate=all-pass or min-pass-rate), so no result passes it"
-    if stage.gate == "all-pass" and ranking.pass_rate(row) < 1:
+    rate = ranking.accuracy(row)
+    if stage.gate == "all-pass" and rate < 1:
         return False, "not every case passed"
-    if stage.min_pass_rate is not None and ranking.pass_rate(row) < stage.min_pass_rate:
-        return False, f"its pass rate {ranking.pass_rate(row):.2f} is below the stage's minimum of {stage.min_pass_rate:g}"
+    if stage.min_pass_rate is not None and rate < stage.min_pass_rate:
+        return False, f"its pass rate {rate:.2f} is below the stage's minimum of {stage.min_pass_rate:g}"
     if stage.gate == "competitive":
         rivals = [s.rows[index] for name, s in c.standing.items() if name != arm and index in s.rows
                   and case_identity.comparable(s.rows[index], row)]
@@ -185,7 +187,7 @@ def tier_one_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
             return True, ""
         why = (f"its tier 1 score {value:g} ({rating.get('judge')}) is below {stage.min_pass_rate:g}" if stage.min_pass_rate is not None else
                "the idea stage writes no min-pass-rate, so only a person's explicit choice (a rating of 1) passes it")
-    higher = next((i for i in range(index + 1, len(c.stages)) if c.tiers[i] and c.tiers[i] > 1 and not c.stages[i].idea
+    higher = next((i for i in range(index + 1, len(c.stages)) if c.tiers[i] and c.tiers[i] > 1 and not c.stages[i].unrun
                    and stage_passed(c, arm, i)[0]), None)
     if higher is not None:
         return True, f"overridden by {c.stages[higher].name} (tier {label(c.tiers[higher])}), which passed"
@@ -202,21 +204,28 @@ def walk(c: Cascade, arm: str) -> TierStatus:
         met, why = tier_one_passed(c, arm, index) if stage.idea else stage_passed(c, arm, index)
         status.stages.append((stage.name, tier, ("passed" + (f", {why}" if why else "")) if met else why))
         if not met:
-            status.next_tier, status.why = tier, f"{stage.name} (tier {label(tier)}): {why}"
+            status.next_tier, status.why, status.reached = tier, f"{stage.name} (tier {label(tier)}): {why}", index
             status.passed = max((t for t in passed if t < tier), default=None)
             return status
         passed.append(tier)
-    status.passed = max(passed, default=None)
+    status.passed, status.reached = max(passed, default=None), len(c.stages)
     return status
 
 
 def solution_cascade(config, loaded, solution_id: str) -> Tuple[Optional[Dict[str, str]], List[Stage], str]:
-    """``(metric, stages, why none)``: the solution's first metric with a readable cascade, a metric's metric left out."""
+    """``(metric, stages, why none)``: the solution's authoritative metric when it names one (refused when that has no readable cascade), else its
+    first linked metric with a readable cascade, a metric's metric left out."""
     from esoi.structure.intent_registry.tables import ids
     solution = next((s for s in loaded.solutions + loaded.specifications if s.get("solution_id") == solution_id), None)
     if solution is None:
         return None, [], f"no solution {solution_id!r} in the records"
     by_id = {m.get("metric_id", ""): m for m in loaded.metrics}
+    authoritative = (solution.get("authoritative_metric_id") or "").strip()
+    if authoritative:   # the solution names the metric that decides: it alone gates, or nothing does
+        stages, errors = load_stages(config, by_id.get(authoritative, {}))
+        if authoritative in by_id and stages and not errors:
+            return by_id[authoritative], stages, ""
+        return None, [], f"{solution_id}'s authoritative metric {authoritative} has no readable cascading conditionals"
     linked = ids(solution.get("metric_ids", "")) + [m["metric_id"] for m in loaded.metrics if solution_id in ids(m.get("solution_ids", ""))]
     for metric_id in dict.fromkeys(linked):
         if ids(by_id.get(metric_id, {}).get("measures_metric_ids", "")):
@@ -293,7 +302,8 @@ def passed_tier(config, solution_id: str, impl: str, today: Optional[datetime.da
 
 def tier_allowed(config, solution_id: str, tier, impl: str, today: Optional[datetime.date] = None) -> Tuple[bool, str]:
     """``(allowed, why)``: whether running tier ``tier`` (a number or ``"final"``) for the implementation is allowed: it is a recorded,
-    unarchived implementation of the solution, the cascade has that tier, and every tier before it passed. Anything else is refused."""
+    unarchived implementation of the solution, the cascade has that tier, and every stage before the tier's first stage passed. Anything else
+    is refused. When several stages share the tier, gate each later one with ``stage_allowed``."""
     from esoi.structure.intent_registry import registry as registry_module
     loaded = registry_module.load(config)
     c, why = load_cascade(config, solution_id, today, loaded)
@@ -308,13 +318,34 @@ def tier_allowed(config, solution_id: str, tier, impl: str, today: Optional[date
         return False, f"{tier!r} is not a tier (a whole number or final)"
     if wanted not in c.tiers:
         return False, f"{c.metric['metric_id']} has no stage of tier {label(wanted)} (its tiers: {', '.join(label(t) for t in c.tiers if t is not None)})"
-    earlier = [t for t in c.tiers if t is not None and t < wanted]
-    if not earlier:
-        return True, f"tier {label(wanted)} is the first tier"
+    return allowed_at(c, arm, c.tiers.index(wanted), f"tier {label(wanted)}")
+
+
+def allowed_at(c: Cascade, arm: str, index: int, what: str) -> Tuple[bool, str]:
+    """Whether every stage before ``index`` passed for the arm, in order."""
+    if not any(t is not None for t in c.tiers[:index]):
+        return True, f"{what} is the first stage"
     status = status_of(c, arm)
-    if status.passed is not None and status.passed >= max(earlier):
-        return True, f"every tier before {label(wanted)} passed"
-    return False, f"tier {label(wanted)} waits until tier {label(max(earlier))} passes; stopped at {status.why}"
+    if status.reached >= index:
+        return True, f"every stage before {what} passed"
+    return False, f"{what} waits until every stage before it passes; stopped at {status.why}"
+
+
+def stage_allowed(config, solution_id: str, stage_name: str, impl: str, today: Optional[datetime.date] = None) -> Tuple[bool, str]:
+    """``(allowed, why)``: whether running the named stage for the implementation is allowed: every stage before it passed, so stages that share a
+    tier (one case, then ten) gate each other in order. The same refusals as ``tier_allowed``."""
+    from esoi.structure.intent_registry import registry as registry_module
+    loaded = registry_module.load(config)
+    c, why = load_cascade(config, solution_id, today, loaded)
+    if c is None:
+        return False, why
+    arm, refused = resolve(loaded, solution_id, impl)
+    if refused:
+        return False, refused
+    names = [s.name for s in c.stages]
+    if stage_name not in names:
+        return False, f"{c.metric['metric_id']} has no stage {stage_name!r} (its stages: {', '.join(names)})"
+    return allowed_at(c, arm, names.index(stage_name), f"stage {stage_name}")
 
 
 def run_stop_rule(config, component: str, impl: str, sample: str, loaded=None) -> Tuple[bool, str]:

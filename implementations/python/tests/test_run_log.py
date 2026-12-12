@@ -205,3 +205,15 @@ def test_a_recorded_run_stops_at_the_first_failure_when_its_stage_says_so_and_re
     assert results_log.all_results(cfg.results_path, stopped=True)["rl_tier_stop"]["live"]
     _, rows, _ = run(cfg, score, "rl_tier_stop", "--record", "--keep-going", "--force", "checking keep-going")   # --keep-going still runs every case
     assert len(rows) == 3
+
+
+def test_a_stopped_recorded_run_writes_no_slice_or_per_case_rows(tmp_path, monkeypatch):
+    from esoi.optimization.leaderboard import tiers
+    monkeypatch.delenv("ESOI_TEST_B", raising=False)
+    monkeypatch.setattr(tiers, "run_stop_rule", lambda config, component, impl, sample: (True, "a stop rule"))
+    def never(*args, **kwargs):
+        raise AssertionError("a stopped run must not derive slice or per-case rows")
+    monkeypatch.setattr(run_component, "record_slices", never)
+    cfg, score = make(tmp_path, "rl_no_slices")
+    summary, rows, _ = run(cfg, score, "rl_no_slices", "--record")
+    assert summary["stopped"] and len(rows) == 2

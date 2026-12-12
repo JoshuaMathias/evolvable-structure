@@ -186,7 +186,7 @@ def decision_for(config, component: str, stages: List[Stage], history: Dict[str,
     circumstance of that name, read as whole runs and pooled the same way. A stage that ``requires`` other components reads their results from the
     same log, their rows judged by ``others_stale(component)`` (default: the staleness test of that component). ``incumbent`` is the selected arm."""
     from esoi.optimization.leaderboard.archived import without_archived
-    history = without_archived(config, history)   # an archived implementation is no longer under consideration
+    history = without_archived(config, history, component=component)   # an archived implementation is no longer under consideration
     standing = standings(stages, history, today, stale, config.evaluation)
     others: Dict[str, Dict[str, Standing]] = {}
     for name in sorted({n for s in stages for n in s.requirement.required_components}):
@@ -250,11 +250,11 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
 
 def gate_met(stage: Stage, row: Row, selected_row: Optional[Row], eval_dir: Optional[Path] = None) -> Tuple[bool, str]:
     """Whether a result at this stage earns the next stage, and if not, why."""
-    if stage.gate == "all-pass" and ranking.pass_rate(row) < 1:
+    if stage.gate == "all-pass" and ranking.accuracy(row) < 1:
         return False, "not every case passed"
     if stage.gate == "competitive" and selected_row is not None and ranking.higher(selected_row, row):
         return False, f"{selected_row['impl']} has a better result at this stage"
-    if stage.min_pass_rate is not None and ranking.pass_rate(row) < stage.min_pass_rate:
+    if stage.min_pass_rate is not None and ranking.accuracy(row) < stage.min_pass_rate:
         return False, f"its pass rate is below the stage's minimum of {stage.min_pass_rate:g}"
     return True, ""
 

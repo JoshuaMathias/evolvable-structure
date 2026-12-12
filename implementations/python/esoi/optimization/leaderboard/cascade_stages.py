@@ -327,12 +327,9 @@ def expectation_notes(stages: List[Stage]) -> List[str]:
     Cases only need to grow among stages of the same cost kind, so a free full-set stage may be followed by one real case. A list
     with fewer than two stages that run, and a stage named ``public``, are not judged."""
     own = [s for s in stages if not s.unrun]
-    unbarred = [s.name for s in stages if not s.public and not (s.unrun and not s.idea) and s.gate != "all-pass" and s.min_pass_rate is None]
-    bars = [f"stage(s) {', '.join(unbarred)} state no absolute bar (gate=all-pass or min-pass-rate), so no implementation passes their tier; "
-            "write one where the tier should gate work"] if unbarred else []
     if len(own) < 2:
-        return bars
-    return bars + order_notes(stages, own) + breadth_notes(own)
+        return []
+    return order_notes(stages, own) + breadth_notes(own)
 
 
 def order_notes(stages: List[Stage], own: List[Stage]) -> List[str]:

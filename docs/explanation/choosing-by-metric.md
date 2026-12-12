@@ -174,23 +174,30 @@ is the last stage, and public evidence has no tier.
 | 5+ | Whatever lies between, as needed | | never |
 | final | As objective as possible, within the solution's scope | | never |
 
-**A tier is a quality gate.** A stage is passed when its result clears an absolute bar, `gate=all-pass` or `min-pass-rate`, and
+**A tier is a quality gate.** A stage is passed when its accuracy (cases passed over cases, pooled over repeats; never the balanced
+score, which mixes in cost and time) clears an absolute bar, `gate=all-pass` or `min-pass-rate`, and
 meets every other condition its gate states: `competitive` (no other implementation has a strictly better comparable result at the
 stage) and `inherits` (the foundation's stage passed). A stage that states no absolute bar is never passed, whatever its result,
-so a cascade that should gate work writes one on every stage, the final one included. An expired or stale result counts as not run.
+so a cascade that should gate work writes one on every stage, the final one included (`esoi cascade` lists the stages that state
+none). An expired or stale result counts as not run. Stages that share a tier gate each other in order: a stage may run only when
+every stage before it passed. A solution that names an `authoritative_metric_id` is gated by that metric alone.
 
 **Tier 1** is the intent owner's perspective with the full specification in view. `esoi.tier_one_brief(cfg, metric_id, arm)` gives
 the rater the intent, the solution with its problems and ideals, the record rated, the questions with their weights and the scale,
 and the corrections people made to earlier AI ratings of the metric, so an AI rater learns from them. A rating is recorded with
 `esoi.record_tier_one(cfg, metric_id, arm, score, judge="ai" | "owner" | "human")` in `tier_one_ratings.csv` beside the results
 log, with the digest of the record rated: it counts only while that record is unchanged. A person's rating is a correction kept
-beside the AI's, never over it, and the newest person's rating counts. Tier 1 passes when the counted rating clears the idea stage's
+beside the AI's, never over it, and the newest person's rating counts. Since anyone can write `owner` in a file, a person's rating
+names who rated (`by`) and where their own words are (`evidence`: a decision id, a link, a commit), and counts only when the
+project's verifier accepts it (`[tier_one] verifier = "module:function"` in `esoi.toml`, or `[tool.esoi.tier_one]`). With no
+verifier, no person's rating counts; a project that takes written evidence on trust names
+`esoi.optimization.leaderboard.tier_one:accept_evidence`. Tier 1 passes when the counted rating clears the idea stage's
 `min-pass-rate`, or, with none written, when a person chose the implementation explicitly (a rating of 1). It is overridden only by
 a higher tier that passed: a failing result above it does not override an owner's rejection.
 
 **Stopping.** `stop=failure`, `stop=failure-if-one` or `stop=never` overrides the stop default. A recorded run (`esoi run --record`)
-follows the stop rule of the stage it is a run of; when it stops, its row is recorded with a `stopped` column and is never a
-stage's result or a ranking's evidence, so its stage is not passed. `--keep-going` runs every case.
+follows the stop rule of the stage it is a run of; when it stops, its row is recorded with a `stopped` column and no slice or
+per-case rows, and is never a stage's result or a ranking's evidence, so its stage is not passed. `--keep-going` runs every case.
 
 Other programs read tiers through `esoi.passed_tier`, `esoi.tier_allowed` and `esoi.tier_status`
 ([gate work by tier](../how-to/gate-work-by-tier.md)); `esoi cascade` prints each stage's tier.
@@ -215,7 +222,10 @@ records depart from this default, and when the owner has not rated a metric a me
 
 Which code changes make a result stale is the repository's staleness rule ([choose when a result is
 stale](../how-to/choose-when-a-result-is-stale.md)). A metric may narrow it: `rescore_ignores` on `metrics.csv` lists file globs
-(joined by `;`) whose changes never require rescoring that metric's results, such as a prompt's comments or a docstring file. A stale
+(joined by `;`) whose changes never require rescoring that metric's results, such as notes or fixtures outside the cases. Results
+belong to a component, so a file is ignored only when every metric that runs the component ignores it, and never when it is code
+being measured: a file any implementation record of the component's solutions names, or one the `import_closure` rule counts
+for the arm. A stale
 result is rerun only when what it teaches is worth its cost (the metric run policy, `esoi run --stale --for-decision`).
 
 ### Archived implementations

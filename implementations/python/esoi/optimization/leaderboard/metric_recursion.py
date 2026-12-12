@@ -26,14 +26,16 @@ def measures(metric: Dict[str, str]) -> List[str]:
 
 
 def nondeterministic(config, loaded, metric: Dict[str, str]) -> bool:
-    """Whether the solution a metric measures has an implementation that calls a model: a recorded run of an arm its command names called
-    one, or an arm declares it may (``paid_gating.declared_live``)."""
-    from esoi.optimization.leaderboard import ranking, results_log
+    """Whether the solution a metric measures has an implementation that calls a model: a recorded run of one of its implementations called one
+    (validity and ablation arms, which check the metric or a part, are not its implementations), or an arm declares it may
+    (``paid_gating.declared_live``)."""
+    from esoi.optimization.leaderboard import arm_kinds, ranking, results_log
     from esoi.optimization.when_metrics_are_run.paid_gating import declared_live
     from esoi.structure.intent_registry import registry as registry_module
     history = results_log.all_results(config.results_path)
     for component, arm in registry_module.harness_arms(config, metric.get("command", "")):
-        if declared_live(config, component, arm, None) or any(ranking.is_sampled(r) for rows in history.get(component, {}).values() for r in rows):
+        rivals = [rows for rows in history.get(component, {}).values() if rows and not arm_kinds.is_ablation(rows[-1], config.evaluation)]
+        if declared_live(config, component, arm, None) or any(ranking.is_sampled(r) for rows in rivals for r in rows):
             return True
     return False
 
@@ -87,8 +89,8 @@ def evaluator_notes(config, loaded, m, by_id, tier_one, load_stages, label, stag
     if above:
         out.append((mid, f"it evaluates metrics, and by default that stops at tier 1 (the intent owner's rating), yet it has tier(s) "
                          f"{', '.join(above)}; keep them only when they are worth their cost"))
-    unrated = [t for t in measures(m) if t in by_id and not any(r.get("judge") in tier_one.PEOPLE for r in tier_one.read_ratings(config)
-                                                              if r.get("metric_id") == mid and r.get("impl") == t)]
+    unrated = [t for t in measures(m) if t in by_id and not any(r.get("judge") in tier_one.PEOPLE and tier_one.verified(config, r)[0]
+                                                              for r in tier_one.read_ratings(config) if r.get("metric_id") == mid and r.get("impl") == t)]
     if unrated:
         out.append((mid, f"the intent owner has not rated {', '.join(unrated)} yet (tier 1: esoi.tier_one_brief, then "
                          "esoi.record_tier_one with judge=owner)"))

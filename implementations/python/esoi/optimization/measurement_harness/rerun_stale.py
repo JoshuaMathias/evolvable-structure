@@ -19,19 +19,18 @@ def stale_arms(config: Config) -> List[Tuple[str, str]]:
     ablation or validity arm is no rival). A rival recorded on other cases or another sample is included: it is not compared until it is
     re-run on the selected arm's cases and sample."""
     from esoi.optimization.leaderboard import arm_kinds, arm_selection, results_log
-    from esoi.optimization.leaderboard.archived import archived_arms
+    from esoi.optimization.leaderboard.archived import component_archived
     from esoi.structure.intent_registry.registry import load
     latest = results_log.latest_results(config.results_path)   # every arm, even one recorded only on named cases
     arms: List[Tuple[str, str]] = []
     registry = load(config)
-    gone = archived_arms(config, registry)   # no run is expected of an archived implementation
     for row in registry.solutions:
         comp, impl = arm_selection.selected_arm(config, row, "", registry)
         if not comp:
             continue
         for arm in [(comp, impl)] + [(comp, name) for name, r in sorted(latest.get(comp, {}).items())
                                  if not arm_kinds.is_ablation(r, config.evaluation)]:
-            if arm not in arms and arm[1] not in gone:
+            if arm not in arms and arm[1] not in component_archived(config, comp, registry):   # no run is expected of an archived implementation
                 arms.append(arm)
     return arms
 

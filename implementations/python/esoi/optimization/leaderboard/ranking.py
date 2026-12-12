@@ -47,6 +47,17 @@ def rank(rows: Rows) -> List[Row]:
 SIMULATED = "simulated"
 
 
+def accuracy(row: Row) -> float:
+    """The share of cases passed (a pooled row's totals, else its own counts), never the balanced score: what a pass bar
+    (``all-pass``, ``min-pass-rate``) reads."""
+    try:
+        passed = float(row.get("passed_total") or row.get("passed") or 0)
+        cases = float(row.get("cases_total") or row.get("cases") or 0)
+    except ValueError:
+        return 0.0
+    return passed / cases if cases else 0.0
+
+
 def is_simulated(row: Row) -> bool:
     """A run of an arm that declared itself a deterministic stand-in for a model (model ``simulated``)."""
     return (row.get("model") or "").strip() == SIMULATED

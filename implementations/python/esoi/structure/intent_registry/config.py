@@ -95,6 +95,7 @@ class Config:
     parent: Dict[str, Any] = field(default_factory=dict)   # [parent] records = "../hub" or snapshot = "..json": the package this one builds on (rule S35)
     records: Dict[str, Any] = field(default_factory=dict)   # [records] approved_fields: columns the specification's owner approved
     switching: Dict[str, Any] = field(default_factory=dict)   # [switching] and [switching.<solution id>]: stricter requirements for switching (esoi.optimization.leaderboard.switching_policy.policy_for)
+    tier_one: Dict[str, Any] = field(default_factory=dict)   # [tier_one] verifier = "module:function": who may vouch for a person's tier 1 rating (esoi.optimization.leaderboard.tier_one)
     expiration: Dict[str, Any] = field(default_factory=dict)   # [expiration] default = "90 days": when results expire unless a metric or stage says otherwise (esoi.optimization.leaderboard.cascade_stages.load_stages)
     evidence: Dict[str, Any] = field(default_factory=dict)   # [evidence] file = "path.csv" and [evidence.aliases] candidate = "implementation" (esoi.optimization.when_metrics_are_run.public_evidence.evidence_records)
     readme: Dict[str, Any] = field(default_factory=dict)   # [readme] layout = "glance" | "full" | "links": the README layout (esoi.understanding.readable_records.readme)

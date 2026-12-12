@@ -175,7 +175,7 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
             ctx.advisory.append(f"S10 {r['solution_id']}: selected {sel} has no row in the results log (run with --record when a decision needs it)")
         return []
     from esoi.optimization.leaderboard.archived import without_archived
-    pooled = stage_standings.pooled_history(without_archived(config, ctx.history.get(comp, {}), sel), lambda row: stale_reason(config, comp, row, False))   # repeats of one arm are one result; S10 reads every row, so only a defective row or other cases keep one out
+    pooled = stage_standings.pooled_history(without_archived(config, ctx.history.get(comp, {}), sel, comp), lambda row: stale_reason(config, comp, row, False))   # repeats of one arm are one result; S10 reads every row, so only a defective row or other cases keep one out
     declared = declared_choice.declared_decision(config, ctx.registry, comp, ctx.history.get(comp, {}), sel, lambda row: stale_reason(config, comp, row, False))
     if declared is not None:   # the metric's stage declares what lead a challenger needs (lead=, tie-break=): that decision, not the plain comparison, says who beats the selected arm
         beaten = [declared.winner] if declared.winner != sel else []

@@ -84,9 +84,10 @@ def edit_implementation(cfg, arm, **cells):
 
 
 def test_a_person_correction_counts_over_the_ai_and_a_rating_goes_stale_with_its_record(cfg):
+    cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}   # this project takes written evidence on trust
     tier_one.record(cfg, METRIC, "greet-a-person:shout", 0.2, judge="ai", note="too loud")
     assert tier_one.counted(cfg, METRIC, "shout")[0]["score"] == "0.2"
-    tier_one.record(cfg, METRIC, "shout", 0.9, judge="owner", by="the intent owner", note="loud is the point")
+    tier_one.record(cfg, METRIC, "shout", 0.9, judge="owner", by="the intent owner", note="loud is the point", evidence="decision d-1")
     tier_one.record(cfg, METRIC, "shout", 0.1, judge="ai")
     rating, _ = tier_one.counted(cfg, METRIC, "shout")
     assert (rating["score"], rating["judge"]) == ("0.9", "owner")
@@ -117,9 +118,10 @@ def test_a_tier_needs_an_absolute_bar_so_zero_percent_never_passes(cfg):
 
 
 def test_tier_one_needs_a_floor_or_an_explicit_choice_and_only_a_passed_higher_tier_overrides_it(cfg):
+    cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}   # this project takes written evidence on trust
     set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass] > more [sample=full | real=yes | tier=4 | gate=all-pass]")
     set_results(cfg, {"shout": 0})
-    tier_one.record(cfg, METRIC, "shout", 0.1, judge="owner")                        # the owner rejects it
+    tier_one.record(cfg, METRIC, "shout", 0.1, judge="owner", by="the owner", evidence="decision d-2")   # the owner rejects it
     status = tiers.tier_status(cfg, SOLUTION, "shout")["shout"]
     assert status.passed is None and "explicit choice" in status.why                 # a failed tier 2 does not override the rejection
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]
@@ -128,7 +130,7 @@ def test_tier_one_needs_a_floor_or_an_explicit_choice_and_only_a_passed_higher_t
     assert status.passed == 4 and "overridden by whole" in status.stages[0][2]       # no rating, but a passed higher tier overrides it
     edit_implementation(cfg, "greet", description="A greeting not built yet.")
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
-    tier_one.record(cfg, METRIC, "greet", 1, judge="human", note="explicit choice")
+    tier_one.record(cfg, METRIC, "greet", 1, judge="human", note="explicit choice", by="a person", evidence="decision d-3")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
     assert not tiers.tier_allowed(cfg, SOLUTION, 4, "greet")[0]
 
@@ -204,3 +206,65 @@ def test_metric_recursion_follows_the_solutions_determinism(cfg):
     assert any(m == METRIC and "calls no model" in n for m, n in found)               # deterministic: no metric's metric by default
     mine = [n for m, n in found if m == "fit"]
     assert any("gone" in n for n in mine) and any("tier(s) 2" in n for n in mine) and any("not rated" in n for n in mine)
+
+
+def test_a_persons_rating_counts_only_with_a_configured_verifier_that_accepts_its_evidence(cfg, tmp_path, monkeypatch):
+    from esoi.structure.intent_registry import config as config_module
+    set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass]")
+    with pytest.raises(ValueError):
+        tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="anyone", evidence="x")    # no verifier: fails closed
+    assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
+    (tmp_path / "approvals_probe.py").write_text("def verify(config, row):\n    return row['evidence'] == 'decision d-1', 'not a known decision'\n")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    cfg.source.write_text(cfg.source.read_text() + '\n[tier_one]\nverifier = "approvals_probe:verify"\n')
+    cfg = config_module.load(cfg.source)                                            # the table loads with the configuration
+    assert cfg.tier_one == {"verifier": "approvals_probe:verify"}
+    with pytest.raises(ValueError):
+        tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="anyone", evidence="decision d-9")
+    with pytest.raises(ValueError):
+        tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="anyone")          # no evidence
+    tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="the owner", evidence="decision d-1")
+    assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
+
+
+def test_the_bar_reads_accuracy_never_the_balanced_score(cfg):
+    set_cascade(cfg, "whole [sample=full | real=no | min-pass-rate=0.7] > more [sample=full | real=yes | tier=4 | gate=all-pass]")
+    set_results(cfg, {"live": 0.4})
+    rows, header = tables.read_csv(cfg.results_path), tables.read_header(cfg.results_path)
+    for r in rows:
+        r["balanced"] = "0.9"
+    tables.write_csv(cfg.results_path, header + ([] if "balanced" in header else ["balanced"]), rows)
+    assert tiers.passed_tier(cfg, SOLUTION, "live") is None and not tiers.tier_allowed(cfg, SOLUTION, 4, "live")[0]
+
+
+def test_stages_that_share_a_tier_gate_each_other_in_order(cfg):
+    set_cascade(cfg, "free [sample=full | real=no | gate=all-pass] > one [sample=sample:1 | real=yes | gate=all-pass] > "
+                     "ten [sample=sample:10 | real=yes | gate=all-pass] > more [sample=full | real=yes | tier=4 | gate=all-pass]")
+    set_results(cfg, {"live": 1})
+    assert tiers.tier_allowed(cfg, SOLUTION, 3, "live")[0]                           # tier 3's first stage may run
+    assert tiers.stage_allowed(cfg, SOLUTION, "one", "live")[0]
+    allowed, why = tiers.stage_allowed(cfg, SOLUTION, "ten", "live")                 # the ten-case stage waits for the one-case stage
+    assert not allowed and "one" in why
+    assert not tiers.stage_allowed(cfg, SOLUTION, "nine", "live")[0]
+
+
+def test_the_authoritative_metric_alone_decides(cfg):
+    set_cascade(cfg, "whole [sample=full | real=no | gate=all-pass]")
+    set_results(cfg, {"live": 1})
+    path = cfg.structure / "solutions.csv"
+    rows, cols = tables.read_csv(path), tables.read_header(path)
+    for r in rows:
+        if r["solution_id"] == SOLUTION:
+            r["authoritative_metric_id"] = "a-metric-with-no-cascade"
+    tables.write_csv(path, cols + ([] if "authoritative_metric_id" in cols else ["authoritative_metric_id"]), rows)
+    allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "live")
+    assert not allowed and "authoritative metric" in why
+
+
+def test_a_verifier_that_answers_anything_but_true_refuses(cfg, tmp_path, monkeypatch):
+    (tmp_path / "loose_probe.py").write_text("def verify(config, row):\n    return 'no'\n")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    cfg.tier_one = {"verifier": "loose_probe:verify"}
+    with pytest.raises(ValueError):
+        tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="anyone", evidence="x")
+    assert tier_one.verified(cfg, {"evidence": "x"}) == (False, "the verifier answered 'no', not (True, why)")

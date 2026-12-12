@@ -198,6 +198,8 @@ def record_run(run: Run, summary: Dict[str, Any], rows: list, parts: list) -> No
     cases = run.cases[:len(rows)]
     record_result(summary, config)
     say(f"recorded in {config.results}")
+    if summary.get("stopped"):   # a stopped run is never evidence: no slice or per-case rows that a paired test or ranking would read
+        return
     if not summary["sample"].startswith("only:"):
         for part in record_slices(config, component, circs, summary, cases, rows):
             say(f"recorded {part['sample']}: {part['passed']}/{part['cases']} (derived from this run)")

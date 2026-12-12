@@ -12,7 +12,8 @@ cfg = config.load()                                    # the adopting repository
 esoi.passed_tier(cfg, "evidence-weighting", "bayes")   # 3: the highest tier passed in order, None when none, 99 for final
 allowed, why = esoi.tier_allowed(cfg, "evidence-weighting", 4, "bayes")
 if not allowed:
-    raise PermissionError(why)                         # fail closed: e.g. "tier 4 waits until tier 3 passes; stopped at ..."
+    raise PermissionError(why)                         # fail closed: e.g. "tier 4 waits until every stage before it passes; ..."
+esoi.stage_allowed(cfg, "evidence-weighting", "ten-cases", "bayes")   # a stage that shares its tier with earlier ones
 for arm, status in esoi.tier_status(cfg, "evidence-weighting").items():
     print(arm, status.passed_label, status.why)        # every recorded, unarchived implementation, each stage passed or why not
 ```
@@ -22,12 +23,23 @@ What is refused, so a gate built on it fails closed:
 - an implementation that is not a recorded implementation of that solution (an unknown name, or a `solution:` prefix naming another
   solution), or that is archived;
 - a tier the cascade does not have, or a value that is not a tier;
-- a tier whose earlier tiers did not all pass. A stage passes only when its result clears an absolute bar (`gate=all-pass` or
-  `min-pass-rate`) and its other conditions, so write a bar on every stage that should gate work. A stopped, expired or stale
-  result counts as not run.
+- a tier or stage before which some stage did not pass. A stage passes only when its accuracy clears an absolute bar
+  (`gate=all-pass` or `min-pass-rate`) and its other conditions, so write a bar on every stage that should gate work. A stopped,
+  expired or stale result counts as not run. When several stages share a tier, `tier_allowed` answers for the tier's first stage;
+  gate each later one with `stage_allowed`.
+- a solution whose `authoritative_metric_id` has no readable cascade.
 
 Tier 1: show the rater `esoi.tier_one_brief(cfg, metric_id, arm)`, then record the score with
-`esoi.record_tier_one(cfg, metric_id, arm, score, judge="ai" | "owner" | "human", by=..., note=...)`. The questions and weights
+`esoi.record_tier_one(cfg, metric_id, arm, score, judge="ai" | "owner" | "human", by=..., note=..., evidence=...)`. A person's
+rating needs `by` and `evidence`, and counts only when the project names a verifier that accepts it; with none, no person's rating
+counts. A gate that must not take a written claim on trust names a verifier that checks the evidence at its source (a decision
+system, a signed commit); a project that trusts written evidence names `esoi.optimization.leaderboard.tier_one:accept_evidence`:
+
+```toml
+[tier_one]
+verifier = "mypackage.approvals:verify"   # verify(config, rating_row) -> (ok, why)
+```
+ The questions and weights
 alone are `esoi.tier_one_solution_questions(loaded_registry, solution_id)`. A person's explicit choice is a rating of 1.
 
 Policy beyond the cascade (a study clock, a freeze) belongs to the program: it calls `tier_allowed` and adds its own refusals.

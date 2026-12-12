@@ -105,6 +105,7 @@ PUBLIC: Dict[str, Tuple[str, str]] = {
     "read_implementations": ("esoi.structure.intent_registry.sub_intents", "read_implementations"),
     "passed_tier": ("esoi.optimization.leaderboard.tiers", "passed_tier"),
     "tier_allowed": ("esoi.optimization.leaderboard.tiers", "tier_allowed"),
+    "stage_allowed": ("esoi.optimization.leaderboard.tiers", "stage_allowed"),
     "tier_status": ("esoi.optimization.leaderboard.tiers", "tier_status"),
     "tier_one_questions": ("esoi.optimization.leaderboard.tier_one", "questions"),
     "tier_one_solution_questions": ("esoi.optimization.leaderboard.tier_one", "solution_questions"),

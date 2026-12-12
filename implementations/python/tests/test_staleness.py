@@ -311,10 +311,35 @@ def test_a_metric_says_which_changes_need_no_rescoring(repo):
     row = dict(impl="live", git_sha=sha, cases_sha=case_identity.cases_digest("greet_a_person", cfg.evaluation))
     cfg.staleness_rule = "repo_wide"   # every measured file counts, so the edit stales the row
     assert "demo/greet.py" in stale_reasons.stale_reason(cfg, "greet_a_person", row)
+    (repo / "demo" / "greet.py").write_text((repo / "demo" / "greet.py").read_text().replace("\n# a comment only\n", ""))
+    (repo / "demo" / "notes.py").write_text("# notes beside the code, not part of any implementation\n")
+    subprocess.run(["git", "add", "demo/notes.py"], cwd=repo, check=True)
+    assert "demo/notes.py" in stale_reasons.stale_reason(cfg, "greet_a_person", row)
     path = cfg.structure / "metrics.csv"
     rows, cols = tables.read_csv(path), tables.read_header(path)
     for r in rows:
-        r["rescore_ignores"] = "demo/greet.py" if r["metric_id"] == "greeting-pass-rate" else ""
+        r["rescore_ignores"] = "demo/*.py" if r["metric_id"] == "greeting-pass-rate" else ""
     tables.write_csv(path, cols + ["rescore_ignores"], rows)
     code_changed.KNOWN.clear()
-    assert "demo/greet.py" not in stale_reasons.stale_reason(cfg, "greet_a_person", row)   # the metric says a change there needs no rescoring
+    assert "demo/notes.py" not in stale_reasons.stale_reason(cfg, "greet_a_person", row)   # the metric says a change there needs no rescoring
+    (repo / "demo" / "greet.py").write_text((repo / "demo" / "greet.py").read_text() + "\n# changed\n")
+    assert "demo/greet.py" in stale_reasons.stale_reason(cfg, "greet_a_person", row)       # measured code is never ignored
+
+
+def test_rescore_ignores_never_covers_an_arms_own_code_and_needs_every_metric_of_the_component(repo):
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import code_changed
+    from esoi.structure.intent_registry import tables
+    cfg = config_module.load(repo)
+    path = cfg.structure / "metrics.csv"
+    rows, cols = tables.read_csv(path), tables.read_header(path)
+    base = next(r for r in rows if r["metric_id"] == "greeting-pass-rate")
+    base["rescore_ignores"] = "demo/*.py;evaluation/**"
+    second = dict(base, metric_id="greeting-speed", rescore_ignores="demo/*.py")
+    tables.write_csv(path, cols + ["rescore_ignores"], rows + [second])
+    code_changed.KNOWN.clear()
+    globs = code_changed.rescore_ignores(cfg, "greet_a_person")
+    assert globs == ["demo/*.py"]                                                   # only what every metric of the component agrees on
+    measured = code_changed.measured(cfg, "greet_a_person", "live")
+    assert measured("evaluation/components/greet_a_person/impls/live.py") and measured("demo/greet.py")
+    assert not code_changed.ignored("evaluation/components/greet_a_person/impls/live.py", ["evaluation/**"], measured)   # the arm's own wrapper
+    assert not code_changed.ignored("demo/greet.py", globs, measured)               # code the arm imports

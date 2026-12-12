@@ -104,14 +104,13 @@ def unknown_parts(ctx: Context, stages: list, component: str) -> List[str]:
 
 def archived_selected(ctx: Context) -> List[str]:
     """S33 lines for each solution whose ``selected`` names an archived implementation."""
-    from esoi.optimization.leaderboard.archived import archived_arms
-    gone = archived_arms(ctx.config, ctx.registry)
-    if not gone:
-        return []
+    from esoi.structure.intent_registry.records import is_archived
     found = []
     for s in ctx.registry.solutions:
         arm = arm_selection.selected_arm(ctx.config, s, "", ctx.registry)[1] if s.get("selected") else ""
-        if arm in gone and not ctx.waived("S33", s["solution_id"]):
+        mine = [r for r in ctx.registry.implementations if r.get("solution_id") == s["solution_id"]
+                and (r.get("implementation_id") or "").rsplit(":", 1)[-1].strip() == arm]
+        if arm and mine and all(is_archived(r) for r in mine) and not ctx.waived("S33", s["solution_id"]):
             found.append(f"S33 {s['solution_id']}: selected is {arm}, which is archived; select an implementation under consideration")
     return found
 

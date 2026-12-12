@@ -110,6 +110,10 @@ def report_metric(run: CascadeRun, metric: dict, stages, errors, owners: List[st
         say(f"  problem: {line}")
     for line in expectation_notes(stages):
         say(f"  note: {line}")
+    unbarred = [s.name for s in stages if not s.public and not (s.unrun and not s.idea) and s.gate != "all-pass" and s.min_pass_rate is None]
+    if unbarred:
+        say(f"  tiers: {', '.join(unbarred)} state no absolute bar (gate=all-pass or min-pass-rate), so no implementation passes their tier; "
+            "write one where the tier should gate work")
     for owner in owners:
         public_lines(config, loaded, owner, run.graded, stages, say)
     component, chosen = metric_arm(config, loaded, metric, owners)
