@@ -343,3 +343,11 @@ def test_a_verifier_that_cannot_be_loaded_is_refused_up_front(cfg):
     allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "greet")                         # only AI ratings, yet the bad name is caught
     assert not allowed and "cannot be loaded" in why
     assert not tiers.stage_allowed(cfg, SOLUTION, "whole", "greet")[0] and tiers.passed_tier(cfg, SOLUTION, "greet") is None
+
+
+def test_a_verifier_that_fails_refuses_instead_of_raising(cfg, tmp_path, monkeypatch):
+    (tmp_path / "broken_probe.py").write_text("def verify(config, row):\n    raise RuntimeError('decision service down')\n")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    cfg.tier_one = {"verifier": "broken_probe:verify"}
+    ok, why = tier_one.verified(cfg, {"judge": "human", "by": "the owner", "evidence": "decision d-1"})
+    assert not ok and "decision service down" in why

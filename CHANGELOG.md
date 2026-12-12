@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.13.4 (2026-12-11)
+
+Skill commit 2f1a938, template version 7. A verifier that raises while checking a person's judgement refuses it with the reason instead of letting the error escape.
+
 ## 0.13.3 (2026-12-11)
 
 Skill commit 2f1a938, template version 7. A `[tier_one] verifier` that cannot be loaded is refused by `tier_allowed`, `stage_allowed` and `passed_tier` before any decision, whatever the ratings are (it used to surface only when a person's rating was read, as an import error).

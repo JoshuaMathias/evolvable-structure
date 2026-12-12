@@ -133,7 +133,10 @@ def verified(config, row: Dict[str, str]) -> Tuple[bool, str]:
     check = verifier(config) if config is not None else None
     if check is None:
         return True, ""
-    answer = check(config, row)
+    try:
+        answer = check(config, row)
+    except Exception as exc:   # the project's own code: any error it raises is a refusal with the reason, never an escape
+        return False, f"the verifier failed ({type(exc).__name__}: {exc})"
     if isinstance(answer, tuple) and len(answer) == 2 and answer[0] is True:
         return True, ""
     why = answer[1] if isinstance(answer, tuple) and len(answer) == 2 else f"the verifier answered {answer!r}, not (True, why)"
