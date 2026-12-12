@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.12.0 (2026-12-11)
+
+Skill commit 2f1a938, template version 7. One standard provenance for judgements; an AI acting as intent owner, a person overriding.
+
 - **One standard record of whose judgement it is, and the AI as intent owner (the owner's direction, 2026-12-11).** `esoi.optimization.leaderboard.provenance`: every tier 1 rating and case correction carries `judge` (`ai` or `human`), `role` (`owner` or `rater`), `by`, `evidence` and `date`; `provenance.counts` says how much came from people and how much from an AI. In most work an AI acts as the intent owner: an owner's explicit choice (a rating of 1 in the `owner` role) passes tier 1 whether an AI or a person made it, and a person's judgement overrides an AI's. A person's judgement counts when it names `by` and `evidence`; only a program that names a verifier (`[tier_one] verifier`) checks it further, so recorded human input is never ignored by default (0.11.0 refused it with no verifier). Older rows with `judge=owner` read as a person acting as owner. `case_corrections.csv` gains `judge` and `role`, and `case_corrections.apply` requires `config`.
 
 ## 0.11.0 (2026-12-11)
