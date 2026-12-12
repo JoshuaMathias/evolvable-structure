@@ -10,9 +10,10 @@ A component may keep ``case_corrections.csv`` beside its cases, one row per corr
 * **Labelling.** ``field`` names a field of the case, dotted for a nested one (``expect.eq.answer``); ``value`` is JSON when it reads as JSON,
   else the text. The correction replaces that field when the cases load, and the case says who corrected it (``corrected_by``).
 * **Choice.** ``field=include`` with ``value=no`` takes a case out of the metric; ``yes`` puts back one a person took out before.
-* Every row says whose judgement it is, the standard way (``provenance``: ``judge`` ``ai``, ``owner`` or ``human``, ``by``, ``evidence``,
-  ``date``), so the labels people gave and the ones an AI gave stay told apart. A person's row counts when it names who and where their words
-  are, and passes the project's verifier when one is named (``[tier_one] verifier``). A row that fails, names a case that does not exist, or
+* Every row says whose judgement it is, the standard way (``provenance``: ``judge`` ``ai`` or ``human``, ``role`` ``owner`` or ``rater``,
+  ``by``, ``evidence``, ``date``), so the labels people gave and the ones an AI gave stay told apart. Only the owner's rows apply (an AI acting
+  as owner, or a person, who overrides); a rater's rows are kept as data to learn from. A person's row counts when it names who and where their
+  words are, and passes the project's verifier when one is named; under ``[tier_one] owner = "human"`` only a verified person's rows apply. A row that fails, names a case that does not exist, or
   names a field the case does not have stops the run with the reason, since a silent half-applied dataset would mismeasure every arm. A
   correction that adds a field the case lacks says so with ``field`` prefixed ``+`` (``+expect.contains``).
 * The file is part of the case set (``case_identity.cases_files``), so a correction stales every result recorded before it, as a changed case
@@ -93,10 +94,11 @@ def apply(cases: List[Dict[str, Any]], rows: List[Dict[str, str]], config) -> Li
         case_id, field = (row.get("case_id") or "").strip(), (row.get("field") or "").strip()
         if (missing := provenance.problem(row)):
             raise CorrectionError(f"{FILE} line {number}: {missing}")
-        if provenance.is_person(row):
-            ok, why = provenance.verified(config, row)
-            if not ok:
-                raise CorrectionError(f"{FILE} line {number}: the person's word does not count: {why}")
+        if not provenance.is_owner(row):
+            continue   # a rater's correction is kept as data to learn from; only the owner's applies
+        ok, why = provenance.decides(config, row)
+        if not ok:
+            raise CorrectionError(f"{FILE} line {number}: this correction does not count: {why}")
         adds = field.startswith("+")
         field = field.lstrip("+")
         if case_id not in by_id or not field:
@@ -125,10 +127,17 @@ def pairs(cases: List[Dict[str, Any]], rows: List[Dict[str, str]]) -> List[Tuple
             for r in rows if r.get("field") != INCLUDE and r.get("case_id") in by_id]
 
 
-def left_out(rows: List[Dict[str, str]]) -> List[str]:
-    """The case ids taken out of the metric, after every include row in file order."""
-    out: Dict[str, bool] = {}
+def left_out(rows: List[Dict[str, str]], config) -> List[str]:
+    """Each case taken out of the metric, with whose judgement took it out (``c3 (human owner: the owner)``), after every include row that
+    applies (``apply``'s rule) in file order."""
+    from esoi.optimization.leaderboard import provenance
+    out: Dict[str, str] = {}
     for r in rows:
-        if (r.get("field") or "").strip() == INCLUDE:
-            out[(r.get("case_id") or "").strip()] = (r.get("value") or "").strip().lower() == "no"
-    return sorted(k for k, v in out.items() if v)
+        if (r.get("field") or "").strip() != INCLUDE or provenance.problem(r) or not provenance.decides(config, r)[0]:
+            continue
+        case_id = (r.get("case_id") or "").strip()
+        if (r.get("value") or "").strip().lower() == "no":
+            out[case_id] = f"{case_id} ({provenance.judge_of(r)} {provenance.role_of(r)}: {(r.get('by') or '').strip() or 'unnamed'})"
+        else:
+            out.pop(case_id, None)
+    return [out[k] for k in sorted(out)]

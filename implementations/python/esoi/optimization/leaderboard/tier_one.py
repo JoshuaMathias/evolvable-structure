@@ -150,9 +150,9 @@ def record(config, metric_id: str, arm: str, value: float, judge: str = "ai", by
     return row
 
 
-def counted(config, metric_id: str, arm: str, loaded=None) -> Tuple[Optional[Dict[str, str]], str]:
+def counted(config, metric_id: str, arm: str, loaded=None, person: bool = False) -> Tuple[Optional[Dict[str, str]], str]:
     """``(rating, why none)``: the rating that counts, the newest by a person, else the newest by an AI, among those made on the record as it
-    is now. A rating of an earlier version of the record no longer counts."""
+    is now. A rating of an earlier version of the record no longer counts. With ``person`` (or ``[tier_one] owner = "human"``), only a person's."""
     from esoi.structure.intent_registry import registry as registry_module
     loaded = loaded or registry_module.load(config)
     rows = [r for r in read_ratings(config) if r.get("metric_id") == metric_id and r.get("impl") == arm]
@@ -163,14 +163,15 @@ def counted(config, metric_id: str, arm: str, loaded=None) -> Tuple[Optional[Dic
     if not current:
         return None, "its tier 1 rating was of an earlier version of its record; rate it again"
     people = [r for r in current if provenance.is_person(r) and verified(config, r)[0]]
-    machines = [r for r in current if provenance.judge_of(r) == "ai"]
+    machines = [] if person or provenance.person_required(config) else [r for r in current if provenance.judge_of(r) == "ai"]
     if not (people or machines):
-        return None, "its person's rating has no evidence the project's verifier accepts"
+        return None, ("a person's rating is required and none counts" if person or provenance.person_required(config) else
+                      "its person's rating has no evidence the project's verifier accepts")
     return (people or machines)[-1], ""
 
 
 def accept_evidence(config, row: Dict[str, str]) -> Tuple[bool, str]:
-    """A verifier that takes any written evidence on trust (the default with none named; kept so a configuration that names it still loads)."""
+    """Kept only so a configuration from 0.11.0 that names it still loads: it does what the default does with no verifier named."""
     return bool((row.get("evidence") or "").strip()), "it has no evidence"
 
 

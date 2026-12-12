@@ -198,11 +198,16 @@ provenance, so what came from a person and what came from an AI are always told 
 `judge` (`ai` or `human`), `role` (`owner` or `rater`), `by`, `evidence` and `date`. A person's judgement overrides an AI's and
 counts when it names who (`by`) and where their own words are (`evidence`). A program that must not take a written claim on trust,
 such as a study's policy gate, names a verifier that checks a person's evidence at its source (`[tier_one] verifier =
-"module:function"` in `esoi.toml` or `[tool.esoi.tier_one]`); only an answer of exactly `(True, ...)` accepts.
+"module:function"` in `esoi.toml` or `[tool.esoi.tier_one]`); only an answer of exactly `(True, ...)` accepts. A gate whose policy
+needs a person's decision, not an AI's, also sets `owner = "human"` in that table: then only a verified person's judgement in the
+owner role decides, for tier 1 and for case corrections alike. A rater's judgement, AI or person, is data the owner weighs and
+decides nothing.
 `provenance.counts(rows)` says how much came from people and how much from an AI.
 
 **Stopping and who performs a stage.** `stop=failure`, `stop=failures:N` (after N failing cases), `stop=failure-if-one` or
-`stop=never` overrides the stop default. `by=ai`, `by=human` or `by=both` says who performs a stage; `esoi cascade` shows it. A recorded run (`esoi run --record`)
+`stop=never` overrides the stop default. `by=ai`, `by=human` or `by=both` says who performs a stage; `esoi cascade` shows it. On
+the tier 1 stage, `by=human` requires a person's decision: an AI's rating, even as owner, does not pass it, and no higher result
+stands in for the person. A recorded run (`esoi run --record`)
 follows the stop rule of the stage it is a run of; when it stops, its row is recorded with a `stopped` column and no slice or
 per-case rows, and is never a stage's result or a ranking's evidence, so its stage is not passed. `--keep-going` runs every case.
 
@@ -228,7 +233,8 @@ the standard provenance above, so an AI's relabelling and a person's are told ap
 (dotted for a nested one, such as `expect.eq.answer`) takes the person's `value` when the cases load, and `field=include` with
 `no` takes a case out of the metric. The labels as written stay in the case file, so the AI's labels and the people's corrections
 are both kept (`case_corrections.pairs` lists them side by side for whatever learns to label better). A person's correction counts
-under the same rule as any person's judgement, and `esoi.tier_status` lists the cases taken out. A correction names a field the case already has; one that adds a field says so with a leading `+`. The file is part of the case
+under the same rule as any person's judgement; only the owner's rows apply, a rater's being kept to learn from; and
+`esoi.tier_status` lists each case taken out with whose judgement took it out. A correction names a field the case already has; one that adds a field says so with a leading `+`. The file is part of the case
 set, so a correction stales every result recorded before it; a row that fails any of this stops the run.
 Advisory rule S62 informs where the
 records depart from this default, and when the owner has not rated a metric a metric's metric names; it never fails the check.

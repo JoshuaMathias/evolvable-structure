@@ -17,7 +17,8 @@ its source:
     [tier_one]
     verifier = "mypackage.approvals:verify"   # verify(config, row) -> (True, "") or (False, why)
 
-Only an answer of exactly ``(True, ...)`` accepts. A row written before ``role`` existed with ``judge=owner`` reads as a person acting as owner.
+Only an answer of exactly ``(True, ...)`` accepts. A gate whose policy needs a person's decision, not an AI's, also sets ``owner = "human"``
+in that table (or writes ``by=human`` on the stage): then only a verified person's judgement in the owner role decides (``decides``). A row written before ``role`` existed with ``judge=owner`` reads as a person acting as owner.
 ``counts`` says how much of a set of records came from people and how much from an AI."""
 from __future__ import annotations
 
@@ -70,6 +71,27 @@ def verifier(config):
         return None
     module, _, function = name.partition(":")
     return getattr(importlib.import_module(module), function)
+
+
+OWNERS = ("any", "human")   # [tier_one] owner: who may decide as the intent owner (default any: an AI usually does, a person overrides)
+
+
+def person_required(config) -> bool:
+    """Whether the project requires a person as the intent owner (``[tier_one] owner = "human"``): a gate whose policy needs a person's decision."""
+    owner = str((getattr(config, "tier_one", None) or {}).get("owner") or "any").strip()
+    if owner not in OWNERS:
+        raise ValueError(f"[tier_one] owner = {owner!r} is not one of {', '.join(OWNERS)}")
+    return owner == "human"
+
+
+def decides(config, row: Dict[str, str], person: bool = False) -> Tuple[bool, str]:
+    """Whether a judgement may decide for the intent: it is in the owner role, it counts (``verified``), and it is a person's when a person is
+    required (``person``, or ``[tier_one] owner = "human"``). A rater's judgement is data the owner weighs, never a decision."""
+    if not is_owner(row):
+        return False, "it is a rater's judgement, which the owner weighs but which decides nothing"
+    if (person or person_required(config)) and not is_person(row):
+        return False, "a person's decision is required here and this one is an AI's"
+    return verified(config, row)
 
 
 def verified(config, row: Dict[str, str]) -> Tuple[bool, str]:

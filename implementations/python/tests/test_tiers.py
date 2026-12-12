@@ -287,3 +287,18 @@ def test_an_ai_acting_as_owner_decides_tier_one_and_a_person_overrides_it(cfg):
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                         # the person's override counts
     tier_one.record(cfg, METRIC, "shout", 1, judge="ai", by="an AI rater")              # a rater's 1 is not the owner's choice
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0] or tiers.passed_tier(cfg, SOLUTION, "shout") is not None
+
+
+def test_a_gate_that_needs_a_persons_decision_never_takes_an_ais(cfg, tmp_path, monkeypatch):
+    set_cascade(cfg, "idea [kind=idea | scale=default | by=human] > whole [sample=full | real=no | gate=all-pass]")
+    set_results(cfg, {"live": 1})
+    tier_one.record(cfg, METRIC, "greet", 1, judge="ai", role="owner", by="the AI acting as owner")
+    assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                         # by=human: the AI owner's choice does not pass
+    assert tiers.passed_tier(cfg, SOLUTION, "live") is None                              # nor do results stand in for the person
+    tier_one.record(cfg, METRIC, "greet", 1, judge="human", role="owner", by="the owner", evidence="decision d-5")
+    assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
+    set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass]")
+    tier_one.record(cfg, METRIC, "shout", 1, judge="ai", role="owner", by="the AI acting as owner")
+    assert tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]                              # the default: the AI decides as owner
+    cfg.tier_one = {"owner": "human"}                                                    # the project requires a person as owner
+    assert not tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]

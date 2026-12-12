@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **A gate can require a person's decision (a review of 0.12.0, 2026-12-11).** `[tier_one] owner = "human"`, or `by=human` on the tier 1 stage: only a verified person's judgement in the owner role decides there, an AI's never does, and no higher result stands in for the person (`provenance.decides`, `provenance.person_required`). Only owner-role case corrections apply; a rater's are kept as data. `TierStatus.left_out` names whose judgement took each case out. `tier_one.accept_evidence` is kept only so a 0.11.0 configuration still loads.
+
 ## 0.12.0 (2026-12-11)
 
 Skill commit 2f1a938, template version 7. One standard provenance for judgements; an AI acting as intent owner, a person overriding.

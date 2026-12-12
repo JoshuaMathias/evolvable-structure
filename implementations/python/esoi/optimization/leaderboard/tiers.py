@@ -119,7 +119,7 @@ class TierStatus:
     why: str = ""                           # why the next tier is not passed
     stages: List[Tuple[str, Optional[int], str]] = field(default_factory=list)   # (stage, tier, "passed" or why not)
     reached: int = 0                        # the index of the first stage not passed (the number of stages when all passed)
-    left_out: List[str] = field(default_factory=list)   # case ids people took out of the metric (case_corrections), so a reader sees them
+    left_out: List[str] = field(default_factory=list)   # each case taken out of the metric and whose judgement took it out (case_corrections)
 
     @property
     def passed_label(self) -> str:
@@ -186,14 +186,17 @@ def tier_one_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
     higher tier that passed overrides it."""
     from esoi.optimization.leaderboard import provenance, tier_one
     stage = c.stages[index]
-    rating, why = tier_one.counted(c.config, c.metric.get("metric_id", ""), arm, c.loaded)
+    person = stage.by == "human" or provenance.person_required(c.config)   # the gate needs a person's decision, not an AI's
+    rating, why = tier_one.counted(c.config, c.metric.get("metric_id", ""), arm, c.loaded, person)
     if rating is not None:
         value = float(rating.get("score") or 0)
-        explicit = provenance.is_owner(rating) and value >= 1   # the owner's explicit choice, an AI's or a person's
+        explicit = provenance.decides(c.config, rating, person)[0] and value >= 1   # the owner's explicit choice, an AI's or (when required) a person's
         if (stage.min_pass_rate is not None and value >= stage.min_pass_rate) or explicit:
             return True, ""
         why = (f"its tier 1 score {value:g} ({rating.get('judge')}) is below {stage.min_pass_rate:g}" if stage.min_pass_rate is not None else
                "the idea stage writes no min-pass-rate, so only the owner's explicit choice (a rating of 1 in the owner role) passes it")
+    if person:   # a required person's decision is not stood in for by results
+        return False, why
     higher = next((i for i in range(index + 1, len(c.stages)) if c.tiers[i] and c.tiers[i] > 1 and not c.stages[i].unrun
                    and stage_passed(c, arm, i)[0]), None)
     if higher is not None:
@@ -280,7 +283,7 @@ def status_of(c: Cascade, arm: str) -> TierStatus:
     status = walked(c, arm)
     if c.component:
         from esoi.optimization.measurement_harness import case_corrections
-        status.left_out = case_corrections.left_out(case_corrections.read(c.config.evaluation / c.component))
+        status.left_out = case_corrections.left_out(case_corrections.read(c.config.evaluation / c.component), c.config)
     return status
 
 
