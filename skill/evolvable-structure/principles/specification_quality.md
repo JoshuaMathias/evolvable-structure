@@ -13,20 +13,20 @@ Judge the specification you are rating from its own text, the records it links t
 principles and the owner's own words. Answer each question with one level and a one-sentence reason. Below level 1, the reason quotes the words in
 that specification that hold it at its level. Never write a bare number.
 
-| Weight | How likely would the specification... |
-|---|---|
-| 0.5 | achieve the purpose of this metric with a scientist's precision: does each field answer its template question with all its owner means, and nothing its owner did not mean? |
-| 0.25 | solve this problem (intent lost in its specification) with a poet's efficiency: is every sentence specific to this intent, with none a reader could drop? |
-| 0.25 | bring about this ideal (exact specification) with a teacher's clarity: would a reader who was not there act on this record and its links alone, as its owner would want? |
-
-| Level | The specification... | Then |
+| Quality | Weight | How likely would the specification... |
 |---|---|---|
-| 0 | contradicts what the question asks for, or lacks it | start again from the owner's words |
-| 0.25 | has what the question asks for only in small part | supply most of it |
-| 0.5 | has most of what the question asks for, and a part of it falls short | mend that part |
-| 0.75 | has all of what the question asks for, and only the wording could be tighter | build on it; tighten when next touched |
-| 1 | has all of what the question asks for, and no wording could be tighter or more exact | leave it alone |
-| n/a | neither the owner's words nor the records it links to say what is meant for this record | write your best reading into the record as an assumption, rate against that, and go on; the owner corrects it later |
+| **Precision** | 0.5 | achieve the purpose of this metric with a scientist's precision: does each field answer its template question with all its owner means, and nothing its owner did not mean? |
+| **Efficiency** | 0.25 | solve this problem (intent lost in its specification) with a poet's efficiency: is every sentence specific to this intent, with none a reader could drop? |
+| **Clarity** | 0.25 | bring about this ideal (exact specification) with a teacher's clarity: would a reader who was not there act on this record and its links alone, as its owner would want? |
+
+| Level | In a word | The specification... | Then |
+|---|---|---|---|
+| 0 | **Absent** | contradicts what the question asks for, or lacks it | start again from the owner's words |
+| 0.25 | **Slight** | has what the question asks for only in small part | supply most of it |
+| 0.5 | **Mostly** | has most of what the question asks for, and a part of it falls short | mend that part |
+| 0.75 | **Complete** | has all of what the question asks for, and only the wording could be tighter | build on it; tighten when next touched |
+| 1 | **Exact** | has all of what the question asks for, and no wording could be tighter or more exact | leave it alone |
+| n/a | **Unknown** | neither the owner's words nor the records it links to say what is meant for this record | write your best reading into the record as an assumption, rate against that, and go on; the owner corrects it later |
 
 **Passes:** every answer at least 0.75, none n/a: only all three together achieve pragmatic understanding. Below that, rewrite and rate again.
 
