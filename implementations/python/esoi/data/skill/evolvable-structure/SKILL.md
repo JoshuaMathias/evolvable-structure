@@ -35,6 +35,7 @@ Intent specification:
         - Name: What is a specific phrase which distinguishes the topic of the intent from other intents?
         - Vision Statement (one-liner): What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used.
         - Opportunities (optional): What potential or creativity is inspired by this intent?
+        - Owner (optional): Who has the intent or is currently responsible for it?
         - Background (optional): What information about the intent's creator or current owner, could inform how this intent is specified?
         - Implementation fields (linked): Description, Advantages, Disadvantages, etc. Intents implement solutions of parent intents.
         - Solution Coherence (optional): What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement?

@@ -21,6 +21,7 @@ An intent is a folder. Its record is `intent.csv` (one row) and its specificatio
 | `name` | you | What is a specific phrase which distinguishes the topic of the intent from other intents? |
 | `vision_statement` | you | What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.) |
 | `opportunities` | you | What potential or creativity is inspired by this intent? |
+| `owner` | you | Who has the intent or is currently responsible for it? |
 | `background` | you | What information about the intent's creator or current owner, could inform how this intent is specified? |
 | `solution_coherence` | you | What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement? |
 | `solution_diagram` | you | How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction? |

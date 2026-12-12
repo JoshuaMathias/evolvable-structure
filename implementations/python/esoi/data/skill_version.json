@@ -102,19 +102,20 @@
  "skill": {
   "commit": "5f3d1cda794aec584882268401caa96015ef6fbc",
   "committed": false,
-  "copy_sha256": "92347cea6dcff9631001bb57b3c5f154f849baa5ca4bb0f2c83da4724cdc5e6e",
+  "copy_sha256": "eaf7748118073cddf8f1b1cc87a4da1380be65d36ac8c3d12e059a4067a93cf2",
   "date": "2026-12-12",
-  "skill_md_sha256": "f101d2a7d52a95b68b434d20a430ba63356bd5fc1650016d073cd25ab179990f"
+  "skill_md_sha256": "fdeab26212abaabf0d09b3efc4b2fdd475d5851ccc9cc0c0d32684385ecc3a5a"
  },
  "template": {
   "changes": [
+   "intent.owner: added (optional)",
    "intent.background: added (optional)"
   ],
   "date": "2026-12-12",
-  "sha256": "a5eedd667204",
+  "sha256": "f8d66465284f",
   "skill_commit": "2f1a9388e887a91aff1148332f91a39fcd72953a",
   "skill_committed": false,
-  "skill_md_sha256": "f101d2a7d52a95b68b434d20a430ba63356bd5fc1650016d073cd25ab179990f",
+  "skill_md_sha256": "fdeab26212abaabf0d09b3efc4b2fdd475d5851ccc9cc0c0d32684385ecc3a5a",
   "version": 9
  }
 }

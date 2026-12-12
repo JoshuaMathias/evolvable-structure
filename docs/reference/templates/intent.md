@@ -28,6 +28,12 @@ _What potential or creativity is inspired by this intent?_
 
 <!-- your answer -->
 
+## Owner
+
+_Who has the intent or is currently responsible for it?_
+
+<!-- your answer -->
+
 ## Background
 
 _What information about the intent's creator or current owner, could inform how this intent is specified?_
