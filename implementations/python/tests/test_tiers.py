@@ -107,3 +107,30 @@ def test_a_higher_tier_result_overrides_a_missing_tier_one_rating(cfg):
     assert tiers.passed_tier(cfg, "greet-a-person", "live") == 2
     tiers.record_tier_one(cfg, "greeting-pass-rate", "live", 0.1, judge="ai")
     assert tiers.passed_tier(cfg, "greet-a-person", "live") == 2
+
+
+def archive(cfg, arm):
+    path = cfg.structure / "implementations.csv"
+    rows, cols = tables.read_csv(path), tables.read_header(path)
+    for r in rows:
+        if r["implementation_id"].rsplit(":", 1)[-1] == arm:
+            r["archived"] = "2026-12-11 superseded"
+    tables.write_csv(path, cols + ([] if "archived" in cols else ["archived"]), rows)
+
+
+def test_an_archived_implementation_is_out_of_the_cascade_the_tiers_and_selected(cfg):
+    from esoi.optimization.leaderboard import archived
+    from esoi.structure.structure_check import check
+    set_cascade(cfg, "whole [sample=full | real=no]")
+    set_results(cfg, {"shout"})                                                   # the rival is better: S33 asks to switch to it
+    assert any(line.startswith("S33") and "shout" in line for line in check.check(cfg))
+    before = archived.considered(cfg, "greet-a-person")
+    archive(cfg, "shout")
+    assert archived.considered(cfg, "greet-a-person") == before - 1
+    assert "shout" in archived.archived_arms(cfg)
+    assert not any(line.startswith(("S33", "S10")) for line in check.check(cfg))   # an archived arm is never chosen
+    assert "shout" not in tiers.tier_status(cfg, "greet-a-person")
+    allowed, why = tiers.tier_allowed(cfg, "greet-a-person", 2, "shout")
+    assert not allowed and "archived" in why
+    archive(cfg, "live")                                                          # the selected arm archived: S33 says so
+    assert any(line.startswith("S33") and "archived" in line for line in check.check(cfg))

@@ -87,7 +87,7 @@ def stage_tiers(stages: Sequence[Stage]) -> List[Optional[int]]:
 
 def stops_on_failure(stage: Stage, tier: Optional[int], considered: int = 1) -> bool:
     """Whether a run of this stage stops at the first failing case, ``considered`` being how many implementations of the solution are still under
-    consideration (not archived)."""
+    consideration (not archived: ``esoi.optimization.leaderboard.archived.considered``)."""
     stop = stage.stop or ("failure-if-one" if tier == 4 else "never")
     return stop == "failure" or (stop == "failure-if-one" and considered <= 1)
 
@@ -236,7 +236,9 @@ def tier_status(config, solution_id: str, impl: str = "", today: Optional[dateti
     history = results_log.all_results(config.results_path).get(component, {}) if component else {}
     standing = stage_standings.standings(stages, history, today, lambda row: stale_reason(config, component, row, True), config.evaluation)
     selected = standing.get(chosen)
-    arms = sorted(set(standing) | ({arm_name(impl)} if impl else set()))
+    from esoi.optimization.leaderboard.archived import archived_arms
+    gone = archived_arms(config, loaded)
+    arms = sorted((set(standing) - gone) | ({arm_name(impl)} if impl else set()))
     return {arm: walk(config, metric, stages, tiers, arm, standing, selected, component) for arm in arms if not impl or arm == arm_name(impl)}
 
 
@@ -248,12 +250,16 @@ def passed_tier(config, solution_id: str, impl: str, today: Optional[datetime.da
 
 def tier_allowed(config, solution_id: str, tier, impl: str, today: Optional[datetime.date] = None) -> Tuple[bool, str]:
     """``(allowed, why)``: whether running tier ``tier`` (a number or ``"final"``) for the implementation is allowed by the cascade, that is,
-    whether every stage before the first stage of that tier passed. A tier the cascade does not have is not allowed."""
+    whether every stage before the first stage of that tier passed. A tier the cascade does not have is not allowed, and no tier is allowed
+    for an archived implementation."""
     from esoi.structure.intent_registry import registry as registry_module
     loaded = registry_module.load(config)
     metric, stages, why = solution_cascade(config, loaded, solution_id)
     if metric is None:
         return False, why
+    from esoi.optimization.leaderboard.archived import archived_arms
+    if arm_name(impl) in archived_arms(config, loaded):
+        return False, f"{arm_name(impl)} is archived, so no metric runs are expected of it"
     wanted = number(tier)
     tiers = stage_tiers(stages)
     if wanted not in tiers:

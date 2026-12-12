@@ -22,7 +22,8 @@ SUMMARIES = {
     "S33": "Where a metric's cascade has counting results, the solution's selected implementation is the one the cascade "
            "chooses (the highest result at the latest stage run, or the arm the stage's `lead`, `lead-on` and `tie-break` requirement lets stand, unless another scored higher at an earlier shared stage "
            "and has not been run there yet), or a waiver names the pending decision (waive as `<solution>`). A metric whose "
-           "parent is another metric of the same solution ranks one kind of its work and is not compared with `selected`.",
+           "parent is another metric of the same solution ranks one kind of its work and is not compared with `selected`. "
+           "An archived implementation (`archived` on `implementations.csv`) is never chosen and never `selected`.",
 }
 
 
@@ -96,8 +97,22 @@ def unknown_parts(ctx: Context, stages: list, component: str) -> List[str]:
     return [f"lead-on names part {n}, which is not a circumstance of {component} (circumstances.csv)" for n in named if n not in known]
 
 
+def archived_selected(ctx: Context) -> List[str]:
+    """S33 lines for each solution whose ``selected`` names an archived implementation."""
+    from esoi.optimization.leaderboard.archived import archived_arms
+    gone = archived_arms(ctx.config, ctx.registry)
+    if not gone:
+        return []
+    found = []
+    for s in ctx.registry.solutions:
+        arm = arm_selection.selected_arm(ctx.config, s, "", ctx.registry)[1] if s.get("selected") else ""
+        if arm in gone and not ctx.waived("S33", s["solution_id"]):
+            found.append(f"S33 {s['solution_id']}: selected is {arm}, which is archived; select an implementation under consideration")
+    return found
+
+
 def run(ctx: Context) -> list:
-    bad: list = []
+    bad: list = archived_selected(ctx)
     for metric in ctx.registry.metrics:
         stages, errors = cascade_stages.load_stages(ctx.config, metric)
         mid = metric.get("metric_id", "")

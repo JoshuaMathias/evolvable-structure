@@ -185,6 +185,8 @@ def decision_for(config, component: str, stages: List[Stage], history: Dict[str,
     the leaderboard and ``esoi select`` all use. When a stage names parts in ``lead-on``, each part's rows are the derived slice rows of the
     circumstance of that name, read as whole runs and pooled the same way. A stage that ``requires`` other components reads their results from the
     same log, their rows judged by ``others_stale(component)`` (default: the staleness test of that component). ``incumbent`` is the selected arm."""
+    from esoi.optimization.leaderboard.archived import without_archived
+    history = without_archived(config, history)   # an archived implementation is no longer under consideration
     standing = standings(stages, history, today, stale, config.evaluation)
     others: Dict[str, Dict[str, Standing]] = {}
     for name in sorted({n for s in stages for n in s.requirement.required_components}):

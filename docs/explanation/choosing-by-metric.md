@@ -180,6 +180,15 @@ it. Its ratings live in `tier_one_ratings.csv` beside the results log, one row p
 tiers through `esoi.passed_tier`, `esoi.tier_allowed` and `esoi.tier_status` ([gate work by tier](../how-to/gate-work-by-tier.md));
 `esoi cascade` prints each stage's tier.
 
+### Archived implementations
+
+An implementation that may have become inaccessible, or that is simply no longer a candidate, is archived rather than deleted:
+write a date and the reason in an optional `archived` column of `implementations.csv` (`2026-12-11 superseded by the index`).
+Its record and its results stay, for history. No metric run is expected of it (`esoi run --stale` skips it), the cascade and rule
+S10 never choose it, the tiers leave it out and `tier_allowed` refuses it, rule S33 reports a solution whose `selected` is
+archived, and it is not counted among the implementations under consideration (which decides tier 4's stop on failure). An arm is
+archived only when every implementation record naming it is.
+
 ### What lead a challenger needs
 
 By default the highest result at the stage the choice rests on wins, however small its lead. A stage may declare the lead a

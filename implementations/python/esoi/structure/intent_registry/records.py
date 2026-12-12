@@ -110,13 +110,25 @@ TECHNICAL_COLUMNS = {
     "solutions.csv": {"interface_name", "implementations", "selected",
                       "adopts", "specializes",   # @library/solution: the library solution this row adopts (a reference only) or specializes
                       "delegates_to", "change_driver"},   # the role statement: who owns what the solution is not responsible for; what kind of change moves its metric
-    "implementations.csv": {"filepath", "sub_intent", "selected"},   # selected: the legacy overall network flags its chosen way
+    "implementations.csv": {"filepath", "sub_intent", "selected",   # selected: the legacy overall network flags its chosen way
+                            "archived"},   # ARCHIVED_COLUMN: a date and reason; the implementation is no longer under consideration
     "metrics.csv": {"command"},
     "intent.csv": {"implements", "filepath"},
     "problems.csv": {"name"},   # the short human label every generated page leads with (the sentence is long); S46 informs when it is missing
 }
 for review_file in REVIEW_FILES:
     TECHNICAL_COLUMNS[review_file] = TECHNICAL_COLUMNS.get(review_file, set()) | {REVIEW_COLUMN}   # a mark of who reviewed, not specification text
+
+
+ARCHIVED_COLUMN = "archived"
+#: An implementation no longer under consideration (the skill's note on implementation expiration): `<date> <reason>` in this column of
+#: `implementations.csv`, empty for an active one. No metric run is expected for it, the cascade never chooses it, it is never `selected`,
+#: and it is not counted among the implementations under consideration. Its record and results stay, for history.
+
+
+def is_archived(row: Optional[Dict[str, str]]) -> bool:
+    """Whether an implementation record is archived (its ``archived`` cell is filled)."""
+    return bool(((row or {}).get(ARCHIVED_COLUMN) or "").strip())
 
 
 def review_of(cell: Optional[str]) -> str:
