@@ -38,6 +38,8 @@ from esoi.optimization.leaderboard.cascade_stages import FINAL_TIER, Stage, load
 
 FINAL = 99                     # the number the final tier sorts as; written tiers are 1 to 98 below it
 REPRESENTATIVE = 30            # the skill's tier 4: "a diverse set of 30 representative cases"
+# What each tier's stage answers. Tiers 2 to 4 answer by measured results against the stage's bar, never by a number someone writes; a judged
+# stage answers each question with a level of a defined scale and a reason (rating_scale), as tier 1 does.
 TIER_QUESTIONS = {
     1: "How likely would the implementation achieve the purpose of this metric through implementing the solution?",
     2: "How likely is it that the implementation correctly implements its specification?",

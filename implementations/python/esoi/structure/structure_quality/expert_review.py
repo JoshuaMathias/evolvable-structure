@@ -16,16 +16,29 @@ from esoi.structure.structure_quality.project import Project
 PER_CALL_TOKENS = {"input": 6000, "output": 600}   # the estimate behind the cost line in the metric record: one call per project reviewed
 OUTLINE_FILES = 60
 
+# Every value the reviewer may give is defined (no number without a defined meaning, esoi.optimization.leaderboard.rating_scale). Four levels,
+# because they are the distinctions selection among scorers needs: whether a project's structure blocks change, has serious flaws, has only
+# minor ones, or shows none; a finer split is a precision a review of an outline cannot give reliably.
+LEVELS = ("construct: how much the state of a dimension of the project's structure, taken as a whole, costs a safe change to the project; "
+          "object: one dimension (scope, size, coupling, reuse, surface or behavior) of one project; domain: only the outline given (units, "
+          "files, line counts, longest functions, imports), not the code's run-time behavior or anything outside the outline; 0 means the dimension as a whole blocks safe change (an offender such as a cycle through the "
+          "core, a solution doing several jobs or a drifted copy makes any change risky); 0.33 means the dimension as a whole makes change "
+          "costly: serious offenders in several units, each a real cost to change; 0.67 means the dimension as a whole is sound with only "
+          "minor offenders, each cheap to fix and not in the way of change; 1 means the dimension as a whole is sound and the outline shows no "
+          "offender")
+
 INSTRUCTIONS = (
-    "You are an expert reviewer of how a software project is divided into solutions. For each dimension below, give a score from 0 to 1 "
-    "(1 is excellent) and the worst offenders as short strings that begin with a path or unit name. Judge only what the outline shows. "
-    "Do not use em dashes in any text you write.\n"
+    "You are an expert reviewer of how a software project is divided into solutions. For each dimension below, choose exactly one level from "
+    "this scale, give a one-sentence reason grounded in the outline, and list the worst offenders as short strings that begin with a path or "
+    "unit name. Never give any other number. Judge only what the outline shows. Do not use em dashes in any text you write.\n"
+    "Each level describes the whole dimension at that level:\n" + __import__("esoi.optimization.leaderboard.rating_scale", fromlist=["parse"]).parse(LEVELS).text() + "\n"
     "Dimensions: scope (one job per solution, arms share one purpose, every arm implements its interface with real bodies, no solution whose arms "
     "only pass each call on), size (parts short and simple enough to read whole), coupling (units call each other only through declared entry points, "
     "no cycles, a library never names its consumers; a stable low-level module many units import and that imports no solution, such as configuration "
     "or error types, is a shared kernel and not a reach-in), reuse (no copied code), surface (exported names and interface members are used), "
     "behavior (a contract test runs every arm of a solution).\n"
-    'Reply with one JSON object: {"scope": {"score": 0.0, "offenders": []}, "size": {...}, "coupling": {...}, "reuse": {...}, "surface": {...}, "behavior": {...}}.'
+    'Reply with one JSON object: {"scope": {"level": 0.67, "reason": "...", "offenders": []}, "size": {...}, "coupling": {...}, "reuse": {...}, '
+    '"surface": {...}, "behavior": {...}}.'
 )
 
 
@@ -43,7 +56,10 @@ def prompt(project: Project) -> str:
 
 
 def parse(reply: str) -> Dict[str, Any]:
-    """The report a reply describes. A dimension the reply leaves out is not measured; a reply with no JSON object is an error."""
+    """The report a reply describes. A dimension the reply leaves out is not measured; a reply with no JSON object, or a dimension answered with a
+    value the scale does not define or with no reason, is an error (``rating_scale``)."""
+    from esoi.optimization.leaderboard import rating_scale
+    scale = rating_scale.parse(LEVELS)
     found = re.search(r"\{.*\}", reply, re.S)
     if not found:
         raise ValueError("the reviewer's reply holds no JSON object")
@@ -51,8 +67,13 @@ def parse(reply: str) -> Dict[str, Any]:
     dims = []
     for name in WEIGHTS:
         entry = data.get(name) or {}
-        score = entry.get("score")
-        dims.append(Dimension(name, None if score is None else round(float(score), 4), {"expert_score": score} if score is not None else {},
+        level = entry.get("level")
+        if level is None:
+            dims.append(Dimension(name, None, {}, [str(o) for o in entry.get("offenders", [])]))
+            continue
+        answer = rating_scale.answer(scale, name, 1.0, float(level), str(entry.get("reason") or ""))
+        dims.append(Dimension(name, round(scale.position(answer.level), 4),
+                              {"expert_level": answer.level, "meaning": answer.meaning, "reason": answer.reason},
                               [str(o) for o in entry.get("offenders", [])]))
     verdict = balanced(dims)
     return {"stage": 3, **verdict, "reference_line": REFERENCE_LINE,

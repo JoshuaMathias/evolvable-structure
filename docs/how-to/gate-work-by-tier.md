@@ -29,8 +29,10 @@ What is refused, so a gate built on it fails closed:
   gate each later one with `stage_allowed`.
 - a solution whose `authoritative_metric_id` has no readable cascade.
 
-Tier 1: show the rater `esoi.tier_one_brief(cfg, metric_id, arm)`, then record the score with
-`esoi.record_tier_one(cfg, metric_id, arm, score, judge="ai" | "human", role="owner" | "rater", by=..., note=..., evidence=...)`.
+Tier 1: show the rater `esoi.tier_one_brief(cfg, metric_id, arm)`, which lists every level of the metric's scale with its meaning,
+then record one level and a reason per question with
+`esoi.record_tier_one(cfg, metric_id, arm, [(level, reason), ...], judge="ai" | "human", role="owner" | "rater", by=..., note=...,
+evidence=...)`. The score is computed from the levels; a bare number is refused, and one written into the file never counts.
 Usually an AI acting as the intent owner records `role="owner"`; a person overrides with `judge="human"`, which needs `by` and
 `evidence`. A gate that must not take a person's written claim on trust names a verifier that checks the evidence at its source (a
 decision system, a signed commit); with none, a person's rating with `by` and `evidence` counts:

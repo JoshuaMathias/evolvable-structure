@@ -224,3 +224,12 @@ def test_rows_from_any_source_form_the_same_prompt_and_index(toy, net):
     assert {e["id"] for e in index["entries"]} == {e["id"] for e in spec_index.build(toy)["entries"]}
     with pytest.raises(ValueError):
         solution_prompt.from_rows({"recipes": []})
+
+
+def test_s60_refuses_a_rating_number_no_scale_defines(toy):
+    path = toy.root / "registry" / "findings.csv"
+    path.write_text(path.read_text() + "F-4,card-builder,Graph groups,0.85,a broad pass rated it (esoi/results.csv)\n")
+    assert any("F-4: rating 0.85 is not a value the declared scale defines" in line for line in rule_lines(toy))
+    config = toy.root / "esoi.toml"
+    config.write_text("\n".join(line for line in config.read_text().splitlines() if not line.startswith("scale = ")) + "\n")
+    assert any("is a number whose meaning nothing defines" in line for line in rule_lines(config_module.load(toy.root)))

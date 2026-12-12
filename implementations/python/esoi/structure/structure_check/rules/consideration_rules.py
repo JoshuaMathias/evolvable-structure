@@ -21,8 +21,9 @@ from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
 SUMMARIES = {
     "S60": "A finding or candidate in a file `[[consider.records]]` declares is about one solution, and when that solution has recorded "
-           "results it cites them (its `results` column, or the results log named in its text); the file has a column naming the solution "
-           "(waive as the row id, or the file path).",
+           "results it cites them (its `results` column, or the results log named in its text); the file has a column naming the solution; "
+           "and a number in its rating, score, confidence or probability column is a value the file's declared `scale` defines, never a "
+           "number whose meaning nothing defines (waive as the row id, or the file path).",
     "S61": "A knowledge item (knowledge.csv) has a source, a known kind, status and solution; an active item is not past its expiration, and "
            "one sourced on a result is re-confirmed when a newer result of that arm departs from it (waive as the knowledge id).",
 }
@@ -69,6 +70,7 @@ def finding_lines(ctx: Context) -> List[str]:
         if not record.solution_column and not ctx.waived("S60", str(where)):
             bad.append(f"S60 {where}: no column names the solution a row is rated against; add solution_id (one row per solution) "
                        "or name the column with `solution =` in [[consider.records]]")
+        bad += rating_lines(ctx, record, where)
         for position, row in enumerate(record.rows, 2):
             key = network_records.row_id(record, row, position)
             reached = network_records.row_solutions(record, row, ctx.registry.implementations, alias, known)
@@ -83,6 +85,35 @@ def finding_lines(ctx: Context) -> List[str]:
                            f"({'; '.join(measured[s] for s in uncited)} in {ctx.config.results}); cite them "
                            f"(`esoi spec prompt {uncited[0]}` shows them)")
     return bad
+
+
+def rating_lines(ctx: Context, record, where) -> List[str]:
+    """S60 for numbers in a rating column that no declared scale defines (a letter grade is not a number and is left to its own grading)."""
+    from esoi.optimization.leaderboard import rating_scale
+    from esoi.understanding.solution_consideration import network_records
+    out: List[str] = []
+    scale = None
+    if record.scale:
+        try:
+            scale = rating_scale.parse(record.scale, ctx.root)
+        except rating_scale.ScaleError as exc:
+            return [f"S60 {where}: its declared scale does not define its values: {exc}"]
+    for position, row in enumerate(record.rows, 2):
+        key = network_records.row_id(record, row, position)
+        for column in record.rating_columns:
+            cell = (row.get(column) or "").strip()
+            try:
+                value = float(cell)
+            except ValueError:
+                continue
+            if ctx.waived("S60", key):
+                continue
+            if scale is None:
+                out.append(f"S60 {where} {key}: {column} {cell} is a number whose meaning nothing defines; declare `scale` for this file in "
+                           "[[consider.records]] (a scope and every value it may take), or write the judgement as words")
+            elif value not in scale.values:
+                out.append(f"S60 {where} {key}: {column} {cell} is not a value the declared scale defines ({', '.join(f'{v:g}' for v in scale.values)})")
+    return out
 
 
 GROUP = RuleGroup(SUMMARIES, run)

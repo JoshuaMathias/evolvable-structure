@@ -14,7 +14,8 @@ page says what that first step should be for a metric.
 The skill's expectation for the whole list, in order:
 
 1. **A metric that needs no implementation**: qualitative questions answered and converted to a number by ratings or weights, with
-   the meaning of every rating value specified. It evaluates ideas before anything is built (`kind=idea` with a `scale`).
+   the meaning of every rating value specified (the stage's `scale`: `default`, a `value,meaning` CSV, or `<value> means <meaning>`
+   for each value; each answer is a defined level with a reason, never a bare number). It evaluates ideas before anything is built (`kind=idea` with a `scale`).
 2. **A free metric on the implementation**: a unit test or a syntax check (`real=no`).
 3. **A real single case or end-to-end run** that mocks nothing relevant to the solution's purpose (`sample=sample:1`). A simulated
    case, such as an AI playing the end user the solution is for, counts as real.

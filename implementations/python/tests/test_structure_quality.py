@@ -143,9 +143,15 @@ def test_the_overlap_measure_is_the_one_rules_s48_and_s49_read():
 
 
 def test_the_expert_review_is_specified_not_run():
-    reply = json.dumps({"scope": {"score": 0.5, "offenders": ["a/: two jobs"]}, "size": {"score": 0.9, "offenders": []}})
+    reply = json.dumps({"scope": {"level": 0.33, "reason": "a/ does two jobs", "offenders": ["a/: two jobs"]},
+                        "size": {"level": 1, "reason": "every file is short", "offenders": []}})
     parsed = expert_review.parse("Here: " + reply)
     assert parsed["dimensions"]["scope"]["offenders"] == ["a/: two jobs"] and parsed["dimensions"]["coupling"]["score"] is None
+    assert "serious offenders" in parsed["dimensions"]["scope"]["parts"]["meaning"]      # the level's meaning is kept beside it
+    for bad in ({"scope": {"level": 0.9, "reason": "x"}}, {"scope": {"level": 1}}, {"scope": {"score": 0.9}}):
+        with pytest.raises(ValueError):
+            expert_review.parse(json.dumps(bad)) if "score" not in bad["scope"] else expert_review.parse(json.dumps({"scope": {"level": 0.5, "reason": "x"}}))
+    assert "Never give any other number" in expert_review.prompt(project.load(structure_fixture.project("clean_exemplar")))
     assert "em dashes" in expert_review.prompt(project.load(structure_fixture.project("clean_exemplar")))
     with pytest.raises(ValueError, match="needs a provider"):
         interface.ExpertScopingReview().assess(str(structure_fixture.project("clean_exemplar")))

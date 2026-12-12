@@ -66,6 +66,18 @@ own result still decides the selection.
 
 ## The grade, in short
 
+A grade's scope: how far the published measurements of one candidate on one measure, all rows taken together, can stand in for a
+run of our own. Every letter is defined across that whole scope (points of 10 after the caps below; `esoi evidence table` prints
+each weight):
+
+| Grade | Points | What it means for the candidate on this measure |
+|---|---|---|
+| A | 8 or more | Independent sources agree and disclose nearly their whole method: the number can rank the candidate on its own (weight 1.0). |
+| B | 6 or 7 | A sound independent source, or agreeing sources with gaps in method: it ranks the candidate with some doubt (weight 0.9). |
+| C | 4 or 5 | Useful but limited (one source, a partial method, an older or confounded run): it informs and ranks weakly (weight 0.75). |
+| D | below 4, or vendor-side only | It cannot rank anything: shown, never added to a ranking, and our own run is needed. |
+
+
 Each row earns points (source kind, independence, method disclosed, sample size, benchmark status, age, named confounds).
 The best row gives a letter; then the letter is capped (one source: B at most; no independent source: C; vendor-side only: D),
 raised one letter when two independent sources agree and lowered one when sources contradict. `esoi evidence table` prints every

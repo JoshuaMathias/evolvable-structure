@@ -110,7 +110,7 @@ below), `question`, `decision`, `size`, `protocol_date`, `method`, `criteria`, `
 `synthesis_unknown`, `limitations`, `decisions` (`candidate: verb: reason`), `refresh_on`, `status` (`open` or `superseded`). Lists are `;` separated.
 
 `investigation_items.csv`, one row per kept item: `investigation_id`, `item_id`, `claim`, `source`, `source_date`, `independent` (`yes`, `no`, `unknown`),
-`verified` (`opened`, `cross-checked`, `snippet`, `not-opened`, `observed`), `licence` (`n/a` when not code), `grade` (A to D), `knowledge_id`, `applied`.
+`verified` (`opened`, `cross-checked`, `snippet`, `not-opened`, `observed`), `licence` (`n/a` when not code), `grade` (A to D, each letter as [the grade](../how-to/use-public-evidence.md#the-grade-in-short) defines it), `knowledge_id`, `applied`.
 
 Knowledge it produces is a `knowledge.csv` row whose new optional column `investigation_id` names it. Numeric benchmark results go in
 `evidence.csv` as before. No template field changes: the files and the column hold ids, dates, counts, links and the record's own text,

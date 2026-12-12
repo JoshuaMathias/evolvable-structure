@@ -19,12 +19,19 @@ from esoi.structure.structure_check.rules.base import Context, RuleGroup
 SUMMARIES = {
     "S32": "A metric's `cascading_conditionals` is an ordered list of stages (`name [key=value | key=value]` joined by ` > `): "
            "known keys and values, unique stage names, a gate or floor on every stage but the last (not on a `public` or `kind=idea` stage, which needs a `scale`), "
-           "and a metric `expiration` (and the project's `[expiration] default`) that is `never` or a number of days.",
+           "and a metric `expiration` (and the project's `[expiration] default`) that is `never` or a number of days. An idea stage's `scale` "
+           "defines every value a rating can take (`default`, a CSV of value,meaning rows, or `<value> means <meaning>` for each), since no "
+           "number is given whose meaning the metric does not define.",
     "S33": "Where a metric's cascade has counting results, the solution's selected implementation is the one the cascade "
            "chooses (the highest result at the latest stage run, or the arm the stage's `lead`, `lead-on` and `tie-break` requirement lets stand, unless another scored higher at an earlier shared stage "
            "and has not been run there yet), or a waiver names the pending decision (waive as `<solution>`). A metric whose "
            "parent is another metric of the same solution ranks one kind of its work and is not compared with `selected`. "
            "An archived implementation (`archived` on `implementations.csv`) is never chosen and never `selected`.",
+    "S63": "Advisory: a rating scale makes the distinctions selection needs. Implementations of one solution whose tier 1 ratings answer every "
+           "question at the same level are not told apart by the scale; how many levels a scale has is chosen by the distinctions between the "
+           "implementations it must choose between, the fewest that separate them, not by a fixed count. Its anchors also hold raters "
+           "together: where people overrode the AI's ratings, they chose the AI's level on at least half of the questions compared (waive "
+           "as the metric id).",
     "S62": "Advisory: metric recursion stops at the skill's default (principle 4). The metric of a solution that calls a model is checked, by a "
            "metric's metric (a `metrics.csv` row naming it in `measures_metric_ids`, one tier 1 stage the intent owner rates) or a validity arm; "
            "a metric's metric has no tier above 1 and names existing metrics, each rated by the owner; the metric of a solution that calls no "
@@ -102,6 +109,10 @@ def unknown_parts(ctx: Context, stages: list, component: str) -> List[str]:
     return [f"lead-on names part {n}, which is not a circumstance of {component} (circumstances.csv)" for n in named if n not in known]
 
 
+AGREEMENT_EVIDENCE = 6   # questions compared before agreement says anything (two overridden ratings of three questions)
+AGREEMENT_FLOOR = 0.5    # below half the questions at the same level, the anchors do not hold raters together
+
+
 def archived_selected(ctx: Context) -> List[str]:
     """S33 lines for each solution whose ``selected`` names an archived implementation."""
     from esoi.structure.intent_registry.records import is_archived
@@ -117,6 +128,15 @@ def archived_selected(ctx: Context) -> List[str]:
 
 def run(ctx: Context) -> list:
     bad: list = archived_selected(ctx)
+    if not ctx.config.is_disabled("S63"):
+        from esoi.optimization.leaderboard import tier_one
+        ctx.advisory.extend(f"S63 {mid}: {', '.join(arms)} are answered at the same level on every question, so its scale cannot choose "
+                            "between them; if they differ in a way that matters, define a level that separates them"
+                            for mid, arms in tier_one.undistinguished(ctx.config, ctx.registry) if not ctx.waived("S63", mid))
+        ctx.advisory.extend(f"S63 {mid}: people's overrides chose the AI's level on {same} of {total} questions, so its anchors leave raters "
+                            "choosing differently; rewrite the levels so each describes the whole construct unmistakably"
+                            for mid, (same, total) in tier_one.agreement(ctx.config).items()
+                            if total >= AGREEMENT_EVIDENCE and same / total < AGREEMENT_FLOOR and not ctx.waived("S63", mid))
     if not ctx.config.is_disabled("S62"):
         from esoi.optimization.leaderboard import metric_recursion
         ctx.advisory.extend(f"S62 {mid}: {note}" for mid, note in metric_recursion.notes(ctx.config, ctx.registry) if not ctx.waived("S62", mid))
@@ -124,6 +144,9 @@ def run(ctx: Context) -> list:
         stages, errors = cascade_stages.load_stages(ctx.config, metric)
         mid = metric.get("metric_id", "")
         bad.extend(f"S32 metrics.csv {mid}: {why}" for why in errors)
+        from esoi.optimization.leaderboard import rating_scale
+        bad.extend(f"S32 metrics.csv {mid}: stage {st.name}'s scale does not define its values: {why}"
+                   for st in stages if st.idea and (why := rating_scale.problem(st.scale, ctx.config.root)))
         component, selected = next(iter(ctx.harness_arms(metric.get("command", ""))), ("", ""))   # the command names the selected arm
         if errors or not stages or component not in ctx.history:
             continue

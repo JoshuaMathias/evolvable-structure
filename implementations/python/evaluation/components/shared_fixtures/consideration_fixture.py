@@ -25,6 +25,7 @@ budget = 6000
 [[consider.records]]
 file = "registry/findings.csv"
 kind = "finding"
+scale = "scope: whether the candidate should be adopted for the solution, all that is known about it taken together; 0 means reject it; 0.5 means measure it on our cases first; 1 means adopt it"
 '''
 
 INTENT = ["intent_id", "name", "vision_statement", "implements", "opportunities", "solution_coherence", "solution_diagram"]
@@ -108,9 +109,9 @@ FILES = {
          "cost_usd": "0.0", "seconds": "40", "git_sha": "aaaaaaa", "cases_sha": "c1", "model": "none", "details": "top1=20/63", "balanced": "0.78"}]),
     "esoi/recall_parts/knowledge.csv": table(KNOWLEDGE, KNOWLEDGE_ROWS),
     "registry/findings.csv": table(FINDING, [
-        {"finding_id": "F-1", "solution_id": "card-builder", "candidate": "Graph groups", "rating": "0.85",
+        {"finding_id": "F-1", "solution_id": "card-builder", "candidate": "Graph groups", "rating": "1",
          "summary": "A popular graph tool; strongest candidate by reputation."},
-        {"finding_id": "F-2", "solution_id": "card-builder", "candidate": "Graph groups", "rating": "0.2",
+        {"finding_id": "F-2", "solution_id": "card-builder", "candidate": "Graph groups", "rating": "0",
          "summary": "Lost on our cases: 3 of 63 against 43 of 63 (esoi/results.csv)."}]),
 }
 

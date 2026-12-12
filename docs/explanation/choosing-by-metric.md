@@ -154,8 +154,46 @@ stage allows; an expired result counts as not run. Rule S32 checks that the list
 implementation the cascade chooses.
 
 A stage with `kind=idea` and a `scale` needs no implementation: qualitative questions about an idea are answered and converted to
-a number by ratings or weights, and `scale` says where the meaning of every rating value is written. It evaluates ideas before
-anything is built; like `public` it claims no results row and needs no gate.
+a number by ratings or weights. It evaluates ideas before anything is built; like `public` it claims no results row and needs no
+gate.
+
+**No number without a defined meaning.** This holds wherever a judgement becomes a number: a tier 1 rating, an expert review's level,
+a rating in a findings file (rule S60), a public evidence grade. Nobody, an AI least of all, writes a rating as a bare number. The metric's `scale` defines
+every value a rating can take: `default` (ESOI's five levels for a "How likely would ..." question), a CSV of `value,meaning` rows,
+or text that writes `<value> means <meaning>` for each value. Each question is answered with one defined level and a reason, and
+the number is computed from the levels (`esoi.optimization.leaderboard.rating_scale`). A scale that defines no values is rule S32's
+finding, and a recorded rating that is a bare number, or a level the scale does not define, never counts.
+
+| Level (`scale=default`) | Meaning |
+|---|---|
+| 0 | It certainly would not: something in its specification rules it out. |
+| 0.25 | Unlikely: its specification gives more reasons it would fail than succeed. |
+| 0.5 | As likely as not: its specification gives no reason either way, or equal reasons each way. |
+| 0.75 | Likely: its specification gives more reasons it would succeed than fail, and nothing rules it out. |
+| 1 | It certainly would: its specification commits to exactly this, and nothing stands in the way. |
+
+**Every rating has a scope, and every level covers all of it.** A scale states what psychometrics asks of a rating scale, before its
+levels: `construct: <the quality judged>; object: <what one rating is of>; domain: <what evidence counts and what is out of bounds>;`
+(or `construct`, `object` and `domain` rows in a CSV). Each level is then an anchor that describes the whole construct at that level for
+the object, not one facet of it, so two raters reading the same level picture the same overall state. A scale with no construct is
+refused; one with no object or domain is rule S32's finding.
+
+| Psychometrics expects | Where ESOI specifies it |
+|---|---|
+| Construct definition | `construct:` in the scale |
+| Object of measurement | `object:` in the scale |
+| Content domain | `domain:` in the scale (and the brief, which shows the rater exactly that evidence) |
+| Anchored levels, holistic | every value with a meaning written for the whole construct; no other value accepted |
+| Rater instructions | the brief: scope, every level, one level and a reason per question, never another number |
+| Granularity | the fewest levels that separate the implementations selection must choose between (S63) |
+| Reliability | `tier_one.agreement`: how often people's overrides chose the AI's level, question by question (S63 below half) |
+| Validity | the cascade: tier 1 is the prediction, and the tiers above test it on the implementation; a passed higher tier overrides it |
+
+**How many levels a scale has is chosen, not fixed.** The right number is the fewest that separate the implementations the metric
+must choose between. Too few, and implementations that differ land on one level, so the rating cannot choose; too many, and the levels
+claim a precision no rater applies reliably, so the score carries noise. `default` is a starting point only. Advisory rule S63 finds the
+first case in the ratings themselves: implementations of one solution answered at the same level on every question, where a level
+needs splitting. Write a level for each distinction that would change which implementation is selected, and no more.
 
 ### Standard tiers
 
@@ -168,12 +206,16 @@ is the last stage, and public evidence has no tier.
 
 | Tier | What it measures | The question it answers | Stops at a failing case by default |
 |---|---|---|---|
-| 1 | The idea, before implementation: ESOI's default questions (`scale=default`), half the weight on the metric's purpose and half shared by the solution's problems and ideals | How likely would the implementation achieve the purpose of this metric through implementing the solution? | never |
+| 1 | The idea, before implementation: ESOI's default questions, each answered with a defined level of the scale and a reason (`scale=default`), half the weight on the metric's purpose and half shared by the solution's problems and ideals | How likely would the implementation achieve the purpose of this metric through implementing the solution? | never |
 | 2 | Free checks on the implementation: unit tests, a formal review, a syntax check, a policy | How likely is it that the implementation correctly implements its specification? | never |
 | 3 | A real case end to end, mocking nothing relevant to the purpose (a simulated user counts as real) | How likely is it that the implementation works as intended? | never |
 | 4 | 30 diverse representative cases, or sufficient edge cases when deterministic | How likely does the implementation correctly handle a diverse set of cases? | yes, while one implementation is under consideration |
 | 5+ | Whatever lies between, as needed | | never |
 | final | As objective as possible, within the solution's scope | | never |
+
+A tier's question is what its stage's result answers. Tiers 2 to 4 answer it with measured results against the stage's bar, never by
+someone writing a number; a stage that is itself a judgement (a formal review, an expert model) answers each question with a level of a
+defined scale and a reason, as tier 1 does (the expert review of Structure Quality uses four levels, each describing a whole dimension).
 
 **A tier is a quality gate.** A stage is passed when its accuracy (cases passed over cases, pooled over repeats; never the balanced
 score, which mixes in cost and time) clears an absolute bar, `gate=all-pass` or `min-pass-rate`, and
@@ -187,10 +229,11 @@ every stage before it passed. A solution that names an `authoritative_metric_id`
 makes the call; a person can override it. `esoi.tier_one_brief(cfg, metric_id, arm)` gives the rater the intent, the solution with
 its problems and ideals, the record rated, the questions with their weights and the scale, and the overrides people made to
 earlier AI ratings of the metric, so the AI learns from them. A rating is recorded with
-`esoi.record_tier_one(cfg, metric_id, arm, score, judge="ai" | "human", role="owner" | "rater", by=..., evidence=...)` in
-`tier_one_ratings.csv` beside the results log, with the digest of the record rated: it counts only while that record is unchanged.
-Tier 1 passes when the counted rating clears the idea stage's `min-pass-rate`, or, with none written, when the owner chose the
-implementation explicitly (a rating of 1 in the `owner` role, an AI's or a person's). It is overridden only by a higher tier that
+`esoi.record_tier_one(cfg, metric_id, arm, [(level, reason), ...], judge="ai" | "human", role="owner" | "rater", by=...,
+evidence=...)`, one defined level and reason per question, in `tier_one_ratings.csv` beside the results log. The rating keeps every
+answer with its level's meaning and its reason, the score they come to, and the digest of the record rated: it counts only while
+that record is unchanged. Tier 1 passes when the counted rating clears the idea stage's `min-pass-rate`, or, with none written, when
+the owner chose the implementation explicitly (every answer at the scale's top level in the `owner` role, an AI's or a person's). It is overridden only by a higher tier that
 passed: a failing result above it does not override the owner's rejection.
 
 **Whose judgement it is.** Every judgement recorded for a metric, a tier 1 rating or a correction of a case, carries the same

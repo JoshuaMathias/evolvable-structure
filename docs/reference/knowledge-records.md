@@ -11,7 +11,7 @@ One row per piece of knowledge a solution's definition or implementations rest o
 | `knowledge_id` | a stable id, `k-<solution id>-<n>` by default |
 | `claim` | one sentence |
 | `kind` | assumption, best guess, evidence, theory, perspective or lesson |
-| `source` | `result:<component>/<arm>@<date>`, `url:<address> grade <A-D>`, `person:<who>, <date>: "<their words>"`, `mistake:<record id>`, or free text (the weakest) |
+| `source` | `result:<component>/<arm>@<date>`, `url:<address> grade <A-D>` (each letter as [the public evidence grade](../how-to/use-public-evidence.md#the-grade-in-short) defines it), `person:<who>, <date>: "<their words>"`, `mistake:<record id>`, or free text (the weakest) |
 | `solution_ids` | the solutions it informs, `;`-separated |
 | `status` | active, superseded, contradicted or expired |
 | `status_by` | what superseded or contradicted it |

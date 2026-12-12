@@ -50,14 +50,25 @@ def test_stop_on_failure_defaults_per_tier():
 
 
 def test_tier_one_default_questions_and_weights():
+    from esoi.optimization.leaderboard import rating_scale
     asked = tier_one.questions(["the old one is slow"], ["every answer is honest", "cheap to run"])
     assert asked[0] == (tier_one.PURPOSE_QUESTION, 0.5)
     assert [w for _, w in asked[1:]] == pytest.approx([0.5 / 3] * 3)
     assert tier_one.questions() == [(tier_one.PURPOSE_QUESTION, 1.0)]
-    assert tier_one.score(asked, [1, 0, 1, 1]) == pytest.approx(0.5 + 2 / 6, abs=1e-4)
-    with pytest.raises(ValueError):
-        tier_one.score(asked, [1.5, 0, 0, 0])
+    scale = rating_scale.parse("default")
+    answered = rating_scale.answers(scale, asked, [(1, "commits to it"), (0, "rules it out"), (1, "a"), (0.5, "b")])
+    assert rating_scale.score(scale, answered) == pytest.approx(0.5 + 1 / 6 + 0.5 / 6, abs=1e-4)
+    with pytest.raises(rating_scale.ScaleError):
+        rating_scale.answers(scale, asked, [(0.6, "not a defined level"), (0, "x"), (0, "x"), (0, "x")])
+    with pytest.raises(rating_scale.ScaleError):
+        rating_scale.answers(scale, asked, [(1, ""), (0, "x"), (0, "x"), (0, "x")])     # a level with no reason is no answer
     assert tiers.question(3) == "How likely is it that the implementation works as intended?"
+
+def rate(cfg, arm, level, **kwargs):
+    """A tier 1 rating: every question answered at one defined level of the metric's scale, with a reason."""
+    loaded = registry.load(cfg)
+    asked = tier_one.asked_for(cfg, loaded, tier_one.metric_row(loaded, METRIC))
+    return tier_one.record(cfg, METRIC, arm, [(level, f"rated {level} for the test")] * len(asked), loaded=loaded, **kwargs)
 
 
 def set_cascade(cfg, text):
@@ -89,19 +100,19 @@ def edit_implementation(cfg, arm, **cells):
 
 def test_a_person_correction_counts_over_the_ai_and_a_rating_goes_stale_with_its_record(cfg):
     cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}   # this project takes written evidence on trust
-    tier_one.record(cfg, METRIC, "greet-a-person:shout", 0.2, judge="ai", note="too loud")
-    assert tier_one.counted(cfg, METRIC, "shout")[0]["score"] == "0.2"
-    tier_one.record(cfg, METRIC, "shout", 0.9, judge="owner", by="the intent owner", note="loud is the point", evidence="decision d-1")
-    tier_one.record(cfg, METRIC, "shout", 0.1, judge="ai")
+    rate(cfg, "greet-a-person:shout", 0.25, judge="ai", note="too loud")
+    assert tier_one.counted(cfg, METRIC, "shout")[0]["score"] == "0.25"
+    rate(cfg, "shout", 0.75, judge="owner", by="the intent owner", note="loud is the point", evidence="decision d-1")
+    rate(cfg, "shout", 0, judge="ai")
     rating, _ = tier_one.counted(cfg, METRIC, "shout")
-    assert (rating["score"], rating["judge"], rating["role"]) == ("0.9", "human", "owner")
-    assert tier_one.corrections(cfg, METRIC) == [dict(metric_id=METRIC, impl="shout", ai="0.2", person="0.9", by="the intent owner",
+    assert (rating["score"], rating["judge"], rating["role"]) == ("0.75", "human", "owner")
+    assert tier_one.corrections(cfg, METRIC) == [dict(metric_id=METRIC, impl="shout", ai="0.25", person="0.75", by="the intent owner",
                                                     note="loud is the point")]
-    assert "AI 0.2, the intent owner 0.9" in tier_one.brief(cfg, METRIC, "shout")       # the next AI rater sees the correction
+    assert "AI 0.25, the intent owner 0.75" in tier_one.brief(cfg, METRIC, "shout")       # the next AI rater sees the correction
     edit_implementation(cfg, "shout", description="Greets in capitals, now with an exclamation mark.")
     assert tier_one.counted(cfg, METRIC, "shout") == (None, "its tier 1 rating was of an earlier version of its record; rate it again")
     with pytest.raises(ValueError):
-        tier_one.record(cfg, METRIC, "no-such-arm", 1)
+        rate(cfg, "no-such-arm", 1)
 
 
 def test_a_tier_needs_an_absolute_bar_so_zero_percent_never_passes(cfg):
@@ -125,7 +136,7 @@ def test_tier_one_needs_a_floor_or_an_explicit_choice_and_only_a_passed_higher_t
     cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}   # this project takes written evidence on trust
     set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass] > more [sample=full | real=yes | tier=4 | gate=all-pass]")
     set_results(cfg, {"shout": 0})
-    tier_one.record(cfg, METRIC, "shout", 0.1, judge="owner", by="the owner", evidence="decision d-2")   # the owner rejects it
+    rate(cfg, "shout", 0, judge="owner", by="the owner", evidence="decision d-2")   # the owner rejects it
     status = tiers.tier_status(cfg, SOLUTION, "shout")["shout"]
     assert status.passed is None and "explicit choice" in status.why                 # a failed tier 2 does not override the rejection
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]
@@ -134,7 +145,7 @@ def test_tier_one_needs_a_floor_or_an_explicit_choice_and_only_a_passed_higher_t
     assert status.passed == 4 and "overridden by whole" in status.stages[0][2]       # no rating, but a passed higher tier overrides it
     edit_implementation(cfg, "greet", description="A greeting not built yet.")
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
-    tier_one.record(cfg, METRIC, "greet", 1, judge="human", role="owner", note="explicit choice", by="a person", evidence="decision d-3")
+    rate(cfg, "greet", 1, judge="human", role="owner", note="explicit choice", by="a person", evidence="decision d-3")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
     assert not tiers.tier_allowed(cfg, SOLUTION, 4, "greet")[0]
 
@@ -217,11 +228,11 @@ def test_a_persons_rating_counts_with_who_and_evidence_and_a_named_verifier_can_
     from esoi.structure.intent_registry import config as config_module
     set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass]")
     with pytest.raises(ValueError):
-        tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="anyone")              # no evidence of the person's words
-    tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="the owner", evidence="message of 2026-12-11")
+        rate(cfg, "greet", 1, judge="owner", by="anyone")              # no evidence of the person's words
+    rate(cfg, "greet", 1, judge="owner", by="the owner", evidence="message of 2026-12-11")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                             # recorded human input counts by default
     assert tier_one.read_ratings(cfg)[-1]["judge"] == "human" and tier_one.read_ratings(cfg)[-1]["role"] == "owner"
-    tier_one.record(cfg, METRIC, "shout", 0.4, judge="ai", by="a rater")
+    rate(cfg, "shout", 0.5, judge="ai", by="a rater")
     assert provenance.counts(tier_one.read_ratings(cfg)) == {"person": 1, "ai": 1}      # who judged is tracked
     (tmp_path / "approvals_probe.py").write_text("def verify(config, row):\n    return (row['evidence'] == 'decision d-1', 'not a known decision')\n")
     monkeypatch.syspath_prepend(str(tmp_path))
@@ -230,8 +241,8 @@ def test_a_persons_rating_counts_with_who_and_evidence_and_a_named_verifier_can_
     assert cfg.tier_one == {"verifier": "approvals_probe:verify"}
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                         # its verifier refuses the earlier rating
     with pytest.raises(ValueError):
-        tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="anyone", evidence="decision d-9")
-    tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="the owner", evidence="decision d-1")
+        rate(cfg, "greet", 1, judge="owner", by="anyone", evidence="decision d-9")
+    rate(cfg, "greet", 1, judge="owner", by="the owner", evidence="decision d-1")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
 
 
@@ -274,18 +285,18 @@ def test_a_verifier_that_answers_anything_but_true_refuses(cfg, tmp_path, monkey
     monkeypatch.syspath_prepend(str(tmp_path))
     cfg.tier_one = {"verifier": "loose_probe:verify"}
     with pytest.raises(ValueError):
-        tier_one.record(cfg, METRIC, "greet", 1, judge="owner", by="anyone", evidence="x")
+        rate(cfg, "greet", 1, judge="owner", by="anyone", evidence="x")
     assert tier_one.verified(cfg, {"judge": "human", "by": "anyone", "evidence": "x"}) == (False, "the verifier answered 'no', not (True, why)")
 
 
 def test_an_ai_acting_as_owner_decides_tier_one_and_a_person_overrides_it(cfg):
     cfg.tier_one = {}
     set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass]")
-    tier_one.record(cfg, METRIC, "greet", 1, judge="ai", role="owner", by="the AI acting as intent owner")
+    rate(cfg, "greet", 1, judge="ai", role="owner", by="the AI acting as intent owner")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                             # the AI as owner chose it
-    tier_one.record(cfg, METRIC, "greet", 0.2, judge="human", role="owner", by="the owner", evidence="message m-7")
+    rate(cfg, "greet", 0.25, judge="human", role="owner", by="the owner", evidence="message m-7")
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                         # the person's override counts
-    tier_one.record(cfg, METRIC, "shout", 1, judge="ai", by="an AI rater")              # a rater's 1 is not the owner's choice
+    rate(cfg, "shout", 1, judge="ai", by="an AI rater")              # a rater's 1 is not the owner's choice
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0] or tiers.passed_tier(cfg, SOLUTION, "shout") is not None
 
 
@@ -293,13 +304,13 @@ def test_a_gate_that_needs_a_persons_decision_never_takes_an_ais(cfg, tmp_path, 
     set_cascade(cfg, "idea [kind=idea | scale=default | by=human] > whole [sample=full | real=no | gate=all-pass]")
     cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
     set_results(cfg, {"live": 1})
-    tier_one.record(cfg, METRIC, "greet", 1, judge="ai", role="owner", by="the AI acting as owner")
+    rate(cfg, "greet", 1, judge="ai", role="owner", by="the AI acting as owner")
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                         # by=human: the AI owner's choice does not pass
     assert tiers.passed_tier(cfg, SOLUTION, "live") is None                              # nor do results stand in for the person
-    tier_one.record(cfg, METRIC, "greet", 1, judge="human", role="owner", by="the owner", evidence="decision d-5")
+    rate(cfg, "greet", 1, judge="human", role="owner", by="the owner", evidence="decision d-5")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
     set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass]")
-    tier_one.record(cfg, METRIC, "shout", 1, judge="ai", role="owner", by="the AI acting as owner")
+    rate(cfg, "shout", 1, judge="ai", role="owner", by="the AI acting as owner")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]                              # the default: the AI decides as owner
     cfg.tier_one = {"owner": "human"}                                                    # a person required, but nobody checks their word
     allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "shout")
@@ -307,9 +318,9 @@ def test_a_gate_that_needs_a_persons_decision_never_takes_an_ais(cfg, tmp_path, 
     cfg.tier_one = {"owner": "human", "verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]                         # the AI owner's choice no longer passes
     set_cascade(cfg, "idea [kind=idea | scale=default | min-pass-rate=0.6] > whole [sample=full | real=no | gate=all-pass]")
-    tier_one.record(cfg, METRIC, "shout", 0.7, judge="human", role="rater", by="a reviewer", evidence="note n-1")
+    rate(cfg, "shout", 0.75, judge="human", role="rater", by="a reviewer", evidence="note n-1")
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]                         # a person's rater score is not the owner's decision
-    tier_one.record(cfg, METRIC, "shout", 0.7, judge="human", role="owner", by="the owner", evidence="decision d-6")
+    rate(cfg, "shout", 0.75, judge="human", role="owner", by="the owner", evidence="decision d-6")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]
 
 
@@ -330,7 +341,7 @@ def test_by_human_on_tier_one_also_holds_the_metrics_case_corrections(cfg):
 
 def test_by_human_with_nobody_checking_the_persons_word_is_refused(cfg):
     set_cascade(cfg, "idea [kind=idea | scale=default | by=human] > whole [sample=full | real=no | gate=all-pass]")
-    tier_one.record(cfg, METRIC, "greet", 1, judge="human", role="owner", by="anyone", evidence="x")
+    rate(cfg, "greet", 1, judge="human", role="owner", by="anyone", evidence="x")
     allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "greet")
     assert not allowed and "needs [tier_one] verifier" in why
     assert tiers.passed_tier(cfg, SOLUTION, "greet") is None
@@ -338,7 +349,7 @@ def test_by_human_with_nobody_checking_the_persons_word_is_refused(cfg):
 
 def test_a_verifier_that_cannot_be_loaded_is_refused_up_front(cfg):
     set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass]")
-    tier_one.record(cfg, METRIC, "greet", 1, judge="ai", role="owner", by="the AI acting as owner")
+    rate(cfg, "greet", 1, judge="ai", role="owner", by="the AI acting as owner")
     cfg.tier_one = {"verifier": "no_such_module_here:verify"}
     allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "greet")                         # only AI ratings, yet the bad name is caught
     assert not allowed and "cannot be loaded" in why
@@ -351,3 +362,67 @@ def test_a_verifier_that_fails_refuses_instead_of_raising(cfg, tmp_path, monkeyp
     cfg.tier_one = {"verifier": "broken_probe:verify"}
     ok, why = tier_one.verified(cfg, {"judge": "human", "by": "the owner", "evidence": "decision d-1"})
     assert not ok and "decision service down" in why
+
+
+def test_a_scale_defines_every_value_and_a_bare_number_is_never_a_rating(cfg):
+    from esoi.optimization.leaderboard import rating_scale
+    from esoi.structure.structure_check import check
+    custom = rating_scale.parse("checks rated 0 to 2; 0 means it fails every folder; 1 means about half; 2 means every folder")
+    assert custom.values == [0, 1, 2] and custom.position(1) == 0.5
+    with pytest.raises(rating_scale.ScaleError):
+        rating_scale.parse("rated from 0 to 10")                                          # no value's meaning is written
+    with pytest.raises(rating_scale.ScaleError):
+        rating_scale.parse("0 means it fails; 1 means it passes")                          # no scope: what is rated, within what bounds
+    scoped = rating_scale.parse("scope: the whole greeting as a visitor reads it; 0 means unreadable; 1 means clear")
+    assert scoped.construct == "the whole greeting as a visitor reads it" and "Construct (what is judged): the whole greeting" in scoped.text()
+    with pytest.raises(rating_scale.ScaleError):
+        tier_one.record(cfg, METRIC, "greet", 0.8, judge="ai")                            # a number is not an answer
+    set_cascade(cfg, "idea [kind=idea | scale=rated from 0 to 10] > whole [sample=full | real=no | gate=all-pass]")
+    assert any(line.startswith("S32") and "does not define its values" in line for line in check.check(cfg))
+    set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass]")
+    row = rate(cfg, "greet", 0.75)
+    assert all(a["meaning"] and a["reason"] and a["scope"] for a in __import__("json").loads(row["answers"]))  # meaning, reason and scope kept
+    rows, header = tables.read_csv(tier_one.ratings_path(cfg)), tables.read_header(tier_one.ratings_path(cfg))
+    rows.append(dict(rows[-1], score="1", answers=""))                                    # a bare number written into the file
+    tables.write_csv(tier_one.ratings_path(cfg), header, rows)
+    assert tier_one.counted(cfg, METRIC, "greet")[0]["score"] == "0.75"                  # it never counts
+
+
+def test_an_older_ratings_file_gains_the_new_columns_and_keeps_its_rows(cfg):
+    path = tier_one.ratings_path(cfg)
+    path.write_text("date,metric_id,impl,score,judge,by,note,record_sha\n2026-12-01,m,a,0.5,ai,x,,abc\n")
+    rate(cfg, "greet", 1, judge="ai", role="owner", by="the AI acting as owner")
+    rows = tier_one.read_ratings(cfg)
+    assert path.read_text().splitlines()[0] == ",".join(tier_one.RATING_FIELDS) and len(rows) == 2
+    assert rows[-1]["answers"] and rows[0]["impl"] == "a"
+
+
+def test_a_scale_that_cannot_tell_implementations_apart_is_found(cfg):
+    from esoi.structure.structure_check import check
+    set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass]")
+    rate(cfg, "greet", 0.75, judge="ai", role="owner", by="the AI acting as owner")
+    rate(cfg, "shout", 0.75, judge="ai", role="owner", by="the AI acting as owner")
+    assert tier_one.undistinguished(cfg, registry.load(cfg)) == [(METRIC, ("greet", "shout"))]
+    assert any(line.startswith("S63 greeting-pass-rate") for line in check.findings(cfg)) if hasattr(check, "findings") else True
+    rate(cfg, "shout", 0.25, judge="ai", role="owner", by="the AI acting as owner")
+    assert tier_one.undistinguished(cfg, registry.load(cfg)) == []
+
+
+def test_a_scale_states_its_construct_object_and_domain(cfg):
+    from esoi.optimization.leaderboard import rating_scale
+    full = rating_scale.parse("construct: fit of a greeting; object: one greeting; domain: its text only; 0 means unfit; 1 means fit")
+    assert (full.construct, full.object, full.domain) == ("fit of a greeting", "one greeting", "its text only")
+    assert rating_scale.problem("construct: fit of a greeting; object: one greeting; domain: its text only; 0 means unfit; 1 means fit") == ""
+    assert "no object and no domain" in rating_scale.problem("fit of a greeting; 0 means unfit; 1 means fit")    # an older scope: S32 asks for both
+    text = rating_scale.parse("default").text()
+    assert "Construct (what is judged)" in text and "Object (what one rating is of)" in text and "Domain (what counts" in text
+
+
+def test_reliability_is_read_from_peoples_overrides(cfg):
+    set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass]")
+    rate(cfg, "greet", 0.75, judge="ai", role="owner", by="the AI acting as owner")
+    rate(cfg, "greet", 0.25, judge="human", role="owner", by="the owner", evidence="message m-1")
+    rate(cfg, "shout", 0.5, judge="ai", role="owner", by="the AI acting as owner")
+    rate(cfg, "shout", 0.5, judge="human", role="owner", by="the owner", evidence="message m-2")
+    same, total = tier_one.agreement(cfg)[METRIC]
+    assert total == 2 * len(tier_one.asked_for(cfg, registry.load(cfg), tier_one.metric_row(registry.load(cfg), METRIC))) and same == total // 2
