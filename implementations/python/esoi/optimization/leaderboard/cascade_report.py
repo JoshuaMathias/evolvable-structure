@@ -104,7 +104,7 @@ def report_metric(run: CascadeRun, metric: dict, stages, errors, owners: List[st
     """Print one metric's cascade; returns 1 when its choice differs from the selected implementation."""
     config, loaded, history, say = run.config, run.loaded, run.history, run.say
     from esoi.optimization.leaderboard.tiers import label, stage_tiers
-    named = [f"{s.name} (tier {label(t)})" if t is not None else s.name for s, t in zip(stages, stage_tiers(stages))]
+    named = [f"{s.name} (tier {label(t)}{', ' + s.by if s.by else ''})" if t is not None else s.name for s, t in zip(stages, stage_tiers(stages))]
     say(f"{metric.get('metric_id', '')}: {' > '.join(named) or '(no valid stage)'}")
     for line in errors:
         say(f"  problem: {line}")

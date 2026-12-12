@@ -6,8 +6,9 @@ Every stage of a metric's ``cascading_conditionals`` has a tier, written (``tier
 * Tier 2: free, on the implementation (a unit test, a formal review, a syntax check, a policy). Tier 3: a real case end to end, mocking
   nothing relevant to the solution's purpose (a simulated user counts as real). Tier 4: a diverse set of 30 representative cases, or
   sufficient edge cases for a deterministic solution. Tiers 5 and up: as needed. Final: as objective as possible.
-* Inferred, an idea stage is tier 1, a free stage (``real=no``) tier 2, a stage of fewer than ``REPRESENTATIVE`` sampled cases tier 3, any
-  other stage tier 4; no stage's tier is below the one before it, and the last stage is ``final`` once an earlier stage is tier 4. A stage
+* Inferred, an idea stage is tier 1, a free stage (``real=no``) tier 2, a later free stage on the full set tier 4 (sufficient edge cases of a
+  deterministic solution), a stage of fewer than ``REPRESENTATIVE`` sampled cases tier 3, any other stage tier 4; no stage's tier is below the
+  one before it, and the last stage is ``final`` once an earlier stage is tier 4. A stage
   that only inherits its foundation's gate takes the tier before it unless it writes one. Written tiers never fall, and ``final`` is last.
 
 A tier is a quality gate. A stage is passed when its result clears an absolute bar, ``gate=all-pass`` or ``min-pass-rate``, and meets every
@@ -81,6 +82,8 @@ def stage_tiers(stages: Sequence[Stage]) -> List[Optional[int]]:
             continue
         elif stage.unrun and not stage.idea:   # a stage that only inherits the foundation's gate
             tier = max(previous, 1)
+        elif stage.real is False and stage.sample in ("", "full") and previous >= 2:   # a later free full set: edge-case coverage of a deterministic solution
+            tier = max(4, previous)
         else:
             tier = max(base_tier(stage), previous)
         found.append(tier)
@@ -91,11 +94,13 @@ def stage_tiers(stages: Sequence[Stage]) -> List[Optional[int]]:
     return found
 
 
-def stops_on_failure(stage: Stage, tier: Optional[int], considered: int = 1) -> bool:
-    """Whether a recorded run of this stage stops at the first failing case, ``considered`` being how many implementations of the solution are
-    under consideration (recorded and not archived)."""
+def stops_on_failure(stage: Stage, tier: Optional[int], considered: int = 1):
+    """After how many failing cases a recorded run of this stage stops (``False`` when it runs every case), ``considered`` being how many
+    implementations of the solution are under consideration (recorded and not archived)."""
     stop = stage.stop or ("failure-if-one" if tier == 4 else "never")
-    return stop == "failure" or (stop == "failure-if-one" and considered <= 1)
+    if stop.startswith("failures:"):
+        return int(stop.split(":", 1)[1])
+    return 1 if stop == "failure" or (stop == "failure-if-one" and considered <= 1) else False
 
 
 def has_bar(stage: Stage) -> bool:
@@ -113,6 +118,7 @@ class TierStatus:
     why: str = ""                           # why the next tier is not passed
     stages: List[Tuple[str, Optional[int], str]] = field(default_factory=list)   # (stage, tier, "passed" or why not)
     reached: int = 0                        # the index of the first stage not passed (the number of stages when all passed)
+    left_out: List[str] = field(default_factory=list)   # case ids people took out of the metric (case_corrections), so a reader sees them
 
     @property
     def passed_label(self) -> str:
@@ -270,6 +276,14 @@ def load_cascade(config, solution_id: str, today: Optional[datetime.date], loade
 
 
 def status_of(c: Cascade, arm: str) -> TierStatus:
+    status = walked(c, arm)
+    if c.component:
+        from esoi.optimization.measurement_harness import case_corrections
+        status.left_out = case_corrections.left_out(case_corrections.read(c.config.evaluation / c.component))
+    return status
+
+
+def walked(c: Cascade, arm: str) -> TierStatus:
     if c.inherited is None and any(s.inherited for s in c.stages):
         from esoi.optimization.leaderboard import inherited_gate
         c.inherited = inherited_gate.inherited_gate(c.config, c.component, arm)
@@ -372,8 +386,8 @@ def run_stop_rule(config, component: str, impl: str, sample: str, loaded=None) -
         owner = next((s["solution_id"] for s in loaded.solutions + loaded.specifications
                       if solution_cascade(config, loaded, s["solution_id"])[0] is metric), "")
         count = considered(config, owner, loaded) if owner else 1
-        if stops_on_failure(stages[index], tier, count):
-            return True, f"the stop rule of {metric['metric_id']}'s {stages[index].name} stage (tier {label(tier)}, {count} implementation(s) under consideration)"
+        if (after := stops_on_failure(stages[index], tier, count)):
+            return after, f"the stop rule of {metric['metric_id']}'s {stages[index].name} stage (tier {label(tier)}, {count} implementation(s) under consideration)"
         return False, ""
     return False, ""
 

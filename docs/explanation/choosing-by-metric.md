@@ -160,7 +160,8 @@ anything is built; like `public` it claims no results row and needs no gate.
 ### Standard tiers
 
 Every stage has a tier, the skill's standard for cascading conditionals (principle 10). Write it as `tier=N` or `tier=final`, or
-leave it to be inferred: an idea stage is tier 1, a free stage (`real=no`) tier 2, fewer than 30 sampled cases tier 3, any other
+leave it to be inferred: an idea stage is tier 1, a free stage (`real=no`) tier 2, a later free stage on the full set tier 4 (the
+sufficient edge cases of a deterministic solution), fewer than 30 sampled cases tier 3, any other
 stage tier 4, never below the stage before it, and the last stage `final` once an earlier stage is tier 4. Several stages may share a
 tier (one, three and ten cases are all tier 3); a tier is passed when every stage of it passed. Written tiers never fall, `final`
 is the last stage, and public evidence has no tier.
@@ -195,7 +196,8 @@ verifier, no person's rating counts; a project that takes written evidence on tr
 `min-pass-rate`, or, with none written, when a person chose the implementation explicitly (a rating of 1). It is overridden only by
 a higher tier that passed: a failing result above it does not override an owner's rejection.
 
-**Stopping.** `stop=failure`, `stop=failure-if-one` or `stop=never` overrides the stop default. A recorded run (`esoi run --record`)
+**Stopping and who performs a stage.** `stop=failure`, `stop=failures:N` (after N failing cases), `stop=failure-if-one` or
+`stop=never` overrides the stop default. `by=ai`, `by=human` or `by=both` says who performs a stage; `esoi cascade` shows it. A recorded run (`esoi run --record`)
 follows the stop rule of the stage it is a run of; when it stops, its row is recorded with a `stopped` column and no slice or
 per-case rows, and is never a stage's result or a ranking's evidence, so its stage is not passed. `--keep-going` runs every case.
 
@@ -219,8 +221,11 @@ Owners and people also improve a metric through its dataset, by labelling cases 
 `case_corrections.csv` beside the component's cases, one row per correction (`case_id,field,value,by,evidence,date`): a `field`
 (dotted for a nested one, such as `expect.eq.answer`) takes the person's `value` when the cases load, and `field=include` with
 `no` takes a case out of the metric. The labels as written stay in the case file, so the AI's labels and the people's corrections
-are both kept (`case_corrections.pairs` lists them side by side for whatever learns to label better). The file is part of the case
-set, so a correction stales every result recorded before it; a row without `by` and `evidence`, or naming no case, stops the run.
+are both kept (`case_corrections.pairs` lists them side by side for whatever learns to label better). A correction counts only
+when the project's verifier of a person's word accepts its evidence (`[tier_one] verifier`, as for tier 1 ratings; with none, no
+correction applies), so no process can drop a failing case to pass a tier, and `esoi.tier_status` lists the cases people took out.
+A correction names a field the case already has; one that adds a field says so with a leading `+`. The file is part of the case
+set, so a correction stales every result recorded before it; a row that fails any of this stops the run.
 Advisory rule S62 informs where the
 records depart from this default, and when the owner has not rated a metric a metric's metric names; it never fails the check.
 

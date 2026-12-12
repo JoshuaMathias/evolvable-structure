@@ -207,6 +207,15 @@ def test_a_recorded_run_stops_at_the_first_failure_when_its_stage_says_so_and_re
     assert len(rows) == 3
 
 
+def test_a_stage_can_stop_after_several_failing_cases(tmp_path, monkeypatch):
+    from esoi.optimization.leaderboard import tiers
+    monkeypatch.delenv("ESOI_TEST_B", raising=False)
+    monkeypatch.setattr(tiers, "run_stop_rule", lambda config, component, impl, sample: (2, "the stop rule of m's stage (failures:2)"))
+    cfg, score = make(tmp_path, "rl_two")
+    summary, rows, _ = run(cfg, score, "rl_two", "--record")
+    assert len(rows) == 3 and not summary.get("stopped")                                    # only one case fails, so it runs on
+
+
 def test_a_stopped_recorded_run_writes_no_slice_or_per_case_rows(tmp_path, monkeypatch):
     from esoi.optimization.leaderboard import tiers
     monkeypatch.delenv("ESOI_TEST_B", raising=False)
@@ -229,6 +238,9 @@ def test_people_correct_and_choose_cases_apart_from_the_written_labels(tmp_path,
     (folder / "case_corrections.csv").write_text("case_id,field,value,by,evidence,date\n"
                                                  "C2,expect.eq.n,0,the owner,decision d-1,2026-12-11\n"
                                                  "C3,include,no,the owner,decision d-2,2026-12-11\n")
+    with pytest.raises(case_corrections.CorrectionError):
+        case_loading.load_cases("rl_corrected", cfg)                                        # no verifier of a person's word: nothing applies
+    cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
     assert case_identity.cases_digest("rl_corrected", cfg.evaluation) != before           # results recorded before go stale
     cases = case_loading.load_cases("rl_corrected", cfg)
     assert [c["id"] for c in cases] == ["C1", "C2"] and cases[1]["expect"]["eq"]["n"] == 0 and cases[1]["corrected_by"] == ["the owner"]
@@ -236,6 +248,12 @@ def test_people_correct_and_choose_cases_apart_from_the_written_labels(tmp_path,
         ("C2", "expect.eq.n", 2, 0, "the owner")]                                           # the written label is kept beside the correction
     _, rows, _ = run(cfg, score, "rl_corrected", "--keep-going")
     assert [r["ok"] for r in rows] == [True, True]                                          # C2 now expects what the arm returns
+    assert case_corrections.left_out(case_corrections.read(folder)) == ["C3"]
     (folder / "case_corrections.csv").write_text("case_id,field,value,by,evidence,date\nC2,expect.eq.n,0,,,\n")
     with pytest.raises(case_corrections.CorrectionError):
         case_loading.load_cases("rl_corrected", cfg)
+    (folder / "case_corrections.csv").write_text("case_id,field,value,by,evidence,date\nC2,expect.eq.nn,0,the owner,decision d-3,2026-12-11\n")
+    with pytest.raises(case_corrections.CorrectionError):
+        case_loading.load_cases("rl_corrected", cfg)                                        # a mistyped field is refused, never added
+    (folder / "case_corrections.csv").write_text("case_id,field,value,by,evidence,date\nC2,+expect.note,\"\"\"checked\"\"\",the owner,decision d-4,2026-12-11\n")
+    assert case_loading.load_cases("rl_corrected", cfg)[1]["expect"]["note"] == "checked"   # adding a field says so with +

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Case corrections need a verified person's word (a review of 0.10.0, 2026-12-11).** A row of `case_corrections.csv` applies only when the project's `[tier_one] verifier` accepts its evidence (with none configured, none applies), so no process can drop a failing case to pass a tier; `TierStatus.left_out` lists the cases people took out. A correction must name a field the case has; adding one is written `+field`. A stage may stop after N failing cases (`stop=failures:N`) and say who performs it (`by=ai | human | both`); a later free stage on the full set infers as tier 4 (edge cases of a deterministic solution).
+
 ## 0.10.0 (2026-12-11)
 
 Skill commit 2f1a938, template version 7. People correct and choose a metric's cases (principle 4).

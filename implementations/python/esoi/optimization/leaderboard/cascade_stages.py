@@ -38,8 +38,11 @@ the condition for moving on, joined by `` | ``::
   the last stage ``final`` once an earlier one is tier 4. Written tiers never fall, ``final`` is the last stage, and public evidence has none.
   A tier is passed when its stage's result clears an absolute bar (``all-pass`` or ``min-pass-rate``) and its other conditions
   (``esoi.optimization.leaderboard.tiers`` reads which tier an implementation passed and whether a tier may run).
-* ``stop``: when a run of this stage stops early: ``failure`` (at the first failing case), ``failure-if-one`` (at the first failing case while only
-  one implementation is under consideration) or ``never``. Blank, the tier's default applies: ``failure-if-one`` at tier 4, ``never`` otherwise.
+* ``stop``: when a run of this stage stops early: ``failure`` (at the first failing case), ``failures:N`` (after N failing cases),
+  ``failure-if-one`` (at the first failing case while only one implementation is under consideration) or ``never``. Blank, the tier's default
+  applies: ``failure-if-one`` at tier 4, ``never`` otherwise.
+* ``by``: who performs the stage, ``ai``, ``human`` or ``both``; reported with the stage, and a person's corrections to an AI judgement are kept
+  apart from it (tier 1: ``tier_one``; cases: ``case_corrections``).
 
 Expiration (the metric's optional ``expiration`` field, the skill's "when do metrics need to be rerun?") is ``never`` or a number
 of days (``90 days``). Precedence, most specific first: a stage's ``max-age-days``, the metric's ``expiration``, the project's
@@ -82,9 +85,11 @@ from esoi.optimization.leaderboard.results_log import Row
 SEPARATOR, PAIR_SEPARATOR = " > ", " | "
 PUBLIC_STAGE = "public"
 KEYS = ("sample", "real", "gate", "min-pass-rate", "max-age-days", "when", "kind", "scale", "inherits", "lead", "lead-on", "tie-break", "requires",
-        "tier", "stop")
+        "tier", "stop", "by")
 FINAL_TIER = "final"
-STOPS = ("failure", "failure-if-one", "never")
+STOPS = ("failure", "failure-if-one", "never")   # or failures:N, stop after N failing cases
+STOP = re.compile(r"^(?:failure|failure-if-one|never|failures:[1-9]\d*)$")
+PERFORMERS = ("ai", "human", "both")   # by=: who performs the stage (the skill: "metrics may be performed by human, AI, or both")
 TIER = re.compile(r"^(?:[1-9]\d?|final)$")
 IDEA_KIND = "idea"
 KINDS = (IDEA_KIND,)
@@ -111,6 +116,7 @@ class Stage:
     requirement: Requirement = Requirement()
     tier: str = ""                 # the written tier ("1".."99" or "final"); blank is inferred (``esoi.optimization.leaderboard.tiers.stage_tiers``)
     stop: str = ""                 # when a run of the stage stops early; blank takes the tier's default
+    by: str = ""                   # who performs the stage: ai, human or both (blank: as its command runs)
 
     @property
     def inherited(self) -> bool:
@@ -252,11 +258,15 @@ def build(name: str, values: Dict[str, str]) -> Tuple[Stage, List[str]]:
     if tier and not TIER.match(tier):
         problems.append(f"tier={tier} is not a whole number from 1 to 99 or final")
         tier = ""
-    if stop and stop not in STOPS:
-        problems.append(f"stop={stop} is not one of {', '.join(STOPS)}")
+    if stop and not STOP.match(stop):
+        problems.append(f"stop={stop} is not one of {', '.join(STOPS)} or failures:N")
         stop = ""
+    by = values.get("by", "")
+    if by and by not in PERFORMERS:
+        problems.append(f"by={by} is not one of {', '.join(PERFORMERS)}")
+        by = ""
     return Stage(name, sample, real, gate, floor, age, values.get("when", ""), kind, values.get("scale", ""), values.get("inherits", ""), required,
-                 tier, stop), problems
+                 tier, stop, by), problems
 
 
 def parse_expiration(text: str) -> Tuple[Optional[int], str]:

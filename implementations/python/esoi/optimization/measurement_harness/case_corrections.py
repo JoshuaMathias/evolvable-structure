@@ -10,8 +10,10 @@ A component may keep ``case_corrections.csv`` beside its cases, one row per corr
 * **Labelling.** ``field`` names a field of the case, dotted for a nested one (``expect.eq.answer``); ``value`` is JSON when it reads as JSON,
   else the text. The correction replaces that field when the cases load, and the case says who corrected it (``corrected_by``).
 * **Choice.** ``field=include`` with ``value=no`` takes a case out of the metric; ``yes`` puts back one a person took out before.
-* A row counts only with ``by`` (who) and ``evidence`` (where their own words are); a row without them, or naming a case that does not exist,
-  stops the run with the reason, since a silent half-applied dataset would mismeasure every arm.
+* A row counts only with ``by`` (who) and ``evidence`` (where their own words are) that the project's verifier of a person's word accepts
+  (``[tier_one] verifier``, the same one tier 1 ratings need; with none configured, no correction applies). A row that fails, names a case
+  that does not exist, or names a field the case does not have stops the run with the reason, since a silent half-applied dataset would
+  mismeasure every arm. A correction that adds a field the case lacks says so with ``field`` prefixed ``+`` (``+expect.contains``).
 * The file is part of the case set (``case_identity.cases_files``), so a correction stales every result recorded before it, as a changed case
   would. The original labels stay in the case file, so the AI's labels and the people's corrections are both kept, and ``pairs`` lists them
   side by side for whatever learns to label better."""
@@ -57,6 +59,16 @@ def get(case: Dict[str, Any], dotted: str) -> Any:
     return found
 
 
+def has(case: Dict[str, Any], dotted: str) -> bool:
+    """Whether the case already has the (dotted) field."""
+    found: Any = case
+    for key in dotted.split("."):
+        if not isinstance(found, dict) or key not in found:
+            return False
+        found = found[key]
+    return True
+
+
 def put(case: Dict[str, Any], dotted: str, value: Any) -> None:
     keys = dotted.split(".")
     target = case
@@ -67,8 +79,10 @@ def put(case: Dict[str, Any], dotted: str, value: Any) -> None:
     target[keys[-1]] = value
 
 
-def apply(cases: List[Dict[str, Any]], rows: List[Dict[str, str]]) -> List[Dict[str, Any]]:
-    """The cases with people's corrections applied in file order and the cases a person took out left out. The input is not changed."""
+def apply(cases: List[Dict[str, Any]], rows: List[Dict[str, str]], config=None) -> List[Dict[str, Any]]:
+    """The cases with people's corrections applied in file order and the cases a person took out left out. The input is not changed. Each
+    row must pass the project's verifier of a person's word (``tier_one.verified``) when ``config`` is given."""
+    from esoi.optimization.leaderboard import tier_one
     if not rows:
         return cases
     out = [copy.deepcopy(c) for c in cases]
@@ -78,8 +92,16 @@ def apply(cases: List[Dict[str, Any]], rows: List[Dict[str, str]]) -> List[Dict[
         case_id, field = (row.get("case_id") or "").strip(), (row.get("field") or "").strip()
         if not ((row.get("by") or "").strip() and (row.get("evidence") or "").strip()):
             raise CorrectionError(f"{FILE} line {number}: a correction names who made it (by) and where their words are (evidence)")
+        if config is not None:
+            ok, why = tier_one.verified(config, row)
+            if not ok:
+                raise CorrectionError(f"{FILE} line {number}: the person's word is not verified: {why}")
+        adds = field.startswith("+")
+        field = field.lstrip("+")
         if case_id not in by_id or not field:
             raise CorrectionError(f"{FILE} line {number}: case {case_id!r} is not a case of this component, or the field is blank")
+        if field != INCLUDE and not adds and not has(by_id[case_id], field):
+            raise CorrectionError(f"{FILE} line {number}: case {case_id} has no field {field}; to add one, write +{field}")
         case = by_id[case_id]
         if field == INCLUDE:
             value = (row.get("value") or "").strip().lower()
@@ -97,5 +119,14 @@ def apply(cases: List[Dict[str, Any]], rows: List[Dict[str, str]]) -> List[Dict[
 def pairs(cases: List[Dict[str, Any]], rows: List[Dict[str, str]]) -> List[Tuple[str, str, Any, Any, str]]:
     """``(case id, field, the label as written, the person's value, who)`` for every labelling correction: what a labeller learns from."""
     by_id = {str(c.get("id")): c for c in cases}
-    return [(r["case_id"], r["field"], get(by_id.get(r["case_id"], {}), r["field"]), parsed(r.get("value") or ""), r.get("by", ""))
+    return [(r["case_id"], r["field"].lstrip("+"), get(by_id.get(r["case_id"], {}), r["field"].lstrip("+")), parsed(r.get("value") or ""), r.get("by", ""))
             for r in rows if r.get("field") != INCLUDE and r.get("case_id") in by_id]
+
+
+def left_out(rows: List[Dict[str, str]]) -> List[str]:
+    """The case ids people took out of the metric, after every include row in file order."""
+    out: Dict[str, bool] = {}
+    for r in rows:
+        if (r.get("field") or "").strip() == INCLUDE:
+            out[(r.get("case_id") or "").strip()] = (r.get("value") or "").strip().lower() == "no"
+    return sorted(k for k, v in out.items() if v)

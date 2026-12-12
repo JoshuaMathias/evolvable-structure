@@ -106,7 +106,7 @@ class Run:
     builds: list
     circs: Any
     cases: List[Dict[str, Any]]
-    stops: bool = False      # a recorded run stops at its first failing case (its stage's stop rule)
+    stops: object = False    # a recorded run's stop rule: False (run every case), or after how many failing cases it stops (its stage's stop rule)
     stop_why: str = ""
 
 
@@ -272,7 +272,7 @@ def measure_run(run: Run, tools: Tools) -> tuple:
     try:
         # a development run stops at the first failure, for fixing; a recorded run is a whole measurement unless its stage's stop rule says
         # otherwise (the skill's tiers: tier 4 stops on failure while one implementation is under consideration); --keep-going always runs on
-        rows, reused, stopped = run_cases(run.cases, tools, run.say, not args.keep_going and (not args.record or run.stops))
+        rows, reused, stopped = run_cases(run.cases, tools, run.say, False if args.keep_going else (run.stops if args.record else True))
         own_at = (meter.calls, meter.tokens_in, meter.tokens_out, meter.cost_usd, time.time())   # the consumer's own spend, before the foundation part
         if run.builds and not stopped:   # the foundation's part: reused when current, else run through the foundation's own scorer
             parts = foundation_parts.measure(run.config, run.component, run.impl,

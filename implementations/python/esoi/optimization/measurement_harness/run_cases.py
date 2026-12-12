@@ -56,8 +56,11 @@ class Tools:
     reuse: Dict[str, Any]
 
 
-def run_cases(cases: List[Dict[str, Any]], tools: Tools, say: Callable[[str], None], stop_at_fail: bool) -> Tuple[List[Dict[str, Any]], Dict[str, Any], str]:
-    """Run the cases in order. Returns (rows, the spend carried over from reused rows, the reason it stopped early or '')."""
+def run_cases(cases: List[Dict[str, Any]], tools: Tools, say: Callable[[str], None], stop_at_fail) -> Tuple[List[Dict[str, Any]], Dict[str, Any], str]:
+    """Run the cases in order. ``stop_at_fail`` is ``False`` (run every case), ``True`` (stop at the first failing case) or a number of failing
+    cases to stop after (a stage's ``stop=failures:N``). Returns (rows, the spend carried over from reused rows, the reason it stopped early or '')."""
+    limit = 0 if stop_at_fail is False else (1 if stop_at_fail is True else int(stop_at_fail))
+    failed = 0
     reuse, log = tools.reuse, tools.log
     rows: List[Dict[str, Any]] = []
     reused = new_reused()
@@ -73,6 +76,8 @@ def run_cases(cases: List[Dict[str, Any]], tools: Tools, say: Callable[[str], No
         rows.append(row)
         log.case(row, spent)
         say(f"[{row['id']:9}] {'PASS' if row['ok'] else 'FAIL'} calls={row['calls']} {row.get('got', '')} | {row.get('note', '')}")
-        if stop_at_fail and not row["ok"]:
-            return rows, reused, f"stopped at the first failing case, {row['id']}"
+        failed += not row["ok"]
+        if limit and failed >= limit:
+            return rows, reused, (f"stopped at the first failing case, {row['id']}" if limit == 1 else
+                                  f"stopped after {failed} failing cases, at {row['id']}")
     return rows, reused, ""

@@ -23,6 +23,7 @@ def test_tiers_follow_the_skill_and_the_last_stage_after_tier_four_is_final():
                     "ten [sample=sample:10 | real=yes | gate=all-pass] > thirty [sample=sample:30 | real=yes | gate=all-pass] > whole [sample=full | real=yes]")
     assert tiers.stage_tiers(graded) == [3, 3, 3, 4, tiers.FINAL]       # tier 4 is the representative set, not the second stage
     assert tiers.stage_tiers(parsed("free [real=no | gate=all-pass] > whole [sample=full | real=yes]")) == [2, 4]   # no earlier tier 4: not final
+    assert tiers.stage_tiers(parsed("unit [real=no | sample=sample:5 | gate=all-pass] > edges [real=no | sample=full | gate=all-pass]")) == [2, 4]   # deterministic edge cases
     assert tiers.stage_tiers(parsed("a [real=no | gate=all-pass] > c [sample=sample:10 | real=yes | tier=6]")) == [2, 6]
 
 
@@ -37,12 +38,15 @@ def test_written_tiers_never_fall_final_is_last_and_public_evidence_has_none():
 def test_stop_on_failure_defaults_per_tier():
     stages = parsed(LIST)
     numbers = tiers.stage_tiers(stages)
-    assert tiers.stops_on_failure(stages[3], numbers[3], considered=1)
-    assert not tiers.stops_on_failure(stages[3], numbers[3], considered=2)
-    assert not tiers.stops_on_failure(stages[4], numbers[4], considered=1)
-    assert not tiers.stops_on_failure(stages[2], numbers[2])
+    assert tiers.stops_on_failure(stages[3], numbers[3], considered=1) == 1
+    assert tiers.stops_on_failure(stages[3], numbers[3], considered=2) is False
+    assert tiers.stops_on_failure(stages[4], numbers[4], considered=1) is False
+    assert tiers.stops_on_failure(stages[2], numbers[2]) is False
     [written] = parsed("x [real=yes | stop=failure]")
-    assert tiers.stops_on_failure(written, 9, considered=5)
+    assert tiers.stops_on_failure(written, 9, considered=5) == 1
+    [several] = parsed("x [real=yes | stop=failures:3 | by=human]")
+    assert tiers.stops_on_failure(several, 4) == 3 and several.by == "human"
+    assert any("by=robot" in e for e in cascade_stages.parse("x [by=robot]")[1])
 
 
 def test_tier_one_default_questions_and_weights():
