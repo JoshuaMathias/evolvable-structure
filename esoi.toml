@@ -49,8 +49,11 @@ reason = "The sentence names the absolute folder of the author's private copy. I
 wiki_extra = ["skill/evolvable-structure/steps.md"]
 
 [hygiene]
-# The author's public commit identity.
-allow_mailboxes = ["joshuamonkey"]
+# The author's public commit identities (the git author of the earliest commits used the second).
+allow_mailboxes = ["joshuamonkey", "joshuaamathias"]
+# Pushed commits whose history findings were reviewed and accepted (pushed history is not rewritten): a machine path quoted in
+# the message of e8f20a6 (2026-11-11), and the author's work address on the first commit 8a03b6b (2026-10-17); reviewed 2026-12-11.
+accepted_commits = ["e8f20a6568", "8a03b6be0e"]
 
 [records]
 # This repository keeps each solution's records beside its code (docs/reference/records-beside-code.md): the package folder holds the

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **`accepted_commits` in `[hygiene]` (2026-12-11).** `esoi hygiene --history` skips the findings of the pushed commits listed there (abbreviated hashes of at least 7 characters), for findings a person reviewed and accepted because pushed history is not rewritten; any other commit, and every new one, is still scanned. This repository lists two commits whose messages or author field carry the author's own address or a machine path, and allows the author's earlier public commit identity.
+
 - **Archived implementations (the skill's note on implementation expiration, 2026-12-11).** An optional `archived` column on `implementations.csv` (a date and the reason) takes an implementation out of consideration while keeping its record and results: `esoi run --stale` expects no run of it, the cascade (`stage_standings.decision_for`) and rule S10 never choose it, the tiers leave it out and `esoi.tier_allowed` refuses it, S33 reports an archived `selected`, and `esoi.optimization.leaderboard.archived.considered` counts only the others (tier 4 stops on failure while one is under consideration). `records.is_archived` reads the cell. No template field is added, so the template version is unchanged.
 
 ## 0.8.0 (2026-12-11)

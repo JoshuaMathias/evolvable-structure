@@ -91,3 +91,18 @@ def test_outside_git_the_folder_is_walked_and_staged_or_history_say_why(tmp_path
     assert hygiene.run_cli(tmp_path, False, False, hygiene.Allowances(), lines.append) == 1
     assert hygiene.run_cli(tmp_path, True, False, hygiene.Allowances(), lines.append) == 2 and "not a git checkout" in lines[-1]
     assert hygiene.run_cli(tmp_path, False, True, hygiene.Allowances(), lines.append) == 2 and "--history" in lines[-1]
+
+
+def test_accepted_commits_cover_only_the_reviewed_commits_in_history(tmp_path):
+    git(tmp_path, "init", "-q")
+    (tmp_path / "leak.txt").write_text("path /home" + "/realperson/x\n")
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-q", "-m", "first")
+    first = subprocess.run(["git", "rev-parse", "HEAD"], cwd=tmp_path, capture_output=True, text=True).stdout.strip()
+    accepted = hygiene.allowances_from({"accepted_commits": [first[:8]]})
+    assert hygiene.scan_history(tmp_path, accepted) == []
+    assert hygiene.scan_history(tmp_path, hygiene.allowances_from({"accepted_commits": [first[:5]]}))   # too short to name one commit
+    (tmp_path / "later.txt").write_text("path /home" + "/otherperson/y\n")
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-q", "-m", "second")
+    assert [f.snippet for f in hygiene.scan_history(tmp_path, accepted) if f.pattern == "machine-path"]   # a new commit is still scanned

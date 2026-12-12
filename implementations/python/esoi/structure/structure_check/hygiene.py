@@ -11,7 +11,9 @@ documentation can show the SHAPE of a secret. Findings print the pattern name an
 whole secret. A secret already committed must be rotated, not just removed: ``--history`` finds it.
 
 The ``[hygiene]`` table of the configuration adds to the allowances: ``allow_email_domains``, ``allow_mailboxes``,
-``allow_users`` (placeholder user names in paths) and ``exclude`` (path prefixes not scanned). Its ``patterns`` table
+``allow_users`` (placeholder user names in paths), ``exclude`` (path prefixes not scanned) and ``accepted_commits`` (commits
+already pushed whose ``--history`` findings a person reviewed and accepted, since pushed history is not rewritten: each an
+abbreviated hash of at least 7 characters; a new commit is never covered, so a new leak is still found). Its ``patterns`` table
 adds a repository's own secret shapes under their own names, so a finding says what kind of secret it is:
 
     [hygiene.patterns]
@@ -73,6 +75,7 @@ class Allowances:
     users: Sequence[str] = ()
     exclude: Sequence[str] = ()
     patterns: Dict[str, "re.Pattern[str]"] = field(default_factory=dict)   # the repository's own secret shapes, by name
+    commits: Sequence[str] = ()   # accepted_commits: reviewed findings in history that cannot be rewritten
 
 
 class HygieneError(RuntimeError):
@@ -186,10 +189,14 @@ def scan_history(root: Path, allow: Allowances = Allowances()) -> List[Finding]:
     """Every line added by any commit on any branch, plus commit authors and messages."""
     out = history_text(root)
     findings: List[Finding] = []
-    commit, path = "", ""
+    commit, path, skip = "", "", False
     for line in out.splitlines():
         if line.startswith("commit "):
-            commit, path = line.split(" ", 1)[1][:10], "message"
+            full = line.split(" ", 1)[1].strip()
+            commit, path = full[:10], "message"
+            skip = any(len(c) >= 7 and full.startswith(c) for c in allow.commits)
+        elif skip:
+            continue
         elif line.startswith("+++ b/"):
             path = line[6:]
         elif line.startswith("+") and not line.startswith("+++"):
@@ -207,7 +214,7 @@ def allowances_from(table: Dict) -> Allowances:
         except (re.error, TypeError) as exc:
             raise HygieneError(f"[hygiene.patterns] {name!r} is not a regular expression ({exc})") from exc
     return Allowances(table.get("allow_email_domains", ()), table.get("allow_mailboxes", ()),
-                      table.get("allow_users", ()), table.get("exclude", ()), patterns)
+                      table.get("allow_users", ()), table.get("exclude", ()), patterns, table.get("accepted_commits", ()))
 
 
 def run_cli(root: Path, staged: bool, history: bool, allow: Allowances, say=print) -> int:
