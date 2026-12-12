@@ -362,4 +362,5 @@ def run(ctx: Context) -> List[str]:
     return bad
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = frozenset({"tree", "records", "code", "docs", "results", "config", "git", "env"})   # measurement: results, staleness through git and the day
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)

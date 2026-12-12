@@ -177,4 +177,5 @@ def run(ctx: Context) -> List[str]:
     return bad
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = frozenset({"tree", "records", "code", "config"})   # layout: file list, component and solution records, Python facts, waivers
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)

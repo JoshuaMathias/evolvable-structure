@@ -230,4 +230,5 @@ def run(ctx: Context) -> List[str]:
     return bad
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = frozenset({"tree", "records", "code", "docs", "results", "config"})   # registry: records, the selection table (any file it imports), module files that exist
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)

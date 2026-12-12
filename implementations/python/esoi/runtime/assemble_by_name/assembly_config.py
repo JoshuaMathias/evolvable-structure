@@ -23,6 +23,8 @@ class AssemblyConfig:
     ``lock`` is a path to an ``esoi.lock.json`` or the mapping it holds (``esoi.runtime.implementation_selection.lock``): it names the arm to keep per solution
     and sits between ``selection_environ`` and the package defaults, so a consumer who locked is not moved by a new release
     until the lock is updated. Leave it ``None`` to follow the latest selections (the default).
+    ``share_entries`` is set by the entry check (rule S37) alone: a part's entry call with the same arguments then runs once and its outcome goes to every
+    caller, a composite's need and the check's own call alike. It is off in every real program.
     ``reasons`` is ``{solution_id: [record id or "unconfirmed: text", ...]}`` for the ``selections`` of the same solution: why
     it differs from a parent's default (shown by ``explain``, recorded in the ``Choice``).
     """
@@ -35,3 +37,4 @@ class AssemblyConfig:
     circumstances: Mapping[str, Any] = field(default_factory=dict)
     consumer_environ: Mapping[str, str] = field(default_factory=dict)
     lock: Any = None
+    share_entries: bool = False

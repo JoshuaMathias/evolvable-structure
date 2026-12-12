@@ -12,7 +12,7 @@ def run_check(config, args: argparse.Namespace) -> int:
     from esoi.structure.structure_check.interface import check_run_cli
     from esoi.structure.intent_registry import intents
     with intents.session():
-        return check_run_cli(config, args.strict, args.write_docs, findings=args.findings, for_decision=args.for_decision)
+        return check_run_cli(config, args.strict, args.write_docs, findings=args.findings, for_decision=args.for_decision, full=args.full)
 
 
 def run_rules(config, args: argparse.Namespace) -> int:
@@ -206,6 +206,7 @@ check | | run every rule
     --for-decision | action=store_true | a decision or release depends on the recorded results now: a result that describes older code is then a to-do
     --findings | action=store_true | list every finding of the opt-in rules S36 to S39 with a count per rule (exit 0; they never fail the check)
     --write-docs | action=store_true | regenerate the generated files first
+    --full | action=store_true | run every rule group again (the check otherwise replays a group whose inputs have not changed since the last check) and refresh what is remembered
 rules | | list the rules
     --markdown | action=store_true |
 structure-quality | needs_config=False | score how well a project's code and records divide the work (advisory, never fails)

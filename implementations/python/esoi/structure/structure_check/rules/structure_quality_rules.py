@@ -76,4 +76,5 @@ def run(ctx: Context) -> List[str]:
     return []
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = frozenset({"tree", "records", "code", "docs", "results", "config", "git", "env"})   # structure quality: code, records and the commit history
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)

@@ -296,18 +296,22 @@ def skip_inside(ctx: Context, rule: str) -> bool:
     """Inside an entry check the rule is not run (it would start the check again); its waivers count as used, not stale."""
     if not os.environ.get(INSIDE):
         return False
-    ctx.used_waivers.update((rule, w["path"]) for w in ctx.registry.waivers if w["rule"] == rule)
+    ctx.mark_used((rule, w["path"]) for w in ctx.registry.waivers if w["rule"] == rule)
     return True
 
 
 def imported_package_names(ctx: Context) -> set:
-    """The top-level names the project's own package imports."""
-    wanted: set = set()
+    """The top-level names the project's own package imports (remembered while the package's files keep their text)."""
     package_dir = (ctx.config.package_dir or "").rstrip("/") + "/"
-    for rel in ctx.files:
-        if rel.startswith(package_dir) and rel.endswith(".py"):
+    rels = [rel for rel in ctx.files if rel.startswith(package_dir) and rel.endswith(".py")]
+
+    def read() -> List[str]:
+        wanted: set = set()
+        for rel in rels:
             wanted |= top_level_imports(tree_of(ctx.root / rel))
-    return wanted
+        return sorted(wanted)
+    key = hashlib.sha1(json.dumps([[rel, *ctx.content_digest(rel)] for rel in rels]).encode()).hexdigest()
+    return set(ctx.cache().memo("S37-imported-names", key, read))
 
 
 def top_level_imports(tree) -> set:
@@ -389,15 +393,27 @@ def start_background(ctx: Context) -> None:
     if not ctx.config.intent_mode or not ctx.config.enabled("S37") or os.environ.get(INSIDE):
         return
     pool = ThreadPoolExecutor(max_workers=2)
-    ctx.background = {"entries": pool.submit(entries, ctx), "readme": pool.submit(readme, ctx)}
+    ctx.background = {"entries": pool.submit(recorded(entries), ctx), "readme": pool.submit(recorded(readme), ctx)}
     pool.shutdown(wait=False)
+
+
+def recorded(part):
+    """A part run on a pool thread: its findings with the waivers it used, so the group that collects it can record them."""
+    def run_part(ctx: Context):
+        with ctx.recording() as used:
+            return part(ctx), set(used)
+    return run_part
 
 
 def collected(name: str, part):
     """The findings of a part started by ``start_background``, waited for here (a part that was not started runs now)."""
     def finding(ctx: Context) -> List[str]:
         started = ctx.background.get(name)
-        return started.result() if started is not None else part(ctx)
+        if started is None:
+            return part(ctx)
+        found, used = started.result()
+        ctx.mark_used(used)
+        return found
     return finding
 
 
@@ -488,4 +504,5 @@ def run(ctx: Context) -> List[str]:
     return []
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = frozenset({"tree", "records", "code", "docs", "results", "config", "git", "env", "chain"})   # entry: child processes that import the package and parents, coherence, the ratchet against git
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)

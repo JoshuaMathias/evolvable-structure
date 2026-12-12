@@ -19,6 +19,8 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--installed", action="store_true", help="with --readme: build the wheel, install it in a temporary venv, run it there")
     ap.add_argument("--readme-block", default="", help="run the doctest block in this file (used by the installed stage)")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--workers", type=int, default=None, help="worker processes (default: ESOI_ENTRY_WORKERS, else min(4, cpu count)); 1 is one process")
+    ap.add_argument("--only", default="", help="check only these ids (comma separated); used by the workers")
     ap.add_argument("--gate", action="store_true", help="exit 1 unless every id answers (ok, pending-key, pending-install or pending-network)")
     return ap
 
@@ -51,7 +53,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     root = Path(args.root).resolve()
     if args.readme:
         return readme_main(args, root)
-    rows = check_entries(root)
+    rows = check_entries(root, args.workers, [one for one in args.only.split(",") if one] if args.only else None)
     if args.json:
         print(json.dumps(rows, default=str))
     else:

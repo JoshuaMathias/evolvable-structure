@@ -140,4 +140,5 @@ def run(ctx: Context) -> List[str]:
     return bad
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = frozenset({"tree", "records", "code", "docs", "results", "config"})   # generated: pages rendered from records and results, compared with files on disk
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)

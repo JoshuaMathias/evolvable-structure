@@ -12,7 +12,9 @@ folder is never listed as a repository file.
 from __future__ import annotations
 
 import ast
+import hashlib
 import json
+import time
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -21,6 +23,7 @@ from typing import Any, Callable, Dict, List, Optional
 CACHE_DIR = ".esoi_cache"
 CACHE_FILE = "modules.json"
 VERSION = 1
+RECENT_NS = 2_000_000_000   # a file modified within this long of now is read again: its size and time may not tell two writes apart
 PARALLEL_FROM = 80   # cold modules before the scan is spread over processes
 
 
@@ -94,13 +97,15 @@ def scan(path: Path) -> Facts:
 class Cache:
     """On-disk memory of ``scan`` results; ``get`` re-reads a file only when its size or modification time changed."""
 
-    def __init__(self, root: Path, enabled: bool = True, fingerprint: str = ""):
+    def __init__(self, root: Path, enabled: bool = True, fingerprint: Optional[str] = ""):
         self.root = Path(root)
         self.enabled = enabled
-        self.fingerprint = fingerprint
+        self.fingerprint = fingerprint or ""
+        self.stored_fingerprint: Optional[str] = None
         self.path = self.root / CACHE_DIR / CACHE_FILE
         self.entries: Dict[str, dict] = {}
         self.memos: Dict[str, dict] = {}
+        self.digests: Dict[str, list] = {}   # file -> [size, mtime_ns, sha1 of its bytes]: the bytes are read again only when size or time moved
         self.dirty = False
         if enabled and self.path.exists():
             try:
@@ -108,10 +113,20 @@ class Cache:
                 if data.get("version") == VERSION:
                     self.entries = data.get("files", {})
                     self.memos = data.get("memos", {})
-                    if data.get("fingerprint", "") != fingerprint:   # the configuration or a record file changed
-                        self.memos, self.dirty = {}, True
+                    self.digests = data.get("digests", {})
+                    self.stored_fingerprint = data.get("fingerprint", "")
             except (OSError, ValueError):
                 self.entries = {}
+        if fingerprint is not None:
+            self.bind(fingerprint)
+
+    def bind(self, fingerprint: str) -> None:
+        """Set the fingerprint of this run; the remembered results go when it differs from the one they were stored under (the
+        configuration or a record file changed). A cache built with ``fingerprint=None`` is bound once the run has read its files through ``digest``."""
+        self.fingerprint = fingerprint
+        if self.stored_fingerprint is not None and self.stored_fingerprint != fingerprint:
+            self.memos, self.dirty = {}, True
+        self.stored_fingerprint = fingerprint
 
     def fresh(self, rel: str) -> bool:
         try:
@@ -151,6 +166,18 @@ class Cache:
         self.dirty = True
         return facts
 
+    def digest(self, rel: str) -> List[Any]:
+        """``[size, sha1 of the bytes]`` of a file, remembered by size and modification time (a file changed moments ago is read again)."""
+        stat = (self.root / rel).stat()
+        hit = self.digests.get(rel)
+        if hit and hit[0] == stat.st_size and hit[1] == stat.st_mtime_ns and time.time_ns() - stat.st_mtime_ns > RECENT_NS:
+            return [hit[0], hit[2]]
+        sha = hashlib.sha1((self.root / rel).read_bytes()).hexdigest()
+        if self.enabled:
+            self.digests[rel] = [stat.st_size, stat.st_mtime_ns, sha]
+            self.dirty = True
+        return [stat.st_size, sha]
+
     def memo(self, name: str, key: str, compute: Callable[[], Any]) -> Any:
         """The result of ``compute()`` remembered under ``name`` for as long as ``key`` (a fingerprint of its inputs) holds."""
         hit = self.memos.get(name)
@@ -169,6 +196,7 @@ class Cache:
         try:
             self.path.parent.mkdir(exist_ok=True)
             self.path.write_text(json.dumps({"version": VERSION, "fingerprint": self.fingerprint, "files": files,
-                                                         "memos": self.memos}), encoding="utf-8")
+                                                         "memos": self.memos,
+                                                         "digests": {k: v for k, v in self.digests.items() if keep is None or k in keep}}), encoding="utf-8")
         except OSError:
             pass

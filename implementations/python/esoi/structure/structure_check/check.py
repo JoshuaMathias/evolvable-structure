@@ -26,11 +26,12 @@ from esoi.structure.intent_registry.template_sync.interface import version_note
 from esoi.understanding.review_tracker.interface import tracker_write
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import load as load_registry
-from esoi.structure.structure_check.rules import entry_rules
+from esoi.structure.structure_check.rules import entry_rules, group_cache
 from esoi.structure.structure_check.rules.base import Context
 from esoi.structure.structure_check.rules.generated import render_components_doc
 from esoi.runtime.implementation_selection.select import load_table
 from esoi.structure.intent_registry.tables import repo_files
+from esoi.structure.structure_check.rules.modulefacts import Cache
 
 
 def build_context(config: Config, strict: bool = False, files: Optional[List[str]] = None, for_decision: bool = False) -> Context:
@@ -65,9 +66,17 @@ def check_all(config: Config, strict: bool = False, files: Optional[List[str]] =
 
 def check_report(config: Config, strict: bool = False, files: Optional[List[str]] = None, for_decision: bool = False) -> Tuple[List[str], List[str], List[str]]:
     """``(problems, advisory, information)``: ``check_all`` plus the stale recorded results nothing depends on (S20 lines that are
-    not to do: the result describes older code, but its metric declares no passed expiration and no decision needs it now)."""
+    not to do: the result describes older code, but its metric declares no passed expiration and no decision needs it now). Every
+    rule group runs; ``check_reusing`` is the call that reuses a group's findings while nothing it reads has changed."""
+    return check_reusing(config, strict, files, for_decision, reuse=False)[:3]
+
+
+def check_reusing(config: Config, strict: bool = False, files: Optional[List[str]] = None, for_decision: bool = False,
+                  reuse: bool = True, full: bool = False) -> Tuple[List[str], List[str], List[str], Tuple[int, int]]:
+    """``check_report`` and ``(groups reused, groups in the check)``. With ``reuse`` a group whose inputs match the last check is
+    replayed instead of run; ``full`` runs every group and refreshes what is remembered."""
     with intents.session():   # the record folders are found once for the whole check (finding them globs the tree)
-        return check_in_session(config, strict, files, for_decision)
+        return check_in_session(config, strict, files, for_decision, reuse, full)
 
 
 def waiver_problems(ctx: Context) -> List[str]:
@@ -83,21 +92,40 @@ def waiver_problems(ctx: Context) -> List[str]:
     return bad
 
 
-def check_in_session(config: Config, strict: bool, files: Optional[List[str]], for_decision: bool = False) -> Tuple[List[str], List[str], List[str]]:
-    """``check_report`` inside an open ``intents.session``."""
+def check_in_session(config: Config, strict: bool, files: Optional[List[str]], for_decision: bool = False, reuse: bool = False,
+                     full: bool = False) -> Tuple[List[str], List[str], List[str], Tuple[int, int]]:
+    """``check_reusing`` inside an open ``intents.session``."""
     ctx = build_context(config, strict, files, for_decision)
-    entry_rules.start_background(ctx)   # the entry checks wait on child processes: they run beside the other rules
+    groups = [g for g in rules.all_groups(config) if not all(config.is_disabled(rid) for rid in g.summaries)]
+    arguments = {"strict": strict, "files": files, "for_decision": for_decision}
+    store = group_cache.Store(config) if reuse else None
+    inputs = group_cache.Inputs(config, ctx.files, ctx.content_digest, lambda: entry_rules.chain_digest(ctx)) if reuse else None
+    plan = []   # (group, name, key, stored effect or None)
+    for group in groups:
+        name, kinds = group_cache.group_name(group), group_cache.reads_of(group)
+        key = inputs.key(name, kinds, arguments) if reuse and kinds is not None else ""
+        plan.append((group, name, key, store.hit(name, key) if key and not full else None))
+    if any(found is None and group is entry_rules.GROUP for group, _, _, found in plan):
+        entry_rules.start_background(ctx)   # the entry checks wait on child processes: they run beside the other rules
     bad: List[str] = []
-    for group in rules.all_groups(config):
-        if all(config.is_disabled(rid) for rid in group.summaries):
-            continue
-        bad.extend(line for line in group.run(ctx) if not config.is_disabled(rule_id(line)))
+    for group, name, key, found in plan:
+        if found is not None:
+            lines = group_cache.replay(ctx, found)
+        elif key:
+            effect = group_cache.effect_of(ctx, group, lambda: group.run(ctx))
+            store.put(name, key, effect)
+            lines = effect["problems"]
+        else:
+            lines = group.run(ctx)
+        bad.extend(line for line in lines if not config.is_disabled(rule_id(line)))
     wait(list(ctx.background.values()))   # a started check no rule collected still ends before the check does
     if not config.is_disabled("S9"):
         bad += waiver_problems(ctx)
     if ctx.modules is not None:
         ctx.modules.save(keep=set(ctx.files))
-    return bad, list(ctx.advisory), list(ctx.stale_info)
+    if store is not None:
+        store.save({name for _, name, key, _ in plan if key})
+    return bad, list(ctx.advisory), list(ctx.stale_info), (sum(found is not None for *_, found in plan), len(plan))
 
 
 LEGACY_NOTE = ("note: this repository uses the legacy two-level layout (`overall` and detailed records); the intent layout "
@@ -105,8 +133,22 @@ LEGACY_NOTE = ("note: this repository uses the legacy two-level layout (`overall
                "repository, or run `esoi intent migrate`")
 
 
+NOTE_KINDS = frozenset({"tree", "records", "code", "docs", "results", "config", "git", "env"})   # the notes read what the rules read, and the history
+
+
 def notes(config: Config) -> List[str]:
     """Lines that are information, not violations: they never change the exit code."""
+    return note_lines(config)
+
+
+def reused_notes(config: Config, full: bool = False) -> Tuple[List[str], bool]:
+    """``(notes, reused)``: the notes, replayed from the last check while nothing they read has changed."""
+    cache = Cache(config.root, config.cache, None)
+    files = repo_files(config.root)
+    return group_cache.cached_lines("notes", config, files, cache.digest, NOTE_KINDS, {}, lambda: note_lines(config), full)
+
+
+def note_lines(config: Config) -> List[str]:
     return ([LEGACY_NOTE] if config.overall and not config.intent_mode else []) + version_note(config) + cascade_notes(config) + coherence_notes(config) + investigation_notes(config)
 
 
@@ -177,20 +219,23 @@ def information_lines(information: List[str], listed: bool) -> List[str]:
 
 
 def run_cli(config: Config, strict: bool, write: bool, say: Callable[[str], None] = print, findings: bool = False,
-            for_decision: bool = False) -> int:
+            for_decision: bool = False, full: bool = False) -> int:
     """Print the problems (they decide the exit code), then the to-do findings of the advisory rules: a count per rule, and with
     ``findings`` every line, then one information line for stale results nothing depends on (each listed with ``findings`` or
-    ``strict``). Findings and information never change the exit code."""
+    ``strict``). Findings and information never change the exit code. A rule group whose inputs have not changed since the last
+    check is replayed, and one line says how many (``full`` runs every group and refreshes what is remembered)."""
     if write:
         write_docs(config, say)
-    bad, advisory, information = check_report(config, strict, None, for_decision)
+    bad, advisory, information, (reused, total) = check_reusing(config, strict, None, for_decision, reuse=bool(config.cache), full=full)
     for line in bad:
         say(line)
     for line in advisory_lines(advisory, findings):
         say(line)
     for line in information_lines(information, findings or strict):
         say(line)
-    for line in notes(config):
+    if reused:
+        say(f"info: {reused} of {total} rule groups unchanged since the last check; `esoi check --full` runs all of them")
+    for line in (reused_notes(config, full)[0] if config.cache else notes(config)):
         say(line)
     say(f"structure check: {'FAIL, ' + str(len(bad)) + ' problem(s)' if bad else 'ok'}")
     return 1 if bad else 0

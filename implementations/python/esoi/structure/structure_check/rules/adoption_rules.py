@@ -119,4 +119,5 @@ def run(ctx: Context) -> List[str]:
     return []
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = None   # adoption: resolves adopted libraries outside the repository: always runs
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)

@@ -45,6 +45,15 @@ def process_environment() -> Mapping[str, str]:
     return os.environ
 
 
+SHARING_OFF = "ESOI_ENTRY_SHARE"    # set to "0" to switch the sharing of one entry check off (the differential test, diagnosis)
+
+
+def sharing_entries(env: Optional[Mapping[str, str]] = None) -> bool:
+    """Whether entry calls are shared: only while an entry check runs (``ESOI_IN_ENTRY_CHECK``, rule S37), and not when ``ESOI_ENTRY_SHARE=0``."""
+    process = process_environment() if env is None else env
+    return bool(process.get("ESOI_IN_ENTRY_CHECK")) and process.get(SHARING_OFF) != "0"
+
+
 def prepare(assembler: Any, target: str, environ: Optional[Mapping[str, str]], arms: Optional[Mapping[str, str]]):
     env = process_environment() if environ is None else environ
     where = locate(assembler, target)
@@ -58,7 +67,7 @@ def build_handle(assembler: Any, sid: str, env: Mapping[str, str], chosen: Mappi
                  provided: Optional[Mapping[str, Any]], lock: Any) -> Any:
     """The ready handle of a solution built from the selected arms, or ``Pending`` naming what to set."""
     from esoi.runtime.assemble_by_name.assembly_config import AssemblyConfig
-    cfg = AssemblyConfig(selections=dict(chosen), options=dict(options or {}), consumer_environ=dict(env), lock=lock)
+    cfg = AssemblyConfig(selections=dict(chosen), options=dict(options or {}), consumer_environ=dict(env), lock=lock, share_entries=sharing_entries())
     given = dict(provided or {})
     pending = assembler.pending_needs(cfg, given)          # what nothing can build yet, each with the line saying why
     lines, reasons = blockers(assembler, cfg, pending, sid, given)

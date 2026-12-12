@@ -1,10 +1,11 @@
 """Build the parts of a program in dependency order from the chosen arms, injecting each need by name, failing on a cycle or an unmet need."""
 from __future__ import annotations
 
+import functools
 import inspect
 import logging
 from dataclasses import replace
-from typing import Any, Dict, List, Mapping, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Mapping, Optional, Tuple
 
 from esoi.runtime.assemble_by_name.arm_inspection import builder_of, config_hash, package_version
 from esoi.runtime.assemble_by_name.assembly import Assembly
@@ -15,6 +16,81 @@ from esoi.runtime.assemble_by_name.lazy_need import LazyNeed
 from esoi.runtime.implementation_selection import variants
 
 log = logging.getLogger("esoi.runtime.assemble_by_name.assemble")
+
+SHARED: Dict[Any, Tuple[bool, Any]] = {}   # (part, entry, arguments) -> (raised, the value or the exception), for the running entry check only
+
+
+def freeze(value: Any) -> Any:
+    """A hashable key of an argument, equal for equal values; raises ``TypeError`` for what cannot be hashed (it is then not shared)."""
+    if isinstance(value, Mapping):
+        return ("map", tuple(sorted(((freeze(k), freeze(v)) for k, v in value.items()), key=repr)))
+    if isinstance(value, (list, tuple)):
+        return (type(value).__name__, tuple(freeze(one) for one in value))
+    if isinstance(value, (set, frozenset)):
+        return ("set", frozenset(freeze(one) for one in value))
+    hash(value)
+    return (type(value).__name__, value)
+
+
+def share_entry(obj: Any, name: str, part: Any) -> None:
+    """Replace the entry method ``name`` of the instance ``obj`` by one that runs once per ``part`` and arguments within the entry
+    check and hands its outcome (the value, or the exception it raised) to every later caller. The same instance method is what a
+    composite's need and the check's own call reach, because both get the part from ``construct``."""
+    method = getattr(obj, name, None)
+    if not callable(method) or getattr(method, "entry_shared", False):
+        return
+
+    @functools.wraps(method)
+    def shared(*args: Any, **kwargs: Any) -> Any:
+        try:
+            key = (part, freeze(args), freeze(kwargs))
+        except TypeError:
+            return method(*args, **kwargs)
+        if key in SHARED:
+            raised, held = SHARED[key]
+            if raised:
+                raise held
+            return held
+        try:
+            value = method(*args, **kwargs)
+        except Exception as error:
+            SHARED[key] = (True, error)
+            raise
+        if not isinstance(value, Iterator):    # a generator is used up by its first reader
+            SHARED[key] = (False, value)
+        return value
+    shared.entry_shared = True
+    try:
+        setattr(obj, name, shared)
+    except (AttributeError, TypeError):    # slots or a frozen object: it runs as before
+        pass
+
+
+def reachable(assembler: Any, cfg: AssemblyConfig, sid: str) -> List[str]:
+    """The solutions ``sid`` needs, directly or through other needs, on the arms ``cfg`` picks (what a selection or an option could change)."""
+    seen: List[str] = []
+    todo = [sid]
+    while todo:
+        one = todo.pop()
+        picked = assembler.pick(one, None, cfg)
+        if one in seen or picked is None:
+            continue
+        seen.append(one)
+        todo.extend(assembler.needs_of(assembler.load(one, variants.split(picked.name)[0])).values())
+    return sorted(seen)
+
+
+def share_part(assembler: Any, cfg: AssemblyConfig, sid: str, picked: Any, options: Mapping[str, Any], obj: Any) -> None:
+    """Under an entry check, share the entry method of a part built from a solution declared on an interface class."""
+    from esoi.runtime.assemble_by_name.target_lookup import declared
+    entry = declared(assembler, sid)
+    if entry is None or not inspect.isclass(entry.interface) or not entry.entry:
+        return
+    below = reachable(assembler, cfg, sid)    # only what the part builds on can change it: a composite's own arm does not
+    changes = [(one, cfg.selections.get(one), cfg.options.get(one)) for one in below if one != sid and (one in cfg.selections or one in cfg.options)]
+    part = (assembler.scope, sid, picked.name, entry.entry, repr(sorted(options.items(), key=repr)),
+            repr(sorted(cfg.consumer_environ.items())), repr(changes))
+    share_entry(obj, entry.entry, part)
 
 
 def reject_unknown(sid: str, arm: str, params: Mapping[str, inspect.Parameter], kwargs: Mapping[str, Any], options: Mapping[str, Any]) -> None:
@@ -60,6 +136,8 @@ def construct(assembler: Any, cfg: AssemblyConfig, sid: str, picked: Any, chain:
         obj = target(**kwargs, **options)
     else:
         obj = target
+    if cfg.share_entries:
+        share_part(assembler, cfg, sid, picked, options, obj)
     from_env = ", options from consumer environ: " + ", ".join(f"{o} <- {v}" for o, v in filled.items()) if filled else ""
     why = ", reasons: " + "; ".join(picked.reasons) if picked.reasons else ""
     reason = (f"{sid} -> {picked.name} (layer: {picked.layer}, package version {package_version(target)}, "

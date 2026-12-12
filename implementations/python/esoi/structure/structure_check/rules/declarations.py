@@ -22,4 +22,5 @@ def run(ctx: Context) -> List[str]:
     return declarations.drift(ctx.config, ctx.registry, declared)
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = frozenset({"tree", "records", "code", "config"})   # declarations: @solution declarations in code against records
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)

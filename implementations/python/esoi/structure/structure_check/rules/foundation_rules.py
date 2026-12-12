@@ -65,4 +65,5 @@ def run(ctx: Context) -> list:
     return bad
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = None   # foundation: reads the foundation libraries outside the repository: always runs
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)

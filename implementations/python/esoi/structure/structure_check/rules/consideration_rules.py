@@ -115,4 +115,5 @@ def rating_lines(ctx: Context, record, where) -> List[str]:
     return out
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = frozenset({"tree", "records", "code", "docs", "results", "config", "git", "env"})   # consideration: knowledge records, ratings and expirations
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)

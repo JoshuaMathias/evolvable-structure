@@ -228,4 +228,5 @@ def run(ctx: Context) -> List[str]:
     return []
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = frozenset({"tree", "records", "code", "docs", "config"})   # beside: records beside code, module text, documents
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)

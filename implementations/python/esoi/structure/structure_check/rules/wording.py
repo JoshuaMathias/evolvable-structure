@@ -109,4 +109,5 @@ def run(ctx: Context) -> List[str]:
     return []
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = frozenset({"records", "config"})   # wording: problem and ideal text only
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)

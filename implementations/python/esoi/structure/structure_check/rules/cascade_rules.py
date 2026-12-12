@@ -176,4 +176,5 @@ def run(ctx: Context) -> list:
     return bad
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = frozenset({"tree", "records", "code", "docs", "results", "config", "git", "env"})   # cascade: results, ratings, staleness and expirations
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)

@@ -51,4 +51,5 @@ def run(ctx: Context) -> list:
     return bad
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = None   # hierarchy: reads the parent package outside the repository: always runs
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)

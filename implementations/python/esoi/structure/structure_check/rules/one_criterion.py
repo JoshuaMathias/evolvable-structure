@@ -215,4 +215,5 @@ def run(ctx: Context) -> List[str]:
     return bad
 
 
-GROUP = RuleGroup(SUMMARIES, run)
+READS = frozenset({"tree", "records", "code", "docs", "results", "config", "git", "env"})   # one criterion: results, git and subprocesses
+GROUP = RuleGroup(SUMMARIES, run, reads=READS)
