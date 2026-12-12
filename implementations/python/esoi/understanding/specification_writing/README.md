@@ -26,7 +26,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Rate and rewrite | `specification-writing:rate-and-rewrite` | The writer rates each record on the metric's three questions, each reason quoting the phrase at fault, and rewrites what falls below the pass level; a rater that did not write it rates blind before others build on it. | [`implementations/python/esoi/understanding/specification_writing/interface.py`](interface.py) | selected |
+| Rate and rewrite | `specification-writing:rate-and-rewrite` | The writer rates each record on the metric's three questions, each reason quoting the phrase at fault, and rewrites what falls below the pass level; a rater that did not write it rates blind where much else rests on the record. | [`implementations/python/esoi/understanding/specification_writing/interface.py`](interface.py) | selected |
 | Template questions alone | `specification-writing:template-questions-alone` | The writer answers the template's field questions and stops. | no code yet |  |
 | Form check only | `specification-writing:form-check-only` | The structure check and its advisory word rules stand in for judging content. | no code yet |  |
 | Owner reads every record | `specification-writing:owner-reads-every-record` | The owner reads and corrects each record before anything is built from it. | no code yet |  |
