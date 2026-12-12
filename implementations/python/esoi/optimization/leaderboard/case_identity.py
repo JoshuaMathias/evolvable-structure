@@ -12,10 +12,11 @@ from esoi.optimization.leaderboard.results_log import Row
 
 def cases_files(component: str, eval_dir: Path) -> List[Path]:
     """The case files a component is scored on: ``cases.json`` (or ``cases.csv`` when the dataset is reviewed as a
-    sheet), plus every ``datasets/*.json`` of a component whose cases live in a dataset folder."""
+    sheet), plus every ``datasets/*.json`` of a component whose cases live in a dataset folder, plus the ``case_corrections.csv`` people keep."""
     folder = Path(eval_dir) / component
     main = next((folder / n for n in ("cases.json", "cases.csv") if (folder / n).is_file()), None)
-    return ([main] if main else []) + sorted((folder / "datasets").glob("*.json"))
+    corrections = folder / "case_corrections.csv"   # people's labels and choices are part of the case set (case_corrections)
+    return ([main] if main else []) + sorted((folder / "datasets").glob("*.json")) + ([corrections] if corrections.is_file() else [])
 
 
 def publish_case_sources(component: str, eval_dir: Path) -> None:

@@ -215,7 +215,13 @@ solution. It needs no command and no `solution_ids`. Where recursion stops depen
 - A metric's metric stops at tier 1.
 - A solution that calls no model stops at a single metric, with no metric's metric.
 
-Owners and people also improve a metric by labelling or choosing its cases (its case files). Advisory rule S62 informs where the
+Owners and people also improve a metric through its dataset, by labelling cases and choosing which cases count. They record it in
+`case_corrections.csv` beside the component's cases, one row per correction (`case_id,field,value,by,evidence,date`): a `field`
+(dotted for a nested one, such as `expect.eq.answer`) takes the person's `value` when the cases load, and `field=include` with
+`no` takes a case out of the metric. The labels as written stay in the case file, so the AI's labels and the people's corrections
+are both kept (`case_corrections.pairs` lists them side by side for whatever learns to label better). The file is part of the case
+set, so a correction stales every result recorded before it; a row without `by` and `evidence`, or naming no case, stops the run.
+Advisory rule S62 informs where the
 records depart from this default, and when the owner has not rated a metric a metric's metric names; it never fails the check.
 
 ### Which changes need rescoring

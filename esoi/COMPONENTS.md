@@ -14,7 +14,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Public Skill | `public-skill` | docs | The generated public copy of the author's skill, its plugin manifest and the copy bundled in the package. | skill-distribution, esoi-for-ai, the-steps |
 | Records Core | `records-core` | core | Loading the configuration and the CSV records, and checking the intent records against the template. | intent-registry |
 | Template Reader | `template-reader` | core | Reading the intent template from its source and keeping the parsed copy. | template-sync |
-| Declarative Case Checks | `expectations` | core | The declarative check that case-driven evaluations share. | measurement-harness |
+| Declarative Case Checks | `expectations` | core | The declarative check that case-driven evaluations share, and the corrections and choices people make to a component's cases, kept apart from the labels as written. | measurement-harness |
 | Balanced Score | `balanced-score` | core | Folding accuracy, cost and time of a metric run into one score with written weights and budgets. | measurement-harness, leaderboard |
 | Template Documents | `template-documents` | tools | Generating the non-code templates and excerpts from the template source. | template-sync |
 | Rule Interface | `rule-interface` | tools | The rule interface: what a rule group is, what a rule sees, and the cache of module facts the rules share. | structure-check |

@@ -217,3 +217,25 @@ def test_a_stopped_recorded_run_writes_no_slice_or_per_case_rows(tmp_path, monke
     cfg, score = make(tmp_path, "rl_no_slices")
     summary, rows, _ = run(cfg, score, "rl_no_slices", "--record")
     assert summary["stopped"] and len(rows) == 2
+
+
+def test_people_correct_and_choose_cases_apart_from_the_written_labels(tmp_path, monkeypatch):
+    from esoi.optimization.leaderboard import case_identity
+    from esoi.optimization.measurement_harness import case_corrections, case_loading
+    monkeypatch.delenv("ESOI_TEST_B", raising=False)
+    cfg, score = make(tmp_path, "rl_corrected")
+    folder = cfg.evaluation / "rl_corrected"
+    before = case_identity.cases_digest("rl_corrected", cfg.evaluation)
+    (folder / "case_corrections.csv").write_text("case_id,field,value,by,evidence,date\n"
+                                                 "C2,expect.eq.n,0,the owner,decision d-1,2026-12-11\n"
+                                                 "C3,include,no,the owner,decision d-2,2026-12-11\n")
+    assert case_identity.cases_digest("rl_corrected", cfg.evaluation) != before           # results recorded before go stale
+    cases = case_loading.load_cases("rl_corrected", cfg)
+    assert [c["id"] for c in cases] == ["C1", "C2"] and cases[1]["expect"]["eq"]["n"] == 0 and cases[1]["corrected_by"] == ["the owner"]
+    assert case_corrections.pairs(case_loading.written_cases("rl_corrected", cfg), case_corrections.read(folder)) == [
+        ("C2", "expect.eq.n", 2, 0, "the owner")]                                           # the written label is kept beside the correction
+    _, rows, _ = run(cfg, score, "rl_corrected", "--keep-going")
+    assert [r["ok"] for r in rows] == [True, True]                                          # C2 now expects what the arm returns
+    (folder / "case_corrections.csv").write_text("case_id,field,value,by,evidence,date\nC2,expect.eq.n,0,,,\n")
+    with pytest.raises(case_corrections.CorrectionError):
+        case_loading.load_cases("rl_corrected", cfg)

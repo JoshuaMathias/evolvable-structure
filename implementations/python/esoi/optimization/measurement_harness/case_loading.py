@@ -76,7 +76,14 @@ def sample_args(config: Config, component: str, row: Optional[Dict[str, str]]) -
 def load_cases(component: str, config: Config) -> List[dict]:
     """The component's cases: the ``load_cases()`` of its score module when it has one (a dataset folder another
     harness also reads), else ``cases.json``, or ``cases.csv`` when the dataset is reviewed as a sheet (a
-    ``heldout`` cell of ``yes`` marks a held-out case)."""
+    ``heldout`` cell of ``yes`` marks a held-out case), with the corrections and choices people recorded in ``case_corrections.csv`` applied."""
+    from esoi.optimization.measurement_harness import case_corrections
+    folder = config.evaluation / component
+    return case_corrections.apply(written_cases(component, config), case_corrections.read(folder))
+
+
+def written_cases(component: str, config: Config) -> List[dict]:
+    """The cases as their files or the score module give them, before people's corrections (``case_corrections``)."""
     prepare_path(config)
     score = importlib.import_module(f"{component}.score")
     if hasattr(score, "load_cases"):
