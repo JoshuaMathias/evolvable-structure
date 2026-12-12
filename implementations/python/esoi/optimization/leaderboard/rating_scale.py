@@ -109,7 +109,7 @@ SPECIFICATION_QUALITY_SPEC = (
     "construct: how fully the specification has the quality the question asks for; "
     "object: one specification record of any type (intent, problem, ideal, solution, implementation or metric), before anything is built, chosen or measured from it; "
     "domain: the record, the records it connects to, the template's prompt for each of its fields, the skill's principles (which decide what is worth specifying and where to stop) and the owner's own words where the brief shows them, and not code, results or anything outside the brief; "
-    "levels because: five levels separate what the writer does next: start again from the owner's words, rework most of it, mend the part that falls short, build on it and refine it when next touched, or leave it alone, and a finer split is a precision a reading does not support; "
+    "levels because: five levels separate what the writer does next: start again from the owner's words, rework most of it, mend the part that falls short, fix what the reasons name and build on it, or leave it alone, and a finer split is a precision a reading does not support; "
     "direction: higher is better; "
     "0 (Absent) means it lacks the quality the question asks for, or works against it; "
     "0.25 (Slight) means it has the quality only in small part; "

@@ -29,7 +29,7 @@ A value means the same in every area. The base says what each value represents; 
 | 0 | **Absent** | lacks the quality the question asks for, or works against it | start again from the owner's words |
 | 0.25 | **Slight** | has the quality only in small part | rework most of it |
 | 0.5 | **Partial** | has the quality in most of the record, and the rest falls short in a way likely to affect readers | mend what falls short |
-| 0.75 | **Sound** | has the quality throughout, and what remains to improve is unlikely to affect readers | build on it; refine when next touched |
+| 0.75 | **Sound** | has the quality throughout, and what remains to improve is unlikely to affect readers | fix what the reasons name, then build on it |
 | 1 | **Full** | has the quality throughout, and nothing remains to improve | leave it alone |
 | n/a | **Unknown** | neither the owner's words nor the records it connects to say what is meant for this record | write your best reading into the record as an assumption, rate against that, and go on; the parent intent's owner or a person can override it |
 
