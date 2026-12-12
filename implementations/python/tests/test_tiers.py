@@ -557,4 +557,24 @@ def test_a_blind_or_rater_judgement_never_decides(cfg):
     rate(cfg, "greet", 0.75, judge="ai", by="the AI acting as owner")
     rate(cfg, "greet", 0, judge="ai", role="rater", by="a second AI, blind", blind=True)
     rate(cfg, "greet", 0, judge="ai", role="rater", by="an AI rater")
-    assert tier_one.counted(cfg, METRIC, "greet")[0]["score"] == "0.75" and tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
+    assert tier_one.counted(cfg, METRIC, "greet")[0]["score"] == "0.75"                  # the owner's rating is the one that counts
+    allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "greet")
+    assert not allowed and "held" in why                                                 # yet the newer blind dissent holds it
+
+
+def test_the_documented_person_override_counts_and_a_newer_blind_dissent_holds_tier_one(cfg):
+    cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
+    set_cascade(cfg, "idea [kind=idea | scale=default; pass: 0.75; floor: 0.5] > whole [sample=full | real=no | gate=all-pass]")
+    rate(cfg, "greet", 0.75, judge="ai", by="the AI acting as owner")
+    loaded = registry.load(cfg)
+    asked = tier_one.asked_for(cfg, loaded, tier_one.metric_row(loaded, METRIC))
+    tier_one.record(cfg, METRIC, "greet", [(0.25, "too thin")] * len(asked), judge="human", by="the owner", evidence="message m-3")   # no role named
+    assert tier_one.read_ratings(cfg)[-1]["role"] == "owner" and not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
+    rate(cfg, "shout", 0.75, judge="ai", by="the AI acting as owner")
+    rate(cfg, "shout", 0.25, judge="ai", role="rater", by="a second AI", blind=True)
+    allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "shout")
+    assert not allowed and "a blind rating" in why                                       # held until the owner answers it
+    rate(cfg, "shout", 0.75, judge="ai", by="the AI acting as owner, answering the blind rating")
+    assert tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]
+    from esoi.optimization.leaderboard import tier_one as t1
+    assert any(name == "default" and human == 0 and ai >= 1 for name, human, ai in t1.unreliable_untested(cfg, registry.load(cfg)))

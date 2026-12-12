@@ -35,8 +35,8 @@ questions with their weights), then record one level and a reason per question w
 evidence=...)`. The score is computed from the levels; a bare number is refused, and a row that answers other questions or weights never
 counts. Tier 1 passes when the rating that counts has no `n/a`, no answer below the scale's `floor:`, and reaches its `pass:` level
 on balance, or on the owner's explicit choice,
-`esoi.tier_one_choose(cfg, metric_id, arm, reason, judge=..., by=...)`. Usually an AI acting as the intent owner records `role="owner"`; a person overrides with `judge="human"`, which needs `by` and
-`evidence`. A gate that must not take a person's written claim on trust names a verifier that checks the evidence at its source (a
+`esoi.tier_one_choose(cfg, metric_id, arm, reason, judge=..., by=...)`. Usually an AI acting as the intent owner records `role="owner"`; a person overrides with `judge="human"` (a person's rating is the
+owner's unless it says `role="rater"`), which needs `by` and `evidence`. A gate that must not take a person's written claim on trust names a verifier that checks the evidence at its source (a
 decision system, a signed commit); with none, a person's rating with `by` and `evidence` counts:
 
 ```toml

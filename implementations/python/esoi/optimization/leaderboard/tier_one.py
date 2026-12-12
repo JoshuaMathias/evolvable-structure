@@ -219,9 +219,17 @@ def record(config, metric_id: str, arm: str, given: Sequence[Tuple[object, str]]
     answered = rating_scale.answers(scale, [(q, w) for _, q, w in asked], given, [qid for qid, _, _ in asked])
     row = dict(date=(today or datetime.date.today()).isoformat(), metric_id=metric_id, impl=arm, score=f"{rating_scale.score(scale, answered):g}",
                answers=json.dumps([a.as_dict() for a in answered], ensure_ascii=False), judge=provenance.judge_of(dict(judge=judge)), by=by,
-               note=note, record_sha=record_sha(rated), evidence=evidence, role=role or provenance.role_of(dict(judge=judge)), decision="",
+               note=note, record_sha=record_sha(rated), evidence=evidence, role=role or default_role(judge, blind), decision="",
                blind="yes" if blind else "")
     return finish(config, row)
+
+
+def default_role(judge: str, blind: bool) -> str:
+    """The role a rating takes when none is given: a person's is the owner's (a person overrides, and the documented call names no role), a blind
+    rating is a rater's (it tests reliability), and an AI's is a rater's unless it says it acts as owner."""
+    if blind:
+        return "rater"
+    return "owner" if provenance.is_person(dict(judge=judge)) else provenance.role_of(dict(judge=judge))
 
 
 def choose(config, metric_id: str, arm: str, reason: str, judge: str = "ai", by: str = "", today: Optional[datetime.date] = None, loaded=None,
@@ -381,6 +389,41 @@ def agreement_detail(config, loaded=None, metric_id: str = "") -> Dict[str, Tupl
     return out
 
 
+def blind_dissent(config, metric_id: str, arm: str, loaded=None) -> Optional[Tuple[Dict[str, str], str]]:
+    """``(blind rating, why)`` when the newest blind rating of the record falls on the other side of the scale's ``pass`` level from the owner's
+    rating that counts, and is newer than it: tier 1 holds until the owner rates again (answering it) or records an explicit choice."""
+    from esoi.structure.intent_registry import registry as registry_module
+    loaded = loaded or registry_module.load(config)
+    owner, _ = counted(config, metric_id, arm, loaded)
+    if owner is None:
+        return None
+    metric = metric_row(loaded, metric_id)
+    current, _ = current_rows(config, loaded, metric_id, arm)
+    blind = [r for r in current if r.get("blind") == "yes" and r.get("answers") and answered_on_scale(config, loaded, metric, r)
+             and (r.get("date") or "") >= (owner.get("date") or "") and current.index(r) > current.index(owner)]
+    if not blind:
+        return None
+    scale = scale_of(config, metric)
+    mine, theirs = rating_scale.passes(scale, answers_of(config, metric, owner)), rating_scale.passes(scale, answers_of(config, metric, blind[-1]))
+    if mine[0] == theirs[0]:
+        return None
+    reasons = "; ".join(a.reason for a in answers_of(config, metric, blind[-1]))
+    return blind[-1], f"a blind rating ({blind[-1].get('by', '')}) {'does not pass' if mine[0] else 'passes'} where the owner's does: {reasons}"
+
+
+def held_by_blind(config, loaded) -> List[Tuple[str, str, str]]:
+    """``(metric id, arm, why)`` for each implementation whose tier 1 a newer blind rating holds (``blind_dissent``)."""
+    out = []
+    for metric_id, arm in sorted({(r.get("metric_id", ""), r.get("impl", "")) for r in read_ratings(config) if r.get("blind") == "yes"}):
+        try:
+            found = blind_dissent(config, metric_id, arm, loaded)
+        except (ValueError, rating_scale.ScaleError):
+            continue
+        if found:
+            out.append((metric_id, arm, found[1]))
+    return out
+
+
 def stopped_counting(config, loaded) -> List[Tuple[str, str, str]]:
     """``(metric id, arm, why)`` for each implementation whose ratings no longer count: its record changed, or the metric's questions or weights
     did (a case added changes the case-kind weights), or the row is a bare number. Each needs rating again."""
@@ -395,11 +438,46 @@ def stopped_counting(config, loaded) -> List[Tuple[str, str, str]]:
     return out
 
 
-def unreliable_untested(config, loaded) -> List[str]:
-    """The metrics with AI ratings but no blind second rating (a person or a second AI): their scale's reliability is untested."""
-    blind = {r.get("metric_id") for r in read_ratings(config) if r.get("blind") == "yes"}
-    rated = {r.get("metric_id") for r in read_ratings(config) if r.get("answers") and provenance.judge_of(r) == "ai"}
-    return sorted(m for m in rated - blind if m)
+def pooled_agreement(config, loaded) -> Dict[Tuple[str, str], Tuple[Optional[float], int, Optional[Tuple[float, float]]]]:
+    """``{(scale, rater kind): (weighted kappa, comparisons, 90 percent interval)}``, pooled over every metric that rates on the same scale, with
+    ``human`` (a person's blind rating against the owner's: reliability) apart from ``ai`` (a second AI's: consistency between models)."""
+    pairs: Dict[Tuple[str, str], List[Tuple[float, float]]] = {}
+    scales: Dict[str, rating_scale.Scale] = {}
+    rows = read_ratings(config)
+    for i, second in enumerate(rows):
+        if second.get("blind") != "yes" or not second.get("answers") or not verified(config, second)[0]:
+            continue
+        try:
+            scale = scale_of(config, metric_row(loaded, second["metric_id"]))
+        except (ValueError, rating_scale.ScaleError):
+            continue
+        before = [r for r in rows[:i] if r.get("blind") != "yes" and provenance.is_owner(r) and r.get("answers")
+                  and r.get("metric_id") == second.get("metric_id") and r.get("impl") == second.get("impl")
+                  and r.get("record_sha") == second.get("record_sha")]
+        if not before:
+            continue
+        key = (scale.source if scale.source in rating_scale.NAMED else f"{second['metric_id']}'s scale", "human" if provenance.is_person(second) else "ai")
+        scales[key[0]] = scale
+        first, mine = levels_of(before[-1]), levels_of(second)
+        pairs.setdefault(key, []).extend((first[q], mine[q]) for q in mine if q in first and not isinstance(first[q], str) and not isinstance(mine[q], str))
+    return {key: (rating_scale.weighted_kappa(found, scales[key[0]]), len(found), rating_scale.bootstrap_interval(found, scales[key[0]]))
+            for key, found in pairs.items()}
+
+
+def unreliable_untested(config, loaded) -> List[Tuple[str, int, int]]:
+    """``(scale, human comparisons, AI comparisons)`` for each scale with counted ratings whose reliability is untested: fewer than
+    ``KAPPA_EVIDENCE`` pooled comparisons with a person's blind rating. A second AI's agreement is consistency between models, never reliability."""
+    pooled = pooled_agreement(config, loaded)
+    used = set()
+    for r in read_ratings(config):
+        if r.get("answers") and provenance.is_owner(r) and r.get("blind") != "yes":
+            try:
+                scale = scale_of(config, metric_row(loaded, r["metric_id"]))
+            except (ValueError, rating_scale.ScaleError):
+                continue
+            used.add(scale.source if scale.source in rating_scale.NAMED else f"{r['metric_id']}'s scale")
+    return [(name, pooled.get((name, "human"), (None, 0, None))[1], pooled.get((name, "ai"), (None, 0, None))[1]) for name in sorted(used)
+            if pooled.get((name, "human"), (None, 0, None))[1] < KAPPA_EVIDENCE]
 
 
 def undistinguished(config, loaded) -> List[Tuple[str, Tuple[str, ...]]]:

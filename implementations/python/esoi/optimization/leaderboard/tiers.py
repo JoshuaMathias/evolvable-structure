@@ -201,6 +201,9 @@ def tier_one_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
             why = "a person's decision in the owner role is required, and the rating that counts is not one"
         else:
             met, why = rating_scale.passes(tier_one.scale_of(c.config, c.metric), tier_one.answers_of(c.config, c.metric, found))
+            dissent = tier_one.blind_dissent(c.config, metric_id, arm, c.loaded) if met else None
+            if dissent:
+                met, why = False, f"held: {dissent[1]}; the owner rates again answering it, or records an explicit choice"
             if met:
                 return True, ""
     if person:   # a required person's decision is not stood in for by results
@@ -307,11 +310,13 @@ KNOWN_STALE: Dict[Tuple, str] = {}   # (project root, the tree's state, componen
 def tree_state(config) -> str:
     """The repository's state as staleness sees it: HEAD, the full content of every change against it, every untracked file's content, and the
     results log. Any edit, a second edit to a file already changed included, changes it. A project whose staleness also reads other
-    repositories (``code_paths`` outside it) or foundations (``builds_on``) gets no state, so nothing is remembered beyond one decision."""
+    repositories (``code_paths`` outside it) or foundations (``builds_on``) gets no state, so nothing is remembered beyond one decision.
+    Untracked files and the logs count by size and modification time, which every write changes, so reading them stays cheap."""
     import hashlib
     import subprocess
     from pathlib import Path
-    if getattr(config, "builds_on", None) or any(str(p).startswith("..") for p in (getattr(config, "code_paths", None) or [])):
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import is_external
+    if getattr(config, "builds_on", None) or any(is_external(config, str(p)) for p in (getattr(config, "code_paths", None) or [])):
         return ""
     try:
         run = lambda *args: subprocess.run(["git", *args], cwd=config.root, capture_output=True, timeout=60).stdout
@@ -319,11 +324,12 @@ def tree_state(config) -> str:
         for name in sorted(run("ls-files", "--others", "--exclude-standard", "-z").split(b"\0")):
             if name:
                 path = Path(config.root) / name.decode()
-                digest.update(name + (path.read_bytes() if path.is_file() else b""))
-        results = Path(config.results_path)
-        if results.exists():
-            info = results.stat()
-            digest.update(f"{info.st_mtime_ns}:{info.st_size}".encode())
+                info = path.stat() if path.is_file() else None
+                digest.update(name + (f":{info.st_mtime_ns}:{info.st_size}".encode() if info else b""))
+        for logged in (Path(config.results_path), Path(config.root) / config.per_case):
+            if logged.exists():
+                info = logged.stat()
+                digest.update(f"{logged}:{info.st_mtime_ns}:{info.st_size}".encode())
     except (OSError, subprocess.SubprocessError):
         return ""
     return digest.hexdigest()

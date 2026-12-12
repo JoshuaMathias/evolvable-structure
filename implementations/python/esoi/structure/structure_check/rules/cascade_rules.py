@@ -137,9 +137,12 @@ def run(ctx: Context) -> list:
                             if kappa is not None and n >= tier_one.KAPPA_EVIDENCE and kappa < tier_one.KAPPA_FLOOR and not ctx.waived("S63", mid))
         ctx.advisory.extend(f"S63 {mid}: {arm}'s tier 1 rating no longer counts: {why}" for mid, arm, why in tier_one.stopped_counting(ctx.config, ctx.registry)
                             if not ctx.waived("S63", mid))
-        ctx.advisory.extend(f"S63 {mid}: its tier 1 ratings count but nothing has rated them blind, so its scale's reliability is untested; ask a "
-                            "second rater (a person, or a second AI) to rate a few implementations without seeing the owner's answers (blind=True)"
-                            for mid in tier_one.unreliable_untested(ctx.config, ctx.registry) if not ctx.waived("S63", mid))
+        ctx.advisory.extend(f"S63 {name}: its ratings count but its reliability is untested: {human} comparison(s) with a person's blind rating "
+                            f"(under {tier_one.KAPPA_EVIDENCE}), and {ai} with a second AI's, which is consistency between models, not reliability; "
+                            "ask a person to rate a few implementations without seeing the owner's answers (blind=True)"
+                            for name, human, ai in tier_one.unreliable_untested(ctx.config, ctx.registry) if not ctx.waived("S63", name))
+        ctx.advisory.extend(f"S63 {mid}: {arm}'s tier 1 is held: {why[:200]}" for mid, arm, why in tier_one.held_by_blind(ctx.config, ctx.registry)
+                            if not ctx.waived("S63", mid))
         ctx.advisory.extend(f"S63 {r.get('metric_id')}: {r.get('impl')} passes tier 1 by an explicit choice made over a rating that does not pass "
                             f"({r.get('note', '')[:160]})" for r in tier_one.read_ratings(ctx.config)
                             if r.get("decision") == tier_one.CHOOSE and (r.get("note") or "").startswith(tier_one.OVERRIDES)

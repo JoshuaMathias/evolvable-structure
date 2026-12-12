@@ -180,8 +180,9 @@ solution's problems and ideals), and `pass: <level>`. `default` and `metric-fit`
 | 1 | Its specification gives a concrete mechanism for every part of what the question names and shows, within the domain, why it works. |
 | n/a | Not scored: the records in the domain say too little about what the question names to judge it. |
 
-**Passing tier 1 is defined levels or a decision, never a free number.** The judgement that counts is a person's over an AI's, and
-within each the newest, rating or choice alike, so a person's later rating undoes an AI's choice. It passes when it is a rating with no
+**Passing tier 1 is defined levels or a decision, never a free number.** The judgement that counts is the owner's (an AI acting as
+owner, or a person, whose rating is the owner's unless it says `role="rater"`): a person's over an AI's, and within each the newest,
+rating or choice alike, so a person's later rating undoes an AI's choice. A rater's rating and a blind rating are data the owner weighs. It passes when it is a rating with no
 answer `n/a` (that means "cannot judge yet"), no answer below the scale's `floor:` level (so a weak answer cannot hide in the average;
 a scale that passes on balance over several questions without a `floor:` is rule S32's finding, and a floor above the pass is refused),
 and the weighted answers at least the `pass:` level's position on balance; or when it is the intent owner's explicit choice,
@@ -208,7 +209,7 @@ reading the same level picture the same overall state. A scale with no construct
 | Anchored levels, holistic | every value with a meaning written for the whole construct; no other value accepted; `n/a` unscored |
 | Rater instructions | the brief: construct, object, domain, every level, the metric's questions with their weights and the reason for them |
 | Granularity | `levels because:`, the fewest levels that separate the implementations selection must choose between (S63 finds ties) |
-| Reliability | `tier_one.agreement_detail`: quadratic weighted kappa, with a 90 percent bootstrap interval, between the AI's levels and a blind second rating of the same record, by a person or a second AI that did not see the owner's answers (`blind=True`). S63 lists a metric whose ratings count but that nothing has rated blind (reliability untested), and one below 0.4 once ten questions are compared. An override made after seeing the AI's answers is a correction, not a reliability test |
+| Reliability | `tier_one.pooled_agreement`: quadratic weighted kappa with a 90 percent bootstrap interval between the owner's rating and a blind second rating of the same record (one made without seeing the owner's answers, `blind=True`), pooled over every metric that rates on the same scale, a person's blind ratings (reliability) apart from a second AI's (consistency between models, never reliability). A scale stays "reliability untested" in S63 until ten pooled comparisons with a person's blind ratings exist, and S63 lists one below 0.4. A newer blind rating that falls on the other side of the pass level from the owner's holds tier 1 until the owner rates again, answering it, or records an explicit choice |
 | Validity | `esoi.tier_one_validity`: Spearman's rank correlation between tier 1 scores and the highest tier each implementation reached, over the implementations that ran above tier 1 (one the tier 1 gate held back would be scored by the gate itself). Below three such implementations, validity is untested and reported as such; under a gate that runs only what tier 1 passed, it is restricted to those. A metric's metric has no higher tier, so its validity is untested |
 
 **What a rating costs.** Writing a scale is a one-time cost per metric, and most metrics write none: `default` (an implementation's
