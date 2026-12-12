@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.10.0 (2026-12-11)
+
+Skill commit 2f1a938, template version 7. People correct and choose a metric's cases (principle 4).
+
 - **People correct and choose a metric's cases (the skill's principle 4, 2026-12-11).** `case_corrections.csv` beside a component's cases (`case_id,field,value,by,evidence,date`): a person's value replaces a case field (dotted for nested ones) when the cases load, and `field=include` with `no` takes a case out. The labels as written stay in the case file (`case_loading.written_cases`, `case_corrections.pairs`), the file is part of the case digest so a correction stales earlier results, and a row without `by` and `evidence` or naming no case stops the run. This repository's `esoi.toml` names `tier_one:accept_evidence` as its verifier, with the reason.
 
 ## 0.9.0 (2026-12-11)
