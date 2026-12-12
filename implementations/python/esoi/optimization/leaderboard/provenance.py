@@ -81,8 +81,8 @@ def person_required(config) -> bool:
     owner = str((getattr(config, "tier_one", None) or {}).get("owner") or "any").strip()
     if owner not in OWNERS:
         raise ValueError(f"[tier_one] owner = {owner!r} is not one of {', '.join(OWNERS)}")
-    if owner == "human" and verifier(config) is None:   # a required person's word that nobody checks is a written claim taken on trust
-        raise ValueError('[tier_one] owner = "human" needs [tier_one] verifier, which checks a person\'s evidence at its source')
+    if owner == "human":   # a required person's word that nobody checks is a written claim taken on trust
+        checked(config, '[tier_one] owner = "human"')
     return owner == "human"
 
 
@@ -94,8 +94,15 @@ def stage_requires_person(config, component: str) -> bool:
         if component in [c for c, _ in harness_arms(config, metric.get("command", ""))]:
             stages, errors = load_stages(config, metric)
             if not errors and any(s.idea and s.by == "human" for s in stages):
+                checked(config, "by=human on a tier 1 stage")
                 return True
     return False
+
+
+def checked(config, what: str) -> None:
+    """A required person's word must be checked at its source: refuse a requirement that names no verifier."""
+    if verifier(config) is None:
+        raise ValueError(f"{what} needs [tier_one] verifier, which checks a person's evidence at its source")
 
 
 def decides(config, row: Dict[str, str], person: bool = False) -> Tuple[bool, str]:

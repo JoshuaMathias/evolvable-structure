@@ -41,7 +41,8 @@ verifier = "mypackage.approvals:verify"   # verify(config, row) -> (True, "") or
 owner = "human"                            # this gate needs a person's decision: an AI's never passes tier 1 or applies a case correction (needs verifier)
 ```
 
-Or write `by=human` on the cascade's tier 1 stage to require a person there only.
+Or write `by=human` on the cascade's tier 1 stage to require a person there only (it also needs the `verifier`). A configuration the
+tiers cannot be read under is refused by `tier_allowed` and `stage_allowed` with the reason, never raised.
  The questions and weights
 alone are `esoi.tier_one_solution_questions(loaded_registry, solution_id)`. A person's explicit choice is a rating of 1.
 

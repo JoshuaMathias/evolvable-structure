@@ -187,6 +187,8 @@ def tier_one_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
     from esoi.optimization.leaderboard import provenance, tier_one
     stage = c.stages[index]
     person = stage.by == "human" or provenance.person_required(c.config)   # the gate needs a person's decision, not an AI's
+    if stage.by == "human":
+        provenance.checked(c.config, "by=human on a tier 1 stage")
     rating, why = tier_one.counted(c.config, c.metric.get("metric_id", ""), arm, c.loaded, person)
     if rating is not None:
         value = float(rating.get("score") or 0)
@@ -318,12 +320,23 @@ def tier_status(config, solution_id: str, impl: str = "", today: Optional[dateti
 
 def passed_tier(config, solution_id: str, impl: str, today: Optional[datetime.date] = None) -> Optional[int]:
     """The highest tier the implementation passed on the solution's cascade, in order (``FINAL`` for the final tier), or ``None`` (also for an
-    implementation that is not a recorded, unarchived one of the solution)."""
-    found = tier_status(config, solution_id, impl, today)
+    implementation that is not a recorded, unarchived one of the solution, and for a configuration the tiers cannot be read under)."""
+    try:
+        found = tier_status(config, solution_id, impl, today)
+    except ValueError:
+        return None
     return next(iter(found.values())).passed if found else None
 
 
 def tier_allowed(config, solution_id: str, tier, impl: str, today: Optional[datetime.date] = None) -> Tuple[bool, str]:
+    """See ``tier_decision``; a configuration the tiers cannot be read under (``[tier_one]`` asking for a person with no verifier) is refused."""
+    try:
+        return tier_decision(config, solution_id, tier, impl, today)
+    except ValueError as exc:
+        return False, str(exc)
+
+
+def tier_decision(config, solution_id: str, tier, impl: str, today: Optional[datetime.date] = None) -> Tuple[bool, str]:
     """``(allowed, why)``: whether running tier ``tier`` (a number or ``"final"``) for the implementation is allowed: it is a recorded,
     unarchived implementation of the solution, the cascade has that tier, and every stage before the tier's first stage passed. Anything else
     is refused. When several stages share the tier, gate each later one with ``stage_allowed``."""
@@ -355,6 +368,14 @@ def allowed_at(c: Cascade, arm: str, index: int, what: str) -> Tuple[bool, str]:
 
 
 def stage_allowed(config, solution_id: str, stage_name: str, impl: str, today: Optional[datetime.date] = None) -> Tuple[bool, str]:
+    """See ``stage_decision``; a configuration the tiers cannot be read under is refused with the reason."""
+    try:
+        return stage_decision(config, solution_id, stage_name, impl, today)
+    except ValueError as exc:
+        return False, str(exc)
+
+
+def stage_decision(config, solution_id: str, stage_name: str, impl: str, today: Optional[datetime.date] = None) -> Tuple[bool, str]:
     """``(allowed, why)``: whether running the named stage for the implementation is allowed: every stage before it passed, so stages that share a
     tier (one case, then ten) gate each other in order. The same refusals as ``tier_allowed``."""
     from esoi.structure.intent_registry import registry as registry_module

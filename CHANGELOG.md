@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.13.2 (2026-12-11)
+
+Skill commit 2f1a938, template version 7. `by=human` on a tier 1 stage needs a `[tier_one] verifier`, like `owner = "human"`; `tier_allowed` and `stage_allowed` return `(False, why)` for a configuration the tiers cannot be read under, and `passed_tier` returns `None`, instead of raising. The offline component test lists the components chosen by recorded or paid runs (`RECORDED`) and grades `solution_consideration`, so every evaluation component is covered again.
+
 ## 0.13.1 (2026-12-11)
 
 Skill commit 2f1a938, template version 7. Tightens the person-required gate of 0.13.0: under it a rating passes tier 1 only as a person's decision in the owner role (the floor path too); `by=human` on a metric's tier 1 stage also holds that component's case corrections to a person's decision; `owner = "human"` without a `verifier` is refused.

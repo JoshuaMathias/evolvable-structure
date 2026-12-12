@@ -26,7 +26,10 @@ LIVE = {"check_the_structure": "live_checker", "own_every_file": "live_checker",
         "readable_records": "live_readme", "promote_the_winner": "live_promote", "assemble_by_name": "live_assembler", "keep_metric_record": "live_record", "behave_by_esoi": "reference_good", "judge_esoi_behaviour": "regex_only", "spec_search": "gated", "public_evidence": "graded",
         "score_structure_quality": "balanced_static"}
 # Graded accuracy metrics: no pass-every-case bar, no broken/ baseline; the selected arm must beat the naive arm instead.
-GRADED = {"spec_index": ("weighted_tfidf", "term_overlap")}
+GRADED = {"spec_index": ("weighted_tfidf", "term_overlap"), "solution_consideration": ("network_tiered", "no_knowledge")}
+# Chosen by recorded results this test cannot redo offline: by the balanced score (accuracy with cost and time) of recorded runs, or by paid
+# arms that call a model. Here every free arm listed must score every case, and the cases must load; the ranking is the metric's, in the log.
+RECORDED = {"solution_relevance": ("index_with_links", "lexical_index"), "consideration_verdicts": ()}
 # Measured over repositories that are not part of this one (ESOI_GLANCE_ADOPTERS names them): here only the cases this repository can
 # read count, and the arm the measurement selected must pass them while the page-less baseline and the record-tables-only arm do not.
 LOCAL = {"readme_at_a_glance": ("at_a_glance", ("full_page", "links_page", "readme_at_a_glance.broken.no_readme:build"))}
@@ -47,7 +50,14 @@ def score_all(component, spec):
 
 
 def test_every_component_has_a_live_implementation_listed_here():
-    assert set(COMPONENTS) == set(LIVE) | set(GRADED) | set(LOCAL) | set(LAYOUTS) | set(STALENESS)
+    assert set(COMPONENTS) == set(LIVE) | set(GRADED) | set(LOCAL) | set(LAYOUTS) | set(STALENESS) | set(RECORDED)
+
+
+@pytest.mark.parametrize("component", sorted(RECORDED))
+def test_a_component_chosen_by_recorded_runs_loads_its_cases_and_its_free_arms_score_each(component):
+    assert case_loading.load_cases(component, CONFIG)
+    for arm in RECORDED[component]:
+        assert all(isinstance(ok, bool) for ok in score_all(component, arm))
 
 
 @pytest.mark.parametrize("component", sorted(LIVE))

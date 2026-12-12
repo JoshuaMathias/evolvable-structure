@@ -208,7 +208,8 @@ decides nothing.
 **Stopping and who performs a stage.** `stop=failure`, `stop=failures:N` (after N failing cases), `stop=failure-if-one` or
 `stop=never` overrides the stop default. `by=ai`, `by=human` or `by=both` says who performs a stage; `esoi cascade` shows it. On
 the tier 1 stage, `by=human` requires a person's decision: an AI's rating, even as owner, does not pass it, no higher result
-stands in for the person, and the metric's case corrections need a person's decision too. A recorded run (`esoi run --record`)
+stands in for the person, and the metric's case corrections need a person's decision too. Like `owner = "human"`, it needs a
+`[tier_one] verifier`; without one the tiers refuse, with the reason. A recorded run (`esoi run --record`)
 follows the stop rule of the stage it is a run of; when it stops, its row is recorded with a `stopped` column and no slice or
 per-case rows, and is never a stage's result or a ranking's evidence, so its stage is not passed. `--keep-going` runs every case.
 

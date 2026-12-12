@@ -291,6 +291,7 @@ def test_an_ai_acting_as_owner_decides_tier_one_and_a_person_overrides_it(cfg):
 
 def test_a_gate_that_needs_a_persons_decision_never_takes_an_ais(cfg, tmp_path, monkeypatch):
     set_cascade(cfg, "idea [kind=idea | scale=default | by=human] > whole [sample=full | real=no | gate=all-pass]")
+    cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
     set_results(cfg, {"live": 1})
     tier_one.record(cfg, METRIC, "greet", 1, judge="ai", role="owner", by="the AI acting as owner")
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                         # by=human: the AI owner's choice does not pass
@@ -301,8 +302,8 @@ def test_a_gate_that_needs_a_persons_decision_never_takes_an_ais(cfg, tmp_path, 
     tier_one.record(cfg, METRIC, "shout", 1, judge="ai", role="owner", by="the AI acting as owner")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]                              # the default: the AI decides as owner
     cfg.tier_one = {"owner": "human"}                                                    # a person required, but nobody checks their word
-    with pytest.raises(ValueError):
-        tiers.tier_allowed(cfg, SOLUTION, 2, "shout")
+    allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "shout")
+    assert not allowed and "needs [tier_one] verifier" in why and tiers.passed_tier(cfg, SOLUTION, "shout") is None
     cfg.tier_one = {"owner": "human", "verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]                         # the AI owner's choice no longer passes
     set_cascade(cfg, "idea [kind=idea | scale=default | min-pass-rate=0.6] > whole [sample=full | real=no | gate=all-pass]")
@@ -320,5 +321,16 @@ def test_by_human_on_tier_one_also_holds_the_metrics_case_corrections(cfg):
         f"case_id,field,value,judge,role,by,evidence,date\n{first},include,no,ai,owner,the AI acting as owner,,2026-12-11\n")
     assert first not in [str(c["id"]) for c in case_loading.load_cases(component, cfg)]    # the default: the AI owner may take it out
     set_cascade(cfg, "idea [kind=idea | scale=default | by=human] > whole [sample=full | real=no | gate=all-pass]")
+    with pytest.raises(ValueError):
+        case_loading.load_cases(component, cfg)                                             # by=human with no verifier is refused
+    cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
     with pytest.raises(case_corrections.CorrectionError):
         case_loading.load_cases(component, cfg)                                             # the stage needs a person: the AI's exclusion is refused
+
+
+def test_by_human_with_nobody_checking_the_persons_word_is_refused(cfg):
+    set_cascade(cfg, "idea [kind=idea | scale=default | by=human] > whole [sample=full | real=no | gate=all-pass]")
+    tier_one.record(cfg, METRIC, "greet", 1, judge="human", role="owner", by="anyone", evidence="x")
+    allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "greet")
+    assert not allowed and "needs [tier_one] verifier" in why
+    assert tiers.passed_tier(cfg, SOLUTION, "greet") is None
