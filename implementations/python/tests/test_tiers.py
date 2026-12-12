@@ -573,8 +573,15 @@ def test_the_documented_person_override_counts_and_a_newer_blind_dissent_holds_t
     rate(cfg, "shout", 0.75, judge="ai", by="the AI acting as owner")
     rate(cfg, "shout", 0.25, judge="ai", role="rater", by="a second AI", blind=True)
     allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "shout")
-    assert not allowed and "a blind rating" in why                                       # held until the owner answers it
-    rate(cfg, "shout", 0.75, judge="ai", by="the AI acting as owner, answering the blind rating")
+    assert not allowed and "blind rating" in why                                         # held until the owner answers it
+    rate(cfg, "shout", 0.75, judge="ai", by="the AI acting as owner")
+    assert not tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]                         # re-recording without answering it lifts nothing
+    rate(cfg, "shout", 0.75, judge="ai", by="the AI acting as owner", answering="a second AI: its case is covered by the specification")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]
+    rate(cfg, "live", 0.75, judge="ai", by="the AI acting as owner")
+    rate(cfg, "live", 0.25, judge="human", role="rater", by="the owner, blind", evidence="sheet s-1", blind=True)
+    rate(cfg, "live", 0.75, judge="ai", by="the AI acting as owner", answering="the owner, blind: not so")
+    allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "live")
+    assert not allowed and "only a person's judgement lifts" in why                    # an AI cannot brush aside a person's dissent
     from esoi.optimization.leaderboard import tier_one as t1
     assert any(name == "default" and human == 0 and ai >= 1 for name, human, ai in t1.unreliable_untested(cfg, registry.load(cfg)))

@@ -41,6 +41,7 @@ IDEAL_QUESTION = "How likely would the implementation bring about this ideal: {}
 RATINGS_FILE = "tier_one_ratings.csv"
 RATING_FIELDS = ("date", "metric_id", "impl", "score", "judge", "by", "note", "record_sha", "evidence", "role", "answers", "decision", "blind")
 CHOOSE = "choose"
+ANSWERS = "answers the blind rating of"
 OVERRIDES = "chosen over a counted rating that does not pass"
 UNREVIEWED = ("reviewed_by",)   # a review mark is not the content rated
 KAPPA_FLOOR = 0.4               # below it agreement is "fair" at best (Landis and Koch's bands); the anchors do not hold raters together
@@ -204,10 +205,12 @@ def finish(config, row: Dict[str, str]) -> Dict[str, str]:
 
 
 def record(config, metric_id: str, arm: str, given: Sequence[Tuple[object, str]], judge: str = "ai", by: str = "", note: str = "",
-           today: Optional[datetime.date] = None, loaded=None, evidence: str = "", role: str = "", blind: bool = False) -> Dict[str, str]:
+           today: Optional[datetime.date] = None, loaded=None, evidence: str = "", role: str = "", blind: bool = False,
+           answering: str = "") -> Dict[str, str]:
     """Append one tier 1 rating of ``arm`` under ``metric_id``: ``given`` is ``(level, reason)`` for each of the metric's questions in order
     (``asked_for``), each level one the scale defines (or ``"n/a"`` where it defines one); the score is computed, never given. ``blind`` marks a
-    person's rating made without seeing the AI's answers (what ``agreement`` reads)."""
+    person's rating made without seeing the AI's answers (what ``agreement`` reads). ``answering`` names the blind rating a re-rating answers
+    (its ``by``), with why the owner keeps or changes its levels: it is what lifts an AI's blind dissent (``blind_dissent``)."""
     from esoi.structure.intent_registry import registry as registry_module
     if isinstance(given, (int, float)):
         raise rating_scale.ScaleError("a tier 1 rating is answers on the metric's defined scale, one (level, reason) per question, never a number")
@@ -217,6 +220,8 @@ def record(config, metric_id: str, arm: str, given: Sequence[Tuple[object, str]]
     scale = scale_of(config, metric)
     asked = asked_for(config, loaded, metric)
     answered = rating_scale.answers(scale, [(q, w) for _, q, w in asked], given, [qid for qid, _, _ in asked])
+    if answering.strip():
+        note = f"{ANSWERS} {answering.strip()}" + (f"; {note}" if note else "")
     row = dict(date=(today or datetime.date.today()).isoformat(), metric_id=metric_id, impl=arm, score=f"{rating_scale.score(scale, answered):g}",
                answers=json.dumps([a.as_dict() for a in answered], ensure_ascii=False), judge=provenance.judge_of(dict(judge=judge)), by=by,
                note=note, record_sha=record_sha(rated), evidence=evidence, role=role or default_role(judge, blind), decision="",
@@ -279,8 +284,11 @@ def judgement(config, metric_id: str, arm: str, loaded=None, person: bool = Fals
              or (r.get("decision") != CHOOSE and answered_on_scale(config, loaded, metric, r))]
     found = newest_that_counts(config, valid, person)
     if found is None:
-        return None, ("a person's judgement is required and none counts" if person or provenance.person_required(config) else
-                      "its tier 1 rating does not answer the metric's own questions and weights on its scale's current levels (a bare number, "
+        if person or provenance.person_required(config):
+            return None, "a person's judgement is required and none counts"
+        if valid:
+            return None, "only raters' or blind ratings are recorded, and those inform the owner; no owner's rating or choice counts yet"
+        return None, ("its tier 1 rating does not answer the metric's own questions and weights on its scale's current levels (a bare number, "
                       "other questions or weights, or anchors since rewritten); rate it again")
     return found, ""
 
@@ -399,16 +407,28 @@ def blind_dissent(config, metric_id: str, arm: str, loaded=None) -> Optional[Tup
         return None
     metric = metric_row(loaded, metric_id)
     current, _ = current_rows(config, loaded, metric_id, arm)
-    blind = [r for r in current if r.get("blind") == "yes" and r.get("answers") and answered_on_scale(config, loaded, metric, r)
-             and (r.get("date") or "") >= (owner.get("date") or "") and current.index(r) > current.index(owner)]
+    blind = [r for r in current if r.get("blind") == "yes" and r.get("answers") and answered_on_scale(config, loaded, metric, r)]
     if not blind:
         return None
+    dissent = blind[-1]
     scale = scale_of(config, metric)
-    mine, theirs = rating_scale.passes(scale, answers_of(config, metric, owner)), rating_scale.passes(scale, answers_of(config, metric, blind[-1]))
+    mine, theirs = rating_scale.passes(scale, answers_of(config, metric, owner)), rating_scale.passes(scale, answers_of(config, metric, dissent))
     if mine[0] == theirs[0]:
         return None
-    reasons = "; ".join(a.reason for a in answers_of(config, metric, blind[-1]))
-    return blind[-1], f"a blind rating ({blind[-1].get('by', '')}) {'does not pass' if mine[0] else 'passes'} where the owner's does: {reasons}"
+    if current.index(owner) > current.index(dissent) and answered(owner, dissent):
+        return None
+    reasons = "; ".join(a.reason for a in answers_of(config, metric, dissent))
+    who = "a person's" if provenance.is_person(dissent) else "a second AI's"
+    return dissent, (f"{who} blind rating ({dissent.get('by', '')}) {'does not pass' if mine[0] else 'passes'} where the owner's does: {reasons}"
+                     + ("; only a person's judgement lifts a person's dissent" if provenance.is_person(dissent) else ""))
+
+
+def answered(owner: Dict[str, str], dissent: Dict[str, str]) -> bool:
+    """Whether a newer owner rating answers a blind dissent: a person's dissent only by a person's judgement; a second AI's by a re-rating that
+    names it (``answering=``, its note begins ``ANSWERS``) or by a person's judgement."""
+    if provenance.is_person(dissent):
+        return provenance.is_person(owner)
+    return provenance.is_person(owner) or (owner.get("note") or "").startswith(f"{ANSWERS} {dissent.get('by', '')}".strip())
 
 
 def held_by_blind(config, loaded) -> List[Tuple[str, str, str]]:
@@ -460,7 +480,8 @@ def pooled_agreement(config, loaded) -> Dict[Tuple[str, str], Tuple[Optional[flo
         scales[key[0]] = scale
         first, mine = levels_of(before[-1]), levels_of(second)
         pairs.setdefault(key, []).extend((first[q], mine[q]) for q in mine if q in first and not isinstance(first[q], str) and not isinstance(mine[q], str))
-    return {key: (rating_scale.weighted_kappa(found, scales[key[0]]), len(found), rating_scale.bootstrap_interval(found, scales[key[0]]))
+    return {key: (rating_scale.weighted_kappa(found, scales[key[0]]), len(found),
+                  rating_scale.bootstrap_interval(found, scales[key[0]]) if len(found) >= KAPPA_EVIDENCE else None)
             for key, found in pairs.items()}
 
 
