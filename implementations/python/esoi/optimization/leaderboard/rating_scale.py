@@ -66,16 +66,18 @@ METRIC_FIT_SPEC = (
     "object: one metric record, with its cascade, cases, case sources and the status of its stages; "
     "domain: the metric record, its solution's records, its cascade and the recorded status and counts of its runs, and not the implementations' "
     "code or anything outside the brief; "
-    "levels because: four levels separate what changes whether a metric can be trusted to choose: invalid, valid in part, valid in design "
-    "but not yet shown, and valid in design and shown on its own cases, and a finer split is a precision a reading of a metric does not support; "
+    "levels because: four levels separate what changes whether a metric can be trusted to choose, each boundary one test: whether its design "
+    "measures what the solution needs at all, whether it measures all of it and closes the ways to win without the job, and whether runs on "
+    "representative cases show it, and a finer split is a precision a reading of a metric does not support; "
     "direction: higher is better; "
-    "0 means the metric measures something other than what its solution needs, or can be won without doing the job; "
-    "0.33 means it measures part of what its solution needs, and a major part is missing, can be won without doing the job, or rests on "
-    "cases unlike the ones the solution meets; "
-    "0.67 means its design covers the whole of what its solution needs and resists being won, but no recorded run yet shows it on cases "
-    "like the ones the solution meets; "
-    "1 means its design covers the whole of what its solution needs, resists being won, and recorded runs show it on cases like the ones the "
-    "solution meets; "
+    "0 means its design measures something other than what its solution needs, or can be won without doing the job; "
+    "0.33 means its design measures part of what its solution needs: a major part of the purpose is not measured, or a way to score well "
+    "without doing that part of the job is open; "
+    "0.67 means its design measures the whole of what its solution needs and closes the ways to score well without doing the job, and no "
+    "recorded run is on cases representative of the ones the solution meets (fixtures, a synthetic repository or proxies mined from history "
+    "are not representative); "
+    "1 means its design measures the whole of what its solution needs and closes the ways to score well without doing the job, and recorded "
+    "runs on cases representative of the ones the solution meets show it working; "
     "n/a means the records in the domain say too little about the metric to judge it; "
     "questions: How validly does the metric measure what its solution needs (its purpose covered, resistant to being won without doing the "
     "job, on cases like the ones the solution meets)? = 1; "
@@ -234,6 +236,9 @@ def parse(spec: str, root: Optional[Path] = None) -> Scale:
         bars[name] = float(keyed[name]) if name in keyed else None
         if bars[name] is not None and bars[name] not in levels:
             raise ScaleError(f"{name}: {bars[name]:g} is not a level the scale defines")
+    rank = {v: i for i, (v, _) in enumerate(ordered)}
+    if bars["pass"] is not None and bars["floor"] is not None and rank[bars["floor"]] > rank[bars["pass"]]:
+        raise ScaleError(f"floor: {bars['floor']:g} is above pass: {bars['pass']:g}")
     return Scale(ordered, source, construct, keyed.get("object", ""), keyed.get("domain", ""), keyed.get("levels because", ""), lower,
                  not_applicable, questions, keyed.get("weights because", ""), bars["pass"], bars["floor"])
 
@@ -248,6 +253,10 @@ def problem(spec: str, root: Optional[Path] = None) -> str:
         return f"the scale states no {', '.join(scale.missing())}: a rater must know what is rated, from what, and why the levels are these"
     if scale.questions and not scale.weights_because:
         return "the scale weights its questions without `weights because:`, so the weights are numbers whose meaning nothing states"
+    single = len(scale.questions) == 1 and scale.questions[0][0] not in ("cases", "case kinds")
+    if scale.pass_level is not None and scale.floor_level is None and not single:
+        return ("the scale passes on balance (`pass:`) over several questions with no `floor:`, so one answer at its worst level can hide in "
+                "the average; write the level no answer may fall below")
     return ""
 
 

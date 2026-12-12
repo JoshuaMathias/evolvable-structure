@@ -520,3 +520,32 @@ def test_case_kinds_ask_one_question_per_kind_weighted_by_share(cfg):
     loaded = registry.load(cfg)
     asked = tier_one.asked_for(cfg, loaded, tier_one.metric_row(loaded, METRIC))
     assert asked and all(qid.startswith("kind:") for qid, _, _ in asked) and abs(sum(w for _, _, w in asked) - 1) < 1e-3
+
+
+def test_the_remembered_state_sees_a_second_edit_to_a_changed_file(cfg):
+    import subprocess
+    root = cfg.root
+    subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+    subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+    subprocess.run(["git", "-c", "user.email=a@b.c", "-c", "user.name=a", "commit", "-q", "-m", "init"], cwd=root, check=True)
+    target = next(p for p in root.rglob("*.py") if "evaluation" not in str(p))
+    target.write_text(target.read_text() + "\n# one\n")
+    first = tiers.tree_state(cfg)
+    target.write_text(target.read_text() + "# two\n")                                    # git status shows " M" both times
+    assert tiers.tree_state(cfg) != first
+    (root / "untracked_note.py").write_text("x = 1\n")
+    second = tiers.tree_state(cfg)
+    (root / "untracked_note.py").write_text("x = 2\n")
+    assert tiers.tree_state(cfg) != second
+
+
+def test_a_multi_question_pass_needs_a_floor_and_a_blind_second_ai_rater_counts_for_reliability(cfg):
+    from esoi.optimization.leaderboard import rating_scale
+    assert "no `floor:`" in rating_scale.problem("default; pass: 0.75") and rating_scale.problem("metric-fit") == ""
+    set_cascade(cfg, "idea [kind=idea | scale=default; pass: 0.75; floor: 0.5] > whole [sample=full | real=no | gate=all-pass]")
+    rate(cfg, "greet", 0.75, judge="ai", role="owner", by="the AI acting as owner")
+    rate(cfg, "greet", 0.75, judge="ai", role="rater", by="a second AI, blind", blind=True)
+    kappa, n = tier_one.agreement(cfg)[METRIC]
+    assert n == len(tier_one.asked_for(cfg, registry.load(cfg), tier_one.metric_row(registry.load(cfg), METRIC)))
+    edit_implementation(cfg, "greet", description="Changed after it was rated.")
+    assert any(arm == "greet" and "earlier version" in why for _, arm, why in tier_one.stopped_counting(cfg, registry.load(cfg)))

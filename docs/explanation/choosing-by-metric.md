@@ -182,13 +182,18 @@ solution's problems and ideals), and `pass: <level>`. `default` and `metric-fit`
 
 **Passing tier 1 is defined levels or a decision, never a free number.** The judgement that counts is a person's over an AI's, and
 within each the newest, rating or choice alike, so a person's later rating undoes an AI's choice. It passes when it is a rating with no
-answer `n/a` (that means "cannot judge yet"), no answer below the scale's `floor:` level (so a weak answer cannot hide in the average),
+answer `n/a` (that means "cannot judge yet"), no answer below the scale's `floor:` level (so a weak answer cannot hide in the average;
+a scale that passes on balance over several questions without a `floor:` is rule S32's finding, and a floor above the pass is refused),
 and the weighted answers at least the `pass:` level's position on balance; or when it is the intent owner's explicit choice,
 `esoi.tier_one_choose(cfg, metric_id, arm, reason, ...)`, a decision with its reason that claims no likelihood. A choice made over a
 counted rating that does not pass records that it overrides it, and rule S63 lists it. An idea stage with `min-pass-rate` is rule S32's
 finding. A metric's metric rates on the `metric-fit` scale: one holistic question on construct validity (the solution's purpose covered,
 resistance to being won without doing the job, cases like the ones the solution meets), four levels each describing all of it, its
-domain including the metric's recorded runs (the brief lists them), and a pass at "valid in design but not yet shown".
+domain including the metric's recorded runs (the brief lists them, each marked current or stale), and a pass at "valid in design but not
+yet shown". Its boundaries are one test each: whether the design measures what the solution needs at all, whether it measures all of
+it and closes the ways to score well without the job, and whether runs on representative cases show it. A rating counts only against
+the anchors the scale has now; when a scale's levels are rewritten, its ratings are made again, and S63 says why a rating stopped
+counting.
 
 **Every rating has a scope, and every level covers all of it.** A scale states what psychometrics asks of a rating scale before its
 levels, and each level is an anchor that describes the whole construct at that level for the object, not one facet of it, so two raters
@@ -203,7 +208,7 @@ reading the same level picture the same overall state. A scale with no construct
 | Anchored levels, holistic | every value with a meaning written for the whole construct; no other value accepted; `n/a` unscored |
 | Rater instructions | the brief: construct, object, domain, every level, the metric's questions with their weights and the reason for them |
 | Granularity | `levels because:`, the fewest levels that separate the implementations selection must choose between (S63 finds ties) |
-| Reliability | `tier_one.agreement_detail`: quadratic weighted kappa, with a 90 percent bootstrap interval, between the AI's levels and a person's blind rating of the same record (made without seeing the AI's answers, `blind=True`, with the evidence any person's judgement needs). S63 lists a metric whose ratings count but that no one has rated blind (reliability untested), and one below 0.4 once ten questions are compared. An override made after seeing the AI's answers is a correction, not a reliability test |
+| Reliability | `tier_one.agreement_detail`: quadratic weighted kappa, with a 90 percent bootstrap interval, between the AI's levels and a blind second rating of the same record, by a person or a second AI that did not see the owner's answers (`blind=True`). S63 lists a metric whose ratings count but that nothing has rated blind (reliability untested), and one below 0.4 once ten questions are compared. An override made after seeing the AI's answers is a correction, not a reliability test |
 | Validity | `esoi.tier_one_validity`: Spearman's rank correlation between tier 1 scores and the highest tier each implementation reached, over the implementations that ran above tier 1 (one the tier 1 gate held back would be scored by the gate itself). Below three such implementations, validity is untested and reported as such; under a gate that runs only what tier 1 passed, it is restricted to those. A metric's metric has no higher tier, so its validity is untested |
 
 **What a rating costs.** Writing a scale is a one-time cost per metric, and most metrics write none: `default` (an implementation's

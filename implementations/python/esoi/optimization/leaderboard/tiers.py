@@ -305,15 +305,28 @@ KNOWN_STALE: Dict[Tuple, str] = {}   # (project root, the tree's state, componen
 
 
 def tree_state(config) -> str:
-    """The repository's state as staleness sees it: HEAD and the working tree's changes. Any edit or commit changes it."""
+    """The repository's state as staleness sees it: HEAD, the full content of every change against it, every untracked file's content, and the
+    results log. Any edit, a second edit to a file already changed included, changes it. A project whose staleness also reads other
+    repositories (``code_paths`` outside it) or foundations (``builds_on``) gets no state, so nothing is remembered beyond one decision."""
     import hashlib
     import subprocess
+    from pathlib import Path
+    if getattr(config, "builds_on", None) or any(str(p).startswith("..") for p in (getattr(config, "code_paths", None) or [])):
+        return ""
     try:
-        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=config.root, capture_output=True, text=True, timeout=30).stdout
-        changes = subprocess.run(["git", "status", "--porcelain"], cwd=config.root, capture_output=True, text=True, timeout=30).stdout
+        run = lambda *args: subprocess.run(["git", *args], cwd=config.root, capture_output=True, timeout=60).stdout
+        digest = hashlib.sha256(run("rev-parse", "HEAD") + run("diff", "HEAD", "--binary"))
+        for name in sorted(run("ls-files", "--others", "--exclude-standard", "-z").split(b"\0")):
+            if name:
+                path = Path(config.root) / name.decode()
+                digest.update(name + (path.read_bytes() if path.is_file() else b""))
+        results = Path(config.results_path)
+        if results.exists():
+            info = results.stat()
+            digest.update(f"{info.st_mtime_ns}:{info.st_size}".encode())
     except (OSError, subprocess.SubprocessError):
         return ""
-    return hashlib.sha256((head + changes).encode()).hexdigest()
+    return digest.hexdigest()
 
 
 def remembered(stale: Callable[[Dict[str, str]], str], config=None, component: str = "") -> Callable[[Dict[str, str]], str]:
@@ -325,6 +338,8 @@ def remembered(stale: Callable[[Dict[str, str]], str], config=None, component: s
 
     def ask(row: Dict[str, str]) -> str:
         key = tuple((row.get(k) or "") for k in STALE_KEYS)
+        if state and any(k[:2] != (str(config.root), state) for k in list(KNOWN_STALE)[:1]):
+            KNOWN_STALE.clear()   # the repository moved on: only answers for its current state are kept
         store, full = (KNOWN_STALE, (str(config.root), state, component) + key) if state else (local, key)
         if full not in store:
             store[full] = stale(row)

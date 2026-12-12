@@ -135,8 +135,10 @@ def run(ctx: Context) -> list:
                             if interval else f"S63 {mid}: blind agreement weighted kappa {kappa:g} over {n} questions, below {tier_one.KAPPA_FLOOR:g}"
                             for mid, (kappa, n, interval) in tier_one.agreement_detail(ctx.config, ctx.registry).items()
                             if kappa is not None and n >= tier_one.KAPPA_EVIDENCE and kappa < tier_one.KAPPA_FLOOR and not ctx.waived("S63", mid))
-        ctx.advisory.extend(f"S63 {mid}: its tier 1 ratings count but no person has rated blind, so its scale's reliability is untested; ask a "
-                            "person (or a second rater) to rate a few implementations without seeing the AI's answers (blind=True)"
+        ctx.advisory.extend(f"S63 {mid}: {arm}'s tier 1 rating no longer counts: {why}" for mid, arm, why in tier_one.stopped_counting(ctx.config, ctx.registry)
+                            if not ctx.waived("S63", mid))
+        ctx.advisory.extend(f"S63 {mid}: its tier 1 ratings count but nothing has rated them blind, so its scale's reliability is untested; ask a "
+                            "second rater (a person, or a second AI) to rate a few implementations without seeing the owner's answers (blind=True)"
                             for mid in tier_one.unreliable_untested(ctx.config, ctx.registry) if not ctx.waived("S63", mid))
         ctx.advisory.extend(f"S63 {r.get('metric_id')}: {r.get('impl')} passes tier 1 by an explicit choice made over a rating that does not pass "
                             f"({r.get('note', '')[:160]})" for r in tier_one.read_ratings(ctx.config)

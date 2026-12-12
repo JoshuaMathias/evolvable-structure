@@ -272,7 +272,8 @@ def judgement(config, metric_id: str, arm: str, loaded=None, person: bool = Fals
     found = newest_that_counts(config, valid, person)
     if found is None:
         return None, ("a person's judgement is required and none counts" if person or provenance.person_required(config) else
-                      "its tier 1 rating does not answer the metric's own questions with defined levels and reasons; rate it again")
+                      "its tier 1 rating does not answer the metric's own questions and weights on its scale's current levels (a bare number, "
+                      "other questions or weights, or anchors since rewritten); rate it again")
     return found, ""
 
 
@@ -323,8 +324,8 @@ def chosen(config, metric_id: str, arm: str, loaded=None, person: bool = False) 
 
 
 def answered_on_scale(config, loaded, metric: Dict[str, str], row: Dict[str, str]) -> bool:
-    """Whether a recorded rating answers exactly the metric's own questions, with their weights, each at a defined level with a reason, and its
-    score is the one they come to."""
+    """Whether a recorded rating answers exactly the metric's own questions, with their weights, each at a defined level with a reason, against
+    the anchors the scale has now (each answer keeps its level's meaning), and its score is the one they come to."""
     try:
         scale = scale_of(config, metric)
         given = json.loads(row.get("answers") or "[]")
@@ -332,6 +333,8 @@ def answered_on_scale(config, loaded, metric: Dict[str, str], row: Dict[str, str
         if [(a.get("question_id"), float(a["weight"])) for a in given] != [(qid, w) for qid, _, w in asked]:
             return False
         answered = [rating_scale.answer(scale, a["question"], float(a["weight"]), a["level"], a["reason"], a["question_id"]) for a in given]
+        if any(a.get("meaning") != answer.meaning for a, answer in zip(given, answered)):
+            return False   # the scale's anchors changed since: the rating was made against other meanings
         return abs(rating_scale.score(scale, answered) - float(row.get("score") or -1)) < 1e-6
     except (rating_scale.ScaleError, ValueError, KeyError, TypeError):
         return False
@@ -342,8 +345,9 @@ def levels_of(row: Dict[str, str]) -> Dict[str, object]:
 
 
 def agreement(config, loaded=None, metric_id: str = "") -> Dict[str, Tuple[Optional[float], int]]:
-    """``{metric id: (weighted kappa, questions compared)}`` between the AI's levels and a person's blind rating of the same record, question by
-    question (n/a answers left out): the inter-rater reliability of the metric's scale. ``agreement_pairs`` gives the pairs, for an interval."""
+    """``{metric id: (weighted kappa, questions compared)}`` between the owner's rating and a blind second rating of the same record (a person, or
+    a second AI rater, that did not see the owner's answers), question by question (n/a answers left out): the inter-rater reliability of the
+    metric's scale. ``agreement_detail`` adds an interval."""
     return {mid: (kappa, n) for mid, (kappa, n, _) in agreement_detail(config, loaded, metric_id).items()}
 
 
@@ -354,11 +358,12 @@ def agreement_detail(config, loaded=None, metric_id: str = "") -> Dict[str, Tupl
     pairs: Dict[str, List[Tuple[float, float]]] = {}
     rows = read_ratings(config)
     for i, person in enumerate(rows):
-        if (not provenance.is_person(person) or person.get("blind") != "yes" or not person.get("answers")
-                or (metric_id and person.get("metric_id") != metric_id) or not verified(config, person)[0]):
+        if (person.get("blind") != "yes" or not person.get("answers") or (metric_id and person.get("metric_id") != metric_id)
+                or not verified(config, person)[0]):
             continue
-        before = [r for r in rows[:i] if provenance.judge_of(r) == "ai" and r.get("answers") and r.get("metric_id") == person.get("metric_id")
-                  and r.get("impl") == person.get("impl") and r.get("record_sha") == person.get("record_sha")]
+        before = [r for r in rows[:i] if r.get("blind") != "yes" and provenance.is_owner(r) and r.get("answers")
+                  and r.get("metric_id") == person.get("metric_id") and r.get("impl") == person.get("impl")
+                  and r.get("record_sha") == person.get("record_sha")]
         if not before:
             continue
         ai, mine = levels_of(before[-1]), levels_of(person)
@@ -374,8 +379,22 @@ def agreement_detail(config, loaded=None, metric_id: str = "") -> Dict[str, Tupl
     return out
 
 
+def stopped_counting(config, loaded) -> List[Tuple[str, str, str]]:
+    """``(metric id, arm, why)`` for each implementation whose ratings no longer count: its record changed, or the metric's questions or weights
+    did (a case added changes the case-kind weights), or the row is a bare number. Each needs rating again."""
+    out = []
+    for metric_id, arm in sorted({(r.get("metric_id", ""), r.get("impl", "")) for r in read_ratings(config) if r.get("decision") != CHOOSE}):
+        try:
+            found, why = judgement(config, metric_id, arm, loaded)
+        except (ValueError, rating_scale.ScaleError):
+            continue
+        if found is None:
+            out.append((metric_id, arm, why))
+    return out
+
+
 def unreliable_untested(config, loaded) -> List[str]:
-    """The metrics whose tier 1 ratings count somewhere but that no person has rated blind: their scale's reliability is untested."""
+    """The metrics with AI ratings but no blind second rating (a person or a second AI): their scale's reliability is untested."""
     blind = {r.get("metric_id") for r in read_ratings(config) if r.get("blind") == "yes"}
     rated = {r.get("metric_id") for r in read_ratings(config) if r.get("answers") and provenance.judge_of(r) == "ai"}
     return sorted(m for m in rated - blind if m)
@@ -432,14 +451,16 @@ def corrections(config, metric_id: str = "") -> List[Dict[str, object]]:
 def recorded_runs(config, metric: Dict[str, str]) -> List[str]:
     """The newest recorded run of each arm of each component a metric's command runs, as lines: the run evidence a metric's metric judges from."""
     from esoi.optimization.leaderboard import results_log
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
     from esoi.structure.intent_registry.registry import harness_arms
     history = results_log.all_results(config.results_path)
     lines = []
     for component in dict.fromkeys(c for c, _ in harness_arms(config, metric.get("command", ""))):
         for arm, rows in sorted(history.get(component, {}).items()):
             r = rows[-1]
+            why = stale_reason(config, component, r, True)
             lines.append(f"- {component}/{arm}: {r.get('passed')} of {r.get('cases')} cases, sample {r.get('sample') or 'whole set'}, "
-                         f"{r.get('model_calls') or 0} model calls, {r.get('date')}")
+                         f"{r.get('model_calls') or 0} model calls, {r.get('date')}; " + (f"stale: {why}" if why else "current"))
     return lines
 
 
