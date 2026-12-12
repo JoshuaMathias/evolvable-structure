@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.9.0 (2026-12-11)
+
+Skill commit 2f1a938, template version 7. Fixes the tier read API of 0.8.0, which allowed work it should refuse; consumers that gate on tiers should move to this version.
+
 - **Tiers are quality gates, and the tier read API fails closed (a review of 0.8.0, 2026-12-11).** Fixes to 0.8.0, which allowed work it should refuse:
   - A stage is passed only when its result clears an absolute bar (`gate=all-pass` or `min-pass-rate`) and its other conditions; `competitive` alone, or no gate, never passes (0.8.0 passed a 0% final stage and a competitive stage with no better rival). `competitive` now compares with every other implementation's comparable result.
   - `esoi.tier_allowed`, `esoi.passed_tier` and `esoi.tier_status` accept only a recorded, unarchived implementation of the solution asked about; an unknown name, another solution's `solution:` prefix or a value that is not a tier is refused.
