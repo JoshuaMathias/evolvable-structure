@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The `specification-quality` named scale and its root metric `metric-specification-quality` rate any specification record at tier 1 (the three `-fit` metrics now name it as their parent). `esoi.specification_brief`, `esoi.rate_specification` and `esoi.specification_passes` are the entry points of the new Specification Writing solution.
+
 ## 0.14.0 (2026-12-12)
 
 Skill commit 2f1a938, template version 7. Tier 1 rates on scales whose every value is defined (construct, object, domain, levels, pass and floor), never a bare number; approved by the owner's /joshua review. Callers of `record_tier_one` now pass one `(level, reason)` per question instead of a score.

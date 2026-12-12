@@ -1,0 +1,4 @@
+knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
+k-specification-writing-1,Useful context can be lost when an intent is translated into written records.,perspective,"the author's skill, definition of Intent",specification-writing,active,,2026-12-12,
+k-specification-writing-2,"AI-written records are usually published without a person reading each one, so their content is judged by no one unless the writer judges it.",assumption,"the author's practice in his own projects, 2026-10",specification-writing,active,,2026-12-12,
+k-specification-writing-3,A rating is reviewable only when every level it can take is defined and each answer gives a reason.,lesson,"the tier 1 standard of 0.14.0, 2026-12-12",specification-writing,active,,2026-12-12,

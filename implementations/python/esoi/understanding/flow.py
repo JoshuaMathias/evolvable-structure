@@ -11,6 +11,7 @@ from esoi.understanding.esoi_for_ai.interface import EsoiForAi
 from esoi.understanding.readable_records.interface import ReadableRecording
 from esoi.understanding.review_tracker.interface import ReviewTracking
 from esoi.understanding.local_application_index.interface import LocalApplicationIndexing
+from esoi.understanding.specification_writing.interface import SpecificationWriting
 
 
 @implementation("esoi-understanding", "understanding")
@@ -24,6 +25,7 @@ class UnderstandingFlow:
     readable_records: Lazy[ReadableRecording]
     review_tracker: Lazy[ReviewTracking]
     local_index: Lazy[LocalApplicationIndexing]
+    specification_writing: Lazy[SpecificationWriting]
 
     def review(self, project: str) -> Dict[str, Any]:
         with intents.session():    # the record folders are found once for the whole review
@@ -33,6 +35,7 @@ class UnderstandingFlow:
                 "readable-records": self.readable_records.page(project),
                 "review-tracker": self.review_tracker.stale(project),
                 "local-application-index": self.local_index.describe(project),
+                "specification-writing": self.specification_writing.describe(project),
             }
             from esoi.structure.intent_registry.registry import load_project
             from esoi.understanding.spec_search import spec_index, spec_search

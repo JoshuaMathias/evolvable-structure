@@ -18,7 +18,7 @@ A scale states what psychometrics asks of a rating scale, then its levels, as ``
 
 The same parts can be rows of a CSV (``value,meaning``: ``construct``, ``object``, ... or a number). ``default`` is ESOI's scale for a
 "How likely would ..." question about an implementation's specification (``DEFAULT_SPEC``); ``metric-fit`` is the scale for a metric's metric
-(``METRIC_FIT_SPEC``). A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
+(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification record (``SPECIFICATION_QUALITY_SPEC``). A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
 
 How many levels: the fewest that separate the implementations selection must choose between (the owner, 2026-12-12). Too few and
 implementations that differ share a level; too many and the levels claim a precision no rater applies reliably. ``ties`` finds the first in the
@@ -36,6 +36,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 DEFAULT_NAME = "default"
 METRIC_FIT_NAME = "metric-fit"
+SPECIFICATION_QUALITY_NAME = "specification-quality"
 NOT_APPLICABLE = "n/a"
 NUMBER = re.compile(r"^-?\d+(?:\.\d+)?$")
 LEVEL = re.compile(r"^(?:a\s+)?(-?\d+(?:\.\d+)?|n/a)\s+means\s+(.+)$", re.I | re.S)
@@ -85,9 +86,37 @@ METRIC_FIT_SPEC = (
     "wrongly whatever the others hold, so the facets are judged together rather than averaged; "
     "pass: 0.67")
 
+SPECIFICATION_QUALITY_SPEC = (
+    "construct: how fully the specification has what the question asks for; "
+    "object: one specification record of any type (intent, problem, ideal, solution, implementation or metric), before anything is built, "
+    "chosen or measured from it; "
+    "domain: the record, the records it links to, the template's questions for its type and the owner's own words where the brief shows "
+    "them, and not code, results or anything outside the brief; "
+    "levels because: five levels separate what the writer does next: start again from the owner's words, supply most of it, supply the "
+    "missing part, build on it and tighten the wording when next touched, or leave it alone, and a finer split is a precision a reading "
+    "does not support; "
+    "direction: higher is better; "
+    "0 means it contradicts what the question asks for, or lacks it; "
+    "0.25 means it has what the question asks for only in small part; "
+    "0.5 means it has most of what the question asks for, and a part a reader needs is missing, invented or unclear; "
+    "0.75 means it has all of what the question asks for, no sentence could be dropped or would fit another intent, and only the wording "
+    "could be tighter; "
+    "1 means it has all of what the question asks for, and no word could be cut or made more exact; "
+    "n/a means neither the owner's words nor the records it links to say what is meant for this record; "
+    "questions: How likely would the specification achieve the purpose of this metric with a scientist's precision: does it say all its "
+    "owner means for this record, and nothing its owner did not mean? = 0.5, "
+    "How likely would the specification solve this problem (intent lost in its specification) with a poet's efficiency: is every sentence "
+    "specific to this intent, with none a reader could drop? = 0.25, "
+    "How likely would the specification bring about this ideal (exact specification) with a teacher's clarity: would a reader who was not "
+    "there act on this record and its links alone, as its owner would want? = 0.25; "
+    "weights because: ESOI's default split, half on the metric's purpose and half shared by the one problem and the one ideal of the "
+    "metric's solution, with each question asking for one quality of the skill's principle 13 (precision, efficiency, clarity) so that "
+    "none is rated twice; "
+    "pass: 0.75; floor: 0.5")
+
 DEFAULT_QUESTIONS_BECAUSE = ("the purpose question carries half the weight because the metric's purpose is what selection serves; the other "
                              "half is shared equally by the solution's problems and ideals, which no record ranks against each other")
-NAMED = {DEFAULT_NAME: DEFAULT_SPEC, METRIC_FIT_NAME: METRIC_FIT_SPEC}
+NAMED = {DEFAULT_NAME: DEFAULT_SPEC, METRIC_FIT_NAME: METRIC_FIT_SPEC, SPECIFICATION_QUALITY_NAME: SPECIFICATION_QUALITY_SPEC}
 
 
 class ScaleError(ValueError):

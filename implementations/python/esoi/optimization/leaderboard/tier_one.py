@@ -21,7 +21,8 @@ learns from them. Reliability is ``agreement``: chance-corrected agreement (quad
 the scale.
 
 The rated record is the implementation (``<solution>:<arm>`` in ``implementations.csv``), or, for a metric's metric (``measures_metric_ids``),
-the metric being evaluated: its arms are metric ids, rated on the ``metric-fit`` scale."""
+the metric being evaluated: its arms are metric ids, rated on the ``metric-fit`` scale. On the ``specification-quality`` scale the rated record is any
+record of the registry (an intent, problem, ideal, solution, implementation by its full ``solution:arm`` id, or metric), named by its id."""
 from __future__ import annotations
 
 import csv
@@ -124,9 +125,43 @@ def case_questions(config, metric: Dict[str, str], by_kind: bool = False) -> Lis
     return [(str(c.get("id")), f"Case {c.get('id')}", 1.0) for c in cases]
 
 
-def rated_record(loaded, metric: Dict[str, str], arm: str) -> Optional[Dict[str, str]]:
-    """The record a tier 1 rating of ``arm`` under ``metric`` rates: a metric for a metric's metric, else the implementation."""
+ENTITY_KEYS = (("intent", "intent_id"), ("problem", "problem_id"), ("ideal", "ideal_id"), ("solution", "solution_id"),
+               ("implementation", "implementation_id"), ("metric", "metric_id"))
+
+
+def rates_any_record(config, metric: Dict[str, str]) -> bool:
+    """Whether the metric's idea stage is the ``specification-quality`` scale, which rates a record of any type."""
+    try:
+        return config is not None and scale_of(config, metric).source == rating_scale.SPECIFICATION_QUALITY_NAME
+    except (rating_scale.ScaleError, ValueError):
+        return False
+
+
+def arm_of(config, metric: Dict[str, str], arm: str) -> str:
+    """The arm a rating names: the text after the last colon, except for a metric that rates any record, whose ids keep their colon."""
+    return (arm or "").strip() if rates_any_record(config, metric) else (arm or "").rsplit(":", 1)[-1].strip()
+
+
+def every_record(config, loaded) -> List[Tuple[str, Dict[str, str]]]:
+    """``(entity, record)`` for every record of the registry, in the order of ``ENTITY_KEYS``."""
+    from esoi.structure.intent_registry import intents
+    rows = {"intent": intents.read_tree(config.structure, "intent.csv"), "problem": loaded.problems, "ideal": loaded.ideals,
+            "solution": loaded.solutions + loaded.specifications, "implementation": loaded.implementations, "metric": loaded.metrics}
+    return [(entity, row) for entity, key in ENTITY_KEYS for row in rows[entity] if (row.get(key) or "").strip()]
+
+
+def any_record(config, loaded, arm: str) -> Tuple[str, Optional[Dict[str, str]]]:
+    """``(entity, record)`` with the id ``arm``, or ``("", None)``."""
+    keys = dict(ENTITY_KEYS)
+    return next(((entity, row) for entity, row in every_record(config, loaded) if (row.get(keys[entity]) or "").strip() == arm), ("", None))
+
+
+def rated_record(loaded, metric: Dict[str, str], arm: str, config=None) -> Optional[Dict[str, str]]:
+    """The record a tier 1 rating of ``arm`` under ``metric`` rates: any record by its id on the specification-quality scale (give ``config``), a
+    metric for a metric's metric, else the implementation."""
     from esoi.structure.intent_registry.tables import ids
+    if rates_any_record(config, metric):
+        return any_record(config, loaded, arm)[1]
     if ids(metric.get("measures_metric_ids", "")):
         return next((m for m in loaded.metrics if m.get("metric_id") == arm and arm in ids(metric["measures_metric_ids"])), None)
     owners = set(ids(metric.get("solution_ids", "")))
@@ -189,7 +224,7 @@ def judged(config, loaded, metric_id: str, arm: str, judge: str, role: str, by: 
     if (missing := provenance.problem(dict(judge=judge, role=role, by=by, evidence=evidence))):
         raise ValueError(missing)
     metric = metric_row(loaded, metric_id)
-    rated = rated_record(loaded, metric, arm)
+    rated = rated_record(loaded, metric, arm, config)
     if rated is None:
         raise ValueError(f"{arm!r} is not an implementation (or measured metric) that {metric_id} rates")
     return metric, rated
@@ -217,7 +252,7 @@ def record(config, metric_id: str, arm: str, given: Sequence[Tuple[object, str]]
     if blind and not by.strip():
         raise ValueError("a blind rating names who rated it (by), so an answer to it can name it")
     loaded = loaded or registry_module.load(config)
-    arm = (arm or "").rsplit(":", 1)[-1].strip()
+    arm = arm_of(config, metric_row(loaded, metric_id), arm)
     metric, rated = judged(config, loaded, metric_id, arm, judge, role, by, evidence)
     scale = scale_of(config, metric)
     asked = asked_for(config, loaded, metric)
@@ -249,7 +284,7 @@ def choose(config, metric_id: str, arm: str, reason: str, judge: str = "ai", by:
     if not (reason or "").strip():
         raise ValueError("an explicit choice gives its reason")
     loaded = loaded or registry_module.load(config)
-    arm = (arm or "").rsplit(":", 1)[-1].strip()
+    arm = arm_of(config, metric_row(loaded, metric_id), arm)
     metric, rated = judged(config, loaded, metric_id, arm, judge, role, by, evidence)
     note = reason.strip()
     rating, _ = counted(config, metric_id, arm, loaded)
@@ -304,7 +339,7 @@ def judgement(config, metric_id: str, arm: str, loaded=None, person: bool = Fals
 def current_rows(config, loaded, metric_id: str, arm: str) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
     """``(rows on the record as it is now, every row for the arm)``."""
     rows = [r for r in read_ratings(config) if r.get("metric_id") == metric_id and r.get("impl") == arm]
-    now = record_sha(rated_record(loaded, metric_row(loaded, metric_id), arm))
+    now = record_sha(rated_record(loaded, metric_row(loaded, metric_id), arm, config))
     return [r for r in rows if r.get("record_sha") == now], rows
 
 
@@ -596,7 +631,58 @@ def recorded_runs(config, metric: Dict[str, str]) -> List[str]:
     return lines
 
 
-def brief(config, metric_id: str, arm: str, loaded=None) -> str:
+def linked_records(config, loaded, entity: str, rated: Dict[str, str]) -> List[Tuple[str, Dict[str, str]]]:
+    """The records ``rated`` links to, one hop, from its ``*_id`` and ``*_ids`` cells (and an intent's ``implements``), each once."""
+    from esoi.structure.intent_registry.tables import ids
+    index = {(e, (r.get(dict(ENTITY_KEYS)[e]) or "").strip()): r for e, r in every_record(config, loaded)}
+    own = (entity, (rated.get(dict(ENTITY_KEYS)[entity]) or "").strip())
+    found: Dict[Tuple[str, str], Dict[str, str]] = {}
+    for key, value in rated.items():
+        if not (key.endswith("_id") or key.endswith("_ids") or key == "implements") or not (value or "").strip():
+            continue
+        kind = "intent" if key == "implements" else next((e for e, _ in ENTITY_KEYS if e in key), "")
+        for each in ids(value) if kind else []:
+            if (kind, each) in index and (kind, each) != own:
+                found[(kind, each)] = index[(kind, each)]
+    return [(kind, row) for (kind, _), row in found.items()]
+
+
+def specification_brief(config, loaded, metric: Dict[str, str], arm: str, owner_words: str) -> str:
+    """The brief of a record rated on the specification-quality scale: the metric, the record, its one-hop links, the template's questions for its
+    type, the owner's own words when given, then the scale, the questions and the closing instruction."""
+    from esoi.structure.intent_registry import records
+    entity, rated = any_record(config, loaded, arm)
+    if rated is None:
+        raise ValueError(f"{arm!r} is not a record that {metric.get('metric_id')} rates")
+    scale = scale_of(config, metric)
+    lines = ["# Tier 1 rating", f"Metric: {metric.get('metric_id')}: {metric.get('purpose', '')}", "",
+             f"Rated record ({entity}): " + json.dumps({k: v for k, v in rated.items() if v}, ensure_ascii=False)]
+    lines += [f"Linked {kind} {row.get(dict(ENTITY_KEYS)[kind])} ({row.get('name', '')}): " + " ".join(row[f].strip() for f in GIST[kind] if (row.get(f) or "").strip())
+              for kind, row in linked_records(config, loaded, entity, rated)]
+    asks = [r for r in records.load_template().get(entity, []) if r.get("group") == "specify"]
+    lines += ["", f"The template's questions for a {entity}:"] + [f"- {r['field_key']}: {r['question']}" for r in asks]
+    lines += ["", "The owner's own words", owner_words.strip() or "none given"]
+    lines += ["", "The scale:", scale.text(), "", "Questions (weight):"]
+    lines += [f"- ({w:.3f}) {q}" for _, q, w in asked_for(config, loaded, metric)]
+    lines += [f"Why these weights: {scale.weights_because or rating_scale.DEFAULT_QUESTIONS_BECAUSE}", "", SPECIFICATION_CLOSING]
+    return "\n".join(lines)
+
+
+CLOSING = ("Answer every question with exactly one level of the scale (or n/a where the domain says too little) and a one-sentence reason "
+           "grounded in the domain; never another number. The score is computed from your levels. Judge only from the domain. If this "
+           "{noun} differs from another in a way that matters for choosing between them but the levels put both on the same level, "
+           "say so in the reason and name the difference: the scale needs a level there.")
+
+
+SPECIFICATION_CLOSING = ("Answer every question with exactly one level of the scale (or n/a) and a one-sentence reason that quotes the phrase "
+                         "keeping the record from the next level up; never another number. Judge only from the domain.")
+
+# What a linked record contributes to a brief: the fields that say what it means, not the whole record.
+GIST = {"intent": ("vision_statement",), "problem": ("description",), "ideal": ("principle",), "solution": ("purpose", "approach"),
+        "implementation": ("description",), "metric": ("purpose",)}
+
+
+def brief(config, metric_id: str, arm: str, loaded=None, owner_words: str = "") -> str:
     """Everything a tier 1 rater needs, as text: the intent, the solution with its problems and ideals, the record rated, the metric, the scale
     (construct, object, domain, every level), the questions with their weights and the reason for them, and the corrections people made to
     earlier AI ratings of this metric, question by question."""
@@ -604,8 +690,10 @@ def brief(config, metric_id: str, arm: str, loaded=None) -> str:
     from esoi.structure.intent_registry.tables import ids
     loaded = loaded or registry_module.load(config)
     metric = metric_row(loaded, metric_id)
-    arm = (arm or "").rsplit(":", 1)[-1].strip()
-    rated = rated_record(loaded, metric, arm)
+    arm = arm_of(config, metric, arm)
+    if rates_any_record(config, metric):
+        return specification_brief(config, loaded, metric, arm, owner_words)
+    rated = rated_record(loaded, metric, arm, config)
     if rated is None:
         raise ValueError(f"{arm!r} is not an implementation (or measured metric) that {metric_id} rates")
     solution_id = next(iter(ids((rated if ids(metric.get("measures_metric_ids", "")) else metric).get("solution_ids", "")) or
@@ -626,10 +714,7 @@ def brief(config, metric_id: str, arm: str, loaded=None) -> str:
         lines += ["", "Recorded runs of the metric rated (inside the domain: arm, cases passed, sample, model calls, date, newest per arm):"]
         lines += recorded_runs(config, rated) or ["- none recorded"]
     lines += [f"Why these weights: {scale.weights_because or rating_scale.DEFAULT_QUESTIONS_BECAUSE}", "",
-              "Answer every question with exactly one level of the scale (or n/a where the domain says too little) and a one-sentence reason "
-              "grounded in the domain; never another number. The score is computed from your levels. Judge only from the domain. If this "
-              "implementation differs from another in a way that matters for choosing between them but the levels put both on the same level, "
-              "say so in the reason and name the difference: the scale needs a level there."]
+              CLOSING.format(noun="implementation")]
     past = corrections(config, metric_id)
     if past:
         lines += ["", "Where people corrected earlier AI ratings of this metric (learn from them):"]
