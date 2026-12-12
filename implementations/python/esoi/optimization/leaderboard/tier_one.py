@@ -214,6 +214,8 @@ def record(config, metric_id: str, arm: str, given: Sequence[Tuple[object, str]]
     from esoi.structure.intent_registry import registry as registry_module
     if isinstance(given, (int, float)):
         raise rating_scale.ScaleError("a tier 1 rating is answers on the metric's defined scale, one (level, reason) per question, never a number")
+    if blind and not by.strip():
+        raise ValueError("a blind rating names who rated it (by), so an answer to it can name it")
     loaded = loaded or registry_module.load(config)
     arm = (arm or "").rsplit(":", 1)[-1].strip()
     metric, rated = judged(config, loaded, metric_id, arm, judge, role, by, evidence)
@@ -255,6 +257,10 @@ def choose(config, metric_id: str, arm: str, reason: str, judge: str = "ai", by:
         met, why = rating_scale.passes(scale_of(config, metric), answers_of(config, metric, rating))
         if not met:
             note = f"{OVERRIDES} ({provenance.judge_of(rating)} {rating.get('date')}: {why}): {note}"
+    blind = [r for r in current_rows(config, loaded, metric_id, arm)[0] if r.get("blind") == "yes" and r.get("answers")
+             and answered_on_scale(config, loaded, metric, r)]
+    if blind and not rating_scale.passes(scale_of(config, metric), answers_of(config, metric, blind[-1]))[0] and not note.startswith(OVERRIDES):
+        note = f"{OVERRIDES} (a blind rating by {blind[-1].get('by', '')} that does not pass): {note}"
     row = dict(date=(today or datetime.date.today()).isoformat(), metric_id=metric_id, impl=arm, score="", answers="",
                judge=provenance.judge_of(dict(judge=judge)), by=by, note=note, record_sha=record_sha(rated), evidence=evidence,
                role=role, decision=CHOOSE, blind="")
@@ -397,11 +403,14 @@ def agreement_detail(config, loaded=None, metric_id: str = "") -> Dict[str, Tupl
     return out
 
 
-def blind_dissent(config, metric_id: str, arm: str, loaded=None) -> Optional[Tuple[Dict[str, str], str]]:
-    """``(blind rating, why)`` when the newest blind rating of the record falls on the other side of the scale's ``pass`` level from the owner's
-    rating that counts, and is newer than it: tier 1 holds until the owner rates again (answering it) or records an explicit choice."""
+def blind_dissent(config, metric_id: str, arm: str, loaded=None, choice: Optional[Dict[str, str]] = None) -> Optional[Tuple[Dict[str, str], str]]:
+    """``(blind rating, why)`` when the newest blind rating of the record disagrees with the owner on passing: it fails where the owner's rating
+    passes or the owner chose (``choice``), or passes where the owner's rating fails. Tier 1 holds until it is answered (``answered``): a
+    person's dissent only by a person's judgement, a second AI's by an owner's judgement that names it."""
     from esoi.structure.intent_registry import registry as registry_module
     loaded = loaded or registry_module.load(config)
+    if choice is not None:
+        return choice_dissent(config, loaded, metric_id, arm, choice)
     owner, _ = counted(config, metric_id, arm, loaded)
     if owner is None:
         return None
@@ -417,10 +426,30 @@ def blind_dissent(config, metric_id: str, arm: str, loaded=None) -> Optional[Tup
         return None
     if current.index(owner) > current.index(dissent) and answered(owner, dissent):
         return None
+    return dissent, dissent_text(config, metric, dissent, mine[0])
+
+
+def dissent_text(config, metric: Dict[str, str], dissent: Dict[str, str], owner_passes: bool) -> str:
     reasons = "; ".join(a.reason for a in answers_of(config, metric, dissent))
     who = "a person's" if provenance.is_person(dissent) else "a second AI's"
-    return dissent, (f"{who} blind rating ({dissent.get('by', '')}) {'does not pass' if mine[0] else 'passes'} where the owner's does: {reasons}"
-                     + ("; only a person's judgement lifts a person's dissent" if provenance.is_person(dissent) else ""))
+    tail = ("; only a person's judgement lifts a person's dissent" if provenance.is_person(dissent) else
+            "; the owner rates again naming it (answering=), or a person judges")
+    return f"{who} blind rating ({dissent.get('by', '')}) {'does not pass' if owner_passes else 'passes'} where the owner's does: {reasons}{tail}"
+
+
+def choice_dissent(config, loaded, metric_id: str, arm: str, choice: Dict[str, str]) -> Optional[Tuple[Dict[str, str], str]]:
+    """The newest blind rating that does not pass, standing against the owner's choice unless the choice answers it (``answered``)."""
+    metric = metric_row(loaded, metric_id)
+    current, _ = current_rows(config, loaded, metric_id, arm)
+    blind = [r for r in current if r.get("blind") == "yes" and r.get("answers") and answered_on_scale(config, loaded, metric, r)]
+    if not blind:
+        return None
+    dissent = blind[-1]
+    if rating_scale.passes(scale_of(config, metric), answers_of(config, metric, dissent))[0]:
+        return None
+    if current.index(choice) > current.index(dissent) and answered(choice, dissent):
+        return None
+    return dissent, dissent_text(config, metric, dissent, True)
 
 
 def answered(owner: Dict[str, str], dissent: Dict[str, str]) -> bool:

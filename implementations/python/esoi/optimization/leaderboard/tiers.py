@@ -195,7 +195,10 @@ def tier_one_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
     metric_id = c.metric.get("metric_id", "")
     found, why = tier_one.judgement(c.config, metric_id, arm, c.loaded, person)
     if found is not None and found.get("decision") == tier_one.CHOOSE:
-        return True, f"the owner chose it ({provenance.judge_of(found)}: {found.get('note', '')})"
+        dissent = tier_one.blind_dissent(c.config, metric_id, arm, c.loaded, found)
+        if not dissent:
+            return True, f"the owner chose it ({provenance.judge_of(found)}: {found.get('note', '')})"
+        found, why = None, f"held: {dissent[1]}"   # as on the rating path, only a higher tier that passed overrides a held tier 1
     if found is not None:
         if person and not provenance.decides(c.config, found, person)[0]:
             why = "a person's decision in the owner role is required, and the rating that counts is not one"
@@ -203,7 +206,7 @@ def tier_one_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
             met, why = rating_scale.passes(tier_one.scale_of(c.config, c.metric), tier_one.answers_of(c.config, c.metric, found))
             dissent = tier_one.blind_dissent(c.config, metric_id, arm, c.loaded) if met else None
             if dissent:
-                met, why = False, f"held: {dissent[1]}; the owner rates again answering it, or records an explicit choice"
+                met, why = False, f"held: {dissent[1]}"
             if met:
                 return True, ""
     if person:   # a required person's decision is not stood in for by results

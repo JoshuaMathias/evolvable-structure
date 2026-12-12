@@ -578,10 +578,26 @@ def test_the_documented_person_override_counts_and_a_newer_blind_dissent_holds_t
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]                         # re-recording without answering it lifts nothing
     rate(cfg, "shout", 0.75, judge="ai", by="the AI acting as owner", answering="a second AI: its case is covered by the specification")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]
-    rate(cfg, "live", 0.75, judge="ai", by="the AI acting as owner")
-    rate(cfg, "live", 0.25, judge="human", role="rater", by="the owner, blind", evidence="sheet s-1", blind=True)
-    rate(cfg, "live", 0.75, judge="ai", by="the AI acting as owner", answering="the owner, blind: not so")
-    allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "live")
+    rate(cfg, "shout", 0.25, judge="human", role="rater", by="the owner, blind", evidence="sheet s-1", blind=True)   # no higher tier passes for shout
+    rate(cfg, "shout", 0.75, judge="ai", by="the AI acting as owner", answering="the owner, blind: not so")
+    allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "shout")
     assert not allowed and "only a person's judgement lifts" in why                    # an AI cannot brush aside a person's dissent
+    rate(cfg, "shout", 0.75, judge="human", by="the owner", evidence="message m-4", answering="the owner, blind: on reflection it holds")
+    assert tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]                              # a person's judgement answers it
     from esoi.optimization.leaderboard import tier_one as t1
-    assert any(name == "default" and human == 0 and ai >= 1 for name, human, ai in t1.unreliable_untested(cfg, registry.load(cfg)))
+    assert any(name == "default" and human < t1.KAPPA_EVIDENCE and ai >= 1 for name, human, ai in t1.unreliable_untested(cfg, registry.load(cfg)))
+    with pytest.raises(ValueError):
+        rate(cfg, "greet", 0.25, judge="ai", role="rater", blind=True)                   # a blind rating names who rated it
+
+
+def test_an_ais_explicit_choice_cannot_get_past_a_persons_blind_no(cfg):
+    cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
+    set_cascade(cfg, "idea [kind=idea | scale=default; pass: 0.75; floor: 0.5] > whole [sample=full | real=no | gate=all-pass]")
+    rate(cfg, "greet", 0.75, judge="ai", by="the AI acting as owner")
+    rate(cfg, "greet", 0.25, judge="human", role="rater", by="the owner, blind", evidence="sheet s-2", blind=True)
+    row = tier_one.choose(cfg, METRIC, "greet", "keep it", judge="ai", by="the AI acting as owner")
+    assert row["note"].startswith(tier_one.OVERRIDES)                                     # the choice says what it overrides
+    allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "greet")
+    assert not allowed and "only a person's judgement lifts" in why
+    tier_one.choose(cfg, METRIC, "greet", "keep it, having read the blind no", judge="human", by="the owner", evidence="decision d-7")
+    assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
