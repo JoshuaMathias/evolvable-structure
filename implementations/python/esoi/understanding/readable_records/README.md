@@ -37,12 +37,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- README fidelity (`metric-readme-fidelity`): leader `live_readme`, 10 of 10 cases
-- README glanceability (`metric-readme-glanceability`): leader `at_a_glance`, 2 of 4 cases
+- README fidelity (`metric-readme-fidelity`): Measures whether the generated page equals what the records say and is reported when it does not. (leader `live_readme`, 10 of 10 cases)
+- README glanceability (`metric-readme-glanceability`): Measures whether an intent folder's README tells a person on the first screen what the intent is, how its solutions fit and where to go next. (leader `at_a_glance`, 2 of 4 cases)
 
 ## Problems
 
-- Records unreadable at a glance (`prob-records-unreadable-at-a-glance`)
+- Records unreadable at a glance (`prob-records-unreadable-at-a-glance`): An intent's folder of CSV files states it completely, but a person clicking into it cannot tell at a glance what the intent is for, how its solutions fit or where to go next: that takes opening several files and following ids between them.
 
 ## Ideals
 

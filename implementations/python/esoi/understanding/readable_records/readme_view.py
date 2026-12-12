@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
-from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry import intents, one_liner
 from esoi.optimization.leaderboard import ranking, results_log
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.intents import Intent
@@ -54,15 +54,21 @@ def impl_label(registry: Registry, solution_id: str, selected: str) -> str:
     return f"`{picked}`"
 
 
-def list_item(row: Dict[str, str], key: str, text_key: str, limit: int = 0) -> str:
-    """One bullet of a list of problems or ideals: ``- Name (`id`): sentence``; a record with no name leads with its sentence and puts the id
-    after it (``- sentence (`id`)``), never the id first."""
+def list_item(row: Dict[str, str], key: str, limit: int = 0) -> str:
+    """One bullet of a list of records: ``- Name (`id`): one-liner``, the one-liner being the field the template marks for the type
+    (``one_liner``); a record with no name leads with its one-liner and puts the id after it (``- one-liner (`id`)``), never the id first."""
     ident = row.get(key, "")
     name = one_line(row.get("name", ""))
-    sentence = first_sentence(row.get(text_key, "")) if limit == 0 else first_sentence(row.get(text_key, ""), limit)
+    said = one_line(one_liner.text(row, key[:-len("_id")]))
     if name and name.lower() != ident.lower():
-        return f"- {name} (`{ident}`)" + (f": {sentence}" if sentence else "")
-    return f"- {sentence} (`{ident}`)" if sentence else f"- `{ident}`"
+        return f"- {name} (`{ident}`)" + (f": {said}" if said else "")
+    return f"- {said} (`{ident}`)" if said else f"- `{ident}`"
+
+
+def record_cell(row: Dict[str, str], key: str) -> str:
+    """A record in a table cell: ``Name: one-liner`` (the id when it has no name)."""
+    return one_liner.line(one_line(row.get("name", "")) or row.get(key, ""), {k: one_line(v) for k, v in row.items() if isinstance(v, str)},
+                          key[:-len("_id")])
 
 
 def without_id_prefix(name: str, ident: str) -> str:
@@ -76,7 +82,7 @@ def named(row: Dict[str, str], key: str) -> str:
     ident = row.get(key, "")
     name = without_id_prefix(one_line(row.get("name", "")), ident)
     if not name or name.lower() == ident.lower():
-        sentence = first_sentence(row.get("description", "") or row.get("principle", ""))   # until a record has a name its sentence leads, never the id
+        sentence = first_sentence(one_liner.text(row, key[:-len("_id")]))   # until a record has a name its sentence leads, never the id
         name = sentence if sentence and key in ("problem_id", "ideal_id") else ""
     return f"{name} (`{ident}`)" if name and name.lower() != ident.lower() else f"`{ident}`"
 

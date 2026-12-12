@@ -332,7 +332,7 @@ def metric_section(network: Network, sid: str) -> Section:
     lines: List[str] = []
     for metric in (m for m in network.registry.metrics if sid in ids(m.get("solution_ids", ""))):
         lines.append(f"Metric {metric.get('metric_id', '')}: {metric.get('name', '')}")
-        for key, label in (("purpose", "Purpose"), ("record", "Record"), ("disadvantages", "Cannot see"),
+        for key, label in (("purpose", "Purpose"), ("record", "Record"), ("limitations", "Cannot see"),
                            ("cascading_conditionals", "Cascading conditionals")):
             if (metric.get(key) or "").strip():
                 lines.append(f"  {label}: {clip(metric[key], FIELD_CHARS)}")

@@ -35,11 +35,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Promotion correctness (`metric-promotion-correctness`): leader `live_promote`, 17 of 17 cases
+- Promotion correctness (`metric-promotion-correctness`): Measures whether a clear winner is promoted only on current, comparable, verified results and only where the policy allows it. (leader `live_promote`, 17 of 17 cases)
 
 ## Problems
 
-- Winner not adopted (`prob-winner-not-adopted`)
+- Winner not adopted (`prob-winner-not-adopted`): A rival that clearly beats the selected implementation on the solution's own metric stays unadopted until someone notices and edits the selection, the metric's command and the record of why, by hand.
 
 ## Where to go next
 

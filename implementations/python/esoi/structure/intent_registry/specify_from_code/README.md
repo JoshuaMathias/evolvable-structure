@@ -34,11 +34,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Declaration sync (`metric-declaration-sync`): leader `live_declarations`, 14 of 14 cases
+- Declaration sync (`metric-declaration-sync`): Measures whether what the code declares reaches the records, and whether a person's text survives. (leader `live_declarations`, 14 of 14 cases)
 
 ## Problems
 
-- Records copy the code (`prob-records-copy-the-code`)
+- Records copy the code (`prob-records-copy-the-code`): The records repeat what the code already says: which alternatives of a solution exist, the file each lives in, and an interface's signature. Each repeated fact is kept in step by hand, or by a check that only reports the drift, so adding an alternative means editing the code and several records, and the two drift apart.
 
 ## Where to go next
 

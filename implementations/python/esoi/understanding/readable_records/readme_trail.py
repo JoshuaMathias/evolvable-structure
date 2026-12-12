@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.tables import read_csv
@@ -72,8 +73,8 @@ def immediate_parent(steps: List[Step]) -> Optional[Step]:
 
 
 def sub_intent_line(child: Intent, from_folder: Path) -> str:
-    """The list line of a sub-intent: its name linked from ``from_folder``, then its vision statement."""
-    vision = one_line(child.row.get("vision_statement", ""))
+    """The list line of a sub-intent: its name linked from ``from_folder``, then its one-liner (the vision statement)."""
+    vision = one_line(one_liner.text(child.row, "intent"))
     name = one_line(child.row.get("name", "")) or child.intent_id
     return f"- [{name}]({link(from_folder, child.folder / FILE)}) (sub-intent)" + (f": {vision}" if vision else "")
 

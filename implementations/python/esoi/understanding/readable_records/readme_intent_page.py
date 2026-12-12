@@ -4,9 +4,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import List, Optional
 from esoi.understanding.readable_records import diagram, readme_adopted, readme_top_implementations, readme_trail
+from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
-from esoi.understanding.readable_records.readme_view import DIVIDER, FILE, LIST_LIMIT, NOTE, RECORD_FILES, View, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line, vision_lines
+from esoi.understanding.readable_records.readme_view import DIVIDER, FILE, LIST_LIMIT, NOTE, RECORD_FILES, View, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line, record_cell, vision_lines
 
 def heading(intent: Intent, view: View) -> List[str]:
     """The title, the vision statement under it, and the breadcrumb line to this page."""
@@ -55,7 +56,8 @@ def navigation(view: View, registry: Registry, intent: Intent) -> List[str]:
     out: List[str] = []
     for child in [i for i in view.intents if i.parent == intent.intent_id]:
         name = one_line(child.row.get("name", "")) or child.intent_id
-        out.append(f"- Sub-intent: [{name}]({link(intent.folder, child.folder / FILE)})")
+        said = one_line(one_liner.text(child.row, "intent"))
+        out.append(f"- Sub-intent: [{name}]({link(intent.folder, child.folder / FILE)})" + (f": {said}" if said else ""))
     parent = view.intent(intent.parent) if intent.parent else None
     if parent is not None:
         out.append(f"- Parent intent: [{one_line(parent.row.get('name', '')) or parent.intent_id}]({link(intent.folder, parent.folder / FILE)})")
@@ -92,7 +94,7 @@ def solutions_table(view: View, registry: Registry, intent: Intent) -> List[str]
     package = view.config.package if view.config else ""
     lines = ["| Solution | Handle | Entry call | Selected implementation | Metric |", "|---|---|---|---|---|"]
     for r in rows:
-        lines.append(f"| {one_line(r.get('name', '')) or r.get('solution_id', '')} | `{r.get('solution_id', '')}` | {entry_call(view, package, r.get('solution_id', ''), r)} | "
+        lines.append(f"| {record_cell(r, 'solution_id')} | `{r.get('solution_id', '')}` | {entry_call(view, package, r.get('solution_id', ''), r)} | "
                      f"{impl_label(registry, r.get('solution_id', ''), r.get('selected', ''))} | "
                      f"{metric_names(r.get('metric', ''))} |")
     return lines
@@ -109,13 +111,13 @@ def short_lists(registry: Registry, intent: Intent) -> List[str]:
     if problems:
         out += ["**Problems**", ""]
         for r in problems[:LIST_LIMIT]:
-            out.append(list_item(r, "problem_id", "description"))
+            out.append(list_item(r, "problem_id"))
         out += more(len(problems), "problems") + [""]
     ideals = mine(registry.ideals, intent.intent_id)
     if ideals:
         out += ["**Ideals**", ""]
         for r in ideals[:LIST_LIMIT]:
-            out.append(list_item(r, "ideal_id", "principle"))
+            out.append(list_item(r, "ideal_id"))
         out += more(len(ideals), "ideals") + [""]
     return out
 
@@ -124,7 +126,7 @@ def metric_lines(view: View, registry: Registry, intent: Intent) -> List[str]:
     out = []
     rows = mine(registry.metrics, intent.intent_id)
     for r in rows[:LIST_LIMIT]:
-        head = f"- {named(r, 'metric_id')}"
+        head = f"- {named(r, 'metric_id')}" + (f": {said}" if (said := one_line(one_liner.text(r, 'metric'))) else "")
         tail = leader(view, r)
         out.append(head + (f": {tail}" if tail else ""))
     return out + more(len(rows), "metrics")
@@ -142,7 +144,7 @@ def where_cell(view: Optional[View], folder: Path, filepath: str) -> str:
 def solution_table(registry: Registry, solutions: List[dict], level: str) -> List[str]:
     """The table of the intent's solutions with their selected implementation and metric."""
     lines = [f"{level} Solutions", "", "| Solution | Handle | Selected | Metric |", "|---|---|---|---|"]
-    lines += [f"| {one_line(r.get('name', '')) or r.get('solution_id', '')} | `{r.get('solution_id', '')}` | {impl_label(registry, r.get('solution_id', ''), r.get('selected', ''))} | "
+    lines += [f"| {record_cell(r, 'solution_id')} | `{r.get('solution_id', '')}` | {impl_label(registry, r.get('solution_id', ''), r.get('selected', ''))} | "
               f"{metric_names(r.get('metric', ''))} |" for r in solutions]
     return lines + [""]
 
@@ -172,10 +174,10 @@ def record_tables(registry: Registry, intent: Intent, level: str = "##", view: O
     lines: List[str] = []
     problems = mine(registry.problems, iid)
     if problems:
-        lines += [f"{level} Problems", ""] + [list_item(r, "problem_id", "problem", 400) for r in problems] + [""]
+        lines += [f"{level} Problems", ""] + [list_item(r, "problem_id", 400) for r in problems] + [""]
     ideals = mine(registry.ideals, iid)
     if ideals:
-        lines += [f"{level} Ideals", ""] + [list_item(r, "ideal_id", "principle", 400)
+        lines += [f"{level} Ideals", ""] + [list_item(r, "ideal_id", 400)
                                            for r in ideals] + [""]
     solutions = mine(registry.every_solution(), iid)
     if solutions:
@@ -191,7 +193,8 @@ def record_tables(registry: Registry, intent: Intent, level: str = "##", view: O
     metrics = mine(registry.metrics, iid)
     if metrics:
         lines += [f"{level} Metrics", ""] + [f"- {named(r, 'metric_id')}: "
-                                            f"`{one_line(r.get('command', '')) or 'none'}`" for r in metrics] + [""]
+                                            + (f"{said}; " if (said := one_line(one_liner.text(r, 'metric'))) else "")
+                                            + f"`{one_line(r.get('command', '')) or 'none'}`" for r in metrics] + [""]
     return lines
 
 

@@ -33,7 +33,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Public evidence graded (`metric-public-evidence`): leader `graded`, 11 of 11 cases
+- Public evidence graded (`metric-public-evidence`): Measures whether a public result that bears on a candidate implementation is found and graded before a paid measurement is made. (leader `graded`, 11 of 11 cases)
 
 ## Where to go next
 

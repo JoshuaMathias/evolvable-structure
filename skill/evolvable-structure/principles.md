@@ -24,6 +24,7 @@ framework examples in a final section, so a principle never depends on one frame
 | `principles/documenting.md` | writing or reviewing any specification record, a restructuring, or who decides what; where a standing rule is kept |
 | `principles/application_questions.md` | a person applies a specification, or you write Application Questions, order or elaborate solutions |
 | `principles/standing_work.md` | you set up, write or review instructions for work an AI repeats unattended |
+| `principles/specification_quality.md` | you write or change any specification: the root metric every specification is rated on before work proceeds from it (three questions, five defined levels) |
 
 The table below is usually enough; open a pattern's subfile only for its evidence or examples.
 

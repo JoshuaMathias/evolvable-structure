@@ -51,11 +51,11 @@ flowchart LR
 
 ## Metrics
 
-- Newcomer effort (`metric-docs-and-templates`)
+- Newcomer effort (`metric-docs-and-templates`): Measures how many steps and files a newcomer needs to reach a passing check from the documentation alone.
 
 ## Problems
 
-- Others cannot adopt (`prob-others-cannot-adopt`)
+- Others cannot adopt (`prob-others-cannot-adopt`): There is no worked, checked example of evolvable structure in code, so each team that wants it designs its own from prose.
 
 ## Ideals
 

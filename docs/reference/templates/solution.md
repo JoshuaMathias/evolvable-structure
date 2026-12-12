@@ -30,7 +30,7 @@ _An inspiring sentence which clarifies the niche of utility that the solution se
 
 ## Approach
 
-_An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility)._
+_An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)_
 
 <!-- your answer -->
 

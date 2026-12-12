@@ -32,7 +32,7 @@ from esoi.structure.intent_registry.tables import SEP, ids, is_command, read_csv
 from esoi.structure.intent_registry.template_sync.template import load_for
 
 TRACKING = ["tracking_status", "tracking_owner", "tracking_updated", "tracking_notes"]
-TABS = ["problems", "solutions", "implementations", "ideals", "metrics"]
+TABS = ["problems", "ideals", "solutions", "implementations", "metrics"]
 # What a solution's verdict means for its status (the leaderboard decides; see verdict_labels.verdict).
 STATUS_BY_VERDICT = {"WIN": "decided-by-metric", "TIE": "tie-kept", "LOSS": "beaten-by-rival",
                      "UNMEASURED": "no-rival-measured"}
@@ -324,7 +324,7 @@ def principle_row(p: Row) -> Row:
 
 
 def build(config: Config, registry: Registry, template=None) -> Dict[str, List[Row]]:
-    """The five tabs, from the first-class records (problems, solutions, implementations, ideals, metrics)."""
+    """The five tabs, from the first-class records (problems, ideals, solutions, implementations, metrics)."""
     src = load_sources(config, registry, template)
     sol_rows, impls, metric_users = solution_and_implementation_rows(src)
     return {"problems": problem_rows(src), "solutions": sol_rows, "implementations": impls,

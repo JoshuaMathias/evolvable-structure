@@ -35,7 +35,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Ranking correctness (`metric-ranking-correctness`): leader `live_leaderboard`, 57 of 57 cases
+- Ranking correctness (`metric-ranking-correctness`): Share of pinned result sets where the leaderboard's verdict matches the known right verdict, including ties and different case sets. (leader `live_leaderboard`, 57 of 57 cases)
 
 ## Where to go next
 

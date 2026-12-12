@@ -35,12 +35,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Structure quality agreement (`metric-structure-quality-agreement`): leader `balanced_static`, 49 of 49 cases
-- Whether metric-structure-quality-agreement fits its solution (`metric-structure-quality-agreement-fit`)
+- Structure quality agreement (`metric-structure-quality-agreement`): Whether the scorer agrees with labelled structural incidents and clean exemplars, and cannot be won by cutting files small: each case is a small project of a generic incident shape, and a comparison case needs the balanced real structure to score above the same project cut into tiny files. (leader `balanced_static`, 49 of 49 cases)
+- Whether metric-structure-quality-agreement fits its solution (`metric-structure-quality-agreement-fit`): The intent owner's judgement of whether metric-structure-quality-agreement measures what its solution needs; its solution calls a model, so the skill's principle 4 checks its metric.
 
 ## Problems
 
-- Scope and modularity drift (`prob-scope-and-modularity-drift`)
+- Scope and modularity drift (`prob-scope-and-modularity-drift`): Code and records that were divided well when written lose their shape as people and AI add to them: a package tree reached about a thousand files in one folder, a solution list of 74 records held 33 functions over 150 lines, a merge left a family of arms that define no method of their solution's interface, a library came to name its one consumer, and the same due-date arithmetic was written out in six places. Linters that count lines or files catch part of it; the damage that costs most (a library coupled to its consumer, copies that drift, a refactor that removes behavior production uses) is spread across files and is seen when someone reads the whole.
 
 ## Ideals
 

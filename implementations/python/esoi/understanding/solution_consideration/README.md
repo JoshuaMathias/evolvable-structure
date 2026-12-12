@@ -39,12 +39,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Deciding records reach the pass (`metric-solution-consideration`): leader `network_tiered`, 22 of 22 cases
-- Whether metric-solution-consideration fits its solution (`metric-solution-consideration-fit`)
+- Deciding records reach the pass (`metric-solution-consideration`): Measures whether a pass of AI that considers one solution is given the records its verdict depends on, the ones held only in the network (a recorded result, a finding, the parent, the children's coherence, a dependency's interface) included, within a size budget, closest first; and, at the paid stages, whether such a pass reaches the verdict the records support where a pass without them does not. Knowledge cases ask whether the items a situation bears on reach the pass while contradicted, expired and unrelated ones do not. (leader `network_tiered`, 22 of 22 cases)
+- Whether metric-solution-consideration fits its solution (`metric-solution-consideration-fit`): The intent owner's judgement of whether metric-solution-consideration measures what its solution needs; its solution calls a model, so the skill's principle 4 checks its metric.
 
 ## Problems
 
-- A solution's own records skipped in a broad pass (`prob-solution-skipped-in-a-broad-pass`)
+- A solution's own records skipped in a broad pass (`prob-solution-skipped-in-a-broad-pass`): One pass of AI judges a change, a candidate or a finding across many solutions from general knowledge, and the records a solution already holds (a measured result that lost, a finding, its Knowledge) are not in front of it. A candidate whose arm was already measured and lost is rated strongest by reputation.
 
 ## Ideals
 

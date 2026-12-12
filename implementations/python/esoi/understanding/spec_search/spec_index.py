@@ -23,6 +23,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry import intents, registry as registry_module
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import SEP
@@ -34,8 +35,10 @@ KINDS = {"intent": "intent", "problem": "problem_id", "ideal": "ideal_id", "solu
 # Columns that carry the words a person would use for the record, by weight. The first non-empty one is the title.
 TITLE = {"intent": ["name"], "problem": ["name", "description"], "ideal": ["name", "principle"], "solution": ["name"],
          "implementation": ["name"], "metric": ["name"]}
-SUMMARY = {"intent": ["vision_statement"], "problem": ["description", "significance"], "ideal": ["principle", "state_description"],
-           "solution": ["approach", "purpose", "milestones"], "implementation": ["description"], "metric": ["purpose"]}
+# The summary leads with the type's one-liner (one_liner.fields, from the template), then the fields that back it up.
+SUMMARY = {kind: list(dict.fromkeys(([one_liner.field_of(kind)] if one_liner.field_of(kind) else []) + rest)) for kind, rest in
+           {"intent": [], "problem": ["significance"], "ideal": ["state_description"], "solution": ["purpose", "milestones"],
+            "implementation": ["description"], "metric": []}.items()}
 BODY = {"intent": ["opportunities"], "problem": ["who_has_it", "impediment", "constraints", "workarounds"], "ideal": ["hints_of_measurement"],
         "solution": ["description", "out_of_scope", "knowledge", "usage_notes", "inputs", "outputs"], "implementation": ["advantages"],
         "metric": ["record"]}

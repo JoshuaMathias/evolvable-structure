@@ -35,7 +35,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Trace completeness (`metric-trace-completeness`): leader `live_checker`, 16 of 16 cases
+- Trace completeness (`metric-trace-completeness`): Share of files that reach a problem and an ideal through a component and a solution. (leader `live_checker`, 16 of 16 cases)
 
 ## Where to go next
 

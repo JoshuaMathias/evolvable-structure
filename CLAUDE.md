@@ -1,7 +1,7 @@
 # CLAUDE.md: evolvable-structure (esoi)
 
 Joshua Mathias's library for evolvable structure that optimizes intent (ESOI): the guidance and
-tools any repository uses to record its problems, solutions, implementations, ideals and metrics,
+tools any repository uses to record its problems, ideals, solutions, implementations and metrics,
 check them, and select implementations by metric. Adopting repositories keep their own records and
 configuration; this repository holds only what is general.
 

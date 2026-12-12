@@ -47,27 +47,27 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Keep a Metric Record | `keep-metric-record` | `esoi.run("keep-metric-record", '.')` | Library modules (`library-modules`) | Metric record kept |
-| Implementation Leaderboard | `leaderboard` | `esoi.run("leaderboard", '.')` | Margin leaderboard (`margin-leaderboard`) | Ranking correctness |
-| Measurement Harness | `measurement-harness` | `esoi.run("measurement-harness", '.')` | Component harness (`component-harness`) | Provenance completeness |
-| Promote the Winner | `promote-the-winner` | `esoi.run("promote-the-winner", '.')` | Promotion on the leaderboard's verdict (`margin-promotion`) | Promotion correctness |
-| When Metrics Are Run | `when-metrics-are-run` | `esoi.run("when-metrics-are-run", '.')` | On a decision (`on-a-decision`) | Decisions backed by current results |
-| Discriminating Cases | `discriminating-cases` | `esoi.run("discriminating-cases", '.')` | Broken baselines (`broken-baselines`) | Case discrimination |
-| Know What a Result Measures | `know-what-a-result-measures` | `esoi.run("know-what-a-result-measures", '.')` | Import closure (`import_closure`) | Staleness precision |
-| Grade Public Evidence | `public-evidence` | `esoi.run("public-evidence", {'evidence': []})` | Letter grades by weighted evidence (`graded`) | Public evidence graded |
+| Keep a Metric Record: Find the solution a request serves and its next milestone, read the metric with a bounded meter before and after the work, and keep the readings as rows in a ledger that the worker's own claims can sit beside. | `keep-metric-record` | `esoi.run("keep-metric-record", '.')` | Library modules (`library-modules`) | Metric record kept |
+| Implementation Leaderboard: Compare the recorded scores of the implementations on the same cases and call a winner only when the gap is beyond the noise. | `leaderboard` | `esoi.run("leaderboard", '.')` | Margin leaderboard (`margin-leaderboard`) | Ranking correctness |
+| Measurement Harness: Drive the shipped implementation over fixed cases and record each score with its commit, case hash, cost and tokens under a call budget. | `measurement-harness` | `esoi.run("measurement-harness", '.')` | Component harness (`component-harness`) | Provenance completeness |
+| Promote the Winner: Switch the selection only on current, comparable, verified results beyond the noise, and otherwise propose the exact change. | `promote-the-winner` | `esoi.run("promote-the-winner", '.')` | Promotion on the leaderboard's verdict (`margin-promotion`) | Promotion correctness |
+| When Metrics Are Run: Set for each metric its stages, a call budget, who approves the spend and what makes its result stale, and run it when what it would teach is worth its cost; a stale result informs and orders no run. | `when-metrics-are-run` | `esoi.run("when-metrics-are-run", '.')` | On a decision (`on-a-decision`) | Decisions backed by current results |
+| Discriminating Cases: Write deliberately naive implementations and show that each one fails the cases. | `discriminating-cases` | `esoi.run("discriminating-cases", '.')` | Broken baselines (`broken-baselines`) | Case discrimination |
+| Know What a Result Measures: Compare the files changed since a result's commit with the files that result's arm measures (its own code, never test files, shared fixtures or another arm's code), and name the changed file and the component that owns it; a result whose measured files cannot be told apart counts every measured file, so it is never silently fresh. | `know-what-a-result-measures` | `esoi.run("know-what-a-result-measures", '.')` | Import closure (`import_closure`) | Staleness precision |
+| Grade Public Evidence: Group each reported number by measure and comparator, score its source, independence, method, sample, benchmark status, age and confounds, cap the letter by what the sources are, and raise or lower it when sources agree or contradict. | `public-evidence` | `esoi.run("public-evidence", {'evidence': []})` | Letter grades by weighted evidence (`graded`) | Public evidence graded |
 
 ## Problems and ideals
 
 **Problems**
 
-- Measurements untrusted (`prob-measurements-untrusted`): A number recorded on uncommitted code, on a different case set, typed by hand, or copied into prose that goes stale looks like evidence but cannot be reproduced.
-- Simulated arm shows a false loss (`prob-simulated-arm-false-loss`): An arm that meters a deterministic stand-in for a model counts the calls a real model would make at no cost.
+- Measurements untrusted (`prob-measurements-untrusted`): A number recorded on uncommitted code, on a different case set, typed by hand, or copied into prose that goes stale looks like evidence but cannot be reproduced. Two numbers from different conditions get compared as if they were alike.
+- Simulated arm shows a false loss (`prob-simulated-arm-false-loss`): An arm that meters a deterministic stand-in for a model counts the calls a real model would make at no cost. It is recorded with an unknown model and cost, so the harness skips it as paid and the ranking rates a free rival cheaper than a cost that is merely unknown, reporting a loss that is not real.
 - One run decides a ranking (`prob-one-run-decides-a-ranking`): An arm that is run again and again has several results on the same cases and the same code, and the ranking reads only the newest, so a lucky or unlucky last run decides which arm leads and a record of the repeats changes nothing.
 - Any lead replaces the selected arm (`prob-any-lead-replaces-the-selected-arm`): The cascade ranks arms by the pooled score alone, so an arm one case ahead of the selected one replaces it even when that lead is within noise and the selected arm is cheaper, and a metric cannot say what lead is enough, for the whole metric or for a part of its cases.
 - Evaluation detached from shipped code (`prob-evaluation-detached-from-shipped-code`): Evaluations built beside production code test copies, stubs or scripts of their own, so their results describe something that does not run.
 - Winner not adopted (`prob-winner-not-adopted`): A rival that clearly beats the selected implementation on the solution's own metric stays unadopted until someone notices and edits the selection, the metric's command and the record of why, by hand.
 - Metrics run at the wrong time (`prob-metrics-run-at-the-wrong-time`): Results are stale when a choice depends on them, or paid runs happen with no decision behind them, so people either decide on numbers that no longer describe the code or stop running the metrics at all.
-- Results called stale when what they measure did not change (`prob-results-stale-when-nothing-measured-changed`): A recorded result is called stale when any file of the repository's measured code changed, so every component's metrics are re-run after every commit although what most of them measure did not change.
+- Results called stale when what they measure did not change (`prob-results-stale-when-nothing-measured-changed`): A recorded result is called stale when any file of the repository's measured code changed, so every component's metrics are re-run after every commit although what most of them measure did not change. The reruns cost time and money, and people learn to ignore the staleness test or to stop running metrics.
 
 **Ideals**
 
@@ -77,14 +77,14 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Metric record kept (`metric-keep-metric-record`): leader `live_record`, 67 of 67 cases
-- Ranking correctness (`metric-ranking-correctness`): leader `live_leaderboard`, 57 of 57 cases
-- Provenance completeness (`metric-provenance-completeness`): leader `live_harness`, 29 of 29 cases
-- Promotion correctness (`metric-promotion-correctness`): leader `live_promote`, 17 of 17 cases
-- Decisions backed by current results (`metric-decisions-backed-by-current-results`): leader `live_checker`, 16 of 16 cases
-- Case discrimination (`metric-case-discrimination`)
-- Staleness precision (`metric-staleness-precision`): leader `import_closure`, 46 of 55 cases
-- Public evidence graded (`metric-public-evidence`): leader `graded`, 11 of 11 cases
+- Metric record kept (`metric-keep-metric-record`): Measures whether a piece of work records its metric before and after, as rows in the results log pinned to the commit, so the change can be judged later.: leader `live_record`, 67 of 67 cases
+- Ranking correctness (`metric-ranking-correctness`): Share of pinned result sets where the leaderboard's verdict matches the known right verdict, including ties and different case sets.: leader `live_leaderboard`, 57 of 57 cases
+- Provenance completeness (`metric-provenance-completeness`): Share of latest results with a clean commit, a case hash, cost and tokens, run through shipped code.: leader `live_harness`, 29 of 29 cases
+- Promotion correctness (`metric-promotion-correctness`): Measures whether a clear winner is promoted only on current, comparable, verified results and only where the policy allows it.: leader `live_promote`, 17 of 17 cases
+- Decisions backed by current results (`metric-decisions-backed-by-current-results`): Measures the share of selection decisions that cited a current result, and the spend per decision.: leader `live_checker`, 16 of 16 cases
+- Case discrimination (`metric-case-discrimination`): Share of solutions with a single implementation whose naive baselines all fail the cases. One test proves each baseline fails its cases; the share itself is not reported by a run.
+- Staleness precision (`metric-staleness-precision`): Measures, over a fixture of commits to a small repository with several components, whether each rule keeps a result whose measured code changed (false-fresh, a hard fail) and how often it calls a result stale when nothing it measures changed (false-stale).: leader `import_closure`, 46 of 55 cases
+- Public evidence graded (`metric-public-evidence`): Measures whether a public result that bears on a candidate implementation is found and graded before a paid measurement is made.: leader `graded`, 11 of 11 cases
 
 ## Where to go next
 
@@ -100,14 +100,14 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- Measurements untrusted (`prob-measurements-untrusted`)
-- Simulated arm shows a false loss (`prob-simulated-arm-false-loss`)
-- One run decides a ranking (`prob-one-run-decides-a-ranking`)
-- Any lead replaces the selected arm (`prob-any-lead-replaces-the-selected-arm`)
-- Evaluation detached from shipped code (`prob-evaluation-detached-from-shipped-code`)
-- Winner not adopted (`prob-winner-not-adopted`)
-- Metrics run at the wrong time (`prob-metrics-run-at-the-wrong-time`)
-- Results called stale when what they measure did not change (`prob-results-stale-when-nothing-measured-changed`)
+- Measurements untrusted (`prob-measurements-untrusted`): A number recorded on uncommitted code, on a different case set, typed by hand, or copied into prose that goes stale looks like evidence but cannot be reproduced. Two numbers from different conditions get compared as if they were alike.
+- Simulated arm shows a false loss (`prob-simulated-arm-false-loss`): An arm that meters a deterministic stand-in for a model counts the calls a real model would make at no cost. It is recorded with an unknown model and cost, so the harness skips it as paid and the ranking rates a free rival cheaper than a cost that is merely unknown, reporting a loss that is not real.
+- One run decides a ranking (`prob-one-run-decides-a-ranking`): An arm that is run again and again has several results on the same cases and the same code, and the ranking reads only the newest, so a lucky or unlucky last run decides which arm leads and a record of the repeats changes nothing.
+- Any lead replaces the selected arm (`prob-any-lead-replaces-the-selected-arm`): The cascade ranks arms by the pooled score alone, so an arm one case ahead of the selected one replaces it even when that lead is within noise and the selected arm is cheaper, and a metric cannot say what lead is enough, for the whole metric or for a part of its cases.
+- Evaluation detached from shipped code (`prob-evaluation-detached-from-shipped-code`): Evaluations built beside production code test copies, stubs or scripts of their own, so their results describe something that does not run.
+- Winner not adopted (`prob-winner-not-adopted`): A rival that clearly beats the selected implementation on the solution's own metric stays unadopted until someone notices and edits the selection, the metric's command and the record of why, by hand.
+- Metrics run at the wrong time (`prob-metrics-run-at-the-wrong-time`): Results are stale when a choice depends on them, or paid runs happen with no decision behind them, so people either decide on numbers that no longer describe the code or stop running the metrics at all.
+- Results called stale when what they measure did not change (`prob-results-stale-when-nothing-measured-changed`): A recorded result is called stale when any file of the repository's measured code changed, so every component's metrics are re-run after every commit although what most of them measure did not change. The reruns cost time and money, and people learn to ignore the staleness test or to stop running metrics.
 
 ### Ideals
 
@@ -119,14 +119,14 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Keep a Metric Record | `keep-metric-record` | Library modules (`library-modules`) | Metric record kept |
-| Implementation Leaderboard | `leaderboard` | Margin leaderboard (`margin-leaderboard`) | Ranking correctness |
-| Measurement Harness | `measurement-harness` | Component harness (`component-harness`) | Provenance completeness |
-| Promote the Winner | `promote-the-winner` | Promotion on the leaderboard's verdict (`margin-promotion`) | Promotion correctness |
-| When Metrics Are Run | `when-metrics-are-run` | On a decision (`on-a-decision`) | Decisions backed by current results |
-| Discriminating Cases | `discriminating-cases` | Broken baselines (`broken-baselines`) | Case discrimination |
-| Know What a Result Measures | `know-what-a-result-measures` | Import closure (`import_closure`) | Staleness precision |
-| Grade Public Evidence | `public-evidence` | Letter grades by weighted evidence (`graded`) | Public evidence graded |
+| Keep a Metric Record: Find the solution a request serves and its next milestone, read the metric with a bounded meter before and after the work, and keep the readings as rows in a ledger that the worker's own claims can sit beside. | `keep-metric-record` | Library modules (`library-modules`) | Metric record kept |
+| Implementation Leaderboard: Compare the recorded scores of the implementations on the same cases and call a winner only when the gap is beyond the noise. | `leaderboard` | Margin leaderboard (`margin-leaderboard`) | Ranking correctness |
+| Measurement Harness: Drive the shipped implementation over fixed cases and record each score with its commit, case hash, cost and tokens under a call budget. | `measurement-harness` | Component harness (`component-harness`) | Provenance completeness |
+| Promote the Winner: Switch the selection only on current, comparable, verified results beyond the noise, and otherwise propose the exact change. | `promote-the-winner` | Promotion on the leaderboard's verdict (`margin-promotion`) | Promotion correctness |
+| When Metrics Are Run: Set for each metric its stages, a call budget, who approves the spend and what makes its result stale, and run it when what it would teach is worth its cost; a stale result informs and orders no run. | `when-metrics-are-run` | On a decision (`on-a-decision`) | Decisions backed by current results |
+| Discriminating Cases: Write deliberately naive implementations and show that each one fails the cases. | `discriminating-cases` | Broken baselines (`broken-baselines`) | Case discrimination |
+| Know What a Result Measures: Compare the files changed since a result's commit with the files that result's arm measures (its own code, never test files, shared fixtures or another arm's code), and name the changed file and the component that owns it; a result whose measured files cannot be told apart counts every measured file, so it is never silently fresh. | `know-what-a-result-measures` | Import closure (`import_closure`) | Staleness precision |
+| Grade Public Evidence: Group each reported number by measure and comparator, score its source, independence, method, sample, benchmark status, age and confounds, cap the letter by what the sources are, and raise or lower it when sources agree or contradict. | `public-evidence` | Letter grades by weighted evidence (`graded`) | Public evidence graded |
 
 ### Implementations
 
@@ -154,14 +154,14 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Metrics
 
-- Metric record kept (`metric-keep-metric-record`): `esoi run keep_metric_record --impl live_record`
-- Ranking correctness (`metric-ranking-correctness`): `esoi run rank_implementations --impl live_leaderboard`
-- Provenance completeness (`metric-provenance-completeness`): `esoi run measure_implementations --impl live_harness`
-- Promotion correctness (`metric-promotion-correctness`): `esoi run promote_the_winner --impl live_promote`
-- Decisions backed by current results (`metric-decisions-backed-by-current-results`): `esoi run know_stale_results --impl live_checker`
-- Case discrimination (`metric-case-discrimination`): `none`
-- Staleness precision (`metric-staleness-precision`): `esoi run staleness_precision --impl repo_wide; esoi run staleness_precision --impl component_paths; esoi run staleness_precision --impl import_closure`
-- Public evidence graded (`metric-public-evidence`): `esoi run public_evidence --impl graded`
+- Metric record kept (`metric-keep-metric-record`): Measures whether a piece of work records its metric before and after, as rows in the results log pinned to the commit, so the change can be judged later.; `esoi run keep_metric_record --impl live_record`
+- Ranking correctness (`metric-ranking-correctness`): Share of pinned result sets where the leaderboard's verdict matches the known right verdict, including ties and different case sets.; `esoi run rank_implementations --impl live_leaderboard`
+- Provenance completeness (`metric-provenance-completeness`): Share of latest results with a clean commit, a case hash, cost and tokens, run through shipped code.; `esoi run measure_implementations --impl live_harness`
+- Promotion correctness (`metric-promotion-correctness`): Measures whether a clear winner is promoted only on current, comparable, verified results and only where the policy allows it.; `esoi run promote_the_winner --impl live_promote`
+- Decisions backed by current results (`metric-decisions-backed-by-current-results`): Measures the share of selection decisions that cited a current result, and the spend per decision.; `esoi run know_stale_results --impl live_checker`
+- Case discrimination (`metric-case-discrimination`): Share of solutions with a single implementation whose naive baselines all fail the cases. One test proves each baseline fails its cases; the share itself is not reported by a run.; `none`
+- Staleness precision (`metric-staleness-precision`): Measures, over a fixture of commits to a small repository with several components, whether each rule keeps a result whose measured code changed (false-fresh, a hard fail) and how often it calls a result stale when nothing it measures changed (false-stale).; `esoi run staleness_precision --impl repo_wide; esoi run staleness_precision --impl component_paths; esoi run staleness_precision --impl import_closure`
+- Public evidence graded (`metric-public-evidence`): Measures whether a public result that bears on a candidate implementation is found and graded before a paid measurement is made.; `esoi run public_evidence --impl graded`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

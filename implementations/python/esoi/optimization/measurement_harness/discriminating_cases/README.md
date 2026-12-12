@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Case discrimination (`metric-case-discrimination`)
+- Case discrimination (`metric-case-discrimination`): Share of solutions with a single implementation whose naive baselines all fail the cases. One test proves each baseline fails its cases; the share itself is not reported by a run.
 
 ## Where to go next
 

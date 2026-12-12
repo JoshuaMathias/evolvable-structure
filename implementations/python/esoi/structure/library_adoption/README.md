@@ -31,11 +31,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Adoption clarity (`metric-adoption-clarity`)
+- Adoption clarity (`metric-adoption-clarity`): Whether a reader can tell, for each solution of an adopting repository, if it is adopted, specialized or its own, and whether no adopted solution restates its library.
 
 ## Problems
 
-- Copies of a library's solutions in an application (`prob-copied-library-solutions`)
+- Copies of a library's solutions in an application (`prob-copied-library-solutions`): An application that needs jobs a shared library already defines tends to copy the library's solution records into its own. The copies carry their own vision, problems and ideals, so one job is described in two places in different words, the application's structure grows by every copy (one application of this kind held about seventy-four solution records, many restating its hub's), and a change in the library does not reach the copies.
 
 ## Ideals
 

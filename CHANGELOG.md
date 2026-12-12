@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Template version 8, from the author's SKILL.md edit of 2026-12-12:
+  - **One-liner.** `(one-liner)` marks each type's one-liner: intent `vision_statement`, problem `description`, ideal `principle`, solution `approach` and metric `purpose`.
+    - The template keeps it as the new `one_liner` column of `esoi_template.csv`, and `esoi.structure.intent_registry.one_liner` is the one place that reads it.
+    - Every list of records (generated READMEs, the search index summary, S36) shows `Name: <one-liner>`.
+    - The generated templates add the guidance to keep that field to a single short sentence. It is guidance for the writer, never a length check.
+  - **Limitations.** A metric's `disadvantages` field is renamed `limitations`. `esoi fields rename --apply` renames the column, and a row that still has `disadvantages` reads as `limitations`.
+  - **Shared fields.** A metric's `name` and `purpose` are the solution's fields. The template records this as `same_as` instead of keeping a copy, and `template.shared_definition` resolves it.
+  - **Ideal before Solution.** The order of the types now puts Ideal before Solution, in the template, the generated pages and the review tracker's tabs.
+  - **Ideal principle.** The ideal's principle question now asks for "an assumed truth or moral".
+  - **Opening.** The skill's opening now calls ESOI "a design framework for pragmatic understanding". The quoted page and the bundled skill copies are re-synced.
+
 - The `specification-quality` named scale and its root metric `metric-specification-quality` rate any specification record at tier 1 (the three `-fit` metrics now name it as their parent). `esoi.specification_brief`, `esoi.rate_specification` and `esoi.specification_passes` are the entry points of the new Specification Writing solution.
 
 ## 0.14.0 (2026-12-12)

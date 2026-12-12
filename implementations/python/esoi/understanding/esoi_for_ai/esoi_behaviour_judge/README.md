@@ -36,11 +36,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Judge agreement (`metric-esoi-judge-agreement`): leader `regex_only`, 100 of 100 cases
+- Judge agreement (`metric-esoi-judge-agreement`): Agreement of a judge's verdicts with labelled replies, with false passes and false fails counted apart and the share of labels that are a person's. (leader `regex_only`, 100 of 100 cases)
 
 ## Problems
 
-- Behaviour verdicts uncalibrated (`prob-behaviour-verdicts-uncalibrated`)
+- Behaviour verdicts uncalibrated (`prob-behaviour-verdicts-uncalibrated`): A model that grades whether a reply acts by the principles can disagree with the people whose intent the principles express, can favour its own phrasing when it wrote the reply, and can pass a reply that uses the right words while doing the opposite. How far it disagrees is seldom measured, so a score built on its verdicts looks like evidence but may measure the judge.
 
 ## Ideals
 

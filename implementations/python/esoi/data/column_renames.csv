@@ -7,3 +7,4 @@ problems.csv,,constraints
 problems.csv,existing_attempts,workarounds
 solutions.csv,port,interface_name
 implementations.csv,path,filepath
+metrics.csv,disadvantages,limitations

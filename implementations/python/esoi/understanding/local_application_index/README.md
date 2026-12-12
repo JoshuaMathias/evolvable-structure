@@ -36,11 +36,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Local index lookup cases (`metric-local-index-lookup`): leader `live_index`, 10 of 10 cases
+- Local index lookup cases (`metric-local-index-lookup`): Measures whether a lookup finds the project, its first file and its relations for a world of projects the guidance never named. (leader `live_index`, 10 of 10 cases)
 
 ## Problems
 
-- Applied structure is rediscovered (`prob-applied-structure-is-rediscovered`)
+- Applied structure is rediscovered (`prob-applied-structure-is-rediscovered`): Where ESOI is already applied, how those projects relate and where to look in each is rediscovered in every session.
 
 ## Ideals
 

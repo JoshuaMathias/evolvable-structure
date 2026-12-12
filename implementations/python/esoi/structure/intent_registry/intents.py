@@ -3,7 +3,7 @@
 An intent is a folder. The top intent is why the project exists, in the project's own words (a project's top intent is
 custom to it: for one repository it is the purpose of that repository, not ESOI); the configured folder only holds it. A sub-intent is a subfolder that holds its
 own ``intent.csv`` and so lies inside its parent's folder. Each intent folder holds the five specification files
-(``problems.csv``, ``solutions.csv``, ``implementations.csv``, ``ideals.csv``, ``metrics.csv``) and optionally
+(``problems.csv``, ``ideals.csv``, ``solutions.csv``, ``implementations.csv``, ``metrics.csv``) and optionally
 ``components.csv`` and ``waivers.csv``. Record ids are unique across the whole tree, so a link in one intent may name
 a record in another, and the rules read every intent's records as one set. A folder without an ``intent.csv`` (a
 generated ``tracker/``, say) is not an intent.

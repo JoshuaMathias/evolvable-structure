@@ -94,7 +94,7 @@ def baseline_repo(dest: Path) -> Path:
     rows, cols = read_rows(path), read_header(path)
     rows.append({**{col: "" for col in cols}, "metric_id": "purpose-met", "name": "Purpose met",
                  "purpose": "Ensure the greetings the project sends are the ones it meant to send.",
-                     "disadvantages": "It is reviewed by hand, so it sees only what the reviewer looks at.",
+                     "limitations": "It is reviewed by hand, so it sees only what the reviewer looks at.",
                  "record": "Reviewed by hand; no run measures it yet.", "solution_ids": "project-purpose"})
     path.write_text(csv_text(cols, rows))
     toml = (root / "esoi.toml").read_text().replace('layers = ["core"]', 'layers = ["core", "adapters"]')

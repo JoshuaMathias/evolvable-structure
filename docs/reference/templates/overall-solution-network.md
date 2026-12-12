@@ -12,7 +12,7 @@ Write each item as a heading with the id and a short title, then one bullet per 
 
 ### P1 Short title
 - **What's a phrase that would remind you of this problem?** <!-- Name -->
-- **What is the problem?** <!-- Description -->
+- **What is the problem? (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)** <!-- Description -->
 - **Who or what has the problem?** <!-- Who has it -->
 - **Why does this problem matter and what is the size or degree of impact?** <!-- Significance -->
 - **Why was the problem not already resolved?** <!-- Impediment -->
@@ -24,7 +24,7 @@ Write each item as a heading with the id and a short title, then one bullet per 
 
 ### I1 Short title
 - **What's a combined noun with adjective that represents the ideal's direction of interest?** <!-- Name -->
-- **What does this ideal ask for? Can be worded as a command, standard, or policy.** <!-- Principle -->
+- **What does this ideal ask for, which serves as an assumed truth or moral? Can be worded as a command, standard, or policy. (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)** <!-- Principle -->
 - **Describe what it would be like to experience this ideal.** <!-- State description -->
 - **How would you know this ideal is reached?** <!-- Hints of measurement -->
 - **Opposes:** <!-- problem ids -->
@@ -35,7 +35,7 @@ Write each item as a heading with the id and a short title, then one bullet per 
 - **What's a name that describes the type of solution it is?** <!-- Name -->
 - **What is the solution's unique value proposition, which justifies its existence? (Consider how it differs from other solutions, without explicitly stating anything about other solutions)** <!-- Description -->
 - **An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant.** <!-- Purpose -->
-- **An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility).** <!-- Approach -->
+- **An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)** <!-- Approach -->
 - **What question would prompt the user to choose an implementation of the solution's Approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation.** <!-- Application question -->
 - **What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope)** <!-- Out of scope -->
 - **What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value of one or more metrics, which doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed.** <!-- Milestones -->
@@ -63,9 +63,9 @@ Write each item as a heading with the id and a short title, then one bullet per 
 
 ### M1 Short title
 - **What's a name that clarifies what is being measured?** <!-- Name -->
-- **A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure.** <!-- Purpose -->
+- **A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)** <!-- Purpose -->
 - **What is recorded as the metric to compare implementations?** <!-- Record -->
-- **What can the metric not see, or what could it reward wrongly?** <!-- Disadvantages -->
+- **What can the metric not see, or what could it reward wrongly?** <!-- Limitations -->
 - **If specified, this ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional.** <!-- Cascading conditionals -->
 - **When do metrics need to be rerun? Never by default, and ESOI projects can have a default which individual metrics can override.** <!-- Expiration -->
 - **Measures:** <!-- solution ids -->

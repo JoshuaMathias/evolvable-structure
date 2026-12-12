@@ -2,7 +2,7 @@
 
 # When metrics are run (policy template)
 
-A Metric is what gets run, and when to run it is itself a solution: it has a problem, ideals, alternative implementations and a metric of its own. Record yours as a small ESOI network that the repository's other records link to. Nothing here adds a field to the intent template: timing is not a field of the Metric template (name, purpose, record, disadvantages), so it lives in the solution that governs the metrics.
+A Metric is what gets run, and when to run it is itself a solution: it has a problem, ideals, alternative implementations and a metric of its own. Record yours as a small ESOI network that the repository's other records link to. Nothing here adds a field to the intent template: timing is not a field of the Metric template (name, purpose, record, limitations), so it lives in the solution that governs the metrics.
 
 Read [when-metrics-are-run.md](../../explanation/when-metrics-are-run.md) first.
 
@@ -38,7 +38,7 @@ For this policy: Which Metric records it governs, and which runs it deliberately
 
 ### Approach
 
-_An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility)._
+_An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)_
 
 <!-- your answer -->
 

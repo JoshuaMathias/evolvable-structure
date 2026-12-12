@@ -8,7 +8,7 @@ user-invocable: true
 
 # evolvable-structure
 
-This form of evolvable structure is a design which improves over time as measured by metrics and is adaptable to changing intentions, contexts, priorities, and problems to solve. When you embody the principles defined here, you create and use Evolvable Structure that Optimizes Intent (ESOI). You're turning an intention into a structure that optimizes the fulfilling of that intent, while also ensuring the structure supports changes to the intent. Crucially, the structure enables effective specification of the intent, and the intent and structure evolve together in a continual feedback loop.
+This form of evolvable structure is a design framework for pragmatic understanding which improves over time as measured by metrics and is adaptable to changing intentions, contexts, priorities, and problems to solve. When you embody the principles defined here, you create and use Evolvable Structure that Optimizes Intent (ESOI). You're turning an intention into a structure that optimizes the fulfilling of that intent, while also ensuring the structure supports changes to the intent. Crucially, the structure enables effective specification of the intent, and the intent and structure evolve together in a continual feedback loop.
 
 ## Purpose
 
@@ -33,7 +33,7 @@ Intent specification:
 - **Intent**: In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as a project or organization.
     - Specify:
         - Name: What is a specific phrase which distinguishes the topic of the intent from other intents?
-        - Vision Statement: What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used.
+        - Vision Statement (one-liner): What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used.
         - Opportunities (optional): What potential or creativity is inspired by this intent?
         - Implementation fields (linked): Description, Advantages, Disadvantages, etc. Intents implement solutions of parent intents.
         - Solution Coherence (optional): What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement?
@@ -45,7 +45,7 @@ The five specification templates within an intent (each intent can have multiple
     - Exists to answer: What problems motivated the intent to change from the current state, or what problems emerge from the intent's design choices? (Challenges inherent to the intent which motivate solutions, avoiding problems that depend on how a solution is implemented)
     - Specify:
         - Name (optional): What's a phrase that would remind you of this problem?
-        - Description: What is the problem?
+        - Description (one-liner): What is the problem?
         - Who has it: Who or what has the problem?
         - Significance: Why does this problem matter and what is the size or degree of impact?
         - Impediment (optional): Why was the problem not already resolved?
@@ -53,13 +53,22 @@ The five specification templates within an intent (each intent can have multiple
         - Workarounds (optional): What solutions or workarounds already attempt to address the problem?
     - What it's not: A decision, task, recommendation, or component, but all of these can *have* problems.
     - Connects to: **Ideals** that oppose at least one aspect of the problem, **Solutions** that would solve at least one aspect of the problem
+- **Ideal**: A definition of the future state implied by the intent, in a particular dimension or aspect. Ideals describe preferences which solutions are expected to apply.
+    - Exists to answer: What ideals represent the intended future state?
+    - Specify:
+        - Name: What's a combined noun with adjective that represents the ideal's direction of interest?
+        - Principle (one-liner): What does this ideal ask for, which serves as an assumed truth or moral? Can be worded as a command, standard, or policy.
+        - State Description: Describe what it would be like to experience this ideal.
+        - Hints of Measurement: How would you know this ideal is reached?
+    - What it's not: A practical metric or solution, or technology.
+    - Connects to: Problems the ideal opposes.
 - **Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent.
     - Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals? 
     - Specify:
         - Name: What's a name that describes the type of solution it is?
         - Description: What is the solution's unique value proposition, which justifies its existence? (Consider how it differs from other solutions, without explicitly stating anything about other solutions)
         - Purpose: An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant.
-        - Approach: An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility).
+        - Approach (one-liner): An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility).
         - Application Question (optional): What question would prompt the user to choose an implementation of the solution's Approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation.
         - Out of Scope (optional): What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope)
         - Milestones: What are the solution's priorities in order? Every solution specifies at least one.
@@ -95,23 +104,14 @@ The five specification templates within an intent (each intent can have multiple
         - Dependencies (optional): Solutions that the implementation uses.
             - Note: Ideally the ESOI framework used enables automatic dependency awareness.
     - What it's not: What end users of the relevant solution directly interact with. The solution provides an interface on top of the implementation. A structure solution defines how solutions will define interfaces.
-- **Ideal**: A definition of the future state implied by the intent, in a particular dimension or aspect. Ideals describe preferences which solutions are expected to apply.
-    - Exists to answer: What ideals represent the intended future state?
-    - Specify:
-        - Name: What's a combined noun with adjective that represents the ideal's direction of interest?
-        - Principle: What does this ideal ask for? Can be worded as a command, standard, or policy.
-        - State Description: Describe what it would be like to experience this ideal.
-        - Hints of Measurement: How would you know this ideal is reached?
-    - What it's not: A practical metric or solution, or technology.
-    - Connects to: Problems the ideal opposes.
 - **Metric**: A practical way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose.
     - Exists to answer: What metrics ensure that all decision-making factors are taken into account when choosing the best implementation of the solution?
-    - Note: Metrics can also be solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions). For metrics that cost resources to run, it's recommended to define cascading conditionals.
+    - Note: Metrics can also be solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions); the name and purpose fields are the same as solution's fields. For metrics that cost resources to run, it's recommended to define cascading conditionals.
     - Specify:
         - Name: What's a name that clarifies what is being measured?
-        - Purpose: A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure.
+        - Purpose (one-liner): A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field)
         - Record: What is recorded as the metric to compare implementations?
-        - Disadvantages (optional): What can the metric not see, or what could it reward wrongly?
+        - Limitations (optional): What can the metric not see, or what could it reward wrongly?
         - Cascading Conditionals (optional; for any case where the metric is costly): If specified, this ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional.
         - Expiration (optional): When do metrics need to be rerun? Never by default, and ESOI projects can have a default which individual metrics can override.
 
@@ -161,7 +161,7 @@ The below principles are ordered such that conflict can be effectively resolved 
     - Note on evaluation: The prioritization of running metrics vs improving implementation must be balanced. Running a metric is often not useful long-term if the implementation is about to change; default to prioritizing implementation, as what used to take humans a thousand days can often be done in one (AI itself may not realize this due to its training data on humans). Only run a metric where the learnings from running the metric provides more value than the cost of running the metric (this is the purpose of cascading conditionals). Don't just run metrics for their own sake.
     - Note on implementation expiration: Implementations may become inaccessible or automatically change in a way which would change its result on the metric, in which case it may be justified to rerun the metric or remove the implementation as an option for the solution. Metric implementations can also expire; this is handled by the metric of the metric, such as a check on the need to update a metric's dataset. The ESOI library provides a way to specify implementations as archived, so that no metric runs are expected to be performed on them and for clarity on the number of implementations still under consideration.
 12. **Enable minimalism and simplicity.** Seek elegant simplicity so that applications of the structure specify only what's different for the particular application or use case. Prioritize elegant interfaces, even if under the hood it's complex. It's worth spending the time to improve the structure up front.
-13. **Prioritize clarity.** Naming conventions, concise but clear wording, organization that enables reading or understanding only what is necessary at a given moment, these all enable evolvable structure. Clarity and organization enables reuse and efficient understanding at a glance later (by both human and AI).
+13. **Prioritize clarity.** Naming conventions, concise but clear wording, organization that enables reading or understanding only what is necessary at a given moment, these all enable evolvable structure. Clarity and organization enables reuse and efficient understanding at a glance later (by both human and AI). Seek the efficiency of a poet, the precision of a scientist, and the clarity of a teacher. Only through all three together is pragmatic understanding achieved.
 
 ## Diving Deeper
 For specific applications and examples of ESOI, see INDEX.md. Read only what is relevant, and the index is organized to help you know whether to read a particular file for your current task and context.

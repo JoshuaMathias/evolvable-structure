@@ -58,7 +58,7 @@ meant for a solution that is technology).
 | Column | Required | Question |
 |---|---|---|
 | `name` | yes | What is a specific phrase which distinguishes the topic of the intent from other intents? |
-| `vision_statement` | yes | What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. |
+| `vision_statement` | yes | What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.) |
 | `opportunities` | no | What potential or creativity is inspired by this intent? |
 | `solution_coherence` | no | What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement? |
 | `solution_diagram` | no | How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction? |
@@ -70,7 +70,7 @@ What it is not: A general category like "parenting" or "career." An intent is al
 | Column | Required | Question |
 |---|---|---|
 | `name` | no | What's a phrase that would remind you of this problem? |
-| `description` | yes | What is the problem? |
+| `description` | yes | What is the problem? (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.) |
 | `who_has_it` | yes | Who or what has the problem? |
 | `significance` | yes | Why does this problem matter and what is the size or degree of impact? |
 | `impediment` | no | Why was the problem not already resolved? |
@@ -81,6 +81,19 @@ What it is not: A decision, task, recommendation, or component, but all of these
 
 Connects to: Ideals that oppose at least one aspect of the problem, Solutions that would solve at least one aspect of the problem
 
+**Ideal**: A definition of the future state implied by the intent, in a particular dimension or aspect. Ideals describe preferences which solutions are expected to apply. Exists to answer: What ideals represent the intended future state?
+
+| Column | Required | Question |
+|---|---|---|
+| `name` | yes | What's a combined noun with adjective that represents the ideal's direction of interest? |
+| `principle` | yes | What does this ideal ask for, which serves as an assumed truth or moral? Can be worded as a command, standard, or policy. (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.) |
+| `state_description` | yes | Describe what it would be like to experience this ideal. |
+| `hints_of_measurement` | yes | How would you know this ideal is reached? |
+
+What it is not: A practical metric or solution, or technology.
+
+Connects to: Problems the ideal opposes.
+
 **Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent. Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals?
 
 | Column | Required | Question |
@@ -88,7 +101,7 @@ Connects to: Ideals that oppose at least one aspect of the problem, Solutions th
 | `name` | yes | What's a name that describes the type of solution it is? |
 | `description` | yes | What is the solution's unique value proposition, which justifies its existence? (Consider how it differs from other solutions, without explicitly stating anything about other solutions) |
 | `purpose` | yes | An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant. |
-| `approach` | yes | An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). |
+| `approach` | yes | An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.) |
 | `application_question` | no | What question would prompt the user to choose an implementation of the solution's Approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation. |
 | `out_of_scope` | no | What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope) |
 | `milestones` | yes | What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value of one or more metrics, which doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed. |
@@ -117,27 +130,14 @@ Connects to: Implementations that build what the solution defines, Metrics that 
 
 What it is not: What end users of the relevant solution directly interact with. The solution provides an interface on top of the implementation. A structure solution defines how solutions will define interfaces.
 
-**Ideal**: A definition of the future state implied by the intent, in a particular dimension or aspect. Ideals describe preferences which solutions are expected to apply. Exists to answer: What ideals represent the intended future state?
-
-| Column | Required | Question |
-|---|---|---|
-| `name` | yes | What's a combined noun with adjective that represents the ideal's direction of interest? |
-| `principle` | yes | What does this ideal ask for? Can be worded as a command, standard, or policy. |
-| `state_description` | yes | Describe what it would be like to experience this ideal. |
-| `hints_of_measurement` | yes | How would you know this ideal is reached? |
-
-What it is not: A practical metric or solution, or technology.
-
-Connects to: Problems the ideal opposes.
-
-**Metric**: A practical way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose. Exists to answer: What metrics ensure that all decision-making factors are taken into account when choosing the best implementation of the solution? Note: Metrics can also be solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions). For metrics that cost resources to run, it's recommended to define cascading conditionals.
+**Metric**: A practical way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose. Exists to answer: What metrics ensure that all decision-making factors are taken into account when choosing the best implementation of the solution? Note: Metrics can also be solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions); the name and purpose fields are the same as solution's fields. For metrics that cost resources to run, it's recommended to define cascading conditionals.
 
 | Column | Required | Question |
 |---|---|---|
 | `name` | yes | What's a name that clarifies what is being measured? |
-| `purpose` | yes | A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. |
+| `purpose` | yes | A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.) |
 | `record` | yes | What is recorded as the metric to compare implementations? |
-| `disadvantages` | no | What can the metric not see, or what could it reward wrongly? |
+| `limitations` | no | What can the metric not see, or what could it reward wrongly? |
 | `cascading_conditionals` | no | If specified, this ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional. |
 | `expiration` | no | When do metrics need to be rerun? Never by default, and ESOI projects can have a default which individual metrics can override. |
 

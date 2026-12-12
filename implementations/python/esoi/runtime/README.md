@@ -35,9 +35,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Assemble Parts by Name | `assemble-by-name` | `esoi.run("assemble-by-name", 'structure-check')` | Dependency-ordered assembler (`assembler`) | Assembly by name cases |
-| Consumer Check | `consumer-check` | `esoi.run("consumer-check", 'esoi')` | Consumer command (`consumer-command`) | Consumer soundness |
-| Implementation Selection | `implementation-selection` | `esoi.run("implementation-selection", 'structure-check')` | Declarations in code (`declarations`) | Resolution correctness |
+| Assemble Parts by Name: Validate each name against the solution's listed implementations, load only modules that a record names, resolve each part through the cascade of explicit name, selections, environment, lock and package default, and build the parts in dependency order. | `assemble-by-name` | `esoi.run("assemble-by-name", 'structure-check')` | Dependency-ordered assembler (`assembler`) | Assembly by name cases |
+| Consumer Check: Map each integration point to a library solution, score the consumer's stores with the library's cases, and report how far its pinned version trails. | `consumer-check` | `esoi.run("consumer-check", 'esoi')` | Consumer command (`consumer-command`) | Consumer soundness |
+| Implementation Selection: Resolve the implementation from a per-call name, an override, an environment setting, the lock or the recorded default, through declarations in code with one cascade or through a selection table, and refuse an unknown name by listing the valid choices. | `implementation-selection` | `esoi.run("implementation-selection", 'structure-check')` | Declarations in code (`declarations`) | Resolution correctness |
 
 ## Problems and ideals
 
@@ -45,7 +45,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 - Swappable needs ceremony (`prob-swappable-needs-ceremony`): Making a part swappable takes a port class, a table entry with an import path for every alternative, a wrapper file to measure each one, and edits wherever the choice is made, so many parts are left fixed.
 - Embedding soundness unknown (`prob-embedding-soundness-unknown`): A system builds on a library's solutions with its own stores and prompts, but cannot see which library solution each of its parts serves, whether its parts meet the library's own cases, or how far its pinned version lags.
-- Selection default kept twice (`prob-selection-default-kept-twice`): The default implementation of a solution is written in the selection table and again in the records, and only a check holds the two equal.
+- Selection default kept twice (`prob-selection-default-kept-twice`): The default implementation of a solution is written in the selection table and again in the records, and only a check holds the two equal. Choosing a winner means editing both, and a mismatch fails the build.
 
 **Ideals**
 
@@ -53,9 +53,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Assembly by name cases (`metric-assemble-by-name`): leader `live_assembler`, 41 of 41 cases
-- Consumer soundness (`metric-consumer-soundness`): leader `live_consumer_check`, 22 of 22 cases
-- Resolution correctness (`metric-resolution-correctness`): leader `live_selector`, 32 of 32 cases
+- Assembly by name cases (`metric-assemble-by-name`): Measures whether the assembler builds parts by validated name as its solution defines, and refuses what it must refuse.: leader `live_assembler`, 41 of 41 cases
+- Consumer soundness (`metric-consumer-soundness`): Unmapped integration points, consumer stores not scored by the library's cases, and commits of pin lag.: leader `live_consumer_check`, 22 of 22 cases
+- Resolution correctness (`metric-resolution-correctness`): Share of selection cases (name, override, default, typo, every listed implementation) that resolve as specified. No run measures the solution itself; its chosen implementation is measured through runtime-selection in the esoi-runtime intent.: leader `live_selector`, 32 of 32 cases
 
 ## Where to go next
 
@@ -71,9 +71,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- Swappable needs ceremony (`prob-swappable-needs-ceremony`)
-- Embedding soundness unknown (`prob-embedding-soundness-unknown`)
-- Selection default kept twice (`prob-selection-default-kept-twice`)
+- Swappable needs ceremony (`prob-swappable-needs-ceremony`): Making a part swappable takes a port class, a table entry with an import path for every alternative, a wrapper file to measure each one, and edits wherever the choice is made, so many parts are left fixed.
+- Embedding soundness unknown (`prob-embedding-soundness-unknown`): A system builds on a library's solutions with its own stores and prompts, but cannot see which library solution each of its parts serves, whether its parts meet the library's own cases, or how far its pinned version lags.
+- Selection default kept twice (`prob-selection-default-kept-twice`): The default implementation of a solution is written in the selection table and again in the records, and only a check holds the two equal. Choosing a winner means editing both, and a mismatch fails the build.
 
 ### Ideals
 
@@ -83,9 +83,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Assemble Parts by Name | `assemble-by-name` | Dependency-ordered assembler (`assembler`) | Assembly by name cases |
-| Consumer Check | `consumer-check` | Consumer command (`consumer-command`) | Consumer soundness |
-| Implementation Selection | `implementation-selection` | Declarations in code (`declarations`) | Resolution correctness |
+| Assemble Parts by Name: Validate each name against the solution's listed implementations, load only modules that a record names, resolve each part through the cascade of explicit name, selections, environment, lock and package default, and build the parts in dependency order. | `assemble-by-name` | Dependency-ordered assembler (`assembler`) | Assembly by name cases |
+| Consumer Check: Map each integration point to a library solution, score the consumer's stores with the library's cases, and report how far its pinned version trails. | `consumer-check` | Consumer command (`consumer-command`) | Consumer soundness |
+| Implementation Selection: Resolve the implementation from a per-call name, an override, an environment setting, the lock or the recorded default, through declarations in code with one cascade or through a selection table, and refuse an unknown name by listing the valid choices. | `implementation-selection` | Declarations in code (`declarations`) | Resolution correctness |
 
 ### Implementations
 
@@ -101,9 +101,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Metrics
 
-- Assembly by name cases (`metric-assemble-by-name`): `esoi run assemble_by_name --impl live_assembler`
-- Consumer soundness (`metric-consumer-soundness`): `esoi run check_a_consumer --impl live_consumer_check`
-- Resolution correctness (`metric-resolution-correctness`): `esoi run select_an_implementation --impl live_selector`
+- Assembly by name cases (`metric-assemble-by-name`): Measures whether the assembler builds parts by validated name as its solution defines, and refuses what it must refuse.; `esoi run assemble_by_name --impl live_assembler`
+- Consumer soundness (`metric-consumer-soundness`): Unmapped integration points, consumer stores not scored by the library's cases, and commits of pin lag.; `esoi run check_a_consumer --impl live_consumer_check`
+- Resolution correctness (`metric-resolution-correctness`): Share of selection cases (name, override, default, typo, every listed implementation) that resolve as specified. No run measures the solution itself; its chosen implementation is measured through runtime-selection in the esoi-runtime intent.; `esoi run select_an_implementation --impl live_selector`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

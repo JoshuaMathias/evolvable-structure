@@ -168,7 +168,7 @@ def test_removed_solution_columns_are_reported_with_where_their_content_goes(cfg
         row.update(metric_kind="eval", invariant_reason="", gap="", action="")
     tables.write_csv(path, cols + ["metric_kind", "invariant_reason", "gap", "action"], rows)
     problems = check(cfg)
-    for old, where in (("metric_kind", "specification"), ("invariant_reason", "purpose"), ("gap", "disadvantages"),
+    for old, where in (("metric_kind", "specification"), ("invariant_reason", "purpose"), ("gap", "limitations"),
                        ("action", "milestones")):
         assert any(p.startswith("R1") and f"removed column `{old}`" in p and where in p for p in problems), old
 

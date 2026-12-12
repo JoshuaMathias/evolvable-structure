@@ -19,7 +19,7 @@ An intent is a folder. Its record is `intent.csv` (one row) and its specificatio
 |---|---|---|
 | `intent_id` | you | A short stable id, unique across the tree. |
 | `name` | you | What is a specific phrase which distinguishes the topic of the intent from other intents? |
-| `vision_statement` | you | What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. |
+| `vision_statement` | you | What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.) |
 | `opportunities` | you | What potential or creativity is inspired by this intent? |
 | `solution_coherence` | you | What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement? |
 | `solution_diagram` | you | How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction? |
@@ -38,4 +38,4 @@ A sub-intent is the implementation of a solution of its parent intent: `implemen
 
 ## When to add a sub-intent
 
-Only when it brings insights on opportunities that do not emerge directly from the parent intent or the solution it implements; its `opportunities` cell states them (see [when to create a sub-intent](../../explanation/when-to-create-a-sub-intent.md)). Risks belong in an implementation's or a metric's disadvantages and uncertainties in the solution's metric, so neither earns a sub-intent alone.
+Only when it brings insights on opportunities that do not emerge directly from the parent intent or the solution it implements; its `opportunities` cell states them (see [when to create a sub-intent](../../explanation/when-to-create-a-sub-intent.md)). Risks belong in an implementation's or a metric's limitations and uncertainties in the solution's metric, so neither earns a sub-intent alone.

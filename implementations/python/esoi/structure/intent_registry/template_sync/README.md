@@ -34,12 +34,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Template agreement (`metric-template-agreement`): leader `live_parser`, 11 of 11 cases
+- Template agreement (`metric-template-agreement`): Whether the registry's fields equal the skill template's fields, and the count of required fields left empty after a refinement. (leader `live_parser`, 11 of 11 cases)
 
 ## Problems
 
-- Template copies drift (`prob-template-copies-drift`)
-- Records lag a template rename (`prob-records-lag-template-renames`)
+- Template copies drift (`prob-template-copies-drift`): The intent template is being refined in the skill, and every registry and checker that copied its fields falls out of date.
+- Records lag a template rename (`prob-records-lag-template-renames`): When the template renames or adds a field, the record files that already exist keep the old column names, so each repository fixes its headers by hand and its checks fail until it does.
 
 ## Ideals
 

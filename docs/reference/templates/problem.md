@@ -18,7 +18,7 @@ _What's a phrase that would remind you of this problem?_
 
 ## Description
 
-_What is the problem?_
+_What is the problem? (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)_
 
 <!-- your answer -->
 

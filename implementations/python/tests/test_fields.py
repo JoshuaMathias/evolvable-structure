@@ -30,7 +30,7 @@ def test_old_rows_load_in_the_new_fields():
     assert sol["purpose"] == "Do it." and sol["out_of_scope"] == "Avoids more." and "scoped_purpose" not in sol
     assert fields.parse_tags(sol["tags"]) == [{"tag": "x", "risk_ids": ["R1"]}]
     met = fields.upgrade_row("metric", {"metric_id": "m", "scoped_purpose": "Counts."})
-    assert met["purpose"] == "Counts." and met["disadvantages"] == ""
+    assert met["purpose"] == "Counts." and met["limitations"] == ""
     current = {"solution_id": "s", "purpose": "Do it."}
     assert fields.upgrade_row("solution", current) is current
 
@@ -45,7 +45,7 @@ def test_migrate_folder_rewrites_in_place(tmp_path):
     assert len(fields.migrate_folder(tmp_path)) == 2
     assert tables.read_header(tmp_path / "solutions.csv") == ["solution_id", "name", "description", "purpose", "approach",
                                                               "out_of_scope", "milestones", "tags"]
-    assert tables.read_header(tmp_path / "metrics.csv") == ["metric_id", "name", "purpose", "record", "disadvantages"]
+    assert tables.read_header(tmp_path / "metrics.csv") == ["metric_id", "name", "purpose", "record", "limitations"]
     assert tables.read_csv(tmp_path / "solutions.csv")[0]["out_of_scope"] == "It avoids more."
     assert fields.migrate_folder(tmp_path) == []
 

@@ -18,7 +18,7 @@ _What's a combined noun with adjective that represents the ideal's direction of 
 
 ## Principle
 
-_What does this ideal ask for? Can be worded as a command, standard, or policy._
+_What does this ideal ask for, which serves as an assumed truth or moral? Can be worded as a command, standard, or policy. (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)_
 
 <!-- your answer -->
 

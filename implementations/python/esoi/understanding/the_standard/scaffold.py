@@ -69,7 +69,7 @@ SAMPLE: Dict[str, Dict[str, str]] = {
         "name": "Greeting pass rate",
         "purpose": "Ensure the greeting keeps the name and the standard form.",
         "record": "Cases passed out of cases run, per implementation, on the same cases.",
-        "disadvantages": "It cannot see whether the greeting suits a person's culture or language."},
+        "limitations": "It cannot see whether the greeting suits a person's culture or language."},
 }
 IMPLEMENTATIONS = {
     "greet": ("Package function", "Formats the name into the standard greeting.", "Simple and matches the house style.",
@@ -113,7 +113,7 @@ STRUCTURE = {
         "name": "Coverage by measured solutions",
         "purpose": "Ensure the structure's building blocks each have a recorded run.",
         "record": "The share of solutions the structure's implementation builds on that have a recorded run.",
-        "disadvantages": "It counts recorded runs, not whether the runs measure anything worth measuring."},
+        "limitations": "It counts recorded runs, not whether the runs measure anything worth measuring."},
 }
 
 CONFIG = '''# esoi configuration for this repository. Every key is optional; see the esoi documentation.

@@ -36,6 +36,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry import intents
 from esoi.runtime.implementation_selection.declare import KINDS
 from esoi.structure.intent_registry.tables import ids
@@ -91,7 +92,7 @@ def declarations(ctx: Context) -> Dict[str, Dict[str, object]]:
     return out
 
 
-TEXT_FIELD = {"problem": "description", "ideal": "principle", "metric": "purpose"}   # the main text field of each record kind
+TEXT_FIELD = {kind: one_liner.field_of(kind) for kind in ("problem", "ideal", "metric")}   # the main text field of each record kind: its one-liner
 MARKER = regex.compile(r"^\s*unconfirmed:\s*(for\b.*\bto confirm\.?)?\s*$", regex.I | regex.S)   # the placeholder the library itself writes
 
 

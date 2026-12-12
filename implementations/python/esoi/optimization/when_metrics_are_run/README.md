@@ -55,11 +55,11 @@ flowchart LR
 
 ## Metrics
 
-- Decisions backed by current results (`metric-decisions-backed-by-current-results`): leader `live_checker`, 16 of 16 cases
+- Decisions backed by current results (`metric-decisions-backed-by-current-results`): Measures the share of selection decisions that cited a current result, and the spend per decision. (leader `live_checker`, 16 of 16 cases)
 
 ## Problems
 
-- Metrics run at the wrong time (`prob-metrics-run-at-the-wrong-time`)
+- Metrics run at the wrong time (`prob-metrics-run-at-the-wrong-time`): Results are stale when a choice depends on them, or paid runs happen with no decision behind them, so people either decide on numbers that no longer describe the code or stop running the metrics at all.
 
 ## Ideals
 

@@ -1,7 +1,7 @@
 # Intents and sub-intents
 
 An **intent** is a container. In the author's words, "An intent is like a folder containing the files of the other five
-specification types": problems, solutions, implementations, ideals and metrics. It has a name and a vision statement in
+specification types": problems, ideals, solutions, implementations and metrics. It has a name and a vision statement in
 present tense (for example "The world is ..."), from the [intent template](../reference/templates/intent.md). The template says what
 it is not: "A general category like "parenting" or "career." An intent is also not an organization itself, rather the
 container of specification that clarifies why the organization exists (as a solution and implementation within an intent)."
@@ -32,7 +32,7 @@ solution, and the check names a file with no solution and a record with no file.
 ```text
 esoi/                       the folder that holds the top intent (the default; `structure/` and `docs/structure/` work when configured)
   intent.csv                its record: name, vision statement
-  problems.csv  solutions.csv  implementations.csv  ideals.csv  metrics.csv
+  problems.csv  ideals.csv  solutions.csv  implementations.csv  metrics.csv
   network.md                optional prose view
   review-sheets/            a sub-intent: a folder named by its intent_id, with its own intent.csv
     intent.csv              its record, plus `implements`

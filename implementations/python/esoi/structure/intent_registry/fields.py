@@ -2,7 +2,7 @@
 
 Solutions: ``scoped_purpose`` is replaced by ``description``, ``purpose``, ``approach`` and ``out_of_scope``; the flat
 ``risk_addressed`` column is replaced by ``risk_ids`` inside each tag. Metrics: ``scoped_purpose`` is renamed ``purpose``
-and ``disadvantages`` is new. The words of the author's SKILL.md define each field; nothing here writes new wording.
+and ``limitations`` is new (first named ``disadvantages``; a metric row that still has that column reads as ``limitations``). The words of the author's SKILL.md define each field; nothing here writes new wording.
 
 Tags in a CSV cell
 ------------------
@@ -43,7 +43,8 @@ Tag = Dict[str, object]
 OLD = "scoped_purpose"
 FLAT_RISK = "risk_addressed"
 NEW_SOLUTION_COLUMNS = ["description", "purpose", "approach", "out_of_scope"]
-NEW_METRIC_COLUMNS = ["purpose", "disadvantages"]
+NEW_METRIC_COLUMNS = ["purpose", "limitations"]
+OLD_LIMITATIONS = "disadvantages"   # the metric's limitations before the skill renamed the field (2026-12-12); read as an alias
 
 
 # ---- tags ---------------------------------------------------------------------------------------------------------
@@ -164,8 +165,8 @@ def split_solution_text(text: str) -> Tuple[str, str]:
 
 
 def split_metric_text(text: str) -> Tuple[str, str]:
-    """``(purpose, disadvantages)`` from an old metric ``scoped_purpose``: a sentence that says what the metric cannot see
-    goes to ``disadvantages``, the rest to ``purpose``. With no such sentence, disadvantages is empty."""
+    """``(purpose, limitations)`` from an old metric ``scoped_purpose``: a sentence that says what the metric cannot see
+    goes to ``limitations``, the rest to ``purpose``. With no such sentence, limitations is empty."""
     purpose: List[str] = []
     blind: List[str] = []
     for sentence in sentences(text):
@@ -179,7 +180,7 @@ def split_old_text(entity: str, out: Row) -> None:
     """Replace the old ``scoped_purpose`` of a row by its split text, never overwriting a new field that already has text."""
     old = out.pop(OLD)
     first, second = (split_solution_text(old) if entity == "solution" else split_metric_text(old))
-    second_key = "out_of_scope" if entity == "solution" else "disadvantages"
+    second_key = "out_of_scope" if entity == "solution" else "limitations"
     if not out.get("purpose", "").strip():
         out["purpose"] = first
     if not out.get(second_key, "").strip():
@@ -203,6 +204,11 @@ def upgrade_row(entity: str, row: Row) -> Row:
     ``scoped_purpose`` gets the split text in the new fields (a new field that already has text is never overwritten) and
     loses ``scoped_purpose``; a flat ``risk_addressed`` is dropped after being attached to the tags when there is exactly one
     tag. Other entities are returned unchanged."""
+    if entity == "metric" and OLD_LIMITATIONS in row:
+        row = dict(row)
+        old = row.pop(OLD_LIMITATIONS)
+        if not (row.get("limitations") or "").strip():
+            row["limitations"] = old
     if entity not in ("solution", "metric") or (OLD not in row and FLAT_RISK not in row):
         return row
     out = dict(row)
@@ -233,7 +239,7 @@ def add_new_columns(entity: str, out: List[str]) -> None:
         return
     for column in NEW_METRIC_COLUMNS:
         if column not in out:
-            out.insert(out.index("record") + 1 if column == "disadvantages" and "record" in out else len(out), column)
+            out.insert(out.index("record") + 1 if column == "limitations" and "record" in out else len(out), column)
 
 
 def migrated_header(entity: str, header: List[str]) -> List[str]:
@@ -256,7 +262,7 @@ def is_current(entity: str, header: List[str]) -> bool:
     """Whether a records file's header already has the current fields and none of the old ones."""
     if OLD in header or FLAT_RISK in header:
         return False
-    needed = NEW_SOLUTION_COLUMNS + ["tags"] if entity == "solution" else ["disadvantages", "purpose"]
+    needed = NEW_SOLUTION_COLUMNS + ["tags"] if entity == "solution" else ["limitations", "purpose"]
     return all(c in header for c in needed)
 
 

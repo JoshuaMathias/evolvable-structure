@@ -8,7 +8,7 @@ This sub-intent is an implementation of the solution `esoi-understanding` of its
 
 ## How the solutions fit together
 
-Understanding is how ESOI reaches the people and agents who apply it. The Standard teaches anyone how a solution is shaped and how a project adopts it, with templates to fill in by hand, and for the order of the work it relies on The ESOI Steps. The Standard also ships the author's skill through Skill Distribution, which publishes a complete public copy that cannot leak or go stale. ESOI Applied to AI Behaviour gives an agent the principles as standing instructions and measures, case by case, whether its replies act on them, asking the ESOI Behaviour Judge to grade what a pattern cannot settle. When a reader needs one part of a project, three parts help. Readable Records gives every intent folder a page made from its records. Spec Search finds the records and standards a request concerns. The Local ESOI Index says which projects apply ESOI and where to look first in each. When a matter concerns several solutions, Solution Consideration forms one prompt per solution and per parent level from the records each connects to, so every solution gets its own consideration. Solution Consideration asks Solution Relevance which solutions a matter concerns, and Solution Relevance ranks them with the records Spec Search finds. The Review Tracker puts the whole intent network and its latest results in front of a reviewer and carries the reviewer's edits back to the records, so people steer by metrics without reading the code.
+Understanding is how ESOI reaches the people and agents who apply it. The Standard teaches anyone how a solution is shaped and how a project adopts it, with templates to fill in by hand, and for the order of the work it relies on The ESOI Steps. The Standard also ships the author's skill through Skill Distribution, which publishes a complete public copy that cannot leak or go stale. ESOI Applied to AI Behaviour gives an agent the principles as standing instructions and measures, case by case, whether its replies act on them, asking the ESOI Behaviour Judge to grade what a pattern cannot settle. When a reader needs one part of a project, three parts help. Readable Records gives every intent folder a page made from its records. Spec Search finds the records and standards a request concerns. The Local ESOI Index says which projects apply ESOI and where to look first in each. When a matter concerns several solutions, Solution Consideration forms one prompt per solution and per parent level from the records each connects to, so every solution gets its own consideration. Solution Consideration asks Solution Relevance which solutions a matter concerns, and Solution Relevance ranks them with the records Spec Search finds. The Review Tracker puts the whole intent network and its latest results in front of a reviewer and carries the reviewer's edits back to the records, so people steer by metrics without reading the code. Specification Writing rates each record against its owner's intent before work proceeds from it, on the one scale every record type shares, recorded through the Implementation Leaderboard.
 
 ## Diagram
 
@@ -46,39 +46,41 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - [Solution Consideration](solution_consideration/README.md) (solution with implementations): Give each relevant solution its own consideration, with a prompt formed from the records it connects to, for any pass of AI that judges work against it.
 - [Solution Relevance](solution_relevance/README.md) (solution with implementations): Name, for any change, candidate or request, the solutions that need their own consideration, so none is skipped.
 - [Spec Search](spec_search/README.md) (solution with implementations): Find the records, standards and product items that a request concerns, cheapest first, each with the records it links to.
+- [Specification Writing](specification_writing/README.md) (solution with implementations): Help any writer of specifications, an AI above all, say exactly what the owner means, briefly, so a reader can act on it alone.
 - [The Standard](the_standard/README.md) (solution with implementations and parts below it): Teach anyone, person or AI, how a solution is shaped and how a project adopts it, with explanation and fill-in templates that need no code.
 
 ## Solutions at a glance
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| ESOI Applied to AI Behaviour | `esoi-for-ai` | `esoi.run("esoi-for-ai", '.')` | Skill as standing instructions (`skill-as-standing-instructions`) | Behaviour adherence |
-| Local ESOI Index | `local-application-index` | `esoi.run("local-application-index", '.')` | Index folder in the user's home (`live_index`) | Local index lookup cases |
-| Readable Records | `readable-records` | `esoi.run("readable-records", '.')` | At a glance, full record below (`at_a_glance`) | README glanceability, README fidelity |
-| Review Tracker | `review-tracker` | `esoi.run("review-tracker", '.')` | Tracker and sheet (`tracker-and-sheet`) | Review coverage |
-| Solution Consideration | `solution-consideration` | `esoi.run("solution-consideration", {'project': '.', 'solution_id': ''})` | Network by tiers (`network_tiered`) | Deciding records reach the pass |
-| Solution Relevance | `solution-relevance` | `esoi.run("solution-relevance", ...)` | Index with links (`index_with_links`) | Relevant solutions named, recall first |
-| Spec Search | `spec-search` | `esoi.run("spec-search", ...)` | Lexical vector gated (`lexical-vector-gated`) | Spec search correctness, Specification recall at k |
-| The Standard | `the-standard` | `esoi.run("the-standard", '.')` | Standard document (`standard-document`) | Adoption effort, Newcomer effort |
-| ESOI Behaviour Judge | `esoi-behaviour-judge` | `esoi.run("esoi-behaviour-judge", '.')` | Model judge on the rubric (`model-judge-on-the-rubric`) | Judge agreement |
-| Skill Distribution | `skill-distribution` | `esoi.run("skill-distribution", '.')` | Generated public copy (`generated-public-copy`) | Skill copy agreement and leaks |
-| The ESOI Steps | `the-steps` | `esoi.run("the-steps", '.')` | The ESOI steps (`esoi-steps`) | Steps followed |
+| ESOI Applied to AI Behaviour: Give the agent the principles in a chosen form and measure, case by case, whether its replies act on them compared with the same agent without them. | `esoi-for-ai` | `esoi.run("esoi-for-ai", '.')` | Skill as standing instructions (`skill-as-standing-instructions`) | Behaviour adherence |
+| Local ESOI Index: Look the project up in the person's own index of pointers and relations, and answer none for a path outside every project. | `local-application-index` | `esoi.run("local-application-index", '.')` | Index folder in the user's home (`live_index`) | Local index lookup cases |
+| Readable Records: Generate the page from the records and report any page that no longer matches them. | `readable-records` | `esoi.run("readable-records", '.')` | At a glance, full record below (`at_a_glance`) | README glanceability, README fidelity |
+| Review Tracker: Build one review view from the records and results, and return the reviewer's edits to the records so that rebuilds keep them. | `review-tracker` | `esoi.run("review-tracker", '.')` | Tracker and sheet (`tracker-and-sheet`) | Review coverage |
+| Solution Consideration: Gather the records connected to a solution, weight each by the kind of edge that connects it, fill a size budget with the closest and most decision-relevant records first, and offer its knowledge items for the situation to choose from. | `solution-consideration` | `esoi.run("solution-consideration", {'project': '.', 'solution_id': ''})` | Network by tiers (`network_tiered`) | Deciding records reach the pass |
+| Solution Relevance: Rank the records a text matches, carry each match to the solution it belongs to or links to, keep the solutions that score near the best, and add the parent level after them. | `solution-relevance` | `esoi.run("solution-relevance", ...)` | Index with links (`index_with_links`) | Relevant solutions named, recall first |
+| Spec Search: Score the records lexically with the index's own formula, fuse that ranking with an optional semantic search the caller supplies, let only confident results through a gate with named thresholds, and let a judge the caller supplies choose at most once, keeping the candidates when it fails. | `spec-search` | `esoi.run("spec-search", ...)` | Lexical vector gated (`lexical-vector-gated`) | Spec search correctness, Specification recall at k |
+| Specification Writing: Judge each specification against the intent it stands for before work proceeds from it, and rewrite where it falls short. | `specification-writing` | `esoi.run("specification-writing", '.')` | Rate and rewrite (`rate-and-rewrite`) | Specification quality |
+| The Standard: Lay out the shape of a solution and the steps to adopt it in documents that can be followed alone: explain each idea in plain words and provide templates that can be filled in without code. | `the-standard` | `esoi.run("the-standard", '.')` | Standard document (`standard-document`) | Adoption effort, Newcomer effort |
+| ESOI Behaviour Judge: Grade each reply against a rubric and score the grader against labelled replies, counting false passes and false fails apart. | `esoi-behaviour-judge` | `esoi.run("esoi-behaviour-judge", '.')` | Model judge on the rubric (`model-judge-on-the-rubric`) | Judge agreement |
+| Skill Distribution: Generate the public copy from the source, check it against the source, and scan it for private terms, paths and addresses; let a program read the packaged copy through esoi.skill_text and esoi.skill_dir. | `skill-distribution` | `esoi.run("skill-distribution", '.')` | Generated public copy (`generated-public-copy`) | Skill copy agreement and leaks |
+| The ESOI Steps: State the steps in order from why to what to how, mark the human steps, and name where to return when something changes. | `the-steps` | `esoi.run("the-steps", '.')` | The ESOI steps (`esoi-steps`) | Steps followed |
 
 ## Problems and ideals
 
 **Problems**
 
-- AI behaviour drifts from the principles (`prob-ai-behaviour-drifts-from-principles`): An AI agent asked to do work applies the principles inconsistently, and how often is rarely measured.
+- AI behaviour drifts from the principles (`prob-ai-behaviour-drifts-from-principles`): An AI agent asked to do work applies the principles inconsistently, and how often is rarely measured. It builds a framework for a one-off fix, treats a task as a problem, merges use cases whose best differs into one function, drops the qualifier from a rule it restates, or pastes a fifth copy, and the instructions meant to prevent this (a skill, a system prompt) are edited with no measure showing whether the behaviour got better or worse.
 - Applied structure is rediscovered (`prob-applied-structure-is-rediscovered`): Where ESOI is already applied, how those projects relate and where to look in each is rediscovered in every session.
 - Records unreadable at a glance (`prob-records-unreadable-at-a-glance`): An intent's folder of CSV files states it completely, but a person clicking into it cannot tell at a glance what the intent is for, how its solutions fit or where to go next: that takes opening several files and following ids between them.
 - Review needs implementations (`prob-review-needs-implementations`): A person who wants to steer quality has to read implementations, because ideals, metrics and current results are not gathered anywhere they can read and correct.
-- A solution's own records skipped in a broad pass (`prob-solution-skipped-in-a-broad-pass`): One pass of AI judges a change, a candidate or a finding across many solutions from general knowledge, and the records a solution already holds (a measured result that lost, a finding, its Knowledge) are not in front of it.
-- The solutions a matter concerns are not named (`prob-relevant-solutions-not-named`): A change, an outside candidate, a request or a bug report concerns some of a project's solutions, and no step of the work names which.
-- Specifications not found for new input (`prob-intent-specs-not-found-for-new-input`): A new use case or input arrives, and it is hard for a person or an AI to tell which of a project's problems, ideals, solutions, implementations and metrics apply without reading most of them.
-- Specifications hard to search (`prob-spec-search`): A system that finds a repository's records for a request, or finds them together with its own notes or documents, rebuilds the same stages inside its own code: lexical scoring, a semantic search, rank fusion, a confidence gate, one judging call and the way a ranked record brings its links.
+- A solution's own records skipped in a broad pass (`prob-solution-skipped-in-a-broad-pass`): One pass of AI judges a change, a candidate or a finding across many solutions from general knowledge, and the records a solution already holds (a measured result that lost, a finding, its Knowledge) are not in front of it. A candidate whose arm was already measured and lost is rated strongest by reputation.
+- The solutions a matter concerns are not named (`prob-relevant-solutions-not-named`): A change, an outside candidate, a request or a bug report concerns some of a project's solutions, and no step of the work names which. A pass is then either broad, judging everything from general knowledge, or narrow by guess, and a solution that needed consideration is skipped.
+- Specifications not found for new input (`prob-intent-specs-not-found-for-new-input`): A new use case or input arrives, and it is hard for a person or an AI to tell which of a project's problems, ideals, solutions, implementations and metrics apply without reading most of them. The specifications exist, but finding the relevant few is left to whoever happens to remember them.
+- Specifications hard to search (`prob-spec-search`): A system that finds a repository's records for a request, or finds them together with its own notes or documents, rebuilds the same stages inside its own code: lexical scoring, a semantic search, rank fusion, a confidence gate, one judging call and the way a ranked record brings its links. The copy in one product cannot be reused or improved by the next.
+- Intent lost in its specification (`prob-intent-lost-in-specification`): A specification can pass every check of form and still misstate its owner's intent: general where it is specific, padded where it is brief, silent where a reader needs it, or adding what was not meant.
 - Others cannot adopt (`prob-others-cannot-adopt`): There is no worked, checked example of evolvable structure in code, so each team that wants it designs its own from prose.
-- Behaviour verdicts uncalibrated (`prob-behaviour-verdicts-uncalibrated`): A model that grades whether a reply acts by the principles can disagree with the people whose intent the principles express, can favour its own phrasing when it wrote the reply, and can pass a reply that uses the right words while doing the opposite.
-- and 2 more: all 12 are in [problems](#problems) of the full record below
+- and 3 more: all 13 are in [problems](#problems) of the full record below
 
 **Ideals**
 
@@ -89,30 +91,30 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - No relevant solution skipped (`ideal-no-solution-skipped`): Every solution a matter concerns is named for its own consideration, with few that it does not concern.
 - Right specification at the right time (`ideal-right-spec-at-the-right-time`): For any new use case or input, whoever applies a project's specifications works from the few that bear on it, at a small fraction of the cost of reading them all.
 - Shared specification search (`ideal-spec-search`): An application that finds specifications for a request writes only what is its own, and every improvement to finding them reaches it without a change on its side.
+- Exact specification (`ideal-exact-specification`): Every specification says exactly what its owner means: enough for a reader to act alone, and no more.
 - Adoptable structure (`ideal-adoptable-structure`): Another team can apply the same structure to its own code by following one standard and reusing this library's tools.
 - Calibrated judging (`ideal-calibrated-judging`): A judge's verdicts agree with the human verdicts they stand in for, and where they disagree is known.
-- Installable skill (`ideal-installable-skill`): A stranger gets the author's current skill, complete and public-safe, in one step, while the author keeps one source of truth.
-- and 1 more: all 11 are in [ideals](#ideals) of the full record below
+- and 2 more: all 12 are in [ideals](#ideals) of the full record below
 
 ## Metrics and their leaders
 
-- Behaviour adherence (`metric-esoi-behaviour-adherence`): leader `reference_good`, 52 of 52 cases
-- Local index lookup cases (`metric-local-index-lookup`): leader `live_index`, 10 of 10 cases
-- README fidelity (`metric-readme-fidelity`): leader `live_readme`, 10 of 10 cases
-- README glanceability (`metric-readme-glanceability`): leader `at_a_glance`, 2 of 4 cases
-- Review coverage (`metric-review-coverage`): leader `live_tracker`, 10 of 10 cases
-- Deciding records reach the pass (`metric-solution-consideration`): leader `network_tiered`, 22 of 22 cases
-- Whether metric-solution-consideration fits its solution (`metric-solution-consideration-fit`)
-- Relevant solutions named, recall first (`metric-solution-relevance`): leader `index_with_links`, 53 of 86 cases
-- Whether metric-solution-relevance fits its solution (`metric-solution-relevance-fit`)
-- Specification recall at k (`metric-spec-index-recall`): leader `weighted_tfidf`, 31 of 35 cases
-- and 5 more: all 15 are in [metrics](#metrics) of the full record below
+- Behaviour adherence (`metric-esoi-behaviour-adherence`): Share of cases where an agent's reply acts by the principle the case tests, per principle, for each way of giving the agent the principles and for an agent without them.: leader `reference_good`, 52 of 52 cases
+- Local index lookup cases (`metric-local-index-lookup`): Measures whether a lookup finds the project, its first file and its relations for a world of projects the guidance never named.: leader `live_index`, 10 of 10 cases
+- README fidelity (`metric-readme-fidelity`): Measures whether the generated page equals what the records say and is reported when it does not.: leader `live_readme`, 10 of 10 cases
+- README glanceability (`metric-readme-glanceability`): Measures whether an intent folder's README tells a person on the first screen what the intent is, how its solutions fit and where to go next.: leader `at_a_glance`, 2 of 4 cases
+- Review coverage (`metric-review-coverage`): Share of records and verdicts present in the sheet, and share of reviewer edits that survive a rebuild and reach the repository.: leader `live_tracker`, 10 of 10 cases
+- Deciding records reach the pass (`metric-solution-consideration`): Measures whether a pass of AI that considers one solution is given the records its verdict depends on, the ones held only in the network (a recorded result, a finding, the parent, the children's coherence, a dependency's interface) included, within a size budget, closest first; and, at the paid stages, whether such a pass reaches the verdict the records support where a pass without them does not. Knowledge cases ask whether the items a situation bears on reach the pass while contradicted, expired and unrelated ones do not.: leader `network_tiered`, 22 of 22 cases
+- Whether metric-solution-consideration fits its solution (`metric-solution-consideration-fit`): The intent owner's judgement of whether metric-solution-consideration measures what its solution needs; its solution calls a model, so the skill's principle 4 checks its metric.
+- Relevant solutions named, recall first (`metric-solution-relevance`): Measures whether, for a change, a candidate or a request, every solution that needed its own consideration is named, and how few that did not, at what cost: on cases mined from a repository's history (a commit's subject in, the solutions whose code it changed out) and hand-labelled cases for requests, outside candidates and bug reports, with a held-out share.: leader `index_with_links`, 53 of 86 cases
+- Whether metric-solution-relevance fits its solution (`metric-solution-relevance-fit`): The intent owner's judgement of whether metric-solution-relevance measures what its solution needs; its solution calls a model, so the skill's principle 4 checks its metric.
+- Specification recall at k (`metric-spec-index-recall`): Measures whether the records a request concerns are among the first few returned for labelled requests (direct, longer and noisier, naming two records, and concerning nothing), run on the live index of this repository's own records, and what share of the records' size the tier-0 scan costs. Nothing is simulated: the index and both ranking functions are the shipped code; a request whose words share nothing with its record is expected to be missed here and is the job of a consumer's vector search.: leader `weighted_tfidf`, 31 of 35 cases
+- and 6 more: all 16 are in [metrics](#metrics) of the full record below
 
 ## Where to go next
 
 - Parent intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../../esoi/README.md)
 - Repository: [top README](../../../../README.md)
-- Records beside the code: [implementations/python/esoi/understanding/esoi_for_ai](esoi_for_ai/README.md), [implementations/python/esoi/understanding/local_application_index](local_application_index/README.md), [implementations/python/esoi/understanding/readable_records](readable_records/README.md), [implementations/python/esoi/understanding/review_tracker](review_tracker/README.md), [implementations/python/esoi/understanding/solution_consideration](solution_consideration/README.md), [implementations/python/esoi/understanding/solution_relevance](solution_relevance/README.md), [implementations/python/esoi/understanding/spec_search](spec_search/README.md), [implementations/python/esoi/understanding/the_standard](the_standard/README.md), [implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge](esoi_for_ai/esoi_behaviour_judge/README.md), [implementations/python/esoi/understanding/the_standard/skill_distribution](the_standard/skill_distribution/README.md), [implementations/python/esoi/understanding/the_standard/the_steps](the_standard/the_steps/README.md)
+- Records beside the code: [implementations/python/esoi/understanding/esoi_for_ai](esoi_for_ai/README.md), [implementations/python/esoi/understanding/local_application_index](local_application_index/README.md), [implementations/python/esoi/understanding/readable_records](readable_records/README.md), [implementations/python/esoi/understanding/review_tracker](review_tracker/README.md), [implementations/python/esoi/understanding/solution_consideration](solution_consideration/README.md), [implementations/python/esoi/understanding/solution_relevance](solution_relevance/README.md), [implementations/python/esoi/understanding/spec_search](spec_search/README.md), [implementations/python/esoi/understanding/specification_writing](specification_writing/README.md), [implementations/python/esoi/understanding/the_standard](the_standard/README.md), [implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge](esoi_for_ai/esoi_behaviour_judge/README.md), [implementations/python/esoi/understanding/the_standard/skill_distribution](the_standard/skill_distribution/README.md), [implementations/python/esoi/understanding/the_standard/the_steps](the_standard/the_steps/README.md)
 - Records: [intent.csv](intent.csv)
 - Diagram page: [diagram.md](diagram.md)
 
@@ -122,18 +124,19 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- AI behaviour drifts from the principles (`prob-ai-behaviour-drifts-from-principles`)
-- Applied structure is rediscovered (`prob-applied-structure-is-rediscovered`)
-- Records unreadable at a glance (`prob-records-unreadable-at-a-glance`)
-- Review needs implementations (`prob-review-needs-implementations`)
-- A solution's own records skipped in a broad pass (`prob-solution-skipped-in-a-broad-pass`)
-- The solutions a matter concerns are not named (`prob-relevant-solutions-not-named`)
-- Specifications not found for new input (`prob-intent-specs-not-found-for-new-input`)
-- Specifications hard to search (`prob-spec-search`)
-- Others cannot adopt (`prob-others-cannot-adopt`)
-- Behaviour verdicts uncalibrated (`prob-behaviour-verdicts-uncalibrated`)
-- Skill cannot be reached safely (`prob-skill-cannot-be-reached-safely`)
-- No order to follow (`prob-no-order-to-follow`)
+- AI behaviour drifts from the principles (`prob-ai-behaviour-drifts-from-principles`): An AI agent asked to do work applies the principles inconsistently, and how often is rarely measured. It builds a framework for a one-off fix, treats a task as a problem, merges use cases whose best differs into one function, drops the qualifier from a rule it restates, or pastes a fifth copy, and the instructions meant to prevent this (a skill, a system prompt) are edited with no measure showing whether the behaviour got better or worse.
+- Applied structure is rediscovered (`prob-applied-structure-is-rediscovered`): Where ESOI is already applied, how those projects relate and where to look in each is rediscovered in every session.
+- Records unreadable at a glance (`prob-records-unreadable-at-a-glance`): An intent's folder of CSV files states it completely, but a person clicking into it cannot tell at a glance what the intent is for, how its solutions fit or where to go next: that takes opening several files and following ids between them.
+- Review needs implementations (`prob-review-needs-implementations`): A person who wants to steer quality has to read implementations, because ideals, metrics and current results are not gathered anywhere they can read and correct.
+- A solution's own records skipped in a broad pass (`prob-solution-skipped-in-a-broad-pass`): One pass of AI judges a change, a candidate or a finding across many solutions from general knowledge, and the records a solution already holds (a measured result that lost, a finding, its Knowledge) are not in front of it. A candidate whose arm was already measured and lost is rated strongest by reputation.
+- The solutions a matter concerns are not named (`prob-relevant-solutions-not-named`): A change, an outside candidate, a request or a bug report concerns some of a project's solutions, and no step of the work names which. A pass is then either broad, judging everything from general knowledge, or narrow by guess, and a solution that needed consideration is skipped.
+- Specifications not found for new input (`prob-intent-specs-not-found-for-new-input`): A new use case or input arrives, and it is hard for a person or an AI to tell which of a project's problems, ideals, solutions, implementations and metrics apply without reading most of them. The specifications exist, but finding the relevant few is left to whoever happens to remember them.
+- Specifications hard to search (`prob-spec-search`): A system that finds a repository's records for a request, or finds them together with its own notes or documents, rebuilds the same stages inside its own code: lexical scoring, a semantic search, rank fusion, a confidence gate, one judging call and the way a ranked record brings its links. The copy in one product cannot be reused or improved by the next.
+- Intent lost in its specification (`prob-intent-lost-in-specification`): A specification can pass every check of form and still misstate its owner's intent: general where it is specific, padded where it is brief, silent where a reader needs it, or adding what was not meant.
+- Others cannot adopt (`prob-others-cannot-adopt`): There is no worked, checked example of evolvable structure in code, so each team that wants it designs its own from prose.
+- Behaviour verdicts uncalibrated (`prob-behaviour-verdicts-uncalibrated`): A model that grades whether a reply acts by the principles can disagree with the people whose intent the principles express, can favour its own phrasing when it wrote the reply, and can pass a reply that uses the right words while doing the opposite. How far it disagrees is seldom measured, so a score built on its verdicts looks like evidence but may measure the judge.
+- Skill cannot be reached safely (`prob-skill-cannot-be-reached-safely`): A person who wants to use the author's skill cannot get it in a form that is both complete and safe to publish. The skill lives in a private folder next to material that is not public, so it cannot simply be shared; a copy made by hand starts to drift on the first edit; and a leaked name, path or internal process cannot be taken back once published.
+- No order to follow (`prob-no-order-to-follow`): People who want to apply ESOI have the five record types and the principles but no order to follow. They do not know what to do first, write implementations before deciding what best means, trust a metric before checking that it tells good from bad, skip the perspectives that would find gaps, and stop after the first build instead of looping back.
 
 ### Ideals
 
@@ -144,6 +147,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - No relevant solution skipped (`ideal-no-solution-skipped`): Every solution a matter concerns is named for its own consideration, with few that it does not concern.
 - Right specification at the right time (`ideal-right-spec-at-the-right-time`): For any new use case or input, whoever applies a project's specifications works from the few that bear on it, at a small fraction of the cost of reading them all.
 - Shared specification search (`ideal-spec-search`): An application that finds specifications for a request writes only what is its own, and every improvement to finding them reaches it without a change on its side.
+- Exact specification (`ideal-exact-specification`): Every specification says exactly what its owner means: enough for a reader to act alone, and no more.
 - Adoptable structure (`ideal-adoptable-structure`): Another team can apply the same structure to its own code by following one standard and reusing this library's tools.
 - Calibrated judging (`ideal-calibrated-judging`): A judge's verdicts agree with the human verdicts they stand in for, and where they disagree is known.
 - Installable skill (`ideal-installable-skill`): A stranger gets the author's current skill, complete and public-safe, in one step, while the author keeps one source of truth.
@@ -153,17 +157,18 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| ESOI Applied to AI Behaviour | `esoi-for-ai` | Skill as standing instructions (`skill-as-standing-instructions`) | Behaviour adherence |
-| Local ESOI Index | `local-application-index` | Index folder in the user's home (`live_index`) | Local index lookup cases |
-| Readable Records | `readable-records` | At a glance, full record below (`at_a_glance`) | README glanceability, README fidelity |
-| Review Tracker | `review-tracker` | Tracker and sheet (`tracker-and-sheet`) | Review coverage |
-| Solution Consideration | `solution-consideration` | Network by tiers (`network_tiered`) | Deciding records reach the pass |
-| Solution Relevance | `solution-relevance` | Index with links (`index_with_links`) | Relevant solutions named, recall first |
-| Spec Search | `spec-search` | Lexical vector gated (`lexical-vector-gated`) | Spec search correctness, Specification recall at k |
-| The Standard | `the-standard` | Standard document (`standard-document`) | Adoption effort, Newcomer effort |
-| ESOI Behaviour Judge | `esoi-behaviour-judge` | Model judge on the rubric (`model-judge-on-the-rubric`) | Judge agreement |
-| Skill Distribution | `skill-distribution` | Generated public copy (`generated-public-copy`) | Skill copy agreement and leaks |
-| The ESOI Steps | `the-steps` | The ESOI steps (`esoi-steps`) | Steps followed |
+| ESOI Applied to AI Behaviour: Give the agent the principles in a chosen form and measure, case by case, whether its replies act on them compared with the same agent without them. | `esoi-for-ai` | Skill as standing instructions (`skill-as-standing-instructions`) | Behaviour adherence |
+| Local ESOI Index: Look the project up in the person's own index of pointers and relations, and answer none for a path outside every project. | `local-application-index` | Index folder in the user's home (`live_index`) | Local index lookup cases |
+| Readable Records: Generate the page from the records and report any page that no longer matches them. | `readable-records` | At a glance, full record below (`at_a_glance`) | README glanceability, README fidelity |
+| Review Tracker: Build one review view from the records and results, and return the reviewer's edits to the records so that rebuilds keep them. | `review-tracker` | Tracker and sheet (`tracker-and-sheet`) | Review coverage |
+| Solution Consideration: Gather the records connected to a solution, weight each by the kind of edge that connects it, fill a size budget with the closest and most decision-relevant records first, and offer its knowledge items for the situation to choose from. | `solution-consideration` | Network by tiers (`network_tiered`) | Deciding records reach the pass |
+| Solution Relevance: Rank the records a text matches, carry each match to the solution it belongs to or links to, keep the solutions that score near the best, and add the parent level after them. | `solution-relevance` | Index with links (`index_with_links`) | Relevant solutions named, recall first |
+| Spec Search: Score the records lexically with the index's own formula, fuse that ranking with an optional semantic search the caller supplies, let only confident results through a gate with named thresholds, and let a judge the caller supplies choose at most once, keeping the candidates when it fails. | `spec-search` | Lexical vector gated (`lexical-vector-gated`) | Spec search correctness, Specification recall at k |
+| Specification Writing: Judge each specification against the intent it stands for before work proceeds from it, and rewrite where it falls short. | `specification-writing` | Rate and rewrite (`rate-and-rewrite`) | Specification quality |
+| The Standard: Lay out the shape of a solution and the steps to adopt it in documents that can be followed alone: explain each idea in plain words and provide templates that can be filled in without code. | `the-standard` | Standard document (`standard-document`) | Adoption effort, Newcomer effort |
+| ESOI Behaviour Judge: Grade each reply against a rubric and score the grader against labelled replies, counting false passes and false fails apart. | `esoi-behaviour-judge` | Model judge on the rubric (`model-judge-on-the-rubric`) | Judge agreement |
+| Skill Distribution: Generate the public copy from the source, check it against the source, and scan it for private terms, paths and addresses; let a program read the packaged copy through esoi.skill_text and esoi.skill_dir. | `skill-distribution` | Generated public copy (`generated-public-copy`) | Skill copy agreement and leaks |
+| The ESOI Steps: State the steps in order from why to what to how, mark the human steps, and name where to return when something changes. | `the-steps` | The ESOI steps (`esoi-steps`) | Steps followed |
 
 ### Implementations
 
@@ -194,6 +199,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Lexical vector gated | `spec-search:lexical-vector-gated` | [implementations/python/esoi/understanding/spec_search/spec_search.py](spec_search/spec_search.py) |  |
 | Field-weighted TF-IDF over the index | `spec-search:weighted-tfidf` | [implementations/python/esoi/understanding/spec_search/spec_index.py](spec_search/spec_index.py) |  |
 | Plain term overlap | `spec-search:term-overlap` | [implementations/python/esoi/understanding/spec_search/spec_index.py](spec_search/spec_index.py) |  |
+| Rate and rewrite | `specification-writing:rate-and-rewrite` | [implementations/python/esoi/understanding/specification_writing/interface.py::RateAndRewrite](specification_writing/interface.py) |  |
+| Template questions alone | `specification-writing:template-questions-alone` |  |  |
+| Form check only | `specification-writing:form-check-only` |  |  |
+| Owner reads every record | `specification-writing:owner-reads-every-record` |  |  |
+| Fresh reader restatement | `specification-writing:fresh-reader-restatement` |  |  |
 | Standard document | `the-standard:standard-document` | [implementations/python/esoi/understanding/the_standard/interface.py::StandardDocument](the_standard/interface.py) |  |
 | Worked example repository | `the-standard:worked-example-repository` |  |  |
 | Documentation folder | `the-standard:documentation-folder` | [implementations/python/esoi/understanding/the_standard/interface.py::DocumentationFolder](the_standard/interface.py) |  |
@@ -219,21 +229,22 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Metrics
 
-- Behaviour adherence (`metric-esoi-behaviour-adherence`): `esoi run behave_by_esoi --impl standing_instructions`
-- Local index lookup cases (`metric-local-index-lookup`): `esoi run index_projects --impl live_index; esoi run index_projects --impl skill_rows; esoi run index_projects --impl records_only`
-- README fidelity (`metric-readme-fidelity`): `esoi run readable_records --impl live_readme`
-- README glanceability (`metric-readme-glanceability`): `esoi run readme_at_a_glance --impl at_a_glance; esoi run readme_at_a_glance --impl full_page; esoi run readme_at_a_glance --impl links_page`
-- Review coverage (`metric-review-coverage`): `esoi run review_tracker --impl live_tracker`
-- Deciding records reach the pass (`metric-solution-consideration`): `esoi run solution_consideration --impl network_tiered; esoi run solution_consideration --impl definition_only; esoi run solution_consideration --impl all_knowledge; esoi run solution_consideration --impl no_knowledge; esoi run consideration_verdicts --impl network_prompt_model; esoi run consideration_verdicts --impl record_alone_model`
-- Whether metric-solution-consideration fits its solution (`metric-solution-consideration-fit`): `none`
-- Relevant solutions named, recall first (`metric-solution-relevance`): `esoi run solution_relevance --impl index_with_links; esoi run solution_relevance --impl lexical_index; esoi run solution_relevance --impl model_classifier; esoi run solution_relevance --impl lexical_then_model`
-- Whether metric-solution-relevance fits its solution (`metric-solution-relevance-fit`): `none`
-- Specification recall at k (`metric-spec-index-recall`): `esoi run spec_index --impl weighted_tfidf; esoi run spec_index --impl term_overlap`
-- Spec search correctness (`metric-spec-search`): `esoi run spec_search --impl gated; esoi run spec_search --impl lexical_only`
-- Newcomer effort (`metric-docs-and-templates`): `none`
-- Judge agreement (`metric-esoi-judge-agreement`): `esoi run judge_esoi_behaviour --impl model_judge`
-- Skill copy agreement and leaks (`metric-skill-copy-agreement`): `esoi run sync_the_skill --impl live_skill`
-- Steps followed (`metric-steps-followed`): `none`
+- Behaviour adherence (`metric-esoi-behaviour-adherence`): Share of cases where an agent's reply acts by the principle the case tests, per principle, for each way of giving the agent the principles and for an agent without them.; `esoi run behave_by_esoi --impl standing_instructions`
+- Local index lookup cases (`metric-local-index-lookup`): Measures whether a lookup finds the project, its first file and its relations for a world of projects the guidance never named.; `esoi run index_projects --impl live_index; esoi run index_projects --impl skill_rows; esoi run index_projects --impl records_only`
+- README fidelity (`metric-readme-fidelity`): Measures whether the generated page equals what the records say and is reported when it does not.; `esoi run readable_records --impl live_readme`
+- README glanceability (`metric-readme-glanceability`): Measures whether an intent folder's README tells a person on the first screen what the intent is, how its solutions fit and where to go next.; `esoi run readme_at_a_glance --impl at_a_glance; esoi run readme_at_a_glance --impl full_page; esoi run readme_at_a_glance --impl links_page`
+- Review coverage (`metric-review-coverage`): Share of records and verdicts present in the sheet, and share of reviewer edits that survive a rebuild and reach the repository.; `esoi run review_tracker --impl live_tracker`
+- Deciding records reach the pass (`metric-solution-consideration`): Measures whether a pass of AI that considers one solution is given the records its verdict depends on, the ones held only in the network (a recorded result, a finding, the parent, the children's coherence, a dependency's interface) included, within a size budget, closest first; and, at the paid stages, whether such a pass reaches the verdict the records support where a pass without them does not. Knowledge cases ask whether the items a situation bears on reach the pass while contradicted, expired and unrelated ones do not.; `esoi run solution_consideration --impl network_tiered; esoi run solution_consideration --impl definition_only; esoi run solution_consideration --impl all_knowledge; esoi run solution_consideration --impl no_knowledge; esoi run consideration_verdicts --impl network_prompt_model; esoi run consideration_verdicts --impl record_alone_model`
+- Whether metric-solution-consideration fits its solution (`metric-solution-consideration-fit`): The intent owner's judgement of whether metric-solution-consideration measures what its solution needs; its solution calls a model, so the skill's principle 4 checks its metric.; `none`
+- Relevant solutions named, recall first (`metric-solution-relevance`): Measures whether, for a change, a candidate or a request, every solution that needed its own consideration is named, and how few that did not, at what cost: on cases mined from a repository's history (a commit's subject in, the solutions whose code it changed out) and hand-labelled cases for requests, outside candidates and bug reports, with a held-out share.; `esoi run solution_relevance --impl index_with_links; esoi run solution_relevance --impl lexical_index; esoi run solution_relevance --impl model_classifier; esoi run solution_relevance --impl lexical_then_model`
+- Whether metric-solution-relevance fits its solution (`metric-solution-relevance-fit`): The intent owner's judgement of whether metric-solution-relevance measures what its solution needs; its solution calls a model, so the skill's principle 4 checks its metric.; `none`
+- Specification recall at k (`metric-spec-index-recall`): Measures whether the records a request concerns are among the first few returned for labelled requests (direct, longer and noisier, naming two records, and concerning nothing), run on the live index of this repository's own records, and what share of the records' size the tier-0 scan costs. Nothing is simulated: the index and both ranking functions are the shipped code; a request whose words share nothing with its record is expected to be missed here and is the job of a consumer's vector search.; `esoi run spec_index --impl weighted_tfidf; esoi run spec_index --impl term_overlap`
+- Spec search correctness (`metric-spec-search`): Measures whether the records and items a request concerns are among the ranked keys for labelled requests (plain words, an item of another source, and a request about nothing) on the live records of this repository.; `esoi run spec_search --impl gated; esoi run spec_search --impl lexical_only`
+- Specification quality (`metric-specification-quality`): Ensures each specification says all its owner means and nothing else, in the fewest words from which a reader can act alone.; `none`
+- Newcomer effort (`metric-docs-and-templates`): Measures how many steps and files a newcomer needs to reach a passing check from the documentation alone.; `none`
+- Judge agreement (`metric-esoi-judge-agreement`): Agreement of a judge's verdicts with labelled replies, with false passes and false fails counted apart and the share of labels that are a person's.; `esoi run judge_esoi_behaviour --impl model_judge`
+- Skill copy agreement and leaks (`metric-skill-copy-agreement`): Whether the public copy equals what the source generates, and how many private terms, paths or emails it holds.; `esoi run sync_the_skill --impl live_skill`
+- Steps followed (`metric-steps-followed`): Measures how well a stated order lets a person or an agent apply ESOI to real work without help.; `none`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

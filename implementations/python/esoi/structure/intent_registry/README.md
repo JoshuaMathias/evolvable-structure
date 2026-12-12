@@ -1,6 +1,6 @@
 # Intent Registry
 
-**Purpose:** Record every problem, solution, implementation, ideal and metric of a project as linked records that people and checks both read.
+**Purpose:** Record every problem, ideal, solution, implementation and metric of a project as linked records that people and checks both read.
 
 Breadcrumb: [Top](../../../../../esoi/README.md) > [A Project's Records and Code as One Structure](../README.md) > Intent Registry
 
@@ -13,7 +13,7 @@ Part of [A Project's Records and Code as One Structure](../README.md)
 - Entry call: `esoi.run("intent-registry", '.')`
 - Selected implementation: Records beside the code (`beside_code`)
 - Metric: Navigable records, Record completeness
-- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/standards/naming.md`](../../../../../esoi/standards/naming.md), [`esoi/standards/no-em-dash.md`](../../../../../esoi/standards/no-em-dash.md), [`esoi/standards/restructure-by-structure-quality.md`](../../../../../esoi/standards/restructure-by-structure-quality.md) and 73 more
+- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/standards/naming.md`](../../../../../esoi/standards/naming.md), [`esoi/standards/no-em-dash.md`](../../../../../esoi/standards/no-em-dash.md), [`esoi/standards/restructure-by-structure-quality.md`](../../../../../esoi/standards/restructure-by-structure-quality.md) and 75 more
 
 ### Top implementations of Intent Registry
 
@@ -54,13 +54,13 @@ flowchart LR
 
 ## Metrics
 
-- Record completeness (`metric-record-completeness`): leader `live_checker`, 11 of 14 cases
-- Navigable records (`metric-navigable-records`): leader `beside_code`, 23 of 50 cases
+- Record completeness (`metric-record-completeness`): Share of records with every template field filled and every link resolving both ways. (leader `live_checker`, 11 of 14 cases)
+- Navigable records (`metric-navigable-records`): Measures whether a solution's specification and its code can be found from each other: in the same folder or one link apart, reachable from the top README, linked in one hop to the files or registry that implement it, kept once, and described by a README wherever an implementation lives. (leader `beside_code`, 23 of 50 cases)
 
 ## Problems
 
-- Specification far from the code (`prob-spec-far-from-code`)
-- Who reviewed a record is not recorded (`prob-review-not-recorded`)
+- Specification far from the code (`prob-spec-far-from-code`): A person reading the code of a solution cannot find its specification without leaving the code tree: the records sit in a separate folder, a code folder carries no page that says what it is for, and a change to the code and to its spec happen in two places.
+- Who reviewed a record is not recorded (`prob-review-not-recorded`): A record does not say whether a person reviewed it or the AI kept it, so a program that changes structure is told by its caller which records a person owns, and a record nobody told it about may be changed as if it were the AI's.
 
 ## Ideals
 

@@ -50,11 +50,11 @@ flowchart LR
 
 ## Metrics
 
-- Provenance completeness (`metric-provenance-completeness`): leader `live_harness`, 29 of 29 cases
+- Provenance completeness (`metric-provenance-completeness`): Share of latest results with a clean commit, a case hash, cost and tokens, run through shipped code. (leader `live_harness`, 29 of 29 cases)
 
 ## Problems
 
-- Evaluation detached from shipped code (`prob-evaluation-detached-from-shipped-code`)
+- Evaluation detached from shipped code (`prob-evaluation-detached-from-shipped-code`): Evaluations built beside production code test copies, stubs or scripts of their own, so their results describe something that does not run.
 
 ## Where to go next
 

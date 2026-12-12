@@ -39,6 +39,7 @@ list projects: it routes by kind of task, and which projects exist is the user's
 | A data model, fields, where data lives | patterns 1, 4; `coding/pipelines_and_experiments.md` (examples 4, 5) | |
 | Pipelines, stages, one function for notebook, CLI, pipeline and test | pattern 8; `coding/pipelines_and_experiments.md` (examples 3, 7); `coding/writealyze.md` (examples 13, 15) | |
 | Experiments, tuning, evals, choosing the best implementation by a metric | pattern 9; `principles/documenting.md`; `coding/pipelines_and_experiments.md` (example 6) | `principles/patterns_change.md` |
+| Writing or changing any specification (every record type): rate it on the root metric before building on it | `principles/specification_quality.md` | |
 | Writing or reviewing problems and ideals: true and plain problems, ideals as states not solutions | `steps.md` steps 5 and 8; `principles/documenting.md` "A problem says what is true; an ideal says the state you want" | the ESOI repository's `docs/how-to/write-problems-and-ideals-that-hold-up.md` |
 | Deciding whether a new need is a new solution or an extension of an existing one | `principles/documenting.md` "Extend before adding a solution"; step 11 of `steps.md` | the ESOI repository's `docs/explanation/extend-before-adding-a-solution.md` |
 | Writing or changing a metric, fitting public benchmarks to it, building on another solution's metric | `metrics.md`; step 13 of `steps.md` | the ESOI docs page it links |

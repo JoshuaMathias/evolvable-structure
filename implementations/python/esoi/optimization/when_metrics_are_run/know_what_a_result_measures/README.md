@@ -36,11 +36,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Staleness precision (`metric-staleness-precision`): leader `import_closure`, 46 of 55 cases
+- Staleness precision (`metric-staleness-precision`): Measures, over a fixture of commits to a small repository with several components, whether each rule keeps a result whose measured code changed (false-fresh, a hard fail) and how often it calls a result stale when nothing it measures changed (false-stale). (leader `import_closure`, 46 of 55 cases)
 
 ## Problems
 
-- Results called stale when what they measure did not change (`prob-results-stale-when-nothing-measured-changed`)
+- Results called stale when what they measure did not change (`prob-results-stale-when-nothing-measured-changed`): A recorded result is called stale when any file of the repository's measured code changed, so every component's metrics are re-run after every commit although what most of them measure did not change. The reruns cost time and money, and people learn to ignore the staleness test or to stop running metrics.
 
 ## Ideals
 

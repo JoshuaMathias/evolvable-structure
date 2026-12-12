@@ -110,7 +110,7 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `name` | generated |
 | `purpose` | generated |
 | `record` | generated |
-| `disadvantages` | generated |
+| `limitations` | generated |
 | `cascading_conditionals` | generated |
 | `expiration` | generated |
 | `solution_ids` | generated |

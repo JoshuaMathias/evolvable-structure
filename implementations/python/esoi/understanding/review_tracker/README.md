@@ -35,11 +35,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Review coverage (`metric-review-coverage`): leader `live_tracker`, 10 of 10 cases
+- Review coverage (`metric-review-coverage`): Share of records and verdicts present in the sheet, and share of reviewer edits that survive a rebuild and reach the repository. (leader `live_tracker`, 10 of 10 cases)
 
 ## Problems
 
-- Review needs implementations (`prob-review-needs-implementations`)
+- Review needs implementations (`prob-review-needs-implementations`): A person who wants to steer quality has to read implementations, because ideals, metrics and current results are not gathered anywhere they can read and correct.
 
 ## Where to go next
 

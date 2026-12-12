@@ -13,7 +13,7 @@ Part of [A Project's Records and Code as One Structure](../README.md)
 - Entry call: `esoi.run("structure-check", '.')`
 - Selected implementation: Rule script (`rule-script`)
 - Metric: Violation detection, Check dependability
-- Implemented by: [`.github/workflows/publish.yml`](../../../../../.github/workflows/publish.yml), [`implementations/python/LICENSE`](../../../LICENSE), [`implementations/python/NOTICE`](../../../NOTICE), [`implementations/python/conftest.py`](../../../conftest.py), [`implementations/python/docs/configuration.md`](../../../docs/configuration.md), [`implementations/python/docs/evaluation-components.md`](../../../docs/evaluation-components.md), [`implementations/python/docs/rules.md`](../../../docs/rules.md), [`implementations/python/esoi/__main__.py`](../../__main__.py) and 186 more
+- Implemented by: [`.github/workflows/publish.yml`](../../../../../.github/workflows/publish.yml), [`implementations/python/LICENSE`](../../../LICENSE), [`implementations/python/NOTICE`](../../../NOTICE), [`implementations/python/conftest.py`](../../../conftest.py), [`implementations/python/docs/configuration.md`](../../../docs/configuration.md), [`implementations/python/docs/evaluation-components.md`](../../../docs/evaluation-components.md), [`implementations/python/docs/rules.md`](../../../docs/rules.md), [`implementations/python/esoi/__main__.py`](../../__main__.py) and 188 more
 
 ### Top implementations of Structure Check
 
@@ -36,12 +36,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Violation detection (`metric-violation-detection`): leader `live_checker`, 76 of 76 cases
-- Check dependability (`metric-check-dependability`): leader `live_checker`, 76 of 76 cases
+- Violation detection (`metric-violation-detection`): Share of injected violations reported by the right rule and path. It does not show the mistake behind each rule or what each rule has caught since. (leader `live_checker`, 76 of 76 cases)
+- Check dependability (`metric-check-dependability`): Whether a clean tree is never flagged, an exception that no longer applies is reported, and how long the check takes. (leader `live_checker`, 76 of 76 cases)
 
 ## Problems
 
-- Structure rules decay (`prob-structure-rules-decay`)
+- Structure rules decay (`prob-structure-rules-decay`): Rules written in prose (where files go, which way imports point, what must be documented) are followed by whoever read them and broken by the next agent, and generated documents drift from what they describe.
 
 ## Ideals
 

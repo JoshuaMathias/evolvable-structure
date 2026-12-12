@@ -35,11 +35,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Consumer soundness (`metric-consumer-soundness`): leader `live_consumer_check`, 22 of 22 cases
+- Consumer soundness (`metric-consumer-soundness`): Unmapped integration points, consumer stores not scored by the library's cases, and commits of pin lag. (leader `live_consumer_check`, 22 of 22 cases)
 
 ## Problems
 
-- Embedding soundness unknown (`prob-embedding-soundness-unknown`)
+- Embedding soundness unknown (`prob-embedding-soundness-unknown`): A system builds on a library's solutions with its own stores and prompts, but cannot see which library solution each of its parts serves, whether its parts meet the library's own cases, or how far its pinned version lags.
 
 ## Ideals
 

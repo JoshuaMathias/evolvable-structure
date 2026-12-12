@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Dict, List, Tuple
-from esoi.structure.intent_registry import besidecode, intents
+from esoi.structure.intent_registry import besidecode, intents, one_liner
 from esoi.understanding.readable_records import diagram, readme_top_implementations, readme_trail
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.intents import Intent
@@ -150,7 +150,8 @@ def metrics_section(registry: Registry, view: View, folder: Path) -> List[str]:
     lines = ["## Metrics", ""]
     for r in metrics:
         tail = leader(view, r)
-        lines.append(f"- {named(r, 'metric_id')}" + (f": {tail}" if tail else ""))
+        said = one_line(one_liner.text(r, "metric"))
+        lines.append(f"- {named(r, 'metric_id')}" + (f": {said}" if said else "") + (f" ({tail})" if tail and said else f": {tail}" if tail else ""))
     return lines + [""]
 
 
@@ -158,10 +159,10 @@ def problems_and_ideals(registry: Registry, folder: Path) -> List[str]:
     """The problems and the ideals whose records sit in this folder."""
     lines: List[str] = []
     problem_ids, ideal_ids = set(ids_in(folder, "problems.csv", "problem_id")), set(ids_in(folder, "ideals.csv", "ideal_id"))
-    for title, rows, key, column in (("Problems", [r for r in registry.problems if r.get("problem_id", "") in problem_ids], "problem_id", "problem"),
-                                     ("Ideals", [r for r in registry.ideals if r.get("ideal_id", "") in ideal_ids], "ideal_id", "principle")):
+    for title, rows, key in (("Problems", [r for r in registry.problems if r.get("problem_id", "") in problem_ids], "problem_id"),
+                             ("Ideals", [r for r in registry.ideals if r.get("ideal_id", "") in ideal_ids], "ideal_id")):
         if rows:
-            lines += [f"## {title}", ""] + [list_item(r, key, column) for r in rows] + [""]
+            lines += [f"## {title}", ""] + [list_item(r, key) for r in rows] + [""]
     return lines
 
 

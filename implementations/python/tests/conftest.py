@@ -41,7 +41,7 @@ def fill_top_intent(root):
     if not any(r["metric_id"] == "purpose-met" for r in rows):
         rows.append({**{col: "" for col in cols}, "metric_id": "purpose-met", "name": "Purpose met",
                      "purpose": "Ensure the greetings the project sends are the ones it meant to send.",
-                     "disadvantages": "It is reviewed by hand, so it sees only what the reviewer looks at.",
+                     "limitations": "It is reviewed by hand, so it sees only what the reviewer looks at.",
                      "record": "Reviewed by hand; no run measures it yet.", "solution_ids": "project-purpose"})
     tables.write_csv(path, cols, rows)
     from esoi.structure.structure_check import check

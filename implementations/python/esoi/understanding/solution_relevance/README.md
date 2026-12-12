@@ -39,12 +39,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Relevant solutions named, recall first (`metric-solution-relevance`): leader `index_with_links`, 53 of 86 cases
-- Whether metric-solution-relevance fits its solution (`metric-solution-relevance-fit`)
+- Relevant solutions named, recall first (`metric-solution-relevance`): Measures whether, for a change, a candidate or a request, every solution that needed its own consideration is named, and how few that did not, at what cost: on cases mined from a repository's history (a commit's subject in, the solutions whose code it changed out) and hand-labelled cases for requests, outside candidates and bug reports, with a held-out share. (leader `index_with_links`, 53 of 86 cases)
+- Whether metric-solution-relevance fits its solution (`metric-solution-relevance-fit`): The intent owner's judgement of whether metric-solution-relevance measures what its solution needs; its solution calls a model, so the skill's principle 4 checks its metric.
 
 ## Problems
 
-- The solutions a matter concerns are not named (`prob-relevant-solutions-not-named`)
+- The solutions a matter concerns are not named (`prob-relevant-solutions-not-named`): A change, an outside candidate, a request or a bug report concerns some of a project's solutions, and no step of the work names which. A pass is then either broad, judging everything from general knowledge, or narrow by guess, and a solution that needed consideration is skipped.
 
 ## Ideals
 

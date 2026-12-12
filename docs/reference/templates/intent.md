@@ -18,7 +18,7 @@ _What is a specific phrase which distinguishes the topic of the intent from othe
 
 ## Vision statement
 
-_What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used._
+_What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)_
 
 <!-- your answer -->
 

@@ -1,6 +1,6 @@
 """Check that the intent records specify every field of the ESOI template and link as the template says.
 
-The template is the evolvable-structure skill's intent template (Problem, Solution, Implementation, Ideal,
+The template is the evolvable-structure skill's intent template (Problem, Ideal, Solution, Implementation,
 Metric), parsed into ``esoi_template.csv`` by ``esoi template sync``; nothing here invents a field. Each entity
 has one hand-edited CSV in the structure folder:
 
@@ -74,13 +74,13 @@ REMOVED_COLUMNS = {
         "metric_kind": "every metric outputs a number, so there is no kind; a solution with no recorded metric run is a "
                        "specification, derived from that",
         "invariant_reason": "put the reason in the metric's purpose",
-        "gap": "put what a metric cannot see in the metric's disadvantages",
+        "gap": "put what a metric cannot see in the metric's limitations",
         "scoped_purpose": "split into description, purpose, approach and out_of_scope (run `esoi fields migrate`)",
         "risk_addressed": "each tag now carries its own risk_ids in the tags cell (run `esoi fields migrate`)",
         "action": "a next step is a milestone: a value of a metric, in `milestones`",
     },
     "metrics.csv": {
-        "scoped_purpose": "renamed `purpose`, with what the metric cannot see in `disadvantages` (run `esoi fields migrate`)",
+        "scoped_purpose": "renamed `purpose`, with what the metric cannot see in `limitations` (run `esoi fields migrate`)",
     },
 }
 

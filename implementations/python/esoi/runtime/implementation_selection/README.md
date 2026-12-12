@@ -36,11 +36,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Resolution correctness (`metric-resolution-correctness`): leader `live_selector`, 32 of 32 cases
+- Resolution correctness (`metric-resolution-correctness`): Share of selection cases (name, override, default, typo, every listed implementation) that resolve as specified. No run measures the solution itself; its chosen implementation is measured through runtime-selection in the esoi-runtime intent. (leader `live_selector`, 32 of 32 cases)
 
 ## Problems
 
-- Selection default kept twice (`prob-selection-default-kept-twice`)
+- Selection default kept twice (`prob-selection-default-kept-twice`): The default implementation of a solution is written in the selection table and again in the records, and only a check holds the two equal. Choosing a winner means editing both, and a mismatch fails the build.
 
 ## Where to go next
 

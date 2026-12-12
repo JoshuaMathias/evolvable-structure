@@ -43,20 +43,20 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Apply ESOI to a Project | `apply-esoi` | `esoi.run("apply-esoi", '.')` | Through the four containers (`through-the-four-containers`) | Adoption effort, Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Understanding | `esoi-understanding` | `esoi.run("esoi-understanding", '.')` | How People and Agents Come to Apply ESOI (`understanding`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Structure | `esoi-structure` | `esoi.run("esoi-structure", '.')` | A Project's Records and Code as One Structure (`structure`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Optimization | `esoi-optimization` | `esoi.run("esoi-optimization", '.')` | Implementations Chosen on Evidence (`optimization`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Runtime | `esoi-runtime` | `esoi.run("esoi-runtime", 'structure-check')` | ESOI Inside Other People's Running Code (`runtime`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Apply ESOI to a Project: Start from plain documents and templates that anyone can fill in by hand (Understanding), then add checks (Structure), measurement and selection (Optimization) and the carrying of the choice into running programs (Runtime), so the records stay true to the intent. | `apply-esoi` | `esoi.run("apply-esoi", '.')` | Through the four containers (`through-the-four-containers`) | Adoption effort, Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Understanding: Compose the standard, the standing instructions for agents, the readable pages, the review tracker, the search and the local index, each measured and replaceable on its own. It stands apart from its siblings because its scores (adoption effort, steps followed, behaviour adherence, judge agreement, glanceability, review coverage, search correctness, index lookup) move when the author changes the skill or when readers need something different, even if no line of code changes; it is the only container whose metric is agreement with a person. | `esoi-understanding` | `esoi.run("esoi-understanding", '.')` | How People and Agents Come to Apply ESOI (`understanding`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Structure: Compose the registry of records, the map from files to solutions, the structural check and the budget that keeps the structure proportionate. It stands apart from its siblings because its scores (record completeness, navigable records, template agreement, trace completeness, violation detection, cost against catches) move when a project's records, its template or its code change: a new file, a drifted row, a refined field. | `esoi-structure` | `esoi.run("esoi-structure", '.')` | A Project's Records and Code as One Structure (`structure`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Optimization: Compose the harness that measures, the decision of when to measure, the leaderboard that judges, the promotion that switches and the record of each piece of work. It stands apart from its siblings because its scores (provenance completeness, case discrimination, ranking correctness, staleness precision, public evidence graded, promotion correctness, decisions backed by current results, metric record kept) move when evidence changes: a new arm, a new case set, a new public result. It is the Optimizes in ESOI's name. For ESOI the driver ML task accuracy is read as how accurately evidence is gathered and judged. | `esoi-optimization` | `esoi.run("esoi-optimization", '.')` | Implementations Chosen on Evidence (`optimization`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Runtime: Compose the selection of an implementation per call, the assembly of whole programs from named parts and the check of a consumer's system against the library. It stands apart from its siblings because its scores (resolution correctness, assembly cases, consumer soundness) move when the embedding programs, their environments or their pinned versions change, all outside this repository. | `esoi-runtime` | `esoi.run("esoi-runtime", 'structure-check')` | ESOI Inside Other People's Running Code (`runtime`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
 
 ## Problems and ideals
 
 **Problems**
 
-- Intent lost between person and code (`prob-intent-lost-between-person-and-code`): What someone meant when they asked for a capability lives in their head, a chat or a task, and the code that answers it carries little of that meaning.
-- Best alternative unknown (`prob-best-alternative-unknown`): Most parts of a system can be done several ways (a model tier, a router, a retrieval method), and the one in use was chosen by whoever wrote it, not by evidence.
+- Intent lost between person and code (`prob-intent-lost-between-person-and-code`): What someone meant when they asked for a capability lives in their head, a chat or a task, and the code that answers it carries little of that meaning. Months later it is hard for anyone, human or AI, to tell what a module was for, which use cases it must serve, or what "better" would mean for it.
+- Best alternative unknown (`prob-best-alternative-unknown`): Most parts of a system can be done several ways (a model tier, a router, a retrieval method), and the one in use was chosen by whoever wrote it, not by evidence. When a better alternative appears, the evidence that it is better is seldom gathered, and making it the default is a manual change someone has to remember.
 - Switching means editing code (`prob-switching-means-editing-code`): Switching a provider, runner or backend means finding and editing the call sites, often an `if` chain, and an embedding system cannot switch without forking.
-- Metric measures a stand-in (`prob-metric-measures-a-stand-in`): A metric scores a scripted judge, a mocked model or a canned answer instead of the real thing, so its number measures the plumbing around the thing and not the thing.
+- Metric measures a stand-in (`prob-metric-measures-a-stand-in`): A metric scores a scripted judge, a mocked model or a canned answer instead of the real thing, so its number measures the plumbing around the thing and not the thing. A scripted judge that passes everything scores perfectly, and a decision built on the number has no evidence about the real thing behind it.
 
 **Ideals**
 
@@ -70,15 +70,15 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Adoption effort (`metric-adoption-effort`)
-- Intents whose solutions one paragraph and one diagram explain as the code builds them (`metric-solution-coherence`)
+- Adoption effort (`metric-adoption-effort`): Steps and files needed for a newcomer, following only the standard, to add a passing solution or a passing new repository. It cannot yet separate the two ways of applying ESOI, from the documents only or with the tools, because no trial of either is recorded.
+- Intents whose solutions one paragraph and one diagram explain as the code builds them (`metric-solution-coherence`): Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
 
 ## Where to go next
 
-- Sub-intent: [Implementations Chosen on Evidence](../implementations/python/esoi/optimization/README.md)
-- Sub-intent: [ESOI Inside Other People's Running Code](../implementations/python/esoi/runtime/README.md)
-- Sub-intent: [A Project's Records and Code as One Structure](../implementations/python/esoi/structure/README.md)
-- Sub-intent: [How People and Agents Come to Apply ESOI](../implementations/python/esoi/understanding/README.md)
+- Sub-intent: [Implementations Chosen on Evidence](../implementations/python/esoi/optimization/README.md): Solution implementations continuously improve through a pragmatic balance of measurement and efficient iteration.
+- Sub-intent: [ESOI Inside Other People's Running Code](../implementations/python/esoi/runtime/README.md): Projects continuously use the best implementations without having to change what depends on them.
+- Sub-intent: [A Project's Records and Code as One Structure](../implementations/python/esoi/structure/README.md): A project's structure enables the continuous evolution of interdependent parts to optimize its intent.
+- Sub-intent: [How People and Agents Come to Apply ESOI](../implementations/python/esoi/understanding/README.md): Documentation ensures that an intent is optimally carried out.
 - Repository: [top README](../README.md)
 - Records beside the code: [implementations/python/esoi](../implementations/python/esoi/README.md)
 - Records: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv), [implementations.csv](implementations.csv), [metrics.csv](metrics.csv)
@@ -90,10 +90,10 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- Intent lost between person and code (`prob-intent-lost-between-person-and-code`)
-- Best alternative unknown (`prob-best-alternative-unknown`)
-- Switching means editing code (`prob-switching-means-editing-code`)
-- Metric measures a stand-in (`prob-metric-measures-a-stand-in`)
+- Intent lost between person and code (`prob-intent-lost-between-person-and-code`): What someone meant when they asked for a capability lives in their head, a chat or a task, and the code that answers it carries little of that meaning. Months later it is hard for anyone, human or AI, to tell what a module was for, which use cases it must serve, or what "better" would mean for it.
+- Best alternative unknown (`prob-best-alternative-unknown`): Most parts of a system can be done several ways (a model tier, a router, a retrieval method), and the one in use was chosen by whoever wrote it, not by evidence. When a better alternative appears, the evidence that it is better is seldom gathered, and making it the default is a manual change someone has to remember.
+- Switching means editing code (`prob-switching-means-editing-code`): Switching a provider, runner or backend means finding and editing the call sites, often an `if` chain, and an embedding system cannot switch without forking.
+- Metric measures a stand-in (`prob-metric-measures-a-stand-in`): A metric scores a scripted judge, a mocked model or a canned answer instead of the real thing, so its number measures the plumbing around the thing and not the thing. A scripted judge that passes everything scores perfectly, and a decision built on the number has no evidence about the real thing behind it.
 
 ### Ideals
 
@@ -109,11 +109,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Apply ESOI to a Project | `apply-esoi` | Through the four containers (`through-the-four-containers`) | Adoption effort, Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Understanding | `esoi-understanding` | How People and Agents Come to Apply ESOI (`understanding`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Structure | `esoi-structure` | A Project's Records and Code as One Structure (`structure`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Optimization | `esoi-optimization` | Implementations Chosen on Evidence (`optimization`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
-| Runtime | `esoi-runtime` | ESOI Inside Other People's Running Code (`runtime`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Apply ESOI to a Project: Start from plain documents and templates that anyone can fill in by hand (Understanding), then add checks (Structure), measurement and selection (Optimization) and the carrying of the choice into running programs (Runtime), so the records stay true to the intent. | `apply-esoi` | Through the four containers (`through-the-four-containers`) | Adoption effort, Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Understanding: Compose the standard, the standing instructions for agents, the readable pages, the review tracker, the search and the local index, each measured and replaceable on its own. It stands apart from its siblings because its scores (adoption effort, steps followed, behaviour adherence, judge agreement, glanceability, review coverage, search correctness, index lookup) move when the author changes the skill or when readers need something different, even if no line of code changes; it is the only container whose metric is agreement with a person. | `esoi-understanding` | How People and Agents Come to Apply ESOI (`understanding`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Structure: Compose the registry of records, the map from files to solutions, the structural check and the budget that keeps the structure proportionate. It stands apart from its siblings because its scores (record completeness, navigable records, template agreement, trace completeness, violation detection, cost against catches) move when a project's records, its template or its code change: a new file, a drifted row, a refined field. | `esoi-structure` | A Project's Records and Code as One Structure (`structure`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Optimization: Compose the harness that measures, the decision of when to measure, the leaderboard that judges, the promotion that switches and the record of each piece of work. It stands apart from its siblings because its scores (provenance completeness, case discrimination, ranking correctness, staleness precision, public evidence graded, promotion correctness, decisions backed by current results, metric record kept) move when evidence changes: a new arm, a new case set, a new public result. It is the Optimizes in ESOI's name. For ESOI the driver ML task accuracy is read as how accurately evidence is gathered and judged. | `esoi-optimization` | Implementations Chosen on Evidence (`optimization`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Runtime: Compose the selection of an implementation per call, the assembly of whole programs from named parts and the check of a consumer's system against the library. It stands apart from its siblings because its scores (resolution correctness, assembly cases, consumer soundness) move when the embedding programs, their environments or their pinned versions change, all outside this repository. | `esoi-runtime` | ESOI Inside Other People's Running Code (`runtime`) | Intents whose solutions one paragraph and one diagram explain as the code builds them |
 
 ### Implementations
 
@@ -128,8 +128,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Metrics
 
-- Adoption effort (`metric-adoption-effort`): `none`
-- Intents whose solutions one paragraph and one diagram explain as the code builds them (`metric-solution-coherence`): `python3 -m esoi.structure.structure_check.coherence --gate`
+- Adoption effort (`metric-adoption-effort`): Steps and files needed for a newcomer, following only the standard, to add a passing solution or a passing new repository. It cannot yet separate the two ways of applying ESOI, from the documents only or with the tools, because no trial of either is recorded.; `none`
+- Intents whose solutions one paragraph and one diagram explain as the code builds them (`metric-solution-coherence`): Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.; `python3 -m esoi.structure.structure_check.coherence --gate`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

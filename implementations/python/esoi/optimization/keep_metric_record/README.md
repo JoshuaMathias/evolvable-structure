@@ -35,7 +35,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Metric record kept (`metric-keep-metric-record`): leader `live_record`, 67 of 67 cases
+- Metric record kept (`metric-keep-metric-record`): Measures whether a piece of work records its metric before and after, as rows in the results log pinned to the commit, so the change can be judged later. (leader `live_record`, 67 of 67 cases)
 
 ## Where to go next
 

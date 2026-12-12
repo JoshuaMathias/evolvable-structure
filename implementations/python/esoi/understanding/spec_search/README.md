@@ -37,13 +37,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Specification recall at k (`metric-spec-index-recall`): leader `weighted_tfidf`, 31 of 35 cases
-- Spec search correctness (`metric-spec-search`): leader `gated`, 6 of 6 cases
+- Specification recall at k (`metric-spec-index-recall`): Measures whether the records a request concerns are among the first few returned for labelled requests (direct, longer and noisier, naming two records, and concerning nothing), run on the live index of this repository's own records, and what share of the records' size the tier-0 scan costs. Nothing is simulated: the index and both ranking functions are the shipped code; a request whose words share nothing with its record is expected to be missed here and is the job of a consumer's vector search. (leader `weighted_tfidf`, 31 of 35 cases)
+- Spec search correctness (`metric-spec-search`): Measures whether the records and items a request concerns are among the ranked keys for labelled requests (plain words, an item of another source, and a request about nothing) on the live records of this repository. (leader `gated`, 6 of 6 cases)
 
 ## Problems
 
-- Specifications not found for new input (`prob-intent-specs-not-found-for-new-input`)
-- Specifications hard to search (`prob-spec-search`)
+- Specifications not found for new input (`prob-intent-specs-not-found-for-new-input`): A new use case or input arrives, and it is hard for a person or an AI to tell which of a project's problems, ideals, solutions, implementations and metrics apply without reading most of them. The specifications exist, but finding the relevant few is left to whoever happens to remember them.
+- Specifications hard to search (`prob-spec-search`): A system that finds a repository's records for a request, or finds them together with its own notes or documents, rebuilds the same stages inside its own code: lexical scoring, a semantic search, rank fusion, a confidence gate, one judging call and the way a ranked record brings its links. The copy in one product cannot be reused or improved by the next.
 
 ## Ideals
 

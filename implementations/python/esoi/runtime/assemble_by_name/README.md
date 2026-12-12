@@ -35,7 +35,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Assembly by name cases (`metric-assemble-by-name`): leader `live_assembler`, 41 of 41 cases
+- Assembly by name cases (`metric-assemble-by-name`): Measures whether the assembler builds parts by validated name as its solution defines, and refuses what it must refuse. (leader `live_assembler`, 41 of 41 cases)
 
 ## Where to go next
 

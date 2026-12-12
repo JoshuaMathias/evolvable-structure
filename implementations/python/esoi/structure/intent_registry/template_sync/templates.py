@@ -25,6 +25,7 @@ from typing import Callable, Dict, List, Optional
 from esoi.structure.intent_registry.template_sync import versioning
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry import records
+from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry.records import FILES, OVERALL_COLUMN, PARENT_COLUMNS, REVIEW_COLUMN
 from esoi.structure.intent_registry.template_sync.template import (
     ENTITIES,
@@ -73,11 +74,17 @@ def entity_template(entity: str, info: Dict[str, object]) -> str:
            "Give the record a short stable id (a few lowercase words joined by hyphens) so other records can link to it.", "",
            "## Id", "", "<!-- the record's id -->", ""]
     for row in info["specify"]:
-        out += [f"## {label(row['field_key'])}", "", f"_{row['question']}_", "", "<!-- your answer -->", ""]
+        shared = row.get("same_as", "")
+        out += [f"## {label(row['field_key'])}", "", f"_{one_liner.guidance(row)}_", ""]
+        if shared:
+            owner, _, field = shared.partition(".")
+            out += [f"The same field as the {owner}'s `{field}` ([{owner} template]({owner}.md)): when this {entity} is also a {owner}, "
+                    f"one value serves both records.", ""]
+        out += ["<!-- your answer -->", ""]
     if info["interface"]:
         out += ["## If the solution is technology: interface (optional)", ""]
         for row in info["interface"]:
-            out += [f"### {label(row['field_key'])}", "", f"_{row['question']}_", "", "<!-- your answer -->", ""]
+            out += [f"### {label(row['field_key'])}", "", f"_{one_liner.guidance(row)}_", "", "<!-- your answer -->", ""]
     if "what_it_is_not" in meta:
         out += ["## What it is not", "", str(meta["what_it_is_not"]), ""]
     if "connects_to" in meta:
@@ -105,7 +112,7 @@ def intent_layout_template(entities: Dict[str, Dict[str, object]]) -> str:
            "## intent.csv", "", "| Column | Filled by | Question or meaning |", "|---|---|---|", "| `intent_id` | you | "
            "A short stable id, unique across the tree. |"]
     for row in intent["specify"] + intent["interface"]:
-        out.append(f"| `{row['field_key']}` | you | {row['question'].replace('|', '/')} |")
+        out.append(f"| `{row['field_key']}` | you | {one_liner.guidance(row).replace('|', '/')} |")
     out += ["| `implements` | you | Sub-intent only: the id of the parent intent's solution it implements "
             "(the sub-intent is that solution's implementation). Empty for the top intent. |",
             "| *the Implementation fields* | you | Sub-intent only: a sub-intent is an implementation by type, so its row also holds every field of the "
@@ -127,7 +134,7 @@ def intent_layout_template(entities: Dict[str, Dict[str, object]]) -> str:
             "## When to add a sub-intent", "",
             "Only when it brings insights on opportunities that do not emerge directly from the parent intent or the solution "
             "it implements; its `opportunities` cell states them (see [when to create a sub-intent](@DOCS@/explanation/when-to-create-a-sub-intent.md)). Risks belong in an implementation's or a "
-            "metric's disadvantages and uncertainties in the solution's metric, so neither earns a sub-intent alone.", ""]
+            "metric's limitations and uncertainties in the solution's metric, so neither earns a sub-intent alone.", ""]
     return "\n".join(out)
 
 
@@ -187,7 +194,7 @@ def overall_template(entities: Dict[str, Dict[str, object]]) -> str:
             continue
         out += [f"## {title}", "", f"### {prefix}1 Short title"]
         for row in info["specify"] + info["interface"]:
-            out.append(f"- **{row['question']}** <!-- {label(row['field_key'])} -->")
+            out.append(f"- **{one_liner.guidance(row)}** <!-- {label(row['field_key'])} -->")
         if entity == "problem":
             out.append("- **Addressed by:** <!-- solution ids -->  **Opposed by:** <!-- ideal ids -->")
         if entity == "ideal":
@@ -230,7 +237,7 @@ def metric_run_policy_template(entities: Dict[str, Dict[str, object]]) -> str:
            "A Metric is what gets run, and when to run it is itself a solution: it has a problem, ideals, alternative "
            "implementations and a metric of its own. Record yours as a small ESOI network that the repository's other "
            "records link to. Nothing here adds a field to the intent template: timing is not a field of the Metric "
-           "template (name, purpose, record, disadvantages), so it lives in the solution that governs the metrics.", "",
+           "template (name, purpose, record, limitations), so it lives in the solution that governs the metrics.", "",
            "Read [when-metrics-are-run.md](@DOCS@/explanation/when-metrics-are-run.md) first.", "",
            "## 1. The problem and the ideals", "",
            "Copy [problem.md](problem.md) and [ideal.md](ideal.md). Typical problems: results that are stale when a decision "
@@ -241,7 +248,7 @@ def metric_run_policy_template(entities: Dict[str, Dict[str, object]]) -> str:
            "approvers), put it in section 4 and refer to it.", ""]
     for row in solution["specify"] + solution["interface"]:
         hint = SOLUTION_HINTS.get(row["field_key"])
-        out += [f"### {label(row['field_key'])}", "", f"_{row['question']}_", ""]
+        out += [f"### {label(row['field_key'])}", "", f"_{one_liner.guidance(row)}_", ""]
         if hint:
             out += [f"For this policy: {hint}", ""]
         out += ["<!-- your answer -->", ""]
@@ -399,7 +406,7 @@ def excerpts(skill_text: str) -> str:
              "# The definitions and principles, in Joshua Mathias's words", "",
              "Everything below is quoted verbatim from the evolvable-structure skill's `SKILL.md`, written by Joshua "
              "Mathias, who is its authority. It is regenerated whenever that file changes. The intent template itself "
-             "(Intent, Problem, Solution, Implementation, Ideal, Metric) is in [the templates](@TEMPLATES@/).", "",
+             "(Intent, Problem, Ideal, Solution, Implementation, Metric) is in [the templates](@TEMPLATES@/).", "",
              "## What it is", "", quote(opening), "", "## Purpose", "", quote(purpose), "", "## Definitions", "",
              quote(definitions), "", "## Principles (ideals)", "", quote(principles), ""]
     return "\n".join(parts)
