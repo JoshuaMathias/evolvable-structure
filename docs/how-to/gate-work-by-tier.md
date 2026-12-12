@@ -14,15 +14,20 @@ allowed, why = esoi.tier_allowed(cfg, "evidence-weighting", 4, "bayes")
 if not allowed:
     raise PermissionError(why)                         # fail closed: e.g. "tier 4 waits until tier 3 passes; stopped at ..."
 for arm, status in esoi.tier_status(cfg, "evidence-weighting").items():
-    print(arm, status.passed_label, status.why)        # every implementation with results, each stage passed or why not
+    print(arm, status.passed_label, status.why)        # every recorded, unarchived implementation, each stage passed or why not
 ```
 
-- An implementation is an arm name or `solution:arm`.
-- A solution's cascade is the first linked metric with readable `cascading_conditionals`; with none, `tier_allowed` returns
-  `(False, why)` and the others return nothing.
-- A tier the cascade does not have is not allowed. Running tier N is allowed when every stage before the first stage of tier N
-  passed.
-- Record a tier 1 rating with `esoi.record_tier_one(cfg, metric_id, arm, score, judge="ai" | "owner" | "human", by=..., note=...)`.
-  The default questions and weights come from `esoi.tier_one_questions(problem_names, ideal_names)`; the score is their weighted
-  sum (`esoi.optimization.leaderboard.tiers.tier_one_score`). A person's explicit choice is a rating of 1.
-- Policy beyond the cascade (a study clock, a freeze) belongs to the program: it calls `tier_allowed` and adds its own refusals.
+What is refused, so a gate built on it fails closed:
+
+- an implementation that is not a recorded implementation of that solution (an unknown name, or a `solution:` prefix naming another
+  solution), or that is archived;
+- a tier the cascade does not have, or a value that is not a tier;
+- a tier whose earlier tiers did not all pass. A stage passes only when its result clears an absolute bar (`gate=all-pass` or
+  `min-pass-rate`) and its other conditions, so write a bar on every stage that should gate work. A stopped, expired or stale
+  result counts as not run.
+
+Tier 1: show the rater `esoi.tier_one_brief(cfg, metric_id, arm)`, then record the score with
+`esoi.record_tier_one(cfg, metric_id, arm, score, judge="ai" | "owner" | "human", by=..., note=...)`. The questions and weights
+alone are `esoi.tier_one_solution_questions(loaded_registry, solution_id)`. A person's explicit choice is a rating of 1.
+
+Policy beyond the cascade (a study clock, a freeze) belongs to the program: it calls `tier_allowed` and adds its own refusals.

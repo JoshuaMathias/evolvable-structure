@@ -1,51 +1,47 @@
-"""The standard tiers of cascading conditionals (the skill's principle 10), and a small read API over them for other programs.
+"""The standard tiers of cascading conditionals (the skill's principle 10), and a small read API another program gates work on.
 
 Every stage of a metric's ``cascading_conditionals`` has a tier, written (``tier=``) or inferred (``stage_tiers``):
 
-* Tier 1: needs no implementation. Qualitative questions about the implementation's fields, answered and turned into a number by weights
-  (``tier_one_questions``). It is the preference of the intent's owner or a person, overridden only by higher tiers. Its ratings are kept in
-  ``tier_one_ratings.csv`` beside the results log (``record_tier_one``), one row per rating with who judged: ``ai``, ``owner`` or ``human``. A
-  person's rating is a correction, kept apart from the AI's rather than written over it: the newest person's rating counts when there is one,
-  else the newest AI rating, and the AI's ratings stay to learn from. A person carries out tier 1 by explicit choice with a rating of 1. A
-  counting result at a higher tier overrides tier 1, so an implementation with one passes tier 1 whatever its rating.
-* Tier 2: free, on the implementation (a unit test, a formal review, a syntax check, a policy). Tier 3: a real single case or end to end, mocking
-  nothing relevant to the solution's purpose. Tier 4: a diverse set of 30 representative cases (non-deterministic) or sufficient edge cases
-  (deterministic). Tiers 5 and up: as needed. Final: as objective as possible.
-* A tier is passed when its stage's gate is met (the condition for running the next stage). A stage with no gate is passed by a counting result.
-  Tier 1 with no ``min-pass-rate`` passes at a score of ``TIER_ONE_FLOOR``.
-* Stop on failure, by default: ``failure-if-one`` at tier 4 (while one implementation is under consideration), ``never`` at the final tier and
-  every other tier (``stops_on_failure``). A stage's ``stop=`` overrides it.
+* Tier 1 needs no implementation: the intent owner's rating of its specification (``esoi.optimization.leaderboard.tier_one``).
+* Tier 2: free, on the implementation (a unit test, a formal review, a syntax check, a policy). Tier 3: a real case end to end, mocking
+  nothing relevant to the solution's purpose (a simulated user counts as real). Tier 4: a diverse set of 30 representative cases, or
+  sufficient edge cases for a deterministic solution. Tiers 5 and up: as needed. Final: as objective as possible.
+* Inferred, an idea stage is tier 1, a free stage (``real=no``) tier 2, a stage of fewer than ``REPRESENTATIVE`` sampled cases tier 3, any
+  other stage tier 4; no stage's tier is below the one before it, and the last stage is ``final`` once an earlier stage is tier 4. A stage
+  that only inherits its foundation's gate takes the tier before it unless it writes one. Written tiers never fall, and ``final`` is last.
 
-The read API takes a solution id and an implementation (its arm name, or ``solution:arm`` as the records write it):
-``passed_tier`` (the highest tier passed, in order), ``tier_allowed`` (whether running tier N is allowed: every stage before it passed) and
-``tier_status`` (both, for every implementation, with the reason). Rescoring follows the metric run policy: a result whose implementation or
-cases changed is stale and counts as not run, and it is rerun only when what it teaches is worth its cost (``esoi run --stale --for-decision``)."""
+A tier is a quality gate. A stage is passed when its result clears an absolute bar, ``gate=all-pass`` or ``min-pass-rate``, and meets every
+other condition its gate states: ``competitive`` means no other implementation has a strictly better comparable result at the stage, and
+``inherits`` means the foundation's stage passed. A stage that states no absolute bar is never passed, whatever its result, and the reason
+says so: a cascade that should gate work writes one. Tier 1 is passed when the rating that counts clears the idea stage's
+``min-pass-rate``, or, with none written, when a person chose it explicitly (a rating of 1). Tier 1 is the owner's preference and is
+overridden only by a higher tier that passed. A tier is passed when every stage of it passed, in order.
+
+A run stopped by its stage's stop rule (``stops_on_failure``: by default at tier 4 while one implementation is under consideration) is
+recorded apart (``results_log.is_stopped``) and is never a stage's result, so its stage is not passed.
+
+The read API takes a solution id and an implementation (its arm name, or ``solution:arm`` as the records write it). The implementation must
+be one of that solution's recorded implementations, and not archived (``records.is_archived``); otherwise nothing is allowed.
+``passed_tier`` (the highest tier passed in order), ``tier_allowed`` (whether running tier N is allowed: every tier before it passed) and
+``tier_status`` (both, for every implementation, with the reasons). Rescoring follows the metric run policy: a result whose implementation or
+cases changed is stale and counts as not run, and it is rerun only when what it teaches is worth its cost."""
 from __future__ import annotations
 
-import csv
 import datetime
+import re
 from dataclasses import dataclass, field
-from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from esoi.optimization.leaderboard.cascade_stages import FINAL_TIER, Stage, load_stages
 
 FINAL = 99                     # the number the final tier sorts as; written tiers are 1 to 98 below it
-TIER_ONE_FLOOR = 0.5           # the tier 1 score that passes when the idea stage writes no min-pass-rate
-DEFAULT_SCALE = "default"      # scale=default on an idea stage: ESOI's default questions, each answered as a probability from 0 to 1
-SCALE_MEANING = ("each answer is a probability from 0 to 1: 0 means it certainly would not, 0.5 means as likely as not, "
-                 "1 means it certainly would; the score is the weighted sum of the answers")
-PURPOSE_QUESTION = "How likely would the implementation achieve the purpose of this metric through implementing the solution?"
-PROBLEM_QUESTION = "How likely would the implementation solve this problem: {}?"
-IDEAL_QUESTION = "How likely would the implementation bring about this ideal: {}?"
+REPRESENTATIVE = 30            # the skill's tier 4: "a diverse set of 30 representative cases"
 TIER_QUESTIONS = {
+    1: "How likely would the implementation achieve the purpose of this metric through implementing the solution?",
     2: "How likely is it that the implementation correctly implements its specification?",
     3: "How likely is it that the implementation works as intended?",
     4: "How likely does the implementation correctly handle a diverse set of cases?",
 }
-JUDGES = ("ai", "owner", "human")
-RATINGS_FILE = "tier_one_ratings.csv"
-RATING_FIELDS = ("date", "metric_id", "impl", "score", "judge", "by", "note")
 
 
 def label(tier: Optional[int]) -> str:
@@ -58,96 +54,53 @@ def number(tier) -> int:
     return FINAL if str(tier).strip().lower() == FINAL_TIER else int(tier)
 
 
+def question(tier: Optional[int]) -> str:
+    """The question the skill says a tier answers (blank for tiers 5 and up and the final tier, which it leaves to the metric)."""
+    return TIER_QUESTIONS.get(tier or 0, "")
+
+
 def base_tier(stage: Stage) -> int:
     """The tier a stage's kind suggests when none is written."""
     if stage.idea:
         return 1
     if stage.real is False:
         return 2
-    return 3 if stage.sample == "sample:1" else 4
+    found = re.fullmatch(r"sample:(\d+)", stage.sample or "")
+    return 3 if found and int(found.group(1)) < REPRESENTATIVE else 4
 
 
 def stage_tiers(stages: Sequence[Stage]) -> List[Optional[int]]:
-    """The tier of each stage: the written one, else inferred (see ``cascade_stages``), each at least one above the tier before it. Public
-    evidence and a pure inheritance have no tier of their own unless one is written."""
+    """The tier of each stage, written or inferred (see the module docstring). Public evidence has no tier."""
     found: List[Optional[int]] = []
     previous = 0
     for stage in stages:
         if stage.tier:
             tier = number(stage.tier)
-        elif stage.public or (stage.unrun and not stage.idea):
+        elif stage.public:
             found.append(None)
             continue
+        elif stage.unrun and not stage.idea:   # a stage that only inherits the foundation's gate
+            tier = max(previous, 1)
         else:
-            tier = max(base_tier(stage), previous + 1)
+            tier = max(base_tier(stage), previous)
         found.append(tier)
         previous = tier
+    last = max((i for i, t in enumerate(found) if t is not None), default=None)
+    if last is not None and not stages[last].tier and found[last] == 4 and 4 in found[:last]:
+        found[last] = FINAL
     return found
 
 
 def stops_on_failure(stage: Stage, tier: Optional[int], considered: int = 1) -> bool:
-    """Whether a run of this stage stops at the first failing case, ``considered`` being how many implementations of the solution are still under
-    consideration (not archived: ``esoi.optimization.leaderboard.archived.considered``)."""
+    """Whether a recorded run of this stage stops at the first failing case, ``considered`` being how many implementations of the solution are
+    under consideration (recorded and not archived)."""
     stop = stage.stop or ("failure-if-one" if tier == 4 else "never")
     return stop == "failure" or (stop == "failure-if-one" and considered <= 1)
 
 
-def tier_one_questions(problems: Sequence[str] = (), ideals: Sequence[str] = ()) -> List[Tuple[str, float]]:
-    """ESOI's default tier 1 questions with their weights: half on the purpose question, half shared by one question per problem and ideal
-    connected to the solution. With none connected, the purpose question carries all the weight."""
-    specs = [PROBLEM_QUESTION.format(p) for p in problems] + [IDEAL_QUESTION.format(i) for i in ideals]
-    if not specs:
-        return [(PURPOSE_QUESTION, 1.0)]
-    return [(PURPOSE_QUESTION, 0.5)] + [(q, 0.5 / len(specs)) for q in specs]
-
-
-def tier_one_score(questions: Sequence[Tuple[str, float]], answers: Sequence[float]) -> float:
-    """The weighted sum of the answers (each a probability from 0 to 1), one per question in order."""
-    if len(answers) != len(questions):
-        raise ValueError(f"{len(answers)} answers for {len(questions)} questions")
-    if any(not 0 <= a <= 1 for a in answers):
-        raise ValueError("every answer is a probability from 0 to 1")
-    return round(sum(w * a for (_, w), a in zip(questions, answers)), 4)
-
-
-def ratings_path(config) -> Path:
-    return Path(config.results_path).with_name(RATINGS_FILE)
-
-
-def record_tier_one(config, metric_id: str, impl: str, score: float, judge: str = "ai", by: str = "", note: str = "",
-                    today: Optional[datetime.date] = None) -> Dict[str, str]:
-    """Append one tier 1 rating. A person's rating (``owner`` or ``human``) is a correction kept beside the AI's, never over it."""
-    if judge not in JUDGES:
-        raise ValueError(f"judge {judge!r} is not one of {', '.join(JUDGES)}")
-    if not 0 <= score <= 1:
-        raise ValueError("a tier 1 score is from 0 to 1")
-    row = dict(date=(today or datetime.date.today()).isoformat(), metric_id=metric_id, impl=arm_name(impl), score=f"{score:g}", judge=judge,
-               by=by, note=note)
-    path = ratings_path(config)
-    new = not path.exists() or path.stat().st_size == 0
-    with open(path, "a", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=RATING_FIELDS)
-        if new:
-            writer.writeheader()
-        writer.writerow(row)
-    return row
-
-
-def tier_one_rating(config, metric_id: str, impl: str) -> Optional[Dict[str, str]]:
-    """The tier 1 rating that counts: the newest by a person, else the newest by an AI, else ``None``."""
-    path = ratings_path(config)
-    if not path.exists():
-        return None
-    with open(path, newline="", encoding="utf-8-sig") as fh:
-        rows = [r for r in csv.DictReader(fh) if r.get("metric_id") == metric_id and r.get("impl") == arm_name(impl)]
-    rows.sort(key=lambda r: r.get("date") or "")
-    people = [r for r in rows if r.get("judge") in ("owner", "human")]
-    return (people or rows or [None])[-1]
-
-
-def arm_name(impl: str) -> str:
-    """The arm an implementation id names: ``solution:arm`` and ``arm`` are the same implementation."""
-    return (impl or "").rsplit(":", 1)[-1].strip()
+def has_bar(stage: Stage) -> bool:
+    """Whether a stage states an absolute bar a result must clear (``all-pass`` or ``min-pass-rate``)."""
+    return stage.gate == "all-pass" or stage.min_pass_rate is not None
 
 
 @dataclass
@@ -155,9 +108,9 @@ class TierStatus:
     """Where one implementation stands on a solution's tiers."""
     impl: str
     metric_id: str = ""
-    passed: Optional[int] = None            # the highest tier passed in order, or None
+    passed: Optional[int] = None            # the highest tier every stage of which passed, in order, or None
     next_tier: Optional[int] = None         # the first tier not passed, or None when every tier passed
-    why: str = ""                           # why the next tier is not passed yet
+    why: str = ""                           # why the next tier is not passed
     stages: List[Tuple[str, Optional[int], str]] = field(default_factory=list)   # (stage, tier, "passed" or why not)
 
     @property
@@ -165,134 +118,214 @@ class TierStatus:
         return label(self.passed)
 
 
-def walk(config, metric: Dict[str, str], stages: List[Stage], tiers: List[Optional[int]], impl: str, standing, selected, component: str) -> TierStatus:
+@dataclass
+class Cascade:
+    """One solution's cascade and everything a walk through it reads."""
+    config: object
+    loaded: object
+    solution_id: str
+    metric: Dict[str, str]
+    stages: List[Stage]
+    tiers: List[Optional[int]]
+    component: str
+    standing: Dict
+    stopped: Dict[str, List[Dict[str, str]]]
+    inherited: Optional[Callable] = None
+
+
+def bar_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
+    """Whether the arm's counting result at a run stage clears the stage's bar and its other conditions."""
+    from esoi.optimization.leaderboard import case_identity, ranking, stage_standings
+    stage = c.stages[index]
+    mine = c.standing.get(arm)
+    row = mine.rows.get(index) if mine else None
+    if row is None:
+        if any(stage_standings.matches(stage, r) for r in c.stopped.get(arm, [])):
+            return False, "its run stopped at the first failing case (the stage's stop rule)"
+        return False, f"expired: {mine.expired[index][1]}" if mine and index in mine.expired else "not run"
+    if not has_bar(stage):
+        return False, "the stage states no absolute bar (gate=all-pass or min-pass-rate), so no result passes it"
+    if stage.gate == "all-pass" and ranking.pass_rate(row) < 1:
+        return False, "not every case passed"
+    if stage.min_pass_rate is not None and ranking.pass_rate(row) < stage.min_pass_rate:
+        return False, f"its pass rate {ranking.pass_rate(row):.2f} is below the stage's minimum of {stage.min_pass_rate:g}"
+    if stage.gate == "competitive":
+        rivals = [s.rows[index] for name, s in c.standing.items() if name != arm and index in s.rows
+                  and case_identity.comparable(s.rows[index], row)]
+        better = [r for r in rivals if ranking.higher(r, row)]
+        if better:
+            return False, f"{better[0]['impl']} has a better result at this stage"
+    return True, ""
+
+
+def stage_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
+    """Whether one stage other than the idea stage is passed for the arm, and if not, why."""
+    stage = c.stages[index]
+    if stage.inherited:
+        if c.inherited is None:
+            return False, "its foundation's gate cannot be read"
+        met, why = c.inherited(stage)
+        if not met:
+            return False, f"the foundation's {stage.inherits} stage has not passed ({why})"
+        if stage.unrun:
+            return True, ""
+    return bar_passed(c, arm, index)
+
+
+def tier_one_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
+    """Tier 1: the counted rating clears the idea stage's floor (with none, only a person's explicit choice, a rating of 1, passes); else a
+    higher tier that passed overrides it."""
+    from esoi.optimization.leaderboard import tier_one
+    stage = c.stages[index]
+    rating, why = tier_one.counted(c.config, c.metric.get("metric_id", ""), arm, c.loaded)
+    if rating is not None:
+        value = float(rating.get("score") or 0)
+        explicit = rating.get("judge") in tier_one.PEOPLE and value >= 1
+        if (stage.min_pass_rate is not None and value >= stage.min_pass_rate) or explicit:
+            return True, ""
+        why = (f"its tier 1 score {value:g} ({rating.get('judge')}) is below {stage.min_pass_rate:g}" if stage.min_pass_rate is not None else
+               "the idea stage writes no min-pass-rate, so only a person's explicit choice (a rating of 1) passes it")
+    higher = next((i for i in range(index + 1, len(c.stages)) if c.tiers[i] and c.tiers[i] > 1 and not c.stages[i].idea
+                   and stage_passed(c, arm, i)[0]), None)
+    if higher is not None:
+        return True, f"overridden by {c.stages[higher].name} (tier {label(c.tiers[higher])}), which passed"
+    return False, why
+
+
+def walk(c: Cascade, arm: str) -> TierStatus:
     """Follow one implementation through the stages in order, stopping at the first stage not passed."""
-    from esoi.optimization.leaderboard import inherited_gate
-    status = TierStatus(arm_name(impl), metric.get("metric_id", ""))
-    gate = inherited_gate.inherited_gate(config, component, status.impl) if any(s.inherited for s in stages) else None
-    for index, (stage, tier) in enumerate(zip(stages, tiers)):
+    status = TierStatus(arm, c.metric.get("metric_id", ""))
+    passed: List[int] = []
+    for index, (stage, tier) in enumerate(zip(c.stages, c.tiers)):
         if tier is None:
             continue
-        met, why = stage_passed(config, status, stage, index, standing, selected, gate)
-        status.stages.append((stage.name, tier, "passed" if met else why))
+        met, why = tier_one_passed(c, arm, index) if stage.idea else stage_passed(c, arm, index)
+        status.stages.append((stage.name, tier, ("passed" + (f", {why}" if why else "")) if met else why))
         if not met:
             status.next_tier, status.why = tier, f"{stage.name} (tier {label(tier)}): {why}"
+            status.passed = max((t for t in passed if t < tier), default=None)
             return status
-        status.passed = tier
+        passed.append(tier)
+    status.passed = max(passed, default=None)
     return status
 
 
-def stage_passed(config, status: TierStatus, stage: Stage, index: int, standing, selected, gate) -> Tuple[bool, str]:
-    """Whether one stage is passed for the implementation, and if not, why."""
-    from esoi.optimization.leaderboard import stage_standings
-    if stage.idea:
-        rating = tier_one_rating(config, status.metric_id, status.impl)
-        floor = stage.min_pass_rate if stage.min_pass_rate is not None else TIER_ONE_FLOOR
-        score = float(rating.get("score") or 0) if rating else None
-        if score is not None and score >= floor:
-            return True, ""
-        mine = standing.get(status.impl)
-        if mine and any(i > index for i in mine.rows):   # tier 1 is overridden only by a higher tier's result
-            return True, ""
-        return False, "no tier 1 rating is recorded" if rating is None else f"its tier 1 score {score:g} ({rating.get('judge')}) is below {floor:g}"
-    if stage.inherited and gate is not None:
-        met, why = gate(stage)
-        if not met or stage.unrun:
-            return met, why
-    mine = standing.get(status.impl)
-    row = mine.rows.get(index) if mine else None
-    if row is None:
-        return False, f"expired: {mine.expired[index][1]}" if mine and index in mine.expired else "not run"
-    return stage_standings.gate_met(stage, row, stage_standings.rival_row(selected, mine, index), config.evaluation)
-
-
 def solution_cascade(config, loaded, solution_id: str) -> Tuple[Optional[Dict[str, str]], List[Stage], str]:
-    """``(metric, stages, why none)``: the first metric of the solution with a readable cascade."""
+    """``(metric, stages, why none)``: the solution's first metric with a readable cascade, a metric's metric left out."""
     from esoi.structure.intent_registry.tables import ids
-    solution = next((s for s in loaded.solutions if s.get("solution_id") == solution_id), None)
+    solution = next((s for s in loaded.solutions + loaded.specifications if s.get("solution_id") == solution_id), None)
     if solution is None:
         return None, [], f"no solution {solution_id!r} in the records"
     by_id = {m.get("metric_id", ""): m for m in loaded.metrics}
     linked = ids(solution.get("metric_ids", "")) + [m["metric_id"] for m in loaded.metrics if solution_id in ids(m.get("solution_ids", ""))]
     for metric_id in dict.fromkeys(linked):
         if ids(by_id.get(metric_id, {}).get("measures_metric_ids", "")):
-            continue   # a metric's metric evaluates a metric, not the solution's implementations
+            continue   # a metric's metric evaluates metrics, not the solution's implementations
         stages, errors = load_stages(config, by_id.get(metric_id, {}))
         if stages and not errors:
             return by_id[metric_id], stages, ""
     return None, [], f"{solution_id} has no metric with readable cascading conditionals"
 
 
-def tier_status(config, solution_id: str, impl: str = "", today: Optional[datetime.date] = None, loaded=None) -> Dict[str, TierStatus]:
-    """``{arm: TierStatus}`` for every implementation with results (and ``impl`` whether it has any) on the solution's cascade. Empty, with
-    nothing to say, when the solution has no cascade: ``solution_cascade`` gives the reason."""
-    from esoi.optimization.leaderboard import cascade_report, results_log, stage_standings
+def resolve(loaded, solution_id: str, impl: str) -> Tuple[str, str]:
+    """``(arm, why refused)``: the arm ``impl`` names if it is a recorded, unarchived implementation of the solution (a variant ``base@k=v``
+    counts as its base's), else a reason. A ``solution:`` prefix must name this solution."""
+    from esoi.runtime.implementation_selection import variants
+    from esoi.structure.intent_registry.records import is_archived
+    prefix, _, arm = (impl or "").strip().rpartition(":")
+    if prefix and prefix != solution_id:
+        return "", f"{impl} is not an implementation of {solution_id} (its prefix names {prefix})"
+    records = {(r.get("implementation_id") or "").rsplit(":", 1)[-1].strip(): r for r in loaded.implementations if r.get("solution_id") == solution_id}
+    found = records.get(arm) or records.get(variants.base_of(arm))
+    if not arm or found is None:
+        return "", f"{arm or impl!r} is not a recorded implementation of {solution_id}"
+    if is_archived(found):
+        return "", f"{arm} is archived, so no metric runs are expected of it"
+    return arm, ""
+
+
+def load_cascade(config, solution_id: str, today: Optional[datetime.date], loaded=None) -> Tuple[Optional[Cascade], str]:
+    """The solution's cascade with its results read, or a reason there is none."""
+    from esoi.optimization.leaderboard import cascade_report, inherited_gate, results_log, stage_standings
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
     from esoi.structure.intent_registry import registry as registry_module
     loaded = loaded or registry_module.load(config)
     metric, stages, why = solution_cascade(config, loaded, solution_id)
     if metric is None:
-        return {}
-    tiers = stage_tiers(stages)
-    component, chosen = cascade_report.metric_arm(config, loaded, metric, [solution_id])
+        return None, why
+    component, _ = cascade_report.metric_arm(config, loaded, metric, [solution_id])
     history = results_log.all_results(config.results_path).get(component, {}) if component else {}
+    stopped = results_log.all_results(config.results_path, stopped=True).get(component, {}) if component else {}
     standing = stage_standings.standings(stages, history, today, lambda row: stale_reason(config, component, row, True), config.evaluation)
-    selected = standing.get(chosen)
-    from esoi.optimization.leaderboard.archived import archived_arms
-    gone = archived_arms(config, loaded)
-    arms = sorted((set(standing) - gone) | ({arm_name(impl)} if impl else set()))
-    return {arm: walk(config, metric, stages, tiers, arm, standing, selected, component) for arm in arms if not impl or arm == arm_name(impl)}
+    return Cascade(config, loaded, solution_id, metric, stages, stage_tiers(stages), component, standing, stopped), ""
+
+
+def status_of(c: Cascade, arm: str) -> TierStatus:
+    if c.inherited is None and any(s.inherited for s in c.stages):
+        from esoi.optimization.leaderboard import inherited_gate
+        c.inherited = inherited_gate.inherited_gate(c.config, c.component, arm)
+        try:
+            return walk(c, arm)
+        finally:
+            c.inherited = None
+    return walk(c, arm)
+
+
+def tier_status(config, solution_id: str, impl: str = "", today: Optional[datetime.date] = None, loaded=None) -> Dict[str, TierStatus]:
+    """``{arm: TierStatus}`` for ``impl``, or for every recorded, unarchived implementation of the solution. Empty when the solution has no
+    cascade or ``impl`` is refused (``tier_allowed`` gives the reason)."""
+    c, why = load_cascade(config, solution_id, today, loaded)
+    if c is None:
+        return {}
+    if impl:
+        arm, refused = resolve(c.loaded, solution_id, impl)
+        return {} if refused else {arm: status_of(c, arm)}
+    arms = sorted({(r.get("implementation_id") or "").rsplit(":", 1)[-1].strip() for r in c.loaded.implementations if r.get("solution_id") == solution_id})
+    return {arm: status_of(c, arm) for arm in arms if arm and not resolve(c.loaded, solution_id, arm)[1]}
 
 
 def passed_tier(config, solution_id: str, impl: str, today: Optional[datetime.date] = None) -> Optional[int]:
-    """The highest tier the implementation passed on the solution's cascade, in order (``FINAL`` for the final tier), or ``None``."""
-    found = tier_status(config, solution_id, impl, today).get(arm_name(impl))
-    return found.passed if found else None
+    """The highest tier the implementation passed on the solution's cascade, in order (``FINAL`` for the final tier), or ``None`` (also for an
+    implementation that is not a recorded, unarchived one of the solution)."""
+    found = tier_status(config, solution_id, impl, today)
+    return next(iter(found.values())).passed if found else None
 
 
 def tier_allowed(config, solution_id: str, tier, impl: str, today: Optional[datetime.date] = None) -> Tuple[bool, str]:
-    """``(allowed, why)``: whether running tier ``tier`` (a number or ``"final"``) for the implementation is allowed by the cascade, that is,
-    whether every stage before the first stage of that tier passed. A tier the cascade does not have is not allowed, and no tier is allowed
-    for an archived implementation."""
+    """``(allowed, why)``: whether running tier ``tier`` (a number or ``"final"``) for the implementation is allowed: it is a recorded,
+    unarchived implementation of the solution, the cascade has that tier, and every tier before it passed. Anything else is refused."""
     from esoi.structure.intent_registry import registry as registry_module
     loaded = registry_module.load(config)
-    metric, stages, why = solution_cascade(config, loaded, solution_id)
-    if metric is None:
+    c, why = load_cascade(config, solution_id, today, loaded)
+    if c is None:
         return False, why
-    from esoi.optimization.leaderboard.archived import archived_arms
-    if arm_name(impl) in archived_arms(config, loaded):
-        return False, f"{arm_name(impl)} is archived, so no metric runs are expected of it"
-    wanted = number(tier)
-    tiers = stage_tiers(stages)
-    if wanted not in tiers:
-        return False, f"{metric['metric_id']} has no stage of tier {label(wanted)} (its tiers: {', '.join(label(t) for t in tiers if t is not None)})"
-    status = tier_status(config, solution_id, impl, today, loaded)[arm_name(impl)]
-    earlier = [t for t in tiers if t is not None and t < wanted]
-    if not earlier or (status.passed is not None and status.passed >= max(earlier)):
-        return True, f"every tier before {label(wanted)} passed" if earlier else f"tier {label(wanted)} is the first tier"
+    arm, refused = resolve(loaded, solution_id, impl)
+    if refused:
+        return False, refused
+    try:
+        wanted = number(tier)
+    except ValueError:
+        return False, f"{tier!r} is not a tier (a whole number or final)"
+    if wanted not in c.tiers:
+        return False, f"{c.metric['metric_id']} has no stage of tier {label(wanted)} (its tiers: {', '.join(label(t) for t in c.tiers if t is not None)})"
+    earlier = [t for t in c.tiers if t is not None and t < wanted]
+    if not earlier:
+        return True, f"tier {label(wanted)} is the first tier"
+    status = status_of(c, arm)
+    if status.passed is not None and status.passed >= max(earlier):
+        return True, f"every tier before {label(wanted)} passed"
     return False, f"tier {label(wanted)} waits until tier {label(max(earlier))} passes; stopped at {status.why}"
 
 
-def sample_matches(stage: Stage, sample: str) -> bool:
-    """Whether a run with this sample label (``""`` for the whole set, ``sample:N``, ``only:...``) is a run of this stage, before it has run."""
-    label = (sample or "").strip()
-    if stage.unrun:
-        return False
-    if stage.sample == "full":
-        return not label
-    if stage.sample == "sample":
-        return label.startswith("sample:")
-    if stage.sample.startswith(("sample:", "only:")):
-        return label == stage.sample
-    return True
-
-
-def run_stop_rule(config, component: str, sample: str, loaded=None) -> Tuple[bool, str]:
-    """``(stops, why)``: whether a recorded run of ``component`` with this sample stops at its first failing case, by the stop rule of the stage
-    it is a run of (``stops_on_failure``), the stage found on the first metric whose command runs the component. No cascade, no stop."""
-    from esoi.structure.intent_registry import registry as registry_module
-    from esoi.structure.intent_registry.tables import ids
+def run_stop_rule(config, component: str, impl: str, sample: str, loaded=None) -> Tuple[bool, str]:
+    """``(stops, why)``: whether a recorded run of ``impl`` on ``component`` with this sample stops at its first failing case, by the stop rule of
+    the stage it is a run of (the first stage ``stage_standings.matches`` gives it, the arm's model use known from ``paid_gating.declared_live``),
+    on the first metric whose command runs the component. Implementations under consideration are counted for the metric's
+    solution as ``solution_cascade`` finds it."""
+    from esoi.optimization.leaderboard import stage_standings
     from esoi.optimization.leaderboard.archived import considered
+    from esoi.optimization.when_metrics_are_run.paid_gating import declared_live
+    from esoi.structure.intent_registry import registry as registry_module
     loaded = loaded or registry_module.load(config)
     for metric in loaded.metrics:
         if component not in [c for c, _ in registry_module.harness_arms(config, metric.get("command", ""))]:
@@ -300,50 +333,16 @@ def run_stop_rule(config, component: str, sample: str, loaded=None) -> Tuple[boo
         stages, errors = load_stages(config, metric)
         if errors or not stages:
             continue
-        numbers = stage_tiers(stages)
-        for stage, tier in zip(stages, numbers):
-            if tier is not None and sample_matches(stage, sample):
-                owner = next(iter(ids(metric.get("solution_ids", ""))), "")
-                count = considered(config, owner, loaded) if owner else 1
-                if stops_on_failure(stage, tier, count):
-                    return True, f"the stop rule of {metric['metric_id']}'s {stage.name} stage (tier {label(tier)}, {count} implementation(s) under consideration)"
-                return False, ""
+        probe = dict(sample=sample, model_calls="1" if declared_live(config, component, impl, None) else "0", model="")
+        index = stage_standings.stage_index(stages, probe)
+        if index is None:
+            return False, ""
+        tier = stage_tiers(stages)[index]
+        owner = next((s["solution_id"] for s in loaded.solutions + loaded.specifications
+                      if solution_cascade(config, loaded, s["solution_id"])[0] is metric), "")
+        count = considered(config, owner, loaded) if owner else 1
+        if stops_on_failure(stages[index], tier, count):
+            return True, f"the stop rule of {metric['metric_id']}'s {stages[index].name} stage (tier {label(tier)}, {count} implementation(s) under consideration)"
+        return False, ""
     return False, ""
 
-
-MEASURES_COLUMN = "measures_metric_ids"   # on metrics.csv: the metrics this metric evaluates (it is their metric's metric)
-
-
-def nondeterministic(stages: Sequence[Stage]) -> bool:
-    """Whether a metric's result can vary between runs of the same implementation: one of its stages calls a model (``real=yes``)."""
-    return any(s.real is True for s in stages)
-
-
-def recursion_notes(config, metrics: Sequence[Dict[str, str]]) -> List[Tuple[str, str]]:
-    """``(metric id, note)`` where the records depart from the skill's default stopping point of metric recursion (principle 4): a
-    nondeterministic metric has a metric of its own (``measures_metric_ids``) whose cascade is a tier 1 stage the intent owner rates; a
-    metric's metric stops at tier 1; a deterministic metric needs no metric's metric. Notes only: a person may choose otherwise."""
-    from esoi.structure.intent_registry.tables import ids
-    measured_by: Dict[str, List[str]] = {}
-    for m in metrics:
-        for target in ids(m.get(MEASURES_COLUMN, "")):
-            measured_by.setdefault(target, []).append(m.get("metric_id", ""))
-    notes: List[Tuple[str, str]] = []
-    for m in metrics:
-        mid = m.get("metric_id", "")
-        stages, errors = load_stages(config, m)
-        if errors or not stages:
-            continue
-        if ids(m.get(MEASURES_COLUMN, "")):
-            above = [label(t) for t in stage_tiers(stages) if t is not None and t > 1]
-            if above:
-                notes.append((mid, f"it measures a metric, and metric recursion stops at tier 1 by default (the intent owner's rating), yet it has "
-                                   f"tier(s) {', '.join(above)}; keep them only when they are worth their cost"))
-            continue
-        if nondeterministic(stages) and mid not in measured_by:
-            notes.append((mid, f"a stage calls a model, so by default a metric of this metric (a metrics.csv row with {MEASURES_COLUMN}={mid} "
-                               "and one tier 1 stage the intent owner rates) says whether it measures what the solution needs"))
-        elif not nondeterministic(stages) and mid in measured_by:
-            notes.append((mid, f"its stages call no model, so by default it needs no metric of its own ({', '.join(measured_by[mid])}); "
-                               "keep it only when it is worth the complexity"))
-    return notes

@@ -100,13 +100,13 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Local index lookup cases (`metric-local-index-lookup`): leader `live_index`, 10 of 10 cases
 - README fidelity (`metric-readme-fidelity`): leader `live_readme`, 10 of 10 cases
 - README glanceability (`metric-readme-glanceability`): leader `at_a_glance`, 2 of 4 cases
-- Fit of rEADME glanceability (`metric-readme-glanceability-fit`)
 - Review coverage (`metric-review-coverage`): leader `live_tracker`, 10 of 10 cases
 - Deciding records reach the pass (`metric-solution-consideration`): leader `network_tiered`, 22 of 22 cases
-- Fit of deciding records reach the pass (`metric-solution-consideration-fit`)
+- Whether metric-solution-consideration fits its solution (`metric-solution-consideration-fit`)
 - Relevant solutions named, recall first (`metric-solution-relevance`): leader `index_with_links`, 53 of 86 cases
-- Fit of relevant solutions named, recall first (`metric-solution-relevance-fit`)
-- and 6 more: all 16 are in [metrics](#metrics) of the full record below
+- Whether metric-solution-relevance fits its solution (`metric-solution-relevance-fit`)
+- Specification recall at k (`metric-spec-index-recall`): leader `weighted_tfidf`, 31 of 35 cases
+- and 5 more: all 15 are in [metrics](#metrics) of the full record below
 
 ## Where to go next
 
@@ -223,12 +223,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Local index lookup cases (`metric-local-index-lookup`): `esoi run index_projects --impl live_index; esoi run index_projects --impl skill_rows; esoi run index_projects --impl records_only`
 - README fidelity (`metric-readme-fidelity`): `esoi run readable_records --impl live_readme`
 - README glanceability (`metric-readme-glanceability`): `esoi run readme_at_a_glance --impl at_a_glance; esoi run readme_at_a_glance --impl full_page; esoi run readme_at_a_glance --impl links_page`
-- Fit of rEADME glanceability (`metric-readme-glanceability-fit`): `none`
 - Review coverage (`metric-review-coverage`): `esoi run review_tracker --impl live_tracker`
 - Deciding records reach the pass (`metric-solution-consideration`): `esoi run solution_consideration --impl network_tiered; esoi run solution_consideration --impl definition_only; esoi run solution_consideration --impl all_knowledge; esoi run solution_consideration --impl no_knowledge; esoi run consideration_verdicts --impl network_prompt_model; esoi run consideration_verdicts --impl record_alone_model`
-- Fit of deciding records reach the pass (`metric-solution-consideration-fit`): `none`
+- Whether metric-solution-consideration fits its solution (`metric-solution-consideration-fit`): `none`
 - Relevant solutions named, recall first (`metric-solution-relevance`): `esoi run solution_relevance --impl index_with_links; esoi run solution_relevance --impl lexical_index; esoi run solution_relevance --impl model_classifier; esoi run solution_relevance --impl lexical_then_model`
-- Fit of relevant solutions named, recall first (`metric-solution-relevance-fit`): `none`
+- Whether metric-solution-relevance fits its solution (`metric-solution-relevance-fit`): `none`
 - Specification recall at k (`metric-spec-index-recall`): `esoi run spec_index --impl weighted_tfidf; esoi run spec_index --impl term_overlap`
 - Spec search correctness (`metric-spec-search`): `esoi run spec_search --impl gated; esoi run spec_search --impl lexical_only`
 - Newcomer effort (`metric-docs-and-templates`): `none`

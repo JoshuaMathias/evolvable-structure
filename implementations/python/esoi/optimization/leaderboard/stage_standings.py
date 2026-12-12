@@ -303,6 +303,8 @@ def solution_choice(config, registry, solution: Row, component: str, current: st
     by_id = {m.get("metric_id", ""): m for m in registry.metrics}
     stages: List[Stage] = []
     for metric_id in ids(solution.get("metric_ids", "")):
+        if ids(by_id.get(metric_id, {}).get("measures_metric_ids", "")):
+            continue   # a metric's metric evaluates metrics, not the solution's implementations
         found, errors = load_stages(config, by_id.get(metric_id, {}))
         if found and not errors:
             stages = found

@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Metrics
 
 - Deciding records reach the pass (`metric-solution-consideration`): leader `network_tiered`, 22 of 22 cases
-- Fit of deciding records reach the pass (`metric-solution-consideration-fit`)
+- Whether metric-solution-consideration fits its solution (`metric-solution-consideration-fit`)
 
 ## Problems
 

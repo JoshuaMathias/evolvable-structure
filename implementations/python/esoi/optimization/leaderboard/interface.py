@@ -12,7 +12,8 @@ from esoi.optimization.leaderboard.rival_pairing import incomparable_rivals, riv
 from esoi.optimization.leaderboard.lock_evidence import attach_evidence as lock_evidence_attach_evidence, records_evidence as lock_evidence_records_evidence
 from esoi.optimization.leaderboard.stage_standings import decide, standings
 from esoi.optimization.leaderboard.held_out_parts import selection_view
-from esoi.optimization.leaderboard.tiers import passed_tier, tier_allowed, tier_one_questions, tier_status
+from esoi.optimization.leaderboard.tiers import passed_tier, tier_allowed, tier_status
+from esoi.optimization.leaderboard.tier_one import questions as tier_one_questions
 
 __all__ = ["BEGIN", "END", "Leaderboarding", "board_report_board", "cascade_report_run_cli", "decide", "evidence_table_run_cli", "held_out_parts", "incomparable_rivals", "lock_evidence_attach_evidence", "passed_tier", "lock_evidence_records_evidence", "rival_pairing", "rival_pairs", "selection_view", "solution_verdicts", "stage_standings", "stale_rivals", "standings", "tier_allowed", "tier_one_questions", "tier_status", "verdict_labels_verdict"]
 

@@ -29,7 +29,7 @@ def record_result(summary: Dict[str, Any], config: Config, date: Optional[str] =
     wanted = bool(external_code_paths(config))
     if wanted:
         row["code_shas"] = code_shas(config)
-    append_row(target, row, wanted, ["builds_on"] if row.get("builds_on") else [])
+    append_row(target, row, wanted, [c for c in ("builds_on", "stopped") if row.get(c)])
     return row
 
 

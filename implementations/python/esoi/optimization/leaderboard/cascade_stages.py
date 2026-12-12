@@ -34,8 +34,9 @@ the condition for moving on, joined by `` | ``::
   a sentence). It evaluates ideas before anything is built, claims no results row, is never the stage a choice rests on and needs
   no gate, like ``public``. ``scale=default`` is ESOI's default tier 1 scale and questions (``esoi.optimization.leaderboard.tiers``).
 * ``tier``: the stage's standard tier from the skill's principle 10 (a whole number from 1, or ``final``). Blank, it is inferred: an idea stage is
-  tier 1, a free stage (``real=no``) tier 2, a single real case (``sample=sample:1``) tier 3, any other stage tier 4, and each stage at least one
-  above the stage before it. Written tiers must rise, and ``final`` is the last stage. A tier is passed when its stage's gate is met
+  tier 1, a free stage (``real=no``) tier 2, fewer than 30 sampled cases tier 3, any other stage tier 4, never below the stage before it, and
+  the last stage ``final`` once an earlier one is tier 4. Written tiers never fall, ``final`` is the last stage, and public evidence has none.
+  A tier is passed when its stage's result clears an absolute bar (``all-pass`` or ``min-pass-rate``) and its other conditions
   (``esoi.optimization.leaderboard.tiers`` reads which tier an implementation passed and whether a tier may run).
 * ``stop``: when a run of this stage stops early: ``failure`` (at the first failing case), ``failure-if-one`` (at the first failing case while only
   one implementation is under consideration) or ``never``. Blank, the tier's default applies: ``failure-if-one`` at tier 4, ``never`` otherwise.
@@ -170,7 +171,8 @@ def sequence_problems(stages: List[Stage]) -> List[str]:
     names = [s.name for s in stages]
     errors = [f"stage name {n!r} is used twice" for n in sorted({n for n in names if names.count(n) > 1})]
     written = [(s.name, 99 if s.tier == FINAL_TIER else int(s.tier)) for s in stages if s.tier]
-    errors.extend(f"stage {b[0]} has a tier no higher than {a[0]} before it; tiers rise along the cascade" for a, b in zip(written, written[1:]) if b[1] <= a[1])
+    errors.extend(f"stage {b[0]} has a lower tier than {a[0]} before it; tiers never fall along the cascade" for a, b in zip(written, written[1:]) if b[1] < a[1])
+    errors.extend(f"stage {s.name} stands for public evidence, which is not a tier; remove tier=" for s in stages if s.public and s.tier)
     errors.extend(f"stage {s.name} is tier=final but is not the last stage" for s in stages[:-1] if s.tier == FINAL_TIER)
     errors.extend(f"stage {s.name} has no gate or min-pass-rate, so nothing says when to move on to {stages[i + 1].name}"
                   for i, s in enumerate(stages[:-1]) if not s.gated and not s.unrun and not s.inherited)
@@ -325,9 +327,12 @@ def expectation_notes(stages: List[Stage]) -> List[str]:
     Cases only need to grow among stages of the same cost kind, so a free full-set stage may be followed by one real case. A list
     with fewer than two stages that run, and a stage named ``public``, are not judged."""
     own = [s for s in stages if not s.unrun]
+    unbarred = [s.name for s in stages if not s.public and not (s.unrun and not s.idea) and s.gate != "all-pass" and s.min_pass_rate is None]
+    bars = [f"stage(s) {', '.join(unbarred)} state no absolute bar (gate=all-pass or min-pass-rate), so no implementation passes their tier; "
+            "write one where the tier should gate work"] if unbarred else []
     if len(own) < 2:
-        return []
-    return order_notes(stages, own) + breadth_notes(own)
+        return bars
+    return bars + order_notes(stages, own) + breadth_notes(own)
 
 
 def order_notes(stages: List[Stage], own: List[Stage]) -> List[str]:

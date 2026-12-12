@@ -297,3 +297,24 @@ def test_a_result_is_judged_against_one_parse_per_file_and_one_graph_however_man
     files = len(list(cfg.root.rglob("*.py")))
     assert import_scan.STATS["worlds"] - before["worlds"] == 1            # one import graph for the repository
     assert parsed_source.STATS["parses"] - parses_before <= files       # no file parsed twice
+
+
+def test_a_metric_says_which_changes_need_no_rescoring(repo):
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import code_changed
+    from esoi.structure.intent_registry import tables
+    cfg = config_module.load(repo)
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
+    subprocess.run(["git", "-c", "user.email=a@b.c", "-c", "user.name=a", "commit", "-q", "-m", "init"], cwd=repo, check=True)
+    sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=repo, capture_output=True, text=True).stdout.strip()
+    (repo / "demo" / "greet.py").write_text((repo / "demo" / "greet.py").read_text() + "\n# a comment only\n")
+    row = dict(impl="live", git_sha=sha, cases_sha=case_identity.cases_digest("greet_a_person", cfg.evaluation))
+    cfg.staleness_rule = "repo_wide"   # every measured file counts, so the edit stales the row
+    assert "demo/greet.py" in stale_reasons.stale_reason(cfg, "greet_a_person", row)
+    path = cfg.structure / "metrics.csv"
+    rows, cols = tables.read_csv(path), tables.read_header(path)
+    for r in rows:
+        r["rescore_ignores"] = "demo/greet.py" if r["metric_id"] == "greeting-pass-rate" else ""
+    tables.write_csv(path, cols + ["rescore_ignores"], rows)
+    code_changed.KNOWN.clear()
+    assert "demo/greet.py" not in stale_reasons.stale_reason(cfg, "greet_a_person", row)   # the metric says a change there needs no rescoring

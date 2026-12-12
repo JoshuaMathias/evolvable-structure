@@ -47,9 +47,10 @@ def test_a_coherence_paragraph_that_leaves_a_solution_out_is_a_note_not_an_error
     assert not [n for n in check.notes(cfg) if "solution_coherence" in n]
 
 
-def test_a_blank_coherence_is_an_unfilled_field_but_a_blank_diagram_is_fine(cfg):
+def test_a_blank_coherence_and_a_blank_diagram_are_both_fine(cfg):
+    # Solution Coherence is optional in the template since 2026-12-11, like the diagram
     rewrite(cfg.structure / "intent.csv", lambda rows, cols: [r.update(solution_coherence="") for r in rows])
-    assert any(line.startswith("S28") and "solution_coherence" in line and "solution_diagram" not in line for line in check.check(cfg))
+    assert not any(line.startswith(("S28", "S38")) and "solution_coherence" in line for line in check.check(cfg))
 
 
 def test_a_solution_needs_a_problem_of_its_own_intent_not_only_its_parents(cfg):

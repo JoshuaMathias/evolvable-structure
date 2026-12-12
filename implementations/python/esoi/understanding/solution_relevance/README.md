@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Metrics
 
 - Relevant solutions named, recall first (`metric-solution-relevance`): leader `index_with_links`, 53 of 86 cases
-- Fit of relevant solutions named, recall first (`metric-solution-relevance-fit`)
+- Whether metric-solution-relevance fits its solution (`metric-solution-relevance-fit`)
 
 ## Problems
 

@@ -88,15 +88,15 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 - Record completeness (`metric-record-completeness`): leader `live_checker`, 11 of 14 cases
 - Navigable records (`metric-navigable-records`): leader `beside_code`, 23 of 50 cases
-- Fit of navigable records (`metric-navigable-records-fit`)
 - Adoption clarity (`metric-adoption-clarity`)
 - Trace completeness (`metric-trace-completeness`): leader `live_checker`, 16 of 16 cases
 - Structure cost against catches (`metric-structure-cost-against-catches`)
 - Violation detection (`metric-violation-detection`): leader `live_checker`, 76 of 76 cases
 - Check dependability (`metric-check-dependability`): leader `live_checker`, 76 of 76 cases
 - Structure quality agreement (`metric-structure-quality-agreement`): leader `balanced_static`, 49 of 49 cases
-- Fit of structure quality agreement (`metric-structure-quality-agreement-fit`)
-- and 2 more: all 12 are in [metrics](#metrics) of the full record below
+- Whether metric-structure-quality-agreement fits its solution (`metric-structure-quality-agreement-fit`)
+- Declaration sync (`metric-declaration-sync`): leader `live_declarations`, 14 of 14 cases
+- and 1 more: all 11 are in [metrics](#metrics) of the full record below
 
 ## Where to go next
 
@@ -176,14 +176,13 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 - Record completeness (`metric-record-completeness`): `esoi run record_intent --impl live_checker`
 - Navigable records (`metric-navigable-records`): `esoi run navigable_records --impl beside_code; esoi run navigable_records --impl esoi_folder`
-- Fit of navigable records (`metric-navigable-records-fit`): `none`
 - Adoption clarity (`metric-adoption-clarity`): `none`
 - Trace completeness (`metric-trace-completeness`): `esoi run own_every_file --impl live_checker`
 - Structure cost against catches (`metric-structure-cost-against-catches`): `none`
 - Violation detection (`metric-violation-detection`): `esoi run check_the_structure --impl live_checker`
 - Check dependability (`metric-check-dependability`): `esoi run check_the_structure --impl live_checker`
 - Structure quality agreement (`metric-structure-quality-agreement`): `esoi run score_structure_quality --impl balanced_static; esoi run score_structure_quality --impl file_size_only; esoi run score_structure_quality --impl expert_review`
-- Fit of structure quality agreement (`metric-structure-quality-agreement-fit`): `none`
+- Whether metric-structure-quality-agreement fits its solution (`metric-structure-quality-agreement-fit`): `none`
 - Declaration sync (`metric-declaration-sync`): `esoi run specify_from_code --impl live_declarations`
 - Template agreement (`metric-template-agreement`): `esoi run sync_the_template --impl live_parser`
 

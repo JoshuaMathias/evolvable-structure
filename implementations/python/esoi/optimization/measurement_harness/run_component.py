@@ -221,9 +221,9 @@ def finish_run(run: Run, summary: Dict[str, Any], rows: list, notes: list, stopp
         out.write_text(json.dumps(dict(summary=summary, rows=rows), indent=1), encoding="utf-8")
         say(f"results: {out}")
     if stopped and args.record:
-        summary["details"] = run_guards.note_details(summary.get("details", ""), [f"{stopped} after {len(rows)} of {len(run.cases)} case(s), by {run.stop_why}"])
-        say(f"{stopped}, by {run.stop_why}: recorded as run so far, so the stage's gate is not met; fix it and record again "
-            "(--keep-going runs past failures)")
+        summary["stopped"] = f"{stopped} after {len(rows)} of {len(run.cases)} case(s), by {run.stop_why}"
+        say(f"{stopped}, by {run.stop_why}: recorded as a stopped run, which is never a stage's result (its stage is not passed); fix it "
+            "and record again (--keep-going runs past failures)")
     elif stopped:
         say(f"{stopped}: fix it and rerun just the failing case(s) with --failed; every case run is saved in {config.runs_log} "
             "(this run is not recorded; add --keep-going to run past failures)")
@@ -303,7 +303,7 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
     stops, stop_why = (False, "")
     if args.record and not args.keep_going:
         from esoi.optimization.leaderboard.tiers import run_stop_rule
-        stops, stop_why = run_stop_rule(config, component, sample)
+        stops, stop_why = run_stop_rule(config, component, impl, sample)
     run = Run(config, component, impl, args, say, sample, builds, circs, cases, stops, stop_why)
     rows, reused, stopped, own_at, parts = measure_run(run, Tools(scorer, fn, score, meter, guard, log, reuse))
     log.end("done" if not stopped else stopped.replace("stopped at", "stopped: at"))

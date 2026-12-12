@@ -112,7 +112,8 @@ TECHNICAL_COLUMNS = {
                       "delegates_to", "change_driver"},   # the role statement: who owns what the solution is not responsible for; what kind of change moves its metric
     "implementations.csv": {"filepath", "sub_intent", "selected",   # selected: the legacy overall network flags its chosen way
                             "archived"},   # ARCHIVED_COLUMN: a date and reason; the implementation is no longer under consideration
-    "metrics.csv": {"command"},   # measures_metric_ids (a metric's metric, the skill's principle 4) is a link, so it needs no listing
+    "metrics.csv": {"command",   # measures_metric_ids (a metric's metric, the skill's principle 4) is a link, so it needs no listing
+                    "rescore_ignores"},   # file globs whose changes never require rescoring the metric's results (code_changed.RESCORE_COLUMN)
     "intent.csv": {"implements", "filepath"},
     "problems.csv": {"name"},   # the short human label every generated page leads with (the sentence is long); S46 informs when it is missing
 }
@@ -511,13 +512,6 @@ def check_run_policies(rs: RecordSet) -> None:
                 rs.bad.append(f"R3 {mid}: lists run policy {sid} but {sid} does not list it in governs_metric_ids")
 
 
-def rated_only(metric: Dict[str, str]) -> bool:
-    """A metric whose every stage runs nothing (a tier 1 idea stage a person rates, or public evidence): there is no command to run."""
-    from esoi.optimization.leaderboard.cascade_stages import parse
-    stages, errors = parse(metric.get("cascading_conditionals", ""))
-    return bool(stages) and not errors and all(s.unrun for s in stages)
-
-
 def check_implementations_and_metrics(rs: RecordSet, require_command: bool) -> None:
     """R3 for an implementation of no solution and a metric that measures none; R2 for a metric without a command where one is required."""
     solutions = rs.index["solution"]
@@ -525,11 +519,13 @@ def check_implementations_and_metrics(rs: RecordSet, require_command: bool) -> N
         if row.get("solution_id") not in solutions:
             rs.bad.append(f"R3 {iid}: solution_id {row.get('solution_id')!r} is not a solution")
     for mid, row in rs.index["metric"].items():
+        evaluates = ids(row.get("measures_metric_ids", ""))   # a metric's metric (principle 4): the owner rates the metrics it names
         rs.unknown(mid, "solution_ids", ids(row.get("solution_ids", "")), solutions)
-        if not ids(row.get("solution_ids", "")):
+        rs.unknown(mid, "measures_metric_ids", evaluates, rs.index["metric"])
+        if not ids(row.get("solution_ids", "")) and not evaluates:
             rs.bad.append(f"R3 {mid}: measures no solution")
         if require_command and not rs.skipped("metric", row) and not rs.specification_only("metric", row) \
-                and not row.get("command", "").strip() and not rated_only(row):
+                and not row.get("command", "").strip() and not evaluates:
             rs.bad.append(f"R2 {mid}: command is empty")
 
 

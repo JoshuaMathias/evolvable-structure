@@ -2,14 +2,17 @@
 
 The cascade's decision, the tiers and the stale rerun plan leave them out, and rule S33 reports a solution whose ``selected`` is archived. An
 arm is matched by name: it is archived when every implementation record naming it is archived, so an archived arm of one solution does not hide
-an active arm of the same name elsewhere."""
+an active arm of the same name elsewhere. The tiers decide per solution instead (``tiers.resolve``), so a gate never takes another solution's
+record for this one's. A new implementations.csv file appears here in a later process (the file list is found once per process)."""
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Dict, FrozenSet, Optional, Tuple
 
 from esoi.structure.intent_registry.records import is_archived
 
 KNOWN: Dict[Tuple[str, Tuple], FrozenSet[str]] = {}   # (project root, records signature) -> archived arm names
+FILES: Dict[str, Tuple[str, ...]] = {}                 # project root -> its implementations.csv files, found once per process
 
 
 def arm_of(implementation_id: str) -> str:
@@ -25,12 +28,11 @@ def from_rows(rows) -> FrozenSet[str]:
 
 def signature(config) -> Tuple:
     """What the records of the project look like on disk: each implementations file and when it changed."""
-    roots = [p for p in (getattr(config, "structure", None), getattr(config, "root", None) and config.root / config.package_dir) if p]
-    found = []
-    for root in roots:
-        if root.exists():
-            found += [(str(p), p.stat().st_mtime_ns) for p in root.rglob("implementations.csv")]
-    return tuple(sorted(set(found)))
+    key = str(config.root)
+    if key not in FILES:
+        roots = [p for p in (getattr(config, "structure", None), config.root / config.package_dir) if p and p.exists()]
+        FILES[key] = tuple(sorted({str(p) for root in roots for p in root.rglob("implementations.csv")}))
+    return tuple((path, Path(path).stat().st_mtime_ns if Path(path).exists() else 0) for path in FILES[key])
 
 
 def archived_arms(config, loaded=None) -> FrozenSet[str]:

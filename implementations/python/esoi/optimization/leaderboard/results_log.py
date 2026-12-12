@@ -20,6 +20,14 @@ def slice_id(row: Row) -> str:
     return last[len(SLICE_MARK):] if last.startswith(SLICE_MARK) else ""
 
 
+STOPPED = "stopped"   # the column a recorded run stopped at its first failing case fills (its stage's stop rule): never a result
+
+
+def is_stopped(row: Row) -> bool:
+    """A recorded run its stage's stop rule ended at the first failing case: kept apart, never a stage's result or a ranking's evidence."""
+    return bool((row.get(STOPPED) or "").strip())
+
+
 def is_partial(row: Row) -> bool:
     """A row that scored named cases (``only:``) or one circumstance's cases (``slice:``): never the default verdict's evidence."""
     return bool(slice_id(row)) or (row.get("sample") or "").strip().startswith("only:")
@@ -33,27 +41,28 @@ def latest_by_impl(history: Dict[str, Dict[str, List[Row]]]) -> Dict[str, Rows]:
     return {comp: {impl: rows[-1] for impl, rows in impls.items()} for comp, impls in history.items()}
 
 
-def all_results(path: Path, slices: bool = False) -> Dict[str, Dict[str, List[Row]]]:
+def all_results(path: Path, slices: bool = False, stopped: bool = False) -> Dict[str, Dict[str, List[Row]]]:
     """{component: {impl: [rows, oldest first]}}: every row of the results log, in date order (file order within a date).
-    Derived slice rows are left out unless ``slices`` is true (``slice_results`` reads those). The log is read again only after it
+    Derived slice rows are left out unless ``slices`` is true (``slice_results`` reads those), and stopped runs unless ``stopped`` is true
+    (then only they are returned: ``is_stopped``). The log is read again only after it
     changes (a run asks for it hundreds of times); every call returns rows of its own, so a caller may edit what it gets."""
     if not Path(path).exists():
         return {}
     info = Path(path).stat()
-    key = (str(path), info.st_mtime_ns, info.st_size, slices)
+    key = (str(path), info.st_mtime_ns, info.st_size, slices, stopped)
     if key not in READ:
-        READ[key] = read_results(path, slices)
+        READ[key] = read_results(path, slices, stopped)
     return {comp: {impl: [dict(r) for r in history] for impl, history in impls.items()} for comp, impls in READ[key].items()}
 
 
-def read_results(path: Path, slices: bool) -> Dict[str, Dict[str, List[Row]]]:
+def read_results(path: Path, slices: bool, stopped: bool = False) -> Dict[str, Dict[str, List[Row]]]:
     """``all_results`` read from the file."""
     out: Dict[str, Dict[str, List[Row]]] = {}
     with open(path, newline="", encoding="utf-8-sig") as fh:
         for row in csv.DictReader(fh):
             if not (row.get("component") and row.get("impl")):
                 continue   # a blank or half-written line is no result
-            if bool(slice_id(row)) != slices:
+            if bool(slice_id(row)) != slices or is_stopped(row) != stopped:
                 continue
             out.setdefault(row["component"], {}).setdefault(row["impl"], []).append(row)
     for impls in out.values():

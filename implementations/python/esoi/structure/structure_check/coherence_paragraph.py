@@ -202,8 +202,7 @@ def claimed_problem(parts: List[str], every_solution, uses, host_sid: str, host_
 def check_paragraph(para: str, problems, mine, every_solution, uses, host_sid, host_uses, inner, max_names) -> None:
     """Append to ``problems["paragraph"]`` every way ``para`` fails to state the intent's solutions and uses edges."""
     found = problems["paragraph"]
-    if not para:
-        found.append("solution_coherence is empty")
+    if not para:   # the field is optional in the template: an intent may leave it empty
         return
     edges = Edges(mine, every_solution, uses, host_sid, host_uses)
     found += naming_problems(para, edges, max_names)

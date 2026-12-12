@@ -35,6 +35,12 @@ One limit to know: a module that an arm loads only by a name computed at run tim
 either narrow rule. An arm that does this (a plugin loader, an implementation chosen from the records) is best served by
 `staleness_rule = "repo_wide"` until the loader's targets are listed in the component that owns the arm.
 
+## Let a metric say which changes need no rescoring
+
+A metric may name, in `rescore_ignores` on `metrics.csv`, the file globs (joined by `;`) whose changes never require rescoring its
+results, for example `pkg/prompts/*.md` when only the prompt's comments live there. Under any rule, a changed file matching one of
+the globs of a metric whose command runs the component is not counted; every other change counts as the rule says.
+
 ## Make the narrow rules pay off
 
 - Give every component of `components.csv` its path globs and its `solutions`, and keep each measured solution's implementation row's

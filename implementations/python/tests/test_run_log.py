@@ -194,11 +194,14 @@ def test_an_expired_result_is_not_counted_but_an_old_one_without_expiration_is(t
 def test_a_recorded_run_stops_at_the_first_failure_when_its_stage_says_so_and_records_what_it_ran(tmp_path, monkeypatch):
     from esoi.optimization.leaderboard import tiers
     monkeypatch.delenv("ESOI_TEST_B", raising=False)
-    monkeypatch.setattr(tiers, "run_stop_rule", lambda config, component, sample: (True, "the stop rule of m's thirty stage (tier 4)"))
+    monkeypatch.setattr(tiers, "run_stop_rule", lambda config, component, impl, sample: (True, "the stop rule of m's thirty stage (tier 4)"))
     cfg, score = make(tmp_path, "rl_tier_stop")
     summary, rows, lines = run(cfg, score, "rl_tier_stop", "--record")
     assert [r["id"] for r in rows] == ["C1", "C2"] and cfg.results_path.exists()
-    assert "after 2 of 3" in summary["details"] and "tier 4" in summary["details"]
-    assert any("recorded as run so far" in line for line in lines)
+    assert "after 2 of 3" in summary["stopped"] and "tier 4" in summary["stopped"]
+    assert any("recorded as a stopped run" in line for line in lines)
+    from esoi.optimization.leaderboard import results_log
+    assert results_log.all_results(cfg.results_path).get("rl_tier_stop") is None             # never a result
+    assert results_log.all_results(cfg.results_path, stopped=True)["rl_tier_stop"]["live"]
     _, rows, _ = run(cfg, score, "rl_tier_stop", "--record", "--keep-going", "--force", "checking keep-going")   # --keep-going still runs every case
     assert len(rows) == 3

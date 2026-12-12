@@ -25,9 +25,10 @@ SUMMARIES = {
            "and has not been run there yet), or a waiver names the pending decision (waive as `<solution>`). A metric whose "
            "parent is another metric of the same solution ranks one kind of its work and is not compared with `selected`. "
            "An archived implementation (`archived` on `implementations.csv`) is never chosen and never `selected`.",
-    "S62": "Advisory: metric recursion stops at the skill's default (principle 4). A metric with a stage that calls a model (`real=yes`) has "
-           "a metric of its own, a `metrics.csv` row naming it in `measures_metric_ids` whose cascade is one tier 1 stage the intent owner "
-           "rates; a metric's metric has no tier above 1; a metric whose stages call no model has no metric of its own (waive as the metric id).",
+    "S62": "Advisory: metric recursion stops at the skill's default (principle 4). The metric of a solution that calls a model is checked, by a "
+           "metric's metric (a `metrics.csv` row naming it in `measures_metric_ids`, one tier 1 stage the intent owner rates) or a validity arm; "
+           "a metric's metric has no tier above 1 and names existing metrics, each rated by the owner; the metric of a solution that calls no "
+           "model has no metric of its own (waive as the metric id).",
 }
 
 
@@ -118,8 +119,8 @@ def archived_selected(ctx: Context) -> List[str]:
 def run(ctx: Context) -> list:
     bad: list = archived_selected(ctx)
     if not ctx.config.is_disabled("S62"):
-        from esoi.optimization.leaderboard.tiers import recursion_notes
-        ctx.advisory.extend(f"S62 {mid}: {note}" for mid, note in recursion_notes(ctx.config, ctx.registry.metrics) if not ctx.waived("S62", mid))
+        from esoi.optimization.leaderboard import metric_recursion
+        ctx.advisory.extend(f"S62 {mid}: {note}" for mid, note in metric_recursion.notes(ctx.config, ctx.registry) if not ctx.waived("S62", mid))
     for metric in ctx.registry.metrics:
         stages, errors = cascade_stages.load_stages(ctx.config, metric)
         mid = metric.get("metric_id", "")

@@ -56,7 +56,6 @@ flowchart LR
 
 - Record completeness (`metric-record-completeness`): leader `live_checker`, 11 of 14 cases
 - Navigable records (`metric-navigable-records`): leader `beside_code`, 23 of 50 cases
-- Fit of navigable records (`metric-navigable-records-fit`)
 
 ## Problems
 

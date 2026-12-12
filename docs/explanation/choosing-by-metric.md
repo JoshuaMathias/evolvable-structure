@@ -160,43 +160,72 @@ anything is built; like `public` it claims no results row and needs no gate.
 ### Standard tiers
 
 Every stage has a tier, the skill's standard for cascading conditionals (principle 10). Write it as `tier=N` or `tier=final`, or
-leave it to be inferred: an idea stage is tier 1, a free stage (`real=no`) tier 2, a single real case (`sample=sample:1`) tier 3,
-any other stage tier 4, each at least one above the stage before it. Written tiers rise and `final` is the last stage.
+leave it to be inferred: an idea stage is tier 1, a free stage (`real=no`) tier 2, fewer than 30 sampled cases tier 3, any other
+stage tier 4, never below the stage before it, and the last stage `final` once an earlier stage is tier 4. Several stages may share a
+tier (one, three and ten cases are all tier 3); a tier is passed when every stage of it passed. Written tiers never fall, `final`
+is the last stage, and public evidence has no tier.
 
 | Tier | What it measures | The question it answers | Stops at a failing case by default |
 |---|---|---|---|
-| 1 | The idea, before implementation: ESOI's default questions (`scale=default`), half the weight on the metric's purpose and half shared by the solution's problems and ideals | How likely would the implementation achieve the purpose? | never |
-| 2 | Free checks on the implementation: unit tests, a formal review, a syntax check, a policy | Does it correctly implement its specification? | never |
-| 3 | One real case end to end, mocking nothing relevant to the purpose | Does it work as intended? | never |
-| 4 | 30 diverse representative cases, or sufficient edge cases when deterministic | Does it handle a diverse set of cases? | yes, while one implementation is under consideration |
+| 1 | The idea, before implementation: ESOI's default questions (`scale=default`), half the weight on the metric's purpose and half shared by the solution's problems and ideals | How likely would the implementation achieve the purpose of this metric through implementing the solution? | never |
+| 2 | Free checks on the implementation: unit tests, a formal review, a syntax check, a policy | How likely is it that the implementation correctly implements its specification? | never |
+| 3 | A real case end to end, mocking nothing relevant to the purpose (a simulated user counts as real) | How likely is it that the implementation works as intended? | never |
+| 4 | 30 diverse representative cases, or sufficient edge cases when deterministic | How likely does the implementation correctly handle a diverse set of cases? | yes, while one implementation is under consideration |
 | 5+ | Whatever lies between, as needed | | never |
 | final | As objective as possible, within the solution's scope | | never |
 
-A tier is passed when its stage's gate is met, the condition for running the next stage; a stage with no gate is passed by a
-counting result. `stop=failure`, `stop=failure-if-one` or `stop=never` overrides the stop default. Tier 1 is the intent owner's
-or a person's preference and is overridden only by higher tiers: an implementation with a counting result at a later stage passes
-it. Its ratings live in `tier_one_ratings.csv` beside the results log, one row per rating with who judged (`ai`, `owner`,
-`human`); a person's rating is a correction kept beside the AI's, and the newest person's rating counts. Other programs read
-tiers through `esoi.passed_tier`, `esoi.tier_allowed` and `esoi.tier_status` ([gate work by tier](../how-to/gate-work-by-tier.md));
-`esoi cascade` prints each stage's tier.
+**A tier is a quality gate.** A stage is passed when its result clears an absolute bar, `gate=all-pass` or `min-pass-rate`, and
+meets every other condition its gate states: `competitive` (no other implementation has a strictly better comparable result at the
+stage) and `inherits` (the foundation's stage passed). A stage that states no absolute bar is never passed, whatever its result,
+so a cascade that should gate work writes one on every stage, the final one included. An expired or stale result counts as not run.
+
+**Tier 1** is the intent owner's perspective with the full specification in view. `esoi.tier_one_brief(cfg, metric_id, arm)` gives
+the rater the intent, the solution with its problems and ideals, the record rated, the questions with their weights and the scale,
+and the corrections people made to earlier AI ratings of the metric, so an AI rater learns from them. A rating is recorded with
+`esoi.record_tier_one(cfg, metric_id, arm, score, judge="ai" | "owner" | "human")` in `tier_one_ratings.csv` beside the results
+log, with the digest of the record rated: it counts only while that record is unchanged. A person's rating is a correction kept
+beside the AI's, never over it, and the newest person's rating counts. Tier 1 passes when the counted rating clears the idea stage's
+`min-pass-rate`, or, with none written, when a person chose the implementation explicitly (a rating of 1). It is overridden only by
+a higher tier that passed: a failing result above it does not override an owner's rejection.
+
+**Stopping.** `stop=failure`, `stop=failure-if-one` or `stop=never` overrides the stop default. A recorded run (`esoi run --record`)
+follows the stop rule of the stage it is a run of; when it stops, its row is recorded with a `stopped` column and is never a
+stage's result or a ranking's evidence, so its stage is not passed. `--keep-going` runs every case.
+
+Other programs read tiers through `esoi.passed_tier`, `esoi.tier_allowed` and `esoi.tier_status`
+([gate work by tier](../how-to/gate-work-by-tier.md)); `esoi cascade` prints each stage's tier.
 
 ### Where metric recursion stops
 
-A metric is itself an implementation that can be measured, and the skill's principle 4 says where that stops by default. A metric
-whose result can vary between runs (a stage calls a model, `real=yes`) has a metric of its own: a `metrics.csv` row naming it in
-`measures_metric_ids`, whose cascade is one tier 1 stage the intent owner rates with the full intent and the solution in view
-(`esoi.record_tier_one(..., judge="owner")`). A metric's metric stops there, at tier 1. A metric whose stages call no model needs no
-metric of its own. Owners and people also improve a metric by labelling or choosing its cases. Advisory rule S62 informs where the
-records depart from this default; it never fails the check, since a person may choose otherwise.
+A metric is itself an implementation, and a solution may have several alternative metrics; the intent owner chooses among them
+(principle 4). A metric's metric is a `metrics.csv` row naming the metrics it evaluates in `measures_metric_ids`: its arms are
+those metric ids, its cascade is by default one tier 1 stage the intent owner rates, and those ratings say which metric fits the
+solution. It needs no command and no `solution_ids`. Where recursion stops depends on the solution:
+
+- A solution that calls a model (a recorded run of its arms called one, or an arm declares it may) has its metric checked: by a
+  metric's metric, or by a validity arm (the metric's own offline check that it tells good from bad), which is a higher tier of that
+  check.
+- A metric's metric stops at tier 1.
+- A solution that calls no model stops at a single metric, with no metric's metric.
+
+Owners and people also improve a metric by labelling or choosing its cases (its case files). Advisory rule S62 informs where the
+records depart from this default, and when the owner has not rated a metric a metric's metric names; it never fails the check.
+
+### Which changes need rescoring
+
+Which code changes make a result stale is the repository's staleness rule ([choose when a result is
+stale](../how-to/choose-when-a-result-is-stale.md)). A metric may narrow it: `rescore_ignores` on `metrics.csv` lists file globs
+(joined by `;`) whose changes never require rescoring that metric's results, such as a prompt's comments or a docstring file. A stale
+result is rerun only when what it teaches is worth its cost (the metric run policy, `esoi run --stale --for-decision`).
 
 ### Archived implementations
 
 An implementation that may have become inaccessible, or that is simply no longer a candidate, is archived rather than deleted:
 write a date and the reason in an optional `archived` column of `implementations.csv` (`2026-12-11 superseded by the index`).
 Its record and its results stay, for history. No metric run is expected of it (`esoi run --stale` skips it), the cascade and rule
-S10 never choose it, the tiers leave it out and `tier_allowed` refuses it, rule S33 reports a solution whose `selected` is
-archived, and it is not counted among the implementations under consideration (which decides tier 4's stop on failure). An arm is
-archived only when every implementation record naming it is.
+S10 never choose it, the tiers refuse it, rule S33 reports a solution whose `selected` is archived, and it is not counted among the
+implementations under consideration (which decides tier 4's stop on failure). The tiers decide per solution; the cascade's choice
+leaves out an arm name only when every record naming it is archived.
 
 ### What lead a challenger needs
 
