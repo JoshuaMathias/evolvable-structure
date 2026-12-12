@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Promotion on the leaderboard's verdict | `promote-the-winner:margin-promotion` | Where a rival beats the selected implementation on the same cases beyond the noise, the solution's selected cell and the metric's command are switched and the evidence is written beside them, when the solution's promotion cell says automatic; otherwise the same edits are printed as a proposal. | [`implementations/python/esoi/optimization/promote_the_winner/interface.py`](interface.py) | selected |
+| Promotion on the leaderboard's verdict | `promote-the-winner:margin-promotion` | Where a rival beats the selected implementation on the same cases beyond the noise, the solution's selected cell and the metric's command are switched and the evidence is written beside them, when the solution's promotion cell says automatic; otherwise the same edits are printed as a proposal. | [`interface.py`](interface.py) | selected |
 | A person edits the records | `promote-the-winner:person-edits-the-records` | A person reads the board, then edits the selected cell, the metric command and the reason by hand. | no code yet |  |
 
 ## Metrics

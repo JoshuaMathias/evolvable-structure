@@ -32,6 +32,10 @@ SUMMARIES = {
 
 
 def ports_in_package(ctx: Context) -> set:
+    return ctx.once("ports_in_package", lambda: read_ports(ctx))
+
+
+def read_ports(ctx: Context) -> set:
     config = ctx.config
     if not config.package_dir:
         return set()

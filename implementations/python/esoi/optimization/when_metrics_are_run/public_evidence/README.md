@@ -28,7 +28,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Letter grades by weighted evidence | `public-evidence:graded` | Grades each candidate and dimension from the evidence rows by the visible weights table: a letter from A to D, the flags raised, and the one run of the repository's own that would settle it. | [`implementations/python/esoi/optimization/when_metrics_are_run/public_evidence/evidence_grading.py`](evidence_grading.py) | selected |
+| Letter grades by weighted evidence | `public-evidence:graded` | Grades each candidate and dimension from the evidence rows by the visible weights table: a letter from A to D, the flags raised, and the one run of the repository's own that would settle it. | [`evidence_grading.py`](evidence_grading.py) | selected |
 | A model summarizes the sources | `public-evidence:model-summary` | A model reads the reported results and writes a verdict per candidate in words. | no code yet |  |
 
 ## Metrics

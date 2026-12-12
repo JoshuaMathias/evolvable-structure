@@ -30,10 +30,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Lexical only | `spec-search:lexical-only` | The baseline: the lexical top three, no vector search and no judge. Free and instant; shows what the rest adds. | [`implementations/python/esoi/understanding/spec_search/spec_search.py`](spec_search.py) |  |
-| Lexical vector gated | `spec-search:lexical-vector-gated` | Lexical plus vector candidates, fused, then the gate: a clear case and an empty case are answered with no judge call, any other costs one call over the best ``gate.pool`` candidates. The lexical stage is the field-weighted index. ``strategy`` ``judge-all`` and ``lexical`` run the other two stagings with the same arguments. | [`implementations/python/esoi/understanding/spec_search/spec_search.py`](spec_search.py) | selected |
-| Field-weighted TF-IDF over the index | `spec-search:weighted-tfidf` | The lexical stage on its own: each entry's terms carry the weight of the heaviest field they appeared in (id and name 3, summary 2, body 1); a query term scores that weight times its inverse document frequency, taken from the index itself; hits can pull in linked records. | [`implementations/python/esoi/understanding/spec_search/spec_index.py`](spec_index.py) |  |
-| Plain term overlap | `spec-search:term-overlap` | Count the terms a request shares with a record, every term and field worth the same. | [`implementations/python/esoi/understanding/spec_search/spec_index.py`](spec_index.py) |  |
+| Lexical only | `spec-search:lexical-only` | The baseline: the lexical top three, no vector search and no judge. Free and instant; shows what the rest adds. | [`spec_search.py`](spec_search.py) |  |
+| Lexical vector gated | `spec-search:lexical-vector-gated` | Lexical plus vector candidates, fused, then the gate: a clear case and an empty case are answered with no judge call, any other costs one call over the best ``gate.pool`` candidates. The lexical stage is the field-weighted index. ``strategy`` ``judge-all`` and ``lexical`` run the other two stagings with the same arguments. | [`spec_search.py`](spec_search.py) | selected |
+| Field-weighted TF-IDF over the index | `spec-search:weighted-tfidf` | The lexical stage on its own: each entry's terms carry the weight of the heaviest field they appeared in (id and name 3, summary 2, body 1); a query term scores that weight times its inverse document frequency, taken from the index itself; hits can pull in linked records. | [`spec_index.py`](spec_index.py) |  |
+| Plain term overlap | `spec-search:term-overlap` | Count the terms a request shares with a record, every term and field worth the same. | [`spec_index.py`](spec_index.py) |  |
 
 ## Metrics
 

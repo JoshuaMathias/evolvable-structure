@@ -45,7 +45,7 @@ flowchart LR
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Component harness | `measurement-harness:component-harness` | One folder per solution with cases, a scorer and implementation files that drive live code; `esoi run --record` appends provenance-stamped rows to `results.csv`. | [`implementations/python/esoi/optimization/measurement_harness/interface.py`](interface.py) | selected |
+| Component harness | `measurement-harness:component-harness` | One folder per solution with cases, a scorer and implementation files that drive live code; `esoi run --record` appends provenance-stamped rows to `results.csv`. | [`interface.py`](interface.py) | selected |
 | External eval platform | `measurement-harness:external-eval-platform` | promptfoo, LangSmith or a similar tool runs the cases and stores results. | no code yet |  |
 
 ## Metrics

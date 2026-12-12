@@ -1,7 +1,9 @@
 """Which files each component, solution and implementation owns, read once per state of the records, and the staleness rule in force."""
 from __future__ import annotations
 
+import os
 import re
+import stat
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
@@ -42,14 +44,23 @@ def record_folders(config: Config) -> list:
     return intents.folders(config)
 
 
+SIGNED_FILES = ("components.csv", "implementations.csv", "solutions.csv", "metrics.csv")
+
+
 def signature(config: Config) -> tuple:
+    """Each record file the index reads, with its modification time and size. Asked many times per command, so it stats plain path strings
+    (one ``os.stat`` per file, no ``Path`` objects) and a file that is not there is one failed stat."""
     found = []
     for _, folder in record_folders(config):
-        for name in ("components.csv", "implementations.csv", "solutions.csv", "metrics.csv"):
-            path = folder / name
-            if path.is_file():
-                info = path.stat()
-                found.append((str(path), info.st_mtime_ns, info.st_size))
+        base = os.fspath(folder)
+        for name in SIGNED_FILES:
+            path = f"{base}/{name}"
+            try:
+                info = os.stat(path)
+            except OSError:
+                continue
+            if stat.S_ISREG(info.st_mode):
+                found.append((path, info.st_mtime_ns, info.st_size))
     return tuple(found)
 
 

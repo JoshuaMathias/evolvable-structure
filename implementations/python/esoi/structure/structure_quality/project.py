@@ -2,19 +2,22 @@
 
 A unit is the folder of the nearest ``interface.py`` or ``solutions.csv`` above a file; a file with neither above it belongs to the unit named by
 its first two folders. Test files are kept apart: they are read only for the shared contract tests. Nothing is imported or run; the
-standard library only.
+standard library only. The facts read from each module are kept in ``.esoi_cache`` between runs (``FactCache``).
 """
 from __future__ import annotations
 
 import ast
 import subprocess
+import sys
 import tokenize
 import hashlib
+import json
 import os
+import tempfile
 from dataclasses import dataclass, field, replace
 from io import StringIO
 from pathlib import Path, PurePosixPath
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from esoi.structure.intent_registry.import_base import import_base
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
@@ -35,7 +38,19 @@ class Module:
     imports: List[Tuple[str, Tuple[str, ...]]] = field(default_factory=list)   # dotted module, names taken from it
     names: Set[str] = field(default_factory=set)   # every identifier and attribute the code mentions
     tokens: List[str] = field(default_factory=list)   # normalized tokens outside imports and docstrings
-    tree: ast.AST = None
+    root: Optional[Path] = None   # the project root the syntax tree is read from, when something asks for it
+    digest: str = ""   # of the text the facts were read from, which names the syntax tree (the same text in two projects is one tree)
+
+    @property
+    def tree(self) -> Optional[ast.AST]:
+        """The syntax tree, parsed on first ask, none when the file did not parse. Not part of the facts kept between runs: only a metric that
+        walks the code pays for it, and a file unchanged between two projects is parsed once (``TREES``)."""
+        if self.root is None:
+            return None
+        key = (self.path, self.digest)
+        if key not in TREES:
+            TREES[key] = tree_of(self.root / self.path)
+        return TREES[key]
 
     def walk(self) -> Tuple[ast.AST, ...]:
         """Every syntax node of the module in walk order, none when the file did not parse."""
@@ -201,17 +216,46 @@ def skipped_lines(tree: ast.AST) -> Set[int]:
     return skip
 
 
+TREES: Dict[Tuple[str, str], Optional[ast.AST]] = {}   # (relative path, digest of the text) to its syntax tree, filled as metrics ask for them
 FACTS: Dict[Tuple[str, str], Module] = {}   # (relative path, digest of the text) to the facts read from it, so a file unchanged between two projects is read once
 RECORD_NAMES = ("interface.py", "solutions.csv", "implementations.csv", "metrics.csv", "intent.csv", "cases.json")
 
 
-def read_module(root: Path, path: str, markers: Set[str]) -> Module:
+def read_module(root: Path, path: str, markers: Set[str], remembered: Optional[FactCache] = None) -> Module:
+    """The facts of one file: from this process, else from the cache kept between runs (same content digest), else parsed."""
     text = (root / path).read_text(encoding="utf-8", errors="replace")
     key = (path, hashlib.sha1(text.encode("utf-8", errors="replace")).hexdigest())
     held = FACTS.get(key)
     if held is None:
-        held = FACTS[key] = parse_module(root, path, text)
-    return replace(held, unit=unit_of(path, markers))
+        stored = remembered.get(path, key[1]) if remembered is not None else None
+        held = None
+        if stored is not None:
+            try:
+                held = module_from_facts(path, stored)
+            except (KeyError, TypeError, ValueError):
+                held = None   # not shaped as written: read the file again
+        if held is None:
+            held = parse_module(root, path, text)
+            TREES[key] = tree_of(root / path)   # parsing the facts just read it
+            if remembered is not None:
+                remembered.put(path, key[1], facts_of(held))
+        FACTS[key] = held
+    return replace(held, unit=unit_of(path, markers), root=root, digest=key[1])
+
+
+PARSER_FILES = (__file__, *(sys.modules[m.__module__].__file__ for m in (cyclomatic, import_base, tree_of, nodes_of)))   # the code the cached facts come from
+
+
+def facts_of(module: Module) -> dict:
+    """What parsing derived from one file, as plain data for the cache kept between runs."""
+    return {"lines": module.lines, "functions": [list(f) for f in module.functions], "imports": [[m, list(n)] for m, n in module.imports],
+            "names": sorted(module.names), "tokens": module.tokens}
+
+
+def module_from_facts(path: str, facts: dict) -> Module:
+    """The inverse of ``facts_of``; raises when the data is not shaped as written (the caller then parses the file)."""
+    return Module(path, "", int(facts["lines"]), [tuple(f) for f in facts["functions"]], [(m, tuple(n)) for m, n in facts["imports"]],
+                  set(facts["names"]), list(facts["tokens"]))
 
 
 def note_node(module: Module, node: ast.AST, path: str, inner: set) -> None:
@@ -231,7 +275,6 @@ def parse_module(root: Path, path: str, text: str) -> Module:
     tree = tree_of(root / path)
     if tree is None:
         return module
-    module.tree = tree
     inner = {id(sub) for node in nodes_of(tree) if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
              for sub in ast.walk(node) if sub is not node and isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef))}
     for node in nodes_of(tree):
@@ -258,5 +301,81 @@ def load(root: Path) -> Project:
     code = [p for p in every if not is_test(p)]
     named = walk_records(root)
     markers = {str(PurePosixPath(f).parent) for name in MARKERS for f in named[name]}
-    modules = {p: read_module(root, p, markers) for p in code}
+    remembered = FactCache(root, PARSER_FILES)
+    modules = {p: read_module(root, p, markers, remembered) for p in code}
+    remembered.save({p for p in code})
     return Project(root, modules, tests, markers, build_index(code), named)
+
+
+# The facts read from each module are kept between runs so an unchanged file is not read again. They live in ``.esoi_cache/structure_quality_facts.json`` under the project root (the folder every repository already ignores and every walk
+# skips, as ``modulefacts`` keeps its own). An entry is the file's path, the digest of its text and the facts parsing derived from it, so a changed file
+# is parsed again. The whole file is dropped when the code that derives the facts changed (``PARSER_FILES``, hashed) or the format version moved. The
+# cache only speeds things up: if it is missing, unreadable, malformed or cannot be written, the files are parsed as if there were none. It is written
+# to a temporary file and moved into place, so two commands at once never read a half-written file.
+
+CACHE_DIR = ".esoi_cache"
+CACHE_FILE = "structure_quality_facts.json"
+VERSION = 1
+
+
+def parser_digest(files: Iterable[str]) -> str:
+    """A digest of the source of the code the facts come from."""
+    digest = hashlib.sha1()
+    for name in sorted(set(files)):
+        try:
+            digest.update(Path(name).read_bytes())
+        except OSError:
+            digest.update(name.encode())
+    return digest.hexdigest()
+
+
+def current_umask() -> int:
+    mask = os.umask(0)
+    os.umask(mask)
+    return mask
+
+
+class FactCache:
+    """Facts by path, valid only for the digest they were derived from."""
+
+    def __init__(self, root: Path, parser_files: Iterable[str]):
+        self.path = Path(root) / CACHE_DIR / CACHE_FILE
+        self.parser = parser_digest(parser_files)
+        self.entries: Dict[str, dict] = {}
+        self.changed = False
+        try:
+            data = json.loads(self.path.read_text(encoding="utf-8"))
+            if data.get("version") == VERSION and data.get("parser") == self.parser and isinstance(data.get("files"), dict):
+                self.entries = data["files"]
+        except (OSError, ValueError, AttributeError):
+            self.entries = {}
+
+    def get(self, path: str, digest: str) -> Optional[dict]:
+        entry = self.entries.get(path)
+        return entry.get("facts") if isinstance(entry, dict) and entry.get("digest") == digest else None
+
+    def put(self, path: str, digest: str, facts: dict) -> None:
+        self.entries[path] = {"digest": digest, "facts": facts}
+        self.changed = True
+
+    def save(self, keep: Set[str]) -> None:
+        """Write the entries of the files still in the project when something changed; any failure to write is ignored."""
+        gone = [p for p in self.entries if p not in keep]
+        if not self.changed and not gone:
+            return
+        for p in gone:
+            del self.entries[p]
+        temporary = ""
+        try:
+            self.path.parent.mkdir(exist_ok=True)
+            handle, temporary = tempfile.mkstemp(dir=self.path.parent, prefix=CACHE_FILE, suffix=".tmp")
+            os.chmod(temporary, 0o664 & ~current_umask())   # mkstemp makes it private; the folder is shared with the repository's other users
+            with os.fdopen(handle, "w", encoding="utf-8") as out:
+                json.dump({"version": VERSION, "parser": self.parser, "files": self.entries}, out)
+            os.replace(temporary, self.path)
+        except (OSError, TypeError, ValueError):
+            if temporary:
+                try:
+                    os.unlink(temporary)
+                except OSError:
+                    pass

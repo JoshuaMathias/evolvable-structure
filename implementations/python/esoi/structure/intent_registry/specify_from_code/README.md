@@ -29,7 +29,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Declarations read from the code, rows synced | `specify-from-code:declarations-and-sync` | The code declares a solution and its alternatives with decorators. The declarations are read without importing the code, what the records lack is reported (rule S30), and the missing rows are written with only what the code knows. One command writes the records, a code skeleton and an evaluation folder together for a new solution. | [`implementations/python/esoi/structure/intent_registry/specify_from_code/interface.py`](interface.py) | selected |
+| Declarations read from the code, rows synced | `specify-from-code:declarations-and-sync` | The code declares a solution and its alternatives with decorators. The declarations are read without importing the code, what the records lack is reported (rule S30), and the missing rows are written with only what the code knows. One command writes the records, a code skeleton and an evaluation folder together for a new solution. | [`interface.py`](interface.py) | selected |
 | Records kept by hand | `specify-from-code:hand-kept-records` | A person adds the alternative to the code and writes its records separately; a check, if there is one, only reports the drift. | no code yet |  |
 
 ## Metrics

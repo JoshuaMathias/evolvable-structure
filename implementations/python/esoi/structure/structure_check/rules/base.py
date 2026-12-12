@@ -61,6 +61,8 @@ class Context:
     used_waivers: Set[Tuple[str, str]] = field(default_factory=set)
     modules: Optional[Cache] = None
     advisory: List[str] = field(default_factory=list)   # findings of opt-in rules that are not strict: to do, never a failure
+    digests: Dict[str, Tuple[Tuple[int, int], str]] = field(default_factory=dict)   # (size, mtime) and content sha1 of each file asked about
+    shared: Dict[str, Any] = field(default_factory=dict)   # results one rule worked out for the others of this check (``once``)
     chain: str = ""   # the digest of what an entry check reads beyond the project's files, worked out once per check
     background: Dict[str, Future] = field(default_factory=dict)   # checks started before the rules run, by name (``entry_rules.start_background``)
 
@@ -85,13 +87,31 @@ class Context:
             self.modules = Cache(self.root, self.config.cache, self.fingerprint())
         return self.modules
 
+    def once(self, name: str, compute: Callable[[], Any]) -> Any:
+        """The result of ``compute()``, worked out the first time ``name`` is asked in this check and shared after. The context is
+        built once per check, after any generated file is written, so a shared result never describes files older than the run."""
+        if name not in self.shared:
+            self.shared[name] = compute()
+        return self.shared[name]
+
+    def content_digest(self, rel: str) -> Tuple[int, str]:
+        """``(size, sha1 of the bytes)`` of a repository file. A remembered result is keyed by what the files say, not by their
+        modification times, so a generated file rewritten with the same text does not drop it. The bytes are read again only when
+        the size or modification time moved since this check last read them."""
+        stat = (self.root / rel).stat()
+        seen = self.digests.get(rel)
+        if seen is None or seen[0] != (stat.st_size, stat.st_mtime_ns):
+            data = (self.root / rel).read_bytes()
+            seen = self.digests[rel] = ((stat.st_size, stat.st_mtime_ns), hashlib.sha1(data).hexdigest())
+        return stat.st_size, seen[1]
+
     def fingerprint(self) -> str:
         """What every remembered plugin result depends on besides its own files: the configuration and the structure
         folder (the records and their headers)."""
         from esoi.structure.intent_registry.intents import INTENT_FILE, RECORD_FILES
         base = self.config.structure_dir.rstrip("/") + "/"
         record_names = {INTENT_FILE, *RECORD_FILES}   # records kept beside the code change what a remembered result depends on
-        stats = [[f, (self.root / f).stat().st_size, (self.root / f).stat().st_mtime_ns]
+        stats = [[f, *self.content_digest(f)]
                  for f in self.files if (f.startswith(base) or f.rsplit("/", 1)[-1] in record_names) and (self.root / f).is_file()]
         settings = json.dumps(asdict(self.config), sort_keys=True, default=str)
         return hashlib.sha1((settings + json.dumps(stats)).encode()).hexdigest()
@@ -110,8 +130,7 @@ class Context:
         stats = []
         for f in self.files:
             if any(rx.match(f) for rx in matchers):
-                stat = (self.root / f).stat()
-                stats.append([f, stat.st_size, stat.st_mtime_ns])
+                stats.append([f, *self.content_digest(f)])
         key = hashlib.sha1((json.dumps(stats) + extra).encode()).hexdigest()
         return self.cache().memo(name, key, compute)
 

@@ -28,7 +28,7 @@ from typing import Dict, List, Tuple
 
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.fields import upgrade_rows
-from esoi.structure.intent_registry.tables import read_csv, read_header
+from esoi.structure.intent_registry.tables import read_csv, read_header, remembering
 
 INTENT_FILE = "intent.csv"
 SKIPPED_FOLDERS = {"__pycache__"}   # the configured tracker folder is skipped too (Config.tracker_dir)
@@ -49,24 +49,39 @@ class Intent:
         return not self.parent
 
 
+SESSION: Dict[str, List[Tuple[str, Path]]] = {}   # filled only while a ``session()`` is open
+GLOBBED: Dict[str, List[Path]] = {}               # the folders the ``beside_code`` globs found, likewise
+HOLDING: Dict[str, List[Path]] = {}               # which of those hold record files, likewise
+OPEN = [0]
 RECORD_FILES = ("problems.csv", "ideals.csv", "solutions.csv", "implementations.csv", "metrics.csv")
 
 
 def allowed_beside_folders(config: Config) -> List[Path]:
     """The existing folders ``[records] beside_code`` names (paths or globs from the repository root) that may hold records, in the order listed,
     each once. The structure folder and anything inside it are never beside the code."""
+    key = str(config.root)
+    if OPEN[0] and key in GLOBBED:
+        return list(GLOBBED[key])
     patterns = config.records.get("beside_code", []) if isinstance(config.records, dict) else []
     found: List[Path] = []
     for pattern in ([patterns] if isinstance(patterns, str) else patterns):
         for path in sorted(config.root.glob(str(pattern))):
             if path.is_dir() and path != config.structure and config.structure not in path.parents and path not in found:
                 found.append(path)
+    if OPEN[0]:
+        GLOBBED[key] = list(found)
     return found
 
 
 def beside_folders(config: Config) -> List[Path]:
     """The folders ``allowed_beside_folders`` names that hold records, in the order listed."""
-    return [p for p in allowed_beside_folders(config) if holds_beside_records(config, p)]
+    key = str(config.root)
+    if OPEN[0] and key in HOLDING:
+        return list(HOLDING[key])
+    found = [p for p in allowed_beside_folders(config) if holds_beside_records(config, p)]
+    if OPEN[0]:
+        HOLDING[key] = list(found)
+    return found
 
 
 def holds_beside_records(config: Config, path: Path) -> bool:
@@ -149,8 +164,6 @@ def discover(config: Config) -> List[Intent]:
     return found
 
 
-SESSION: Dict[str, List[Tuple[str, Path]]] = {}   # filled only while a ``session()`` is open
-OPEN = [0]
 
 
 @contextmanager
@@ -159,11 +172,14 @@ def session():
     hundreds of times). Nothing outside a session is remembered, so a program that edits records and asks again sees the edit."""
     OPEN[0] += 1
     try:
-        yield
+        with remembering():   # file reads too: a file edited meanwhile is read again (see tables.remembering)
+            yield
     finally:
         OPEN[0] -= 1
         if not OPEN[0]:
             SESSION.clear()
+            GLOBBED.clear()
+            HOLDING.clear()
 
 
 def folders(config: Config) -> List[Tuple[str, Path]]:

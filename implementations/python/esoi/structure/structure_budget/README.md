@@ -26,7 +26,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Written weighing rule | `structure-budget:written-weighing-rule` | Before adding a sub-intent, rule or record, weigh its build and upkeep cost against what comparing alternatives and defining it clearly would gain, counted to the next highest priority milestone (docs/explanation/when-to-create-a-sub-intent.md), and weigh it again at each milestone. | [`implementations/python/esoi/structure/structure_budget/interface.py`](interface.py) | selected |
+| Written weighing rule | `structure-budget:written-weighing-rule` | Before adding a sub-intent, rule or record, weigh its build and upkeep cost against what comparing alternatives and defining it clearly would gain, counted to the next highest priority milestone (docs/explanation/when-to-create-a-sub-intent.md), and weigh it again at each milestone. | [`interface.py`](interface.py) | selected |
 | Measured cost and catches | `structure-budget:measured-cost-and-catches` | A tool records the time the check adds and which rules, records and checks caught a real violation, and proposes removing those that catch nothing over a period. | no code yet |  |
 
 ## Metrics

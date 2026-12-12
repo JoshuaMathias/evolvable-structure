@@ -29,7 +29,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Generated public copy | `skill-distribution:generated-public-copy` | A command copies the listed files from the private folder, removes marked private passages, applies the few listed substitutions, and a second command checks freshness and leaks. | [`implementations/python/esoi/understanding/the_standard/skill_distribution/interface.py`](interface.py) | selected |
+| Generated public copy | `skill-distribution:generated-public-copy` | A command copies the listed files from the private folder, removes marked private passages, applies the few listed substitutions, and a second command checks freshness and leaks. | [`interface.py`](interface.py) | selected |
 | Hand-copied folder | `skill-distribution:hand-copied-folder` | Someone copies the public files by hand and edits out what is private. | no code yet |  |
 | Publish the private folder | `skill-distribution:publish-the-private-folder` | Publish the whole folder as it is. | no code yet |  |
 

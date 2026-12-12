@@ -29,7 +29,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Template parser | `template-sync:template-parser` | A script reads the intent template's sections and fields from `SKILL.md` and writes the committed field list. | [`implementations/python/esoi/structure/intent_registry/template_sync/interface.py`](interface.py) | selected |
+| Template parser | `template-sync:template-parser` | A script reads the intent template's sections and fields from `SKILL.md` and writes the committed field list. | [`interface.py`](interface.py) | selected |
 | Hand-kept field list | `template-sync:hand-kept-field-list` | Someone copies the template's fields into a schema when the template changes. | no code yet |  |
 
 ## Metrics

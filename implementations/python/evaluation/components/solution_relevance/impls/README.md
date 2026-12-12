@@ -4,8 +4,8 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [How People and Agents Com
 
 | Implementation | Handle | Code | Selected |
 |---|---|---|---|
-| Lexical candidates, then a cheap model | `solution-relevance:lexical_then_model` | [`implementations/python/evaluation/components/solution_relevance/impls/lexical_then_model.py`](lexical_then_model.py) |  |
-| Cheap model over every solution | `solution-relevance:model_classifier` | [`implementations/python/evaluation/components/solution_relevance/impls/model_classifier.py`](model_classifier.py) |  |
+| Lexical candidates, then a cheap model | `solution-relevance:lexical_then_model` | [`lexical_then_model.py`](lexical_then_model.py) |  |
+| Cheap model over every solution | `solution-relevance:model_classifier` | [`model_classifier.py`](model_classifier.py) |  |
 
 ## Where to go next
 

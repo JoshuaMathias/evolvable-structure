@@ -48,7 +48,7 @@ flowchart LR
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| On a decision | `when-metrics-are-run:on-a-decision` | Run a metric when a choice depends on its result: a new alternative, a selection change or a suspected regression. | [`implementations/python/esoi/optimization/when_metrics_are_run/interface.py`](interface.py) | selected |
+| On a decision | `when-metrics-are-run:on-a-decision` | Run a metric when a choice depends on its result: a new alternative, a selection change or a suspected regression. | [`interface.py`](interface.py) | selected |
 | On every change | `when-metrics-are-run:on-every-change` | Run a metric whenever the measured code or its cases change. | no code yet |  |
 | On a schedule | `when-metrics-are-run:on-a-schedule` | Run a metric at a fixed interval whatever changed. | no code yet |  |
 | On drift | `when-metrics-are-run:on-drift` | Run a metric when a cheap probe or an announcement says the world moved. | no code yet |  |

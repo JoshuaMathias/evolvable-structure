@@ -39,8 +39,8 @@ KNOWN: Dict[Tuple, List[str]] = {}
 
 def rescore_ignores(config: Config, component: str) -> List[str]:
     """The globs every metric whose command runs ``component`` agrees need no rescoring (none when one of them lists none)."""
-    from esoi.optimization.leaderboard.archived import signature
-    key = (str(config.root), component, signature(config, "metrics.csv"))
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.ownership_index import signature
+    key = (str(config.root), component, signature(config))   # the record files' state (metrics.csv among them), without walking the tree for it
     if key not in KNOWN:
         from esoi.structure.intent_registry.registry import harness_arms, load
         from esoi.structure.intent_registry.tables import ids

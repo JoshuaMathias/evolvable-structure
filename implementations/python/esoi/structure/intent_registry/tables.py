@@ -7,8 +7,10 @@ from __future__ import annotations
 
 import csv
 import io
+import os
 import re
 import subprocess
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Dict, List
 
@@ -17,13 +19,45 @@ SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules", ".pytest_ca
 CACHE_PREFIX = ".esoi_cache/"
 
 
-def read_csv(path: Path) -> List[Dict[str, str]]:
-    """The rows of a CSV as dicts, or an empty list when the file does not exist."""
-    path = Path(path)
-    if not path.exists():
-        return []
+READ_CACHE: Dict[str, tuple] = {}   # path -> (mtime_ns, size, rows); filled only while ``remembering`` is open
+REMEMBERING = [0]
+
+
+@contextmanager
+def remembering():
+    """Within this block a file read twice unchanged is parsed once. An entry holds only while the file's modification time and size
+    are the same, so a file edited inside the block is read again; every caller gets its own copy of the rows. Nothing outside the
+    block is remembered."""
+    REMEMBERING[0] += 1
+    try:
+        yield
+    finally:
+        REMEMBERING[0] -= 1
+        if not REMEMBERING[0]:
+            READ_CACHE.clear()
+
+
+def parse_csv(path: Path) -> List[Dict[str, str]]:
     with path.open(newline="", encoding="utf-8-sig") as handle:   # a sheet export may start with a byte-order mark
         return [{k: (v or "") for k, v in row.items() if k} for row in csv.DictReader(handle)]
+
+
+def read_csv(path: Path) -> List[Dict[str, str]]:
+    """The rows of a CSV as dicts, or an empty list when the file does not exist."""
+    if not REMEMBERING[0]:
+        path = Path(path)
+        return parse_csv(path) if path.exists() else []
+    key = os.fspath(path)
+    try:
+        stat = os.stat(key)
+    except OSError:
+        return []
+    held = READ_CACHE.get(key)
+    if held and held[0] == stat.st_mtime_ns and held[1] == stat.st_size:
+        return [dict(row) for row in held[2]]
+    rows = parse_csv(Path(key))
+    READ_CACHE[key] = (stat.st_mtime_ns, stat.st_size, rows)
+    return [dict(row) for row in rows]
 
 
 def overflow_rows(path: Path) -> List[str]:

@@ -9,7 +9,13 @@ from them. A rating that answers other questions or weights than the metric's ow
 Tier 1 passes in one of two ways, never by a free number: the judgement that counts is a rating that passes (no answer n/a, none below the
 scale's ``floor``, and on balance at least its ``pass`` level), or it is the intent owner's explicit choice (``choose``: a decision with its
 reason, not a rating). Which judgement counts (``judgement``): a person's over an AI's, and within each, the newest, whether rating or choice,
-so a person's later rating undoes an AI's choice. A choice made over a counted rating that does not pass says so in its note, and rule S63
+so a person's later rating undoes an AI's choice. A judge may take back an earlier judgement of theirs on the record as it is now (``withdraw``, with its reason): a withdrawal by a kind of judge (person or AI)
+cancels every earlier row of that kind on the record, so the other kind's newest counts as if this kind had never judged, and a later row of the kind
+counts again. Every judgement is made from some intent's perspective: the intent the rated record belongs to unless the judge says another
+(``perspective=``, the intent of that record or an ancestor of it in the intent hierarchy; stored only when it is not the record's own). The
+perspective of a parent intent's owner overrides a child's (the skill's principle 10): within a kind of judge, a higher ancestor's row wins over a
+lower one's, the record's own intent being the lowest, and among equals the newest wins; a person's still wins over an AI's. A withdrawal cancels earlier rows of its
+kind at its perspective or a lower one. A choice made over a counted rating that does not pass says so in its note, and rule S63
 lists it. In most work an AI acts as the intent owner; a person can override any of it. A higher tier that passed overrides tier 1 too.
 
 Ratings and choices live in ``tier_one_ratings.csv`` beside the results log, one row each with whose judgement it is (``provenance``: ``judge``
@@ -40,8 +46,9 @@ PURPOSE_QUESTION = "How likely would the implementation achieve the purpose of t
 PROBLEM_QUESTION = "How likely would the implementation solve this problem: {}?"
 IDEAL_QUESTION = "How likely would the implementation bring about this ideal: {}?"
 RATINGS_FILE = "tier_one_ratings.csv"
-RATING_FIELDS = ("date", "metric_id", "impl", "score", "judge", "by", "note", "record_sha", "evidence", "role", "answers", "decision", "blind")
+RATING_FIELDS = ("date", "metric_id", "impl", "score", "judge", "by", "note", "record_sha", "evidence", "role", "answers", "decision", "blind", "perspective")
 CHOOSE = "choose"
+WITHDRAW = "withdraw"
 ANSWERS = "answers the blind rating of"
 OVERRIDES = "chosen over a counted rating that does not pass"
 UNREVIEWED = ("reviewed_by",)   # a review mark is not the content rated
@@ -241,11 +248,12 @@ def finish(config, row: Dict[str, str]) -> Dict[str, str]:
 
 def record(config, metric_id: str, arm: str, given: Sequence[Tuple[object, str]], judge: str = "ai", by: str = "", note: str = "",
            today: Optional[datetime.date] = None, loaded=None, evidence: str = "", role: str = "", blind: bool = False,
-           answering: str = "") -> Dict[str, str]:
+           answering: str = "", perspective: str = "") -> Dict[str, str]:
     """Append one tier 1 rating of ``arm`` under ``metric_id``: ``given`` is ``(level, reason)`` for each of the metric's questions in order
     (``asked_for``), each level one the scale defines (or ``"n/a"`` where it defines one); the score is computed, never given. ``blind`` marks a
     person's rating made without seeing the AI's answers (what ``agreement`` reads). ``answering`` names the blind rating a re-rating answers
-    (its ``by``), with why the owner keeps or changes its levels: it is what lifts an AI's blind dissent (``blind_dissent``)."""
+    (its ``by``), with why the owner keeps or changes its levels: it is what lifts an AI's blind dissent (``blind_dissent``). ``perspective`` is the
+    id of the intent whose owner the judge acts as (blank: the rated record's own intent)."""
     from esoi.structure.intent_registry import registry as registry_module
     if isinstance(given, (int, float)):
         raise rating_scale.ScaleError("a tier 1 rating is answers on the metric's defined scale, one (level, reason) per question, never a number")
@@ -254,15 +262,16 @@ def record(config, metric_id: str, arm: str, given: Sequence[Tuple[object, str]]
     loaded = loaded or registry_module.load(config)
     arm = arm_of(config, metric_row(loaded, metric_id), arm)
     metric, rated = judged(config, loaded, metric_id, arm, judge, role, by, evidence)
+    stored = stored_perspective(config, metric, rated, perspective)
     scale = scale_of(config, metric)
     asked = asked_for(config, loaded, metric)
-    answered = rating_scale.answers(scale, [(q, w) for _, q, w in asked], given, [qid for qid, _, _ in asked])
+    answered = rating_scale.answers(scale, [(q, w) for _, q, w in asked], given, [qid for qid, _, _ in asked], areas_of(scale, asked))
     if answering.strip():
         note = f"{ANSWERS} {answering.strip()}" + (f"; {note}" if note else "")
     row = dict(date=(today or datetime.date.today()).isoformat(), metric_id=metric_id, impl=arm, score=f"{rating_scale.score(scale, answered):g}",
                answers=json.dumps([a.as_dict() for a in answered], ensure_ascii=False), judge=provenance.judge_of(dict(judge=judge)), by=by,
                note=note, record_sha=record_sha(rated), evidence=evidence, role=role or default_role(judge, blind), decision="",
-               blind="yes" if blind else "")
+               blind="yes" if blind else "", perspective=stored)
     return finish(config, row)
 
 
@@ -275,7 +284,7 @@ def default_role(judge: str, blind: bool) -> str:
 
 
 def choose(config, metric_id: str, arm: str, reason: str, judge: str = "ai", by: str = "", today: Optional[datetime.date] = None, loaded=None,
-           evidence: str = "", role: str = "owner", answering: str = "") -> Dict[str, str]:
+           evidence: str = "", role: str = "owner", answering: str = "", perspective: str = "") -> Dict[str, str]:
     """Record the intent owner's explicit choice of an implementation at tier 1: a decision with its reason, not a rating (it claims no
     likelihood). Only the owner role decides; a person's choice overrides an AI's."""
     from esoi.structure.intent_registry import registry as registry_module
@@ -286,6 +295,7 @@ def choose(config, metric_id: str, arm: str, reason: str, judge: str = "ai", by:
     loaded = loaded or registry_module.load(config)
     arm = arm_of(config, metric_row(loaded, metric_id), arm)
     metric, rated = judged(config, loaded, metric_id, arm, judge, role, by, evidence)
+    stored = stored_perspective(config, metric, rated, perspective)
     note = reason.strip()
     rating, _ = counted(config, metric_id, arm, loaded)
     if rating is not None:
@@ -300,15 +310,39 @@ def choose(config, metric_id: str, arm: str, reason: str, judge: str = "ai", by:
         note = f"{ANSWERS} {answering.strip()}; {note}"
     row = dict(date=(today or datetime.date.today()).isoformat(), metric_id=metric_id, impl=arm, score="", answers="",
                judge=provenance.judge_of(dict(judge=judge)), by=by, note=note, record_sha=record_sha(rated), evidence=evidence,
-               role=role, decision=CHOOSE, blind="")
+               role=role, decision=CHOOSE, blind="", perspective=stored)
+    return finish(config, row)
+
+
+def areas_of(scale: rating_scale.Scale, asked: Sequence[Asked]) -> List[str]:
+    """The area of each question asked, by position (``""`` for each when the scale declares none for them)."""
+    return [scale.area_at(i, len(asked)) for i in range(len(asked))]
+
+
+def withdraw(config, metric_id: str, arm: str, reason: str, judge: str = "human", by: str = "", evidence: str = "",
+             today: Optional[datetime.date] = None, loaded=None, perspective: str = "") -> Dict[str, str]:
+    """Take back the earlier judgements of the judge's own kind (a person's, or the AI's) on the record as it is now: the row it appends
+    (``decision="withdraw"``, the reason in ``note``) cancels every earlier row of that kind, so the other kind's newest counts as if this kind had
+    never judged. A later row of the kind counts again. A person's withdrawal names who and the evidence like any person's row."""
+    from esoi.structure.intent_registry import registry as registry_module
+    if not (reason or "").strip():
+        raise ValueError("a withdrawal gives its reason")
+    loaded = loaded or registry_module.load(config)
+    arm = arm_of(config, metric_row(loaded, metric_id), arm)
+    metric, rated = judged(config, loaded, metric_id, arm, judge, "owner", by, evidence)
+    stored = stored_perspective(config, metric, rated, perspective)
+    row = dict(date=(today or datetime.date.today()).isoformat(), metric_id=metric_id, impl=arm, score="", answers="",
+               judge=provenance.judge_of(dict(judge=judge)), by=by, note=reason.strip(), record_sha=record_sha(rated), evidence=evidence,
+               role="owner", decision=WITHDRAW, blind="", perspective=stored)
     return finish(config, row)
 
 
 def answers_of(config, metric: Dict[str, str], row: Dict[str, str]) -> List[rating_scale.Answer]:
-    """A recorded rating's answers, read back on the metric's scale."""
+    """A recorded rating's answers, read back on the metric's scale, each with the meaning its question's area gives its level."""
     scale = scale_of(config, metric)
-    return [rating_scale.answer(scale, a["question"], float(a["weight"]), a["level"], a["reason"], a.get("question_id", ""))
-            for a in json.loads(row.get("answers") or "[]")]
+    given = json.loads(row.get("answers") or "[]")
+    return [rating_scale.answer(scale, a["question"], float(a["weight"]), a["level"], a["reason"], a.get("question_id", ""), scale.area_at(i, len(given)))
+            for i, a in enumerate(given)]
 
 
 def judgement(config, metric_id: str, arm: str, loaded=None, person: bool = False) -> Tuple[Optional[Dict[str, str]], str]:
@@ -321,7 +355,7 @@ def judgement(config, metric_id: str, arm: str, loaded=None, person: bool = Fals
     if not rows:
         return None, "no tier 1 rating or choice is recorded"
     if not current:
-        return None, "its tier 1 rating was of an earlier version of its record; rate it again"
+        return None, why_none(config, loaded, metric_id, arm)
     metric = metric_row(loaded, metric_id)
     valid = [r for r in current if (r.get("decision") == CHOOSE and provenance.decides(config, r, person)[0])
              or (r.get("decision") != CHOOSE and answered_on_scale(config, loaded, metric, r))]
@@ -336,20 +370,89 @@ def judgement(config, metric_id: str, arm: str, loaded=None, person: bool = Fals
     return found, ""
 
 
+def why_none(config, loaded, metric_id: str, arm: str) -> str:
+    """Why no row stands on the record as it is now: every one was withdrawn, or the ratings were of an earlier version of it."""
+    now = record_sha(rated_record(loaded, metric_row(loaded, metric_id), arm, config))
+    if any(r.get("decision") == WITHDRAW and r.get("record_sha") == now for r in read_ratings(config)
+           if r.get("metric_id") == metric_id and r.get("impl") == arm):
+        return "every tier 1 judgement of its record as it is now was withdrawn; rate it again"
+    return "its tier 1 rating was of an earlier version of its record; rate it again"
+
+
 def current_rows(config, loaded, metric_id: str, arm: str) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
     """``(rows on the record as it is now, every row for the arm)``."""
     rows = [r for r in read_ratings(config) if r.get("metric_id") == metric_id and r.get("impl") == arm]
     now = record_sha(rated_record(loaded, metric_row(loaded, metric_id), arm, config))
-    return [r for r in rows if r.get("record_sha") == now], rows
+    return after_withdrawals(config, [r for r in rows if r.get("record_sha") == now]), rows
+
+
+def intent_parents(config) -> Dict[str, str]:
+    """``intent id -> parent intent id`` ("" for the top intent), from the intent hierarchy (``intents.discover``)."""
+    from esoi.structure.intent_registry import intents
+    return {i.intent_id: i.parent for i in intents.discover(config)}
+
+
+def intent_chain(config, intent_id: str, parents: Optional[Dict[str, str]] = None) -> List[str]:
+    """The intent and its ancestors, nearest first, up to the top intent."""
+    parents = intent_parents(config) if parents is None else parents
+    chain = [intent_id]
+    while parents.get(chain[-1]) and parents[chain[-1]] not in chain:
+        chain.append(parents[chain[-1]])
+    return chain
+
+
+def own_intent(metric: Dict[str, str], rated: Optional[Dict[str, str]]) -> str:
+    """The intent a rated record belongs to (every loaded record carries ``intent_id``, an intent's being itself), else its metric's."""
+    return ((rated or {}).get("intent_id") or metric.get("intent_id") or "").strip()
+
+
+def stored_perspective(config, metric: Dict[str, str], rated: Optional[Dict[str, str]], perspective: str) -> str:
+    """What a row stores for the perspective asked: ``""`` for the record's own intent (also when it is named), else an ancestor intent's id;
+    anything else is a ``ValueError`` naming the allowed intents."""
+    perspective, own = (perspective or "").strip(), own_intent(metric, rated)
+    if not perspective or perspective == own:
+        return ""
+    chain = intent_chain(config, own)
+    if perspective not in chain:
+        raise ValueError(f"perspective {perspective!r} is not an intent this record can be rated from; allowed: {', '.join(chain)}")
+    return perspective
+
+
+def perspective_ranks(config, rows: Sequence[Dict[str, str]]) -> Dict[int, int]:
+    """``id(row) -> rank``: a row with no perspective (the record's own intent, the lowest) ranks below every row with one, and a perspective
+    nearer the top intent ranks above a lower one."""
+    named = [r for r in rows if (r.get("perspective") or "").strip()]
+    parents = intent_parents(config) if named else {}
+    return {id(r): (-(len(intent_chain(config, r["perspective"].strip(), parents)) - 1) if (r.get("perspective") or "").strip() else -10 ** 6)
+            for r in rows}
+
+
+def kind_of(row: Dict[str, str]) -> str:
+    """The kind of judge a row is by: ``person`` or ``ai``."""
+    return "person" if provenance.is_person(row) else "ai"
+
+
+def after_withdrawals(config, rows: List[Dict[str, str]]) -> List[Dict[str, str]]:
+    """The rows (oldest first) that still stand: a withdrawal cancels every earlier row of the same kind of judge at its perspective or a lower
+    one, and is itself no judgement."""
+    ranks = perspective_ranks(config, rows)
+    return [r for i, r in enumerate(rows) if r.get("decision") != WITHDRAW
+            and not any(w.get("decision") == WITHDRAW and kind_of(w) == kind_of(r) and ranks[id(w)] >= ranks[id(r)] for w in rows[i + 1:])]
 
 
 def newest_that_counts(config, rows: List[Dict[str, str]], person: bool) -> Optional[Dict[str, str]]:
-    """The newest verified person's row, else (unless a person is required) the newest AI row, among the owner's judgements: a rater's
+    """The verified person's row, else (unless a person is required) the AI's, among the owner's judgements, the highest perspective first and then the newest: a rater's
     judgement is an assessment the owner weighs, and a blind rating is a reliability test, so neither decides."""
-    rows = [r for r in rows if provenance.is_owner(r) and r.get("blind") != "yes"]
+    rows = [r for r in after_withdrawals(config, rows) if provenance.is_owner(r) and r.get("blind") != "yes"]
     people = [r for r in rows if provenance.is_person(r) and verified(config, r)[0]]
     machines = [] if person or provenance.person_required(config) else [r for r in rows if provenance.judge_of(r) == "ai"]
-    return (people or machines or [None])[-1]
+    found = people or machines
+    ranks = perspective_ranks(config, found)
+    best = None
+    for r in found:   # oldest first: the highest perspective wins, and among equals the newest
+        if best is None or ranks[id(r)] >= ranks[id(best)]:
+            best = r
+    return best
 
 
 def counted(config, metric_id: str, arm: str, loaded=None, person: bool = False) -> Tuple[Optional[Dict[str, str]], str]:
@@ -359,10 +462,10 @@ def counted(config, metric_id: str, arm: str, loaded=None, person: bool = False)
     loaded = loaded or registry_module.load(config)
     current, rows = current_rows(config, loaded, metric_id, arm)
     ratings = [r for r in current if r.get("decision") != CHOOSE]
-    if not [r for r in rows if r.get("decision") != CHOOSE]:
+    if not [r for r in rows if r.get("decision") not in (CHOOSE, WITHDRAW)]:
         return None, "no tier 1 rating is recorded"
     if not ratings:
-        return None, "its tier 1 rating was of an earlier version of its record; rate it again"
+        return None, why_none(config, loaded, metric_id, arm)
     metric = metric_row(loaded, metric_id)
     valid = [r for r in ratings if answered_on_scale(config, loaded, metric, r)]
     if not valid:
@@ -393,9 +496,11 @@ def answered_on_scale(config, loaded, metric: Dict[str, str], row: Dict[str, str
         asked = asked_for(config, loaded, metric)
         if [(a.get("question_id"), float(a["weight"])) for a in given] != [(qid, w) for qid, _, w in asked]:
             return False
-        answered = [rating_scale.answer(scale, a["question"], float(a["weight"]), a["level"], a["reason"], a["question_id"]) for a in given]
-        if any(a.get("meaning") != answer.meaning for a, answer in zip(given, answered)):
-            return False   # the scale's anchors changed since: the rating was made against other meanings
+        areas = areas_of(scale, asked)
+        answered = [rating_scale.answer(scale, a["question"], float(a["weight"]), a["level"], a["reason"], a["question_id"], area)
+                    for a, area in zip(given, areas)]
+        if any(a.get("meaning") != answer.meaning or (a.get("area") or "") != answer.area for a, answer in zip(given, answered)):
+            return False   # the scale's anchors (or a question's area) changed since: the rating was made against other meanings
         return abs(rating_scale.score(scale, answered) - float(row.get("score") or -1)) < 1e-6
     except (rating_scale.ScaleError, ValueError, KeyError, TypeError):
         return False
@@ -514,7 +619,7 @@ def stopped_counting(config, loaded) -> List[Tuple[str, str, str]]:
     """``(metric id, arm, why)`` for each implementation whose ratings no longer count: its record changed, or the metric's questions or weights
     did (a case added changes the case-kind weights), or the row is a bare number. Each needs rating again."""
     out = []
-    for metric_id, arm in sorted({(r.get("metric_id", ""), r.get("impl", "")) for r in read_ratings(config) if r.get("decision") != CHOOSE}):
+    for metric_id, arm in sorted({(r.get("metric_id", ""), r.get("impl", "")) for r in read_ratings(config) if r.get("decision") not in (CHOOSE, WITHDRAW)}):
         try:
             found, why = judgement(config, metric_id, arm, loaded)
         except (ValueError, rating_scale.ScaleError):
@@ -581,8 +686,7 @@ def undistinguished(config, loaded) -> List[Tuple[str, Tuple[str, ...]]]:
         for arm in sorted({r.get("impl", "") for r in read_ratings(config) if r.get("metric_id") == metric_id}):
             row, _ = counted(config, metric_id, arm, loaded)
             if row is not None:
-                rated[arm] = [rating_scale.answer(scale, a["question"], float(a["weight"]), a["level"], a["reason"], a.get("question_id", ""))
-                              for a in json.loads(row.get("answers") or "[]")]
+                rated[arm] = answers_of(config, metric, row)
         out += [(metric_id, arms) for arms in rating_scale.ties(rated)]
     return out
 
@@ -647,7 +751,16 @@ def linked_records(config, loaded, entity: str, rated: Dict[str, str]) -> List[T
     return [(kind, row) for (kind, _), row in found.items()]
 
 
-def specification_brief(config, loaded, metric: Dict[str, str], arm: str, owner_words: str) -> str:
+def perspective_line(config, metric: Dict[str, str], rated: Optional[Dict[str, str]], perspective: str) -> str:
+    """The one line that opens a brief after the metric: the intent whose owner the rater acts as, with its vision statement."""
+    from esoi.structure.intent_registry import intents
+    stored = stored_perspective(config, metric, rated, perspective)
+    intent = stored or own_intent(metric, rated)
+    row = next((i.row for i in intents.discover(config) if i.intent_id == intent), {})
+    return f"You are rating as the owner of intent {intent} ({row.get('name', '')}): {(row.get('vision_statement') or '').strip()}"
+
+
+def specification_brief(config, loaded, metric: Dict[str, str], arm: str, owner_words: str, perspective: str = "") -> str:
     """The brief of a record rated on the specification-quality scale: the metric, the record, its one-hop links, the template's questions for its
     type, the owner's own words when given, then the scale, the questions and the closing instruction."""
     from esoi.structure.intent_registry import one_liner, records
@@ -655,7 +768,8 @@ def specification_brief(config, loaded, metric: Dict[str, str], arm: str, owner_
     if rated is None:
         raise ValueError(f"{arm!r} is not a record that {metric.get('metric_id')} rates")
     scale = scale_of(config, metric)
-    lines = ["# Tier 1 rating", f"Metric: {metric.get('metric_id')}: {metric.get('purpose', '')}", "",
+    lines = ["# Tier 1 rating", f"Metric: {metric.get('metric_id')}: {metric.get('purpose', '')}",
+             perspective_line(config, metric, rated, perspective), "",
              f"Rated record ({entity}): " + json.dumps({k: v for k, v in rated.items() if v}, ensure_ascii=False)]
     lines += [f"Linked {kind} {row.get(dict(ENTITY_KEYS)[kind])} ({row.get('name', '')}): " + " ".join(row[f].strip() for f in GIST[kind] if (row.get(f) or "").strip())
               for kind, row in linked_records(config, loaded, entity, rated)]
@@ -684,7 +798,7 @@ GIST = {"intent": ("vision_statement",), "problem": ("description",), "ideal": (
         "implementation": ("description",), "metric": ("purpose",)}
 
 
-def brief(config, metric_id: str, arm: str, loaded=None, owner_words: str = "") -> str:
+def brief(config, metric_id: str, arm: str, loaded=None, owner_words: str = "", perspective: str = "") -> str:
     """Everything a tier 1 rater needs, as text: the intent, the solution with its problems and ideals, the record rated, the metric, the scale
     (construct, object, domain, every level), the questions with their weights and the reason for them, and the corrections people made to
     earlier AI ratings of this metric, question by question."""
@@ -694,7 +808,7 @@ def brief(config, metric_id: str, arm: str, loaded=None, owner_words: str = "") 
     metric = metric_row(loaded, metric_id)
     arm = arm_of(config, metric, arm)
     if rates_any_record(config, metric):
-        return specification_brief(config, loaded, metric, arm, owner_words)
+        return specification_brief(config, loaded, metric, arm, owner_words, perspective)
     rated = rated_record(loaded, metric, arm, config)
     if rated is None:
         raise ValueError(f"{arm!r} is not an implementation (or measured metric) that {metric_id} rates")
@@ -704,7 +818,7 @@ def brief(config, metric_id: str, arm: str, loaded=None, owner_words: str = "") 
     problems, ideals = linked(loaded, solution_id)
     top = [r for r in intents.read_tree(config.structure, "intent.csv") if not (r.get("implements") or "").strip()]
     scale = scale_of(config, metric)
-    lines = ["# Tier 1 rating", f"Metric: {metric_id}: {metric.get('purpose', '')}", ""]
+    lines = ["# Tier 1 rating", f"Metric: {metric_id}: {metric.get('purpose', '')}", perspective_line(config, metric, rated, perspective), ""]
     lines += [f"Intent {r.get('intent_id', '')}: {r.get('vision_statement', '')}" for r in top[:1]]
     lines += ["", f"Solution {solution_id}: " + json.dumps({k: v for k, v in solution.items() if v}, ensure_ascii=False)]
     lines += [f"Problem {p.get('problem_id')}: " + json.dumps({k: v for k, v in p.items() if v}, ensure_ascii=False) for p in problems]

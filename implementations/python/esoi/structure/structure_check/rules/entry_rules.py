@@ -403,7 +403,7 @@ def collected(name: str, part):
 
 def coherence(ctx: Context) -> List[str]:
     from esoi.structure.structure_check import coherence as coherence_module
-    report = coherence_module.check(ctx.root)
+    report = ctx.once("coherence", lambda: coherence_module.check(ctx.root))
     bad: List[str] = []
     for r in report["intents"]:
         if ctx.waived("S38", r["intent"]):
@@ -462,7 +462,8 @@ def flow_lines(report, waived=lambda key: False) -> List[str]:
 
 def flow(ctx: Context) -> List[str]:
     from esoi.structure.structure_check import coherence as coherence_module
-    return flow_lines(coherence_module.check(ctx.root, pairs=False), lambda key: ctx.waived("S50", key))
+    report = ctx.shared.get("coherence") or coherence_module.check(ctx.root, pairs=False)   # S38's report holds the same verdicts
+    return flow_lines(report, lambda key: ctx.waived("S50", key))
 
 
 def ratchet(ctx: Context) -> List[str]:

@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Library modules | `keep-metric-record:library-modules` | The spec_slice, metric_meter, metric_results and iteration modules wired for one piece of work: a slice of the specification, meters that read the metric, a ledger of rows and MetricIteration around them. | [`implementations/python/esoi/optimization/keep_metric_record/interface.py`](interface.py) | selected |
+| Library modules | `keep-metric-record:library-modules` | The spec_slice, metric_meter, metric_results and iteration modules wired for one piece of work: a slice of the specification, meters that read the metric, a ledger of rows and MetricIteration around them. | [`interface.py`](interface.py) | selected |
 | Values the worker reports | `keep-metric-record:worker-reported` | The worker states the metric before and after in its closing message, and a reviewer checks it later. | no code yet |  |
 
 ## Metrics

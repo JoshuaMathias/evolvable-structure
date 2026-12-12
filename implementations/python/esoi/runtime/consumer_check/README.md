@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Consumer command | `consumer-check:consumer-command` | `esoi consumer check` reads the consumer's own registry, requirements and results, and the library's cases score the consumer's stores through `--impl module:build`. | [`implementations/python/esoi/runtime/consumer_check/interface.py`](interface.py) | selected |
+| Consumer command | `consumer-check:consumer-command` | `esoi consumer check` reads the consumer's own registry, requirements and results, and the library's cases score the consumer's stores through `--impl module:build`. | [`interface.py`](interface.py) | selected |
 | Contract tests the consumer installs | `consumer-check:contract-test-plugin` | Ships the library's cases as a test plugin that the consumer's own test suite runs against its stores. | no code yet |  |
 
 ## Metrics

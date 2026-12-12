@@ -30,9 +30,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Declarations in code | `implementation-selection:declarations` | Each implementation is declared where its code is (`@implementation`, or `register` for an object that cannot carry a decorator), and the records list the same implementations with the path of their module, so there is no second list to keep. A call runs the implementation one cascade chooses (per call, context, environment, deployment, then the solution's selected cell in the records), importing it lazily. A selection table written by hand still works underneath. The Runtime container grows from this arm. | [`implementations/python/esoi/runtime/implementation_selection/interface.py`](interface.py) | selected |
+| Declarations in code | `implementation-selection:declarations` | Each implementation is declared where its code is (`@implementation`, or `register` for an object that cannot carry a decorator), and the records list the same implementations with the path of their module, so there is no second list to keep. A call runs the implementation one cascade chooses (per call, context, environment, deployment, then the solution's selected cell in the records), importing it lazily. A selection table written by hand still works underneath. The Runtime container grows from this arm. | [`interface.py`](interface.py) | selected |
 | Entry-point plugins | `implementation-selection:entry-point-plugins` | Implementations register through Python package entry points. | no code yet |  |
-| Selector class and table | `implementation-selection:select` | The selector class in `esoi/runtime/implementation_selection/select.py`: a pure-data table lists each solution's implementations and default, and a resolver turns a name, an override or the default into the class, importing it lazily. | [`implementations/python/esoi/runtime/implementation_selection/select.py`](select.py) |  |
+| Selector class and table | `implementation-selection:select` | The selector class in `esoi/runtime/implementation_selection/select.py`: a pure-data table lists each solution's implementations and default, and a resolver turns a name, an override or the default into the class, importing it lazily. | [`select.py`](select.py) |  |
 
 ## Metrics
 

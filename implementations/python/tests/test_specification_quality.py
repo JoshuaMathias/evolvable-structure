@@ -40,6 +40,11 @@ def test_the_scale_parses_and_its_questions_name_this_repositorys_own_records():
     assert rating_scale.problem("specification-quality") == ""
     scale = rating_scale.parse("specification-quality")
     assert len(scale.questions) == 3 and scale.pass_level == 0.75 and scale.floor_level == 0.75
+    assert scale.areas == ("Precision", "Efficiency", "Clarity") and [scale.phrase(v) for v in scale.values] == ["Absent", "Slight", "Partial", "Sound", "Full"]
+    assert scale.phrase("n/a") == "Unknown" and [dict(scale.area_levels)[a][0][0] for a in scale.areas] == [0.0, 0.0, 0.0]
+    assert [scale.phrase(v, "Precision") for v in scale.values] == ["Wrong", "Mostly off", "Partly off", "Loosely right", "Exact"]
+    assert [scale.phrase(v, "Efficiency") for v in scale.values] == ["Hollow", "Thin", "Uneven", "Dense", "Distilled"]
+    assert scale.meaning(1, "Efficiency") == "every word carries meaning, and no fewer words could say the same" and scale.meaning(1) == "it has the quality throughout, and nothing remains to improve"
     assert "intent lost in its specification" in scale.questions[1][0].lower()
     assert "exact specification" in scale.questions[2][0].lower()
 
@@ -108,12 +113,27 @@ def test_the_brief_holds_the_owners_words_the_links_and_the_template_questions(s
     assert "Questions (weight):" in text and "Levels (each describes" in text
 
 
-def test_the_skill_page_carries_every_level_and_question_verbatim():
+def test_the_skill_page_carries_every_area_phrase_level_and_question_verbatim():
     if not SKILL_PAGE.exists():
         pytest.skip("skill/evolvable-structure/principles/specification_quality.md is not written yet")
     page = SKILL_PAGE.read_text()
     scale = rating_scale.parse("specification-quality")
-    for meaning in [m for _, m in scale.levels] + [scale.not_applicable]:
-        assert (meaning[3:] if meaning.startswith("it ") else meaning) in page
+    for area in scale.areas:
+        assert area in page
+    for value in [*scale.values, "n/a"]:
+        assert scale.phrase(value) in page
+    for area, own in scale.area_levels:
+        for value, meaning in own:
+            assert meaning in page and scale.phrase(value, area) in page
     for question, _ in scale.questions:
         assert question.removeprefix("How likely would the specification ") in page
+
+
+def test_the_brief_opens_with_the_perspective_and_rate_passes_it_through(spec_cfg):
+    cfg = spec_cfg
+    problem = registry.load(cfg).problems[0]["problem_id"]
+    lines = interface.brief(cfg, problem).splitlines()
+    assert lines[1].startswith("Metric: ") and lines[2].startswith("You are rating as the owner of intent ") and "Every person is greeted" in lines[2]
+    assert interface.rate(cfg, problem, levels(cfg, 0.75))["perspective"] == ""
+    with pytest.raises(ValueError):
+        interface.rate(cfg, problem, levels(cfg, 0.75), perspective="no-such-intent")

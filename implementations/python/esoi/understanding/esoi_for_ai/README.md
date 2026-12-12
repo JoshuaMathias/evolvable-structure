@@ -46,9 +46,9 @@ flowchart LR
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Skill as standing instructions | `esoi-for-ai:skill-as-standing-instructions` | The author's skill is loaded as the system text of every session, so the agent reads the principles before any task and ends its work with a short summary of how it applied them. | [`implementations/python/esoi/understanding/esoi_for_ai/interface.py`](interface.py) | selected |
-| Skill on request | `esoi-for-ai:skill-on-request` | The agent sees only the skill's name and description and loads the full text when it judges that the task is about design, reuse or how it should behave; the measurement includes that loading decision. | [`implementations/python/evaluation/components/behave_by_esoi/impls/skill_on_request.py`](../../../evaluation/components/behave_by_esoi/impls/skill_on_request.py) |  |
-| No skill | `esoi-for-ai:no-skill` | The agent works from its general training and the person's corrections in conversation; measured with the same model and a plain assistant instruction, so what the skill adds is a number. | [`implementations/python/evaluation/components/behave_by_esoi/impls/no_skill.py`](../../../evaluation/components/behave_by_esoi/impls/no_skill.py) |  |
+| Skill as standing instructions | `esoi-for-ai:skill-as-standing-instructions` | The author's skill is loaded as the system text of every session, so the agent reads the principles before any task and ends its work with a short summary of how it applied them. | [`interface.py`](interface.py) | selected |
+| Skill on request | `esoi-for-ai:skill-on-request` | The agent sees only the skill's name and description and loads the full text when it judges that the task is about design, reuse or how it should behave; the measurement includes that loading decision. | [`skill_on_request.py`](../../../evaluation/components/behave_by_esoi/impls/skill_on_request.py) |  |
+| No skill | `esoi-for-ai:no-skill` | The agent works from its general training and the person's corrections in conversation; measured with the same model and a plain assistant instruction, so what the skill adds is a number. | [`no_skill.py`](../../../evaluation/components/behave_by_esoi/impls/no_skill.py) |  |
 | Perspective review | `esoi-for-ai:perspective-review` | After drafting, the agent asks named perspectives, each an implementation of what good looks like, to review the draft against the principles, and revises it. | no code yet |  |
 
 ## Metrics

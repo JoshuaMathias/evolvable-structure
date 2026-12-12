@@ -30,9 +30,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Index folder in the user's home | `local-application-index:live_index` | A folder named by an environment variable, else a hidden folder in the home directory, holding one row per project and an index page generated from the rows between markers. | [`implementations/python/esoi/understanding/local_application_index/interface.py`](interface.py) | selected |
-| Routing rows in the skill's index | `local-application-index:skill_rows` | Rows written into the skill's own index that say, for named projects, where to start and what they use. | [`implementations/python/evaluation/components/index_projects/impls/skill_rows.py`](../../../evaluation/components/index_projects/impls/skill_rows.py) |  |
-| Each project's own records only | `local-application-index:records_only` | From a path, climb to the nearest configuration and read that project's own records. | [`implementations/python/evaluation/components/index_projects/impls/records_only.py`](../../../evaluation/components/index_projects/impls/records_only.py) |  |
+| Index folder in the user's home | `local-application-index:live_index` | A folder named by an environment variable, else a hidden folder in the home directory, holding one row per project and an index page generated from the rows between markers. | [`interface.py`](interface.py) | selected |
+| Routing rows in the skill's index | `local-application-index:skill_rows` | Rows written into the skill's own index that say, for named projects, where to start and what they use. | [`skill_rows.py`](../../../evaluation/components/index_projects/impls/skill_rows.py) |  |
+| Each project's own records only | `local-application-index:records_only` | From a path, climb to the nearest configuration and read that project's own records. | [`records_only.py`](../../../evaluation/components/index_projects/impls/records_only.py) |  |
 
 ## Metrics
 

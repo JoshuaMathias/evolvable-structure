@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Dependency-ordered assembler | `assemble-by-name:assembler` | An Assembler over a package's solutions: it resolves each part by validated name through the cascade, builds the parts in dependency order and hands each typed need to the part that declares it. | [`implementations/python/esoi/runtime/assemble_by_name/interface.py`](interface.py) | selected |
+| Dependency-ordered assembler | `assemble-by-name:assembler` | An Assembler over a package's solutions: it resolves each part by validated name through the cascade, builds the parts in dependency order and hands each typed need to the part that declares it. | [`interface.py`](interface.py) | selected |
 | Dependency injection container | `assemble-by-name:injection-container` | An existing dependency injection library wires the parts from their types or import paths. | no code yet |  |
 
 ## Metrics

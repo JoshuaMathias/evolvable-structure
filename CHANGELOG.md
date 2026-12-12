@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **A base scale and each rating's own descriptions (the owner's correction, 2026-12-12).** A level may carry a representative phrase (`0.75 (Sound) means ...`), a scale names its questions' rating areas (`areas:`), and each area describes every value in its own terms (`0.75 for Efficiency (Dense) means ...`), on a base that says what each value represents so values stay comparable. A scale that declares several questions without them is S32's finding. `specification-quality` is rewritten that way (Precision, Efficiency, Clarity), so earlier ratings on it are made again.
+- **A rating is made from an intent's perspective.** By default the rated record's own intent, not recorded; `perspective=` names a parent intent, whose owner's judgement overrides a child's (after a person's over an AI's). The brief opens by naming the intent the rater acts for. `esoi.tier_one_withdraw` takes back an earlier judgement.
+- **Faster checks.** `esoi check --write-docs` no longer reruns every solution's entry call (its cache was keyed on modification times, which an identical rewrite changed; it is keyed on content now): 75 s to 11.5 s on this repository. `esoi check` reads each record file once per run, keeps parsed module facts between runs and shares work two rules repeated: 15.4 s to 11.2 s.
+- A README's implementations table shows a code file by its name, with the path in the link.
+
 - Template version 8, from the author's SKILL.md edit of 2026-12-12:
   - **One-liner.** `(one-liner)` marks each type's one-liner: intent `vision_statement`, problem `description`, ideal `principle`, solution `approach` and metric `purpose`.
     - The template keeps it as the new `one_liner` column of `esoi_template.csv`, and `esoi.structure.intent_registry.one_liner` is the one place that reads it.

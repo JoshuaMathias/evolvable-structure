@@ -44,9 +44,9 @@ flowchart LR
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Standard document | `the-standard:standard-document` | `docs/explanation/intent-types.md` gives the shape of a solution and the other four record types, and `docs/how-to/apply-with-tools.md` the steps to adopt them; `esoi rules` lists what is checked. | [`implementations/python/esoi/understanding/the_standard/interface.py`](interface.py) | selected |
+| Standard document | `the-standard:standard-document` | `docs/explanation/intent-types.md` gives the shape of a solution and the other four record types, and `docs/how-to/apply-with-tools.md` the steps to adopt them; `esoi rules` lists what is checked. | [`interface.py`](interface.py) | selected |
 | Worked example repository | `the-standard:worked-example-repository` | A small repository that applies the standard end to end, read and copied instead of a document. | no code yet |  |
-| Documentation folder | `the-standard:documentation-folder` | Hand-written explanation and guides beside templates generated from the skill. | [`implementations/python/esoi/understanding/the_standard/interface.py`](interface.py) |  |
+| Documentation folder | `the-standard:documentation-folder` | Hand-written explanation and guides beside templates generated from the skill. | [`interface.py`](interface.py) |  |
 | Guided questionnaire | `the-standard:guided-questionnaire` | Asks the template's questions one at a time and writes the records from the answers. | no code yet |  |
 
 ## Metrics

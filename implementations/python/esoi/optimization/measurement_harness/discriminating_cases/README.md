@@ -25,7 +25,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Broken baselines | `discriminating-cases:broken-baselines` | Each solution with a single implementation keeps naive implementations in its `broken/` folder, and one test proves each fails the cases. | [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/interface.py`](interface.py) | selected |
+| Broken baselines | `discriminating-cases:broken-baselines` | Each solution with a single implementation keeps naive implementations in its `broken/` folder, and one test proves each fails the cases. | [`interface.py`](interface.py) | selected |
 | Mutants of the selected implementation | `discriminating-cases:mutation-testing` | Changes the selected implementation automatically, one small mutation at a time, and counts the mutants the cases fail to catch. | no code yet |  |
 
 ## Metrics

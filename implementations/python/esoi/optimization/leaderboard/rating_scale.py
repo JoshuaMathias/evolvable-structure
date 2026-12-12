@@ -16,6 +16,24 @@ A scale states what psychometrics asks of a rating scale, then its levels, as ``
   ``floor: <value>``: the level no single answer may fall below, so a weak answer cannot hide in the average. Both are defined levels, never
   free numbers. A rating with any ``n/a`` answer cannot pass: it means "cannot judge yet".
 
+Four parts let a scale say what each value means for each question, and a standard makes them required where several questions share one scale
+(the owner, 2026-12-12: a level's meaning written for one area misdescribes another, and "exact" says nothing for a level that is only about
+precision; several ratings in one metric share one base that says what each value represents, and each describes the values in its own terms, so
+values stay comparable and no description written for one rating is applied to another):
+
+* a level may carry a representative phrase, ``<value> (<Phrase>) means <meaning>`` and ``n/a (<Phrase>) means <meaning>``: often one word, it may
+  be several (``No spare word``), neutral across areas in the base, never containing parentheses or ``;``. A scale gives every base value a phrase or none;
+* ``areas: <Area>, <Area>, ...``: one short name per question, in the questions' order (none for ``questions: cases`` or ``case kinds``, which
+  have no fixed questions). A count that differs from the number of questions, or a duplicate, is refused;
+* a level may be defined for one area, ``<value> for <Area> means <meaning>``, with its own phrase when wanted, ``<value> for <Area> (<Phrase>)
+  means <meaning>`` (within one area every value has a phrase or none). The base ``<value> means`` stays required, because it is what every area
+  builds on and what n/a uses; an area that defines any value defines every scored value, each one a value the base defines, none twice.
+  ``Scale.meaning(value, area)`` and ``Scale.phrase(value, area)`` give the area's when it has its own, else the base's, and an answer keeps the
+  meaning and phrase for its question's area;
+* the standard (``problem``, reported by rule S32): a scale that declares more than one question of its own (not ``cases``, not ``case kinds``,
+  not ESOI's default questions) declares ``areas:``, gives every base value a phrase, and gives every area its own meaning and phrase for every
+  scored value.
+
 The same parts can be rows of a CSV (``value,meaning``: ``construct``, ``object``, ... or a number). ``default`` is ESOI's scale for a
 "How likely would ..." question about an implementation's specification (``DEFAULT_SPEC``); ``metric-fit`` is the scale for a metric's metric
 (``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification record (``SPECIFICATION_QUALITY_SPEC``). A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
@@ -39,8 +57,9 @@ METRIC_FIT_NAME = "metric-fit"
 SPECIFICATION_QUALITY_NAME = "specification-quality"
 NOT_APPLICABLE = "n/a"
 NUMBER = re.compile(r"^-?\d+(?:\.\d+)?$")
-LEVEL = re.compile(r"^(?:a\s+)?(-?\d+(?:\.\d+)?|n/a)\s+means\s+(.+)$", re.I | re.S)
-KEYED = re.compile(r"^(construct|object|domain|levels because|direction|questions|weights because|pass|floor|scope)\s*:\s*(.+)$", re.I | re.S)
+LEVEL = re.compile(r"^(?:a\s+)?(-?\d+(?:\.\d+)?|n/a)(?:\s*\(([^()]+)\))?\s+means\s+(.+)$", re.I | re.S)
+AREA_LEVEL = re.compile(r"^(-?\d+(?:\.\d+)?)\s+for\s+([^()]+?)(?:\s*\(([^()]+)\))?\s+means\s+(.+)$", re.I | re.S)
+KEYED = re.compile(r"^(construct|object|domain|levels because|direction|questions|areas|weights because|pass|floor|scope)\s*:\s*(.+)$", re.I | re.S)
 QUESTION = re.compile(r"\s*(.+?)\s*=\s*(\d+(?:\.\d+)?)\s*(?:,|$)", re.S)
 PARTS = ("construct", "object", "domain")
 
@@ -87,28 +106,39 @@ METRIC_FIT_SPEC = (
     "pass: 0.67")
 
 SPECIFICATION_QUALITY_SPEC = (
-    "construct: how fully the specification has what the question asks for; "
-    "object: one specification record of any type (intent, problem, ideal, solution, implementation or metric), before anything is built, "
-    "chosen or measured from it; "
-    "domain: the record, the records it links to, the template's questions for its type, the skill's principles (which decide what is "
-    "worth specifying and where to stop) and the owner's own words where the brief shows them, and not code, results or anything "
-    "outside the brief; "
-    "levels because: five levels separate what the writer does next: start again from the owner's words, supply most of it, mend the "
-    "part that falls short, build on it and tighten the wording when next touched, or leave it alone, and a finer split is a precision "
-    "a reading does not support; "
+    "construct: how fully the specification has the quality the question asks for; "
+    "object: one specification record of any type (intent, problem, ideal, solution, implementation or metric), before anything is built, chosen or measured from it; "
+    "domain: the record, the records it links to, the template's questions for its type, the skill's principles (which decide what is worth specifying and where to stop) and the owner's own words where the brief shows them, and not code, results or anything outside the brief; "
+    "levels because: five levels separate what the writer does next: start again from the owner's words, rework most of it, mend the part that falls short, build on it and refine it when next touched, or leave it alone, and a finer split is a precision a reading does not support; "
     "direction: higher is better; "
-    "0 means it contradicts what the question asks for, or lacks it; "
-    "0.25 means it has what the question asks for only in small part; "
-    "0.5 means it has most of what the question asks for, and a part of it falls short; "
-    "0.75 means it has all of what the question asks for, and only the wording could be tighter; "
-    "1 means it has all of what the question asks for, and no wording could be tighter or more exact; "
-    "n/a means neither the owner's words nor the records it links to say what is meant for this record; "
+    "0 (Absent) means it lacks the quality the question asks for, or works against it; "
+    "0.25 (Slight) means it has the quality only in small part; "
+    "0.5 (Partial) means it has the quality in most of the record, and the rest falls short in a way likely to affect readers; "
+    "0.75 (Sound) means it has the quality throughout, and what remains to improve is unlikely to affect readers; "
+    "1 (Full) means it has the quality throughout, and nothing remains to improve; "
+    "n/a (Unknown) means neither the owner's words nor the records it links to say what is meant for this record; "
     "questions: How likely would the specification achieve the purpose of this metric with a scientist's precision: does each field "
     "answer its template question with all its owner means, and nothing its owner did not mean? = 0.5, "
-    "How likely would the specification solve this problem (intent lost in its specification) with a poet's efficiency: is every sentence "
-    "specific to this intent, with none a reader could drop? = 0.25, "
+    "How likely would the specification solve this problem (intent lost in its specification) with a poet's efficiency: "
+    "does every word carry meaning, so that no fewer words could say the same? = 0.25, "
     "How likely would the specification bring about this ideal (exact specification) with a teacher's clarity: would a reader who was not "
     "there act on this record and its links alone, as its owner would want? = 0.25; "
+    "areas: Precision, Efficiency, Clarity; "
+    "0 for Precision (Wrong) means hardly any of it says what its owner means; "
+    "0.25 for Precision (Mostly off) means little of it says what its owner means; "
+    "0.5 for Precision (Partly off) means most of it says what its owner means, and the rest adds, omits or changes something likely to affect readers; "
+    "0.75 for Precision (Loosely right) means all of it says what its owner means, loosely in places, in ways unlikely to affect readers; "
+    "1 for Precision (Exact) means all of it says exactly what its owner means, nothing added and nothing missing; "
+    "0 for Efficiency (Hollow) means few of its words carry meaning of this intent; "
+    "0.25 for Efficiency (Thin) means about half of its words carry meaning; "
+    "0.5 for Efficiency (Uneven) means most of its words carry meaning; "
+    "0.75 for Efficiency (Dense) means nearly every word carries meaning; "
+    "1 for Efficiency (Distilled) means every word carries meaning, and no fewer words could say the same; "
+    "0 for Clarity (Opaque) means a reader who was not there could not tell what is meant; "
+    "0.25 for Clarity (Must ask first) means such a reader would grasp the subject and have to ask before acting; "
+    "0.5 for Clarity (Must ask on some) means such a reader could act on most of it and would have to ask or guess about the rest; "
+    "0.75 for Clarity (Second read) means such a reader could act on all of it, and a term or sentence takes a second read; "
+    "1 for Clarity (First read) means such a reader understands it at first read and acts as its owner would want; "
     "weights because: ESOI's default split, half on the metric's purpose and half shared by the one problem and the one ideal of the "
     "metric's solution, with each question asking for one quality of the skill's principle 13 (precision, efficiency, clarity) so that "
     "none is rated twice, and the floor at the pass level because only all three together achieve pragmatic understanding; "
@@ -137,6 +167,11 @@ class Scale:
     weights_because: str = ""
     pass_level: Optional[float] = None
     floor_level: Optional[float] = None
+    phrases: Tuple[Tuple[float, str], ...] = ()                  # (value, phrase) for every value, or empty when the scale gives none
+    not_applicable_phrase: str = ""
+    areas: Tuple[str, ...] = ()                                  # one per question, in the questions' order, or empty
+    area_levels: Tuple[Tuple[str, Tuple[Tuple[float, str], ...]], ...] = ()   # (area, ((value, meaning), ...)) for each area that defines its own
+    area_phrases: Tuple[Tuple[str, Tuple[Tuple[float, str], ...]], ...] = ()  # (area, ((value, phrase), ...)) for each area that gives its own
 
     @property
     def values(self) -> List[float]:
@@ -149,7 +184,21 @@ class Scale:
     def missing(self) -> List[str]:
         return [name for name in PARTS + ("levels because",) if not getattr(self, name.replace(" ", "_"))]
 
-    def meaning(self, value) -> str:
+    def phrase(self, value, area: str = "") -> str:
+        """The representative phrase of a value for ``area`` when that area gives its own, else the base phrase (``""`` when there is none)."""
+        if isinstance(value, str) and value.strip().lower() == NOT_APPLICABLE:
+            return self.not_applicable_phrase
+        own = dict(self.area_phrases).get(area, ())
+        return next((n for v, n in own if abs(v - float(value)) < 1e-9), "") or next((n for v, n in self.phrases if abs(v - float(value)) < 1e-9), "")
+
+    def area_at(self, index: int, count: int) -> str:
+        """The area of the question at ``index`` of ``count`` questions asked, or ``""`` when the scale declares none for them."""
+        return self.areas[index] if self.areas and count == len(self.areas) and 0 <= index < count else ""
+
+    def meaning(self, value, area: str = "") -> str:
+        """What a value means: for ``area`` when that area defines its own meanings, else the base meaning."""
+        if area and area not in self.areas:
+            raise ScaleError(f"{area!r} is not an area of this scale ({', '.join(self.areas) or 'it declares none'})")
         if isinstance(value, str) and value.strip().lower() == NOT_APPLICABLE:
             if not self.not_applicable:
                 raise ScaleError("this scale defines no n/a level")
@@ -157,7 +206,17 @@ class Scale:
         found = next((m for v, m in self.levels if abs(v - float(value)) < 1e-9), None)
         if found is None:
             raise ScaleError(f"{value} is not a value this scale defines ({', '.join(f'{v:g}' for v in self.values)})")
-        return found
+        own = dict(self.area_levels).get(area, ())
+        return next((m for v, m in own if abs(v - float(value)) < 1e-9), found)
+
+    def defined(self, value) -> str:
+        """A level by value, base phrase and base meaning: ``0.75 Sound (it has ...)``, or ``0.75 (it has ...)`` when the scale has no phrases."""
+        return f"{self.label(value)} ({self.meaning(value)})"
+
+    def label(self, value, area: str = "") -> str:
+        """A value as shown: ``0.75 Sound`` with a phrase, ``0.75`` without."""
+        shown = "n/a" if isinstance(value, str) else f"{float(value):g}"
+        return f"{shown} {self.phrase(value, area)}" if self.phrase(value, area) else shown
 
     def position(self, value: float) -> float:
         """A defined value placed by its rank among the levels: 0 for the worst, 1 for the best."""
@@ -166,17 +225,22 @@ class Scale:
         return rank / (len(self.levels) - 1)
 
     def text(self) -> str:
-        """The scale as a rater or reader sees it: what is judged, of what, from what, and every level."""
+        """The scale as a rater or reader sees it: what is judged, of what, from what, every level, and each area's own levels."""
         lines = [f"Construct (what is judged): {self.construct}", f"Object (what one rating is of): {self.object or 'not stated'}",
                  f"Domain (what counts, what is out of bounds): {self.domain or 'not stated'}",
                  f"Why these levels: {self.levels_because or 'not stated'}",
-                 "Levels (each describes the whole construct, worst first):"]
-        lines += [f"- {v:g}: {m}" for v, m in self.levels]
+                 "Levels (each describes the whole construct, worst first" + (", the base every area builds on" if self.areas else "") + "):"]
+        lines += [f"- {self.label(v)}: {m}" for v, m in self.levels]
         if self.not_applicable:
-            lines.append(f"- n/a (not scored): {self.not_applicable}")
+            lines.append(f"- {self.label(NOT_APPLICABLE)} (not scored): {self.not_applicable}")
+        for area, own in self.area_levels:
+            number = self.areas.index(area) + 1
+            question = self.questions[number - 1][0] if number <= len(self.questions) else ""
+            lines.append(f"Levels for {area} (question {number}: {question}):")
+            lines += [f"- {self.label(v, area)}: {m}" for v, m in own]
         if self.pass_level is not None:
-            lines.append(f"Passes when the weighted answers reach, on balance, level {self.pass_level:g} ({self.meaning(self.pass_level)})"
-                         + (f", with no answer below level {self.floor_level:g} ({self.meaning(self.floor_level)})" if self.floor_level is not None else "")
+            lines.append(f"Passes when the weighted answers reach, on balance, level {self.defined(self.pass_level)}"
+                         + (f", with no answer below level {self.defined(self.floor_level)}" if self.floor_level is not None else "")
                          + ", and no answer n/a")
         return "\n".join(lines)
 
@@ -220,17 +284,27 @@ def parse(spec: str, root: Optional[Path] = None) -> Scale:
     source = name or (spec if spec.endswith(".csv") else "the metric's scale text")
     keyed: Dict[str, str] = {}
     levels: Dict[float, str] = {}
-    not_applicable = ""
+    not_applicable, not_applicable_phrase = "", ""
+    names: Dict[float, str] = {}
+    own_levels: List[Tuple[str, float, str, str]] = []   # (area, value, meaning, phrase) in the order written
     for position, part in enumerate(parts):
-        level, key = LEVEL.match(part), KEYED.match(part)
-        if level:
+        level, key, own = LEVEL.match(part), KEYED.match(part), AREA_LEVEL.match(part)
+        if own:
+            area, value = own.group(2).strip(), float(own.group(1))
+            if any(a == area and v == value for a, v, _, _ in own_levels):
+                raise ScaleError(f"value {value:g} is defined twice for {area}")
+            own_levels.append((area, value, own.group(4).strip().rstrip("."), (own.group(3) or "").strip()))
+        elif level:
+            given_name = (level.group(2) or "").strip()
             if level.group(1).lower() == NOT_APPLICABLE:
-                not_applicable = level.group(2).strip().rstrip(".")
+                not_applicable, not_applicable_phrase = level.group(3).strip().rstrip("."), given_name
                 continue
             value = float(level.group(1))
             if value in levels:
                 raise ScaleError(f"value {value:g} is defined twice")
-            levels[value] = level.group(2).strip().rstrip(".")
+            levels[value] = level.group(3).strip().rstrip(".")
+            if given_name:
+                names[value] = given_name
         elif key:
             if key.group(1).lower() in keyed:
                 raise ScaleError(f"{key.group(1).lower()}: is written twice")
@@ -239,7 +313,7 @@ def parse(spec: str, root: Optional[Path] = None) -> Scale:
             keyed["construct"] = part   # a scale written before its parts were named: its opening text is its construct
         else:
             raise ScaleError(f"{part[:60]!r} is not a part a scale can have (construct, object, domain, levels because, direction, questions, "
-                             "weights because, pass, or `<value> means <meaning>`)")
+                             "weights because, pass, areas, or `<value> means <meaning>`)")
     construct = keyed.get("construct") or keyed.get("scope", "")
     if not construct:
         raise ScaleError("the scale states no construct: write `construct: <the quality judged>; object: <what one rating is of>; domain: <what "
@@ -260,6 +334,22 @@ def parse(spec: str, root: Optional[Path] = None) -> Scale:
         questions = parse_questions(keyed["questions"]) if "questions" in keyed else ()
     if any(w <= 0 or math.isnan(w) for _, w in questions):
         raise ScaleError("every question's weight is a positive number")
+    if names or not_applicable_phrase:
+        unnamed = [f"{v:g}" for v in levels if v not in names] + (["n/a"] if not_applicable and not not_applicable_phrase else [])
+        if unnamed:
+            raise ScaleError(f"a scale gives every value a phrase or none: {', '.join(unnamed)} has none (write `<value> (<Phrase>) means ...`)")
+        if len(set(n.lower() for n in names.values())) != len(names):
+            raise ScaleError("two values share a phrase: each value's phrase is its own")
+    areas: Tuple[str, ...] = ()
+    if "areas" in keyed:
+        areas = tuple(a.strip() for a in keyed["areas"].split(",") if a.strip())
+        if not questions or questions[0][0] in ("cases", "case kinds"):
+            raise ScaleError("areas: names the scale's questions, so the scale needs `questions: <question> = <weight>, ...` (not cases or case kinds)")
+        if len(areas) != len(questions):
+            raise ScaleError(f"areas: names {len(areas)} area(s) for {len(questions)} question(s): one per question, in the questions' order")
+        if len(set(areas)) != len(areas):
+            raise ScaleError("areas: names an area twice")
+    area_levels, area_phrases = area_levels_of(areas, [v for v, _ in ordered], own_levels)
     bars = {}
     for name in ("pass", "floor"):
         bars[name] = float(keyed[name]) if name in keyed else None
@@ -269,7 +359,36 @@ def parse(spec: str, root: Optional[Path] = None) -> Scale:
     if bars["pass"] is not None and bars["floor"] is not None and rank[bars["floor"]] > rank[bars["pass"]]:
         raise ScaleError(f"floor: {bars['floor']:g} is above pass: {bars['pass']:g}")
     return Scale(ordered, source, construct, keyed.get("object", ""), keyed.get("domain", ""), keyed.get("levels because", ""), lower,
-                 not_applicable, questions, keyed.get("weights because", ""), bars["pass"], bars["floor"])
+                 not_applicable, questions, keyed.get("weights because", ""), bars["pass"], bars["floor"], tuple(sorted(names.items(), reverse=lower)),
+                 not_applicable_phrase, areas, area_levels, area_phrases)
+
+
+def area_levels_of(areas: Sequence[str], base: Sequence[float], written: Sequence[Tuple[str, float, str, str]]):
+    """``(levels, phrases)`` of each area's own levels as written, checked: the area is declared, the value is one the base defines, an area that
+    defines any value defines every one (in the base's order, worst first), and within an area every value has a phrase or none."""
+    found: Dict[str, Dict[float, Tuple[str, str]]] = {}
+    for area, value, meaning, phrase in written:
+        if area not in areas:
+            raise ScaleError(f"`{value:g} for {area} means ...`: {area!r} is not a declared area ({', '.join(areas) or 'the scale has no areas:'})")
+        if value not in base:
+            raise ScaleError(f"`{value:g} for {area} means ...`: {value:g} is not a value the base defines")
+        if not meaning:
+            raise ScaleError(f"{value:g} for {area} has no meaning written")
+        found.setdefault(area, {})[value] = (meaning, phrase)
+    levels, phrases = [], []
+    for area in areas:
+        if area not in found:
+            continue
+        missing = [f"{v:g}" for v in base if v not in found[area]]
+        if missing:
+            raise ScaleError(f"{area} defines its own levels but not {', '.join(missing)}: an area defines every scored value or none")
+        given = [v for v in base if found[area][v][1]]
+        if given and len(given) != len(base):
+            raise ScaleError(f"{area} gives a phrase to some of its values and not others: every value has a phrase or none")
+        levels.append((area, tuple((v, found[area][v][0]) for v in base)))
+        if given:
+            phrases.append((area, tuple((v, found[area][v][1]) for v in base)))
+    return tuple(levels), tuple(phrases)
 
 
 def problem(spec: str, root: Optional[Path] = None) -> str:
@@ -282,11 +401,40 @@ def problem(spec: str, root: Optional[Path] = None) -> str:
         return f"the scale states no {', '.join(scale.missing())}: a rater must know what is rated, from what, and why the levels are these"
     if scale.questions and not scale.weights_because:
         return "the scale weights its questions without `weights because:`, so the weights are numbers whose meaning nothing states"
+    standard = standard_problem(scale)
+    if standard:
+        return standard
     single = len(scale.questions) == 1 and scale.questions[0][0] not in ("cases", "case kinds")
     if scale.pass_level is not None and scale.floor_level is None and not single:
         return ("the scale passes on balance (`pass:`) over several questions with no `floor:`, so one answer at its worst level can hide in "
                 "the average; write the level no answer may fall below")
     return ""
+
+
+def standard_problem(scale: Scale) -> str:
+    """What a scale of several questions of its own lacks of the standard (areas, base phrases, each area's own meaning and phrase for every scored
+    value), as the finding that says what to write and why, or an empty string."""
+    if len(scale.questions) < 2 or scale.questions[0][0] in ("cases", "case kinds"):
+        return ""
+    lacks = []
+    if not scale.areas:
+        lacks.append("`areas: <Area>, <Area>, ...` (one short name per question, in the questions' order)")
+    if not scale.phrases:
+        lacks.append("a phrase for every base value (`<value> (<Phrase>) means <meaning>`)")
+    if scale.areas:
+        own = dict(scale.area_levels)
+        phrased = dict(scale.area_phrases)
+        short = [a for a in scale.areas if a not in own]
+        unphrased = [a for a in scale.areas if a in own and a not in phrased]
+        if short:
+            lacks.append(f"`<value> for <Area> (<Phrase>) means <meaning>` for every scored value of {', '.join(short)}")
+        if unphrased:
+            lacks.append(f"a phrase for every value of {', '.join(unphrased)}")
+    if not lacks:
+        return ""
+    return ("the scale rates several questions of its own, so it needs " + "; ".join(lacks) + ": several ratings in one metric share one base that says "
+            "what each value represents, and each describes the values in its own terms, so values stay comparable and no description written for "
+            "one rating is applied to another")
 
 
 @dataclass(frozen=True)
@@ -298,6 +446,8 @@ class Answer:
     reason: str
     scope: str = ""
     question_id: str = ""
+    area: str = ""       # the area of the question (``Scale.areas``), whose meaning and phrase of the level ``meaning`` and ``phrase`` hold
+    phrase: str = ""
 
     @property
     def scored(self) -> bool:
@@ -305,7 +455,7 @@ class Answer:
 
     def as_dict(self) -> Dict[str, object]:
         return dict(question=self.question, question_id=self.question_id, weight=self.weight, level=self.level, meaning=self.meaning,
-                    reason=self.reason, scope=self.scope)
+                    reason=self.reason, scope=self.scope, area=self.area, phrase=self.phrase)
 
 
 def level_of(value):
@@ -314,22 +464,25 @@ def level_of(value):
     return float(value)
 
 
-def answer(scale: Scale, question: str, weight: float, level, reason: str, question_id: str = "") -> Answer:
-    """One answer: a level the scale defines (or n/a when it defines one) and the reason for it."""
+def answer(scale: Scale, question: str, weight: float, level, reason: str, question_id: str = "", area: str = "") -> Answer:
+    """One answer: a level the scale defines (or n/a when it defines one) and the reason for it; ``meaning`` is the level's meaning for ``area``."""
     if not (reason or "").strip():
         raise ScaleError(f"the answer to {question!r} gives no reason for its level")
     if not (weight > 0 and not math.isnan(weight)):
         raise ScaleError(f"the weight of {question!r} is not a positive number")
     value = level_of(level)
-    return Answer(question, float(weight), value, scale.meaning(value), reason.strip(), scale.scope, question_id or question)
+    return Answer(question, float(weight), value, scale.meaning(value, area), reason.strip(), scale.scope, question_id or question, area, scale.phrase(value, area))
 
 
-def answers(scale: Scale, asked: Sequence[Tuple[str, float]], given: Sequence[Tuple[object, str]], ids: Sequence[str] = ()) -> List[Answer]:
-    """One answer per question asked, in order: ``given`` is ``(level, reason)`` for each."""
+def answers(scale: Scale, asked: Sequence[Tuple[str, float]], given: Sequence[Tuple[object, str]], ids: Sequence[str] = (),
+            areas: Sequence[str] = ()) -> List[Answer]:
+    """One answer per question asked, in order: ``given`` is ``(level, reason)`` for each. The area of each question is the scale's, by position,
+    unless ``areas`` gives them."""
     if len(given) != len(asked):
         raise ScaleError(f"{len(given)} answers for {len(asked)} questions; answer every question")
     ids = list(ids) or [q for q, _ in asked]
-    return [answer(scale, q, w, level, reason, qid) for (q, w), (level, reason), qid in zip(asked, given, ids)]
+    areas = list(areas) or [scale.area_at(i, len(asked)) for i in range(len(asked))]
+    return [answer(scale, q, w, level, reason, qid, area) for (q, w), (level, reason), qid, area in zip(asked, given, ids, areas)]
 
 
 def score(scale: Scale, given: Sequence[Answer]) -> float:

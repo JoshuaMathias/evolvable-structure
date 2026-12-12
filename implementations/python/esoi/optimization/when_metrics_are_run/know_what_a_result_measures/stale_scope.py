@@ -45,10 +45,11 @@ def scope_for(config: Config, component: str, impl: str, rule: Optional[str] = N
     rule = rule or rule_for(config)
     key = (str(config.root), component, impl, rule)
     kept = SCOPES.get(key)
-    if kept is not None and kept[0] == (signature(config), file_stats(config, kept[1].closure or ())):
+    records = signature(config)
+    if kept is not None and kept[0] == (records, file_stats(config, kept[1].closure or ())):
         return kept[1]
     scope = build_scope(config, component, impl, rule)
-    SCOPES[key] = ((signature(config), file_stats(config, scope.closure or ())), scope)
+    SCOPES[key] = ((records, file_stats(config, scope.closure or ())), scope)
     return scope
 
 

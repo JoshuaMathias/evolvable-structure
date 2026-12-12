@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Tracker and sheet | `review-tracker:tracker-and-sheet` | `esoi tracker build` generates the tracker tables from the registry and results; `esoi sheet-sync` merges them two-way with the Google Sheet by record id, keeping reviewer columns. | [`implementations/python/esoi/understanding/review_tracker/interface.py`](interface.py) | selected |
+| Tracker and sheet | `review-tracker:tracker-and-sheet` | `esoi tracker build` generates the tracker tables from the registry and results; `esoi sheet-sync` merges them two-way with the Google Sheet by record id, keeping reviewer columns. | [`interface.py`](interface.py) | selected |
 | Review in the pull request | `review-tracker:pull-request-review` | Shows a generated summary of the changed records and results as a comment on each pull request, and the reviewer answers there. | no code yet |  |
 
 ## Metrics

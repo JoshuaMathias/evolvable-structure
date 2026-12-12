@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Component rows | `ownership-map:component-rows` | `components.csv` lists each component's layer, path globs, role and solutions; the check matches every file to exactly one row. | [`implementations/python/esoi/structure/ownership_map/interface.py`](interface.py) | selected |
+| Component rows | `ownership-map:component-rows` | `components.csv` lists each component's layer, path globs, role and solutions; the check matches every file to exactly one row. | [`interface.py`](interface.py) | selected |
 | Ownership inferred from imports and declarations | `ownership-map:inferred-from-imports` | Infers each file's solution from the declarations in the code and the import graph, with hand-written rows only for files nothing declares or imports. | no code yet |  |
 
 ## Metrics

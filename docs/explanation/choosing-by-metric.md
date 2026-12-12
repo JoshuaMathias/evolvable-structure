@@ -165,10 +165,12 @@ weighted by the metric's own questions (`esoi.optimization.leaderboard.rating_sc
 the scale does not define, or answers to other questions or weights than the metric's own, never counts.
 
 A scale is `;`-separated parts, read exactly or not at all: `construct:`, `object:`, `domain:`, `levels because:` (why this many levels),
-`direction:`, one `<value> means <meaning>` per level, `n/a means <...>` for the unscored answer "the domain says too little to judge",
+`direction:`, one `<value> means <meaning>` per level (optionally with a representative phrase, `<value> (<Phrase>) means <meaning>`), `n/a means <...>` for the unscored answer "the domain says too little to judge",
 `questions: <question> = <weight>, ...` with `weights because:` (or `questions: cases`, one equally weighted question per case of the
 metric's component; without either, ESOI's default questions apply: half the weight on the metric's purpose, half shared by the
-solution's problems and ideals), and `pass: <level>`. `default` and `metric-fit` are named scales, and a named scale may add parts
+solution's problems and ideals), `areas: <Area>, ...` naming each question's rating area with `<value> for <Area> (<Phrase>) means <meaning>` for
+what a value means in that area (below), and `pass: <level>`. `default`, `metric-fit` and `specification-quality` (the root scale for any
+specification record) are named scales, and a named scale may add parts
 (`scale=default; pass: 0.75`). The `default` levels, for a "How likely would ..." question about an implementation's specification:
 
 | Level | Meaning |
@@ -179,6 +181,13 @@ solution's problems and ideals), and `pass: <level>`. `default` and `metric-fit`
 | 0.75 | Its specification gives a concrete mechanism for every part of what the question names, and only details are left open. |
 | 1 | Its specification gives a concrete mechanism for every part of what the question names and shows, within the domain, why it works. |
 | n/a | Not scored: the records in the domain say too little about what the question names to judge it. |
+
+**Every rating is made from an intent's perspective.** A rater acts as the owner of an intent: by default the intent the rated record
+belongs to, which is assumed and not recorded, so an ordinary rating carries no extra data. A rating made from a parent intent's
+perspective names that intent (`perspective=`; it must be the record's own intent or one above it), and the brief opens by naming the
+intent the rater acts for, with its vision statement. Which judgement counts: a person's over an AI's, then a parent intent's
+perspective over a child's (the skill's principle 10: the perspective of a parent intent's owner can override the design choices,
+ratings or specifications of a child), then the newest.
 
 **Passing tier 1 is defined levels or a decision, never a free number.** The judgement that counts is the owner's (an AI acting as
 owner, or a person, whose rating is the owner's unless it says `role="rater"`): a person's over an AI's, and within each the newest,
@@ -196,6 +205,19 @@ it and closes the ways to score well without the job, and whether runs on repres
 the anchors the scale has now; when a scale's levels are rewritten, its ratings are made again, and S63 says why a rating stopped
 counting.
 
+**A value means the same thing in every rating area, and each area says what that is for it.** When a scale's questions rate
+different areas (precision, efficiency and clarity of a specification, say), the base levels state the principle of each value: what
+0.75 represents on the scale, whatever is rated. That is what makes values comparable across areas, so they can be weighed together
+and a floor can hold for all of them. Each area then gives its own description of every value, following that principle in its own
+terms, because a description written for one area misdescribes another ("every word carries meaning" describes efficiency, not precision).
+An area's descriptions say how much of the quality is present, in the same terms at every level, so the wording rises with the value
+(few, about half, most, nearly every, every) and never switches to describing the fault. A rater reads the area's description; the brief shows the base beside it. Every value also carries a representative phrase, often
+one word (`0.75 (Sound) means ...`, `0.75 for Efficiency (Dense) means ...`), so a level is understood at a glance; the
+base phrase is neutral across areas and each area has its own. This is the standard for any metric with more than one rating: a
+scale that declares several questions declares their areas, names every base value and describes every value for every area, and a
+scale that does not is rule S32's finding (the owner, 2026-12-12: "the values are comparable across ratings. But each need
+their own description that follows the principle of what each value represents on the scale").
+
 **Every rating has a scope, and every level covers all of it.** A scale states what psychometrics asks of a rating scale before its
 levels, and each level is an anchor that describes the whole construct at that level for the object, not one facet of it, so two raters
 reading the same level picture the same overall state. A scale with no construct is refused; one missing its object, domain or
@@ -206,7 +228,7 @@ reading the same level picture the same overall state. A scale with no construct
 | Construct definition | `construct:` in the scale |
 | Object of measurement | `object:` in the scale |
 | Content domain | `domain:` in the scale, and the brief, which shows the rater exactly that evidence |
-| Anchored levels, holistic | every value with a meaning written for the whole construct; no other value accepted; `n/a` unscored |
+| Anchored levels, holistic | every value with a meaning written for the whole construct, and for each rating area where the questions rate different areas; no other value accepted; `n/a` unscored |
 | Rater instructions | the brief: construct, object, domain, every level, the metric's questions with their weights and the reason for them |
 | Granularity | `levels because:`, the fewest levels that separate the implementations selection must choose between (S63 finds ties) |
 | Reliability | `tier_one.pooled_agreement`: quadratic weighted kappa with a 90 percent bootstrap interval between the owner's rating and a blind second rating of the same record (one made without seeing the owner's answers, `blind=True`), pooled over every metric that rates on the same scale, a person's blind ratings (reliability) apart from a second AI's (consistency between models, never reliability). A scale stays "reliability untested" in S63 until ten pooled comparisons with a person's blind ratings exist, and S63 lists one below 0.4. A blind rating that falls on the other side of the pass level from the owner's holds tier 1: a person's blind dissent until a person's judgement answers it, a second AI's until the owner re-rates naming it (`answering=`) or a person judges. Re-recording the same levels lifts nothing |

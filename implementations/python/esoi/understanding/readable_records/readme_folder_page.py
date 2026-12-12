@@ -18,12 +18,13 @@ def ids_in(folder: Path, name: str, key: str) -> List[str]:
 
 
 def code_cell(view: View, folder: Path, filepath: str) -> str:
-    """An implementation's code as a link from the folder's page when the file exists, else the path as written."""
+    """An implementation's code as a link from the folder's page when the file exists, else the path as written. The link shows the file's
+    name alone: the full path in a table cell squeezes the columns beside it, and the link already carries the path."""
     path = filepath.split("::")[0].strip()
     if not path:
         return "no code yet"
     if view.config is not None and (view.config.root / path).is_file():
-        return f"[`{path}`]({link(folder, view.config.root / path)})"
+        return f"[`{Path(path).name}`]({link(folder, view.config.root / path)})"
     return f"`{one_line(path)}`"
 
 

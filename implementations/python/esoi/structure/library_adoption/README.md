@@ -26,7 +26,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Reference column | `library-adoption:reference-column` | Two technical columns of solutions.csv, adopts and specializes, hold @library/solution_id, and the configuration's [adopts.<library>] names the library's repository; the registry keeps adopted rows apart, and the rule S53 resolves them. | [`implementations/python/esoi/structure/library_adoption/interface.py`](interface.py) | selected |
+| Reference column | `library-adoption:reference-column` | Two technical columns of solutions.csv, adopts and specializes, hold @library/solution_id, and the configuration's [adopts.<library>] names the library's repository; the registry keeps adopted rows apart, and the rule S53 resolves them. | [`interface.py`](interface.py) | selected |
 | Copied records | `library-adoption:copied-records` | The application copies the library's solution records and edits them, with a note of where each came from. | no code yet |  |
 
 ## Metrics

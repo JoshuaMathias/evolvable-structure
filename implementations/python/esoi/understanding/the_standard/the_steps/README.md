@@ -26,7 +26,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| The ESOI steps | `the-steps:esoi-steps` | Twenty-three ordered steps in five parts, from purpose to selection by metric, with human steps marked, a map of where to loop back, and a section applying the steps to themselves. | [`implementations/python/esoi/understanding/the_standard/the_steps/interface.py`](interface.py) | selected |
+| The ESOI steps | `the-steps:esoi-steps` | Twenty-three ordered steps in five parts, from purpose to selection by metric, with human steps marked, a map of where to loop back, and a section applying the steps to themselves. | [`interface.py`](interface.py) | selected |
 | Project Documentation board checklist | `the-steps:board-checklist` | The eighteen-item 2020 Trello checklist the steps grew from: purpose, brainstorm, audience, problems, knowledge, ideals, coverage, difficulties, definitions, implementations, carrying out, better alternatives, keep improving. | no code yet |  |
 | One-hour first pass | `the-steps:one-hour-pass` | The guide for applying ESOI by hand in about an hour (docs/how-to/apply-by-hand.md): an overall network, one detailed solution, a small metric, a recorded choice, then habits. | no code yet |  |
 | No stated order | `the-steps:no-stated-order` | The record types and principles alone, applied in whatever order the person chooses. | no code yet |  |

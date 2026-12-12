@@ -611,3 +611,189 @@ def test_an_owners_choice_that_names_a_second_ais_dissent_answers_it(cfg):
     assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                         # a choice that does not name it answers nothing
     tier_one.choose(cfg, METRIC, "greet", "keep it", judge="ai", by="the AI acting as owner", answering="a second AI: the gap it names is a detail")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
+
+
+TWO_AREAS = ("construct: how well the greeting greets; object: one greeting; domain: its text only; levels because: three levels separate keep, mend and rewrite; "
+             "direction: higher is better; 0 (Bad) means it fails; 0.5 (Fair) means it half works; 1 (Good) means it works; n/a (Unknown) means nothing to judge; "
+             "questions: Does it name the person? = 0.5, Is it short? = 0.5; weights because: both matter equally; areas: Naming, Brevity; "
+             "0 for Naming (No name) means it never names the person; 0.5 for Naming (Some names) means it names some; 1 for Naming (Names all) means it names everyone; "
+             "0 for Brevity (Long) means it rambles; 0.5 for Brevity (Medium) means it runs on a bit; 1 for Brevity (Tight) means no word could go; "
+             "pass: 0.5; floor: 0.5")
+
+
+def test_a_scale_names_every_value_or_none_and_keeps_phrases_of_several_words():
+    from esoi.optimization.leaderboard import rating_scale
+    scale = rating_scale.parse(TWO_AREAS)
+    assert [scale.phrase(v) for v in scale.values] == ["Bad", "Fair", "Good"] and scale.phrase("n/a") == "Unknown"
+    assert scale.phrase(1, "Brevity") == "Tight" and scale.phrase(1, "Naming") == "Names all"
+    base = "construct: c; object: o; domain: d; levels because: l; "
+    assert rating_scale.parse(base + "0 (No spare word) means a; 1 (Full) means b").phrase(0) == "No spare word"
+    with pytest.raises(rating_scale.ScaleError):
+        rating_scale.parse(base + "0 (Bad) means a; 1 means b")                       # a mix of phrased and unphrased values
+    with pytest.raises(rating_scale.ScaleError):
+        rating_scale.parse(base + "0 (Bad) means a; 1 (Good) means b; n/a means nothing")
+    plain = rating_scale.parse("default")
+    assert plain.phrase(0) == "" and plain.areas == () and "0: " in plain.text()
+
+
+def test_areas_are_one_per_question_and_an_area_defines_every_scored_value_or_none():
+    from esoi.optimization.leaderboard import rating_scale
+    for bad in (TWO_AREAS.replace("areas: Naming, Brevity", "areas: Naming"),                          # a count that differs
+                TWO_AREAS.replace("areas: Naming, Brevity", "areas: Naming, Naming"),                  # a duplicate
+                TWO_AREAS.replace("0 for Brevity (Long) means it rambles; ", ""),                       # an area short of a value
+                TWO_AREAS.replace("1 for Brevity (Tight)", "0.75 for Brevity (Tight)"),                 # a value the base does not define
+                TWO_AREAS.replace("1 for Brevity (Tight)", "1 for Length (Tight)"),                     # an undeclared area
+                TWO_AREAS.replace("0 for Brevity (Long) means it rambles; ", "0 for Brevity (Long) means it rambles; 0 for Brevity (Long) means again; "),
+                TWO_AREAS.replace("0.5 for Brevity (Medium)", "0.5 for Brevity"),                      # some phrases and not others
+                "construct: c; object: o; domain: d; levels because: l; 0 means a; 1 means b; areas: One"):   # areas with no questions
+        with pytest.raises(rating_scale.ScaleError):
+            rating_scale.parse(bad)
+    with pytest.raises(rating_scale.ScaleError):
+        rating_scale.parse("default; areas: One")
+    with pytest.raises(rating_scale.ScaleError):
+        rating_scale.parse("construct: c; object: o; domain: d; levels because: l; 0 means a; 1 means b; questions: cases; areas: One")
+
+
+def test_a_meaning_is_the_areas_own_else_the_base_and_an_answer_keeps_it():
+    from esoi.optimization.leaderboard import rating_scale
+    scale = rating_scale.parse(TWO_AREAS)
+    assert scale.meaning(1, "Naming") == "it names everyone" and scale.meaning(1) == "it works" and scale.meaning("n/a", "Naming") == "nothing to judge"
+    with pytest.raises(rating_scale.ScaleError):
+        scale.meaning(1, "Colour")
+    given = rating_scale.answers(scale, [("a", 0.5), ("b", 0.5)], [(1, "all named"), (0.5, "a bit long")])
+    assert [(a.area, a.meaning, a.phrase) for a in given] == [("Naming", "it names everyone", "Names all"), ("Brevity", "it runs on a bit", "Medium")]
+    assert given[0].as_dict()["area"] == "Naming" and given[0].as_dict()["phrase"] == "Names all"
+    text = scale.text()
+    assert "- 1 Good: it works" in text and "Levels for Naming (question 1: Does it name the person?):" in text and "- 0 Long: it rambles" in text
+    assert "level 0.5 Fair (it half works)" in text
+    assert rating_scale.problem(TWO_AREAS) == ""
+
+
+def test_a_scale_of_several_questions_needs_areas_phrases_and_every_area_defined():
+    from esoi.optimization.leaderboard import rating_scale
+    base = "construct: c; object: o; domain: d; levels because: l; questions: Q1 = 0.5, Q2 = 0.5; weights because: w; pass: 1; floor: 1; "
+    assert "areas:" in rating_scale.problem(base + "0 (Bad) means a; 1 (Good) means b") and "share one base" in rating_scale.problem(base + "0 means a; 1 means b")
+    assert "phrase for every base value" in rating_scale.problem(base + "areas: A, B; 0 means a; 1 means b")
+    lacking = base + "areas: A, B; 0 (Bad) means a; 1 (Good) means b; 0 for A (x) means a; 1 for A (y) means b"
+    assert "every scored value of B" in rating_scale.problem(lacking)
+    assert "phrase for every value of B" in rating_scale.problem(lacking + "; 0 for B means a; 1 for B means b")
+    assert rating_scale.problem("specification-quality") == "" and rating_scale.problem("default") == "" and rating_scale.problem("metric-fit") == ""
+    one = "construct: c; object: o; domain: d; levels because: l; questions: Only? = 1; weights because: w; 0 means a; 1 means b; pass: 1"
+    assert rating_scale.problem(one) == ""
+
+
+def set_scale(cfg, scale_text):
+    set_cascade(cfg, f"idea [kind=idea | scale={scale_text}] > whole [sample=full | real=no | gate=all-pass]")
+
+
+def test_an_answer_stores_its_areas_meaning_and_rewriting_one_areas_meaning_stops_the_ratings_that_answered_it(cfg):
+    import json
+    set_scale(cfg, TWO_AREAS)
+    row = tier_one.record(cfg, METRIC, "greet", [(1, "names all"), (0.5, "a bit long")], role="owner")
+    stored = json.loads(row["answers"])
+    assert [(a["area"], a["meaning"]) for a in stored] == [("Naming", "it names everyone"), ("Brevity", "it runs on a bit")]
+    assert tier_one.counted(cfg, METRIC, "greet")[0] is not None
+    set_scale(cfg, TWO_AREAS.replace("it names everyone", "it names the person asked for"))
+    assert tier_one.counted(cfg, METRIC, "greet")[0] is None
+    assert tier_one.stopped_counting(cfg, registry.load(cfg))
+    set_scale(cfg, TWO_AREAS.replace("it runs on a bit", "it runs on a little"))
+    assert tier_one.counted(cfg, METRIC, "greet")[0] is None                              # the other area's rewrite stops it too
+    set_scale(cfg, TWO_AREAS)
+    assert tier_one.counted(cfg, METRIC, "greet")[0] is not None
+    assert "Levels for Naming" in tier_one.brief(cfg, METRIC, "greet")
+
+
+def test_a_withdrawal_cancels_the_earlier_rows_of_its_kind_and_a_later_row_counts_again(cfg):
+    cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
+    set_cascade(cfg, "idea [kind=idea | scale=default; pass: 0.75] > whole [sample=full | real=no | gate=all-pass]")
+    rate(cfg, "greet", 0.25, judge="ai", role="owner", by="the AI acting as owner")
+    rate(cfg, "greet", 0.75, judge="human", role="owner", by="the owner", evidence="message m-1")
+    assert tier_one.judgement(cfg, METRIC, "greet")[0]["score"] == "0.75"
+    for blank in ({"reason": ""}, {"reason": "  "}):
+        with pytest.raises(ValueError):
+            tier_one.withdraw(cfg, METRIC, "greet", judge="human", by="the owner", evidence="message m-2", **blank)
+    with pytest.raises(ValueError):
+        tier_one.withdraw(cfg, METRIC, "greet", "I changed my mind", judge="human")             # a person's withdrawal needs by and evidence
+    row = tier_one.withdraw(cfg, METRIC, "greet", "I rated too fast", judge="human", by="the owner", evidence="message m-2")
+    assert row["decision"] == "withdraw" and row["note"] == "I rated too fast"
+    found = tier_one.judgement(cfg, METRIC, "greet")[0]
+    assert (found["judge"], found["score"]) == ("ai", "0.25")                                   # as if the person had never judged
+    assert tier_one.counted(cfg, METRIC, "greet")[0]["judge"] == "ai"
+    rate(cfg, "greet", 1, judge="human", role="owner", by="the owner", evidence="message m-3")
+    assert tier_one.judgement(cfg, METRIC, "greet")[0]["score"] == "1"                          # a later row counts again
+
+
+def test_a_person_withdrawing_a_choice_leaves_the_ais_newest_rating_and_the_ai_may_withdraw_too(cfg):
+    cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
+    set_cascade(cfg, "idea [kind=idea | scale=default; pass: 0.75] > whole [sample=full | real=no | gate=all-pass]")
+    rate(cfg, "greet", 0.5, judge="ai", role="owner", by="the AI acting as owner")
+    tier_one.choose(cfg, METRIC, "greet", "good enough", judge="human", by="the owner", evidence="message m-4")
+    assert tier_one.chosen(cfg, METRIC, "greet")["judge"] == "human"
+    tier_one.withdraw(cfg, METRIC, "greet", "not good enough", judge="human", by="the owner", evidence="message m-5")
+    assert tier_one.chosen(cfg, METRIC, "greet") is None
+    assert tier_one.judgement(cfg, METRIC, "greet")[0]["score"] == "0.5"
+    tier_one.withdraw(cfg, METRIC, "greet", "rate it again", judge="ai", by="the AI acting as owner")
+    found, why = tier_one.judgement(cfg, METRIC, "greet")
+    assert found is None and "withdrawn" in why
+
+
+def under_a_parent(monkeypatch, cfg, parent="parent-intent"):
+    """The greeting records belong to the top intent of this repository; make a parent intent above it for the perspective tests."""
+    loaded = registry.load(cfg)
+    own = tier_one.own_intent(tier_one.metric_row(loaded, METRIC), tier_one.rated_record(loaded, tier_one.metric_row(loaded, METRIC), "greet", cfg))
+    monkeypatch.setattr(tier_one, "intent_parents", lambda config: {own: parent, parent: ""})
+    return own
+
+
+def test_a_rating_is_made_from_an_intents_perspective_blank_means_the_records_own(cfg):
+    set_cascade(cfg, "idea [kind=idea | scale=default; pass: 0.75] > whole [sample=full | real=no | gate=all-pass]")
+    row = rate(cfg, "greet", 0.75, judge="ai", role="owner", by="the AI acting as owner")
+    assert row["perspective"] == ""
+    text = tier_one.brief(cfg, METRIC, "greet")
+    line = text.splitlines()[2]
+    assert line.startswith("You are rating as the owner of intent ") and "(Consistent greetings): Every person is greeted by their own name." in line
+    assert text.splitlines()[1].startswith("Metric: ")
+    with pytest.raises(ValueError) as refused:
+        rate(cfg, "greet", 0.5, judge="ai", role="owner", perspective="some-other-intent")
+    assert "allowed" in str(refused.value)
+
+
+def test_a_parent_intents_perspective_overrides_a_newer_own_rating_but_not_a_persons(cfg, monkeypatch):
+    cfg.tier_one = {"verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
+    set_cascade(cfg, "idea [kind=idea | scale=default; pass: 0.75] > whole [sample=full | real=no | gate=all-pass]")
+    own = under_a_parent(monkeypatch, cfg)
+    rate(cfg, "greet", 0.25, judge="ai", role="owner", by="the AI acting as owner", perspective="parent-intent")
+    assert tier_one.read_ratings(cfg)[-1]["perspective"] == "parent-intent"
+    rate(cfg, "greet", 1, judge="ai", role="owner", by="the AI acting as owner", perspective=own)      # naming the own intent stores blank
+    assert tier_one.read_ratings(cfg)[-1]["perspective"] == ""
+    assert tier_one.judgement(cfg, METRIC, "greet")[0]["score"] == "0.25"                              # the parent's, though older
+    assert "intent parent-intent" in tier_one.brief(cfg, METRIC, "greet", perspective="parent-intent")
+    rate(cfg, "greet", 0.75, judge="human", role="owner", by="the owner", evidence="message m-7")
+    assert tier_one.judgement(cfg, METRIC, "greet")[0]["score"] == "0.75"                              # a person's own rating still wins
+    with pytest.raises(ValueError):
+        rate(cfg, "greet", 0.5, judge="ai", role="owner", perspective="not-above-it")
+
+
+def test_a_withdrawal_at_the_parent_perspective_cancels_an_earlier_own_row_but_not_the_reverse(cfg, monkeypatch):
+    set_cascade(cfg, "idea [kind=idea | scale=default; pass: 0.75] > whole [sample=full | real=no | gate=all-pass]")
+    under_a_parent(monkeypatch, cfg)
+    rate(cfg, "greet", 0.5, judge="ai", role="owner", by="the AI acting as owner")
+    rate(cfg, "greet", 0.25, judge="ai", role="owner", by="the AI acting as owner", perspective="parent-intent")
+    tier_one.withdraw(cfg, METRIC, "greet", "the parent rethinks", judge="ai", by="the AI acting as owner", perspective="parent-intent")
+    assert tier_one.judgement(cfg, METRIC, "greet")[0] is None                                          # both earlier rows are cancelled
+    rate(cfg, "greet", 0.5, judge="ai", role="owner", by="the AI acting as owner")
+    rate(cfg, "greet", 0.25, judge="ai", role="owner", by="the AI acting as owner", perspective="parent-intent")
+    tier_one.withdraw(cfg, METRIC, "greet", "the child steps back", judge="ai", by="the AI acting as owner")   # own perspective: lower
+    assert tier_one.judgement(cfg, METRIC, "greet")[0]["score"] == "0.25"
+
+
+def test_an_older_ratings_file_without_the_perspective_column_still_reads_and_is_rewritten(cfg):
+    set_cascade(cfg, "idea [kind=idea | scale=default; pass: 0.75] > whole [sample=full | real=no | gate=all-pass]")
+    rate(cfg, "greet", 0.75, judge="ai", role="owner", by="the AI acting as owner")
+    path = tier_one.ratings_path(cfg)
+    rows, header = tables.read_csv(path), [c for c in tables.read_header(path) if c != "perspective"]
+    tables.write_csv(path, header, rows)
+    assert "perspective" not in path.read_text().splitlines()[0]
+    assert tier_one.judgement(cfg, METRIC, "greet")[0]["score"] == "0.75"
+    rate(cfg, "greet", 1, judge="ai", role="owner", by="the AI acting as owner")
+    assert "perspective" in path.read_text().splitlines()[0] and len(tier_one.read_ratings(cfg)) == 2

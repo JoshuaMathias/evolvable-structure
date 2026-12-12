@@ -30,8 +30,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Model judge on the rubric | `esoi-behaviour-judge:model-judge-on-the-rubric` | A model grades each reply against the case's expected behaviour and failure mode in words, never seeing the patterns or the recorded replies, with the patterns as a prefilter. | [`implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge/interface.py`](interface.py) | selected |
-| Regex checks only | `esoi-behaviour-judge:regex-checks-only` | Patterns that every reply must match and that none may match. | [`implementations/python/evaluation/components/judge_esoi_behaviour/impls/regex_only.py`](../../../../evaluation/components/judge_esoi_behaviour/impls/regex_only.py) |  |
+| Model judge on the rubric | `esoi-behaviour-judge:model-judge-on-the-rubric` | A model grades each reply against the case's expected behaviour and failure mode in words, never seeing the patterns or the recorded replies, with the patterns as a prefilter. | [`interface.py`](interface.py) | selected |
+| Regex checks only | `esoi-behaviour-judge:regex-checks-only` | Patterns that every reply must match and that none may match. | [`regex_only.py`](../../../../evaluation/components/judge_esoi_behaviour/impls/regex_only.py) |  |
 | Human review of every reply | `esoi-behaviour-judge:human-review-of-every-reply` | A person reads and marks every reply. | no code yet |  |
 
 ## Metrics
