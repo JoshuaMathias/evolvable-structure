@@ -32,7 +32,13 @@ the condition for moving on, joined by `` | ``::
 * ``kind=idea`` (with ``scale``): a stage that needs no implementation. Qualitative questions about an idea are answered and
   converted to a number by ratings or weights, and ``scale`` says where the meaning of every rating value is written (a path or
   a sentence). It evaluates ideas before anything is built, claims no results row, is never the stage a choice rests on and needs
-  no gate, like ``public``.
+  no gate, like ``public``. ``scale=default`` is ESOI's default tier 1 scale and questions (``esoi.optimization.leaderboard.tiers``).
+* ``tier``: the stage's standard tier from the skill's principle 10 (a whole number from 1, or ``final``). Blank, it is inferred: an idea stage is
+  tier 1, a free stage (``real=no``) tier 2, a single real case (``sample=sample:1``) tier 3, any other stage tier 4, and each stage at least one
+  above the stage before it. Written tiers must rise, and ``final`` is the last stage. A tier is passed when its stage's gate is met
+  (``esoi.optimization.leaderboard.tiers`` reads which tier an implementation passed and whether a tier may run).
+* ``stop``: when a run of this stage stops early: ``failure`` (at the first failing case), ``failure-if-one`` (at the first failing case while only
+  one implementation is under consideration) or ``never``. Blank, the tier's default applies: ``failure-if-one`` at tier 4, ``never`` otherwise.
 
 Expiration (the metric's optional ``expiration`` field, the skill's "when do metrics need to be rerun?") is ``never`` or a number
 of days (``90 days``). Precedence, most specific first: a stage's ``max-age-days``, the metric's ``expiration``, the project's
@@ -74,7 +80,11 @@ from esoi.optimization.leaderboard.results_log import Row
 
 SEPARATOR, PAIR_SEPARATOR = " > ", " | "
 PUBLIC_STAGE = "public"
-KEYS = ("sample", "real", "gate", "min-pass-rate", "max-age-days", "when", "kind", "scale", "inherits", "lead", "lead-on", "tie-break", "requires")
+KEYS = ("sample", "real", "gate", "min-pass-rate", "max-age-days", "when", "kind", "scale", "inherits", "lead", "lead-on", "tie-break", "requires",
+        "tier", "stop")
+FINAL_TIER = "final"
+STOPS = ("failure", "failure-if-one", "never")
+TIER = re.compile(r"^(?:[1-9]\d?|final)$")
 IDEA_KIND = "idea"
 KINDS = (IDEA_KIND,)
 EXPIRATION = re.compile(r"^\s*(?:(never)|(\d+)\s*days?)\s*\.?\s*$", re.I)
@@ -98,6 +108,8 @@ class Stage:
     scale: str = ""
     inherits: str = ""
     requirement: Requirement = Requirement()
+    tier: str = ""                 # the written tier ("1".."99" or "final"); blank is inferred (``esoi.optimization.leaderboard.tiers.stage_tiers``)
+    stop: str = ""                 # when a run of the stage stops early; blank takes the tier's default
 
     @property
     def inherited(self) -> bool:
@@ -157,6 +169,9 @@ def sequence_problems(stages: List[Stage]) -> List[str]:
     """What is wrong across the stages: a name used twice, a stage with no gate that something follows."""
     names = [s.name for s in stages]
     errors = [f"stage name {n!r} is used twice" for n in sorted({n for n in names if names.count(n) > 1})]
+    written = [(s.name, 99 if s.tier == FINAL_TIER else int(s.tier)) for s in stages if s.tier]
+    errors.extend(f"stage {b[0]} has a tier no higher than {a[0]} before it; tiers rise along the cascade" for a, b in zip(written, written[1:]) if b[1] <= a[1])
+    errors.extend(f"stage {s.name} is tier=final but is not the last stage" for s in stages[:-1] if s.tier == FINAL_TIER)
     errors.extend(f"stage {s.name} has no gate or min-pass-rate, so nothing says when to move on to {stages[i + 1].name}"
                   for i, s in enumerate(stages[:-1]) if not s.gated and not s.unrun and not s.inherited)
     return errors
@@ -231,7 +246,15 @@ def build(name: str, values: Dict[str, str]) -> Tuple[Stage, List[str]]:
     kind = stage_kind(values, problems)
     required, bad = build_requirement(values)
     problems.extend(bad)
-    return Stage(name, sample, real, gate, floor, age, values.get("when", ""), kind, values.get("scale", ""), values.get("inherits", ""), required), problems
+    tier, stop = values.get("tier", ""), values.get("stop", "")
+    if tier and not TIER.match(tier):
+        problems.append(f"tier={tier} is not a whole number from 1 to 99 or final")
+        tier = ""
+    if stop and stop not in STOPS:
+        problems.append(f"stop={stop} is not one of {', '.join(STOPS)}")
+        stop = ""
+    return Stage(name, sample, real, gate, floor, age, values.get("when", ""), kind, values.get("scale", ""), values.get("inherits", ""), required,
+                 tier, stop), problems
 
 
 def parse_expiration(text: str) -> Tuple[Optional[int], str]:

@@ -2,7 +2,7 @@
 
 # The intent folder (template)
 
-> In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as an organization.
+> In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as a project or organization.
 
 An intent is a folder. Its record is `intent.csv` (one row) and its specifications are the five record files beside it. The top intent is why the project exists, in the project's own words (it is custom to the project, never about ESOI unless ESOI is the project); the configured folder only holds it. The evolvable structure the project applies is a solution inside the top intent, whose implementation may use the esoi solutions. A sub-intent is a subfolder, named by its `intent_id`, that holds its own `intent.csv`; it arises as an implementation of a solution in the parent intent. Recording intents as folders is one implementation of the `intent-registry` solution; its rival keeps each solution's records beside the code they describe (see [the solution folder](solution-folder.md) and [the standard](../../reference/records-beside-code.md)). Which one a repository uses is chosen by the metric `metric-navigable-records`, so the folder layout is one way to record the hierarchy, not the only one.
 
@@ -23,8 +23,8 @@ An intent is a folder. Its record is `intent.csv` (one row) and its specificatio
 | `opportunities` | you | What potential or creativity is inspired by this intent? |
 | `solution_coherence` | you | What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement? |
 | `solution_diagram` | you | How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction? |
-| `implements` | you | Sub-intent only: the id of the parent intent's solution it implements (the sub-intent is that solution's implementation, with its description, advantages and disadvantages stored here). Empty for the top intent. |
-| `filepath` | you | Optional, sub-intent only: the code that runs the sub-intent as an implementation (`path::Class`). |
+| `implements` | you | Sub-intent only: the id of the parent intent's solution it implements (the sub-intent is that solution's implementation). Empty for the top intent. |
+| *the Implementation fields* | you | Sub-intent only: a sub-intent is an implementation by type, so its row also holds every field of the [implementation template](implementation.md) (`description`, `advantages`, `disadvantages`, and any field added later), required or optional as that template marks them, plus `filepath` (the code that runs it) and `uses_solution_ids` (the solutions of other intents it uses). Its `name` is the implementation's name. |
 | `overall_solution_id` | you | Optional: the id of the solution that stands for the whole intent (the overall solution, where an investigation no narrower solution holds is filed). Empty means its only solution, when it has exactly one. |
 | `reviewed_by` | you | Optional, on every record file: who last reviewed the record and when, `<who> <date>` (`ai <date>` for a record the AI kept and no person reviewed). Empty means a person's. Not a question of the template: a mark beside it. |
 
@@ -34,7 +34,7 @@ A general category like "parenting" or "career." An intent is also not an organi
 
 ## The link from the parent
 
-A sub-intent is the implementation of a solution of its parent intent: `implements` names that solution, and the implementation's description, advantages and disadvantages are stored once, on the intent, never as a second record in the parent. Everything that lists a solution's implementations lists the sub-intent among them (id `<solution_id>:<intent_id>`), and the solutions of the sub-intent are what it uses. (The older form, an implementation record in the parent naming the intent in `sub_intent` and `implements` naming that record, is still read; `esoi fields sub-intents --apply` migrates it.) Record ids are unique across the whole tree, so any link can name a record in another intent.
+A sub-intent is the implementation of a solution of its parent intent: `implements` names that solution, and the implementation's fields (every field of the implementation template) are stored once, on the intent, never as a second record in the parent. Everything that lists a solution's implementations lists the sub-intent among them (id `<solution_id>:<intent_id>`), and its own `uses_solution_ids` plus the solutions of the sub-intent are what it uses. (The older form, an implementation record in the parent naming the intent in `sub_intent` and `implements` naming that record, is still read; `esoi fields sub-intents --apply` migrates it.) Record ids are unique across the whole tree, so any link can name a record in another intent.
 
 ## When to add a sub-intent
 

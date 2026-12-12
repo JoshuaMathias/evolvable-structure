@@ -157,6 +157,29 @@ A stage with `kind=idea` and a `scale` needs no implementation: qualitative ques
 a number by ratings or weights, and `scale` says where the meaning of every rating value is written. It evaluates ideas before
 anything is built; like `public` it claims no results row and needs no gate.
 
+### Standard tiers
+
+Every stage has a tier, the skill's standard for cascading conditionals (principle 10). Write it as `tier=N` or `tier=final`, or
+leave it to be inferred: an idea stage is tier 1, a free stage (`real=no`) tier 2, a single real case (`sample=sample:1`) tier 3,
+any other stage tier 4, each at least one above the stage before it. Written tiers rise and `final` is the last stage.
+
+| Tier | What it measures | The question it answers | Stops at a failing case by default |
+|---|---|---|---|
+| 1 | The idea, before implementation: ESOI's default questions (`scale=default`), half the weight on the metric's purpose and half shared by the solution's problems and ideals | How likely would the implementation achieve the purpose? | never |
+| 2 | Free checks on the implementation: unit tests, a formal review, a syntax check, a policy | Does it correctly implement its specification? | never |
+| 3 | One real case end to end, mocking nothing relevant to the purpose | Does it work as intended? | never |
+| 4 | 30 diverse representative cases, or sufficient edge cases when deterministic | Does it handle a diverse set of cases? | yes, while one implementation is under consideration |
+| 5+ | Whatever lies between, as needed | | never |
+| final | As objective as possible, within the solution's scope | | never |
+
+A tier is passed when its stage's gate is met, the condition for running the next stage; a stage with no gate is passed by a
+counting result. `stop=failure`, `stop=failure-if-one` or `stop=never` overrides the stop default. Tier 1 is the intent owner's
+or a person's preference and is overridden only by higher tiers: an implementation with a counting result at a later stage passes
+it. Its ratings live in `tier_one_ratings.csv` beside the results log, one row per rating with who judged (`ai`, `owner`,
+`human`); a person's rating is a correction kept beside the AI's, and the newest person's rating counts. Other programs read
+tiers through `esoi.passed_tier`, `esoi.tier_allowed` and `esoi.tier_status` ([gate work by tier](../how-to/gate-work-by-tier.md));
+`esoi cascade` prints each stage's tier.
+
 ### What lead a challenger needs
 
 By default the highest result at the stage the choice rests on wins, however small its lead. A stage may declare the lead a

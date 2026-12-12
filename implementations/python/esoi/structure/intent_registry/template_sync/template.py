@@ -15,7 +15,7 @@ so ``BARE_KEYS`` maps each to a short stable key by the words that identify it; 
 question keeps its key as long as those words stay. An unmapped bare question gets a key from its first words
 and is reported.
 
-A ``Specify`` line of the Intent item that begins ``Implementation fields:`` is only a note: a sub-intent (an intent whose
+A ``Specify`` line of the Intent item that begins ``Implementation fields:`` (or ``Implementation fields (linked):``) is only a note: a sub-intent (an intent whose
 ``implements`` names a parent's solution) is an implementation by type and carries every field of the Implementation template, so
 nothing is listed for the intent.
 
@@ -169,7 +169,7 @@ def read_line(items: List[dict], state: dict, raw: str) -> None:
         add_to_section(current, state, raw, line, stripped)
 
 
-NOTES = re.compile(r"^implementation fields:", re.I)
+NOTES = re.compile(r"^implementation fields\s*(?:\([^)]*\))?\s*:", re.I)   # "Implementation fields (linked):" is the same note
 
 
 def question_row(entity: str, group: str, text: str, keys: set, notes: List[str]) -> Optional[Dict[str, str]]:
