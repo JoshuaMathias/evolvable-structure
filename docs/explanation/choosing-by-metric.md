@@ -180,6 +180,15 @@ it. Its ratings live in `tier_one_ratings.csv` beside the results log, one row p
 tiers through `esoi.passed_tier`, `esoi.tier_allowed` and `esoi.tier_status` ([gate work by tier](../how-to/gate-work-by-tier.md));
 `esoi cascade` prints each stage's tier.
 
+### Where metric recursion stops
+
+A metric is itself an implementation that can be measured, and the skill's principle 4 says where that stops by default. A metric
+whose result can vary between runs (a stage calls a model, `real=yes`) has a metric of its own: a `metrics.csv` row naming it in
+`measures_metric_ids`, whose cascade is one tier 1 stage the intent owner rates with the full intent and the solution in view
+(`esoi.record_tier_one(..., judge="owner")`). A metric's metric stops there, at tier 1. A metric whose stages call no model needs no
+metric of its own. Owners and people also improve a metric by labelling or choosing its cases. Advisory rule S62 informs where the
+records depart from this default; it never fails the check, since a person may choose otherwise.
+
 ### Archived implementations
 
 An implementation that may have become inaccessible, or that is simply no longer a candidate, is archived rather than deleted:

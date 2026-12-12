@@ -215,6 +215,8 @@ def solution_cascade(config, loaded, solution_id: str) -> Tuple[Optional[Dict[st
     by_id = {m.get("metric_id", ""): m for m in loaded.metrics}
     linked = ids(solution.get("metric_ids", "")) + [m["metric_id"] for m in loaded.metrics if solution_id in ids(m.get("solution_ids", ""))]
     for metric_id in dict.fromkeys(linked):
+        if ids(by_id.get(metric_id, {}).get("measures_metric_ids", "")):
+            continue   # a metric's metric evaluates a metric, not the solution's implementations
         stages, errors = load_stages(config, by_id.get(metric_id, {}))
         if stages and not errors:
             return by_id[metric_id], stages, ""
@@ -269,3 +271,79 @@ def tier_allowed(config, solution_id: str, tier, impl: str, today: Optional[date
     if not earlier or (status.passed is not None and status.passed >= max(earlier)):
         return True, f"every tier before {label(wanted)} passed" if earlier else f"tier {label(wanted)} is the first tier"
     return False, f"tier {label(wanted)} waits until tier {label(max(earlier))} passes; stopped at {status.why}"
+
+
+def sample_matches(stage: Stage, sample: str) -> bool:
+    """Whether a run with this sample label (``""`` for the whole set, ``sample:N``, ``only:...``) is a run of this stage, before it has run."""
+    label = (sample or "").strip()
+    if stage.unrun:
+        return False
+    if stage.sample == "full":
+        return not label
+    if stage.sample == "sample":
+        return label.startswith("sample:")
+    if stage.sample.startswith(("sample:", "only:")):
+        return label == stage.sample
+    return True
+
+
+def run_stop_rule(config, component: str, sample: str, loaded=None) -> Tuple[bool, str]:
+    """``(stops, why)``: whether a recorded run of ``component`` with this sample stops at its first failing case, by the stop rule of the stage
+    it is a run of (``stops_on_failure``), the stage found on the first metric whose command runs the component. No cascade, no stop."""
+    from esoi.structure.intent_registry import registry as registry_module
+    from esoi.structure.intent_registry.tables import ids
+    from esoi.optimization.leaderboard.archived import considered
+    loaded = loaded or registry_module.load(config)
+    for metric in loaded.metrics:
+        if component not in [c for c, _ in registry_module.harness_arms(config, metric.get("command", ""))]:
+            continue
+        stages, errors = load_stages(config, metric)
+        if errors or not stages:
+            continue
+        numbers = stage_tiers(stages)
+        for stage, tier in zip(stages, numbers):
+            if tier is not None and sample_matches(stage, sample):
+                owner = next(iter(ids(metric.get("solution_ids", ""))), "")
+                count = considered(config, owner, loaded) if owner else 1
+                if stops_on_failure(stage, tier, count):
+                    return True, f"the stop rule of {metric['metric_id']}'s {stage.name} stage (tier {label(tier)}, {count} implementation(s) under consideration)"
+                return False, ""
+    return False, ""
+
+
+MEASURES_COLUMN = "measures_metric_ids"   # on metrics.csv: the metrics this metric evaluates (it is their metric's metric)
+
+
+def nondeterministic(stages: Sequence[Stage]) -> bool:
+    """Whether a metric's result can vary between runs of the same implementation: one of its stages calls a model (``real=yes``)."""
+    return any(s.real is True for s in stages)
+
+
+def recursion_notes(config, metrics: Sequence[Dict[str, str]]) -> List[Tuple[str, str]]:
+    """``(metric id, note)`` where the records depart from the skill's default stopping point of metric recursion (principle 4): a
+    nondeterministic metric has a metric of its own (``measures_metric_ids``) whose cascade is a tier 1 stage the intent owner rates; a
+    metric's metric stops at tier 1; a deterministic metric needs no metric's metric. Notes only: a person may choose otherwise."""
+    from esoi.structure.intent_registry.tables import ids
+    measured_by: Dict[str, List[str]] = {}
+    for m in metrics:
+        for target in ids(m.get(MEASURES_COLUMN, "")):
+            measured_by.setdefault(target, []).append(m.get("metric_id", ""))
+    notes: List[Tuple[str, str]] = []
+    for m in metrics:
+        mid = m.get("metric_id", "")
+        stages, errors = load_stages(config, m)
+        if errors or not stages:
+            continue
+        if ids(m.get(MEASURES_COLUMN, "")):
+            above = [label(t) for t in stage_tiers(stages) if t is not None and t > 1]
+            if above:
+                notes.append((mid, f"it measures a metric, and metric recursion stops at tier 1 by default (the intent owner's rating), yet it has "
+                                   f"tier(s) {', '.join(above)}; keep them only when they are worth their cost"))
+            continue
+        if nondeterministic(stages) and mid not in measured_by:
+            notes.append((mid, f"a stage calls a model, so by default a metric of this metric (a metrics.csv row with {MEASURES_COLUMN}={mid} "
+                               "and one tier 1 stage the intent owner rates) says whether it measures what the solution needs"))
+        elif not nondeterministic(stages) and mid in measured_by:
+            notes.append((mid, f"its stages call no model, so by default it needs no metric of its own ({', '.join(measured_by[mid])}); "
+                               "keep it only when it is worth the complexity"))
+    return notes

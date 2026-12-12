@@ -106,6 +106,8 @@ class Run:
     builds: list
     circs: Any
     cases: List[Dict[str, Any]]
+    stops: bool = False      # a recorded run stops at its first failing case (its stage's stop rule)
+    stop_why: str = ""
 
 
 def build_summary(run: Run, rows: List[Dict[str, Any]], reused: Dict[str, Any], own_at: Tuple, started: float, meter: CallMeter) -> Dict[str, Any]:
@@ -218,7 +220,11 @@ def finish_run(run: Run, summary: Dict[str, Any], rows: list, notes: list, stopp
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(dict(summary=summary, rows=rows), indent=1), encoding="utf-8")
         say(f"results: {out}")
-    if stopped:
+    if stopped and args.record:
+        summary["details"] = run_guards.note_details(summary.get("details", ""), [f"{stopped} after {len(rows)} of {len(run.cases)} case(s), by {run.stop_why}"])
+        say(f"{stopped}, by {run.stop_why}: recorded as run so far, so the stage's gate is not met; fix it and record again "
+            "(--keep-going runs past failures)")
+    elif stopped:
         say(f"{stopped}: fix it and rerun just the failing case(s) with --failed; every case run is saved in {config.runs_log} "
             "(this run is not recorded; add --keep-going to run past failures)")
 
@@ -262,8 +268,9 @@ def measure_run(run: Run, tools: Tools) -> tuple:
     if guard:
         guard.start()
     try:
-        # a recorded run is a whole measurement; a development run is for fixing
-        rows, reused, stopped = run_cases(run.cases, tools, run.say, not (args.keep_going or args.record))
+        # a development run stops at the first failure, for fixing; a recorded run is a whole measurement unless its stage's stop rule says
+        # otherwise (the skill's tiers: tier 4 stops on failure while one implementation is under consideration); --keep-going always runs on
+        rows, reused, stopped = run_cases(run.cases, tools, run.say, not args.keep_going and (not args.record or run.stops))
         own_at = (meter.calls, meter.tokens_in, meter.tokens_out, meter.cost_usd, time.time())   # the consumer's own spend, before the foundation part
         if run.builds and not stopped:   # the foundation's part: reused when current, else run through the foundation's own scorer
             parts = foundation_parts.measure(run.config, run.component, run.impl,
@@ -293,7 +300,11 @@ def run_component(component: str, scorer: Callable, argv: List[str], config: Con
                                          recorded="yes" if args.record else "no"))
     log.begin()
     started = time.time()
-    run = Run(config, component, impl, args, say, sample, builds, circs, cases)
+    stops, stop_why = (False, "")
+    if args.record and not args.keep_going:
+        from esoi.optimization.leaderboard.tiers import run_stop_rule
+        stops, stop_why = run_stop_rule(config, component, sample)
+    run = Run(config, component, impl, args, say, sample, builds, circs, cases, stops, stop_why)
     rows, reused, stopped, own_at, parts = measure_run(run, Tools(scorer, fn, score, meter, guard, log, reuse))
     log.end("done" if not stopped else stopped.replace("stopped at", "stopped: at"))
     summary = build_summary(run, rows, reused, own_at, started, meter)

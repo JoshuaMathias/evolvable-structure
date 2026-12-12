@@ -1,6 +1,7 @@
-"""Rules about cascading conditionals: S32 and S33.
+"""Rules about cascading conditionals: S32, S33 and S62.
 
-S32 a metric's cascading conditionals can be read, S33 the selected implementation is the one the cascade chooses.
+S32 a metric's cascading conditionals can be read, S33 the selected implementation is the one the cascade chooses, S62 (advisory) metric
+recursion stops where the skill's principle 4 says by default.
 """
 from __future__ import annotations
 
@@ -24,6 +25,9 @@ SUMMARIES = {
            "and has not been run there yet), or a waiver names the pending decision (waive as `<solution>`). A metric whose "
            "parent is another metric of the same solution ranks one kind of its work and is not compared with `selected`. "
            "An archived implementation (`archived` on `implementations.csv`) is never chosen and never `selected`.",
+    "S62": "Advisory: metric recursion stops at the skill's default (principle 4). A metric with a stage that calls a model (`real=yes`) has "
+           "a metric of its own, a `metrics.csv` row naming it in `measures_metric_ids` whose cascade is one tier 1 stage the intent owner "
+           "rates; a metric's metric has no tier above 1; a metric whose stages call no model has no metric of its own (waive as the metric id).",
 }
 
 
@@ -113,6 +117,9 @@ def archived_selected(ctx: Context) -> List[str]:
 
 def run(ctx: Context) -> list:
     bad: list = archived_selected(ctx)
+    if not ctx.config.is_disabled("S62"):
+        from esoi.optimization.leaderboard.tiers import recursion_notes
+        ctx.advisory.extend(f"S62 {mid}: {note}" for mid, note in recursion_notes(ctx.config, ctx.registry.metrics) if not ctx.waived("S62", mid))
     for metric in ctx.registry.metrics:
         stages, errors = cascade_stages.load_stages(ctx.config, metric)
         mid = metric.get("metric_id", "")

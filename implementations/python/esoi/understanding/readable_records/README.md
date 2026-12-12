@@ -39,6 +39,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 - README fidelity (`metric-readme-fidelity`): leader `live_readme`, 10 of 10 cases
 - README glanceability (`metric-readme-glanceability`): leader `at_a_glance`, 2 of 4 cases
+- Fit of rEADME glanceability (`metric-readme-glanceability-fit`)
 
 ## Problems
 

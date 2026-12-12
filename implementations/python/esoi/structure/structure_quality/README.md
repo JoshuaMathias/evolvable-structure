@@ -36,6 +36,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Metrics
 
 - Structure quality agreement (`metric-structure-quality-agreement`): leader `balanced_static`, 49 of 49 cases
+- Fit of structure quality agreement (`metric-structure-quality-agreement-fit`)
 
 ## Problems
 

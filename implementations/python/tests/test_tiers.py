@@ -134,3 +134,28 @@ def test_an_archived_implementation_is_out_of_the_cascade_the_tiers_and_selected
     assert not allowed and "archived" in why
     archive(cfg, "live")                                                          # the selected arm archived: S33 says so
     assert any(line.startswith("S33") and "archived" in line for line in check.check(cfg))
+
+
+def test_the_stage_a_recorded_run_belongs_to_decides_whether_it_stops(cfg):
+    from esoi.structure.intent_registry import registry
+    set_cascade(cfg, "free [sample=full | real=no | gate=all-pass] > thirty [sample=sample:30 | real=yes | tier=4]")
+    component = registry.harness_arms(cfg, next(m for m in registry.load(cfg).metrics if m["metric_id"] == "greeting-pass-rate")["command"])[0][0]
+    assert tiers.run_stop_rule(cfg, component, "") == (False, "")                  # tier 2 never stops by default
+    for arm in ("shout", "greet"):                                                # one implementation left under consideration
+        archive(cfg, arm)
+    stops, why = tiers.run_stop_rule(cfg, component, "sample:30")
+    assert stops and "tier 4" in why
+    set_cascade(cfg, "free [sample=full | real=no | gate=all-pass | stop=failure] > thirty [sample=sample:30 | real=yes | tier=4 | stop=never]")
+    assert tiers.run_stop_rule(cfg, component, "")[0] and not tiers.run_stop_rule(cfg, component, "sample:30")[0]
+
+
+def test_metric_recursion_stops_where_principle_four_says_by_default(cfg):
+    model = {"metric_id": "m", "cascading_conditionals": "free [real=no | gate=all-pass] > one [sample=sample:1 | real=yes]"}
+    fixed = {"metric_id": "d", "cascading_conditionals": "free [real=no]"}
+    assert [mid for mid, _ in tiers.recursion_notes(cfg, [model, fixed])] == ["m"]          # a model-calling metric wants a metric of its own
+    owner = {"metric_id": "m-fit", "cascading_conditionals": "idea [kind=idea | scale=default]", "measures_metric_ids": "m"}
+    assert tiers.recursion_notes(cfg, [model, fixed, owner]) == []
+    deeper = dict(owner, cascading_conditionals="idea [kind=idea | scale=default] > free [real=no]")
+    assert [mid for mid, _ in tiers.recursion_notes(cfg, [model, deeper])] == ["m-fit"]     # a metric's metric stops at tier 1
+    extra = {"metric_id": "d-fit", "cascading_conditionals": "idea [kind=idea | scale=default]", "measures_metric_ids": "d"}
+    assert [mid for mid, _ in tiers.recursion_notes(cfg, [fixed, extra])] == ["d"]           # a deterministic metric needs none
