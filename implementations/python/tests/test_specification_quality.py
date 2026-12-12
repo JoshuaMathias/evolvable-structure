@@ -39,7 +39,7 @@ def an_implementation_id(cfg):
 def test_the_scale_parses_and_its_questions_name_this_repositorys_own_records():
     assert rating_scale.problem("specification-quality") == ""
     scale = rating_scale.parse("specification-quality")
-    assert len(scale.questions) == 3 and scale.pass_level == 0.75 and scale.floor_level == 0.5
+    assert len(scale.questions) == 3 and scale.pass_level == 0.75 and scale.floor_level == 0.75
     assert "intent lost in its specification" in scale.questions[1][0].lower()
     assert "exact specification" in scale.questions[2][0].lower()
 
@@ -61,6 +61,9 @@ def test_a_rating_passes_at_the_pass_level_and_fails_on_the_floor(spec_cfg):
     problem = registry.load(cfg).problems[0]["problem_id"]
     given = levels(cfg, 0.75)
     interface.rate(cfg, problem, given[:2] + [(0.25, "too general")])
+    met, why = interface.passes(cfg, problem)
+    assert not met and "floor" in why
+    interface.rate(cfg, problem, [(1, "exact"), (0.5, "padded by half"), (1, "clear")])   # only all three together pass: 0.875 on balance
     met, why = interface.passes(cfg, problem)
     assert not met and "floor" in why
     interface.rate(cfg, problem, levels(cfg, 0.75))
@@ -97,7 +100,7 @@ def test_the_brief_holds_the_owners_words_the_links_and_the_template_questions(s
     text = interface.brief(cfg, solution, owner_words="I want every greeting to use the person's own name.")
     assert "The owner's own words\nI want every greeting" in text
     assert "The owner's own words\nnone given" in interface.brief(cfg, solution)
-    assert "quotes the phrase keeping the record from the next level up" in text
+    assert "the reason quotes the words in the rated record that hold it at its level" in text
     assert "Linked problem" in text or "Linked ideal" in text
     for row in records.load_template()["solution"]:
         if row["group"] == "specify":

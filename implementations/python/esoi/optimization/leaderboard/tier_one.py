@@ -650,7 +650,7 @@ def linked_records(config, loaded, entity: str, rated: Dict[str, str]) -> List[T
 def specification_brief(config, loaded, metric: Dict[str, str], arm: str, owner_words: str) -> str:
     """The brief of a record rated on the specification-quality scale: the metric, the record, its one-hop links, the template's questions for its
     type, the owner's own words when given, then the scale, the questions and the closing instruction."""
-    from esoi.structure.intent_registry import records
+    from esoi.structure.intent_registry import one_liner, records
     entity, rated = any_record(config, loaded, arm)
     if rated is None:
         raise ValueError(f"{arm!r} is not a record that {metric.get('metric_id')} rates")
@@ -660,7 +660,7 @@ def specification_brief(config, loaded, metric: Dict[str, str], arm: str, owner_
     lines += [f"Linked {kind} {row.get(dict(ENTITY_KEYS)[kind])} ({row.get('name', '')}): " + " ".join(row[f].strip() for f in GIST[kind] if (row.get(f) or "").strip())
               for kind, row in linked_records(config, loaded, entity, rated)]
     asks = [r for r in records.load_template().get(entity, []) if r.get("group") == "specify"]
-    lines += ["", f"The template's questions for a {entity}:"] + [f"- {r['field_key']}: {r['question']}" for r in asks]
+    lines += ["", f"The template's questions for a {entity}:"] + [f"- {r['field_key']}: {one_liner.guidance(r)}" for r in asks]
     lines += ["", "The owner's own words", owner_words.strip() or "none given"]
     lines += ["", "The scale:", scale.text(), "", "Questions (weight):"]
     lines += [f"- ({w:.3f}) {q}" for _, q, w in asked_for(config, loaded, metric)]
@@ -674,8 +674,10 @@ CLOSING = ("Answer every question with exactly one level of the scale (or n/a wh
            "say so in the reason and name the difference: the scale needs a level there.")
 
 
-SPECIFICATION_CLOSING = ("Answer every question with exactly one level of the scale (or n/a) and a one-sentence reason that quotes the phrase "
-                         "keeping the record from the next level up; never another number. Judge only from the domain.")
+SPECIFICATION_CLOSING = ("Answer every question with exactly one level of the scale (or n/a) and a one-sentence reason; never another number. "
+                         "Below level 1, the reason quotes the words in the rated record that hold it at its level. Judge only from the domain. "
+                         "The skill's principles decide what is worth specifying and where to stop: judge whether the record serves its intent's "
+                         "purpose, as a judgement of usefulness and not a count of fields.")
 
 # What a linked record contributes to a brief: the fields that say what it means, not the whole record.
 GIST = {"intent": ("vision_statement",), "problem": ("description",), "ideal": ("principle",), "solution": ("purpose", "approach"),

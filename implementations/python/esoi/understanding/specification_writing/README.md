@@ -8,7 +8,7 @@ Part of [How People and Agents Come to Apply ESOI](../README.md)
 
 ## Specification Writing (`specification-writing`)
 
-- Out of scope: Whether fields are filled and links resolve; the order in which records are written; whether the intent is worthwhile; how well an implementation or a metric fits its solution.
+- Out of scope: Whether fields are filled and links resolve; whether the intent is worthwhile; how well an implementation or a metric fits its solution.
 - Delegates to: structure-check, the-steps, the-standard, leaderboard
 - Entry call: `esoi.run("specification-writing", '.')`
 - Selected implementation: Rate and rewrite (`rate-and-rewrite`)
@@ -19,14 +19,14 @@ Part of [How People and Agents Come to Apply ESOI](../README.md)
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Specification quality. Ensures each specification says all its owner means and nothing else, in the fewest words from which a reader can act alone.
+**How it is scored:** Specification quality. Ensures every specification says all its owner means and nothing else, in the fewest words a reader can act on alone.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Rate and rewrite | `specification-writing:rate-and-rewrite` | The writer rates each record on the metric's three questions, each reason quoting the phrase at fault, and rewrites what falls below the pass level; a rater that did not write it rates blind where much else rests on the record. | [`implementations/python/esoi/understanding/specification_writing/interface.py`](interface.py) | selected |
+| Rate and rewrite | `specification-writing:rate-and-rewrite` | The writer rates each record on the metric's three questions, each reason quoting the words in the record that hold it at its level, and rewrites what falls below the pass level; a rater that did not write it rates blind where much else rests on the record. | [`implementations/python/esoi/understanding/specification_writing/interface.py`](interface.py) | selected |
 | Template questions alone | `specification-writing:template-questions-alone` | The writer answers the template's field questions and stops. | no code yet |  |
 | Form check only | `specification-writing:form-check-only` | The structure check and its advisory word rules stand in for judging content. | no code yet |  |
 | Owner reads every record | `specification-writing:owner-reads-every-record` | The owner reads and corrects each record before anything is built from it. | no code yet |  |
@@ -34,11 +34,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Specification quality (`metric-specification-quality`): Ensures each specification says all its owner means and nothing else, in the fewest words from which a reader can act alone.
+- Specification quality (`metric-specification-quality`): Ensures every specification says all its owner means and nothing else, in the fewest words a reader can act on alone.
 
 ## Problems
 
-- Intent lost in its specification (`prob-intent-lost-in-specification`): A specification can pass every check of form and still misstate its owner's intent: general where it is specific, padded where it is brief, silent where a reader needs it, or adding what was not meant.
+- Intent lost in its specification (`prob-intent-lost-in-specification`): A specification can pass every check of form and still misstate its owner's intent: vague where the intent is specific, padded, silent where a reader needs it, or adding what was not meant.
 
 ## Ideals
 
