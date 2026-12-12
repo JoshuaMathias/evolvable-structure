@@ -68,6 +68,7 @@ def rate(cfg, arm, level, **kwargs):
     """A tier 1 rating: every question answered at one defined level of the metric's scale, with a reason."""
     loaded = registry.load(cfg)
     asked = tier_one.asked_for(cfg, loaded, tier_one.metric_row(loaded, METRIC))
+    kwargs.setdefault("role", "owner")   # the owner decides; a test that means a rater says role="rater"
     return tier_one.record(cfg, METRIC, arm, [(level, f"rated {level} for the test")] * len(asked), loaded=loaded, **kwargs)
 
 
@@ -549,3 +550,11 @@ def test_a_multi_question_pass_needs_a_floor_and_a_blind_second_ai_rater_counts_
     assert n == len(tier_one.asked_for(cfg, registry.load(cfg), tier_one.metric_row(registry.load(cfg), METRIC)))
     edit_implementation(cfg, "greet", description="Changed after it was rated.")
     assert any(arm == "greet" and "earlier version" in why for _, arm, why in tier_one.stopped_counting(cfg, registry.load(cfg)))
+
+
+def test_a_blind_or_rater_judgement_never_decides(cfg):
+    set_cascade(cfg, "idea [kind=idea | scale=default; pass: 0.75; floor: 0.5] > whole [sample=full | real=no | gate=all-pass]")
+    rate(cfg, "greet", 0.75, judge="ai", by="the AI acting as owner")
+    rate(cfg, "greet", 0, judge="ai", role="rater", by="a second AI, blind", blind=True)
+    rate(cfg, "greet", 0, judge="ai", role="rater", by="an AI rater")
+    assert tier_one.counted(cfg, METRIC, "greet")[0]["score"] == "0.75" and tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]

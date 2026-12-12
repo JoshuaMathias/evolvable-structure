@@ -285,7 +285,9 @@ def current_rows(config, loaded, metric_id: str, arm: str) -> Tuple[List[Dict[st
 
 
 def newest_that_counts(config, rows: List[Dict[str, str]], person: bool) -> Optional[Dict[str, str]]:
-    """The newest verified person's row, else (unless a person is required) the newest AI row."""
+    """The newest verified person's row, else (unless a person is required) the newest AI row, among the owner's judgements: a rater's
+    judgement is an assessment the owner weighs, and a blind rating is a reliability test, so neither decides."""
+    rows = [r for r in rows if provenance.is_owner(r) and r.get("blind") != "yes"]
     people = [r for r in rows if provenance.is_person(r) and verified(config, r)[0]]
     machines = [] if person or provenance.person_required(config) else [r for r in rows if provenance.judge_of(r) == "ai"]
     return (people or machines or [None])[-1]
