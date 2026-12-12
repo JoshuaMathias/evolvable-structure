@@ -68,6 +68,7 @@ A value means the same in every area. The base says what each value represents; 
 ## Cheap and honest
 
 - Rate as you write. Rewrite first when you already see the fault.
+- A rating exists to improve the specification, not to be kept fresh. The reasons name what holds a record down: fix that at once, whatever the level, and rate again only to check the fix. A stale rating never justifies leaving a known fault.
 - A writer is lenient with its own record: where much else rests on a record (a top intent, a shared metric or scale), a rater that did not write it rates it blind.
 - You rate as the owner of the record's own intent; that is assumed, so say which intent only when you rate from a parent intent's
   perspective. A person's rating overrides an AI's, then a parent intent's perspective overrides a child's (principle 10), then the
