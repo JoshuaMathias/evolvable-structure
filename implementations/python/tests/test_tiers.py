@@ -601,3 +601,13 @@ def test_an_ais_explicit_choice_cannot_get_past_a_persons_blind_no(cfg):
     assert not allowed and "only a person's judgement lifts" in why
     tier_one.choose(cfg, METRIC, "greet", "keep it, having read the blind no", judge="human", by="the owner", evidence="decision d-7")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]
+
+
+def test_an_owners_choice_that_names_a_second_ais_dissent_answers_it(cfg):
+    set_cascade(cfg, "idea [kind=idea | scale=default; pass: 0.75; floor: 0.5] > whole [sample=full | real=no | gate=all-pass]")
+    rate(cfg, "greet", 0.75, judge="ai", by="the AI acting as owner")
+    rate(cfg, "greet", 0.25, judge="ai", role="rater", by="a second AI", blind=True)
+    tier_one.choose(cfg, METRIC, "greet", "keep it", judge="ai", by="the AI acting as owner")
+    assert not tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]                         # a choice that does not name it answers nothing
+    tier_one.choose(cfg, METRIC, "greet", "keep it", judge="ai", by="the AI acting as owner", answering="a second AI: the gap it names is a detail")
+    assert tiers.tier_allowed(cfg, SOLUTION, 2, "greet")[0]

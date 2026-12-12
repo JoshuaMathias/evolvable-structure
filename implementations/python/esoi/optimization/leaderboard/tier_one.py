@@ -240,7 +240,7 @@ def default_role(judge: str, blind: bool) -> str:
 
 
 def choose(config, metric_id: str, arm: str, reason: str, judge: str = "ai", by: str = "", today: Optional[datetime.date] = None, loaded=None,
-           evidence: str = "", role: str = "owner") -> Dict[str, str]:
+           evidence: str = "", role: str = "owner", answering: str = "") -> Dict[str, str]:
     """Record the intent owner's explicit choice of an implementation at tier 1: a decision with its reason, not a rating (it claims no
     likelihood). Only the owner role decides; a person's choice overrides an AI's."""
     from esoi.structure.intent_registry import registry as registry_module
@@ -261,6 +261,8 @@ def choose(config, metric_id: str, arm: str, reason: str, judge: str = "ai", by:
              and answered_on_scale(config, loaded, metric, r)]
     if blind and not rating_scale.passes(scale_of(config, metric), answers_of(config, metric, blind[-1]))[0] and not note.startswith(OVERRIDES):
         note = f"{OVERRIDES} (a blind rating by {blind[-1].get('by', '')} that does not pass): {note}"
+    if answering.strip():   # it names the blind rating it answers, which is what lifts a second AI's dissent (``answered``)
+        note = f"{ANSWERS} {answering.strip()}; {note}"
     row = dict(date=(today or datetime.date.today()).isoformat(), metric_id=metric_id, impl=arm, score="", answers="",
                judge=provenance.judge_of(dict(judge=judge)), by=by, note=note, record_sha=record_sha(rated), evidence=evidence,
                role=role, decision=CHOOSE, blind="")

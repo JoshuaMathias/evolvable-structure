@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.14.0 (2026-12-12)
+
+Skill commit 2f1a938, template version 7. Tier 1 rates on scales whose every value is defined (construct, object, domain, levels, pass and floor), never a bare number; approved by the owner's /joshua review. Callers of `record_tier_one` now pass one `(level, reason)` per question instead of a score.
+
+- `esoi.tier_one_choose(..., answering=...)` lets an owner's choice name the blind rating it answers.
+
 - **Fifth /joshua review (2026-12-12).** A blind dissent is lifted only by an answer: a person's only by a person's judgement, a second AI's by an owner re-rating that names it (`esoi.record_tier_one(..., answering=...)`) or a person's judgement; re-recording the same levels lifts nothing, and an explicit choice is held the same way (an AI's choice never gets past a person's blind dissent; a choice over a failing blind rating is marked as overriding it). A blind rating must name who rated it. With only raters' or blind ratings, tier 1 says no owner's judgement counts yet. Agreement reports no interval below ten comparisons.
 
 - **Fourth /joshua review (2026-12-12).** A person's rating with no role is the owner's, so the documented `judge="human"` override counts. A newer blind rating on the other side of the pass level holds tier 1 until the owner rates again or chooses (`tier_one.blind_dissent`, S63). Reliability is pooled by scale, a person's blind ratings apart from a second AI's (consistency between models), and stays untested below ten human comparisons (`tier_one.pooled_agreement`). The remembered gate state uses the library's own test for external code paths, includes the per-case log, and reads untracked files by size and time. This repository's solution-relevance metric is re-rated 0.33 by its owner, answering the blind rating: a return-everything arm could win its balanced score.
