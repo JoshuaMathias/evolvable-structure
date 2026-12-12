@@ -30,8 +30,8 @@ SUMMARIES = {
     "S63": "Advisory: a rating scale makes the distinctions selection needs. Implementations of one solution whose tier 1 ratings answer every "
            "question at the same level are not told apart by the scale; how many levels a scale has is chosen by the distinctions between the "
            "implementations it must choose between, the fewest that separate them, not by a fixed count. Its anchors also hold raters "
-           "together: where people overrode the AI's ratings, they chose the AI's level on at least half of the questions compared (waive "
-           "as the metric id).",
+           "together: a person's blind ratings agree with the AI's at a quadratic weighted kappa of at least 0.4 once ten questions are "
+           "compared (waive as the metric id).",
     "S62": "Advisory: metric recursion stops at the skill's default (principle 4). The metric of a solution that calls a model is checked, by a "
            "metric's metric (a `metrics.csv` row naming it in `measures_metric_ids`, one tier 1 stage the intent owner rates) or a validity arm; "
            "a metric's metric has no tier above 1 and names existing metrics, each rated by the owner; the metric of a solution that calls no "
@@ -109,10 +109,6 @@ def unknown_parts(ctx: Context, stages: list, component: str) -> List[str]:
     return [f"lead-on names part {n}, which is not a circumstance of {component} (circumstances.csv)" for n in named if n not in known]
 
 
-AGREEMENT_EVIDENCE = 6   # questions compared before agreement says anything (two overridden ratings of three questions)
-AGREEMENT_FLOOR = 0.5    # below half the questions at the same level, the anchors do not hold raters together
-
-
 def archived_selected(ctx: Context) -> List[str]:
     """S33 lines for each solution whose ``selected`` names an archived implementation."""
     from esoi.structure.intent_registry.records import is_archived
@@ -133,10 +129,11 @@ def run(ctx: Context) -> list:
         ctx.advisory.extend(f"S63 {mid}: {', '.join(arms)} are answered at the same level on every question, so its scale cannot choose "
                             "between them; if they differ in a way that matters, define a level that separates them"
                             for mid, arms in tier_one.undistinguished(ctx.config, ctx.registry) if not ctx.waived("S63", mid))
-        ctx.advisory.extend(f"S63 {mid}: people's overrides chose the AI's level on {same} of {total} questions, so its anchors leave raters "
-                            "choosing differently; rewrite the levels so each describes the whole construct unmistakably"
-                            for mid, (same, total) in tier_one.agreement(ctx.config).items()
-                            if total >= AGREEMENT_EVIDENCE and same / total < AGREEMENT_FLOOR and not ctx.waived("S63", mid))
+        ctx.advisory.extend(f"S63 {mid}: a person's blind ratings agree with the AI's at weighted kappa {kappa:g} over {n} questions, below "
+                            f"{tier_one.KAPPA_FLOOR:g}, so its anchors leave raters choosing differently; rewrite the levels so each describes the "
+                            "whole construct unmistakably"
+                            for mid, (kappa, n) in tier_one.agreement(ctx.config, ctx.registry).items()
+                            if kappa is not None and n >= tier_one.KAPPA_EVIDENCE and kappa < tier_one.KAPPA_FLOOR and not ctx.waived("S63", mid))
     if not ctx.config.is_disabled("S62"):
         from esoi.optimization.leaderboard import metric_recursion
         ctx.advisory.extend(f"S62 {mid}: {note}" for mid, note in metric_recursion.notes(ctx.config, ctx.registry) if not ctx.waived("S62", mid))
@@ -147,6 +144,8 @@ def run(ctx: Context) -> list:
         from esoi.optimization.leaderboard import rating_scale
         bad.extend(f"S32 metrics.csv {mid}: stage {st.name}'s scale does not define its values: {why}"
                    for st in stages if st.idea and (why := rating_scale.problem(st.scale, ctx.config.root)))
+        bad.extend(f"S32 metrics.csv {mid}: stage {st.name} rates on levels, so its bar is a level: write `pass: <level>` in its scale, not "
+                   "min-pass-rate" for st in stages if st.idea and st.min_pass_rate is not None)
         component, selected = next(iter(ctx.harness_arms(metric.get("command", ""))), ("", ""))   # the command names the selected arm
         if errors or not stages or component not in ctx.history:
             continue

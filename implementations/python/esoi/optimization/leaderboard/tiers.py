@@ -184,24 +184,26 @@ def stage_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
 
 
 def tier_one_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
-    """Tier 1: the counted rating clears the idea stage's floor (with none, only a person's explicit choice, a rating of 1, passes); else a
-    higher tier that passed overrides it."""
-    from esoi.optimization.leaderboard import provenance, tier_one
+    """Tier 1: the owner's explicit choice (a decision with its reason), or the counted rating's score reaching the scale's ``pass`` level on
+    balance; else a higher tier that passed overrides it. Where a person is required (``by=human`` on the stage, or ``[tier_one] owner =
+    "human"``), only a person's decision in the owner role counts, and no result stands in for it."""
+    from esoi.optimization.leaderboard import provenance, rating_scale, tier_one
     stage = c.stages[index]
     person = stage.by == "human" or provenance.person_required(c.config)   # the gate needs a person's decision, not an AI's
     if stage.by == "human":
         provenance.checked(c.config, "by=human on a tier 1 stage")
-    rating, why = tier_one.counted(c.config, c.metric.get("metric_id", ""), arm, c.loaded, person)
+    metric_id = c.metric.get("metric_id", "")
+    choice = tier_one.chosen(c.config, metric_id, arm, c.loaded, person)
+    if choice is not None:
+        return True, f"the owner chose it ({provenance.judge_of(choice)}: {choice.get('note', '')})"
+    rating, why = tier_one.counted(c.config, metric_id, arm, c.loaded, person)
     if rating is not None:
-        value = float(rating.get("score") or 0)
-        decides = provenance.decides(c.config, rating, person)[0]
-        explicit = decides and value >= 1   # the owner's explicit choice, an AI's or (when required) a person's
-        if (stage.min_pass_rate is not None and value >= stage.min_pass_rate and (decides or not person)) or explicit:
-            return True, ""
-        if person and not decides:
-            return False, "a person's decision in the owner role is required, and the rating that counts is not one"
-        why = (f"its tier 1 score {value:g} ({rating.get('judge')}) is below {stage.min_pass_rate:g}" if stage.min_pass_rate is not None else
-               "the idea stage writes no min-pass-rate, so only the owner's explicit choice (a rating of 1 in the owner role) passes it")
+        if person and not provenance.decides(c.config, rating, person)[0]:
+            why = "a person's decision in the owner role is required, and the rating that counts is not one"
+        else:
+            met, why = rating_scale.passes(tier_one.scale_of(c.config, c.metric), float(rating.get("score") or 0))
+            if met:
+                return True, ""
     if person:   # a required person's decision is not stood in for by results
         return False, why
     higher = next((i for i in range(index + 1, len(c.stages)) if c.tiers[i] and c.tiers[i] > 1 and not c.stages[i].unrun
@@ -209,6 +211,30 @@ def tier_one_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
     if higher is not None:
         return True, f"overridden by {c.stages[higher].name} (tier {label(c.tiers[higher])}), which passed"
     return False, why
+
+
+def validity(config, solution_id: str, today: Optional[datetime.date] = None) -> Tuple[Optional[float], int]:
+    """``(Spearman's rho, implementations compared)`` between each implementation's tier 1 score and the highest tier above tier 1 it went on to
+    pass: whether tier 1 predicted what the built implementations showed (predictive validity). ``None`` below three implementations with both,
+    or with no variation: then tier 1's validity is untested for this solution."""
+    from esoi.optimization.leaderboard import tier_one
+    c, _ = load_cascade(config, solution_id, today)
+    if c is None:
+        return None, 0
+    metric_id = c.metric.get("metric_id", "")
+    scores: List[float] = []
+    reached: List[float] = []
+    for arm in sorted({(r.get("implementation_id") or "").rsplit(":", 1)[-1].strip() for r in c.loaded.implementations
+                       if r.get("solution_id") == solution_id}):
+        rating, _ = tier_one.counted(config, metric_id, arm, c.loaded)
+        if rating is None or resolve(c.loaded, solution_id, arm)[1]:
+            continue
+        status = status_of(c, arm)
+        above = [t for name, t, how in status.stages if t and t > 1 and how.startswith("passed")]
+        scores.append(float(rating.get("score") or 0))
+        reached.append(float(max(above, default=1)))
+    from esoi.optimization.leaderboard.rating_scale import spearman
+    return spearman(scores, reached), len(scores)
 
 
 def walk(c: Cascade, arm: str) -> TierStatus:

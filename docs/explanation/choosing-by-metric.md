@@ -158,36 +158,34 @@ a number by ratings or weights. It evaluates ideas before anything is built; lik
 gate.
 
 **No number without a defined meaning.** This holds wherever a judgement becomes a number: a tier 1 rating, an expert review's level,
-a rating in a findings file (rule S60), a public evidence grade. Nobody, an AI least of all, writes a rating as a bare number. The metric's `scale` defines
-every value a rating can take: `default` (ESOI's five levels for a "How likely would ..." question), a CSV of `value,meaning` rows,
-or text that writes `<value> means <meaning>` for each value. Each question is answered with one defined level and a reason, and
-the number is computed from the levels (`esoi.optimization.leaderboard.rating_scale`). A scale that defines no values is rule S32's
-finding, and a recorded rating that is a bare number, or a level the scale does not define, never counts.
+a rating in a findings file (rule S60), a public evidence grade. Nobody, an AI least of all, writes a rating as a bare number. The
+metric's `scale` states what is judged and defines every value a rating can take; each question is answered with one defined level and
+a reason, and the number is computed from the levels by their rank (0 for the worst, 1 for the best, in the scale's stated direction),
+weighted by the metric's own questions (`esoi.optimization.leaderboard.rating_scale`). A recorded rating that is a bare number, a level
+the scale does not define, or answers to other questions or weights than the metric's own, never counts.
 
-| Level (`scale=default`) | Meaning |
+A scale is `;`-separated parts, read exactly or not at all: `construct:`, `object:`, `domain:`, `levels because:` (why this many levels),
+`direction:`, one `<value> means <meaning>` per level, `n/a means <...>` for the unscored answer "the domain says too little to judge",
+`questions: <question> = <weight>, ...` with `weights because:` (or `questions: cases`, one equally weighted question per case of the
+metric's component; without either, ESOI's default questions apply: half the weight on the metric's purpose, half shared by the
+solution's problems and ideals), and `pass: <level>`. `default` and `metric-fit` are named scales, and a named scale may add parts
+(`scale=default; pass: 0.75`). The `default` levels, for a "How likely would ..." question about an implementation's specification:
+
+| Level | Meaning |
 |---|---|
-| 0 | It certainly would not: something in its specification rules it out. |
-| 0.25 | Unlikely: its specification gives more reasons it would fail than succeed. |
-| 0.5 | As likely as not: its specification gives no reason either way, or equal reasons each way. |
-| 0.75 | Likely: its specification gives more reasons it would succeed than fail, and nothing rules it out. |
-| 1 | It certainly would: its specification commits to exactly this, and nothing stands in the way. |
+| 0 | Its specification leaves out or contradicts what the question names: nothing in it would bring that about. |
+| 0.25 | Its specification touches what the question names only in part or in passing, with no mechanism for the rest. |
+| 0.5 | Its specification gives a plausible mechanism for what the question names, but a major part of it is left open. |
+| 0.75 | Its specification gives a concrete mechanism for every part of what the question names, and only details are left open. |
+| 1 | Its specification gives a concrete mechanism for every part of what the question names and shows, within the domain, why it works. |
+| n/a | Not scored: the records in the domain say too little about what the question names to judge it. |
 
-**Every rating has a scope, and every level covers all of it.** A scale states what psychometrics asks of a rating scale, before its
-levels: `construct: <the quality judged>; object: <what one rating is of>; domain: <what evidence counts and what is out of bounds>;`
-(or `construct`, `object` and `domain` rows in a CSV). Each level is then an anchor that describes the whole construct at that level for
-the object, not one facet of it, so two raters reading the same level picture the same overall state. A scale with no construct is
-refused; one with no object or domain is rule S32's finding.
-
-| Psychometrics expects | Where ESOI specifies it |
-|---|---|
-| Construct definition | `construct:` in the scale |
-| Object of measurement | `object:` in the scale |
-| Content domain | `domain:` in the scale (and the brief, which shows the rater exactly that evidence) |
-| Anchored levels, holistic | every value with a meaning written for the whole construct; no other value accepted |
-| Rater instructions | the brief: scope, every level, one level and a reason per question, never another number |
-| Granularity | the fewest levels that separate the implementations selection must choose between (S63) |
-| Reliability | `tier_one.agreement`: how often people's overrides chose the AI's level, question by question (S63 below half) |
-| Validity | the cascade: tier 1 is the prediction, and the tiers above test it on the implementation; a passed higher tier overrides it |
+**Passing tier 1 is a defined level or a decision, never a free number.** The stage passes when the weighted answers reach the scale's
+`pass:` level on balance (the bar is a level, so its meaning is that level's meaning), or when the intent owner records an explicit
+choice: `esoi.tier_one_choose(cfg, metric_id, arm, reason, ...)`, a decision with its reason that claims no likelihood. An idea stage with
+`min-pass-rate` is rule S32's finding. A metric's metric rates on the `metric-fit` scale: construct validity (coverage of the
+solution's purpose, resistance to being won without doing the job, representative cases), its domain including the status of the
+metric's runs, four levels and a pass at "valid in design but not yet shown".
 
 **How many levels a scale has is chosen, not fixed.** The right number is the fewest that separate the implementations the metric
 must choose between. Too few, and implementations that differ land on one level, so the rating cannot choose; too many, and the levels

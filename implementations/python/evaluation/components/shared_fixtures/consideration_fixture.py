@@ -25,7 +25,7 @@ budget = 6000
 [[consider.records]]
 file = "registry/findings.csv"
 kind = "finding"
-scale = "scope: whether the candidate should be adopted for the solution, all that is known about it taken together; 0 means reject it; 0.5 means measure it on our cases first; 1 means adopt it"
+scale = "construct: whether the candidate should be adopted for the solution, all that is known about it taken together; object: one candidate for one solution; domain: the finding's text and the solution's recorded results; levels because: three levels are the three decisions a finding can lead to; 0 means reject it; 0.5 means measure it on our cases first; 1 means adopt it"
 '''
 
 INTENT = ["intent_id", "name", "vision_statement", "implements", "opportunities", "solution_coherence", "solution_diagram"]

@@ -1,147 +1,236 @@
-"""A rating scale whose every value is defined, and ratings given as answers on it (the skill's principle 10: "the meaning of every rating value
-must be specified"; the owner, 2026-12-12: an AI never gives a number whose meaning the metric does not define).
+"""Rating scales whose every value is defined, and ratings given as answers on them (the skill's principle 10: "the meaning of every rating value
+must be specified"; the owner, 2026-12-12: no number whose meaning the metric does not define, ever given directly).
 
-Wherever a judgement becomes a number (a tier 1 rating, a judged case, a graded piece of evidence), the number is never written directly. The
-metric names a scale, and each answer is one of the scale's levels with a reason:
+A scale states what psychometrics asks of a rating scale, then its levels, as ``;``-separated parts, each part one of:
 
-* ``default``: ESOI's five levels for a "How likely would ..." question (``DEFAULT``, scope ``DEFAULT_SCOPE``), a starting point only.
-* a path to a CSV file, relative to the project root, with ``value,meaning`` rows;
-* or text that defines each value in the form ``<value> means <meaning>``, separated by ``;`` (as a metric's ``scale=`` usually is).
+* ``construct: <the quality judged>``, ``object: <what one rating is of>``, ``domain: <what evidence counts and what is out of bounds>``;
+* ``levels because: <why this many levels: the distinctions between implementations that each boundary changes in selection>``;
+* ``direction: higher is better`` (the default) or ``direction: lower is better``;
+* ``<value> means <the whole construct at that level, for the object>``, one per value (an anchor), and ``n/a means <...>`` for the
+  unscored answer "the domain says too little to judge", which no score counts;
+* ``questions: <question> = <weight>, <question> = <weight>`` with ``weights because: <why those weights>``, when the metric rates its own
+  questions, or ``questions: cases`` for one equally weighted question per case of the metric's component (otherwise ESOI's default
+  questions apply, ``DEFAULT_QUESTIONS_BECAUSE``);
+* ``pass: <value>``: the level the weighted answers must reach on balance for the stage to pass (a defined level, never a free number).
 
-A scale that defines fewer than two values defines nothing a number can be read against, and is refused. Every rating has a scope (the owner,
-2026-12-12), written as what psychometrics asks of a rating scale:
+The same parts can be rows of a CSV (``value,meaning``: ``construct``, ``object``, ... or a number). ``default`` is ESOI's scale for a
+"How likely would ..." question about an implementation's specification (``DEFAULT_SPEC``); ``metric-fit`` is the scale for a metric's metric
+(``METRIC_FIT_SPEC``). A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
 
-* ``construct``: the quality judged (what the number is a measure of);
-* ``object``: what one rating is of (one implementation, one dimension of one project);
-* ``domain``: what evidence the rater may use and what is out of bounds;
-* and the levels, each an anchor that describes the whole construct at that level for the object (holistic), not one facet of it.
-
-Write them as ``construct: ...; object: ...; domain: ...;`` before the levels (or ``construct``, ``object`` and ``domain`` rows in a CSV). A
-scale with none is refused; one written before these parts existed (a ``scope:`` or the text before its first value) reads as its construct,
-and ``problem`` (rule S32) asks for the object and the domain. Reliability is read from the ratings people override (``agreement`` in
-``tier_one``); validity is what the tiers above test, since a passed higher tier overrides tier 1.
-
-How many levels a scale has is a decision of the metric, made by what selection needs (the owner, 2026-12-12): the fewest levels that
-separate the implementations it must choose between. Too few, and implementations that differ land on one level, so the rating cannot
-choose; too many, and the levels claim a precision no rater applies reliably, so the score carries noise. ``ties`` finds the first case in the
-ratings themselves: implementations of one solution answered at the same level on every question, which is where a level needs splitting. ``answer`` checks one answer, and
-``score`` turns the answers into the number, each level placed on 0 to 1 by its position between the lowest and highest defined value and
-weighted as the question says, so the number is always computed from defined levels and their reasons are kept beside it."""
+How many levels: the fewest that separate the implementations selection must choose between (the owner, 2026-12-12). Too few and
+implementations that differ share a level; too many and the levels claim a precision no rater applies reliably. ``ties`` finds the first in the
+ratings. A score is computed, never given: each answer's level is placed by its rank among the scale's levels (0 for the worst, 1 for the best,
+in the stated direction), so no spacing is claimed that the levels do not define, and the questions' declared weights combine them."""
 from __future__ import annotations
 
 import csv
+import math
 import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
 DEFAULT_NAME = "default"
-DEFAULT_CONSTRUCT = ("how likely the implementation brings about the whole of what the question names (the metric's purpose, a problem solved or "
-                     "an ideal reached) for the solution it implements")
-DEFAULT_OBJECT = "one implementation of the solution, as its specification describes it, before it is built or run"
-DEFAULT_DOMAIN = ("the records the brief shows (the intent, the solution with its problems and ideals, the record rated, the metric); not results, "
-                  "code or anything outside the brief")
-DEFAULT_SCOPE = f"{DEFAULT_CONSTRUCT}; object: {DEFAULT_OBJECT}; domain: {DEFAULT_DOMAIN}"
-DEFAULT: Dict[float, str] = {
-    0.0: "It certainly would not: taken as a whole, its specification rules out what the question names.",
-    0.25: "Unlikely: taken as a whole, its specification gives more reasons it would fall short of what the question names than reach it.",
-    0.5: "As likely as not: taken as a whole, its specification gives no reason either way, or equal reasons each way.",
-    0.75: "Likely: taken as a whole, its specification gives more reasons it would reach what the question names than fall short, and "
-          "nothing rules it out.",
-    1.0: "It certainly would: its specification commits to the whole of what the question names, and nothing stands in the way.",
-}
-SCOPE = re.compile(r"^\s*scope\s*:\s*([^;]+)", re.I)
-PART = re.compile(r"(?:^|;)\s*(construct|object|domain)\s*:\s*([^;]+)", re.I)
+METRIC_FIT_NAME = "metric-fit"
+NOT_APPLICABLE = "n/a"
+NUMBER = re.compile(r"^-?\d+(?:\.\d+)?$")
+LEVEL = re.compile(r"^(?:a\s+)?(-?\d+(?:\.\d+)?|n/a)\s+means\s+(.+)$", re.I | re.S)
+KEYED = re.compile(r"^(construct|object|domain|levels because|direction|questions|weights because|pass|scope)\s*:\s*(.+)$", re.I | re.S)
 PARTS = ("construct", "object", "domain")
-DEFINED = re.compile(r"(?:^|;)\s*(?:a\s+)?(-?\d+(?:\.\d+)?)\s+means\s+([^;]+)", re.I)
+
+DEFAULT_SPEC = (
+    "construct: how fully, judged from its specification, the implementation provides for the whole of what the question names (the metric's "
+    "purpose, a problem solved or an ideal reached) for the solution it implements; "
+    "object: one implementation of the solution, as its specification describes it, before it is built or run; "
+    "domain: the records the brief shows (the intent, the solution with its problems and ideals, the record rated, the metric), and not results, "
+    "code, run status or anything outside the brief; "
+    "levels because: five levels separate what changes which implementation is worth building first: nothing provided, a part provided, a "
+    "plausible whole with a major part open, a concrete whole with details open, and a concrete whole with its working shown, and a finer split "
+    "is a precision a reading of a specification does not support; "
+    "direction: higher is better; "
+    "0 means its specification leaves out or contradicts what the question names: nothing in it would bring that about; "
+    "0.25 means its specification touches what the question names only in part or in passing, with no mechanism for the rest; "
+    "0.5 means its specification gives a plausible mechanism for what the question names, but a major part of it is left open; "
+    "0.75 means its specification gives a concrete mechanism for every part of what the question names, and only details are left open; "
+    "1 means its specification gives a concrete mechanism for every part of what the question names and shows, within the domain, why it works; "
+    "n/a means the records in the domain say too little about what the question names to judge it")
+
+METRIC_FIT_SPEC = (
+    "construct: how validly the metric measures what its solution needs: the whole of the solution's purpose covered, resistant to being won "
+    "without doing the job, and on cases like the ones the solution meets; "
+    "object: one metric record, with its cascade, cases, case sources and the status of its stages; "
+    "domain: the metric record, its solution's records, its cascade and the recorded status and counts of its runs, and not the implementations' "
+    "code or anything outside the brief; "
+    "levels because: four levels separate what changes whether a metric can be trusted to choose: invalid, valid in part, valid in design "
+    "but not yet shown, and valid in design and shown on its own cases, and a finer split is a precision a reading of a metric does not support; "
+    "direction: higher is better; "
+    "0 means the metric measures something other than what the question names, or can be won without doing the job; "
+    "0.33 means it measures part of what the question names, and a major part is missing or can be won without doing the job; "
+    "0.67 means its design covers the whole of what the question names and resists being won, but no recorded run yet shows it on cases "
+    "like the ones the solution meets; "
+    "1 means its design covers the whole of what the question names, resists being won, and recorded runs show it on cases like the ones the "
+    "solution meets; "
+    "n/a means the records in the domain say too little about what the question names to judge it; "
+    "questions: Does the metric cover the whole of what its solution's purpose asks? = 0.4, "
+    "Can an implementation score well on it without doing the solution's job? = 0.3, "
+    "Are its cases like the ones the solution meets? = 0.3; "
+    "weights because: coverage weighs most because a metric that misses part of the purpose chooses wrongly whatever else holds, while resistance "
+    "to gaming and representative cases weigh equally because each alone lets a wrong implementation win; "
+    "pass: 0.67")
+
+DEFAULT_QUESTIONS_BECAUSE = ("the purpose question carries half the weight because the metric's purpose is what selection serves; the other "
+                             "half is shared equally by the solution's problems and ideals, which no record ranks against each other")
+NAMED = {DEFAULT_NAME: DEFAULT_SPEC, METRIC_FIT_NAME: METRIC_FIT_SPEC}
 
 
 class ScaleError(ValueError):
-    """A scale that does not define its values, or an answer that is not one of them."""
+    """A scale that does not define what it must, or an answer that is not one of its levels."""
 
 
 @dataclass(frozen=True)
 class Scale:
-    levels: Tuple[Tuple[float, str], ...]   # (value, meaning), lowest first
+    levels: Tuple[Tuple[float, str], ...]   # (value, meaning), worst first in the stated direction
     source: str = DEFAULT_NAME
-    construct: str = DEFAULT_CONSTRUCT      # the quality judged
-    object: str = DEFAULT_OBJECT            # what one rating is of
-    domain: str = DEFAULT_DOMAIN            # what evidence counts and what is out of bounds
-
-    @property
-    def scope(self) -> str:
-        """The construct, object and domain together: what every level describes the whole of."""
-        return "; ".join(f"{name}: {text}" for name, text in (("construct", self.construct), ("object", self.object), ("domain", self.domain)) if text)
-
-    def missing(self) -> List[str]:
-        return [name for name in PARTS if not getattr(self, name)]
+    construct: str = ""
+    object: str = ""
+    domain: str = ""
+    levels_because: str = ""
+    lower_is_better: bool = False
+    not_applicable: str = ""                # the meaning of n/a, or "" when the scale has none
+    questions: Tuple[Tuple[str, float], ...] = ()
+    weights_because: str = ""
+    pass_level: Optional[float] = None
 
     @property
     def values(self) -> List[float]:
         return [v for v, _ in self.levels]
 
-    def meaning(self, value: float) -> str:
-        found = next((m for v, m in self.levels if abs(v - value) < 1e-9), None)
+    @property
+    def scope(self) -> str:
+        return "; ".join(f"{name}: {text}" for name, text in (("construct", self.construct), ("object", self.object), ("domain", self.domain)) if text)
+
+    def missing(self) -> List[str]:
+        return [name for name in PARTS + ("levels because",) if not getattr(self, name.replace(" ", "_"))]
+
+    def meaning(self, value) -> str:
+        if isinstance(value, str) and value.strip().lower() == NOT_APPLICABLE:
+            if not self.not_applicable:
+                raise ScaleError("this scale defines no n/a level")
+            return self.not_applicable
+        found = next((m for v, m in self.levels if abs(v - float(value)) < 1e-9), None)
         if found is None:
-            raise ScaleError(f"{value:g} is not a value this scale defines ({', '.join(f'{v:g}' for v in self.values)})")
+            raise ScaleError(f"{value} is not a value this scale defines ({', '.join(f'{v:g}' for v in self.values)})")
         return found
 
     def position(self, value: float) -> float:
-        """A defined value placed on 0 to 1 between the lowest and the highest defined value."""
+        """A defined value placed by its rank among the levels: 0 for the worst, 1 for the best."""
         self.meaning(value)
-        low, high = self.values[0], self.values[-1]
-        return (value - low) / (high - low)
+        rank = next(i for i, (v, _) in enumerate(self.levels) if abs(v - float(value)) < 1e-9)
+        return rank / (len(self.levels) - 1)
 
     def text(self) -> str:
-        """The scale as a reader or a rater sees it: its scope, then every value and what it means for the whole of that scope."""
-        head = [f"Construct (what is judged): {self.construct}", f"Object (what one rating is of): {self.object or 'not stated'}",
-                f"Domain (what counts, what is out of bounds): {self.domain or 'not stated'}", "Levels (each describes the whole construct):"]
-        return "\n".join(head + [f"- {v:g}: {m}" for v, m in self.levels])
+        """The scale as a rater or reader sees it: what is judged, of what, from what, and every level."""
+        lines = [f"Construct (what is judged): {self.construct}", f"Object (what one rating is of): {self.object or 'not stated'}",
+                 f"Domain (what counts, what is out of bounds): {self.domain or 'not stated'}",
+                 f"Why these levels: {self.levels_because or 'not stated'}",
+                 "Levels (each describes the whole construct, worst first):"]
+        lines += [f"- {v:g}: {m}" for v, m in self.levels]
+        if self.not_applicable:
+            lines.append(f"- n/a (not scored): {self.not_applicable}")
+        if self.pass_level is not None:
+            lines.append(f"Passes when the weighted answers reach, on balance, level {self.pass_level:g}: {self.meaning(self.pass_level)}")
+        return "\n".join(lines)
+
+
+def split_parts(spec: str) -> List[str]:
+    return [p.strip() for p in spec.split(";") if p.strip()]
+
+
+def read_csv_parts(path: Path) -> List[str]:
+    with open(path, newline="", encoding="utf-8-sig") as fh:
+        rows = [r for r in csv.DictReader(fh) if (r.get("value") or "").strip()]
+    out = []
+    for r in rows:
+        value, meaning = r["value"].strip(), (r.get("meaning") or "").strip()
+        out.append(f"{value} means {meaning}" if NUMBER.match(value) or value.lower() == NOT_APPLICABLE else f"{value}: {meaning}")
+    return out
+
+
+def parse_questions(text: str) -> Tuple[Tuple[str, float], ...]:
+    found = []
+    for item in [i.strip() for i in re.split(r"(?<=\d),\s*", text) if i.strip()]:
+        question, equals, weight = item.rpartition("=")
+        if not equals or not question.strip() or not NUMBER.match(weight.strip()):
+            raise ScaleError(f"questions: {item!r} is not `<question> = <weight>`")
+        found.append((question.strip(), float(weight)))
+    return tuple(found)
 
 
 def parse(spec: str, root: Optional[Path] = None) -> Scale:
-    """The scale a metric's ``scale=`` names (see the module docstring), or ``ScaleError`` when it does not define its values."""
-    spec = (spec or "").strip()
-    if not spec or spec == DEFAULT_NAME:
-        return Scale(tuple(sorted(DEFAULT.items())), DEFAULT_NAME)
+    """The scale a metric names (see the module docstring), or ``ScaleError`` when anything in it is not read exactly."""
+    spec = (spec or "").strip() or DEFAULT_NAME
+    head, _, rest = spec.partition(";")
+    name = head.strip() if head.strip() in NAMED else ""
+    text = NAMED[name] + (f"; {rest}" if rest.strip() else "") if name else spec   # a named scale may add parts: `default; pass: 0.75`
     path = (Path(root) / spec) if root and not Path(spec).is_absolute() else Path(spec)
-    if spec.endswith(".csv") and path.is_file():
-        with open(path, newline="", encoding="utf-8-sig") as fh:
-            rows = [r for r in csv.DictReader(fh) if (r.get("value") or "").strip()]
-        named = {r["value"].strip().lower(): (r.get("meaning") or "").strip() for r in rows if not re.fullmatch(r"-?\d+(\.\d+)?", r["value"].strip())}
-        parts = {k: named[k] for k in PARTS if named.get(k)}
-        scope = named.get("scope", "")
-        found = {float(r["value"]): (r.get("meaning") or "").strip() for r in rows if re.fullmatch(r"-?\d+(\.\d+)?", r["value"].strip())}
-        source = spec
-    else:
-        found = {float(v): m.strip().rstrip(".") for v, m in DEFINED.findall(spec)}
-        parts = {k.lower(): v.strip() for k, v in PART.findall(spec)}
-        written = SCOPE.match(spec)
-        before = re.split(r"(?:^|;)\s*(?:a\s+)?-?\d+(?:\.\d+)?\s+means\s", spec, maxsplit=1, flags=re.I)[0]
-        scope = "" if parts else (written.group(1) if written else before).strip().strip(";").strip()
-        source = "the metric's scale text"
-    if any(not m for m in found.values()):
-        raise ScaleError(f"{source}: a value has no meaning written")
-    if len(found) < 2:
-        raise ScaleError("the scale defines fewer than two values: write `default`, a CSV of value,meaning rows, or `<value> means <meaning>` "
-                         "for every value")
-    construct = parts.get("construct") or scope
+    parts = read_csv_parts(path) if spec.endswith(".csv") and path.is_file() else split_parts(text)
+    source = name or (spec if spec.endswith(".csv") else "the metric's scale text")
+    keyed: Dict[str, str] = {}
+    levels: Dict[float, str] = {}
+    not_applicable = ""
+    for position, part in enumerate(parts):
+        level, key = LEVEL.match(part), KEYED.match(part)
+        if level:
+            if level.group(1).lower() == NOT_APPLICABLE:
+                not_applicable = level.group(2).strip().rstrip(".")
+                continue
+            value = float(level.group(1))
+            if value in levels:
+                raise ScaleError(f"value {value:g} is defined twice")
+            levels[value] = level.group(2).strip().rstrip(".")
+        elif key:
+            keyed[key.group(1).lower()] = key.group(2).strip()
+        elif position == 0:
+            keyed["construct"] = part   # a scale written before its parts were named: its opening text is its construct
+        else:
+            raise ScaleError(f"{part[:60]!r} is not a part a scale can have (construct, object, domain, levels because, direction, questions, "
+                             "weights because, pass, or `<value> means <meaning>`)")
+    construct = keyed.get("construct") or keyed.get("scope", "")
     if not construct:
-        raise ScaleError("the scale states no scope: write `construct: <the quality judged>; object: <what one rating is of>; domain: <what "
-                         "evidence counts and what is out of bounds>;` before its values (or those rows in a CSV), so every value can describe "
-                         "the whole of it")
-    return Scale(tuple(sorted(found.items())), source, construct, parts.get("object", ""), parts.get("domain", ""))
+        raise ScaleError("the scale states no construct: write `construct: <the quality judged>; object: <what one rating is of>; domain: <what "
+                         "evidence counts and what is out of bounds>;` before its levels")
+    if len(levels) < 2:
+        raise ScaleError("the scale defines fewer than two values: write `<value> means <meaning>` for every value")
+    if any(not m for m in levels.values()):
+        raise ScaleError("a value has no meaning written")
+    direction = keyed.get("direction", "higher is better").lower()
+    if direction not in ("higher is better", "lower is better"):
+        raise ScaleError("direction: is `higher is better` or `lower is better`")
+    lower = direction == "lower is better"
+    ordered = tuple(sorted(levels.items(), reverse=lower))
+    if "questions" in keyed and keyed["questions"].strip().lower() == "cases":
+        questions: Tuple[Tuple[str, float], ...] = (("cases", 1.0),)   # one equally weighted question per case of the metric's component
+    else:
+        questions = parse_questions(keyed["questions"]) if "questions" in keyed else ()
+    if any(w <= 0 or math.isnan(w) for _, w in questions):
+        raise ScaleError("every question's weight is a positive number")
+    pass_level = float(keyed["pass"]) if "pass" in keyed else None
+    if pass_level is not None and pass_level not in levels:
+        raise ScaleError(f"pass: {pass_level:g} is not a level the scale defines")
+    return Scale(ordered, source, construct, keyed.get("object", ""), keyed.get("domain", ""), keyed.get("levels because", ""), lower,
+                 not_applicable, questions, keyed.get("weights because", ""), pass_level)
 
 
 def problem(spec: str, root: Optional[Path] = None) -> str:
-    """What is wrong with a scale, or an empty string: values or a construct missing, or the object or the domain not stated."""
+    """What is wrong with a scale, or an empty string: anything unread, or a part psychometrics expects left unstated."""
     try:
         scale = parse(spec, root)
     except (ScaleError, ValueError) as exc:
         return str(exc)
     if scale.missing():
-        return (f"the scale states no {' and no '.join(scale.missing())}: write `object: <what one rating is of>; domain: <what evidence counts "
-                "and what is out of bounds>;` beside its construct, so a rater knows what is rated and from what")
+        return f"the scale states no {', '.join(scale.missing())}: a rater must know what is rated, from what, and why the levels are these"
+    if scale.questions and not scale.weights_because:
+        return "the scale weights its questions without `weights because:`, so the weights are numbers whose meaning nothing states"
     return ""
 
 
@@ -149,42 +238,116 @@ def problem(spec: str, root: Optional[Path] = None) -> str:
 class Answer:
     question: str
     weight: float
-    level: float
+    level: object        # a defined value, or "n/a"
     meaning: str
     reason: str
-
     scope: str = ""
+    question_id: str = ""
+
+    @property
+    def scored(self) -> bool:
+        return not (isinstance(self.level, str) and self.level.lower() == NOT_APPLICABLE)
 
     def as_dict(self) -> Dict[str, object]:
-        return dict(question=self.question, weight=self.weight, level=self.level, meaning=self.meaning, reason=self.reason, scope=self.scope)
+        return dict(question=self.question, question_id=self.question_id, weight=self.weight, level=self.level, meaning=self.meaning,
+                    reason=self.reason, scope=self.scope)
 
 
-def answer(scale: Scale, question: str, weight: float, level: float, reason: str) -> Answer:
-    """One answer: a level the scale defines and the reason for it (a number with no reason is not an answer)."""
+def level_of(value):
+    if isinstance(value, str) and value.strip().lower() == NOT_APPLICABLE:
+        return NOT_APPLICABLE
+    return float(value)
+
+
+def answer(scale: Scale, question: str, weight: float, level, reason: str, question_id: str = "") -> Answer:
+    """One answer: a level the scale defines (or n/a when it defines one) and the reason for it."""
     if not (reason or "").strip():
         raise ScaleError(f"the answer to {question!r} gives no reason for its level")
-    return Answer(question, weight, float(level), scale.meaning(float(level)), reason.strip(), scale.scope)
+    if not (weight > 0 and not math.isnan(weight)):
+        raise ScaleError(f"the weight of {question!r} is not a positive number")
+    value = level_of(level)
+    return Answer(question, float(weight), value, scale.meaning(value), reason.strip(), scale.scope, question_id or question)
 
 
-def answers(scale: Scale, asked: Sequence[Tuple[str, float]], given: Sequence[Tuple[float, str]]) -> List[Answer]:
+def answers(scale: Scale, asked: Sequence[Tuple[str, float]], given: Sequence[Tuple[object, str]], ids: Sequence[str] = ()) -> List[Answer]:
     """One answer per question asked, in order: ``given`` is ``(level, reason)`` for each."""
     if len(given) != len(asked):
         raise ScaleError(f"{len(given)} answers for {len(asked)} questions; answer every question")
-    return [answer(scale, q, w, level, reason) for (q, w), (level, reason) in zip(asked, given)]
+    ids = list(ids) or [q for q, _ in asked]
+    return [answer(scale, q, w, level, reason, qid) for (q, w), (level, reason), qid in zip(asked, given, ids)]
 
 
 def score(scale: Scale, given: Sequence[Answer]) -> float:
-    """The number the answers come to: each level's position on the scale, weighted by its question."""
-    total = sum(a.weight for a in given)
-    if not given or total <= 0:
-        raise ScaleError("no weighted answers to score")
-    return round(sum(a.weight * scale.position(a.level) for a in given) / total, 4)
+    """The number the answers come to: each scored answer's rank position, weighted by its question (weights normalized). With no scored answer
+    there is no number, and that is an error, never a zero."""
+    scored = [a for a in given if a.scored]
+    total = sum(a.weight for a in scored)
+    if not scored or total <= 0:
+        raise ScaleError("no question was answered with a scored level, so there is no number")
+    return round(sum(a.weight * scale.position(a.level) for a in scored) / total, 4)
+
+
+def passes(scale: Scale, value: float) -> Tuple[bool, str]:
+    """Whether a computed score reaches the scale's ``pass`` level on balance, and why not."""
+    if scale.pass_level is None:
+        return False, "the scale states no `pass:` level, so only the owner's explicit choice passes"
+    if value + 1e-9 >= scale.position(scale.pass_level):
+        return True, ""
+    return False, f"on balance it is below level {scale.pass_level:g} ({scale.meaning(scale.pass_level)})"
 
 
 def ties(rated: Dict[str, Sequence[Answer]]) -> List[Tuple[str, ...]]:
-    """Groups of two or more implementations (``{arm: its answers}``) answered at the same level on every question: the scale did not
-    distinguish them, so it cannot choose between them."""
+    """Groups of two or more implementations answered at the same level on every question: the scale did not distinguish them."""
     groups: Dict[Tuple, List[str]] = {}
     for arm, given in rated.items():
-        groups.setdefault(tuple((a.question, a.level) for a in given), []).append(arm)
+        groups.setdefault(tuple((a.question_id, str(a.level)) for a in given), []).append(arm)
     return [tuple(sorted(arms)) for arms in groups.values() if len(arms) > 1]
+
+
+def weighted_kappa(pairs: Sequence[Tuple[float, float]], scale: Scale) -> Optional[float]:
+    """Cohen's kappa with quadratic weights between two raters' levels on the same questions: chance-corrected agreement for ordered levels
+    (1 is perfect agreement, 0 is what chance gives). ``None`` when there is nothing to compare or no variation to correct for."""
+    if not pairs:
+        return None
+    k = len(scale.levels)
+    index = {v: i for i, (v, _) in enumerate(scale.levels)}
+    n = len(pairs)
+
+    def weight(i: int, j: int) -> float:
+        return ((i - j) ** 2) / ((k - 1) ** 2)
+
+    observed = sum(weight(index[a], index[b]) for a, b in pairs) / n
+    rows = [sum(1 for a, _ in pairs if index[a] == i) / n for i in range(k)]
+    cols = [sum(1 for _, b in pairs if index[b] == j) / n for j in range(k)]
+    expected = sum(rows[i] * cols[j] * weight(i, j) for i in range(k) for j in range(k))
+    if expected == 0:
+        return None
+    return round(1 - observed / expected, 4)
+
+
+def ranks(values: Sequence[float]) -> List[float]:
+    """Ranks from 1, ties given their average rank."""
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    out = [0.0] * len(values)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and values[order[j + 1]] == values[order[i]]:
+            j += 1
+        for m in range(i, j + 1):
+            out[order[m]] = (i + j) / 2 + 1
+        i = j + 1
+    return out
+
+
+def spearman(xs: Sequence[float], ys: Sequence[float]) -> Optional[float]:
+    """Spearman's rank correlation, or ``None`` for fewer than three pairs or no variation."""
+    if len(xs) < 3 or len(xs) != len(ys):
+        return None
+    rx, ry = ranks(xs), ranks(ys)
+    mx, my = sum(rx) / len(rx), sum(ry) / len(ry)
+    sx = math.sqrt(sum((a - mx) ** 2 for a in rx))
+    sy = math.sqrt(sum((b - my) ** 2 for b in ry))
+    if sx == 0 or sy == 0:
+        return None
+    return round(sum((a - mx) * (b - my) for a, b in zip(rx, ry)) / (sx * sy), 4)

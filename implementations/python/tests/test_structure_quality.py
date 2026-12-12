@@ -143,23 +143,25 @@ def test_the_overlap_measure_is_the_one_rules_s48_and_s49_read():
 
 
 def test_the_expert_review_is_specified_not_run():
-    reply = json.dumps({"scope": {"level": 0.33, "reason": "a/ does two jobs", "offenders": ["a/: two jobs"]},
-                        "size": {"level": 1, "reason": "every file is short", "offenders": []}})
-    parsed = expert_review.parse("Here: " + reply)
-    assert parsed["dimensions"]["scope"]["offenders"] == ["a/: two jobs"] and parsed["dimensions"]["coupling"]["score"] is None
-    assert "serious offenders" in parsed["dimensions"]["scope"]["parts"]["meaning"]      # the level's meaning is kept beside it
-    for bad in ({"scope": {"level": 0.9, "reason": "x"}}, {"scope": {"level": 1}}, {"scope": {"score": 0.9}}):
+    four = {"scope": {"level": 0.33, "reason": "a/ does two jobs", "offenders": ["a/: two jobs"]},
+            "size": {"level": 1, "reason": "every file is short", "offenders": []},
+            "coupling": {"level": 0.67, "reason": "one reach-in", "offenders": []}, "reuse": {"level": 1, "reason": "no copies", "offenders": []}}
+    parsed = expert_review.parse("Here: " + json.dumps(four))
+    assert parsed["dimensions"]["scope"]["offenders"] == ["a/: two jobs"] and parsed["dimensions"]["surface"]["score"] is None
+    assert "serious offenders" in parsed["dimensions"]["scope"]["parts"]["meaning"]       # the level's meaning is kept beside it
+    with pytest.raises(ValueError, match="left out coupling"):
+        expert_review.parse(json.dumps({k: v for k, v in four.items() if k != "coupling"}))   # a dropped dimension never raises the number
+    for bad in ({"level": 0.9, "reason": "x"}, {"level": 1}):
         with pytest.raises(ValueError):
-            expert_review.parse(json.dumps(bad)) if "score" not in bad["scope"] else expert_review.parse(json.dumps({"scope": {"level": 0.5, "reason": "x"}}))
-    assert "Never give any other number" in expert_review.prompt(project.load(structure_fixture.project("clean_exemplar")))
-    assert "em dashes" in expert_review.prompt(project.load(structure_fixture.project("clean_exemplar")))
+            expert_review.parse(json.dumps({**four, "scope": bad}))
+    text = expert_review.prompt(project.load(structure_fixture.project("clean_exemplar")))
+    assert "em dashes" in text and "Never give any other number" in text and "Construct (what is judged)" in text
     with pytest.raises(ValueError, match="needs a provider"):
         interface.ExpertScopingReview().assess(str(structure_fixture.project("clean_exemplar")))
     with pytest.raises(ValueError, match="no JSON"):
         expert_review.parse("no object here")
     module = (ROOT / "evaluation/components/score_structure_quality/impls/expert_review.py").read_text()
     assert "PAID = True" in module
-
 
 def context(root, enabled=("S54", "S55", "S56", "S57", "S58", "S59"), waived=()):
     return SimpleNamespace(root=root, config=SimpleNamespace(enabled=lambda rule: rule in enabled), waived=lambda rule, key: (rule, key) in waived, advisory=[])

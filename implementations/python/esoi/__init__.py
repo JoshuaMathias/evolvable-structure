@@ -111,6 +111,8 @@ PUBLIC: Dict[str, Tuple[str, str]] = {
     "tier_one_solution_questions": ("esoi.optimization.leaderboard.tier_one", "solution_questions"),
     "tier_one_brief": ("esoi.optimization.leaderboard.tier_one", "brief"),
     "record_tier_one": ("esoi.optimization.leaderboard.tier_one", "record"),
+    "tier_one_choose": ("esoi.optimization.leaderboard.tier_one", "choose"),
+    "tier_one_validity": ("esoi.optimization.leaderboard.tiers", "validity"),
     "read_tree": ("esoi.structure.intent_registry.intents", "read_tree"),
     "reconcile": ("esoi.optimization.keep_metric_record.metric_results", "reconcile"),
     "record_fields": ("esoi.structure.intent_registry.records", "fields"),

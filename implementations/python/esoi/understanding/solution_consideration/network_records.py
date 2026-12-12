@@ -9,7 +9,8 @@ by a candidate that matches one of the solution's implementations. Nothing is gu
     solution = "solution_id"         # default: solution_id, solution_ids or solution when the file has one
     candidate = "candidate"          # default: candidate when the file has one
     results = "results_ref"          # optional: a column that cites recorded results (else the row's text must name the results log)
-    scale = "scope: ...; 0 means ...; 1 means ..."   # needed when a rating, score, confidence or probability column holds numbers:
+    scale = "construct: ...; object: ...; domain: ...; levels because: ...; 0 means ...; 1 means ..."   # needed when a column whose name
+                                     # holds rating, score, confidence, probability or likelihood holds numbers:
                                      # it defines every value they may take (esoi.optimization.leaderboard.rating_scale; rule S60)
 
 A file named on the command line (``--with FILE``) is read the same way with the defaults, its kind taken from its name.
@@ -71,7 +72,7 @@ def read_file(root: Path, spec: Mapping[str, Any]) -> Optional[RecordFile]:
         solution_column=str(spec.get("solution") or next((c for c in SOLUTION_COLUMNS if c in header), "")),
         candidate_column=str(spec.get("candidate") or next((c for c in CANDIDATE_COLUMNS if c in header), "")),
         results_column=str(spec.get("results") or ""), rows=rows, scale=str(spec.get("scale") or ""),
-        rating_columns=[c for c in header if c.strip().lower() in RATING_COLUMNS])
+        rating_columns=[c for c in header if any(word in c.strip().lower() for word in RATING_COLUMNS)])
 
 
 def declared(config, extra: Sequence[str] = ()) -> List[RecordFile]:

@@ -1,24 +1,25 @@
 """Tier 1 of cascading conditionals (the skill's principles 4 and 10): rating an implementation before it is built, from its specification.
 
-Tier 1 needs no implementation. ESOI's default questions (``questions``) put half the weight on the purpose of the metric and share the other
-half among the problems and ideals the solution links to. No one, AI or person, writes the number: each question is answered with one level of
-the metric's scale, a scale whose every value is defined (``rating_scale``; ``scale=default`` is ESOI's five levels), and a reason, and the
-score is computed from those levels. A rating keeps every answer, its level's meaning and its reason. It is
-the intent owner's perspective with the full specification in view (``brief`` assembles it). In most work an AI acts as the intent owner;
-the owner, AI or person, can carry tier 1 out by explicit choice (every answer at the scale's top level, in the ``owner`` role), and a person
-can override any of it.
+Tier 1 needs no implementation. The metric owns its questions and their weights: the questions its idea stage's scale declares (with a reason
+for the weights), the component's cases when the scale says ``questions: cases``, else ESOI's default questions (half the weight on the
+metric's purpose, half shared by the problems and ideals the solution links to, ``rating_scale.DEFAULT_QUESTIONS_BECAUSE``). No one, AI or
+person, writes the number: each question is answered with a level the scale defines (``rating_scale``) and a reason, and the score is computed
+from them. A rating that answers other questions or weights than the metric's own does not count.
 
-Ratings live in ``tier_one_ratings.csv`` beside the results log, one row per rating with whose judgement it is (``provenance``: ``judge``
-``ai`` or ``human``, ``role`` ``owner`` or ``rater``, ``by``, ``evidence``) and the digest of the record rated (``record_sha``). A person's
-rating is an override: kept beside the AI's, never over it, and the newest person's rating counts over any AI rating. A rating counts only while the record it rated is unchanged, so editing an implementation's fields calls
-for a new rating. ``corrections`` pairs each person's rating with the AI rating it corrected; ``brief`` shows them for the same metric, so
-the next AI judgement learns from them.
+Tier 1 passes in one of two ways, never by a free number: the score reaches the scale's ``pass`` level on balance, or the intent owner records
+an explicit choice (``choose``: a decision with its reason, not a rating). In most work an AI acts as the intent owner; a person can override
+any of it. A higher tier that passed overrides tier 1 too.
+
+Ratings and choices live in ``tier_one_ratings.csv`` beside the results log, one row each with whose judgement it is (``provenance``: ``judge``
+``ai`` or ``human``, ``role`` ``owner`` or ``rater``, ``by``, ``evidence``), the digest of the record rated (a rating counts only while that
+record is unchanged), and every answer with its level's meaning, its reason and the scale's scope. A person's rating counts over an AI's.
+``corrections`` pairs a person's answers with the AI's they corrected, question by question, and ``brief`` shows them so the next AI rating
+learns from them. Reliability is ``agreement``: chance-corrected agreement (quadratic weighted kappa) between the AI's levels and a person's
+``blind`` rating of the same record, made without seeing the AI's answers; an override made after seeing them is a correction, not a test of
+the scale.
 
 The rated record is the implementation (``<solution>:<arm>`` in ``implementations.csv``), or, for a metric's metric (``measures_metric_ids``),
-the metric being evaluated: its arms are metric ids, and the owner's ratings choose among a solution's alternative metrics.
-
-A person's rating counts when it names who and where their words are; a program whose gate must not take a written claim on trust names a
-verifier that checks the evidence at its source (``[tier_one] verifier``), and then a person's rating it refuses does not count at all."""
+the metric being evaluated: its arms are metric ids, rated on the ``metric-fit`` scale."""
 from __future__ import annotations
 
 import csv
@@ -28,16 +29,22 @@ import json
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
-DEFAULT_SCALE = "default"      # scale=default on an idea stage: ESOI's default questions, each answered on ESOI's five defined levels
+from esoi.optimization.leaderboard import provenance, rating_scale   # whose judgement it is; scales whose every value is defined
+from esoi.optimization.leaderboard.provenance import PEOPLE, ROLES, verified, verifier
+
+DEFAULT_SCALE = rating_scale.DEFAULT_NAME
 PURPOSE_QUESTION = "How likely would the implementation achieve the purpose of this metric through implementing the solution?"
 PROBLEM_QUESTION = "How likely would the implementation solve this problem: {}?"
 IDEAL_QUESTION = "How likely would the implementation bring about this ideal: {}?"
-from esoi.optimization.leaderboard import provenance   # the standard record of whose judgement it is
-from esoi.optimization.leaderboard.provenance import PEOPLE, ROLES, verified, verifier
 RATINGS_FILE = "tier_one_ratings.csv"
-RATING_FIELDS = ("date", "metric_id", "impl", "score", "judge", "by", "note", "record_sha", "evidence", "role", "answers")
-from esoi.optimization.leaderboard import rating_scale
+RATING_FIELDS = ("date", "metric_id", "impl", "score", "judge", "by", "note", "record_sha", "evidence", "role", "answers", "decision", "blind")
+CHOOSE = "choose"
 UNREVIEWED = ("reviewed_by",)   # a review mark is not the content rated
+KAPPA_FLOOR = 0.4               # below it agreement is "fair" at best (Landis and Koch's bands); the anchors do not hold raters together
+KAPPA_EVIDENCE = 10             # questions compared before a kappa says anything about a scale
+
+
+Asked = Tuple[str, str, float]   # (question id, question, weight)
 
 
 def questions(problems: Sequence[str] = (), ideals: Sequence[str] = ()) -> List[Tuple[str, float]]:
@@ -50,23 +57,11 @@ def questions(problems: Sequence[str] = (), ideals: Sequence[str] = ()) -> List[
 
 
 def scale_of(config, metric: Dict[str, str]) -> rating_scale.Scale:
-    """The scale the metric's idea stage names (``default`` when it names none), every value defined, or ``ScaleError``."""
+    """The scale the metric's idea stage names (``default`` when it names none), or ``ScaleError``."""
     from esoi.optimization.leaderboard.cascade_stages import load_stages
     stages, _ = load_stages(config, metric)
     idea = next((s for s in stages if s.idea), None)
     return rating_scale.parse(idea.scale if idea else rating_scale.DEFAULT_NAME, getattr(config, "root", None))
-
-
-def asked_for(config, loaded, metric: Dict[str, str], asked: Optional[Sequence[Tuple[str, float]]] = None) -> List[Tuple[str, float]]:
-    """The questions a rating under ``metric`` answers: those given, else ESOI's default questions when the metric uses the default scale. A
-    metric with its own scale names its own questions (its scale text says what is rated), so they must be given."""
-    from esoi.structure.intent_registry.tables import ids
-    if asked:
-        return [(q, float(w)) for q, w in asked]
-    if scale_of(config, metric).source != rating_scale.DEFAULT_NAME:
-        raise rating_scale.ScaleError(f"{metric.get('metric_id')} rates on its own scale: give the questions its scale names (asked=)")
-    solution_id = next(iter(ids(metric.get("solution_ids", ""))), "")
-    return solution_questions(loaded, solution_id)
 
 
 def text_of(row: Dict[str, str]) -> str:
@@ -77,18 +72,46 @@ def text_of(row: Dict[str, str]) -> str:
 def linked(loaded, solution_id: str) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
     """``(problems, ideals)`` the solution links to, as records."""
     from esoi.structure.intent_registry.tables import ids
-    solution = next((s for s in loaded.every_solution() if s.get("solution_id") == solution_id), {}) if hasattr(loaded, "every_solution") else \
-        next((s for s in loaded.solutions if s.get("solution_id") == solution_id), {})
+    solution = next((s for s in loaded.solutions + loaded.specifications if s.get("solution_id") == solution_id), {})
     problems = {p.get("problem_id"): p for p in loaded.problems}
     ideals = {i.get("ideal_id"): i for i in loaded.ideals}
     return ([problems[p] for p in ids(solution.get("problem_ids", "")) if p in problems],
             [ideals[i] for i in ids(solution.get("ideal_ids", "")) if i in ideals])
 
 
-def solution_questions(loaded, solution_id: str) -> List[Tuple[str, float]]:
-    """The default questions for a solution, from the problems and ideals its record links to."""
+def solution_asked(loaded, solution_id: str) -> List[Asked]:
+    """ESOI's default questions for a solution, each with a stable id (``purpose``, the problem's id, the ideal's id)."""
     problems, ideals = linked(loaded, solution_id)
-    return questions([text_of(p) for p in problems], [text_of(i) for i in ideals])
+    asked = questions([text_of(p) for p in problems], [text_of(i) for i in ideals])
+    ids = ["purpose"] + [p.get("problem_id", "") for p in problems] + [i.get("ideal_id", "") for i in ideals]
+    return [(qid, q, w) for qid, (q, w) in zip(ids, asked)]
+
+
+def solution_questions(loaded, solution_id: str) -> List[Tuple[str, float]]:
+    """The default questions for a solution with their weights."""
+    return [(q, w) for _, q, w in solution_asked(loaded, solution_id)]
+
+
+def asked_for(config, loaded, metric: Dict[str, str]) -> List[Asked]:
+    """The questions every rating under ``metric`` answers, with their ids and weights, all owned by the metric (see the module docstring)."""
+    from esoi.structure.intent_registry.tables import ids
+    scale = scale_of(config, metric)
+    if scale.questions == (("cases", 1.0),):
+        return case_questions(config, metric)
+    if scale.questions:
+        return [(q, q, w) for q, w in scale.questions]
+    return solution_asked(loaded, next(iter(ids(metric.get("solution_ids", ""))), ""))
+
+
+def case_questions(config, metric: Dict[str, str]) -> List[Asked]:
+    """One equally weighted question per case of the component the metric's command runs (``questions: cases``)."""
+    from esoi.optimization.measurement_harness.case_loading import written_cases
+    from esoi.structure.intent_registry.registry import harness_arms
+    component = next((c for c, _ in harness_arms(config, metric.get("command", ""))), "")
+    if not component:
+        raise rating_scale.ScaleError(f"{metric.get('metric_id')} says `questions: cases` but its command runs no component")
+    cases = written_cases(component, config)
+    return [(str(c.get("id")), f"Case {c.get('id')}", 1.0) for c in cases]
 
 
 def rated_record(loaded, metric: Dict[str, str], arm: str) -> Optional[Dict[str, str]]:
@@ -129,42 +152,13 @@ def metric_row(loaded, metric_id: str) -> Dict[str, str]:
     return found
 
 
-def record(config, metric_id: str, arm: str, given: Sequence[Tuple[float, str]], judge: str = "ai", by: str = "", note: str = "",
-           today: Optional[datetime.date] = None, loaded=None, evidence: str = "", role: str = "",
-           asked: Optional[Sequence[Tuple[str, float]]] = None) -> Dict[str, str]:
-    """Append one tier 1 rating of ``arm`` under ``metric_id``: ``given`` is ``(level, reason)`` for each question asked (``asked_for``), each level
-    one the metric's scale defines; the score is computed from them, never given. ``judge`` is ``ai`` or ``human`` (``owner`` is read as a person
-    acting as owner); ``role`` is ``owner`` (deciding for the intent, as an AI usually does) or ``rater`` (default). The rated record must exist;
-    its digest is kept with the rating. A person's rating needs ``by`` and ``evidence``, and a named verifier must accept it."""
-    from esoi.structure.intent_registry import registry as registry_module
-    if isinstance(given, (int, float)):
-        raise rating_scale.ScaleError("a tier 1 rating is answers on the metric's defined scale, one (level, reason) per question, never a number")
-    if role and role not in ROLES:
-        raise ValueError(f"role {role!r} is not one of {', '.join(ROLES)}")
-    if (missing := provenance.problem(dict(judge=judge, role=role, by=by, evidence=evidence))):
-        raise ValueError(missing)
-    loaded = loaded or registry_module.load(config)
-    arm = (arm or "").rsplit(":", 1)[-1].strip()
-    metric = metric_row(loaded, metric_id)
-    rated = rated_record(loaded, metric, arm)
-    if rated is None:
-        raise ValueError(f"{arm!r} is not an implementation (or measured metric) that {metric_id} rates")
-    scale = scale_of(config, metric)
-    answered = rating_scale.answers(scale, asked_for(config, loaded, metric, asked), given)
-    value = rating_scale.score(scale, answered)
-    row = dict(date=(today or datetime.date.today()).isoformat(), metric_id=metric_id, impl=arm, score=f"{value:g}",
-               answers=json.dumps([a.as_dict() for a in answered], ensure_ascii=False),
-               judge=provenance.judge_of(dict(judge=judge)), by=by, note=note, record_sha=record_sha(rated), evidence=evidence,
-               role=role or provenance.role_of(dict(judge=judge)))
-    if provenance.is_person(row):
-        ok, why = verified(config, row)
-        if not ok:
-            raise ValueError(f"the project's verifier refuses this person's rating: {why}")
+def append(config, row: Dict[str, str]) -> None:
+    """Add a row to the ratings file, rewriting an older file under the current columns with every row kept."""
     path = ratings_path(config)
     if path.exists() and path.stat().st_size:
         with open(path, newline="", encoding="utf-8-sig") as fh:
             header = next(csv.reader(fh), [])
-        if header != list(RATING_FIELDS):   # an older file: rewrite it under the current columns, every row kept
+        if header != list(RATING_FIELDS):
             old = read_ratings(config)
             with open(path, "w", newline="", encoding="utf-8") as fh:
                 writer = csv.DictWriter(fh, fieldnames=RATING_FIELDS, extrasaction="ignore")
@@ -172,71 +166,168 @@ def record(config, metric_id: str, arm: str, given: Sequence[Tuple[float, str]],
                 writer.writerows(old)
     new = not path.exists() or path.stat().st_size == 0
     with open(path, "a", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=RATING_FIELDS)
+        writer = csv.DictWriter(fh, fieldnames=RATING_FIELDS, extrasaction="ignore")
         if new:
             writer.writeheader()
         writer.writerow(row)
+
+
+def judged(config, loaded, metric_id: str, arm: str, judge: str, role: str, by: str, evidence: str) -> Tuple[Dict[str, str], Dict[str, str]]:
+    """``(metric, rated record)`` after checking who judges and that the record exists."""
+    if role and role not in ROLES:
+        raise ValueError(f"role {role!r} is not one of {', '.join(ROLES)}")
+    if (missing := provenance.problem(dict(judge=judge, role=role, by=by, evidence=evidence))):
+        raise ValueError(missing)
+    metric = metric_row(loaded, metric_id)
+    rated = rated_record(loaded, metric, arm)
+    if rated is None:
+        raise ValueError(f"{arm!r} is not an implementation (or measured metric) that {metric_id} rates")
+    return metric, rated
+
+
+def finish(config, row: Dict[str, str]) -> Dict[str, str]:
+    if provenance.is_person(row):
+        ok, why = verified(config, row)
+        if not ok:
+            raise ValueError(f"the project's verifier refuses this person's judgement: {why}")
+    append(config, row)
     return row
 
 
+def record(config, metric_id: str, arm: str, given: Sequence[Tuple[object, str]], judge: str = "ai", by: str = "", note: str = "",
+           today: Optional[datetime.date] = None, loaded=None, evidence: str = "", role: str = "", blind: bool = False) -> Dict[str, str]:
+    """Append one tier 1 rating of ``arm`` under ``metric_id``: ``given`` is ``(level, reason)`` for each of the metric's questions in order
+    (``asked_for``), each level one the scale defines (or ``"n/a"`` where it defines one); the score is computed, never given. ``blind`` marks a
+    person's rating made without seeing the AI's answers (what ``agreement`` reads)."""
+    from esoi.structure.intent_registry import registry as registry_module
+    if isinstance(given, (int, float)):
+        raise rating_scale.ScaleError("a tier 1 rating is answers on the metric's defined scale, one (level, reason) per question, never a number")
+    loaded = loaded or registry_module.load(config)
+    arm = (arm or "").rsplit(":", 1)[-1].strip()
+    metric, rated = judged(config, loaded, metric_id, arm, judge, role, by, evidence)
+    scale = scale_of(config, metric)
+    asked = asked_for(config, loaded, metric)
+    answered = rating_scale.answers(scale, [(q, w) for _, q, w in asked], given, [qid for qid, _, _ in asked])
+    row = dict(date=(today or datetime.date.today()).isoformat(), metric_id=metric_id, impl=arm, score=f"{rating_scale.score(scale, answered):g}",
+               answers=json.dumps([a.as_dict() for a in answered], ensure_ascii=False), judge=provenance.judge_of(dict(judge=judge)), by=by,
+               note=note, record_sha=record_sha(rated), evidence=evidence, role=role or provenance.role_of(dict(judge=judge)), decision="",
+               blind="yes" if blind else "")
+    return finish(config, row)
+
+
+def choose(config, metric_id: str, arm: str, reason: str, judge: str = "ai", by: str = "", today: Optional[datetime.date] = None, loaded=None,
+           evidence: str = "", role: str = "owner") -> Dict[str, str]:
+    """Record the intent owner's explicit choice of an implementation at tier 1: a decision with its reason, not a rating (it claims no
+    likelihood). Only the owner role decides; a person's choice overrides an AI's."""
+    from esoi.structure.intent_registry import registry as registry_module
+    if role != "owner":
+        raise ValueError("only the intent owner chooses; a rater's judgement is a rating")
+    if not (reason or "").strip():
+        raise ValueError("an explicit choice gives its reason")
+    loaded = loaded or registry_module.load(config)
+    arm = (arm or "").rsplit(":", 1)[-1].strip()
+    _, rated = judged(config, loaded, metric_id, arm, judge, role, by, evidence)
+    row = dict(date=(today or datetime.date.today()).isoformat(), metric_id=metric_id, impl=arm, score="", answers="",
+               judge=provenance.judge_of(dict(judge=judge)), by=by, note=reason.strip(), record_sha=record_sha(rated), evidence=evidence,
+               role=role, decision=CHOOSE, blind="")
+    return finish(config, row)
+
+
+def current_rows(config, loaded, metric_id: str, arm: str) -> Tuple[List[Dict[str, str]], List[Dict[str, str]]]:
+    """``(rows on the record as it is now, every row for the arm)``."""
+    rows = [r for r in read_ratings(config) if r.get("metric_id") == metric_id and r.get("impl") == arm]
+    now = record_sha(rated_record(loaded, metric_row(loaded, metric_id), arm))
+    return [r for r in rows if r.get("record_sha") == now], rows
+
+
+def newest_that_counts(config, rows: List[Dict[str, str]], person: bool) -> Optional[Dict[str, str]]:
+    """The newest verified person's row, else (unless a person is required) the newest AI row."""
+    people = [r for r in rows if provenance.is_person(r) and verified(config, r)[0]]
+    machines = [] if person or provenance.person_required(config) else [r for r in rows if provenance.judge_of(r) == "ai"]
+    return (people or machines or [None])[-1]
+
+
 def counted(config, metric_id: str, arm: str, loaded=None, person: bool = False) -> Tuple[Optional[Dict[str, str]], str]:
-    """``(rating, why none)``: the rating that counts, the newest by a person, else the newest by an AI, among those made on the record as it
-    is now. A rating of an earlier version of the record no longer counts. With ``person`` (or ``[tier_one] owner = "human"``), only a person's."""
+    """``(rating, why none)``: the rating that counts among those on the record as it is now that answer the metric's own questions on its
+    scale: the newest by a person, else the newest by an AI. With ``person`` (or ``[tier_one] owner = "human"``), only a person's."""
     from esoi.structure.intent_registry import registry as registry_module
     loaded = loaded or registry_module.load(config)
-    rows = [r for r in read_ratings(config) if r.get("metric_id") == metric_id and r.get("impl") == arm]
-    if not rows:
+    current, rows = current_rows(config, loaded, metric_id, arm)
+    ratings = [r for r in current if r.get("decision") != CHOOSE]
+    if not [r for r in rows if r.get("decision") != CHOOSE]:
         return None, "no tier 1 rating is recorded"
-    now = record_sha(rated_record(loaded, metric_row(loaded, metric_id), arm))
-    current = [r for r in rows if r.get("record_sha") == now and answered_on_scale(config, metric_row(loaded, metric_id), r)]
-    if not current and any(r.get("record_sha") == now for r in rows):
-        return None, "its tier 1 rating is a bare number, not an answer on a defined level of the metric's scale for every question; rate it again"
-    if not current:
+    if not ratings:
         return None, "its tier 1 rating was of an earlier version of its record; rate it again"
-    people = [r for r in current if provenance.is_person(r) and verified(config, r)[0]]
-    machines = [] if person or provenance.person_required(config) else [r for r in current if provenance.judge_of(r) == "ai"]
-    if not (people or machines):
+    metric = metric_row(loaded, metric_id)
+    valid = [r for r in ratings if answered_on_scale(config, loaded, metric, r)]
+    if not valid:
+        return None, ("its tier 1 rating does not answer the metric's own questions with defined levels and reasons (a bare number, other "
+                      "questions or other weights); rate it again")
+    found = newest_that_counts(config, valid, person)
+    if found is None:
         return None, ("a person's rating is required and none counts" if person or provenance.person_required(config) else
                       "its person's rating has no evidence the project's verifier accepts")
-    return (people or machines)[-1], ""
+    return found, ""
 
 
-def answered_on_scale(config, metric: Dict[str, str], row: Dict[str, str]) -> bool:
-    """Whether a recorded rating is answers on the metric's scale, every level defined, every answer with a reason, and its score is the one
-    they come to: a bare number (as ratings before 0.14 were) does not count."""
+def chosen(config, metric_id: str, arm: str, loaded=None, person: bool = False) -> Optional[Dict[str, str]]:
+    """The owner's explicit choice of the implementation that counts, on the record as it is now, or ``None``."""
+    from esoi.structure.intent_registry import registry as registry_module
+    loaded = loaded or registry_module.load(config)
+    current, _ = current_rows(config, loaded, metric_id, arm)
+    decisions = [r for r in current if r.get("decision") == CHOOSE and provenance.decides(config, r, person)[0]]
+    return newest_that_counts(config, decisions, person)
+
+
+def answered_on_scale(config, loaded, metric: Dict[str, str], row: Dict[str, str]) -> bool:
+    """Whether a recorded rating answers exactly the metric's own questions, with their weights, each at a defined level with a reason, and its
+    score is the one they come to."""
     try:
         scale = scale_of(config, metric)
         given = json.loads(row.get("answers") or "[]")
-        answered = [rating_scale.answer(scale, a["question"], float(a["weight"]), float(a["level"]), a["reason"]) for a in given]
-        return bool(answered) and abs(rating_scale.score(scale, answered) - float(row.get("score") or -1)) < 1e-6
+        asked = asked_for(config, loaded, metric)
+        if [(a.get("question_id"), float(a["weight"])) for a in given] != [(qid, w) for qid, _, w in asked]:
+            return False
+        answered = [rating_scale.answer(scale, a["question"], float(a["weight"]), a["level"], a["reason"], a["question_id"]) for a in given]
+        return abs(rating_scale.score(scale, answered) - float(row.get("score") or -1)) < 1e-6
     except (rating_scale.ScaleError, ValueError, KeyError, TypeError):
         return False
 
 
-def agreement(config, metric_id: str = "") -> Dict[str, Tuple[int, int]]:
-    """``{metric id: (questions answered at the same level, questions compared)}``: how often a person's override, question by question, chose
-    the level the AI had chosen for the same record. It is the inter-rater reliability of the metric's scale: low agreement over enough
-    questions says its anchors leave raters choosing differently."""
-    out: Dict[str, Tuple[int, int]] = {}
+def levels_of(row: Dict[str, str]) -> Dict[str, object]:
+    return {a.get("question_id") or a["question"]: rating_scale.level_of(a["level"]) for a in json.loads(row.get("answers") or "[]")}
+
+
+def agreement(config, loaded=None, metric_id: str = "") -> Dict[str, Tuple[Optional[float], int]]:
+    """``{metric id: (weighted kappa, questions compared)}`` between the AI's levels and a person's blind rating of the same record, question by
+    question (n/a answers left out): the inter-rater reliability of the metric's scale."""
+    from esoi.structure.intent_registry import registry as registry_module
+    loaded = loaded or registry_module.load(config)
+    pairs: Dict[str, List[Tuple[float, float]]] = {}
     rows = read_ratings(config)
     for i, person in enumerate(rows):
-        if not provenance.is_person(person) or (metric_id and person.get("metric_id") != metric_id):
+        if (not provenance.is_person(person) or person.get("blind") != "yes" or not person.get("answers")
+                or (metric_id and person.get("metric_id") != metric_id) or not verified(config, person)[0]):
             continue
-        before = [r for r in rows[:i] if provenance.judge_of(r) == "ai" and r.get("metric_id") == person.get("metric_id")
-                  and r.get("impl") == person.get("impl") and r.get("record_sha") == person.get("record_sha") and r.get("answers")]
-        if not before or not person.get("answers"):
+        before = [r for r in rows[:i] if provenance.judge_of(r) == "ai" and r.get("answers") and r.get("metric_id") == person.get("metric_id")
+                  and r.get("impl") == person.get("impl") and r.get("record_sha") == person.get("record_sha")]
+        if not before:
             continue
-        ai = {a["question"]: float(a["level"]) for a in json.loads(before[-1]["answers"])}
-        mine = {a["question"]: float(a["level"]) for a in json.loads(person["answers"])}
-        shared = [q for q in mine if q in ai]
-        same, total = out.get(person["metric_id"], (0, 0))
-        out[person["metric_id"]] = (same + sum(1 for q in shared if abs(ai[q] - mine[q]) < 1e-9), total + len(shared))
+        ai, mine = levels_of(before[-1]), levels_of(person)
+        pairs.setdefault(person["metric_id"], []).extend(
+            (ai[q], mine[q]) for q in mine if q in ai and not isinstance(ai[q], str) and not isinstance(mine[q], str))
+    out: Dict[str, Tuple[Optional[float], int]] = {}
+    for mid, found in pairs.items():
+        try:
+            out[mid] = (rating_scale.weighted_kappa(found, scale_of(config, metric_row(loaded, mid))), len(found))
+        except (ValueError, rating_scale.ScaleError):
+            continue
     return out
 
 
 def undistinguished(config, loaded) -> List[Tuple[str, Tuple[str, ...]]]:
-    """``(metric id, arms)`` for each group of implementations whose counted tier 1 ratings answer every question at the same level: the
-    metric's scale does not make the distinction selection needs between them (``rating_scale.ties``)."""
+    """``(metric id, arms)`` for each group of implementations whose counted ratings answer every question at the same level: the metric's
+    scale does not make the distinction selection needs between them (``rating_scale.ties``)."""
     out: List[Tuple[str, Tuple[str, ...]]] = []
     for metric_id in sorted({r.get("metric_id", "") for r in read_ratings(config)}):
         try:
@@ -248,7 +339,7 @@ def undistinguished(config, loaded) -> List[Tuple[str, Tuple[str, ...]]]:
         for arm in sorted({r.get("impl", "") for r in read_ratings(config) if r.get("metric_id") == metric_id}):
             row, _ = counted(config, metric_id, arm, loaded)
             if row is not None:
-                rated[arm] = [rating_scale.answer(scale, a["question"], float(a["weight"]), float(a["level"]), a["reason"])
+                rated[arm] = [rating_scale.answer(scale, a["question"], float(a["weight"]), a["level"], a["reason"], a.get("question_id", ""))
                               for a in json.loads(row.get("answers") or "[]")]
         out += [(metric_id, arms) for arms in rating_scale.ties(rated)]
     return out
@@ -259,24 +350,33 @@ def accept_evidence(config, row: Dict[str, str]) -> Tuple[bool, str]:
     return bool((row.get("evidence") or "").strip()), "it has no evidence"
 
 
-def corrections(config, metric_id: str = "") -> List[Dict[str, str]]:
-    """Each person's rating with the AI rating it corrected (the newest AI rating of the same record before it): what an AI rater learns from."""
-    out: List[Dict[str, str]] = []
+def corrections(config, metric_id: str = "") -> List[Dict[str, object]]:
+    """Each question a person answered differently from the AI rating it corrected (the newest AI rating of the same record before it): the
+    AI's level and the person's, with their meanings and the person's reason. What an AI rater learns from."""
+    out: List[Dict[str, object]] = []
     rows = read_ratings(config)
     for i, person in enumerate(rows):
-        if not provenance.is_person(person) or (metric_id and person.get("metric_id") != metric_id) or not verified(config, person)[0]:
+        if (not provenance.is_person(person) or not person.get("answers") or (metric_id and person.get("metric_id") != metric_id)
+                or not verified(config, person)[0]):
             continue
-        before = [r for r in rows[:i] if provenance.judge_of(r) == "ai" and r.get("metric_id") == person.get("metric_id")
+        before = [r for r in rows[:i] if provenance.judge_of(r) == "ai" and r.get("answers") and r.get("metric_id") == person.get("metric_id")
                   and r.get("impl") == person.get("impl") and r.get("record_sha") == person.get("record_sha")]
-        if before:
-            out.append(dict(metric_id=person["metric_id"], impl=person["impl"], ai=before[-1]["score"], person=person["score"],
-                            by=person.get("by", ""), note=person.get("note", "") or before[-1].get("note", "")))
+        if not before:
+            continue
+        ai = {a.get("question_id") or a["question"]: a for a in json.loads(before[-1]["answers"])}
+        for a in json.loads(person["answers"]):
+            mine = ai.get(a.get("question_id") or a["question"])
+            if mine and str(mine["level"]) != str(a["level"]):
+                out.append(dict(metric_id=person["metric_id"], impl=person["impl"], question=a["question"], ai=mine["level"],
+                                ai_meaning=mine["meaning"], person=a["level"], person_meaning=a["meaning"], reason=a["reason"],
+                                by=person.get("by", "")))
     return out
 
 
 def brief(config, metric_id: str, arm: str, loaded=None) -> str:
-    """Everything a tier 1 rater needs, as text: the intent, the solution with its problems and ideals, the record rated, the metric, the
-    questions with their weights and the scale, and the corrections people made to earlier AI ratings of this metric."""
+    """Everything a tier 1 rater needs, as text: the intent, the solution with its problems and ideals, the record rated, the metric, the scale
+    (construct, object, domain, every level), the questions with their weights and the reason for them, and the corrections people made to
+    earlier AI ratings of this metric, question by question."""
     from esoi.structure.intent_registry import intents, registry as registry_module
     from esoi.structure.intent_registry.tables import ids
     loaded = loaded or registry_module.load(config)
@@ -290,22 +390,23 @@ def brief(config, metric_id: str, arm: str, loaded=None) -> str:
     solution = next((s for s in loaded.solutions + loaded.specifications if s.get("solution_id") == solution_id), {})
     problems, ideals = linked(loaded, solution_id)
     top = [r for r in intents.read_tree(config.structure, "intent.csv") if not (r.get("implements") or "").strip()]
+    scale = scale_of(config, metric)
     lines = ["# Tier 1 rating", f"Metric: {metric_id}: {metric.get('purpose', '')}", ""]
     lines += [f"Intent {r.get('intent_id', '')}: {r.get('vision_statement', '')}" for r in top[:1]]
     lines += ["", f"Solution {solution_id}: " + json.dumps({k: v for k, v in solution.items() if v}, ensure_ascii=False)]
     lines += [f"Problem {p.get('problem_id')}: " + json.dumps({k: v for k, v in p.items() if v}, ensure_ascii=False) for p in problems]
     lines += [f"Ideal {i.get('ideal_id')}: " + json.dumps({k: v for k, v in i.items() if v}, ensure_ascii=False) for i in ideals]
-    scale = scale_of(config, metric)
-    lines += ["", "Rated record: " + json.dumps({k: v for k, v in rated.items() if v}, ensure_ascii=False), "", "Questions (weight):"]
-    try:
-        lines += [f"- ({w:.3f}) {q}" for q, w in asked_for(config, loaded, metric)]
-    except rating_scale.ScaleError:
-        lines += ["- the questions the metric's scale names"]
-    lines += ["", "Answer every question with exactly one of these levels and a one-sentence reason; never another number:", scale.text(),
-              "The score is computed from your levels. If this implementation differs from another in a way that matters for choosing between "
-              "them but the levels put both on the same level, say so in the reason and name the difference: the scale needs a level there."]
+    lines += ["", "Rated record: " + json.dumps({k: v for k, v in rated.items() if v}, ensure_ascii=False), "", "The scale:", scale.text(), "",
+              "Questions (weight):"]
+    lines += [f"- ({w:.3f}) {q}" for _, q, w in asked_for(config, loaded, metric)]
+    lines += [f"Why these weights: {scale.weights_because or rating_scale.DEFAULT_QUESTIONS_BECAUSE}", "",
+              "Answer every question with exactly one level of the scale (or n/a where the domain says too little) and a one-sentence reason "
+              "grounded in the domain; never another number. The score is computed from your levels. Judge only from the domain. If this "
+              "implementation differs from another in a way that matters for choosing between them but the levels put both on the same level, "
+              "say so in the reason and name the difference: the scale needs a level there."]
     past = corrections(config, metric_id)
     if past:
-        lines += ["", "Corrections people made to earlier AI ratings of this metric (learn from them):"]
-        lines += [f"- {c['impl']}: AI {c['ai']}, {c['by'] or 'a person'} {c['person']}" + (f" ({c['note']})" if c["note"] else "") for c in past]
+        lines += ["", "Where people corrected earlier AI ratings of this metric (learn from them):"]
+        lines += [f"- {c['impl']}, {c['question']}: AI chose {c['ai']} ({c['ai_meaning']}); {c['by'] or 'a person'} chose {c['person']} "
+                  f"({c['person_meaning']}) because {c['reason']}" for c in past]
     return "\n".join(lines)

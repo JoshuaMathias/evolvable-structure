@@ -94,10 +94,9 @@ def rating_lines(ctx: Context, record, where) -> List[str]:
     out: List[str] = []
     scale = None
     if record.scale:
-        try:
-            scale = rating_scale.parse(record.scale, ctx.root)
-        except rating_scale.ScaleError as exc:
-            return [f"S60 {where}: its declared scale does not define its values: {exc}"]
+        if (why := rating_scale.problem(record.scale, ctx.root)):
+            return [f"S60 {where}: its declared scale does not define what it must: {why}"]
+        scale = rating_scale.parse(record.scale, ctx.root)
     for position, row in enumerate(record.rows, 2):
         key = network_records.row_id(record, row, position)
         for column in record.rating_columns:
