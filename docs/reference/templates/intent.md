@@ -28,6 +28,12 @@ _What potential or creativity is inspired by this intent?_
 
 <!-- your answer -->
 
+## Background
+
+_What information about the intent's creator or current owner, could inform how this intent is specified?_
+
+<!-- your answer -->
+
 ## Solution coherence
 
 _What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement?_
