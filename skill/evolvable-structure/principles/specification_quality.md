@@ -35,6 +35,8 @@ that specification that hold it at its level. Never write a bare number.
 - Rate as you write. Rewrite first when you already see the fault.
 - A writer is lenient with its own record: where much else rests on a record (a top intent, a shared metric or scale), a rater that did not write it rates it blind.
 - A person's rating overrides an AI's, and their corrections are shown to the next rater.
+- An implementation's record: rate it before building. After that, iterate on the implementation by its solution's own metric,
+  and rewrite and re-rate the record only when what it describes changes. This metric never chooses between implementations.
 - A metric for one record type or one project builds on this one: it adds questions, and its pass level is at least this one.
 
 With the Python tools: `esoi.specification_brief(cfg, record_id, owner_words=...)`, `esoi.rate_specification(cfg, record_id,
