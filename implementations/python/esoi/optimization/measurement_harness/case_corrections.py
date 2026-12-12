@@ -81,7 +81,7 @@ def put(case: Dict[str, Any], dotted: str, value: Any) -> None:
     target[keys[-1]] = value
 
 
-def apply(cases: List[Dict[str, Any]], rows: List[Dict[str, str]], config) -> List[Dict[str, Any]]:
+def apply(cases: List[Dict[str, Any]], rows: List[Dict[str, str]], config, person: bool = False) -> List[Dict[str, Any]]:
     """The cases with the recorded corrections applied in file order and the cases taken out left out. The input is not changed. Every row
     says whose judgement it is (``provenance``); a person's must count (``provenance.verified``, which reads the project's verifier from ``config``)."""
     from esoi.optimization.leaderboard import provenance
@@ -96,7 +96,7 @@ def apply(cases: List[Dict[str, Any]], rows: List[Dict[str, str]], config) -> Li
             raise CorrectionError(f"{FILE} line {number}: {missing}")
         if not provenance.is_owner(row):
             continue   # a rater's correction is kept as data to learn from; only the owner's applies
-        ok, why = provenance.decides(config, row)
+        ok, why = provenance.decides(config, row, person)
         if not ok:
             raise CorrectionError(f"{FILE} line {number}: this correction does not count: {why}")
         adds = field.startswith("+")
@@ -127,13 +127,13 @@ def pairs(cases: List[Dict[str, Any]], rows: List[Dict[str, str]]) -> List[Tuple
             for r in rows if r.get("field") != INCLUDE and r.get("case_id") in by_id]
 
 
-def left_out(rows: List[Dict[str, str]], config) -> List[str]:
+def left_out(rows: List[Dict[str, str]], config, person: bool = False) -> List[str]:
     """Each case taken out of the metric, with whose judgement took it out (``c3 (human owner: the owner)``), after every include row that
     applies (``apply``'s rule) in file order."""
     from esoi.optimization.leaderboard import provenance
     out: Dict[str, str] = {}
     for r in rows:
-        if (r.get("field") or "").strip() != INCLUDE or provenance.problem(r) or not provenance.decides(config, r)[0]:
+        if (r.get("field") or "").strip() != INCLUDE or provenance.problem(r) or not provenance.decides(config, r, person)[0]:
             continue
         case_id = (r.get("case_id") or "").strip()
         if (r.get("value") or "").strip().lower() == "no":

@@ -79,7 +79,11 @@ def load_cases(component: str, config: Config) -> List[dict]:
     ``heldout`` cell of ``yes`` marks a held-out case), with the corrections and choices people recorded in ``case_corrections.csv`` applied."""
     from esoi.optimization.measurement_harness import case_corrections
     folder = config.evaluation / component
-    return case_corrections.apply(written_cases(component, config), case_corrections.read(folder), config)
+    rows = case_corrections.read(folder)
+    if not rows:
+        return written_cases(component, config)
+    from esoi.optimization.leaderboard.provenance import stage_requires_person
+    return case_corrections.apply(written_cases(component, config), rows, config, stage_requires_person(config, component))
 
 
 def written_cases(component: str, config: Config) -> List[dict]:

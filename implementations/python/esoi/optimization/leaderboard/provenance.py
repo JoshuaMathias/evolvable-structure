@@ -81,7 +81,21 @@ def person_required(config) -> bool:
     owner = str((getattr(config, "tier_one", None) or {}).get("owner") or "any").strip()
     if owner not in OWNERS:
         raise ValueError(f"[tier_one] owner = {owner!r} is not one of {', '.join(OWNERS)}")
+    if owner == "human" and verifier(config) is None:   # a required person's word that nobody checks is a written claim taken on trust
+        raise ValueError('[tier_one] owner = "human" needs [tier_one] verifier, which checks a person\'s evidence at its source')
     return owner == "human"
+
+
+def stage_requires_person(config, component: str) -> bool:
+    """Whether a metric that runs ``component`` writes ``by=human`` on its tier 1 stage, so its case corrections need a person's decision too."""
+    from esoi.optimization.leaderboard.cascade_stages import load_stages
+    from esoi.structure.intent_registry.registry import harness_arms, load
+    for metric in load(config).metrics:
+        if component in [c for c, _ in harness_arms(config, metric.get("command", ""))]:
+            stages, errors = load_stages(config, metric)
+            if not errors and any(s.idea and s.by == "human" for s in stages):
+                return True
+    return False
 
 
 def decides(config, row: Dict[str, str], person: bool = False) -> Tuple[bool, str]:

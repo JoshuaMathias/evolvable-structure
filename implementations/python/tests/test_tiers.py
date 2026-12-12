@@ -300,5 +300,25 @@ def test_a_gate_that_needs_a_persons_decision_never_takes_an_ais(cfg, tmp_path, 
     set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass]")
     tier_one.record(cfg, METRIC, "shout", 1, judge="ai", role="owner", by="the AI acting as owner")
     assert tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]                              # the default: the AI decides as owner
-    cfg.tier_one = {"owner": "human"}                                                    # the project requires a person as owner
-    assert not tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]
+    cfg.tier_one = {"owner": "human"}                                                    # a person required, but nobody checks their word
+    with pytest.raises(ValueError):
+        tiers.tier_allowed(cfg, SOLUTION, 2, "shout")
+    cfg.tier_one = {"owner": "human", "verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
+    assert not tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]                         # the AI owner's choice no longer passes
+    set_cascade(cfg, "idea [kind=idea | scale=default | min-pass-rate=0.6] > whole [sample=full | real=no | gate=all-pass]")
+    tier_one.record(cfg, METRIC, "shout", 0.7, judge="human", role="rater", by="a reviewer", evidence="note n-1")
+    assert not tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]                         # a person's rater score is not the owner's decision
+    tier_one.record(cfg, METRIC, "shout", 0.7, judge="human", role="owner", by="the owner", evidence="decision d-6")
+    assert tiers.tier_allowed(cfg, SOLUTION, 2, "shout")[0]
+
+
+def test_by_human_on_tier_one_also_holds_the_metrics_case_corrections(cfg):
+    from esoi.optimization.measurement_harness import case_corrections, case_loading
+    component = registry.harness_arms(cfg, next(m for m in registry.load(cfg).metrics if m["metric_id"] == METRIC)["command"])[0][0]
+    first = str(case_loading.written_cases(component, cfg)[0]["id"])
+    (cfg.evaluation / component / "case_corrections.csv").write_text(
+        f"case_id,field,value,judge,role,by,evidence,date\n{first},include,no,ai,owner,the AI acting as owner,,2026-12-11\n")
+    assert first not in [str(c["id"]) for c in case_loading.load_cases(component, cfg)]    # the default: the AI owner may take it out
+    set_cascade(cfg, "idea [kind=idea | scale=default | by=human] > whole [sample=full | real=no | gate=all-pass]")
+    with pytest.raises(case_corrections.CorrectionError):
+        case_loading.load_cases(component, cfg)                                             # the stage needs a person: the AI's exclusion is refused

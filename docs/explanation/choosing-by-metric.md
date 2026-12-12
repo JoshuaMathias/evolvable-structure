@@ -200,14 +200,15 @@ counts when it names who (`by`) and where their own words are (`evidence`). A pr
 such as a study's policy gate, names a verifier that checks a person's evidence at its source (`[tier_one] verifier =
 "module:function"` in `esoi.toml` or `[tool.esoi.tier_one]`); only an answer of exactly `(True, ...)` accepts. A gate whose policy
 needs a person's decision, not an AI's, also sets `owner = "human"` in that table: then only a verified person's judgement in the
-owner role decides, for tier 1 and for case corrections alike. A rater's judgement, AI or person, is data the owner weighs and
+owner role decides, for tier 1 (whether by explicit choice or by clearing the floor) and for case corrections alike. `owner =
+"human"` without a `verifier` is refused, since a required person's word that nobody checks would be a written claim taken on trust. A rater's judgement, AI or person, is data the owner weighs and
 decides nothing.
 `provenance.counts(rows)` says how much came from people and how much from an AI.
 
 **Stopping and who performs a stage.** `stop=failure`, `stop=failures:N` (after N failing cases), `stop=failure-if-one` or
 `stop=never` overrides the stop default. `by=ai`, `by=human` or `by=both` says who performs a stage; `esoi cascade` shows it. On
-the tier 1 stage, `by=human` requires a person's decision: an AI's rating, even as owner, does not pass it, and no higher result
-stands in for the person. A recorded run (`esoi run --record`)
+the tier 1 stage, `by=human` requires a person's decision: an AI's rating, even as owner, does not pass it, no higher result
+stands in for the person, and the metric's case corrections need a person's decision too. A recorded run (`esoi run --record`)
 follows the stop rule of the stage it is a run of; when it stops, its row is recorded with a `stopped` column and no slice or
 per-case rows, and is never a stage's result or a ranking's evidence, so its stage is not passed. `--keep-going` runs every case.
 

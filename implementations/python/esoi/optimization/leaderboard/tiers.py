@@ -190,9 +190,12 @@ def tier_one_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
     rating, why = tier_one.counted(c.config, c.metric.get("metric_id", ""), arm, c.loaded, person)
     if rating is not None:
         value = float(rating.get("score") or 0)
-        explicit = provenance.decides(c.config, rating, person)[0] and value >= 1   # the owner's explicit choice, an AI's or (when required) a person's
-        if (stage.min_pass_rate is not None and value >= stage.min_pass_rate) or explicit:
+        decides = provenance.decides(c.config, rating, person)[0]
+        explicit = decides and value >= 1   # the owner's explicit choice, an AI's or (when required) a person's
+        if (stage.min_pass_rate is not None and value >= stage.min_pass_rate and (decides or not person)) or explicit:
             return True, ""
+        if person and not decides:
+            return False, "a person's decision in the owner role is required, and the rating that counts is not one"
         why = (f"its tier 1 score {value:g} ({rating.get('judge')}) is below {stage.min_pass_rate:g}" if stage.min_pass_rate is not None else
                "the idea stage writes no min-pass-rate, so only the owner's explicit choice (a rating of 1 in the owner role) passes it")
     if person:   # a required person's decision is not stood in for by results
@@ -283,7 +286,9 @@ def status_of(c: Cascade, arm: str) -> TierStatus:
     status = walked(c, arm)
     if c.component:
         from esoi.optimization.measurement_harness import case_corrections
-        status.left_out = case_corrections.left_out(case_corrections.read(c.config.evaluation / c.component), c.config)
+        from esoi.optimization.leaderboard.provenance import stage_requires_person
+        rows = case_corrections.read(c.config.evaluation / c.component)
+        status.left_out = case_corrections.left_out(rows, c.config, stage_requires_person(c.config, c.component)) if rows else []
     return status
 
 

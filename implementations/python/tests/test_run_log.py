@@ -260,9 +260,12 @@ def test_people_correct_and_choose_cases_apart_from_the_written_labels(tmp_path,
     assert [c["id"] for c in case_loading.load_cases("rl_corrected", cfg)] == ["C1", "C2", "C3"]   # a rater's row is data, never applied
     (folder / "case_corrections.csv").write_text("case_id,field,value,judge,role,by,evidence,date\nC1,include,no,ai,owner,the AI owner,,2026-12-11\n")
     assert [c["id"] for c in case_loading.load_cases("rl_corrected", cfg)] == ["C2", "C3"]
-    cfg.tier_one = {"owner": "human"}                                                       # a gate that needs a person's decision
-    with pytest.raises(case_corrections.CorrectionError):
+    cfg.tier_one = {"owner": "human"}                                                       # a person required, but nobody checks their word
+    with pytest.raises(ValueError):
         case_loading.load_cases("rl_corrected", cfg)
+    cfg.tier_one = {"owner": "human", "verifier": "esoi.optimization.leaderboard.tier_one:accept_evidence"}
+    with pytest.raises(case_corrections.CorrectionError):
+        case_loading.load_cases("rl_corrected", cfg)                                        # an AI owner's exclusion is refused
     cfg.tier_one = {}
     (folder / "case_corrections.csv").write_text("case_id,field,value,judge,by,evidence,date\nC1,expect.eq.n,5,,a labeller,,2026-12-11\n")
     with pytest.raises(case_corrections.CorrectionError):
