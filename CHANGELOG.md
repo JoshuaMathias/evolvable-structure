@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.13.3 (2026-12-11)
+
+Skill commit 2f1a938, template version 7. A `[tier_one] verifier` that cannot be loaded is refused by `tier_allowed`, `stage_allowed` and `passed_tier` before any decision, whatever the ratings are (it used to surface only when a person's rating was read, as an import error).
+
 ## 0.13.2 (2026-12-11)
 
 Skill commit 2f1a938, template version 7. `by=human` on a tier 1 stage needs a `[tier_one] verifier`, like `owner = "human"`; `tier_allowed` and `stage_allowed` return `(False, why)` for a configuration the tiers cannot be read under, and `passed_tier` returns `None`, instead of raising. The offline component test lists the components chosen by recorded or paid runs (`RECORDED`) and grades `solution_consideration`, so every evaluation component is covered again.

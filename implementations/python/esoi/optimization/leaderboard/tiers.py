@@ -322,6 +322,7 @@ def passed_tier(config, solution_id: str, impl: str, today: Optional[datetime.da
     """The highest tier the implementation passed on the solution's cascade, in order (``FINAL`` for the final tier), or ``None`` (also for an
     implementation that is not a recorded, unarchived one of the solution, and for a configuration the tiers cannot be read under)."""
     try:
+        provenance_ready(config)
         found = tier_status(config, solution_id, impl, today)
     except ValueError:
         return None
@@ -331,6 +332,7 @@ def passed_tier(config, solution_id: str, impl: str, today: Optional[datetime.da
 def tier_allowed(config, solution_id: str, tier, impl: str, today: Optional[datetime.date] = None) -> Tuple[bool, str]:
     """See ``tier_decision``; a configuration the tiers cannot be read under (``[tier_one]`` asking for a person with no verifier) is refused."""
     try:
+        provenance_ready(config)
         return tier_decision(config, solution_id, tier, impl, today)
     except ValueError as exc:
         return False, str(exc)
@@ -370,9 +372,17 @@ def allowed_at(c: Cascade, arm: str, index: int, what: str) -> Tuple[bool, str]:
 def stage_allowed(config, solution_id: str, stage_name: str, impl: str, today: Optional[datetime.date] = None) -> Tuple[bool, str]:
     """See ``stage_decision``; a configuration the tiers cannot be read under is refused with the reason."""
     try:
+        provenance_ready(config)
         return stage_decision(config, solution_id, stage_name, impl, today)
     except ValueError as exc:
         return False, str(exc)
+
+
+def provenance_ready(config) -> None:
+    """Load the configured verifier and owner rule before any decision, so a misconfiguration is refused whatever the ratings are."""
+    from esoi.optimization.leaderboard import provenance
+    provenance.verifier(config)
+    provenance.person_required(config)
 
 
 def stage_decision(config, solution_id: str, stage_name: str, impl: str, today: Optional[datetime.date] = None) -> Tuple[bool, str]:

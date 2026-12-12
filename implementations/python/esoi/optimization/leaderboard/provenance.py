@@ -70,7 +70,13 @@ def verifier(config):
     if not name:
         return None
     module, _, function = name.partition(":")
-    return getattr(importlib.import_module(module), function)
+    try:
+        found = getattr(importlib.import_module(module), function)
+    except (ImportError, AttributeError, ValueError) as exc:
+        raise ValueError(f"[tier_one] verifier = {name!r} cannot be loaded ({exc})") from exc
+    if not callable(found):
+        raise ValueError(f"[tier_one] verifier = {name!r} is not a function")
+    return found
 
 
 OWNERS = ("any", "human")   # [tier_one] owner: who may decide as the intent owner (default any: an AI usually does, a person overrides)

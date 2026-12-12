@@ -334,3 +334,12 @@ def test_by_human_with_nobody_checking_the_persons_word_is_refused(cfg):
     allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "greet")
     assert not allowed and "needs [tier_one] verifier" in why
     assert tiers.passed_tier(cfg, SOLUTION, "greet") is None
+
+
+def test_a_verifier_that_cannot_be_loaded_is_refused_up_front(cfg):
+    set_cascade(cfg, "idea [kind=idea | scale=default] > whole [sample=full | real=no | gate=all-pass]")
+    tier_one.record(cfg, METRIC, "greet", 1, judge="ai", role="owner", by="the AI acting as owner")
+    cfg.tier_one = {"verifier": "no_such_module_here:verify"}
+    allowed, why = tiers.tier_allowed(cfg, SOLUTION, 2, "greet")                         # only AI ratings, yet the bad name is caught
+    assert not allowed and "cannot be loaded" in why
+    assert not tiers.stage_allowed(cfg, SOLUTION, "whole", "greet")[0] and tiers.passed_tier(cfg, SOLUTION, "greet") is None
