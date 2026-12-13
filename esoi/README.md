@@ -1,8 +1,10 @@
 # Evolvable Structure that Optimizes Intent (ESOI)
 
-**Vision statement:** Every intention is operationalized as an evolvable structure that optimizes the fulfilling of that intent.
+**Vision statement:** A design framework for pragmatic understanding serves as a root structure to operationalize human intentions and scale the impact of contributions.
 
 Breadcrumb: Top
+
+Opportunities: A root design framework improves AI's effectiveness in carrying out human intentions and continues to progress on its own with little human input required.
 
 ## How the solutions fit together
 
