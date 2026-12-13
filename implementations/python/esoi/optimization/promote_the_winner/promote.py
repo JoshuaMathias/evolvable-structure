@@ -34,7 +34,8 @@ from esoi.structure.intent_registry.specify_from_code.declarations import intent
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
 from esoi.structure.intent_registry.registry import Registry
 from esoi.runtime.implementation_selection.select import load_table
-from esoi.structure.intent_registry.tables import ids, read_csv, read_header, write_csv
+from esoi.structure.intent_registry.rowedit import edit_row
+from esoi.structure.intent_registry.tables import ids, read_csv, read_header
 
 AUTOMATIC = "automatic"
 Row = Dict[str, str]
@@ -351,16 +352,6 @@ def propose(config: Config, registry: Registry, today: Optional[str] = None,
         if choice is not None:
             out.append(judge_choice(subject, choice))
     return out
-
-
-def edit_row(folder: Path, name: str, key: str, ident: str, changes: Dict[str, str]) -> None:
-    path = folder / name
-    header, rows = read_header(path), read_csv(path)
-    columns = header + [c for c in changes if c not in header]
-    for row in rows:
-        if row.get(key) == ident:
-            row.update(changes)
-    write_csv(path, columns, rows)
 
 
 def apply(config: Config, registry: Registry, proposal: Proposal) -> None:

@@ -13,7 +13,7 @@ Part of [How People and Agents Come to Apply ESOI](../README.md)
 - Entry call: `esoi.run("the-standard", '.')`
 - Selected implementation: Standard document (`standard-document`)
 - Metric: Adoption effort, Newcomer effort
-- Implemented by: [`.gitignore`](../../../../../.gitignore), [`CHANGELOG.md`](../../../../../CHANGELOG.md), [`CLAUDE.md`](../../../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../../../CONTRIBUTING.md), [`LICENSE`](../../../../../LICENSE), [`NOTICE`](../../../../../NOTICE), [`SECURITY.md`](../../../../../SECURITY.md), [`docs/assets/esoi-structure.svg`](../../../../../docs/assets/esoi-structure.svg) and 109 more
+- Implemented by: [`.gitignore`](../../../../../.gitignore), [`CHANGELOG.md`](../../../../../CHANGELOG.md), [`CLAUDE.md`](../../../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../../../CONTRIBUTING.md), [`LICENSE`](../../../../../LICENSE), [`NOTICE`](../../../../../NOTICE), [`SECURITY.md`](../../../../../SECURITY.md), [`docs/assets/esoi-structure.svg`](../../../../../docs/assets/esoi-structure.svg) and 113 more
 
 ### Top implementations of The Standard
 
@@ -68,5 +68,6 @@ flowchart LR
 - Down: [implementations/python/esoi/understanding/the_standard/skill_distribution](skill_distribution/README.md)
 - Down: [implementations/python/esoi/understanding/the_standard/the_steps](the_steps/README.md)
 - Repository: [top README](../../../../../README.md)
+- Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

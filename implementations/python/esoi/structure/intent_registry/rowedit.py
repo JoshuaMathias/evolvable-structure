@@ -1,0 +1,144 @@
+"""Find one record by its id and change it: the one place that locates a row across the intent tree and writes a row.
+
+A record lives once, in one folder of the tree (the structure folder, an intent folder, or a folder beside the code). ``locate`` says which
+file and which row hold an id, an intent id included. ``edit_row`` and ``add_row`` are the only writers of one row: they read the file,
+change only the cells asked for, and write it back, so every other cell of the file stays as it was. ``set_fields`` is the checked
+form a person's command uses (an unknown field is refused with the valid ones). ``promote`` and ``admit`` write through these functions
+too; no other module keeps its own copy of the row-writing logic. Standard library only.
+"""
+from __future__ import annotations
+
+import datetime
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.records import FILES, REVIEW_COLUMN
+from esoi.structure.intent_registry.tables import SEP, ids, read_csv, read_header, write_csv
+
+Row = Dict[str, str]
+INTENT_KEY = ("intent.csv", "intent_id")
+KINDS: Dict[str, Tuple[str, str]] = {"intent": INTENT_KEY, **FILES}   # kind of record -> (file name, key column)
+
+
+@dataclass(frozen=True)
+class Located:
+    """Where a record is: its kind, its id, the folder and file that hold it, and the row as it is now."""
+    ident: str
+    kind: str
+    folder: Path
+    name: str
+    key: str
+    row: Row
+    header: Tuple[str, ...]
+
+    @property
+    def path(self) -> Path:
+        return self.folder / self.name
+
+
+class UnknownField(ValueError):
+    """A field name the record's file does not have; the message lists the valid ones."""
+
+
+def locate(config: Config, ident: str) -> Optional[Located]:
+    """The file and row that hold the record ``ident`` (a problem, ideal, solution, implementation, metric or intent id), or None."""
+    ident = ident.strip()
+    for _, folder in intents.folders(config):
+        for kind, (name, key) in KINDS.items():
+            path = folder / name
+            for row in read_csv(path):
+                if row.get(key, "").strip() == ident:
+                    return Located(ident, kind, folder, name, key, row, tuple(read_header(path)))
+    return None
+
+
+def edit_row(folder: Path, name: str, key: str, ident: str, changes: Dict[str, str]) -> bool:
+    """Set ``changes`` on the row of ``folder/name`` whose ``key`` cell is ``ident``; only those cells change. A column the file lacks is
+    added at the end. Returns whether the file was written (nothing is written when every cell already holds the value)."""
+    path = Path(folder) / name
+    header, rows = read_header(path), read_csv(path)
+    hit = [row for row in rows if row.get(key) == ident]
+    if not hit or all(row.get(c, "") == v for row in hit for c, v in changes.items()):
+        return False
+    for row in hit:
+        row.update(changes)
+    write_csv(path, header + [c for c in changes if c not in header], rows)
+    return True
+
+
+def add_row(folder: Path, name: str, header_if_new: List[str], row: Row, after: Optional[str] = None, key: str = "") -> None:
+    """Append ``row`` to ``folder/name`` (created with ``header_if_new`` when absent). With ``after`` (an id under ``key``) the row goes right after that one."""
+    path = Path(folder) / name
+    header, rows = (read_header(path), read_csv(path)) if path.is_file() else (list(header_if_new), [])
+    at = next((i + 1 for i, r in enumerate(rows) if after and r.get(key) == after), len(rows))
+    rows.insert(at, {c: row.get(c, "") for c in header})
+    write_csv(path, header, rows)
+
+
+def valid_fields(found: Located) -> List[str]:
+    """The fields of a record that may be set: every column of its file but the id."""
+    return [c for c in found.header if c != found.key]
+
+
+def cell_of(value) -> str:
+    """A cell from a value: a list becomes a ``;`` list, text stays as it is."""
+    return SEP.join(str(v).strip() for v in value if str(v).strip()) if isinstance(value, (list, tuple)) else str(value)
+
+
+def review_mark(found: Located, by: str, today: Optional[datetime.date] = None) -> Dict[str, str]:
+    """The ``reviewed_by`` cell to write with a change made by ``by`` (``person`` or ``ai``), when the file has that column: ``<by> <date>``."""
+    if REVIEW_COLUMN not in found.header or by not in ("person", "ai"):
+        return {}
+    return {REVIEW_COLUMN: f"{by} {(today or datetime.date.today()).isoformat()}"}
+
+
+def set_fields(config: Config, ident: str, changes: Dict[str, object], by: str = "") -> Tuple[Located, Dict[str, Tuple[str, str]]]:
+    """Change fields of one record wherever its row lives. ``changes`` maps field to a text or a list (a ``;`` list in the cell). Returns the
+    record and ``{field: (old, new)}`` of the cells that changed. Raises ``KeyError`` when no record has the id and ``UnknownField`` when a field is not one of its file's columns.
+    ``by`` (``person`` or ``ai``) also writes the file's ``reviewed_by`` mark when the file has one."""
+    found = locate(config, ident)
+    if found is None:
+        raise KeyError(f"no record has the id {ident!r} (try `esoi spec find TEXT`)")
+    wrong = [f for f in changes if f not in valid_fields(found)]
+    if wrong:
+        raise UnknownField(f"{found.name} has no field {', '.join(repr(f) for f in wrong)}; the fields are: {', '.join(valid_fields(found))}")
+    new = {field: cell_of(value) for field, value in changes.items()}
+    done = {field: (found.row.get(field, ""), text) for field, text in new.items() if found.row.get(field, "") != text}
+    if done:
+        edit_row(found.folder, found.name, found.key, ident, {**new, **review_mark(found, by)})
+    return found, done
+
+
+def list_cell(text: str) -> List[str]:
+    """The entries of a ``;`` list cell."""
+    return ids(text)
+
+
+def remove_row(folder: Path, name: str, key: str, ident: str) -> bool:
+    """Delete the row of ``folder/name`` whose ``key`` cell is ``ident``; every other row stays as it was. Returns whether a row was removed."""
+    path = Path(folder) / name
+    header, rows = read_header(path), read_csv(path)
+    kept = [row for row in rows if row.get(key) != ident]
+    if len(kept) == len(rows):
+        return False
+    write_csv(path, header, kept)
+    return True
+
+
+ID_PREFIX = {"problem": "prob-", "ideal": "ideal-", "metric": "metric-", "solution": "", "implementation": ""}
+
+
+def new_id(kind: str, row: Row, taken) -> str:
+    """The id a new record gets, in the naming form of its kind: ``prob-<name>``, ``ideal-<name>``, ``metric-<name>``, a solution's name, an
+    implementation's ``<solution id>:<name>``; ``-2``, ``-3`` when that id is taken."""
+    name = re.sub(r"[^0-9a-z]+", "-", (row.get("name") or row.get("description") or "").lower()).strip("-")[:60].strip("-")
+    base = f"{row.get('solution_id', '').strip()}:{name}" if kind == "implementation" else ID_PREFIX[kind] + name
+    ident, n = base, 1
+    while ident in taken:
+        n += 1
+        ident = f"{base}-{n}"
+    return ident

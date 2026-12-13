@@ -7,6 +7,10 @@
     esoi skill sync|check|install          the public copy of the author's skill: generate, verify, install
     esoi records [check|sync]              check only the intent records, or write the rows the code declares and they lack
     esoi records place|gather [--apply]    move records beside the code they describe (or into the structure folder); a dry run without --apply
+    esoi records where|show ID [--out FILE]   the file, row and RECORDS.md section that hold a record (an intent id too); the record as a document
+    esoi records set ID FIELD VALUE        change one field of one record wherever its row lives (--from-file FILE for long text)
+    esoi records edit ID [--file FILE]     change a record's fields in your editor (or from the document `show --out` wrote)
+    esoi records pages [--check]|apply     the RECORDS.md page of each records folder: write it, or write a person's edits on it into the CSV files
     esoi admit SOLUTION NAME --why TEXT    register a newly found technology as an implementation of a solution (a rival with no arm until its code is declared);
                                            with --changed WHAT instead of NAME: record a justified change to the specification
     esoi new solution ID [--intent ID]     a solution in one command: records, code with declarations, evaluation folder
@@ -36,6 +40,7 @@
     esoi attest COMPONENT IMPL --reason TEXT [--through SHA] [--author NAME]   record that an arm's own code changed but not what its result measures
     esoi docs check|wiki [--out DIR] [--repo-url URL] [--push WIKI_GIT_URL]   the four-category docs standard; generate the wiki from docs/
     esoi sheet-sync sync|push|pull|check   two-way sync of the tracker with a Google Sheet (esoi[sheets])
+    esoi remote status|pull|push|sync [--intent ID]   keep one intent's records in step with a remote copy people edit elsewhere (adapter named in [remote])
 
 ``--config PATH`` (before the subcommand) names the configuration file or folder; by default the nearest
 ``esoi.toml`` or ``[tool.esoi]`` table from the current folder upward is used.

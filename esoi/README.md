@@ -81,7 +81,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Sub-intent: [How People and Agents Come to Apply ESOI](../implementations/python/esoi/understanding/README.md): Documentation ensures that an intent is optimally carried out.
 - Repository: [top README](../README.md)
 - Records beside the code: [implementations/python/esoi](../implementations/python/esoi/README.md)
-- Records: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv), [implementations.csv](implementations.csv), [metrics.csv](metrics.csv)
+- Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
+- Records: [intent.csv](intent.csv)
+- This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi records where ID` names the file of any record
 - Diagram page: [diagram.md](diagram.md)
 
 ---

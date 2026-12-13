@@ -37,6 +37,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 
 from esoi.structure.intent_registry.config import Config
+from esoi.understanding.review_tracker import field_merge
 
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 TRACKER_KEYS = {"problems": ("Problems", "problem_id", "PROB-"), "solutions": ("Solutions", "solution_id", "SOL-"),
@@ -94,9 +95,10 @@ def assign_blank_ids(csv_rows: List[Row], sheet_rows: List[Row], prefix: str, ke
 def merge_both(i: str, header: List[str], cr: Row, sr: Row, b: Optional[str]) -> Tuple[Optional[Row], Optional[str]]:
     """The kept row and the log line for a record present in the CSV and the sheet."""
     hc, hs = row_hash(header, cr), row_hash(header, sr)
-    if hc == hs or hc == b:
-        return sr, (f"  {i}: changed in sheet" if hc != hs else None)
-    if hs == b:
+    side = field_merge.changed_side(hc, hs, b)
+    if side in (field_merge.SAME, field_merge.OTHER):
+        return sr, (f"  {i}: changed in sheet" if side == field_merge.OTHER else None)
+    if side == field_merge.LOCAL:
         return cr, f"  {i}: changed in CSV"
     return sr, (f"  CONFLICT {i}: changed on both sides, sheet wins. CSV version was:\n"
                 + json.dumps({h: cr.get(h, "") for h in header}, ensure_ascii=False, indent=1))

@@ -5,9 +5,11 @@ from esoi.runtime.implementation_selection.declare import implementation, soluti
 from esoi.structure.intent_registry.registry import load_project
 from esoi.understanding.readable_records.diagram import FILE as diagram_FILE, block as diagram_block, render as diagram_render, run_cli as diagram_run_cli, stale, write as diagram_write
 from esoi.understanding.readable_records.readme_view import DIAGRAM_LINES, FILE as readme_view_FILE, FIRST_SCREEN_LINES, SUMMARY_LINES, WRAP, link, one_line, recorded_call, screen_lines, view_of
+from esoi.understanding.readable_records import record_page_commands as record_commands
+from esoi.understanding.readable_records import record_page_sync as record_sync
 from esoi.understanding.readable_records.readme import pages as readme_pages, render as readme_render, run_cli as readme_run_cli, write as readme_write
 
-__all__ = ["DIAGRAM_LINES", "FIRST_SCREEN_LINES", "ReadableRecording", "SUMMARY_LINES", "WRAP", "diagram_FILE", "diagram_block", "diagram_render", "diagram_run_cli", "diagram_write", "link", "one_line", "readme_pages", "readme_render", "readme_run_cli", "readme_view_FILE", "readme_write", "recorded_call", "screen_lines", "stale", "view_of"]
+__all__ = ["record_commands", "record_sync", "DIAGRAM_LINES", "FIRST_SCREEN_LINES", "ReadableRecording", "SUMMARY_LINES", "WRAP", "diagram_FILE", "diagram_block", "diagram_render", "diagram_run_cli", "diagram_write", "link", "one_line", "readme_pages", "readme_render", "readme_run_cli", "readme_view_FILE", "readme_write", "recorded_call", "screen_lines", "stale", "view_of"]
 
 
 @solution("readable-records", kind="evaluate", entry="page", example=".")

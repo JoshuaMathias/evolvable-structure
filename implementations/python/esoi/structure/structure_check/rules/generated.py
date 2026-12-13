@@ -28,7 +28,8 @@ KEYS = {"problem": "problem_id", "ideal": "ideal_id", "solution": "solution_id",
 
 SUMMARIES = {
     "S8": "COMPONENTS.md matches components.csv, and each intent folder's README.md and diagram.md match its records (esoi check "
-          "--write-docs regenerates them).",
+          "--write-docs regenerates them). Each record folder's RECORDS.md is the records as a document a person edits: it is reported out "
+          "of date when the records changed, and as holding changes not yet applied (`esoi records apply`) when a person edited it.",
     "S17": "The tracker tabs match what the registry and the results log now produce (only tracking_* columns are "
            "hand-edited). Checked when the tracker folder exists.",
     "S26": "The intent records fill every field of the evolvable-structure template and link as it says "
@@ -68,7 +69,8 @@ def generated_page_problems(ctx: Context) -> List[str]:
         for page, text in readme_pages(config, ctx.registry, ctx.results, written_arm_pages_only=True):
             if not page.exists() or page.read_text(encoding="utf-8") != text:
                 bad.append(f"S8 {page.relative_to(config.root)}: out of date (run `esoi readmes`)")
-        from esoi.understanding.readable_records.interface import stale
+        from esoi.understanding.readable_records.interface import record_sync, stale
+        bad.extend(record_sync.problems_of(record_sync.plans(config, ctx.registry, results=ctx.results), config))
         bad.extend(f"S8 {path.relative_to(config.root)}: out of date (run `esoi diagram` or `esoi check --write-docs`)"
                    for path in stale(config, ctx.registry))
     return bad

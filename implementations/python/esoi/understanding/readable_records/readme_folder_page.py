@@ -10,7 +10,7 @@ from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.interface import CAP, implemented_by
 from esoi.structure.intent_registry.tables import read_csv
-from esoi.understanding.readable_records.readme_view import ARM_NOTE, FILE, FOLDER_NOTE, View, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line
+from esoi.understanding.readable_records.readme_view import ARM_NOTE, FILE, FOLDER_NOTE, RECORD_FILES, RECORDS_LINE, View, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line
 
 def ids_in(folder: Path, name: str, key: str) -> List[str]:
     """The record ids one folder's own file holds, in file order."""
@@ -66,7 +66,7 @@ def folder_links(view: View, owner: str, folder: Path) -> List[str]:
             for down in readme_trail.child_folders(view, folder)]
     if (config.root / FILE).is_file():
         out.append(f"- Repository: [top README]({link(folder, config.root / FILE)})")
-    return out
+    return out + [RECORDS_LINE] if any((folder / name).is_file() for name, _ in RECORD_FILES) else out
 
 
 def one_level_below(registry: Registry, view: View, folder: Path) -> List[str]:

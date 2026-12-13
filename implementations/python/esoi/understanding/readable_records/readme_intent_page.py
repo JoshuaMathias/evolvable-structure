@@ -7,7 +7,7 @@ from esoi.understanding.readable_records import diagram, readme_adopted, readme_
 from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
-from esoi.understanding.readable_records.readme_view import DIVIDER, FILE, LIST_LIMIT, NOTE, RECORD_FILES, View, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line, record_cell, vision_lines
+from esoi.understanding.readable_records.readme_view import DIVIDER, FILE, LIST_LIMIT, NOTE, RECORD_FILES, RECORDS_LINE, View, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line, record_cell, vision_lines
 
 def heading(intent: Intent, view: View) -> List[str]:
     """The title, the vision statement under it, and the breadcrumb line to this page."""
@@ -42,7 +42,10 @@ def record_links(view: View, registry: Registry, intent: Intent) -> List[str]:
     if (intent.folder / "intent.csv").is_file():
         shown.insert(0, "[intent.csv](intent.csv)")
     if shown:
+        out.append(RECORDS_LINE)
         out.append("- Records: " + ", ".join(shown))
+    if places and (intent.folder / "intent.csv").is_file():
+        out.append("- This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi records where ID` names the file of any record")
     if diagram.block(registry, intent):
         out.append("- Diagram page: [diagram.md](diagram.md)")
     return out

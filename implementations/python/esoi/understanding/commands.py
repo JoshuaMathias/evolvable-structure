@@ -60,6 +60,11 @@ def run_sheet_sync(config, args: argparse.Namespace) -> int:
     return run_cli(config, args.mode, args.dry_run)
 
 
+def run_remote(config, args: argparse.Namespace) -> int:
+    from esoi.understanding.review_tracker.interface import remote_run_cli
+    return remote_run_cli(config, args.mode, args.intent, args.prefer, args.delete, args.dry_run, args.accept_matches)
+
+
 def spec_index_action(args: argparse.Namespace, index) -> int:
     """``esoi spec index``: print the index as JSON, or write it to ``--out``."""
     import json
@@ -288,6 +293,13 @@ tracker | | the review tracker
 sheet-sync | | sync the tracker with a Google Sheet
     mode | choices=sync,push,pull,check |
     --dry-run | action=store_true |
+remote | | keep one intent's records in step, both ways, with a remote copy people edit elsewhere (the adapter in [remote] of esoi.toml)
+    mode | choices=status,pull,push,sync | status: what differs and what each direction would do, writing nothing; pull: write the remote's changes here; push: send ours; sync: both
+    --intent | default= | the intent whose records are synced (default: the top intent)
+    --prefer | choices=remote,local default=remote | when a field changed on both sides, keep the remote's text (default, the person's) or ours; the other is printed and kept in a conflicts report
+    --delete | action=store_true | also delete a record deleted on the other side (without it the run says what it would delete)
+    --dry-run | action=store_true | pull, push, sync: report what would be written and write nothing
+    --accept-matches | action=store_true | a first sync matched records by type and name: write after you have read the matches
 projects | needs_config=False | the local ESOI index: the projects ESOI is applied to on this machine
     action | choices=init,add,list,check,index,where |
     target | nargs=? default=None | add: a local path or URL; where: a path (default: the current folder)

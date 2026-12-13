@@ -16,6 +16,12 @@ implementations/python/esoi/
   solutions.csv implementations.csv metrics.csv problems.csv ideals.csv   the root and the four container solutions
 ```
 
+The top intent's own record is `esoi/intent.csv`; its problems, ideals, solutions, implementations and metrics are the rows in the package
+folder above (the root solution and the four containers), and in each solution's folder below it, because every record lives once, beside the
+code it describes. The `esoi/` folder therefore holds no record file besides `intent.csv`. `esoi records where ID` names the file and row of any
+record, `esoi records show ID` prints it as a document, and each folder's `RECORDS.md` shows and edits all of its records (see
+[the records page reference](../reference/records-page.md)).
+
 ## The rule
 
 A container folder holds one folder for each of its second-level solutions, an `intent.csv` (the container is a sub-intent of

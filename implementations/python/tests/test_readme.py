@@ -49,7 +49,7 @@ def test_every_relative_link_of_every_layout_resolves(cfg):
     for layout in readme_view.LAYOUTS:
         for index, intent in enumerate(intents.discover(cfg)):
             for target in re.findall(r"(?<!!)\[[^\]]*\]\(([^)\s#]+)", page(cfg, layout, index)):
-                if "://" in target:
+                if "://" in target or target == "RECORDS.md":   # the records page is written beside the README by `esoi check --write-docs`
                     continue
                 folder = intent.folder
                 found = (folder / target).resolve()

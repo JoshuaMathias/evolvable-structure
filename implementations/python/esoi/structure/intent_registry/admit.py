@@ -24,7 +24,8 @@ from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.records import TEMPLATE_DATA, load_template
 from esoi.structure.intent_registry.registry import Registry
-from esoi.structure.intent_registry.tables import ids, read_csv, write_csv
+from esoi.structure.intent_registry.rowedit import add_row, edit_row
+from esoi.structure.intent_registry.tables import ids
 
 
 def slug(text: str) -> str:
@@ -64,16 +65,15 @@ def admit(config: Config, registry: Registry, solution_id: str, name: str, why: 
         raise ValueError(f"{impl_id} is already recorded")
     impl_folder = folder
     template = load_template(TEMPLATE_DATA)
-    columns, rows = declarations.table_rows(impl_folder, "implementations.csv", "implementation_id", template, "implementation")
-    rows.append(declarations.blank(columns, implementation_id=impl_id, solution_id=solution_id, filepath=filepath, name=name.strip(),
-                                   description=why.strip(), uses_solution_ids=";".join(uses)))
-    write_csv(impl_folder / "implementations.csv", columns, rows)
+    columns, _ = declarations.table_rows(impl_folder, "implementations.csv", "implementation_id", template, "implementation")
+    add_row(impl_folder, "implementations.csv", columns, declarations.blank(
+        columns, implementation_id=impl_id, solution_id=solution_id, filepath=filepath, name=name.strip(),
+        description=why.strip(), uses_solution_ids=";".join(uses)))
     done = [f"implementations.csv: add {impl_id}" + ("" if filepath else " (no arm yet: not measured until its code is declared)")]
-    sol_columns, sol_rows = declarations.table_rows(folder, "solutions.csv", "solution_id", template, "solution")
+    _, sol_rows = declarations.table_rows(folder, "solutions.csv", "solution_id", template, "solution")
     row = next(r for r in sol_rows if r.get("solution_id") == solution_id)
     if "implementations" in row and key not in ids(row["implementations"]):
-        row["implementations"] = ";".join(ids(row["implementations"]) + [key])
-        write_csv(folder / "solutions.csv", sol_columns, sol_rows)
+        edit_row(folder, "solutions.csv", "solution_id", solution_id, {"implementations": ";".join(ids(row["implementations"]) + [key])})
         done.append(f"solutions.csv: list {key} in the implementations of {solution_id}")
     return done
 
@@ -84,13 +84,13 @@ def record_change(config: Config, registry: Registry, solution_id: str, what: st
     if not what.strip() or not why.strip():
         raise ValueError("a change to the specification is recorded with what changed (--changed) and why (--why)")
     folder = solution_folder(config, registry, solution_id)
-    columns, rows = declarations.table_rows(folder, "solutions.csv", "solution_id", load_template(TEMPLATE_DATA), "solution")
+    _, rows = declarations.table_rows(folder, "solutions.csv", "solution_id", load_template(TEMPLATE_DATA), "solution")
     row = next(r for r in rows if r.get("solution_id") == solution_id)
     if "knowledge" not in row:
         raise ValueError("this solutions.csv has no `knowledge` column")
     line = f"{(today or datetime.date.today()).isoformat()}: {what.strip().rstrip('.')}. Because {why.strip().rstrip('.')}."
-    row["knowledge"] = (row["knowledge"].rstrip() + "\n" if row["knowledge"].strip() else "") + line
-    write_csv(folder / "solutions.csv", columns, rows)
+    edit_row(folder, "solutions.csv", "solution_id", solution_id,
+             {"knowledge": (row["knowledge"].rstrip() + "\n" if row["knowledge"].strip() else "") + line})
     return [f"solutions.csv: record the change in the knowledge of {solution_id}"]
 
 

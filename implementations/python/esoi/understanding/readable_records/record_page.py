@@ -1,0 +1,232 @@
+"""The records page of a folder: every record of the folder written as a document a person reads, follows links through and edits (``RECORDS.md``).
+
+One page per folder that holds records (the structure folder, each intent folder, each solution folder beside the code), because that is where
+the CSV files are: a page stays short, two people editing two folders never meet, and a link to a record keeps its address (the heading of a
+record is its id). The page has a section for the intent (when the folder holds ``intent.csv``) and one for each kind of record, each record a
+``###`` heading with its id, then its fields as ``**Name**: text`` (see ``record_fields``), empty required fields visible and the empty optional
+ones listed in one line. Every id that names another record is a relative link to its section, in this folder or another, so a reader navigates
+the whole tree on GitHub; an intent page also links its parent and sub-intents and shows, for each solution, the implementation chosen now.
+
+A line that starts with ``>`` is generated (the chosen implementation, the empty fields) and is never read back as an edit. A hidden comment
+after each heading holds the hash of each field as the page last made it equal to the records, so ``record_page_sync`` can tell a person's edit
+from a change to the records. The page is read back by ``record_page_parse``. Standard library only.
+"""
+from __future__ import annotations
+
+import os
+import re
+import unicodedata
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.rowedit import KINDS
+from esoi.structure.intent_registry.tables import read_csv, read_header
+from esoi.understanding.review_tracker import field_merge
+from esoi.understanding.readable_records import record_fields as rf
+
+PAGE = "RECORDS.md"
+BASE_MARK = "esoi-base"
+TITLES = {"intent": "Intent", "problem": "Problems", "ideal": "Ideals", "solution": "Solutions", "implementation": "Implementations", "metric": "Metrics"}
+INTRO = ("*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on "
+         "GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the "
+         "kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes "
+         "not yet applied. Lines that start with `>` are generated and are not read back.*")
+
+
+@dataclass
+class Section:
+    """One record of a page: its kind, id and CSV row."""
+    kind: str
+    ident: str
+    row: Dict[str, str]
+
+
+@dataclass
+class PageData:
+    """One folder's records: the folder, its page path, the columns of each file and the records in reading order."""
+    folder: Path
+    header: Dict[str, List[str]] = field(default_factory=dict)
+    sections: List[Section] = field(default_factory=list)
+
+    @property
+    def path(self) -> Path:
+        return self.folder / PAGE
+
+
+def collect(config: Config) -> List[PageData]:
+    """The pages of a repository: one for each folder of records that holds at least one record, in tree order."""
+    out: List[PageData] = []
+    seen = set()
+    for _, folder in intents.folders(config):
+        if folder in seen:
+            continue
+        seen.add(folder)
+        page = PageData(folder)
+        for kind, (name, key) in KINDS.items():
+            path = folder / name
+            rows = read_csv(path) if path.is_file() else []
+            if rows:
+                page.header[kind] = read_header(path)
+                page.sections += [Section(kind, r.get(key, "").strip(), r) for r in rows if r.get(key, "").strip()]
+        if page.sections:
+            out.append(page)
+    return out
+
+
+def slug(text: str) -> str:
+    """The anchor GitHub gives a heading: lower case, only letters, digits, spaces, hyphens and underscores kept, spaces as hyphens."""
+    kept = "".join(c for c in unicodedata.normalize("NFKC", text.lower()) if c.isalnum() or c in " -_")
+    return kept.replace(" ", "-")
+
+
+def headings(page: PageData) -> List[Tuple[str, str]]:
+    """``(kind, heading text)`` of every ``##`` and ``###`` heading of a page, in order."""
+    out: List[Tuple[str, str]] = [("title", f"Records of {page.folder.name}")]
+    for kind in TITLES:
+        mine = [s for s in page.sections if s.kind == kind]
+        if mine:
+            out.append(("type", TITLES[kind]))
+            out += [(kind, s.ident) for s in mine]
+    return out
+
+
+class Index:
+    """Where every record is: its page and the anchor of its heading (GitHub numbers a repeated heading text ``-1``, ``-2``)."""
+
+    def __init__(self, config: Config, pages: List[PageData]):
+        self.config = config
+        self.where: Dict[str, Tuple[Path, str]] = {}
+        self.names: Dict[str, str] = {}
+        for page in pages:
+            used: Dict[str, int] = {}
+            for kind, text in headings(page):
+                base = slug(text)
+                count = used.get(base, 0)
+                used[base] = count + 1
+                if kind in KINDS:
+                    self.where[text] = (page.folder, base if not count else f"{base}-{count}")
+            for s in page.sections:
+                name = s.row.get("name", "").strip() or s.row.get("vision_statement", "").strip()
+                if name:
+                    self.names[s.ident] = name if len(name) <= 80 else name[:77].rstrip() + "..."
+        for page in pages:
+            for s in page.sections:
+                if s.kind == "implementation" and s.row.get("solution_id"):
+                    self.names.setdefault(f"{s.row['solution_id']}:{s.ident.partition(':')[2]}", self.names.get(s.ident, ""))
+
+    def relative(self, source: Path, target: Path) -> str:
+        return Path(os.path.relpath(target, source)).as_posix()
+
+    def target(self, source: Path, ident: str) -> Optional[str]:
+        """The link target of a record id from a page in folder ``source``: ``#anchor`` on the same page, else a relative path and the anchor."""
+        found = self.where.get(ident)
+        if found is None:
+            return None
+        folder, anchor = found
+        return f"#{anchor}" if folder == source else f"{self.relative(source, folder / PAGE)}#{anchor}"
+
+    def resolver(self, source: Path) -> rf.Resolver:
+        def resolve(token: str, solution: str) -> Optional[str]:
+            for candidate in (token, f"{solution}:{token}" if solution else ""):
+                target = self.target(source, candidate) if candidate else None
+                if target:
+                    return target
+            code = token.partition("::")[0]
+            if "/" in code and (self.config.root / code).is_file():
+                return self.relative(source, self.config.root / code)
+            return None
+        return resolve
+
+
+def optional_columns(config: Config, kind: str, template: Dict[str, List[Dict[str, str]]], columns: List[str]) -> List[str]:
+    """The columns a record of this kind may leave empty: every column the template does not mark required."""
+    required = {r["field_key"] for r in template.get(kind, []) if r.get("required", "").strip().lower() == "yes"}
+    return [c for c in columns if c not in required]
+
+
+def base_comment(row: Dict[str, str], columns: List[str], key: str) -> str:
+    """The hidden comment of a record: the hash of each non-empty field."""
+    pairs = field_merge.base_of({c: rf.norm(row.get(c, "")) for c in columns if c != key})
+    return "<!-- " + BASE_MARK + ": " + " ".join(f"{c}={h}" for c, h in pairs.items()) + " -->"
+
+
+def field_block(page: PageData, index: Index, section: Section, column: str, key: str) -> List[str]:
+    lines = rf.render_lines(column, section.row.get(column, ""), key, section.row.get("solution_id", section.ident), index.resolver(page.folder), index.names)
+    return [f"**{rf.label_of(column)}**:" + (f" {lines[0]}" if lines[0] else "")] + lines[1:] + [""]
+
+
+def record_lines(page: PageData, index: Index, section: Section, template, chosen: Dict[str, Any]) -> List[str]:
+    """The ``###`` section of one record."""
+    key = KINDS[section.kind][1]
+    columns = page.header[section.kind]
+    optional = optional_columns(index.config, section.kind, template, columns)
+    out = [f"### {section.ident}", "", base_comment(section.row, columns, key), ""]
+    if section.ident in chosen:
+        out += [chosen[section.ident].line(index, page.folder), ""]
+    empty = []
+    for column in columns:
+        if column == key:
+            continue
+        if not rf.norm(section.row.get(column, "")) and column in optional:
+            empty.append(rf.label_of(column))
+            continue
+        out += field_block(page, index, section, column, key)
+    if empty:
+        out += [f"> Not filled in (add a line such as `**{empty[0]}**: text` to fill one): {', '.join(empty)}.", ""]
+    return out
+
+
+def navigation(page: PageData, index: Index, tree: "Tree") -> List[str]:
+    """The links at the top of a page: the overview README, the parent intent (or the intent a solution folder belongs to) and the sub-intents."""
+    here = next((s for s in page.sections if s.kind == "intent"), None)
+    owner = here.ident if here else tree.owner.get(page.folder, "")
+    up = tree.parent.get(owner, "") if here else owner
+    line = "**Go to**: " + ("[Overview of this folder](README.md)" if (page.folder / "README.md").is_file() else "")
+    if up and index.target(page.folder, up):
+        line += f"{' · ' if line.endswith(')') else ''}{'Parent intent' if here else 'Part of intent'}: [{index.names.get(up, up)}]({index.target(page.folder, up)})"
+    out = [line, ""]
+    subs = [i for i, p in tree.parent.items() if here and p == here.ident and index.target(page.folder, i)]
+    if subs:
+        out += ["**Sub-intents**:"] + [f"- [{i}]({index.target(page.folder, i)})" + (f" ({index.names[i]})" if i in index.names else "") for i in subs] + [""]
+    return out
+
+
+@dataclass
+class Tree:
+    """How the intents nest: each intent's parent, and the intent that owns each record folder."""
+    parent: Dict[str, str] = field(default_factory=dict)
+    owner: Dict[Path, str] = field(default_factory=dict)
+
+
+def solution_summary(page: PageData, index: Index, rows: List[Dict[str, str]], chosen: Dict[str, Any]) -> List[str]:
+    """The generated list of an intent's solutions: each with its approach and the implementation chosen now."""
+    out = ["> **Solutions of this intent at a glance** (generated)", ">"]
+    for r in rows:
+        sid = r.get("solution_id", "")
+        target = index.target(page.folder, sid)
+        approach = " ".join((r.get("approach") or r.get("purpose") or "").split())
+        line = f"> - [{sid}]({target})" if target else f"> - {sid}"
+        out.append(line + (f": {approach}" if approach else "") + (f" {chosen[sid].line(index, page.folder).lstrip('> ').strip()}" if sid in chosen else ""))
+    return out + [""]
+
+
+def render(page: PageData, index: Index, template, chosen: Dict[str, Any], tree: Tree,
+           owned_solutions: Optional[List[Dict[str, str]]] = None) -> str:
+    """The text of one folder's records page."""
+    here = next((s for s in page.sections if s.kind == "intent"), None)
+    title = (index.names.get(here.ident) if here else "") or page.folder.name
+    lines = [f"# Records of {page.folder.name}", "", f"**{title}**" if here else "", INTRO, ""]
+    lines += navigation(page, index, tree)
+    for kind in TITLES:
+        mine = [s for s in page.sections if s.kind == kind]
+        if not mine:
+            continue
+        lines += [f"## {TITLES[kind]}", ""]
+        if kind == "solution" and here and owned_solutions:
+            lines += solution_summary(page, index, owned_solutions, chosen)
+        for s in mine:
+            lines += record_lines(page, index, s, template, chosen)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).rstrip() + "\n"

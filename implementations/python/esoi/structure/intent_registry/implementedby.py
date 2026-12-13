@@ -95,7 +95,7 @@ def component_files(config: Config, registry, solution_id: str, files: Optional[
     files = repo_files(config.root) if files is None else files
     patterns = [glob_re(p.strip()) for c in registry.components if solution_id in ids(c.get("solutions", ""))
                 for p in c.get("path", "").split(";") if p.strip()]
-    generated = {"README.md", "diagram.md", "intent.csv", *RECORD_FILES}   # what the library writes or reads as records is not an implementation
+    generated = {"README.md", "RECORDS.md", "diagram.md", "intent.csv", *RECORD_FILES}   # what the library writes or reads as records is not an implementation
     return sorted(f for f in files if f.rsplit("/", 1)[-1] not in generated and any(p.match(f) for p in patterns))
 
 

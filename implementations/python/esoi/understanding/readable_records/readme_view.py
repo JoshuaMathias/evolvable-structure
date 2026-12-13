@@ -28,6 +28,8 @@ FOLDER_NOTE = "*Generated from the CSV files in this folder by `esoi readmes`. E
 ARM_NOTE = "*Generated from the records of the intents that own these arms by `esoi readmes`. Edit those records, not this page.*"
 GENERATED_NOTES = (NOTE, FOLDER_NOTE, ARM_NOTE)   # the final line of a generated page; a page ending in one was written by `esoi readmes`
 DIVIDER = "---"
+RECORDS_LINE = ("- Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) "
+                "(change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)")
 RECORD_FILES = (("problems.csv", "problems"), ("ideals.csv", "ideals"), ("solutions.csv", "solutions"),
                 ("implementations.csv", "implementations"), ("metrics.csv", "metrics"))
 

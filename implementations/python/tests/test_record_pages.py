@@ -1,0 +1,224 @@
+"""The records pages: every record as a document with links, edited by a person and written back to the CSV files without overwriting either side."""
+import re
+from pathlib import Path
+
+from conftest import fill_top_intent  # noqa: F401  (the cfg fixture fills the top intent)
+from esoi.structure.intent_registry import intents, registry, rowedit
+from esoi.structure.intent_registry.tables import read_csv
+from esoi.understanding.readable_records import record_fields as rf
+from esoi.understanding.readable_records import record_page, record_page_commands as commands
+from esoi.understanding.readable_records import record_page_sync as sync
+from test_beside_code import beside
+
+SAY = lambda text: None  # noqa: E731
+
+
+def written(cfg):
+    """Write every page (a fresh repository has none) and return the final comparison."""
+    return sync.sync(cfg, lambda: registry.load(cfg), "write", say=SAY)
+
+
+def page_of(cfg, folder=None):
+    return (folder or cfg.structure) / record_page.PAGE
+
+
+def edit_page(cfg, folder, old, new):
+    path = page_of(cfg, folder)
+    text = path.read_text(encoding="utf-8")
+    assert old in text
+    path.write_text(text.replace(old, new, 1), encoding="utf-8")
+
+
+def anchors_of(text):
+    """The anchors GitHub gives the headings of a page, read from the page's own text (a repeated heading gets -1, -2)."""
+    seen, out = {}, set()
+    for heading in re.findall(r"^#{1,6} (.+?)\s*$", text, re.M):
+        base = record_page.slug(heading)
+        n = seen.get(base, 0)
+        seen[base] = n + 1
+        out.add(base if not n else f"{base}-{n}")
+    return out
+
+
+def test_a_fresh_page_matches_its_records_and_reads_back_without_a_change(cfg):
+    folder, after = beside(cfg)
+    found = written(after)
+    assert found and all(not (p.human or p.conflicts or p.problems or p.stale) for p in found)
+    assert page_of(after, folder).is_file() and page_of(after).is_file()
+    assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []
+
+
+def test_every_link_of_every_page_has_a_target_that_exists(cfg):
+    folder, after = beside(cfg)
+    written(after)
+    pages = list(after.root.rglob(record_page.PAGE))
+    assert len(pages) >= 2
+    links = 0
+    for page in pages:
+        for target in re.findall(r"\]\(([^)\s]*)\)", page.read_text(encoding="utf-8")):
+            path, _, anchor = target.partition("#")
+            dest = (page.parent / path).resolve() if path else page
+            assert dest.is_file(), f"{page}: {target}"
+            if anchor:
+                assert anchor in anchors_of(dest.read_text(encoding="utf-8")), f"{page}: {target}"
+            links += 1
+    assert links > 10
+
+
+def test_a_field_a_person_edits_is_applied_alone_and_the_page_is_regenerated(cfg):
+    folder, after = beside(cfg)
+    written(after)
+    before = (folder / "solutions.csv").read_text().splitlines()
+    cell = read_csv(folder / "solutions.csv")[0]["purpose"]
+    edit_page(after, folder, f"**Purpose**: {cell}", "**Purpose**: Say hello\n  aloud, in\n  a warm voice.   ")
+    seen = sync.plans(after, registry.load(after))
+    assert sum(p.human for p in seen) == 1
+    assert any("not applied" in line for line in sync.problems_of(seen, after))
+    sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
+    now = (folder / "solutions.csv").read_text().splitlines()
+    assert sum(a != b for a, b in zip(before, now)) == 1
+    assert read_csv(folder / "solutions.csv")[0]["purpose"] == "Say hello aloud, in a warm voice."
+    assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []
+
+
+def test_a_change_to_the_records_makes_the_page_out_of_date_not_edited(cfg):
+    folder, after = beside(cfg)
+    written(after)
+    rowedit.set_fields(after, "speak-a-greeting", {"purpose": "A new purpose."})
+    seen = sync.plans(after, registry.load(after))
+    assert sum(p.human for p in seen) == 0
+    lines = sync.problems_of(seen, after)
+    assert lines and all("out of date" in line for line in lines)
+    sync.sync(after, lambda: registry.load(after), "write", say=SAY)
+    assert "A new purpose." in page_of(after, folder).read_text()
+    assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []
+
+
+def test_a_field_changed_on_both_sides_is_a_conflict_that_neither_side_loses(cfg):
+    folder, after = beside(cfg)
+    written(after)
+    cell = read_csv(folder / "solutions.csv")[0]["purpose"]
+    edit_page(after, folder, f"**Purpose**: {cell}", "**Purpose**: The page's text.")
+    rowedit.set_fields(after, "speak-a-greeting", {"purpose": "The records' text."})
+    sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
+    assert read_csv(folder / "solutions.csv")[0]["purpose"] == "The records' text."
+    assert "The page's text." in page_of(after, folder).read_text()
+    assert [c[:2] for p in sync.plans(after, registry.load(after)) for c in p.conflicts] == [("speak-a-greeting", "purpose")]
+    sync.sync(after, lambda: registry.load(after), "apply", prefer="page", say=SAY)
+    assert read_csv(folder / "solutions.csv")[0]["purpose"] == "The page's text."
+
+
+def test_two_edits_to_two_fields_of_one_record_both_survive(cfg):
+    folder, after = beside(cfg)
+    written(after)
+    row = read_csv(folder / "solutions.csv")[0]
+    edit_page(after, folder, f"**Purpose**: {row['purpose']}", "**Purpose**: Page purpose.")
+    rowedit.set_fields(after, "speak-a-greeting", {"approach": "Records approach."})
+    sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
+    now = read_csv(folder / "solutions.csv")[0]
+    assert now["purpose"] == "Page purpose." and now["approach"] == "Records approach."
+
+
+def test_a_new_section_becomes_a_record_with_an_id_and_its_solution_lists_a_new_implementation(cfg):
+    folder, after = beside(cfg)
+    written(after)
+    path = page_of(after, folder)
+    path.write_text(path.read_text().rstrip() + "\n\n### new\n\n**Name**: By sign language\n\n**Solution id**: speak-a-greeting\n\n**Description**: Hands only.\n", encoding="utf-8")
+    sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
+    assert "speak-a-greeting:by-sign-language" in [r["implementation_id"] for r in read_csv(folder / "implementations.csv")]
+    assert "by-sign-language" in read_csv(folder / "solutions.csv")[0]["implementations"].split(";")
+    assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []
+
+
+def test_a_new_problem_section_gets_an_id_in_the_naming_form(cfg):
+    folder, after = beside(cfg)
+    written(after)
+    edit_page(after, folder, "## Problems\n\n", "## Problems\n\n### new\n\n**Name**: Greeting is dull\n\n**Description**: Hellos lack warmth.\n\n")
+    sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
+    assert "prob-greeting-is-dull" in {r["problem_id"] for r in read_csv(folder / "problems.csv")}
+
+
+def test_a_generated_line_is_never_read_as_an_edit_and_the_chosen_line_names_the_selection(cfg):
+    folder, after = beside(cfg)
+    written(after)
+    text = page_of(after, folder).read_text()
+    chosen = re.search(r"^> Chosen now: .*$", text, re.M)
+    assert chosen and "By voice" in chosen.group(0) and "](#" in chosen.group(0)
+    edit_page(after, folder, chosen.group(0), "> Chosen now: something a person typed here.")
+    assert sum(p.human for p in sync.plans(after, registry.load(after))) == 0
+    rowedit.set_fields(after, "speak-a-greeting", {"selected": ""})
+    sync.sync(after, lambda: registry.load(after), "write", say=SAY)
+    assert "No implementation is selected yet." in page_of(after, folder).read_text()
+
+
+def test_the_parser_takes_reflowed_text_other_bullets_and_a_blank_field(cfg):
+    folder, after = beside(cfg)
+    written(after)
+    text = page_of(after, folder).read_text()
+    block = re.search(r"\*\*Metric ids\*\*:\n(?:- .*\n)+", text).group(0)
+    edit_page(after, folder, block, "**Metric ids**:\n* structure-coverage  \n")
+    edit_page(after, folder, "**Purpose**:", "**Tags**:\n\n**Purpose**:")
+    seen = sync.plans(after, registry.load(after))
+    assert sum(p.human for p in seen) == 0 and not [c for p in seen for c in p.conflicts]
+
+
+def test_an_unknown_field_name_is_reported_with_the_valid_ones(cfg):
+    folder, after = beside(cfg)
+    written(after)
+    edit_page(after, folder, "**Purpose**:", "**Porpoise**:")
+    seen = sync.plans(after, registry.load(after))
+    assert any("Porpoise" in line and "Purpose" in line for p in seen for line in p.problems)
+
+
+def test_show_and_edit_use_the_page_format(cfg, tmp_path):
+    folder, after = beside(cfg)
+    doc = tmp_path / "record.md"
+    assert commands.show(after, "speak-a-greeting", str(doc), SAY) == 0
+    assert doc.read_text().startswith("## Solutions") and "### speak-a-greeting" in doc.read_text()
+    cell = read_csv(folder / "solutions.csv")[0]["purpose"]
+    doc.write_text(doc.read_text().replace(f"**Purpose**: {cell}", "**Purpose**: Edited in the document."), encoding="utf-8")
+    out = []
+    assert commands.edit(after, "speak-a-greeting", str(doc), "", "person", lambda: [], out.append) == 0
+    assert read_csv(folder / "solutions.csv")[0]["purpose"] == "Edited in the document."
+    assert commands.set_field(after, "speak-a-greeting", "Out of scope", "Nothing else.", "", "person", lambda: [], out.append) == 0
+    assert read_csv(folder / "solutions.csv")[0]["out_of_scope"] == "Nothing else."
+    assert commands.set_field(after, "speak-a-greeting", "nonsense", "x", "", "person", lambda: [], out.append) == 2
+
+
+def test_cells_of_several_lines_and_numbered_milestones_round_trip():
+    for column, cell in (("knowledge", "2026-01-01: a. Because b.\n2026-02-01: c. Because d."),
+                         ("milestones", "1. First [met: 2026-01-01] 2. Second one 3. Third"),
+                         ("cascading_conditionals", "free [a=1 | b=2] > one [c=3 > d]"),
+                         ("description", "- starts like a bullet"), ("name", "plain text")):
+        lines = rf.render_lines(column, cell, "id", "s", lambda token, solution: None, {})
+        again = rf.parse_lines(column, "id", lines[0], lines[1:])
+        assert again == cell, (column, lines)
+
+
+def test_every_link_of_every_page_of_this_repository_resolves():
+    """The library's own pages (generated by `esoi check --write-docs`): each relative link names a file that exists and a heading it has."""
+    root = Path(__file__).resolve().parents[3]
+    pages = [p for p in root.rglob(record_page.PAGE) if "build" not in p.parts and ".git" not in p.parts]
+    if not (root / "esoi.toml").is_file() or not pages:
+        return
+    checked = 0
+    for page in pages:
+        for target in re.findall(r"\]\(([^)\s]*)\)", page.read_text(encoding="utf-8")):
+            if target.startswith(("http:", "https:")):
+                continue
+            path, _, anchor = target.partition("#")
+            dest = (page.parent / path).resolve() if path else page
+            assert dest.is_file(), f"{page.relative_to(root)}: {target}"
+            if anchor and dest.suffix == ".md":
+                assert anchor in anchors_of(dest.read_text(encoding="utf-8")), f"{page.relative_to(root)}: {target}"
+            checked += 1
+    assert checked > 500
+
+
+def test_a_record_that_moved_or_was_removed_leaves_the_page_out_of_date_and_not_edited(cfg):
+    folder, after = beside(cfg)
+    written(after)
+    rowedit.remove_row(folder, "problems.csv", "problem_id", "speak-a-greeting-needs-saying")
+    seen = sync.plans(after, registry.load(after))
+    assert not [line for p in seen for line in p.problems] and sum(p.human for p in seen) == 0
+    assert any(p.stale for p in seen)

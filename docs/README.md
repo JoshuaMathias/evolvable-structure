@@ -52,6 +52,8 @@ Steps for a task you already know you want to do.
 - [Generate the README of every intent folder](how-to/generate-intent-readmes.md): write a page per intent folder that shows what it is, how its parts fit and where to go next.
 - [Write problems and ideals that hold up](how-to/write-problems-and-ideals-that-hold-up.md): a problem true today in plain words, an ideal as the state you want and not a solution; rules S51 and S52.
 - [Admit a technology that does not fit the structure](how-to/admit-a-technology-that-does-not-fit.md): the decision steps, what a specification change may touch, three worked examples, `esoi admit`.
+- [Edit records on a page](how-to/edit-records-on-a-page.md): find a record by id, change a field in `RECORDS.md` on GitHub or in an editor, apply it, settle a conflict, add a record.
+- [Keep an intent's records in step with a remote copy](how-to/sync-records-with-a-remote-copy.md): write an adapter, configure it, check the status, pull, push and sync.
 - [Generate the wiki from the docs](how-to/generate-the-wiki.md): check the four categories and publish a wiki that cannot drift.
 
 ## Explanation
@@ -111,6 +113,8 @@ Facts to look up.
 - [Knowledge search standard](reference/knowledge-search-standard.md): one research standard: every knowledge search as a small systematic review, and trials, observations and interviews, in three sizes; the record format (`investigations.csv`, `investigation_items.csv`) and the worked example.
 - [Experiments in ESOI](reference/experiments-in-esoi.md): an experiment as a record of an intent's current focused exploration: it directs attention, fixes choices for a trial period, ends in a reevaluation; the fields, how several coexist, how an AI uses it, what to check in a consumer application's own experiment feature.
 - [Records beside the code](reference/records-beside-code.md): the layout, the folder kinds, where each record lives, what is generated and what is measured.
+- [The records page](reference/records-page.md): `RECORDS.md`, the format of a field, link and new record, the hidden comment, the commands `esoi records where|show|set|edit|pages|apply` and what `esoi check` reports.
+- [Remote sync](reference/remote-sync.md): `esoi remote`, the `[remote]` table, the adapter contract, the state file and the merge rules.
 - [The README of an intent folder](reference/intent-readme.md): the layout every generated page follows, and how it is measured.
 - [Docs commands](reference/docs-commands.md): `esoi docs check` and `esoi docs wiki`.
 - [All templates](reference/templates/README.md): what each one is for.

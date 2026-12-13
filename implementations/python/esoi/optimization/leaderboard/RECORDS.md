@@ -1,0 +1,135 @@
+# Records of leaderboard
+
+*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
+
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Implementations Chosen on Evidence](../RECORDS.md#optimization)
+
+## Solutions
+
+### leaderboard
+
+<!-- esoi-base: name=96c067ca description=e901333c purpose=e847c465 approach=9771a120 out_of_scope=00543c49 milestones=dfa3efcc knowledge=2bb7dd00 measures_of_success=27283e7f parameters=510c285e inputs=81e5d423 outputs=d85f2f3c effects=903ea500 usage_notes=832ef4a6 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 delegates_to=cbb371be change_driver=fdf9ba08 -->
+
+> Chosen now: [Margin leaderboard](#leaderboardmargin-leaderboard) (it is the one selected). The metric's leader is `live_leaderboard`.
+
+**Name**: Implementation Leaderboard
+
+**Description**: Turns recorded results into an honest verdict on which implementation is best, and says so plainly when the result is a tie or the evidence is not comparable.
+
+**Purpose**: Decide from recorded results which implementation is best, or whether they tie.
+
+**Approach**: Compare the recorded scores of the implementations on the same cases and call a winner only when the gap is beyond the noise.
+
+**Out of scope**: Running; switching the selection.
+
+**Milestones**: 1. Ranking correctness: the verdict matches the known right verdict on every pinned result set, ties and different case sets included. [met: 2026-10-26]
+
+**Knowledge**: knowledge.csv: k-leaderboard-1;k-leaderboard-2;k-leaderboard-3
+
+**Measures of success**: Its verdicts match known rankings on pinned cases and never call a tie a win. Standing conditions: A win is called only outside the noise margin; ties, losses and unmeasured arms are labelled as such; comparison-only arms are never rivals.
+
+**Parameters**: Noise margin and spend tolerance per component.
+
+**Inputs**: The results log.
+
+**Outputs**: A verdict per solution and a ranked board.
+
+**Effects**: None.
+
+**Usage notes**: The check requires the selected implementation to be the winner or a declared tie with a reason.
+
+**Problem ids**:
+- [prob-any-lead-replaces-the-selected-arm](../RECORDS.md#prob-any-lead-replaces-the-selected-arm) (Any lead replaces the selected arm)
+- [prob-best-alternative-unknown](../../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
+- [prob-measurements-untrusted](../RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
+- [prob-one-run-decides-a-ranking](../RECORDS.md#prob-one-run-decides-a-ranking) (One run decides a ranking)
+- [prob-simulated-arm-false-loss](../RECORDS.md#prob-simulated-arm-false-loss) (Simulated arm shows a false loss)
+
+**Ideal ids**:
+- [ideal-metric-chosen-defaults](../../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+- [ideal-trustworthy-evidence](../../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-best-available-implementation](../RECORDS.md#ideal-best-available-implementation) (Best available implementation)
+
+**Metric ids**:
+- [metric-ranking-correctness](#metric-ranking-correctness) (Ranking correctness)
+
+**Interface name**: Leaderboarding
+
+**Implementations**:
+- [margin-leaderboard](#leaderboardmargin-leaderboard) (Margin leaderboard)
+- [posterior-ranking](#leaderboardposterior-ranking) (Probability each arm is best)
+
+**Selected**: [margin-leaderboard](#leaderboardmargin-leaderboard) (Margin leaderboard)
+
+**Delegates to**:
+- [measurement-harness](../measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
+- [promote-the-winner](../promote_the_winner/RECORDS.md#promote-the-winner) (Promote the Winner)
+
+**Change driver**: ML task accuracy
+
+> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+## Implementations
+
+### leaderboard:margin-leaderboard
+
+<!-- esoi-base: solution_id=6a86dd61 filepath=30df9a69 name=64ce9cbd description=e82b1925 advantages=06be1a48 disadvantages=de69e281 -->
+
+**Solution id**: [leaderboard](#leaderboard) (Implementation Leaderboard)
+
+**Filepath**: implementations/python/esoi/optimization/leaderboard/interface.py::MarginLeaderboard
+
+**Name**: Margin leaderboard
+
+**Description**: Compares the result of each implementation on the same case hash (the pool of its repeated runs of the same code on those cases, else its latest run), calls a win only beyond a pass-rate margin or spend tolerance, and labels ties, losses, unmeasured and comparison-only arms.
+
+**Advantages**: Honest about noise; one ranking reused by the check. Selected because: the only implementation built; its cases pin the behaviour any rival must keep
+
+**Disadvantages**: Fixed margins are a rough stand-in for proper confidence intervals.
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+
+### leaderboard:posterior-ranking
+
+<!-- esoi-base: solution_id=6a86dd61 name=d96d2457 description=f747462b advantages=8486c3d1 disadvantages=bebdad99 -->
+
+**Solution id**: [leaderboard](#leaderboard) (Implementation Leaderboard)
+
+**Name**: Probability each arm is best
+
+**Description**: Ranks the arms by the probability, given their per-case results, that each is the best, instead of calling a winner past a margin.
+
+**Advantages**: Says how likely each arm is to be best, and is informative at small samples.
+
+**Disadvantages**: Needs a prior that has to be justified, and a probability is harder to read than a verdict.
+
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+
+## Metrics
+
+### metric-ranking-correctness
+
+<!-- esoi-base: name=cf8460da purpose=09f8955e record=70dd2096 solution_ids=6a86dd61 command=7cf24453 parent_metric_ids=f5678275 run_policy_ids=a8083038 -->
+
+**Name**: Ranking correctness
+
+**Purpose**: Share of pinned result sets where the leaderboard's verdict matches the known right verdict, including ties and different case sets.
+
+**Record**: The share of pinned result sets where the leaderboard's verdict matches the known right verdict, per run of the ranking cases.
+
+**Solution ids**:
+- [leaderboard](#leaderboard) (Implementation Leaderboard)
+
+**Command**: esoi run rank_implementations --impl live_leaderboard
+
+**Parent metric ids**:
+- [metric-provenance-completeness](../measurement_harness/RECORDS.md#metric-provenance-completeness) (Provenance completeness)
+- [metric-check-dependability](../../structure/structure_check/RECORDS.md#metric-check-dependability) (Check dependability)
+- [metric-review-coverage](../../understanding/review_tracker/RECORDS.md#metric-review-coverage) (Review coverage)
+- [metric-promotion-correctness](../promote_the_winner/RECORDS.md#metric-promotion-correctness) (Promotion correctness)
+- [metric-public-evidence](../when_metrics_are_run/public_evidence/RECORDS.md#metric-public-evidence) (Public evidence graded)
+
+**Run policy ids**:
+- [when-metrics-are-run](../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals.

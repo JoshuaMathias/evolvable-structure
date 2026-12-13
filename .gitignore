@@ -14,3 +14,5 @@ dist/
 scratch/
 .esoi_cache/
 implementations/python/evaluation/components/runs.csv
+.esoi_remote_state.json
+.esoi_remote_conflicts.md

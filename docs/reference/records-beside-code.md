@@ -44,10 +44,12 @@ Nothing else changes in the configuration. Without the key the library reads onl
 esoi/                          the top intent only
   intent.csv
   README.md                    generated: the whole network at a glance, with links to every folder below
+  RECORDS.md                   generated, and editable by a person: the top intent's record as a document (see "Records pages" below)
   components.csv  waivers.csv  results and other files that are not records: stay here
 mypackage/                     a solution folder (it holds code, records and a generated README)
   solutions.csv  implementations.csv  metrics.csv  problems.csv  ideals.csv     only the files it has rows for
   README.md                    generated, never edited
+  RECORDS.md                   generated: every record of the folder as a document with links; its fields may be edited and applied
   module.py                    the code the implementations name in `filepath`
   area/                        a code folder below it, with its own records and README when it holds an implementation
   sub-intent-id/               a sub-intent beside its code: intent.csv, the same record files, a generated README
@@ -57,7 +59,7 @@ A folder is one of three kinds:
 
 | Kind | Marker | Holds |
 |---|---|---|
-| Top intent folder | `intent.csv`, in the structure folder | The top intent's record and the files that are not records (components, waivers, results). It holds no solution row once the records are placed. |
+| Top intent folder | `intent.csv`, in the structure folder | The top intent's record and the files that are not records (components, waivers, results). It holds no problem, ideal, solution, implementation or metric file once the records are placed: those rows are in the folders beside the code that the top intent owns (the package folder, for the root solutions), and `esoi records where ID` names the file of any record. |
 | Solution folder | any of the five record files, no `intent.csv` | The records of the solutions whose code it holds, and a generated README. Its rows belong to the nearest folder above it that has an `intent.csv`, else the top intent. |
 | Sub-intent folder | `intent.csv` | A sub-intent: its own record, its `implements` naming the parent intent's solution it implements (it carries that implementation's description, advantages and disadvantages), its record files and a generated README. Its folder is named by its `intent_id`. A folder below it that has no `intent.csv` is a solution folder of that sub-intent. |
 
@@ -106,7 +108,15 @@ selected implementation and links to every folder; a program that wants one tabl
 spec index (`esoi spec index`), not a CSV file.
 
 `esoi readmes` (also `esoi check --write-docs`) writes `README.md` in the top intent folder, in every sub-intent folder and in every
-solution folder. Rule S8 reports a page that is out of date. A page is never edited: edit the records and generate again.
+solution folder. Rule S8 reports a page that is out of date. A README is never edited: edit the records and generate again.
+
+## Records pages
+
+Every folder that holds records also gets `RECORDS.md`: all of its records as one document, each field written `**Name**: text`, every id
+that names another record a link to its section, so a person reads and navigates the tree on GitHub. Unlike a README it may be edited: change
+a field on the page, run `esoi records apply`, and the CSV file changes in that cell only. `esoi check --write-docs` regenerates the pages
+the records changed and never over an unapplied edit. The format, the commands and the findings are in [the records page reference](records-page.md);
+the steps are in [Edit records on a page](../how-to/edit-records-on-a-page.md). To find one record without a page, `esoi records where ID` names its file and row.
 
 ## Arms whose code lives in an `impls` folder
 

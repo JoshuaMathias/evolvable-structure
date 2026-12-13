@@ -123,6 +123,8 @@ def records_check(config, args: argparse.Namespace) -> int:
 
 
 def run_records(config, args: argparse.Namespace) -> int:
+    if args.action in ("where", "show", "set", "edit", "pages", "apply"):
+        return run_record_pages(config, args)
     if args.action in ("place", "gather"):
         from esoi.structure.intent_registry import registry
         from esoi.structure.intent_registry.interface import besidecode_run_cli
@@ -132,6 +134,29 @@ def run_records(config, args: argparse.Namespace) -> int:
     if args.action == "sync":
         return records_sync(config, args)
     return records_check(config, args)
+
+
+def run_record_pages(config, args: argparse.Namespace) -> int:
+    """``esoi records where|show|set|edit|pages|apply``: one record by id, and the pages that show the records as documents."""
+    from esoi.understanding.readable_records.interface import record_commands as commands
+    if args.action in ("where", "show", "set", "edit") and not args.target:
+        print(f"esoi: records {args.action} needs the id of a record", file=sys.stderr)
+        return 2
+    problems = lambda: intent_tree_problems(config) if config.intent_mode else flat_records_problems(config)
+    if args.action == "where":
+        return commands.where(config, args.target)
+    if args.action == "show":
+        return commands.show(config, args.target, args.out)
+    if args.action == "set":
+        if not args.field or not (args.value or args.from_file):
+            print("esoi: records set needs ID FIELD VALUE (or --from-file FILE)", file=sys.stderr)
+            return 2
+        return commands.set_field(config, args.target, args.field, args.value, args.from_file, args.by, problems)
+    if args.action == "edit":
+        return commands.edit(config, args.target, args.file, args.prefer, args.by, problems)
+    if args.action == "pages":
+        return commands.pages(config, args.check)
+    return commands.apply(config, args.prefer, args.by, args.dry_run)
 
 
 def run_admit(config, args: argparse.Namespace) -> int:
@@ -217,8 +242,17 @@ structure-quality | needs_config=False | score how well a project's code and rec
 template | | the intent template
     action | choices=sync,check |
     --source | default=None | the SKILL.md-style file holding the template
-records | | check only the intent records, or sync the rows the code declares
-    action | nargs=? default=check choices=check,sync,place,gather |
+records | | check, sync, move, find, show, change or edit records, and keep the RECORDS.md pages and the CSV files in step
+    action | nargs=? default=check choices=check,sync,place,gather,where,show,set,edit,pages,apply | check (default), sync, place, gather; where ID: the file and page holding a record; show ID: it as a document; set ID FIELD VALUE: change one field; edit ID: change it in your editor or from --file; pages: write the RECORDS.md pages; apply: write a person's page edits into the CSV files
+    target | nargs=? default= | where, show, set, edit: the id of the record (an intent id too)
+    field | nargs=? default= | set: the field to change (its column name, or its name on the page)
+    value | nargs=? default= | set: the new text (a list takes `;` between entries)
+    --from-file | default= | set: take the new text from this file
+    --out | default= | show: write the document to this file
+    --file | default= | edit: read the changed document from this file instead of opening an editor
+    --prefer | choices=page,records default= | edit, apply: when a field changed on the page and in the records, keep the page's or the records' text (default: leave it and list it)
+    --by | choices=person,ai default=person | set, edit, apply: who made the change; written to the file's reviewed_by column when it has one
+    --check | action=store_true | pages: list the pages that are out of date or hold unapplied edits, writing nothing
     --apply | action=store_true | place, gather: move the records (a dry run without it)
     --intent | default=None | sync: the intent whose folder receives new rows (default: the top intent)
     --dry-run | action=store_true | sync: list the rows without writing them
