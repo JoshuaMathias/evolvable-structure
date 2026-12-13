@@ -8,6 +8,8 @@ This guide is a short first pass through [the steps](../../skill/evolvable-struc
 20 to 23. It leaves out step 15 (review from other perspectives), so do that before relying on the result. When you
 have more than an hour, follow the steps themselves.
 
+Once the records are CSV files in a repository, a person can edit them as a page: see [Edit the records where you work](../explanation/edit-the-records-where-you-work.md).
+
 ## 1. Write the intent (about twenty minutes)
 
 Copy [intent.md](../reference/templates/intent.md) and give the intent a name and a vision statement in present tense ("The

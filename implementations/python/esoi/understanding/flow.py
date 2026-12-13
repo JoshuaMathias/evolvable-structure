@@ -10,6 +10,7 @@ from esoi.understanding.the_standard.interface import TheStandard
 from esoi.understanding.esoi_for_ai.interface import EsoiForAi
 from esoi.understanding.readable_records.interface import ReadableRecording
 from esoi.understanding.review_tracker.interface import ReviewTracking
+from esoi.understanding.remote_copy_sync.interface import RemoteCopySyncing
 from esoi.understanding.local_application_index.interface import LocalApplicationIndexing
 from esoi.understanding.specification_writing.interface import SpecificationWriting
 
@@ -24,6 +25,7 @@ class UnderstandingFlow:
     esoi_for_ai: Lazy[EsoiForAi]
     readable_records: Lazy[ReadableRecording]
     review_tracker: Lazy[ReviewTracking]
+    remote_copy: Lazy[RemoteCopySyncing]
     local_index: Lazy[LocalApplicationIndexing]
     specification_writing: Lazy[SpecificationWriting]
 
@@ -34,6 +36,7 @@ class UnderstandingFlow:
                 "esoi-for-ai": self.esoi_for_ai.describe(project),
                 "readable-records": self.readable_records.page(project),
                 "review-tracker": self.review_tracker.stale(project),
+                "remote-copy-sync": self.remote_copy.status(project),
                 "local-application-index": self.local_index.describe(project),
                 "specification-writing": self.specification_writing.describe(project),
             }

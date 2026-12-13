@@ -59,7 +59,7 @@
 
 ### prob-record-hand-editing-is-hard
 
-<!-- esoi-base: name=ca19164c description=57a85734 who_has_it=ebe181ec significance=047e1922 impediment=fb937cdb constraints=0c705d93 workarounds=c549247a solution_ids=78473afe ideal_ids=6f96074a parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=ca19164c description=57a85734 who_has_it=ebe181ec significance=047e1922 impediment=fb937cdb constraints=0c705d93 workarounds=c549247a solution_ids=8ed62287 ideal_ids=6f96074a parent_problem_ids=4013cee1 -->
 
 **Name**: Editing one record by hand is hard
 
@@ -78,7 +78,7 @@
 **Solution ids**:
 - [intent-registry](#intent-registry) (Intent Registry)
 - [readable-records](../../understanding/readable_records/RECORDS.md#readable-records) (Readable Records)
-- [review-tracker](../../understanding/review_tracker/RECORDS.md#review-tracker) (Review Tracker)
+- [remote-copy-sync](../../understanding/remote_copy_sync/RECORDS.md#remote-copy-sync) (Remote Copy Sync)
 
 **Ideal ids**:
 - [ideal-records-edited-where-people-work](#ideal-records-edited-where-people-work) (Records edited where people work)
@@ -110,7 +110,7 @@
 
 ### ideal-records-edited-where-people-work
 
-<!-- esoi-base: name=9ba0c665 principle=bc036b3c state_description=b9f0f746 hints_of_measurement=2da8ea74 problem_ids=11296a63 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=9ba0c665 principle=bc036b3c state_description=b9f0f746 hints_of_measurement=2da8ea74 problem_ids=c6e064bd parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Records edited where people work
 
@@ -122,6 +122,7 @@
 
 **Problem ids**:
 - [prob-record-hand-editing-is-hard](#prob-record-hand-editing-is-hard) (Editing one record by hand is hard)
+- [prob-remote-copy-drifts](../../understanding/remote_copy_sync/RECORDS.md#prob-remote-copy-drifts) (A remote copy of the records drifts)
 
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Explicit intent)
@@ -246,13 +247,13 @@
 
 ### intent-registry:sheet-as-source
 
-<!-- esoi-base: solution_id=841740c4 name=0633e7f0 description=d92da87f advantages=b7109d9a disadvantages=dfdce517 -->
+<!-- esoi-base: solution_id=841740c4 name=0633e7f0 description=08e54b05 advantages=b7109d9a disadvantages=dfdce517 -->
 
 **Solution id**: [intent-registry](#intent-registry) (Intent Registry)
 
 **Name**: Sheet as source
 
-**Description**: The Google Sheet holds the records and the repository pulls a copy. The general form of this arm is `review-tracker:remote_copy_sync`, which keeps a remote copy in step through an adapter, so a sheet is one adapter of it.
+**Description**: The Google Sheet holds the records and the repository pulls a copy. The general form of this arm is `remote-copy-sync:adapter_sync`, which keeps a remote copy in step through an adapter, so a sheet is one adapter of it.
 
 **Advantages**: The easiest place for a person to write and refine.
 
@@ -333,7 +334,7 @@
 
 ### metric-record-editability
 
-<!-- esoi-base: name=82da69a8 purpose=75e235e0 record=3eaccbca limitations=1d506d7f cascading_conditionals=ca207c9c solution_ids=78473afe command=600448a7 parent_metric_ids=087b8f57 run_policy_ids=a8083038 -->
+<!-- esoi-base: name=82da69a8 purpose=75e235e0 record=3eaccbca limitations=1d506d7f cascading_conditionals=ca207c9c solution_ids=8a7e5b59 command=600448a7 parent_metric_ids=087b8f57 run_policy_ids=a8083038 -->
 
 **Name**: Record editability
 
@@ -351,7 +352,6 @@
 **Solution ids**:
 - [intent-registry](#intent-registry) (Intent Registry)
 - [readable-records](../../understanding/readable_records/RECORDS.md#readable-records) (Readable Records)
-- [review-tracker](../../understanding/review_tracker/RECORDS.md#review-tracker) (Review Tracker)
 
 **Command**: python -m pytest implementations/python/tests/test_row_edit.py implementations/python/tests/test_record_pages.py implementations/python/tests/test_remote_sync.py -q
 

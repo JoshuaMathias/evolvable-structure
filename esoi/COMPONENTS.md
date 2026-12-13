@@ -144,5 +144,6 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Interface of Specification Writing | `interface-specification-writing` | tools | The Protocol declared with @solution for Specification Writing, its three entry points and its selected arm. | specification-writing |
 | Record Editing | `record-editing` | core | Finding one record by id across the intent tree and writing one row: the one row writer promote and admit share. | intent-registry |
 | Records Pages | `records-pages` | tools | Each records folder's RECORDS.md: every record as a document with links, edited by a person and written back to the CSV files. | readable-records |
-| Field Merge | `field-merge` | tools | The per-value and per-field three-way merge that the sheet sync, the records pages and the remote sync share. | review-tracker |
-| Remote Sync | `remote-sync` | tools | Keeping one intent's records in step, both ways, with a remote copy people edit elsewhere through an adapter. | review-tracker |
+| Field Merge | `field-merge` | tools | The per-value and per-field three-way merge that the sheet sync, the records pages and the remote sync share. | review-tracker, remote-copy-sync, readable-records |
+| Remote Sync | `remote-sync` | tools | Keeping one intent's records in step, both ways, with a remote copy people edit elsewhere through an adapter. | remote-copy-sync |
+| Interface of Remote Copy Sync | `interface-remote-copy-sync` | tools | The Protocol declared with @solution for Remote Copy Sync and its selected arm. | remote-copy-sync |

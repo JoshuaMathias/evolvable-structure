@@ -110,6 +110,10 @@ esoi run greet_a_person --impl plain --record    # measure it beside the others
 esoi select --promote                            # promote the winner of its own metric (or print the proposal)
 ```
 
+Every folder that holds records also has a generated `RECORDS.md`: each record as a page with links to the records it connects to. Edit a field there
+(on GitHub or locally), run `esoi records apply`, and the change is written into the CSV file; `esoi check` reports an edit not yet applied. Find any
+record with `esoi records where ID`. See [Edit the records where you work](docs/explanation/edit-the-records-where-you-work.md).
+
 The selection table is the advanced layer underneath, for a project that wants every choice as data.
 
 More in [Apply ESOI with the Python tools](https://github.com/JoshuaMathias/evolvable-structure/wiki/Apply-ESOI-with-the-Python-tools)
@@ -125,6 +129,7 @@ its core; Google Sheets sync is an optional extra (`esoi[sheets]`).
 | [`implementations/python/`](implementations/python/) | The `esoi` package and command (`pip install esoi`): checks, measuring, a leaderboard, a review tracker |
 | [`examples/`](examples/) | Repositories that adopted ESOI, as short testimonials |
 | [`esoi/`](esoi/) | ESOI applied to this repository: its top intent and its records |
+| [Edit the records where you work](docs/explanation/edit-the-records-where-you-work.md) | Where the records are, how to edit them on GitHub (`RECORDS.md`, then `esoi records apply`), and how to keep a copy in another system in step |
 | [Records beside the code](docs/reference/records-beside-code.md) | The standard for keeping each solution's records in the folder that holds its code, with a generated README in each |
 
 ## Contributing and licence

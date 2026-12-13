@@ -57,7 +57,7 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=e12b1e42 description=05dbfd59 purpose=970d0795 approach=6d3bfb5a out_of_scope=b33c3f88 milestones=50967f96 knowledge=684967cb measures_of_success=298c5d28 parameters=82eba41f inputs=6a158329 outputs=c3bf2111 effects=17d9af18 usage_notes=3491e0f0 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=d0577baf selected=0dac98b8 governs_metric_ids=c0d0a83e delegates_to=a247d845 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=e12b1e42 description=05dbfd59 purpose=970d0795 approach=6d3bfb5a out_of_scope=b33c3f88 milestones=50967f96 knowledge=684967cb measures_of_success=298c5d28 parameters=82eba41f inputs=6a158329 outputs=c3bf2111 effects=17d9af18 usage_notes=3491e0f0 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=d0577baf selected=0dac98b8 governs_metric_ids=c69deb85 delegates_to=a247d845 change_driver=fdf9ba08 -->
 
 > Chosen now: [On a decision](#when-metrics-are-runon-a-decision) (it is the one selected). The metric's leader is `live_checker`.
 
@@ -137,6 +137,7 @@
 - [metric-solution-consideration](../../understanding/solution_consideration/RECORDS.md#metric-solution-consideration) (Deciding records reach the pass)
 - [metric-solution-relevance](../../understanding/solution_relevance/RECORDS.md#metric-solution-relevance) (Relevant solutions named, recall first)
 - [metric-record-editability](../../structure/intent_registry/RECORDS.md#metric-record-editability) (Record editability)
+- [metric-remote-sync-fidelity](../../understanding/remote_copy_sync/RECORDS.md#metric-remote-sync-fidelity) (Remote sync fidelity)
 
 **Delegates to**:
 - [measurement-harness](../measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)

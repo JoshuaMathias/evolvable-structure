@@ -1,7 +1,7 @@
 # Remote sync
 
 `esoi remote` keeps the records of one intent in step, in both directions, with a copy held by another system where people edit them. The
-library holds the general stages; the system itself is an adapter that the repository names. The solution is `review-tracker` (its implementation `remote_copy_sync`).
+library holds the general stages; the system itself is an adapter that the repository names. The solution is `remote-copy-sync` (its implementation `adapter_sync`), a solution of the Understanding container beside `review-tracker`.
 
 ```
 esoi remote status [--intent ID]    what differs and what each direction would do; writes nothing
@@ -27,7 +27,7 @@ is `.esoi_remote_conflicts.md` beside it (also ignored).
 
 ## The adapter contract
 
-`factory(options: dict, root: pathlib.Path)` returns an object with these methods, in `esoi.understanding.review_tracker.remote_adapter` as the
+`factory(options: dict, root: pathlib.Path)` returns an object with these methods, in `esoi.understanding.remote_copy_sync.remote_adapter` as the
 `RemoteAdapter` description. Record types are `intent`, `problem`, `ideal`, `solution`, `implementation`, `metric`; fields are CSV column names; a value is
 text, and a list column (several ids) is a Python list.
 
@@ -41,7 +41,7 @@ text, and a list column (several ids) is a Python list.
 | `update_intent(changed_fields) -> None` | change the intent's own fields |
 | `derived_columns(record_type) -> list[str]` (optional) | columns the remote computes: pulled, never pushed |
 
-`MemoryAdapter` (tests) and `FolderAdapter` (one `remote.json` in a folder, factory `esoi.understanding.review_tracker.remote_adapter:folder_adapter`
+`MemoryAdapter` (tests) and `FolderAdapter` (one `remote.json` in a folder, factory `esoi.understanding.remote_copy_sync.remote_adapter:folder_adapter`
 with options `path`, `columns` and `derived`) are the worked examples. No adapter for a product lives in the library.
 
 ## What a run does

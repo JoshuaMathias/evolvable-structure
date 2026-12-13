@@ -7,9 +7,8 @@ from esoi.understanding.review_tracker import tracker
 from esoi.understanding.review_tracker.tracker import TRACKING, columns  # noqa: F401  (re-exported: other units call this unit through its interface)
 from esoi.understanding.review_tracker.tracker import build, extras, stale as tracker_stale, write as tracker_write
 from esoi.understanding.review_tracker.sheets import run_cli
-from esoi.understanding.review_tracker.remote_commands import run_cli as remote_run_cli
 
-__all__ = ["remote_run_cli", "ReviewTracking", "TRACKING", "build", "columns", "extras", "run_cli", "tracker", "tracker_stale", "tracker_write"]
+__all__ = ["ReviewTracking", "TRACKING", "build", "columns", "extras", "run_cli", "tracker", "tracker_stale", "tracker_write"]
 
 
 @solution("review-tracker", kind="evaluate", entry="stale", example=".")

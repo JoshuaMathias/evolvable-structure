@@ -20,7 +20,7 @@ The top intent's own record is `esoi/intent.csv`; its problems, ideals, solution
 folder above (the root solution and the four containers), and in each solution's folder below it, because every record lives once, beside the
 code it describes. The `esoi/` folder therefore holds no record file besides `intent.csv`. `esoi records where ID` names the file and row of any
 record, `esoi records show ID` prints it as a document, and each folder's `RECORDS.md` shows and edits all of its records (see
-[the records page reference](../reference/records-page.md)).
+[the records page reference](../reference/records-page.md)). A person who only reads the wiki starts at [Edit the records where you work](edit-the-records-where-you-work.md).
 
 ## The rule
 

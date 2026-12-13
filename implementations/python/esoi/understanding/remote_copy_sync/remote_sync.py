@@ -32,8 +32,9 @@ from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.structure.intent_registry.tables import read_csv, read_header
 from esoi.understanding.readable_records import record_fields as rf
-from esoi.understanding.review_tracker import field_merge, remote_values
-from esoi.understanding.review_tracker.remote_adapter import RevisionChanged
+from esoi.understanding.remote_copy_sync import remote_values
+from esoi.understanding.review_tracker import field_merge
+from esoi.understanding.remote_copy_sync.remote_adapter import RevisionChanged
 
 ORDER = ("problem", "ideal", "solution", "implementation", "metric")
 DEFAULT_STATE = ".esoi_remote_state.json"

@@ -6,8 +6,8 @@ import pytest
 from conftest import fill_top_intent  # noqa: F401  (the cfg fixture fills the top intent)
 from esoi.structure.intent_registry import intents, rowedit
 from esoi.structure.intent_registry.tables import read_csv
-from esoi.understanding.review_tracker import remote_adapter, remote_sync
-from esoi.understanding.review_tracker.remote_adapter import MemoryAdapter
+from esoi.understanding.remote_copy_sync import remote_adapter, remote_sync
+from esoi.understanding.remote_copy_sync.remote_adapter import MemoryAdapter
 
 HELD = {"intent": ["name", "vision_statement"],
         "problem": ["name", "description", "significance", "solution_ids", "ideal_ids"],
@@ -167,7 +167,7 @@ def test_the_intent_record_is_synced_field_by_field(cfg, remote):
 
 def test_the_folder_adapter_keeps_the_remote_copy_in_one_file_and_loads_from_the_configuration(cfg, tmp_path):
     options = {"path": str(tmp_path / "remote_copy"), "columns": HELD}
-    adapter = remote_adapter.load_adapter("esoi.understanding.review_tracker.remote_adapter:folder_adapter", options, cfg.root)
+    adapter = remote_adapter.load_adapter("esoi.understanding.remote_copy_sync.remote_adapter:folder_adapter", options, cfg.root)
     sync(cfg, adapter)
     data = json.loads((tmp_path / "remote_copy" / "remote.json").read_text())
     assert data["records"] and all(r["remote_id"].startswith("r-") for r in data["records"])

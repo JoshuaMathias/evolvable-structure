@@ -38,7 +38,7 @@
 
 ### review-tracker
 
-<!-- esoi-base: name=f4738d01 description=06138f34 purpose=f4773b45 approach=4ddf2ae9 out_of_scope=de719a89 milestones=634826f2 knowledge=12437390 measures_of_success=91aa90e0 parameters=f2c7d5f8 inputs=175b60fe outputs=469969b9 effects=3db77562 usage_notes=f18eb8c8 problem_ids=b328b84a ideal_ids=5db55a09 metric_ids=4e308e11 interface_name=5ee84c19 implementations=4f2bea9f selected=4e9f6192 authoritative_metric_id=e224f0fc delegates_to=9ef33d0f change_driver=59e094f3 -->
+<!-- esoi-base: name=f4738d01 description=06138f34 purpose=e230758c approach=4351f674 out_of_scope=de719a89 milestones=1a6c5716 knowledge=12437390 measures_of_success=91aa90e0 parameters=f2c7d5f8 inputs=175b60fe outputs=469969b9 effects=3db77562 usage_notes=f18eb8c8 problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 delegates_to=9ef33d0f change_driver=59e094f3 -->
 
 > Chosen now: [Tracker and sheet](#review-trackertracker-and-sheet) (it is the one selected). The metric's leader is `live_tracker`.
 
@@ -46,15 +46,13 @@
 
 **Description**: Lets a reviewer see the whole intent network and its latest results in one place and make decisions there, without learning the repository layout.
 
-**Purpose**: Put the whole intent network and its current results in front of a reviewer, carry their edits back to the records, and keep a copy of an intent's records that people edit elsewhere in step with them.
+**Purpose**: Put the whole intent network and its current results in front of a reviewer, and carry their edits back to the records.
 
-**Approach**: Build one review view from the records and results, and return the reviewer's edits to the records so that rebuilds keep them, merging field by field against what both sides held at the last sync.
+**Approach**: Build one review view from the records and results, and return the reviewer's edits to the records so that rebuilds keep them.
 
 **Out of scope**: Holding truth beyond the review columns; calling verdicts.
 
-**Milestones**:
-1. Review coverage: every record and verdict is present in the sheet and every reviewer edit survives a rebuild and reaches the repository, and all tracker cases pass. [met: 2026-10-26]
-2. Record editability: a field edited in a remote copy and another edited here both reach the other side, a field changed on both sides loses neither text, and the focused sync tests pass.
+**Milestones**: 1. Review coverage: every record and verdict is present in the sheet and every reviewer edit survives a rebuild and reaches the repository, and all tracker cases pass. [met: 2026-10-26]
 
 **Knowledge**: knowledge.csv: k-review-tracker-1;k-review-tracker-2
 
@@ -72,26 +70,20 @@
 
 **Problem ids**:
 - [prob-review-needs-implementations](#prob-review-needs-implementations) (Review needs implementations)
-- [prob-record-hand-editing-is-hard](../../structure/intent_registry/RECORDS.md#prob-record-hand-editing-is-hard) (Editing one record by hand is hard)
 
 **Ideal ids**:
 - [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Review by metric)
-- [ideal-records-edited-where-people-work](../../structure/intent_registry/RECORDS.md#ideal-records-edited-where-people-work) (Records edited where people work)
 
 **Metric ids**:
 - [metric-review-coverage](#metric-review-coverage) (Review coverage)
-- [metric-record-editability](../../structure/intent_registry/RECORDS.md#metric-record-editability) (Record editability)
 
 **Interface name**: ReviewTracking
 
 **Implementations**:
 - [tracker-and-sheet](#review-trackertracker-and-sheet) (Tracker and sheet)
 - [pull-request-review](#review-trackerpull-request-review) (Review in the pull request)
-- [remote_copy_sync](#review-trackerremote_copy_sync) (Remote copy through an adapter)
 
 **Selected**: [tracker-and-sheet](#review-trackertracker-and-sheet) (Tracker and sheet)
-
-**Authoritative metric id**: [metric-review-coverage](#metric-review-coverage) (Review coverage)
 
 **Delegates to**:
 - [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
@@ -99,7 +91,7 @@
 
 **Change driver**: alignment with humans or policies
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -134,22 +126,6 @@
 **Advantages**: No sheet to keep, and review happens where code review already happens.
 
 **Disadvantages**: The reviewer sees only what changed, never the whole network in one view, and needs a repository account.
-
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
-
-### review-tracker:remote_copy_sync
-
-<!-- esoi-base: solution_id=c6305e42 name=9d7748cb description=c927e31d advantages=155c7dd8 disadvantages=d6f37fb2 -->
-
-**Solution id**: [review-tracker](#review-tracker) (Review Tracker)
-
-**Name**: Remote copy through an adapter
-
-**Description**: `esoi remote status|pull|push|sync` keeps the records of one intent in step, both ways, with a copy another system holds and people edit, through an adapter the repository names in `[remote]` of esoi.toml (a `module:factory` and its options). The library holds the stages: match records by a map of local and remote ids, merge per field against the last sync, translate link columns through the map, create and delete (a deletion is a dry run unless `--delete`). A folder adapter is the worked example and no adapter for a product lives in the library. The remote's edit wins a conflict by default, and the local text is kept in a conflicts report.
-
-**Advantages**: People edit where they already work, in any system an adapter can read, without the library learning that system; a field edited there and another edited here both survive; the remote may hold fewer columns; the state file is kept out of git; an adopter writes its adapter in its own repository.
-
-**Disadvantages**: An adapter is code each adopter writes and keeps; the id map and base hashes in the state file are one more thing to lose (a first sync matches by the recorded local id, then by name, and reports before writing); two places to edit one set of fields invite disagreement that only the conflicts report shows.
 
 > Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
 

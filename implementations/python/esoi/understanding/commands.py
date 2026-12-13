@@ -61,7 +61,7 @@ def run_sheet_sync(config, args: argparse.Namespace) -> int:
 
 
 def run_remote(config, args: argparse.Namespace) -> int:
-    from esoi.understanding.review_tracker.interface import remote_run_cli
+    from esoi.understanding.remote_copy_sync.interface import remote_run_cli
     return remote_run_cli(config, args.mode, args.intent, args.prefer, args.delete, args.dry_run, args.accept_matches)
 
 

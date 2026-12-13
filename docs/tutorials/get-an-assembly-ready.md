@@ -80,3 +80,5 @@ a virtualenv.
 
 You have declared needs once, next to the code, and generated everything else from them. To declare other kinds of need, see
 [the how-to](../how-to/declare-environment-needs.md); to look up a field, see [the reference](../reference/requirements.md).
+
+To see and edit the records that describe this solution, open the `RECORDS.md` of its folder: [Edit the records where you work](../explanation/edit-the-records-where-you-work.md).

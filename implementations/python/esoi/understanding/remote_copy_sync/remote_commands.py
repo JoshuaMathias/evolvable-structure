@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Callable
 
 from esoi.structure.intent_registry.config import Config
-from esoi.understanding.review_tracker import remote_adapter, remote_sync
+from esoi.understanding.remote_copy_sync import remote_adapter, remote_sync
 
 
 def run_cli(config: Config, mode: str, intent: str = "", prefer: str = "remote", delete: bool = False, dry_run: bool = False,

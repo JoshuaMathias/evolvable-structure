@@ -127,7 +127,7 @@ class FolderAdapter(MemoryAdapter):
 
 
 def folder_adapter(options: Dict[str, Any], root: Path) -> FolderAdapter:
-    """The factory ``esoi.understanding.review_tracker.remote_adapter:folder_adapter``, the worked example of a ``factory(options, root)``."""
+    """The factory ``esoi.understanding.remote_copy_sync.remote_adapter:folder_adapter``, the worked example of a ``factory(options, root)``."""
     path = Path(options.get("path", "remote_copy"))
     return FolderAdapter(path if path.is_absolute() else Path(root) / path, options.get("columns"), options.get("derived"))
 

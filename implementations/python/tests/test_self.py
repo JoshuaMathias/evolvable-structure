@@ -42,7 +42,7 @@ def test_no_underscore_prefixed_names_in_the_python_implementation():
 
 
 def test_adopters_are_named_only_in_the_examples_and_the_rules_about_editing():
-    allowed = {REPO / "CLAUDE.md", Path(__file__).resolve()}
+    allowed = {REPO / "CLAUDE.md", Path(__file__).resolve(), REPO / "docs" / "explanation" / "esoi-in-quest.md"}   # the one page about an adopter that Joshua allowed (2026-12-13), named in CLAUDE.md
     names = re.compile(r"\bqar\b|quest[-_ ]ai[-_ ]runner|quest[-_]backend|spiritual|\bQuest\b", re.I)
     bad = [str(p.relative_to(REPO)) for p in tracked()
            if (REPO / "examples") not in p.parents and (REPO / "skill") not in p.parents and PACKAGE / "esoi" / "data" / "skill" not in p.parents

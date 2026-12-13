@@ -4,7 +4,7 @@ Use this when people edit an intent's records in another system (a shared docume
 with them. The contract and the merge rules are in [the remote sync reference](../reference/remote-sync.md).
 
 1. **Write an adapter in your own repository**: a module with `factory(options, root)` that returns an object with `columns`, `read`, `create`,
-   `update`, `remove` and `update_intent`. `FolderAdapter` in `esoi.understanding.review_tracker.remote_adapter` is a complete small example; copy its shape.
+   `update`, `remove` and `update_intent`. `FolderAdapter` in `esoi.understanding.remote_copy_sync.remote_adapter` is a complete small example; copy its shape.
    Let `read` return the local id a record was created from (`local_id`) when your system can store it: that makes a lost state file recoverable.
 2. **Name it** in `esoi.toml`: `[remote] adapter = "yourpackage.remote:factory"` and its options under `[remote.options]`. Check that the state file
    (default `.esoi_remote_state.json`) is in `.gitignore`.
