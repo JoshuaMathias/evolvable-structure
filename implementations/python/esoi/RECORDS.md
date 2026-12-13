@@ -36,19 +36,21 @@
 
 ### prob-best-alternative-unknown
 
-<!-- esoi-base: name=e3c750dc description=8c6d6465 who_has_it=a6c23188 significance=fcd7f637 impediment=f62c817d workarounds=140296f9 solution_ids=e7da8ac0 ideal_ids=0b1c717f parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=e3c750dc description=e7695439 who_has_it=f230220f significance=b31dba77 impediment=cb9c15b6 constraints=0bd06ea9 workarounds=d6cdc396 solution_ids=e7da8ac0 ideal_ids=0b1c717f parent_problem_ids=4013cee1 -->
 
 **Name**: Best alternative unknown
 
-**Description**: Most parts of a system can be done several ways (a model tier, a router, a retrieval method), and the one in use was chosen by whoever wrote it, not by evidence. When a better alternative appears, the evidence that it is better is seldom gathered, and making it the default is a manual change someone has to remember.
+**Description**: There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives.
 
-**Who has it**: Maintainers and AI agents choosing or changing an implementation; Joshua, who wants the best implementation used automatically.
+**Who has it**: Intent owners and those who rely on the product of their intention.
 
-**Significance**: Quality and cost depend on these choices. Real examples found once measured: a model priced at the wrong rate, a router kept although a cheaper one scored as well.
+**Significance**: On one extreme, progress is blocked on analysis paralysis; on the other extreme, there is huge opportunity cost due to not applying a better alternative.
 
-**Impediment**: Model output is noisy, costs swing with caching, good test cases are expensive to write, live runs cost money, and "best" differs per use case.
+**Impediment**: It's hard to know what you don't know, the best alternative may not be fully known until costly implementation and measurement, and the pragmatic balance of exploration vs decision could differ according to the likelihood of gains from further exploration, measurement costs, and the priorities at hand.
 
-**Workarounds**: Ad hoc evaluation scripts, public benchmarks, eval tools (promptfoo, OpenAI Evals, LangSmith), A/B testing platforms, experiment trackers. They measure, but do not tie the result to which implementation runs.
+**Constraints**: Ensure the selection of the best alternative applies the relevant ideals of the intent owner and how they would choose if they were omniscient. Fit the scope and specification of the solution and its containing intent. Explore efficiently through incremental updates to applied knowledge. Leverage a pragmatic balance of exploration cost, opportunity cost, and long-term benefits that are also served by short-term benefits.
+
+**Workarounds**: Brainstorming, debate, seeking alternative perspectives, and comparison on metrics.
 
 **Solution ids**:
 - [implementation-selection](runtime/implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
@@ -63,7 +65,7 @@
 **Parent problem ids**:
 - [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-switching-means-editing-code
 
