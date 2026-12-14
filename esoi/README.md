@@ -8,7 +8,7 @@ Opportunities: A root design framework improves AI's effectiveness in carrying o
 
 ## How the solutions fit together
 
-Framework application establishes the framework as the root of an intent by applying the other four solutions. It hands the intent, in its owner's words, to Pragmatic understanding, which returns an intent specification that others can act on as the owner would. It places that specification in Evolvable structure, which returns a network where everything implemented has a purpose and the next priority is clear. It learns from Pragmatic optimization which implementation of each solution is best by that solution's authoritative metric, which raises the value of each contribution. It gives that selection to Adaptable operation, which puts it to use for all who depend on the solution and so extends the reach of each contribution. The four also build on each other, each through particular solutions of another's implementation. Pragmatic understanding writes, displays and corrects its specifications in the network that Intent registry holds, and rates them on the scale that Cascading comparison keeps. Evolvable structure verifies that the pages people read and correct, and the tables they review, still say what the specifications say, through Readable specifications, Specification correction and Review tracker. Pragmatic optimization reads each solution, its implementations and its metric from Intent registry, and its determination of the best becomes the default that Contextual selection serves. Adaptable operation reads that default from the specifications that Intent registry holds, and lets a dependent system judge a newly selected implementation by its own metric through Real measurement and Cascading comparison. Value and reach together are the impact that the vision scales, and because the next priority and the measure of better are both specified, an intent owner sees the whole continue to progress with little of their input.
+Framework application establishes the framework as the root structure of an intent by putting each of the other four solutions in place, after which the four work with each other directly. It begins with the intent in its owner's words, which Pragmatic understanding turns into an intent specification that others can act on as the owner would. It places that specification, and what is built toward it, in the network of Evolvable structure, where everything implemented has a purpose and the next priority is clear. It gives each solution an authoritative metric through Pragmatic optimization, which determines the best implementation of each and so raises the value of every contribution. It connects those who depend on each solution through Adaptable operation, which puts the selected implementation to use for all of them and so extends the reach of every contribution. Understanding writes, finds and corrects specifications in the network that structure holds, has its own ways of specifying compared by optimization, and receives the best of them through operation. Structure is kept readable and correctable for people by understanding, learns from optimization which implementation of each solution is best, and receives the best implementation of its own solutions through operation. Optimization reads each solution, its implementations and its metric from structure, measures every alternative as operation would serve it, and finds through understanding the specifications that a piece of work concerns. Operation reads each solution's selection from structure and lets a dependent verify a newly selected implementation on its own metric through optimization; it draws nothing from understanding directly. An intention that is understood and held in a root structure is operationalized, and the value of each contribution multiplied by its reach is the impact that the vision scales; because the next priority and the measure of better are both specified, an intent owner sees the whole continue to progress with little of their input.
 
 ## Diagram
 
@@ -35,9 +35,9 @@ flowchart LR
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
-- [ESOI library's optimization tools](../implementations/python/esoi/optimization/README.md) (sub-intent): The best known implementation of every solution is determined by a metric that represents its intent owner, and implementations improve continuously through a pragmatic balance of measurement and immediate improvement.
-- [ESOI library's runtime tools](../implementations/python/esoi/runtime/README.md) (sub-intent): Everything that depends on a solution uses its best implementation without changing.
-- [ESOI library's structure tools](../implementations/python/esoi/structure/README.md) (sub-intent): An intent's structure keeps the benefit of everything built on it as the intent changes.
+- [ESOI library's optimization tools](../implementations/python/esoi/optimization/README.md) (sub-intent): The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and implementations keep improving through immediate improvement and a pragmatic balance of exploration vs decision.
+- [ESOI library's runtime tools](../implementations/python/esoi/runtime/README.md) (sub-intent): Each use of a solution is served the best implementation for its context, with no change to what depends on it, and every dependence stays sound as implementations change.
+- [ESOI library's structure tools](../implementations/python/esoi/structure/README.md) (sub-intent): Every intent stands on a network of specifications that keeps the benefit of what is built as the intent changes, shows its next highest priority improvement, and improves by its own metrics.
 - [ESOI library's understanding tools](../implementations/python/esoi/understanding/README.md) (sub-intent): An intent is understood as its owner means it by everyone who carries it out.
 - [Framework application](../implementations/python/esoi/README.md) (solution with implementations and parts below it): Establish ESOI as the root structure of any intent.
 
@@ -45,51 +45,51 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Framework application: Specify the intent in its owner's words, then apply understanding, structure, optimization and operation in the proportion that the intent's next priority requires. | `apply-esoi` | `esoi.run("apply-esoi", '.')` | ESOI library applied to every part (`through-the-four-containers`) | Application effort, Solution coherence |
+| Framework application: Begin from the intent owner's own words and put each part of the framework in place in the simplest form that serves the intent, so that everything added later builds on what is already specified. | `apply-esoi` | `esoi.run("apply-esoi", '.')` | ESOI library applied to every part (`through-the-four-containers`) | Application effort |
 | Pragmatic understanding: Establish specification that represents an intent with precision, efficiency and clarity, provides each reader only what is relevant to them, and improves through the intent owner's corrections. | `esoi-understanding` | `esoi.run("esoi-understanding", '.')` | ESOI library's understanding tools (`understanding`) | Intent fidelity, Solution coherence |
-| Evolvable structure: Establish a network of intent specifications that defines what is stable and what is changeable, places everything implemented under a solution, and makes the next highest priority improvement clear. | `esoi-structure` | `esoi.run("esoi-structure", '.')` | ESOI library's structure tools (`structure`) | Evolvability, Solution coherence |
-| Pragmatic optimization: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision. | `esoi-optimization` | `esoi.run("esoi-optimization", '.')` | ESOI library's optimization tools (`optimization`) | Intent owner value efficiency, Solution coherence |
-| Adaptable operation: Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change. | `esoi-runtime` | `esoi.run("esoi-runtime", 'structure-check')` | ESOI library's runtime tools (`runtime`) | Contribution reach, Solution coherence |
+| Evolvable structure: Establish a network of intent specifications that defines what is stable and what is changeable, places everything implemented under a solution, and makes the next highest priority improvement clear. | `esoi-structure` | `esoi.run("esoi-structure", '.')` | ESOI library's structure tools (`structure`) | Evolvability |
+| Pragmatic optimization: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision. | `esoi-optimization` | `esoi.run("esoi-optimization", '.')` | ESOI library's optimization tools (`optimization`) | Intent owner value efficiency |
+| Adaptable operation: Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change. | `esoi-runtime` | `esoi.run("esoi-runtime", 'structure-check')` | ESOI library's runtime tools (`runtime`) | Contribution reach |
 
 ## Problems and ideals
 
 **Problems**
 
 - Intent lost in translation (`prob-intent-lost-between-person-and-code`): An intention loses useful context each time it is translated: from consciousness into words, from words into the understanding of those who carry it out, and from their understanding into what is built.
-- Structure reinvented (`prob-structure-reinvented`): Those who pursue an intent design a structure for it anew or go without one, because establishing structure appears to cost more than the task at hand justifies.
-- Short-lived work (`prob-work-does-not-last`): What is built to finish the task at hand serves only that task, so when the purpose changes it is rebuilt, and effort does not accumulate into progress over time.
+- Missing root structure (`prob-structure-reinvented`): An intention is pursued with no root structure beneath it, so what its owner means, what has been built toward it, which way of achieving it is best and who benefits from each contribution are known only as far as someone's attention holds them.
+- Short-lived work (`prob-work-does-not-last`): What is built to finish the task at hand serves only that task: when the purpose changes it is rebuilt or stands in the way, so effort does not accumulate into progress over time.
 - Best alternative unknown (`prob-best-alternative-unknown`): There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives.
 - Contributions stay local (`prob-switching-means-editing-code`): An improvement to a solution benefits only those who notice it and change what they do, so most who depend on the solution go without it.
 - Progress waits on people (`prob-progress-waits-on-people`): Progress stops when no person is attending to it, because knowing what to improve next and whether a change is better depends on a person's instruction and review.
 - Duplicate solution (`prob-duplicate-solution`): A new solution is added that duplicates an existing one.
 - Existing solution unused (`prob-existing-solution-unused`): The benefits of an existing solution are not leveraged, such as when its purpose partially overlaps a need.
-- Dependents unaware of change (`prob-dependents-unaware-of-change`): Something changes, and the solutions that need to change their definition or implementation as a result are not known.
+- Unseen dependencies (`prob-dependents-unaware-of-change`): Something changes, and the solutions that need to change their definition or implementation as a result are not known.
 - Solution misused (`prob-solution-misused`): A solution is applied to a case it was not meant for.
 
 **Ideals**
 
-- Understood intent (`ideal-explicit-intent`): An intention is fulfilled only to the degree that it is understood by those who carry it out. Understanding is pragmatic when it is precise, efficient and clear together.
-- Ready foundation (`ideal-adoptable-structure`): A structure that is already there when an intention forms lets effort go to the intention itself. Because it is the same structure under every intent, it brings what was learned under the others.
+- Understood intent (`ideal-explicit-intent`): An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
+- Ready foundation (`ideal-adoptable-structure`): An intention is fulfilled through the structure beneath it: understanding, lasting and self-sustaining progress, the leverage of what exists, the value of each contribution and its reach all rest on that foundation. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
 - Lasting progress (`ideal-lasting-progress`): Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
 - Optimized human value (`ideal-review-by-metric`): An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
 - Scaled impact (`ideal-effortless-substitution`): The impact of a contribution is the sum of all that benefits from it. A contribution made once, where many depend on it, can benefit them all.
-- Self-sustaining progress (`ideal-self-evolving-structure`): Progress that knows its own next step does not wait. Where it is clear how to improve and what the next highest priority improvement is, progress continues without further instruction.
-- Leveraged structure (`ideal-declared-once`): What already exists is often worth more than what could be built anew, wherever its advantages outweigh its disadvantages for the purpose. Effort that builds on existing structure compounds, and effort that duplicates it divides.
+- Self-sustaining progress (`ideal-self-evolving-structure`): Where it is clear how to improve and what the next highest priority improvement is, progress continues without further instruction.
+- Leveraged structure (`ideal-declared-once`): Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
 
 ## Metrics and their leaders
 
-- Application effort (`metric-adoption-effort`): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own effort as possible.
+- Application effort (`metric-adoption-effort`): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 - Intent fidelity (`metric-intent-fidelity`): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 - Evolvability (`metric-evolvability`): Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
 - Intent owner value efficiency (`metric-intent-owner-value-efficiency`): Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 - Contribution reach (`metric-contribution-reach`): Ensures an improvement to a solution benefits all who depend on it, without them changing.
-- Solution coherence (`metric-solution-coherence`): Ensures a reader of an intent understands how its solutions fit together, as they truly connect.
+- Solution coherence (`metric-solution-coherence`): Ensures a reader of an intent is told how its solutions truly connect, with every real connection stated and none invented.
 
 ## Where to go next
 
-- Sub-intent: [ESOI library's optimization tools](../implementations/python/esoi/optimization/README.md): The best known implementation of every solution is determined by a metric that represents its intent owner, and implementations improve continuously through a pragmatic balance of measurement and immediate improvement.
-- Sub-intent: [ESOI library's runtime tools](../implementations/python/esoi/runtime/README.md): Everything that depends on a solution uses its best implementation without changing.
-- Sub-intent: [ESOI library's structure tools](../implementations/python/esoi/structure/README.md): An intent's structure keeps the benefit of everything built on it as the intent changes.
+- Sub-intent: [ESOI library's optimization tools](../implementations/python/esoi/optimization/README.md): The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and implementations keep improving through immediate improvement and a pragmatic balance of exploration vs decision.
+- Sub-intent: [ESOI library's runtime tools](../implementations/python/esoi/runtime/README.md): Each use of a solution is served the best implementation for its context, with no change to what depends on it, and every dependence stays sound as implementations change.
+- Sub-intent: [ESOI library's structure tools](../implementations/python/esoi/structure/README.md): Every intent stands on a network of specifications that keeps the benefit of what is built as the intent changes, shows its next highest priority improvement, and improves by its own metrics.
 - Sub-intent: [ESOI library's understanding tools](../implementations/python/esoi/understanding/README.md): An intent is understood as its owner means it by everyone who carries it out.
 - Repository: [top README](../README.md)
 - Records beside the code: [implementations/python/esoi](../implementations/python/esoi/README.md)
@@ -105,35 +105,35 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 ### Problems
 
 - Intent lost in translation (`prob-intent-lost-between-person-and-code`): An intention loses useful context each time it is translated: from consciousness into words, from words into the understanding of those who carry it out, and from their understanding into what is built.
-- Structure reinvented (`prob-structure-reinvented`): Those who pursue an intent design a structure for it anew or go without one, because establishing structure appears to cost more than the task at hand justifies.
-- Short-lived work (`prob-work-does-not-last`): What is built to finish the task at hand serves only that task, so when the purpose changes it is rebuilt, and effort does not accumulate into progress over time.
+- Missing root structure (`prob-structure-reinvented`): An intention is pursued with no root structure beneath it, so what its owner means, what has been built toward it, which way of achieving it is best and who benefits from each contribution are known only as far as someone's attention holds them.
+- Short-lived work (`prob-work-does-not-last`): What is built to finish the task at hand serves only that task: when the purpose changes it is rebuilt or stands in the way, so effort does not accumulate into progress over time.
 - Best alternative unknown (`prob-best-alternative-unknown`): There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives.
 - Contributions stay local (`prob-switching-means-editing-code`): An improvement to a solution benefits only those who notice it and change what they do, so most who depend on the solution go without it.
 - Progress waits on people (`prob-progress-waits-on-people`): Progress stops when no person is attending to it, because knowing what to improve next and whether a change is better depends on a person's instruction and review.
 - Duplicate solution (`prob-duplicate-solution`): A new solution is added that duplicates an existing one.
 - Existing solution unused (`prob-existing-solution-unused`): The benefits of an existing solution are not leveraged, such as when its purpose partially overlaps a need.
-- Dependents unaware of change (`prob-dependents-unaware-of-change`): Something changes, and the solutions that need to change their definition or implementation as a result are not known.
+- Unseen dependencies (`prob-dependents-unaware-of-change`): Something changes, and the solutions that need to change their definition or implementation as a result are not known.
 - Solution misused (`prob-solution-misused`): A solution is applied to a case it was not meant for.
 
 ### Ideals
 
-- Understood intent (`ideal-explicit-intent`): An intention is fulfilled only to the degree that it is understood by those who carry it out. Understanding is pragmatic when it is precise, efficient and clear together.
-- Ready foundation (`ideal-adoptable-structure`): A structure that is already there when an intention forms lets effort go to the intention itself. Because it is the same structure under every intent, it brings what was learned under the others.
+- Understood intent (`ideal-explicit-intent`): An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
+- Ready foundation (`ideal-adoptable-structure`): An intention is fulfilled through the structure beneath it: understanding, lasting and self-sustaining progress, the leverage of what exists, the value of each contribution and its reach all rest on that foundation. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
 - Lasting progress (`ideal-lasting-progress`): Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
 - Optimized human value (`ideal-review-by-metric`): An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
 - Scaled impact (`ideal-effortless-substitution`): The impact of a contribution is the sum of all that benefits from it. A contribution made once, where many depend on it, can benefit them all.
-- Self-sustaining progress (`ideal-self-evolving-structure`): Progress that knows its own next step does not wait. Where it is clear how to improve and what the next highest priority improvement is, progress continues without further instruction.
-- Leveraged structure (`ideal-declared-once`): What already exists is often worth more than what could be built anew, wherever its advantages outweigh its disadvantages for the purpose. Effort that builds on existing structure compounds, and effort that duplicates it divides.
+- Self-sustaining progress (`ideal-self-evolving-structure`): Where it is clear how to improve and what the next highest priority improvement is, progress continues without further instruction.
+- Leveraged structure (`ideal-declared-once`): Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
 
 ### Solutions
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Framework application: Specify the intent in its owner's words, then apply understanding, structure, optimization and operation in the proportion that the intent's next priority requires. | `apply-esoi` | ESOI library applied to every part (`through-the-four-containers`) | Application effort, Solution coherence |
+| Framework application: Begin from the intent owner's own words and put each part of the framework in place in the simplest form that serves the intent, so that everything added later builds on what is already specified. | `apply-esoi` | ESOI library applied to every part (`through-the-four-containers`) | Application effort |
 | Pragmatic understanding: Establish specification that represents an intent with precision, efficiency and clarity, provides each reader only what is relevant to them, and improves through the intent owner's corrections. | `esoi-understanding` | ESOI library's understanding tools (`understanding`) | Intent fidelity, Solution coherence |
-| Evolvable structure: Establish a network of intent specifications that defines what is stable and what is changeable, places everything implemented under a solution, and makes the next highest priority improvement clear. | `esoi-structure` | ESOI library's structure tools (`structure`) | Evolvability, Solution coherence |
-| Pragmatic optimization: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision. | `esoi-optimization` | ESOI library's optimization tools (`optimization`) | Intent owner value efficiency, Solution coherence |
-| Adaptable operation: Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change. | `esoi-runtime` | ESOI library's runtime tools (`runtime`) | Contribution reach, Solution coherence |
+| Evolvable structure: Establish a network of intent specifications that defines what is stable and what is changeable, places everything implemented under a solution, and makes the next highest priority improvement clear. | `esoi-structure` | ESOI library's structure tools (`structure`) | Evolvability |
+| Pragmatic optimization: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision. | `esoi-optimization` | ESOI library's optimization tools (`optimization`) | Intent owner value efficiency |
+| Adaptable operation: Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change. | `esoi-runtime` | ESOI library's runtime tools (`runtime`) | Contribution reach |
 
 ### Implementations
 
@@ -148,12 +148,12 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Metrics
 
-- Application effort (`metric-adoption-effort`): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own effort as possible.; `none`
+- Application effort (`metric-adoption-effort`): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.; `none`
 - Intent fidelity (`metric-intent-fidelity`): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.; `none`
 - Evolvability (`metric-evolvability`): Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.; `none`
 - Intent owner value efficiency (`metric-intent-owner-value-efficiency`): Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.; `none`
 - Contribution reach (`metric-contribution-reach`): Ensures an improvement to a solution benefits all who depend on it, without them changing.; `none`
-- Solution coherence (`metric-solution-coherence`): Ensures a reader of an intent understands how its solutions fit together, as they truly connect.; `python3 -m esoi.structure.structure_check.coherence --gate`
+- Solution coherence (`metric-solution-coherence`): Ensures a reader of an intent is told how its solutions truly connect, with every real connection stated and none invented.; `python3 -m esoi.structure.structure_check.coherence --gate`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*
