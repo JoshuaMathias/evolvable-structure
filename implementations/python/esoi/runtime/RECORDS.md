@@ -9,24 +9,24 @@
 
 ### runtime
 
-<!-- esoi-base: name=5e57ea83 vision_statement=8ba2c87b implements=677e08c5 opportunities=549e0e6c description=76009eb1 advantages=adbc054c disadvantages=469d9bb7 artifacts=10e2bfc9 solution_coherence=6c5f97cf -->
+<!-- esoi-base: name=5e57ea83 vision_statement=582ff6f8 implements=677e08c5 opportunities=376c7cbc description=41d07be6 advantages=767069f0 disadvantages=469d9bb7 artifacts=6d31225c solution_coherence=6c5f97cf -->
 
 **Name**: ESOI library's runtime tools
 
-**Vision statement**: Projects continuously use the best implementations without having to change what depends on them.
+**Vision statement**: Everything that depends on a solution uses its best implementation without changing.
 
 **Implements**: [esoi-runtime](../RECORDS.md#esoi-runtime) (Adaptable operation)
 
-**Opportunities**: Operation that adapts to each context could let one solution serve needs its contributors never anticipated, and a web of dependencies that refines itself could extend across systems that were built independently.
+**Opportunities**: Operation that adapts to each context could let one solution serve needs its contributors never anticipated.
 
-**Description**: An open-source Python library that a program uses while it runs, applicable to any software system. A solution's alternative implementations are declared where they are defined, and each call to the solution's interface is served by the implementation currently selected, with the selection adaptable per call, deployment or environment. Whole programs are assembled from solutions by name, in the order of their dependencies, and what each needs from its environment is verified before it runs. A choice that names no known implementation fails at once and lists the valid choices. A system built on the library can verify itself against the library's standard and see how far behind it has fallen.
+**Description**: An open-source Python library that a program uses while it runs, applicable to any software system. A solution's alternative implementations are declared in the code that defines them, and each call to the solution's interface is served by the implementation currently selected, with the selection adaptable per call, deployment or environment. Whole programs are assembled from solutions by name, in the order of their dependencies, and what each needs from its environment is verified before it runs. A choice that names no known implementation fails at once and lists the valid choices. A system built on the library can verify itself against the library's standard and see how far behind the library's current version it has fallen.
 
-**Advantages**: Because selection happens inside the running program, an improvement takes effect wherever the solution is used, without any dependent changing. Because alternatives are declared where they are defined, making a part replaceable costs one declaration. Dependencies are assembled and verified automatically, so a missing or mistaken dependency is evident before it causes harm.
+**Advantages**: Because selection happens inside the running program, an improvement takes effect wherever the solution is used, without any dependent changing. Because alternatives are declared in the code that defines them, making a part replaceable costs one declaration. Dependencies are assembled and verified automatically, so a missing or mistaken dependency is evident before it causes harm.
 
 **Disadvantages**: It serves only software, and only programs written in Python; operation of any other kind applies the same principles by hand. A program that uses it depends on the library while running, which is a deeper commitment than a tool run beside the code. Selection inside the program makes what runs less evident from reading the code alone.
 
 **Artifacts**:
-- [implementations/python/esoi/runtime/flow.py::RuntimeFlow](flow.py) | the entry that calls each tool in turn
+- [implementations/python/esoi/runtime/flow.py::RuntimeFlow](flow.py) | the entry that calls each tool in turn, run as esoi.run("esoi-runtime", "<solution id>")
 - [implementations/python/esoi/runtime/](.) | the tools themselves, one folder per solution
 - $ esoi select | shows or switches the implementation in use
 - $ esoi requirements | lists what the implementations need from their environment
@@ -41,26 +41,28 @@
 
 ### prob-swappable-needs-ceremony
 
-<!-- esoi-base: name=a628ac98 description=b1ba4249 who_has_it=e6fde9ce significance=7fef21c1 impediment=9789faf3 workarounds=a4e0c366 solution_ids=e5780f1a ideal_ids=7d396f80 -->
+<!-- esoi-base: name=e1524d73 description=f08471ca who_has_it=da1ab261 significance=a6576697 impediment=7a4ef5e3 constraints=46e876a6 workarounds=16eb75f2 solution_ids=e5780f1a ideal_ids=7d396f80 -->
 
-**Name**: Swappable needs ceremony
+**Name**: Replaceability deferred
 
-**Description**: Making a part swappable takes a port class, a table entry with an import path for every alternative, a wrapper file to measure each one, and edits wherever the choice is made, so many parts are left fixed.
+**Description**: Making a part of a system replaceable costs effort before any alternative to it exists, so most parts are built fixed to the one way they were first carried out.
 
-**Who has it**: Developers who want an alternative to be a name in a call, not a refactor.
+**Who has it**: Those who build what others depend on, and those who would later contribute a better alternative.
 
-**Significance**: A part that cannot be swapped cannot be measured against a rival or tuned for a deployment, so whether a better implementation exists stays unknown.
+**Significance**: On one extreme, parts are fixed and every improvement requires changing all that depends on them; on the other extreme, everything is made replaceable in advance and the indirection costs more than any alternative returns. A part that cannot be replaced also cannot be compared with a rival, so whether a better way exists stays unknown.
 
-**Impediment**: Alternatives need different configuration and optional dependencies, a typo has to fail loudly, the choice differs by call, test, deployment and environment, and the code may live in packages the project does not own.
+**Impediment**: The benefit of replaceability arrives only when an alternative appears, while its cost is paid at once by someone focused on the one way in front of them.
 
-**Workarounds**: Dependency-injection containers, plugin entry points, strategy-pattern factories, and in the author's earlier work a decorator that declares a stage once and a call that swaps an implementation by its name.
+**Constraints**: Make a part replaceable for less effort than leaving it fixed would save. Leave those who depend on the part unchanged. Keep a part that has one implementation as simple to understand as if it were fixed.
+
+**Workarounds**: Abstractions added in anticipation, options in configuration, plugins, and rewriting once an alternative is finally needed.
 
 **Solution ids**:
-- [implementation-selection](implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
-- [assemble-by-name](assemble_by_name/RECORDS.md#assemble-by-name) (Assemble Parts by Name)
+- [implementation-selection](implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
+- [assemble-by-name](assemble_by_name/RECORDS.md#assemble-by-name) (Assembly by interface)
 
 **Ideal ids**:
 - [ideal-effortless-substitution](../RECORDS.md#ideal-effortless-substitution) (Scaled impact)
 - [ideal-declared-once](../RECORDS.md#ideal-declared-once) (Leveraged structure)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent problem ids, Parent ideal ids.
+> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.

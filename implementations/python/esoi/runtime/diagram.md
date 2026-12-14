@@ -8,9 +8,9 @@ An arrow runs from the solution that provides to the solution that builds on it;
 
 ```mermaid
 flowchart LR
-    s0["Assemble Parts by Name<br/><i>assemble-by-name</i>"]
-    s1["Consumer Check<br/><i>consumer-check</i>"]
-    s2["Implementation Selection<br/><i>implementation-selection</i>"]
-    s2 -->|"The chosen implementation's class and its configuration type"| s0
-    s2 -->|"The chosen implementation's class and its configuration type"| s1
+    s0["Assembly by interface<br/><i>assemble-by-name</i>"]
+    s1["Dependent verification<br/><i>consumer-check</i>"]
+    s2["Contextual selection<br/><i>implementation-selection</i>"]
+    s2 -->|"The implementation that serves the use, and the choice that led to it"| s0
+    s2 -->|"The implementation that serves the use, and the choice that led to it"| s1
 ```
