@@ -30,7 +30,7 @@ Convey the intent owner's meaning to all who carry out the intent.
 - Delegates to: esoi-structure, esoi-optimization, esoi-runtime
 - Entry call: `esoi.run("esoi-understanding", '.')`
 - Selected implementation: ESOI library's understanding tools (`understanding`)
-- Metric: Intent fidelity, Solution coherence
+- Metric: Intent fidelity, Coherence accuracy
 - Implemented by: [`implementations/python/esoi/understanding/flow.py`](understanding/flow.py), [`implementations/python/esoi/understanding/interface.py`](understanding/interface.py)
 
 ### Top implementations of Pragmatic understanding
@@ -80,7 +80,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 Deliver every improvement to all who depend on a solution.
 
-- Out of scope: The interfaces and implementations themselves; this solution is how they connect in operation. It's also not assurance that a selected implementation is good, only that what is selected is what is used.
+- Out of scope: The interfaces and implementations themselves; this solution is how they connect in operation. It's also not the decision of which implementation is best, in general or for a context: each solution's metric decides that, and this solution ensures that what is decided is what is used.
 - Delegates to: esoi-optimization, esoi-structure
 - Entry call: `esoi.run("esoi-runtime", 'structure-check')`
 - Selected implementation: ESOI library's runtime tools (`runtime`)
@@ -149,8 +149,8 @@ flowchart LR
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Documentation applied by hand | `apply-esoi:documents-only` | The intent owner, or an AI on their behalf, establishes the framework by following its guidance and filling in its specification templates. The intent specification then serves every part of the framework: it is the structure that what is built is placed under, the place where each comparison of alternatives is written down, and the statement of which implementation those who depend on a solution are to use. Specifications are kept wherever the intent already keeps its writing, and no tool is required. | [`apply_esoi.py`](apply_esoi.py) |  |
-| ESOI library applied to every part | `apply-esoi:through-the-four-containers` | The intent is specified from the framework's guidance and specification templates, and the open-source ESOI library carries out what can be automated in each part of the framework. It displays and searches specifications, verifies that they stay connected to each other and to what is built, runs metrics by their cascading tiers, selects the best implementation, and serves that selection wherever the solution is used. | [`apply_esoi.py`](apply_esoi.py) | selected |
+| Documentation applied by hand | `apply-esoi:documents-only` | The intent owner, or an AI on their behalf, establishes the framework by following its guidance and filling in its specification templates. Only Pragmatic understanding is used as built; the rest of the framework is kept by hand in the intent specification, which is the structure that what is built is placed under, the place where each comparison of alternatives is written down, and the statement of which implementation those who depend on a solution are to use. Specifications are kept wherever the intent already keeps its writing, and no tool is required. | [`apply_esoi.py`](apply_esoi.py) |  |
+| ESOI library applied to every part | `apply-esoi:through-the-four-containers` | The intent is specified from its owner's own words through the framework's guidance and specification templates, each part first in its simplest form, and the open-source ESOI library then carries out what can be automated in each part. It displays and searches specifications, verifies that they stay connected to each other and to what is built, runs metrics by their cascading tiers, selects the best implementation, and serves that selection wherever the solution is used. | [`apply_esoi.py`](apply_esoi.py) | selected |
 
 ## Metrics
 
@@ -159,12 +159,12 @@ flowchart LR
 - Evolvability (`metric-evolvability`): Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
 - Intent owner value efficiency (`metric-intent-owner-value-efficiency`): Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 - Contribution reach (`metric-contribution-reach`): Ensures an improvement to a solution benefits all who depend on it, without them changing.
-- Solution coherence (`metric-solution-coherence`): Ensures a reader of an intent is told how its solutions truly connect, with every real connection stated and none invented.
+- Coherence accuracy (`metric-solution-coherence`): Ensures a reader of an intent is told how its solutions truly connect, with every real connection stated and none invented.
 
 ## Problems
 
 - Intent lost in translation (`prob-intent-lost-between-person-and-code`): An intention loses useful context each time it is translated: from consciousness into words, from words into the understanding of those who carry it out, and from their understanding into what is built.
-- Missing root structure (`prob-structure-reinvented`): An intention is pursued with no root structure beneath it, so what its owner means, what has been built toward it, which way of achieving it is best and who benefits from each contribution are known only as far as someone's attention holds them.
+- Missing root structure (`prob-structure-reinvented`): An intention is pursued with no root structure beneath it, so what its owner means, what already exists and has been built toward it, which way of achieving it is best, who depends on each contribution and what must wait for a person are known only as far as someone's attention holds them.
 - Short-lived work (`prob-work-does-not-last`): What is built to finish the task at hand serves only that task: when the purpose changes it is rebuilt or stands in the way, so effort does not accumulate into progress over time.
 - Best alternative unknown (`prob-best-alternative-unknown`): There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives.
 - Contributions stay local (`prob-switching-means-editing-code`): An improvement to a solution benefits only those who notice it and change what they do, so most who depend on the solution go without it.
@@ -177,7 +177,7 @@ flowchart LR
 ## Ideals
 
 - Understood intent (`ideal-explicit-intent`): An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
-- Ready foundation (`ideal-adoptable-structure`): An intention is fulfilled through the structure beneath it: understanding, lasting and self-sustaining progress, the leverage of what exists, the value of each contribution and its reach all rest on that foundation. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
+- Rooted intention (`ideal-adoptable-structure`): An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
 - Lasting progress (`ideal-lasting-progress`): Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
 - Optimized human value (`ideal-review-by-metric`): An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
 - Scaled impact (`ideal-effortless-substitution`): The impact of a contribution is the sum of all that benefits from it. A contribution made once, where many depend on it, can benefit them all.

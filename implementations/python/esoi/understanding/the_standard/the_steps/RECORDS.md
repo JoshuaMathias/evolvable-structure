@@ -56,7 +56,7 @@
 - [the-steps](#the-steps) (Application steps)
 
 **Parent ideal ids**:
-- [ideal-adoptable-structure](../../../RECORDS.md#ideal-adoptable-structure) (Ready foundation)
+- [ideal-adoptable-structure](../../../RECORDS.md#ideal-adoptable-structure) (Rooted intention)
 
 ## Solutions
 

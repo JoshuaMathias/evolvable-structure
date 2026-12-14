@@ -85,7 +85,7 @@
 - [structure-budget](#structure-budget) (Structure weighing)
 
 **Parent ideal ids**:
-- [ideal-adoptable-structure](../../RECORDS.md#ideal-adoptable-structure) (Ready foundation)
+- [ideal-adoptable-structure](../../RECORDS.md#ideal-adoptable-structure) (Rooted intention)
 
 ### ideal-rules-earn-their-place
 

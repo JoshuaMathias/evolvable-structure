@@ -28,7 +28,7 @@
 - [the-standard](#the-standard) (Framework guidance)
 
 **Ideal ids**:
-- [ideal-adoptable-structure](../../RECORDS.md#ideal-adoptable-structure) (Ready foundation)
+- [ideal-adoptable-structure](../../RECORDS.md#ideal-adoptable-structure) (Rooted intention)
 
 **Parent problem ids**:
 - [prob-structure-reinvented](../../RECORDS.md#prob-structure-reinvented) (Missing root structure)
@@ -84,7 +84,7 @@
 - [prob-others-cannot-adopt](#prob-others-cannot-adopt) (Framework bound to its author)
 
 **Ideal ids**:
-- [ideal-adoptable-structure](../../RECORDS.md#ideal-adoptable-structure) (Ready foundation)
+- [ideal-adoptable-structure](../../RECORDS.md#ideal-adoptable-structure) (Rooted intention)
   - **Limitations**: Whether what a newcomer learned under one intent carries to their next is outside the measurement, which observes a first application.
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
 
