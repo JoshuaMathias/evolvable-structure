@@ -450,5 +450,195 @@
    "advice": true
   },
   "note": "A changed file or a missing row informs: it is advice and never fails the check."
+ },
+ {
+  "id": "STL-016",
+  "area": "run",
+  "kind": "decline",
+  "description": "a costlier paid arm is declined when a cheaper arm already passed every case",
+  "args": {
+   "recorded": [
+    {
+     "passed": 3,
+     "cost": 0.01
+    }
+   ]
+  },
+  "expect": {
+   "rule": "RUN-CEILING",
+   "contains": "cannot beat it"
+  }
+ },
+ {
+  "id": "STL-017",
+  "area": "run",
+  "kind": "decline",
+  "description": "a paid arm runs when the perfect result was recorded on other cases than the ones now on disk (clean)",
+  "args": {
+   "recorded": [
+    {
+     "passed": 3,
+     "cost": 0.01
+    }
+   ],
+   "change_cases": true
+  },
+  "expect": {
+   "clean": true
+  },
+  "note": "A perfect result that no longer counts is no ceiling."
+ },
+ {
+  "id": "STL-018",
+  "area": "run",
+  "kind": "decline",
+  "description": "a paid arm runs when the best result held is not perfect (clean)",
+  "args": {
+   "recorded": [
+    {
+     "passed": 2,
+     "cost": 0.01
+    }
+   ]
+  },
+  "expect": {
+   "clean": true
+  }
+ },
+ {
+  "id": "STL-019",
+  "area": "run",
+  "kind": "decline",
+  "description": "a paid arm runs when nothing has been recorded yet (clean)",
+  "args": {
+   "recorded": []
+  },
+  "expect": {
+   "clean": true
+  }
+ },
+ {
+  "id": "STL-020",
+  "area": "run",
+  "kind": "decline",
+  "description": "a paid arm recorded cheaper than the perfect arm may still win the cost tie-break and runs (clean)",
+  "args": {
+   "recorded": [
+    {
+     "passed": 3,
+     "cost": 0.03
+    },
+    {
+     "impl": "spender",
+     "passed": 2,
+     "cost": 0.003
+    }
+   ]
+  },
+  "expect": {
+   "clean": true
+  }
+ },
+ {
+  "id": "STL-021",
+  "area": "run",
+  "kind": "decline",
+  "description": "under a balanced metric a paid arm recorded both costlier and slower is declined",
+  "args": {
+   "balance": {
+    "cost_per_case_usd": 1.0,
+    "seconds_per_case": 60
+   },
+   "recorded": [
+    {
+     "passed": 3,
+     "cost": 0.3,
+     "seconds": 10
+    },
+    {
+     "impl": "spender",
+     "passed": 2,
+     "cost": 1.5,
+     "seconds": 20
+    }
+   ]
+  },
+  "expect": {
+   "rule": "RUN-CEILING",
+   "contains": "balanced score"
+  }
+ },
+ {
+  "id": "STL-022",
+  "area": "run",
+  "kind": "decline",
+  "description": "under a balanced metric an unknown cost is never read as a loss and the paid arm runs (clean)",
+  "args": {
+   "balance": {
+    "cost_per_case_usd": 1.0,
+    "seconds_per_case": 60
+   },
+   "recorded": [
+    {
+     "passed": 3,
+     "cost": 0.3,
+     "seconds": 10
+    }
+   ]
+  },
+  "expect": {
+   "clean": true
+  }
+ },
+ {
+  "id": "STL-023",
+  "area": "spend",
+  "kind": "spend",
+  "description": "a run that would make more calls than its limit is stopped at the limit",
+  "args": {
+   "max_calls": 2
+  },
+  "expect": {
+   "rule": "RUN-BUDGET",
+   "contains": "stopped at the limit of 2 calls"
+  },
+  "note": "Three cases make one call each."
+ },
+ {
+  "id": "STL-024",
+  "area": "spend",
+  "kind": "spend",
+  "description": "a run with a limit of one call is stopped at once",
+  "args": {
+   "max_calls": 1
+  },
+  "expect": {
+   "rule": "RUN-BUDGET",
+   "contains": "stopped at the limit of 1 calls"
+  }
+ },
+ {
+  "id": "STL-025",
+  "area": "spend",
+  "kind": "spend",
+  "description": "a run within its limit completes without exceeding it (clean)",
+  "args": {
+   "max_calls": 3
+  },
+  "expect": {
+   "clean": true
+  }
+ },
+ {
+  "id": "STL-026",
+  "area": "spend",
+  "kind": "spend",
+  "description": "a run far below its limit completes (clean)",
+  "args": {
+   "max_calls": 100
+  },
+  "expect": {
+   "clean": true
+  }
  }
 ]
