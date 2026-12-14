@@ -23,7 +23,7 @@ lives in four JSON cells beside it, one per field, each from stage name to text 
   ```
 
   (`esoi records pages apply` writes the edit back exactly: `esoi.understanding.readable_records.record_fields`,
-  `record_page_parse`.)
+  `esoi.understanding.specification_correction.record_page_parse`.)
 - **In the metric's CSV file**: the bracket cell for settings, and the four `cascading_conditionals_<field>` JSON cells
   for the text (`esoi records set <metric_id> cascading_conditionals_instruction '{"stage": "text", ...}'`, or edit the
   cell directly: a JSON object from stage name to text, in the stage order, an id with no text left out).
