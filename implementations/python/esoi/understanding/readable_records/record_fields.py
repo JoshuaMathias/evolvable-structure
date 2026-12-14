@@ -39,6 +39,8 @@ LIST_COLUMNS = {"implementations", "delegates_to"}   # ``;`` lists whose name do
 SINGLE_LINK_COLUMNS = {"selected", "sub_intent", "implements", "authoritative_metric_id", "solution_id"}
 NUMBERED_COLUMNS = {"milestones"}
 STAGED_COLUMNS = {"cascading_conditionals"}
+MILESTONE_COLUMN = "milestones"   # staged too, but only when its cell is the structured form (a prose cell stays a numbered list)
+MILESTONE_TEXT_FIELDS = ("sentence", "end_condition")
 STAGE_SEPARATOR = " > "
 STAGE_NAME = re.compile(r"^\s*([a-z][a-z0-9-]*)")
 #: A cascading stage's own text fields (instruction, rating, pass, when: ``esoi.optimization.leaderboard.cascade_stages.TEXT_FIELDS``),
@@ -128,7 +130,15 @@ def stage_name(item: str) -> str:
 def cascade_edge_links(kind: str) -> Dict[str, List[str]]:
     """The cascading-stage text fields as an edge-field map (see ``STAGE_TEXT_FIELDS``), for the entity kind whose records
     carry a cascade (``metric``); empty for any other kind."""
+    if kind == "solution":
+        return {MILESTONE_COLUMN: list(MILESTONE_TEXT_FIELDS)}
     return {"cascading_conditionals": list(STAGE_TEXT_FIELDS)} if kind == "metric" else {}
+
+
+def is_structured_milestones(cell: str, edges: Optional[Dict[str, Dict[str, str]]] = None) -> bool:
+    """Whether a ``milestones`` cell is the structured form (``esoi.structure.intent_registry.milestones``): bracketed keys or the owner's sentences written."""
+    from esoi.structure.intent_registry import milestones
+    return milestones.looks_structured(cell, edges or {})
 
 
 def link_text(token: str, solution: str, resolve: Resolver, names: Dict[str, str]) -> str:
@@ -180,6 +190,11 @@ def render_lines(column: str, cell: str, key: str, solution: str, resolve: Resol
         return out
     if is_single_link(column, key) and " " not in cell:
         return [link_text(cell, solution, resolve, names)]
+    if column == MILESTONE_COLUMN and is_structured_milestones(cell, edges):
+        out = [""]
+        for item in staged_parts(cell):
+            out += [f"- {item}"] + edge_lines(stage_name(item), edges or {})
+        return out
     if column in NUMBERED_COLUMNS and len(numbered_parts(cell)) > 1:
         return [""] + numbered_parts(cell)
     if column in STAGED_COLUMNS and (len(staged_parts(cell)) > 1 or edge_lines(stage_name(cell), edges or {})):   # a single conditional with text fields is a list too, so they show
@@ -232,6 +247,8 @@ def parse_lines(column: str, key: str, first: str, rest: List[str]) -> str:
         return SEP.join(p for chunk in parts for p in (x.strip() for x in chunk.split(SEP)) if p)
     if is_single_link(column, key):
         return id_of(" ".join(items + paragraph))
+    if items and column == MILESTONE_COLUMN and not any(ORDERED.match(i) for i in items):
+        return STAGE_SEPARATOR.join(paragraph + items)
     if items and column in NUMBERED_COLUMNS:
         return " ".join(paragraph + items)
     if items and column in STAGED_COLUMNS:

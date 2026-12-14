@@ -28,6 +28,7 @@ from esoi.structure.intent_registry import intents, registry as registry_module
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import SEP
 from esoi.runtime.implementation_selection.declare import implementation, solution
+from esoi.structure.intent_registry import milestones
 
 VERSION = 1
 KINDS = {"intent": "intent", "problem": "problem_id", "ideal": "ideal_id", "solution": "solution_id",
@@ -121,6 +122,8 @@ def raw_entries_from(intent_rows: List[Dict[str, str]], rows_by_kind: Dict[str, 
         entries.append({"id": row.get("intent_id", ""), "kind": "intent", "intent": row.get("intent_id", ""), "source": row})
     for kind, rows in rows_by_kind.items():
         for row in rows:
+            if kind == "solution" and (row.get("milestones") or "").strip():
+                row = dict(row, milestones=milestones.plain_text(row))   # a structured cell is searched by the owner's sentences, not its keys
             if row.get(KINDS[kind], "").strip():
                 entries.append({"id": row[KINDS[kind]].strip(), "kind": kind, "intent": row.get("intent_id", ""), "source": row})
     return entries

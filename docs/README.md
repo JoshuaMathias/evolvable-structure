@@ -119,6 +119,7 @@ Facts to look up.
 - [The records page](reference/records-page.md): `RECORDS.md`, the format of a field, link and new record, the hidden comment, the commands `esoi records where|show|set|edit|pages|apply` and what `esoi check` reports.
 - [Artifacts](reference/artifacts.md): the one field that says where an implementation exists: code, folder, URL, command or words, with an optional note, and what reads each.
 - [Field examples](reference/field-examples.md): for each field of a problem, an ideal and a solution, the template's prompt and the author's confirmed example, quoted from the records.
+- [Milestones and tasks](reference/milestones-and-tasks.md): the structured milestones of a solution, `esoi next`, `esoi milestones migrate`, the milestone id a task in another system carries, the check S66.
 - [Remote sync](reference/remote-sync.md): `esoi remote`, the `[remote]` table, the adapter contract, the state file and the merge rules.
 - [The README of an intent folder](reference/intent-readme.md): the layout every generated page follows, and how it is measured.
 - [Docs commands](reference/docs-commands.md): `esoi docs check` and `esoi docs wiki`.

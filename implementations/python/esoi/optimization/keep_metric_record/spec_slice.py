@@ -117,6 +117,15 @@ def next_milestone(cell: str) -> Optional[Milestone]:
     return next((m for m in parse_milestones(cell) if not m.archived and not m.met and m.text), None)
 
 
+def next_milestone_of(solution: Dict[str, str]) -> Optional[Milestone]:
+    """The first milestone of a solution row that is neither met nor archived: from the structured form when the row has it (its number is its place in the list), else from the prose cell."""
+    from esoi.structure.intent_registry import milestones
+    found, _, structured = milestones.of_row(solution)
+    if not structured:
+        return next_milestone(solution.get("milestones", ""))
+    return next((Milestone(i, m.sentence, False, False) for i, m in enumerate(found, 1) if m.open), None)
+
+
 def target_of(text: str) -> Tuple[Optional[float], str]:
     """``(value, token)`` when the text holds exactly one number, else ``(None, "")``. A percent is a fraction."""
     found = list(NUMBER_TOKEN.finditer(text or ""))
@@ -194,7 +203,7 @@ def slice_from_root(request: str, root: Path, choose: Chooser = lexical_choice,
     if solution is None:
         return None
     metric = authoritative_metric(solution, {m.get("metric_id", ""): m for m in loaded.metrics}) or {}
-    step = next_milestone(solution.get("milestones", ""))
+    step = next_milestone_of(solution)
     return None if step is None and not metric else slice_of(config, solution, metric, step)
 
 

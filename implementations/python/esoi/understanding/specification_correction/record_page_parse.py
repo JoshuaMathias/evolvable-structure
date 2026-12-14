@@ -69,7 +69,7 @@ def finish(record: ParsedRecord, pending: List[Tuple[str, str, List[str], int]],
         record.fields[column] = rf.parse_lines(column, key, first, rest)
         wanted = (edge_links or {}).get(column, [])
         if wanted:
-            staged = column in rf.STAGED_COLUMNS
+            staged = column in rf.STAGED_COLUMNS or (column == rf.MILESTONE_COLUMN and not any(rf.ORDERED.match(i) for i in rf.items_of(rest)[0]))   # a prose milestones cell is a numbered list
             found = rf.parse_edges(rest, rf.stage_name if staged else rf.id_of)
             record.problems += [f"line {line}: `{name}` under {rf.label_of(column)} is not an edge field of it (the edge fields are: {', '.join(wanted)})"
                                 for name in found if name not in wanted]

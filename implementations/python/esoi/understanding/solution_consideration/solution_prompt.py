@@ -213,6 +213,8 @@ def dependents_of(network: Network, sid: str) -> Dict[str, str]:
 def definition_section(network: Network, sid: str) -> Section:
     row = network.solutions[sid]
     lines = [f"Solution: {named(network, sid)}" + (f", in intent {row['intent_id']}" if row.get("intent_id") else "")]
+    from esoi.structure.intent_registry import milestones
+    row = dict(row, milestones=milestones.plain_text(row))   # a structured cell is read by the owner's sentences, not its keys
     lines += [f"{label}: {clip(row[key], FIELD_CHARS)}" for key, label in DEFINITION_FIELDS if (row.get(key) or "").strip()]
     return Section(0, "Definition", lines)
 

@@ -45,6 +45,12 @@ def run_template(config, args: argparse.Namespace) -> int:
     return sync(config, args.source, check=args.action == "check")
 
 
+def run_milestones(config, args: argparse.Namespace) -> int:
+    from esoi.structure.intent_registry import milestone_migration
+    milestone_migration.migrate_tree(config, args.apply)
+    return 0
+
+
 def run_fields(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry import fields, intents
     if args.action == "rename":
@@ -305,6 +311,9 @@ intent | | the intent layout
 fields | | change the columns of the records: the 2026-10-26 split, and the renames kept in data/column_renames.csv
     action | choices=migrate,rename,sub-intents |
     --apply | action=store_true | migrate, rename, sub-intents: write the files (without it, only report the plan)
+milestones | | structured milestones: `migrate` converts each prose milestones cell to keyed milestones without changing a word (see docs/reference/milestones-and-tasks.md)
+    action | choices=migrate |
+    --apply | action=store_true | migrate: write the files (without it, only report the plan and what could not be parsed)
 version | needs_config=False | the package, skill and template versions
     --record | action=store_true | record the library's template version under [records] in esoi.toml
 hygiene | needs_config=False | scan for secrets and private data

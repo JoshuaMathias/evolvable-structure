@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Structured milestones; tasks stay outside.** A solution's `milestones` can be a list of keyed milestones (`key [metric=ID@tier-N | met=DATE | target=DATE | archived=DATE] > key`, the owner's words in `milestones_sentence` and `milestones_end_condition` keyed by key), in the form cascading conditionals use, so a milestone has an id (`<solution id>#<key>`) a task in another system carries. Shown and edited on RECORDS.md pages, protected by `human_written_fields` as one field (an AI may translate and date but not reword), passed to remote adapters as a list of dicts with their keys. `esoi next [SOLUTION|INTENT|MILESTONE_ID] [--json] [--all]` prints the next milestone and the next act toward it (nothing stored; an intent shows its containing solution's next milestone, its own by target completion time, and the chain down to the lowest solution), `esoi next --target|--met ID DATE` writes one. `esoi milestones migrate [--apply]` converts prose cells without changing a word. New rule S66 (readable, real metrics and tiers). Prose cells keep validating until migrated. Reference: `docs/reference/milestones-and-tasks.md`.
+
 - **A cascading conditional's own text.** Four new fields beside the bracket's machine-read settings: `instruction` (what the conditional
   does), `rating` (optional, when the metric's `record` does not already define it), `pass` (the bar in words, beside `gate`/`min-pass-rate`)
   and a narrowed `when` (only the condition the conditional is worth running under; what used to be crammed into it moves to `instruction`

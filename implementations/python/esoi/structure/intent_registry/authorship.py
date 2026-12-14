@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Mapping, Optional, Tuple
 
+from esoi.structure.intent_registry import milestones
 from esoi.structure.intent_registry.records import HUMAN_COLUMN, REVIEW_COLUMN, is_link_or_tracking
 from esoi.structure.intent_registry.tables import SEP
 
@@ -35,11 +36,26 @@ def listed(cell: Optional[str]) -> List[str]:
     return [n.strip() for n in (cell or "").split(SEP) if n.strip()]
 
 
+def moved_columns(row: Mapping[str, str], changes: Mapping[str, str], by: str) -> List[str]:
+    """The fields (``milestones`` stands for its cell and the owner's words beside it) whose text changes. An AI's change to the ``milestones`` cell that
+    only translates or dates existing milestones (``milestones.ai_may_change``) leaves the owner's field alone."""
+    moved: List[str] = []
+    for c, v in changes.items():
+        if c == HUMAN_COLUMN or not is_text(c) or (row.get(c) or "") == v:
+            continue
+        if by != "person" and c == milestones.COLUMN and milestones.ai_may_change(row.get(c) or "", v):
+            continue
+        group = milestones.group_column(c)
+        if group not in moved:
+            moved.append(group)
+    return moved
+
+
 def stamp(row: Mapping[str, str], changes: Mapping[str, str], by: str, replace_human: bool = False, ident: str = "") -> Dict[str, str]:
     """The ``human_written_fields`` cell to write along with ``changes`` to ``row`` (``{}`` when it stays as it is). Only a field whose text changes counts.
     Raises ``HumanFieldProtected`` for an AI change to a listed field unless ``replace_human``."""
     current = listed(row.get(HUMAN_COLUMN))
-    moved = [c for c, v in changes.items() if c != HUMAN_COLUMN and is_text(c) and (row.get(c) or "") != v]
+    moved = moved_columns(row, changes, by)
     if by == "person":
         new = current + [c for c in moved if c not in current]
     else:
@@ -56,7 +72,7 @@ def refused(row: Mapping[str, str], changes: Mapping[str, str], by: str) -> Tupl
     if by == "person":
         return ()
     current = set(listed(row.get(HUMAN_COLUMN)))
-    return tuple(c for c, v in changes.items() if c in current and is_text(c) and (row.get(c) or "") != v)
+    return tuple(c for c in moved_columns(row, changes, by) if c in current)
 
 
 def stamp_remote(row: Mapping[str, str], changes: Mapping[str, str], authors: Mapping[str, str], by: str = "person") -> Tuple[Dict[str, str], Tuple[str, ...]]:

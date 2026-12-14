@@ -126,6 +126,7 @@ def compare(page: rp.PageData, expected: str, pages: List[rp.PageData], template
             continue   # not on the page yet: the page is out of date
         key = keys[s.kind]
         names = [c for c in columns[s.kind] if c != key] + edges.columns_of(template, s.kind)
+        names += [c for c in columns_of(pages, page.folder, s.kind, template) if (edges.split_column(c) or ("", ""))[0] == rf.MILESTONE_COLUMN and c not in names]
         mine = {c: rf.norm(s.row.get(c, "")) for c in names}
         shown = record_knowledge.items_of(s.row.get("knowledge", ""), knowledge or {}) if s.kind == "solution" else None
         if shown is not None:

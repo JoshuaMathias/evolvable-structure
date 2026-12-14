@@ -29,7 +29,7 @@ TOKEN = re.compile(r"(?P<type>Implementations|Metrics|Problems|Ideals|Solutions)
 COLUMN = re.compile(r"^(\w+_ids)_([a-z]+)$")
 # A cascading conditional's per-stage text (cascade_stages.TEXT_FIELDS) is an edge field of the stage list too, keyed by stage
 # name instead of a record id; its link column (``cascading_conditionals``) does not end `_ids`, so it needs its own pattern.
-STAGE_TEXT_COLUMN = re.compile(r"^(cascading_conditionals)_([a-z]+)$")
+STAGE_TEXT_COLUMN = re.compile(r"^(cascading_conditionals|milestones)_([a-z]+(?:_[a-z]+)*)$")   # milestones: the owner's words per key (milestones.py)
 Template = Dict[str, List[Dict[str, str]]]
 
 

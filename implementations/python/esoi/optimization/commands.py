@@ -57,6 +57,14 @@ def run_cascade(config, args: argparse.Namespace) -> int:
     return cascade_report_run_cli(config, args.solution, args.strict)
 
 
+def run_next(config, args: argparse.Namespace) -> int:
+    from esoi.optimization.keep_metric_record import next_milestone
+    for name, value in (("target", args.target), ("met", args.met)):
+        if value:
+            return next_milestone.set_field(config, value[0], name, value[1] if name != "met" or len(value) > 1 else "", args.by, args.replace_human)
+    return next_milestone.run_cli(config, args.subject, args.json, args.all)
+
+
 def run_evidence(config, args: argparse.Namespace) -> int:
     from esoi.optimization.when_metrics_are_run.public_evidence.interface import evidence_report_run_cli
     return evidence_report_run_cli(config, args.action, args.candidate, args.dimension, args.weights, args.file)
@@ -132,6 +140,14 @@ leaderboard | | rank implementations
 cascade | | the stages of a costly metric, what each implementation reached, and what to run next
     solution | nargs=? default= |
     --strict | action=store_true | exit 1 when the cascade chooses another implementation than `selected`
+next | | the next milestone to work on for a solution, an intent or a milestone id, and the next act toward it (computed, never stored; a task in another system carries the milestone id)
+    subject | nargs=? default= | a solution id, an intent id or a milestone id (<solution id>#<key>); none means the top intent
+    --json | action=store_true | the same as data, with the milestone id
+    --all | action=store_true | for an intent: every solution's next milestone, earliest target completion time first
+    --target | nargs=2 default=None metavar=MILESTONE_ID,DATE | set a milestone's target completion time (a date or YYYY-MM-DDTHH:MM; an empty text clears it)
+    --met | nargs=2 default=None metavar=MILESTONE_ID,DATE | record a milestone as met on this date
+    --by | choices=person,ai default=person | with --target or --met: who made the change (a field a person wrote is refused to an AI unless --replace-human)
+    --replace-human | action=store_true | with --by ai: replace a milestones cell a person wrote
 evidence | | public evidence: list, grade or rank what others measured, never counted as a result
     action | nargs=? default=list choices=list,grade,rank,table |
     --candidate | default= | only this candidate

@@ -113,6 +113,7 @@ REVIEW_FILES = ("intent.csv", "problems.csv", "ideals.csv", "solutions.csv", "im
 OVERALL_COLUMN = "overall_solution_id"
 TECHNICAL_COLUMNS = {
     "solutions.csv": {"interface_name", "implementations", "selected",
+                      "milestones_sentence", "milestones_end_condition",   # the owner's words per milestone key (milestones.py), edge columns of `milestones`
                       "adopts", "specializes",   # @library/solution: the library solution this row adopts (a reference only) or specializes
                       "delegates_to", "change_driver"},   # the role statement: who owns what the solution is not responsible for; what kind of change moves its metric
     "implementations.csv": {"sub_intent", "selected",   # selected: the legacy overall network flags its chosen way
@@ -514,7 +515,10 @@ def check_solution_links(rs: RecordSet) -> None:
         rs.unknown(sid, "ideal_ids", ids(row.get("ideal_ids", "")), rs.index["ideal"])
         rs.unknown(sid, "metric_ids", ids(row.get("metric_ids", "")), rs.index["metric"])
         check_solution_has(rs, sid, row)
-        rs.bad += edges.problems(row, sid, {c: ids(row.get(c, "")) for c in ("metric_ids", "ideal_ids", "problem_ids", "implementations")})
+        from esoi.structure.intent_registry import milestones
+        links = {c: ids(row.get(c, "")) for c in ("metric_ids", "ideal_ids", "problem_ids", "implementations")}
+        links["milestones"] = [m.key for m in milestones.parse(row.get("milestones", ""))[0]]   # the keys the owner's words are kept under
+        rs.bad += edges.problems(row, sid, links)
         check_solution_back_links(rs, sid, row)
         check_solution_implementations(rs, sid, row)
 

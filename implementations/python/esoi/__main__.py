@@ -20,6 +20,8 @@
     esoi leaderboard [--strict]            rank the implementations of every evaluated solution
     esoi select SOLUTION [--name NAME]     show which implementation runs now, and which layer of the cascade chose it
     esoi cascade [SOLUTION] [--strict]     a metric's cascading conditionals: each stage's results, the chosen implementation, what to run next
+    esoi next [SOLUTION|INTENT|MILESTONE_ID] [--json] [--all] [--target ID DATE] [--met ID DATE]   the next milestone to work on and the next act toward it (computed, never stored)
+    esoi milestones migrate [--apply]      convert prose `milestones` cells to keyed milestones, no word changed (dry run without --apply)
     esoi evidence-table [--file F]         Markdown table of arms, Wilson intervals, paired verdicts; written between markers in F
     esoi evidence [list|grade|rank|table]  public evidence others measured, graded A to D; complementary, never a result row
     esoi select --promote [SOLUTION]       switch `selected` to the rival shown better on the solution's own metric

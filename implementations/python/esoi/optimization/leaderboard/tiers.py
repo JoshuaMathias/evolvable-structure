@@ -366,12 +366,19 @@ def load_cascade(config, solution_id: str, today: Optional[datetime.date], loade
     metric, stages, why = solution_cascade(config, loaded, solution_id)
     if metric is None:
         return None, why
+    return cascade_of(config, loaded, solution_id, metric, stages, today), ""
+
+
+def cascade_of(config, loaded, solution_id: str, metric: Dict[str, str], stages: List[Stage], today: Optional[datetime.date] = None) -> Cascade:
+    """The cascade of a given metric of a solution with its results read (``load_cascade`` for the metric that decides; a milestone may name another)."""
+    from esoi.optimization.leaderboard import cascade_report, inherited_gate, results_log, stage_standings
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
     component, _ = cascade_report.metric_arm(config, loaded, metric, [solution_id])
     history = results_log.all_results(config.results_path).get(component, {}) if component else {}
     stopped = results_log.all_results(config.results_path, stopped=True).get(component, {}) if component else {}
     standing = stage_standings.standings(stages, history, today, remembered(lambda row: stale_reason(config, component, row, True), config, component),
                                          config.evaluation)
-    return Cascade(config, loaded, solution_id, metric, stages, stage_tiers(stages), component, standing, stopped), ""
+    return Cascade(config, loaded, solution_id, metric, stages, stage_tiers(stages), component, standing, stopped)
 
 
 def status_of(c: Cascade, arm: str) -> TierStatus:
