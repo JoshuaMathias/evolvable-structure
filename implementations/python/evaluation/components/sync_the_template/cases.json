@@ -527,5 +527,357 @@
     "stale": true
    }
   }
+ },
+ {
+  "id": "TPL-012",
+  "kind": "carry",
+  "description": "carry a renamed field keeps its words and its place",
+  "args": {
+   "renames": [
+    [
+     "problem",
+     "description"
+    ]
+   ],
+   "order": [
+    "name",
+    "description",
+    "who_has_it",
+    "impediment",
+    "constraints"
+   ],
+   "header": [
+    "problem_id",
+    "name",
+    "problem",
+    "who_has_it",
+    "impediment"
+   ],
+   "rows": [
+    {
+     "problem_id": "p1",
+     "name": "Lag",
+     "who_has_it": "Owners",
+     "impediment": "Hand work",
+     "problem": "Records lag; \"behind\" the templates,\nand a second line."
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "header": [
+     "problem_id",
+     "name",
+     "description",
+     "who_has_it",
+     "impediment"
+    ],
+    "rows": [
+     {
+      "problem_id": "p1",
+      "name": "Lag",
+      "who_has_it": "Owners",
+      "impediment": "Hand work",
+      "description": "Records lag; \"behind\" the templates,\nand a second line."
+     }
+    ],
+    "again": 0
+   }
+  }
+ },
+ {
+  "id": "TPL-013",
+  "kind": "carry",
+  "description": "carry an added field starts empty after the field before it and keeps every word",
+  "args": {
+   "renames": [
+    [
+     "",
+     "constraints"
+    ]
+   ],
+   "order": [
+    "name",
+    "description",
+    "who_has_it",
+    "impediment",
+    "constraints"
+   ],
+   "header": [
+    "problem_id",
+    "name",
+    "description",
+    "who_has_it",
+    "impediment"
+   ],
+   "rows": [
+    {
+     "problem_id": "p1",
+     "name": "Lag",
+     "who_has_it": "Owners",
+     "impediment": "Hand work",
+     "description": "Records lag; \"behind\" the templates,\nand a second line."
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "header": [
+     "problem_id",
+     "name",
+     "description",
+     "who_has_it",
+     "impediment",
+     "constraints"
+    ],
+    "rows": [
+     {
+      "problem_id": "p1",
+      "name": "Lag",
+      "who_has_it": "Owners",
+      "impediment": "Hand work",
+      "description": "Records lag; \"behind\" the templates,\nand a second line.",
+      "constraints": ""
+     }
+    ],
+    "again": 0
+   }
+  }
+ },
+ {
+  "id": "TPL-014",
+  "kind": "carry",
+  "description": "carry a renamed and an added field in one step keeps every word",
+  "args": {
+   "renames": [
+    [
+     "problem",
+     "description"
+    ],
+    [
+     "",
+     "constraints"
+    ]
+   ],
+   "order": [
+    "name",
+    "description",
+    "who_has_it",
+    "impediment",
+    "constraints"
+   ],
+   "header": [
+    "problem_id",
+    "name",
+    "problem",
+    "who_has_it",
+    "impediment"
+   ],
+   "rows": [
+    {
+     "problem_id": "p1",
+     "name": "Lag",
+     "who_has_it": "Owners",
+     "impediment": "Hand work",
+     "problem": "Records lag; \"behind\" the templates,\nand a second line."
+    },
+    {
+     "problem_id": "p2",
+     "name": "Lag",
+     "who_has_it": "Owners",
+     "impediment": "Hand work",
+     "problem": "Second record"
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "header": [
+     "problem_id",
+     "name",
+     "description",
+     "who_has_it",
+     "impediment",
+     "constraints"
+    ],
+    "rows": [
+     {
+      "problem_id": "p1",
+      "name": "Lag",
+      "who_has_it": "Owners",
+      "impediment": "Hand work",
+      "description": "Records lag; \"behind\" the templates,\nand a second line.",
+      "constraints": ""
+     },
+     {
+      "problem_id": "p2",
+      "name": "Lag",
+      "who_has_it": "Owners",
+      "impediment": "Hand work",
+      "description": "Second record",
+      "constraints": ""
+     }
+    ],
+    "again": 0
+   }
+  }
+ },
+ {
+  "id": "TPL-015",
+  "kind": "carry",
+  "description": "carry applied again to carried specifications changes nothing",
+  "args": {
+   "renames": [
+    [
+     "problem",
+     "description"
+    ],
+    [
+     "",
+     "constraints"
+    ]
+   ],
+   "order": [
+    "name",
+    "description",
+    "who_has_it",
+    "impediment",
+    "constraints"
+   ],
+   "header": [
+    "problem_id",
+    "name",
+    "description",
+    "who_has_it",
+    "impediment",
+    "constraints"
+   ],
+   "rows": [
+    {
+     "problem_id": "p1",
+     "name": "Lag",
+     "who_has_it": "Owners",
+     "impediment": "Hand work",
+     "description": "Records lag; \"behind\" the templates,\nand a second line.",
+     "constraints": "kept"
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "changed": 0,
+    "again": 0,
+    "rows": [
+     {
+      "problem_id": "p1",
+      "name": "Lag",
+      "who_has_it": "Owners",
+      "impediment": "Hand work",
+      "description": "Records lag; \"behind\" the templates,\nand a second line.",
+      "constraints": "kept"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "TPL-016",
+  "kind": "carry",
+  "description": "carry a rename whose new field already holds text keeps that text when the old cell is empty",
+  "args": {
+   "renames": [
+    [
+     "problem",
+     "description"
+    ]
+   ],
+   "order": [
+    "name",
+    "description",
+    "who_has_it",
+    "impediment",
+    "constraints"
+   ],
+   "header": [
+    "problem_id",
+    "name",
+    "problem",
+    "description",
+    "who_has_it",
+    "impediment"
+   ],
+   "rows": [
+    {
+     "problem_id": "p1",
+     "name": "Lag",
+     "who_has_it": "Owners",
+     "impediment": "Hand work",
+     "problem": "",
+     "description": "Already written"
+    }
+   ]
+  },
+  "expect": {
+   "eq": {
+    "header": [
+     "problem_id",
+     "name",
+     "description",
+     "who_has_it",
+     "impediment"
+    ],
+    "rows": [
+     {
+      "problem_id": "p1",
+      "name": "Lag",
+      "who_has_it": "Owners",
+      "impediment": "Hand work",
+      "description": "Already written"
+     }
+    ],
+    "again": 0
+   }
+  }
+ },
+ {
+  "id": "TPL-017",
+  "kind": "carry",
+  "description": "carry a records file with no rows still carries its header",
+  "args": {
+   "renames": [
+    [
+     "problem",
+     "description"
+    ]
+   ],
+   "order": [
+    "name",
+    "description",
+    "who_has_it",
+    "impediment",
+    "constraints"
+   ],
+   "header": [
+    "problem_id",
+    "name",
+    "problem",
+    "who_has_it",
+    "impediment"
+   ],
+   "rows": []
+  },
+  "expect": {
+   "eq": {
+    "header": [
+     "problem_id",
+     "name",
+     "description",
+     "who_has_it",
+     "impediment"
+    ],
+    "rows": [],
+    "again": 0
+   }
+  }
  }
 ]
