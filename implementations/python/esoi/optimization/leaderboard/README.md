@@ -2,9 +2,9 @@
 
 **Purpose:** Decide from recorded results which implementation is best, or whether they tie.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [Implementations Chosen on Evidence](../README.md) > Implementation Leaderboard
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > Implementation Leaderboard
 
-Part of [Implementations Chosen on Evidence](../README.md)
+Part of [ESOI library's optimization tools](../README.md)
 
 ## Implementation Leaderboard (`leaderboard`)
 
@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [Implementations Chosen on Evidence](../README.md)
+- Intent: [ESOI library's optimization tools](../README.md)
 - Repository: [top README](../../../../../README.md)
 - Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
 

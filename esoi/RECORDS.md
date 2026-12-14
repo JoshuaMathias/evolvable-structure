@@ -6,7 +6,7 @@
 **Go to**: [Overview of this folder](README.md)
 
 **Sub-intents**:
-- [optimization](../implementations/python/esoi/optimization/RECORDS.md#optimization) (Implementations Chosen on Evidence)
+- [optimization](../implementations/python/esoi/optimization/RECORDS.md#optimization) (ESOI library's optimization tools)
 - [runtime](../implementations/python/esoi/runtime/RECORDS.md#runtime) (ESOI Inside Other People's Running Code)
 - [structure](../implementations/python/esoi/structure/RECORDS.md#structure) (A Project's Records and Code as One Structure)
 - [understanding](../implementations/python/esoi/understanding/RECORDS.md#understanding) (How People and Agents Come to Apply ESOI)

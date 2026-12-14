@@ -627,7 +627,7 @@
 
 <!-- esoi-base: name=b37f3bf2 description=ab2a492f purpose=9b4a516c approach=122a3b19 application_question=28d7bf1e out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=fa07d03f knowledge=079c4b11 tags=5bcba984 parameters=f88af4b8 inputs=50a6c91f outputs=8c37a741 effects=77b0bd19 usage_notes=20a2d61a problem_ids=ecdc89ab ideal_ids=7bbe1706 metric_ids=e40a6d7a interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=e40a6d7a delegates_to=dabe0dce change_driver=fdf9ba08 -->
 
-> Chosen now: [Implementations Chosen on Evidence](optimization/RECORDS.md#optimization) (it is the one selected).
+> Chosen now: [ESOI library's optimization tools](optimization/RECORDS.md#optimization) (it is the one selected).
 
 **Name**: Pragmatic optimization
 
@@ -686,9 +686,9 @@
 **Interface name**: Optimizing
 
 **Implementations**:
-- [optimization](optimization/RECORDS.md#optimization) (Implementations Chosen on Evidence)
+- [optimization](optimization/RECORDS.md#optimization) (ESOI library's optimization tools)
 
-**Selected**: [optimization](optimization/RECORDS.md#optimization) (Implementations Chosen on Evidence)
+**Selected**: [optimization](optimization/RECORDS.md#optimization) (ESOI library's optimization tools)
 
 **Authoritative metric id**: [metric-solution-coherence](#metric-solution-coherence) (Solution coherence)
 

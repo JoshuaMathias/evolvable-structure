@@ -2,9 +2,9 @@
 
 **Purpose:** Decide when each metric is run, in what stages, with what limit, who approves the spend, and when its result stops counting.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [Implementations Chosen on Evidence](../README.md) > When Metrics Are Run
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > When Metrics Are Run
 
-Part of [Implementations Chosen on Evidence](../README.md)
+Part of [ESOI library's optimization tools](../README.md)
 
 ## When Metrics Are Run (`when-metrics-are-run`)
 
@@ -68,7 +68,7 @@ flowchart LR
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [Implementations Chosen on Evidence](../README.md)
+- Intent: [ESOI library's optimization tools](../README.md)
 - Down: [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures](know_what_a_result_measures/README.md)
 - Down: [implementations/python/esoi/optimization/when_metrics_are_run/public_evidence](public_evidence/README.md)
 - Repository: [top README](../../../../../README.md)

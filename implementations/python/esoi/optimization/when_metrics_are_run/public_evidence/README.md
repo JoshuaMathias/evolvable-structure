@@ -2,7 +2,7 @@
 
 **Purpose:** Grade what others have measured about a candidate, so a measurement that costs money is made only when outside evidence cannot settle the question.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [Implementations Chosen on Evidence](../../README.md) > [When Metrics Are Run](../README.md) > Grade Public Evidence
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [When Metrics Are Run](../README.md) > Grade Public Evidence
 
 Part of [When Metrics Are Run](../README.md)
 
@@ -38,7 +38,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi/optimization/when_metrics_are_run](../README.md)
-- Intent: [Implementations Chosen on Evidence](../../README.md)
+- Intent: [ESOI library's optimization tools](../../README.md)
 - Repository: [top README](../../../../../../README.md)
 - Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
 

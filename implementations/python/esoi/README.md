@@ -64,7 +64,7 @@ Scale the value of the intent owner's contributions.
 - Out of scope: The instance of the metric and implementation itself; this solution is structure and adaptable standard. It's also not the actor who makes improvements the metrics inform, but it does give them direction and awareness of when to work.
 - Delegates to: esoi-structure, esoi-runtime, esoi-understanding
 - Entry call: `esoi.run("esoi-optimization", '.')`
-- Selected implementation: Implementations Chosen on Evidence (`optimization`)
+- Selected implementation: ESOI library's optimization tools (`optimization`)
 - Metric: Solution coherence
 - Implemented by: [`implementations/python/esoi/optimization/flow.py`](optimization/flow.py), [`implementations/python/esoi/optimization/interface.py`](optimization/interface.py)
 
@@ -95,7 +95,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## One level below
 
-- [Implementations Chosen on Evidence](optimization/README.md) (sub-intent): Solution implementations continuously improve through a pragmatic balance of measurement and efficient iteration.
+- [ESOI library's optimization tools](optimization/README.md) (sub-intent): Solution implementations continuously improve through a pragmatic balance of measurement and efficient iteration.
 - [ESOI Inside Other People's Running Code](runtime/README.md) (sub-intent): Projects continuously use the best implementations without having to change what depends on them.
 - [A Project's Records and Code as One Structure](structure/README.md) (sub-intent): A project's structure enables the continuous evolution of interdependent parts to optimize its intent.
 - [How People and Agents Come to Apply ESOI](understanding/README.md) (sub-intent): Documentation ensures that an intent is optimally carried out.

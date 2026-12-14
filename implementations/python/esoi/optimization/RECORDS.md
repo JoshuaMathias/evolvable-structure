@@ -1,6 +1,6 @@
 # Records of optimization
 
-**Implementations Chosen on Evidence**
+**ESOI library's optimization tools**
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
 **Go to**: [Overview of this folder](README.md) · Parent intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../../esoi/RECORDS.md#esoi)
@@ -9,9 +9,9 @@
 
 ### optimization
 
-<!-- esoi-base: name=b262e4e9 vision_statement=d9b97a65 implements=2d995142 opportunities=c9498ea8 description=7bda14ed advantages=a7f0fd11 disadvantages=ae1732ad artifacts=7e1db23d solution_coherence=07572b0f -->
+<!-- esoi-base: name=eaac6d8c vision_statement=d9b97a65 implements=2d995142 opportunities=c9498ea8 description=bca5ee84 advantages=8af19b38 disadvantages=031f552b artifacts=fd257160 solution_coherence=07572b0f -->
 
-**Name**: Implementations Chosen on Evidence
+**Name**: ESOI library's optimization tools
 
 **Vision statement**: Solution implementations continuously improve through a pragmatic balance of measurement and efficient iteration.
 
@@ -19,14 +19,20 @@
 
 **Opportunities**: An evidence engine for any project's evaluations: public evidence before paying, selection per circumstance, replayed model calls, ranking by probability. This creative space goes beyond picking one arm in one repository.
 
-**Description**: The flow calls the one-line entry of each part of Optimization in turn and gathers what each reports; the parts are typed needs, so each one can be replaced without changing the flow.
+**Description**: An open-source library of automation tools and documentation, applicable to any system and intent. For each solution it keeps one authoritative metric, runs the metric's cascading tiers from least to most costly, and automatically selects the implementation with the best value, so all who depend on the solution benefit by default. Metrics are themselves solutions in their own intent hierarchy, reused through parameters and improved to better represent the intent owner. Exploration draws on systematic diversity of consideration and perspective and is weighed against the intention at hand, with immediate improvement placed before further measurement. ESOI records are displayed for people, and their corrections are tracked.
 
-**Advantages**: One call shows what is measured, what it costs, who leads and what would be promoted, and each part can be measured and replaced on its own.
+**Advantages**: The library tools enable use of the same tools by any system and intent. Because it's an open-source repository, many people can contribute and benefit. The automation tools and associated documentation make it efficient for AI to continuously iterate on a human intent, while ensuring ESOI is appropriately applied. The automated display of ESOI records and tracking of human corrections facilitates human intervention.
 
-**Disadvantages**: A specification of the order only: it adds no behaviour of its own, so its value is the clarity of the hierarchy.
+**Disadvantages**: It pursues whatever the metric says, so a metric that misrepresents the owner is optimized just as faithfully. Its automation reaches only what a program can run; elsewhere a person applies the documentation by hand. A project must adopt the library's conventions and record layout before it benefits.
 
 **Artifacts**:
-- [implementations/python/esoi/optimization/flow.py::OptimizationFlow](flow.py)
+- [implementations/python/esoi/optimization/flow.py::OptimizationFlow](flow.py) | the entry that calls each tool in turn
+- [implementations/python/esoi/optimization/](.) | the tools themselves, one folder per solution
+- $ esoi run | measures one implementation on a solution's cases
+- $ esoi leaderboard | ranks the implementations of each solution
+- $ esoi cascade | shows a metric's tiers and what to run next
+- $ esoi select | shows or switches the implementation in use
+- [docs/how-to/](../../../../docs/how-to) | how each tool is applied
 
 **Solution coherence**: Optimization is how a project comes to run its best implementation on evidence. The Measurement Harness runs each implementation through the shipped code on its solution's cases and records every result with its commit, cases and cost, and it shows through Discriminating Cases that those cases can fail a naive implementation. The Measurement Harness leaves the decision to run to When Metrics Are Run, which says whether a run is worth what it costs. When Metrics Are Run relies on the answer of Know What a Result Measures to tell whether the code a result measured has changed, and it consults Grade Public Evidence before paying to measure what others already have. Grade Public Evidence reads the standings of the Implementation Leaderboard to weigh what others measured. The Measurement Harness hands its rows to the Implementation Leaderboard, which turns them into an honest verdict, calling a winner only beyond the noise. Promote the Winner switches a selection when the Implementation Leaderboard shows a clear winner among the rows the Measurement Harness recorded, or proposes the switch when a person must approve it. Keep a Metric Record reads the relevant metric before and after each piece of work and keeps both readings, so progress is judged from a ledger rather than a closing message.
 

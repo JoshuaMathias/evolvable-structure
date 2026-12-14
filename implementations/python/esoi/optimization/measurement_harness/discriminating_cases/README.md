@@ -2,7 +2,7 @@
 
 **Purpose:** Prove that a solution's cases can tell a sound implementation from a naive one, even when only one implementation exists.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [Implementations Chosen on Evidence](../../README.md) > [Measurement Harness](../README.md) > Discriminating Cases
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [Measurement Harness](../README.md) > Discriminating Cases
 
 Part of [Measurement Harness](../README.md)
 
@@ -35,7 +35,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi/optimization/measurement_harness](../README.md)
-- Intent: [Implementations Chosen on Evidence](../../README.md)
+- Intent: [ESOI library's optimization tools](../../README.md)
 - Repository: [top README](../../../../../../README.md)
 - Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
 

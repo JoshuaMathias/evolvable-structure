@@ -2,9 +2,9 @@
 
 **Purpose:** Run each implementation against its solution's cases through the shipped code, and record each result with its provenance.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [Implementations Chosen on Evidence](../README.md) > Measurement Harness
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > Measurement Harness
 
-Part of [Implementations Chosen on Evidence](../README.md)
+Part of [ESOI library's optimization tools](../README.md)
 
 ## Measurement Harness (`measurement-harness`)
 
@@ -59,7 +59,7 @@ flowchart LR
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [Implementations Chosen on Evidence](../README.md)
+- Intent: [ESOI library's optimization tools](../README.md)
 - Down: [implementations/python/esoi/optimization/measurement_harness/discriminating_cases](discriminating_cases/README.md)
 - Repository: [top README](../../../../../README.md)
 - Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)

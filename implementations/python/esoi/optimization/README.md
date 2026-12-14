@@ -1,8 +1,8 @@
-# Implementations Chosen on Evidence
+# ESOI library's optimization tools
 
 **Vision statement:** Solution implementations continuously improve through a pragmatic balance of measurement and efficient iteration.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > Implementations Chosen on Evidence
+Breadcrumb: [Top](../../../../esoi/README.md) > ESOI library's optimization tools
 
 This sub-intent is an implementation of the solution `esoi-optimization` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: An evidence engine for any project's evaluations: public evidence before paying, selection per circumstance, replayed model calls, ranking by probability. This creative space goes beyond picking one arm in one repository.
 
