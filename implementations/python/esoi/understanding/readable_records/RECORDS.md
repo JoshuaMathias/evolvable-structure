@@ -62,7 +62,7 @@
 
 ### readable-records
 
-<!-- esoi-base: name=78bf1786 description=7f090174 purpose=9c54bf6b approach=de5db0de application_question=5ce121c3 out_of_scope=7655b95d measures_of_success=8019a33d milestones=9e2fe723 knowledge=d4fdeac3 parameters=903ea500 inputs=c2ed4051 outputs=653d6b34 effects=84400a4e usage_notes=ed760ffd problem_ids=705835ca ideal_ids=a138da57 metric_ids=4b757344 interface_name=6675f667 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=15f488ad change_driver=59e094f3 -->
+<!-- esoi-base: name=78bf1786 description=7f090174 purpose=9c54bf6b approach=988d0dcd application_question=5ce121c3 out_of_scope=7655b95d measures_of_success=8019a33d milestones=36ce09ed knowledge=d4fdeac3 parameters=903ea500 inputs=c2ed4051 outputs=653d6b34 effects=84400a4e usage_notes=ed760ffd problem_ids=705835ca ideal_ids=a138da57 metric_ids=4b757344 interface_name=6675f667 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=15f488ad change_driver=59e094f3 milestones_sentence=24a8342d -->
 
 > Chosen now: [At a glance, full specification below](#readable-recordsat_a_glance) (it is the one selected and it leads the metric, 2 of 4 cases).
 
@@ -72,7 +72,7 @@
 
 **Purpose**: Display an intent specification for people to understand at a glance.
 
-**Approach**: Generate pages from the specifications that give a reader first what they need first, and report any page that differs from them.
+**Approach**: Generate, from the specifications, pages that give a reader first what they need first, and report any page that differs from its specifications.
 
 **Application question**: How is your intent specification displayed for people to read?
 
@@ -81,10 +81,14 @@
 **Measures of success**: The rate at which first-time readers understand an intent from its page at a glance, with every page saying only what is specified.
 
 **Milestones**:
-1. Every case of Page fidelity passes: each generated page says what its specifications say, and a page made to differ is reported. [met: 2026-10-26]
-2. The offline tier of Understanding at a glance passes: the selected page shows what a reader needs at first sight for every intent measured, and no other layout does so for more.
-3. Tier 4 passes: for all of 5 simulated first-time readers, each shown a different intent, what the intent is, how its solutions fit together and where to go next are answered correctly more often from the selected page than from the best available baseline.
-4. The final tier: all of 3 people, each reading three intents that are not their own, indicate the same.
+- case-page-fidelity [met=2026-10-26]
+  - **Sentence**: Every case of Page fidelity passes: each generated page says what its specifications say, and a page made to differ is reported.
+- offline-tier-understanding [metric=metric-readme-glanceability@tier-2]
+  - **Sentence**: The offline tier of Understanding at a glance passes: the selected page shows what a reader needs at first sight for every intent measured, and no other layout does so for more.
+- tier-passes-simulated [metric=metric-readme-glanceability@tier-4]
+  - **Sentence**: Tier 4 passes: for all of 5 simulated first-time readers, each shown a different intent, what the intent is, how its solutions fit together and where to go next are answered correctly more often from the selected page than from the best available baseline.
+- final-tier-people [metric=metric-readme-glanceability@tier-final]
+  - **Sentence**: The final tier: all of 3 people, each reading three intents that are not their own, indicate the same.
 
 **Knowledge**:
 - A view generated from its source can't drift from it, where one kept by hand does, so pages are generated and never written by hand. *(perspective; One authoritative representation of every piece of knowledge: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-readable-records-1 -->

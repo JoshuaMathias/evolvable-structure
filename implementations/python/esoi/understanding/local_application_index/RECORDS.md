@@ -63,7 +63,7 @@
 
 ### local-application-index
 
-<!-- esoi-base: name=7342720a description=e1e4b97d purpose=b1614836 approach=8aab98ef application_question=6fe0e029 out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=d96fe516 knowledge=9a561310 parameters=903ea500 inputs=c8a5f7a0 outputs=3e008306 effects=89d1b170 usage_notes=d194a6dc problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=8e7c8d5d selected=e902e47e authoritative_metric_id=ba94b040 delegates_to=140bedbf change_driver=59e094f3 -->
+<!-- esoi-base: name=7342720a description=e1e4b97d purpose=b1614836 approach=8aab98ef application_question=6fe0e029 out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=be849b54 knowledge=9a561310 parameters=903ea500 inputs=c8a5f7a0 outputs=3e008306 effects=89d1b170 usage_notes=d194a6dc problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=8e7c8d5d selected=e902e47e authoritative_metric_id=ba94b040 delegates_to=140bedbf change_driver=59e094f3 milestones_sentence=e7c6457b -->
 
 > Chosen now: [Index kept by the person](#local-application-indexlive_index) (it is the one selected and it leads the metric, 10 of 10 cases).
 
@@ -82,9 +82,12 @@
 **Measures of success**: The rate at which those beginning work are pointed correctly to where an intent is specified, for the attention spent.
 
 **Milestones**:
-1. Tier 2 of Orientation accuracy passes: more questions of where to begin are answered correctly than by any baseline. [met: 2026-10-26]
-2. Tier 4 passes: for all of 5 simulated AIs beginning work that spans several intents, less attention is spent before the first relevant specification is read than with the best available baseline, with no intent missed.
-3. The final tier: all of 3 people who work across several intents indicate the same over 30 starts of their own work between them, and any time they were pointed wrongly has improved the implementation and been re-evaluated on the same person if available.
+- tier-orientation-accuracy [metric=metric-local-index-lookup@tier-2 | met=2026-10-26]
+  - **Sentence**: Tier 2 of Orientation accuracy passes: more questions of where to begin are answered correctly than by any baseline.
+- tier-passes-simulated [metric=metric-local-index-lookup@tier-4]
+  - **Sentence**: Tier 4 passes: for all of 5 simulated AIs beginning work that spans several intents, less attention is spent before the first relevant specification is read than with the best available baseline, with no intent missed.
+- final-tier-people [metric=metric-local-index-lookup@tier-final]
+  - **Sentence**: The final tier: all of 3 people who work across several intents indicate the same over 30 starts of their own work between them, and any time they were pointed wrongly has improved the implementation and been re-evaluated on the same person if available.
 
 **Knowledge**:
 - What is particular to one person is conventionally kept apart from what is shared, in a known place of that person's own, so an index kept there needs no setup in any intent. *(perspective; XDG Base Directory Specification, freedesktop.org)* <!-- k-local-application-index-1 -->

@@ -22,7 +22,7 @@ Part of [ESOI applied to AI behaviour](../README.md)
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** Judge agreement. Ensures a judge's verdicts on whether work acts by ESOI's principles agree with verdicts already known, and shows how many of those are the author's own.
+**How it is scored:** Judge agreement. Ensures a judge's verdicts on an AI's work agree with those ESOI's author would give.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -35,7 +35,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Judge agreement (`metric-esoi-judge-agreement`): Ensures a judge's verdicts on whether work acts by ESOI's principles agree with verdicts already known, and shows how many of those are the author's own. (leader `regex_only`, 104 of 104 cases)
+- Judge agreement (`metric-esoi-judge-agreement`): Ensures a judge's verdicts on an AI's work agree with those ESOI's author would give. (leader `regex_only`, 104 of 104 cases)
 
 ## Problems
 

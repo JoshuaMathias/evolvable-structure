@@ -62,7 +62,7 @@
 
 ### structure-quality
 
-<!-- esoi-base: name=90bd693f description=a04ed0bd purpose=9f5d6ccb approach=903f3e5d application_question=b27ffb6f out_of_scope=d1234aeb measures_of_success=78967d9b milestones=fb56ceaa knowledge=4c1c5660 tags=f1cb5154 parameters=a6be9b2f inputs=d9146690 outputs=5d7e867f effects=4c76cd79 usage_notes=4097fd92 problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=72b3ed85 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 delegates_to=a5ee610b -->
+<!-- esoi-base: name=90bd693f description=a04ed0bd purpose=9f5d6ccb approach=903f3e5d application_question=b27ffb6f out_of_scope=d1234aeb measures_of_success=78967d9b milestones=e67d14b0 knowledge=4c1c5660 tags=f1cb5154 parameters=a6be9b2f inputs=d9146690 outputs=5d7e867f effects=4c76cd79 usage_notes=4097fd92 problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=72b3ed85 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 delegates_to=a5ee610b milestones_sentence=1abf0c9c -->
 
 > Chosen now: [Balanced read-only scorer](#structure-qualitybalanced_static) (it is the one selected and it leads the metric, 49 of 49 cases).
 
@@ -81,10 +81,14 @@
 **Measures of success**: The agreement of the measure with what is known of a structure's quality: a sound structure scores as sound, each known fault lowers the quality it damages, and a change that only moves a fault elsewhere does not raise the number.
 
 **Milestones**:
-1. Tier 2 of Division quality agreement passes: on sample structures covering every known kind of fault, and every known way of raising one quality at the cost of another, no other scorer has a higher score. [met: 2026-11-07]
-2. Tier 3 passes: the same holds with the history of changes also read, including 1 real restructuring.
-3. Tier 5 passes: for each of 30 real restructurings across 3 or more diverse intents, whose outcome their owners have since judged better or worse, the number before and after moves with the owner's judgement.
-4. The final tier: all of 7 humans who restructure an intent with the measure indicate that the worst places it named were where they would have improved next, and any disagreement has been addressed and re-evaluated on the same person if available.
+- tier-division-quality [metric=metric-structure-quality-agreement@tier-2 | met=2026-11-07]
+  - **Sentence**: Tier 2 of Division quality agreement passes: on sample structures covering every known kind of fault, and every known way of raising one quality at the cost of another, no other scorer has a higher score.
+- tier-passes-same [metric=metric-structure-quality-agreement@tier-3]
+  - **Sentence**: Tier 3 passes: the same holds with the history of changes also read, including 1 real restructuring.
+- tier-passes-real [metric=metric-structure-quality-agreement@tier-5]
+  - **Sentence**: Tier 5 passes: for each of 30 real restructurings across 3 or more diverse intents, whose outcome their owners have since judged better or worse, the number before and after moves with the owner's judgement.
+- final-tier-humans [metric=metric-structure-quality-agreement@tier-final]
+  - **Sentence**: The final tier: all of 7 humans who restructure an intent with the measure indicate that the worst places it named were where they would have improved next, and any disagreement has been addressed and re-evaluated on the same person if available.
 
 **Knowledge**:
 - A part is easiest to change when it hides much behind a small interface, and a part that only passes work on adds an interface and hides little. *(perspective; Deep modules: Ousterhout, A Philosophy of Software Design, 2018)* <!-- k-structure-quality-1 -->

@@ -63,7 +63,7 @@
 
 ### library-adoption
 
-<!-- esoi-base: name=ca9d4648 description=c09a4d1d purpose=867b48e6 approach=16cb4933 application_question=780da87f out_of_scope=c634f841 measures_of_success=5df8156d milestones=31cad715 knowledge=792aa928 tags=6206ffff parameters=40d47df6 inputs=619acb0d outputs=b3192bca effects=872c6502 problem_ids=0bc6552b ideal_ids=c2f2c99a metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd delegates_to=2e4ba5fb change_driver=5e2cbcb1 -->
+<!-- esoi-base: name=ca9d4648 description=c09a4d1d purpose=867b48e6 approach=16cb4933 application_question=780da87f out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=792aa928 tags=6206ffff parameters=40d47df6 inputs=619acb0d outputs=b3192bca effects=872c6502 problem_ids=0bc6552b ideal_ids=c2f2c99a metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd delegates_to=2e4ba5fb change_driver=5e2cbcb1 milestones_sentence=784ad0a0 -->
 
 > Chosen now: [Reference kept on the specification](#library-adoptionreference-column) (it is the one selected).
 
@@ -82,10 +82,14 @@
 **Measures of success**: The share of an intent's solutions whose kind (adopted, specialized or its own) a reader names correctly, with no adopted solution restated.
 
 **Milestones**:
-1. Tier 2 of Adoption clarity passes: in sample intents covering every kind of reference foreseen, every reference resolves or is reported, and every restated solution is reported.
-2. Tier 3 passes: 1 simulated AI reader, given an intent that builds on a shared library, names the kind of each of its solutions correctly.
-3. Tier 4 passes: all of 30 simulated AI readers across 7 or more intents do the same.
-4. The final tier: in 3 real intents that build on a shared library, no adopted solution is restated after 30 changes to the library, and each improvement to the library reaches them with no change to their specifications.
+- tier-adoption-clarity [metric=metric-adoption-clarity@tier-2]
+  - **Sentence**: Tier 2 of Adoption clarity passes: in sample intents covering every kind of reference foreseen, every reference resolves or is reported, and every restated solution is reported.
+- tier-passes-simulated [metric=metric-adoption-clarity@tier-3]
+  - **Sentence**: Tier 3 passes: 1 simulated AI reader, given an intent that builds on a shared library, names the kind of each of its solutions correctly.
+- tier-passes-simulated-2 [metric=metric-adoption-clarity@tier-4]
+  - **Sentence**: Tier 4 passes: all of 30 simulated AI readers across 7 or more intents do the same.
+- final-tier-real [metric=metric-adoption-clarity@tier-final]
+  - **Sentence**: The final tier: in 3 real intents that build on a shared library, no adopted solution is restated after 30 changes to the library, and each improvement to the library reaches them with no change to their specifications.
 
 **Knowledge**:
 - A solution specified in two places must be changed in both, and the two come to disagree, so a solution defined elsewhere is referred to and not restated. *(theory; Don't Repeat Yourself: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-library-adoption-1 -->

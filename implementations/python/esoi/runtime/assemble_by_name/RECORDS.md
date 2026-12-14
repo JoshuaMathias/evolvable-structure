@@ -8,7 +8,7 @@
 
 ### assemble-by-name
 
-<!-- esoi-base: name=14d8a463 description=69e9d8bc purpose=52e1b46f approach=c14e9fc7 application_question=63410306 out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=2c4bc302 knowledge=f3478dbe tags=4999fd2f parameters=e3e23b7c inputs=1c3a7b2d outputs=41e4c47f effects=7bcee313 usage_notes=816e8a45 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 delegates_to=88d8e555 change_driver=82edf9a2 ideal_ids_limitations=6d1f171f -->
+<!-- esoi-base: name=14d8a463 description=69e9d8bc purpose=52e1b46f approach=c14e9fc7 application_question=63410306 out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=f3478dbe tags=4999fd2f parameters=e3e23b7c inputs=1c3a7b2d outputs=41e4c47f effects=7bcee313 usage_notes=816e8a45 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 delegates_to=88d8e555 change_driver=82edf9a2 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 -->
 
 > Chosen now: [Dependency-ordered assembler](#assemble-by-nameassembler) (it is the one selected and it leads the metric, 43 of 43 cases).
 
@@ -27,11 +27,16 @@
 **Measures of success**: The share of assemblies in which every stated need is met through an interface, or the start is refused with what cannot be met before anything runs; and the share of dependencies that the solution depended on can see without a list kept by hand.
 
 **Milestones**:
-1. Every constructed system is either built with all needs met through interfaces or refused before anything runs. [met: 2026-10-30]
-2. One real system, assembled end to end in the environment it runs in, does what it is for with every stated need met through an interface, where the baseline, parts connected directly to particular implementations, leaves a dependent to change when an implementation is replaced.
-3. Across three diverse real systems, one of them built on another, every replaced implementation, added or removed need, and unmet requirement of the environment either leaves the system sound with no dependent changed or is refused before anything runs.
-4. Through thirty consecutive changes to systems in real operation, across every system known to be assembled this way, no failure is traced to a dependency that was unmet, circular or unverified at start.
-5. In three diverse real systems, each solution's specification shows every part that depends on it, kept true from the needs the parts state, with no list kept by hand.
+- constructed-system-either [met=2026-10-30]
+  - **Sentence**: Every constructed system is either built with all needs met through interfaces or refused before anything runs.
+- real-system-assembled
+  - **Sentence**: One real system, assembled end to end in the environment it runs in, does what it is for with every stated need met through an interface, where the baseline, parts connected directly to particular implementations, leaves a dependent to change when an implementation is replaced.
+- across-three-diverse
+  - **Sentence**: Across three diverse real systems, one of them built on another, every replaced implementation, added or removed need, and unmet requirement of the environment either leaves the system sound with no dependent changed or is refused before anything runs.
+- through-thirty-consecutive
+  - **Sentence**: Through thirty consecutive changes to systems in real operation, across every system known to be assembled this way, no failure is traced to a dependency that was unmet, circular or unverified at start.
+- three-diverse-real
+  - **Sentence**: In three diverse real systems, each solution's specification shows every part that depends on it, kept true from the needs the parts state, with no list kept by hand.
 
 **Knowledge**:
 - A part that is given what it needs, and does not construct it, can be given something better without changing. *(theory; Fowler, Inversion of Control Containers and the Dependency Injection Pattern, 2004)* <!-- k-assemble-by-name-1 -->
@@ -88,7 +93,7 @@
 
 **Change driver**: outside systems
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Governs metric ids.
 

@@ -64,7 +64,7 @@
 
 ### esoi-behaviour-judge
 
-<!-- esoi-base: name=ba0d9868 description=8dd79dc2 purpose=a2fe4556 approach=b2531b21 application_question=df0d0c11 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=63c1d05d knowledge=551cd016 tags=5c7bc81a parameters=1e0516c0 inputs=0e6d8a76 outputs=5b41273a effects=e4bff258 usage_notes=2dc89ed0 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=76602ef3 -->
+<!-- esoi-base: name=ba0d9868 description=8dd79dc2 purpose=a2fe4556 approach=b2531b21 application_question=df0d0c11 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=1e0516c0 inputs=0e6d8a76 outputs=5b41273a effects=e4bff258 usage_notes=2dc89ed0 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=76602ef3 milestones_sentence=878469a5 -->
 
 > Chosen now: [AI judge by stated criteria](#esoi-behaviour-judgemodel-judge-on-the-rubric) (it is the one selected). The metric's leader is [Fixed patterns only](#esoi-behaviour-judgeregex-checks-only).
 
@@ -83,9 +83,12 @@
 **Measures of success**: The agreement of a judge's verdicts with the author's own, on work the judge has not seen.
 
 **Milestones**:
-1. The examples tier of Judge agreement passes on every one of 104 examples of known verdict: a judge built to pass everything is caught, and no other judge that needs no AI scores higher. [met: 2026-12-14]
-2. Tier 4 passes: the selected judge gives the known verdict on at least 27 of 30 examples, with no more than one passed that should fail.
-3. The final tier: on 30 examples given the author's own verdicts, the selected judge agrees with at least 27, where a judge of fixed patterns agrees with fewer.
+- examples-tier-judge [metric=metric-esoi-judge-agreement@tier-2 | met=2026-12-14]
+  - **Sentence**: The examples tier of Judge agreement passes on every one of 104 examples of known verdict: a judge built to pass everything is caught, and no other judge that needs no AI scores higher.
+- tier-passes-selected [metric=metric-esoi-judge-agreement@tier-4]
+  - **Sentence**: Tier 4 passes: the selected judge gives the known verdict on at least 27 of 30 examples, with no more than one passed that should fail.
+- final-tier-examples [metric=metric-esoi-judge-agreement@tier-final]
+  - **Sentence**: The final tier: on 30 examples given the author's own verdicts, the selected judge agrees with at least 27, where a judge of fixed patterns agrees with fewer.
 
 **Knowledge**:
 - An AI used as a judge agrees with people to a degree that varies with the task and shows biases of its own, such as toward a position, toward length and toward its own phrasing, so its agreement is measured and not assumed. *(evidence; Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, 2023)* <!-- k-esoi-behaviour-judge-1 -->
@@ -195,11 +198,11 @@
 
 ### metric-esoi-judge-agreement
 
-<!-- esoi-base: name=30a1012f purpose=953bf722 record=b37165f9 limitations=8d9b29d4 cascading_conditionals=30c2e11b solution_ids=2048ae6f command=9dbe1011 parent_metric_ids=b07ac045 run_policy_ids=a8083038 cascading_conditionals_instruction=3082cdd4 cascading_conditionals_pass=86b8bfd4 cascading_conditionals_when=ce377a9e expiration=405fbb76 -->
+<!-- esoi-base: name=30a1012f purpose=b4bd0115 record=b37165f9 limitations=8d9b29d4 cascading_conditionals=30c2e11b solution_ids=2048ae6f command=9dbe1011 parent_metric_ids=b07ac045 run_policy_ids=a8083038 cascading_conditionals_instruction=3082cdd4 cascading_conditionals_pass=86b8bfd4 cascading_conditionals_when=ce377a9e expiration=405fbb76 -->
 
 **Name**: Judge agreement
 
-**Purpose**: Ensures a judge's verdicts on whether work acts by ESOI's principles agree with verdicts already known, and shows how many of those are the author's own.
+**Purpose**: Ensures a judge's verdicts on an AI's work agree with those ESOI's author would give.
 
 **Record**: The share of examples of known verdict to which a judge gives that verdict; beside it, the counts of examples it passed that should fail and failed that should pass, and the share of the known verdicts that are the author's own.
 

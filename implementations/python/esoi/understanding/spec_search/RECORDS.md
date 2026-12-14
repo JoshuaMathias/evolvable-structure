@@ -64,7 +64,7 @@
 
 ### spec-search
 
-<!-- esoi-base: name=0876747c description=b4a396bc purpose=32b4bdc0 approach=be1b6bca application_question=76908253 out_of_scope=a6f30068 measures_of_success=35afffcb milestones=15625164 knowledge=e6d222e1 parameters=32cd6c9d inputs=7a8e6499 outputs=4a681e34 effects=903ea500 usage_notes=f5f1da72 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=990bacb9 selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=140bedbf change_driver=59e094f3 -->
+<!-- esoi-base: name=0876747c description=b4a396bc purpose=32b4bdc0 approach=be1b6bca application_question=76908253 out_of_scope=a6f30068 measures_of_success=35afffcb milestones=f2cf8ef5 knowledge=e6d222e1 parameters=32cd6c9d inputs=7a8e6499 outputs=4a681e34 effects=903ea500 usage_notes=f5f1da72 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=990bacb9 selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=140bedbf change_driver=59e094f3 milestones_sentence=e4c71760 -->
 
 > Chosen now: [Staged search with a confidence gate](#spec-searchlexical-vector-gated) (it is the one selected and it leads the metric, 6 of 6 cases).
 
@@ -83,9 +83,12 @@
 **Measures of success**: The rate at which the specifications bearing on a task are among the few that reach its reader.
 
 **Milestones**:
-1. Tier 2 of Search relevance passes: every labelled task over this library's own specifications returns what it concerns, and nothing where it concerns nothing, with no judgement of meaning supplied. [met: 2026-11-06]
-2. Tier 4 passes: for all of 30 real tasks worded by those who don't know the specifications, with an intent's own judgement of meaning supplied, more of the specifications bearing on each task are returned than by words alone, the best available baseline.
-3. The final tier: all of 7 people, each searching for five tasks from their own work on their own intents, indicate that what bears on each task reached them, and any miss has improved the search and been re-evaluated on the same person if available.
+- tier-search-relevance [metric=metric-spec-search@tier-2 | met=2026-11-06]
+  - **Sentence**: Tier 2 of Search relevance passes: every labelled task over this library's own specifications returns what it concerns, and nothing where it concerns nothing, with no judgement of meaning supplied.
+- tier-passes-real [metric=metric-spec-search@tier-4]
+  - **Sentence**: Tier 4 passes: for all of 30 real tasks worded by those who don't know the specifications, with an intent's own judgement of meaning supplied, more of the specifications bearing on each task are returned than by words alone, the best available baseline.
+- final-tier-people [metric=metric-spec-search@tier-final]
+  - **Sentence**: The final tier: all of 7 people, each searching for five tasks from their own work on their own intents, indicate that what bears on each task reached them, and any miss has improved the search and been re-evaluated on the same person if available.
 
 **Knowledge**:
 - Fusing rankings by the rank each gives outperforms each ranking alone and needs no tuning, so the rankings of different stages are combined by rank. *(evidence; Reciprocal rank fusion: Cormack, Clarke and Buettcher, SIGIR 2009)* <!-- k-spec-search-1 -->

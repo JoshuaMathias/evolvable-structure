@@ -36,7 +36,7 @@
 
 ### implementation-selection
 
-<!-- esoi-base: name=c206ae29 description=853d1fec purpose=93bd9a69 approach=a1d9761a application_question=043ce179 out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=5b2f2eb4 knowledge=d562a1b3 tags=51a91ab8 parameters=c3856e56 inputs=088942ea outputs=7fcf888b effects=88c123fa usage_notes=ae0a011f problem_ids=02919e31 ideal_ids=610210ab metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 delegates_to=d5f90c94 change_driver=82edf9a2 ideal_ids_limitations=0cc8048c -->
+<!-- esoi-base: name=c206ae29 description=853d1fec purpose=93bd9a69 approach=a1d9761a application_question=043ce179 out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=576cfd87 knowledge=d562a1b3 tags=51a91ab8 parameters=c3856e56 inputs=088942ea outputs=7fcf888b effects=88c123fa usage_notes=ae0a011f problem_ids=02919e31 ideal_ids=610210ab metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 delegates_to=d5f90c94 change_driver=82edf9a2 ideal_ids_limitations=0cc8048c milestones_sentence=1e879837 -->
 
 > Chosen now: [Declarations in code](#implementation-selectiondeclarations) (it is the one selected and it leads the metric, 32 of 32 cases).
 
@@ -55,12 +55,18 @@
 **Measures of success**: The share of uses served by the implementation decided for their context, each explainable by the choice that served it, where every use that cannot be so served fails evidently; and the effort of making a part replaceable, relative to what changing all that depends on it would later cost.
 
 **Milestones**:
-1. Every constructed use, of each kind of choice a context can make and of each unknown name, is served as decided or refused with the valid choices. [met: 2026-11-06]
-2. In one system in real operation, a newly selected implementation serves every use with no dependent changed, and a context that names its own choice is served that choice, where the baseline, repeating the decision in the configuration of each place of use, requires dependents to change.
-3. Across three diverse systems in real operation, one of them built on another, every kind of choice is changed at least once and every use is served as decided or fails evidently.
-4. Through thirty consecutive changes of selection in real operation, across every system known to use it, no use is found to have been served an implementation other than the one decided for its context.
-5. In three diverse real systems, every choice that differs from the default carries a result of the solution's metric for its context, or is marked as not yet measured there.
-6. Making a fixed part replaceable takes less effort, in each of three real systems, than changing all that depends on it would have cost, and a part with one implementation is explained correctly on first reading by those who depend on it.
+- constructed-use-kind [met=2026-11-06]
+  - **Sentence**: Every constructed use, of each kind of choice a context can make and of each unknown name, is served as decided or refused with the valid choices.
+- system-real-operation
+  - **Sentence**: In one system in real operation, a newly selected implementation serves every use with no dependent changed, and a context that names its own choice is served that choice, where the baseline, repeating the decision in the configuration of each place of use, requires dependents to change.
+- across-three-diverse
+  - **Sentence**: Across three diverse systems in real operation, one of them built on another, every kind of choice is changed at least once and every use is served as decided or fails evidently.
+- through-thirty-consecutive
+  - **Sentence**: Through thirty consecutive changes of selection in real operation, across every system known to use it, no use is found to have been served an implementation other than the one decided for its context.
+- three-diverse-real
+  - **Sentence**: In three diverse real systems, every choice that differs from the default carries a result of the solution's metric for its context, or is marked as not yet measured there.
+- making-fixed-part
+  - **Sentence**: Making a fixed part replaceable takes less effort, in each of three real systems, than changing all that depends on it would have cost, and a part with one implementation is explained correctly on first reading by those who depend on it.
 
 **Knowledge**:
 - What reaches a part only through a port can have the adapter behind that port replaced without the part changing, so a use names the solution and never an implementation. *(perspective; Ports and adapters: Cockburn, Hexagonal Architecture, 2005)* <!-- k-implementation-selection-1 -->
@@ -120,7 +126,7 @@
 
 **Change driver**: outside systems
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Governs metric ids.
 

@@ -64,7 +64,7 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=a84a5bd7 description=fc01a3c1 purpose=7c8e34ed approach=ca35ddc2 application_question=f4b4a6a6 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=7f6c294a knowledge=5aaf0473 tags=5c7bc81a parameters=11e0d410 inputs=063bcb03 outputs=cadd2456 effects=59095d96 usage_notes=9bce9457 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=bdcfe0e5 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=a84a5bd7 description=fc01a3c1 purpose=7c8e34ed approach=ca35ddc2 application_question=f4b4a6a6 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=44aba969 knowledge=5aaf0473 tags=5c7bc81a parameters=11e0d410 inputs=063bcb03 outputs=cadd2456 effects=59095d96 usage_notes=9bce9457 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=bdcfe0e5 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 milestones_sentence=deb81fdf -->
 
 > Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
 
@@ -83,10 +83,14 @@
 **Measures of success**: The share of occasions on which measurement is run where it is worth its cost, declined where it is not, and no decision rests on a result that no longer holds.
 
 **Milestones**:
-1. Every case made for the metric, each an occasion with a known right outcome, is decided rightly at no cost. [met: 2026-12-14]
-2. On one real occasion, the decision to run or decline a costly measurement matches what running it shows was worthwhile.
-3. Across 30 real occasions in 5 diverse solutions, all are decided rightly, a greater share than with the best available baseline of measuring after every change.
-4. Human intent owners of 5 intents would have decided the same on 30 measurements run and declined for them.
+- case-made-metric [met=2026-12-14]
+  - **Sentence**: Every case made for the metric, each an occasion with a known right outcome, is decided rightly at no cost.
+- real-occasion-decision
+  - **Sentence**: On one real occasion, the decision to run or decline a costly measurement matches what running it shows was worthwhile.
+- across-real-occasions
+  - **Sentence**: Across 30 real occasions in 5 diverse solutions, all are decided rightly, a greater share than with the best available baseline of measuring after every change.
+- human-intent-owners
+  - **Sentence**: Human intent owners of 5 intents would have decided the same on 30 measurements run and declined for them.
 
 **Knowledge**:
 - Measuring in samples of rising size and stopping once the answer is clear reaches the same decision with fewer observations than a sample fixed beforehand. *(theory; Wald, Sequential Analysis, 1947)* <!-- k-when-metrics-are-run-1 -->
@@ -167,7 +171,7 @@
 
 **Change driver**: ML task accuracy
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids.
 

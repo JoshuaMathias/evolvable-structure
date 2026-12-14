@@ -65,7 +65,7 @@
 
 ### consumer-check
 
-<!-- esoi-base: name=e8807bb0 description=928966e3 purpose=77ef3881 approach=44259ccb application_question=a556dd39 out_of_scope=1ee74472 measures_of_success=7d50c492 milestones=dd49daaa knowledge=3889b6c7 tags=6206ffff parameters=12f8790f inputs=a7691089 outputs=7f3b0b7e effects=d11d06b1 usage_notes=c6cf8133 problem_ids=d11d776f ideal_ids=bd4ef76c metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 delegates_to=dec5ed98 change_driver=82edf9a2 ideal_ids_limitations=73c291a0 -->
+<!-- esoi-base: name=e8807bb0 description=928966e3 purpose=77ef3881 approach=44259ccb application_question=a556dd39 out_of_scope=1ee74472 measures_of_success=7d50c492 milestones=f4ae29ef knowledge=3889b6c7 tags=6206ffff parameters=12f8790f inputs=a7691089 outputs=7f3b0b7e effects=d11d06b1 usage_notes=c6cf8133 problem_ids=d11d776f ideal_ids=bd4ef76c metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 delegates_to=dec5ed98 change_driver=82edf9a2 ideal_ids_limitations=73c291a0 milestones_sentence=499fe05b -->
 
 > Chosen now: [Declared list, verified by command](#consumer-checkconsumer-command) (it is the one selected and it leads the metric, 22 of 22 cases).
 
@@ -84,11 +84,16 @@
 **Measures of success**: The share of a dependent system's points of dependence whose state is made evident as it truly is, and the share of improvements offered that are judged by the dependent system's own metric before they are taken.
 
 **Milestones**:
-1. Every constructed dependent system is reported as it was constructed: each sound point of dependence passes, and each kind of unsound dependence is detected. [met: 2026-10-26]
-2. For one real system built on another's solutions, the state reported for every point of dependence matches what its owner finds on independent inspection, and nothing found by the best available baseline way of staying current is missed.
-3. Across three diverse real dependent systems, one of them built on another dependent system, each kind of change at the source is made evident to every dependent system it affects before that system fails, and to no other.
-4. Through thirty consecutive changes at the source, across every known dependent system in real operation, no failure in a dependent system is traced to a cause that the verification had not made evident beforehand.
-5. A solution that depends on another within the same system is verified in the same way when a newly selected implementation takes effect, so a failure the change causes there is evident at once.
+- constructed-dependent-system [met=2026-10-26]
+  - **Sentence**: Every constructed dependent system is reported as it was constructed: each sound point of dependence passes, and each kind of unsound dependence is detected.
+- real-system-built
+  - **Sentence**: For one real system built on another's solutions, the state reported for every point of dependence matches what its owner finds on independent inspection, and nothing found by the best available baseline way of staying current is missed.
+- across-three-diverse
+  - **Sentence**: Across three diverse real dependent systems, one of them built on another dependent system, each kind of change at the source is made evident to every dependent system it affects before that system fails, and to no other.
+- through-thirty-consecutive
+  - **Sentence**: Through thirty consecutive changes at the source, across every known dependent system in real operation, no failure in a dependent system is traced to a cause that the verification had not made evident beforehand.
+- solution-depends-another
+  - **Sentence**: A solution that depends on another within the same system is verified in the same way when a newly selected implementation takes effect, so a failure the change causes there is evident at once.
 
 **Knowledge**:
 - What those who depend on a provider expect of it, stated as tests, reveals which changes would break them before the changes are made. *(perspective; Robinson, Consumer-Driven Contracts: A Service Evolution Pattern, 2006)* <!-- k-consumer-check-1 -->
@@ -147,7 +152,7 @@
 
 **Change driver**: outside systems
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Governs metric ids.
 

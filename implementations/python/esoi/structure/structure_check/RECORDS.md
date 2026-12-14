@@ -62,7 +62,7 @@
 
 ### structure-check
 
-<!-- esoi-base: name=081a8322 description=85200474 purpose=2cc91701 approach=7605f7ce application_question=44399a5a out_of_scope=67c41789 measures_of_success=cd64c24b milestones=c70f5989 knowledge=b483e02c tags=7f0bd032 parameters=2f924404 inputs=1e2d8585 outputs=f7680a9f effects=5f077fb8 usage_notes=2e1423bb problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e delegates_to=bd0c89f3 change_driver=f0371d4d ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f -->
+<!-- esoi-base: name=081a8322 description=85200474 purpose=2cc91701 approach=7605f7ce application_question=44399a5a out_of_scope=67c41789 measures_of_success=cd64c24b milestones=86100164 knowledge=b483e02c tags=7f0bd032 parameters=2f924404 inputs=1e2d8585 outputs=f7680a9f effects=5f077fb8 usage_notes=2e1423bb problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e delegates_to=bd0c89f3 change_driver=f0371d4d ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f milestones_sentence=12593aae -->
 
 > Chosen now: [Whole-intent rule runner](#structure-checkrule-script) (it is the one selected and it leads the metric, 76 of 76 cases).
 
@@ -81,10 +81,14 @@
 **Measures of success**: The share of departures from a structure's rules that are reported with their next action when they are made, with nothing sound reported, every outdated exception reported, and verification quick enough to run on every change.
 
 **Milestones**:
-1. Tier 2 of Departure detection passes: every kind of departure foreseen, injected one at a time into a sound sample structure, is reported under the right rule and place, no sound sample is reported, an outdated exception is reported, and a structure of hundreds of parts is verified within the time a change allows. [met: 2026-11-07]
-2. Tier 3 passes: in 1 real intent, over 30 consecutive changes, every departure its owner later finds was reported when it was made, no report is judged false, and verification was skipped on no change.
-3. Tier 4 passes: the same holds in all of 3 diverse real intents.
-4. The final tier: all of 7 humans who contribute to an intent indicate that each report told them what to do next, and any report one of them found unclear or false has been addressed and re-evaluated on the same person if available.
+- tier-departure-detection [metric=metric-violation-detection@tier-2 | met=2026-11-07]
+  - **Sentence**: Tier 2 of Departure detection passes: every kind of departure foreseen, injected one at a time into a sound sample structure, is reported under the right rule and place, no sound sample is reported, an outdated exception is reported, and a structure of hundreds of parts is verified within the time a change allows.
+- tier-passes-real [metric=metric-violation-detection@tier-3]
+  - **Sentence**: Tier 3 passes: in 1 real intent, over 30 consecutive changes, every departure its owner later finds was reported when it was made, no report is judged false, and verification was skipped on no change.
+- tier-passes-same [metric=metric-violation-detection@tier-4]
+  - **Sentence**: Tier 4 passes: the same holds in all of 3 diverse real intents.
+- final-tier-humans [metric=metric-violation-detection@tier-final]
+  - **Sentence**: The final tier: all of 7 humans who contribute to an intent indicate that each report told them what to do next, and any report one of them found unclear or false has been addressed and re-evaluated on the same person if available.
 
 **Knowledge**:
 - A defect costs less to mend the sooner after its making it is found, so each change is verified when it is made. *(evidence; Boehm, Software Engineering Economics, 1981)* <!-- k-structure-check-1 -->

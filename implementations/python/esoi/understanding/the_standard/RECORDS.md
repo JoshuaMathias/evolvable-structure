@@ -8,7 +8,7 @@
 
 ### prob-others-cannot-adopt
 
-<!-- esoi-base: name=3de9ae05 description=dee1fb2d who_has_it=15326c25 significance=ecd66c8d impediment=ab9625c3 constraints=450ba6f3 workarounds=20fee076 solution_ids=bab5b2e1 ideal_ids=82e33341 parent_problem_ids=db1e4c34 -->
+<!-- esoi-base: name=3de9ae05 description=dee1fb2d who_has_it=15326c25 significance=ecd66c8d impediment=ab9625c3 constraints=5ee0ebea workarounds=20fee076 solution_ids=bab5b2e1 ideal_ids=82e33341 parent_problem_ids=db1e4c34 -->
 
 **Name**: Framework bound to its author
 
@@ -20,7 +20,7 @@
 
 **Impediment**: Whoever knows a framework well underestimates what a newcomer needs to be told, and guidance general enough for any intent is hard to recognize in a particular one.
 
-**Constraints**: Suffice alone, with no access to the author. Serve people and AI from the same source. Require only the reading relevant to the step at hand. Remain true to the author's words as ESOI evolves. Allow a beginning with nothing but the guidance.
+**Constraints**: Suffice alone, with no access to the author. Serve people and AI from the same source. Require only the reading relevant to the step at hand. Remain true to the author's words as ESOI evolves.
 
 **Workarounds**: Teaching in person, articles and talks, worked examples, and imitating an earlier application.
 
@@ -39,7 +39,7 @@
 
 ### the-standard
 
-<!-- esoi-base: name=0e706d88 description=0c3090a9 purpose=25b10d76 approach=77bf960c application_question=c05a094a out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=88e906cf knowledge=5cc02610 tags=ec591713 parameters=3a15878d inputs=7d209e24 outputs=5d4037ba effects=37a49029 usage_notes=e5bad964 problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b delegates_to=b3b286ae change_driver=59e094f3 ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a -->
+<!-- esoi-base: name=0e706d88 description=0c3090a9 purpose=25b10d76 approach=77bf960c application_question=c05a094a out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=3a15878d inputs=7d209e24 outputs=5d4037ba effects=4c5804bb usage_notes=e5bad964 problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b delegates_to=b3b286ae change_driver=59e094f3 ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=62e2826a -->
 
 > Chosen now: [Documentation by reader need](#the-standarddocumentation-folder) (it is the one selected).
 
@@ -58,9 +58,12 @@
 **Measures of success**: The correctness with which newcomers apply ESOI from the guidance alone, for the attention they spend.
 
 **Milestones**:
-1. The first 5 of the 30 simulated AI newcomers of tier 4 of Guidance sufficiency, each given only the guidance, apply ESOI to an intent closer to how its author would, for the attention spent, than newcomers given the best available baseline guidance.
-2. Tier 4 passes: all 30 do the same.
-3. The final tier: all of 5 people new to ESOI do the same with an intent of their own, and each question one of them had to ask has improved the guidance and been re-evaluated with the same person where available.
+- first-simulated-ai
+  - **Sentence**: The first 5 of the 30 simulated AI newcomers of tier 4 of Guidance sufficiency, each given only the guidance, apply ESOI to an intent closer to how its author would, for the attention spent, than newcomers given the best available baseline guidance.
+- tier-passes-do [metric=metric-docs-and-templates@tier-4]
+  - **Sentence**: Tier 4 passes: all 30 do the same.
+- final-tier-people [metric=metric-docs-and-templates@tier-final]
+  - **Sentence**: The final tier: all of 5 people new to ESOI do the same with an intent of their own, and each question one of them had to ask has improved the guidance and been re-evaluated with the same person where available.
 
 **Knowledge**:
 - A reader comes to documentation with one of four needs, to learn, to complete a task, to understand or to look something up, and is served best when each is met by its own kind of page, so one form for every reader costs each of them reading they did not need. *(perspective; Procida, Diataxis: A systematic approach to technical documentation)* <!-- k-the-standard-1 -->
@@ -76,7 +79,7 @@
 
 **Outputs**: A newcomer able to apply ESOI alone
 
-**Effects**: None beyond what a newcomer goes on to specify.
+**Effects**: The guidance itself changes wherever a newcomer had to ask.
 
 **Usage notes**: Use when beginning to apply ESOI, and return whenever a step is unclear. A question the guidance did not answer is worth reporting, since it improves the guidance.
 
@@ -183,7 +186,7 @@
 
 ### the-standard:guided-questionnaire
 
-<!-- esoi-base: solution_id=bab5b2e1 name=1d012d35 description=413d1e17 advantages=d4be4bb7 disadvantages=c0f1a331 -->
+<!-- esoi-base: solution_id=bab5b2e1 name=1d012d35 description=413d1e17 advantages=d4be4bb7 disadvantages=3b8ba45d -->
 
 **Solution id**: [the-standard](#the-standard) (Framework guidance)
 
@@ -193,7 +196,7 @@
 
 **Advantages**: Because nothing has to be read first, a newcomer begins at once, and no required field is passed over.
 
-**Disadvantages**: Answers are given without the understanding that comes from reading why each field exists, so they tend to be shallow. It needs something to ask the questions, a tool or an AI, before anything else is in place.
+**Disadvantages**: Answers are given without the understanding that comes from reading why each field exists, so they risk being shallow. It needs something to ask the questions, a tool or an AI, before anything else is in place.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 

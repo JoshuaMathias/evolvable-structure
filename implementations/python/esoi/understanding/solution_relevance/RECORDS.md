@@ -63,7 +63,7 @@
 
 ### solution-relevance
 
-<!-- esoi-base: name=f438db13 description=8d4a6018 purpose=d67e8734 approach=e5218609 application_question=6cd9081c out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=0cb38dfb knowledge=f1d9fbbc parameters=e73afc13 inputs=388a7d45 outputs=05eec952 effects=903ea500 usage_notes=b966bbc0 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6d9028b3 -->
+<!-- esoi-base: name=f438db13 description=8d4a6018 purpose=d67e8734 approach=e5218609 application_question=6cd9081c out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=04407aa6 knowledge=f1d9fbbc parameters=e73afc13 inputs=388a7d45 outputs=05eec952 effects=903ea500 usage_notes=b966bbc0 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6d9028b3 milestones_sentence=b3c37dc1 -->
 
 > Chosen now: [Word matches weighted by connections](#solution-relevanceindex_with_links) (it is the one selected and it leads the metric, 53 of 86 cases).
 
@@ -82,9 +82,12 @@
 **Measures of success**: The completeness with which the solutions a matter concerns are identified, with few that it does not concern, for the cost spent.
 
 **Milestones**:
-1. On ESOI's own cases, the selected implementation has the highest balanced score on Relevance completeness among those compared, above matching by words alone, the best available baseline. [met: 2026-11-08]
-2. On those cases, every solution a matter concerns is identified in at least 9 of 10, with at least a quarter of the solutions identified being ones the matter concerns.
-3. The same holds on cases drawn from 3 intents other than ESOI's own.
+- esoi-s-own [met=2026-11-08]
+  - **Sentence**: On ESOI's own cases, the selected implementation has the highest balanced score on Relevance completeness among those compared, above matching by words alone, the best available baseline.
+- those-cases-solution
+  - **Sentence**: On those cases, every solution a matter concerns is identified in at least 9 of 10, with at least a quarter of the solutions identified being ones the matter concerns.
+- same-holds-cases
+  - **Sentence**: The same holds on cases drawn from 3 intents other than ESOI's own.
 
 **Knowledge**:
 - An intent's history labels itself: a change concerned the solutions whose implementations it altered, so cases are drawn from history with no one labelling them. *(assumption; Chosen for this solution's metric)* <!-- k-solution-relevance-1 -->

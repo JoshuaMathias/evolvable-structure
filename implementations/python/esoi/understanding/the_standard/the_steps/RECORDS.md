@@ -8,7 +8,7 @@
 
 ### prob-no-order-to-follow
 
-<!-- esoi-base: name=5161d148 description=c9577597 who_has_it=56d8e985 significance=df79ca64 impediment=702d4c56 constraints=0efc30a7 workarounds=1d47baea solution_ids=3def7e2c ideal_ids=c97a8476 parent_problem_ids=1749fd6d -->
+<!-- esoi-base: name=5161d148 description=c9577597 who_has_it=56d8e985 significance=97ac054a impediment=702d4c56 constraints=0efc30a7 workarounds=1d47baea solution_ids=3def7e2c ideal_ids=c97a8476 parent_problem_ids=1749fd6d -->
 
 **Name**: No order to follow
 
@@ -16,7 +16,7 @@
 
 **Who has it**: The people and AI who apply ESOI, newly or under pressure of time.
 
-**Significance**: On one extreme, work stalls on what to do first; on the other extreme, building begins before what is best has been defined, and what is built is measured by whatever it happens to do well. ESOI applied in part is taken to have been applied.
+**Significance**: On one extreme, work stalls on what to do first; on the other extreme, building begins before what is best has been defined, and what is built is measured by whatever it happens to do well.
 
 **Impediment**: The work is a network and not a line, so any order simplifies it. The depth that suits a small task differs from what a large one needs, and the steps most easily omitted are those whose value appears only later.
 
@@ -62,7 +62,7 @@
 
 ### the-steps
 
-<!-- esoi-base: name=b3ad61ea description=bb772742 purpose=c342a2b5 approach=5148a6a4 application_question=26ecff43 out_of_scope=22f2d60d measures_of_success=4f3abd91 milestones=61b0dea0 knowledge=c5a65c7d parameters=1805c804 inputs=bb3092c5 outputs=91ab4d96 effects=bcb3568c usage_notes=1fc8347a problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e6120f8a selected=bdc9407c authoritative_metric_id=847a20fa delegates_to=bab5b2e1 change_driver=59e094f3 -->
+<!-- esoi-base: name=b3ad61ea description=bb772742 purpose=c342a2b5 approach=5148a6a4 application_question=26ecff43 out_of_scope=22f2d60d measures_of_success=4f3abd91 milestones=13bcffd4 knowledge=c5a65c7d parameters=1805c804 inputs=bb3092c5 outputs=91ab4d96 effects=bcb3568c usage_notes=1fc8347a problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e6120f8a selected=bdc9407c authoritative_metric_id=847a20fa delegates_to=bab5b2e1 change_driver=59e094f3 milestones_sentence=efdfd360 -->
 
 > Chosen now: [Complete ordered steps](#the-stepsesoi-steps) (it is the one selected).
 
@@ -81,9 +81,12 @@
 **Measures of success**: The share of an order's steps, the return after a change among them, that those applying ESOI complete without help, where a correct application results.
 
 **Milestones**:
-1. The first 5 of the 30 simulated AIs of tier 4 of Steps followed, applying ESOI to work of differing size, complete a greater share of the steps without help, with a correct application resulting, than with the best available baseline order.
-2. Tier 4 passes: all 30 do the same.
-3. The final tier: all of 5 people do the same on work of their own, and each step one of them omitted or asked about has improved the order and been re-evaluated with the same person where available.
+- first-simulated-ais
+  - **Sentence**: The first 5 of the 30 simulated AIs of tier 4 of Steps followed, applying ESOI to work of differing size, complete a greater share of the steps without help, with a correct application resulting, than with the best available baseline order.
+- tier-passes-do [metric=metric-steps-followed@tier-4]
+  - **Sentence**: Tier 4 passes: all 30 do the same.
+- final-tier-people [metric=metric-steps-followed@tier-final]
+  - **Sentence**: The final tier: all of 5 people do the same on work of their own, and each step one of them omitted or asked about has improved the order and been re-evaluated with the same person where available.
 
 **Knowledge**:
 - A short list of the steps most easily omitted prevents failures that expertise alone does not, so the steps that address the greatest risks are stated and not left to memory. *(evidence; Haynes et al., A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population, 2009; Gawande, The Checklist Manifesto, 2009)* <!-- k-the-steps-1 -->
@@ -132,13 +135,13 @@
 
 ### the-steps:esoi-steps
 
-<!-- esoi-base: solution_id=3def7e2c name=aa9b9033 description=aaf9d226 advantages=c7b95f6c disadvantages=a7b59785 artifacts=d8490d02 uses_solution_ids=d1dcadf0 -->
+<!-- esoi-base: solution_id=3def7e2c name=aa9b9033 description=b2c06faf advantages=c7b95f6c disadvantages=a7b59785 artifacts=d8490d02 uses_solution_ids=d1dcadf0 -->
 
 **Solution id**: [the-steps](#the-steps) (Application steps)
 
 **Name**: Complete ordered steps
 
-**Description**: Every principle of the framework is carried out by at least one step, in one order from purpose to selection by metric and on to continued improvement. The steps where a person is needed are marked, each step says how to size it to the work, a map names the step to return to for each kind of change, and the steps are applied to themselves. A first pass of about an hour takes a newcomer through the whole order once, briefly, and ends in a measured choice.
+**Description**: Every principle of the framework is carried out by at least one step, in one order from purpose to selection by metric and on to continued improvement. The steps where a person is needed are marked, each step says how to size it to the work, a map names the step to return to for each kind of change, and the steps are applied to themselves. A short first pass takes a newcomer through the whole order once, briefly, and ends in a measured choice.
 
 **Advantages**: Because every principle has a step, nothing the framework asks for depends on memory, and what is best is defined before anything is built. Because each step is sized to the work, one order serves a small change and a large project. Because the first pass ends in a measured choice, a newcomer experiences the whole loop before investing in any part of it.
 

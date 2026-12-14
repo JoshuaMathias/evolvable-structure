@@ -112,7 +112,7 @@
 
 ### structure-budget
 
-<!-- esoi-base: name=c592e751 description=aeb373da purpose=e37f5baf approach=f5d8ef84 application_question=12a3ea41 out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=3b039923 knowledge=38aa1982 parameters=903ea500 inputs=0c4b1a00 outputs=0a0a8b0c effects=903ea500 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba delegates_to=a5ee610b change_driver=f0371d4d -->
+<!-- esoi-base: name=c592e751 description=aeb373da purpose=e37f5baf approach=f5d8ef84 application_question=12a3ea41 out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=1487d08e knowledge=38aa1982 parameters=903ea500 inputs=0c4b1a00 outputs=0a0a8b0c effects=903ea500 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba delegates_to=a5ee610b change_driver=f0371d4d milestones_sentence=90bb4056 -->
 
 > Chosen now: [Written weighing rule](#structure-budgetwritten-weighing-rule) (it is the one selected).
 
@@ -131,11 +131,16 @@
 **Measures of success**: The value a structure returns to an intent for the resources it adds to each change.
 
 **Milestones**:
-1. Tier 2 of Structure return for cost passes: every rule of 1 intent's structure states the mistake that justifies it, and the rules and exceptions the structure carries are counted.
-2. Tier 3 passes: over 30 consecutive changes to 1 intent, what the structure prevented is worth more than what it added, as the intent's owner estimates.
-3. Tier 4 passes: the same holds in each of 3 diverse intents.
-4. The final tier: all of 7 humans who contribute to an intent indicate that its structure returns more than it costs them, and any element one of them found not worth its cost has been addressed and re-evaluated on the same person if available.
-5. Each element of a structure is reported with whether it returns its cost, in place of a count of rules and exceptions alone.
+- tier-structure-return [metric=metric-structure-cost-against-catches@tier-2]
+  - **Sentence**: Tier 2 of Structure return for cost passes: every rule of 1 intent's structure states the mistake that justifies it, and the rules and exceptions the structure carries are counted.
+- tier-passes-over [metric=metric-structure-cost-against-catches@tier-3]
+  - **Sentence**: Tier 3 passes: over 30 consecutive changes to 1 intent, what the structure prevented is worth more than what it added, as the intent's owner estimates.
+- tier-passes-same [metric=metric-structure-cost-against-catches@tier-4]
+  - **Sentence**: Tier 4 passes: the same holds in each of 3 diverse intents.
+- final-tier-humans [metric=metric-structure-cost-against-catches@tier-final]
+  - **Sentence**: The final tier: all of 7 humans who contribute to an intent indicate that its structure returns more than it costs them, and any element one of them found not worth its cost has been addressed and re-evaluated on the same person if available.
+- element-structure-reported
+  - **Sentence**: Each element of a structure is reported with whether it returns its cost, in place of a count of rules and exceptions alone.
 
 **Knowledge**:
 - Rules and process beyond what a project's risk warrants cost more than they return, so the amount of structure is balanced against the risk at hand. *(theory; Boehm and Turner, Balancing Agility and Discipline, 2003)* <!-- k-structure-budget-1 -->

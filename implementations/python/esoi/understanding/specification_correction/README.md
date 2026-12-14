@@ -38,7 +38,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Ideals
 
-- Effortless correction (`ideal-records-edited-where-people-work`): An intent owner's correction improves both the specification and how future specifications are written. A correction is made when it costs no more than noticing the fault, and it holds its value when it changes only what was meant and reaches everywhere the intent is read.
+- Effortless correction (`ideal-records-edited-where-people-work`): A correction is made when it costs no more than noticing the fault, and it holds its value when it changes only what was meant and reaches everywhere the intent is read.
 
 ## Where to go next
 

@@ -8,7 +8,7 @@
 
 ### prob-ai-behaviour-drifts-from-principles
 
-<!-- esoi-base: name=10e07399 description=c2c2f03c who_has_it=e58fddad significance=0dec0abc impediment=c6699ab6 constraints=782a3100 workarounds=bb19e375 solution_ids=a2ccf46f ideal_ids=863dc3c8 parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=10e07399 description=c2c2f03c who_has_it=e58fddad significance=0dec0abc impediment=c6699ab6 constraints=def577be workarounds=bb19e375 solution_ids=a2ccf46f ideal_ids=863dc3c8 parent_problem_ids=4013cee1 -->
 
 **Name**: AI behaviour drifts from principles
 
@@ -20,7 +20,7 @@
 
 **Impediment**: Acting by a principle often means holding back, which leaves little to observe; the words of a principle can be repeated while doing the opposite; and an AI's behaviour varies between occasions and changes when the AI itself is replaced.
 
-**Constraints**: Measure behaviour in what the AI does, not in what it says about principles. Count restraint, where a principle calls for it, as much as action. Compare every way of giving the AI the principles on equal terms, and with the same AI given none. Ensure a correction a person makes of the AI's behaviour need not be made twice. Leverage a pragmatic balance of the cost of measuring and what a decision depends on.
+**Constraints**: Measure behaviour in what the AI does, not in what it says about principles. Count restraint, where a principle calls for it, as much as action. Show whether the principles are followed more than by the same AI given none. Ensure a correction a person makes of the AI's behaviour need not be made twice. Leverage a pragmatic balance of the cost of measuring and what a decision depends on.
 
 **Workarounds**: Writing principles into standing instructions, correcting the AI in conversation, reading samples of its work, and general tests of an AI's ability.
 
@@ -62,7 +62,7 @@
 
 ### esoi-for-ai
 
-<!-- esoi-base: name=547ac049 description=cee740ac purpose=414333ba approach=fb888203 application_question=d3eac4ec out_of_scope=21353b99 measures_of_success=f18baf0e milestones=3f063795 knowledge=c1ffb0e0 tags=ec591713 parameters=8aa8d001 inputs=faa738a6 outputs=c1f9740e effects=92306903 usage_notes=a5dfe7aa problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 delegates_to=2048ae6f change_driver=59e094f3 ideal_ids_limitations=2a05bb67 -->
+<!-- esoi-base: name=547ac049 description=cee740ac purpose=414333ba approach=fd52577e application_question=d3eac4ec out_of_scope=21353b99 measures_of_success=f18baf0e milestones=ea0d9fad knowledge=c1ffb0e0 tags=ec591713 parameters=123b150b inputs=faa738a6 outputs=c1f9740e effects=92306903 usage_notes=a5dfe7aa problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 delegates_to=2048ae6f change_driver=59e094f3 ideal_ids_limitations=2a05bb67 milestones_sentence=6d629554 -->
 
 > Chosen now: [Standing instructions](#esoi-for-aiskill-as-standing-instructions) (it is the one selected).
 
@@ -72,7 +72,7 @@
 
 **Purpose**: Ensure AI acts by ESOI's principles in its own work.
 
-**Approach**: Give an AI the principles in the way that measures best on situations that each state the behaviour a principle calls for.
+**Approach**: Give an AI that carries out an intent the framework's principles, and measure by one judge whether it acts by them.
 
 **Application question**: How is your AI given ESOI's principles?
 
@@ -81,9 +81,12 @@
 **Measures of success**: The share of situations in which an AI's work acts by the principle at stake, compared with the same AI without the principles.
 
 **Milestones**:
-1. The references tier of Behaviour adherence passes: a reference of good behaviour passes every one of 52 situations and a reference of poor behaviour passes none. [met: 2026-10-18]
-2. Tier 4 passes: on 30 situations, run as staged samples of 3, then 10, then the rest, the selected way of giving an AI the principles passes a greater share than the same AI without them, with situations of restraint passing as often as those of action.
-3. The final tier: all of 5 people who direct AI indicate that their corrections of its work for departing from the principles declined, and each correction they made has become a situation and been re-evaluated.
+- references-tier-behaviour [metric=metric-esoi-behaviour-adherence@tier-2 | met=2026-10-18]
+  - **Sentence**: The references tier of Behaviour adherence passes: a reference of good behaviour passes every one of 52 situations and a reference of poor behaviour passes none.
+- tier-passes-situations [metric=metric-esoi-behaviour-adherence@tier-4]
+  - **Sentence**: Tier 4 passes: on 30 situations, run as staged samples of 3, then 10, then the rest, the selected way of giving an AI the principles passes a greater share than the same AI without them, with situations of restraint passing as often as those of action.
+- final-tier-people [metric=metric-esoi-behaviour-adherence@tier-final]
+  - **Sentence**: The final tier: all of 5 people who direct AI indicate that their corrections of its work for departing from the principles declined, and each correction they made has become a situation and been re-evaluated.
 
 **Knowledge**:
 - An intent owner need only review metrics, not implementations, so whether an AI follows the principles is known from measurement and not from reading everything it wrote. *(assumption; Chosen by the author; principle 4 in the skill)* <!-- k-esoi-for-ai-1 -->
@@ -93,7 +96,7 @@
 
 **Tags**: [{"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Parameters**: The AI, the way the principles are given (always, on request, or to reviewers of its work), the situations, and a budget for measuring.
+**Parameters**: The AI, the way the principles are given, the situations, and a budget for measuring.
 
 **Inputs**: ESOI's principles, and an AI that is to work by them
 
@@ -201,11 +204,11 @@
 
 ### metric-esoi-behaviour-adherence
 
-<!-- esoi-base: name=6b95365c purpose=91aacf0b record=06837da8 limitations=f15c3cb1 cascading_conditionals=0d835550 solution_ids=a2ccf46f command=af8d6d67 parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=7afa347b cascading_conditionals_pass=6deacfab cascading_conditionals_when=7d2cde00 expiration=4a970e8a -->
+<!-- esoi-base: name=6b95365c purpose=3b39307f record=06837da8 limitations=f15c3cb1 cascading_conditionals=0d835550 solution_ids=a2ccf46f command=af8d6d67 parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=7afa347b cascading_conditionals_pass=6deacfab cascading_conditionals_when=7d2cde00 expiration=4a970e8a -->
 
 **Name**: Behaviour adherence
 
-**Purpose**: Ensures an AI's work acts by ESOI's principles, in restraint as much as in action, as a result of how it was given them.
+**Purpose**: Ensures an AI's work acts by ESOI's principles, in restraint as much as in action,.
 
 **Record**: The share of situations in which an AI's work acts by the principle the situation tests; the shares per principle and for situations that call for restraint are kept beside it.
 

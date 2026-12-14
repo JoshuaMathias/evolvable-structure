@@ -39,7 +39,7 @@
 
 ### review-tracker
 
-<!-- esoi-base: name=821f9455 description=60f83785 purpose=8d65c1c5 approach=eebb3ed1 application_question=e14f04cf out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=73baaefc knowledge=3bb3daae parameters=9c311e53 inputs=be092d96 outputs=2fc74cab effects=b7c9d98b usage_notes=05cb41dd problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc delegates_to=9ef33d0f change_driver=59e094f3 ideal_ids_limitations=2a93fe08 -->
+<!-- esoi-base: name=821f9455 description=60f83785 purpose=8d65c1c5 approach=eebb3ed1 application_question=e14f04cf out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=0d9b149d knowledge=3bb3daae parameters=9c311e53 inputs=be092d96 outputs=2fc74cab effects=b7c9d98b usage_notes=05cb41dd problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc delegates_to=9ef33d0f change_driver=59e094f3 ideal_ids_limitations=2a93fe08 milestones_sentence=7837a11e -->
 
 > Chosen now: [Spreadsheet of the whole network](#review-trackertracker-and-sheet) (it is the one selected and it leads the metric, 10 of 10 cases).
 
@@ -58,9 +58,12 @@
 **Measures of success**: The share of review decisions an intent owner can make from what is shown, with every note they make kept, for the attention spent.
 
 **Milestones**:
-1. Tier 2 of Review coverage passes: in every case checked, each specification is shown with its latest result, and every note a reviewer makes is found again after what is shown is refreshed. [met: 2026-10-26]
-2. Tier 4 passes: for all of 5 simulated AI intent owners, every review decision on a representative intent is made from what is shown, with less attention than from the best available baseline.
-3. The final tier: all of 3 intent owners make 30 review decisions between them from what is shown without opening an implementation, and any decision that needed more has improved the implementation and been re-evaluated on the same person if available.
+- tier-review-coverage [metric=metric-review-coverage@tier-2 | met=2026-10-26]
+  - **Sentence**: Tier 2 of Review coverage passes: in every case checked, each specification is shown with its latest result, and every note a reviewer makes is found again after what is shown is refreshed.
+- tier-passes-simulated [metric=metric-review-coverage@tier-4]
+  - **Sentence**: Tier 4 passes: for all of 5 simulated AI intent owners, every review decision on a representative intent is made from what is shown, with less attention than from the best available baseline.
+- final-tier-intent [metric=metric-review-coverage@tier-final]
+  - **Sentence**: The final tier: all of 3 intent owners make 30 review decisions between them from what is shown without opening an implementation, and any decision that needed more has improved the implementation and been re-evaluated on the same person if available.
 
 **Knowledge**:
 - A reviewer needs the whole before its parts, so the entire network of an intent is shown at once and details on demand. *(perspective; Overview first, zoom and filter, then details on demand: Shneiderman, The Eyes Have It, 1996)* <!-- k-review-tracker-1 -->

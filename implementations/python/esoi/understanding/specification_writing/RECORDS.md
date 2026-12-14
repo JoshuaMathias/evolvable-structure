@@ -92,7 +92,7 @@
 
 ### specification-writing
 
-<!-- esoi-base: name=34db89e6 description=8001a78d purpose=84e06a5f approach=d6baace2 application_question=ff3623b4 out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7af88830 knowledge=36d55ccf tags=ec591713 parameters=8935da39 inputs=674d34f6 outputs=35feedfd effects=e07d3159 usage_notes=ce27e1a7 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=09cd18b3 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=60d570a9 change_driver=59e094f3 -->
+<!-- esoi-base: name=34db89e6 description=8001a78d purpose=84e06a5f approach=d6baace2 application_question=ff3623b4 out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7dc79f13 knowledge=36d55ccf tags=ec591713 parameters=8935da39 inputs=674d34f6 outputs=35feedfd effects=e07d3159 usage_notes=ce27e1a7 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=09cd18b3 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=60d570a9 change_driver=59e094f3 milestones_sentence=4d44bce1 -->
 
 > Chosen now: [Rated writing taught by corrections](#specification-writingrate-and-rewrite) (it is the one selected).
 
@@ -111,10 +111,14 @@
 **Measures of success**: The quality with which specifications represent their intent owner, as the owner would judge it.
 
 **Milestones**:
-1. Self-rating passes for every specification of an intent: Sound or Full in all three areas.
-2. Review passes for every specification of that intent that other work builds on, and for the intent as a whole.
-3. Trial: In all of 7 trials, a delegate holding only the specifications applies them as the intent owner would (Sound or Full), and closer than a delegate given specifications written from the template prompts alone.
-4. Confirmation: The intent owner confirms the intent specification, and across the 30 specifications written next, no correction of a kind already made recurs.
+- self-rating-passes
+  - **Sentence**: Self-rating passes for every specification of an intent: Sound or Full in all three areas.
+- review-passes-specification
+  - **Sentence**: Review passes for every specification of that intent that other work builds on, and for the intent as a whole.
+- trial-trials-delegate
+  - **Sentence**: Trial: In all of 7 trials, a delegate holding only the specifications applies them as the intent owner would (Sound or Full), and closer than a delegate given specifications written from the template prompts alone.
+- confirmation-intent-owner
+  - **Sentence**: Confirmation: The intent owner confirms the intent specification, and across the 30 specifications written next, no correction of a kind already made recurs.
 
 **Knowledge**:
 - Useful context can be lost when consciousness is translated into words, so a specification is judged against the meaning it came from and not by its own completeness. *(assumption; Chosen by the author; the definition of Intent in the skill)* <!-- k-specification-writing-1 -->
@@ -174,13 +178,13 @@
 
 ### specification-writing:rate-and-rewrite
 
-<!-- esoi-base: solution_id=78c76024 name=a18b237a description=b7861ed3 advantages=6e2feceb disadvantages=9c782693 artifacts=9d1f5aca uses_solution_ids=b3865ca5 -->
+<!-- esoi-base: solution_id=78c76024 name=a18b237a description=8811a72b advantages=6e2feceb disadvantages=9c782693 artifacts=9d1f5aca uses_solution_ids=b3865ca5 -->
 
 **Solution id**: [specification-writing](#specification-writing) (Specification writing)
 
 **Name**: Rated writing taught by corrections
 
-**Description**: One practice whose three parts run together and are never chosen between: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated.
+**Description**: One practice whose three parts run together: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated.
 
 **Advantages**: Because the writer rates as they write, every specification is judged at almost no cost, by hand as well as with tools. Because each reason quotes the words at fault, a rating says what to rewrite. Because corrections are retained as they are made, the intent owner corrects a fault once, and their standard accumulates.
 

@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
 | Generated public copy | `skill-distribution:generated-public-copy` | The author lists which files of the source are meant for others and marks any private passage within them. The shared copies are generated from that list, and a verification compares each copy with what the source would generate now and searches it for private terms, paths and addresses before anything is published. The copy is packaged so that receiving it takes one step. | [`interface.py`](interface.py) | selected |
-| Copy made by hand | `skill-distribution:hand-copied-folder` | The author copies what is meant for others into a public place, removes by hand what is private, and rereads the copy against the source before sharing it, each time the guidance changes. | no code yet |  |
+| Copy made by hand | `skill-distribution:hand-copied-folder` | The author copies what is meant for others into a public place, leaves out what is private while copying, so the copy itself is never edited afterwards, and rereads the copy against the source before sharing it, each time the guidance changes. | no code yet |  |
 
 ## Metrics
 

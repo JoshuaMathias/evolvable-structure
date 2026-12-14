@@ -62,7 +62,7 @@
 
 ### skill-distribution
 
-<!-- esoi-base: name=d3f55922 description=d37a0800 purpose=b3af8ac7 approach=d38f6574 application_question=58055d30 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=1aef5373 knowledge=29e9f93f parameters=5d4eebd8 inputs=9a955cec outputs=ca6172df effects=5036784d usage_notes=bec97e74 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=5b01a54b -->
+<!-- esoi-base: name=d3f55922 description=d37a0800 purpose=b3af8ac7 approach=d38f6574 application_question=58055d30 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=5d4eebd8 inputs=9a955cec outputs=ca6172df effects=5036784d usage_notes=bec97e74 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 -->
 
 > Chosen now: [Generated public copy](#skill-distributiongenerated-public-copy) (it is the one selected and it leads the metric, 26 of 26 cases).
 
@@ -81,8 +81,10 @@
 **Measures of success**: The share of situations in which the verification answers correctly before sharing: a sound copy passes, a copy that is stale, incomplete or carries private content is caught, and what is offered is received in one step.
 
 **Milestones**:
-1. The cases tier of Shared copy fidelity passes: every case of a stale copy, of copies that differ from each other and of planted private content is caught, a sound copy passes, and a fresh installation equals the published copy. [met: 2026-10-26]
-2. The final tier: all of 3 authors who maintain guidance among private material publish it this way, and no reader of their shared copies finds stale or private content.
+- cases-tier-shared [metric=metric-skill-copy-agreement@tier-4 | met=2026-10-26]
+  - **Sentence**: The cases tier of Shared copy fidelity passes: every case of a stale copy, of copies that differ from each other and of planted private content is caught, a sound copy passes, and a fresh installation equals the published copy.
+- final-tier-authors [metric=metric-skill-copy-agreement@tier-final]
+  - **Sentence**: The final tier: all of 3 authors who maintain guidance among private material publish it this way, and no reader of their shared copies finds stale or private content.
 
 **Knowledge**:
 - Every piece of knowledge is best kept in one authoritative place from which all other copies derive, so shared copies of guidance are generated and never edited. *(perspective; Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-skill-distribution-1 -->
@@ -155,13 +157,13 @@
 
 ### skill-distribution:hand-copied-folder
 
-<!-- esoi-base: solution_id=d1dcadf0 name=b4044660 description=86a122de advantages=ebc56efc disadvantages=99eae028 -->
+<!-- esoi-base: solution_id=d1dcadf0 name=b4044660 description=f7ee118e advantages=ebc56efc disadvantages=99eae028 -->
 
 **Solution id**: [skill-distribution](#skill-distribution) (Guidance distribution)
 
 **Name**: Copy made by hand
 
-**Description**: The author copies what is meant for others into a public place, removes by hand what is private, and rereads the copy against the source before sharing it, each time the guidance changes.
+**Description**: The author copies what is meant for others into a public place, leaves out what is private while copying, so the copy itself is never edited afterwards, and rereads the copy against the source before sharing it, each time the guidance changes.
 
 **Advantages**: Because nothing is prepared in advance, it can begin today, and the author's judgement decides each passage as it is copied.
 

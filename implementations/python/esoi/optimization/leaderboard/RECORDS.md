@@ -8,7 +8,7 @@
 
 ### leaderboard
 
-<!-- esoi-base: name=742d2e72 description=4fcacace purpose=2c36fc25 approach=d22bbec6 application_question=09f1f063 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=127c427a knowledge=8cea2c38 tags=883c14b3 parameters=27087f8f inputs=7f857fb3 outputs=f3883738 effects=844bf4ec usage_notes=1099d32a problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e delegates_to=cbb371be change_driver=fdf9ba08 ideal_ids_limitations=8dca809f -->
+<!-- esoi-base: name=742d2e72 description=4fcacace purpose=2c36fc25 approach=d22bbec6 application_question=09f1f063 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=d86a2128 knowledge=8cea2c38 tags=883c14b3 parameters=27087f8f inputs=7f857fb3 outputs=f3883738 effects=844bf4ec usage_notes=1099d32a problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e delegates_to=cbb371be change_driver=fdf9ba08 ideal_ids_limitations=8dca809f milestones_sentence=3047b95a -->
 
 > Chosen now: [Highest result, with exact tests of its lead](#leaderboardmargin-leaderboard) (it is the one selected and it leads the metric, 57 of 57 cases).
 
@@ -27,10 +27,14 @@
 **Measures of success**: The share of determinations that match the choice of an intent owner with full knowledge of the same results.
 
 **Milestones**:
-1. Every case made for the metric, each a comparison whose right determination is known by construction, is determined rightly at no cost. [met: 2026-10-26]
-2. For one real solution with two or more implementations, the determination and its stated certainty match the choice, and the confidence in it, of its intent owner shown the same results.
-3. Across 30 comparisons in 5 diverse real solutions, every determination matches, a greater share than for the best available baseline way of choosing, and each mismatch found on the way has improved the comparison or the metric it exposed.
-4. Human intent owners of 5 intents would have chosen the same in 30 determinations made for their own solutions.
+- case-made-metric [met=2026-10-26]
+  - **Sentence**: Every case made for the metric, each a comparison whose right determination is known by construction, is determined rightly at no cost.
+- real-solution-two
+  - **Sentence**: For one real solution with two or more implementations, the determination and its stated certainty match the choice, and the confidence in it, of its intent owner shown the same results.
+- across-comparisons-diverse
+  - **Sentence**: Across 30 comparisons in 5 diverse real solutions, every determination matches, a greater share than for the best available baseline way of choosing, and each mismatch found on the way has improved the comparison or the metric it exposed.
+- human-intent-owners
+  - **Sentence**: Human intent owners of 5 intents would have chosen the same in 30 determinations made for their own solutions.
 
 **Knowledge**:
 - A small sample says little, and an interval around a rate shows how little, so every result is shown with the range it could truly lie in. *(theory; Wilson, Probable Inference, the Law of Succession, and Statistical Inference, 1927)* <!-- k-leaderboard-1 -->
@@ -83,7 +87,7 @@
 
 **Change driver**: ML task accuracy
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 

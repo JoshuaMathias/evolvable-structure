@@ -41,7 +41,7 @@
 
 ### promote-the-winner
 
-<!-- esoi-base: name=372f3c68 description=3a007725 purpose=ae927d59 approach=9c8bb915 application_question=a44e3701 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=386480c6 knowledge=3c1b7d97 tags=51a91ab8 parameters=ee916ef7 inputs=4ef7c784 outputs=3dabbee7 effects=fc4292db usage_notes=e9864157 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 delegates_to=fa28d557 change_driver=fdf9ba08 ideal_ids_limitations=c5cc3798 -->
+<!-- esoi-base: name=372f3c68 description=3a007725 purpose=ae927d59 approach=9c8bb915 application_question=a44e3701 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=ee916ef7 inputs=4ef7c784 outputs=3dabbee7 effects=fc4292db usage_notes=e9864157 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 delegates_to=fa28d557 change_driver=fdf9ba08 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 -->
 
 > Chosen now: [Promotion written into the specification](#promote-the-winnermargin-promotion) (it is the one selected and it leads the metric, 17 of 17 cases).
 
@@ -60,10 +60,14 @@
 **Measures of success**: The share of occasions, each a moment when a determination could change a solution's selection, on which the selection ends as it should: changed, prepared for a person, or left as it was.
 
 **Milestones**:
-1. Every case made for the metric, each an occasion with a known right outcome, ends as it should at no cost. [met: 2026-10-26]
-2. In one real solution, an implementation its metric determines better becomes the selected one without a person editing anything, with its evidence kept.
-3. Across 30 real occasions in 5 diverse solutions, every selection ends as it should, a greater share than with the best available baseline of a person reviewing results.
-4. Human intent owners of 5 intents indicate that each of 30 changes made or prepared for their solutions was the change they wanted.
+- case-made-metric [met=2026-10-26]
+  - **Sentence**: Every case made for the metric, each an occasion with a known right outcome, ends as it should at no cost.
+- real-solution-implementation
+  - **Sentence**: In one real solution, an implementation its metric determines better becomes the selected one without a person editing anything, with its evidence kept.
+- across-real-occasions
+  - **Sentence**: Across 30 real occasions in 5 diverse solutions, every selection ends as it should, a greater share than with the best available baseline of a person reviewing results.
+- human-intent-owners
+  - **Sentence**: Human intent owners of 5 intents indicate that each of 30 changes made or prepared for their solutions was the change they wanted.
 
 **Knowledge**:
 - People keep what they already have even when a better option is known, so the change to a better implementation is made without waiting on anyone's initiative. *(evidence; Samuelson and Zeckhauser, Status Quo Bias in Decision Making, 1988)* <!-- k-promote-the-winner-1 -->
@@ -109,7 +113,7 @@
 
 **Change driver**: ML task accuracy
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 

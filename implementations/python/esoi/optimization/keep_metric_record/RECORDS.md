@@ -8,7 +8,7 @@
 
 ### keep-metric-record
 
-<!-- esoi-base: name=8e56e1ac description=3d930e8e purpose=92f8f35f approach=88d3e854 application_question=57f2f8b6 out_of_scope=d254737d measures_of_success=4f02f581 milestones=c15095f3 knowledge=ae8a4e84 tags=5c7bc81a parameters=92ce1c4c inputs=dd33bfac outputs=2ffc97f7 effects=235b7bba usage_notes=92bd7184 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6ae5467c -->
+<!-- esoi-base: name=8e56e1ac description=3d930e8e purpose=92f8f35f approach=88d3e854 application_question=57f2f8b6 out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=ae8a4e84 tags=5c7bc81a parameters=92ce1c4c inputs=dd33bfac outputs=2ffc97f7 effects=235b7bba usage_notes=92bd7184 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f -->
 
 > Chosen now: [Readings taken by a program](#keep-metric-recordlibrary-modules) (it is the one selected and it leads the metric, 67 of 67 cases).
 
@@ -27,10 +27,14 @@
 **Measures of success**: The share of pieces of work whose direction and effect on the metric are known independently of whoever did the work.
 
 **Milestones**:
-1. Every case made for the metric, each a piece of work with a known right outcome, is accounted for at no cost. [met: 2026-10-30]
-2. For one real piece of work, its intent owner confirms the priority it was given and both readings of the metric.
-3. Across 30 real pieces of work in 5 diverse solutions, all are accounted for, a greater share than through the best available baseline of the worker's own report, and each one that was not on the way has improved how work is directed and read.
-4. Human intent owners of 5 intents find that the accounts of 30 pieces of work on their intents match what they then observed.
+- case-made-metric [met=2026-10-30]
+  - **Sentence**: Every case made for the metric, each a piece of work with a known right outcome, is accounted for at no cost.
+- real-piece-work
+  - **Sentence**: For one real piece of work, its intent owner confirms the priority it was given and both readings of the metric.
+- across-real-pieces
+  - **Sentence**: Across 30 real pieces of work in 5 diverse solutions, all are accounted for, a greater share than through the best available baseline of the worker's own report, and each one that was not on the way has improved how work is directed and read.
+- human-intent-owners
+  - **Sentence**: Human intent owners of 5 intents find that the accounts of 30 pieces of work on their intents match what they then observed.
 
 **Knowledge**:
 - Most changes believed to be improvements are found, when measured, not to improve the metric they were meant for, so each piece of work is measured before and after. *(evidence; Kohavi, Tang and Xu, Trustworthy Online Controlled Experiments, 2020)* <!-- k-keep-metric-record-1 -->
@@ -74,7 +78,7 @@
 
 **Change driver**: ML task accuracy
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 

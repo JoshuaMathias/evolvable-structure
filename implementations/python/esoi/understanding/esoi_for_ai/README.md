@@ -24,7 +24,7 @@ Part of [ESOI library's understanding tools](../README.md)
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** Behaviour adherence. Ensures an AI's work acts by ESOI's principles, in restraint as much as in action, as a result of how it was given them.
+**How it is scored:** Behaviour adherence. Ensures an AI's work acts by ESOI's principles, in restraint as much as in action,.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -52,7 +52,7 @@ flowchart LR
 
 ## Metrics
 
-- Behaviour adherence (`metric-esoi-behaviour-adherence`): Ensures an AI's work acts by ESOI's principles, in restraint as much as in action, as a result of how it was given them. (leader `reference_good`, 52 of 52 cases)
+- Behaviour adherence (`metric-esoi-behaviour-adherence`): Ensures an AI's work acts by ESOI's principles, in restraint as much as in action,. (leader `reference_good`, 52 of 52 cases)
 
 ## Problems
 

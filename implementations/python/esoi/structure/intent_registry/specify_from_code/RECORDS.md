@@ -62,7 +62,7 @@
 
 ### specify-from-code
 
-<!-- esoi-base: name=93afb09a description=0c3824fb purpose=0f3f68eb approach=1b03bc89 application_question=46a8ced9 out_of_scope=26c0704b measures_of_success=d1072819 milestones=26dd250d knowledge=abab9b78 parameters=401ee613 inputs=acc56804 outputs=a1c60b6a effects=bb70d43c usage_notes=02db12f0 problem_ids=abcc3ec4 ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be delegates_to=140bedbf change_driver=f0371d4d -->
+<!-- esoi-base: name=93afb09a description=0c3824fb purpose=0f3f68eb approach=1b03bc89 application_question=46a8ced9 out_of_scope=26c0704b measures_of_success=d1072819 milestones=78bfe03f knowledge=abab9b78 parameters=401ee613 inputs=acc56804 outputs=a1c60b6a effects=bb70d43c usage_notes=02db12f0 problem_ids=abcc3ec4 ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be delegates_to=140bedbf change_driver=f0371d4d milestones_sentence=036c60cf -->
 
 > Chosen now: [Declarations derived into specifications](#specify-from-codedeclarations-and-sync) (it is the one selected and it leads the metric, 14 of 14 cases).
 
@@ -81,10 +81,14 @@
 **Measures of success**: The share of facts stated by what is built that are present and true in its specification without anyone restating them, with no written word changed.
 
 **Milestones**:
-1. Tier 2 of Declaration agreement passes: every way foreseen in which what is built states a fact is read rightly, what is missing is written with only what is stated, a second pass writes nothing, and no written word is changed. [met: 2026-10-26]
-2. Tier 3 passes: in 1 intent under active change, the next implementation added is present and true in its specification, with less effort than keeping the same facts by hand.
-3. Tier 4 passes: the same holds for all of 30 changes across 3 or more diverse intents.
-4. The final tier: all of 5 humans who add implementations to intents of their own indicate that they no longer restate what is built, and any restating still required has been addressed and re-evaluated on the same person if available.
+- tier-declaration-agreement [metric=metric-declaration-sync@tier-2 | met=2026-10-26]
+  - **Sentence**: Tier 2 of Declaration agreement passes: every way foreseen in which what is built states a fact is read rightly, what is missing is written with only what is stated, a second pass writes nothing, and no written word is changed.
+- tier-passes-intent [metric=metric-declaration-sync@tier-3]
+  - **Sentence**: Tier 3 passes: in 1 intent under active change, the next implementation added is present and true in its specification, with less effort than keeping the same facts by hand.
+- tier-passes-same [metric=metric-declaration-sync@tier-4]
+  - **Sentence**: Tier 4 passes: the same holds for all of 30 changes across 3 or more diverse intents.
+- final-tier-humans [metric=metric-declaration-sync@tier-final]
+  - **Sentence**: The final tier: all of 5 humans who add implementations to intents of their own indicate that they no longer restate what is built, and any restating still required has been addressed and re-evaluated on the same person if available.
 
 **Knowledge**:
 - Every piece of knowledge has one authoritative statement, and whatever repeats it is derived from that statement. *(theory; Don't Repeat Yourself: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-specify-from-code-1 -->

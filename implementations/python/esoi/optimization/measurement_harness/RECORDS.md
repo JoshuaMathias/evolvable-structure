@@ -39,7 +39,7 @@
 
 ### measurement-harness
 
-<!-- esoi-base: name=56997757 description=5c1a7900 purpose=01a1af5b approach=80d4cb4e application_question=b7da00ac out_of_scope=0f0978bc measures_of_success=13eda415 milestones=02bc1928 knowledge=0f6e4a2e tags=5c7bc81a parameters=47cc8736 inputs=4220702f outputs=648e1ae4 effects=2da00977 usage_notes=12d417c7 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 delegates_to=af8b6932 change_driver=fdf9ba08 ideal_ids_limitations=77793832 -->
+<!-- esoi-base: name=56997757 description=5c1a7900 purpose=01a1af5b approach=80d4cb4e application_question=b7da00ac out_of_scope=0f0978bc measures_of_success=13eda415 milestones=46a0584a knowledge=0f6e4a2e tags=5c7bc81a parameters=47cc8736 inputs=4220702f outputs=648e1ae4 effects=2da00977 usage_notes=12d417c7 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 delegates_to=af8b6932 change_driver=fdf9ba08 ideal_ids_limitations=77793832 milestones_sentence=b5013546 -->
 
 > Chosen now: [Cases kept beside the implementation](#measurement-harnesscomponent-harness) (it is the one selected and it leads the metric, 29 of 29 cases).
 
@@ -58,10 +58,14 @@
 **Measures of success**: The agreement of an implementation's measured result with the outcome observed where it is truly used, and with the same measurement produced again by someone else.
 
 **Milestones**:
-1. Every case made for the metric, each a run with a known right outcome, is measured rightly at no cost. [met: 2026-10-26]
-2. For one real solution, a result is confirmed: produced again by someone who did not make the first measurement, and in agreement with the outcome observed in use.
-3. All of 30 results across 5 diverse real solutions are confirmed, a greater share than for the best of the workarounds named in Results untrusted, applied to the same solutions, and each result that was not confirmed on the way has improved how results are produced and been measured again.
-4. Human intent owners of 5 intents find that 30 measured results of their own solutions matched what they then experienced in use.
+- case-made-metric [met=2026-10-26]
+  - **Sentence**: Every case made for the metric, each a run with a known right outcome, is measured rightly at no cost.
+- real-solution-result
+  - **Sentence**: For one real solution, a result is confirmed: produced again by someone who did not make the first measurement, and in agreement with the outcome observed in use.
+- results-across-diverse
+  - **Sentence**: All of 30 results across 5 diverse real solutions are confirmed, a greater share than for the best of the workarounds named in Results untrusted, applied to the same solutions, and each result that was not confirmed on the way has improved how results are produced and been measured again.
+- human-intent-owners
+  - **Sentence**: Human intent owners of 5 intents find that 30 measured results of their own solutions matched what they then experienced in use.
 
 **Knowledge**:
 - A measure is valid to the degree that it reflects what it is meant to assess, so a result is judged by its agreement with real use and not by how repeatable it is alone. *(theory; Construct validity: Cronbach and Meehl, Construct Validity in Psychological Tests, 1955)* <!-- k-measurement-harness-1 -->
@@ -112,7 +116,7 @@
 
 **Change driver**: ML task accuracy
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 

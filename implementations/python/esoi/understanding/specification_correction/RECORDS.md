@@ -40,11 +40,11 @@
 
 ### ideal-records-edited-where-people-work
 
-<!-- esoi-base: name=8a5b238f principle=cbaa3b8b state_description=40b11a1c hints_of_measurement=0d0d3f94 problem_ids=c6e064bd solution_ids=5d37554d parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=8a5b238f principle=5274af14 state_description=40b11a1c hints_of_measurement=0d0d3f94 problem_ids=c6e064bd solution_ids=5d37554d parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Effortless correction
 
-**Principle**: An intent owner's correction improves both the specification and how future specifications are written. A correction is made when it costs no more than noticing the fault, and it holds its value when it changes only what was meant and reaches everywhere the intent is read.
+**Principle**: A correction is made when it costs no more than noticing the fault, and it holds its value when it changes only what was meant and reaches everywhere the intent is read.
 
 **State description**: I am reading a letter that will go out under my name, one of many pages on my desk, and a word in it is not what I mean. I cross it out and write the right one above it with the pen already in my hand, and keep reading. I don't look for the original or ask who keeps it. By evening the page has come back in a clean copy with my word in it and my initials beside it. A sentence further down has changed too, by another hand, and both changes are there. On one line where we each wrote something different, our words stand side by side, waiting for me. In the next letter that arrives, the word is already right.
 
@@ -65,7 +65,7 @@
 
 ### specification-correction
 
-<!-- esoi-base: name=c854aa61 description=aeb23aad purpose=367ec39e approach=4e2fb464 application_question=e3dea7b5 out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=0864bf30 knowledge=6bd431d4 parameters=dcc14563 inputs=53f07abe outputs=67c7346e effects=79dd8b82 usage_notes=9bba861c problem_ids=11296a63 ideal_ids=6f96074a metric_ids=365222e8 interface_name=8403cb56 implementations=deabe1fc selected=deabe1fc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=365222e8 delegates_to=a5801e14 change_driver=59e094f3 -->
+<!-- esoi-base: name=c854aa61 description=aeb23aad purpose=367ec39e approach=4e2fb464 application_question=e3dea7b5 out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=2a684fd6 knowledge=6bd431d4 parameters=dcc14563 inputs=53f07abe outputs=67c7346e effects=79dd8b82 usage_notes=e7cb02eb problem_ids=11296a63 ideal_ids=6f96074a metric_ids=365222e8 interface_name=8403cb56 implementations=deabe1fc selected=deabe1fc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=365222e8 delegates_to=a5801e14 change_driver=59e094f3 milestones_sentence=6205425d -->
 
 > Chosen now: [Field-by-field correction](#specification-correctionrecords_page) (it is the one selected).
 
@@ -84,9 +84,12 @@
 **Measures of success**: The share of corrections that take effect at the first attempt where the person already reads, with only what they changed reaching the specification and nothing lost, and the steps each takes from noticing the fault.
 
 **Milestones**:
-1. The offline tier of Specification editability passes: every kind of change (a field, a long field, a new specification, a field of the intent itself) reaches its specification alone, and a change made elsewhere in the meantime is never overwritten.
-2. Tier 4 passes: for all of 5 simulated intent owners, each shown a specification with one fault, the correction is in effect at the first attempt and in fewer steps than with the best available baseline.
-3. The final tier: all of 3 people correct a field of their own intent at the first attempt, where they already read it, and indicate they would correct that way again.
+- offline-tier-specification [metric=metric-record-editability@tier-2]
+  - **Sentence**: The offline tier of Specification editability passes: every kind of change (a field, a long field, a new specification, a field of the intent itself) reaches its specification alone, and a change made elsewhere in the meantime is never overwritten.
+- tier-passes-simulated [metric=metric-record-editability@tier-4]
+  - **Sentence**: Tier 4 passes: for all of 5 simulated intent owners, each shown a specification with one fault, the correction is in effect at the first attempt and in fewer steps than with the best available baseline.
+- final-tier-people [metric=metric-record-editability@tier-final]
+  - **Sentence**: The final tier: all of 3 people correct a field of their own intent at the first attempt, where they already read it, and indicate they would correct that way again.
 
 **Knowledge**:
 - Comparing each side with what both last held tells a person's edit from a change made elsewhere, so neither overwrites the other. *(theory; Three-way merge: Khanna, Kunal and Pierce, A Formal Investigation of Diff3, 2007)* <!-- k-specification-correction-1 -->
@@ -100,7 +103,7 @@
 
 **Effects**: Writes the corrected field into the specification with who made it, and keeps what it replaced when the earlier words were written on the owner's behalf.
 
-**Usage notes**: Correct a field where it is read. A correction made on a page takes effect when the page is applied, and one made by naming a specification's id takes effect at once.
+**Usage notes**: Correct where the fault is noticed, at the moment it is noticed.
 
 **Problem ids**:
 - [prob-record-hand-editing-is-hard](#prob-record-hand-editing-is-hard) (Correction out of reach)

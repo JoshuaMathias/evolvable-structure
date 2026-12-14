@@ -8,7 +8,7 @@
 
 ### discriminating-cases
 
-<!-- esoi-base: name=0e079355 description=bf13481e purpose=6d63973f approach=4f8a5766 application_question=4bb48d27 out_of_scope=e2d4349d measures_of_success=c69433fe milestones=c56aaddf knowledge=d14a647c tags=5c7bc81a parameters=903ea500 inputs=cda40e37 outputs=02162421 effects=903ea500 usage_notes=5f575aec problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=d3a87e4d -->
+<!-- esoi-base: name=0e079355 description=bf13481e purpose=6d63973f approach=4f8a5766 application_question=4bb48d27 out_of_scope=e2d4349d measures_of_success=c69433fe milestones=1f0affaf knowledge=d14a647c tags=5c7bc81a parameters=903ea500 inputs=cda40e37 outputs=02162421 effects=903ea500 usage_notes=5f575aec problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=d3a87e4d milestones_sentence=ac72f19e -->
 
 > Chosen now: [Naive implementations kept beside the cases](#discriminating-casesbroken-baselines) (it is the one selected).
 
@@ -27,10 +27,14 @@
 **Measures of success**: The share of implementations known to be worse that a metric rates lower than the implementation in use.
 
 **Milestones**:
-1. Every deliberately worse implementation kept beside a metric's cases is rated lower by that metric, measured at no cost, with the result recorded.
-2. For one real metric, every implementation made worse in a way that truly occurred in its solution's history is rated lower.
-3. Across 30 metrics in 5 diverse projects, every such implementation is rated lower, a greater share than for metrics relied on through the best available baseline of reviewing their cases by reading, and each one a metric missed on the way has improved that metric.
-4. Thirty mistakes that reached real use are traced to the metric in force at the time, and each one that metric had rated no lower has improved it.
+- deliberately-worse-implementat
+  - **Sentence**: Every deliberately worse implementation kept beside a metric's cases is rated lower by that metric, measured at no cost, with the result recorded.
+- real-metric-implementation
+  - **Sentence**: For one real metric, every implementation made worse in a way that truly occurred in its solution's history is rated lower.
+- across-metrics-diverse
+  - **Sentence**: Across 30 metrics in 5 diverse projects, every such implementation is rated lower, a greater share than for metrics relied on through the best available baseline of reviewing their cases by reading, and each one a metric missed on the way has improved that metric.
+- thirty-mistakes-reached
+  - **Sentence**: Thirty mistakes that reached real use are traced to the metric in force at the time, and each one that metric had rated no lower has improved it.
 
 **Knowledge**:
 - A set of cases that fails when small faults are introduced is likely to notice larger ones, so a metric is shown simple faults first. *(theory; The coupling effect in mutation testing: DeMillo, Lipton and Sayward, Hints on Test Data Selection, 1978)* <!-- k-discriminating-cases-1 -->
@@ -74,7 +78,7 @@
 
 **Change driver**: ML task accuracy
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 

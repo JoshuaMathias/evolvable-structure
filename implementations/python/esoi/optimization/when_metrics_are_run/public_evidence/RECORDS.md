@@ -8,7 +8,7 @@
 
 ### public-evidence
 
-<!-- esoi-base: name=9a142ae4 description=573bb449 purpose=cdf66901 approach=a9afe31d application_question=0a3f79ef out_of_scope=7bec5b92 measures_of_success=adbff35a milestones=90186d69 knowledge=cd30c80d tags=5c7bc81a parameters=3cfca31a inputs=b1ce1fa0 outputs=919b67de effects=f96b4283 usage_notes=fb24101b problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=c9c50b9d selected=a20f6f94 authoritative_metric_id=06a0ddb1 delegates_to=6a86dd61 change_driver=fdf9ba08 ideal_ids_limitations=e4c305d0 -->
+<!-- esoi-base: name=9a142ae4 description=573bb449 purpose=cdf66901 approach=a9afe31d application_question=0a3f79ef out_of_scope=7bec5b92 measures_of_success=adbff35a milestones=c1eda4e0 knowledge=cd30c80d tags=5c7bc81a parameters=3cfca31a inputs=b1ce1fa0 outputs=919b67de effects=f96b4283 usage_notes=fb24101b problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=c9c50b9d selected=a20f6f94 authoritative_metric_id=06a0ddb1 delegates_to=6a86dd61 change_driver=fdf9ba08 ideal_ids_limitations=e4c305d0 milestones_sentence=3548227a -->
 
 > Chosen now: [Grades by visible weights](#public-evidencegraded) (it is the one selected and it leads the metric, 11 of 11 cases).
 
@@ -27,10 +27,14 @@
 **Measures of success**: The share of conclusions drawn from graded outside evidence that one's own measurement then bears out.
 
 **Milestones**:
-1. Every case made for the metric, each a set of reported results whose right grade and order are known, is graded and ordered rightly at no cost. [met: 2026-10-31]
-2. For one real alternative, the conclusion of the graded evidence holds against one's own measurement.
-3. Across 30 real alternatives of five or more diverse solutions, every graded conclusion holds, a greater share than for the best available baseline of trusting the most prominent reported figure.
-4. Human intent owners of 5 intents find that 30 decisions which rested on graded evidence were borne out in use.
+- case-made-metric [met=2026-10-31]
+  - **Sentence**: Every case made for the metric, each a set of reported results whose right grade and order are known, is graded and ordered rightly at no cost.
+- real-alternative-conclusion
+  - **Sentence**: For one real alternative, the conclusion of the graded evidence holds against one's own measurement.
+- across-real-alternatives
+  - **Sentence**: Across 30 real alternatives of five or more diverse solutions, every graded conclusion holds, a greater share than for the best available baseline of trusting the most prominent reported figure.
+- human-intent-owners
+  - **Sentence**: Human intent owners of 5 intents find that 30 decisions which rested on graded evidence were borne out in use.
 
 **Knowledge**:
 - Evidence is graded on explicit criteria, so that the certainty it deserves is stated and never assumed. *(theory; GRADE: Guyatt et al., GRADE: An Emerging Consensus on Rating Quality of Evidence and Strength of Recommendations, 2008)* <!-- k-public-evidence-1 -->
@@ -77,7 +81,7 @@
 
 **Change driver**: ML task accuracy
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 

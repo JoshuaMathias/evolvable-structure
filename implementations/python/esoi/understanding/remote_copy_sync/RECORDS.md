@@ -39,7 +39,7 @@
 
 ### remote-copy-sync
 
-<!-- esoi-base: name=a81e8ead description=7af0495d purpose=77070e14 approach=e84c1824 application_question=a959d6bf out_of_scope=b66993af measures_of_success=5fc50f5c milestones=7176a1dc knowledge=09438018 parameters=e7a51fbd inputs=0833e3b1 outputs=ea528d6a effects=587d489d usage_notes=d82c1b28 problem_ids=afba5eff ideal_ids=6f96074a metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e delegates_to=841740c4 change_driver=bf22eee9 -->
+<!-- esoi-base: name=a81e8ead description=7af0495d purpose=77070e14 approach=e84c1824 application_question=a959d6bf out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=e7a51fbd inputs=0833e3b1 outputs=ea528d6a effects=587d489d usage_notes=d82c1b28 problem_ids=afba5eff ideal_ids=6f96074a metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e delegates_to=841740c4 change_driver=bf22eee9 milestones_sentence=8044610a -->
 
 > Chosen now: [Two-way sync through an adapter](#remote-copy-syncadapter_sync) (it is the one selected).
 
@@ -58,9 +58,12 @@
 **Measures of success**: The rate at which a change made on either side reaches the other whole, with no text lost.
 
 **Milestones**:
-1. Tier 2 of Sync fidelity passes: in every situation checked, each change reaches the other side whole and no text is lost, where the best available baseline, a copy that people can only read, brings no correction back unless a person carries it. [met: 2026-12-13]
-2. Tier 3 passes: a person's edit in one real copy, in a system they already use, is found whole in the specification, and a change made at the source is found in the copy.
-3. The final tier: one real copy is kept in step over 30 changes made on both sides in the course of real work, with every change and every conflict accounted for and no text lost.
+- tier-sync-fidelity [metric=metric-remote-sync-fidelity@tier-2 | met=2026-12-13]
+  - **Sentence**: Tier 2 of Sync fidelity passes: in every situation checked, each change reaches the other side whole and no text is lost, where the best available baseline, a copy that people can only read, brings no correction back unless a person carries it.
+- tier-passes-person [metric=metric-remote-sync-fidelity@tier-3]
+  - **Sentence**: Tier 3 passes: a person's edit in one real copy, in a system they already use, is found whole in the specification, and a change made at the source is found in the copy.
+- final-tier-real [metric=metric-remote-sync-fidelity@tier-final]
+  - **Sentence**: The final tier: one real copy is kept in step over 30 changes made on both sides in the course of real work, with every change and every conflict accounted for and no text lost.
 
 **Knowledge**:
 - Two copies can be reconciled without loss only by comparing each with the state they last agreed on, so that state is remembered from one reconciliation to the next. *(theory; Balasubramaniam and Pierce, What is a File Synchronizer?, 1998)* <!-- k-remote-copy-sync-1 -->

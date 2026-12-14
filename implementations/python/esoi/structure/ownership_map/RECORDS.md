@@ -8,7 +8,7 @@
 
 ### ownership-map
 
-<!-- esoi-base: name=af922140 description=2165d197 purpose=a5be1ece approach=73d94c6d application_question=e75d60b9 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=b613885e knowledge=20a2ccd1 tags=7f0bd032 parameters=27b528ca inputs=0a864f53 outputs=ce806928 effects=903ea500 usage_notes=738526a4 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 delegates_to=841740c4 change_driver=f0371d4d ideal_ids_limitations=77a57f11 -->
+<!-- esoi-base: name=af922140 description=2165d197 purpose=a5be1ece approach=73d94c6d application_question=e75d60b9 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=9a6a25a1 knowledge=20a2ccd1 tags=7f0bd032 parameters=27b528ca inputs=0a864f53 outputs=ce806928 effects=903ea500 usage_notes=738526a4 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 delegates_to=841740c4 change_driver=f0371d4d ideal_ids_limitations=77a57f11 milestones_sentence=e0a81534 -->
 
 > Chosen now: [Written list of groups](#ownership-mapcomponent-rows) (it is the one selected and it leads the metric, 16 of 16 cases).
 
@@ -27,10 +27,14 @@
 **Measures of success**: The share of what is built that is traced, through a solution it serves, to a problem and an ideal.
 
 **Milestones**:
-1. Tier 2 of Trace completeness passes: in sample projects covering every way foreseen that a part can lose its purpose (a part in no group, a part in two, a group that serves no solution), every such part is reported and no traced part is. [met: 2026-10-26]
-2. Tier 3 passes: in 1 real intent every part is traced to a problem and an ideal, with less effort to keep the trace than with the best available baseline.
-3. Tier 4 passes: the same holds in all of 7 diverse real intents.
-4. The final tier: all of 5 humans, asked why each of 30 parts of an unfamiliar intent exists and which parts a change to one of its solutions would touch, answer correctly from the trace alone, and any answer one of them could not give has been addressed and re-evaluated on the same person if available.
+- tier-trace-completeness [metric=metric-trace-completeness@tier-2 | met=2026-10-26]
+  - **Sentence**: Tier 2 of Trace completeness passes: in sample projects covering every way foreseen that a part can lose its purpose (a part in no group, a part in two, a group that serves no solution), every such part is reported and no traced part is.
+- tier-passes-real [metric=metric-trace-completeness@tier-3]
+  - **Sentence**: Tier 3 passes: in 1 real intent every part is traced to a problem and an ideal, with less effort to keep the trace than with the best available baseline.
+- tier-passes-same [metric=metric-trace-completeness@tier-4]
+  - **Sentence**: Tier 4 passes: the same holds in all of 7 diverse real intents.
+- final-tier-humans [metric=metric-trace-completeness@tier-final]
+  - **Sentence**: The final tier: all of 5 humans, asked why each of 30 parts of an unfamiliar intent exists and which parts a change to one of its solutions would touch, answer correctly from the trace alone, and any answer one of them could not give has been addressed and re-evaluated on the same person if available.
 
 **Knowledge**:
 - The link from a need to what fulfills it is rarely recovered after the work is done, so a part is given its purpose in the change that makes it. *(evidence; Gotel and Finkelstein, An Analysis of the Requirements Traceability Problem, 1994)* <!-- k-ownership-map-1 -->

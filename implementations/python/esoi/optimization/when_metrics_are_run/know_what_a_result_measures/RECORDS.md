@@ -62,7 +62,7 @@
 
 ### know-what-a-result-measures
 
-<!-- esoi-base: name=69fac44e description=29a42f9f purpose=d87981da approach=f95b584a application_question=c5d8ab84 out_of_scope=0e812c68 measures_of_success=f26df842 milestones=9b5c75c0 knowledge=df498a2c tags=5c7bc81a parameters=ff8e73a4 inputs=8d1f01b1 outputs=9409b6f5 effects=e4eac102 usage_notes=2c40ddb2 problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 delegates_to=a8083038 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=69fac44e description=29a42f9f purpose=d87981da approach=f95b584a application_question=c5d8ab84 out_of_scope=0e812c68 measures_of_success=f26df842 milestones=1c110986 knowledge=df498a2c tags=5c7bc81a parameters=ff8e73a4 inputs=8d1f01b1 outputs=9409b6f5 effects=e4eac102 usage_notes=2c40ddb2 problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 delegates_to=a8083038 change_driver=fdf9ba08 milestones_sentence=486bed72 -->
 
 > Chosen now: [Changes within what is truly used](#know-what-a-result-measuresimport_closure) (it is the one selected and it leads the metric, 46 of 55 cases).
 
@@ -81,11 +81,16 @@
 **Measures of success**: The share of results judged rightly as current or overtaken, with none kept that was overtaken.
 
 **Milestones**:
-1. On the cases made for the metric, each a change to a small project where the results it overtakes are known, no result is kept whose measured implementation changed, and fewer results are given up for nothing than by the best available baseline of treating every change as overtaking every result. [met: 2026-11-03]
-2. Every such case is judged rightly.
-3. Replaying the history of one real project, no result judged current has changed when measured again, and fewer are measured again than by the same baseline.
-4. The same holds for 100 changes drawn from the histories of 5 diverse real projects.
-5. In real use, no decision is found to have rested on a result that had been overtaken.
+- cases-made-metric [met=2026-11-03]
+  - **Sentence**: On the cases made for the metric, each a change to a small project where the results it overtakes are known, no result is kept whose measured implementation changed, and fewer results are given up for nothing than by the best available baseline of treating every change as overtaking every result.
+- such-case-judged
+  - **Sentence**: Every such case is judged rightly.
+- replaying-history-real
+  - **Sentence**: Replaying the history of one real project, no result judged current has changed when measured again, and fewer are measured again than by the same baseline.
+- same-holds-changes
+  - **Sentence**: The same holds for 100 changes drawn from the histories of 5 diverse real projects.
+- real-use-no
+  - **Sentence**: In real use, no decision is found to have rested on a result that had been overtaken.
 
 **Knowledge**:
 - Measuring again only what a change can affect is safe when everything whose result could change is included, and its worth lies in how little else it includes; safety comes first. *(theory; Rothermel and Harrold, Analyzing Regression Test Selection Techniques, 1996)* <!-- k-know-what-a-result-measures-1 -->
@@ -129,7 +134,7 @@
 
 **Change driver**: ML task accuracy
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 

@@ -92,7 +92,7 @@
 
 ### template-sync
 
-<!-- esoi-base: name=f95b3e7a description=d223f165 purpose=88b0691a approach=141d8767 application_question=cf9f8920 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=29be7e0a knowledge=35cc7c71 tags=7f0bd032 parameters=41aad042 inputs=11a73950 outputs=378d5f3a effects=c061c68e usage_notes=fe93db4d problem_ids=f96a4606 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 delegates_to=140bedbf change_driver=f0371d4d -->
+<!-- esoi-base: name=f95b3e7a description=d223f165 purpose=88b0691a approach=141d8767 application_question=cf9f8920 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=bc6406b0 knowledge=35cc7c71 tags=7f0bd032 parameters=41aad042 inputs=11a73950 outputs=378d5f3a effects=c061c68e usage_notes=fe93db4d problem_ids=f96a4606 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 delegates_to=140bedbf change_driver=f0371d4d milestones_sentence=a5d89969 -->
 
 > Chosen now: [Template parser](#template-synctemplate-parser) (it is the one selected and it leads the metric, 17 of 17 cases).
 
@@ -111,11 +111,16 @@
 **Measures of success**: The share of the author's refinements to the templates that reach every specification that follows them, with no word lost and less effort from each intent than following by hand.
 
 **Milestones**:
-1. Tier 2 of Template agreement passes: sample templates refined in every way foreseen (a reworded prompt, an added field, a missing section, a changed layout) are each read to the right fields, and a list of fields that differs from the templates is reported as stale. [met: 2026-11-06]
-2. Tier 2 also carries a sample intent's existing specifications across a renamed field and an added field, with every word kept. [met: 2026-12-14]
-3. Tier 3 passes: 1 real refinement by the templates' author reaches every specification of 1 intent with the fields equal to the author's and no existing word lost.
-4. Tier 4 passes: 5 real refinements reach every specification of 3 intents, each with less effort from the intent than following the same refinement by hand.
-5. The final tier: all of 5 humans who maintain an intent find that a year of the author's refinements reached their specifications without loss, and any loss found has been addressed and re-evaluated on the same person if available.
+- tier-template-agreement [metric=metric-template-agreement@tier-2 | met=2026-11-06]
+  - **Sentence**: Tier 2 of Template agreement passes: sample templates refined in every way foreseen (a reworded prompt, an added field, a missing section, a changed layout) are each read to the right fields, and a list of fields that differs from the templates is reported as stale.
+- tier-also-carries [metric=metric-template-agreement@tier-2 | met=2026-12-14]
+  - **Sentence**: Tier 2 also carries a sample intent's existing specifications across a renamed field and an added field, with every word kept.
+- tier-passes-real [metric=metric-template-agreement@tier-3]
+  - **Sentence**: Tier 3 passes: 1 real refinement by the templates' author reaches every specification of 1 intent with the fields equal to the author's and no existing word lost.
+- tier-passes-real-2 [metric=metric-template-agreement@tier-4]
+  - **Sentence**: Tier 4 passes: 5 real refinements reach every specification of 3 intents, each with less effort from the intent than following the same refinement by hand.
+- final-tier-humans [metric=metric-template-agreement@tier-final]
+  - **Sentence**: The final tier: all of 5 humans who maintain an intent find that a year of the author's refinements reached their specifications without loss, and any loss found has been addressed and re-evaluated on the same person if available.
 
 **Knowledge**:
 - A definition kept in one place and derived everywhere else cannot drift from itself, where a copy kept by hand does. *(theory; Don't Repeat Yourself: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-template-sync-1 -->

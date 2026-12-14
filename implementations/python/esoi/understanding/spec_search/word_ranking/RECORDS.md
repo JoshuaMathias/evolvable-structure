@@ -8,7 +8,7 @@
 
 ### word-ranking
 
-<!-- esoi-base: name=66f0e465 description=8251dbb5 purpose=78747f1e approach=3de317e9 application_question=c497dac7 out_of_scope=2720aa1b measures_of_success=484fcbef milestones=2ab6b4d2 knowledge=60139df7 parameters=b07b53fa inputs=c2aa71db outputs=d43a975c effects=903ea500 usage_notes=a0223b09 problem_ids=5ad31ec5 ideal_ids=66e0fcc4 metric_ids=47b1aee9 interface_name=24801d7c implementations=e4035d44 selected=56b5f859 authoritative_metric_id=47b1aee9 delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=2a1449d7 -->
+<!-- esoi-base: name=66f0e465 description=8251dbb5 purpose=78747f1e approach=3de317e9 application_question=c497dac7 out_of_scope=2720aa1b measures_of_success=484fcbef milestones=c5419914 knowledge=60139df7 parameters=b07b53fa inputs=c2aa71db outputs=d43a975c effects=903ea500 usage_notes=a0223b09 problem_ids=5ad31ec5 ideal_ids=66e0fcc4 metric_ids=47b1aee9 interface_name=24801d7c implementations=e4035d44 selected=56b5f859 authoritative_metric_id=47b1aee9 delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=2a1449d7 milestones_sentence=f29cdbc3 -->
 
 > Chosen now: [Weighted words](#word-rankingweighted-tfidf) (it is the one selected and it leads the metric, 31 of 35 cases).
 
@@ -27,9 +27,12 @@
 **Measures of success**: The rate at which every specification a task concerns is among the few proposed, while one line for each specification, all taken together, stays a small fraction of reading them all in full.
 
 **Milestones**:
-1. Tier 2 of Candidate recall passes: over labelled tasks on this library's own specifications, the selected implementation passes more than the plain overlap of words, the best available baseline. [met: 2026-11-03]
-2. Tier 3 passes: for one real task on another intent's specifications, worded by someone who doesn't know them, every specification the task shares a word with and concerns is among the few proposed.
-3. The final tier: across 30 real tasks on 5 diverse intents, the selected implementation passes more than the baseline, and every miss is a task that shares no word with what it concerns.
+- tier-candidate-recall [metric=metric-spec-index-recall@tier-2 | met=2026-11-03]
+  - **Sentence**: Tier 2 of Candidate recall passes: over labelled tasks on this library's own specifications, the selected implementation passes more than the plain overlap of words, the best available baseline.
+- tier-passes-real [metric=metric-spec-index-recall@tier-3]
+  - **Sentence**: Tier 3 passes: for one real task on another intent's specifications, worded by someone who doesn't know them, every specification the task shares a word with and concerns is among the few proposed.
+- final-tier-across [metric=metric-spec-index-recall@tier-final]
+  - **Sentence**: The final tier: across 30 real tasks on 5 diverse intents, the selected implementation passes more than the baseline, and every miss is a task that shares no word with what it concerns.
 
 **Knowledge**:
 - A word that is rare across documents identifies a document better than a common one, and a word in a title better than one in the body, so words are weighted by rarity and by the field they appear in. *(theory; Sparck Jones, A Statistical Interpretation of Term Specificity, 1972; Robertson, Zaragoza and Taylor, Simple BM25 Extension to Multiple Weighted Fields, 2004)* <!-- k-spec-search-2 -->
