@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import inspect
-from typing import Any, Callable, Dict, List, Mapping
+from typing import Any, Callable, Dict, List, Mapping, Optional
 
 from esoi.runtime.assemble_by_name.environment_needs import checking, declarations
 from esoi.runtime.assemble_by_name.arm_inspection import builder_of
@@ -51,9 +51,10 @@ def missing_arguments(target: Any, needs: Mapping[str, str], options: Mapping[st
             and par.kind not in (par.VAR_POSITIONAL, par.VAR_KEYWORD)]
 
 
-def unmet_requirement_remedy(target: Any, config: AssemblyConfig, sid: str) -> str:
-    """The remedy line for the target's declared requirements that fail and that no option given for the solution fills."""
-    given_options = config.options.get(sid, {})
+def unmet_requirement_remedy(target: Any, config: AssemblyConfig, sid: str, options: Optional[Mapping[str, Any]] = None) -> str:
+    """The remedy line for the target's declared requirements that fail and that no option given for the solution fills
+    (``options`` are the ones an assembly built the part with, a selected variant's included; default: the config's)."""
+    given_options = config.options.get(sid, {}) if options is None else options
     return checking.remedy_line(
         one for one in checking.check(declarations.declared(target), config.consumer_environ)
         if not (isinstance(one.requirement, declarations.Env) and one.requirement.option in given_options)

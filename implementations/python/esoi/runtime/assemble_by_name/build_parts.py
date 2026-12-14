@@ -145,6 +145,36 @@ def construct(assembler: Any, cfg: AssemblyConfig, sid: str, picked: Any, chain:
     return target, obj, reason
 
 
+def refuse_unmet_requirements(assembler: Any, cfg: AssemblyConfig, given: Mapping[str, Any], roots: List[str]) -> None:
+    """Raise ``AssemblyError`` before any part is built when an arm the assembly would use declares a requirement of the
+    environment that is unmet (a variable, key, package, program or network it cannot run without) and that no option fills,
+    naming the chain of needs that led to it and the remedy. Needs a part takes lazily are checked when they are first used."""
+    from esoi.runtime.assemble_by_name.pending_needs import unmet_requirement_remedy
+    seen: set = set()
+
+    def visit(sid: str, chain: List[Tuple[str, str]]) -> None:
+        if sid in seen or sid in given:
+            return
+        seen.add(sid)
+        picked = assembler.pick(sid, None, cfg)
+        if picked is None:
+            return    # a need nothing meets is named by the build itself
+        base, variant_options = variants.split(picked.name)
+        target = assembler.load(sid, base)
+        options = {**variant_options, **dict(cfg.options.get(sid, {}))}
+        remedy = unmet_requirement_remedy(target, cfg, sid, options)
+        if remedy:
+            raise AssemblyError(f"{sid} ({picked.name}) has an unmet requirement of the environment (chain: "
+                                f"{' -> '.join([p for p, a in chain] + [sid])}); remedy: {remedy}")
+        lazy = assembler.lazy_needs_of(target)
+        for param, need in assembler.needs_of(target).items():
+            if param not in lazy:
+                visit(need, chain + [(sid, picked.name)])
+
+    for sid in roots:
+        visit(sid, [])
+
+
 def assemble_defaults(assembler: Any, config: Optional[AssemblyConfig] = None, provided: Optional[Mapping[str, Any]] = None) -> Assembly:
     """Build every solution of the scope that its chosen arm (explicit name, selections, then the package default) can build
     with what was passed, and report the rest in ``Assembly.pending`` instead of raising. With no arguments this is the
@@ -200,8 +230,11 @@ def assemble(assembler: Any, config: Optional[AssemblyConfig] = None, provided: 
         built[sid] = (obj, reason, picked, target)
         return obj
 
-    for sid in (list(cfg.solutions) or sorted(set(given) | set(assembler.with_a_default(cfg)))):
+    roots = list(cfg.solutions) or sorted(set(given) | set(assembler.with_a_default(cfg)))
+    for sid in roots:
         assembler.check_solution(sid)
+    refuse_unmet_requirements(assembler, cfg, given, roots)   # the start is refused before any part is built
+    for sid in roots:
         build(sid, [])
     for item in built.values():
         log.info(item[1])

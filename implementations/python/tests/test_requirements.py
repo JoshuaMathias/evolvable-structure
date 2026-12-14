@@ -271,6 +271,37 @@ def test_pending_needs_names_unmet_requirements_and_assembly_reports(toy):
     assert "toypkg" in assembler.pending_needs(ok, {})["seat-a"]
 
 
+def test_assemble_refuses_the_start_on_an_unmet_requirement_with_the_chain(toy, monkeypatch):
+    from esoi.structure.intent_registry.interface import AssemblyError
+    assembler, _ = toy
+    with pytest.raises(AssemblyError, match=r"seat-a \(alpha\).*unmet requirement of the environment.*TOY_TOKEN") as direct:
+        assembler.assemble(replace(cfg(**{"seat-a": "alpha"}), solutions=("seat-a",)))
+    assert "remedy:" in str(direct.value)
+    monkeypatch.setattr(checking, "check_python", lambda item: checking.Check(item, checking.MET))
+    with pytest.raises(AssemblyError, match=r"chain: seat-b -> seat-a"):
+        assembler.assemble(replace(cfg(**{"seat-a": "alpha", "seat-b": "gamma"}), solutions=("seat-b",)))
+
+
+def test_assemble_refuses_a_missing_package_even_when_the_environ_is_set(toy):
+    from esoi.structure.intent_registry.interface import AssemblyError
+    assembler, _ = toy
+    ok = replace(cfg(**{"seat-a": "alpha"}), solutions=("seat-a",), consumer_environ={"TOY_TOKEN": "t", "TOY_HELPER_TOKEN": "h"})
+    with pytest.raises(AssemblyError, match="toypkg"):
+        assembler.assemble(ok)
+
+
+def test_assemble_builds_when_the_requirements_are_met_or_filled_by_an_option(toy, monkeypatch):
+    assembler, _ = toy
+    monkeypatch.setitem(sys.modules, "otherpkg_mod", sys.modules["os"])
+    monkeypatch.setattr(checking, "check_python", lambda item: checking.Check(item, checking.MET), raising=True)
+    built = assembler.assemble(replace(cfg(**{"seat-a": "alpha"}), solutions=("seat-a",),
+                                       consumer_environ={"TOY_TOKEN": "t", "TOY_HELPER_TOKEN": "h"}))
+    assert built["seat-a"].a() == "a"
+    by_option = assembler.assemble(replace(cfg(**{"seat-a": "alpha"}), solutions=("seat-a",), options={"seat-a": {"token": "x"}},
+                                           consumer_environ={"TOY_HELPER_TOKEN": "h"}))
+    assert by_option["seat-a"].token == "x"
+
+
 def test_environ_still_fills_options_without_requires(toy):
     assembler, _ = toy
     ok = replace(cfg(**{"seat-a": "alpha"}), consumer_environ={"TOY_TOKEN_ALT": "t"})
