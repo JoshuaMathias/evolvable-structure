@@ -44,7 +44,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Ideals
 
-- Current evidence (`ideal-stale-only-when-measured-changed`): A result is knowledge about exactly what it measured: it remains true for as long as that is unchanged, and says nothing once it has changed. Knowing which is the case is what lets past measurement keep its value.
+- Current evidence (`ideal-stale-only-when-measured-changed`): A result is knowledge about exactly what it measured: it remains true for as long as that is unchanged, and once that has changed it no longer speaks for what is in use. Knowing which is the case is what lets past measurement keep its value.
 
 ## Where to go next
 

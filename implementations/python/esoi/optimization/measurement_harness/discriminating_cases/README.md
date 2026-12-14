@@ -8,7 +8,7 @@ Part of [Real measurement](../README.md)
 
 ## Discriminating cases (`discriminating-cases`)
 
-- Out of scope: Whether a metric values what the intent owner values; a metric can tell worse from better and still reward the wrong thing. It's also not a source of alternatives: an implementation made worse on purpose is never a candidate for use.
+- Out of scope: Whether a metric values what the intent owner values; a metric can tell worse from better and still reward the wrong thing. It's also not a source of alternatives: an implementation made worse on purpose is never considered for use.
 - Entry call: `esoi.run("discriminating-cases", '.')`
 - Selected implementation: Naive implementations kept beside the cases (`broken-baselines`)
 - Metric: Metric discrimination

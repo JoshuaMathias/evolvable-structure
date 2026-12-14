@@ -9,15 +9,15 @@
 
 ### optimization
 
-<!-- esoi-base: name=eaac6d8c vision_statement=80987a04 implements=2d995142 opportunities=29ee1a9e description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=db613759 uses_solution_ids=8bda1017 solution_coherence=5d8f8b42 solution_diagram=88a05fb5 -->
+<!-- esoi-base: name=eaac6d8c vision_statement=c9a3912d implements=2d995142 opportunities=0c47f29a description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=db613759 uses_solution_ids=8bda1017 solution_coherence=043ce693 solution_diagram=f92d83eb -->
 
 **Name**: ESOI library's optimization tools
 
-**Vision statement**: The best known implementation of every solution is determined by a metric that represents its intent owner, and implementations improve continuously through a pragmatic balance of measurement and immediate improvement.
+**Vision statement**: The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and implementations keep improving through immediate improvement and a pragmatic balance of exploration vs decision.
 
 **Implements**: [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
 
-**Opportunities**: Automation makes measurement cheap enough to compare alternatives no one would have compared by hand, so AI can iterate on a human intent continuously while its owner contributes at the metric. Rating ideas before they are built, and drawing on what others have already measured, could extend optimization to choices made before anything exists.
+**Opportunities**: Because the same tools serve any system, what one system learns could serve every other: a metric refined by one intent owner, or an alternative measured in one project, could become the starting point wherever a like solution appears. Optimization could also reach beyond software to anything a metric can represent, such as a way of teaching or what an organization offers.
 
 **Description**: An open-source library of automation tools and documentation, applicable to any system and intent. For each solution it keeps one authoritative metric, runs the metric's cascading tiers from least to most costly, and automatically selects the implementation with the best value, so all who depend on the solution benefit by default. Metrics are themselves solutions in their own intent hierarchy, reused through parameters and improved to better represent the intent owner. Exploration draws on systematic diversity of consideration and perspective and is weighed against the intention at hand, with immediate improvement placed before further measurement. ESOI specifications are displayed for people, and their corrections are tracked.
 
@@ -40,15 +40,15 @@
 - [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
 - [spec-search](../understanding/spec_search/RECORDS.md#spec-search) (Specification search)
 
-**Solution coherence**: Each solution here supplies one thing that continuous improvement by metric needs: alternatives worth comparing, results that can be trusted, measuring only where it is worth its cost, a sound determination of the best, its use by everyone, and an account of what each piece of work changed. Alternative exploration widens what is compared beyond what a solution's contributors already know. Real measurement measures every implementation as it is truly used and keeps each result with what produced it. It shows through Discriminating cases that the metric can tell a better implementation from a worse one. It first asks Measurement policy whether a run is worth its cost, and it keeps each result in the log that Cascading comparison reads. Measurement policy spends effort on measuring only where what is learned is worth more than it costs. It learns from Result currency which results still describe what they measured, and it turns to Public evidence for what others have already measured. Public evidence grades what others report, and it sets each grade beside the standings that Cascading comparison holds. Cascading comparison determines the best implementation of each solution, tier by tier from least to most costly, and says how certain its lead is. Automatic promotion puts that implementation into use for all who depend on the solution. It acts only on a lead that Cascading comparison has determined, and only on results that Real measurement produced on the same cases. Measured improvement directs each piece of work to its solution's next priority and shows what the work changed in the metric. It finds the solution a request serves through Specification search. The metric thereby carries the intent owner's judgement through every step, so implementations keep improving where the owner is not attending.
+**Solution coherence**: Each solution here supplies one thing that continuous improvement by metric needs: a metric that represents its intent owner, alternatives worth comparing, results that can be trusted, measuring only where it is worth its cost, a sound determination of the best, its selection by default, and an account of what each piece of work changed. Metric refinement holds each metric to its intent owner's own judgement, and keeps the owner's ratings on the scale that Cascading comparison defines. Alternative exploration widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Real measurement measures every implementation as it is truly used and keeps each result with what produced it. Before anything is spent, Real measurement asks whether the run is worth its cost, which Measurement policy decides. Real measurement also shows, by the worse implementations that Discriminating cases supplies, that a metric rates a worse implementation lower, and adds each result to the log that Cascading comparison reads. To decide what is worth measuring, Measurement policy learns which results still describe what they measured from Result currency, and turns for what others have already measured to Public evidence. Public evidence grades what others report and sets each grade beside the standings that Cascading comparison holds. Cascading comparison reads each solution, its implementations and its metric from Intent registry, and determines the best implementation tier by tier, stating how certain its lead is. Automatic promotion makes that implementation its solution's selection, acting only on a lead determined by Cascading comparison and only on results that were produced on the same cases by Real measurement; Contextual selection then serves the selection to all who depend on the solution. Measured improvement finds the solution a request serves through Specification search, directs the work to that solution's next priority, and shows what the work changed in the metric. For each reading, Measured improvement takes the metric's latest result from the log of Cascading comparison when Result currency judges that result current, and otherwise makes an offline run through Real measurement within the limits of Measurement policy. The metric thereby carries the intent owner's judgement through every step, so implementations keep improving where the owner is not attending.
 
-**Solution diagram**: flowchart LR; AE["Alternative exploration"]; RM["Real measurement"]; DC["Discriminating cases"]; MP["Measurement policy"]; RC["Result currency"]; PE["Public evidence"]; CC["Cascading comparison"]; AP["Automatic promotion"]; MI["Measured improvement"]; DC -->|"Whether the metric rated each worse implementation lower"| RM; MP -->|"Whether a run may proceed"| RM; CC -->|"The log of results and how they are compared"| RM; RC -->|"Which results still describe what they measured"| MP; PE -->|"Graded evidence that others measured"| MP; CC -->|"The standings of one's own results"| PE; CC -->|"The implementation determined best and how certain its lead is"| AP; RM -->|"Results kept with what produced them"| AP
+**Solution diagram**: flowchart LR; MR["Metric refinement"]; AE["Alternative exploration"]; RM["Real measurement"]; DC["Discriminating cases"]; MP["Measurement policy"]; RC["Result currency"]; PE["Public evidence"]; CC["Cascading comparison"]; AP["Automatic promotion"]; MI["Measured improvement"]; IR["Intent registry"]; CS["Contextual selection"]; SS["Specification search"]; CC -->|"The scale on which an intent owner rates a metric"| MR; MR -->|"The intent owner's ratings of each metric"| CC; AE -->|"Alternatives specified as ideas"| CC; IR -->|"Each solution, its implementations and its metric"| CC; DC -->|"Whether the metric rated each worse implementation lower"| RM; MP -->|"Whether a run is worth its cost"| RM; RM -->|"Results kept with what produced them"| CC; RC -->|"Which results still describe what they measured"| MP; PE -->|"Graded evidence that others measured"| MP; CC -->|"The standings of one's own results"| PE; CC -->|"The implementation determined best and how certain its lead is"| AP; RM -->|"The results behind a determination, on the same cases"| AP; AP -->|"The implementation selected for each solution"| CS; SS -->|"The solution a request serves"| MI; CC -->|"The latest result of a solution's metric"| MI; RC -->|"Whether that result is still current"| MI; RM -->|"An offline reading of the metric"| MI; MP -->|"The limits of an offline reading"| MI
 
 ## Problems
 
 ### prob-measurements-untrusted
 
-<!-- esoi-base: name=53f6819a description=a3b2d8d1 who_has_it=404c4feb significance=a2f9de06 impediment=ea8bec9f constraints=080a265f workarounds=d8275942 solution_ids=f1a216db ideal_ids=bb0687e8 parent_problem_ids=aae851f8 -->
+<!-- esoi-base: name=53f6819a description=a3b2d8d1 who_has_it=404c4feb significance=a2f9de06 impediment=ea8bec9f constraints=771cb003 workarounds=d8275942 solution_ids=f1a216db ideal_ids=bb0687e8 parent_problem_ids=aae851f8 -->
 
 **Name**: Results untrusted
 
@@ -60,7 +60,7 @@
 
 **Impediment**: A number carries no trace of what produced it, keeping that trace costs effort each time something is measured, and chance makes small differences appear real.
 
-**Constraints**: Keep with each result what produced it, so that anyone can produce it again. Compare only results produced under the same conditions. State how certain a difference is. Cost less effort than the trust returns.
+**Constraints**: Keep with each result what produced it, so that anyone can produce it again. Compare only results produced under the same conditions. State how certain a difference is. Keep what produced a result at less effort than doubting the result would cost.
 
 **Workarounds**: Repeating a measurement, keeping a notebook of experiments, tests of statistical significance, and review by a second person.
 
@@ -80,11 +80,11 @@
 
 ### prob-simulated-arm-false-loss
 
-<!-- esoi-base: name=750123cb description=3ece099f who_has_it=4ec8d8eb significance=38a16860 impediment=20615cd0 constraints=824cfc3a workarounds=7114b11f solution_ids=a247d845 ideal_ids=f7567552 parent_problem_ids=97efeebd -->
+<!-- esoi-base: name=750123cb description=a79075e9 who_has_it=4ec8d8eb significance=38a16860 impediment=20615cd0 constraints=824cfc3a workarounds=7114b11f solution_ids=a247d845 ideal_ids=f7567552 parent_problem_ids=97efeebd -->
 
 **Name**: Simulation compared as real
 
-**Description**: A result from simulation and a result from real operation are compared as if alike, so what a simulation cannot show, such as real cost, is counted as a difference between implementations.
+**Description**: A result from simulation and a result from real operation are compared as if alike, so what a simulation leaves unknown, such as real cost, is scored as if it were a loss or a gain for the implementation.
 
 **Who has it**: Intent owners, and those who improve implementations through the early, low-cost tiers of a metric.
 
@@ -140,19 +140,19 @@
 
 ### prob-any-lead-replaces-the-selected-arm
 
-<!-- esoi-base: name=61420b41 description=4c7147e1 who_has_it=69a79333 significance=b6a9c81d impediment=84aa8615 constraints=1df7b2ef workarounds=5e8befb2 solution_ids=6a86dd61 ideal_ids=9c0ce18c parent_problem_ids=97efeebd -->
+<!-- esoi-base: name=61420b41 description=4c7147e1 who_has_it=685a7c7b significance=b6a9c81d impediment=dae97c4e constraints=b81f8e89 workarounds=5e8befb2 solution_ids=6a86dd61 ideal_ids=9c0ce18c parent_problem_ids=aae851f8 -->
 
 **Name**: Selection follows any lead
 
 **Description**: The selected implementation is replaced on any lead, whether or not the lead is beyond chance or worth what the change costs those who depend on the solution.
 
-**Who has it**: Those who depend on a solution, and intent owners whose metric weighs more than one factor.
+**Who has it**: Those who depend on a solution, and its intent owner.
 
 **Significance**: On one extreme, the selection changes back and forth with chance, and each change costs those who depend on it for no shown gain; on the other extreme, a demand for certainty keeps a better implementation out of use.
 
-**Impediment**: How much lead is enough differs with what a solution's dependents risk, with which part of a metric matters most, and with how the implementations compare on everything else the intent owner values.
+**Impediment**: How much lead is enough differs with what a change costs those who depend on the solution and with what further measurement would cost, so no single requirement suits every solution.
 
-**Constraints**: Let each metric state the lead required to replace the selected implementation, for the whole metric or for the part that matters most. Use the best known implementation by default where no requirement is stated. Decide between implementations that a lead does not separate by the remaining factors the intent owner values, such as cost.
+**Constraints**: Let each intent owner state, through the solution's metric, the lead required before the selected implementation is replaced. Use the best known implementation by default where none is stated. Decide between implementations that no lead separates by what else the intent owner values, such as cost.
 
 **Workarounds**: A fixed margin, a person's approval of each change, and tests of statistical significance.
 
@@ -164,35 +164,37 @@
 - [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 **Parent problem ids**:
-- [prob-measurements-untrusted](#prob-measurements-untrusted) (Results untrusted)
+- [prob-best-alternative-unknown](../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-metric-measures-a-stand-in
 
-<!-- esoi-base: name=4bc5ce1f description=175d0ac3 who_has_it=7e2167ea significance=bcca59f6 impediment=bec2e17b constraints=8c31e4a0 workarounds=b72dcdf1 solution_ids=0be57f73 ideal_ids=a7e324b5 parent_problem_ids=aae851f8 -->
+<!-- esoi-base: name=4bc5ce1f description=f7fa73c2 who_has_it=7e2167ea significance=0a92b88e impediment=06b1fdb4 constraints=e5d5d8ed workarounds=b72dcdf1 solution_ids=2c7a7a78 ideal_ids=c9de3556 parent_problem_ids=aae851f8 -->
 
 **Name**: Metric measures a stand-in
 
-**Description**: A metric's result does not move with what the intent owner values, because it measures a substitute that is easier to measure, or cannot tell a better implementation from a worse one.
+**Description**: A metric's result does not move with what its intent owner values, so an implementation can score higher without serving the owner better.
 
 **Who has it**: Intent owners, and those who rely on a metric in place of reviewing implementations.
 
-**Significance**: On one extreme, a substitute is optimized faithfully while the real outcome stays the same or declines, and a high result hides it; on the other extreme, metrics are distrusted altogether, and a person reviews every implementation again.
+**Significance**: On one extreme, what the metric rewards is optimized faithfully while the outcome the owner values stays the same or declines, and a high result hides it; on the other extreme, metrics are distrusted altogether, and a person reviews every implementation again.
 
-**Impediment**: The real thing is costly, slow or variable to measure, a substitute gives a quick and repeatable number, and the number alone does not show which of the two it came from.
+**Impediment**: The outcome an intent owner values is costly, slow or variable to measure and hard to put fully into words, something nearer at hand gives a quick and repeatable number, and the number alone does not show how far the two agree.
 
-**Constraints**: Measure the real thing, the problem solved in the wild, at the latest tier of every metric. Make evident which results came from a substitute. Show that a metric can fail before it is relied on. Leverage substitutes where they lower the cost of early tiers.
+**Constraints**: Hold each metric to its intent owner's own judgement of what it should value. Measure the real thing, the problem solved in the wild, at the latest tier of every metric. Show that a metric's result falls for a worse implementation before it is relied on. Leverage what is quicker to measure wherever it lowers the cost of early tiers, and make evident which results came from it.
 
 **Workarounds**: Trials in real conditions, comparing a metric with later outcomes, and review by those who use the result.
 
 **Solution ids**:
+- [metric-refinement](metric_refinement/RECORDS.md#metric-refinement) (Metric refinement)
 - [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
 - [discriminating-cases](measurement_harness/discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating cases)
 - [structure-check](../structure/structure_check/RECORDS.md#structure-check) (Structure check)
 
 **Ideal ids**:
 - [ideal-faithful-measurement](#ideal-faithful-measurement) (Faithful measurement)
+- [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Humble selection)
 
 **Parent problem ids**:
 - [prob-best-alternative-unknown](../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
@@ -201,7 +203,7 @@
 
 ### prob-improvement-unaccounted
 
-<!-- esoi-base: name=c54077a4 description=6d965c7d who_has_it=08ffb418 significance=ede2204e impediment=927c999e constraints=44aacf95 workarounds=d54c9319 solution_ids=afdb9271 ideal_ids=09e53d05 parent_problem_ids=38c8dced -->
+<!-- esoi-base: name=c54077a4 description=6d965c7d who_has_it=08ffb418 significance=4d2f4f3e impediment=927c999e constraints=44aacf95 workarounds=f8213a8c solution_ids=afdb9271 ideal_ids=09e53d05 parent_problem_ids=38c8dced -->
 
 **Name**: Unaccounted improvement
 
@@ -209,13 +211,13 @@
 
 **Who has it**: Intent owners, and the people and AI who improve implementations on their behalf.
 
-**Significance**: On one extreme, effort goes to what is not the priority; on the other extreme, work that left the metric unchanged, or lowered it, is reported as progress and built upon.
+**Significance**: On one extreme, a piece of work misses the priority or changes nothing, and the loss is that effort alone; on the other extreme, work that lowered the metric is reported as progress and built upon, so the loss compounds unseen.
 
 **Impediment**: Whoever does the work is focused on the task at hand and is also the one who reports its outcome, and measuring before and after competes with the work for attention.
 
 **Constraints**: Give whoever does the work its next priority without further instruction. Take the measure of a change independently of whoever made it. Avoid holding the work back for the sake of measuring it.
 
-**Workarounds**: Status reports, review of completed work, and retrospectives.
+**Workarounds**: The worker's own report of what changed, review of completed work, and retrospectives.
 
 **Solution ids**:
 - [keep-metric-record](keep_metric_record/RECORDS.md#keep-metric-record) (Measured improvement)
@@ -233,41 +235,39 @@
 
 ### ideal-best-available-implementation
 
-<!-- esoi-base: name=562057f0 principle=ce3f59bf state_description=e46ba3fd hints_of_measurement=c48dbfbe problem_ids=3bd7b3b5 solution_ids=fe753326 parent_ideal_ids=a7913531 -->
+<!-- esoi-base: name=562057f0 principle=5a64af0e state_description=91ff1c48 hints_of_measurement=cac6928f problem_ids=31dfbc30 solution_ids=ece9407e parent_ideal_ids=a7913531 -->
 
 **Name**: Realized improvement
 
-**Principle**: A better alternative has value only once it is in use, and an improvement is real only once the metric shows it. What is best is sought across all known perspectives, resources and methods, and serves all who depend on the solution.
+**Principle**: A better alternative has value only once it is in use, and an improvement is real only once the metric shows it.
 
-**State description**: I am at the tiller before dawn when the mate, who learned to sail on another coast, shows me a different way to set the foresail. I don't weigh it by how strange it looks. I read the log line, we reset the sail, and I read the line again: half a knot more, in the same wind. We keep it. I chalk both readings on the slate by the mast, where the next watch will see them without asking me. At first light I look astern, and the boats that follow our lantern have set their foresails the same way, though I sent no word. The harbor we were to reach by dusk is in sight a little after noon.
+**State description**: I am at the tiller before dawn when the mate, who learned to sail on another coast, shows me a different way to set the foresail. I don't weigh it by how strange it looks. I let the knotted line run out astern and count our speed, we reset the sail, and I count again: half a knot more, in the same wind. We keep it. I chalk both counts on the slate by the mast, where the next watch will see them without asking me. At first light I look astern, and the boats that follow our lantern have set their foresails the same way, though I sent no word. The harbor we were to reach by dusk is in sight a little after noon.
 
-**Hints of measurement**: The time between a better alternative becoming known and all who depend on the solution benefiting from it declines, the share of completed work whose effect on its metric is known rises, and fewer selected implementations are later surpassed by an alternative that was knowable when they were selected.
+**Hints of measurement**: The time between an alternative being measured as better and all who depend on the solution benefiting from it declines, and the share of completed work whose effect on its metric is known rises toward all.
 
 **Problem ids**:
 - [prob-best-alternative-unknown](../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
 - [prob-winner-not-adopted](promote_the_winner/RECORDS.md#prob-winner-not-adopted) (Best implementation not in use)
 - [prob-improvement-unaccounted](#prob-improvement-unaccounted) (Unaccounted improvement)
-- [prob-alternatives-unconsidered](alternative_exploration/RECORDS.md#prob-alternatives-unconsidered) (Narrow exploration)
 
 **Solution ids**:
 - [leaderboard](leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 - [promote-the-winner](promote_the_winner/RECORDS.md#promote-the-winner) (Automatic promotion)
 - [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
 - [keep-metric-record](keep_metric_record/RECORDS.md#keep-metric-record) (Measured improvement)
-- [alternative-exploration](alternative_exploration/RECORDS.md#alternative-exploration) (Alternative exploration)
 
 **Parent ideal ids**:
 - [ideal-review-by-metric](../RECORDS.md#ideal-review-by-metric) (Optimized human value)
 
 ### ideal-metric-chosen-defaults
 
-<!-- esoi-base: name=00d0d8c0 principle=d77ba88d state_description=fa76d31f hints_of_measurement=26a2ea8b problem_ids=7dc6d688 solution_ids=34c2e74f parent_ideal_ids=a7913531 -->
+<!-- esoi-base: name=00d0d8c0 principle=d94209e4 state_description=205a942d hints_of_measurement=26a2ea8b problem_ids=00f47ee8 solution_ids=3ee044d3 parent_ideal_ids=a7913531 -->
 
 **Name**: Humble selection
 
-**Principle**: No one knows beforehand which implementation is best. The metric that a solution's intent owner chose determines it, and what the metric determines is what is used. Familiarity, authorship and effort already spent do not make an implementation better.
+**Principle**: No one knows beforehand which implementation is best, or from which perspective a better one will come. The metric that a solution's intent owner chose determines the best among those compared, and what it determines is what is used. Even then the metric is a limited approximation of the intent, so it stays open to improvement as the alternatives do. Familiarity, authorship and effort already spent do not make an implementation better.
 
-**State description**: I carry my loaf into the village hall and set it on the long table among the others, each on a plain plate with no name beside it. I have baked this recipe for twenty years. The tasters come down the table holding the same card, the one we all agreed on before anyone lit an oven: crust, crumb, how it keeps until evening. When the cards are counted, the plate that wins is not mine. I taste it, and I understand at once. No one argues, and no one asks whose it is. By the next morning its recipe hangs beside every oven in the village, mine included, and I find I am glad to be kneading it. In the corner of the card there is a note in my handwriting about the crust, added for next year.
+**State description**: It is my bakery, and for twenty years the loaf on its shelves has been my own recipe. This morning I set that loaf on the long table among the others my bakers made, each on a plain plate with no name beside it. One comes from the new hand, who learned her trade in another country. The tasters come down the table holding the same card, the one I wrote before anyone lit an oven: crust, crumb, how it keeps until evening. When the cards are counted, the plate that wins is not mine. I taste it, and I understand at once. No one asks whose it is. By the next morning its recipe hangs beside every oven in the bakery, and I find I am glad to be kneading it. In the corner of the card I add a line about the crust: the card did not ask about it, and it mattered.
 
 **Hints of measurement**: The share of solutions whose implementation in use is the one its authoritative metric determines best rises toward all, while selections decided by a person's preference against the metric decline; where an intent owner disagrees with a selection, the disagreement changes the metric.
 
@@ -276,22 +276,26 @@
 - [prob-winner-not-adopted](promote_the_winner/RECORDS.md#prob-winner-not-adopted) (Best implementation not in use)
 - [prob-selection-default-kept-twice](../runtime/implementation_selection/RECORDS.md#prob-selection-default-kept-twice) (Decision and use diverge)
 - [prob-any-lead-replaces-the-selected-arm](#prob-any-lead-replaces-the-selected-arm) (Selection follows any lead)
+- [prob-alternatives-unconsidered](alternative_exploration/RECORDS.md#prob-alternatives-unconsidered) (Narrow exploration)
+- [prob-metric-measures-a-stand-in](#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 **Solution ids**:
 - [leaderboard](leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 - [promote-the-winner](promote_the_winner/RECORDS.md#promote-the-winner) (Automatic promotion)
 - [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
+- [alternative-exploration](alternative_exploration/RECORDS.md#alternative-exploration) (Alternative exploration)
+- [metric-refinement](metric_refinement/RECORDS.md#metric-refinement) (Metric refinement)
 
 **Parent ideal ids**:
 - [ideal-review-by-metric](../RECORDS.md#ideal-review-by-metric) (Optimized human value)
 
 ### ideal-trustworthy-evidence
 
-<!-- esoi-base: name=b60bfbae principle=86a21fca state_description=2b863401 hints_of_measurement=30a36c69 problem_ids=58fba27d solution_ids=1b32ac93 parent_ideal_ids=161e6357 -->
+<!-- esoi-base: name=b60bfbae principle=fa7a53bc state_description=2b863401 hints_of_measurement=30a36c69 problem_ids=58fba27d solution_ids=1b32ac93 parent_ideal_ids=161e6357 -->
 
 **Name**: Trustworthy evidence
 
-**Principle**: A decision is only as sound as the evidence beneath it. Evidence is trustworthy when what produced it is known, when it can be produced again, and when it is compared only with what is comparable. A metric remains a limited approximation, so honest evidence states its own uncertainty.
+**Principle**: A decision is only as sound as the evidence beneath it. Evidence is trustworthy when what produced it is known, when it can be produced again, and when it is compared only with what is comparable. A metric remains a limited approximation, so trustworthy evidence states its own uncertainty.
 
 **State description**: I kneel at a brass marker set in the rock of a hillside and read the height stamped on it. Beside the number are the date, the instrument, and the marker it was measured from. I did not set it, and I have never met who did. I level my own instrument, sight back along the same line, and arrive at the same height, within the width the stamp told me to expect. So I build on it: my line runs on from this marker across the valley, and beside each height I leave, I stamp how I came by it. Far along, two of my readings differ by less than that width, and I write them down as the same. Someone I will never meet is going to kneel here.
 
@@ -316,13 +320,13 @@
 
 ### ideal-faithful-measurement
 
-<!-- esoi-base: name=30baa0d1 principle=3f843255 state_description=1125b54e hints_of_measurement=b7567412 problem_ids=beadf9d6 solution_ids=538cbc4c parent_ideal_ids=bb0687e8 -->
+<!-- esoi-base: name=30baa0d1 principle=3f843255 state_description=34ac9025 hints_of_measurement=b7567412 problem_ids=beadf9d6 solution_ids=1ccc346f parent_ideal_ids=bb0687e8 -->
 
 **Name**: Faithful measurement
 
 **Principle**: The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
 
-**State description**: I have cast a bell for the tower of a town in the hills. In the foundry yard I strike it, and it rings clean against the stone walls. I am pleased, and I know this tells me little: the bell was not made for my yard. So I have this very bell hauled up and hung where it will hang for a hundred years, and I walk out past the last houses to the far pasture, where the shepherds must hear it at dusk. I wait there among the sheep. When it rings, the note is thinner than I hoped, and a shepherd does not turn his head. I walk back knowing exactly what to change, and grateful that I did not ask the yard.
+**State description**: I have cast a bell for the tower of a town in the hills. In the foundry yard I strike it, and it rings clean against the stone walls. I am pleased, and I know this tells me little: the bell was not made for my yard. So I have this very bell hauled up and hung where it will hang for a hundred years, and I walk out past the last houses to the far pasture, where the shepherds must hear it at dusk. I wait there among the sheep. When it rings, the note is thinner than I hoped, and a shepherd does not turn his head. I walk back knowing exactly what to change, and grateful that I did not take the yard's word for it.
 
 **Hints of measurement**: The agreement between an implementation's measured result and the outcome observed where it is truly used rises with each tier of a metric, and the share of metrics shown able to tell a worse implementation from a better one approaches all.
 
@@ -334,6 +338,7 @@
 **Solution ids**:
 - [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
 - [discriminating-cases](measurement_harness/discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating cases)
+- [metric-refinement](metric_refinement/RECORDS.md#metric-refinement) (Metric refinement)
 
 **Parent ideal ids**:
 - [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)

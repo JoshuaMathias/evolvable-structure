@@ -8,7 +8,7 @@
 
 ### keep-metric-record
 
-<!-- esoi-base: name=8e56e1ac description=3d930e8e purpose=92f8f35f approach=88d3e854 application_question=57f2f8b6 out_of_scope=d254737d measures_of_success=4f02f581 milestones=b93e6190 knowledge=ae8a4e84 tags=5c7bc81a parameters=0a6051e3 inputs=dd33bfac outputs=2ffc97f7 effects=0430897d usage_notes=92bd7184 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=048c4b71 selected=976f0c60 authoritative_metric_id=c12fd2ba delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6ae5467c -->
+<!-- esoi-base: name=8e56e1ac description=3d930e8e purpose=92f8f35f approach=88d3e854 application_question=57f2f8b6 out_of_scope=d254737d measures_of_success=4f02f581 milestones=c15095f3 knowledge=ae8a4e84 tags=5c7bc81a parameters=0a6051e3 inputs=dd33bfac outputs=2ffc97f7 effects=0430897d usage_notes=92bd7184 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6ae5467c -->
 
 > Chosen now: [Readings taken by a program](#keep-metric-recordlibrary-modules) (it is the one selected). The metric's leader is `live_record`.
 
@@ -27,10 +27,10 @@
 **Measures of success**: The share of pieces of work whose direction and effect on the metric are known independently of whoever did the work.
 
 **Milestones**:
-1. Every prepared piece of work with a known right outcome is accounted for, at no cost. [met]
+1. Every case made for the metric, each a piece of work with a known right outcome, is accounted for at no cost. [met: 2026-10-30]
 2. For one real piece of work, its intent owner confirms the priority it was given and both readings of the metric.
-3. Across 30 real pieces of work in 5 diverse solutions, more are accounted for than through the best available baseline of the worker's own report, and each one that was not has improved how work is accounted.
-4. Human intent owners of 5 intents find that the accounts of work on their intents match what they then observed.
+3. Across 30 real pieces of work in 5 diverse solutions, all are accounted for, a greater share than through the best available baseline of the worker's own report, and each one that was not on the way has improved how work is directed and read.
+4. Human intent owners of 5 intents find that the accounts of 30 pieces of work on their intents match what they then observed.
 
 **Knowledge**:
 - Most changes believed to be improvements are found, when measured, not to improve the metric they were meant for, so each piece of work is measured before and after. *(evidence; Kohavi, Tang and Xu, Trustworthy Online Controlled Experiments, 2020)* <!-- k-keep-metric-record-1 -->
@@ -64,7 +64,6 @@
 
 **Implementations**:
 - [library-modules](#keep-metric-recordlibrary-modules) (Readings taken by a program)
-- [worker-reported](#keep-metric-recordworker-reported) (Values the worker reports)
 
 **Selected**: [library-modules](#keep-metric-recordlibrary-modules) (Readings taken by a program)
 
@@ -83,15 +82,15 @@
 
 ### keep-metric-record:library-modules
 
-<!-- esoi-base: solution_id=afdb9271 name=91afa695 description=de5c8716 advantages=5d3b35b7 disadvantages=26bc490e artifacts=723c03a8 uses_solution_ids=d96dea04 -->
+<!-- esoi-base: solution_id=afdb9271 name=91afa695 description=276b5062 advantages=91959ab5 disadvantages=26bc490e artifacts=723c03a8 uses_solution_ids=6db5c83e -->
 
 **Solution id**: [keep-metric-record](#keep-metric-record) (Measured improvement)
 
 **Name**: Readings taken by a program
 
-**Description**: A program stands around each piece of work and calls no model. Before the work, it finds in the intent specification the solution the request serves and that solution's next milestone, and reads the solution's metric from its latest current result or from an offline run within a time limit. After the work, it reads the metric again, writes both readings to a ledger of its own, and sets them beside what the worker reported. The source of the specification, the means of reading and the ledger are each given to it, so each can be replaced alone.
+**Description**: A program reads the metric before and after each piece of work and calls no model. Before the work, it finds in the intent specification the solution the request serves and that solution's next milestone, and reads the solution's metric from its latest current result or from an offline run within a time limit. After the work, it reads the metric again, writes both readings to a ledger of its own, and sets them beside what the worker reported. The source of the specification, the means of reading and the ledger are each given to it, so each can be replaced alone.
 
-**Advantages**: Because a program takes the readings, they depend neither on the worker's account nor on any model's judgement. Because a reading is bounded in time and never raises an error into the work, it can stand around any work without risk to it. Because each part is given to it, it fits systems that keep their specifications and results differently.
+**Advantages**: Because a program takes the readings, they depend neither on the worker's account nor on any model's judgement. Because a reading is bounded in time and its failure never stops the work, it can accompany any work without risk to it. Because each part is given to it, it fits systems that keep their specifications and results differently.
 
 **Disadvantages**: A metric with no current result and no offline run gets no reading, so work on the costliest metrics, which most needs measuring, is most often left with one value or none. It finds the solution a request serves without a model, so a request worded unlike the specification is given no direction. It attributes the whole difference between two readings to the work.
 
@@ -100,30 +99,18 @@
 
 **Uses solution ids**:
 - [spec-search](../../understanding/spec_search/RECORDS.md#spec-search) (Specification search)
+- [leaderboard](../leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
+- [know-what-a-result-measures](../when_metrics_are_run/know_what_a_result_measures/RECORDS.md#know-what-a-result-measures) (Result currency)
+- [measurement-harness](../measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
+- [when-metrics-are-run](../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
-
-### keep-metric-record:worker-reported
-
-<!-- esoi-base: solution_id=afdb9271 name=48a8c45b description=d198d631 advantages=cc69d15e disadvantages=67d5c0a6 -->
-
-**Solution id**: [keep-metric-record](#keep-metric-record) (Measured improvement)
-
-**Name**: Values the worker reports
-
-**Description**: Whoever does the work states in their own closing account which solution and priority the work served and what the metric was before and after, and a reviewer verifies the account when they choose to.
-
-**Advantages**: Because the worker reads the metric with full understanding of the work, they can report a metric no program can read at once, and explain what a number alone does not. Nothing needs to be built.
-
-**Disadvantages**: The account comes from the one whose work is judged, and it is given whether or not anything was measured. Accounts differ in form from one piece of work to the next, so progress cannot be gathered across them without reading each.
-
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
 ### metric-keep-metric-record
 
-<!-- esoi-base: name=1c5eb1e2 purpose=72c818f8 record=b171bfe9 limitations=66933b4e cascading_conditionals=8d6612c3 expiration=28d5b20d solution_ids=afdb9271 command=97037595 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=20dbad69 cascading_conditionals_pass=d750c3ba cascading_conditionals_when=d569a936 -->
+<!-- esoi-base: name=1c5eb1e2 purpose=72c818f8 record=b171bfe9 limitations=66933b4e cascading_conditionals=8d6612c3 expiration=28d5b20d solution_ids=afdb9271 command=97037595 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=f58b7e95 cascading_conditionals_pass=56f2b5d6 cascading_conditionals_when=d569a936 -->
 
 **Name**: Improvement accounting
 
@@ -136,22 +123,22 @@
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
   - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - cases [sample=full | real=no | gate=all-pass | tier=2]
-  - **Instruction**: Prepared pieces of work with a known right outcome are accounted at no cost: finding the solution a request serves and its next milestone, reading the metric within a time limit, keeping both readings, and reconciling them with what the worker reported.
+  - **Instruction**: Cases made for the metric, each a piece of work with a known right outcome, are directed and read at no cost: finding the solution a request serves and its next milestone, reading the metric within a time limit, keeping both readings, and reconciling them with what the worker reported.
   - **Pass**: All pass.
   - **When**: After the idea tier passes, and each time the implementation changes.
 - one-work [sample=sample:1 | real=yes | gate=all-pass | tier=3]
-  - **Instruction**: One real piece of work is accounted, and its intent owner verifies the solution and priority it was given and both readings of the metric.
+  - **Instruction**: One real piece of work is directed and its metric read before and after, and its intent owner verifies the solution and priority it was given and both readings.
   - **Pass**: The intent owner confirms all of them.
   - **When**: After the cases pass.
 - thirty-works [sample=sample:30 | real=yes | gate=all-pass | tier=4]
-  - **Instruction**: Thirty real pieces of work across five or more diverse solutions are accounted and verified in the same way, an AI acting as intent owner where no person is available, stopping at the first that is not confirmed.
-  - **Pass**: All are confirmed.
+  - **Instruction**: Thirty real pieces of work across five or more diverse solutions are directed, read and verified in the same way, an AI acting as intent owner where no person is available, and the best available baseline, the worker's own report of the same work, is verified beside it; stopping at the first piece of work of the implementation that is not confirmed.
+  - **Pass**: All are confirmed, and the value is above the baseline's.
   - **When**: After one piece of work passes. No separate run is needed: the work is the case.
 - owners [sample=sample:30 | real=yes | tier=final | by=human]
-  - **Instruction**: Human intent owners of five or more intents compare the accounts of work on their intents with what they then observed; each account that did not match improves how work is accounted.
+  - **Instruction**: Human intent owners of five or more intents compare the accounts of thirty pieces of work on their intents with what they then observed; each account that did not match improves how work is directed and read.
   - **When**: After thirty pieces of work pass.
 
 **Expiration**: Results expire when how work is directed, or how a metric is read, changes; a tier's result otherwise stands.

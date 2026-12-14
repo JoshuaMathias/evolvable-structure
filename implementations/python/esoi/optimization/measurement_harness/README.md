@@ -8,7 +8,7 @@ Part of [ESOI library's optimization tools](../README.md)
 
 ## Real measurement (`measurement-harness`)
 
-- Out of scope: What a metric should value; the intent owner decides that through the metric's specification. It's also not a verdict: a result says how an implementation performed, not whether to use it or whether measuring it was worthwhile.
+- Out of scope: What a metric should value; the intent owner decides that through the metric's specification. It's also not a verdict: a result says how an implementation performed, and nothing about what should follow from it.
 - Delegates to: leaderboard, when-metrics-are-run
 - Entry call: `esoi.run("measurement-harness", '.')`
 - Selected implementation: Cases kept beside the implementation (`component-harness`)
@@ -45,7 +45,7 @@ flowchart LR
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Cases kept beside the implementation | `measurement-harness:component-harness` | Each solution's metric is kept in the same repository as its implementations: a folder of cases, a scorer, and an entry for each implementation that calls it as its dependents do. One command measures an implementation on those cases, counts what it spends in calls, tokens, time and money, and combines accuracy, cost and time into one number by weights written down beforehand. A result is kept with the exact form of the implementation and of the cases that produced it, together with the outcome of each case. A run stops at its first failure unless told otherwise, measures only the failed cases when asked, and reuses what was already measured for an unchanged implementation. Calls to a model can be replayed from an earlier run, a run declared offline is refused any call or connection, and a metric can build on the results of a metric it depends on without repeating them. People's corrections to cases are kept apart from what AI wrote. | [`interface.py`](interface.py) | selected |
+| Cases kept beside the implementation | `measurement-harness:component-harness` | Each solution's metric is kept in the same repository as its implementations: its cases, its scorer, and for each implementation the call by which its dependents use it. Because cases and implementation are versioned together, a result is tied to the exact form of both. What a run spends is counted as it runs and enters the one number by the weights written beforehand. A run declared offline is refused any call to a model or connection to a network, and a model's earlier answers can be replayed, so measuring again need not spend again. People's corrections to cases are kept apart from what AI wrote. | [`interface.py`](interface.py) | selected |
 | A service made for evaluation | `measurement-harness:external-eval-platform` | A service made for evaluation holds the cases, runs each implementation on them, and keeps and displays the results. | no code yet |  |
 
 ## Metrics

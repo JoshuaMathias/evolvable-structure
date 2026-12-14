@@ -40,8 +40,8 @@ flowchart LR
     s0["Measurement policy<br/><i>when-metrics-are-run</i>"]
     s1["Result currency<br/><i>know-what-a-result-measures</i>"]
     s2["Public evidence<br/><i>public-evidence</i>"]
-    s1 -->|"For each result: current or overtaken, the reason naming what changed and which part owns it, and what changed that was judged not to bear on the result"| s0
-    s2 -->|"For each candidate and dimension: a grade from A to D, the concerns raised, and the one measurement of one's own that would settle the question. Candidates can be ordered by dimension and compared with one's own results"| s0
+    s1 -->|"For each result: current or overtaken, the reason naming what changed, and what changed that was judged not to bear on the result"| s0
+    s2 -->|"For each alternative and what was measured: a grade, the concerns raised, and the one measurement of one's own that would settle the question"| s0
 ```
 
 ## Implementations
@@ -49,8 +49,6 @@ flowchart LR
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
 | When a decision depends on it | `when-metrics-are-run:on-a-decision` | A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason. | [`interface.py`](interface.py) | selected |
-| After every change | `when-metrics-are-run:on-every-change` | A metric is run each time the implementation it measures, or its cases, change. | no code yet |  |
-| At a fixed interval | `when-metrics-are-run:on-a-schedule` | A metric is run at a set interval, whatever has or has not changed. | no code yet |  |
 | When a sign of change appears | `when-metrics-are-run:on-drift` | A cheap and frequent observation watches for a sign that results may no longer hold, such as an announced change to something relied on or a shift in a quick sample, and the metric is run when the sign appears. | no code yet |  |
 
 ## Metrics

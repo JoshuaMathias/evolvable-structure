@@ -8,29 +8,29 @@ Part of [ESOI library's optimization tools](../README.md)
 
 ## Alternative exploration (`alternative-exploration`)
 
-- Out of scope: Comparing the alternatives or determining which is best; this solution widens what is compared. It's also not exploration for its own sake, beyond what the intention at hand justifies.
+- Out of scope: Exploration for its own sake: an alternative that could not serve the solution's purpose is not sought, however novel, and neither is a further alternative once deciding is worth more than seeking.
 - Delegates to: leaderboard, public-evidence
 - Entry call: `esoi admit SOLUTION NAME --why TEXT`
-- Selected implementation: Alternatives proposed by contributors (`contributors-propose`)
+- Selected implementation: Perspectives taken in turn (`perspectives-in-turn`)
 - Metric: Exploration yield
 
 ### Top implementations of Alternative exploration
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Exploration yield. Ensures exploration brings a solution alternatives that its contributors would not have considered and that prove worth comparing, for an effort the intention at hand justifies.
+**How it is scored:** Exploration yield. Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Alternatives proposed by contributors | `alternative-exploration:contributors-propose` | Whoever works on a solution proposes the alternatives that come to mind or that they come across, and each is registered as an idea of its solution with the reason it was proposed. | no code yet | selected |
-| Perspectives taken in turn | `alternative-exploration:perspectives-in-turn` | A set of perspectives chosen for their difference (other fields that solve a like problem, other methods, those who depend on the solution, those who would choose differently, what others have already built) is taken up one at a time, and from each an alternative is proposed and specified as an idea. Every idea is rated on the first tier of the solution's metric, and exploration stops when the intention at hand no longer justifies it. | no code yet |  |
+| Perspectives taken in turn | `alternative-exploration:perspectives-in-turn` | A set of perspectives chosen for their difference (other fields that solve a like problem, other methods, those who depend on the solution, those who would choose differently) is taken up one at a time, and from each an alternative is proposed and specified as an idea. Every idea is rated on the first tier of the solution's metric, and exploration stops when another alternative is unlikely to gain more than delaying the decision costs. | no code yet | selected |
+| Search of what others have built | `alternative-exploration:prior-work-search` | For the purpose a solution serves, what others have published, built and measured is searched across the fields that meet a like problem, and each distinct way found is specified as an idea with its source. Every idea is rated on the first tier of the solution's metric, and the search stops when another alternative is unlikely to gain more than delaying the decision costs. | no code yet |  |
 
 ## Metrics
 
-- Exploration yield (`metric-exploration-yield`): Ensures exploration brings a solution alternatives that its contributors would not have considered and that prove worth comparing, for an effort the intention at hand justifies.
+- Exploration yield (`metric-exploration-yield`): Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 
 ## Problems
 

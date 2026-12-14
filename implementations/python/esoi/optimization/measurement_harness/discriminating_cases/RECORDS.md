@@ -8,13 +8,13 @@
 
 ### discriminating-cases
 
-<!-- esoi-base: name=628029a2 description=434d0c97 purpose=6d63973f approach=4f8a5766 application_question=4bb48d27 out_of_scope=fe5dd547 measures_of_success=5310e3f2 milestones=a86e9b54 knowledge=d14a647c tags=5c7bc81a parameters=903ea500 inputs=cda40e37 outputs=02162421 effects=903ea500 usage_notes=5f575aec problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=d3a87e4d -->
+<!-- esoi-base: name=628029a2 description=bf13481e purpose=6d63973f approach=4f8a5766 application_question=4bb48d27 out_of_scope=e2d4349d measures_of_success=c69433fe milestones=d639cf7b knowledge=d14a647c tags=5c7bc81a parameters=903ea500 inputs=cda40e37 outputs=02162421 effects=903ea500 usage_notes=5f575aec problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=d3a87e4d -->
 
 > Chosen now: [Naive implementations kept beside the cases](#discriminating-casesbroken-baselines) (it is the one selected).
 
 **Name**: Discriminating cases
 
-**Description**: A metric deserves trust only when its result is worse for a worse implementation. A solution with several implementations shows this through their differing results; a solution with one has nothing to show it, and a metric that passes everything looks the same as a metric that is satisfied. Each metric is therefore shown implementations made deliberately worse in ways that matter to the intent owner, and is relied on once it rates each of them lower. Whatever it fails to notice is where the metric improves next.
+**Description**: A metric deserves trust only when its result is worse for a worse implementation, and a metric that passes everything looks the same as a metric that is satisfied. Each metric is therefore shown implementations made deliberately worse in ways that matter to the intent owner, and is relied on once it rates each of them lower. Whatever it fails to notice is where the metric improves next.
 
 **Purpose**: Show that a metric can tell a better implementation from a worse one.
 
@@ -22,15 +22,15 @@
 
 **Application question**: What would show that your metric can fail?
 
-**Out of scope**: Whether a metric values what the intent owner values; a metric can tell worse from better and still reward the wrong thing. It's also not a source of alternatives: an implementation made worse on purpose is never a candidate for use.
+**Out of scope**: Whether a metric values what the intent owner values; a metric can tell worse from better and still reward the wrong thing. It's also not a source of alternatives: an implementation made worse on purpose is never considered for use.
 
-**Measures of success**: The share of implementations known to be worse that a metric rates lower.
+**Measures of success**: The share of implementations known to be worse that a metric rates lower than the implementation in use.
 
 **Milestones**:
-1. Every metric of a solution with one implementation rates lower each naive implementation kept beside it, shown by a test at no cost. [met]
-2. The share is kept as a result for every metric, and not only for those of solutions with one implementation.
-3. For one real metric, every implementation made worse in a way that truly occurred in its solution's history is rated lower.
-4. Across 30 metrics in 5 diverse projects, more implementations known to be worse are rated lower than the best available baseline of reviewing each metric's cases by reading them had found, and each one a metric missed has improved that metric.
+1. Every deliberately worse implementation kept beside a metric's cases is rated lower by that metric, at no cost. [met: 2026-10-17]
+2. For one real metric, every implementation made worse in a way that truly occurred in its solution's history is rated lower.
+3. Across 30 metrics in 5 diverse projects, every such implementation is rated lower, a greater share than for metrics relied on through the best available baseline of reviewing their cases by reading, and each one a metric missed on the way has improved that metric.
+4. Thirty mistakes that reached real use are traced to the metric in force at the time, and each one that metric had rated no lower has improved it.
 
 **Knowledge**:
 - A set of cases that fails when small faults are introduced is likely to notice larger ones, so a metric is shown simple faults first. *(theory; The coupling effect in mutation testing: DeMillo, Lipton and Sayward, Hints on Test Data Selection, 1978)* <!-- k-discriminating-cases-1 -->
@@ -119,35 +119,35 @@
 
 ### metric-case-discrimination
 
-<!-- esoi-base: name=2bf84e1f purpose=3b48ab6f record=30d50b6d limitations=ebccd079 cascading_conditionals=9ae159ef expiration=4c69ba0d solution_ids=3cfab6e1 parent_metric_ids=c6bc4732 cascading_conditionals_instruction=687c5ab2 cascading_conditionals_pass=24335ce3 cascading_conditionals_when=e2beb379 -->
+<!-- esoi-base: name=2bf84e1f purpose=3b48ab6f record=446557e0 limitations=ebccd079 cascading_conditionals=9ae159ef expiration=4c69ba0d solution_ids=3cfab6e1 parent_metric_ids=31632b05 cascading_conditionals_instruction=cffcce8a cascading_conditionals_pass=5ea18262 cascading_conditionals_when=e2beb379 -->
 
 **Name**: Metric discrimination
 
 **Purpose**: Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 
-**Record**: The average share of deliberately worse implementations that a metric rates below the implementation they were made from, over all metrics evaluated.
+**Record**: The average share of implementations known to be worse that a metric rates below the implementation in use, over all metrics evaluated.
 
 **Limitations**: It sees only the kinds of worse that someone thought to make, so a metric can pass and still miss a fault no one imagined. It cannot see whether a metric rewards the right thing, only that it does not reward everything. A deliberately worse implementation may be cruder than the mistakes that truly occur.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
   - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - baselines [sample=full | real=no | gate=all-pass | tier=2]
-  - **Instruction**: Each naive implementation kept beside a metric's cases is measured by that metric at no cost. Today this runs as a test of the project, and the share is not yet kept as a result.
-  - **Pass**: Every naive implementation is rated lower.
+  - **Instruction**: Each deliberately worse implementation kept beside a metric's cases is measured by that metric at no cost.
+  - **Pass**: Every one is rated lower.
   - **When**: After the idea tier passes, and each time the implementation changes.
 - one-metric [sample=sample:1 | real=yes | gate=all-pass | tier=3]
-  - **Instruction**: One real metric measures implementations made worse in ways that truly occurred, drawn from the mistakes corrected in its solution's own history.
+  - **Instruction**: One real metric that passed the baselines tier measures implementations made worse in ways that truly occurred, drawn from the mistakes corrected in its solution's own history.
   - **Pass**: Every one is rated lower.
   - **When**: After the baselines pass.
 - thirty-metrics [sample=sample:30 | real=yes | gate=all-pass | tier=4]
-  - **Instruction**: Thirty metrics across five or more diverse projects are shown worse implementations in the same way, stopping at the first metric that rates one no lower.
-  - **Pass**: Every metric rates every worse implementation lower.
+  - **Instruction**: Thirty metrics across five or more diverse projects are measured in the same way, and so are metrics relied on through the best available baseline, a review of their cases by reading; stopping at the first metric of the implementation that rates one no lower.
+  - **Pass**: Every metric rates every worse implementation lower, and the value is above the baseline's.
   - **When**: After one metric passes.
 - in-use [sample=sample:30 | real=yes | tier=final]
-  - **Instruction**: Mistakes that reached real use are traced back to the metric in force at the time; each one that the metric had rated no lower counts against it, and improves it.
+  - **Instruction**: Thirty or more mistakes that reached real use are traced back, as they occur, to the metric in force at the time; each one that the metric had rated no lower counts against it, and improves it.
   - **When**: As mistakes are found in real use. No separate run is needed.
 
 **Expiration**: Results expire for a metric when its cases or its scoring change; a tier's result otherwise stands.
@@ -156,7 +156,7 @@
 - [discriminating-cases](#discriminating-cases) (Discriminating cases)
 
 **Parent metric ids**:
-- [metric-provenance-completeness](../RECORDS.md#metric-provenance-completeness) (Measurement fidelity)
+- [metric-intent-owner-value-efficiency](../../../RECORDS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

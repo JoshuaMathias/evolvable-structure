@@ -8,7 +8,7 @@
 
 ### prob-results-stale-when-nothing-measured-changed
 
-<!-- esoi-base: name=8ddf1150 description=17c23469 who_has_it=242db085 significance=c381f8a9 impediment=424a78b6 constraints=5df6e78f workarounds=83334856 solution_ids=46599b51 ideal_ids=d0848c23 parent_problem_ids=f645e307 -->
+<!-- esoi-base: name=8ddf1150 description=17c23469 who_has_it=242db085 significance=c381f8a9 impediment=424a78b6 constraints=e658180d workarounds=83334856 solution_ids=46599b51 ideal_ids=d0848c23 parent_problem_ids=f645e307 -->
 
 **Name**: Result's currency unknown
 
@@ -20,7 +20,7 @@
 
 **Impediment**: What a result measured is not written in the result, and what an implementation depends on reaches further than what appears to belong to it.
 
-**Constraints**: Keep a result as current while what it measured is unchanged, and only then. Name what changed, so the judgement can be reviewed. Inform, and leave the decision to measure again to its worth.
+**Constraints**: Keep a result as current while what it measured is unchanged, and only then. Name what changed, so the judgement can be reviewed. Inform whoever relies on a result that it is overtaken, and leave measuring again to whether what would be learned is worth the cost.
 
 **Workarounds**: Measuring everything again after any change, measuring again when someone remembers, and results that expire by age.
 
@@ -39,11 +39,11 @@
 
 ### ideal-stale-only-when-measured-changed
 
-<!-- esoi-base: name=39c36d7c principle=74a2db34 state_description=7953d547 hints_of_measurement=7f8f672d problem_ids=e6124c11 solution_ids=46599b51 parent_ideal_ids=9ec1141a -->
+<!-- esoi-base: name=39c36d7c principle=08fd8abf state_description=7953d547 hints_of_measurement=7f8f672d problem_ids=e6124c11 solution_ids=46599b51 parent_ideal_ids=9ec1141a -->
 
 **Name**: Current evidence
 
-**Principle**: A result is knowledge about exactly what it measured: it remains true for as long as that is unchanged, and says nothing once it has changed. Knowing which is the case is what lets past measurement keep its value.
+**Principle**: A result is knowledge about exactly what it measured: it remains true for as long as that is unchanged, and once that has changed it no longer speaks for what is in use. Knowing which is the case is what lets past measurement keep its value.
 
 **State description**: I open my stall before the market fills and lay out my brass weights in their row. Each carries the assayer's seal from the spring. A child knocks the tray, and the half-pound weight rings on the cobbles and comes up with a chipped edge. I don't close the stall, and I don't send the whole row away. I tie a ribbon on that one weight, and on the small measure I had balanced against it, and set the two aside. I go on selling with the rest, whose seals I trust exactly as I did this morning. At noon the assayer passes, weighs the two, and stamps them again. No one who waited at my stall has reason to wonder about the flour they carry home.
 
@@ -62,13 +62,13 @@
 
 ### know-what-a-result-measures
 
-<!-- esoi-base: name=3275f88b description=8ad7ea87 purpose=d87981da approach=f95b584a application_question=c5d8ab84 out_of_scope=0e812c68 measures_of_success=f26df842 milestones=a9b3deb1 knowledge=df498a2c tags=5c7bc81a parameters=b4527c91 inputs=0ab201d2 outputs=efe41b8a effects=e4eac102 usage_notes=2c40ddb2 problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 delegates_to=a8083038 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=3275f88b description=29a42f9f purpose=d87981da approach=f95b584a application_question=c5d8ab84 out_of_scope=0e812c68 measures_of_success=f26df842 milestones=bf3442b0 knowledge=df498a2c tags=5c7bc81a parameters=b4527c91 inputs=8d1f01b1 outputs=9409b6f5 effects=e4eac102 usage_notes=2c40ddb2 problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 delegates_to=a8083038 change_driver=fdf9ba08 -->
 
 > Chosen now: [Changes within what is truly used](#know-what-a-result-measuresimport_closure) (it leads the metric, 46 of 55 cases).
 
 **Name**: Result currency
 
-**Description**: A result keeps its value for as long as what it measured is unchanged, so knowing exactly what each result measured is what lets past measurement be relied on. After any change, each kept result is judged on its own: it remains current when nothing it measured changed, and it is reported as overtaken when something did, with what changed and why that bears on the result. Where what a result measured cannot be told with confidence, the result is treated as overtaken, since a result wrongly kept is the greater harm. A person who knows that a change cannot have moved a result can attest to it, and their reason is kept. How to tell what a result measured is itself a choice between alternatives, compared on how seldom each keeps a result it should not and how seldom it gives up one it could have kept.
+**Description**: A result keeps its value for as long as what it measured is unchanged, so knowing exactly what each result measured is what lets past measurement be relied on. After any change, each kept result is judged on its own: it remains current when nothing it measured changed, and it is reported as overtaken when something did, with what changed and why that bears on the result. Where what a result measured cannot be told with confidence, the result is treated as overtaken, since a result wrongly kept is the greater harm. A person who knows that a change cannot have moved a result can attest to it, and their reason is kept.
 
 **Purpose**: Tell which results still describe what they measured.
 
@@ -81,8 +81,8 @@
 **Measures of success**: The share of results judged rightly as current or overtaken, with none kept that was overtaken.
 
 **Milestones**:
-1. On the prepared changes, no result is kept whose measured implementation changed, and fewer results are given up for nothing than by the best available baseline of treating every change as overtaking every result (9 against 43 of 55). [met]
-2. Every prepared change is judged rightly (46 of 55 today).
+1. On the cases made for the metric, each a change to a small project where the results it overtakes are known, no result is kept whose measured implementation changed, and fewer results are given up for nothing than by the best available baseline of treating every change as overtaking every result. [met: 2026-11-03]
+2. Every such case is judged rightly.
 3. Replaying the history of one real project, no result judged current has changed when measured again, and fewer are measured again than by the same baseline.
 4. The same holds for 100 changes drawn from the histories of 5 diverse real projects.
 
@@ -95,9 +95,9 @@
 
 **Parameters**: Which way of judging is in force (`staleness_rule`: `repo_wide`, `component_paths` or `import_closure`); otherwise the implementation selected for this solution.
 
-**Inputs**: A kept result and the point in the project's history at which it was produced, what changed since, the map of which part owns which files, and the source of the implementation.
+**Inputs**: A kept result and the point in the project's history at which it was produced, what changed since, and what the project knows of what each implementation uses.
 
-**Outputs**: For each result: current or overtaken, the reason naming what changed and which part owns it, and what changed that was judged not to bear on the result.
+**Outputs**: For each result: current or overtaken, the reason naming what changed, and what changed that was judged not to bear on the result.
 
 **Effects**: Reads the project's history and source; runs nothing of what it judges and calls no model. A person's attestation is kept beside the results with its reason.
 
@@ -174,7 +174,7 @@
 
 ### know-what-a-result-measures:import_closure
 
-<!-- esoi-base: solution_id=46599b51 name=a99ea485 description=24567786 advantages=e1caa3c9 disadvantages=d0687fe0 artifacts=6b142b3c -->
+<!-- esoi-base: solution_id=46599b51 name=a99ea485 description=24567786 advantages=e1caa3c9 disadvantages=d6b5934f artifacts=6b142b3c -->
 
 **Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Result currency)
 
@@ -184,7 +184,7 @@
 
 **Advantages**: Because it follows what an implementation truly uses, something shared counts for exactly the results that rely on it and for no others, which neither a judgement of the whole project nor a map of ownership can do.
 
-**Disadvantages**: It reads only source of a kind it understands, and cannot see what is chosen while running or read as data, so its precision is lost in those cases. Following everything used costs more to compute than reading a map.
+**Disadvantages**: It follows only what an implementation's source declares that it uses, in the one programming language it was built to read, and cannot see what is chosen while running or read as data, so its precision is lost in those cases. Following everything used costs more to compute than reading a map.
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py](staleness.py)
@@ -195,38 +195,38 @@
 
 ### metric-staleness-precision
 
-<!-- esoi-base: name=20ab5dc4 purpose=46c1069f record=2caf0864 limitations=ae578fc4 cascading_conditionals=d719c095 expiration=3de259e4 solution_ids=46599b51 command=dfa0e5d8 parent_metric_ids=67538bb8 run_policy_ids=a8083038 cascading_conditionals_instruction=77efc47f cascading_conditionals_pass=bcad2b27 cascading_conditionals_when=ea783c0b -->
+<!-- esoi-base: name=20ab5dc4 purpose=46c1069f record=79609e6c limitations=10ce76f7 cascading_conditionals=d719c095 expiration=bbc00856 solution_ids=46599b51 command=dfa0e5d8 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=3e0d9178 cascading_conditionals_pass=830f03d1 cascading_conditionals_when=ea783c0b -->
 
 **Name**: Currency accuracy
 
 **Purpose**: Ensures no result is relied on after what it measured changed, and that as few results as possible are measured again when it did not.
 
-**Record**: The share of results judged rightly, over all results evaluated across a set of changes: a result is judged rightly when it is kept as current and nothing it measured changed, or reported as overtaken and something did. An implementation that keeps any result whose measured implementation changed is disqualified, whatever its share.
+**Record**: The share of results judged rightly, over all results evaluated across a set of changes: a result is judged rightly when it is kept as current and nothing it measured changed, or reported as overtaken and something did.
 
-**Limitations**: The prepared changes are few and written by hand, so they show what each way of judging can and cannot notice, not how often real changes fall in each case. What a result truly measured is itself a person's judgement for each prepared change. A change in circumstances outside the implementation, such as a service it relies on, is seen only where it is declared.
+**Limitations**: The cases made for the metric are few and written by hand, so they show what each way of judging can and cannot notice, not how often real changes fall in each case. What a result truly measured is itself a person's judgement for each such case. A change in circumstances outside the implementation, such as a service it relies on, is seen only where it is declared.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
   - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - cases [sample=full | real=no | gate=competitive | tier=2]
-  - **Instruction**: Each implementation judges, at no cost, prepared changes to a small project of several parts, where which results each change overtakes is known; a result wrongly kept disqualifies.
+  - **Instruction**: Each implementation judges, at no cost, the cases made for the metric: changes to a small project of several parts, where which results each change overtakes is known.
   - **Pass**: No result is wrongly kept, and no other implementation judges more results rightly.
   - **When**: After the idea tier passes, and each time the implementation changes.
 - one-history [sample=sample:1 | real=yes | gate=competitive | tier=3]
   - **Instruction**: The changes in the history of one real project are replayed, and after each, the results judged current are measured again to see whether they still hold.
-  - **Pass**: No result judged current has changed, and fewer results are measured again than by treating every change as overtaking every result.
+  - **Pass**: No result judged current has changed, and fewer results are measured again than by the best available baseline of treating every change as overtaking every result.
   - **When**: After the cases pass.
 - hundred-changes [sample=sample:100 | real=yes | gate=competitive | tier=4]
   - **Instruction**: One hundred changes drawn from the histories of five or more diverse real projects are replayed in the same way, without stopping at a failure, so that every kind of change it misjudges is found.
-  - **Pass**: No result judged current has changed.
+  - **Pass**: No result judged current has changed, and fewer results are measured again than by the same baseline.
   - **When**: After one history passes.
 - in-use [sample=sample:100 | real=yes | tier=final]
-  - **Instruction**: In projects that rely on it, each result that was kept and later found to have changed, and each that was measured again and found unchanged, is counted as it occurs.
+  - **Instruction**: In projects that rely on it, one hundred or more results are followed as they are renewed: each that was kept and later found to have changed, and each that was measured again and found unchanged, is counted.
   - **When**: As results are renewed in real use. No separate run is needed.
 
-**Expiration**: Results expire when how what a result measured is told changes, or when the prepared changes do; a tier's result otherwise stands.
+**Expiration**: Results expire when how what a result measured is told changes, or when the cases made for the metric do; a tier's result otherwise stands.
 
 **Solution ids**:
 - [know-what-a-result-measures](#know-what-a-result-measures) (Result currency)
@@ -234,7 +234,7 @@
 **Command**: esoi run staleness_precision --impl repo_wide; esoi run staleness_precision --impl component_paths; esoi run staleness_precision --impl import_closure
 
 **Parent metric ids**:
-- [metric-decisions-backed-by-current-results](../RECORDS.md#metric-decisions-backed-by-current-results) (Measurement worth)
+- [metric-intent-owner-value-efficiency](../../../RECORDS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
 
 **Run policy ids**:
 - [when-metrics-are-run](../RECORDS.md#when-metrics-are-run) (Measurement policy)

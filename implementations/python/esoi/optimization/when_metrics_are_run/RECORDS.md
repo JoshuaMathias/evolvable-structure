@@ -40,7 +40,7 @@
 
 ### ideal-timely-affordable-evidence
 
-<!-- esoi-base: name=d491742b principle=98b9a437 state_description=7e93590a hints_of_measurement=6b2f9739 problem_ids=f645e307 solution_ids=6df87243 parent_ideal_ids=a7913531 -->
+<!-- esoi-base: name=d491742b principle=98b9a437 state_description=7e93590a hints_of_measurement=c2430031 problem_ids=f645e307 solution_ids=6df87243 parent_ideal_ids=a7913531 -->
 
 **Name**: Worthwhile measurement
 
@@ -48,7 +48,7 @@
 
 **State description**: I sit at the wheel with a shelf of drying bowls behind me and the great kiln cold in the yard. Firing it takes two days and a cord of wood. I turn a bowl over and its foot is too thick: I trim it now, and need no fire to tell me. I tap each rim and listen, and set aside the one that answers dull. A glaze I have not tried goes on a single small tile, into the little test kiln for an afternoon. It comes out pitted, so I change the glaze and fire that tile again, alone. Only when the shelf is full of pieces I can find no fault in do I lay the fire in the great kiln. I light it once. When I open the door, there is little left for it to surprise me with.
 
-**Hints of measurement**: The value of what is learned for the resources spent on measurement rises, while the share of measurements that changed no decision and no implementation declines, and decisions made on results that no longer describe what was decided between decline toward none.
+**Hints of measurement**: The share of measurements that changed a decision or an implementation rises, while the resources spent on measurement for each such change decline, and decisions made on results that no longer describe what was decided between decline toward none.
 
 **Problem ids**:
 - [prob-metrics-run-at-the-wrong-time](#prob-metrics-run-at-the-wrong-time) (Measurement at the wrong time)
@@ -64,17 +64,17 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=a84a5bd7 description=907ad7df purpose=7c8e34ed approach=671b58dc application_question=f4b4a6a6 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=e88dcd21 knowledge=5aaf0473 tags=5c7bc81a parameters=11e0d410 inputs=063bcb03 outputs=cadd2456 effects=3b8ff621 usage_notes=9bce9457 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=d0577baf selected=0dac98b8 governs_metric_ids=c69deb85 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=a84a5bd7 description=fc01a3c1 purpose=7c8e34ed approach=ca35ddc2 application_question=f4b4a6a6 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=bf44eae8 knowledge=5aaf0473 tags=5c7bc81a parameters=11e0d410 inputs=063bcb03 outputs=cadd2456 effects=3b8ff621 usage_notes=9bce9457 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=c69deb85 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 -->
 
 > Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected). The metric's leader is `live_checker`.
 
 **Name**: Measurement policy
 
-**Description**: A measurement is worth making only where what may be learned from it is worth more than it costs, so when each metric is run is itself decided with care. Known improvements are made before a metric is run, and a single failure is improved and measured again by itself before the whole is measured. A metric's tiers are run from the least costly, and each result decides whether the next is worthwhile. A measurement that cannot change a decision is declined: one whose outcome is already known, one that an existing result already surpasses, or one that others have measured well enough. A result that no longer describes what it measured informs whoever decides, and by itself calls for nothing. A measurement that spends money has a limit set beforehand and the approval its cost warrants. Every run is kept, finished or not, so what was learned is never paid for twice.
+**Description**: A measurement is worth making only where what may be learned from it is worth more than it costs, so whether and when each metric is run is itself decided with care. Known improvements are made before a metric is run, and a single failure is improved and measured again by itself before the whole is measured. A measurement that cannot change a decision is declined: one whose outcome is already known, one of an implementation that cannot surpass a result already kept, or one that others have measured well enough. A result that no longer describes what it measured informs whoever decides, and by itself calls for nothing. A measurement that spends money has a limit set beforehand and the approval its cost warrants.
 
 **Purpose**: Spend measurement only where what it teaches is worth its cost.
 
-**Approach**: Place known improvements before measurement, run each metric from its least costly tier, and continue only while what may be learned is worth more than its cost, within limits and approvals set beforehand.
+**Approach**: Place known improvements before measurement, and run a metric only while what may be learned is worth more than its cost, within limits and approvals set beforehand.
 
 **Application question**: When is running your metric worth what it costs?
 
@@ -83,10 +83,10 @@
 **Measures of success**: The share of occasions on which measurement is run where it is worth its cost, declined where it is not, and no decision rests on a result that no longer holds.
 
 **Milestones**:
-1. Every prepared state of a project with a known right outcome is judged rightly, at no cost. [met: 2026-10-26]
+1. Every case made for the metric, each an occasion with a known right outcome, is decided rightly at no cost.
 2. On one real occasion, the decision to run or decline a costly measurement matches what running it shows was worthwhile.
-3. Across 30 real occasions in 5 diverse solutions, more is learned for the resources spent than with the best available baseline of measuring after every change, and no decision rests on a result that no longer described its implementation.
-4. Human intent owners of 5 intents would have decided the same on the measurements run and declined for them.
+3. Across 30 real occasions in 5 diverse solutions, all are decided rightly, a greater share than with the best available baseline of measuring after every change.
+4. Human intent owners of 5 intents would have decided the same on 30 measurements run and declined for them.
 
 **Knowledge**:
 - Measuring in samples of rising size and stopping once the answer is clear reaches the same decision with fewer observations than a sample fixed beforehand. *(theory; Wald, Sequential Analysis, 1947)* <!-- k-when-metrics-are-run-1 -->
@@ -119,8 +119,6 @@
 
 **Implementations**:
 - [on-a-decision](#when-metrics-are-runon-a-decision) (When a decision depends on it)
-- [on-every-change](#when-metrics-are-runon-every-change) (After every change)
-- [on-a-schedule](#when-metrics-are-runon-a-schedule) (At a fixed interval)
 - [on-drift](#when-metrics-are-runon-drift) (When a sign of change appears)
 
 **Selected**: [on-a-decision](#when-metrics-are-runon-a-decision) (When a decision depends on it)
@@ -133,18 +131,18 @@
 - [metric-template-agreement](../../structure/intent_registry/template_sync/RECORDS.md#metric-template-agreement) (Template agreement)
 - [metric-provenance-completeness](../measurement_harness/RECORDS.md#metric-provenance-completeness) (Measurement fidelity)
 - [metric-ranking-correctness](../leaderboard/RECORDS.md#metric-ranking-correctness) (Determination accuracy)
-- [metric-violation-detection](../../structure/structure_check/RECORDS.md#metric-violation-detection) (Violation detection)
+- [metric-violation-detection](../../structure/structure_check/RECORDS.md#metric-violation-detection) (Departure detection)
 - [metric-review-coverage](../../understanding/review_tracker/RECORDS.md#metric-review-coverage) (Review coverage)
-- [metric-consumer-soundness](../../runtime/consumer_check/RECORDS.md#metric-consumer-soundness) (Dependence soundness)
+- [metric-consumer-soundness](../../runtime/consumer_check/RECORDS.md#metric-consumer-soundness) (Verification fidelity)
 - [metric-decisions-backed-by-current-results](#metric-decisions-backed-by-current-results) (Measurement worth)
 - [metric-skill-copy-agreement](../../understanding/the_standard/skill_distribution/RECORDS.md#metric-skill-copy-agreement) (Shared copy fidelity)
-- [metric-record-completeness](../../structure/intent_registry/RECORDS.md#metric-record-completeness) (Specification completeness)
+- [metric-record-completeness](../../structure/intent_registry/RECORDS.md#metric-record-completeness) (Network wholeness)
 - [metric-resolution-correctness](../../runtime/implementation_selection/RECORDS.md#metric-resolution-correctness) (Selection fidelity)
-- [metric-declaration-sync](../../structure/intent_registry/specify_from_code/RECORDS.md#metric-declaration-sync) (Declaration sync)
+- [metric-declaration-sync](../../structure/intent_registry/specify_from_code/RECORDS.md#metric-declaration-sync) (Declaration agreement)
 - [metric-readme-fidelity](../../understanding/readable_records/RECORDS.md#metric-readme-fidelity) (Page fidelity)
 - [metric-promotion-correctness](../promote_the_winner/RECORDS.md#metric-promotion-correctness) (Promotion soundness)
-- [metric-check-dependability](../../structure/structure_check/RECORDS.md#metric-check-dependability) (Check dependability)
-- [metric-spec-index-recall](../../understanding/spec_search/RECORDS.md#metric-spec-index-recall) (Recall by words alone)
+- [metric-check-dependability](../../structure/structure_check/RECORDS.md#metric-check-dependability) (Verification time)
+- [metric-spec-index-recall](../../understanding/spec_search/RECORDS.md#metric-spec-index-recall) (Candidate recall)
 - [metric-assemble-by-name](../../runtime/assemble_by_name/RECORDS.md#metric-assemble-by-name) (Assembly soundness)
 - [metric-keep-metric-record](../keep_metric_record/RECORDS.md#metric-keep-metric-record) (Improvement accounting)
 - [metric-spec-search](../../understanding/spec_search/RECORDS.md#metric-spec-search) (Search relevance)
@@ -152,7 +150,7 @@
 - [metric-readme-glanceability](../../understanding/readable_records/RECORDS.md#metric-readme-glanceability) (Understanding at a glance)
 - [metric-navigable-records](../../structure/intent_registry/RECORDS.md#metric-navigable-records) (Specification navigability)
 - [metric-staleness-precision](know_what_a_result_measures/RECORDS.md#metric-staleness-precision) (Currency accuracy)
-- [metric-structure-quality-agreement](../../structure/structure_quality/RECORDS.md#metric-structure-quality-agreement) (Structure quality agreement)
+- [metric-structure-quality-agreement](../../structure/structure_quality/RECORDS.md#metric-structure-quality-agreement) (Division quality agreement)
 - [metric-solution-consideration](../../understanding/solution_consideration/RECORDS.md#metric-solution-consideration) (Consideration soundness)
 - [metric-solution-relevance](../../understanding/solution_relevance/RECORDS.md#metric-solution-relevance) (Relevance completeness)
 - [metric-record-editability](../../understanding/specification_correction/RECORDS.md#metric-record-editability) (Specification editability)
@@ -174,7 +172,7 @@
 
 ### when-metrics-are-run:on-a-decision
 
-<!-- esoi-base: solution_id=a8083038 name=f5b5d185 description=9fef98bf advantages=8f2345df disadvantages=e6b1b2c1 artifacts=04711c6f uses_solution_ids=40b1c9e1 -->
+<!-- esoi-base: solution_id=a8083038 name=f5b5d185 description=9fef98bf advantages=08608bf8 disadvantages=e6b1b2c1 artifacts=04711c6f uses_solution_ids=40b1c9e1 -->
 
 **Solution id**: [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)
 
@@ -182,7 +180,7 @@
 
 **Description**: A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason.
 
-**Advantages**: Because measurement follows decisions, resources go only where a result can change something, and work on an implementation is never held up by measuring what is about to change. Because a result that has been overtaken still informs, measuring less hides nothing.
+**Advantages**: Because measurement follows decisions, resources go only where a result can change something, and work on an implementation is never held up by measuring what is about to change. Because a result that has been overtaken is still listed as overtaken, no result is mistaken for current between decisions.
 
 **Disadvantages**: Someone must recognize that a decision is near, so a decline that no one suspects stays unseen until the next decision. Between decisions, the results on display may describe an earlier form of what is in use.
 
@@ -195,38 +193,6 @@
 - [public-evidence](public_evidence/RECORDS.md#public-evidence) (Public evidence)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
-
-### when-metrics-are-run:on-every-change
-
-<!-- esoi-base: solution_id=a8083038 name=8cfe0cb1 description=73dca314 advantages=9ecf2f9c disadvantages=8317f6a8 -->
-
-**Solution id**: [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)
-
-**Name**: After every change
-
-**Description**: A metric is run each time the implementation it measures, or its cases, change.
-
-**Advantages**: Because every change is measured, results always describe what is in use, and a decline is seen at the change that caused it.
-
-**Disadvantages**: Its cost grows with how often an implementation changes, which makes it unaffordable for a metric that spends money or time, and much of what it measures is about to change again. Improvement waits on measurement after every step.
-
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
-
-### when-metrics-are-run:on-a-schedule
-
-<!-- esoi-base: solution_id=a8083038 name=24e38f49 description=1e82407c advantages=707bde74 disadvantages=89a4d353 -->
-
-**Solution id**: [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)
-
-**Name**: At a fixed interval
-
-**Description**: A metric is run at a set interval, whatever has or has not changed.
-
-**Advantages**: Because it depends on no one noticing anything, it finds changes that arrive from outside the implementation, such as a service it relies on behaving differently. Its cost is known beforehand.
-
-**Disadvantages**: Most runs teach nothing, since nothing changed, and a decision that falls between two runs may rest on an outdated result. The interval is a guess that suits no metric exactly.
-
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### when-metrics-are-run:on-drift
 
@@ -248,7 +214,7 @@
 
 ### metric-decisions-backed-by-current-results
 
-<!-- esoi-base: name=272b8270 purpose=fb7c4f69 record=6bd632df limitations=0df0de28 cascading_conditionals=9ff03423 expiration=dd5909de solution_ids=a8083038 command=cc609541 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=97bf443b cascading_conditionals_pass=638939d7 cascading_conditionals_when=6c809deb -->
+<!-- esoi-base: name=272b8270 purpose=fb7c4f69 record=6bd632df limitations=9c3a580c cascading_conditionals=9ff03423 expiration=dd5909de solution_ids=a8083038 command=cc609541 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=08965205 cascading_conditionals_pass=f726df39 cascading_conditionals_when=6c809deb -->
 
 **Name**: Measurement worth
 
@@ -256,15 +222,15 @@
 
 **Record**: The share of occasions decided rightly, over all occasions evaluated: an occasion is a moment when a metric could be run or a result relied on, and it is decided rightly when a measurement worth its cost is run, one not worth its cost is declined, and a result that no longer describes its implementation is reported before anything rests on it.
 
-**Limitations**: Whether a measurement was worth its cost is known only afterwards, and only for those that were run; the worth of a declined measurement is an estimate. A prepared occasion has a right outcome by construction. Each occasion weighs the same, though one costly mistake can outweigh many small ones.
+**Limitations**: Whether a measurement was worth its cost is known only afterwards, and only for those that were run; the worth of a declined measurement is an estimate. A case made for the metric has a right outcome by construction. Each occasion weighs the same, though one costly mistake can outweigh many small ones.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
   - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - cases [sample=full | real=no | gate=all-pass | tier=2]
-  - **Instruction**: Prepared states of a project with a known right outcome are judged at no cost: a result that no longer describes its implementation, or is missing, is reported, and a current one is not. Occasions of declining a run and of spending within a limit are not yet among these cases.
+  - **Instruction**: Cases made for the metric, each an occasion with a known right outcome, are decided at no cost: a measurement that cannot change a decision is declined, one that can is run within its limit, and a result that no longer describes its implementation, or is missing, is reported while a current one is not.
   - **Pass**: All pass.
   - **When**: After the idea tier passes, and each time the implementation changes.
 - one-occasion [sample=sample:1 | real=yes | gate=all-pass | tier=3]
@@ -272,11 +238,11 @@
   - **Pass**: The decision matches what the outcome shows was worthwhile.
   - **When**: After the cases pass, with approval of the spending.
 - thirty-occasions [sample=sample:30 | real=yes | gate=all-pass | tier=4]
-  - **Instruction**: Thirty real occasions across five or more diverse solutions are judged afterwards by what each measurement taught, or would have taught, against its cost, an AI acting as intent owner where no person is available.
-  - **Pass**: All were decided rightly.
+  - **Instruction**: Thirty real occasions across five or more diverse solutions are judged afterwards by what each measurement taught, or would have taught, against its cost, an AI acting as intent owner where no person is available, and the same occasions are decided by the best available baseline, measuring after every change.
+  - **Pass**: All were decided rightly, and the value is above the baseline's.
   - **When**: After one occasion passes, as occasions arise in real use.
 - owners [sample=sample:30 | real=yes | tier=final | by=human]
-  - **Instruction**: Human intent owners of five or more intents review the measurements run and declined for their intents, with what each cost and taught, and indicate for each whether they would have decided the same.
+  - **Instruction**: Human intent owners of five or more intents review thirty measurements run and declined for their intents, with what each cost and taught, and indicate for each whether they would have decided the same.
   - **When**: After thirty occasions pass.
 
 **Expiration**: Results expire when the policy of when metrics are run changes; a tier's result otherwise stands.

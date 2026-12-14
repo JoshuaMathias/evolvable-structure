@@ -93,11 +93,13 @@ coverage = 1.0
 precision = 0.429
 coverage = 1.0
 
-# Coverage is below 1.0 because Alternative exploration is specified as an idea with no code yet, so the edge from the
-# container to it cannot be checked in code; it returns to 1.0 when an implementation of it is built.
+# Coverage is below 1.0 because Alternative exploration and Metric refinement are specified with no code of their own yet
+# (Metric refinement's selected implementation is applied through Cascading comparison's rating of a metric), so the edges
+# from the container to them, and from Metric refinement to Cascading comparison, cannot be checked in code; it returns to
+# 1.0 when each has a module of its own.
 [rules.S38.floors.optimization]
 precision = 0.4
-coverage = 0.909
+coverage = 0.824
 
 [rules.S38.floors.runtime]
 precision = 0.75

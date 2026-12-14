@@ -28,8 +28,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Grades by visible weights | `public-evidence:graded` | Each reported result is scored on its source, its independence, whether its method was disclosed, its sample, the standing of its benchmark, its age and its known differences of conditions, by a table in which every weight is visible with its reason. Results are grouped by what they measure and against what, a grade from A to D is capped by the kind of sources behind it, and agreement or contradiction between sources moves it. Each grade names the concerns raised and the one measurement of one's own that would settle the question. No model is called. | [`evidence_grading.py`](evidence_grading.py) | selected |
-| A model's reading of the sources | `public-evidence:model-summary` | A model reads what others have published about a candidate, in whatever form it was published, and states in words how far each claim can be trusted and what remains to be measured. | no code yet |  |
+| Grades by visible weights | `public-evidence:graded` | Each reported result is scored on its source, its independence, whether its method was disclosed, its sample, whether its benchmark can still separate alternatives, its age and its known differences of conditions, by a table in which every weight is visible with its reason. Results are grouped by what they measure and against what, a grade from A to D is capped by the kind of sources behind it, and agreement or contradiction between sources moves it. Each grade names the concerns raised and the one measurement of one's own that would settle the question. No model is called. | [`evidence_grading.py`](evidence_grading.py) | selected |
+| A model's reading of the sources | `public-evidence:model-summary` | A model reads what others have published about an alternative, in whatever form it was published, and states in words how far each claim can be trusted and what remains to be measured. | no code yet |  |
 
 ## Metrics
 

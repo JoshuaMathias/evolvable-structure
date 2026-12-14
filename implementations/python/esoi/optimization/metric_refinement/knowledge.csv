@@ -1,0 +1,4 @@
+knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
+k-metric-refinement-1,"A measure used as a target drifts from what it stood for, so a metric is held to its intent owner's judgement again after implementations have been optimized on it.",theory,Goodhart 1975; Campbell 1979,metric-refinement,active,,2026-12-14,
+k-metric-refinement-2,"The intent owner chooses the metric implementations of the intent's solutions, and metric recursion stops at the owner's own rating.",assumption,Chosen by the author; principle 4 in the skill,metric-refinement,active,,2026-12-14,
+k-metric-refinement-3,"Metrics can also be solutions, refined over time with alternative implementations, including versions of their cases.",assumption,Chosen by the author; the Metric definition in the skill,metric-refinement,active,,2026-12-14,
