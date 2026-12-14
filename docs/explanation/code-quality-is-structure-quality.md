@@ -10,7 +10,7 @@ a person or an agent knows where to cut.
 The incidents are generic shapes, seen in more than one repository:
 
 - a package tree that grew to about a thousand files in one folder;
-- a list of 74 solution records whose code held 33 functions over 150 lines;
+- a list of 74 solution specifications whose code held 33 functions over 150 lines;
 - a merge that stripped interfaces, so a family of arms implemented none of the solution's methods;
 - a library that came to name its one consumer;
 - the same due-date arithmetic written out in six places;
@@ -31,7 +31,7 @@ Line and file limits catch the first two. None of them sees the rest, because th
 | Public surface | 0.05 | the share of a solution's exported names that another solution uses, and the share of each used Protocol's members that a caller uses |
 
 Each dimension's parts are joined by a geometric mean, so one part that fails outright pulls its dimension down instead of being averaged away. The
-dimensions are joined by the weights above, fixed before any alternative is scored. A dimension that a project gives nothing to measure (no records,
+dimensions are joined by the weights above, fixed before any alternative is scored. A dimension that a project gives nothing to measure (no specifications,
 no solution with two arms) is reported as not measured and left out of the mean, with the weight measured stated, so a missing dimension is never
 counted as perfect.
 
@@ -132,7 +132,7 @@ runner folder into 4 groups; it was narrowed to the layer reading above after it
 
 Every stage reports the same number.
 
-1. **Static.** Free, seconds, no model: the AST and the records.
+1. **Static.** Free, seconds, no model: the AST and the specifications.
 2. **History.** Free: `git log --name-only` over a bounded window, with a minimum support and confidence, finds files in different solutions that
    always change together without an import joining them. That is esoi's own problem of a change missed, measured instead of guessed.
 3. **Expert review.** Paid and rare: an expert model reads an outline and judges the scoping against labelled cases. It is specified and costed, and runs
@@ -146,7 +146,7 @@ A consumer builds on it with `[builds_on]`, tightens the budgets and adds its ow
 
 A merge, a split, an adoption, an interface change and a moved module each change the structure, so each is measured like any alternative: the number
 before and after (`esoi structure-quality --compare <before> <after>`), the offenders fixed and introduced, and the per-solution deltas. The change is kept only
-when the number holds or rises, and when it falls the commit says what the number does not see. The standard that shows this rule when solution records or
+when the number holds or rises, and when it falls the commit says what the number does not see. The standard that shows this rule when solution specifications or
 interfaces are edited is `esoi/standards/restructure-by-structure-quality.md`.
 
 ### The scorer against real histories (2026-11-05, stage 1, flow measured)
@@ -163,7 +163,7 @@ mixed unrelated work; they are replaced below.
 | Runner: a flat layout moved into five containers | one commit | up | 0.750 to 0.774 | 0.767 to 0.780 | 0.754 to 0.756 | yes, narrowly: up by 0.002, which is the edge of what counts as flat |
 | Runner: its own due and order arithmetic replaced by calls to a library's solutions | one commit | up | 0.801 to 0.802 | 0.803 to 0.803 | 0.797 to 0.797 | no: flat. The removed code was a parallel implementation that shared no 30-token window with the library, so token windows cannot see it |
 | Runner: an ordering arm composes the library's arm and keeps only its own rules | one commit | up | 0.802 to 0.802 | 0.803 to 0.803 | 0.797 to 0.797 | no: flat, for the same reason |
-| Hub: records moved into five containers, code left in place | one commit | up | 0.650 to 0.603 | 0.691 to 0.622 | 0.680 to 0.619 | no, debatable: only the records moved, so the code the number reads got no better |
+| Hub: specifications moved into five containers, code left in place | one commit | up | 0.650 to 0.603 | 0.691 to 0.622 | 0.680 to 0.619 | no, debatable: only the specifications moved, so the code the number reads got no better |
 | Hub: all code moved beneath the solution it implements | one commit | up | 0.641 to 0.797 | 0.666 to 0.857 | 0.665 to 0.853 | yes |
 | This library: a flat package moved into four containers | one commit | up | 0.574 to 0.674 | 0.623 to 0.741 | 0.623 to 0.741 | yes (case `SQ-025`) |
 
@@ -192,7 +192,7 @@ another is clean when it lands on that unit's declared entry, or on the shared k
 into a module that is neither. The evidence of an entry is what the project already declares:
 
 - the unit's `interface.py` (a Protocol is the declared entry of a solution) and the unit's own `__init__.py`, for the names it names;
-- the module an `implementations.csv` record names in its `artifacts` (the entry call's code), and a module that declares a `@solution` or `@implementation`;
+- the module an `implementations.csv` specification names in its `artifacts` (the entry call's code), and a module that declares a `@solution` or `@implementation`;
 - a name that a project's front door re-exports **only when the name resolves to one of the above**.
 
 A project's front door is its public API module: a file called `api.py`, or the top package's `__init__.py` when that folder is not itself a solution's.

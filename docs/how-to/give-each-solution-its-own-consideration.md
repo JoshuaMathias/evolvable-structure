@@ -1,9 +1,9 @@
 # Give each solution its own consideration
 
-Why this exists: a solution is an area that deserves its own depth of focus, and its records are its durable memory. One broad pass
+Why this exists: a solution is an area that deserves its own depth of focus, and its specifications are its durable memory. One broad pass
 of AI that judges a change or an outside candidate across a whole project reads none of them, and can rate strongest a candidate
 whose arm already lost on the solution's own cases. The fix is one pass per relevant solution, each given a prompt that the
-solution's network of records forms, with nothing written per solution.
+solution's network of specifications forms, with nothing written per solution.
 
 ## One solution's prompt
 
@@ -45,7 +45,7 @@ from esoi.understanding.solution_consideration import fan_out, solution_prompt
 from esoi.understanding.spec_search import spec_index
 
 cfg = config.load(".")
-network = solution_prompt.load(cfg)                 # records, results, evidence and declared finding files, read once
+network = solution_prompt.load(cfg)                 # specifications, results, evidence and declared finding files, read once
 found = fan_out.consider(network, spec_index.build(cfg), "the change or candidate")
 for item in found["prompts"]:
     run_one_pass(item["text"])                      # your model call
@@ -56,7 +56,7 @@ for item in found["prompts"]:
 Which knowledge bears on a pass depends on the request, so the prompt holds the solution's stable part and its knowledge items come
 back beside it as candidates (`--knowledge candidates`, the default; `--json` shows them). Pick the ones that bear with your own
 retrieval (or `knowledge.select(items, task)`), and append them; `--knowledge ranked` writes all of them in, in a fixed order, when
-there is no retriever. The records and commands are in [knowledge records](../reference/knowledge-records.md).
+there is no retriever. The specifications and commands are in [knowledge records](../reference/knowledge-specs.md).
 
 ## Let findings and candidates join the prompt
 
@@ -74,15 +74,15 @@ candidate = "candidate"     # a candidate that names an implementation also reac
 across several), and that a row about a solution with recorded results cites them (the results log's name in its text, or a
 `results` column).
 
-CSV files kept in a solution's own records folder that are not record files (priors, a local registry) join its prompt with no
+CSV files kept in a solution's own specifications folder that are not specification files (priors, a local registry) join its prompt with no
 declaration.
 
 ## Measure it
 
-`esoi run solution_consideration --impl network_tiered` checks that the deciding records reach the pass on a synthetic repository
-shaped like the incident above and on this repository's records; `definition_only` is the baseline of the solution's record alone.
+`esoi run solution_consideration --impl network_tiered` checks that the deciding specifications reach the pass on a synthetic repository
+shaped like the incident above and on this repository's specifications; `definition_only` is the baseline of the solution's specification alone.
 `esoi run consideration_verdicts --impl network_prompt_model` is the paid stage: a cheap model gives a verdict on a matter whose
-deciding record is held only in the network, once with the network prompt and once with the record alone (`record_alone_model`).
+deciding specification is held only in the network, once with the network prompt and once with the specification alone (`spec_alone_model`).
 `esoi run solution_relevance --impl lexical_index` scores the classification on cases mined from git history and written by hand:
 each case is graded by its F2 score (recall weighs four times precision) and passes when no needed solution is missed;
 `model_classifier` and `lexical_then_model` are the cheap-model arms. Model arms need `ESOI_MODEL_COMMAND` and `ESOI_MODEL`

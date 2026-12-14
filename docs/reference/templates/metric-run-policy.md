@@ -2,7 +2,7 @@
 
 # When metrics are run (policy template)
 
-A Metric is what gets run, and when to run it is itself a solution: it has a problem, ideals, alternative implementations and a metric of its own. Record yours as a small ESOI network that the repository's other records link to. Nothing here adds a field to the intent template: timing is not a field of the Metric template (name, purpose, record, limitations), so it lives in the solution that governs the metrics.
+A Metric is what gets run, and when to run it is itself a solution: it has a problem, ideals, alternative implementations and a metric of its own. Record yours as a small ESOI network that the repository's other specs link to. Nothing here adds a field to the intent template: timing is not a field of the Metric template (name, purpose, record, limitations), so it lives in the solution that governs the metrics.
 
 Read [when-metrics-are-run.md](../../explanation/when-metrics-are-run.md) first.
 
@@ -38,7 +38,7 @@ For this policy: Which Metric records it governs, and which runs it deliberately
 
 ### Approach
 
-_An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.)_
+_An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever specs are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.)_
 
 <!-- your answer -->
 
@@ -151,7 +151,7 @@ Most repositories combine them: cheap offline runs of the part you changed while
 
 ## 4. The metric runs this policy governs
 
-One row per Metric record the policy governs, in the repository's own records (the header is in [record-headers/metric_runs.csv](record-headers/metric_runs.csv)).
+One row per Metric spec the policy governs, in the repository's own specs (the header is in [spec-headers/metric_runs.csv](spec-headers/metric_runs.csv)).
 
 | metric_id | arm | trigger | stages | call_budget | cost_estimate | approver | stale_when |
 |---|---|---|---|---|---|---|---|
@@ -165,7 +165,7 @@ One row per Metric record the policy governs, in the repository's own records (t
 
 ## 5. Link it up
 
-- On the policy's solution record, list the governed metrics in `governs_metric_ids`.
-- On each governed Metric record, name the policy in `run_policy_ids`. The two must agree.
+- On the policy's solution spec, list the governed metrics in `governs_metric_ids`.
+- On each governed Metric spec, name the policy in `run_policy_ids`. The two must agree.
 - Give the policy's own solution a Metric (copy [metric.md](metric.md)): for example the share of decisions that were backed by a current result, and the spend per decision.
 - Link the policy's problems and ideals to the intent's own with `parent_problem_ids` and `parent_ideal_ids` where they elaborate one.

@@ -8,7 +8,7 @@ from esoi.runtime.implementation_selection.declare import implementation
 from esoi.understanding.interface import Understanding
 from esoi.understanding.the_standard.interface import TheStandard
 from esoi.understanding.esoi_for_ai.interface import EsoiForAi
-from esoi.understanding.readable_records.interface import ReadableRecording
+from esoi.understanding.readable_specs.interface import ReadableSpecs
 from esoi.understanding.specification_correction.interface import SpecificationCorrecting
 from esoi.understanding.review_tracker.interface import ReviewTracking
 from esoi.understanding.remote_copy_sync.interface import RemoteCopySyncing
@@ -24,7 +24,7 @@ class UnderstandingFlow:
 
     the_standard: Lazy[TheStandard]
     esoi_for_ai: Lazy[EsoiForAi]
-    readable_records: Lazy[ReadableRecording]
+    readable_specs: Lazy[ReadableSpecs]
     specification_correction: Lazy[SpecificationCorrecting]
     review_tracker: Lazy[ReviewTracking]
     remote_copy: Lazy[RemoteCopySyncing]
@@ -32,11 +32,11 @@ class UnderstandingFlow:
     specification_writing: Lazy[SpecificationWriting]
 
     def review(self, project: str) -> Dict[str, Any]:
-        with intents.session():    # the record folders are found once for the whole review
+        with intents.session():    # the specification folders are found once for the whole review
             report: Dict[str, Any] = {
                 "the-standard": self.the_standard.describe(project),
                 "esoi-for-ai": self.esoi_for_ai.describe(project),
-                "readable-records": self.readable_records.page(project),
+                "readable-specs": self.readable_specs.page(project),
                 "specification-correction": self.specification_correction.pending(project),
                 "review-tracker": self.review_tracker.stale(project),
                 "remote-copy-sync": self.remote_copy.status(project),

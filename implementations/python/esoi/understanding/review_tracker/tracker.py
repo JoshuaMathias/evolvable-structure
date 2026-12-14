@@ -20,7 +20,7 @@ from esoi.optimization.leaderboard import arm_kinds, arm_selection, results_log
 from esoi.optimization.leaderboard.interface import solution_verdicts
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.intents import folders
-from esoi.structure.intent_registry.records import (
+from esoi.structure.intent_registry.specs import (
     PARENT_COLUMNS,
     fields,
     implementation_id,
@@ -46,7 +46,7 @@ POLICY_COLUMNS = ["governs_metric_ids", "run_policy_ids"]
 
 
 def header_union(config: Config, name: str) -> List[str]:
-    """The column names of one record file across every intent folder, first seen first."""
+    """The column names of one specification file across every intent folder, first seen first."""
     seen: Dict[str, None] = {}
     for _, folder in folders(config):
         path = folder / name
@@ -57,8 +57,8 @@ def header_union(config: Config, name: str) -> List[str]:
 
 
 def extras(config: Config) -> Dict[str, List[str]]:
-    """Extra record columns each tab carries after its key: the repository's own (``tracker_extra`` in the
-    configuration) and the parent-link columns (``parent_problem_ids`` ...) when the record file has them."""
+    """Extra specification columns each tab carries after its key: the repository's own (``tracker_extra`` in the
+    configuration) and the parent-link columns (``parent_problem_ids`` ...) when the specification file has them."""
     out: Dict[str, List[str]] = {}
     for tab in TABS:
         names = list(config.tracker_extra.get(tab, []))
@@ -158,7 +158,7 @@ class Sources:
     table: Optional[Table]
     results: Dict[tuple, Row]
     verdicts: Dict[str, Row]
-    impl_records: Dict[str, Row]
+    impl_specs: Dict[str, Row]
     metric_by_id: Dict[str, Row]
     sol_by_id: Dict[str, Row]
     by_solution: Dict[str, List[str]]
@@ -210,7 +210,7 @@ def implementation_rows(src: Sources, s: Row, comp: str, chosen_impl: str) -> Tu
     rows, impl_ids, selected_id = [], [], ""
     chosen = selected_path(src.config, s, src.table)
     entries = ids(s.get("implementations", ""))
-    claimed, _ = match_implementations(sid, entries, {i: r for i, r in src.impl_records.items() if r.get("solution_id") == sid})
+    claimed, _ = match_implementations(sid, entries, {i: r for i, r in src.impl_specs.items() if r.get("solution_id") == sid})
     for path in entries:
         iid = claimed.get(path) or implementation_id(sid, path)
         impl_ids.append(iid)
@@ -223,7 +223,7 @@ def implementation_rows(src: Sources, s: Row, comp: str, chosen_impl: str) -> Tu
 
 def implementation_row(src: Sources, sid: str, path: str, iid: str, is_sel: bool, res) -> Row:
     """The tracker row of one implementation of a solution."""
-    rec = src.impl_records.get(iid, {})
+    rec = src.impl_specs.get(iid, {})
     return {
         "implementation_id": iid, "solution_id": sid, "filepath": path,
         **{k: rec.get(k, "") for k in src.extra["implementations"]},
@@ -324,7 +324,7 @@ def principle_row(p: Row) -> Row:
 
 
 def build(config: Config, registry: Registry, template=None) -> Dict[str, List[Row]]:
-    """The five tabs, from the first-class records (problems, ideals, solutions, implementations, metrics)."""
+    """The five tabs, from the first-class specifications (problems, ideals, solutions, implementations, metrics)."""
     src = load_sources(config, registry, template)
     sol_rows, impls, metric_users = solution_and_implementation_rows(src)
     return {"problems": problem_rows(src), "solutions": sol_rows, "implementations": impls,

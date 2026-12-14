@@ -19,7 +19,7 @@ One small file per standard in `docs/standards/`. These header lines make it tak
 ```
 
 A file without Tags, Paths and Rule is skipped, so a repository adopts the convention one standard at a time. Each tag is
-a row of `docs/standards/tags.csv` naming the problem in the repository's records it mitigates, so a tag is a handle on a
+a row of `docs/standards/tags.csv` naming the problem in the repository's specifications it mitigates, so a tag is a handle on a
 risk and never a topic.
 
 ## Match reliably: path, content, then task words
@@ -39,7 +39,7 @@ The field that makes tag matching work is the tag's row in `docs/standards/tags.
 | Column | Holds | Used for |
 |---|---|---|
 | `tag` | kebab-case name of the risk | the handle standards list under `Tags:` |
-| `mitigates` | id of the problem in the repository's records | keeps a tag a risk and never a topic |
+| `mitigates` | id of the problem in the repository's specifications | keeps a tag a risk and never a topic |
 | `meaning` | one sentence starting "Risk of ... because ..." | what the tag protects, in the words of the failure |
 | `keywords` | `;`-separated task-language words and synonyms | `for-task` matching before code exists |
 

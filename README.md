@@ -2,7 +2,7 @@
 
 ESOI is a framework that ensure every aspect of your ideas or code can measurably improve over time, while maintaining "evolvable structure." You declare a solution interface, implement alternatives, run them on metrics, and the esoi library ensures the best implementation is what's used at any given time.
 
-The same records (problems, ideals, solutions, implementations, metrics) work for code, business, and life.
+The same specifications (problems, ideals, solutions, implementations, metrics) work for code, business, and life.
 
 ![ESOI at a glance: an intent holds a problem, an ideal, a solution, its implementations and the metric that picks the best one](docs/assets/esoi-structure.svg)
 
@@ -98,21 +98,21 @@ def greet(name: str) -> str: ...
 def plain(name: str) -> str:
     return f"Hello, {name}!"
 
-greet("Ada")                                 # call: runs the project default (the records' "selected")
+greet("Ada")                                 # call: runs the project default (the specifications' "selected")
 greet("Ada", using="plain")                  # or by name for one call; `with override(...)` for a block
 ```
 
-Sync the records, measure the implementation and promote the winner:
+Sync the specifications, measure the implementation and promote the winner:
 
 ```bash
-esoi records sync                                # the records follow your declaration
+esoi records sync                                # the specifications follow your declaration
 esoi run greet_a_person --impl plain --record    # measure it beside the others
 esoi select --promote                            # promote the winner of its own metric (or print the proposal)
 ```
 
-Every folder that holds records also has a generated `RECORDS.md`: each record as a page with links to the records it connects to. Edit a field there
+Every folder that holds specifications also has a generated `SPECS.md`: each specification as a page with links to the specifications it connects to. Edit a field there
 (on GitHub or locally), run `esoi records apply`, and the change is written into the CSV file; `esoi check` reports an edit not yet applied. Find any
-record with `esoi records where ID`. See [Edit the records where you work](docs/explanation/edit-the-records-where-you-work.md).
+specification with `esoi records where ID`. See [Edit the specifications where you work](docs/explanation/edit-the-specs-where-you-work.md).
 
 The selection table is the advanced layer underneath, for a project that wants every choice as data.
 
@@ -128,9 +128,9 @@ its core; Google Sheets sync is an optional extra (`esoi[sheets]`).
 | [`skill/`](skill/) | The author's `evolvable-structure` skill as a self-contained folder and Claude Code plugin, generated from his own skill |
 | [`implementations/python/`](implementations/python/) | The `esoi` package and command (`pip install esoi`): checks, measuring, a leaderboard, a review tracker |
 | [`examples/`](examples/) | Repositories that adopted ESOI, as short testimonials |
-| [`esoi/`](esoi/) | ESOI applied to this repository: its top intent and its records |
-| [Edit the records where you work](docs/explanation/edit-the-records-where-you-work.md) | Where the records are, how to edit them on GitHub (`RECORDS.md`, then `esoi records apply`), and how to keep a copy in another system in step |
-| [Records beside the code](docs/reference/records-beside-code.md) | The standard for keeping each solution's records in the folder that holds its code, with a generated README in each |
+| [`esoi/`](esoi/) | ESOI applied to this repository: its top intent and its specifications |
+| [Edit the specifications where you work](docs/explanation/edit-the-specs-where-you-work.md) | Where the specifications are, how to edit them on GitHub (`SPECS.md`, then `esoi records apply`), and how to keep a copy in another system in step |
+| [Specifications beside the code](docs/reference/specs-beside-code.md) | The standard for keeping each solution's specifications in the folder that holds its code, with a generated README in each |
 
 ## Contributing and licence
 

@@ -9,13 +9,13 @@ the one stored by the last check, the group is not run: the problem lines it ret
 The kinds, and what files each one holds (every repository file belongs to exactly one of the file kinds):
 
 * ``tree``: the list of the repository's files (names only), which a rule reads when it asks what exists or which component owns a file.
-* ``records``: the record tables (``intent.csv``, ``problems.csv``, ``solutions.csv``, ``components.csv``, ``waivers.csv`` and the other
+* ``records``: the specification tables (``intent.csv``, ``problems.csv``, ``solutions.csv``, ``components.csv``, ``waivers.csv`` and the other
   tables of an intent folder) and every CSV inside the structure folder or the package.
 * ``code``: every Python file.
 * ``results``: every other table or data file (CSV, JSON, YAML, logs): the results log, ratings, cases, corrections and evidence.
 * ``docs``: every other file: documents, generated pages, diagrams, skill copies, templates.
 * ``config``: ``esoi.toml``, ``pyproject.toml``, the configuration the check was given, the esoi version and the source of the check
-  itself (this package and the record reader). Every group has it, declared or not.
+  itself (this package and the specification reader). Every group has it, declared or not.
 * ``git``: the commit, the refs and the working tree's status, for rules that read history or staleness.
 * ``env``: the day (expirations), the Python version and the esoi version.
 * ``chain``: the libraries an entry check imports beyond the repository (parent hubs), by file, size and time.
@@ -42,7 +42,7 @@ FILE_KINDS = ("records", "code", "results", "docs", "config")
 KINDS = ("tree", *FILE_KINDS, "git", "env", "chain")
 STORE = "groups.json"
 VERSION = 1
-RECORD_NAMES = {"intent.csv", "problems.csv", "ideals.csv", "solutions.csv", "implementations.csv", "metrics.csv", "components.csv",
+SPEC_NAMES = {"intent.csv", "problems.csv", "ideals.csv", "solutions.csv", "implementations.csv", "metrics.csv", "components.csv",
                 "waivers.csv", "principles.csv", "knowledge.csv", "circumstances.csv", "milestone_work.csv"}
 DATA_SUFFIXES = {".csv", ".json", ".jsonl", ".tsv", ".log", ".yaml", ".yml", ".lock"}
 CONFIG_NAMES = {"esoi.toml", "pyproject.toml"}
@@ -60,13 +60,13 @@ def kind_of(rel: str, config) -> str:
     if suffix == ".csv":
         structure = config.structure_dir.rstrip("/") + "/"
         package = (config.package_dir or "").rstrip("/") + "/"
-        if name in RECORD_NAMES or rel.startswith(structure) or (package != "/" and rel.startswith(package)):
+        if name in SPEC_NAMES or rel.startswith(structure) or (package != "/" and rel.startswith(package)):
             return "records"
     return "results" if suffix in DATA_SUFFIXES else "docs"
 
 
 def library_digest() -> str:
-    """The text of the check's own source (the rules and the record reader): a changed rule never reuses an old result."""
+    """The text of the check's own source (the rules and the specification reader): a changed rule never reuses an old result."""
     import esoi
     root = Path(esoi.__file__).resolve().parent
     digest = hashlib.sha1(getattr(esoi, "__version__", "").encode())

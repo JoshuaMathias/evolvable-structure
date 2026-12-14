@@ -1,12 +1,12 @@
-"""Declarations in code, read without importing it, and kept in step with the records.
+"""Declarations in code, read without importing it, and kept in step with the specifications.
 
 ``esoi.runtime.implementation_selection.declare`` lets code declare a solution (``@solution("id")``) and its alternatives (``@implementation("id",
-"name")``, or ``register("id", "name", target)`` for another package's class). The records still hold the rest of the
+"name")``, or ``register("id", "name", target)`` for another package's class). The specifications still hold the rest of the
 intent (problem, ideal, metric, the human text), so the two must agree. This module is the bridge, and it derives
 instead of asking for a second copy:
 
 * ``scan`` reads the declarations from the source files of the measured code (``code_paths``) with ``ast``;
-* ``drift`` reports what the code declares and the records lack (rule S30), so a new alternative cannot ship unrecorded;
+* ``drift`` reports what the code declares and the specifications lack (rule S30), so a new alternative cannot ship unrecorded;
 * ``sync`` writes the missing rows, filling only what the code knows (the id, the file, the signature as the solution's
   parameters and outputs, the docstring as its purpose) and never overwriting a cell a person wrote. The text only a
   person can write stays empty, and ``esoi check`` names it.
@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from esoi.structure.intent_registry import artifacts, intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
-from esoi.structure.intent_registry.records import TEMPLATE_DATA, fields, load_template
+from esoi.structure.intent_registry.specs import TEMPLATE_DATA, fields, load_template
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.tables import ids, read_csv, read_header, write_csv
 
@@ -201,44 +201,44 @@ def scan(config: Config, files: Optional[List[str]] = None) -> Declared:
     return out
 
 
-def record_of(decl: ImplementationDecl, sid: str, records, declared: Declared):
-    """The implementation record of a declared implementation: the one with its id, else (a record whose id follows no pattern) the only one
+def spec_of(decl: ImplementationDecl, sid: str, spec_rows, declared: Declared):
+    """The implementation specification of a declared implementation: the one with its id, else (a specification whose id follows no pattern) the only one
     whose path is the declaring file when it is also the only declaration there. None when there is none."""
-    record = records.get(decl.implementation_id)
-    if record is None:
-        alone = [r for r in records.values() if r.get("solution_id") == sid and (artifacts.code_of(r)).strip() == decl.file]
+    spec_row = spec_rows.get(decl.implementation_id)
+    if spec_row is None:
+        alone = [r for r in spec_rows.values() if r.get("solution_id") == sid and (artifacts.code_of(r)).strip() == decl.file]
         siblings = [d for (s, _), d in declared.implementations.items() if s == sid and d.file == decl.file]
-        record = alone[0] if len(alone) == 1 and len(siblings) == 1 else None
-    return record
+        spec_row = alone[0] if len(alone) == 1 and len(siblings) == 1 else None
+    return spec_row
 
 
-def implementation_drift(decl: ImplementationDecl, sid: str, name: str, records, solutions, declared: Declared) -> List[str]:
-    """S30 lines for one declared implementation: its solution is known, its record exists, and the record points at the declaring file."""
+def implementation_drift(decl: ImplementationDecl, sid: str, name: str, spec_rows, solutions, declared: Declared) -> List[str]:
+    """S30 lines for one declared implementation: its solution is known, its specification exists, and the specification points at the declaring file."""
     if sid not in solutions and sid not in declared.solutions and not sid.startswith("@"):
         return [f"S30 {sid}:{name}: declared at {decl.file}:{decl.line} for a solution that is neither declared "
                 "nor in solutions.csv"]
-    record = record_of(decl, sid, records, declared)
-    if record is None:
+    spec_row = spec_of(decl, sid, spec_rows, declared)
+    if spec_row is None:
         return [f"S30 {decl.implementation_id}: declared at {decl.file}:{decl.line} but implementations.csv has no "
-                "such record (`esoi records sync` writes it)"]
-    if (artifacts.code_of(record)).strip().split("::")[0] != decl.file and decl.line:
-        return [f"S30 {decl.implementation_id}: declared in {decl.file} but its record's `artifacts` says "
-                f"{(record.get('filepath') or '').strip() or 'nothing'} (`esoi records sync` adds the code to the artifacts; "
+                "such specification (`esoi specs sync` writes it)"]
+    if (artifacts.code_of(spec_row)).strip().split("::")[0] != decl.file and decl.line:
+        return [f"S30 {decl.implementation_id}: declared in {decl.file} but its specification's `artifacts` says "
+                f"{(spec_row.get('filepath') or '').strip() or 'nothing'} (`esoi specs sync` adds the code to the artifacts; "
                 "a wrong one is yours to correct)"]
     return []
 
 
 def drift(config: Config, registry: Registry, declared: Declared) -> List[str]:
-    """What the code declares and the records do not say, as S30 lines."""
+    """What the code declares and the specifications do not say, as S30 lines."""
     solutions = {r.get("solution_id", "") for r in registry.every_solution()}
-    records = {r.get("implementation_id", ""): r for r in registry.implementations}
+    spec_rows = {r.get("implementation_id", ""): r for r in registry.implementations}
     bad: List[str] = []
     for sid, decl in sorted(declared.solutions.items()):
         if sid not in solutions:
             bad.append(f"S30 {sid}: declared at {decl.file}:{decl.line} but no solutions.csv row has that solution_id "
-                       "(`esoi records sync` writes it)")
+                       "(`esoi specs sync` writes it)")
     for (sid, name), decl in sorted(declared.implementations.items()):
-        bad += implementation_drift(decl, sid, name, records, solutions, declared)
+        bad += implementation_drift(decl, sid, name, spec_rows, solutions, declared)
     return bad
 
 
@@ -267,15 +267,15 @@ def blank(columns: List[str], **given: str) -> Dict[str, str]:
 
 
 def code_home(config: Config, default: Path, file: str) -> Path:
-    """The folder a new record about the code in ``file`` is written to: the nearest folder beside the code that holds it
-    (records kept beside the code), else ``default`` (the intent folder)."""
+    """The folder a new specification about the code in ``file`` is written to: the nearest folder beside the code that holds it
+    (specifications kept beside the code), else ``default`` (the intent folder)."""
     path = (config.root / file).resolve()
     near = [f for f in intents.beside_folders(config) if f.resolve() == path.parent or f.resolve() in path.parents]
     return max(near, key=lambda f: len(f.parts)) if near else default
 
 
 def holder(config: Config, default: Path, name: str, key: str, ident: str) -> Path:
-    """The folder whose ``name`` file holds the record ``ident`` (``default`` when none does)."""
+    """The folder whose ``name`` file holds the specification ``ident`` (``default`` when none does)."""
     for _, folder in intents.folders(config):
         if any(r.get(key, "") == ident for r in read_csv(folder / name)):
             return folder
@@ -304,7 +304,7 @@ class HeldTables:
 
 
 def add_solution(config: Config, default: Path, tables: HeldTables, sid: str, decl: SolutionDecl, declared: Declared) -> str:
-    """Add the row of a declared solution the records lack; returns the line describing it."""
+    """Add the row of a declared solution the specifications lack; returns the line describing it."""
     names = sorted(n for s, n in declared.implementations if s == sid)
     t = tables.of(code_home(config, default, decl.file))
     row = blank(t["sc"], solution_id=sid, name=title(decl.name or sid), purpose=decl.purpose,
@@ -315,18 +315,18 @@ def add_solution(config: Config, default: Path, tables: HeldTables, sid: str, de
     return f"solutions.csv: add {sid} (from {decl.file}:{decl.line})"
 
 
-def sync_implementation(config: Config, default: Path, tables: HeldTables, sid: str, decl: ImplementationDecl, known_records: set) -> List[str]:
-    """Add the record of a declared implementation the records lack, or add the code to the artifacts of the one they have."""
-    if decl.implementation_id not in known_records:
+def sync_implementation(config: Config, default: Path, tables: HeldTables, sid: str, decl: ImplementationDecl, known_specs: set) -> List[str]:
+    """Add the specification of a declared implementation the specifications lack, or add the code to the artifacts of the one they have."""
+    if decl.implementation_id not in known_specs:
         t = tables.of(code_home(config, default, decl.file))
         t["ir"].append(blank(t["ic"], implementation_id=decl.implementation_id, solution_id=sid, artifacts=decl.file,
                              name=title(decl.name), description=decl.purpose))
         t["changed"] = True
         return [f"implementations.csv: add {decl.implementation_id} (from {decl.file}:{decl.line})"]
     t = tables.of(holder(config, default, "implementations.csv", "implementation_id", decl.implementation_id))
-    record = next((r for r in t["ir"] if r.get("implementation_id") == decl.implementation_id), None)
-    if record is not None and "artifacts" in record and not artifacts.code_reference(record["artifacts"]):
-        record["artifacts"] = artifacts.add(record["artifacts"], decl.file)
+    spec_row = next((r for r in t["ir"] if r.get("implementation_id") == decl.implementation_id), None)
+    if spec_row is not None and "artifacts" in spec_row and not artifacts.code_reference(spec_row["artifacts"]):
+        spec_row["artifacts"] = artifacts.add(spec_row["artifacts"], decl.file)
         t["changed"] = True
         return [f"implementations.csv: add the code of {decl.implementation_id} to its artifacts"]
     return []
@@ -347,21 +347,21 @@ def list_in_solution(config: Config, default: Path, tables: HeldTables, sid: str
 
 def sync(config: Config, registry: Registry, declared: Declared, intent_id: Optional[str] = None,
          apply: bool = True) -> List[str]:
-    """Write the solution rows and implementation records the code declares and the records lack, into the folder of
-    ``intent_id`` (default the top intent), or beside the code when the records are kept there (each new row goes to the nearest
+    """Write the solution rows and implementation specifications the code declares and the specifications lack, into the folder of
+    ``intent_id`` (default the top intent), or beside the code when the specifications are kept there (each new row goes to the nearest
     folder beside the declaring file). Only cells the code knows are filled; a cell with text is never touched. A row that
     already exists is completed in the folder that holds it. Returns what changed, one line each (and writes nothing when
     ``apply`` is false)."""
     default = intent_folder(config, intent_id)
     tables = HeldTables(load_template(TEMPLATE_DATA))
     known_solutions = {r.get("solution_id", "") for r in registry.every_solution()}
-    known_records = {r.get("implementation_id", "") for r in registry.implementations}
+    known_specs = {r.get("implementation_id", "") for r in registry.implementations}
     done: List[str] = []
     for sid, decl in sorted(declared.solutions.items()):
         if sid not in known_solutions:
             done.append(add_solution(config, default, tables, sid, decl, declared))
     for (sid, name), decl in sorted(declared.implementations.items()):
-        done += sync_implementation(config, default, tables, sid, decl, known_records)
+        done += sync_implementation(config, default, tables, sid, decl, known_specs)
         done += list_in_solution(config, default, tables, sid, name, decl)
     if apply:
         tables.write()

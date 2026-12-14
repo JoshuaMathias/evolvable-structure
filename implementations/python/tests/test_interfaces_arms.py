@@ -1,4 +1,4 @@
-"""The arms of esoi's own interfaces reach the modules the records say they build on; nothing here calls a model or the network."""
+"""The arms of esoi's own interfaces reach the modules the specifications say they build on; nothing here calls a model or the network."""
 from esoi.optimization.keep_metric_record.interface import LibraryModules
 from esoi.optimization.measurement_harness.interface import ComponentHarness
 from esoi.understanding.the_standard import scaffold

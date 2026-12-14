@@ -252,8 +252,8 @@
  {
   "id": "SFC-012",
   "kind": "sync",
-  "area": "a record whose path names another file stays flagged for a person to correct",
-  "description": "a record whose path names another file stays flagged for a person to correct",
+  "area": "a specification whose path names another file stays flagged for a person to correct",
+  "description": "a specification whose path names another file stays flagged for a person to correct",
   "args": {
    "edits": [
     {

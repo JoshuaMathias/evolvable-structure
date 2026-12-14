@@ -1,4 +1,4 @@
-"""BASELINE: the records kept by hand. The code is never read, so a declared alternative nobody recorded is not noticed,
+"""BASELINE: the specifications kept by hand. The code is never read, so a declared alternative nobody recorded is not noticed,
 nothing is written for it, and a new solution is only a folder name. Zero model calls."""
 
 

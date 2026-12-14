@@ -1,15 +1,15 @@
 # Adopt a solution from a library
 
-Use this when your repository needs a job that a library's ESOI records already define, so you reference the solution instead of copying
-its records. Why this is the form is in [Adopting solutions from a library](../explanation/adopting-solutions-from-a-library.md).
+Use this when your repository needs a job that a library's ESOI specifications already define, so you reference the solution instead of copying
+its specifications. Why this is the form is in [Adopting solutions from a library](../explanation/adopting-solutions-from-a-library.md).
 
-## 1. Choose the kind of record
+## 1. Choose the kind of specification
 
 For each job, ask: would a stranger's use of the library need this?
 
 - Yes, and the library has it: **adopt** (steps 2 to 4).
 - It is the library's job but needs your data: **specialize** (step 5).
-- Only your application has it: **own**. Write full records as usual and stop here.
+- Only your application has it: **own**. Write full specifications as usual and stop here.
 
 ## 2. Name the library
 
@@ -54,7 +54,7 @@ so your arm is scored on the library's cases plus your own, in one number.
 
 ## 5. Specialize, when the library's solution needs your data
 
-Write a full record in your own `solutions.csv` with a short vision of what your data adds, scope the role (`out_of_scope`, `delegates_to`
+Write a full specification in your own `solutions.csv` with a short vision of what your data adds, scope the role (`out_of_scope`, `delegates_to`
 naming the adopted solution), and set `specializes` to the library's solution:
 
 ```csv
@@ -73,5 +73,5 @@ description of it.
 
 ## When an own solution turns out to be general
 
-Propose it to the library's owner as a solution record with its problems and ideals. When the library has it, change your record to an
+Propose it to the library's owner as a solution specification with its problems and ideals. When the library has it, change your specification to an
 adopted one and move your code in as an arm.

@@ -4,7 +4,7 @@ is how the two are measured against each other, and the change is kept only when
 
 Each side is a folder, or a git reference of the repository (a branch, a tag or a commit): a reference is checked out into a temporary worktree that is
 removed afterwards. The files are read through the shared per-file cache (``project.FACTS``), so a file the two sides share is read once and
-the second side costs only what changed. The assessor is passed in by the caller that holds the records (it adds the flow dimension), so this module
+the second side costs only what changed. The assessor is passed in by the caller that holds the specifications (it adds the flow dimension), so this module
 never imports the check that calls it.
 """
 from __future__ import annotations

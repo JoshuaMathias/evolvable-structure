@@ -10,11 +10,11 @@
 
 ## Definition
 
-An experiment is a record, at an intent, of its current effort of focused exploration. It is a research direction: its research
+An experiment is a specification, at an intent, of its current effort of focused exploration. It is a research direction: its research
 question, scope, owners and period. An investigation ([`investigations.csv`](knowledge-search-standard.md)) is one piece of information
 gathering carried out to answer a question (a review of sources, a trial, an observation, an interview), inside an experiment or on its
 own. The `question` of an investigation is a sub-question of the experiment's `research_question`, or the same question. "Research"
-stays the general word for the activity; the record of one piece of it is always an investigation (the owner's choice, 2026-11-10, over
+stays the general word for the activity; the specification of one piece of it is always an investigation (the owner's choice, 2026-11-10, over
 inquiry, study and evidence search; it was `research.csv` before). Unlike an experiment, which may bear on many solutions or none, an
 investigation links to at least one solution (going up the hierarchy when nothing narrower fits; see the standard).
 
@@ -36,10 +36,10 @@ The role is loose on purpose. An experiment may be quantitative or qualitative, 
 intent is thought about, and carries a number only when its question compares alternatives on a metric. Dated 2026-11-10; how to
 run one: [run an experiment](../how-to/run-an-experiment-as-a-trial.md).
 
-## The record
+## The specification
 
-`experiments.csv`, in the records folder of its intent, beside that intent's other records (placement: [records beside the
-code](records-beside-code.md)). An intent with no such file is valid. The fields, with the question each answers
+`experiments.csv`, in the specifications folder of its intent, beside that intent's other specifications (placement: [specifications beside the
+code](specs-beside-code.md)). An intent with no such file is valid. The fields, with the question each answers
 (the wording is the owner's to adjust, and the fields are not part of the specification template, so the template version does not change):
 
 | Field | Question |
@@ -68,7 +68,7 @@ reads them: `running(config, intent_id, owners)` is where attention goes now; `d
 
 ### What `esoi check` says about it
 
-Advice only in this pass. It lists a record missing its research question, start, scope or status; a running or planned experiment with no reevaluation time or
+Advice only in this pass. It lists a specification missing its research question, start, scope or status; a running or planned experiment with no reevaluation time or
 condition; a running one that holds nothing fixed; an ended or reevaluating one with no learned or decision; a link or changed entry
 of an unknown kind; an investigation it names that does not exist; a reevaluation past its time; two running experiments of the same
 person that fix different choices for the same subject, a priority that is not a whole number from 1, and two running experiments of an intent that share a priority.
@@ -84,13 +84,13 @@ different choices for one `subject` (`storage = local` against `storage = remote
 Any AI working on an intent reads its running experiments first (`running`), so that it knows where attention goes, keeps its work
 inside that scope and does not re-decide what is held fixed. At the reevaluation time (`due`) it prompts the reevaluation, which a
 consumer's autopilot or chat surfaces: what was learned, what it changed, continue, change or end. It records the answer in the
-record, proposes the milestone or structure changes for the intent's owner to confirm, and opens the next experiment if there is one.
+specification, proposes the milestone or structure changes for the intent's owner to confirm, and opens the next experiment if there is one.
 
 ## Placement
 
 | Part | Where it sits | Reason |
 |---|---|---|
-| The experiment | `experiments.csv` at its intent | The owner's definition is about the intent; it may span several solutions or none; extend before adding applies to specification types, and this is a records file like knowledge, not a field of the template |
+| The experiment | `experiments.csv` at its intent | The owner's definition is about the intent; it may span several solutions or none; extend before adding applies to specification types, and this is a specification file like knowledge, not a field of the template |
 | Research question, in scope, outside scope | Its own fields | Not in `opportunities` (potentials, not a bounded exploration) |
 | Held fixed, reevaluation | Its own fields | Nothing existing says what is not re-decided for a period |
 | Investigations inside it | `investigations.csv` rows with `experiment_id` | One standard serves a review done for a one-off decision too |
@@ -117,7 +117,7 @@ Two kinds of priority nest:
 - **Solution milestones** order effort inside a solution whose place in the structure is settled: "all effort is either defining the structure or
   reaching the next priority". A milestone is a value of a metric with an end condition.
 - **Experiments** order where attention goes across the intent: which questions and which solutions are in focus now, cutting across any kind of
-  record (a problem, an ideal, a metric, several solutions), and what is not reopened until the reevaluation. `priority` orders an intent's running
+  specification (a problem, an ideal, a metric, several solutions), and what is not reopened until the reevaluation. `priority` orders an intent's running
   experiments.
 
 "Optimize the intent" is the default direction when none is recorded, carried out by the ordinary metric loop (measure the alternatives, promote the
@@ -181,7 +181,7 @@ re-decide, and prompts the look back.
 
 Check an existing feature against the definition: does it say who owns it; what is held fixed for the period; what is outside its scope
 for now; a reevaluation time or condition and a reevaluating state; an outcome that records what was learned, what it changed (with
-record ids), and continue, change or end, with a next experiment; does it fit a qualitative exploration without goals or habits as data;
+specification ids), and continue, change or end, with a next experiment; does it fit a qualitative exploration without goals or habits as data;
 and do the investigations done inside it have a method, items and an applied part, with the knowledge it produced linking back? Where an
 application falls short, the change list is: optional fields for `owners`, `held_fixed`, `outside_scope` and a reevaluation time or
 condition; states `planned`, `running`, `reevaluating`, `ended`; a reevaluation outcome; links to the investigations inside it and to the knowledge

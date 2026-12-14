@@ -202,8 +202,8 @@
  {
   "id": "MRC-014",
   "kind": "slice",
-  "area": "a folder with no records gets no slice",
-  "description": "a folder with no records gets no slice",
+  "area": "a folder with no specifications gets no slice",
+  "description": "a folder with no specifications gets no slice",
   "args": {
    "request": "make the greeting function greet a person by name in the standard form",
    "folder": "bare"
@@ -1308,8 +1308,8 @@
  {
   "id": "MRC-064",
   "kind": "iteration",
-  "area": "a folder with no records pays nothing",
-  "description": "a folder with no records pays nothing",
+  "area": "a folder with no specifications pays nothing",
+  "description": "a folder with no specifications pays nothing",
   "args": {
    "request": "make the greeting function greet a person by name in the standard form",
    "meters": [

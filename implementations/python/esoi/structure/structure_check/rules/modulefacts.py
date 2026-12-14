@@ -5,7 +5,7 @@ of each module (is there a docstring, which package modules does it import, does
 answers all three from a single pass and remembers the answer in ``.esoi_cache/modules.json`` under the repository root,
 keyed by file size and modification time, so a second run only reads the files that changed. A plugin's remembered
 results (``memo``) are also dropped whenever the configuration or any file of the structure folder changes, because a
-plugin can read a record whose header just changed without naming it in its globs. The cache is a pure
+plugin can read a specification whose header just changed without naming it in its globs. The cache is a pure
 accelerator: deleting it changes nothing but the time, ``cache = false`` in the configuration turns it off, and the
 folder is never listed as a repository file.
 """
@@ -122,7 +122,7 @@ class Cache:
 
     def bind(self, fingerprint: str) -> None:
         """Set the fingerprint of this run; the remembered results go when it differs from the one they were stored under (the
-        configuration or a record file changed). A cache built with ``fingerprint=None`` is bound once the run has read its files through ``digest``."""
+        configuration or a specification file changed). A cache built with ``fingerprint=None`` is bound once the run has read its files through ``digest``."""
         self.fingerprint = fingerprint
         if self.stored_fingerprint is not None and self.stored_fingerprint != fingerprint:
             self.memos, self.dirty = {}, True

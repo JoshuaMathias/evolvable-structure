@@ -6,7 +6,7 @@ from conftest import fill_top_intent  # noqa: F401  (the cfg fixture fills the t
 from esoi.structure.intent_registry import config, registry, tables
 from esoi.structure.library_adoption import resolve
 from esoi.structure.structure_check import check
-from esoi.understanding.readable_records import readme
+from esoi.understanding.readable_specs import readme
 
 LIBRARY_SOLUTION = "greet-a-person"
 

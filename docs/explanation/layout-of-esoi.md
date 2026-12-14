@@ -1,12 +1,12 @@
 # Where each part of esoi lives
 
 The top of `implementations/python/esoi/` shows four folders, the public entry points and the registry of the root and the
-containers. Everything else sits beneath the solution it implements, next to the records that describe it.
+containers. Everything else sits beneath the solution it implements, next to the specifications that describe it.
 
 ```
 implementations/python/esoi/
   understanding/     Understanding: how ESOI reaches the people and agents who apply it
-  structure/         Structure: a project's records and code as one true and lean structure
+  structure/         Structure: a project's specifications and code as one true and lean structure
   optimization/      Optimization: running the implementation the evidence shows is best
   runtime/           Runtime: ESOI inside other people's running programs
   apply_esoi.py      the root solution apply-esoi: its interface and its two arms
@@ -16,32 +16,32 @@ implementations/python/esoi/
   solutions.csv implementations.csv metrics.csv problems.csv ideals.csv   the root and the four container solutions
 ```
 
-The top intent's own record is `esoi/intent.csv`; its problems, ideals, solutions, implementations and metrics are the rows in the package
-folder above (the root solution and the four containers), and in each solution's folder below it, because every record lives once, beside the
-code it describes. The `esoi/` folder therefore holds no record file besides `intent.csv`. `esoi records where ID` names the file and row of any
-record, `esoi records show ID` prints it as a document, and each folder's `RECORDS.md` shows and edits all of its records (see
-[the records page reference](../reference/records-page.md)). A person who only reads the wiki starts at [Edit the records where you work](edit-the-records-where-you-work.md).
+The top intent's own specification is `esoi/intent.csv`; its problems, ideals, solutions, implementations and metrics are the rows in the package
+folder above (the root solution and the four containers), and in each solution's folder below it, because every specification lives once, beside the
+code it describes. The `esoi/` folder therefore holds no specification file besides `intent.csv`. `esoi specs where ID` names the file and row of any
+specification, `esoi specs show ID` prints it as a document, and each folder's `SPECS.md` shows and edits all of its specifications (see
+[the specifications page reference](../reference/specs-page.md)). A person who only reads the wiki starts at [Edit the specifications where you work](edit-the-specs-where-you-work.md).
 
 ## The rule
 
 A container folder holds one folder for each of its second-level solutions, an `intent.csv` (the container is a sub-intent of
-the top intent), its own `solutions.csv` and the other record files where they have rows, the generated `README.md` (an intent page lists its children with their kinds; a leaf solution page lists only its implementations) and
+the top intent), its own `solutions.csv` and the other specification files where they have rows, the generated `README.md` (an intent page lists its children with their kinds; a leaf solution page lists only its implementations) and
 `diagram.md`, its `interface.py` (the Protocol of the container, entry `review`) and its `flow.py`, which holds the container's
 arm named by the sub-intent's id (the sub-intent is the implementation of its parent's solution): the order in which it calls its parts, each one a typed `Lazy` need on the part's interface.
 
-A solution's folder holds its records, the generated `README.md`, its `interface.py` (the Protocol the solution declares with
-`@solution`, and the arm it ships) and the code of its arms, beside the records that name them in `artifacts`. A solution that a
+A solution's folder holds its specifications, the generated `README.md`, its `interface.py` (the Protocol the solution declares with
+`@solution`, and the arm it ships) and the code of its arms, beside the specifications that name them in `artifacts`. A solution that a
 second-level solution's selected implementation names in `uses_solution_ids` is a third-level solution and has its own folder
 inside it: `the_standard/the_steps`, `the_standard/skill_distribution`, `esoi_for_ai/esoi_behaviour_judge`,
 `spec_search/word_ranking`, `intent_registry/template_sync`, `intent_registry/specify_from_code`, `measurement_harness/discriminating_cases`,
 `when_metrics_are_run/know_what_a_result_measures` and `when_metrics_are_run/public_evidence`.
 
 - A container's id carries the prefix `esoi-` (`esoi-understanding`, `esoi-structure`, `esoi-optimization`, `esoi-runtime`),
-  because the sub-intent of the same name has the folder and the id of a record may not equal an intent id (rule S29).
+  because the sub-intent of the same name has the folder and the id of a specification may not equal an intent id (rule S29).
 - Each container has a `commands.py` that holds the command-line behaviours of its parts; `__main__.py` only collects them.
 - Helper code that belongs to no arm of its own sits in the lowest folder that all its users share, with a plain name
   (`runtime/assemble_by_name/environment_needs/`, `runtime/assemble_by_name/installation/`).
-- Evaluation components stay in `implementations/python/evaluation/components/`, and a record whose arm lives there stays in the
+- Evaluation components stay in `implementations/python/evaluation/components/`, and a specification whose arm lives there stays in the
   folder of its solution. The fixtures several components share (synthetic repositories, model arms) have one home,
   `implementations/python/evaluation/components/shared_fixtures/`, with `interface.py` as the way in.
 - The rules of Structure Check stay together under `structure/structure_check/rules/`, because Structure Check owns the rule
@@ -68,8 +68,8 @@ code. Modules that were later split into several files keep their first name as 
 | `docs.py` | `understanding/the_standard/docs.py` |
 | `scaffold.py` | `understanding/the_standard/scaffold.py` |
 | `skill.py` | `understanding/the_standard/skill_distribution/skill.py` |
-| `readme.py` | `understanding/readable_records/readme.py` |
-| `diagram.py` | `understanding/readable_records/diagram.py` |
+| `readme.py` | `understanding/readable_specs/readme.py` |
+| `diagram.py` | `understanding/readable_specs/diagram.py` |
 | `tracker.py` | `understanding/review_tracker/tracker.py` |
 | `sheets.py` | `understanding/review_tracker/sheets.py` |
 | `spec_search.py` | `understanding/spec_search/spec_search.py` |
@@ -79,7 +79,7 @@ code. Modules that were later split into several files keep their first name as 
 | `projects.py` | `understanding/local_application_index/projects.py` |
 | `behaviour.py` | `understanding/esoi_for_ai/behaviour.py` |
 | `config.py` | `structure/intent_registry/config.py` |
-| `records.py` | `structure/intent_registry/records.py` |
+| `records.py` | `structure/intent_registry/specs.py` |
 | `registry.py` | `structure/intent_registry/registry.py` |
 | `tables.py` | `structure/intent_registry/tables.py` |
 | `fields.py` | `structure/intent_registry/fields.py` |
@@ -134,9 +134,9 @@ code. Modules that were later split into several files keep their first name as 
 
 ## Why it is shaped this way
 
-Records beside code (`esoi records place --apply`) put each record in the folder of the code its row names, so moving code moves
+Specifications beside code (`esoi specs place --apply`) put each specification in the folder of the code its row names, so moving code moves
 its specification with it. The four containers are the four kinds of change that move a solution's scores: the author or the
-readers (Understanding), the project's own records and code (Structure), new evidence (Optimization) and the programs that embed
+readers (Understanding), the project's own specifications and code (Structure), new evidence (Optimization) and the programs that embed
 the library (Runtime). A reader who opens a solution's folder finds what it is for, how it is measured and what runs it, in one
 place, and the top of the package shows only what an outsider meets first. The `[records] beside_code` and `arm_folders` settings
 of `esoi.toml` list the nested folders.

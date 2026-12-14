@@ -33,7 +33,7 @@ class Scope:
 
 
 def forget() -> None:
-    """Drop what a run remembers (the record folders, the import graphs, the scopes): the next question reads the repository again."""
+    """Drop what a run remembers (the specification folders, the import graphs, the scopes): the next question reads the repository again."""
     WORLDS.clear()
     SCOPES.clear()
     INDEXES.clear()
@@ -41,15 +41,15 @@ def forget() -> None:
 
 def scope_for(config: Config, component: str, impl: str, rule: Optional[str] = None) -> Scope:
     """What the arm measures under the rule (or the one in force), with the fallbacks written down. The scan is kept for the next
-    call and reused while the records and every file it read are unchanged."""
+    call and reused while the specifications and every file it read are unchanged."""
     rule = rule or rule_for(config)
     key = (str(config.root), component, impl, rule)
     kept = SCOPES.get(key)
-    records = signature(config)
-    if kept is not None and kept[0] == (records, file_stats(config, kept[1].closure or ())):
+    specs = signature(config)
+    if kept is not None and kept[0] == (specs, file_stats(config, kept[1].closure or ())):
         return kept[1]
     scope = build_scope(config, component, impl, rule)
-    SCOPES[key] = ((records, file_stats(config, scope.closure or ())), scope)
+    SCOPES[key] = ((specs, file_stats(config, scope.closure or ())), scope)
     return scope
 
 
@@ -65,9 +65,9 @@ def add_ownership(scope: Scope, config: Config, index, solutions, owners) -> Non
     scope.shared_components = {cid for cid, _, sols in index.components if cid in own_ids and sols - set(solutions)}
     scope.own = [(pat, cid) for cid, pats in owners for pat in pats]
     for path in implementation_files(index, solutions):
-        scope.own.append((glob_pattern(path), "the implementation record"))
+        scope.own.append((glob_pattern(path), "the implementation specification"))
     for path in beside_folders(config, index, solutions):
-        scope.own.append((glob_pattern(path), "its records folder"))
+        scope.own.append((glob_pattern(path), "its specifications folder"))
     scope.others = [(pat, cid) for cid, pats, _ in index.components if cid not in own_ids for pat in pats]
 
 

@@ -1,8 +1,8 @@
-"""Rules about generated files and the intent records: S8, S17, S26 and S27.
+"""Rules about generated files and the intent specifications: S8, S17, S26 and S27.
 
 S8 the generated component index matches components.csv, S17 the tracker tabs match the registry (checked only
-when a tracker folder exists), S26 the intent records fill every template field and link as the template says
-(rules R1 to R4 of ``esoi.structure.intent_registry.records``), S27 the committed template copy matches its source (skipped where the
+when a tracker folder exists), S26 the intent specifications fill every template field and link as the template says
+(rules R1 to R4 of ``esoi.structure.intent_registry.specs``), S27 the committed template copy matches its source (skipped where the
 source is not reachable).
 """
 from __future__ import annotations
@@ -13,12 +13,12 @@ from typing import Dict, List
 from esoi.structure.intent_registry.template_sync import template as template_module
 from esoi.understanding.review_tracker.interface import build, columns, extras, tracker_stale
 from esoi.structure.intent_registry import intents
-from esoi.understanding.readable_records.interface import readme_pages
-from esoi.structure.intent_registry.records import check_headers, check_records, overall_ids, tables_of
+from esoi.understanding.readable_specs.interface import readme_pages
+from esoi.structure.intent_registry.specs import check_headers, check_specs, overall_ids, tables_of
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
 TRACKER_DUPLICATE_HINT = {
-    "implementations": "two implementations of one solution get the same record id; give their paths or names "
+    "implementations": "two implementations of one solution get the same specification id; give their paths or names "
                        "(`path::name`) or their implementations.csv ids a difference",
     "solutions": "a solution_id repeats in solutions.csv", "problems": "a problem_id repeats in problems.csv",
     "ideals": "an ideal_id repeats in ideals.csv or collides with a principle", "metrics": "a metric_id repeats in metrics.csv"}
@@ -27,15 +27,15 @@ KEYS = {"problem": "problem_id", "ideal": "ideal_id", "solution": "solution_id",
         "metric": "metric_id"}
 
 SUMMARIES = {
-    "S8": "COMPONENTS.md matches components.csv, and each intent folder's README.md and diagram.md match its records (esoi check "
-          "--write-docs regenerates them). Each record folder's RECORDS.md is the records as a document a person edits: it is reported out "
-          "of date when the records changed, and as holding changes not yet applied (`esoi records apply`) when a person edited it.",
+    "S8": "COMPONENTS.md matches components.csv, and each intent folder's README.md and diagram.md match its specifications (esoi check "
+          "--write-docs regenerates them). Each specification folder's SPECS.md is the specifications as a document a person edits: it is reported out "
+          "of date when the specifications changed, and as holding changes not yet applied (`esoi specs apply`) when a person edited it.",
     "S17": "The tracker tabs match what the registry and the results log now produce (only tracking_* columns are "
            "hand-edited). Checked when the tracker folder exists.",
-    "S26": "The intent records fill every field of the evolvable-structure template and link as it says "
+    "S26": "The intent specifications fill every field of the evolvable-structure template and link as it says "
            "(a problem is not a task, every problem has a solution and an ideal, links agree both ways), and "
            "parent links resolve (in the legacy layout, to the overall network; in the intent layout, anywhere in the tree). "
-           "A records file carries no other column than the template's fields, technical columns (ids, links, file paths, "
+           "A spec file carries no other column than the template's fields, technical columns (ids, links, file paths, "
            "commands) and the fields the specification's owner approved under `[records] approved_fields` in esoi.toml (R7). `human_written_fields`, when present, names only real columns of its table (R8).",
     "S27": "The committed template copy equals the source it was parsed from (skipped when the source is not reachable).",
 }
@@ -69,7 +69,7 @@ def generated_page_problems(ctx: Context) -> List[str]:
         for page, text in readme_pages(config, ctx.registry, ctx.results, written_arm_pages_only=True):
             if not page.exists() or page.read_text(encoding="utf-8") != text:
                 bad.append(f"S8 {page.relative_to(config.root)}: out of date (run `esoi readmes`)")
-        from esoi.understanding.readable_records.interface import field_examples, stale
+        from esoi.understanding.readable_specs.interface import field_examples, stale
         from esoi.understanding.specification_correction.interface import record_sync
         bad.extend(f"S8 {path.relative_to(config.root)}: out of date (run `esoi check --write-docs`)" for path in field_examples.stale(config))
         bad.extend(record_sync.problems_of(record_sync.plans(config, ctx.registry, results=ctx.results), config))
@@ -96,8 +96,8 @@ def tracker_problems(ctx: Context) -> List[str]:
     return bad
 
 
-def intent_record_problems(ctx: Context, pending: set, adopted: set) -> List[str]:
-    """S26 for the records of the intent layout, checked as one set across the tree."""
+def intent_spec_problems(ctx: Context, pending: set, adopted: set) -> List[str]:
+    """S26 for the specifications of the intent layout, checked as one set across the tree."""
     config = ctx.config
     bad: List[str] = []
     if config.overall:
@@ -108,13 +108,13 @@ def intent_record_problems(ctx: Context, pending: set, adopted: set) -> List[str
         bad += [f"S26 {line}" for line in check_headers(folder, ctx.template, label=str(folder.relative_to(config.root)),
                                                             approved=config.approved_fields, metric_command=config.metric_command)]
     every = {entity: {r.get(key, "") for r in tree[entity]} - {""} for entity, key in KEYS.items()}
-    return bad + [f"S26 {line}" for line in check_records(
+    return bad + [f"S26 {line}" for line in check_specs(
         config.structure, ctx.template, pending, overall=every, tables=tree, retired={"overall_solution_ids"}, scope="the intent tree",
         require_parent=bool(config.option("S26", "require_parent", False)), approved=config.approved_fields, metric_command=config.metric_command, adopted=adopted)]
 
 
-def legacy_record_problems(ctx: Context, pending: set, adopted: set) -> List[str]:
-    """S26 for the records of the legacy layout: the overall network, then the detailed records linked up to it."""
+def legacy_spec_problems(ctx: Context, pending: set, adopted: set) -> List[str]:
+    """S26 for the specifications of the legacy layout: the overall network, then the detailed specifications linked up to it."""
     config = ctx.config
     bad: List[str] = []
     overall = None
@@ -123,11 +123,11 @@ def legacy_record_problems(ctx: Context, pending: set, adopted: set) -> List[str
         if folder.is_dir():
             overall = overall_ids(folder)
             bad += [f"S26 overall network {line}" for line in
-                    check_records(folder, ctx.template, interface_required=False, require_command=False,
+                    check_specs(folder, ctx.template, interface_required=False, require_command=False,
                                   approved=config.approved_fields, metric_command=config.metric_command)]
         else:
             bad.append(f"S26 {config.overall}: overall network folder not found")
-    return bad + [f"S26 {line}" for line in check_records(
+    return bad + [f"S26 {line}" for line in check_specs(
         config.structure, ctx.template, pending, overall=overall,
         require_parent=bool(config.option("S26", "require_parent", False)), approved=config.approved_fields, metric_command=config.metric_command, adopted=adopted)]
 
@@ -137,12 +137,12 @@ def run(ctx: Context) -> List[str]:
     bad = generated_page_problems(ctx) + tracker_problems(ctx)
     pending = {r["solution_id"] for r in ctx.every_solution() if ctx.waived("S26", r["solution_id"])}
     adopted = {r.get("solution_id", "") for r in ctx.registry.adopted}
-    bad += intent_record_problems(ctx, pending, adopted) if config.intent_mode else legacy_record_problems(ctx, pending, adopted)
+    bad += intent_spec_problems(ctx, pending, adopted) if config.intent_mode else legacy_spec_problems(ctx, pending, adopted)
     if template_module.stale_against_source(config):
         bad.append(f"S27 {config.structure_dir}/esoi_template.csv: stale against its source "
                    "(run `esoi template sync`, then fill the columns it adds)")
     return bad
 
 
-READS = frozenset({"tree", "records", "code", "docs", "results", "config"})   # generated: pages rendered from records and results, compared with files on disk
+READS = frozenset({"tree", "records", "code", "docs", "results", "config"})   # generated: pages rendered from specifications and results, compared with files on disk
 GROUP = RuleGroup(SUMMARIES, run, reads=READS)

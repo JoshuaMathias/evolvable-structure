@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "esoi"
 version = "0.15.0"
-description = "Evolvable Structure that Optimizes Intent: records, checks, measured selection and a leaderboard for any repository."
+description = "Evolvable Structure that Optimizes Intent: specifications, checks, measured selection and a leaderboard for any repository."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }

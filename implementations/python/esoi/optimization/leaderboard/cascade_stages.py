@@ -39,7 +39,7 @@ the condition for moving on, joined by `` | ``::
   needs no ``pass``, and a stage with nothing to add needs none of the four. They are reported, never evaluated, and are
   stored one JSON cell per field (``cascading_conditionals_instruction``, ``_rating``, ``_pass``, ``_when``), each from
   stage name to its text, beside the ``cascading_conditionals`` cell itself (``esoi.structure.intent_registry.edges``;
-  ``TEXT_FIELDS`` below). Edit them on a records page under the stage's bullet (nested `` - **Instruction**: ...`` lines) or
+  ``TEXT_FIELDS`` below). Edit them on a specifications page under the stage's bullet (nested `` - **Instruction**: ...`` lines) or
   directly in the metric's CSV file.
 * ``kind=idea`` (with ``scale``): a stage that needs no implementation. Qualitative questions about an idea are answered and
   converted to a number by ratings or weights, and ``scale`` says where the meaning of every rating value is written (a path or
@@ -80,7 +80,7 @@ The rules this module carries out, from the skill:
   implementation stays chosen until it is run there. The first implementation is compared with the others only on rows
   scored on the same cases and sample (``leaderboard.comparable``).
 
-``esoi cascade`` reports all of it; rules S32 and S33 keep the records honest. The functions here take plain rows and a
+``esoi cascade`` reports all of it; rules S32 and S33 keep the specifications honest. The functions here take plain rows and a
 staleness callable, so they need neither git nor the file system.
 
 This module reads the stages: the ``cascading_conditionals`` parser, the expiration cells and the notes on a list's order."""

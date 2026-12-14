@@ -113,7 +113,7 @@
   "id": "SC-007",
   "kind": "prompt",
   "area": "budget keeps results first",
-  "description": "under a tight budget the recorded results stay and connected records are cut",
+  "description": "under a tight budget the recorded results stay and connected specifications are cut",
   "args": {
    "solution": "card-builder",
    "repo": "fixture",
@@ -341,12 +341,12 @@
   "id": "KR-001",
   "kind": "knowledge",
   "area": "knowledge from a recorded result",
-  "description": "a real result-sourced item of this repository's own records bears; the rest of the solution's knowledge does not",
+  "description": "a real result-sourced item of this repository's own specifications bears; the rest of the solution's knowledge does not",
   "args": {
    "solution": "local-application-index",
    "repo": "live",
    "budget": 24000,
-   "task": "Drop the index folder and read each project's own records instead; is that as good?"
+   "task": "Drop the index folder and read each project's own specifications instead; is that as good?"
   },
   "expect": {
    "has": {
@@ -363,12 +363,12 @@
   "id": "KR-002",
   "kind": "knowledge",
   "area": "knowledge from a recorded result",
-  "description": "a real result-sourced item of this repository's own records bears; the rest of the solution's knowledge does not",
+  "description": "a real result-sourced item of this repository's own specifications bears; the rest of the solution's knowledge does not",
   "args": {
    "solution": "intent-registry",
    "repo": "live",
    "budget": 24000,
-   "task": "Move every solution's records back into the one structure folder"
+   "task": "Move every solution's specifications back into the one structure folder"
   },
   "expect": {
    "has": {
@@ -385,7 +385,7 @@
   "id": "KR-003",
   "kind": "knowledge",
   "area": "knowledge from a recorded result",
-  "description": "a real result-sourced item of this repository's own records bears; the rest of the solution's knowledge does not",
+  "description": "a real result-sourced item of this repository's own specifications bears; the rest of the solution's knowledge does not",
   "args": {
    "solution": "know-what-a-result-measures",
    "repo": "live",
@@ -407,7 +407,7 @@
   "id": "KR-004",
   "kind": "knowledge",
   "area": "knowledge from a recorded result",
-  "description": "a real result-sourced item of this repository's own records bears; the rest of the solution's knowledge does not",
+  "description": "a real result-sourced item of this repository's own specifications bears; the rest of the solution's knowledge does not",
   "args": {
    "solution": "structure-quality",
    "repo": "live",
@@ -429,12 +429,12 @@
   "id": "KR-005",
   "kind": "knowledge",
   "area": "knowledge from a recorded result",
-  "description": "a real result-sourced item of this repository's own records bears; the rest of the solution's knowledge does not",
+  "description": "a real result-sourced item of this repository's own specifications bears; the rest of the solution's knowledge does not",
   "args": {
    "solution": "solution-consideration",
    "repo": "live",
    "budget": 24000,
-   "task": "Give each pass only the solution's own record, without the network"
+   "task": "Give each pass only the solution's own specification, without the network"
   },
   "expect": {
    "has": {

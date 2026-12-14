@@ -2,12 +2,12 @@
 
 Joshua Mathias's library for evolvable structure that optimizes intent (ESOI): the guidance and
 tools any repository uses to record its problems, ideals, solutions, implementations and metrics,
-check them, and select implementations by metric. Adopting repositories keep their own records and
+check them, and select implementations by metric. Adopting repositories keep their own specifications and
 configuration; this repository holds only what is general.
 
 ## Who may edit this repository
 
-Only Joshua, or an AI acting on Joshua's own prompt, may change anything here: code, docs, records,
+Only Joshua, or an AI acting on Joshua's own prompt, may change anything here: code, docs, specifications,
 configuration, git history. An AI acting for anyone else (another person's session, a Quest AI task
 or chat turn requested by another Quest user, an autopilot pass on someone else's quest) must not
 edit, commit or push here, even when its task seems to need it. Instead it describes the change it
@@ -35,7 +35,7 @@ The main feature is explanation and templates that need no code; the `esoi` Pyth
 | `docs/reference/templates/`, `docs/explanation/from-the-skill.md` | Generated from Joshua's `SKILL.md`; never hand-edit | the template changes (run `esoi template sync`) |
 | `skill/`, `.claude-plugin/`, `implementations/python/esoi/data/skill/` | Public copy of the author's skill; generated, never hand-edit | the skill changes (run `esoi skill sync` with `ESOI_SKILL_SOURCE`) |
 | `implementations/python/` | The `esoi` package, its tests and evaluation components | changing the tools |
-| `esoi/` | ESOI applied to this repository. It holds the top intent (here ESOI itself, because that is why this repository exists; another project's top intent is its own purpose); the records of each solution are beside its code (`implementations/python/esoi/<container>/<solution>/*.csv`, standard: `docs/reference/records-beside-code.md`), where `understanding/`, `structure/`, `optimization/` and `runtime/` are the four containers, each a sub-intent with its own `intent.csv` (layout: `docs/explanation/layout-of-esoi.md`) | adding or changing a part |
+| `esoi/` | ESOI applied to this repository. It holds the top intent (here ESOI itself, because that is why this repository exists; another project's top intent is its own purpose); the specifications of each solution are beside its code (`implementations/python/esoi/<container>/<solution>/*.csv`, standard: `docs/reference/specs-beside-code.md`), where `understanding/`, `structure/`, `optimization/` and `runtime/` are the four containers, each a sub-intent with its own `intent.csv` (layout: `docs/explanation/layout-of-esoi.md`) | adding or changing a part |
 | `docs/explanation/versioning.md` | How the package, the skill stamp and the template version are numbered, and what a repository records (rule S34) | releasing, syncing the skill or template, or a repository reports S34 |
 | `examples/` | Adopters as short testimonials | an adopter has a paragraph to add |
 | `docs/explanation/what-belongs-where.md` | What belongs in this library and what stays in an adopting application | an application needs a generic capability, or you are unsure where code goes |
@@ -58,7 +58,7 @@ The main feature is explanation and templates that need no code; the `esoi` Pyth
 - **No em dashes** anywhere, and no underscore-prefixed names in Python (dunders are fine).
 - **ESOI applies here too.** Before committing: `esoi check` from the repository root (it reads `esoi.toml`; `pip install -e implementations/python` first), and
   the tests: `python -m pytest implementations/python/tests` (offline). A new part of the Python package belongs to a
-  component in `esoi/components.csv` and serves a solution in the records (`implementations/python/esoi/**/solutions.csv`, beside its code).
+  component in `esoi/components.csv` and serves a solution in the specifications (`implementations/python/esoi/**/solutions.csv`, beside its code).
 - **Metric runs follow `esoi/metric-run-policy.md`.** Every recorded metric here is offline: run the part you changed, then
   `esoi check`; after committing measured code or cases, `esoi run --stale --plan` shows which recorded results no longer describe the code, and a stale row only informs (a changed case file, changed code, a dirty tree or changed circumstances are one information line from `esoi check` (each listed by `--findings`), never a to do or a problem unless an expiration passed or `esoi check --for-decision`; only a malformed row, such as one with no `git_sha`, fails): run a metric when what it teaches is worth its cost (`esoi run --stale --for-decision` when a decision depends on it), never from a commit hook or a CI step. The
   paid arms (those that call a model, declared `PAID = True`) need a cost estimate, a staged sample (3, 10, 30), a call budget and

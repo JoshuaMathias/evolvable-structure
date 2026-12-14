@@ -67,7 +67,7 @@ def diagram_agreement(diagram: str, para: str, mine: List[str], every_solution, 
     shown = set(mine) | {sid for pair in arrows for sid in pair}   # an edge to a solution the diagram does not show cannot be compared
     stated = {(first, later) for first, later, _ in relations(clauses(para), every_solution)
               if first in shown and later in shown and (first in mine or later in mine)}
-    trail, via = trail_of(arrows), set(through)   # a connection through a sub-intent is seen: the records hold it, either field may leave it out
+    trail, via = trail_of(arrows), set(through)   # a connection through a sub-intent is seen: the specifications hold it, either field may leave it out
     reversed_ = sorted(f"{a}->{b}" for a, b in stated if (b, a) in arrows and (a, b) not in arrows and not reaches(trail, a, b))
     undrawn = sorted(f"{a}->{b}" for a, b in stated if not reaches(trail, a, b) and (a, b) not in via and f"{a}->{b}" not in reversed_)
     unstated = sorted(f"{a}->{b}" for a, b in arrows if (a, b) not in stated and (a, b) not in via and (b, a) not in stated)

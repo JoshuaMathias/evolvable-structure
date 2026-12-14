@@ -1,7 +1,7 @@
 # Apply ESOI with the Python tools
 
 The `esoi` package checks the structure you wrote, runs and records measurements, ranks the alternatives, and builds a review
-sheet. It is one implementation; the record formats are plain CSV, so another tool could read the same files.
+sheet. It is one implementation; the specification formats are plain CSV, so another tool could read the same files.
 
 ## Install
 
@@ -12,7 +12,7 @@ pip install esoi
 Add `@<commit>` after `.git` to pin a version. Python 3.11 or later; no dependencies in the core. For Google Sheets sync add
 the extra: `esoi[sheets]`.
 
-The tools check the records against [the repository standard](../reference/templates/repository-standard.md). An AI agent that applies
+The tools check the specifications against [the repository standard](../reference/templates/repository-standard.md). An AI agent that applies
 them follows [ESOI applied to AI behaviour](../explanation/esoi-for-ai.md); a piece of work records its metric before and after as in
 [keep a metric's value before and after](measure-before-and-after.md); a program built on a library is kept in step as in
 [keep a consumer current with an AI agent](keep-a-consumer-current-with-an-ai-agent.md).
@@ -31,12 +31,12 @@ def greet(name: str) -> str: ...
 def plain(name: str) -> str:
     return f"Hello, {name}!"
 
-greet("Ada")                                 # call: runs the project default from the records
+greet("Ada")                                 # call: runs the project default from the specifications
 greet("Ada", using="plain")                  # this call only; a block: `with override("greet-a-person", "plain"):`
 ```
 
 ```bash
-esoi records sync                            # the records follow the declaration (you write only the text it leaves empty)
+esoi specs sync                            # the specifications follow the declaration (you write only the text it leaves empty)
 esoi run greet_a_person --impl plain --record    # measure it beside the others; no wrapper file needed
 esoi select --promote                        # switch to the winner when its own metric says so (or print the proposal)
 ```
@@ -109,7 +109,7 @@ ESOI_TEMPLATE_SOURCE=path/to/SKILL.md esoi template sync
 ```
 
 regenerates the parsed field list, every document in `docs/reference/templates/` and the quoted excerpts. `esoi template check`
-tells you whether they are stale; a new field appears as a missing column in your records until you fill it.
+tells you whether they are stale; a new field appears as a missing column in your specifications until you fill it.
 
 ## Commands
 
@@ -122,8 +122,8 @@ tells you whether they are stale; a new field appears as a missing column in you
 | `esoi stale --explain COMPONENT \| --count` | The changed files that count for each arm of a component and who owns them; how many rows each staleness rule calls stale now |
 | `esoi leaderboard [--strict]` | Ranks implementations and prints a verdict per solution |
 | `esoi tracker build\|check` | Builds the review sheet tabs |
-| `esoi diagram [--check]` | Draws each intent's solution diagram (Mermaid, `diagram.md` beside its records) from the solutions' outputs and the implementations' `uses_solution_ids`; `--check` lists the ones out of date. `esoi check --write-docs` writes them too |
-| `esoi readmes [--check]` | Writes the README of every intent folder (at a glance: vision, solution coherence, diagram, entry calls, links, then the full record); `--check` lists the stale ones. `esoi check --write-docs` writes them too |
+| `esoi diagram [--check]` | Draws each intent's solution diagram (Mermaid, `diagram.md` beside its specifications) from the solutions' outputs and the implementations' `uses_solution_ids`; `--check` lists the ones out of date. `esoi check --write-docs` writes them too |
+| `esoi readmes [--check]` | Writes the README of every intent folder (at a glance: vision, solution coherence, diagram, entry calls, links, then the full specification); `--check` lists the stale ones. `esoi check --write-docs` writes them too |
 | `esoi sheet-sync sync\|push\|pull\|check` | Syncs those tabs with a Google Sheet |
 | `esoi template sync\|check` | Parses the template source and regenerates the templates |
 | `esoi skill sync\|check\|install` | Generates and verifies the public copy of the skill, or installs it ([guide](install-the-skill.md)) |
@@ -133,8 +133,8 @@ tells you whether they are stale; a new field appears as a missing column in you
 | `esoi select --promote [solution] [--dry-run]` | Switches `selected` to the rival with the highest result on the solution's metric (the verdict says if the lead is significant), or prints the proposal |
 | `esoi follow [--parent P] [--solution ID] [--plan] [--run-free] [--json]` | Judges a parent repository's current selections on your own metric: adopt, keep an override, drop it, or not measured ([how-to](follow-a-parent-repositorys-selections.md)) |
 | `esoi lock [--update\|--diff\|--status]` | Pins the selected implementation per solution in `esoi.lock.json` and moves it on your schedule ([how-to](pin-selections-for-production.md), [reference](../reference/lock.md)) |
-| `esoi select --snapshot FILE` | Writes the defaults and modules for a package shipped without the records |
-| `esoi records sync [--intent ID] [--dry-run]` | Writes the rows the code declares and the records lack |
-| `esoi new solution <id> [--intent ID]` | Writes the records, a code skeleton with the decorators and an evaluation folder for a new solution |
+| `esoi select --snapshot FILE` | Writes the defaults and modules for a package shipped without the specifications |
+| `esoi specs sync [--intent ID] [--dry-run]` | Writes the rows the code declares and the specifications lack |
+| `esoi new solution <id> [--intent ID]` | Writes the specifications, a code skeleton with the decorators and an evaluation folder for a new solution |
 | `esoi projects init\|add\|list\|check\|index\|where` | Keeps a local index of the projects ESOI is applied to ([local-index.md](../explanation/local-index.md)) |
 | `esoi init` | Writes the passing example |

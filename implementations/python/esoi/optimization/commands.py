@@ -171,7 +171,7 @@ select | | show which implementation runs, or promote a winner
     --promote | action=store_true | switch `selected` to the rival that wins on the solution's metric
     --apply | action=store_true | promote: apply the proposals of solutions whose `promotion` is not automatic (a person ran this)
     --dry-run | action=store_true | promote: print what would change without writing it
-    --snapshot | default=None metavar=FILE | write the defaults and modules as JSON for a package without the records
+    --snapshot | default=None metavar=FILE | write the defaults and modules as JSON for a package without the specifications
 """
 
 

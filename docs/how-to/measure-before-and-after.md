@@ -13,7 +13,7 @@ one is an argument.
 | `esoi.optimization.keep_metric_record.metric_results` | One row of the record, the ledger that keeps rows per run, and the rules that fold them into what a consumer shows |
 | `esoi.optimization.keep_metric_record.iteration` | `MetricIteration`: the three above, wired for one piece of work |
 
-The examples below are run by a test, so they stay true. The first block makes a small repository with records to read.
+The examples below are run by a test, so they stay true. The first block makes a small repository with specifications to read.
 
 ```python
 import os
@@ -23,7 +23,7 @@ from pathlib import Path
 from esoi import scaffold
 
 root = Path(tempfile.mkdtemp()) / "demo"
-scaffold.init(root, "demo_pkg", say=lambda text: None)   # a repository with ESOI records and one recorded run
+scaffold.init(root, "demo_pkg", say=lambda text: None)   # a repository with ESOI specifications and one recorded run
 request = "make the greeting function greet a person by name in the standard form"
 ```
 
@@ -38,12 +38,12 @@ print(found.solution_id, found.metric_id, found.milestone_number, found.target)
 brief = next_priority_block(found, closing="Say what the metric was before and after.")
 ```
 
-`slice_for` returns `None`, never a wrong answer, when the folder is not inside a repository with records, when the request does
+`slice_for` returns `None`, never a wrong answer, when the folder is not inside a repository with specifications, when the request does
 not clearly serve one solution, or when the lookup takes longer than its time limit. The milestone is the first one that is
 neither met (`[met: DATE]`, see `esoi.structure.intent_registry.fields`) nor archived (its text begins `Archived`). A milestone's `target` is the one number
 in its text, a percent read as a fraction, and `None` when the text holds none or several.
 
-The choice of records is a `Chooser`, a function from the request and the specification index to `Chosen(ids, sure)`. The default,
+The choice of specifications is a `Chooser`, a function from the request and the specification index to `Chosen(ids, sure)`. The default,
 `lexical_choice`, takes the best lexical matches of `esoi.understanding.spec_search.spec_index` and is never sure, so it gives a slice only when the best
 matches belong to one solution. Pass `choose=` to use a stronger search of your own, `find_root=` to say which repository applies to
 a folder, and `cache_dir=` to keep the index between calls.

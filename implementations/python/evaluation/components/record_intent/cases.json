@@ -123,7 +123,7 @@
   "id": "REC-005",
   "area": "repo",
   "kind": "repo",
-  "description": "an implementation with no record",
+  "description": "an implementation with no specification",
   "args": {
    "edits": [
     {
@@ -139,7 +139,7 @@
   },
   "expect": {
    "rule": "S26",
-   "contains": "has no record"
+   "contains": "has no specification"
   }
  },
  {
@@ -221,7 +221,7 @@
   "id": "REC-009",
   "area": "repo",
   "kind": "repo",
-  "description": "an implementation record whose id follows no pattern is matched by its path (clean)",
+  "description": "an implementation specification whose id follows no pattern is matched by its path (clean)",
   "args": {
    "edits": [
     {

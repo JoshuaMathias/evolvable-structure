@@ -2,7 +2,7 @@
 
 The tests run against a small package written to a temporary folder (``esoitoy``: three solutions and one default arm with a
 packaged snapshot) and a consumer module (``esoitoyconsumer``) that registers arms of its own. Nothing is read from this
-repository's records, the process environment or the network.
+repository's specifications, the process environment or the network.
 """
 import ast
 import json
@@ -251,7 +251,7 @@ def test_selection_environ_is_the_only_control(toy):
 
 
 ASSEMBLY_MODULES = ("arm_inspection", "arm_ranking", "assemble", "assembly", "assembly_config", "build_parts", "cascade_layers",
-                    "closure", "declared_needs", "dependency_graph", "environ_options", "lazy_need", "lock_file", "packaged_records", "pending_needs")
+                    "closure", "declared_needs", "dependency_graph", "environ_options", "lazy_need", "lock_file", "packaged_specs", "pending_needs")
 
 
 def test_the_modules_read_no_environment_and_import_no_consumer():
@@ -405,7 +405,7 @@ def test_the_result_is_frozen_and_threads_can_use_it(toy):
         system["nothing"]
 
 
-# the records: uses_solution_ids against the declared needs
+# the specifications: uses_solution_ids against the declared needs
 
 def planted(selected="x", tags="", uses="", sid="a", other_sid="b"):
     solutions = [{"solution_id": sid, "selected": selected, "tags": tags}, {"solution_id": other_sid, "selected": "y", "tags": ""}]
@@ -633,8 +633,8 @@ def test_an_env_variable_of_another_scope_or_solution_is_refused(toy):
             toy[0].choice(STORE, config=AssemblyConfig(selection_environ={variable: "memory"}))
 
 
-def records_for(tmp_path, name="rec-arm", selected=None, filepath=None, extra_toml=""):
-    """Records (an esoi.toml, solutions and implementations) whose one arm ``name`` lives in ``esoitoy/<name>.py``."""
+def specs_for(tmp_path, name="rec-arm", selected=None, filepath=None, extra_toml=""):
+    """Specifications (an esoi.toml, solutions and implementations) whose one arm ``name`` lives in ``esoitoy/<name>.py``."""
     root = tmp_path / "records"
     (root / "specs").mkdir(parents=True)
     (root / "esoi.toml").write_text('structure_dir = "specs"\npython_path = ["."]\n' + extra_toml)
@@ -653,7 +653,7 @@ def write_arm(toy, name, body=None):
 
 def test_r4_records_mode_reads_one_explicit_folder_and_leaves_sys_path_alone(toy, tmp_path):
     write_arm(toy, "rec-arm")
-    parts = Assembler("esoitoy", toy[2] / "esoitoy", ("esoitoy.solutions",), records=records_for(tmp_path))
+    parts = Assembler("esoitoy", toy[2] / "esoitoy", ("esoitoy.solutions",), records=specs_for(tmp_path))
     before = list(sys.path)
     assert parts.choice(STORE).name == "rec-arm" and parts.choice(STORE).layer == "esoitoy default"
     assert type(parts.assemble(AssemblyConfig(solutions=(STORE,)))[STORE]).__name__ == "Arm"
@@ -670,7 +670,7 @@ def test_records_mode_never_looks_in_a_parent_folder(toy, tmp_path):
 
 def test_a_record_filepath_that_leaves_the_package_is_rejected_and_never_run(toy, tmp_path):
     (tmp_path / "x.py").write_text(f"open({str(tmp_path / 'marker')!r}, 'w').write('x')\n")
-    parts = Assembler("esoitoy", toy[2] / "esoitoy", ("esoitoy.solutions",), records=records_for(tmp_path, "rec-escape", filepath="../x.py"))
+    parts = Assembler("esoitoy", toy[2] / "esoitoy", ("esoitoy.solutions",), records=specs_for(tmp_path, "rec-escape", filepath="../x.py"))
     with pytest.raises(AssemblyError, match="rejected"):
         parts.load(STORE, "rec-escape")
     assert not (tmp_path / "marker").exists()
@@ -684,13 +684,13 @@ def test_r12_errors_are_raised_not_swallowed(toy, tmp_path):
     with pytest.raises(AssemblyError, match="cannot be read"):
         Assembler("esoitoy", bad, ()).names(STORE)
     with pytest.raises(AssemblyError, match="cannot be loaded"):
-        Assembler("esoitoy", site / "esoitoy", (), records=records_for(tmp_path / "one", extra_toml="unknown_key = 1\n")).names(STORE)
+        Assembler("esoitoy", site / "esoitoy", (), records=specs_for(tmp_path / "one", extra_toml="unknown_key = 1\n")).names(STORE)
     write_arm(toy, "rec-needs", "raise ImportError('optional extra missing')\n")
-    parts = Assembler("esoitoy", site / "esoitoy", ("esoitoy.solutions",), records=records_for(tmp_path / "two", "rec-needs"))
+    parts = Assembler("esoitoy", site / "esoitoy", ("esoitoy.solutions",), records=specs_for(tmp_path / "two", "rec-needs"))
     with pytest.raises(AssemblyError, match="cannot import 'esoitoy.rec_needs'.*optional extra missing"):
         parts.load(STORE, "rec-needs")
     with pytest.raises(AssemblyError, match="not an implementation that can be chosen"):
-        Assembler("esoitoy", site / "esoitoy", ("esoitoy.solutions",), records=records_for(tmp_path / "three", "rec-ghost", selected="ghost")) \
+        Assembler("esoitoy", site / "esoitoy", ("esoitoy.solutions",), records=specs_for(tmp_path / "three", "rec-ghost", selected="ghost")) \
             .assemble(AssemblyConfig())
 
 
@@ -699,10 +699,10 @@ def test_a_broken_selection_is_not_silently_dropped_when_the_manifest_is_empty(t
         toy[0].assemble(AssemblyConfig(selections={STORE: "nope"}))
 
 
-def test_an_arm_that_cannot_be_imported_is_a_finding_for_the_records_check_not_a_crash(toy, tmp_path):
+def test_an_arm_that_cannot_be_imported_is_a_finding_for_the_specs_check_not_a_crash(toy, tmp_path):
     site = toy[2]
     write_arm(toy, "rec-needs-two", "raise ImportError('optional extra missing')\n")
-    root = records_for(tmp_path, "rec-needs-two")
+    root = specs_for(tmp_path, "rec-needs-two")
     parts = Assembler("esoitoy", site / "esoitoy", ("esoitoy.solutions",), records=root)
     found = parts.uses_problems(root / "specs")
     assert len(found) == 1 and found[0].startswith(f"{STORE}:rec-needs-two: cannot be loaded") and "optional extra missing" in found[0]

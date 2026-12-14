@@ -1,4 +1,4 @@
-"""CURRENT: the prompt formed from the solution's network of records, filled by tier within the budget, with the knowledge items the
+"""CURRENT: the prompt formed from the solution's network of specifications, filled by tier within the budget, with the knowledge items the
 situation chooses (the library's reference retriever over the candidates, as a caller without its own retriever would). Zero model calls."""
 from esoi.understanding.solution_consideration import knowledge, solution_prompt
 

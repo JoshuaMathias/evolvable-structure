@@ -9,7 +9,7 @@ Part of [ESOI library's structure tools](../README.md)
 ## Intent registry (`intent-registry`)
 
 - Out of scope: What a specification says, and how well it says it; this solution holds specifications and their connections. It's also not a store of measured results.
-- Delegates to: measurement-harness, readable-records, specification-correction
+- Delegates to: measurement-harness, readable-specs, specification-correction
 - Entry call: `esoi.run("intent-registry", '.')`
 - Selected implementation: Specifications beside what is built (`beside_code`)
 - Metric: Specification navigability, Network wholeness
@@ -54,7 +54,7 @@ flowchart LR
 
 ## Metrics
 
-- Network wholeness (`metric-record-completeness`): Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole. (leader `live_checker`, 14 of 14 cases)
+- Network wholeness (`metric-spec-completeness`): Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole. (leader `live_checker`, 14 of 14 cases)
 - Specification navigability (`metric-navigable-records`): Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. (leader `beside_code`, 23 of 50 cases)
 
 ## Problems
@@ -64,7 +64,7 @@ flowchart LR
 
 ## Ideals
 
-- Navigable specification (`ideal-navigable-records`): A specification serves where it is met. The reason for a part is known at the part, and what fulfills a specification is known at the specification.
+- Navigable specification (`ideal-navigable-specs`): A specification serves where it is met. The reason for a part is known at the part, and what fulfills a specification is known at the specification.
 
 ## Where to go next
 
@@ -73,6 +73,6 @@ flowchart LR
 - Down: [implementations/python/esoi/structure/intent_registry/specify_from_code](specify_from_code/README.md)
 - Down: [implementations/python/esoi/structure/intent_registry/template_sync](template_sync/README.md)
 - Repository: [top README](../../../../../README.md)
-- Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

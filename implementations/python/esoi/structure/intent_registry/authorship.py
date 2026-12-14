@@ -1,4 +1,4 @@
-"""Which fields of a record a person wrote: the one place that keeps the ``human_written_fields`` column true.
+"""Which fields of a specification a person wrote: the one place that keeps the ``human_written_fields`` column true.
 
 The column (``records.HUMAN_COLUMN``, on every specification table) holds the ``;``-joined names of the columns of that row whose current text was last
 written by a person; empty means the AI wrote every field. It is library metadata, not a template field. Every writer goes through ``stamp``:
@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import Dict, List, Mapping, Optional, Tuple
 
 from esoi.structure.intent_registry import milestones
-from esoi.structure.intent_registry.records import HUMAN_COLUMN, REVIEW_COLUMN, is_link_or_tracking
+from esoi.structure.intent_registry.specs import HUMAN_COLUMN, REVIEW_COLUMN, is_link_or_tracking
 from esoi.structure.intent_registry.tables import SEP
 
 LINK_COLUMNS = frozenset({"implementations", "selected", "sub_intent", "implements", "knowledge", "interface_name", "tags", "dependencies", REVIEW_COLUMN, HUMAN_COLUMN})
@@ -61,7 +61,7 @@ def stamp(row: Mapping[str, str], changes: Mapping[str, str], by: str, replace_h
     else:
         hit = [c for c in moved if c in current]
         if hit and not replace_human:
-            raise HumanFieldProtected(f"{ident or 'this record'}: {', '.join(hit)} {'was' if len(hit) == 1 else 'were'} written by a person; an AI write is refused. "
+            raise HumanFieldProtected(f"{ident or 'this specification'}: {', '.join(hit)} {'was' if len(hit) == 1 else 'were'} written by a person; an AI write is refused. "
                                       f"To replace it anyway pass {FLAG} (the field then counts as AI-written).")
         new = [c for c in current if c not in hit]
     return {HUMAN_COLUMN: SEP.join(new)} if new != current else {}

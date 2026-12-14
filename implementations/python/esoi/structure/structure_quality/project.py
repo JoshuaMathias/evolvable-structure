@@ -64,10 +64,10 @@ class Project:
     tests: Dict[str, str]
     markers: Set[str]   # folders holding an interface.py or solutions.csv
     index: Dict[str, str]   # dotted name (and every suffix of it) to the one file it names
-    named: Dict[str, List[str]] = field(default_factory=dict)   # record file name to its paths under the root, from the one walk that loaded the project
+    named: Dict[str, List[str]] = field(default_factory=dict)   # specification file name to its paths under the root, from the one walk that loaded the project
 
     def rows(self, name: str) -> List[Dict[str, str]]:
-        """The rows of every record file called ``name`` under the root, in path order."""
+        """The rows of every specification file called ``name`` under the root, in path order."""
         return [row for relative in self.named[name] for row in read_csv(self.root / relative)]
 
     def folder_files(self) -> Dict[str, int]:
@@ -218,7 +218,7 @@ def skipped_lines(tree: ast.AST) -> Set[int]:
 
 TREES: Dict[Tuple[str, str], Optional[ast.AST]] = {}   # (relative path, digest of the text) to its syntax tree, filled as metrics ask for them
 FACTS: Dict[Tuple[str, str], Module] = {}   # (relative path, digest of the text) to the facts read from it, so a file unchanged between two projects is read once
-RECORD_NAMES = ("interface.py", "solutions.csv", "implementations.csv", "metrics.csv", "intent.csv", "cases.json")
+SPEC_NAMES = ("interface.py", "solutions.csv", "implementations.csv", "metrics.csv", "intent.csv", "cases.json")
 
 
 def read_module(root: Path, path: str, markers: Set[str], remembered: Optional[FactCache] = None) -> Module:
@@ -283,9 +283,9 @@ def parse_module(root: Path, path: str, text: str) -> Module:
     return module
 
 
-def walk_records(root: Path) -> Dict[str, List[str]]:
-    """The record files (``RECORD_NAMES``) under the root outside the skipped folders, from one walk of the tree."""
-    found: Dict[str, List[str]] = {name: [] for name in RECORD_NAMES}
+def walk_specs(root: Path) -> Dict[str, List[str]]:
+    """The specification files (``SPEC_NAMES``) under the root outside the skipped folders, from one walk of the tree."""
+    found: Dict[str, List[str]] = {name: [] for name in SPEC_NAMES}
     for folder, names, files in os.walk(root):
         names[:] = [n for n in names if n not in SKIPPED]
         for name in files:
@@ -299,7 +299,7 @@ def load(root: Path) -> Project:
     every = listed(root)
     tests = {p: (root / p).read_text(encoding="utf-8", errors="replace") for p in every if is_test(p)}
     code = [p for p in every if not is_test(p)]
-    named = walk_records(root)
+    named = walk_specs(root)
     markers = {str(PurePosixPath(f).parent) for name in MARKERS for f in named[name]}
     remembered = FactCache(root, PARSER_FILES)
     modules = {p: read_module(root, p, markers, remembered) for p in code}

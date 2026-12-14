@@ -1,6 +1,6 @@
 # Field examples
 
-For each field of an intent, a problem, an ideal, a solution and an implementation: the template's prompt, then the example its author went through field by field and confirmed, and under it (collapsed) the AI text it replaced with the lesson that taught. The examples are records of this repository, quoted from them by id, so this page is regenerated with the records and never drifts (`esoi check --write-docs`). Edit the record, not this page.
+For each field of an intent, a problem, an ideal, a solution and an implementation: the template's prompt, then the example its author went through field by field and confirmed, and under it (collapsed) the AI text it replaced with the lesson that taught. The examples are specifications of this repository, quoted from them by id, so this page is regenerated with the specifications and never drifts (`esoi check --write-docs`). Edit the specification, not this page.
 
 ## Intent: Evolvable Structure that Optimizes Intent (ESOI) (`esoi`)
 
@@ -12,7 +12,7 @@ _Prompt: What is a specific phrase which distinguishes the topic of the intent f
 
 ### Vision statement
 
-_Prompt: What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
+_Prompt: What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
 > A design framework for pragmatic understanding serves as a root structure to operationalize human intentions and scale the impact of contributions.
 
@@ -68,7 +68,7 @@ _Prompt: What's a phrase that would remind you of this problem?_
 
 ### Description
 
-_Prompt: What is the problem? (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
+_Prompt: What is the problem? (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
 > There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives.
 
@@ -160,7 +160,7 @@ Lesson: An ideal's name is the value itself as a noun with an adjective, never t
 
 ### Principle
 
-_Prompt: What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
+_Prompt: What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
 > An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
 
@@ -240,7 +240,7 @@ Lesson: A solution's purpose is short: a verb, and who or what is served.
 
 ### Approach
 
-_Prompt: An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.)_
+_Prompt: An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.)_
 
 > Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision.
 
@@ -410,7 +410,7 @@ Lesson: Where the owner writes or picks his own words, they are used verbatim; o
 
 ### Vision statement
 
-_Prompt: What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
+_Prompt: What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
 > The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and real world value is prioritized through immediate improvement and a pragmatic balance of exploration vs decision.
 
@@ -490,7 +490,7 @@ _Prompt: What's a name that clarifies what is being measured?_
 
 ### Purpose
 
-_Prompt: A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
+_Prompt: A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
 > Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 
@@ -560,7 +560,7 @@ _Prompt: What's a name that clarifies what is being measured?_
 
 ### Purpose
 
-_Prompt: A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
+_Prompt: A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
 > Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
 

@@ -92,15 +92,15 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Sub-intent: [ESOI library's structure tools](../implementations/python/esoi/structure/README.md): Every intent stands on a network of specifications that keeps the benefit of what is built as the intent changes, shows its next highest priority improvement, and improves by its own metrics.
 - Sub-intent: [ESOI library's understanding tools](../implementations/python/esoi/understanding/README.md): An intent is understood as its owner means it by everyone who carries it out.
 - Repository: [top README](../README.md)
-- Records beside the code: [implementations/python/esoi](../implementations/python/esoi/README.md)
-- Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
-- Records: [intent.csv](intent.csv)
-- This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi records where ID` names the file of any record
+- Specifications beside the code: [implementations/python/esoi](../implementations/python/esoi/README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
+- Specifications: [intent.csv](intent.csv)
+- This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
 - Diagram page: [diagram.md](diagram.md)
 
 ---
 
-## The full record
+## The full specifications
 
 ### Problems
 

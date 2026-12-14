@@ -1,4 +1,4 @@
-"""BASELINE: the solution's own record and nothing connected to it (what `esoi spec show ID --tier 2` prints), cut to the budget.
+"""BASELINE: the solution's own specification and nothing connected to it (what `esoi spec show ID --tier 2` prints), cut to the budget.
 It is what a pass reads when no network forms its prompt. Zero model calls."""
 from esoi.understanding.solution_consideration import solution_prompt
 

@@ -1,9 +1,9 @@
-"""Finding one record by id and changing it: where it lives, one cell changes, unknown fields are refused, and promote and admit write through the same function."""
+"""Finding one specification by id and changing it: where it lives, one cell changes, unknown fields are refused, and promote and admit write through the same function."""
 import pytest
 
 from conftest import fill_top_intent  # noqa: F401  (the cfg fixture fills the top intent)
 from esoi.optimization.promote_the_winner import promote
-from esoi.structure.intent_registry import authorship, corrections, records, rowedit
+from esoi.structure.intent_registry import authorship, corrections, specs, rowedit
 from esoi.structure.intent_registry.tables import read_csv
 from test_beside_code import beside
 
@@ -90,11 +90,11 @@ def test_the_metadata_column_is_not_a_settable_field_and_the_check_validates_its
     with pytest.raises(rowedit.UnknownField):
         rowedit.set_fields(after, "speak-a-greeting", {"human_written_fields": "approach"}, by="person")
     header, rows = read_csv(folder / "solutions.csv"), None
-    assert not [p for p in records.human_field_problems(list(header[0]), header, "solution_id", "x")]
+    assert not [p for p in specs.human_field_problems(list(header[0]), header, "solution_id", "x")]
     header[0]["human_written_fields"] = "purpose;no_such_column"
-    found = records.human_field_problems(list(header[0]), header, "solution_id", "x")
+    found = specs.human_field_problems(list(header[0]), header, "solution_id", "x")
     assert len(found) == 1 and found[0].startswith("R8") and "no_such_column" in found[0]
-    assert "human_written_fields" in records.TECHNICAL_COLUMNS["solutions.csv"]   # R7 accepts the column
+    assert "human_written_fields" in specs.TECHNICAL_COLUMNS["solutions.csv"]   # R7 accepts the column
 
 
 def test_the_corrections_log_still_records_a_persons_pair_and_a_replacement_leaves_no_person_row(cfg):

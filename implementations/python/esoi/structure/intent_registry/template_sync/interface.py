@@ -13,14 +13,14 @@ __all__ = ["VersionError", "bundled_stamp", "describe_version", "read_version_st
 @solution("template-sync", kind="evaluate", entry="fields", example=".")
 @runtime_checkable
 class TemplateSyncing(Protocol):
-    """The fields of each kind of record that the project's intent template asks for."""
+    """The fields of each kind of specification that the project's intent template asks for."""
 
     def fields(self, project: str) -> Dict[str, int]: ...
 
 
 @implementation("template-sync", "template-parser")
 class TemplateParser:
-    """Reads the template from the parsed copy the repository keeps beside its records."""
+    """Reads the template from the parsed copy the repository keeps beside its specifications."""
 
     def fields(self, project: str) -> Dict[str, int]:
         from esoi.structure.intent_registry.template_sync import template

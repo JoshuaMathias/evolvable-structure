@@ -1,6 +1,6 @@
-"""The contract between the records of an intent and a remote copy of them that people edit elsewhere, and two adapters that follow it.
+"""The contract between the specifications of an intent and a remote copy of them that people edit elsewhere, and two adapters that follow it.
 
-The library holds the general stages (``remote_sync``): read both sides, match records, merge per field against the last sync, write each side.
+The library holds the general stages (``remote_sync``): read both sides, match specifications, merge per field against the last sync, write each side.
 Everything specific to the system that holds the remote copy sits behind an adapter, which a repository names in ``esoi.toml``::
 
     [remote]
@@ -9,29 +9,29 @@ Everything specific to the system that holds the remote copy sits behind an adap
     [remote.options]
     anything = "the factory wants"          # handed to the factory unchanged
 
-``factory(options: dict, root: pathlib.Path)`` returns an object with these methods (``root`` is the repository root). Record types are the
+``factory(options: dict, root: pathlib.Path)`` returns an object with these methods (``root`` is the repository root). Specification types are the
 words ``intent``, ``problem``, ``ideal``, ``solution``, ``implementation`` and ``metric``; fields are the CSV column names. A value is text, and a
 list column (one that holds several ids) is a Python list at this interface; the library converts to and from the ``;`` cell.
 
-``columns(record_type) -> list[str]``
+``columns(spec_type) -> list[str]``
     The columns the remote holds for that type. Every other column of the local file stays local and untouched.
 ``read() -> {"intent": {field: value}, "records": [{"remote_id", "type", "fields", "revision", "local_id"?, "author"?}, ...]}``
-    The remote copy now. ``local_id`` (optional) is the local id the record was created from, so a first sync with no state can match by it;
+    The remote copy now. ``local_id`` (optional) is the local id the specification was created from, so a first sync with no state can match by it;
     ``author`` (optional) says who last edited it; ``revision`` is any text that changes with each edit. ``authors`` (optional) is
     ``{field: "person" | "ai"}``, the source of each field's current text in the remote system; a pull marks a person's fields in the local row's
     ``human_written_fields`` column and clears an AI's. The intent dict may carry the same under ``"authors"``.
-``create(record_type, fields, local_id[, authors]) -> remote_id``
-    Make a record from the local one; the adapter may keep ``local_id`` to return it on the next ``read``. ``authors`` (``{field: "person" | "ai"}``,
+``create(spec_type, fields, local_id[, authors]) -> remote_id``
+    Make a specification from the local one; the adapter may keep ``local_id`` to return it on the next ``read``. ``authors`` (``{field: "person" | "ai"}``,
     from the row's ``human_written_fields``) is passed as a keyword only when the method declares a parameter of that name (or ``**kwargs``): map it
     to the other system's person or AI source.
 ``update(remote_id, changed_fields, revision[, authors]) -> None``
-    Change only these fields, with ``authors`` for them as in ``create``. ``revision`` is the one ``read`` returned (None for a record created in this run); an adapter that finds the
-    record changed since may raise ``RevisionChanged``, and the library skips that record and says so.
+    Change only these fields, with ``authors`` for them as in ``create``. ``revision`` is the one ``read`` returned (None for a specification created in this run); an adapter that finds the
+    specification changed since may raise ``RevisionChanged``, and the library skips that specification and says so.
 ``remove(remote_id) -> None``
-    Delete a record (the library calls it only with ``--delete``).
+    Delete a specification (the library calls it only with ``--delete``).
 ``update_intent(changed_fields[, authors]) -> None``
-    Change fields of the intent's own record (``authors`` as in ``create``).
-``derived_columns(record_type) -> list[str]``   (optional)
+    Change fields of the intent's own specification (``authors`` as in ``create``).
+``derived_columns(spec_type) -> list[str]``   (optional)
     Columns the remote computes and shows read-only: they are pulled and never pushed.
 
 ``MemoryAdapter`` keeps everything in a dict (tests, and the shortest worked example); ``FolderAdapter`` keeps the same in one JSON file, so a person
@@ -47,7 +47,7 @@ TYPES = ("intent", "problem", "ideal", "solution", "implementation", "metric")
 
 
 class RevisionChanged(Exception):
-    """The remote record changed since it was read; the update was not made."""
+    """The remote specification changed since it was read; the update was not made."""
 
 
 class MemoryAdapter:
@@ -61,30 +61,30 @@ class MemoryAdapter:
         self.records: Dict[str, Dict[str, Any]] = {}
         self.counter = 0
 
-    def columns(self, record_type: str) -> List[str]:
-        return list(self.held.get(record_type, []))
+    def columns(self, spec_type: str) -> List[str]:
+        return list(self.held.get(spec_type, []))
 
-    def derived_columns(self, record_type: str) -> List[str]:
-        return list(self.derived.get(record_type, []))
+    def derived_columns(self, spec_type: str) -> List[str]:
+        return list(self.derived.get(spec_type, []))
 
     def read(self) -> Dict[str, Any]:
         return {"intent": dict(self.intent), "records": [json.loads(json.dumps(r)) for r in self.records.values()]}
 
-    def create(self, record_type: str, fields: Dict[str, Any], local_id: str, authors: Optional[Dict[str, str]] = None) -> str:
+    def create(self, spec_type: str, fields: Dict[str, Any], local_id: str, authors: Optional[Dict[str, str]] = None) -> str:
         self.counter += 1
         remote_id = f"{self.prefix}{self.counter:04d}"
-        self.records[remote_id] = {"remote_id": remote_id, "type": record_type, "fields": dict(fields), "revision": "1", "local_id": local_id,
+        self.records[remote_id] = {"remote_id": remote_id, "type": spec_type, "fields": dict(fields), "revision": "1", "local_id": local_id,
                                    "authors": dict(authors or {})}
         self.saved()
         return remote_id
 
     def update(self, remote_id: str, changed_fields: Dict[str, Any], revision: Optional[str], authors: Optional[Dict[str, str]] = None) -> None:
-        record = self.records[remote_id]
-        if revision is not None and revision != record["revision"]:
+        spec_row = self.records[remote_id]
+        if revision is not None and revision != spec_row["revision"]:
             raise RevisionChanged(remote_id)
-        record["fields"].update(changed_fields)
-        record.setdefault("authors", {}).update(authors or {})
-        record["revision"] = str(int(record["revision"]) + 1)
+        spec_row["fields"].update(changed_fields)
+        spec_row.setdefault("authors", {}).update(authors or {})
+        spec_row["revision"] = str(int(spec_row["revision"]) + 1)
         self.saved()
 
     def remove(self, remote_id: str) -> None:
@@ -98,17 +98,17 @@ class MemoryAdapter:
         self.saved()
 
     def edit(self, remote_id: str, fields: Dict[str, Any], author: str = "a person") -> None:
-        """What a person does on the remote side: change fields of a record (not part of the contract)."""
-        record = self.records[remote_id]
-        record["fields"].update(fields)
-        record.setdefault("authors", {}).update({f: "ai" if author == "ai" else "person" for f in fields})
-        record["revision"] = str(int(record["revision"]) + 1)
-        record["author"] = author
+        """What a person does on the remote side: change fields of a specification (not part of the contract)."""
+        spec_row = self.records[remote_id]
+        spec_row["fields"].update(fields)
+        spec_row.setdefault("authors", {}).update({f: "ai" if author == "ai" else "person" for f in fields})
+        spec_row["revision"] = str(int(spec_row["revision"]) + 1)
+        spec_row["author"] = author
         self.saved()
 
-    def add(self, record_type: str, fields: Dict[str, Any], author: str = "a person") -> str:
-        """What a person does on the remote side: write a new record there (not part of the contract)."""
-        remote_id = self.create(record_type, fields, "")
+    def add(self, spec_type: str, fields: Dict[str, Any], author: str = "a person") -> str:
+        """What a person does on the remote side: write a new specification there (not part of the contract)."""
+        remote_id = self.create(spec_type, fields, "")
         self.records[remote_id]["author"] = author
         self.saved()
         return remote_id

@@ -1,8 +1,8 @@
-"""Records kept beside the code: where each record belongs, and moving the records there (or back to the structure folder).
+"""Specifications kept beside the code: where each specification belongs, and moving the specifications there (or back to the structure folder).
 
-The standard is in ``docs/reference/records-beside-code.md``. A repository opts in with ``[records] beside_code`` in
-``esoi.toml``, a list of folders or globs (from the repository root) that may hold records next to the code they describe.
-Each record then lives once, in one of those folders:
+The standard is in ``docs/reference/specs-beside-code.md``. A repository opts in with ``[records] beside_code`` in
+``esoi.toml``, a list of folders or globs (from the repository root) that may hold specifications next to the code they describe.
+Each specification then lives once, in one of those folders:
 
 * an implementation row, in the host folder of the file it names in ``filepath`` (the nearest listed folder at or above the
   file's folder);
@@ -15,7 +15,7 @@ Each record then lives once, in one of those folders:
 
 A row never moves out of its intent: a folder that holds an ``intent.csv`` is a sub-intent and owns the rows in it and below it,
 so only rows that already belong to the intent that owns the destination move. ``plan`` lists the moves, ``apply`` makes them,
-and both ways are one command: ``esoi records place`` (beside the code) and ``esoi records gather`` (into the structure folder).
+and both ways are one command: ``esoi specs place`` (beside the code) and ``esoi specs gather`` (into the structure folder).
 Standard library only.
 """
 from __future__ import annotations
@@ -30,7 +30,7 @@ from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.import_base import statement_modules
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
-from esoi.structure.intent_registry.records import FILES
+from esoi.structure.intent_registry.specs import FILES
 from esoi.structure.intent_registry.tables import ids, read_csv, read_header, write_csv
 
 Row = Dict[str, str]
@@ -40,7 +40,7 @@ KEY_OF = {name: key for name, key in FILES.values()}
 
 @dataclass
 class Move:
-    """One record that belongs in another folder: its file, its id, where it is and where it belongs."""
+    """One specification that belongs in another folder: its file, its id, where it is and where it belongs."""
     file: str
     ident: str
     source: Path
@@ -48,13 +48,13 @@ class Move:
 
 
 def hosts(config: Config) -> List[Path]:
-    """Every folder ``[records] beside_code`` allows to hold records (existing folders that match, outside the structure folder)."""
+    """Every folder ``[records] beside_code`` allows to hold specifications (existing folders that match, outside the structure folder)."""
     return intents.allowed_beside_folders(config)
 
 
 def code_hosts(config: Config) -> List[str]:
     """Every folder that holds the code an implementation names, and every folder above it below the repository root, as
-    paths from the root: the folders a repository of any language could list under ``beside_code`` to keep its records beside
+    paths from the root: the folders a repository of any language could list under ``beside_code`` to keep its specifications beside
     its code. It reads only the ``filepath`` column, never the code, so it needs no language."""
     root = config.root.resolve()
     found: Set[str] = set()
@@ -68,7 +68,7 @@ def code_hosts(config: Config) -> List[str]:
 
 
 def arm_folder_patterns(config: Config) -> List[str]:
-    """The folders (globs from the repository root) that hold the code of arms whose records belong to an intent elsewhere: the
+    """The folders (globs from the repository root) that hold the code of arms whose specifications belong to an intent elsewhere: the
     harness convention ``<evaluation_dir>/*/impls`` and every glob listed under ``[records] arm_folders``."""
     listed = config.records.get("arm_folders", []) if isinstance(config.records, dict) else []
     return [f"{config.evaluation_dir}/*/impls"] + ([listed] if isinstance(listed, str) else [str(p) for p in listed])
@@ -78,9 +78,9 @@ def arm_folders(config: Config) -> Dict[Path, List[Tuple[str, Path]]]:
     """``{code folder: [(owning intent id, folder of the intent that holds the row)]}`` for every folder of arms owned by an intent.
 
     An implementation arm's code may live in an evaluation ``impls`` folder (or one listed under ``[records] arm_folders``) while
-    its record belongs to the owning intent; ``esoi records place`` rightly never moves the record out of that intent. Such a folder
+    its specification belongs to the owning intent; ``esoi specs place`` rightly never moves the specification out of that intent. Such a folder
     is covered by a README ``esoi readmes`` generates, which lists the arms and links to the owning intent's README. A folder
-    qualifies only when it matches those patterns, holds no records of its own, is not at or around the row's folder, and the row
+    qualifies only when it matches those patterns, holds no specifications of its own, is not at or around the row's folder, and the row
     has a known owning intent: arms of no known owner are not covered."""
     root = config.root.resolve()
     patterns = arm_folder_patterns(config)
@@ -143,7 +143,7 @@ def import_graph(config: Config) -> Dict[str, Set[str]]:
 
 
 def host_for(allowed: Set[Path], folder: Optional[Path], root: Path) -> Optional[Path]:
-    """The nearest folder at or above ``folder`` that may hold records, else None."""
+    """The nearest folder at or above ``folder`` that may hold specifications, else None."""
     if folder is None:
         return None
     for candidate in [folder, *folder.parents]:
@@ -230,8 +230,8 @@ def linked_targets(held, allowed: Set[Path], root: Path, owner_here, solution_at
 
 
 def plan(config: Config, mode: str = "beside") -> List[Move]:
-    """The records that are not in the folder they belong in. ``mode`` is ``beside`` (next to their code) or ``gather`` (all of
-    the top intent's records in the structure folder)."""
+    """The specifications that are not in the folder they belong in. ``mode`` is ``beside`` (next to their code) or ``gather`` (all of
+    the top intent's specifications in the structure folder)."""
     if mode not in ("beside", "gather"):
         raise ValueError(f"unknown placement {mode!r}; choose beside or gather")
     held = rows_by_file(config)
@@ -260,14 +260,14 @@ def plan(config: Config, mode: str = "beside") -> List[Move]:
 
 @dataclass(frozen=True)
 class Placement:
-    """Where records may go: the configuration, the destination of a record by file and id, and the named intent folders."""
+    """Where specifications may go: the configuration, the destination of a specification by file and id, and the named intent folders."""
     config: Config
     destination: Callable[[str, str], Optional[Path]]
     named: object
 
 
 def move_for(place: Placement, name: str, row: Row, folder: Path, owner: str) -> Optional[Move]:
-    """The move of one record to its destination, or None when it is already there or the destination belongs to another intent."""
+    """The move of one specification to its destination, or None when it is already there or the destination belongs to another intent."""
     config, destination, named = place.config, place.destination, place.named
     ident = row.get(KEY_OF[name], "").strip()
     target = destination(name, ident) if ident else None
@@ -279,7 +279,7 @@ def move_for(place: Placement, name: str, row: Row, folder: Path, owner: str) ->
 
 
 def carry_row(move: Move, carried: Dict[Tuple[Path, str], List[Row]], headers: Dict[Tuple[Path, str], List[str]]) -> None:
-    """Take the record out of its source file into ``carried`` and widen the destination's header to hold its columns."""
+    """Take the specification out of its source file into ``carried`` and widen the destination's header to hold its columns."""
     row = next(r for r in read_csv(move.source / move.file) if r.get(KEY_OF[move.file], "").strip() == move.ident)
     carried.setdefault((move.target, move.file), []).append(row)
     columns = headers.get((move.source, move.file)) or read_header(move.source / move.file)
@@ -288,7 +288,7 @@ def carry_row(move: Move, carried: Dict[Tuple[Path, str], List[Row]], headers: D
 
 
 def apply(config: Config, moves: List[Move]) -> int:
-    """Make the moves: each record leaves its file (a file left empty is removed) and is appended to the destination's file."""
+    """Make the moves: each specification leaves its file (a file left empty is removed) and is appended to the destination's file."""
     removed: Dict[Tuple[Path, str], Set[str]] = {}
     carried: Dict[Tuple[Path, str], List[Row]] = {}
     headers: Dict[Tuple[Path, str], List[str]] = {}
@@ -310,8 +310,8 @@ def apply(config: Config, moves: List[Move]) -> int:
 
 
 def run_cli(config: Config, mode: str, do_apply: bool, say=print, after_apply: Optional[Callable[[Config], None]] = None) -> int:
-    """``esoi records place|gather [--apply]``: list the records that are not where the layout puts them, or move them and
-    write the README of every folder that now holds records (``after_apply`` is the caller's way to write them: the READMEs belong to
+    """``esoi specs place|gather [--apply]``: list the specifications that are not where the layout puts them, or move them and
+    write the README of every folder that now holds specifications (``after_apply`` is the caller's way to write them: the READMEs belong to
     another solution, so this one takes it as a parameter)."""
     if not config.intent_mode:
         say("no intents here (the legacy layout), so there is nothing to place")
@@ -323,16 +323,16 @@ def run_cli(config: Config, mode: str, do_apply: bool, say=print, after_apply: O
     for move in moves:
         say(f"{move.ident}: {move.file} from {relative_to_root(config, move.source)} to {relative_to_root(config, move.target)}")
     if not moves:
-        say("every record is already where the layout puts it")
+        say("every specification is already where the layout puts it")
         return 0
     if not do_apply:
-        say(f"{len(moves)} record(s) would move (dry run; add --apply)")
+        say(f"{len(moves)} specification(s) would move (dry run; add --apply)")
         return 0
     apply(config, moves)
-    say(f"moved {len(moves)} record(s)")
+    say(f"moved {len(moves)} specification(s)")
     if after_apply is not None:
         after_apply(config)
-        say("wrote the READMEs; commit the moved records with them")
+        say("wrote the READMEs; commit the moved specifications with them")
     return 0
 
 

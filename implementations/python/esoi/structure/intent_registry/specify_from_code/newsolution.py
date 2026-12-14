@@ -1,6 +1,6 @@
 """``esoi new solution <id>``: one command for everything a new solution needs.
 
-It writes the record rows (problem, ideal, solution, implementation, metric) into the intent folder, the code skeleton
+It writes the specification rows (problem, ideal, solution, implementation, metric) into the intent folder, the code skeleton
 with the declarations (``@solution`` on the interface and ``@implementation`` on a first alternative), and the
 evaluation folder (a scorer using the declarative ``expect``, and one example case). The text only a person can write
 is left empty, so ``esoi check`` names it; nothing is filled with sample prose. Nothing that exists is overwritten.
@@ -14,11 +14,11 @@ from typing import Dict, List, Optional
 from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.intent_registry import registry as registry_module
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.records import TEMPLATE_DATA, load_template
+from esoi.structure.intent_registry.specs import TEMPLATE_DATA, load_template
 from esoi.structure.intent_registry.tables import glob_re, ids, write_csv
 
 IMPLEMENTATION = "simple"
-MODULE = '''"""{title}: the interface and its first implementation. Edit both; `esoi records sync` keeps the records in step."""
+MODULE = '''"""{title}: the interface and its first implementation. Edit both; `esoi specs sync` keeps the specifications in step."""
 from esoi import implementation, solution
 
 
@@ -46,8 +46,8 @@ def slug(text: str) -> str:
     return re.sub(r"[^0-9a-z]+", "-", text.lower()).strip("-")
 
 
-def new_record_rows(tables: Dict[str, tuple], sid: str, module: str, command: str) -> Dict[str, Dict[str, str]]:
-    """The five records a new solution adds: its problem, ideal, solution, implementation and metric."""
+def new_spec_rows(tables: Dict[str, tuple], sid: str, module: str, command: str) -> Dict[str, Dict[str, str]]:
+    """The five specifications a new solution adds: its problem, ideal, solution, implementation and metric."""
     return {
         "problems": declarations.blank(tables["problems"][0], problem_id=f"prob-{sid}", solution_ids=sid, ideal_ids=f"ideal-{sid}"),
         "ideals": declarations.blank(tables["ideals"][0], ideal_id=f"ideal-{sid}", problem_ids=f"prob-{sid}"),
@@ -99,7 +99,7 @@ def create(config: Config, solution_id: str, intent_id: Optional[str] = None) ->
     tables = {name: declarations.table_rows(folder, f"{name}.csv", key, template, entity) for name, key, entity in (
         ("problems", "problem_id", "problem"), ("ideals", "ideal_id", "ideal"), ("solutions", "solution_id", "solution"),
         ("implementations", "implementation_id", "implementation"), ("metrics", "metric_id", "metric"))}
-    new_rows = new_record_rows(tables, sid, module, f"esoi run {fn} --impl {IMPLEMENTATION}")
+    new_rows = new_spec_rows(tables, sid, module, f"esoi run {fn} --impl {IMPLEMENTATION}")
     written: List[str] = []
     for name, (columns, rows) in tables.items():
         write_csv(folder / f"{name}.csv", columns, rows + [new_rows[name]])

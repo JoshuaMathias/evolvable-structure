@@ -5,8 +5,8 @@ import pytest
 from conftest import fill_top_intent  # noqa: F401  (the cfg fixture fills the top intent)
 from esoi.structure.structure_check import check
 from esoi.structure.intent_registry import config, intents, registry
-from esoi.understanding.readable_records import readme
-from esoi.understanding.readable_records import readme_view
+from esoi.understanding.readable_specs import readme
+from esoi.understanding.readable_specs import readme_view
 from test_intents import add_sub_intent, lines, rewrite
 
 
@@ -18,13 +18,13 @@ def page(cfg, layout=None, which=0):
 
 def test_the_glance_page_opens_with_name_vision_coherence_and_the_diagram_and_keeps_the_full_record_below_a_divider(cfg):
     text = page(cfg)
-    top, _, record = text.partition("\n---\n")
+    top, _, spec = text.partition("\n---\n")
     assert top.startswith("# Consistent greetings\n\n**Vision statement:** Every person is greeted by their own name.")
     for part in ("## How the solutions fit together", "## Diagram", "```mermaid", "## Solutions at a glance", "## Problems and ideals",
                  "## Metrics and their leaders", "## Where to go next"):
         assert part in top
     assert top.index("## How the solutions fit together") < top.index("## Diagram") < top.index("## Solutions at a glance")
-    assert "### Problems" in record and "### Implementations" in record and "### Solutions" in record and "| Implementation | Handle | Where |" not in top and "### Top implementations of" in top
+    assert "### Problems" in spec and "### Implementations" in spec and "### Solutions" in spec and "| Implementation | Handle | Where |" not in top and "### Top implementations of" in top
 
 
 def test_a_solution_row_carries_its_entry_call_or_says_none_is_declared_and_its_selected_implementation(cfg):
@@ -49,7 +49,7 @@ def test_every_relative_link_of_every_layout_resolves(cfg):
     for layout in readme_view.LAYOUTS:
         for index, intent in enumerate(intents.discover(cfg)):
             for target in re.findall(r"(?<!!)\[[^\]]*\]\(([^)\s#]+)", page(cfg, layout, index)):
-                if "://" in target or target == "RECORDS.md":   # the records page is written beside the README by `esoi check --write-docs`
+                if "://" in target or target == "SPECS.md":   # the specifications page is written beside the README by `esoi check --write-docs`
                     continue
                 folder = intent.folder
                 found = (folder / target).resolve()
@@ -108,7 +108,7 @@ def test_the_full_and_links_layouts_are_rivals_chosen_by_configuration(cfg):
 
 
 def test_the_diagram_in_the_page_is_the_diagram_page_source(cfg):
-    from esoi.understanding.readable_records import diagram
+    from esoi.understanding.readable_specs import diagram
     loaded = registry.load(cfg)
     intent = intents.discover(cfg)[0]
     assert "\n".join(diagram.block(loaded, intent)) in page(cfg) and "\n".join(diagram.block(loaded, intent)) in diagram.render(loaded, intent)
@@ -132,8 +132,8 @@ def test_the_declarations_of_esois_own_modules_are_read_through_their_relative_i
 # ---- the name leads: selected implementation, problems and ideals, components -------------------------------------------------
 
 def test_the_selected_implementation_leads_with_its_name_and_the_handle_follows_in_code_font():
-    from esoi.understanding.readable_records import readme
-    from esoi.understanding.readable_records import readme_view
+    from esoi.understanding.readable_specs import readme
+    from esoi.understanding.readable_specs import readme_view
     registry = readme.Registry(implementations=[{"implementation_id": "s:tier_selector", "solution_id": "s", "name": "Tier selector",
                                                  "filepath": "pkg/tier.py"}])
     assert readme_view.impl_label(registry, "s", "tier_selector") == "Tier selector (`tier_selector`)"
@@ -143,8 +143,8 @@ def test_the_selected_implementation_leads_with_its_name_and_the_handle_follows_
 
 
 def test_a_problem_leads_with_its_name_or_failing_that_its_sentence_never_the_id():
-    from esoi.understanding.readable_records import readme
-    from esoi.understanding.readable_records import readme_view
+    from esoi.understanding.readable_specs import readme
+    from esoi.understanding.readable_specs import readme_view
     named = {"problem_id": "hprob-1", "name": "Slow lookups", "description": "Finding a record takes far too long for a person."}
     bare = {"problem_id": "hprob-2", "description": "Nobody can tell which record is current."}
     assert readme_view.list_item(named, "problem_id", "description") == "- Slow lookups (`hprob-1`): Finding a record takes far too long for a person."

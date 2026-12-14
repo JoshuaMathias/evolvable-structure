@@ -45,7 +45,7 @@ def test_sync_writes_every_generated_file_and_check_agrees(tmp_path):
     cfg = make(tmp_path)
     assert templates.sync(cfg, say=lambda text: None) == 0
     for name in ("problem.md", "solution.md", "overall-solution-network.md", "repository-standard.md", "review-sheet.md",
-                 "record-headers/solutions.csv", "record-headers/results.csv"):
+                 "spec-headers/solutions.csv", "spec-headers/results.csv"):
         assert (tmp_path / "docs" / "templates" / name).exists(), name
     assert (tmp_path / "structure" / "esoi_template.csv").exists()
     assert templates.sync(cfg, check=True, say=lambda text: None) == 0
@@ -78,11 +78,11 @@ def test_the_excerpts_quote_only_the_public_parts(tmp_path):
     assert "must not be quoted" not in text and "About the author" not in text and "1. **First.** Text." in text
 
 
-def test_record_headers_start_with_the_key_and_end_with_the_parent_links():
+def test_spec_headers_start_with_the_key_and_end_with_the_parent_links():
     rows, _ = templates.parse(SAMPLE)
-    headers = templates.record_headers(rows)
+    headers = templates.spec_headers(rows)
     assert headers["solutions.csv"].startswith("solution_id,name,milestones,parameters")
-    assert headers["solutions.csv"].strip().endswith("parent_metric_ids,reviewed_by,human_written_fields")   # the review and authorship marks end every record file
+    assert headers["solutions.csv"].strip().endswith("parent_metric_ids,reviewed_by,human_written_fields")   # the review and authorship marks end every specification file
     assert headers["intent.csv"].strip().endswith("implements,overall_solution_id,reviewed_by,human_written_fields")
     assert headers["components.csv"].startswith("component_id,name,layer")
 
@@ -91,23 +91,23 @@ def test_the_solutions_header_carries_every_column_the_rules_read():
     """Rules S7 and S14 read `interface_name`; a repository that copies the header must not lose it."""
     from esoi.structure.intent_registry.registry import OPTIONAL_COLUMNS, RULE_COLUMNS
     rows, _ = templates.parse(SAMPLE)
-    header = templates.record_headers(rows)["solutions.csv"].strip().split(",")
+    header = templates.spec_headers(rows)["solutions.csv"].strip().split(",")
     assert set(RULE_COLUMNS["solutions.csv"] + OPTIONAL_COLUMNS["solutions.csv"]) <= set(header)
-    assert set(RULE_COLUMNS["components.csv"]) | {"name"} == set(templates.record_headers(rows)["components.csv"].strip().split(","))
-    assert set(RULE_COLUMNS["waivers.csv"]) == set(templates.record_headers(rows)["waivers.csv"].strip().split(","))
+    assert set(RULE_COLUMNS["components.csv"]) | {"name"} == set(templates.spec_headers(rows)["components.csv"].strip().split(","))
+    assert set(RULE_COLUMNS["waivers.csv"]) == set(templates.spec_headers(rows)["waivers.csv"].strip().split(","))
 
 
 def test_the_librarys_own_shipped_copy_follows_the_template_when_it_lives_in_the_synced_repository(tmp_path, monkeypatch):
-    from esoi.structure.intent_registry import records
+    from esoi.structure.intent_registry import specs
     shipped = tmp_path / "package" / "data" / "esoi_template.csv"
     shipped.parent.mkdir(parents=True)
     shipped.write_text("stale\n")
-    monkeypatch.setattr(records, "TEMPLATE_DATA", shipped)
+    monkeypatch.setattr(specs, "TEMPLATE_DATA", shipped)
     cfg = make(tmp_path)
     assert templates.sync(cfg, say=lambda text: None) == 0
     assert shipped.read_text() == (tmp_path / "structure" / "esoi_template.csv").read_text()
     elsewhere = tmp_path / "other"
     elsewhere.mkdir()
-    monkeypatch.setattr(records, "TEMPLATE_DATA", tmp_path.parent / "outside_esoi_template.csv")   # a copy outside the repository is left alone
+    monkeypatch.setattr(specs, "TEMPLATE_DATA", tmp_path.parent / "outside_esoi_template.csv")   # a copy outside the repository is left alone
     assert templates.sync(cfg, say=lambda text: None) == 0
     assert not (tmp_path.parent / "outside_esoi_template.csv").exists()

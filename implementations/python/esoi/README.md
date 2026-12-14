@@ -118,7 +118,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - [Division quality](structure/structure_quality/README.md) (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
 - [ESOI applied to AI behaviour](understanding/esoi_for_ai/README.md) (solution with implementations and parts below it): Ensure AI acts by ESOI's principles in its own work.
 - [Intent orientation](understanding/local_application_index/README.md) (solution with implementations): Orient those who carry out intents to where each intent is specified.
-- [Readable specifications](understanding/readable_records/README.md) (solution with implementations): Display an intent specification for people to understand at a glance.
+- [Readable specifications](understanding/readable_specs/README.md) (solution with implementations): Display an intent specification for people to understand at a glance.
 - [Remote copy sync](understanding/remote_copy_sync/README.md) (solution with implementations): Let people correct an intent specification in the system where they already work.
 - [Review tracker](understanding/review_tracker/README.md) (solution with implementations): Bring the whole of an intent and its latest results before its owner for review.
 - [Solution consideration](understanding/solution_consideration/README.md) (solution with implementations): Inform every judgement about a solution with what that solution has already learned.
@@ -205,7 +205,7 @@ flowchart LR
 - Down: [implementations/python/esoi/structure/structure_quality](structure/structure_quality/README.md)
 - Down: [implementations/python/esoi/understanding/esoi_for_ai](understanding/esoi_for_ai/README.md)
 - Down: [implementations/python/esoi/understanding/local_application_index](understanding/local_application_index/README.md)
-- Down: [implementations/python/esoi/understanding/readable_records](understanding/readable_records/README.md)
+- Down: [implementations/python/esoi/understanding/readable_specs](understanding/readable_specs/README.md)
 - Down: [implementations/python/esoi/understanding/remote_copy_sync](understanding/remote_copy_sync/README.md)
 - Down: [implementations/python/esoi/understanding/review_tracker](understanding/review_tracker/README.md)
 - Down: [implementations/python/esoi/understanding/solution_consideration](understanding/solution_consideration/README.md)
@@ -215,6 +215,6 @@ flowchart LR
 - Down: [implementations/python/esoi/understanding/specification_writing](understanding/specification_writing/README.md)
 - Down: [implementations/python/esoi/understanding/the_standard](understanding/the_standard/README.md)
 - Repository: [top README](../../../README.md)
-- Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

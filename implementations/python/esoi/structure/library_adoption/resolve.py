@@ -1,10 +1,10 @@
-"""Read an adoption: the rows of a repository that reference a solution of another library's records, and the library they point at.
+"""Read an adoption: the rows of a repository that reference a solution of another library's specifications, and the library they point at.
 
 A row of ``solutions.csv`` whose ``adopts`` cell reads ``@<library>/<solution id>`` is an ADOPTED solution: the library defines it and
 the row holds only the reference, the repository's binding and the arms it adds. A row whose ``specializes`` cell reads the same way is a
-SPECIALIZED solution: a full record of its own for the part of a library solution that needs this repository's data. Which repository
+SPECIALIZED solution: a full specification of its own for the part of a library solution that needs this repository's data. Which repository
 ``<library>`` means is configuration: ``[adopts.<library>] repo = "../hub"`` (and optionally ``url``, where generated pages link). The
-library's records are read with the same loader as this repository's; nothing of them is copied. Standard library only.
+library's specifications are read with the same loader as this repository's; nothing of them is copied. Standard library only.
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ class Reference:
 
 @dataclass
 class Library:
-    """A library's loaded records, or the reason they could not be read."""
+    """A library's loaded specifications, or the reason they could not be read."""
     name: str
     root: Optional[Path] = None
     config: Optional[Config] = None
@@ -62,7 +62,7 @@ def parse(cell: str) -> Optional[Tuple[str, str]]:
 
 
 def references(config: Config, registry: Registry) -> Tuple[List[Reference], List[str]]:
-    """Every adoption and specialization the records make, and the cells that are not an ``@library/solution`` reference."""
+    """Every adoption and specialization the specifications make, and the cells that are not an ``@library/solution`` reference."""
     out: List[Reference] = []
     malformed: List[str] = []
     rows = [r for r in registry.every_solution() if any((r.get(kind) or "").strip() for kind in KINDS)]

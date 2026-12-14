@@ -1,6 +1,6 @@
 # Applying ESOI beyond code
 
-Nothing in the five record types is specific to software. An implementation is whatever carries out a solution, and a
+Nothing in the five specification types is specific to software. An implementation is whatever carries out a solution, and a
 metric is whatever you can honestly measure.
 
 | Thing | Problem might be | Alternatives (implementations) | Metric might be |

@@ -11,14 +11,14 @@ __all__ = ["RemoteCopySyncing", "remote_run_cli"]
 @solution("remote-copy-sync", kind="evaluate", entry="status", example=".")
 @runtime_checkable
 class RemoteCopySyncing(Protocol):
-    """What differs between the top intent's records and the remote copy the configuration names (nothing when no remote is configured)."""
+    """What differs between the top intent's specifications and the remote copy the configuration names (nothing when no remote is configured)."""
 
     def status(self, project: str) -> List[str]: ...
 
 
 @implementation("remote-copy-sync", "adapter_sync")
 class AdapterSync:
-    """Records matched through a map of ids and merged field by field against the last sync, with the other system behind an adapter."""
+    """Specifications matched through a map of ids and merged field by field against the last sync, with the other system behind an adapter."""
 
     def status(self, project: str) -> List[str]:
         from esoi.understanding.remote_copy_sync import remote_adapter, remote_sync

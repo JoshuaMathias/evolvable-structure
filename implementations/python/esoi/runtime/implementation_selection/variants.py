@@ -66,7 +66,7 @@ def split(name: str) -> Tuple[str, Dict[str, Any]]:
 
 
 def canonical(name: str) -> str:
-    """The name with its parameters in key order, so one variant has one spelling in every record."""
+    """The name with its parameters in key order, so one variant has one spelling in every specification."""
     base, found = split(name)
     return base + (MARK + ",".join(f"{k}={spell(found[k])}" for k in sorted(found)) if found else "")
 

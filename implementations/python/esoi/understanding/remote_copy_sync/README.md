@@ -13,7 +13,7 @@ Part of [ESOI library's understanding tools](../README.md)
 - Entry call: `esoi.run("remote-copy-sync", '.')`
 - Selected implementation: Two-way sync through an adapter (`adapter_sync`)
 - Metric: Sync fidelity
-- Implemented by: [`docs/reference/milestones-and-tasks.md`](../../../../../docs/reference/milestones-and-tasks.md), [`docs/reference/records-page.md`](../../../../../docs/reference/records-page.md), [`docs/reference/remote-sync.md`](../../../../../docs/reference/remote-sync.md), [`implementations/python/esoi/understanding/remote_copy_sync/interface.py`](interface.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_adapter.py`](remote_adapter.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_commands.py`](remote_commands.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_sync.py`](remote_sync.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_values.py`](remote_values.py) and 1 more
+- Implemented by: [`docs/reference/milestones-and-tasks.md`](../../../../../docs/reference/milestones-and-tasks.md), [`docs/reference/remote-sync.md`](../../../../../docs/reference/remote-sync.md), [`docs/reference/specs-page.md`](../../../../../docs/reference/specs-page.md), [`implementations/python/esoi/understanding/remote_copy_sync/interface.py`](interface.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_adapter.py`](remote_adapter.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_commands.py`](remote_commands.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_sync.py`](remote_sync.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_values.py`](remote_values.py) and 1 more
 
 ### Top implementations of Remote copy sync
 
@@ -42,6 +42,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Up: [implementations/python/esoi](../../README.md)
 - Intent: [ESOI library's understanding tools](../README.md)
 - Repository: [top README](../../../../../README.md)
-- Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

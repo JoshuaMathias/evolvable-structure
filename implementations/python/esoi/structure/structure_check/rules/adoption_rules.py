@@ -1,6 +1,6 @@
-"""S53: a repository that adopts solutions from a library keeps the library's jobs as references and its own jobs as full records. Advisory: informs, never fails.
+"""S53: a repository that adopts solutions from a library keeps the library's jobs as references and its own jobs as full specifications. Advisory: informs, never fails.
 
-The records and the reasons are in ``docs/explanation/adopting-solutions-from-a-library.md``. A row of ``solutions.csv`` with an ``adopts`` cell
+The specifications and the reasons are in ``docs/explanation/adopting-solutions-from-a-library.md``. A row of ``solutions.csv`` with an ``adopts`` cell
 (``@library/solution_id``) is ADOPTED; one with a ``specializes`` cell is SPECIALIZED; any other is the repository's OWN. The library is the one
 ``[adopts.<library>] repo`` names. S53 informs of
 

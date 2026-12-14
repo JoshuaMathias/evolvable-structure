@@ -118,7 +118,7 @@ FRIENDLY = ('"""Another alternative of the example solution."""\nfrom esoi impor
             '@implementation("greet-a-person", "friendly")\ndef friendly(name):\n    """A friendlier greeting."""\n    return f"Hi {name}!"\n')
 
 
-def test_records_sync_writes_what_the_code_declares_and_new_solution_creates_one(repo, capsys):
+def test_specs_sync_writes_what_the_code_declares_and_new_solution_creates_one(repo, capsys):
     (repo / "demo" / "friendly.py").write_text(FRIENDLY)
     assert run(repo, "check") == 1 and "S30 greet-a-person:friendly" in capsys.readouterr().out
     assert run(repo, "records", "sync", "--dry-run") == 0 and "(dry run)" in capsys.readouterr().out

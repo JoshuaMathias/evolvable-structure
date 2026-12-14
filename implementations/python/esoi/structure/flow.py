@@ -1,4 +1,4 @@
-"""The flow of Structuring: the project's records and code as one true and lean structure. It calls the one-line entry of each part in the order the work happens."""
+"""The flow of Structuring: the project's specifications and code as one true and lean structure. It calls the one-line entry of each part in the order the work happens."""
 from dataclasses import dataclass
 import os
 from collections import Counter
@@ -29,7 +29,7 @@ class StructureFlow:
     adoption: Lazy[LibraryAdopting]
 
     def review(self, project: str) -> Dict[str, Any]:
-        with intents.session():    # the record folders are found once for the whole review
+        with intents.session():    # the specification folders are found once for the whole review
             report: Dict[str, Any] = {
                 "intent-registry": self.registry.count(project),
                 "ownership-map": self.ownership.unowned(project),

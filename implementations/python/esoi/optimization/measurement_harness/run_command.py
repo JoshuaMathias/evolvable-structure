@@ -17,7 +17,7 @@ def run_cli(argv: List[str], config: Config, say: Callable[[str], None] = print)
     if argv and argv[0] == "--stale":
         include = [argv[i + 1] for i, word in enumerate(argv[:-1]) if word == "--include"]
         from esoi.structure.intent_registry import intents
-        with intents.session():   # the record folders are found once for the whole listing
+        with intents.session():   # the specification folders are found once for the whole listing
             return rerun_stale(config, say, record="--no-record" not in argv, include_paid="--include-paid" in argv,
                                include=include, full="--full" in argv, plan="--plan" in argv, run_all="--all" in argv,
                                for_decision="--for-decision" in argv)

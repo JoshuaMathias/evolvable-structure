@@ -7,7 +7,7 @@ What is read from a milestone's text, and what is left alone:
 * ``[met: DATE]``, ``[met]`` is not a date, ``Met: DATE`` and ``Met: Not yet`` at the end of a milestone move into ``met`` (or into nothing, for not yet);
 * ``Tier N of <Metric name> passes``, ``Tier N passes``, ``The final tier`` and ``The <stage> tier of <Metric name> passes`` name the metric and the tier; the
   statement keeps those words. A metric name is matched to the solution's metrics (its ``metric_ids``, or a metric that lists it), and a tier or stage that the
-  metric's cascade does not have is reported instead of written, so the converted records still pass the check;
+  metric's cascade does not have is reported instead of written, so the converted specifications still pass the check;
 * a key is made from the first words of the statement and made unique in the solution.
 
 A cell with anything it cannot read (a ``[met]`` with no date, a ``Met:`` followed by something else, numbering that does not start at 1) is left as it is and
@@ -104,7 +104,7 @@ def translate(text: str, sentence_metric: Optional[Dict[str, str]], linked: Sequ
         return (), "", sentence_metric
     metric = metric_of(name, linked, everyone) if name else sentence_metric
     if metric is None:
-        return (), (f"names metric {name!r}, which is not a metric record of this solution" if name else "names a tier but no metric, and the solution has no single metric to take it from"), None
+        return (), (f"names metric {name!r}, which is not a metric specification of this solution" if name else "names a tier but no metric, and the solution has no single metric to take it from"), None
     mid = metric.get("metric_id", "")
     if stage:
         tier = (stage_tier(mid, stage) if stage_tier else None) or ""

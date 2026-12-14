@@ -1,8 +1,8 @@
 """The top-implementations table of a solution page: best first, the selected arm always shown, a plain note of what the metric measures."""
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry
-from esoi.understanding.readable_records import readme_top_implementations as top
-from esoi.understanding.readable_records.readme_view import View
+from esoi.understanding.readable_specs import readme_top_implementations as top
+from esoi.understanding.readable_specs.readme_view import View
 
 
 def row(impl, passed, cost="0.2"):

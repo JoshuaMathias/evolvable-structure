@@ -20,7 +20,7 @@ POLITE = 'def build(meter):\n    def run(kind, args):\n        return {"text": "
 
 
 def child(repo, selected="live", reasons="greeting-pass-rate", scores=None, extra_arms=(), paid=()):
-    """The child's records: its selected arm, an override reason, and the pass count of each arm on the recorded cases."""
+    """The child's specifications: its selected arm, an override reason, and the pass count of each arm on the recorded cases."""
     folder = repo / "esoi"
     path = folder / "solutions.csv"
     rows, cols = tables.read_csv(path), tables.read_header(path)

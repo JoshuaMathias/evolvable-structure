@@ -48,9 +48,9 @@
  {
   "id": "SQ-004",
   "kind": "assess",
-  "area": "a solution list of 74 records with 33 functions over 150 lines flags size",
-  "description": "a solution list of 74 records with 33 functions over 150 lines flags size",
-  "source": "incident shape: a record list with dozens of very long functions",
+  "area": "a solution list of 74 specifications with 33 functions over 150 lines flags size",
+  "description": "a solution list of 74 specifications with 33 functions over 150 lines flags size",
+  "source": "incident shape: a specification list with dozens of very long functions",
   "args": {
    "shape": "long_solution_list",
    "stage": 1

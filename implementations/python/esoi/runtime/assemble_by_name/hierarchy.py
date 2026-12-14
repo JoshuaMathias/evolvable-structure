@@ -9,9 +9,9 @@ parts of that which are plain data and have no Assembler in them:
 * ``entries``: a layer value is ``name`` or ``name@key=value,...``. In an Assembler the parameters are *conditions* on the
   caller's circumstance mapping (the parser is ``esoi.runtime.implementation_selection.variants``, the comparison is ``esoi.structure.intent_registry.circumstances.holds``): the entry
   applies only when every ``key=value`` holds, and a layer value may be a list, the first entry that applies winning.
-* ``check_reasons``: why a child differs from its parent is a list of ids of the child's own problem, ideal or metric records,
+* ``check_reasons``: why a child differs from its parent is a list of ids of the child's own problem, ideal or metric specifications,
   or ``unconfirmed: <text>`` (recorded and shown, never enough for rule S35).
-* ``parent_defaults`` and ``read_overrides``: what rule S35 compares. ``[parent]`` in ``esoi.toml`` names the parent's records
+* ``parent_defaults`` and ``read_overrides``: what rule S35 compares. ``[parent]`` in ``esoi.toml`` names the parent's specifications
   folder (``records``) or its ``esoi_selection.json`` (``snapshot``); ``overrides.csv`` (columns ``solution_id``,
   ``reason_ids``) holds a child's recorded reasons. A repository without ``[parent]`` has none of this and rule S35 is silent.
 
@@ -104,7 +104,7 @@ class Override:
 
     @property
     def justified(self) -> bool:
-        """Whether at least one reason is an id of a record (an ``unconfirmed:`` marker does not count)."""
+        """Whether at least one reason is an id of a specification (an ``unconfirmed:`` marker does not count)."""
         return any(not r.startswith(UNCONFIRMED) for r in self.reasons)
 
 
@@ -141,13 +141,13 @@ def check_reasons(reasons: Sequence[str], what: str) -> Tuple[str, ...]:
             if not text[len(UNCONFIRMED):].strip():
                 raise ValueError(f"{what}: {text!r} says unconfirmed but gives no text")
         elif not REASON_ID.fullmatch(text):
-            raise ValueError(f"{what}: {text!r} is neither a record id nor '{UNCONFIRMED} <text>'")
+            raise ValueError(f"{what}: {text!r} is neither a specification id nor '{UNCONFIRMED} <text>'")
         out.append(text)
     return tuple(out)
 
 
 def read_overrides(config: Config) -> Dict[str, Tuple[str, ...]]:
-    """``{solution_id: reason ids}`` from ``overrides.csv`` in the records (empty when the file is absent)."""
+    """``{solution_id: reason ids}`` from ``overrides.csv`` in the specifications (empty when the file is absent)."""
     found: Dict[str, Tuple[str, ...]] = {}
     for row in read_rows(config, OVERRIDES_FILE):
         sid = row.get("solution_id", "").strip()
@@ -161,18 +161,18 @@ def parent_defaults(config: Config) -> Dict[str, str]:
     own ``esoi.toml``, relative to this repository) or ``snapshot`` (an ``esoi_selection.json``). Raises ``ValueError`` when it
     cannot be read, and ``{}`` when no parent is configured."""
     from esoi.structure.intent_registry import config as config_module
-    from esoi.runtime.implementation_selection.select import records_defaults, snapshot_defaults
+    from esoi.runtime.implementation_selection.select import specs_defaults, snapshot_defaults
     table = config.parent
     if not table:
         return {}
     try:
         if table.get("records"):
             return {sid: variants.base_of(name).lower() for sid, name in
-                    records_defaults(config_module.load(config.root / str(table["records"]))).items()}
+                    specs_defaults(config_module.load(config.root / str(table["records"]))).items()}
         if table.get("snapshot"):
             return {sid: variants.base_of(name).lower() for sid, name in snapshot_defaults(config.root / str(table["snapshot"])).items()}
     except Exception as error:
         raise ValueError(f"[parent] in the configuration cannot be read ({type(error).__name__}: {error})") from error
-    raise ValueError("[parent] in the configuration names neither `records` (the parent's records folder) nor `snapshot` "
+    raise ValueError("[parent] in the configuration names neither `records` (the parent's specifications folder) nor `snapshot` "
                      "(its esoi_selection.json)")
 

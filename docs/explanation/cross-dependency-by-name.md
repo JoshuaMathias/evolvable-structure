@@ -13,7 +13,7 @@ implementations, and the dependency is resolved **by name** when the program is 
   without touching code. An import path cannot be data safely: a path from a file is a way to run code nobody reviewed.
   A name is checked against a narrow pattern and against the list of names the solution has, so a typo or a hostile value fails
   instead of importing something.
-- **The records already say it.** `implementations.csv` has a `uses_solution_ids` column. With needs read from the typed
+- **The specifications already say it.** `implementations.csv` has a `uses_solution_ids` column. With needs read from the typed
   parameters, the column is derived and checked rather than written by hand, and the graph of "who needs whom" can be tested:
   no cycles among default arms, every need met, a solution with no default arm marked as supplied by the consumer.
 - **Failures come early.** Building in dependency order at startup means a cycle or an unmet need stops the program before it
@@ -28,7 +28,7 @@ seams where more than one implementation is possible or wanted: that is exactly 
 
 Nor does it mean a plugin system with entry points or a scan of the disk. Arms are found only from three places: a `register`
 call in the consumer's own code (trusted, it is the consumer's code), the arm's declaration in the package's own modules, and
-the package's own records or packaged snapshot, where the module must start with the package name and lie inside the
+the package's own specifications or packaged snapshot, where the module must start with the package name and lie inside the
 package folder. The library never imports the application that uses it.
 
 How to use it is in [Assemble the parts of a program by name](../how-to/assemble-by-name.md). The part of this that is

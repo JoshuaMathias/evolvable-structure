@@ -63,7 +63,7 @@ S43 (a selected arm marked `BASELINE` or `FLOOR`) is retired: Joshua, 2026-11-04
 not marking as baseline".
 
 A solution with several metrics and no `authoritative_metric_id` is already rule R6. Whether the metric is aimed at what the solution is
-for, and whether a stage's pass test hides a second criterion, cannot be read from the records: they need a person to look at the cases.
+for, and whether a stage's pass test hides a second criterion, cannot be read from the specifications: they need a person to look at the cases.
 
 How to write one: [write a cascade that stays one number](../how-to/write-a-cascade-that-stays-one-number.md).
 

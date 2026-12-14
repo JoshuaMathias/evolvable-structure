@@ -6,11 +6,11 @@ alternatives, measured like any other (the ``staleness_precision`` component):
 * ``repo_wide``: any file of ``code_paths`` or of the evaluation folder changed. The baseline: safe, and every component's rows
   go stale on every commit.
 * ``component_paths``: only the files the arm's solution and implementation own in the ownership map (``components.csv`` path
-  globs mapped to solutions, the implementation records' files, the beside-code folder of a solution whose code is alone in it,
+  globs mapped to solutions, the implementation specifications' files, the beside-code folder of a solution whose code is alone in it,
   the component's evaluation folder and the fixtures shared by all of them). A file of ``code_paths`` that no component owns
   counts for every arm (never silently fresh). A component with no ownership entry falls back to ``repo_wide``.
 * ``import_closure``: a result goes stale only when the arm's OWN code changes. For a Python arm that is its implementation
-  module (the wrapper in ``impls/`` or the file its record names) and the helper code it imports, transitively, found by reading
+  module (the wrapper in ``impls/`` or the file its specification names) and the helper code it imports, transitively, found by reading
   the source (no execution), that belongs to no implementation of any solution and that no other implementation's closure imports
   (code shared by two or more arms is nobody's own code). Not in it, whatever the arm imports: test files
   and shared fixtures (``tests/``, ``test_*.py``, ``conftest.py``, everything else in the evaluation folder), the scorer and its
@@ -21,7 +21,7 @@ alternatives, measured like any other (the ``staleness_precision`` component):
   scan did find, still without tests, fixtures, scorers and datasets (a module that is loaded only by a computed name and that
   another component owns is not seen: see ``docs/how-to/choose-when-a-result-is-stale.md``).
 
-``rule_for`` picks the rule: ``staleness_rule`` in ``esoi.toml``, else the arm the repository's records select for the
+``rule_for`` picks the rule: ``staleness_rule`` in ``esoi.toml``, else the arm the repository's specifications select for the
 solution ``know-what-a-result-measures``, else ``DEFAULT_RULE`` (the arm the staleness precision metric selected). Standard library only; nothing is run or imported from the
 measured code."""
 from __future__ import annotations

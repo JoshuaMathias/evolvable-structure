@@ -1,6 +1,6 @@
 # The local ESOI index
 
-ESOI is applied to some projects and not others, and the records for each live in different places: a repository's
+ESOI is applied to some projects and not others, and the specifications for each live in different places: a repository's
 structure folder, a document, a spreadsheet, a board. A person or an agent working on a machine needs to know, for the
 project in front of them, whether ESOI is already applied, where its specifications are, what to read first, and which
 other projects it builds on or is built on by. The **local ESOI index** answers that in one place on that machine, in a
@@ -72,7 +72,7 @@ location of that file; the row is still a reference, not a second source of trut
 
 `esoi projects` has `init` (create the folder and an empty `projects.csv`), `add <path-or-url>` (add a row,
 finding the specifications and the first file to read; the name and vision statement stay in the project's top
-`intent.csv`, and a project without one takes them from flags, nothing is guessed from its other records), `list`,
+`intent.csv`, and a project without one takes them from flags, nothing is guessed from its other specifications), `list`,
 `check` (locations and specifications exist, relations resolve, ids are unique, and a name or vision statement does not
 disagree with the project's `intent.csv`), `index` (write `INDEX.md`) and `where [path]`.
 Nothing is fetched from the network: a URL is listed, not opened. The csv is plain, so the same index works by hand.
@@ -80,5 +80,5 @@ Nothing is fetched from the network: a URL is listed, not opened. The csv is pla
 ## Alternatives considered
 
 Routing rows written into the skill's own index is the baseline this replaces: it ties the public skill to one user's
-projects. Having nothing beyond each project's own records is the floor: it works, but leaves an agent to rediscover on
+projects. Having nothing beyond each project's own specifications is the floor: it works, but leaves an agent to rediscover on
 every task where ESOI is applied and how projects relate.

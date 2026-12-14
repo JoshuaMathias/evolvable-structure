@@ -1,6 +1,6 @@
 # No em dashes
 
-**Read when:** Writing docs, records, code comments or messages in this repository.
+**Read when:** Writing docs, specifications, code comments or messages in this repository.
 
 **Problem it prevents:** Em dashes in text, which this repository's voice rule forbids.
 

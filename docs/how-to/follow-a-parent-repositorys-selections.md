@@ -7,7 +7,7 @@ child's own metric. It is advice only.
 
 ```bash
 esoi follow                                        # the parent named by [parent] in esoi.toml
-esoi follow --parent ../hub                        # a records folder (or its esoi.toml), or an esoi_selection.json snapshot
+esoi follow --parent ../hub                        # a specifications folder (or its esoi.toml), or an esoi_selection.json snapshot
 esoi follow --parent hub_package                   # an importable package whose assembler() has a parent chain
 esoi follow --solution greet-a-person --plan       # one solution; print only what would be run
 esoi follow --run-free                             # record the missing rows of arms that need no model
@@ -57,12 +57,12 @@ two rows compare. The report names its cost class:
   `--max-calls <budget>` placeholder and never run by `esoi follow`, whatever the flags. Estimate the cost, stage the sample and get the
   approval first ([metric run policy](../reference/templates/metric-run-policy.md)).
 
-If the child cannot run the parent's arm at all (no `impls/<arm>.py`, no listed arm and no implementation record), the report says what
+If the child cannot run the parent's arm at all (no `impls/<arm>.py`, no listed arm and no implementation specification), the report says what
 to add. A solution the child has no metric for is reported as not measured, with that reason.
 
 ## A malformed override
 
-`overrides.csv` rows that name no solution, a solution the parent does not have, a reason that is not a record id, or a record the child
+`overrides.csv` rows that name no solution, a solution the parent does not have, a reason that is not a specification id, or a specification the child
 does not have are listed as `malformed override: ...`. They are advice; rule S35 is the place that fails.
 
 Why the check is the child's own metric, and when to run it: [Follow the parent, check with your own metric](../explanation/follow-the-parent-check-with-your-own-metric.md).

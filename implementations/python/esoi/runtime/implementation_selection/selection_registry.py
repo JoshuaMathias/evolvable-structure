@@ -26,7 +26,7 @@ class Choice:
     name: str
     layer: str
     source: str = ""
-    reasons: Tuple[str, ...] = ()   # why a consumer chose this arm (record ids, or an unconfirmed marker); set by esoi.runtime.assemble_by_name.assemble
+    reasons: Tuple[str, ...] = ()   # why a consumer chose this arm (specification ids, or an unconfirmed marker); set by esoi.runtime.assemble_by_name.assemble
     when: str = ""   # the circumstance condition of a conditional entry (``name@key=value``) that applied; set by esoi.runtime.assemble_by_name.assemble
 
 
@@ -47,7 +47,7 @@ class Entry:
 
 @dataclass
 class Project:
-    """The records (and configuration) a declaration belongs to, loaded once."""
+    """The specifications (and configuration) a declaration belongs to, loaded once."""
     config: Any = None
     defaults: Dict[str, str] = field(default_factory=dict)
     paths: Dict[Tuple[str, str], str] = field(default_factory=dict)   # (solution_id, name) -> repository-relative file
@@ -113,7 +113,7 @@ def locate(solution_id: str, scope: Optional[str] = None, prefer: str = "") -> s
 
 def entry_of(solution_id: str, scope: str = "") -> Optional[Entry]:
     """What the code declares for a solution in a scope; for no scope, the only package that declares it (a module the
-    records name is imported lazily, and declares under its own package)."""
+    specifications name is imported lazily, and declares under its own package)."""
     found = REGISTRY.get((scope, solution_id))
     if found is None and not scope:
         every = [entry for (where, sid), entry in REGISTRY.items() if sid == solution_id]

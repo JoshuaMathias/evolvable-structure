@@ -12,7 +12,7 @@ from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.ownershi
 
 
 def foreign_files(config: Config, index: Index, own: Set[str]) -> Set[str]:
-    """Files that belong to another implementation: every file an implementation record names (any solution), and every module in
+    """Files that belong to another implementation: every file an implementation specification names (any solution), and every module in
     an ``impls`` folder of the evaluation folder, except the arm's own."""
     found: Set[str] = set()
     for row in index.implementations:
@@ -94,7 +94,7 @@ def world_stamp(config: Config, world: World) -> tuple:
 
 
 def world_of(config: Config, index: Index) -> World:
-    """The shared import graph, rebuilt only when the records or a file it read changed."""
+    """The shared import graph, rebuilt only when the specifications or a file it read changed."""
     kept = WORLDS.get(str(config.root))
     if kept is not None and kept.stamp == world_stamp(config, kept):
         return kept
@@ -117,7 +117,7 @@ def world_of(config: Config, index: Index) -> World:
 
 
 def recorded_files(index: Index, impl: str, solutions: List[str]) -> List[str]:
-    """The files the records name for the implementation (else for the solution's implementations), without references to other records."""
+    """The files the specifications name for the implementation (else for the solution's implementations), without references to other specifications."""
     named = [r for r in index.implementations if r.get("solution_id") in solutions]
     mine = [r for r in named if normal(r.get("implementation_id", "")) == normal(impl)] or named
     files = [(artifacts.code_of(r)).partition("::")[0].strip() for r in mine]
@@ -125,8 +125,8 @@ def recorded_files(index: Index, impl: str, solutions: List[str]) -> List[str]:
 
 
 def start_files(config: Config, index: Index, component: str, impl: str, solutions: List[str]) -> Optional[List[Path]]:
-    """The arm's own implementation files: the wrapper in ``impls/`` when there is one, and the files its records name (those of the
-    implementation of that name, else of the solution's implementations). None when it has neither, or a record names a file that is
+    """The arm's own implementation files: the wrapper in ``impls/`` when there is one, and the files its specifications name (those of the
+    implementation of that name, else of the solution's implementations). None when it has neither, or a specification names a file that is
     not Python and there is no wrapper."""
     wrapper = config.evaluation / component / "impls" / f"{impl}.py"
     files = recorded_files(index, impl, solutions)

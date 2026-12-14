@@ -87,7 +87,7 @@ def refines_own_metric(metric: Dict[str, str], sid: str, metrics: list) -> bool:
 
 
 def recorded_selection(ctx: Context, sid: str, component: str, selected: str) -> str:
-    """The arm the records' `selected` names for the solution, else the one given."""
+    """The arm the specifications' `selected` names for the solution, else the one given."""
     owner = next((s for s in ctx.registry.solutions if s["solution_id"] == sid), None)
     if owner is None:
         return selected
@@ -116,7 +116,7 @@ def unknown_parts(ctx: Context, stages: list, component: str) -> List[str]:
 
 def archived_selected(ctx: Context) -> List[str]:
     """S33 lines for each solution whose ``selected`` names an archived implementation."""
-    from esoi.structure.intent_registry.records import is_archived
+    from esoi.structure.intent_registry.specs import is_archived
     found = []
     for s in ctx.registry.solutions:
         arm = arm_selection.selected_arm(ctx.config, s, "", ctx.registry)[1] if s.get("selected") else ""
@@ -130,7 +130,7 @@ def archived_selected(ctx: Context) -> List[str]:
 def baseline_selected(ctx: Context) -> List[str]:
     """S33 lines for each solution whose ``selected`` names a baseline implementation: a workaround kept to measure against is never the
     solution's best, so it may never be ``selected``."""
-    from esoi.structure.intent_registry.records import is_baseline
+    from esoi.structure.intent_registry.specs import is_baseline
     found = []
     for s in ctx.registry.solutions:
         arm = arm_selection.selected_arm(ctx.config, s, "", ctx.registry)[1] if s.get("selected") else ""

@@ -12,7 +12,7 @@ solution's determinism:
 * A deterministic solution, or one where it is not worth the complexity, stops at a single implementation of its metric, with no metric's
   metric.
 
-``notes`` reports where the records depart from that default (advisory rule S62): never a failure, since a person may choose otherwise."""
+``notes`` reports where the specifications depart from that default (advisory rule S62): never a failure, since a person may choose otherwise."""
 from __future__ import annotations
 
 from typing import Dict, List, Sequence, Tuple

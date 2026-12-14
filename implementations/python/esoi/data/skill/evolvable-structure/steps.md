@@ -1,7 +1,7 @@
 # The ESOI steps: defining and applying it, in order
 
 Follow these steps in order to turn an intent into evolvable structure, whether it's a project, a product, a course, a
-team process or a piece of code. Each step says what to write and which record type it fills; the record types and
+team process or a piece of code. Each step says what to write and which specification type it fills; the specification types and
 their questions are in `SKILL.md` ("The five specification templates within an intent", and the "Intent specification" for the container), and the number after a step is the principle it
 carries out. The steps are the same for a small task and a large project; size each one to the work. A small change may
 need a sentence per step, and a step with nothing new to add is skipped with a stated reason, never silently.
@@ -29,23 +29,23 @@ budgets, which follow or have a default. Offer inventive restructurings as optio
    farthest point in the future it is meant to serve. Name the next milestone and its date: this is the timeframe
    that decides how much structure pays for itself (2, 1). This is the single top intent: everything else sits in it,
    and a part that needs its own container becomes a sub-intent later (step 11, 2). Before creating a new intent, check whether this project is already in the local ESOI index (8).
-2. **Learn the five record types.** An intent brings insights on risks, uncertainties and opportunities: risks are
+2. **Learn the five specification types.** An intent brings insights on risks, uncertainties and opportunities: risks are
    addressed by the disadvantages of implementations and metrics, uncertainties by metrics, opportunities by solutions.
    Read what each type is, what it is not and what it connects to, so problems aren't
    written as tasks and solutions aren't written as code (13).
-3. **Brainstorm everything in one place.** Before writing any separate record, list the problems, ideals, possible
+3. **Brainstorm everything in one place.** Before writing any separate specification, list the problems, ideals, possible
    solutions and possible implementations together, plus a "probably won't be done" list that keeps scoped-out ideas
    visible and movable.
 4. **Describe who it serves.** For each kind of person (or system) the work is for: why they'd use it, what makes them
    different, how serving them changes the way the work is done, and what may make it hard for them to use.
-5. **Write the problems.** One Problem record each: a name (optional), what it is, who has it, its significance (why it
+5. **Write the problems.** One Problem specification each: a name (optional), what it is, who has it, its significance (why it
    matters and how large the impact is), the impediment (why it was not already resolved, optional), the constraints a
-   solution has to satisfy (optional) and the current workarounds (optional). Give each record a short, clear id (13). A problem describes today, so every sentence must be
+   solution has to satisfy (optional) and the current workarounds (optional). Give each specification a short, clear id (13). A problem describes today, so every sentence must be
    true: no sweeping "never", "nobody" or "always" a person who knows the field would call false, and no strawman written
    to make a solution look needed. Say what is missing, for whom, how often and at what cost, in plain words (7, 13).
 6. **Gather what is already known, and what already exists.** Collect knowledge about these people and problems, and
    look for existing structure to reuse before building any: earlier work of your own, open-source tools, science,
-   data, advice (8). Link each source to the records it affects. Search every repo the product's data lives in,
+   data, advice (8). Link each source to the specifications it affects. Search every repo the product's data lives in,
    not only the one you are editing: a Concept AI design that searched only the conceptai repo invented its own
    workspaces, projects and datasets while quest-backend's research endpoints already had all three (Joshua,
    2026-12-12).
@@ -53,7 +53,7 @@ budgets, which follow or have a default. Offer inventive restructurings as optio
 
 ## Part 2: Define what "better" means
 
-8. **Write the ideals (human).** One Ideal record per direction of improvement: a name, the principle it asks for, a
+8. **Write the ideals (human).** One Ideal specification per direction of improvement: a name, the principle it asks for, a
    description of what reaching it would be like, and hints of how you would know. Each opposes at least one problem.
    An ideal is the state you want, seen by whoever is affected; absolutes are expected here, since it is the limit case.
    It is never a means: a tool, mechanism, component or role ("use one router", "build a dashboard") is a solution.
@@ -97,7 +97,7 @@ budgets, which follow or have a default. Offer inventive restructurings as optio
     Decide when the metric is run, and for any run that costs money, write the estimate, a staged sample (3, then 10,
     then 30 cases) and who approves the spend. Say what makes a result expire, such as an implementation that changed or
     a dataset that aged, and what checks the metric itself (10).
-15. **Review from other perspectives.** Read the records as the people served, the people who maintain the work, a
+15. **Review from other perspectives.** Read the specifications as the people served, the people who maintain the work, a
     critic looking for risk, and someone a year from now. Add the problems, ideals and cases they would add (6, 7). Read each
     solution's implementation list for purpose and specificity: arms that do different jobs mean a mis-defined solution (11). Check each against its siblings for overlap and for who owns what
     it excludes (11).
@@ -123,7 +123,7 @@ budgets, which follow or have a default. Offer inventive restructurings as optio
     scored higher at an earlier stage and has not reached it yet. Rerun or retire an implementation whose result has
     expired. Record which one is selected and why (it won; it tied and was kept
     for a stated reason; or it lost and is kept until a named decision) in the single source of truth for these
-    records (3).
+    specifications (3).
 
 ## Part 5: Keep improving
 
@@ -132,7 +132,7 @@ budgets, which follow or have a default. Offer inventive restructurings as optio
 21. **Check the ideals in the real world.** Is each ideal reached, and how far off is each one, judged by the outcome
     in use rather than by the cases alone (10)? A gap points back to a solution, a metric or a missing ideal.
 22. **Retire what isn't useful.** Park losing alternatives with the reason they lost instead of deleting them, so they
-    can return. Remove records, files and steps nobody uses, and make what is reused most the easiest to find (11, 9).
+    can return. Remove specifications, files and steps nobody uses, and make what is reused most the easiest to find (11, 9).
 23. **Loop back to the step a change touches.** The steps don't end; they are run again in part whenever something
     changes (5):
     - a new or changed problem, or a new person served: step 4 or 5
@@ -150,19 +150,19 @@ starts from there.
 
 This process is an implementation of a solution, and is improved the same way.
 
-- **Problem.** People who want to apply ESOI have the record types and the principles but no order to follow. They
+- **Problem.** People who want to apply ESOI have the specification types and the principles but no order to follow. They
   don't know what to do first, build before deciding what "best" means, trust a metric nobody checked, and stop after
   the first build.
 - **Ideal: a followable process.** Someone new can follow the steps without asking what comes next, and ends with
-  linked records, a checked metric and a selection made by it.
+  linked specifications, a checked metric and a selection made by it.
 - **Metric.** Per trial (a person or an AI applying the steps to a real piece of work): which steps were completed,
   skipped with a reason or skipped silently; how many times they had to ask what to do next; and whether the result
   passes the structure checks with a metric that tells good from bad. Not measured by a recorded run yet.
 - **Implementations.** These steps (selected, because they are the only one covering every principle); the 2020 Trello
-  checklist they grew from; a one-hour first pass through them; and the record types and principles with no stated
+  checklist they grew from; a one-hour first pass through them; and the specification types and principles with no stated
   order, as the floor.
 - **How to improve it.** When a step confuses someone, gets skipped, or is missing, change this file and record the
-  trial. The esoi repository records the process as the solution "The ESOI steps" with these records.
+  trial. The esoi repository records the process as the solution "The ESOI steps" with these specifications.
 
 ## Where this came from
 
@@ -171,4 +171,4 @@ The order grew from the "Steps to project completion" checklist on Joshua's 2020
 knowledge, ideals, coverage, difficulties, solutions, alternatives, improving. Added for ESOI: a timeframe and single top
 intent, the separate-solution and sub-intent tests, interfaces and stability, metrics written before implementations
 and checked before use, review from other perspectives, a baseline, selection by metric, retirement, the human steps and
-the loop-back map. Dropped: deciding what labels mean, which record ids and links cover.
+the loop-back map. Dropped: deciding what labels mean, which specification ids and links cover.

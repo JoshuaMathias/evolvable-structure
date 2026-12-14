@@ -1,5 +1,5 @@
 """CURRENT: the live promotion, ``esoi.optimization.promote_the_winner.promote.propose`` and ``esoi.optimization.promote_the_winner.promote.run_cli``, over synthetic results tables and
-records in a temporary folder. Zero model calls."""
+specifications in a temporary folder. Zero model calls."""
 import tempfile
 from pathlib import Path
 
@@ -12,7 +12,7 @@ SOLUTION = "mini-solution"
 
 
 def world(root, args):
-    """Write the records and the results log of one case; returns (config, loaded registry)."""
+    """Write the specifications and the results log of one case; returns (config, loaded registry)."""
     harness_fixture.write_results(root / "results.csv", args["rows"])
     selection = ""
     if args.get("table_default"):

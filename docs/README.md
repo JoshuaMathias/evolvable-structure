@@ -1,7 +1,7 @@
 # ESOI: Evolvable Structure that Optimizes Intent
 
 ESOI is a way to make sure what you intend actually happens, and keeps getting better. You put your intent into words
-as a few short kinds of record (the problem, the ideal you want, the solution, the ways of doing it, and how to measure
+as a few short kinds of specification (the problem, the ideal you want, the solution, the ways of doing it, and how to measure
 them), try more than one way, and let a measurement pick the best. The structure stays steady while the ways of doing
 things improve, and it changes with you when your intent does.
 
@@ -29,13 +29,13 @@ Steps for a task you already know you want to do.
 - [Migrate to intents](how-to/migrate-to-intents.md): from the two-level overall layout.
 - [Migrate from esoi 0.3 to 0.4](how-to/migrate-from-0.x.md): the public API, the commands and where every module went.
 - [Install the skill](how-to/install-the-skill.md): give an AI agent the principles.
-- [Search records and items together](how-to/search-specs-and-items.md)
+- [Search specifications and items together](how-to/search-specs-and-items.md)
 - [Use public evidence](how-to/use-public-evidence.md)
 - [Search like a small review](how-to/search-like-a-small-review.md): the question and protocol first, counted screening, graded items, the decision per candidate, what it changed, and a refresh date; sized to the decision.
 - [Run an experiment](how-to/run-an-experiment-as-a-trial.md): scope the exploration, run investigations inside it, record what was learned and what it changed.
 - [Declare a solution's interface and call it with one function](how-to/declare-a-solutions-interface.md): kind, entry, example, `run(id, input)`, the outcomes, the opt-in checks.
 - [Assemble the parts of a program by name](how-to/assemble-by-name.md): resolve, build in dependency order, fail early.
-- [Adopt a solution from a library](how-to/adopt-a-solution-from-a-library.md): refer to a library's solution instead of copying its records (rule S53).
+- [Adopt a solution from a library](how-to/adopt-a-solution-from-a-library.md): refer to a library's solution instead of copying its specifications (rule S53).
 - [Declare what an implementation needs from its environment](how-to/declare-environment-needs.md): variables, API keys, packages, binaries, services; generate the `.env` template and install script.
 - [Install only what your solutions need](how-to/install-only-what-you-need.md): the closure, the plan, the resolution ladder, coherence in CI.
 - [Build on another package's defaults and say why you differ](how-to/hierarchical-defaults.md): a parent's defaults, one `explain`, reasons for each override, rule S35.
@@ -48,14 +48,18 @@ Steps for a task you already know you want to do.
 - [Write a cascade that stays one number](how-to/write-a-cascade-that-stays-one-number.md): one balanced score at every stage, kinds of cases as case sources, floors marked, then `esoi check --findings`.
 - [Learn from a correction](how-to/learn-from-a-correction.md): keep the before and after of an owner's change, name examples, and show both to the next writer.
 - [Measure an implementation per circumstance](how-to/measure-per-circumstance.md): circumstances, variants, slice rows, and how to read a slice verdict as a proposal.
-- [Keep records beside the code](how-to/keep-records-beside-the-code.md): put each solution's records in the folder that holds its code, with a generated README in each.
+- [Keep specifications beside the code](how-to/keep-specs-beside-the-code.md): put each solution's specifications in the folder that holds its code, with a generated README in each.
 - [Run the check in continuous integration](how-to/run-the-check-in-ci.md): an example workflow to copy if you want the tests, the check and the hygiene scan on every push.
 - [Generate the README of every intent folder](how-to/generate-intent-readmes.md): write a page per intent folder that shows what it is, how its parts fit and where to go next.
 - [Write problems and ideals that hold up](how-to/write-problems-and-ideals-that-hold-up.md): a problem true today in plain words, an ideal as the state you want and not a solution; rules S51 and S52.
 - [Admit a technology that does not fit the structure](how-to/admit-a-technology-that-does-not-fit.md): the decision steps, what a specification change may touch, three worked examples, `esoi admit`.
-- [Edit records on a page](how-to/edit-records-on-a-page.md): find a record by id, change a field in `RECORDS.md` on GitHub or in an editor, apply it, settle a conflict, add a record.
-- [Keep an intent's records in step with a remote copy](how-to/sync-records-with-a-remote-copy.md): write an adapter, configure it, check the status, pull, push and sync.
+- [Edit specifications on a page](how-to/edit-specs-on-a-page.md): find a specification by id, change a field in `SPECS.md` on GitHub or in an editor, apply it, settle a conflict, add a specification.
+- [Keep an intent's specifications in step with a remote copy](how-to/sync-specs-with-a-remote-copy.md): write an adapter, configure it, check the status, pull, push and sync.
 - [Generate the wiki from the docs](how-to/generate-the-wiki.md): check the four categories and publish a wiki that cannot drift.
+- [Choose when a result is stale](how-to/choose-when-a-result-is-stale.md): which staleness rule a metric uses, and what each one calls stale.
+- [Gate work by tier](how-to/gate-work-by-tier.md): hold a piece of work to the tier its metric names before it counts as done.
+- [Give each solution its own consideration](how-to/give-each-solution-its-own-consideration.md): a prompt per solution, formed from its network of specifications.
+- [Navigate standards by risk tag](how-to/navigate-standards-by-risk-tag.md): print only the rules that apply to a task or a file.
 
 ## Explanation
 
@@ -68,16 +72,16 @@ Why it is built this way. Start with the idea, then the pieces.
 - [Extend before adding a solution](explanation/extend-before-adding-a-solution.md): cases, metric stages, arms and flow steps first; the three-part test for a genuinely missing solution.
 - [Intents and the five specification types](explanation/intent-types.md): an intent as the container; problems, ideals,
   solutions, implementations and metrics.
-- [How the records connect](explanation/how-they-connect.md)
+- [How the specifications connect](explanation/how-they-connect.md)
 - [ESOI in Quest](explanation/esoi-in-quest.md): how a quest maps to an intent, why tasks stay in Quest, and how the two are kept in step.
-- [Edit the records where you work](explanation/edit-the-records-where-you-work.md): where the records are, editing `RECORDS.md` on GitHub, what `esoi records apply` and `esoi check` then do, and keeping a copy in another system in step.
+- [Edit the specifications where you work](explanation/edit-the-specs-where-you-work.md): where the specifications are, editing `SPECS.md` on GitHub, what `esoi records apply` and `esoi check` then do, and keeping a copy in another system in step.
 - [A problem says what is true; an ideal says the state you want](explanation/a-problem-says-what-is-true.md): no overstated absolutes or strawmen in problems; absolutes belong in ideals, which describe a state, never a means.
 - [Intents and sub-intents](explanation/intents-and-sub-intents.md): the hierarchy, and the legacy two-level layout.
 - [When to create a sub-intent](explanation/when-to-create-a-sub-intent.md)
 - [Why a new technology needs a decision, not a slot](explanation/admitting-a-technology.md): what differs, in which of how, judged by, where it sits and what is wanted, and why a change is recorded.
 - [The local ESOI index](explanation/local-index.md): where ESOI is applied on a machine.
 - [Finding the specifications a new use case needs](explanation/finding-specifications.md): the specification index, tiers, and what a system on top adds.
-- [One search for records and items, written once](explanation/one-search-for-records-and-items.md): the stages around the index, with the vector search and judge supplied by the caller.
+- [One search for specifications and items, written once](explanation/one-search-for-specs-and-items.md): the stages around the index, with the vector search and judge supplied by the caller.
 - [Judge public evidence like a scientist](explanation/judge-public-evidence-like-a-scientist.md): other people's evals are complementary; one is never enough, a vendor number is a claim.
 - [Choosing by metric](explanation/choosing-by-metric.md)
 - [What a metric includes](explanation/what-a-metric-includes.md): the checklist (outcome, cost, time, risk gates, robustness, abstention, freshness, evidence quality, checkable cascade, fixed weights) with nine examples, and three ways to lean on other metrics.
@@ -89,7 +93,7 @@ Why it is built this way. Start with the idea, then the pieces.
 - [When metrics are run](explanation/when-metrics-are-run.md): when to run each metric and who approves the spend.
 - [Depend on other solutions by name](explanation/cross-dependency-by-name.md): why one solution needs another by name, not by import.
 - [Declare environment needs beside the arm](explanation/environment-needs.md): why an arm states its variables, API keys and packages, and how assembly reports them.
-- [Override only what differs, and say why](explanation/override-only-what-differs.md): why defaults are hierarchical and an override cites its own records.
+- [Override only what differs, and say why](explanation/override-only-what-differs.md): why defaults are hierarchical and an override cites its own specifications.
 - [Adopting solutions from a library](explanation/adopting-solutions-from-a-library.md): adopted, specialized and own solutions, and why an application refers to a library's jobs instead of copying them.
 - [What belongs in the library and what stays in an application](explanation/what-belongs-where.md): the test, with a table.
 - [Versioning](explanation/versioning.md): the package version, the skill and template stamp, and the template version a repository records (rule S34).
@@ -99,6 +103,10 @@ Why it is built this way. Start with the idea, then the pieces.
 - [The definitions and principles, in Joshua Mathias's words](explanation/from-the-skill.md)
 - [Where the template came from](explanation/project-documentation-board.md)
 - [Related frameworks and designs](explanation/related-work.md)
+- [A metric builds on its foundation](explanation/a-metric-builds-on-its-foundation.md): a consumer's metric reuses its library's recorded results and adds only its own cases.
+- [Follow the parent, check with your own metric](explanation/follow-the-parent-check-with-your-own-metric.md): how a child repository follows its parent's selection and verifies it.
+- [Glossary](explanation/glossary.md): the words ESOI uses, in Joshua's definitions.
+- [Why prose is not evidence that code uses a solution](explanation/why-prose-is-not-code-evidence.md): what a check may and may not conclude from text.
 
 ## Reference
 
@@ -113,21 +121,25 @@ Facts to look up.
 - [Names and ids](reference/names-and-ids.md): the name leads every generated output, the id is the handle; rule S46.
 - [`esoi attest`](reference/attest.md): a recorded, reasoned attestation that an arm's changed code did not move its result.
 - [Component documents](reference/component-documents.md): the `documents` column of components.csv, whose document a file is, rule S1 for it.
-- [Knowledge search standard](reference/knowledge-search-standard.md): one research standard: every knowledge search as a small systematic review, and trials, observations and interviews, in three sizes; the record format (`investigations.csv`, `investigation_items.csv`) and the worked example.
-- [Experiments in ESOI](reference/experiments-in-esoi.md): an experiment as a record of an intent's current focused exploration: it directs attention, fixes choices for a trial period, ends in a reevaluation; the fields, how several coexist, how an AI uses it, what to check in a consumer application's own experiment feature.
-- [A cascading conditional's fields](reference/cascading-conditional-fields.md): the template's three parts (the metric's parameters, the value required to move on, other conditions), which field is a setting and which is text, where each is stored, and how it is shown and edited on a RECORDS.md page.
-- [Records beside the code](reference/records-beside-code.md): the layout, the folder kinds, where each record lives, what is generated and what is measured.
-- [The records page](reference/records-page.md): `RECORDS.md`, the format of a field, link and new record, the hidden comment, the commands `esoi records where|show|set|edit|pages|apply` and what `esoi check` reports.
+- [Knowledge search standard](reference/knowledge-search-standard.md): one research standard: every knowledge search as a small systematic review, and trials, observations and interviews, in three sizes; the specification format (`investigations.csv`, `investigation_items.csv`) and the worked example.
+- [Experiments in ESOI](reference/experiments-in-esoi.md): an experiment as a specification of an intent's current focused exploration: it directs attention, fixes choices for a trial period, ends in a reevaluation; the fields, how several coexist, how an AI uses it, what to check in a consumer application's own experiment feature.
+- [A cascading conditional's fields](reference/cascading-conditional-fields.md): the template's three parts (the metric's parameters, the value required to move on, other conditions), which field is a setting and which is text, where each is stored, and how it is shown and edited on a SPECS.md page.
+- [Specifications beside the code](reference/specs-beside-code.md): the layout, the folder kinds, where each specification lives, what is generated and what is measured.
+- [The specifications page](reference/specs-page.md): `SPECS.md`, the format of a field, link and new specification, the hidden comment, the commands `esoi records where|show|set|edit|pages|apply` and what `esoi check` reports.
 - [Artifacts](reference/artifacts.md): the one field that says where an implementation exists: code, folder, URL, command or words, with an optional note, and what reads each.
-- [Field examples](reference/field-examples.md): for each field of a problem, an ideal and a solution, the template's prompt and the author's confirmed example, quoted from the records.
+- [Field examples](reference/field-examples.md): for each field of a problem, an ideal and a solution, the template's prompt and the author's confirmed example, quoted from the specifications.
 - [Milestones and tasks](reference/milestones-and-tasks.md): the structured milestones of a solution, `esoi next`, `esoi milestones migrate`, the milestone id a task in another system carries, the check S66.
 - [Remote sync](reference/remote-sync.md): `esoi remote`, the `[remote]` table, the adapter contract, the state file and the merge rules.
 - [The README of an intent folder](reference/intent-readme.md): the layout every generated page follows, and how it is measured.
 - [Docs commands](reference/docs-commands.md): `esoi docs check` and `esoi docs wiki`.
+- [Consideration commands](reference/consider-commands.md): `esoi consider` and its options.
+- [Knowledge specifications](reference/knowledge-specs.md): one row per piece of knowledge a solution rests on, in `knowledge.csv`.
 - [All templates](reference/templates/README.md): what each one is for.
 - [Problem](reference/templates/problem.md), [Ideal](reference/templates/ideal.md), [Solution](reference/templates/solution.md),
   [Implementation](reference/templates/implementation.md) and [Metric](reference/templates/metric.md)
 - [Intent](reference/templates/intent.md)
+- [Intent folder layout](reference/templates/intent-layout.md) and [Solution folder](reference/templates/solution-folder.md)
+- [Overall solution network](reference/templates/overall-solution-network.md)
 - [Repository standard](reference/templates/repository-standard.md)
 - [Review sheet layout](reference/templates/review-sheet.md)
 - [Metric run policy](reference/templates/metric-run-policy.md)

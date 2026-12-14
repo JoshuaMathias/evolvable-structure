@@ -1,4 +1,4 @@
-"""Read a project's intents, solutions and implementations from its records, and the intent map an installed package ships beside its snapshot."""
+"""Read a project's intents, solutions and implementations from its specifications, and the intent map an installed package ships beside its snapshot."""
 from __future__ import annotations
 
 import json
@@ -16,7 +16,7 @@ from esoi.structure.intent_registry.template_sync.template import load_for
 INTENT_KEY = "@intents"   # where esoi_selection.json keeps the intent map (see ``intent_map``)
 
 
-def records_root(assembler: Any) -> Optional[Path]:
+def specs_root(assembler: Any) -> Optional[Path]:
     """The folder holding the package's ``esoi.toml``: the Assembler's ``records``, else a checkout beside the package."""
     if getattr(assembler, "records", None) is not None:
         return Path(assembler.records)
@@ -49,9 +49,9 @@ def selected_uses(solutions: Mapping[str, Mapping[str, str]], implementations: S
     out: Dict[str, List[str]] = {}
     for sid, row in solutions.items():
         chosen = selection_registry.key(default_name(row, list(implementations)) or "")
-        record = next((r for r in implementations if r.get("solution_id") == sid
+        spec = next((r for r in implementations if r.get("solution_id") == sid
                        and selection_registry.key(r["implementation_id"].split(":", 1)[-1]) == chosen), {})
-        out[sid] = [t for t in ids(record.get("uses_solution_ids", "")) if t != sid]
+        out[sid] = [t for t in ids(spec.get("uses_solution_ids", "")) if t != sid]
     return out
 
 
@@ -80,7 +80,7 @@ def intent_target(intent_id: str, root: Path) -> Target:
 
 
 def intent_map(root: Path, scope: str) -> Dict[str, Any]:
-    """What an installed package needs to answer ``run(<intent id>)`` without its records: for each intent its root solution (or
+    """What an installed package needs to answer ``run(<intent id>)`` without its specifications: for each intent its root solution (or
     the parent solution and arm it is), and the scope of each solution id. ``esoi select --snapshot`` writes it."""
     found, solutions, _ = tree(root)
     intents: Dict[str, Dict[str, str]] = {}
@@ -95,7 +95,7 @@ def intent_map(root: Path, scope: str) -> Dict[str, Any]:
 
 def snapshot(config: Any) -> Dict[str, Any]:
     """``runtime.snapshot`` plus each solution's results-log evidence and, under ``"@intents"``, the intent map: what an installed package needs to answer
-    ``run("<intent id>")`` without its records. ``esoi select --snapshot`` writes this."""
+    ``run("<intent id>")`` without its specifications. ``esoi select --snapshot`` writes this."""
     out = selection_cascade.snapshot(config)
     try:
         lock_evidence_attach_evidence(config, out)

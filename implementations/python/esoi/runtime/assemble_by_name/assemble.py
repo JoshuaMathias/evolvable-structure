@@ -25,12 +25,12 @@ dependency order, and fail at startup on a cycle or a need nothing meets.
     assert system["report"].store is system["store"]     # built in order, needs injected by name
 
 A name is the only thing configuration, a row or an environment can carry. It is checked against ``NAME_PATTERN`` and must
-be one the solution lists. A module is imported only when a record of the package names it (a record's ``filepath``, or the
+be one the solution lists. A module is imported only when a specification of the package names it (a specification's ``filepath``, or the
 package's own ``esoi_selection.json``), it starts with the scope, and its file lies inside ``package_dir``: ``safe_module``
 decides that from the position of the file, importing nothing, and the import then checks each package on the way against
 that file. ``Assembler.modules`` are the package's own modules that declare solutions and arms; ``prepare`` imports them.
 
-Under an Assembler the records come from one place: the folder ``records`` names (its ``esoi.toml`` is read, never searched
+Under an Assembler the specifications come from one place: the folder ``records`` names (its ``esoi.toml`` is read, never searched
 for in a parent folder), else the snapshot beside the package. The deployment table, the selection table of an
 ``esoi.toml``, ``override()`` and the process environment are not consulted; ``sys.path`` is not changed; a load error is raised.
 The cascade is: explicit name, the consumer's selections, ``AssemblyConfig.selection_environ`` (the only environment
@@ -72,7 +72,7 @@ from esoi.runtime.assemble_by_name.build_parts import assemble, assemble_default
 from esoi.runtime.assemble_by_name.closure import closure
 from esoi.runtime.assemble_by_name.declared_needs import declared_needs, sync_uses, uses_problems
 from esoi.runtime.assemble_by_name.lazy_need import Lazy
-from esoi.runtime.assemble_by_name.packaged_records import Packaged, read_records, read_snapshot
+from esoi.runtime.assemble_by_name.packaged_specs import Packaged, read_specs, read_snapshot
 from esoi.runtime.assemble_by_name.pending_needs import pending_needs
 from esoi.runtime.implementation_selection import declare
 from esoi.runtime.implementation_selection import selection_cascade
@@ -101,7 +101,7 @@ class Assembler:
     memo: Dict[str, Any] = field(default_factory=dict, init=False, repr=False, compare=False)
     sealed: Dict[Tuple[str, str], Any] = field(default_factory=dict, init=False, repr=False, compare=False)
 
-    # modules and records
+    # modules and specifications
 
     def expected_files(self, module: str) -> List[Path]:
         """The files ``module`` can be, by position under ``package_dir``: ``a/b.py`` or ``a/b/__init__.py``."""
@@ -112,14 +112,14 @@ class Assembler:
         return [base.joinpath(*parts).with_suffix(".py"), base.joinpath(*parts, "__init__.py")]
 
     def safe_module(self, module: str) -> str:
-        """A packaged record's module, or ``AssemblyError``: it must start with the scope, be plain dotted identifiers, and be a
+        """A packaged specification's module, or ``AssemblyError``: it must start with the scope, be plain dotted identifiers, and be a
         file that lies inside ``package_dir``. Nothing is imported to find out: only the position of the file is read."""
         parts = module.split(".") if isinstance(module, str) else []
         if not parts or parts[0] != self.scope or len(parts) < 2 or not all(p.isidentifier() for p in parts):
-            raise AssemblyError(f"packaged record module {module!r} rejected: it must start with '{self.scope}.' and be plain "
+            raise AssemblyError(f"packaged specification module {module!r} rejected: it must start with '{self.scope}.' and be plain "
                                 "dotted names")
         if not any(f.is_file() for f in self.expected_files(module)):
-            raise AssemblyError(f"packaged record module {module!r} rejected: its file is not inside the installed "
+            raise AssemblyError(f"packaged specification module {module!r} rejected: its file is not inside the installed "
                                 f"{self.scope} package")
         return module
 
@@ -136,7 +136,7 @@ class Assembler:
                 spec = None
             origin = Path(spec.origin).resolve() if spec is not None and spec.origin not in (None, "built-in", "frozen") else None
             if origin is None or origin not in self.expected_files(prefix):
-                raise AssemblyError(f"packaged record module {module!r} rejected: {prefix!r} would be loaded from "
+                raise AssemblyError(f"packaged specification module {module!r} rejected: {prefix!r} would be loaded from "
                                     f"{origin or 'nowhere'}, which is not inside the installed {self.scope} package")
             try:
                 importlib.import_module(prefix)
@@ -145,18 +145,18 @@ class Assembler:
                                     "or choose another implementation") from error
 
     def packaged(self) -> Packaged:
-        """The package's own records (``records``) or snapshot, read once. A file that cannot be read is an error."""
+        """The package's own specifications (``records``) or snapshot, read once. A file that cannot be read is an error."""
         with self.lock:
             if "packaged" not in self.memo:
-                self.memo["packaged"] = self.read_records(Path(self.records)) if self.records is not None else self.read_snapshot()
+                self.memo["packaged"] = self.read_specs(Path(self.records)) if self.records is not None else self.read_snapshot()
             return self.memo["packaged"]
 
     def read_snapshot(self) -> Packaged:
         return read_snapshot(Path(self.package_dir))
 
-    def read_records(self, root: Path) -> Packaged:
-        """The records of the folder ``root`` (its ``esoi.toml`` directly: no search upward, no selection table run)."""
-        return read_records(root)
+    def read_specs(self, root: Path) -> Packaged:
+        """The specifications of the folder ``root`` (its ``esoi.toml`` directly: no search upward, no selection table run)."""
+        return read_specs(root)
 
     def metric_order(self, solution_id: str, selected: str = "") -> Tuple[List[str], Optional[float], str]:
         """``(arm names best first, lead, note)`` for a seat (see ``arm_ranking.metric_order``)."""
@@ -226,7 +226,7 @@ class Assembler:
         return next((one for one in self.chain() if name in one.own_names(solution_id)), self)
 
     def declared(self, solution_id: str) -> List[str]:
-        """Names the package itself (and its parents) declare for a solution: records and snapshots, and code in their own
+        """Names the package itself (and its parents) declare for a solution: specifications and snapshots, and code in their own
         modules (an ``__init__`` included)."""
         found: Set[str] = set()
         for one in self.chain():
@@ -236,7 +236,7 @@ class Assembler:
         return sorted(found)
 
     def module_for(self, solution_id: str, name: str) -> str:
-        """The dotted module the package's own records or snapshot (or a parent's) name for an arm ('' when none)."""
+        """The dotted module the package's own specifications or snapshot (or a parent's) name for an arm ('' when none)."""
         return next((m for one in self.chain() if (m := one.packaged().modules.get((solution_id, name), ""))), "")
 
     def selection_environ(self, config: Optional[AssemblyConfig]) -> Dict[str, str]:
@@ -293,7 +293,7 @@ class Assembler:
 
     def overrides(self, config: Optional[AssemblyConfig] = None) -> List[hierarchy.Override]:
         """Each solution whose chosen arm differs from a parent's default, with the reasons recorded for it. Empty with no
-        parent. ``justified`` is true when a reason is the id of a record, which an ``unconfirmed:`` marker is not."""
+        parent. ``justified`` is true when a reason is the id of a specification, which an ``unconfirmed:`` marker is not."""
         cfg = config or AssemblyConfig()
         found = []
         for sid in self.visible():
@@ -356,7 +356,7 @@ class Assembler:
     def register(self, solution_id: str, name: str, target: Any, replace: bool = False) -> None:
         """Register an implementation (a class, a function, or an instance) under a name the consumer owns. The package's own
         names are never replaced: asking to register or replace one raises, so a consumer cannot shadow an arm by accident or
-        by attack. Registered targets are trusted code of the consumer that called this; never loaded from a record, and
+        by attack. Registered targets are trusted code of the consumer that called this; never loaded from a specification, and
         never an import reference. Register through here: ``runtime.register`` skips this protection (an arm the package
         declared is then refused at load)."""
         self.check_solution(solution_id)
@@ -419,7 +419,7 @@ class Assembler:
         return declared_needs(self, implementations)
 
     def uses_problems(self, folder: Path) -> List[str]:
-        """Every disagreement between the records in ``folder`` and the needs the code declares. Empty means sound."""
+        """Every disagreement between the specifications in ``folder`` and the needs the code declares. Empty means sound."""
         return uses_problems(self, folder)
 
     def sync_uses(self, folder: Path) -> List[str]:

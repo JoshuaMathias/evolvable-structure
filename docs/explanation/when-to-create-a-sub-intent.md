@@ -51,7 +51,7 @@ the parent intent or the solution (the test below). That makes its role clear: i
 the solution's metric compares it with the others.
 
 Implementations are essentially ideas, so an implementation can start as a sub-intent or evolve into one. Nothing is
-lost either way: the implementation record stays in the parent and names the sub-intent, and the sub-intent names the
+lost either way: the implementation specification stays in the parent and names the sub-intent, and the sub-intent names the
 implementation it came from.
 
 ## The opportunity test
@@ -91,7 +91,7 @@ reason survives and can be challenged later.
 
 An opportunity passing the test makes a sub-intent possible, not automatic. Weigh:
 
-- **The cost:** the resources to create and maintain the sub-intent's infrastructure and specifications: its records,
+- **The cost:** the resources to create and maintain the sub-intent's infrastructure and specifications: its specifications,
   its metrics and cases, its alternative implementations, and keeping results current.
 - **The benefit:** what clearly defining the sub-intent gains.
 
@@ -122,7 +122,7 @@ The original principle still decides when one intent holds more than one solutio
 for every use case that has a different definition of best, if and only if the different definition could impact the
 success of the intent." Both conditions are required, in both directions: when both hold, define a separate solution;
 when either fails, do not. Hiding two bests in one solution hides a choice the metric should make; separating when it does
-not matter adds records, metrics and cases that serve nothing. This is not a sub-intent: two solutions in one intent
+not matter adds specifications, metrics and cases that serve nothing. This is not a sub-intent: two solutions in one intent
 need no opportunity, only a different best.
 
 1. **Is "best" defined differently for this use case?** You would write a different metric or different cases, the same
@@ -151,7 +151,7 @@ at each milestone) is often enough.
 
 The tests apply again as things change. When a sub-intent's opportunity turns out to be covered by its solution, or its
 implementation stops deserving focused attention, fold it back into an implementation of the parent solution and keep the
-parent's metric. Move the records that still serve the parent into its intent and delete the rest; version history keeps
+parent's metric. Move the specifications that still serve the parent into its intent and delete the rest; version history keeps
 them findable, and a line in the parent's `network.md` says what was folded and why.
 Two solutions whose definitions of best converge are merged the same way.
 

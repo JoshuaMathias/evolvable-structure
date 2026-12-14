@@ -1,6 +1,6 @@
-"""Rule S35: a child that overrides its parent's default says why, in its own records.
+"""Rule S35: a child that overrides its parent's default says why, in its own specifications.
 
-Active only where the configuration has a ``[parent]`` table (the parent's records folder or snapshot); a repository without one
+Active only where the configuration has a ``[parent]`` table (the parent's specification folder or snapshot); a repository without one
 is never reported. See ``esoi.runtime.assemble_by_name.hierarchy`` and the guide on hierarchical defaults.
 """
 from __future__ import annotations
@@ -14,13 +14,13 @@ from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
 SUMMARIES = {
     "S35": "Where `[parent]` names the package this one builds on, a solution whose `selected` arm differs from the parent's default "
-           "cites in `overrides.csv` (`solution_id`, `reason_ids`) the id of one of its own problem, ideal or metric records, or a "
+           "cites in `overrides.csv` (`solution_id`, `reason_ids`) the id of one of its own problem, ideal or metric specifications, or a "
            "waiver names the pending decision (waive as `<solution>`). An `unconfirmed:` reason does not satisfy it.",
 }
 
 
 def override_problem(ctx: Context, row: dict, parent: dict, reasons: dict, own: set) -> List[str]:
-    """S35 for a solution whose selected arm differs from the parent's default without a reason from its own records."""
+    """S35 for a solution whose selected arm differs from the parent's default without a reason from its own specifications."""
     sid = row.get("solution_id", "")
     chosen = variants.base_of(default_name(row, ctx.registry.implementations)).lower()
     if not (sid in parent and chosen and chosen != parent[sid]):

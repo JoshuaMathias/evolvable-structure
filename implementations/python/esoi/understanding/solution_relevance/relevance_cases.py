@@ -42,7 +42,7 @@ def file_owners(registry) -> Dict[str, List[str]]:
 
 
 def folder_owners(config) -> Dict[str, str]:
-    """``{repository-relative folder: solution id}`` for each records folder beside the code that holds exactly one solution: a file
+    """``{repository-relative folder: solution id}`` for each specifications folder beside the code that holds exactly one solution: a file
     below it belongs to that solution unless a deeper such folder claims it."""
     from esoi.structure.intent_registry import intents
     from esoi.structure.intent_registry.tables import read_csv
@@ -148,7 +148,7 @@ def aggregate(rows: Iterable[Mapping[str, Any]]) -> Dict[str, Any]:
 
 
 def runner(root: Path, arm: str, limit: int = 5, rank=None):
-    """``fn(text)`` for one arm over the live records of the repository at ``root``, parents included: what ``esoi consider`` returns.
+    """``fn(text)`` for one arm over the live specifications of the repository at ``root``, parents included: what ``esoi consider`` returns.
     ``rank(index, text, limit)`` replaces the named arm (a model arm built with ``relevance.model_arm``)."""
     from esoi.structure.intent_registry import config as config_module
     from esoi.understanding.solution_consideration import fan_out, solution_prompt

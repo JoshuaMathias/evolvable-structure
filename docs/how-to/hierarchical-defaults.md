@@ -34,8 +34,8 @@ Highest priority first; the first layer that names an arm and applies wins.
 | 1 | explicit name (`choice(sid, name)`, `AssemblyConfig.names`) | the caller of one call |
 | 2 | consumer selections (`AssemblyConfig.selections`) | the program that assembles |
 | 3 | selection environ (`AssemblyConfig.selection_environ`, only `ESOI_SELECT_<CHILD SCOPE>_<SOLUTION>`) | a deployment |
-| 4 | the child's default (its own `selected`, in its records or snapshot) | the child's records |
-| 5 | the parent's default, then the parent's parent's | the hub's records |
+| 4 | the child's default (its own `selected`, in its specifications or snapshot) | the child's specifications |
+| 5 | the parent's default, then the parent's parent's | the hub's specifications |
 
 Layers 1 to 3 are the caller's and may name any arm that exists for the solution in the child or a parent (`names(sid)` lists them).
 Layer 4 may only choose among those names too. A name that no scope lists raises, naming the scope, the layer and the choices; a typo
@@ -49,16 +49,16 @@ A choice of an arm other than the parent's default is an override. Give `reasons
 ```python
 config = AssemblyConfig(
     selections={"store": "cached"},
-    reasons={"store": ["slow-disk-problem", "unconfirmed: waiting for a measurement."]},   # ids of the child's own records
+    reasons={"store": ["slow-disk-problem", "unconfirmed: waiting for a measurement."]},   # ids of the child's own specifications
 )
 system = child.assemble_defaults(config)
 system.choice("store").reasons       # ("slow-disk-problem", "unconfirmed: waiting for a measurement.")
 ```
 
-A reason is the id of one of the child's own problem, ideal or metric records, or `unconfirmed: <text>`. The marker is recorded and
-shown but does not count as justification. For the child's own default (layer 4), put the ids in `overrides.csv` in its records
-(columns `solution_id`, `reason_ids`, ids joined by `;`); `Assembler` reads it with the records and shows the ids in `explain`.
-`child.overrides(config)` returns every solution that differs from a parent, with `justified` true when a record id is cited.
+A reason is the id of one of the child's own problem, ideal or metric specifications, or `unconfirmed: <text>`. The marker is recorded and
+shown but does not count as justification. For the child's own default (layer 4), put the ids in `overrides.csv` in its specifications
+(columns `solution_id`, `reason_ids`, ids joined by `;`); `Assembler` reads it with the specifications and shows the ids in `explain`.
+`child.overrides(config)` returns every solution that differs from a parent, with `justified` true when a specification id is cited.
 
 ## One explain across the hierarchy
 
@@ -96,12 +96,12 @@ Add a `[parent]` table to the child's `esoi.toml` and rule S35 compares its `sel
 
 ```toml
 [parent]
-records = "../hub"                  # the parent's records folder (its own esoi.toml), or
+records = "../hub"                  # the parent's specifications folder (its own esoi.toml), or
 # snapshot = "hub/esoi_selection.json"
 ```
 
 Each solution whose `selected` differs from the parent's default needs, in `overrides.csv`, the id of a problem, ideal or metric of its
-own records, or a waiver (`rule` S35, `path` the solution id) whose reason names the pending decision. A reason id that no record has
+own specifications, or a waiver (`rule` S35, `path` the solution id) whose reason names the pending decision. A reason id that no specification has
 is reported too. A repository with no `[parent]` table is never checked; `disable = ["S35"]` turns it off.
 
 To see whether an override still earns its place, or what the parent's newer selection would mean for you, run `esoi follow`

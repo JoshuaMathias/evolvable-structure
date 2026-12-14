@@ -10,7 +10,7 @@ Three things have a version here, and they move for different reasons.
 
 ## The package: semantic versioning
 
-`MAJOR.MINOR.PATCH`. A change to the template, to what a rule reports, to a record column or to a command's behavior
+`MAJOR.MINOR.PATCH`. A change to the template, to what a rule reports, to a specification column or to a command's behavior
 is at least a minor bump, because an adopting repository may need to act on it. A patch fixes a defect without changing
 what a repository must do. A major bump removes or renames something an adopter relies on without a migration.
 
@@ -25,12 +25,12 @@ Publishing), so no token is kept in the repository or on a machine. A PyPI versi
 so a correction is a new version; 0.6.1 (the 0.6.0 code with a corrected README) was uploaded by hand before the workflow
 existed, so the next release is numbered above it.
 
-### What a feature that adds record files changes for an adopter
+### What a feature that adds specification files changes for an adopter
 
 Seeing a difference by circumstance (see [the guide](../how-to/measure-per-circumstance.md)) is the example of a minor bump that
 adds structure. An adopter that does nothing sees only these:
 
-- **One optional record file.** `circumstances.csv` is read when it exists, in any intent folder. It is not one of the five
+- **One optional specification file.** `circumstances.csv` is read when it exists, in any intent folder. It is not one of the five
   template entities, and every cell is an id, a link or a condition a machine reads, so it carries no prose field. A prose field
   on a circumstance (a `description`) is not added by the library: the owner of the specification proposes and approves fields,
   as for any field (rule R7). A repository without the file gets no slice rows (it does get `per_case.csv`, which the leaderboard's paired test reads).
@@ -72,7 +72,7 @@ first recorded one; its change list says so.
 
 `esoi version` prints the package version, the skill commit and date, and the template version.
 
-## A repository records the template version its records follow
+## A repository records the template version its specifications follow
 
 ```toml
 [records]
@@ -83,11 +83,11 @@ template_version = 1
 library's:
 
 - recorded older than the library's: `esoi check` fails and names, for each newer version, its date, the skill commit and
-  the fields that changed, then the way forward. If `esoi fields migrate` would change the repository's records, it says to
-  run `esoi fields migrate --apply`; otherwise the records are updated by hand where a change affects them. After that,
+  the fields that changed, then the way forward. If `esoi fields migrate` would change the repository's specifications, it says to
+  run `esoi fields migrate --apply`; otherwise the specifications are updated by hand where a change affects them. After that,
   `esoi version --record` records the new version.
 - recorded newer than the library's: the installed `esoi` is older than the repository expects; upgrade it.
 - nothing recorded: no failure. `esoi check` prints one note suggesting `esoi version --record`.
 
-Recording a version says the records follow that template; it does not check that they do. `esoi check` still reports
-the fields the records lack under R1 and R2.
+Recording a version says the specifications follow that template; it does not check that they do. `esoi check` still reports
+the fields the specifications lack under R1 and R2.

@@ -1,16 +1,16 @@
-"""Keep the records of one intent in step, both ways, with a remote copy that people edit elsewhere (``esoi remote status|pull|push|sync``).
+"""Keep the specifications of one intent in step, both ways, with a remote copy that people edit elsewhere (``esoi remote status|pull|push|sync``).
 
-The general stages live here; the system that holds the remote copy is an adapter (``remote_adapter``). One run reads the intent's records (its
+The general stages live here; the system that holds the remote copy is an adapter (``remote_adapter``). One run reads the intent's specifications (its
 ``intent.csv`` row and its problems, ideals, solutions, implementations and metrics, wherever its folders keep them) and the remote copy, then:
 
-1. **Match.** The remote has its own ids. A map of local id to remote id is kept in the state file. A first sync with no map matches each remote record
+1. **Match.** The remote has its own ids. A map of local id to remote id is kept in the state file. A first sync with no map matches each remote specification
    by the local id it was created from (the adapter's ``local_id``), then by type and name, and prints what it matched before writing; a match by name needs ``--accept-matches``.
 2. **Merge per field** against the hash of each field at the last sync (``field_merge``): a field changed only remotely is written locally, one changed only
    here is pushed, one changed on both sides is a conflict. By default the remote edit (the person's) wins, the local value is printed and written to the
    conflicts report; ``--prefer local`` pushes the local value instead. Columns the remote does not hold stay local; derived columns are pulled, never pushed.
 3. **Link columns** (``problem_ids``, ``solution_id``, ...) are translated through the map both ways.
-4. **New and deleted records.** A record created on one side is created on the other (a remote one gets an id in the repository's naming form and lands in
-   the intent's folder that holds that kind of file). A record deleted on one side and unchanged on the other is deleted on the other; one changed there is kept.
+4. **New and deleted specifications.** A specification created on one side is created on the other (a remote one gets an id in the repository's naming form and lands in
+   the intent's folder that holds that kind of file). A specification deleted on one side and unchanged on the other is deleted on the other; one changed there is kept.
    Nothing is deleted without ``--delete``: the run says what it would delete.
 
 ``pull`` writes only local files, ``push`` writes only the remote, ``sync`` both, ``status`` neither. The state file holds real remote ids: keep it out of git.
@@ -31,7 +31,7 @@ from esoi.structure.intent_registry.rowedit import KINDS, Located, add_row, edit
 from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.structure.intent_registry.tables import ids, read_csv, read_header
-from esoi.understanding.readable_records import record_fields as rf
+from esoi.understanding.readable_specs import spec_fields as rf
 from esoi.understanding.remote_copy_sync import remote_values
 from esoi.understanding.review_tracker import field_merge
 from esoi.understanding.remote_copy_sync.remote_adapter import RevisionChanged
@@ -44,7 +44,7 @@ Row = Dict[str, str]
 
 @dataclass
 class Local:
-    """One local record: where it lives and its row."""
+    """One local specification: where it lives and its row."""
     kind: str
     ident: str
     folder: Path
@@ -67,7 +67,7 @@ class Local:
 class Result:
     """What a run did (or would do): the printed lines, the conflicts, and whether it needs the person."""
     lines: List[str] = field(default_factory=list)
-    conflicts: List[Tuple[str, str, str, str, str]] = field(default_factory=list)   # (record, field, local, remote, kept)
+    conflicts: List[Tuple[str, str, str, str, str]] = field(default_factory=list)   # (specification, field, local, remote, kept)
     counts: Dict[str, int] = field(default_factory=dict)
     stopped: bool = False
 
@@ -168,7 +168,7 @@ class Run:
                 self.say(f"matched {kind} {lid} with remote {rid} by {how}")
 
     def assign(self) -> None:
-        """A local id for every remote record the map does not know, in the naming form of its kind."""
+        """A local id for every remote specification the map does not know, in the naming form of its kind."""
         self.fresh: List[str] = []
         for kind in ORDER:
             for rid, rec in self.remote.items():
@@ -182,7 +182,7 @@ class Run:
                 self.l2r[lid], self.r2l[rid] = rid, lid
                 self.fresh.append(rid)
 
-    # per record --------------------------------------------------------------------------------------------------------------
+    # per specification --------------------------------------------------------------------------------------------------------------
     def held(self, kind: str, header: List[str]) -> List[str]:
         key = KINDS[kind][1] if kind in KINDS else "intent_id"
         return [c for c in self.adapter.columns(kind) if (c in header or edges.split_column(c)) and c != key]
@@ -202,7 +202,7 @@ class Run:
         return {c: rf.norm(remote_values.to_cell(c, key, fields.get(c), self.r2l)) for c in held}
 
     def decide(self, ident: str, kind: str, held: List[str], mine: Dict[str, str], theirs: Dict[str, str], base: Dict[str, str]):
-        """``(fields to write here, fields to send)`` for one record: the per-field three-way merge, conflicts settled by ``--prefer`` and listed.
+        """``(fields to write here, fields to send)`` for one specification: the per-field three-way merge, conflicts settled by ``--prefer`` and listed.
         A derived column is the remote's: it is taken from there when the remote has a value and never sent."""
         derived = self.derived(kind)
         own = [c for c in held if c not in derived]
@@ -246,7 +246,7 @@ class Run:
                     theirs.update(push)
                     self.out.count("remote updates", len(push))
                 except RevisionChanged:
-                    self.say(f"  {rec.ident}: the remote record changed again while this ran; left for the next run")
+                    self.say(f"  {rec.ident}: the remote specification changed again while this ran; left for the next run")
         self.remember(rec.ident, held, after, theirs, base)
 
     @staticmethod
@@ -310,7 +310,7 @@ class Run:
             self.out.count("remote creates")
 
     def fix_links(self) -> None:
-        """Records created remotely early in the run may name records created after them: send the translated links again."""
+        """Specifications created remotely early in the run may name specifications created after them: send the translated links again."""
         for rid, info in self.sent.items():
             rec: Local = info["local"]
             fresh = {c: remote_values.to_remote(c, rec.key, rec.row.get(c, ""), self.l2r) for c in info["values"] if remote_values.is_link(c, rec.key)}
@@ -352,7 +352,7 @@ class Run:
         self.r2l.pop(self.l2r.pop(lid, ""), None)
         self.base.pop(lid, None)
 
-    # the intent's own record ------------------------------------------------------------------------------------------------
+    # the intent's own specification ------------------------------------------------------------------------------------------------
     def merge_intent(self) -> None:
         if self.intent is None:
             return
@@ -434,7 +434,7 @@ class Run:
         path = state_path(self.config)
         path.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         if self.out.conflicts:
-            report = ["# Conflicts of the last remote sync", "", "Generated. Each conflict shows both texts; the one marked kept is in the records now.", ""]
+            report = ["# Conflicts of the last remote sync", "", "Generated. Each conflict shows both texts; the one marked kept is in the specifications now.", ""]
             for ident, c, mine, theirs, kept in self.out.conflicts:
                 report += [f"## {ident}: {rf.label_of(c)} (kept: {kept})", "", f"**Here**: {mine}", "", f"**Remote**: {theirs}", ""]
             (self.config.root / CONFLICTS_FILE).write_text("\n".join(report), encoding="utf-8")

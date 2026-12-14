@@ -2,7 +2,7 @@
 one solution. S61: a knowledge item has a source and stays current (``esoi.understanding.solution_consideration.knowledge.problems``).
 
 The files are the ones ``[[consider.records]]`` in the configuration declares with ``kind = "finding"`` or ``"candidate"``
-(``esoi.understanding.solution_consideration.network_records``). A row reaches a solution through its solution column, or through a
+(``esoi.understanding.solution_consideration.network_specs``). A row reaches a solution through its solution column, or through a
 candidate that is one of the solution's implementations. Two failures:
 
 * the row reaches a solution whose metric has recorded results, and it neither fills the declared ``results`` column nor names the
@@ -56,8 +56,8 @@ def run(ctx: Context) -> List[str]:
 
 def finding_lines(ctx: Context) -> List[str]:
     from esoi.optimization.when_metrics_are_run.public_evidence.evidence_records import aliases
-    from esoi.understanding.solution_consideration import network_records
-    files = [f for f in network_records.declared(ctx.config) if f.checked]
+    from esoi.understanding.solution_consideration import network_specs
+    files = [f for f in network_specs.declared(ctx.config) if f.checked]
     if not files:
         return []
     measured = measured_solutions(ctx)
@@ -65,41 +65,41 @@ def finding_lines(ctx: Context) -> List[str]:
     alias = aliases(ctx.config)
     results_name = Path(ctx.config.results).name
     bad: List[str] = []
-    for record in files:
-        where = record.path.relative_to(ctx.root) if record.path.is_relative_to(ctx.root) else record.path
-        if not record.solution_column and not ctx.waived("S60", str(where)):
+    for spec in files:
+        where = spec.path.relative_to(ctx.root) if spec.path.is_relative_to(ctx.root) else spec.path
+        if not spec.solution_column and not ctx.waived("S60", str(where)):
             bad.append(f"S60 {where}: no column names the solution a row is rated against; add solution_id (one row per solution) "
                        "or name the column with `solution =` in [[consider.records]]")
-        bad += rating_lines(ctx, record, where)
-        for position, row in enumerate(record.rows, 2):
-            key = network_records.row_id(record, row, position)
-            reached = network_records.row_solutions(record, row, ctx.registry.implementations, alias, known)
+        bad += rating_lines(ctx, spec, where)
+        for position, row in enumerate(spec.rows, 2):
+            key = network_specs.row_id(spec, row, position)
+            reached = network_specs.row_solutions(spec, row, ctx.registry.implementations, alias, known)
             if not reached or ctx.waived("S60", key):
                 continue
             if len(reached) > 1:
                 bad.append(f"S60 {where} {key}: one row rates {len(reached)} solutions ({', '.join(sorted(reached))}); "
-                           "write one row per solution, each judged against that solution's own records")
+                           "write one row per solution, each judged against that solution's own specifications")
             uncited = [sid for sid in sorted(reached) if sid in measured]
-            if uncited and not network_records.cites_results(record, row, results_name):
+            if uncited and not network_specs.cites_results(spec, row, results_name):
                 bad.append(f"S60 {where} {key}: rated against {', '.join(uncited)}, which has recorded results "
                            f"({'; '.join(measured[s] for s in uncited)} in {ctx.config.results}); cite them "
                            f"(`esoi spec prompt {uncited[0]}` shows them)")
     return bad
 
 
-def rating_lines(ctx: Context, record, where) -> List[str]:
+def rating_lines(ctx: Context, spec, where) -> List[str]:
     """S60 for numbers in a rating column that no declared scale defines (a letter grade is not a number and is left to its own grading)."""
     from esoi.optimization.leaderboard import rating_scale
-    from esoi.understanding.solution_consideration import network_records
+    from esoi.understanding.solution_consideration import network_specs
     out: List[str] = []
     scale = None
-    if record.scale:
-        if (why := rating_scale.problem(record.scale, ctx.root)):
+    if spec.scale:
+        if (why := rating_scale.problem(spec.scale, ctx.root)):
             return [f"S60 {where}: its declared scale does not define what it must: {why}"]
-        scale = rating_scale.parse(record.scale, ctx.root)
-    for position, row in enumerate(record.rows, 2):
-        key = network_records.row_id(record, row, position)
-        for column in record.rating_columns:
+        scale = rating_scale.parse(spec.scale, ctx.root)
+    for position, row in enumerate(spec.rows, 2):
+        key = network_specs.row_id(spec, row, position)
+        for column in spec.rating_columns:
             cell = (row.get(column) or "").strip()
             try:
                 value = float(cell)
@@ -115,5 +115,5 @@ def rating_lines(ctx: Context, record, where) -> List[str]:
     return out
 
 
-READS = frozenset({"tree", "records", "code", "docs", "results", "config", "git", "env"})   # consideration: knowledge records, ratings and expirations
+READS = frozenset({"tree", "records", "code", "docs", "results", "config", "git", "env"})   # consideration: knowledge specifications, ratings and expirations
 GROUP = RuleGroup(SUMMARIES, run, reads=READS)

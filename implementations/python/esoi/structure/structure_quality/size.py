@@ -4,7 +4,7 @@ Six parts (the dimension is their geometric mean, so one part that fails pulls i
 5000-line function costs fifty times a 200-line one instead of counting as one offender among thousands: the share of function lines inside the
 function budget (outermost functions, so a nested function is not counted twice), the share of module lines inside the module budget, and the share of
 decision points inside the complexity budget (McCabe's count per function, ``complexity.py``). Three are shares of items: files by the folder they
-sit in (only the files past a folder's budget count as out of it), solutions per intent folder (read from the records beside the code), and files by
+sit in (only the files past a folder's budget count as out of it), solutions per intent folder (read from the specifications beside the code), and files by
 depth. Shrinking files raises the graded parts and lowers the folder and depth parts, and the coupling and reuse dimensions pay for the split, which is
 why this is one part of the number and not the number.
 """

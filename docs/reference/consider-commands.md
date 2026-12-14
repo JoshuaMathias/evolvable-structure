@@ -9,7 +9,7 @@
 | `--with FILE` | a CSV of findings or candidates to join the prompt (repeatable) |
 | `--json` | print `{solution_id, name, role, parent, children, text, chars, sections, omitted, digest}` |
 | `--no-stale` | skip the check of which results describe older code (faster) |
-| `--knowledge MODE` | `candidates` (default: items beside the text), `ranked` (written in) or `none`; see [knowledge records](knowledge-records.md) |
+| `--knowledge MODE` | `candidates` (default: items beside the text), `ranked` (written in) or `none`; see [knowledge records](knowledge-specs.md) |
 
 Exit 1 for an unknown solution.
 
@@ -24,13 +24,13 @@ Exit 1 for an unknown solution.
 | `--list` | one line per prompt instead of the JSON |
 
 The JSON is `{input, arm, index_digest, budget, prompts}`; each prompt is the dict of `spec prompt --json` plus `score` and
-`reached_by` (the records that reached the solution). `role` is `solution` or `parent`.
+`reached_by` (the specifications that reached the solution). `role` is `solution` or `parent`.
 
 ## Python
 
 | Call | Returns |
 |---|---|
-| `solution_prompt.load(config, extra=(), stale=True)` | the network: records, results, graded evidence, declared finding files |
+| `solution_prompt.load(config, extra=(), stale=True)` | the network: specifications, results, graded evidence, declared finding files |
 | `solution_prompt.prompt(network, sid, task="", budget=24000, role="solution")` | one prompt as above |
 | `solution_prompt.parent_of`, `children_of`, `dependencies_of`, `dependents_of` | the edges of one solution |
 | `fan_out.classify(network, index, text, limit=5, arm="")` | solutions then parents, each `{solution_id, score, via, role}` |

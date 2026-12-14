@@ -32,7 +32,7 @@ def test_the_index_folder_comes_from_esoi_home_else_the_user_home(tmp_path):
 def test_init_add_list_check_index_where_through_the_command_line(home, tmp_path, capsys):
     project = make_project(tmp_path / "greeter")
     assert cli.main(["projects", "init"]) == 0 and (home / "projects.csv").exists() and (home / "INDEX.md").exists()
-    assert cli.main(["projects", "add", str(project), "--notes", "Records live under docs."]) == 0
+    assert cli.main(["projects", "add", str(project), "--notes", "Specifications live under docs."]) == 0
     stored = projects.read_projects(home)[0]
     assert stored["name"] == "" and stored["vision_statement"] == ""   # the project's own intent.csv is the source
     row = projects.resolve([stored])[0]

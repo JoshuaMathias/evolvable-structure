@@ -2,13 +2,13 @@
 
 The author's skill says it is not only for code: its description names "general improvements to how AI behaves, builds,
 and implements business offerings to reflect Joshua's principles". Applying ESOI to an AI agent's behaviour is therefore an
-part of ESOI's own intent, with the same five record types: a solution for guiding agents (`esoi-for-ai`), whose metric
+part of ESOI's own intent, with the same five specification types: a solution for guiding agents (`esoi-for-ai`), whose metric
 runs the behaviour cases once per way of giving an agent the principles, and the judge that grades the replies a pattern cannot
-settle (`esoi-behaviour-judge`). This page says how each part maps; the records are beside the package code
+settle (`esoi-behaviour-judge`). This page says how each part maps; the specifications are beside the package code
 ([implementations/python/esoi/](../../implementations/python/esoi/README.md)), with the alternatives not built yet in
 [esoi/](../../esoi/). It was once a
 sub-intent of its own; it is not, because its opportunity repeated the goals and metric of `esoi-for-ai` (an uncertainty,
-which a metric handles), and version history keeps the earlier records.
+which a metric handles), and version history keeps the earlier specifications.
 
 ## The problem is behaviour that nobody can see drifting
 

@@ -1,6 +1,6 @@
 # Restructure by Structure Quality
 
-**Read when:** Editing solution records, implementation records, intent records, an interface or a flow file: any merge, split, adoption, interface change or moved module.
+**Read when:** Editing solution specifications, implementation specifications, intent specifications, an interface or a flow file: any merge, split, adoption, interface change or moved module.
 
 **Problem it prevents:** A restructuring kept because it looked tidier, when the structure scored lower (a merge once left 31 arms off their interface and nobody measured it).
 

@@ -12,7 +12,7 @@ solutions, that's the easiest trap; solutions are strategic approaches or roles 
 
 A problem is a description of how things are now: what is missing, who it is missing for, and why that matters. A reader who knows the
 field checks it against what they have seen. When it says "nobody tests the whole" or "it is never measured", they know of a team that
-does, so they stop trusting the record and everything built on it. The overstatement usually exists to make the solution look necessary.
+does, so they stop trusting the specification and everything built on it. The overstatement usually exists to make the solution look necessary.
 That is a strawman. It also hides the real gap, which is the thing a solution has to close.
 
 The true version is usually more useful, because it names what is actually missing:
@@ -21,7 +21,7 @@ The true version is usually more useful, because it names what is actually missi
 |---|---|
 | Parts that are best alone can fail when assembled, and nobody tests the whole. | Each part is usually tuned on its own, so a part can be kept for how well it does alone even when the whole gains little from it or pays more for it. Wholes are tested, but people assembling open-source parts have no shared, measured way to judge what each part adds to the whole. |
 | The best tool is never used. | Teams often keep the tool they started with, because comparing a new one on their own cases takes days they rarely have. |
-| Nothing checks the records against the code. | Records are checked by hand, if at all, so they drift from the code within weeks of a busy change. |
+| Nothing checks the specifications against the code. | Specifications are checked by hand, if at all, so they drift from the code within weeks of a busy change. |
 
 A problem that holds up says, in plain words:
 
@@ -55,7 +55,7 @@ mechanism into a solution and write the state it is for.
 
 Problems and ideals are what solutions are judged against. A false problem sends effort to a gap that does not exist and leaves the real
 one open. A solution-shaped ideal fixes the means before any alternative is measured, so the metric can only confirm the first idea.
-Both make the structure less evolvable, which is the opposite of what the records are for.
+Both make the structure less evolvable, which is the opposite of what the specifications are for.
 
 ## What the tools do
 
@@ -67,7 +67,7 @@ Two advisory rules inform and never fail the check:
 - **S52** reads an ideal's name, principle and state description and points at text that opens with an instruction to build or use
   something, or that names the means: a method ("by comparing", "is chosen"), one component ("one intake", "one engine") or a
   mechanism ("configuration", "adapters"), asking what state it wants instead. Its phrases were written from 30 solution-shaped ideals
-  found by reading three repositories' records; on those same 135 ideals it finds 24 of the 30 and points at 6 others, so it finds
+  found by reading three repositories' specifications; on those same 135 ideals it finds 24 of the 30 and points at 6 others, so it finds
   candidates and a person decides.
 
 How to write and rewrite them: [Write problems and ideals that hold up](../how-to/write-problems-and-ideals-that-hold-up.md).

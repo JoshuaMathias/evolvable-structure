@@ -197,7 +197,7 @@ A scale is `;`-separated parts, read exactly or not at all: `construct:`, `objec
 metric's component; without either, ESOI's default questions apply: half the weight on the metric's purpose, half shared by the
 solution's problems and ideals), `areas: <Area>, ...` naming each question's rating area with `<value> for <Area> (<Phrase>) means <meaning>` for
 what a value means in that area (below), and `pass: <level>`. `default`, `metric-fit` and `specification-quality` (the root scale for any
-specification record) are named scales, and a named scale may add parts
+specification specification) are named scales, and a named scale may add parts
 (`scale=default; pass: 0.75`). The `default` levels, for a "How likely would ..." question about an implementation's specification:
 
 | Level | Meaning |
@@ -207,11 +207,11 @@ specification record) are named scales, and a named scale may add parts
 | 0.5 | Its specification gives a plausible mechanism for what the question names, but a major part of it is left open. |
 | 0.75 | Its specification gives a concrete mechanism for every part of what the question names, and only details are left open. |
 | 1 | Its specification gives a concrete mechanism for every part of what the question names and shows, within the domain, why it works. |
-| n/a | Not scored: the records in the domain say too little about what the question names to judge it. |
+| n/a | Not scored: the specifications in the domain say too little about what the question names to judge it. |
 
-**Every rating is made from an intent's perspective.** A rater acts as the owner of an intent: by default the intent the rated record
+**Every rating is made from an intent's perspective.** A rater acts as the owner of an intent: by default the intent the rated specification
 belongs to, which is assumed and not recorded, so an ordinary rating carries no extra data. A rating made from a parent intent's
-perspective names that intent (`perspective=`; it must be the record's own intent or one above it), and the brief opens by naming the
+perspective names that intent (`perspective=`; it must be the specification's own intent or one above it), and the brief opens by naming the
 intent the rater acts for, with its vision statement. Which judgement counts: a person's over an AI's, then a parent intent's
 perspective over a child's (the skill's principle 10: the perspective of a parent intent's owner can override the design choices,
 ratings or specifications of a child), then the newest.
@@ -258,7 +258,7 @@ reading the same level picture the same overall state. A scale with no construct
 | Anchored levels, holistic | every value with a meaning written for the whole construct, and for each rating area where the questions rate different areas; no other value accepted; `n/a` unscored |
 | Rater instructions | the brief: construct, object, domain, every level, the metric's questions with their weights and the reason for them |
 | Granularity | `levels because:`, the fewest levels that separate the implementations selection must choose between (S63 finds ties) |
-| Reliability | `tier_one.pooled_agreement`: quadratic weighted kappa with a 90 percent bootstrap interval between the owner's rating and a blind second rating of the same record (one made without seeing the owner's answers, `blind=True`), pooled over every metric that rates on the same scale, a person's blind ratings (reliability) apart from a second AI's (consistency between models, never reliability). A scale stays "reliability untested" in S63 until ten pooled comparisons with a person's blind ratings exist, and S63 lists one below 0.4. A blind rating that falls on the other side of the pass level from the owner's holds tier 1: a person's blind dissent until a person's judgement answers it, a second AI's until the owner re-rates naming it (`answering=`) or a person judges. Re-recording the same levels lifts nothing |
+| Reliability | `tier_one.pooled_agreement`: quadratic weighted kappa with a 90 percent bootstrap interval between the owner's rating and a blind second rating of the same specification (one made without seeing the owner's answers, `blind=True`), pooled over every metric that rates on the same scale, a person's blind ratings (reliability) apart from a second AI's (consistency between models, never reliability). A scale stays "reliability untested" in S63 until ten pooled comparisons with a person's blind ratings exist, and S63 lists one below 0.4. A blind rating that falls on the other side of the pass level from the owner's holds tier 1: a person's blind dissent until a person's judgement answers it, a second AI's until the owner re-rates naming it (`answering=`) or a person judges. Re-recording the same levels lifts nothing |
 | Validity | `esoi.tier_one_validity`: Spearman's rank correlation between tier 1 scores and the highest tier each implementation reached, over the implementations that ran above tier 1 (one the tier 1 gate held back would be scored by the gate itself). Below three such implementations, validity is untested and reported as such; under a gate that runs only what tier 1 passed, it is restricted to those. A metric's metric has no higher tier, so its validity is untested |
 
 **What a rating costs.** Writing a scale is a one-time cost per metric, and most metrics write none: `default` (an implementation's
@@ -308,12 +308,12 @@ every stage before it passed. A solution that names an `authoritative_metric_id`
 
 **Tier 1** is the intent owner's perspective with the full specification in view. In most work an AI acts as the intent owner and
 makes the call; a person can override it. `esoi.tier_one_brief(cfg, metric_id, arm)` gives the rater the intent, the solution with
-its problems and ideals, the record rated, the questions with their weights and the scale, and the overrides people made to
+its problems and ideals, the specification rated, the questions with their weights and the scale, and the overrides people made to
 earlier AI ratings of the metric, so the AI learns from them. A rating is recorded with
 `esoi.record_tier_one(cfg, metric_id, arm, [(level, reason), ...], judge="ai" | "human", role="owner" | "rater", by=...,
 evidence=...)`, one defined level and reason per question, in `tier_one_ratings.csv` beside the results log. The rating keeps every
-answer with its level's meaning and its reason, the score they come to, and the digest of the record rated: it counts only while
-that record is unchanged. Tier 1 passes when the counted rating clears the idea stage's `min-pass-rate`, or, with none written, when
+answer with its level's meaning and its reason, the score they come to, and the digest of the specification rated: it counts only while
+that specification is unchanged. Tier 1 passes when the counted rating clears the idea stage's `min-pass-rate`, or, with none written, when
 the owner chose the implementation explicitly (every answer at the scale's top level in the `owner` role, an AI's or a person's). It is overridden only by a higher tier that
 passed: a failing result above it does not override the owner's rejection.
 
@@ -364,7 +364,7 @@ under the same rule as any person's judgement; only the owner's rows apply, a ra
 `esoi.tier_status` lists each case taken out with whose judgement took it out. A correction names a field the case already has; one that adds a field says so with a leading `+`. The file is part of the case
 set, so a correction stales every result recorded before it; a row that fails any of this stops the run.
 Advisory rule S62 informs where the
-records depart from this default, and when the owner has not rated a metric a metric's metric names; it never fails the check.
+specifications depart from this default, and when the owner has not rated a metric a metric's metric names; it never fails the check.
 
 ### Which changes need rescoring
 
@@ -372,7 +372,7 @@ Which code changes make a result stale is the repository's staleness rule ([choo
 stale](../how-to/choose-when-a-result-is-stale.md)). A metric may narrow it: `rescore_ignores` on `metrics.csv` lists file globs
 (joined by `;`) whose changes never require rescoring that metric's results, such as notes or fixtures outside the cases. Results
 belong to a component, so a file is ignored only when every metric that runs the component ignores it, and never when it is code
-being measured: a file any implementation record of the component's solutions names, or one the `import_closure` rule counts
+being measured: a file any implementation specification of the component's solutions names, or one the `import_closure` rule counts
 for the arm. A stale
 result is rerun only when what it teaches is worth its cost (the metric run policy, `esoi run --stale --for-decision`).
 
@@ -380,15 +380,15 @@ result is rerun only when what it teaches is worth its cost (the metric run poli
 
 An implementation that may have become inaccessible, or that is simply no longer a candidate, is archived rather than deleted:
 write a date and the reason in an optional `archived` column of `implementations.csv` (`2026-12-11 superseded by the index`).
-Its record and its results stay, for history. No metric run is expected of it (`esoi run --stale` skips it), the cascade and rule
+Its specification and its results stay, for history. No metric run is expected of it (`esoi run --stale` skips it), the cascade and rule
 S10 never choose it, the tiers refuse it, rule S33 reports a solution whose `selected` is archived, and it is not counted among the
 implementations under consideration (which decides tier 4's stop on failure). The tiers decide per solution; the cascade's choice
-leaves out an arm name only when every record naming it is archived.
+leaves out an arm name only when every specification naming it is archived.
 
 ### What lead a challenger needs
 
 By default the highest result at the stage the choice rests on wins, however small its lead. A stage may declare the lead a
-challenger needs instead, with three more keys in the same `[key=value | key=value]` brackets (no record field is added, and a
+challenger needs instead, with three more keys in the same `[key=value | key=value]` brackets (no specification field is added, and a
 stage without them behaves as before):
 
 ```

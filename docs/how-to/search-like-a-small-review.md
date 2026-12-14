@@ -16,6 +16,6 @@ The method behind each step is in the [knowledge search standard](../reference/k
 7. **Synthesize** (standard and full): known, contested, unknown. **State the limitations.**
 8. **Decide per candidate:** adopt, adapt, build-on, reject, defer or no-candidate, with a reason.
 9. **Apply it.** For each kept item name what it changed (`kind:record id`) or write `not-applied: reason`; add `investigation_id` to any knowledge row it produced.
-10. **Set the refresh date** and run `esoi check`: the advice lists what the record lacks, what is past its refresh and what was never applied.
+10. **Set the refresh date** and run `esoi check`: the advice lists what the specification lacks, what is past its refresh and what was never applied.
 
-The records are two files beside `knowledge.csv`, `investigations.csv` and `investigation_items.csv`; their columns are in the standard.
+The specifications are two files beside `knowledge.csv`, `investigations.csv` and `investigation_items.csv`; their columns are in the standard.

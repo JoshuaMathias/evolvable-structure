@@ -9,7 +9,7 @@ them, since its words are cheap. This metric then judges how well what you wrote
 
 ## Rate before you build on it
 
-Judge the specification you are rating from its own text, the records it connects to, the template's prompt for each of its fields (its line
+Judge the specification you are rating from its own text, the specifications it connects to, the template's prompt for each of its fields (its line
 in `SKILL.md`), the principles and the owner's own words. Answer each question with one level and a one-sentence reason. Below level 1, the reason quotes the words in
 that specification that hold it at its level. Never write a bare number.
 
@@ -28,10 +28,10 @@ A value means the same in every area. The base says what each value represents; 
 |---|---|---|---|
 | 0 | **Absent** | lacks the quality the question asks for, or works against it | start again from the owner's words |
 | 0.25 | **Slight** | has the quality only in small part | rework most of it |
-| 0.5 | **Partial** | has the quality in most of the record, and the rest falls short in a way likely to affect readers | mend what falls short |
+| 0.5 | **Partial** | has the quality in most of the specification, and the rest falls short in a way likely to affect readers | mend what falls short |
 | 0.75 | **Sound** | has the quality throughout, and what remains to improve is unlikely to affect readers | fix what the reasons name, then build on it |
 | 1 | **Full** | has the quality throughout, and nothing remains to improve | leave it alone |
-| n/a | **Unknown** | neither the owner's words nor the records it connects to say what is meant for this record | write your best reading into the record as an assumption, rate against that, and go on; the parent intent's owner or a person can override it |
+| n/a | **Unknown** | neither the owner's words nor the specifications it connects to say what is meant for this specification | write your best reading into the specification as an assumption, rate against that, and go on; the parent intent's owner or a person can override it |
 
 **Precision**
 
@@ -68,18 +68,18 @@ A value means the same in every area. The base says what each value represents; 
 ## Cheap and honest
 
 - Rate as you write. Rewrite first when you already see the fault.
-- A rating exists to improve the specification, not to be kept fresh. The reasons name what holds a record down: fix that at once, whatever the level, and rate again only to check the fix. A stale rating never justifies leaving a known fault.
-- A writer is lenient with its own record, so a blind rater (one that did not write it) is what makes a rating objective. It may be costly: use one only when improving the specification is the current task, or the record is worth it as a foundation for other work expected. Not every edit to a specification needs a blind rater.
-- The metric's tiers, cheapest first. Self-rating: The writer rates the record, with no blind rater. Review: A blind rater rates it, under the condition above. Trial: For the set of records being measured, a delegate intent owner is told to apply their understanding of them, and the intent owner (AI or human) rates how well it matches how they would apply the records. Confirmation: The human intent owner rates, with optional feedback, or confirms directly, in which case their words or the prompt they were given is used to translate the confirmation into the rating values; the human or a project-specific policy may also define a non-human delegate for confirmation.
+- A rating exists to improve the specification, not to be kept fresh. The reasons name what holds a specification down: fix that at once, whatever the level, and rate again only to check the fix. A stale rating never justifies leaving a known fault.
+- A writer is lenient with its own specification, so a blind rater (one that did not write it) is what makes a rating objective. It may be costly: use one only when improving the specification is the current task, or the specification is worth it as a foundation for other work expected. Not every edit to a specification needs a blind rater.
+- The metric's tiers, cheapest first. Self-rating: The writer rates the specification, with no blind rater. Review: A blind rater rates it, under the condition above. Trial: For the set of specifications being measured, a delegate intent owner is told to apply their understanding of them, and the intent owner (AI or human) rates how well it matches how they would apply the specifications. Confirmation: The human intent owner rates, with optional feedback, or confirms directly, in which case their words or the prompt they were given is used to translate the confirmation into the rating values; the human or a project-specific policy may also define a non-human delegate for confirmation.
 - An intent as a whole is also measured, as all the specifications directly in the intent container. This is the most important measurement.
-- A rating expires per record, when the language of its fields is changed.
-- You rate as the owner of the record's own intent; that is assumed, so say which intent only when you rate from a parent intent's
+- A rating expires per specification, when the language of its fields is changed.
+- You rate as the owner of the specification's own intent; that is assumed, so say which intent only when you rate from a parent intent's
   perspective. A person's rating overrides an AI's, then a parent intent's perspective overrides a child's (principle 10), then the
   newest counts. Corrections are shown to the next rater.
-- An implementation's record: rate it before building. After that, iterate on the implementation by its solution's own metric,
-  and rewrite and re-rate the record only when what it describes changes. This metric never chooses between implementations.
-- A metric for one record type or one project builds on this one: it adds questions, and its pass level is at least this one.
+- An implementation's specification: rate it before building. After that, iterate on the implementation by its solution's own metric,
+  and rewrite and re-rate the specification only when what it describes changes. This metric never chooses between implementations.
+- A metric for one specification type or one project builds on this one: it adds questions, and its pass level is at least this one.
 
 With the Python tools: `esoi.specification_brief(cfg, record_id, owner_words=...)`, `esoi.rate_specification(cfg, record_id,
 [(level, reason), ...])`, `esoi.specification_passes(cfg, record_id)`; in a metric of your own, `scale=specification-quality`.
-The records behind this page: the solution `specification-writing` in the ESOI repository.
+The specifications behind this page: the solution `specification-writing` in the ESOI repository.

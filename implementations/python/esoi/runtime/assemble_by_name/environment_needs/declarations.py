@@ -15,7 +15,7 @@ An arm (a class or function that implements a solution) attaches its needs with 
 The vocabulary is ``env``, ``api``, ``python``, ``binary``, ``service``, ``network``, ``download``, ``resource`` and ``isolatable``.
 The older ``ENVIRON = {option: variable}`` and ``ENVIRON_REQUIRED`` attributes keep working and are read as env requirements.
 ``declared`` lists one arm's needs and ``gather`` merges many arms' into deduplicated entries naming every user. These are code
-declarations, not fields of the ESOI records. Only variable names ever appear, never values."""
+declarations, not fields of the ESOI specifications. Only variable names ever appear, never values."""
 
 from __future__ import annotations
 

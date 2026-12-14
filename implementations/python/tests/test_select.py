@@ -51,8 +51,8 @@ def test_load_table_by_file_path_and_by_module(tmp_path):
 
 
 def test_promote_names_the_winner_as_the_records_do():
-    from esoi.optimization.promote_the_winner.promote import record_name
+    from esoi.optimization.promote_the_winner.promote import spec_name
     rows = [{"implementation_id": "rel:index-with-links"}, {"implementation_id": "rel:lexical-index"}, {"implementation_id": "other:lexical_index"}]
-    assert record_name(rows, "rel", "lexical_index") == "lexical-index"
-    assert record_name(rows, "rel", "Index_With_Links") == "index-with-links"
-    assert record_name(rows, "rel", "new_arm") == "new_arm"
+    assert spec_name(rows, "rel", "lexical_index") == "lexical-index"
+    assert spec_name(rows, "rel", "Index_With_Links") == "index-with-links"
+    assert spec_name(rows, "rel", "new_arm") == "new_arm"

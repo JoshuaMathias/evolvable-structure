@@ -31,7 +31,7 @@ offerings, how an AI behaves); code is one case. Each step says what it settles,
    first stage shows which alternatives deserve the cost of an implementation, so the list is chosen by measurement, not by who had
    the idea.
 6. **Implement the ones worth implementing.** Doing so may show that a solution's interface should change; change the interface and the
-   paragraph together, and keep the records true to them. A solution's implementations share one purpose, and the flow above them is
+   paragraph together, and keep the specifications true to them. A solution's implementations share one purpose, and the flow above them is
    already written, so each implementation slots into a place that exists. A moved module, a merged solution or a changed interface found while
    implementing is a restructuring: measure it with Structure Quality before and after, and keep it only when the number holds or rises.
 7. **Run the metrics after each implementation and the implementations that depend on it are complete.** Not before: a result on

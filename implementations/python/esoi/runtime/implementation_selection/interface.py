@@ -21,10 +21,10 @@ class ImplementationSelecting(Protocol):
 
 @implementation("implementation-selection", "declarations")
 class Declarations:
-    """The runtime cascade of ``esoi.runtime.implementation_selection.declare``: call, context, environment, deployment, then the records' default.
+    """The runtime cascade of ``esoi.runtime.implementation_selection.declare``: call, context, environment, deployment, then the specifications' default.
 
     Two uses are declared as needs, each taken on first use only: the intent registry, which holds the default the last layer reads,
-    and the leaderboard (Cascading comparison), whose verdict and p-value ``lock`` stores beside each pinned arm (``lock.records_evidence``
+    and the leaderboard (Cascading comparison), whose verdict and p-value ``lock`` stores beside each pinned arm (``lock.specs_evidence``
     reaches it through the leaderboard's interface)."""
 
     def __init__(self, registry: Lazy[IntentRegistering], leaderboard: Lazy[Leaderboarding]):

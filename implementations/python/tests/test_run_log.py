@@ -147,7 +147,7 @@ def test_the_cascade_expectations_are_notes_about_a_free_first_stage_and_growing
 
 
 def test_the_idea_stage_needs_a_scale_claims_no_result_and_is_the_expected_first_stage():
-    text = ("ideas [kind=idea | scale=ratings 1 to 5, each value defined in the metric record | min-pass-rate=0.6] > "
+    text = ("ideas [kind=idea | scale=ratings 1 to 5, each value defined in the metric specification | min-pass-rate=0.6] > "
             "free [sample=full | real=no | gate=all-pass] > one [sample=sample:1 | real=yes | gate=all-pass] > "
             "ten [sample=sample:10 | real=yes]")
     found, errors = cascade_stages.parse(text)

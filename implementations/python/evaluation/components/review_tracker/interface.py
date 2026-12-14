@@ -4,7 +4,7 @@
 
 The review tracker is the intent network as sheet tabs. Its structural columns must follow the registry (a stale tab
 is called stale), its ``tracking_*`` columns are the reviewers' own and survive a rebuild, the leaderboard's verdict
-reaches the solutions tab, and the parent-link columns of the records appear on the tabs.
+reaches the solutions tab, and the parent-link columns of the specifications appear on the tabs.
 
 Kinds and the dict an implementation returns, over the clean fixture repository with ``args["edits"]`` applied:
   tracker   args {edits, rebuild?: bool, tab?: str, key?: str, column?: str}

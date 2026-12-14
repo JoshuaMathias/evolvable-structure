@@ -1,8 +1,8 @@
-"""The one-liner of each record type (SKILL.md's ``(one-liner)`` mark), the fields a metric shares with a solution, and the metric's
+"""The one-liner of each specification type (SKILL.md's ``(one-liner)`` mark), the fields a metric shares with a solution, and the metric's
 ``limitations`` (first named ``disadvantages``)."""
-from esoi.structure.intent_registry import fields, one_liner, records
+from esoi.structure.intent_registry import fields, one_liner, specs
 from esoi.structure.intent_registry.template_sync import template
-from esoi.understanding.readable_records.readme_view import list_item, record_cell
+from esoi.understanding.readable_specs.readme_view import list_item, spec_cell
 
 SKILL = """Intent specification:
 - **Intent**: A container.
@@ -72,7 +72,7 @@ def test_the_shipped_template_marks_one_field_per_type_and_implementation_none()
 def test_lists_show_name_then_one_liner():
     row = {"solution_id": "s1", "name": "Greeter", "approach": "Format the name\n into the greeting.", "purpose": "Other."}
     assert one_liner.line("Greeter", row, "solution") == "Greeter: Format the name into the greeting."
-    assert record_cell(row, "solution_id") == "Greeter: Format the name into the greeting."
+    assert spec_cell(row, "solution_id") == "Greeter: Format the name into the greeting."
     assert list_item({"problem_id": "p1", "name": "Cold greetings", "description": "Greetings feel cold. More text."}, "problem_id") == \
         "- Cold greetings (`p1`): Greetings feel cold. More text."
     assert list_item({"ideal_id": "i1", "principle": "Greet warmly."}, "ideal_id") == "- Greet warmly. (`i1`)"
@@ -96,4 +96,4 @@ def test_a_metric_row_with_the_old_disadvantages_column_reads_as_limitations():
     assert kept["limitations"] == "new"
     implementation = fields.upgrade_row("implementation", {"disadvantages": "Slow."})
     assert implementation == {"disadvantages": "Slow."}
-    assert records.RENAMED_COLUMNS["metrics.csv"]["disadvantages"] == "limitations"
+    assert specs.RENAMED_COLUMNS["metrics.csv"]["disadvantages"] == "limitations"

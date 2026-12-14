@@ -1,4 +1,4 @@
-"""Two-way sync of one intent's records with a remote copy, through an adapter: per-field merge, id map, link translation, recovery, deletions."""
+"""Two-way sync of one intent's specifications with a remote copy, through an adapter: per-field merge, id map, link translation, recovery, deletions."""
 import json
 
 import pytest
@@ -35,7 +35,7 @@ def remote_of(adapter, local_id, cfg):
     return adapter.records[state["map"][local_id]]
 
 
-def test_status_writes_nothing_and_a_first_sync_pushes_every_record(cfg, remote):
+def test_status_writes_nothing_and_a_first_sync_pushes_every_spec(cfg, remote):
     before = (cfg.structure / "problems.csv").read_text()
     result = sync(cfg, remote, "status")
     assert any("new here" in line for line in result.lines) and not remote.records
@@ -144,7 +144,7 @@ def test_a_deletion_waits_for_the_flag_and_spares_a_record_changed_on_the_other_
     assert any("would be deleted here" in line for line in held.lines) and problem(cfg)
     sync(cfg, remote, delete=True)
     assert "greeting-by-hand" not in {r["problem_id"] for r in read_csv(cfg.structure / "problems.csv")}
-    # a local deletion of a record unchanged remotely
+    # a local deletion of a specification unchanged remotely
     other = next(r for r in remote.records.values() if r["type"] == "metric")
     local = other["local_id"]
     rowedit.remove_row(cfg.structure, "metrics.csv", "metric_id", local)
@@ -197,7 +197,7 @@ def test_an_edge_field_travels_as_a_dict_from_remote_id_to_text_and_comes_back_a
 
 def test_a_cascading_conditional_s_text_fields_travel_as_a_dict_by_stage_name(cfg):
     """A metric's ``cascading_conditionals`` is not an ``_ids`` column, so its own text fields (instruction, rating,
-    pass, when) are edge fields keyed by stage name, not a record id: the remote sees and sends back a plain dict,
+    pass, when) are edge fields keyed by stage name, not a specification id: the remote sees and sends back a plain dict,
     with no id translation (a stage name is not in the local/remote id map)."""
     held = dict(HELD, metric=HELD["metric"] + ["cascading_conditionals", "cascading_conditionals_instruction"])
     remote = MemoryAdapter(held=held)

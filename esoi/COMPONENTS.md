@@ -7,12 +7,12 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 |---|---|---|---|---|
 | Guides and Explanations | `documentation` | docs | Explanation, guides and non-code templates (the main feature of the repository). | the-standard, the-steps |
 | Adopter Testimonials | `examples` | docs | Adopters as short examples and testimonials. | the-standard |
-| Records of This Repository | `structure-registry` | docs | The records (CSV) and generated pages of every intent: the top intent in esoi/ and each container with the solutions beside their code. | intent-registry |
+| Specs of This Repository | `structure-registry` | docs | The specs (CSV) and generated pages of every intent: the top intent in esoi/ and each container with the solutions beside their code. | intent-registry |
 | Project Files | `project-files` | project | Files at the repository root: readme, configuration, contributing, licence. | the-standard |
 | GitHub Wiki Generator | `wiki` | scripts | A thin wrapper that generates this repository's GitHub wiki from docs/ through esoi docs wiki. | the-standard |
 | Docs Standard | `docs-standard` | tools | Checking the four-category docs standard and generating a wiki from docs/, so the docs stay the one source. | the-standard |
 | Public Skill | `public-skill` | docs | The generated public copy of the author's skill, its plugin manifest and the copy bundled in the package. | skill-distribution, esoi-for-ai, the-steps |
-| Records Core | `records-core` | core | Loading the configuration and the CSV records, and checking the intent records against the template. | intent-registry |
+| Specs Core | `specs-core` | core | Loading the configuration and the CSV specs, and checking the intent specs against the template. | intent-registry |
 | Template Reader | `template-reader` | core | Reading the intent template from its source and keeping the parsed copy. | template-sync |
 | Declarative Case Checks | `expectations` | core | The declarative check that case-driven evaluations share, and the corrections and choices people make to a component's cases, kept apart from the labels as written. | measurement-harness |
 | Balanced Score | `balanced-score` | core | Folding accuracy, cost and time of a metric run into one score with written weights and budgets. | measurement-harness, leaderboard |
@@ -21,10 +21,10 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Placement and Layering Rules | `rules-ownership` | tools | The placement and layering rules. | ownership-map, structure-check |
 | Registry Rules | `rules-registry` | tools | The rules about the registry's own shape and the selection table. | structure-check, implementation-selection |
 | Measurement Rules | `rules-measurement` | tools | The rules about measurement, provenance and discriminating cases. | structure-check, leaderboard |
-| Generated File Rules | `rules-generated` | tools | The rules about generated files, the tracker and the records. | structure-check, review-tracker, template-sync, readable-records |
-| Check Runner | `check-runner` | tools | Running every rule over a repository and reporting problems. | structure-check, readable-records |
+| Generated File Rules | `rules-generated` | tools | The rules about generated files, the tracker and the specs. | structure-check, review-tracker, template-sync, readable-specs |
+| Check Runner | `check-runner` | tools | Running every rule over a repository and reporting problems. | structure-check, readable-specs |
 | Run Harness | `harness` | tools | Running one implementation over a component's cases and recording the result. | measurement-harness |
-| Solution Diagram Drawer | `diagram` | tools | Drawing each intent's solution diagram (Mermaid) from the solutions' outputs and the implementations' dependencies, and listing the diagrams out of date. | intent-registry, readable-records |
+| Solution Diagram Drawer | `diagram` | tools | Drawing each intent's solution diagram (Mermaid) from the solutions' outputs and the implementations' dependencies, and listing the diagrams out of date. | intent-registry, readable-specs |
 | Run Guards | `run-guards` | tools | Refusing an esoi run that cannot inform a decision: a perfect arm already caps it, a public result already exists, or the cases that failed last have not been rerun to a pass. | measurement-harness |
 | Run Log | `run-log` | tools | Saving every run case by case, even a stopped one, and reading it back to rerun only the failing cases and to reuse cases an earlier stage already ran. | measurement-harness, leaderboard |
 | Model Call Cassette | `cassette` | tools | Recording model calls in a plain JSONL cassette and replaying a call it already holds without calling the model, with replayed usage kept apart from real spend. | measurement-harness |
@@ -37,18 +37,18 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Python Tests | `python-tests` | tests | Offline tests that pin each module. | structure-check |
 | Structure Check Cases | `eval-check-the-structure` | evaluation | Mutation cases for the whole check. | structure-check |
 | File Ownership Cases | `eval-own-every-file` | evaluation | Mutation cases for placement and layering. | ownership-map |
-| Intent Record Cases | `eval-record-intent` | evaluation | Mutation cases for the intent records. | intent-registry |
+| Intent Record Cases | `eval-record-intent` | evaluation | Mutation cases for the intent specs. | intent-registry |
 | Template Sync Cases | `eval-sync-the-template` | evaluation | Cases for reading the template. | template-sync |
 | Harness Cases | `eval-measure-implementations` | evaluation | Cases for the harness. | measurement-harness |
 | Leaderboard Cases | `eval-rank-implementations` | evaluation | Cases for the leaderboard. | leaderboard |
 | Review Tracker Cases | `eval-review-tracker` | evaluation | Cases for the tracker. | review-tracker |
 | Consumer Check Cases | `eval-check-a-consumer` | evaluation | Mutation cases for the consumer check. | consumer-check |
 | Stale Result Cases | `eval-know-stale-results` | evaluation | Cases for telling a stale result from a current one. | when-metrics-are-run |
-| Shared Evaluation Fixtures | `eval-shared` | evaluation | Fixtures shared by the evaluations, the results log and the per-case log. | structure-check, measurement-harness, consumer-check, when-metrics-are-run, esoi-for-ai, esoi-behaviour-judge, specify-from-code, readable-records, promote-the-winner |
+| Shared Evaluation Fixtures | `eval-shared` | evaluation | Fixtures shared by the evaluations, the results log and the per-case log. | structure-check, measurement-harness, consumer-check, when-metrics-are-run, esoi-for-ai, esoi-behaviour-judge, specify-from-code, readable-specs, promote-the-winner |
 | Python Packaging | `python-project` | project | Packaging, the implementation's readme and its reference documents. | structure-check |
 | Skill Distribution | `skill-distribution` | tools | Generating, checking and installing the public copy of the author's skill. | skill-distribution |
 | Skill Sync Cases | `eval-sync-the-skill` | evaluation | Cases for the sync, the drift check, leak detection and install. | skill-distribution |
-| Intent Tree | `intent-tree` | core | Finding the intent folders of a repository and reading their records as one tree. | intent-registry |
+| Intent Tree | `intent-tree` | core | Finding the intent folders of a repository and reading their specs as one tree. | intent-registry |
 | Parsed Source | `parsed-source` | core | Parsing each Python file once and walking each tree once per run for every reader of source. | intent-registry |
 | Intent Migration | `intent-migration` | tools | Moving a legacy two-level repository to the intent layout without inventing a sub-intent. | intent-registry |
 | Intent Rules | `rules-intents` | tools | The rules about intents as containers: the sub-intent link, the opportunity and ids across the tree. | structure-check |
@@ -57,20 +57,20 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Reply Grader | `behaviour` | tools | Grading an AI agent's reply against a behaviour case: the pattern check, the judge prompt and verdict, and a command provider. | esoi-for-ai, esoi-behaviour-judge |
 | Behaviour Cases | `eval-behave-by-esoi` | evaluation | Cases, recorded replies and the arms for whether an agent acts by the principles. | esoi-for-ai |
 | Judge Agreement Cases | `eval-judge-esoi-behaviour` | evaluation | Labelled replies and the arms for how far a judge agrees with them. | esoi-behaviour-judge |
-| Code Declaration Reader | `declarations` | tools | Reading the declarations in the code, the drift rule S30 and the sync of the records. | specify-from-code |
+| Code Declaration Reader | `declarations` | tools | Reading the declarations in the code, the drift rule S30 and the sync of the specs. | specify-from-code |
 | Technology Admission | `admit` | tools | Taking a newly found technology into the structure as an implementation with no arm yet, and recording a justified change to the specification. | specify-from-code, leaderboard |
 | New Solution Command | `new-solution` | tools | Creating a whole solution with one command. | specify-from-code |
-| README Renderer | `readme-renderer` | tools | The README of each intent folder, generated from its records. | readable-records |
+| README Renderer | `readme-renderer` | tools | The README of each intent folder, generated from its specs. | readable-specs |
 | Winner Promotion | `promotion` | tools | Switching the selected implementation to the winner of the solution's own metric, or proposing it. | promote-the-winner |
-| Specify from the Code Cases | `eval-specify-from-code` | evaluation | Cases for reading declarations, syncing the records and creating a solution. | specify-from-code |
-| Readable Records Cases | `eval-readable-records` | evaluation | Cases for the generated README of an intent folder. | readable-records |
-| Glanceable README Cases | `eval-readme-at-a-glance` | evaluation | Cases for the layouts of the README of an intent folder: one case per intent folder, scored by model-free glance checks. | readable-records |
-| Navigable Records Cases | `eval-navigable-records` | evaluation | Cases for the layouts of a repository's records: one case per solution, scored by model-free navigation checks. | intent-registry |
+| Specify from the Code Cases | `eval-specify-from-code` | evaluation | Cases for reading declarations, syncing the specs and creating a solution. | specify-from-code |
+| Readable Specs Cases | `eval-readable-specs` | evaluation | Cases for the generated README of an intent folder. | readable-specs |
+| Glanceable README Cases | `eval-readme-at-a-glance` | evaluation | Cases for the layouts of the README of an intent folder: one case per intent folder, scored by model-free glance checks. | readable-specs |
+| Navigable Specs Cases | `eval-navigable-specs` | evaluation | Cases for the layouts of a repository's specs: one case per solution, scored by model-free navigation checks. | intent-registry |
 | Promotion Cases | `eval-promote-the-winner` | evaluation | Cases for promoting the winner of a solution's metric. | promote-the-winner |
 | Word Ranking and Specification Index | `spec_index` | core | The specification index, and the Word ranking solution's interface and implementations that rank it. | word-ranking |
 | Word Ranking Cases | `eval-spec_index` | evaluation | Cases and scorer for Word ranking. | word-ranking |
 | Cascade Rules | `rules-cascade` | tools | The rules about cascading conditionals: the list can be read (S32) and the selection follows the cascade (S33). | structure-check, leaderboard |
-| Hierarchy Rule | `rules-hierarchy` | tools | Rule S35: a child that overrides its parent's default cites a record of its own as the reason. | structure-check, assemble-by-name |
+| Hierarchy Rule | `rules-hierarchy` | tools | Rule S35: a child that overrides its parent's default cites a spec of its own as the reason. | structure-check, assemble-by-name |
 | Version Stamp | `versioning` | tools | The stamp of the skill and template the library follows, the template version, and recording it in a repository. | template-sync |
 | Version Rule | `rules-versioning` | tools | The rule S34: the template version a repository records is the one the library carries. | template-sync, structure-check |
 | Metric Record Keeper | `metric-record` | tools | Finding the slice of the specification a piece of work serves, reading its metric before and after with bounded meters, and keeping the rows in a ledger. | keep-metric-record |
@@ -83,7 +83,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Evidence Table | `evidence-table` | tools | Markdown table of every evaluated solution's arms with intervals, verdicts and public evidence, written between markers. | leaderboard |
 | One-Line Entry | `one-line-entry` | tools | One line for any solution or intent: run(id, input) through the declared interface, and its offline check. | implementation-selection, structure-check, apply-esoi |
 | Standards Navigation | `standards-navigation` | tools | Showing an author only the standards whose risk tags and paths match the file in hand, checking a commit against them on the lines it adds, and measuring on past commits whether the standards shown for a task were the ones its work needed. | esoi-for-ai |
-| Records Beside the Code | `beside-code-records` | tools | Records kept beside the code: where each record belongs, the moves that put it there or back, and the advisory rule S40. | intent-registry |
+| Specs Beside the Code | `beside-code-specs` | tools | Specs kept beside the code: where each spec belongs, the moves that put it there or back, and the advisory rule S40. | intent-registry |
 | Stale Result Rules | `staleness` | tools | Which changed files make a recorded result stale: the whole repository, the files the arm's component owns, or the files its module imports,  and the attestations that a change to the arm did not move what its result measures. | know-what-a-result-measures |
 | Staleness Precision Cases | `eval-staleness-precision` | evaluation | A fixture of commits to a small repository, the hand-written verdict per component and the three rules. | know-what-a-result-measures |
 | One-Criterion Rules | `rules-one-criterion` | tools | The advisory rules about a cascade running one criterion: stages that score several components (S41), separate leaderboards for one solution (S42), a selected baseline (S43) and balance weights changed after scoring (S44). | structure-check, leaderboard |
@@ -101,7 +101,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Interface of Framework guidance | `interface-the-standard` | tools | The Protocol declared with @solution for Framework guidance and its selected arm. | the-standard |
 | Interface of Application steps | `interface-the-steps` | tools | The Protocol declared with @solution for Application steps and its selected arm. | the-steps |
 | Interface of Guidance distribution | `interface-skill-distribution` | tools | The Protocol declared with @solution for Guidance distribution and its selected arm. | skill-distribution |
-| Interface of Readable specifications | `interface-readable-records` | tools | The Protocol declared with @solution for Readable specifications and its selected arm. | readable-records |
+| Interface of Readable specifications | `interface-readable-specs` | tools | The Protocol declared with @solution for Readable specifications and its selected arm. | readable-specs |
 | Interface of Review tracker | `interface-review-tracker` | tools | The Protocol declared with @solution for Review tracker and its selected arm. | review-tracker |
 | Interface of Intent orientation | `interface-local-application-index` | tools | The Protocol declared with @solution for Intent orientation and its selected arm. | local-application-index |
 | Interface of Intent registry | `interface-intent-registry` | tools | The Protocol declared with @solution for Intent registry and its selected arm. | intent-registry |
@@ -125,29 +125,29 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Flow of Adaptable operation | `flow-runtime` | tools | The interface of Adaptable operation and its composition arm: the order in which it calls its parts. | esoi-runtime |
 | Flow of Framework application | `flow-root` | tools | The root's interface and its two arms: through the four containers, or documents only. | apply-esoi |
 | Package Folders | `package-folders` | core | The empty __init__.py that makes each folder of the four containers a package. | apply-esoi |
-| Library Adoption Reader | `library-adoption` | tools | Reading the adopts and specializes references of a repository and the library records they point at. | library-adoption |
+| Library Adoption Reader | `library-adoption` | tools | Reading the adopts and specializes references of a repository and the library specs they point at. | library-adoption |
 | Interface of Solution adoption | `interface-library-adoption` | tools | The Protocol declared with @solution for Solution adoption and its selected arm. | library-adoption |
 | Adoption Rule | `rules-adoption` | tools | The advisory rule S53: references resolve, an adopted row restates nothing, an own solution does not repeat a library solution, an arm declares the library solution id. | structure-check, library-adoption |
-| Adopted Solutions Section | `readme-adopted` | tools | The part of an intent's README that links adopted solutions to the library's page. | readable-records, library-adoption |
-| Structure Quality Scorer | `structure-quality` | tools | Reading a project's code and records, scoring seven dimensions of how well it divides the work, mining co-change from git history, and folding them into one balanced number with the worst offenders named. | structure-quality |
+| Adopted Solutions Section | `readme-adopted` | tools | The part of an intent's README that links adopted solutions to the library's page. | readable-specs, library-adoption |
+| Structure Quality Scorer | `structure-quality` | tools | Reading a project's code and specs, scoring seven dimensions of how well it divides the work, mining co-change from git history, and folding them into one balanced number with the worst offenders named. | structure-quality |
 | Interface of Division quality | `interface-structure-quality` | tools | The Protocol declared with @solution for Division quality and its three arms. | structure-quality |
 | Structure Quality Rules | `rules-structure-quality` | tools | The advisory rules S54 to S59, one per dimension of Structure Quality: scope, size, coupling, reuse, public surface and behavior preserved. | structure-check, structure-quality |
 | Structure Quality Cases | `eval-score-structure-quality` | evaluation | Cases for the structure-quality scorer: small projects of generic incident shapes and clean exemplars, scored by what each arm flags and by comparison with the project cut into tiny files. | structure-quality |
-| Solution Consideration | `solution-consideration` | core | The prompt for one solution's own consideration, formed from its network of records by tier within a budget, the fan-out of one prompt per relevant solution and parent, and the finding files a repository declares. | solution-consideration |
+| Solution Consideration | `solution-consideration` | core | The prompt for one solution's own consideration, formed from its network of specs by tier within a budget, the fan-out of one prompt per relevant solution and parent, and the finding files a repository declares. | solution-consideration |
 | Solution Relevance | `solution-relevance` | core | Which solutions a change, a candidate or a request concerns, its arms, and the cases and scorer every repository's relevance metric shares. | solution-relevance |
 | Consideration Rule | `rules-consideration` | tools | Rule S60: a finding or candidate rated against a solution with recorded results cites them, and is about one solution. Rule S61: a knowledge item is sourced and current. | structure-check, solution-consideration |
-| Solution Consideration Cases | `eval-solution-consideration` | evaluation | Cases for the prompt of one solution over a synthetic repository shaped like the motivating incident and this repository's own records, the network arm and the definition-only baseline. | solution-consideration |
+| Solution Consideration Cases | `eval-solution-consideration` | evaluation | Cases for the prompt of one solution over a synthetic repository shaped like the motivating incident and this repository's own specs, the network arm and the definition-only baseline. | solution-consideration |
 | Solution Relevance Cases | `eval-solution-relevance` | evaluation | Cases mined from this repository's history and written by hand for requests, candidates and bug reports, and the two free arms. | solution-relevance |
-| Consideration Verdict Cases | `eval-consideration-verdicts` | evaluation | The paid stage of Solution Consideration: a cheap model judges a matter given the network prompt or the solution's record alone, on cases whose deciding record is held only in the network. | solution-consideration |
+| Consideration Verdict Cases | `eval-consideration-verdicts` | evaluation | The paid stage of Solution Consideration: a cheap model judges a matter given the network prompt or the solution's spec alone, on cases whose deciding spec is held only in the network. | solution-consideration |
 | Lead Requirement | `lead-requirement` | core | What lead a challenger needs to replace the selected arm, declared by a cascade stage (margin or a Fisher test on pooled counts, for the whole metric or a part, with a tie-break), and the one decision every check and report reads. | leaderboard |
 | Standard Tiers | `standard-tiers` | core | The skill's standard tiers of cascading conditionals (each stage's tier, the quality-gate pass rule, stop-on-failure defaults), tier 1 ratings with the owner's brief and corrections, where metric recursion stops, the archived implementations every reader leaves out, and the read API another program gates work on (passed_tier, tier_allowed, tier_status), and the one standard record of whose judgement it is (AI or human, owner or rater), and rating scales whose construct, object, domain and every level are defined, so no judgement is a bare number. | leaderboard |
 | Interface of Specification writing | `interface-specification-writing` | tools | The Protocol declared with @solution for Specification writing and its selected arm. | specification-writing |
-| Record Editing | `record-editing` | core | Finding one record by id across the intent tree and writing one row: the one row writer promote and admit share,  it also keeps a person's before and after pair when a person changes AI text, and keeps each row's human_written_fields true (a person's fields listed, an AI write to one refused). | intent-registry |
-| Specification Pages | `records-pages` | tools | Each folder's RECORDS.md: every specification as a document with links, edited by a person and written back to the CSV files. | specification-correction |
-| Specification Fields as Text | `specification-fields` | tools | How each field of a specification is written as text on a page (lists, links, knowledge items), and the page of worked field examples. | readable-records |
+| Spec Editing | `spec-editing` | core | Finding one spec by id across the intent tree and writing one row: the one row writer promote and admit share,  it also keeps a person's before and after pair when a person changes AI text, and keeps each row's human_written_fields true (a person's fields listed, an AI write to one refused). | intent-registry |
+| Specification Pages | `specs-pages` | tools | Each folder's SPECS.md: every specification as a document with links, edited by a person and written back to the CSV files. | specification-correction |
+| Specification Fields as Text | `specification-fields` | tools | How each field of a specification is written as text on a page (lists, links, knowledge items), and the page of worked field examples. | readable-specs |
 | Interface of Specification correction | `interface-specification-correction` | tools | The Protocol declared with @solution for Specification correction and its selected arm. | specification-correction |
 | Field Merge | `field-merge` | tools | The per-value and per-field three-way merge that the sheet sync, the specification pages and the remote sync share. | review-tracker, remote-copy-sync, specification-correction |
-| Remote Sync | `remote-sync` | tools | Keeping one intent's records in step, both ways, with a remote copy people edit elsewhere through an adapter. | remote-copy-sync |
+| Remote Sync | `remote-sync` | tools | Keeping one intent's specs in step, both ways, with a remote copy people edit elsewhere through an adapter. | remote-copy-sync |
 | Interface of Remote copy sync | `interface-remote-copy-sync` | tools | The Protocol declared with @solution for Remote copy sync and its selected arm. | remote-copy-sync |
 | Artifact Rules | `rules-artifacts` | tools | The advisory rule S64: a selected implementation lists its artifacts. | structure-check |
 | Structured Milestones | `milestones` | core | A solution's milestones as keyed priorities with the owner's words, metric and tier, met date, end condition and target completion time,  the conversion of prose cells without changing a word,  the milestone id a task in another system carries,  the latest work and artifacts logged toward a milestone, kept beside the specification, not in it. | intent-registry, specification-correction |

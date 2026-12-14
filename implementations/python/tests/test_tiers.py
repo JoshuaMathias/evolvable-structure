@@ -111,7 +111,7 @@ def test_a_person_correction_counts_over_the_ai_and_a_rating_goes_stale_with_its
     assert corrected and all(c["ai"] == 0.25 and c["person"] == 0.75 and c["by"] == "the intent owner" for c in corrected)
     assert "AI chose 0.25" in tier_one.brief(cfg, METRIC, "shout") and "the intent owner chose 0.75" in tier_one.brief(cfg, METRIC, "shout")
     edit_implementation(cfg, "shout", description="Greets in capitals, now with an exclamation mark.")
-    assert tier_one.counted(cfg, METRIC, "shout") == (None, "its tier 1 rating was of an earlier version of its record; rate it again")
+    assert tier_one.counted(cfg, METRIC, "shout") == (None, "its tier 1 rating was of an earlier version of its specification; rate it again")
     with pytest.raises(ValueError):
         rate(cfg, "no-such-arm", 1)
 
@@ -399,7 +399,7 @@ def test_a_scale_defines_every_value_and_a_bare_number_is_never_a_rating(cfg):
 
 def test_an_older_ratings_file_gains_the_new_columns_and_keeps_its_rows(cfg):
     path = tier_one.ratings_path(cfg)
-    path.write_text("date,metric_id,impl,score,judge,by,note,record_sha\n2026-12-01,m,a,0.5,ai,x,,abc\n")
+    path.write_text("date,metric_id,impl,score,judge,by,note,spec_sha\n2026-12-01,m,a,0.5,ai,x,,abc\n")
     rate(cfg, "greet", 1, judge="ai", role="owner", by="the AI acting as owner")
     rows = tier_one.read_ratings(cfg)
     assert path.read_text().splitlines()[0] == ",".join(tier_one.RATING_FIELDS) and len(rows) == 2
@@ -469,7 +469,7 @@ def test_a_rating_with_other_questions_or_weights_than_the_metrics_never_counts(
 def test_not_applicable_is_unscored_and_all_not_applicable_gives_no_number(cfg):
     from esoi.optimization.leaderboard import rating_scale
     scale = rating_scale.parse("default")
-    given = rating_scale.answers(scale, [("a", 0.5), ("b", 0.5)], [(1, "commits to it"), ("n/a", "the records say nothing")])
+    given = rating_scale.answers(scale, [("a", 0.5), ("b", 0.5)], [(1, "commits to it"), ("n/a", "the specifications say nothing")])
     assert rating_scale.score(scale, given) == 1.0 and not given[1].scored
     with pytest.raises(rating_scale.ScaleError):
         rating_scale.score(scale, rating_scale.answers(scale, [("a", 1.0)], [("n/a", "nothing to go on")]))
@@ -752,9 +752,9 @@ def test_a_person_withdrawing_a_choice_leaves_the_ais_newest_rating_and_the_ai_m
 
 
 def under_a_parent(monkeypatch, cfg, parent="parent-intent"):
-    """The greeting records belong to the top intent of this repository; make a parent intent above it for the perspective tests."""
+    """The greeting specifications belong to the top intent of this repository; make a parent intent above it for the perspective tests."""
     loaded = registry.load(cfg)
-    own = tier_one.own_intent(tier_one.metric_row(loaded, METRIC), tier_one.rated_record(loaded, tier_one.metric_row(loaded, METRIC), "greet", cfg))
+    own = tier_one.own_intent(tier_one.metric_row(loaded, METRIC), tier_one.rated_spec(loaded, tier_one.metric_row(loaded, METRIC), "greet", cfg))
     monkeypatch.setattr(tier_one, "intent_parents", lambda config: {own: parent, parent: ""})
     return own
 

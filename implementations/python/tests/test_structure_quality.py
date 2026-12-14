@@ -34,7 +34,7 @@ def test_weights_are_fixed_sum_to_one_and_no_dimension_can_win():
 def test_a_clean_exemplar_is_at_the_reference_and_flags_nothing():
     found = report("clean_exemplar")
     assert found["verdict"] == "at_reference" and found["flagged"] == [] and found["score"] == 1.0
-    assert found["dimensions"]["flow"]["score"] is None   # no records of flow to compare: not measured, never perfect
+    assert found["dimensions"]["flow"]["score"] is None   # no specifications of flow to compare: not measured, never perfect
 
 
 @pytest.mark.parametrize("shape,dimension", [
@@ -139,7 +139,7 @@ def test_units_follow_the_nearest_interface_or_records_folder():
 def test_the_overlap_measure_is_the_one_rules_s48_and_s49_read():
     from esoi.structure.structure_check.rules import intents
     assert intents.content is overlap.content and intents.OVERLAP == overlap.OVERLAP
-    assert overlap.mean_overlap(["reads the records and reports balance", "reads the records and reports delivery"]) > overlap.mean_overlap(["reads the records", "zebra quilting"])
+    assert overlap.mean_overlap(["reads the specifications and reports balance", "reads the specifications and reports delivery"]) > overlap.mean_overlap(["reads the specifications", "zebra quilting"])
 
 
 def test_the_expert_review_is_specified_not_run():
@@ -568,7 +568,7 @@ def test_a_compare_leaves_no_temporary_checkout_behind_also_when_scoring_raises_
 
 
 def kernel_project(tmp_path, door_text):
-    """Three units that import two shared names from a base module, and a package root that carries records (so it is a unit too) beside its command line."""
+    """Three units that import two shared names from a base module, and a package root that carries specifications (so it is a unit too) beside its command line."""
     files = {"app/solutions.csv": "id\n", "app/common/solutions.csv": "id\n", "app/common/base.py": "SHARED = 1\nOTHER = 2\nDOOR_ONLY = 3\n", "app/__main__.py": "import app\n", "app/__init__.py": door_text}
     for unit in ("a", "b", "c"):
         files[f"app/{unit}/interface.py"] = "from app.common.base import SHARED, OTHER\n"

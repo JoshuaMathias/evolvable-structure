@@ -1,7 +1,7 @@
 """Rules about intents as containers: S28 and S29, S46 (a name is a name, not a handle), S48 and S49 (the role of a solution against its siblings). They apply only where the structure folder holds an ``intent.csv``.
 
 S28 the intent folders and the link from a sub-intent to the implementation it arises from, S29 ids across the tree
-and the solutions an implementation builds on. The record rules (R1 to R8, inside S26) check each record type.
+and the solutions an implementation builds on. The specification rules (R1 to R8, inside S26) check each specification type.
 """
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from collections import defaultdict
 from typing import Dict, List
 
 from esoi.structure.intent_registry import intents
-from esoi.structure.intent_registry.records import FILES, MAY_BE_EMPTY
+from esoi.structure.intent_registry.specs import FILES, MAY_BE_EMPTY
 from esoi.structure.intent_registry import sub_intents
 from esoi.structure.intent_registry.registry import adopts
 from esoi.structure.intent_registry.tables import ids
@@ -26,12 +26,12 @@ SUMMARIES = {
            "top intent is a root (implements is empty, or names another project's solution as @project_id/solution_id); every intent below it is an implementation of a solution of its parent: a sub-intent is in a folder named by its intent_id, "
            "names, in implements, an implementation of its parent intent, that implementation names it back in "
            "sub_intent, and the sub-intent states the opportunities that justify it.",
-    "S29": "A record id is used once across the whole tree (also across record types and intents), and every "
+    "S29": "A specification id is used once across the whole tree (also across specification types and intents), and every "
            "uses_solution_ids entry names a solution somewhere in the tree other than the implementation's own, or is written "
            "@project_id/solution_id for a solution of another project (listed in the local ESOI index, not read here).",
-    "S46": "Advisory: a record's `name` is the human-readable label that leads every generated page, not its handle: a name that is missing, equals its "
+    "S46": "Advisory: a specification's `name` is the human-readable label that leads every generated page, not its handle: a name that is missing, equals its "
            "own id (or the arm part of it), is the id with a suffix or after a colon, or is written kebab-case or snake_case is informed, for intents, "
-           "solutions, implementations, metrics, ideals, problems and components (waive as the record id).",
+           "solutions, implementations, metrics, ideals, problems and components (waive as the specification id).",
     "S48": "Advisory role scoping: a solution with siblings states what it is not responsible for (out_of_scope) and who owns that (`delegates_to` "
            "or a named sibling; `none` says nothing is delegated), two siblings do not overlap strongly in purpose and description, and a container names the `change_driver` that moves its "
            "metric (waive as the solution id, or a+b for a pair).",
@@ -177,7 +177,7 @@ def handle_reason(ident: str, name: str) -> str:
 
 
 def handle_names(ctx: Context) -> List[str]:
-    """S46: a record's name that is missing, only its id again, its id plus a suffix, or kebab-case or snake_case is a handle, not a name."""
+    """S46: a specification's name that is missing, only its id again, its id plus a suffix, or kebab-case or snake_case is a handle, not a name."""
     out: List[str] = []
     registry = ctx.registry
     kinds = (("intent", [i.row for i in intents.discover(ctx.config)], "intent_id"), ("solution", registry.authored(), "solution_id"),
@@ -201,7 +201,7 @@ def sub_intent_shape_problems(intent) -> List[str]:
     bad: List[str] = []
     if intent.folder.name != intent.intent_id:
         bad.append(f"S28 {intent.intent_id}: its folder is named {intent.folder.name!r}; a sub-intent's folder is "
-                   "named by its intent_id (rename the folder, or the id with every record that names it)")
+                   "named by its intent_id (rename the folder, or the id with every specification that names it)")
     if not intent.row.get("opportunities", "").strip():
         bad.append(f"S28 {intent.intent_id}: a sub-intent states in `opportunities` the opportunities that do not emerge "
                    "directly from its parent intent or the solution it implements (risks and uncertainties alone "
@@ -210,7 +210,7 @@ def sub_intent_shape_problems(intent) -> List[str]:
 
 
 def field_problems(intent, template: List[str], where: str) -> List[str]:
-    """S28 for the fields of one intent record: template fields left empty and the old ``opportunity`` column."""
+    """S28 for the fields of one intent specification: template fields left empty and the old ``opportunity`` column."""
     bad: List[str] = []
     empty = [k for k in template if not intent.row.get(k, "").strip() and k not in MAY_BE_EMPTY["intent"]]
     if empty:
@@ -230,15 +230,15 @@ def implementation_field_problems(intent, template: Dict[str, List[Dict[str, str
         return []
     empty = [k for k in sub_intents.required_keys(template) if not intent.row.get(k, "").strip()]
     return [f"S28 {intent.intent_id}: a sub-intent is an implementation of the solution it implements; its {', '.join(empty)} "
-            "state that implementation (they are columns of its intent.csv, not a separate implementation record)"] if empty else []
+            "state that implementation (they are columns of its intent.csv, not a separate implementation specification)"] if empty else []
 
 
 def intent_problems(ctx: Context, intent, template: List[str], by_id: Dict[str, "intents.Intent"]) -> List[str]:
-    """S28 for one intent folder: one record, an id used once, the template filled, `implements` and `opportunities` as its level needs."""
+    """S28 for one intent folder: one specification, an id used once, the template filled, `implements` and `opportunities` as its level needs."""
     bad: List[str] = []
     where = str(intent.folder.relative_to(ctx.config.root)) + "/intent.csv"
     if intent.rows != 1:
-        bad.append(f"S28 {where}: holds {intent.rows} rows; an intent has exactly one record")
+        bad.append(f"S28 {where}: holds {intent.rows} rows; an intent has exactly one specification")
     if not intent.intent_id:
         return bad + [f"S28 {where}: intent_id is empty"]
     if intent.intent_id in by_id:
@@ -258,63 +258,63 @@ def intent_problems(ctx: Context, intent, template: List[str], by_id: Dict[str, 
 
 def solution_problems(intent, implements: str, solutions: Dict[str, Dict[str, str]]) -> List[str]:
     """S28 for a sub-intent whose ``implements`` is a solution id: the solution exists and lives in the parent intent."""
-    record = solutions.get(implements)
-    if record is None:
+    spec_row = solutions.get(implements)
+    if spec_row is None:
         return [f"S28 {intent.intent_id}: implements {implements!r}, which is not a solution"]
-    if record.get("intent_id", "") != intent.parent:
-        return [f"S28 {intent.intent_id}: implements {implements}, which lives in {record.get('intent_id', '')!r}, "
+    if spec_row.get("intent_id", "") != intent.parent:
+        return [f"S28 {intent.intent_id}: implements {implements}, which lives in {spec_row.get('intent_id', '')!r}, "
                 f"not in its parent intent {intent.parent!r}"]
     return []
 
 
-def implements_problems(intent, records: Dict[str, Dict[str, str]], solutions: Dict[str, Dict[str, str]]) -> List[str]:
-    """S28 for one sub-intent: it implements a solution of its parent (or, in the older form, an implementation record that
+def implements_problems(intent, spec_rows: Dict[str, Dict[str, str]], solutions: Dict[str, Dict[str, str]]) -> List[str]:
+    """S28 for one sub-intent: it implements a solution of its parent (or, in the older form, an implementation specification that
     names it back in `sub_intent`)."""
     implements = intent.row.get("implements", "").strip()
     if sub_intents.solution_of(implements):
         return solution_problems(intent, implements, solutions)
-    record = records.get(implements)
-    if record is None:
-        return [f"S28 {intent.intent_id}: implements {implements!r}, which is not an implementation record"]
+    spec_row = spec_rows.get(implements)
+    if spec_row is None:
+        return [f"S28 {intent.intent_id}: implements {implements!r}, which is not an implementation specification"]
     bad: List[str] = []
-    if record.get("intent_id", "") != intent.parent:
-        bad.append(f"S28 {intent.intent_id}: implements {implements}, which lives in {record.get('intent_id', '')!r}, "
+    if spec_row.get("intent_id", "") != intent.parent:
+        bad.append(f"S28 {intent.intent_id}: implements {implements}, which lives in {spec_row.get('intent_id', '')!r}, "
                    f"not in its parent intent {intent.parent!r}")
-    if record.get("sub_intent", "").strip() != intent.intent_id:
+    if spec_row.get("sub_intent", "").strip() != intent.intent_id:
         bad.append(f"S28 {implements}: the implementation a sub-intent arises from names it in `sub_intent` "
-                   f"({intent.intent_id}), and this one says {record.get('sub_intent', '').strip()!r}")
+                   f"({intent.intent_id}), and this one says {spec_row.get('sub_intent', '').strip()!r}")
     return bad
 
 
-def old_form_findings(found: list, records: Dict[str, Dict[str, str]]) -> List[str]:
-    """Advice for each sub-intent still written the older way (`implements` names an implementation record of the parent)."""
-    return [f"S28 {i.intent_id}: implements {i.row.get('implements', '').strip()!r}, an implementation record; a sub-intent is the "
+def old_form_findings(found: list, spec_rows: Dict[str, Dict[str, str]]) -> List[str]:
+    """Advice for each sub-intent still written the older way (`implements` names an implementation specification of the parent)."""
+    return [f"S28 {i.intent_id}: implements {i.row.get('implements', '').strip()!r}, an implementation specification; a sub-intent is the "
             "implementation of its parent's solution, so its `implements` names the solution and its description, advantages and "
             "disadvantages live on the intent; run `esoi fields sub-intents --apply`"
-            for i in found if not i.is_top and ":" in i.row.get("implements", "") and i.row.get("implements", "").strip() in records]
+            for i in found if not i.is_top and ":" in i.row.get("implements", "") and i.row.get("implements", "").strip() in spec_rows]
 
 
-def sub_intent_link_problems(found: list, records: Dict[str, Dict[str, str]], by_id,
+def sub_intent_link_problems(found: list, spec_rows: Dict[str, Dict[str, str]], by_id,
                              solutions: Dict[str, Dict[str, str]]) -> List[str]:
     """S28 for the link between a sub-intent and the implementation it arises from, in both directions."""
     bad: List[str] = []
     for intent in found:
         if not intent.is_top and intent.intent_id:
-            bad += implements_problems(intent, records, solutions)
-    for iid, record in records.items():
-        sub = record.get("sub_intent", "").strip()
+            bad += implements_problems(intent, spec_rows, solutions)
+    for iid, spec_row in spec_rows.items():
+        sub = spec_row.get("sub_intent", "").strip()
         if not sub:
             continue
         if sub not in by_id:
             bad.append(f"S28 {iid}: sub_intent names {sub!r}, which is not an intent")
-        elif by_id[sub].row.get("implements", "").strip() not in (iid, record.get("solution_id", "") if iid == f"{record.get('solution_id', '')}:{sub}" else iid):
+        elif by_id[sub].row.get("implements", "").strip() not in (iid, spec_row.get("solution_id", "") if iid == f"{spec_row.get('solution_id', '')}:{sub}" else iid):
             bad.append(f"S28 {iid}: sub_intent names {sub}, whose intent.csv implements "
                        f"{by_id[sub].row.get('implements', '').strip()!r}")
     return bad
 
 
 def shared_id_problems(ctx: Context, by_id) -> List[str]:
-    """S29: an id is used by one kind of record, and no intent id is also a record id."""
+    """S29: an id is used by one kind of specification, and no intent id is also a specification id."""
     bad: List[str] = []
     users: Dict[str, List[str]] = defaultdict(list)
     for entity, (_, key) in FILES.items():
@@ -326,25 +326,25 @@ def shared_id_problems(ctx: Context, by_id) -> List[str]:
     for rid, where in sorted(users.items()):
         kinds = {w.split(" in ")[0] for w in where}
         if len(kinds) > 1:
-            bad.append(f"S29 {rid}: used by more than one kind of record ({'; '.join(where)}); ids are unique across the tree")
+            bad.append(f"S29 {rid}: used by more than one kind of specification ({'; '.join(where)}); ids are unique across the tree")
     for rid in sorted(by_id):
         if rid in users:
-            bad.append(f"S29 {rid}: an intent id is also the id of a record ({'; '.join(users[rid])})")
+            bad.append(f"S29 {rid}: an intent id is also the id of a specification ({'; '.join(users[rid])})")
     return bad
 
 
-def uses_problems(ctx: Context, records: Dict[str, Dict[str, str]]) -> List[str]:
+def uses_problems(ctx: Context, spec_rows: Dict[str, Dict[str, str]]) -> List[str]:
     """S29 for each solution an implementation builds on that is malformed, unknown or its own."""
     bad: List[str] = []
     solutions = {r.get("solution_id", "") for r in ctx.registry.every_solution()}
-    for iid, record in records.items():
-        for target in ids(record.get("uses_solution_ids", "")):
+    for iid, spec_row in spec_rows.items():
+        for target in ids(spec_row.get("uses_solution_ids", "")):
             if target.startswith("@"):
                 if not CROSS_PROJECT.match(target):
                     bad.append(f"S29 {iid}: uses_solution_ids entry {target!r} is not written @project_id/solution_id")
             elif target not in solutions:
                 bad.append(f"S29 {iid}: uses_solution_ids names {target!r}, which is not a solution in the tree")
-            elif target == record.get("solution_id"):
+            elif target == spec_row.get("solution_id"):
                 bad.append(f"S29 {iid}: builds on its own solution {target}")
     return bad
 
@@ -359,12 +359,12 @@ def run(ctx: Context) -> List[str]:
     bad: List[str] = []
     for intent in found:
         bad += intent_problems(ctx, intent, template, by_id)
-    records = {r.get("implementation_id", ""): r for r in ctx.registry.implementations}
+    spec_rows = {r.get("implementation_id", ""): r for r in ctx.registry.implementations}
     solutions = {r.get("solution_id", ""): r for r in ctx.registry.every_solution()}
-    bad += sub_intent_link_problems(found, records, by_id, solutions)
-    ctx.advisory.extend(old_form_findings(found, records))
+    bad += sub_intent_link_problems(found, spec_rows, by_id, solutions)
+    ctx.advisory.extend(old_form_findings(found, spec_rows))
     bad += shared_id_problems(ctx, by_id)
-    bad += uses_problems(ctx, records)
+    bad += uses_problems(ctx, spec_rows)
     if not config.is_disabled("S46"):
         ctx.advisory.extend(handle_names(ctx))
     if not config.is_disabled("S48"):
@@ -374,5 +374,5 @@ def run(ctx: Context) -> List[str]:
     return bad
 
 
-READS = frozenset({"tree", "records", "code", "docs", "config"})   # intents: records, the template, text overlap helpers in the library
+READS = frozenset({"tree", "records", "code", "docs", "config"})   # intents: specifications, the template, text overlap helpers in the library
 GROUP = RuleGroup(SUMMARIES, run, reads=READS)

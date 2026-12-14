@@ -1,4 +1,4 @@
-"""Tags with their risk ids, and the mechanical migration of the scoped_purpose records."""
+"""Tags with their risk ids, and the mechanical migration of the scoped_purpose specifications."""
 import pytest
 
 from esoi.structure.intent_registry import fields, tables

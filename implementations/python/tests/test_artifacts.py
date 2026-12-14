@@ -2,10 +2,10 @@
 from conftest import fill_top_intent  # noqa: F401  (the cfg fixture fills the top intent)
 from esoi.structure.intent_registry import artifacts, registry, rowedit
 from esoi.structure.intent_registry.tables import read_csv
-from esoi.understanding.readable_records import record_fields as rf
-from esoi.understanding.specification_correction import record_page_sync as sync
+from esoi.understanding.readable_specs import spec_fields as rf
+from esoi.understanding.specification_correction import spec_page_sync as sync
 from test_beside_code import beside
-from test_record_pages import SAY, page_of, written
+from test_spec_pages import SAY, page_of, written
 
 CELL = ("x/y.py::C | the code;docs/a.md | the steps;https://example.org/g | the guide;$ esoi run a --impl b;"
         "The thesis paragraph | where the technique is applied;src/")

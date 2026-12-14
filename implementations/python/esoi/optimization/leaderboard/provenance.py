@@ -1,4 +1,4 @@
-"""Whose judgement a record holds: the one standard way ESOI tracks what came from a person and what came from an AI (the skill's principle 10:
+"""Whose judgement a specification holds: the one standard way ESOI tracks what came from a person and what came from an AI (the skill's principle 10:
 "human input and corrections are recorded separately and learned from").
 
 In most work an AI acts as the intent owner and makes the decisions; a person can override any of them. Every judgement recorded for a metric
@@ -19,7 +19,7 @@ its source:
 
 Only an answer of exactly ``(True, ...)`` accepts. A gate whose policy needs a person's decision, not an AI's, also sets ``owner = "human"``
 in that table (or writes ``by=human`` on the stage): then only a verified person's judgement in the owner role decides (``decides``). A row written before ``role`` existed with ``judge=owner`` reads as a person acting as owner.
-``counts`` says how much of a set of records came from people and how much from an AI."""
+``counts`` says how much of a set of specifications came from people and how much from an AI."""
 from __future__ import annotations
 
 from typing import Dict, Iterable, Tuple
@@ -53,7 +53,7 @@ def is_owner(row: Dict[str, str]) -> bool:
 
 
 def problem(row: Dict[str, str]) -> str:
-    """What is missing from a record's provenance, or an empty string."""
+    """What is missing from a specification's provenance, or an empty string."""
     if judge_of(row) not in JUDGES:
         return f"judge {(row.get('judge') or '').strip()!r} is not one of {', '.join(JUDGES)}"
     if role_of(row) not in ROLES:
@@ -144,7 +144,7 @@ def verified(config, row: Dict[str, str]) -> Tuple[bool, str]:
 
 
 def counts(rows: Iterable[Dict[str, str]]) -> Dict[str, int]:
-    """``{"person": n, "ai": n}``: how many of the records came from people and how many from an AI."""
+    """``{"person": n, "ai": n}``: how many of the specifications came from people and how many from an AI."""
     found = {"person": 0, "ai": 0}
     for row in rows:
         found["person" if is_person(row) else "ai"] += 1

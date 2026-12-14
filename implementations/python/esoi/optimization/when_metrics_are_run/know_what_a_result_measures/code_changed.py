@@ -41,7 +41,7 @@ KNOWN: Dict[Tuple, List[str]] = {}
 def rescore_ignores(config: Config, component: str) -> List[str]:
     """The globs every metric whose command runs ``component`` agrees need no rescoring (none when one of them lists none)."""
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.ownership_index import signature
-    key = (str(config.root), component, signature(config))   # the record files' state (metrics.csv among them), without walking the tree for it
+    key = (str(config.root), component, signature(config))   # the specification files' state (metrics.csv among them), without walking the tree for it
     if key not in KNOWN:
         from esoi.structure.intent_registry.registry import harness_arms, load
         from esoi.structure.intent_registry.tables import ids
@@ -52,7 +52,7 @@ def rescore_ignores(config: Config, component: str) -> List[str]:
 
 
 def measured(config: Config, component: str, impl: str) -> Callable[[str], bool]:
-    """Whether a changed file is code the arm measures: a file any implementation record of the component's solutions names (an arm often calls
+    """Whether a changed file is code the arm measures: a file any implementation specification of the component's solutions names (an arm often calls
     another implementation's code), or one the ``import_closure`` rule counts for the arm (its own files and what it imports, falling back to
     ownership). No metric may declare that such a change needs no rescoring."""
     from esoi.optimization.leaderboard.archived import owners_of

@@ -10,8 +10,8 @@ A sub-intent that implements a solution carries the same field on its `intent.cs
 The cell lists entries joined by `;`. An entry is a reference and, when only an aspect of it is the implementation, a note after ` | `:
 
 ```
-implementations/python/esoi/understanding/readable_records/interface.py::AtAGlanceReadme
-docs/how-to/apply-by-hand.md | the steps a person follows;https://example.org/guide | the published version;$ esoi run readable_records --impl at_a_glance
+implementations/python/esoi/understanding/readable_specs/interface.py::AtAGlanceReadme
+docs/how-to/apply-by-hand.md | the steps a person follows;https://example.org/guide | the published version;$ esoi run readable_specs --impl at_a_glance
 The thesis paragraph and the opening of each section | where the technique is applied
 ```
 
@@ -21,7 +21,7 @@ The thesis paragraph and the opening of each section | where the technique is ap
 
 | Kind | Form | What reads it |
 |---|---|---|
-| code | a path with no space that names a file, optionally `::Symbol` (a class, a function, or a row id of a registry file): `src/greet.py::Greeter`, `registry.csv::stripe` | the library pairs on it: records beside the code, the declarations in code, staleness of results, the S rules |
+| code | a path with no space that names a file, optionally `::Symbol` (a class, a function, or a row id of a registry file): `src/greet.py::Greeter`, `registry.csv::stripe` | the library pairs on it: specifications beside the code, the declarations in code, staleness of results, the S rules |
 | folder | a path with no space that ends with `/` | placement beside the code; a folder an implementation owns as a whole |
 | url | starts with `http://` or `https://` | shown as a link |
 | command | starts with `$ ` | shown as written; a person or a tool runs it |
@@ -29,15 +29,15 @@ The thesis paragraph and the opening of each section | where the technique is ap
 
 The **code reference** of an implementation is its first code or folder entry: the value the older `filepath` held. Every reader that paired on `filepath` reads that entry now (the
 registry offers it as the read-only key `filepath` of each implementation row; it is never written). Several code entries are allowed: any of them pairs.
-`esoi records sync` adds the file an `@implementation` declaration is in to the artifacts of its record when it holds no code entry.
+`esoi specs sync` adds the file an `@implementation` declaration is in to the artifacts of its specification when it holds no code entry.
 
 ## Optional, and when to fill it
 
 An empty cell is valid for an idea not yet built and for a specification a person writes by hand (the template's own note). An implementation that its solution has selected and
 that lists no artifacts is reported as information by the advisory rule S64 ("no artifacts yet"); it never fails the check, and it is waived by the implementation id.
 
-## On the records page and in other systems
+## On the specifications page and in other systems
 
-On `RECORDS.md` each entry is a bullet, a link when it is a URL or resolves to a file or folder of the repository, then ` | note`. Through [a remote adapter](remote-sync.md) the cell is one
+On `SPECS.md` each entry is a bullet, a link when it is a URL or resolves to a file or folder of the repository, then ` | note`. Through [a remote adapter](remote-sync.md) the cell is one
 text value. Exports to other systems carry the cell as it is. Migrating a file that still has the column `filepath`: `esoi fields rename --apply` renames it `artifacts` (an
 existing column of that name receives the cell when it is empty) and the check names the old column until then.

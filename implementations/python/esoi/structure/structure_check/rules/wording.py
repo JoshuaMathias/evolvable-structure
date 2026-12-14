@@ -1,7 +1,7 @@
 """S51 and S52: problems say what is true, and ideals say the state that is wanted. Advisory rules: they inform and never fail.
 
 A problem describes the gap as it is today, so a sweeping absolute in it ("nobody tests the whole", "it is never measured") is
-usually false, and a reader who knows the field stops trusting the record. S51 points at each absolute in a problem's text and
+usually false, and a reader who knows the field stops trusting the specification. S51 points at each absolute in a problem's text and
 asks whether it is literally true, and if not, what the real gap is.
 
 An ideal states the limit state a solution aims at, so its absolutes are the point and S51 does not read ideals. The trap for an
@@ -41,7 +41,7 @@ INSTRUCTION = re.compile(r"^(use|using|build|add|implement|provide|create|store|
                          r"have an?|keep an?|make an?|introduce|wrap|expose)\b", re.I)
 #: Phrases that name the means rather than the state: a method ("by comparing", "is chosen"), a single component ("one intake", "one
 #: engine"), or a mechanism noun ("configuration", "adapters", "case set"). Written from 30 solution-shaped ideals found by reading
-#: three repositories' records, so it is a finder of candidates for a person to read, never a verdict.
+#: three repositories' specifications, so it is a finder of candidates for a person to read, never a verdict.
 MEANS = re.compile(
     r"\b(?:by using|by means of|via an?|via the|"
     r"by (?:configuration|data|measurement|comparing|running|looking at|declaring|rule)|"

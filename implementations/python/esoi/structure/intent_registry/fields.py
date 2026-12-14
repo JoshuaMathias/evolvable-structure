@@ -1,4 +1,4 @@
-"""The 2026-10-26 field change: how a solution's tags carry their risk ids, and how records written before it migrate.
+"""The 2026-10-26 field change: how a solution's tags carry their risk ids, and how specifications written before it migrate.
 
 Solutions: ``scoped_purpose`` is replaced by ``description``, ``purpose``, ``approach`` and ``out_of_scope``; the flat
 ``risk_addressed`` column is replaced by ``risk_ids`` inside each tag. Metrics: ``scoped_purpose`` is renamed ``purpose``
@@ -15,15 +15,15 @@ cell written before the change (plain labels separated by ``;``) as tags with no
 
 Migration (mechanical, no invented wording)
 -------------------------------------------
-``upgrade_row`` is applied when records are read, so a file that still has ``scoped_purpose`` keeps loading (``esoi check``
-reports its old header until it is migrated). ``migrate_folder`` rewrites a records folder in place; ``esoi fields migrate``
+``upgrade_row`` is applied when specifications are read, so a file that still has ``scoped_purpose`` keeps loading (``esoi check``
+reports its old header until it is migrated). ``migrate_folder`` rewrites a specification folder in place; ``esoi fields migrate``
 runs it. Standard library only.
 
 Renaming and adding columns (every later template change)
 ---------------------------------------------------------
 The columns the template renamed or added are kept as data in ``data/column_renames.csv`` (``file,old,new``; an empty ``old``
 is a column added empty). A future rename is one more row there, and ``esoi fields rename [--apply]`` applies the whole map
-to every records folder (ordered by the template shipped with the library, which the map goes with): a renamed column keeps its cells and its place, an added column starts empty and sits after the
+to every specification folder (ordered by the template shipped with the library, which the map goes with): a renamed column keeps its cells and its place, an added column starts empty and sits after the
 template field that precedes it, and an old column is renamed only where the new one is not already present. Rows of the
 map that already hold are skipped, so running it again changes nothing. The same map makes ``esoi check`` (R1) name the new
 column for a file that still has the old header.
@@ -246,7 +246,7 @@ def add_new_columns(entity: str, out: List[str]) -> None:
 
 
 def migrated_header(entity: str, header: List[str]) -> List[str]:
-    """The header of a records file after migration: new columns take the place of the old one, in template order."""
+    """The header of a specification file after migration: new columns take the place of the old one, in template order."""
     new = NEW_SOLUTION_COLUMNS if entity == "solution" else ["purpose"]
     out: List[str] = []
     for column in header:
@@ -265,7 +265,7 @@ FILES = {"solution": "solutions.csv", "metric": "metrics.csv"}
 
 
 def is_current(entity: str, header: List[str]) -> bool:
-    """Whether a records file's header already has the current fields and none of the old ones."""
+    """Whether a specification file's header already has the current fields and none of the old ones."""
     if OLD in header or FLAT_RISK in header or (entity == "metric" and OLD_LIMITATIONS in header):
         return False
     needed = NEW_SOLUTION_COLUMNS + ["tags"] if entity == "solution" else ["limitations", "purpose"]
@@ -273,7 +273,7 @@ def is_current(entity: str, header: List[str]) -> bool:
 
 
 def migrate_folder(folder: Path, apply: bool = True) -> List[str]:
-    """Migrate the ``solutions.csv`` and ``metrics.csv`` of one records folder in place (mechanical split only; see the
+    """Migrate the ``solutions.csv`` and ``metrics.csv`` of one specification folder in place (mechanical split only; see the
     module text). Returns one line per file that changed or would change; a folder already current returns nothing."""
     done: List[str] = []
     for entity, name in FILES.items():
@@ -287,7 +287,7 @@ def migrate_folder(folder: Path, apply: bool = True) -> List[str]:
         new_header = migrated_header(entity, header)
         if apply:
             write_csv(path, new_header, rows)
-        done.append(f"{path}: {len(rows)} record(s), columns {', '.join(c for c in new_header if c not in header) or 'unchanged'}"
+        done.append(f"{path}: {len(rows)} specification(s), columns {', '.join(c for c in new_header if c not in header) or 'unchanged'}"
                     + ("" if apply else " (dry run)"))
     return done
 
@@ -307,7 +307,7 @@ FILE_ENTITY = {"problems.csv": "problem", "ideals.csv": "ideal", "solutions.csv"
 
 
 def load_renames(path: Optional[Path] = None) -> Dict[str, List[Tuple[str, str]]]:
-    """The rename map by records file: ``{"problems.csv": [(old, new), ...]}``, in file order. An empty ``old`` is a column added empty."""
+    """The rename map by specification file: ``{"problems.csv": [(old, new), ...]}``, in file order. An empty ``old`` is a column added empty."""
     out: Dict[str, List[Tuple[str, str]]] = {}
     for row in read_csv(Path(path) if path else RENAMES_DATA):
         out.setdefault(row.get("file", ""), []).append((row.get("old", "").strip(), row.get("new", "").strip()))
@@ -316,7 +316,7 @@ def load_renames(path: Optional[Path] = None) -> Dict[str, List[Tuple[str, str]]
 
 def renamed_header(name: str, header: List[str], renames: Dict[str, List[Tuple[str, str]]],
                    order: Iterable[str] = ()) -> Tuple[List[str], Dict[str, str]]:
-    """``(new header, {old: new})`` for one records file. A renamed column keeps its place; an added column goes after the nearest
+    """``(new header, {old: new})`` for one specification file. A renamed column keeps its place; an added column goes after the nearest
     earlier field of ``order`` (the template's field keys) that the file has, else after the first column. A rename whose new
     column is already there, or whose old column is not, does nothing; an added column already there is not added twice."""
     out, moved = list(header), {}
@@ -360,7 +360,7 @@ def renamed_row(row: Row, moved: Dict[str, str]) -> Row:
 
 def rename_folder(folder: Path, renames: Dict[str, List[Tuple[str, str]]], template: Dict[str, List[Dict[str, str]]],
                   apply: bool = True) -> List[str]:
-    """Apply the rename map to the records files of one folder. Returns one line per file that changed or would change."""
+    """Apply the rename map to the specifications files of one folder. Returns one line per file that changed or would change."""
     done: List[str] = []
     for name in sorted(set(renames) | set(FILE_ENTITY)):
         path = Path(folder) / name
@@ -382,7 +382,7 @@ def rename_folder(folder: Path, renames: Dict[str, List[Tuple[str, str]]], templ
 
 def rename_tree(folders: Iterable[Path], template: Dict[str, List[Dict[str, str]]], apply: bool = True,
                 renames: Optional[Dict[str, List[Tuple[str, str]]]] = None) -> List[str]:
-    """``rename_folder`` over every records folder, with the shipped rename map unless one is given."""
+    """``rename_folder`` over every specification folder, with the shipped rename map unless one is given."""
     renames = load_renames() if renames is None else renames
     folders = list(folders)
     return [line for folder in folders for line in rename_folder(folder, renames, template, apply)] + fill_ideal_solutions(folders, apply)

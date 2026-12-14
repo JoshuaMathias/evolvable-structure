@@ -4,12 +4,12 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from esoi.runtime.assemble_by_name.entry_types import EntryError, Target
-from esoi.runtime.assemble_by_name.intent_map import intent_target, packaged_map, records_root, tree
+from esoi.runtime.assemble_by_name.intent_map import intent_target, packaged_map, specs_root, tree
 from esoi.runtime.implementation_selection import selection_registry
 
 
 def packaged_target(scope: Any, target: str) -> Optional[Target]:
-    """What the packaged intent map of a scope without records says about the id, or None."""
+    """What the packaged intent map of a scope without specifications says about the id, or None."""
     packaged = packaged_map(scope) or {}
     if target in packaged.get("intents", {}):
         info = packaged["intents"][target]
@@ -17,8 +17,8 @@ def packaged_target(scope: Any, target: str) -> Optional[Target]:
     return Target(target, target, "solution") if target in packaged.get("scopes", {}) else None
 
 
-def records_target(root: Any, target: str) -> Optional[Target]:
-    """What the records folder says about the id, or None."""
+def specs_target(root: Any, target: str) -> Optional[Target]:
+    """What the specification folder says about the id, or None."""
     found, solutions, _ = tree(root)
     if target in found:
         return intent_target(target, root)
@@ -26,13 +26,13 @@ def records_target(root: Any, target: str) -> Optional[Target]:
 
 
 def locate(assembler: Any, target: str) -> Target:
-    """A solution id the Assembler (or a parent) knows, or an intent id of the package's records or packaged intent map."""
+    """A solution id the Assembler (or a parent) knows, or an intent id of the package's specifications or packaged intent map."""
     assembler.prepare()
     if assembler.known_solution(target) or any(selection_registry.REGISTRY.get((one.scope, target)) for one in assembler.chain()):
         return Target(target, target, "solution")
     for one in assembler.chain():
-        root = records_root(one)
-        reached = packaged_target(one, target) if root is None else records_target(root, target)
+        root = specs_root(one)
+        reached = packaged_target(one, target) if root is None else specs_target(root, target)
         if reached is not None:
             return reached
     raise EntryError(f"{target!r} is neither a solution nor an intent of {assembler.scope}"

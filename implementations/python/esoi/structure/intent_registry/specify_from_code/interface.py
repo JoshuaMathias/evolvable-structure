@@ -11,14 +11,14 @@ __all__ = ["create"]
 @solution("specify-from-code", kind="evaluate", entry="drift", example=".")
 @runtime_checkable
 class SpecifyingFromCode(Protocol):
-    """The places where what the code declares and what the records say disagree."""
+    """The places where what the code declares and what the specifications say disagree."""
 
     def drift(self, project: str) -> List[str]: ...
 
 
 @implementation("specify-from-code", "declarations-and-sync")
 class DeclarationsAndSync:
-    """@solution and @implementation declarations read from the code and compared with the records."""
+    """@solution and @implementation declarations read from the code and compared with the specifications."""
 
     def drift(self, project: str) -> List[str]:
         from esoi.structure.intent_registry.specify_from_code import declarations

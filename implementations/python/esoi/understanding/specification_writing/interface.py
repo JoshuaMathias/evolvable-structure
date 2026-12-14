@@ -10,46 +10,46 @@ METRIC_ID = "metric-specification-quality"
 @solution("specification-writing", kind="event", entry="describe", example=".")
 @runtime_checkable
 class SpecificationWriting(Protocol):
-    """Rating one specification record of any type against its owner's intent, on the one scale every record type shares."""
+    """Rating one specification of any type against its owner's intent, on the one scale every specification type shares."""
 
     def describe(self, project: str) -> Dict[str, Any]: ...
 
-    def brief(self, config: Any, record_id: str, owner_words: str = "", perspective: str = "", field: str = "") -> str: ...
+    def brief(self, config: Any, spec_id: str, owner_words: str = "", perspective: str = "", field: str = "") -> str: ...
 
 
 def describe(project: str) -> Dict[str, Any]:
-    """How many of a project's records have a rating on the root metric, and how many of those pass."""
+    """How many of a project's specifications have a rating on the root metric, and how many of those pass."""
     from esoi.optimization.leaderboard import tier_one
     from esoi.structure.intent_registry.registry import load_project
     config, _ = load_project(project)
     rated = sorted({r.get("impl", "") for r in tier_one.read_ratings(config) if r.get("metric_id") == METRIC_ID})
-    return {"rated": len(rated), "passing": sum(1 for record_id in rated if passes(config, record_id)[0])}
+    return {"rated": len(rated), "passing": sum(1 for spec_id in rated if passes(config, spec_id)[0])}
 
 
-def brief(config: Any, record_id: str, owner_words: str = "", perspective: str = "", field: str = "") -> str:
-    """What a rater or a writer needs: the record, its links, the template's questions for its type, the owner's words, the scale, and what the owner's
+def brief(config: Any, spec_id: str, owner_words: str = "", perspective: str = "", field: str = "") -> str:
+    """What a rater or a writer needs: the specification, its links, the template's questions for its type, the owner's words, the scale, and what the owner's
     corrections of earlier AI text teach (``learning.py``). With ``field``, the brief is for writing that field: its template prompt, the author's confirmed
     example, the nearest correction and the lesson."""
     from esoi.optimization.leaderboard import tier_one
-    return tier_one.brief(config, METRIC_ID, record_id, owner_words=owner_words, perspective=perspective, field=field)
+    return tier_one.brief(config, METRIC_ID, spec_id, owner_words=owner_words, perspective=perspective, field=field)
 
 
-def rate(config: Any, record_id: str, given: Sequence[Tuple[object, str]], judge: str = "ai", role: str = "owner", by: str = "",
+def rate(config: Any, spec_id: str, given: Sequence[Tuple[object, str]], judge: str = "ai", role: str = "owner", by: str = "",
          blind: bool = False, perspective: str = "", **more: Any) -> Dict[str, str]:
-    """Record one rating of the record: ``(level, reason)`` per question of the scale, never a number. ``perspective`` is the intent whose owner
-    the rater acts as (blank: the record's own intent)."""
+    """Record one rating of the specification: ``(level, reason)`` per question of the scale, never a number. ``perspective`` is the intent whose owner
+    the rater acts as (blank: the specification's own intent)."""
     from esoi.optimization.leaderboard import tier_one
-    return tier_one.record(config, METRIC_ID, record_id, given, judge=judge, role=role, by=by, blind=blind, perspective=perspective, **more)
+    return tier_one.record(config, METRIC_ID, spec_id, given, judge=judge, role=role, by=by, blind=blind, perspective=perspective, **more)
 
 
-def passes(config: Any, record_id: str) -> Tuple[bool, str]:
+def passes(config: Any, spec_id: str) -> Tuple[bool, str]:
     """Whether the judgement that counts passes the scale (or is the owner's choice), and why not."""
     from esoi.optimization.leaderboard import tiers
     cascade, why = tiers.load_cascade(config, "specification-writing", None)
     if cascade is None:
         return False, why
     index = next(i for i, stage in enumerate(cascade.stages) if stage.idea)
-    return tiers.tier_one_passed(cascade, record_id, index)
+    return tiers.tier_one_passed(cascade, spec_id, index)
 
 
 @implementation("specification-writing", "rate-and-rewrite")
@@ -68,11 +68,11 @@ class RateAndRewrite:
     def describe(self, project: str) -> Dict[str, Any]:
         return describe(project)
 
-    def brief(self, config: Any, record_id: str, owner_words: str = "", perspective: str = "", field: str = "") -> str:
-        return brief(config, record_id, owner_words, perspective, field)
+    def brief(self, config: Any, spec_id: str, owner_words: str = "", perspective: str = "", field: str = "") -> str:
+        return brief(config, spec_id, owner_words, perspective, field)
 
-    def rate(self, config: Any, record_id: str, given: Sequence[Tuple[object, str]], **more: Any) -> Dict[str, str]:
-        return rate(config, record_id, given, **more)
+    def rate(self, config: Any, spec_id: str, given: Sequence[Tuple[object, str]], **more: Any) -> Dict[str, str]:
+        return rate(config, spec_id, given, **more)
 
-    def passes(self, config: Any, record_id: str) -> Tuple[bool, str]:
-        return passes(config, record_id)
+    def passes(self, config: Any, spec_id: str) -> Tuple[bool, str]:
+        return passes(config, spec_id)

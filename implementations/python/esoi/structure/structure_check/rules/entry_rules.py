@@ -17,7 +17,7 @@ S38  coherence: every intent passes metric-solution-coherence's first stage (``e
      precision, coverage and lift at the floors of ``[rules.S38]`` (per intent in ``[rules.S38.floors.<intent-id>]``), fan-out and depth.
 S39  ratchet: the trend of the waiver sets, the enabled rules and the floors and ceilings against a base commit (``esoi.structure.structure_check.ratchet``).
 S50  flow first: the intent's paragraph says how its solutions fit, and the flow it describes is written first, in the medium of the
-     implementation (here, for code: the entry-point calls from each solution to the ones it uses). It informs when a solution the records
+     implementation (here, for code: the entry-point calls from each solution to the ones it uses). It informs when a solution the specifications
      say is used has an implementation but no caller shows it (nothing in the code of any solution that uses it imports, types or names
      it: evidence E1 to E5 of ``esoi.structure.structure_check.coherence``), and when some other stated edge has no call in the code yet. Only code is read; the
      principle covers documents, processes and organisations too (``docs/how-to/start-from-the-flow.md``).
@@ -47,13 +47,13 @@ from esoi.structure.structure_check.rules.base import Context, RuleGroup
 SUMMARIES = {
     "S36": "Opt-in network: the top intent's one root solution is the solution the repository implements (a problem, an ideal, an "
            "authoritative metric and at least two implementations), every problem, ideal and metric of the top intent links up to "
-           "it, and each linked record has real text (waive as the record id).",
+           "it, and each linked specification has real text (waive as the specification id).",
     "S37": "Opt-in entry: a solution with code declares @solution(<id>, kind=, entry=, example=) and names it in interface_name; "
            "every declared solution and every intent answers its one line offline (python3 -m esoi.runtime.assemble_by_name.entry_cli); the README's first "
            "example that calls <package>.run( runs (waive as the solution or intent id, or README.md).",
     "S38": "Opt-in coherence: every intent passes python3 -m esoi.structure.structure_check.coherence: paragraph both ways, roots, diagram, code precision, "
            "coverage and lift at the [rules.S38] floors (per intent), fan-out and depth (waive as the intent id).",
-    "S50": "Opt-in flow first (advisory): every solution the records say is used has a caller in the code (an import, a typed need or a name "
+    "S50": "Opt-in flow first (advisory): every solution the specifications say is used has a caller in the code (an import, a typed need or a name "
            "in the code of a solution that uses it), and every stated edge is called; informs where the flow is not written yet (code is read; the principle is general) "
            "(waive as the solution id, or intent id:solution id for an edge).",
     "S39": "Opt-in ratchet: the trend of the waiver sets, the enabled rules and the S38 floors and ceilings against a base commit "
@@ -93,12 +93,12 @@ def declarations(ctx: Context) -> Dict[str, Dict[str, object]]:
     return out
 
 
-TEXT_FIELD = {kind: one_liner.field_of(kind) for kind in ("problem", "ideal", "metric")}   # the main text field of each record kind: its one-liner
+TEXT_FIELD = {kind: one_liner.field_of(kind) for kind in ("problem", "ideal", "metric")}   # the main text field of each specification kind: its one-liner
 MARKER = regex.compile(r"^\s*unconfirmed:\s*(for\b.*\bto confirm\.?)?\s*$", regex.I | regex.S)   # the placeholder the library itself writes
 
 
 def real_text(row: Dict[str, str], field: str, own_id: str) -> bool:
-    """Whether a record's main text says something: not empty, not its own id, not only the library's unconfirmed marker."""
+    """Whether a specification's main text says something: not empty, not its own id, not only the library's unconfirmed marker."""
     text = (row.get(field) or "").strip()
     return bool(text) and text != own_id and not MARKER.match(text)
 
@@ -124,7 +124,7 @@ def links_up(table: Dict[str, Dict[str, str]], column: str, goal: Set[str], star
 
 @dataclass(frozen=True)
 class Chain:
-    """One kind of record and the column that links it up: its table by id, the column, and the root's ids that count as the goal."""
+    """One kind of specification and the column that links it up: its table by id, the column, and the root's ids that count as the goal."""
     entity: str
     table: Dict[str, Dict[str, str]]
     column: str
@@ -132,7 +132,7 @@ class Chain:
 
 
 def linked_up_problems(ctx: Context, top, sid: str, chain: Chain) -> List[str]:
-    """S36 for the records of one kind that do not link up to the root's through ``column``, or link up with no real text."""
+    """S36 for the specifications of one kind that do not link up to the root's through ``column``, or link up with no real text."""
     entity, table, column, goal = chain.entity, chain.table, chain.column, chain.goal
     def reaches(start: str) -> bool:
         return links_up(table, column, goal, start)
@@ -157,9 +157,9 @@ def root_solutions(ctx: Context, solutions: Dict[str, Dict[str, str]]) -> List[s
     uses: Dict[str, List[str]] = {}
     for sid, row in solutions.items():
         chosen = (default_name(row, implementations) or "").lower()
-        record = next((r for r in implementations if r.get("solution_id") == sid
+        spec_row = next((r for r in implementations if r.get("solution_id") == sid
                        and r["implementation_id"].split(":", 1)[-1].lower() == chosen), {})
-        uses[sid] = [t for t in ids(record.get("uses_solution_ids", "")) if t in solutions and t != sid]
+        uses[sid] = [t for t in ids(spec_row.get("uses_solution_ids", "")) if t in solutions and t != sid]
     used = {t for v in uses.values() for t in v}
     return [s for s in solutions if s not in used]
 
@@ -181,7 +181,7 @@ def root_lacks(ctx: Context, sid: str, problems: List[str], ideals: List[str], m
     """What the root solution still lacks: a problem, an ideal, an authoritative metric, a second implementation. A baseline
     (``records.is_baseline``) is a workaround kept to measure against, not an alternative implementation of the solution's approach, so it
     never counts toward the second one."""
-    from esoi.structure.intent_registry.records import is_baseline
+    from esoi.structure.intent_registry.specs import is_baseline
     arms = [r for r in ctx.registry.implementations if r.get("solution_id") == sid and not is_baseline(r)]
     return [what for what, ok in (("a problem", problems), ("an ideal", ideals), ("an authoritative metric", metric),
                                   ("an alternative implementation beside the selected one", len(arms) >= 2)) if not ok]
@@ -211,7 +211,7 @@ def root_network_problems(ctx: Context, top, root: Dict[str, str], mine) -> List
     metric = authoritative_metric(root, metrics)
     lacking = root_lacks(ctx, sid, problems, ideals, metric)
     if lacking and not ctx.waived("S36", sid):
-        bad.append(f"S36 {sid}: the solution this repository implements lacks {'; '.join(lacking)}; next: add it to the records of {sid}")
+        bad.append(f"S36 {sid}: the solution this repository implements lacks {'; '.join(lacking)}; next: add it to the specifications of {sid}")
     for entity, rows, key, column, goal in (
             ("problem", mine(ctx.registry.problems), "problem_id", "parent_problem_ids", set(problems)),
             ("ideal", mine(ctx.registry.ideals), "ideal_id", "parent_ideal_ids", set(ideals)),
@@ -244,9 +244,9 @@ def entry_problems(found: Dict[str, object]) -> List[str]:
     return []
 
 
-def in_package_code(record: Dict[str, str], package_dir: str, evaluation: str) -> bool:
-    """Whether an implementation record points at a Python file of the package that is not evaluation code."""
-    path = artifacts.code_of(record)
+def in_package_code(spec_row: Dict[str, str], package_dir: str, evaluation: str) -> bool:
+    """Whether an implementation specification points at a Python file of the package that is not evaluation code."""
+    path = artifacts.code_of(spec_row)
     return path.split("::")[0].endswith(".py") and path.startswith(package_dir) and not path.startswith(evaluation)
 
 
@@ -436,7 +436,7 @@ def coherence(ctx: Context) -> List[str]:
 
 NEXT_COHERENCE = {"paragraph": "edit the intent's solution_coherence so each uses edge reads user first and each stated relation is recorded",
                   "roots": "make one solution the root and let it use the rest (uses_solution_ids)",
-                  "diagram": "run `esoi check --write-docs`", "code": "type the composition in code (import or inject the used interface) or lower the claim in the records",
+                  "diagram": "run `esoi check --write-docs`", "code": "type the composition in code (import or inject the used interface) or lower the claim in the specifications",
                   "balance": "group solutions so no implementation uses more than max_fan_out"}
 
 

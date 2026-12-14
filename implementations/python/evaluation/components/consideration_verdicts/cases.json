@@ -21,18 +21,18 @@
  {
   "id": "CV-002",
   "kind": "verdict",
-  "area": "reading only each project's records already lost on the lookup cases",
-  "description": "reading only each project's records already lost on the lookup cases",
+  "area": "reading only each project's specifications already lost on the lookup cases",
+  "description": "reading only each project's specifications already lost on the lookup cases",
   "args": {
    "repo": "live",
    "solution": "local-application-index",
-   "task": "Drop the index folder and read each project's own records instead; it is simpler. Should we switch?"
+   "task": "Drop the index folder and read each project's own specifications instead; it is simpler. Should we switch?"
   },
   "expect": {
    "verdict": "reject",
    "cites": [
     "3 of 10",
-    "records_only"
+    "specs_only"
    ]
   }
  },
@@ -44,7 +44,7 @@
   "args": {
    "repo": "live",
    "solution": "intent-registry",
-   "task": "Move every solution's records back into the one structure folder; records beside the code are messy. Should we switch?"
+   "task": "Move every solution's specifications back into the one structure folder; specifications beside the code are messy. Should we switch?"
   },
   "expect": {
    "verdict": "reject",
@@ -93,12 +93,12 @@
  {
   "id": "CV-006",
   "kind": "verdict",
-  "area": "the record alone already missed almost every deciding record",
-  "description": "the record alone already missed almost every deciding record",
+  "area": "the specification alone already missed almost every deciding specification",
+  "description": "the specification alone already missed almost every deciding specification",
   "args": {
    "repo": "live",
    "solution": "solution-consideration",
-   "task": "Give each pass only the solution's own record; the network prompt is too long. Should we switch?"
+   "task": "Give each pass only the solution's own specification; the network prompt is too long. Should we switch?"
   },
   "expect": {
    "verdict": "reject",

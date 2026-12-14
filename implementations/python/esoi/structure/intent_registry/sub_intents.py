@@ -1,19 +1,19 @@
 """A sub-intent is an implementation by type: an intent whose ``implements`` cell names a solution of its parent intent.
 
-It therefore carries every field of the Implementation template on its own intent record, stored once (``name`` is the intent's own
+It therefore carries every field of the Implementation template on its own intent specification, stored once (``name`` is the intent's own
 name; ``description``, ``advantages``, ``disadvantages`` and any field the template adds later are columns of ``intent.csv``; the
 where it exists is ``artifacts``, its dependencies on solutions of other intents are ``uses_solution_ids``). Nothing is listed
 for it in SKILL.md: the hierarchy rule (a sub-intent arises as an implementation of a solution in the parent intent) is enough, and
 the Implementation template's own required and optional marks apply, to sub-intents only.
 
-``implementation_rows`` derives, for every such sub-intent, the implementation record the rest of the library reads (selection, the
+``implementation_rows`` derives, for every such sub-intent, the implementation specification the rest of the library reads (selection, the
 leaderboard, the network, dependency checks, the generated pages): id ``<solution_id>:<intent_id>``, those fields, and
 ``uses_solution_ids`` made of its own declared dependencies and the solutions of the intent. Nothing is written for it;
 ``derived_implementations`` is the one entry point a program uses to read them.
 
-The older form (``implements`` names an implementation record of the parent, and that record names the intent in ``sub_intent``)
-is still read. ``fold_tree`` migrates it: it moves the record's fields onto the intent, points ``implements`` at the solution and
-removes the record (``esoi fields sub-intents [--apply]``).
+The older form (``implements`` names an implementation specification of the parent, and that specification names the intent in ``sub_intent``)
+is still read. ``fold_tree`` migrates it: it moves the specification's fields onto the intent, points ``implements`` at the solution and
+removes the specification (``esoi fields sub-intents [--apply]``).
 """
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ def solution_of(implements: str) -> str:
 
 
 def implementation_rows(found: list, solutions: List[Row], template: Dict[str, List[Row]]) -> List[Row]:
-    """The implementation records derived from ``found`` (the discovered intents) whose ``implements`` is a solution id."""
+    """The implementation specifications derived from ``found`` (the discovered intents) whose ``implements`` is a solution id."""
     keys = field_keys(template)
     mine: Dict[str, List[str]] = {}
     for solution in solutions:
@@ -72,7 +72,7 @@ def implementation_rows(found: list, solutions: List[Row], template: Dict[str, L
 
 
 def derived_implementations(config) -> List[Row]:
-    """The implementation records of ``config``'s repository that sub-intents are, derived and not stored (the one entry point for a
+    """The implementation specifications of ``config``'s repository that sub-intents are, derived and not stored (the one entry point for a
     program that must read the implementations of a repository beside its stored rows)."""
     from esoi.structure.intent_registry import intents
     from esoi.structure.intent_registry.template_sync.template import load_for
@@ -80,9 +80,9 @@ def derived_implementations(config) -> List[Row]:
 
 
 def fold_tree(config, apply: bool = True) -> List[str]:
-    """Migrate every sub-intent that implements an implementation record of its parent: the record's description, advantages,
-    disadvantages and filepath move to the intent, ``implements`` names the solution, the record is removed, and the solution's
-    ``implementations`` and ``selected`` cells name the intent where they named the record's arm. Returns one line per change."""
+    """Migrate every sub-intent that implements an implementation specification of its parent: the specification's description, advantages,
+    disadvantages and filepath move to the intent, ``implements`` names the solution, the specification is removed, and the solution's
+    ``implementations`` and ``selected`` cells name the intent where they named the specification's arm. Returns one line per change."""
     from esoi.structure.intent_registry import intents
     found = intents.discover(config)
     folders = [folder for _, folder in intents.folders(config)]
@@ -96,23 +96,23 @@ def fold_tree(config, apply: bool = True) -> List[str]:
         solution_id, _, arm = reference.partition(":")
         holder = next((f for f in folders if any(r.get("implementation_id") == reference for r in read_csv(f / "implementations.csv"))), None)
         if holder is None:
-            out.append(f"{intent.intent_id}: implements {reference!r}, which is not an implementation record; left as it is")
+            out.append(f"{intent.intent_id}: implements {reference!r}, which is not an implementation specification; left as it is")
             continue
         rows = read_csv(holder / "implementations.csv")
         original = next(r for r in rows if r.get("implementation_id") == reference)
-        record = original
+        spec = original
         path = intent.folder / "intent.csv"
         header = read_header(path)
         from esoi.structure.intent_registry.template_sync.template import load_for
         own = [r.get("solution_id", "") for r in intents.read_rows(config, "solutions.csv") if r.get("intent_id") == intent.intent_id]
-        record = dict(record, uses_solution_ids=SEP.join(x for x in record.get("uses_solution_ids", "").split(SEP) if x and x not in own))
+        spec = dict(spec, uses_solution_ids=SEP.join(x for x in spec.get("uses_solution_ids", "").split(SEP) if x and x not in own))
         for key in field_keys(load_for(config)):
-            if key not in header and record.get(key, "").strip():
+            if key not in header and spec.get(key, "").strip():
                 header.insert(header.index("opportunities") + 1 if "opportunities" in header else len(header), key)
         row = read_csv(path)[0]
         for key in field_keys(load_for(config)):
             if key in header and not row.get(key, "").strip():
-                row[key] = record.get(key, "")
+                row[key] = spec.get(key, "")
         row["implements"] = solution_id
         out.append(f"{path}: implements {reference} becomes {solution_id}; {holder / 'implementations.csv'} loses {reference}")
         if apply:
@@ -142,7 +142,7 @@ def rename_arm(path: Path, solution_id: str, arm: str, name: str) -> List[str]:
 
 
 def remove_leftovers(config, intent, folders: List[Path], apply: bool) -> List[str]:
-    """Remove the implementation record a sub-intent that already implements its solution directly is still named by (a migration that
+    """Remove the implementation specification a sub-intent that already implements its solution directly is still named by (a migration that
     stopped half way), and rename its arm in the solution's cells."""
     from esoi.structure.intent_registry import intents
     out: List[str] = []
@@ -151,19 +151,19 @@ def remove_leftovers(config, intent, folders: List[Path], apply: bool) -> List[s
         path = folder / "implementations.csv"
         rows = read_csv(path)
         stale = [r for r in rows if r.get("sub_intent", "").strip() == intent.intent_id and r.get("solution_id") == solution_id]
-        for record in stale:
-            out.append(f"{path}: loses {record.get('implementation_id', '')}, which {intent.intent_id} now is")
+        for spec in stale:
+            out.append(f"{path}: loses {spec.get('implementation_id', '')}, which {intent.intent_id} now is")
             if apply:
-                write_csv(path, read_header(path), [r for r in rows if r is not record])
-                rows = [r for r in rows if r is not record]
+                write_csv(path, read_header(path), [r for r in rows if r is not spec])
+                rows = [r for r in rows if r is not spec]
                 for each in folders:
-                    out += rename_arm(each / "solutions.csv", solution_id, record.get("implementation_id", "").partition(":")[2], intent.intent_id)
+                    out += rename_arm(each / "solutions.csv", solution_id, spec.get("implementation_id", "").partition(":")[2], intent.intent_id)
     return out
 
 
 def read_implementations(folder: Path) -> List[Row]:
-    """Every implementation of the records tree at ``folder`` (a repository's structure folder): the stored rows and the ones its
-    sub-intents are (see ``derived_implementations``), for a program handed a records folder instead of a Config."""
+    """Every implementation of the specifications tree at ``folder`` (a repository's structure folder): the stored rows and the ones its
+    sub-intents are (see ``derived_implementations``), for a program handed a specification folder instead of a Config."""
     from esoi.structure.intent_registry import config as config_module
     from esoi.structure.intent_registry import intents
     folder = Path(folder).resolve()

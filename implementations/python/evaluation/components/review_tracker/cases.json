@@ -280,7 +280,7 @@
   "id": "TRK-009",
   "kind": "tracker",
   "area": "links",
-  "description": "the parent-link columns of the records appear on the tab",
+  "description": "the parent-link columns of the specifications appear on the tab",
   "args": {
    "edits": [],
    "tab": "problems"

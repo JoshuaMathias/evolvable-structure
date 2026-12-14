@@ -1,4 +1,4 @@
-"""The sub-commands of the structure container: rules, records, template, intent layout, admission, new solutions, versions and hygiene."""
+"""The sub-commands of the structure container: rules, specifications, template, intent layout, admission, new solutions, versions and hygiene."""
 from __future__ import annotations
 
 import argparse
@@ -54,13 +54,13 @@ def run_milestones(config, args: argparse.Namespace) -> int:
 def run_fields(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry import fields, intents
     if args.action == "rename":
-        from esoi.structure.intent_registry.records import load_template
+        from esoi.structure.intent_registry.specs import load_template
         # the shipped template matches the shipped rename map, so a repository whose own template copy is older still gets the new order
         done = fields.rename_tree([folder for _, folder in intents.folders(config)], load_template(), args.apply)
         for line in done:
             print(line)
         print(f"esoi fields rename: {len(done)} file(s) " + ("renamed" if args.apply else "would change (dry run; pass --apply)") if done
-              else "esoi fields rename: records already use the current column names")
+              else "esoi fields rename: specifications already use the current column names")
         return 0
     if args.action == "sub-intents":
         from esoi.structure.intent_registry import sub_intents
@@ -74,7 +74,7 @@ def run_fields(config, args: argparse.Namespace) -> int:
     for line in done:
         print(line)
     print(f"esoi fields migrate: {len(done)} file(s) " + ("migrated" if args.apply else "would change (dry run; pass --apply)") if done
-          else "esoi fields migrate: records already use the current fields")
+          else "esoi fields migrate: specifications already use the current fields")
     return 0
 
 
@@ -83,7 +83,7 @@ def run_intent(config, args: argparse.Namespace) -> int:
     return migrate_run_cli(config, args.apply)
 
 
-def records_sync(config, args: argparse.Namespace) -> int:
+def specs_sync(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry.specify_from_code import declarations
     from esoi.structure.intent_registry import registry
     try:
@@ -93,59 +93,59 @@ def records_sync(config, args: argparse.Namespace) -> int:
         return 2
     for line in done:
         print(line)
-    print("esoi records sync: " + (f"{len(done)} change(s)" + (" (dry run)" if args.dry_run else ", now fill the text only a person can write; `esoi check` names it") if done else "records already match the declarations"))
+    print("esoi specs sync: " + (f"{len(done)} change(s)" + (" (dry run)" if args.dry_run else ", now fill the text only a person can write; `esoi check` names it") if done else "specifications already match the declarations"))
     return 0
 
 
 def intent_tree_problems(config) -> list:
-    """The problems of the records of every intent folder, checked together against the whole intent tree."""
+    """The problems of the specifications of every intent folder, checked together against the whole intent tree."""
     from esoi.structure.intent_registry import intents, registry
     from esoi.structure.intent_registry.template_sync import template
-    from esoi.structure.intent_registry.records import check_records, check_headers, tables_of
+    from esoi.structure.intent_registry.specs import check_specs, check_headers, tables_of
     loaded, tpl = registry.load(config), template.load_for(config)
     tree = tables_of(loaded)
     every = {e: {r.get(k, "") for r in tree[e]} - {""} for e, k in
              {"problem": "problem_id", "ideal": "ideal_id", "solution": "solution_id",
               "implementation": "implementation_id", "metric": "metric_id"}.items()}
     problems = [line for _, folder in intents.folders(config) for line in check_headers(folder, tpl, approved=config.approved_fields, metric_command=config.metric_command)]
-    problems += check_records(config.structure, tpl, overall=every, tables=tree, retired={"overall_solution_ids"}, scope="the intent tree",
+    problems += check_specs(config.structure, tpl, overall=every, tables=tree, retired={"overall_solution_ids"}, scope="the intent tree",
                              approved=config.approved_fields, metric_command=config.metric_command)
     return problems
 
 
-def flat_records_problems(config) -> list:
-    """The problems of a repository's single records folder, checked against its overall ids."""
+def flat_specs_problems(config) -> list:
+    """The problems of a repository's single specification folder, checked against its overall ids."""
     from esoi.structure.intent_registry.template_sync import template
-    from esoi.structure.intent_registry.records import check_records, overall_ids
+    from esoi.structure.intent_registry.specs import check_specs, overall_ids
     overall = overall_ids(config.root / config.overall) if config.overall and (config.root / config.overall).is_dir() else None
-    return check_records(config.structure, template.load_for(config), overall=overall, approved=config.approved_fields, metric_command=config.metric_command)
+    return check_specs(config.structure, template.load_for(config), overall=overall, approved=config.approved_fields, metric_command=config.metric_command)
 
 
-def records_check(config, args: argparse.Namespace) -> int:
-    problems = intent_tree_problems(config) if config.intent_mode else flat_records_problems(config)
+def specs_check(config, args: argparse.Namespace) -> int:
+    problems = intent_tree_problems(config) if config.intent_mode else flat_specs_problems(config)
     for line in problems:
         print(line)
     return 1 if problems else 0
 
 
-def run_records(config, args: argparse.Namespace) -> int:
+def run_specs(config, args: argparse.Namespace) -> int:
     if args.action in ("where", "show", "set", "edit", "pages", "apply"):
-        return run_record_pages(config, args)
+        return run_spec_pages(config, args)
     if args.action == "corrections":
         return run_corrections(config, args)
     if args.action in ("place", "gather"):
         from esoi.structure.intent_registry import registry
         from esoi.structure.intent_registry.interface import besidecode_run_cli
-        from esoi.understanding.readable_records.interface import readme_write
+        from esoi.understanding.readable_specs.interface import readme_write
         return besidecode_run_cli(config, "beside" if args.action == "place" else "gather", args.apply,
                                   after_apply=lambda moved: readme_write(moved, registry.load(moved), say=lambda text: None))
     if args.action == "sync":
-        return records_sync(config, args)
-    return records_check(config, args)
+        return specs_sync(config, args)
+    return specs_check(config, args)
 
 
 def run_corrections(config, args: argparse.Namespace) -> int:
-    """``esoi records corrections [ID] [--since REV [--until REV]] [--calibrate]``: record the owner's corrections of a record from git, list them, or check them offline."""
+    """``esoi specs corrections [ID] [--since REV [--until REV]] [--calibrate]``: record the owner's corrections of a specification from git, list them, or check them offline."""
     from esoi.structure.intent_registry import corrections
     if args.calibrate:
         from esoi.understanding.specification_writing import learning
@@ -154,7 +154,7 @@ def run_corrections(config, args: argparse.Namespace) -> int:
         return 0 if ok else 1
     if args.since:
         if not args.target:
-            print("esoi: records corrections --since REV needs the id of a record", file=sys.stderr)
+            print("esoi: records corrections --since REV needs the id of a specification", file=sys.stderr)
             return 2
         pairs, note = corrections.from_git(config, args.target, args.since, args.until, by=args.by)
         if note:
@@ -163,20 +163,20 @@ def run_corrections(config, args: argparse.Namespace) -> int:
         added = corrections.record(config, pairs)
         print(f"{args.target}: {len(pairs)} corrected field(s) between {args.since} and {args.until or 'the working copy'}; {added} newly recorded in {corrections.path_of(config).relative_to(config.root)}")
         return 0
-    rows = [r for r in corrections.read(config) if not args.target or r["record_id"] == args.target]
+    rows = [r for r in corrections.read(config) if not args.target or r["spec_id"] == args.target]
     for r in rows:
-        print(f"{r['record_id']} {r['field']} ({r['date']}, {r['by']}): {r['before'][:80]!r} -> {r['after'][:80]!r}")
+        print(f"{r['spec_id']} {r['field']} ({r['date']}, {r['by']}): {r['before'][:80]!r} -> {r['after'][:80]!r}")
     print(f"{len(rows)} correction(s)")
     return 0
 
 
-def run_record_pages(config, args: argparse.Namespace) -> int:
-    """``esoi records where|show|set|edit|pages|apply``: one record by id, and the pages that show the records as documents."""
-    from esoi.understanding.specification_correction.interface import record_commands as commands
+def run_spec_pages(config, args: argparse.Namespace) -> int:
+    """``esoi specs where|show|set|edit|pages|apply``: one specification by id, and the pages that show the specifications as documents."""
+    from esoi.understanding.specification_correction.interface import spec_commands as commands
     if args.action in ("where", "show", "set", "edit") and not args.target:
-        print(f"esoi: records {args.action} needs the id of a record", file=sys.stderr)
+        print(f"esoi: records {args.action} needs the id of a specification", file=sys.stderr)
         return 2
-    problems = lambda: intent_tree_problems(config) if config.intent_mode else flat_records_problems(config)
+    problems = lambda: intent_tree_problems(config) if config.intent_mode else flat_specs_problems(config)
     if args.action == "where":
         return commands.where(config, args.target)
     if args.action == "show":
@@ -268,27 +268,27 @@ check | | run every rule
     --full | action=store_true | run every rule group again (the check otherwise replays a group whose inputs have not changed since the last check) and refresh what is remembered
 rules | | list the rules
     --markdown | action=store_true |
-structure-quality | needs_config=False | score how well a project's code and records divide the work (advisory, never fails)
+structure-quality | needs_config=False | score how well a project's code and specifications divide the work (advisory, never fails)
     path | nargs=? default=. | the project (with --compare: the repository that git references are read from)
-    --stage | type=int choices=1,2 default=1 | 1: static code and records; 2: also co-change mined from git history
+    --stage | type=int choices=1,2 default=1 | 1: static code and specifications; 2: also co-change mined from git history
     --compare | nargs=2 metavar=BEFORE,AFTER | compare two structures, each a folder or a git reference (a restructuring is kept only when the number holds or rises)
-    --fast | action=store_true | leave the flow dimension unmeasured (it reads the records and costs most of the time on a large project)
+    --fast | action=store_true | leave the flow dimension unmeasured (it reads the specifications and costs most of the time on a large project)
 template | | the intent template
     action | choices=sync,check |
     --source | default=None | the SKILL.md-style file holding the template
-records | | check, sync, move, find, show, change or edit records, and keep the RECORDS.md pages and the CSV files in step
-    action | nargs=? default=check choices=check,sync,place,gather,where,show,set,edit,pages,apply,corrections | check (default), sync, place, gather; corrections ID: the owner's before and after text of a record's fields, read from git (--since REV) and recorded, or listed (no --since), and --calibrate: the offline calibration check; where ID: the file and page holding a record; show ID: it as a document; set ID FIELD VALUE: change one field; edit ID: change it in your editor or from --file; pages: write the RECORDS.md pages; apply: write a person's page edits into the CSV files
-    target | nargs=? default= | where, show, set, edit: the id of the record (an intent id too)
+specs | aliases=records | check, sync, move, find, show, change or edit specifications, and keep the SPECS.md pages and the CSV files in step
+    action | nargs=? default=check choices=check,sync,place,gather,where,show,set,edit,pages,apply,corrections | check (default), sync, place, gather; corrections ID: the owner's before and after text of a specification's fields, read from git (--since REV) and recorded, or listed (no --since), and --calibrate: the offline calibration check; where ID: the file and page holding a specification; show ID: it as a document; set ID FIELD VALUE: change one field; edit ID: change it in your editor or from --file; pages: write the SPECS.md pages; apply: write a person's page edits into the CSV files
+    target | nargs=? default= | where, show, set, edit: the id of the specification (an intent id too)
     field | nargs=? default= | set: the field to change (its column name, or its name on the page)
     value | nargs=? default= | set: the new text (a list takes `;` between entries)
     --from-file | default= | set: take the new text from this file
     --out | default= | show: write the document to this file
     --file | default= | edit: read the changed document from this file instead of opening an editor
-    --prefer | choices=page,records default= | edit, apply: when a field changed on the page and in the records, keep the page's or the records' text (default: leave it and list it)
+    --prefer | choices=page,records default= | edit, apply: when a field changed on the page and in the specifications, keep the page's or the specifications' text (default: leave it and list it)
     --by | choices=person,ai default=person | set, edit, apply: who made the change; written to the file's reviewed_by column when it has one
     --replace-human | action=store_true | set, edit, apply with --by ai: replace a field a person wrote (listed in human_written_fields); without it such a write is refused
     --check | action=store_true | pages: list the pages that are out of date or hold unapplied edits, writing nothing
-    --apply | action=store_true | place, gather: move the records (a dry run without it)
+    --apply | action=store_true | place, gather: move the specifications (a dry run without it)
     --intent | default=None | sync: the intent whose folder receives new rows (default: the top intent)
     --dry-run | action=store_true | sync: list the rows without writing them
     --since | default= | corrections: the revision that holds the text before the person's change
@@ -304,11 +304,11 @@ admit | | take a newly found technology into the structure, or record a justifie
 new | | create something new from one command
     what | choices=solution |
     id | |
-    --intent | default=None | the intent whose folder receives the records (default: the top intent)
+    --intent | default=None | the intent whose folder receives the specifications (default: the top intent)
 intent | | the intent layout
     action | choices=migrate |
     --apply | action=store_true | migrate: write the files (without it, only report the plan)
-fields | | change the columns of the records: the 2026-10-26 split, and the renames kept in data/column_renames.csv
+fields | | change the columns of the specifications: the 2026-10-26 split, and the renames kept in data/column_renames.csv
     action | choices=migrate,rename,sub-intents |
     --apply | action=store_true | migrate, rename, sub-intents: write the files (without it, only report the plan)
 milestones | | structured milestones: `migrate` converts each prose milestones cell to keyed milestones without changing a word (see docs/reference/milestones-and-tasks.md)

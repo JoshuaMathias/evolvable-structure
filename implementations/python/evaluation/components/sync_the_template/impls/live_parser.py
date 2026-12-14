@@ -1,5 +1,5 @@
 """CURRENT: the live reader, ``esoi.structure.intent_registry.template_sync.template`` (``parse``, ``render_template_csv`` and ``stale_against_source``),
-and the carrying of existing specifications across a renamed or added field, ``esoi.structure.intent_registry.fields.rename_folder``, over a records
+and the carrying of existing specifications across a renamed or added field, ``esoi.structure.intent_registry.fields.rename_folder``, over a specification
 file written to a temporary folder. Zero model calls."""
 import tempfile
 from pathlib import Path
@@ -21,7 +21,7 @@ def keys_of(rows):
 
 
 def carry(args):
-    """Carry one records file across the changes of ``renames`` (``[[old, new]]``, an empty old adding the column empty), the way
+    """Carry one specification file across the changes of ``renames`` (``[[old, new]]``, an empty old adding the column empty), the way
     ``esoi fields rename --apply`` does it: the header and the rows after, and how many files a second run would change."""
     name = args.get("file", "problems.csv")
     renames = {name: [tuple(pair) for pair in args["renames"]]}

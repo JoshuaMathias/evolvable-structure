@@ -75,7 +75,7 @@ def test_the_scaffold_leaves_the_top_intent_and_the_top_solution_to_the_project(
 def test_the_scaffold_has_a_top_solution_whose_implementation_builds_on_the_others(cfg):
     rows = {r["implementation_id"]: r for r in tables.read_csv(cfg.structure / "implementations.csv")}
     assert set(tables.ids(rows["project-purpose:the-project"]["uses_solution_ids"])) == {"greet-a-person", "project-structure"}
-    structure = rows["project-structure:esoi-records"]["uses_solution_ids"]
+    structure = rows["project-structure:esoi-specs"]["uses_solution_ids"]
     assert structure == "@esoi/structure-check"   # the structure is one solution inside the top intent, not the top
 
 
@@ -136,7 +136,7 @@ def test_a_sub_intent_must_implement_an_implementation_that_names_it_back(cfg):
     rewrite(cfg.structure / "implementations.csv", lambda rows, cols: [r.update(sub_intent="") for r in rows])
     assert any("names it in `sub_intent`" in line for line in lines(cfg, "S28"))
     rewrite(sub / "intent.csv", lambda rows, cols: [r.update(implements="greet-a-person:ghost") for r in rows])
-    assert any("not an implementation record" in line for line in lines(cfg, "S28"))
+    assert any("not an implementation specification" in line for line in lines(cfg, "S28"))
 
 
 def test_the_top_intent_implements_nothing(cfg):
@@ -259,9 +259,9 @@ def test_migrate_moves_the_overall_network_into_the_top_intent(repo):
     after = config.load(repo)
     assert after.intent_mode
     rows = {r["implementation_id"]: r for r in tables.read_csv(after.structure / "implementations.csv")}
-    assert set(tables.ids(rows["project-structure:esoi-records"]["uses_solution_ids"])) == {"greet-a-person", "project-purpose"}
+    assert set(tables.ids(rows["project-structure:esoi-specs"]["uses_solution_ids"])) == {"greet-a-person", "project-purpose"}
     solution = next(r for r in tables.read_csv(after.structure / "solutions.csv") if r["solution_id"] == "project-structure")
-    assert solution["selected"] == "esoi-records" and "metric_kind" not in solution
+    assert solution["selected"] == "esoi-specs" and "metric_kind" not in solution
     assert "overall_solution_ids" not in tables.read_header(after.structure / "solutions.csv")
     check.write_docs(after, say=lambda text: None)
     unfilled = check.check(after)   # the migration leaves the top intent's name and vision to the project

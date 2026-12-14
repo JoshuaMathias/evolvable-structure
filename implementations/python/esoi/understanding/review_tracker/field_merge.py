@@ -1,6 +1,6 @@
-"""The three-way merge every two-way sync of records shares: one value, or one field of one record, against what both sides held at the last sync.
+"""The three-way merge every two-way sync of specifications shares: one value, or one field of one specification, against what both sides held at the last sync.
 
-A record is kept in step between two views of it (the CSV file and a sheet, the CSV file and a Markdown page, the CSV file and a copy held
+A specification is kept in step between two views of it (the CSV file and a sheet, the CSV file and a Markdown page, the CSV file and a copy held
 by another system). Each sync remembers the hash of every value it last made equal on both sides (the base). Per value:
 
 * both sides hold the same text: nothing to do;
@@ -9,7 +9,7 @@ by another system). Each sync remembers the hash of every value it last made equ
 * both differ from the base (or there is no base and they differ): a conflict, never decided here silently; the caller applies its
   stated preference and reports it.
 
-``changed_side`` is the one decision (the sheet merge uses it per row); ``merge_fields`` applies it per field of a record, so a person
+``changed_side`` is the one decision (the sheet merge uses it per row); ``merge_fields`` applies it per field of a specification, so a person
 who edits one field elsewhere and code that edits another field here both keep their change. Pure functions, standard library only.
 """
 from __future__ import annotations
@@ -40,7 +40,7 @@ def changed_side(local_hash: str, other_hash: str, base_hash: Optional[str]) -> 
 
 @dataclass
 class FieldMerge:
-    """The merge of one record: the value each field keeps, and the fields by what happened to them."""
+    """The merge of one specification: the value each field keeps, and the fields by what happened to them."""
     kept: Dict[str, str] = field(default_factory=dict)
     took_other: List[str] = field(default_factory=list)   # the other side changed it: this side takes it
     kept_local: List[str] = field(default_factory=list)   # this side changed it: the other side takes it
@@ -52,7 +52,7 @@ class FieldMerge:
 
 
 def merge_fields(fields: Iterable[str], local: Dict[str, str], other: Dict[str, str], base: Dict[str, str], prefer: str = OTHER) -> FieldMerge:
-    """Merge each of ``fields`` of one record. ``base`` maps a field to the hash both sides held at the last sync (a field it does not list was empty). A conflict keeps ``prefer`` (``other`` or ``local``) in ``kept`` and is listed."""
+    """Merge each of ``fields`` of one specification. ``base`` maps a field to the hash both sides held at the last sync (a field it does not list was empty). A conflict keeps ``prefer`` (``other`` or ``local``) in ``kept`` and is listed."""
     out = FieldMerge()
     for name in fields:
         mine, theirs = local.get(name, ""), other.get(name, "")

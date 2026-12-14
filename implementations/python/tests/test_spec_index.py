@@ -7,7 +7,7 @@ from esoi import __main__ as cli
 from esoi.understanding.spec_search import spec_index
 
 
-def test_every_record_is_one_entry_with_its_own_id_and_two_way_links(cfg):
+def test_every_spec_is_one_entry_with_its_own_id_and_two_way_links(cfg):
     index = spec_index.build(cfg)
     by_id = {e["id"]: e for e in index["entries"]}
     assert index["n"] == len(by_id) == len(index["entries"])
@@ -44,7 +44,7 @@ def test_find_ranks_by_rare_words_and_never_guesses(cfg):
     assert spec_index.find_specs(index, "zebra quokka marmalade", 5) == []
 
 
-def test_expand_adds_linked_records_after_the_direct_hits(cfg):
+def test_expand_adds_linked_specs_after_the_direct_hits(cfg):
     index = spec_index.build(cfg)
     entry = next(e for e in index["entries"] if e["kind"] == "solution" and e["refs"])
     hits = spec_index.find_specs(index, entry["id"].replace("-", " "), 1, 2)

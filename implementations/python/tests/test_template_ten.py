@@ -1,10 +1,10 @@
 """Template version 10 in the library: sub-fields, column order, the ideal's link to solutions, the one-liner guidance and the field examples page."""
 from conftest import fill_top_intent  # noqa: F401  (the cfg fixture fills the top intent)
 from esoi.structure.intent_registry import fields, one_liner
-from esoi.structure.intent_registry.records import load_template
+from esoi.structure.intent_registry.specs import load_template
 from esoi.structure.intent_registry.tables import read_csv, read_header, write_csv
 from esoi.structure.intent_registry.template_sync import template as template_module
-from esoi.understanding.readable_records import field_examples
+from esoi.understanding.readable_specs import field_examples
 
 SKILL = """Intent specification:
 - **Solution**: A strategic definition.

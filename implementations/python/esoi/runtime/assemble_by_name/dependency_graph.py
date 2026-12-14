@@ -1,4 +1,4 @@
-"""Check the declared needs of the solutions against the records: every disagreement, and a cycle among the default arms."""
+"""Check the declared needs of the solutions against the specifications: every disagreement, and a cycle among the default arms."""
 from __future__ import annotations
 
 from typing import Dict, List, Mapping, Sequence, Set
@@ -48,7 +48,7 @@ def need_problems(row: Mapping[str, str], rows: Mapping[str, Mapping[str, str]],
                    f"{sorted(needs[iid]) or 'nothing'} (sync_uses writes it)")
     for need in sorted(needs.get(iid, set())):
         if need not in rows:
-            bad.append(f"{iid}: needs {need}, which is no solution in the records")
+            bad.append(f"{iid}: needs {need}, which is no solution in the specifications")
         elif not rows[need].get("selected", "").strip() and CONSUMER_PROVIDED not in tags[need]:
             bad.append(f"{iid}: needs {need}: the solution has no default arm and is not tagged {CONSUMER_PROVIDED}")
     return bad
@@ -67,7 +67,7 @@ def default_edges(rows: Mapping[str, Mapping[str, str]], implementations: Sequen
 
 def problems(solutions: Sequence[Mapping[str, str]], implementations: Sequence[Mapping[str, str]],
              needs: Mapping[str, Set[str]]) -> List[str]:
-    """Every way the records and the declared needs disagree. Empty means the graph is sound. ``needs`` is
+    """Every way the specifications and the declared needs disagree. Empty means the graph is sound. ``needs`` is
     ``{implementation_id: {solution ids}}`` as ``Assembler.declared_needs`` reads it from the constructor parameters."""
     bad: List[str] = []
     rows = {s["solution_id"]: s for s in solutions}

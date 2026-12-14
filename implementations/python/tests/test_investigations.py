@@ -1,4 +1,4 @@
-"""Investigation records (docs/reference/knowledge-search-standard.md): the required parts per kind and size, counts that add up, grades,
+"""Investigation specifications (docs/reference/knowledge-search-standard.md): the required parts per kind and size, counts that add up, grades,
 decisions, applied entries and their grace period, refresh dates, knowledge with no search, and the solution page's list of reviews."""
 import datetime
 import sys

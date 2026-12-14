@@ -11,7 +11,7 @@ hand-written setup document or a `install.sh` kept in a distant folder drifts fr
 changes and is deleted with it. Because it is data, one declaration serves a text report, a check, an `.env` template, an
 install script and an install plan, and none of those is written by hand.
 
-These declarations are code, not new fields of the ESOI records. The records say what an implementation is for; the
+These declarations are code, not new fields of the ESOI specifications. The specifications say what an implementation is for; the
 declaration says what it needs to run.
 
 ## The kinds, and what each means

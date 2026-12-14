@@ -1,6 +1,6 @@
-"""Which solutions a request, a change or a candidate concerns: a multi-label classification over a repository's records.
+"""Which solutions a request, a change or a candidate concerns: a multi-label classification over a repository's specifications.
 
-Each arm takes the specification index and a text and returns solution ids best first, each with a score and the records that
+Each arm takes the specification index and a text and returns solution ids best first, each with a score and the specifications that
 reached it. The arms compete on ``metric-solution-relevance`` (recall of the solutions that needed consideration counts most, since a
 missed solution is a skipped consideration). No arm here calls a model; a model classifier is the next arm, measured by its caller.
 """
@@ -27,7 +27,7 @@ def owners(entry: Dict[str, Any], solution_ids: set) -> List[str]:
 
 
 def rank_solutions(index: Dict[str, Any], hits: List[Dict[str, Any]], limit: int) -> List[Dict[str, Any]]:
-    """Solutions best first, each scored by the sum of its hits' scores (a linked hit counts half), with the records that reached it."""
+    """Solutions best first, each scored by the sum of its hits' scores (a linked hit counts half), with the specifications that reached it."""
     by_id = {e["id"]: e for e in index["entries"]}
     solution_ids = {e["id"] for e in index["entries"] if e["kind"] == "solution"}
     scored: Dict[str, Dict[str, Any]] = {}
@@ -57,8 +57,8 @@ def lexical_index(index: Dict[str, Any], text: str, limit: int = DEFAULT_LIMIT) 
 
 @implementation("solution-relevance", "index_with_links")
 def index_with_links(index: Dict[str, Any], text: str, limit: int = DEFAULT_LIMIT) -> List[Dict[str, Any]]:
-    """The lexical hits plus the records each hit links to, so a problem, metric or ideal that matched brings its solutions; a linked
-    record scores half of the hit that brought it."""
+    """The lexical hits plus the specifications each hit links to, so a problem, metric or ideal that matched brings its solutions; a linked
+    specification scores half of the hit that brought it."""
     hits = spec_index.find_specs(index, text, k=max(limit * 4, 12))
     by_id = {e["id"]: e for e in index["entries"]}
     linked = [{"id": ref, "kind": by_id[ref]["kind"], "score": h["score"], "matched": [], "via": h["id"]}
@@ -70,8 +70,8 @@ ARMS: Dict[str, Callable[..., List[Dict[str, Any]]]] = {"lexical_index": lexical
 
 
 def library_default() -> str:
-    """The arm esoi's own records select, read from the selection snapshot shipped with the package: a library-internal choice, never
-    resolved through the records of the repository that calls it (which hold no such solution)."""
+    """The arm esoi's own specifications select, read from the selection snapshot shipped with the package: a library-internal choice, never
+    resolved through the specifications of the repository that calls it (which hold no such solution)."""
     from esoi.runtime.implementation_selection.select import snapshot_defaults
     try:
         found = snapshot_defaults(Path(__file__).resolve().parents[2] / "esoi_selection.json").get("solution-relevance", "")
@@ -81,7 +81,7 @@ def library_default() -> str:
 
 
 def ranked(index: Dict[str, Any], text: str, limit: int = DEFAULT_LIMIT, arm: str = "") -> List[Dict[str, Any]]:
-    """The arm named, else the one esoi's own records select."""
+    """The arm named, else the one esoi's own specifications select."""
     return ARMS[arm or library_default()](index, text, limit)
 
 
@@ -89,7 +89,7 @@ def ranked(index: Dict[str, Any], text: str, limit: int = DEFAULT_LIMIT, arm: st
 
 CLASSIFY_INSTRUCTIONS = (
     "You decide which solutions of a project a matter concerns, so each one gets its own consideration. A solution needs consideration "
-    "when the matter would change it, use it, or be judged by its records. Missing a solution that needed consideration is worse than "
+    "when the matter would change it, use it, or be judged by its specifications. Missing a solution that needed consideration is worse than "
     "naming one extra. Reply with JSON only: {\"solutions\": [ids, most relevant first]}, at most LIMIT ids, using only the ids listed.")
 
 

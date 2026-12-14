@@ -20,7 +20,7 @@ class ConsumerChecking(Protocol):
 
 @implementation("consumer-check", "consumer-command")
 class ConsumerCommand:
-    """The consumer check that reads the library's own records or selection snapshot."""
+    """The consumer check that reads the library's own specifications or selection snapshot."""
 
     def known_ids(self, library: str) -> Dict[str, Any]:
         from esoi.runtime.consumer_check import consumer

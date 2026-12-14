@@ -56,7 +56,7 @@
   },
   "expect": {
    "gold": [
-    "readable-records"
+    "readable-specs"
    ]
   }
  },
@@ -172,7 +172,7 @@
   "heldout": true,
   "description": "hand-labelled",
   "args": {
-   "text": "Find which records a new feature request concerns without reading every CSV"
+   "text": "Find which specifications a new feature request concerns without reading every CSV"
   },
   "expect": {
    "gold": [
@@ -187,7 +187,7 @@
   "heldout": false,
   "description": "hand-labelled",
   "args": {
-   "text": "Another repository wants to use a solution our records define instead of copying its records"
+   "text": "Another repository wants to use a solution our specifications define instead of copying its specifications"
   },
   "expect": {
    "gold": [
@@ -202,7 +202,7 @@
   "heldout": false,
   "description": "hand-labelled",
   "args": {
-   "text": "The field names of the records drifted from the wording of the intent template in the skill"
+   "text": "The field names of the specifications drifted from the wording of the intent template in the skill"
   },
   "expect": {
    "gold": [
@@ -232,7 +232,7 @@
   "heldout": true,
   "description": "hand-labelled",
   "args": {
-   "text": "Code declares an implementation with @implementation but the records do not list it"
+   "text": "Code declares an implementation with @implementation but the specifications do not list it"
   },
   "expect": {
    "gold": [
@@ -277,7 +277,7 @@
   "heldout": false,
   "description": "hand-labelled",
   "args": {
-   "text": "Give each relevant solution its own prompt built from its records before an agent triages outside repositories"
+   "text": "Give each relevant solution its own prompt built from its specifications before an agent triages outside repositories"
   },
   "expect": {
    "gold": [

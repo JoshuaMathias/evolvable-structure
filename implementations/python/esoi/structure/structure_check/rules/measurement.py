@@ -17,7 +17,7 @@ from esoi.optimization.leaderboard import stage_standings
 from esoi.optimization.leaderboard.interface import selection_view, incomparable_rivals, stale_rivals
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import defect_reason, stale_reason, stale_reasons
 from esoi.optimization.when_metrics_are_run.interface import declares_simulated
-from esoi.structure.intent_registry.records import FILES
+from esoi.structure.intent_registry.specs import FILES
 from esoi.structure.intent_registry.registry import adopts
 from esoi.structure.intent_registry.tables import ids
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
@@ -43,7 +43,7 @@ SUMMARIES = {
            "compared with; waive one rival as `<solution>:<implementation>`); it is a to-do only when its metric's expiration has passed or "
            "`esoi check --for-decision` says a decision or release depends on it.",
     "S21": "Every evaluation folder is named by some solution's metric command, or is listed as shared.",
-    "S22": "No score, percentage, dollar amount or case count in a waiver reason or a record field (a solution's milestones may state target values); "
+    "S22": "No score, percentage, dollar amount or case count in a waiver reason or a specification field (a solution's milestones may state target values); "
            "numbers live in the results log.",
     "S24": "Every arm a metric command names has a results row.",
     "S25": "A solution whose evaluation folder has a single implementation, so nothing to compare it with, has a broken/ "
@@ -93,12 +93,12 @@ def impl_kind(ctx: Context, path: Path) -> str:
     return "live" if drives_live_code(ctx, tree) else "unclear"
 
 
-# A milestone is a value of a metric, so its target value is the one number a record field may carry.
+# A milestone is a value of a metric, so its target value is the one number a specification field may carry.
 NUMBERS_ALLOWED = {("solutions.csv", "milestones")}
 
 
-def record_prose(ctx: Context) -> List[tuple]:
-    """(file, id, column, text) for every free-text field of the intent records, per the template, except the
+def spec_prose(ctx: Context) -> List[tuple]:
+    """(file, id, column, text) for every free-text field of the intent specifications, per the template, except the
     fields that state target values (``NUMBERS_ALLOWED``)."""
     sources = {"problems.csv": ctx.registry.problems, "ideals.csv": ctx.registry.ideals,
                "solutions.csv": ctx.registry.solutions, "implementations.csv": ctx.registry.implementations,
@@ -133,7 +133,7 @@ def check_live_code(ctx: Context) -> List[str]:
 def alternative_problems(ctx: Context, r: Dict[str, str], kinds: Dict[str, str]) -> List[str]:
     """S12 for one solution whose selected or measured implementation is an alternative, not live code. A baseline
     (``records.is_baseline``) is a workaround, not the solution's approach, so it is exempt: it is expected not to be live."""
-    from esoi.structure.intent_registry.records import is_baseline
+    from esoi.structure.intent_registry.specs import is_baseline
     bad: List[str] = []
     sel = r["selected"].split("::")[0]
     if kinds.get(sel) == "alternative" and not ctx.waived("S12", f"{r['solution_id']}:{Path(sel).stem}"):
@@ -174,7 +174,7 @@ def check_selection(ctx: Context) -> List[str]:
 def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[str]:
     """S10 for one measured solution: its selected implementation has a row, and no rival beats it on the metric."""
     config = ctx.config
-    comp, sel = arm_selection.selected_arm(config, r, "", ctx.registry)   # the records' `selected`, not the command's order
+    comp, sel = arm_selection.selected_arm(config, r, "", ctx.registry)   # the specifications' `selected`, not the command's order
     if sel not in ctx.results.get(comp, {}):
         if not ctx.waived("S10", f"{r['solution_id']}:unmeasured"):   # advice: a measurement is made when it is worth its cost
             ctx.advisory.append(f"S10 {r['solution_id']}: selected {sel} has no row in the results log (run with --record when a decision needs it)")
@@ -271,10 +271,10 @@ def check_evaluation_folders(ctx: Context) -> List[str]:
 
 
 def check_numbers_in_prose(ctx: Context) -> List[str]:
-    """S22: no score, percentage, dollar amount or case count in a waiver reason or a record field."""
+    """S22: no score, percentage, dollar amount or case count in a waiver reason or a specification field."""
     bad: List[str] = []
     prose = [("waivers.csv", f"{w['rule']} {w['path']}", "reason", w["reason"]) for w in ctx.registry.waivers]
-    prose += record_prose(ctx)
+    prose += spec_prose(ctx)
     seen = set()
     for where, ident, col, text in prose:
         hit = NUMBER_IN_PROSE.search(text)
@@ -288,7 +288,7 @@ def check_numbers_in_prose(ctx: Context) -> List[str]:
 def empty_solution_fields(ctx: Context, r: Dict[str, str]) -> List[str]:
     """S20 lines for each field a solution needs and leaves empty, and for a solution that lists no implementation (a baseline, kept only to
     measure against, does not count: ``records.is_baseline``)."""
-    from esoi.structure.intent_registry.records import is_baseline
+    from esoi.structure.intent_registry.specs import is_baseline
     sid = r["solution_id"]
     needed = ("selected",) if ctx.waived("S26", sid) else ("metric_ids", "selected") if adopts(r) \
         else ("problem_ids", "ideal_ids", "metric_ids", "selected")   # an adopted solution's problems and ideals are the library's

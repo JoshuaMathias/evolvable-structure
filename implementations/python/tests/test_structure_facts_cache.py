@@ -1,5 +1,5 @@
 """The facts structure quality reads from each module are kept between runs: a changed module is parsed again and an unchanged one is not, a cache
-written by other parsing code is ignored, a missing, broken or unwritable cache changes nothing but the time, and the record signature the staleness
+written by other parsing code is ignored, a missing, broken or unwritable cache changes nothing but the time, and the specification signature the staleness
 rules key on sees every edit."""
 import json
 import os
@@ -128,11 +128,11 @@ def test_files_removed_from_the_project_leave_the_cache(repo, monkeypatch):
 
 
 def test_the_record_signature_sees_an_edit_a_new_file_and_a_removed_file(tmp_path, monkeypatch):
-    monkeypatch.setattr(ownership_index, "record_folders", lambda config: [("", tmp_path)])
+    monkeypatch.setattr(ownership_index, "spec_folders", lambda config: [("", tmp_path)])
     empty = ownership_index.signature(None)
     assert empty == ()
     (tmp_path / "solutions.csv").write_text("solution_id\na\n")
-    (tmp_path / "metrics.csv").mkdir()   # not a file: not a record
+    (tmp_path / "metrics.csv").mkdir()   # not a file: not a specification
     one = ownership_index.signature(None)
     assert [Path(p).name for p, _, _ in one] == ["solutions.csv"]
     (tmp_path / "solutions.csv").write_text("solution_id\na\nb\n")

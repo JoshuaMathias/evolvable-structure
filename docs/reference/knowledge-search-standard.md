@@ -2,20 +2,20 @@
 
 Every knowledge search is done as a small systematic review, sized to the decision it informs, and every other piece of research
 (a trial, an observation, an interview) follows the same standard with its own method. This page is the one research standard:
-research finds new evidence (primary) or gathers existing evidence (secondary, a review), and one record shape holds both. A knowledge
+research finds new evidence (primary) or gathers existing evidence (secondary, a review), and one spec shape holds both. A knowledge
 search is any look outside the repository for what is known: public evidence for a metric, alternatives for a solution, a registry
 refresh, a licence or adoption check, a vendor documentation lookup that informs a decision, prior art before writing an
-implementation. The standard says what a piece of research is, what its record holds and when each size applies. It extends and does
-not replace [knowledge records](knowledge-records.md) (what a solution rests on) and [use public evidence](../how-to/use-public-evidence.md)
+implementation. The standard says what a piece of research is, what its spec holds and when each size applies. It extends and does
+not replace [knowledge specs](knowledge-specs.md) (what a solution rests on) and [use public evidence](../how-to/use-public-evidence.md)
 (the grading of benchmark numbers). How to do one: [search like a small review](../how-to/search-like-a-small-review.md). Where research
 sits in the effort of an intent: [experiments in ESOI](experiments-in-esoi.md). Standard dated 2026-11-10.
 
 **Research and investigation.** An experiment is a research direction (its research question, scope, owners and period); an
 investigation is one piece of information gathering carried out to answer a question (a review of sources, a trial, an observation, an
-interview), inside an experiment or on its own. "Research" stays the general word for the activity; the record is always an
+interview), inside an experiment or on its own. "Research" stays the general word for the activity; the spec is always an
 investigation. An investigation's `question` is a sub-question of its experiment's `research_question`, or the same question.
 
-**Naming, decided.** The owner chose *investigation* (2026-11-10) over *inquiry*, *study* and *evidence search*, so that the record
+**Naming, decided.** The owner chose *investigation* (2026-11-10) over *inquiry*, *study* and *evidence search*, so that the spec
 is not confused with the experiment, which is the research direction. Before the rename the files were `research.csv` and
 `research_items.csv` with a `research_id` column; they are still read when the new ones are absent, and written under the new names.
 
@@ -50,7 +50,7 @@ force a number onto a qualitative question, and do not read this page as a reaso
 | Synthesis | What is known, what is contested, what is unknown: what it means | PRISMA 2020 |
 | Limitations | What was not opened, not verified, not searched, not observed | PRISMA 2020 |
 | Decision per candidate (review) | `adopt`, `adapt`, `build-on`, `reject`, `defer` or `no-candidate`, each with a reason. A candidate found and neither adopted nor given a reason is a gap, not research done ("adopt before writing") | ESOI principle 8 |
-| Applied | For each item: what it changed, as `kind:record id` (a knowledge row, an implementation, a metric stage or prior, a selection, a waiver, a decision, a milestone, a document, a problem, an ideal), or `not-applied` with the reason. A decision about an alternative is one application, not the definition. Every record created or changed because of research points back to it | ESOI |
+| Applied | For each item: what it changed, as `kind:spec id` (a knowledge row, an implementation, a metric stage or prior, a selection, a waiver, a decision, a milestone, a document, a problem, an ideal), or `not-applied` with the reason. A decision about an alternative is one application, not the definition. Every spec created or changed because of research points back to it | ESOI |
 | Revisit | The date it is redone or retired | Cochrane living and rapid review practice |
 
 ### The question for a choice, in four slots
@@ -63,7 +63,7 @@ adapt or build". Questions that are not choices (how to see the intent, what a p
 
 ## Kinds
 
-The kind names the activity. All share one record shape.
+The kind names the activity. All share one spec shape.
 
 | Kind | Finds | Needs beyond the minimum |
 |---|---|---|
@@ -92,16 +92,16 @@ Nothing here is a reason to do more.
 (`investigations.on_solution` with ancestors). A review of the same question not past its revisit date is the answer: reuse it. A stale
 or partial one is extended, not started again.
 
-### The minimum record, smallest size
+### The minimum spec, smallest size
 
 A quick check is one `investigations.csv` row and one `investigation_items.csv` row per kept item. The row holds: the kind, the intent, the question,
 the size, the date the method was fixed, the method in one line, the date done, the limitations (one phrase) and the revisit date; a
 review adds its decision, criteria, sources, queries, counts (found, screened out with reasons, kept) and the decision per candidate with
 its reason. Each kept item holds its claim, source, source date, and what it changed. The synthesis fields may be empty.
 
-## The record format
+## The spec format
 
-Two CSV files in the records folder beside `knowledge.csv`, one record type kept as two tables (as a problem and its links are):
+Two CSV files in the specs folder beside `knowledge.csv`, one spec type kept as two tables (as a problem and its links are):
 
 `investigations.csv`, one row per investigation: `investigation_id`, `kind`, `intent_id`, `experiment_id`, `links` (`kind:id` entries,
 `;` separated, kind one of solution, problem, ideal, metric, implementation, intent, knowledge; at least one `solution:<id>`, see
@@ -113,10 +113,10 @@ below), `question`, `decision`, `size`, `protocol_date`, `method`, `criteria`, `
 `verified` (`opened`, `cross-checked`, `snippet`, `not-opened`, `observed`), `licence` (`n/a` when not code), `grade` (A to D, each letter as [the grade](../how-to/use-public-evidence.md#the-grade-in-short) defines it), `knowledge_id`, `applied`.
 
 Knowledge it produces is a `knowledge.csv` row whose new optional column `investigation_id` names it. Numeric benchmark results go in
-`evidence.csv` as before. No template field changes: the files and the column hold ids, dates, counts, links and the record's own text,
-and a solution's `knowledge` cell is untouched. Whether investigation records stay beside knowledge as these files, or become a record
+`evidence.csv` as before. No template field changes: the files and the column hold ids, dates, counts, links and the spec's own text,
+and a solution's `knowledge` cell is untouched. Whether investigation specs stay beside knowledge as these files, or become a spec
 kind of the template, or live inside the Knowledge field of an intent or solution, remains the owner's to choose; experiments, which
-are research directions, are records of their own ([experiments in ESOI](experiments-in-esoi.md)). Python: `esoi.understanding.solution_consideration.investigations`.
+are research directions, are specs of their own ([experiments in ESOI](experiments-in-esoi.md)). Python: `esoi.understanding.solution_consideration.investigations`.
 
 ### Every investigation links to a solution
 
@@ -133,24 +133,24 @@ overall solution."
 
 Python: `investigations.on_solution(config, solution_id, with_ancestors=True)` returns the investigations linked to the solution, newest
 first (`done_on`), each marked `fresh` (`yes`, or `no` when past its `refresh_on` or superseded) and `via` (the solution it is linked to).
-The ancestors of a solution are read from the records: the solution lives in an intent's folder, that intent's `implements` cell names
+The ancestors of a solution are read from the specs: the solution lives in an intent's folder, that intent's `implements` cell names
 the solution (and implementation) it implements in its parent intent, and so on up to the top intent (`investigations.ancestors`).
 
 ### What `esoi check` says about it
 
-Advice only; nothing here fails a check. It lists a record missing a part its kind and size require, counts that do not add up, a method
+Advice only; nothing here fails a check. It lists a spec missing a part its kind and size require, counts that do not add up, a method
 dated after the work, a link of an unknown kind, an item without a grade where a review needs one, a decision without a verb or a reason,
 an investigation that names no solution ("investigation <id> names no solution"; old rows stay readable), one note per top-level solution
 that five or more investigations link to with no narrower solution link (a solution may be missing; `investigations.PILE_UP`),
 an investigation past its revisit date, an item neither applied nor marked `not-applied` after its size's grace period (quick 7 days, standard 14,
 full 30), an activity naming an experiment that has no row in `experiments.csv`, and a knowledge row recorded on or after the standard's date that cites
-an address but names no investigation. A generated page lists, under an intent's records, each investigation linked to a solution
+an address but names no investigation. A generated page lists, under an intent's specs, each investigation linked to a solution
 and what each item changed.
 
 ## Worked example: this standard's own search
 
 The review that produced this page is recorded in `investigations.csv` and `investigation_items.csv` beside `knowledge.csv` in the Solution
-Consideration records (id `i-research-standard`), inside the experiment `x-research-standard` in `experiments.csv` (research question: how every
+Consideration specs (id `i-research-standard`), inside the experiment `x-research-standard` in `experiments.csv` (research question: how every
 knowledge search and every experiment's research is done and recorded; period 2026-11-10 to 2026-12-10).
 
 - **Question.** Which established review practices (reporting, protocol, question framing, evidence grading, rapid and software
@@ -178,7 +178,7 @@ knowledge search and every experiment's research is done and recorded; period 20
   (queries with dates), PRISMA-P (method fixed before the work), PICO (four engineering slots), the Cochrane rapid guidance (three
   sizes) and Garousi's grey-literature quality assessment (vendor documentation as a source of the lowest grade); build on GRADE
   with the repository's own A to D rule rather than its four certainty levels.
-- **Applied.** The sizes, the record format and the grade rule in this page (a document).
+- **Applied.** The sizes, the spec format and the grade rule in this page (a document).
 - **Revisit.** 2027-11-10.
 
 ## Proposal: every session holds research questions
@@ -195,12 +195,12 @@ does it refine a question the session already holds (then that question's statem
 raise a new question, ask for something to be applied, or several of these at once. Small talk (a greeting, thanks, an acknowledgement) holds no
 question and is exempt.
 
-**The record is kept per question, not per input.** The smallest size applied to a question holds: the question as currently understood, with how it
+**The spec is kept per question, not per input.** The smallest size applied to a question holds: the question as currently understood, with how it
 changed over the session (each refinement tied to the input that caused it); the method actually carried out (the plan, as done); the sources (what was
 retrieved, searched or read); the findings, each with its confidence (how it was verified) and its limits; and the applied part (what was done and what it
 changed, or nothing and why). A request to do something is the applied part of a question, or a question of its own when what to do is unknown. A reply to one
-input may advance several question records. It costs nothing extra and stays out of sight unless opened: it is the trace the system already keeps, read as a
-record, and nothing is shown to the person for it.
+input may advance several question specs. It costs nothing extra and stays out of sight unless opened: it is the trace the system already keeps, read as a
+spec, and nothing is shown to the person for it.
 
 **The check it gives.** A question is answered when its current statement is answered by a method actually carried out, not when the latest input got a reply.
 An answer whose stated method was not carried out is not an answer: the completion judge can test exactly this, by comparing the method the answer claims with
@@ -214,7 +214,7 @@ neither reopens what an experiment holds fixed nor counts as exploration.
 
 The example is a repository that assembles AI components by metric, whose top-level flow answers a request by asking for the person's authority and
 preferences, where the data lives, passing the request to an intelligence part that draws tools, models and outside knowledge from a world part, stating what that
-part is for, keeping the run record and auditing it against what was done. Mapped on the record:
+part is for, keeping the run record and auditing it against what was done. Mapped on the spec:
 
 | Part of the record | What the flow has today | Missing |
 |---|---|---|

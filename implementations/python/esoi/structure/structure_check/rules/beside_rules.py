@@ -1,20 +1,20 @@
-"""Rule S40, advisory: where a repository that keeps its records beside the code deviates from the standard.
+"""Rule S40, advisory: where a repository that keeps its specifications beside the code deviates from the standard.
 
 It runs only where ``esoi.toml`` lists ``[records] beside_code`` (the repository opted in) and never fails a check: each finding
-goes to ``esoi check --findings`` with its next action. The standard is ``docs/reference/records-beside-code.md``. Findings:
+goes to ``esoi check --findings`` with its next action. The standard is ``docs/reference/specs-beside-code.md``. Findings:
 
 * a solution whose spec row and code are in folders more than one link apart (the row is in one folder, the code of an
   implementation in another that is neither its parent nor its child);
-* a folder that holds the code of an implementation but has no ``README.md`` (the page is written from the records the folder holds).
+* a folder that holds the code of an implementation but has no ``README.md`` (the page is written from the specifications the folder holds).
   A folder of arms owned by an intent elsewhere (``<evaluation_dir>/*/impls``, or a glob under ``[records] arm_folders``) is covered
   by the README ``esoi readmes`` generates for it, which lists the arms and links to the owner's README; the finding then only asks
   to run ``esoi readmes``, and the link distance of its code is measured through that owner link;
-* a record kept in two places;
+* a specification kept in two places;
 * a reference or registry implementation (a CSV or markdown file that lists the files, services or practices that implement a solution)
   that lists a path that does not resolve or names a row that does not exist, and code that declares a solution but is missing from
   the registry that lists its implementations (also where ``[rules.S40] enabled = true`` without ``beside_code``).
 
-A waiver excuses one key: the solution id, the folder's path from the repository root, or the record id.
+A waiver excuses one key: the solution id, the folder's path from the repository root, or the specification id.
 """
 from __future__ import annotations
 
@@ -30,8 +30,8 @@ from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
 SUMMARIES = {
     "S40": "Opt-in by `[records] beside_code` (or `[rules.S40] enabled = true`): a solution's spec row and the code of its implementations are in the same folder or one "
-           "link apart; a folder that holds an implementation's code has a README.md; a record lives in one place; a reference or registry implementation lists only paths that resolve and every code file "
-           "that declares the solution (advisory; waive as the solution id, the folder's path, the implementation id or the record id).",
+           "link apart; a folder that holds an implementation's code has a README.md; a specification lives in one place; a reference or registry implementation lists only paths that resolve and every code file "
+           "that declares the solution (advisory; waive as the solution id, the folder's path, the implementation id or the specification id).",
 }
 
 
@@ -54,15 +54,15 @@ def reach(arms: Dict[Path, list], spec: Path, code: Path, row_folder: Path, shar
 
 
 def area_rank(config: Config, folder: Path, areas: List[Path]) -> Optional[int]:
-    """The layer rank of an area folder (a folder of records directly under the package): its own when ``layers`` names it, else the
-    rank most listed record folders share (an area is not named in ``layers`` until it holds code)."""
+    """The layer rank of an area folder (a folder of specifications directly under the package): its own when ``layers`` names it, else the
+    rank most listed specification folders share (an area is not named in ``layers`` until it holds code)."""
     ranks = config.layer_rank
     if folder.name in ranks:
         return ranks[folder.name]
     listed = [ranks[a.name] for a in areas if a.name in ranks]
     if not listed:
         return None
-    return max(set(listed), key=lambda rank: (listed.count(rank), rank))   # the rank most record folders share: the areas, not core
+    return max(set(listed), key=lambda rank: (listed.count(rank), rank))   # the rank most specification folders share: the areas, not core
 
 
 def names_solution(config: Config, files: Set[str], solution_id: str, interface: str) -> bool:
@@ -140,8 +140,8 @@ def readme_finding(ctx: Context, row: Dict[str, str], here: Path, arms) -> List[
         return [f"S40 {rel(config, here)}: holds arms owned by {owners} but its generated README.md is not written; "
                 "next: run `esoi readmes`"]
     return [f"S40 {rel(config, here)}: holds the code of {row.get('implementation_id', '')} but has no README.md; "
-            "next: run `esoi records place --apply`, which moves the records here and writes the page, "
-            "or list this folder under [records] beside_code (or [records] arm_folders when the record "
+            "next: run `esoi specs place --apply`, which moves the specifications here and writes the page, "
+            "or list this folder under [records] beside_code (or [records] arm_folders when the specification "
             "belongs to an intent elsewhere)"]
 
 
@@ -167,13 +167,13 @@ def far_finding(ctx: Context, where: CodeMap, sid: str, folder: Path) -> List[st
     if not far or ctx.waived("S40", sid):
         return []
     target = moves.get(("solutions.csv", sid))
-    action = (f"run `esoi records place --apply` (it moves the row to {rel(config, target)})" if target is not None
-              else "list the folder that holds its code under [records] beside_code, then run `esoi records place --apply`")
+    action = (f"run `esoi specs place --apply` (it moves the row to {rel(config, target)})" if target is not None
+              else "list the folder that holds its code under [records] beside_code, then run `esoi specs place --apply`")
     return [f"S40 {sid}: its spec is in {rel(config, folder)} and its code in {', '.join(far)}, more than one link apart; next: {action}"]
 
 
 def duplicate_findings(ctx: Context) -> List[str]:
-    """S40 for each record kept in more than one place."""
+    """S40 for each specification kept in more than one place."""
     config = ctx.config
     return [f"S40 {ident}: a row of {name} is kept in {len(where)} places ({', '.join(rel(config, w) for w in where)}); "
             "next: delete the copies that are not in the folder that holds its code"
@@ -229,5 +229,5 @@ def run(ctx: Context) -> List[str]:
     return []
 
 
-READS = frozenset({"tree", "records", "code", "docs", "config"})   # beside: records beside code, module text, documents
+READS = frozenset({"tree", "records", "code", "docs", "config"})   # beside: specifications beside code, module text, documents
 GROUP = RuleGroup(SUMMARIES, run, reads=READS)

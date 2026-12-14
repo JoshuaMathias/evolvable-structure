@@ -52,7 +52,7 @@ They combine: a consumer's metric can build on a generic one whose adapters read
 - **Outcome, graded, on cases that mix the kinds that occur in reality.** Needed, helpful and irrelevant; or pass with partial
   credit. State each kind's share of the cases and fix the shares before scoring, from a sample of real inputs and not from what
   is easy to write.
-- **Cost.** Model dollars, compute, source access (records, bytes or calls read from systems of record per request), human
+- **Cost.** Model dollars, compute, source access (specifications, bytes or calls read from systems of specification per request), human
   minutes, index or store size. Price each by a committed constant so two runs price the same work the same way.
 - **Time.** Latency per request. Build or bootstrap time is amortized and charged where it is spent, so a fast arm that needs a
   slow one-off build is not shown as free.

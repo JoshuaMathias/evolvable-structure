@@ -1,4 +1,4 @@
-"""CURRENT: the lexical hits plus the solutions their records link to, over this repository's own records. Zero model calls."""
+"""CURRENT: the lexical hits plus the solutions their specifications link to, over this repository's own specifications. Zero model calls."""
 from pathlib import Path
 
 from esoi.understanding.solution_relevance import relevance_cases

@@ -13,7 +13,7 @@ lives in four JSON cells beside it, one per field, each from stage name to text 
 `cascading_conditionals_rating`, `cascading_conditionals_pass`, `cascading_conditionals_when`:
 `esoi.structure.intent_registry.edges`). Edit them:
 
-- **On a RECORDS.md page**: a nested bullet under the stage's own bullet, bold label, sentence case after the colon:
+- **On a SPECS.md page**: a nested bullet under the stage's own bullet, bold label, sentence case after the colon:
 
   ```
   - self-rating [kind=idea | scale=specification-quality | tier=1 | by=either]
@@ -22,14 +22,14 @@ lives in four JSON cells beside it, one per field, each from stage name to text 
     - **When**: Each time a specification is written or changed.
   ```
 
-  (`esoi records pages apply` writes the edit back exactly: `esoi.understanding.readable_records.record_fields`,
-  `esoi.understanding.specification_correction.record_page_parse`.)
+  (`esoi specs pages apply` writes the edit back exactly: `esoi.understanding.readable_specs.spec_fields`,
+  `esoi.understanding.specification_correction.spec_page_parse`.)
 - **In the metric's CSV file**: the bracket cell for settings, and the four `cascading_conditionals_<field>` JSON cells
-  for the text (`esoi records set <metric_id> cascading_conditionals_instruction '{"stage": "text", ...}'`, or edit the
+  for the text (`esoi specs set <metric_id> cascading_conditionals_instruction '{"stage": "text", ...}'`, or edit the
   cell directly: a JSON object from stage name to text, in the stage order, an id with no text left out).
 - **At the remote-sync interface** (`esoi.understanding.remote_copy_sync`): `cascading_conditionals` is one text value
   (the bracket cell); each text field is a separate value, a dict from stage name to text (the same shape as any other
-  edge field, `esoi.understanding.remote_copy_sync.remote_values`), with no id translation (a stage name is not a record
+  edge field, `esoi.understanding.remote_copy_sync.remote_values`), with no id translation (a stage name is not a specification
   id). A consumer that wants one object per stage zips the settings it parses from the bracket with the four dicts by
   stage name; that assembly is the consumer's own, not this library's.
 
@@ -55,7 +55,7 @@ lives in four JSON cells beside it, one per field, each from stage name to text 
 | `gate` | setting (bracket) | `all-pass` (every case passed) or `competitive` (no strictly better comparable result). |
 | `min-pass-rate` | setting (bracket) | A fraction floor on the pass rate; may accompany or replace `gate`. |
 | `max-age-days` | setting (bracket) | A result older than this has expired (see the metric's `expiration` for the project-wide default). |
-| `pass` | text (`cascading_conditionals_pass`) | The same bar, in words, for a person reading the record: what passing means, so the machine-read `gate`/`floor` is not the only place it is written. It accompanies `gate`/`floor`; it does not replace them, since nothing but those two is evaluated to move the cascade on. Optional, and a final-tier stage needs none. |
+| `pass` | text (`cascading_conditionals_pass`) | The same bar, in words, for a person reading the specification: what passing means, so the machine-read `gate`/`floor` is not the only place it is written. It accompanies `gate`/`floor`; it does not replace them, since nothing but those two is evaluated to move the cascade on. Optional, and a final-tier stage needs none. |
 
 ## (3) Other conditions
 

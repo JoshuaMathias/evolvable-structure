@@ -4,7 +4,7 @@
 exists. Another project's top intent is its own purpose (a product's, a library's, an organization's), never ESOI; the
 folder that holds it is only a container, and the evolvable structure that project applies is a solution inside its own top
 intent ("The structure itself is an implementation of a solution which defines the purpose of the structure", `SKILL.md`),
-whose implementation may use the generic solutions kept here. Every field of every record is a field of the intent template
+whose implementation may use the generic solutions kept here. Every field of every specification is a field of the intent template
 in the evolvable-structure skill's `SKILL.md`; the CSV files beside this page are the source of truth and this page is the
 prose view.
 
@@ -13,7 +13,7 @@ prose view.
 ```text
 esoi/                            top intent esoi: Evolvable structure that optimizes intent (ESOI); its intent.csv
 implementations/python/esoi/     the package folder: the root solution apply-esoi, the four containers, and a generated README
-  understanding/                 sub-intent understanding, implements esoi-understanding:composition (second level: the-standard, esoi-for-ai, readable-records, review-tracker, spec-search, local-application-index)
+  understanding/                 sub-intent understanding, implements esoi-understanding:composition (second level: the-standard, esoi-for-ai, readable-specs, review-tracker, spec-search, local-application-index)
   structure/                     sub-intent structure, implements esoi-structure:composition (intent-registry, ownership-map, structure-check, structure-budget)
   optimization/                  sub-intent optimization, implements esoi-optimization:composition (measurement-harness, when-metrics-are-run, leaderboard, promote-the-winner, keep-metric-record)
   runtime/                       sub-intent runtime, implements esoi-runtime:composition (implementation-selection, assemble-by-name, consumer-check)
@@ -35,12 +35,12 @@ fulfilling of that intent while supporting changes to it, and the intent and the
 feedback loop. It has a single top solution, `apply-esoi`, with two implementations:
 
 - `documents-templates-and-tools` (selected): explanation, templates, steps and the author's skill, read by people and
-  agents, with the esoi tools beside them, so the records are checked and the best implementation is selected by metric
+  agents, with the esoi tools beside them, so the specifications are checked and the best implementation is selected by metric
   (principle 4). It builds on the other solutions of this intent through `uses_solution_ids`, which is how the skill's
   "Start with one at the top" bullet, "a single solution which encapsulates sub-solutions for more specific components",
   reads in terms of intents.
 - `documents-only` (a real rival): the same documents applied by hand, with nothing installed, checked or selected
-  automatically. Its advantages (no install, quickest start) and disadvantages (records drift, nothing selects) are the
+  automatically. Its advantages (no install, quickest start) and disadvantages (specifications drift, nothing selects) are the
   trade the choice rests on. No recorded trial compares the two, which `apply-esoi` records as a known gap with a review date.
 
 Everything else that does not earn a folder stays a solution inside a container: the registry, the template sync, the ownership map,
@@ -50,10 +50,10 @@ behaviour cases and whose replies are graded by `esoi-behaviour-judge`) and the 
 The local index is a solution, not a sub-intent: its implementations are alternatives compared by one metric and it
 brings no opportunity beyond the solution it implements.
 
-How specifications relate to code: each solution's records sit beside the code that implements it
+How specifications relate to code: each solution's specifications sit beside the code that implements it
 (`implementations/python/esoi/<container>/<solution>/*.csv`), the top intent and the alternatives with no code yet stay in this folder, and esoi keeps
-them in step with the code (the ownership map ties every file to a solution and the check names what drifted). Records beside the
-code is the selected implementation of the `intent-registry` solution, chosen by the navigable-records measurement over
+them in step with the code (the ownership map ties every file to a solution and the check names what drifted). Specifications beside the
+code is the selected implementation of the `intent-registry` solution, chosen by the navigable-specs measurement over
 `esoi_folder`, which stays listed.
 
 ### Sub-intent `runtime` (folder `implementations/python/esoi/runtime/`, formerly `esoi-runtime`)
@@ -74,7 +74,7 @@ Each arises as the `composition` implementation of its container solution (`esoi
 `esoi-optimization`) and is a folder beside the code with its own `intent.csv`, vision statement, opportunity and coherence
 paragraph. They group the solutions by the kind of change that moves their scores: alignment with humans or policies
 (Understanding), the system's own data model or code (Structure), ML task accuracy read as the accuracy of gathering and judging
-evidence (Optimization). The container ids carry the `esoi-` prefix because an intent id and a record id may not be the same
+evidence (Optimization). The container ids carry the `esoi-` prefix because an intent id and a specification id may not be the same
 (rule S29).
 
 ### Merged in 2026-11
@@ -117,7 +117,7 @@ declared. Its next step is its next milestone, a value of its metric: `apply-eso
 
 ## The top intent's specifications, as first written
 
-The records below were first written as prose; they are kept as a reading view of the top intent and may lag the CSV files.
+The specifications below were first written as prose; they are kept as a reading view of the top intent and may lag the CSV files.
 
 ## Problems
 
@@ -186,9 +186,9 @@ The records below were first written as prose; they are kept as a reading view o
 
 ### PR10 The template evolves and its copies drift
 - **What is the problem?** The intent template is being refined in the skill, and every registry and checker that copied its fields falls out of date.
-- **Who or what has the problem?** Joshua as the template's author, and every AI filling records.
-- **Why does this problem matter and what is the size or degree of impact?** Records then follow an old idea of intent, and the author's refinements never reach the work.
-- **Why was the problem not already resolved?** The template is prose written for people, and changing a field means changing every record that uses it.
+- **Who or what has the problem?** Joshua as the template's author, and every AI filling specifications.
+- **Why does this problem matter and what is the size or degree of impact?** Specifications then follow an old idea of intent, and the author's refinements never reach the work.
+- **Why was the problem not already resolved?** The template is prose written for people, and changing a field means changing every specification that uses it.
 - **What solutions or workarounds already attempt to address the problem?** Copy and paste, schema documents, form builders.
 
 ### PR11 Others cannot apply ESOI to their own code
@@ -199,7 +199,7 @@ The records below were first written as prose; they are kept as a reading view o
 - **What solutions or workarounds already attempt to address the problem?** Articles, framework conventions, project templates (cookiecutter).
 
 ### PR12 Structure costs more than it returns
-- **What is the problem?** Every rule, record and check adds work to each change, and past a point contributors spend more time satisfying the structure than improving the code.
+- **What is the problem?** Every rule, specification and check adds work to each change, and past a point contributors spend more time satisfying the structure than improving the code.
 - **Who or what has the problem?** Contributors making small changes, and Joshua weighing the structure's value.
 - **Why does this problem matter and what is the size or degree of impact?** Overbuilt structure gets bypassed, faked or abandoned, which loses its benefits entirely.
 - **Why was the problem not already resolved?** The value of structure shows up later and spread out, while its cost is felt now on each change.
@@ -272,15 +272,15 @@ The records below were first written as prose; they are kept as a reading view o
 
 ### ID10 Living template
 - **Name:** Living template
-- **Principle:** The template's author changes it in one place and every record follows.
+- **Principle:** The template's author changes it in one place and every specification follows.
 - **State Description:** Joshua refines a field in the skill, the registry learns of it on the next check, and the missing entries are named.
-- **Hints of Measurement:** The registry's fields always match the skill's template, and every record fills every required field.
+- **Hints of Measurement:** The registry's fields always match the skill's template, and every specification fills every required field.
 - **Opposes:** PR10
 
 ### ID11 Adoptable structure
 - **Name:** Adoptable structure
 - **Principle:** Another team can apply the same structure to its own code by following one standard and reusing this library's tools.
-- **State Description:** A developer reads the standard, adds records and an evaluation folder, runs the same checks, and has measured selection in their own repository.
+- **State Description:** A developer reads the standard, adds specifications and an evaluation folder, runs the same checks, and has measured selection in their own repository.
 - **Hints of Measurement:** A new solution or a new repository reaches a passing check by following the standard alone.
 - **Opposes:** PR11
 
@@ -302,15 +302,15 @@ The records below were first written as prose; they are kept as a reading view o
 
 ### SO1 Intent registry
 - **Name:** Intent registry
-- **Scoped Purpose:** Use for recording every problem, solution, implementation, ideal and metric of a repository as linked records that people and checks both read. Avoids holding results (those belong to the results log) and avoids prose design documents.
-- **Goals:** Every intent item is one record with every template field filled; every link resolves both ways; every file reaches a solution through the ownership map.
+- **Scoped Purpose:** Use for recording every problem, solution, implementation, ideal and metric of a repository as linked specifications that people and checks both read. Avoids holding results (those belong to the results log) and avoids prose design documents.
+- **Goals:** Every intent item is one specification with every template field filled; every link resolves both ways; every file reaches a solution through the ownership map.
 - **Knowledge:** The intent template in the evolvable-structure skill; Joshua's Project Documentation board (solution definitions apart from implementations); requirements traceability practice.
-- **Measures of Success:** A reader can follow any file to its problem and ideal, and every record is complete.
+- **Measures of Success:** A reader can follow any file to its problem and ideal, and every specification is complete.
 - **Parameters:** The template's fields per type.
-- **Inputs:** Hand-edited records of each type, the ownership map.
+- **Inputs:** Hand-edited specifications of each type, the ownership map.
 - **Outputs:** A linked intent network that the check, the tracker and the selection read.
 - **Effects (other than outputs):** None.
-- **Other information on when and how to use the solution:** Add or edit a record before building a new capability; the check names anything missing.
+- **Other information on when and how to use the solution:** Add or edit a specification before building a new capability; the check names anything missing.
 - **Addresses:** PR1, PR5, PR7
 - **Pursues:** ID1, ID5
 
@@ -324,18 +324,18 @@ The records below were first written as prose; they are kept as a reading view o
 - **Inputs:** The skill's intent template.
 - **Outputs:** A committed field list per type.
 - **Effects (other than outputs):** Fails the check when the committed field list is stale.
-- **Other information on when and how to use the solution:** Run after Joshua edits the template; public CI, which cannot read the skill, checks records against the committed list.
+- **Other information on when and how to use the solution:** Run after Joshua edits the template; public CI, which cannot read the skill, checks specifications against the committed list.
 - **Addresses:** PR10
 - **Pursues:** ID10
 
 ### SO3 Ownership map
 - **Name:** Ownership map
-- **Scoped Purpose:** Use for assigning every file to exactly one component and every component to the solutions it serves. Avoids describing what the code does (the solution records do that).
+- **Scoped Purpose:** Use for assigning every file to exactly one component and every component to the solutions it serves. Avoids describing what the code does (the solution specifications do that).
 - **Goals:** No file unowned, no component serving nothing, no module past the size ceiling, imports pointing inward.
 - **Knowledge:** Layered and hexagonal architecture; code owners practice; the repository's split rule.
 - **Measures of Success:** Code that serves no solution is found and removed.
 - **Parameters:** Layer order, size ceiling.
-- **Inputs:** The file tree and the component records.
+- **Inputs:** The file tree and the component specifications.
 - **Outputs:** File-to-solution links and the generated component index.
 - **Effects (other than outputs):** None.
 - **Other information on when and how to use the solution:** A new file joins a component in the same change; a file that fits no solution is a sign the code should go.
@@ -349,7 +349,7 @@ The records below were first written as prose; they are kept as a reading view o
 - **Knowledge:** Ports and adapters; plugin registries; lazy loading of optional dependencies.
 - **Measures of Success:** Every switch works from configuration alone and no typo falls back silently.
 - **Parameters:** Solution id, implementation name, configuration overrides.
-- **Inputs:** The implementations declared in code and the records.
+- **Inputs:** The implementations declared in code and the specifications.
 - **Outputs:** The chosen implementation's class and its configuration type.
 - **Effects (other than outputs):** Imports the chosen implementation lazily.
 - **Other information on when and how to use the solution:** Every swappable solution has declared implementations and a selected cell whose value equals the measured winner or a declared tie.
@@ -415,8 +415,8 @@ The records below were first written as prose; they are kept as a reading view o
 ### SO9 Review tracker
 - **Name:** Review tracker
 - **Scoped Purpose:** Use for putting the whole intent network and its current results in front of a human reviewer, and carrying their edits back. Avoids being a second source of truth for anything but review columns.
-- **Goals:** Every record and its latest verdict appears in one sheet; reviewer edits survive rebuilds and flow back to the repository.
-- **Knowledge:** Spreadsheets as the team's review medium; two-way sync keyed by record id.
+- **Goals:** Every specification and its latest verdict appears in one sheet; reviewer edits survive rebuilds and flow back to the repository.
+- **Knowledge:** Spreadsheets as the team's review medium; two-way sync keyed by specification id.
 - **Measures of Success:** Joshua can make and record every review decision from the sheet.
 - **Parameters:** Which tabs, which columns a reviewer may edit.
 - **Inputs:** The registry and the results log.
@@ -457,7 +457,7 @@ The records below were first written as prose; they are kept as a reading view o
 ### SO12 Structure budget
 - **Name:** Structure budget
 - **Scoped Purpose:** Use for keeping the structure's own cost in view and pruning what stops paying. Avoids removing rules that still catch real mistakes.
-- **Goals:** The effort the structure adds to a change is known, and rules, records and checks that catch nothing are removed.
+- **Goals:** The effort the structure adds to a change is known, and rules, specifications and checks that catch nothing are removed.
 - **Knowledge:** Principle 12 (minimalism) and the skill's difficulties; developer-experience research.
 - **Measures of Success:** Small changes stay small and every rule has caught something real.
 - **Parameters:** None yet.
@@ -470,15 +470,15 @@ The records below were first written as prose; they are kept as a reading view o
 
 ## Implementations
 
-### IM1 Hand-edited CSV records in the repository (Intent registry, selected)
-- **Name:** CSV records in the repository
+### IM1 Hand-edited CSV specifications in the repository (Intent registry, selected)
+- **Name:** CSV specifications in the repository
 - **Description:** One CSV per intent type under the project's `esoi/` folder, edited by hand and read by the check, the tracker and the selection.
 - **Advantages:** Versioned with the code it describes, diffable, readable by any tool and any AI, public with the repository.
 - **Disadvantages:** Long text is awkward in CSV, and concurrent edits by several agents can collide.
 - **Implements:** SO1
 
-### IM2 Records beside the code (Intent registry, alternative)
-- **Name:** Records beside the code
+### IM2 Specifications beside the code (Intent registry, alternative)
+- **Name:** Specifications beside the code
 - **Description:** Each solution's intent lives in a small file inside its own folder, gathered by a script.
 - **Advantages:** Intent sits next to the code it describes and moves with it.
 - **Disadvantages:** Cross-cutting problems and ideals have no natural home, and the network is harder to see whole.
@@ -486,7 +486,7 @@ The records below were first written as prose; they are kept as a reading view o
 
 ### IM3 The sheet as source (Intent registry, alternative)
 - **Name:** Sheet as source
-- **Description:** The Google Sheet holds the records and the repository pulls a copy.
+- **Description:** The Google Sheet holds the specifications and the repository pulls a copy.
 - **Advantages:** The easiest place for a person to write and refine.
 - **Disadvantages:** Not versioned with the code, needs credentials, and a public repository cannot depend on a private sheet.
 - **Implements:** SO1
@@ -514,9 +514,9 @@ The records below were first written as prose; they are kept as a reading view o
 
 ### IM7 Declarations in code (Implementation selection, selected)
 - **Name:** Declarations in code
-- **Description:** Each implementation is declared where its code is, and the records list the same implementations with the path of their module, so there is no second list to keep. A call runs the implementation one cascade chooses, importing it lazily. A hand-written selection table still works underneath.
+- **Description:** Each implementation is declared where its code is, and the specifications list the same implementations with the path of their module, so there is no second list to keep. A call runs the implementation one cascade chooses, importing it lazily. A hand-written selection table still works underneath.
 - **Advantages:** No logic at call sites and no hand-kept table, optional dependencies load only when chosen, typos fail with the choices, and a switch is data in the layer that should decide it.
-- **Disadvantages:** Declaring needs the esoi package at run time, and the module of an implementation must be named in its record so it can be imported when chosen.
+- **Disadvantages:** Declaring needs the esoi package at run time, and the module of an implementation must be named in its specification so it can be imported when chosen.
 - **Implements:** SO4
 
 ### IM8 Package entry points (Implementation selection, alternative)
@@ -563,7 +563,7 @@ The records below were first written as prose; they are kept as a reading view o
 
 ### IM14 Generated tracker and two-way sheet (Review tracker, selected)
 - **Name:** Tracker and sheet
-- **Description:** `esoi tracker build` generates the tracker tables from the registry and results; `esoi sheet-sync` merges them two-way with the Google Sheet by record id, keeping reviewer columns.
+- **Description:** `esoi tracker build` generates the tracker tables from the registry and results; `esoi sheet-sync` merges them two-way with the Google Sheet by specification id, keeping reviewer columns.
 - **Advantages:** The reviewer works in a sheet while the repository stays the source.
 - **Disadvantages:** Only review columns flow back, so other edits in the sheet are overwritten.
 - **Implements:** SO9
@@ -577,21 +577,21 @@ The records below were first written as prose; they are kept as a reading view o
 
 ### IM16 The standard documents (The standard, selected)
 - **Name:** Standard document
-- **Description:** `docs/explanation/intent-types.md` gives the shape of a solution and the other four record types, and `docs/how-to/apply-with-tools.md` the steps to adopt them; `esoi rules` lists what is checked.
+- **Description:** `docs/explanation/intent-types.md` gives the shape of a solution and the other four specification types, and `docs/how-to/apply-with-tools.md` the steps to adopt them; `esoi rules` lists what is checked.
 - **Advantages:** Two short documents to read first.
 - **Disadvantages:** Prose can drift from the rules unless updated with them.
 - **Implements:** SO11
 
 ### IM17 Written weighing rule (Structure budget, selected)
 - **Name:** Written weighing rule
-- **Description:** Before adding a sub-intent, rule or record, weigh its build and upkeep cost against what comparing alternatives and defining it clearly would gain, counted to the next highest priority milestone (`docs/explanation/when-to-create-a-sub-intent.md`), and weigh it again at each milestone.
+- **Description:** Before adding a sub-intent, rule or specification, weigh its build and upkeep cost against what comparing alternatives and defining it clearly would gain, counted to the next highest priority milestone (`docs/explanation/when-to-create-a-sub-intent.md`), and weigh it again at each milestone.
 - **Advantages:** Costs nothing to adopt, works without code, applies to any project.
 - **Disadvantages:** Depends on people applying it; nothing measures the structure's cost automatically.
 - **Implements:** SO12
 
 ### IM18 Measured cost and catches (Structure budget)
 - **Name:** Measured cost and catches
-- **Description:** A tool records the time the check adds and which rules, records and checks caught a real violation, and proposes removing those that catch nothing over a period.
+- **Description:** A tool records the time the check adds and which rules, specifications and checks caught a real violation, and proposes removing those that catch nothing over a period.
 - **Advantages:** Makes the cost visible and pruning evidence-based.
 - **Disadvantages:** Needs tooling and a history of catches; not every project merits it.
 - **Implements:** SO12
@@ -601,7 +601,7 @@ The records below were first written as prose; they are kept as a reading view o
 Metric has only a name in the template so far; the other fields wait for it.
 
 ### ME1 Trace completeness
-- **Name:** Trace completeness: share of files that reach a problem and an ideal through a component and a solution, and share of records with every template field filled
+- **Name:** Trace completeness: share of files that reach a problem and an ideal through a component and a solution, and share of specifications with every template field filled
 - **Solution:** SO1, SO3
 - **Ideals:** ID1, ID5
 
@@ -636,7 +636,7 @@ Metric has only a name in the template so far; the other fields wait for it.
 - **Ideals:** ID6
 
 ### ME8 Review coverage
-- **Name:** Review coverage: share of records and verdicts present in the sheet, and share of reviewer edits that survive a rebuild and reach the repository
+- **Name:** Review coverage: share of specifications and verdicts present in the sheet, and share of reviewer edits that survive a rebuild and reach the repository
 - **Solution:** SO9
 - **Ideals:** ID7
 

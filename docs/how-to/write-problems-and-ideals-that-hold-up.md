@@ -26,13 +26,13 @@ A problem must be true today. An ideal must be the state you want, not a way of 
 2. **Absolutes are welcome.** An ideal is the limit case. "Every part earns its place in the whole" gives the direction; the metric
    measures the distance.
 3. **Remove the means.** If the ideal names a tool, a component, a mechanism, a method or a role ("use", "build", "one intake",
-   "by configuration", "is chosen by"), it is a solution. Move that into a solution record and write the state it is for.
+   "by configuration", "is chosen by"), it is a solution. Move that into a solution specification and write the state it is for.
 4. **Test it with two solutions.** Could two quite different solutions both reach this ideal? If only one could, it is still a
    solution in disguise.
 
 ## Before and after
 
-| Record | Before | After |
+| Specification | Before | After |
 |---|---|---|
 | Problem | Parts that are best alone can fail when assembled, and nobody tests the whole. | Each part is usually tuned on its own, so a part can be kept for how well it does alone even when the whole gains little from it. Wholes are tested, but people assembling open-source parts have no shared, measured way to judge what each part adds to the whole. |
 | Ideal | Use one router for every model call. | Every request reaches a model that is up and within its budget. |

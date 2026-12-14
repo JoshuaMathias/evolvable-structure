@@ -28,7 +28,7 @@ from dataclasses import dataclass, field, replace
 from typing import Dict, Iterable, List, Mapping, Optional, Tuple
 
 from esoi.structure.intent_registry import edges
-from esoi.understanding.readable_records.record_fields import STAGE_SEPARATOR, staged_parts
+from esoi.understanding.readable_specs.spec_fields import STAGE_SEPARATOR, staged_parts
 
 COLUMN = "milestones"
 TEXT_FIELDS = ("sentence", "end_condition")
@@ -251,7 +251,7 @@ def group_column(column: str) -> str:
     return COLUMN if split and split[0] == COLUMN else column
 
 
-# ---- checks that need the records -------------------------------------------------------------------------------------------------------------------
+# ---- checks that need the specifications -------------------------------------------------------------------------------------------------------------------
 
 def reachable_metrics(solution: Mapping[str, str], metrics: List[Mapping[str, str]]) -> set:
     """The ids of the metrics linked to a solution (its ``metric_ids``, or a metric listing it in ``solution_ids``) and every metric reachable from its
@@ -276,7 +276,7 @@ def reachable_metrics(solution: Mapping[str, str], metrics: List[Mapping[str, st
 
 
 def semantic_problems(solution: Mapping[str, str], found: List[Milestone], metrics: List[Mapping[str, str]], tier_numbers) -> List[str]:
-    """What is wrong with a solution's milestones against the records: a metric that does not exist or is not the solution's or reachable from its authoritative
+    """What is wrong with a solution's milestones against the specifications: a metric that does not exist or is not the solution's or reachable from its authoritative
     metric, and a tier its metric has no stage for. ``tier_numbers(metric_row)`` gives the tier numbers the metric's cascade has (``"final"`` for the last)."""
     sid = solution.get("solution_id", "")
     by_id = {m.get("metric_id", ""): m for m in metrics}
@@ -285,7 +285,7 @@ def semantic_problems(solution: Mapping[str, str], found: List[Milestone], metri
     for m in found:
         for ref in m.metrics:
             if ref.metric_id not in by_id:
-                out.append(f"{milestone_id(sid, m.key)}: metric {ref.metric_id} is not a metric record")
+                out.append(f"{milestone_id(sid, m.key)}: metric {ref.metric_id} is not a metric specification")
             elif ref.metric_id not in reach:
                 out.append(f"{milestone_id(sid, m.key)}: metric {ref.metric_id} is not linked to {sid} or reachable from its authoritative metric")
             elif ref.kind == "tier":

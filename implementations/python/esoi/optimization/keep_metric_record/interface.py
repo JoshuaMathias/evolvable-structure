@@ -28,7 +28,7 @@ class LibraryModules:
         return {name: texts[0] for name, texts in iteration.READING_STATUS.items()}
 
     def slice_of(self, project: str, request: str, k: int = 5) -> List[str]:
-        """The ids of the best ``k`` records of the project's index for the words of ``request``: the slice the work is measured against."""
+        """The ids of the best ``k`` specifications of the project's index for the words of ``request``: the slice the work is measured against."""
         from esoi.structure.intent_registry import config as config_module
         from esoi.understanding.spec_search import spec_index
         index = spec_index.build(config_module.load(Path(project)))

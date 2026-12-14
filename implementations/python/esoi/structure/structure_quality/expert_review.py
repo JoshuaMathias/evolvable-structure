@@ -1,4 +1,4 @@
-"""The paid arm of Structure Quality, specified and not run: an expert model reads a project's records and code outline and judges its scoping.
+"""The paid arm of Structure Quality, specified and not run: an expert model reads a project's specifications and code outline and judges its scoping.
 
 PAID: it calls a model, so it runs only with a cost estimate, a staged sample (3, 10, 30), a call budget and Joshua's approval
 (``esoi/metric-run-policy.md``). ``prompt`` builds what the model reads, ``parse`` turns its reply into the same report shape the static arms
@@ -18,7 +18,7 @@ PER_CALL_TOKENS = {"input": 6000, "output": 600}   # the estimate behind the cos
 OUTLINE_FILES = 60
 
 # The expert's object is the dimensions an outline can show: scope, size, coupling and reuse. Surface (exports used), behavior (contract tests)
-# and flow (records against code) need what the outline does not hold, so the static arms measure them and the expert is not asked to guess.
+# and flow (specifications against code) need what the outline does not hold, so the static arms measure them and the expert is not asked to guess.
 JUDGED = ("scope", "size", "coupling", "reuse")
 # Every value the reviewer may give is defined, with its construct, object and domain (rating_scale): no number whose meaning nothing defines.
 LEVELS = ("construct: how much the state of a dimension of the project's structure, taken as a whole, costs a safe change to the project; "

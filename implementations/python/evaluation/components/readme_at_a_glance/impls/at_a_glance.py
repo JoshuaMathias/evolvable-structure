@@ -1,6 +1,6 @@
-"""CURRENT: the live at-a-glance layout of ``esoi.understanding.readable_records.readme``, with the full record below a divider. Zero model calls."""
+"""CURRENT: the live at-a-glance layout of ``esoi.understanding.readable_specs.readme``, with the full specification below a divider. Zero model calls."""
 from shared_fixtures.interface import glance_fixture
-from esoi.understanding.readable_records.interface import readme_render
+from esoi.understanding.readable_specs.interface import readme_render
 
 
 def build(meter):

@@ -1,6 +1,6 @@
 """The slice of the specification a piece of work serves: its next priority and the metric that measures it, found without a model.
 
-``esoi.understanding.spec_search.spec_index`` finds the records a request concerns. A task needs less than that and says it more exactly: which
+``esoi.understanding.spec_search.spec_index`` finds the specifications a request concerns. A task needs less than that and says it more exactly: which
 solution the work serves, that solution's NEXT milestone (its milestones are in priority order, so the next one is the first
 that is neither met nor archived), and the solution's authoritative metric with the command that records it. That is a
 ``SpecSlice``. It is small enough to sit in a brief, and it is what a metric before and after is taken against
@@ -8,8 +8,8 @@ that is neither met nor archived), and the solution's authoritative metric with 
 
 Nothing here calls a model and nothing guesses:
 
-  * the records are the repository's own ``esoi/`` files, found from the working folder; with no working folder, or outside a
-    repository that has records, the answer is ``None``;
+  * the specifications are the repository's own ``esoi/`` files, found from the working folder; with no working folder, or outside a
+    repository that has specifications, the answer is ``None``;
   * the solution is chosen by a ``Chooser`` (default: ``lexical_choice``, the best lexical matches of the specification index)
     and only when it is clear: the chooser is sure, or every candidate it offers belongs to one solution. An ambiguous request
     gets no slice, because a wrong metric measured with confidence is worse than none;
@@ -42,7 +42,7 @@ log = logging.getLogger("esoi.optimization.keep_metric_record.spec_slice")
 
 SLICE_TIMEOUT_SECONDS = 3.0   # the lookup is local and lexical (tens of milliseconds); a brief never waits long for it
 MILESTONE_CHARS = 280
-# Records that state intent are candidates; implementations are reached through their solution.
+# Specifications that state intent are candidates; implementations are reached through their solution.
 CANDIDATE_KINDS = ("intent", "problem", "ideal", "solution", "metric")
 LEXICAL_PICKS = 3        # how many of the best lexical matches the default chooser offers
 MIN_LEXICAL_SCORE = 12.0  # a best match scoring below this is no evidence the request concerns anything
@@ -61,7 +61,7 @@ class Milestone:
 
 @dataclass(frozen=True)
 class SpecSlice:
-    """What a task serves. ``root`` is where the records were found (never sent to a consumer: see ``to_dict``)."""
+    """What a task serves. ``root`` is where the specifications were found (never sent to a consumer: see ``to_dict``)."""
     root: str
     solution_id: str
     solution_name: str = ""
@@ -81,7 +81,7 @@ class SpecSlice:
 
 @dataclass(frozen=True)
 class Chosen:
-    """What a chooser settled on: record ids best first (the selected records, not ones brought in as links), and whether it is
+    """What a chooser settled on: specification ids best first (the selected specifications, not ones brought in as links), and whether it is
     sure of the best one."""
     ids: Tuple[str, ...] = ()
     sure: bool = False
@@ -91,7 +91,7 @@ Chooser = Callable[[str, Dict[str, Any]], Chosen]   # (request, specification in
 
 
 class SliceSource(Protocol):
-    """Where a task's slice comes from. ``None`` means there is none to give (not a repository with records, or unclear)."""
+    """Where a task's slice comes from. ``None`` means there is none to give (not a repository with specifications, or unclear)."""
 
     def slice_for(self, request: str, working_dir: Optional[str] = None) -> Optional[SpecSlice]:
         ...
@@ -174,7 +174,7 @@ def authoritative_metric(solution: Dict[str, str], metrics: Dict[str, Dict[str, 
 
 
 def nearest_root(working_dir: Optional[str]) -> Optional[Path]:
-    """The repository whose records apply to a folder: the folder of the nearest configuration at or above it. None for no
+    """The repository whose specifications apply to a folder: the folder of the nearest configuration at or above it. None for no
     folder (the process's own folder is not one: it would be a guess about where the work happens)."""
     if not working_dir:
         return None
@@ -183,7 +183,7 @@ def nearest_root(working_dir: Optional[str]) -> Optional[Path]:
 
 
 def index_of(config: Any, cache_dir: Optional[Path] = None) -> Dict[str, Any]:
-    """The specification index of the repository: rebuilt each time, or kept in ``cache_dir`` until a record file changes."""
+    """The specification index of the repository: rebuilt each time, or kept in ``cache_dir`` until a specification file changes."""
     if cache_dir is None:
         return spec_index.build(config)
     name = hashlib.sha256(str(Path(config.root).resolve()).encode()).hexdigest()[:12] + ".json"
@@ -229,16 +229,16 @@ def describe_metric(metric_id: str, working_dir: Optional[str] = None,
             return {}
         owners = [r["solution_id"] for r in loaded.every_solution() if metric_id in ids(r.get("metric_ids", ""))]
         return {"name": record.get("name", ""), "solution_id": owners[0] if len(owners) == 1 else ""}
-    except Exception:  # noqa: BLE001  an unreadable record set describes nothing
+    except Exception:  # noqa: BLE001  an unreadable specification set describes nothing
         log.debug("metric not described", exc_info=True)
         return {}
 
 
 class RepoSliceSource:
-    """The slice from the repository's ESOI records, with a time limit. Never raises.
+    """The slice from the repository's ESOI specifications, with a time limit. Never raises.
 
     ``find_root(working_dir)`` says which repository applies (default: the nearest configuration above the folder, none for no
-    folder); ``choose`` picks the records a request concerns; ``cache_dir`` keeps the index between calls."""
+    folder); ``choose`` picks the specifications a request concerns; ``cache_dir`` keeps the index between calls."""
 
     def __init__(self, timeout_seconds: float = SLICE_TIMEOUT_SECONDS, *,
                  find_root: Callable[[Optional[str]], Optional[Path]] = nearest_root, choose: Chooser = lexical_choice,
@@ -259,7 +259,7 @@ class RepoSliceSource:
         def look() -> None:
             try:
                 box["found"] = slice_from_root(request, root, self.choose, self.cache_dir)
-            except Exception:  # noqa: BLE001  a missing or odd record set means no slice, never a failed run
+            except Exception:  # noqa: BLE001  a missing or odd specification set means no slice, never a failed run
                 log.debug("no specification slice", exc_info=True)
 
         worker = threading.Thread(target=look, name="spec-slice", daemon=True)

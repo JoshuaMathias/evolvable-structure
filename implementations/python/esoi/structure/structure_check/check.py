@@ -1,7 +1,7 @@
 """Run every rule over a repository and report problems, one per line: ``RULE path: message``.
 
 ``esoi check [--strict] [--write-docs]``. Exit 0 is clean, 1 is violations. The registry is data, not code:
-``components.csv`` (placement), the intent records (``problems.csv``, ``ideals.csv``, ``solutions.csv``,
+``components.csv`` (placement), the intent specifications (``problems.csv``, ``ideals.csv``, ``solutions.csv``,
 ``implementations.csv``, ``metrics.csv``), ``waivers.csv`` (justified exceptions, each of which must still
 apply: rule S9) and the results log. The rules themselves are listed by ``esoi rules``; a repository adds its own
 through ``plugins`` in its configuration (``esoi.structure.structure_check.rules.base``).
@@ -19,7 +19,7 @@ from typing import Callable, List, Optional, Tuple
 
 from esoi.structure.intent_registry import intents
 from esoi.optimization.leaderboard import results_log
-from esoi.understanding.readable_records.interface import readme_write
+from esoi.understanding.readable_specs.interface import readme_write
 from esoi.structure.structure_check import rules
 from esoi.structure.intent_registry.template_sync import template
 from esoi.structure.intent_registry.template_sync.interface import version_note
@@ -75,7 +75,7 @@ def check_reusing(config: Config, strict: bool = False, files: Optional[List[str
                   reuse: bool = True, full: bool = False) -> Tuple[List[str], List[str], List[str], Tuple[int, int]]:
     """``check_report`` and ``(groups reused, groups in the check)``. With ``reuse`` a group whose inputs match the last check is
     replayed instead of run; ``full`` runs every group and refreshes what is remembered."""
-    with intents.session():   # the record folders are found once for the whole check (finding them globs the tree)
+    with intents.session():   # the specification folders are found once for the whole check (finding them globs the tree)
         return check_in_session(config, strict, files, for_decision, reuse, full)
 
 
@@ -128,7 +128,7 @@ def check_in_session(config: Config, strict: bool, files: Optional[List[str]], f
     return bad, list(ctx.advisory), list(ctx.stale_info), (sum(found is not None for *_, found in plan), len(plan))
 
 
-LEGACY_NOTE = ("note: this repository uses the legacy two-level layout (`overall` and detailed records); the intent layout "
+LEGACY_NOTE = ("note: this repository uses the legacy two-level layout (`overall` and detailed specifications); the intent layout "
                "makes intents folders and sub-intents subfolders. See docs/how-to/migrate-to-intents.md in the esoi "
                "repository, or run `esoi intent migrate`")
 
@@ -187,9 +187,9 @@ def write_docs(config: Config, say: Callable[[str], None] = print) -> None:
     (config.structure / "COMPONENTS.md").write_text(render_components_doc(registry.components, config.structure_dir), encoding="utf-8")
     if config.intent_mode:
         readme_write(config, registry, say=lambda text: None)
-        from esoi.understanding.readable_records.interface import diagram_write
+        from esoi.understanding.readable_specs.interface import diagram_write
         diagram_write(config, registry, say=lambda text: None)
-        from esoi.understanding.readable_records.interface import field_examples
+        from esoi.understanding.readable_specs.interface import field_examples
         from esoi.understanding.specification_correction.interface import record_sync
         field_examples.write(config, say=say)
         record_sync.sync(config, lambda: load_registry(config), "apply", say=say)

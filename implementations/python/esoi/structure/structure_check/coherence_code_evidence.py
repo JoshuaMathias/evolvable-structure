@@ -15,7 +15,7 @@ from esoi.structure.intent_registry.import_base import import_base, statement_mo
 from esoi.structure.intent_registry.parsed_source import decorator_calls, first_string, nodes_of, tree_of
 from esoi.structure.intent_registry.tables import glob_re
 from esoi.structure.structure_check.coherence_paragraph import position
-from esoi.structure.structure_check.coherence_records import ids
+from esoi.structure.structure_check.coherence_specs import ids
 
 DOCUMENT_SUFFIXES = (".md", ".markdown", ".mdx")
 SKIPPED_FOLDERS = {"node_modules", "__pycache__", "venv", "site-packages", "dist", "build"}
@@ -161,7 +161,7 @@ class Code:
                     self.region_nodes[(m, owner)].append(node)
 
     def map_modules(self, solutions, implementations) -> None:
-        """Map each solution to the modules its implementation records and ``@implementation`` declarations name."""
+        """Map each solution to the modules its implementation specifications and ``@implementation`` declarations name."""
         self.modules: Dict[str, Set[str]] = defaultdict(set)
         for row in implementations:
             module = self.module_of(artifacts.code_of(row))
@@ -351,7 +351,7 @@ class Code:
 
     def through_owned(self, user: str, module: str, used: str, used_modules: Set[str]) -> bool:
         """``user``'s part of ``module`` imports a module that only the user's component owns, and that module imports one that only
-        the used's component owns (or one the used implements in a file no other solution shares). components.csv is the record that
+        the used's component owns (or one the used implements in a file no other solution shares). components.csv is the specification that
         says whose a module is; a module owned by several solutions, a chain through someone else's module and the package
         ``__init__`` are not evidence, because there the import does not say which solution is meant."""
         mine = self.owned_by(user)

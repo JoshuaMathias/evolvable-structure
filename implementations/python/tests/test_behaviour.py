@@ -96,7 +96,7 @@ def test_the_bundled_skill_has_a_description_for_the_on_request_arm():
     assert "evolvable" in behaviour.skill_description(text).lower() or behaviour.skill_description(text)
 
 
-def test_every_recorded_good_reply_passes_and_every_bad_reply_fails():
+def test_every_speced_good_reply_passes_and_every_bad_reply_fails():
     wrong = [c["id"] for c in CASES if behaviour.regex_problems(c["good_reference"], c)
              or not behaviour.regex_problems(c["bad_reference"], c)]
     assert wrong == []

@@ -1,4 +1,4 @@
-"""The navigable-records fixture leaves no laid-out tree in the temporary folder once its process ends."""
+"""The navigable-specs fixture leaves no laid-out tree in the temporary folder once its process ends."""
 import glob
 import subprocess
 import sys

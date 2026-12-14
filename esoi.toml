@@ -50,11 +50,11 @@ allow_mailboxes = ["joshuamonkey", "joshuaamathias"]
 accepted_commits = ["e8f20a6568", "8a03b6be0e"]
 
 [records]
-# This repository keeps each solution's records beside its code (docs/reference/records-beside-code.md): the package folder holds the
+# This repository keeps each solution's specs beside its code (docs/reference/specs-beside-code.md): the package folder holds the
 # root and the four containers, and each container (understanding, structure, optimization, runtime) is a sub-intent with its own
 # intent.csv whose solutions sit in the folders of their code, up to three levels below the package (container, solution, part of a solution).
 beside_code = ["implementations/python/esoi", "implementations/python/esoi/*", "implementations/python/esoi/*/*", "implementations/python/esoi/*/*/*"]
-# The version of the intent template this repository's own records follow (`esoi version --record`).
+# The version of the intent template this repository's own specs follow (`esoi version --record`).
 template_version = 10
 
 # Opt-in rules, advisory: `esoi check --findings` lists what they find; none of it fails a check.
@@ -104,7 +104,7 @@ enabled = true
 
 # The balanced score of the structure-quality scorer's cases, fixed before any arm was scored (rule S44). Accuracy is the share of cases an arm gets
 # right; the arms are free and fast, so cost and time carry little. The seven dimension weights of the number a scorer reports for a project are in
-# implementations/python/esoi/structure/structure_quality/balance.py and in the metric record.
+# implementations/python/esoi/structure/structure_quality/balance.py and in the metric spec.
 [balance.score_structure_quality]
 weights = { accuracy = 0.7, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.05
@@ -151,9 +151,9 @@ seconds_per_case = 5
 input = 0.10
 output = 0.50
 
-# The worked examples the field-examples page quotes: records their author went through field by field (docs/reference/field-examples.md).
+# The worked examples the field-examples page quotes: specs their author went through field by field (docs/reference/field-examples.md).
 [examples]
 page = "docs/reference/field-examples.md"
 records = ["esoi", "prob-best-alternative-unknown", "ideal-review-by-metric", "esoi-optimization", "optimization", "metric-intent-owner-value-efficiency", "metric-specification-quality"]
-# Where the owner's before and after pairs are kept (esoi records corrections), beside the specification-writing records they teach.
+# Where the owner's before and after pairs are kept (esoi specs corrections), beside the specification-writing specs they teach.
 corrections = "implementations/python/esoi/understanding/specification_writing/corrections.csv"

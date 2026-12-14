@@ -1,5 +1,5 @@
 """BASELINE: the field-weighted lexical hits of the specification index, each carried to its solution, over this repository's own
-records. Zero model calls."""
+specifications. Zero model calls."""
 from pathlib import Path
 
 from esoi.understanding.solution_relevance import relevance_cases

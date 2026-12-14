@@ -521,8 +521,8 @@
  {
   "id": "SEL-017",
   "kind": "resolve",
-  "area": "a table entry with no default takes the records' selected",
-  "description": "a table entry with no default takes the records' selected",
+  "area": "a table entry with no default takes the specifications' selected",
+  "description": "a table entry with no default takes the specifications' selected",
   "args": {
    "table": {
     "pick": {
@@ -598,15 +598,15 @@
  {
   "id": "SEL-020",
   "kind": "declared",
-  "area": "declared: the project default is the records' selected",
-  "description": "declared: the project default is the records' selected",
+  "area": "declared: the project default is the specifications' selected",
+  "description": "declared: the project default is the specifications' selected",
   "args": {
    "solution": "pick",
    "registered": {
     "counter": "collections:Counter",
     "ordered": "collections:OrderedDict"
    },
-   "records_default": "ordered"
+   "specs_default": "ordered"
   },
   "expect": {
    "eq": {
@@ -627,7 +627,7 @@
     "counter": "collections:Counter",
     "ordered": "collections:OrderedDict"
    },
-   "records_default": "ordered",
+   "specs_default": "ordered",
    "deployment": "counter"
   },
   "expect": {
@@ -648,7 +648,7 @@
     "counter": "collections:Counter",
     "ordered": "collections:OrderedDict"
    },
-   "records_default": "ordered",
+   "specs_default": "ordered",
    "deployment": "counter",
    "env": "ordered"
   },
@@ -670,7 +670,7 @@
     "counter": "collections:Counter",
     "ordered": "collections:OrderedDict"
    },
-   "records_default": "ordered",
+   "specs_default": "ordered",
    "env": "ordered",
    "context": "counter"
   },
@@ -692,7 +692,7 @@
     "counter": "collections:Counter",
     "ordered": "collections:OrderedDict"
    },
-   "records_default": "ordered",
+   "specs_default": "ordered",
    "context": "counter",
    "using": "ordered"
   },
@@ -714,7 +714,7 @@
     "counter": "collections:Counter",
     "ordered": "collections:OrderedDict"
    },
-   "records_default": "ordered",
+   "specs_default": "ordered",
    "deployment": "counter",
    "env": "ordered",
    "context": "counter",
@@ -743,7 +743,7 @@
     "counter": "collections:Counter",
     "ordered": "collections:OrderedDict"
    },
-   "records_default": "ordered",
+   "specs_default": "ordered",
    "env": "ordred"
   },
   "expect": {
@@ -789,7 +789,7 @@
    "decorated": {
     "deque": "collections:deque"
    },
-   "records_default": "deque"
+   "specs_default": "deque"
   },
   "expect": {
    "eq": {
@@ -804,15 +804,15 @@
  {
   "id": "SEL-029",
   "kind": "declared",
-  "area": "declared: an implementation in a module not imported yet loads lazily from its record's filepath",
-  "description": "declared: an implementation in a module not imported yet loads lazily from its record's filepath",
+  "area": "declared: an implementation in a module not imported yet loads lazily from its specification's filepath",
+  "description": "declared: an implementation in a module not imported yet loads lazily from its specification's filepath",
   "args": {
    "solution": "pick",
    "lazy_module": {
     "name": "fromrecord",
     "source": "from esoi import implementation\n\n\n@implementation(\"SID\", \"fromrecord\")\nclass Lazy:\n    pass\n"
    },
-   "records_default": "fromrecord"
+   "specs_default": "fromrecord"
   },
   "expect": {
    "eq": {
@@ -836,7 +836,7 @@
     "ordered": "collections:OrderedDict",
     "broken": "no.such.module:Thing"
    },
-   "records_default": "counter"
+   "specs_default": "counter"
   },
   "expect": {
    "eq": {
@@ -857,7 +857,7 @@
     "ordered": "collections:OrderedDict",
     "broken": "no.such.module:Thing"
    },
-   "records_default": "counter",
+   "specs_default": "counter",
    "using": "broken"
   },
   "expect": {
@@ -878,7 +878,7 @@
     "ordered": "collections:OrderedDict"
    },
    "interface": true,
-   "records_default": "ordered",
+   "specs_default": "ordered",
    "using": " COUNTER "
   },
   "expect": {

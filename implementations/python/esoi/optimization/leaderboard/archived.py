@@ -1,16 +1,16 @@
 """Archived implementations: the ones no longer under consideration (``archived`` on ``implementations.csv``, ``records.is_archived``).
 
 The tiers refuse them, decided per solution (``tiers.resolve``). The cascade's choice, rule S10 and the stale rerun plan leave out an arm of a
-component when every implementation record naming that arm, among the solutions whose metrics run the component, is archived
-(``component_archived``); rule S33 reports a solution whose ``selected`` is archived. Records are read again whenever a record file changes."""
+component when every implementation specification naming that arm, among the solutions whose metrics run the component, is archived
+(``component_archived``); rule S33 reports a solution whose ``selected`` is archived. Specifications are read again whenever a specification file changes."""
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Dict, FrozenSet, Optional, Tuple
 
-from esoi.structure.intent_registry.records import is_archived, is_baseline
+from esoi.structure.intent_registry.specs import is_archived, is_baseline
 
-KNOWN: Dict[Tuple, FrozenSet[str]] = {}   # (project root, component, records signature) -> archived arm names
+KNOWN: Dict[Tuple, FrozenSet[str]] = {}   # (project root, component, specifications signature) -> archived arm names
 
 
 def arm_of(implementation_id: str) -> str:
@@ -18,19 +18,19 @@ def arm_of(implementation_id: str) -> str:
 
 
 def from_rows_by(rows, predicate) -> FrozenSet[str]:
-    """The arm names every one of whose implementation records satisfies ``predicate``."""
+    """The arm names every one of whose implementation specifications satisfies ``predicate``."""
     matched = {arm_of(r.get("implementation_id", "")) for r in rows if predicate(r)}
     other = {arm_of(r.get("implementation_id", "")) for r in rows if not predicate(r)}
     return frozenset(matched - other - {""})
 
 
 def from_rows(rows) -> FrozenSet[str]:
-    """The arm names every one of whose implementation records is archived."""
+    """The arm names every one of whose implementation specifications is archived."""
     return from_rows_by(rows, is_archived)
 
 
 def signature(config, name: str = "implementations.csv") -> Tuple:
-    """Each record file of that name in the project and when it changed (found afresh on every call, a few milliseconds)."""
+    """Each specification file of that name in the project and when it changed (found afresh on every call, a few milliseconds)."""
     roots = [p for p in (getattr(config, "structure", None), config.root / config.package_dir) if p and p.exists()]
     found = sorted({p for root in roots for p in root.rglob(name)})
     return tuple((str(p), p.stat().st_mtime_ns) for p in found)
@@ -45,7 +45,7 @@ def owners_of(config, loaded, component: str) -> set:
 
 
 def component_archived(config, component: str, loaded=None) -> FrozenSet[str]:
-    """The archived arm names of a component, from the records of the solutions whose metrics run it."""
+    """The archived arm names of a component, from the specifications of the solutions whose metrics run it."""
     key = (str(config.root), component, signature(config))
     if loaded is not None or key not in KNOWN:
         from esoi.structure.intent_registry import registry as registry_module
@@ -59,7 +59,7 @@ def component_archived(config, component: str, loaded=None) -> FrozenSet[str]:
 
 
 def component_baseline(config, component: str, loaded=None) -> FrozenSet[str]:
-    """The baseline arm names of a component (``records.is_baseline``), from the records of the solutions whose metrics run it: never
+    """The baseline arm names of a component (``records.is_baseline``), from the specifications of the solutions whose metrics run it: never
     computed a decision's winner or leader, though still comparable in the standings a decision is read from."""
     from esoi.structure.intent_registry import registry as registry_module
     records = loaded or registry_module.load(config)
@@ -68,7 +68,7 @@ def component_baseline(config, component: str, loaded=None) -> FrozenSet[str]:
 
 
 def archived_arms(config, loaded=None) -> FrozenSet[str]:
-    """Every archived arm name of the project (an arm is archived when every record naming it is): for the stale rerun plan and rule S33."""
+    """Every archived arm name of the project (an arm is archived when every specification naming it is): for the stale rerun plan and rule S33."""
     if loaded is None:
         from esoi.structure.intent_registry import registry as registry_module
         loaded = registry_module.load(config)

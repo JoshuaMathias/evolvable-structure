@@ -1,20 +1,20 @@
-"""Experiment records: the scope of an intent's current focused exploration (docs/reference/experiments-in-esoi.md).
+"""Experiment specifications: the scope of an intent's current focused exploration (docs/reference/experiments-in-esoi.md).
 
 An experiment is the research direction: its research question, scope, owners and period. It fixes certain things for that period,
 like a trial period before reevaluating: what is held fixed is not reopened until the reevaluation time, and is reopened then. It
-lives at the intent, in ``experiments.csv`` beside the intent's other records (an intent with no such file is valid), and may bear
-on many solutions, problems, ideals, metrics or milestones, or on none. An investigation record (``investigations.csv``) is one piece
+lives at the intent, in ``experiments.csv`` beside the intent's other specifications (an intent with no such file is valid), and may bear
+on many solutions, problems, ideals, metrics or milestones, or on none. An investigation specification (``investigations.csv``) is one piece
 of information gathering carried out to answer a question (a review of sources, a trial, an observation, an interview), inside an
 experiment or on its own; it names its experiment in ``experiment_id``, and the list of those rows is ``investigation_ids``.
 
-Everything here is advice: an incomplete or odd record is listed, never failed. Standard library only; no model call.
+Everything here is advice: an incomplete or odd specification is listed, never failed. Standard library only; no model call.
 
 Columns: ``experiment_id``, ``intent_id``, ``name``, ``research_question`` (the question or way of thinking explored; an investigation's
 own ``question`` is a sub-question of it or the same question), ``owners`` (whose attention it is for, people or roles; empty
 when it is one's own), ``status`` (planned, running, reevaluating, ended), ``starts_on``,
 ``reevaluate_time`` (a date, or a date and minute), ``reevaluate_condition`` (a condition, instead of or beside the time), ``held_fixed`` (the choices not re-decided
 for the period, ``;`` separated, each ``subject = choice`` or free text), ``in_scope``, ``outside_scope`` (for now), ``links`` (``kind:id``
-entries, kind one of ``LINK_KINDS``), ``investigation_ids``, ``learned``, ``changed`` (``kind:record id`` entries: knowledge, structure,
+entries, kind one of ``LINK_KINDS``), ``investigation_ids``, ``learned``, ``changed`` (``kind:specification id`` entries: knowledge, structure,
 priorities, milestones), ``decision`` (continue, change, end), ``next_experiment_id``.
 """
 from __future__ import annotations
@@ -49,7 +49,7 @@ def parts(cell: str) -> List[str]:
 
 
 def rows(config) -> List[Dict[str, str]]:
-    """Every row of every ``experiments.csv`` in the records folders."""
+    """Every row of every ``experiments.csv`` in the specification folders."""
     return [r for _, folder in intents.folders(config) for r in read_csv(folder / FILE)]
 
 
@@ -101,7 +101,7 @@ def row_problems(row: Mapping[str, str]) -> List[str]:
             out.append(f"link {entry!r} reads `kind:id`, kind one of {', '.join(LINK_KINDS)}")
     for entry in parts(row.get("changed", "")):
         if entry.partition(":")[0].strip() not in CHANGED_KINDS or not entry.partition(":")[2].strip():
-            out.append(f"changed entry {entry!r} reads `kind:record id`, kind one of {', '.join(CHANGED_KINDS)}")
+            out.append(f"changed entry {entry!r} reads `kind:specification id`, kind one of {', '.join(CHANGED_KINDS)}")
     if (row.get("priority") or "").strip() and (to_int(row.get("priority", "")) or 0) < 1:
         out.append("priority is a whole number from 1 (first)")
     start, end = as_date(row.get("starts_on", "")), as_date(row.get("reevaluate_time", ""))
@@ -111,7 +111,7 @@ def row_problems(row: Mapping[str, str]) -> List[str]:
 
 
 def advice(config, on: Optional[datetime.date] = None) -> List[Tuple[str, str]]:
-    """``(key, advice)`` for record gaps, a reevaluation due, investigations that do not exist, and running experiments of one person that
+    """``(key, advice)`` for specification gaps, a reevaluation due, investigations that do not exist, and running experiments of one person that
     fix different choices for the same subject."""
     from esoi.understanding.solution_consideration import investigations
     on = on or datetime.date.today()

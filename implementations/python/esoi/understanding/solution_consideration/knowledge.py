@@ -1,5 +1,5 @@
-"""Knowledge records: one row per piece of knowledge a solution's definition or implementations rest on, kept in ``knowledge.csv`` in a
-records folder beside ``problems.csv`` and linked to any number of solutions.
+"""Knowledge specifications: one row per piece of knowledge a solution's definition or implementations rest on, kept in ``knowledge.csv`` in a
+specifications folder beside ``problems.csv`` and linked to any number of solutions.
 
 Which knowledge bears on a pass depends on the situation, so a solution's prompt does not write all of it: by default the prompt is the
 solution's stable part, and its knowledge items come back beside it as candidates for the caller's own context retrieval (each can
@@ -8,12 +8,12 @@ source and recency, contradicted ones labelled. Nothing is capped by a count: wh
 
 Columns: ``knowledge_id``, ``claim`` (one sentence), ``kind`` (assumption, best guess, evidence, theory, perspective, lesson), ``source``,
 ``solution_ids`` (``;``-separated), ``status`` (active, superseded, contradicted, expired), ``status_by`` (what superseded or contradicted
-it), ``recorded`` and ``expiration`` (``YYYY-MM-DD``), and ``investigation_id`` (optional: the investigation record, ``investigations.py``, that found it). A source is written as one of:
+it), ``recorded`` and ``expiration`` (``YYYY-MM-DD``), and ``investigation_id`` (optional: the investigation specification, ``investigations.py``, that found it). A source is written as one of:
 
     result:<component>/<arm>@<date>        a row of the results log
     url:<address> grade <A-D>              public evidence, graded
     person:<who>, <date>: "<their words>"  a person's words
-    mistake:<record id>                    a mistake that taught it
+    mistake:<specification id>                    a mistake that taught it
     anything else                          a free source (weakest)
 
 A solution whose ``knowledge`` cell is still free text has its sentences read as items too (source ``the solution's knowledge field``),
@@ -90,7 +90,7 @@ def item_of(row: Mapping[str, str], on: datetime.date) -> Dict[str, Any]:
 
 
 def rows(config) -> List[Dict[str, str]]:
-    """Every row of every ``knowledge.csv`` in the records folders, each with the folder it is in (``folder``)."""
+    """Every row of every ``knowledge.csv`` in the specification folders, each with the folder it is in (``folder``)."""
     out = []
     for _, folder in intents.folders(config):
         for row in read_csv(folder / FILE):
@@ -171,7 +171,7 @@ def select(found: Sequence[Mapping[str, Any]], task: str) -> List[Mapping[str, A
 
 
 def folder_of(config, sid: str) -> Path:
-    """The records folder whose ``solutions.csv`` holds ``sid`` (the structure folder when none does)."""
+    """The specifications folder whose ``solutions.csv`` holds ``sid`` (the structure folder when none does)."""
     for _, folder in intents.folders(config):
         if any(r.get("solution_id") == sid for r in read_csv(folder / "solutions.csv")):
             return folder
@@ -180,7 +180,7 @@ def folder_of(config, sid: str) -> Path:
 
 def add(config, item: Mapping[str, Any]) -> Tuple[str, bool]:
     """Write one knowledge item, ensure-one: an item with the same ``knowledge_id``, else the same claim and solutions, is kept as it is.
-    Returns ``(knowledge_id, created)``. The item goes to the records folder of its first solution."""
+    Returns ``(knowledge_id, created)``. The item goes to the specifications folder of its first solution."""
     solutions = list(item.get("solution_ids") or []) if not isinstance(item.get("solution_ids"), str) else ids(item["solution_ids"])
     if not solutions or not (item.get("claim") or "").strip() or not (item.get("source") or "").strip():
         raise ValueError("a knowledge item needs a claim, a source and at least one solution id")

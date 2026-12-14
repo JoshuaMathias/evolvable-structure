@@ -34,5 +34,5 @@ def run(ctx: Context) -> List[str]:
     return []
 
 
-READS = frozenset({"records", "config"})   # artifacts: implementation records only
+READS = frozenset({"records", "config"})   # artifacts: implementation specifications only
 GROUP = RuleGroup(SUMMARIES, run, reads=READS)

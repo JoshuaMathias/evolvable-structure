@@ -1,6 +1,6 @@
 """CURRENT: the live selector. ``esoi.runtime.implementation_selection.select.Selector`` over a table of standard-library classes, and ``esoi.runtime.implementation_selection.declare`` (the
 declared layer: decorators, registration, and the cascade of per call, context, environment, deployment and project
-default) over a throwaway project folder whose records hold the project default. Zero model calls."""
+default) over a throwaway project folder whose specifications hold the project default. Zero model calls."""
 import contextlib
 import importlib
 import itertools
@@ -39,7 +39,7 @@ def project_folder(root, sid, args, tag):
     (root / "esoi.toml").write_text("\n".join(lines) + "\n")
     (root / "specs").mkdir()
     tables.write_csv(root / "specs" / "solutions.csv", ["solution_id", "selected", "implementations"],
-                     [{"solution_id": sid, "selected": args.get("records_default", ""), "implementations": ""}])
+                     [{"solution_id": sid, "selected": args.get("specs_default", ""), "implementations": ""}])
     rows = []
     lazy = args.get("lazy_module")
     if lazy:

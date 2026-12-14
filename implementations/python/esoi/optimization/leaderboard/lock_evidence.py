@@ -12,7 +12,7 @@ from esoi.structure.intent_registry import registry as registry_module
 
 def attach_evidence(config: Any, snapshot: Dict[str, Any]) -> None:
     """Add to each solution of a snapshot the ``evidence`` (``verdict``, ``detail``, ``p``) the results log gives it, which ``esoi lock`` records beside the arm it locks."""
-    for sid, found in records_evidence(config).items():
+    for sid, found in specs_evidence(config).items():
         if sid in snapshot:
             snapshot[sid]["evidence"] = found
 
@@ -28,8 +28,8 @@ def incumbent_p_values(config: Any, loaded: Any, row: Dict[str, str], results: D
     return [d.p_incumbent for d in decided if d.p_incumbent is not None]
 
 
-def records_evidence(config: Any, loaded: Any = None) -> Dict[str, Dict[str, Any]]:
-    """``{solution_id: {"verdict", "detail", "p"}}`` from the records and the results log of ``config`` (an ``esoi.structure.intent_registry.config.Config``):
+def specs_evidence(config: Any, loaded: Any = None) -> Dict[str, Dict[str, Any]]:
+    """``{solution_id: {"verdict", "detail", "p"}}`` from the specifications and the results log of ``config`` (an ``esoi.structure.intent_registry.config.Config``):
     the leaderboard's verdict on each evaluated solution's selected arm, and the smallest Holm-adjusted p-value that the selected
     arm is better than a rival (``None`` when no test was possible). Solutions with no results are left out."""
     loaded = loaded or registry_module.load(config)

@@ -1,6 +1,6 @@
-"""Find one record by its id and change it: the one place that locates a row across the intent tree and writes a row.
+"""Find one specification by its id and change it: the one place that locates a row across the intent tree and writes a row.
 
-A record lives once, in one folder of the tree (the structure folder, an intent folder, or a folder beside the code). ``locate`` says which
+A specification lives once, in one folder of the tree (the structure folder, an intent folder, or a folder beside the code). ``locate`` says which
 file and which row hold an id, an intent id included. ``edit_row`` and ``add_row`` are the only writers of one row: they read the file,
 change only the cells asked for, and write it back, so every other cell of the file stays as it was. ``set_fields`` is the checked
 form a person's command uses (an unknown field is refused with the valid ones). ``promote`` and ``admit`` write through these functions
@@ -16,17 +16,17 @@ from typing import Dict, List, Optional, Tuple
 
 from esoi.structure.intent_registry import authorship, intents
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.records import FILES, HUMAN_COLUMN, REVIEW_COLUMN
+from esoi.structure.intent_registry.specs import FILES, HUMAN_COLUMN, REVIEW_COLUMN
 from esoi.structure.intent_registry.tables import SEP, ids, read_csv, read_header, write_csv
 
 Row = Dict[str, str]
 INTENT_KEY = ("intent.csv", "intent_id")
-KINDS: Dict[str, Tuple[str, str]] = {"intent": INTENT_KEY, **FILES}   # kind of record -> (file name, key column)
+KINDS: Dict[str, Tuple[str, str]] = {"intent": INTENT_KEY, **FILES}   # kind of specification -> (file name, key column)
 
 
 @dataclass(frozen=True)
 class Located:
-    """Where a record is: its kind, its id, the folder and file that hold it, and the row as it is now."""
+    """Where a specification is: its kind, its id, the folder and file that hold it, and the row as it is now."""
     ident: str
     kind: str
     folder: Path
@@ -41,11 +41,11 @@ class Located:
 
 
 class UnknownField(ValueError):
-    """A field name the record's file does not have; the message lists the valid ones."""
+    """A field name the specification's file does not have; the message lists the valid ones."""
 
 
 def locate(config: Config, ident: str) -> Optional[Located]:
-    """The file and row that hold the record ``ident`` (a problem, ideal, solution, implementation, metric or intent id), or None."""
+    """The file and row that hold the specification ``ident`` (a problem, ideal, solution, implementation, metric or intent id), or None."""
     ident = ident.strip()
     for _, folder in intents.folders(config):
         for kind, (name, key) in KINDS.items():
@@ -80,7 +80,7 @@ def add_row(folder: Path, name: str, header_if_new: List[str], row: Row, after: 
 
 
 def valid_fields(found: Located, template=None) -> List[str]:
-    """The fields of a record that may be set: every column of its file but the id, and (with the template) the edge columns of its link columns."""
+    """The fields of a specification that may be set: every column of its file but the id, and (with the template) the edge columns of its link columns."""
     from esoi.structure.intent_registry import edges
     columns = [c for c in found.header if c not in (found.key, HUMAN_COLUMN)]
     if template is None:
@@ -113,12 +113,12 @@ def write_changes(config: Config, found: Located, changes: Dict[str, str], by: s
 
 
 def set_fields(config: Config, ident: str, changes: Dict[str, object], by: str = "", replace_human: bool = False) -> Tuple[Located, Dict[str, Tuple[str, str]]]:
-    """Change fields of one record wherever its row lives. ``changes`` maps field to a text or a list (a ``;`` list in the cell). Returns the
-    record and ``{field: (old, new)}`` of the cells that changed. Raises ``KeyError`` when no record has the id and ``UnknownField`` when a field is not one of its file's columns.
+    """Change fields of one specification wherever its row lives. ``changes`` maps field to a text or a list (a ``;`` list in the cell). Returns the
+    specification and ``{field: (old, new)}`` of the cells that changed. Raises ``KeyError`` when no specification has the id and ``UnknownField`` when a field is not one of its file's columns.
     ``by`` (``person`` or ``ai``) also writes the file's ``reviewed_by`` mark when the file has one."""
     found = locate(config, ident)
     if found is None:
-        raise KeyError(f"no record has the id {ident!r} (try `esoi spec find TEXT`)")
+        raise KeyError(f"no specification has the id {ident!r} (try `esoi spec find TEXT`)")
     from esoi.structure.intent_registry.template_sync.template import load_for
     allowed = valid_fields(found, load_for(config))
     wrong = [f for f in changes if f not in allowed]
@@ -151,7 +151,7 @@ ID_PREFIX = {"problem": "prob-", "ideal": "ideal-", "metric": "metric-", "soluti
 
 
 def new_id(kind: str, row: Row, taken) -> str:
-    """The id a new record gets, in the naming form of its kind: ``prob-<name>``, ``ideal-<name>``, ``metric-<name>``, a solution's name, an
+    """The id a new specification gets, in the naming form of its kind: ``prob-<name>``, ``ideal-<name>``, ``metric-<name>``, a solution's name, an
     implementation's ``<solution id>:<name>``; ``-2``, ``-3`` when that id is taken."""
     name = re.sub(r"[^0-9a-z]+", "-", (row.get("name") or row.get("description") or "").lower()).strip("-")[:60].strip("-")
     base = f"{row.get('solution_id', '').strip()}:{name}" if kind == "implementation" else ID_PREFIX[kind] + name

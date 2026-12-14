@@ -8,7 +8,7 @@ from esoi.structure.intent_registry import config, tables
 from esoi.structure.structure_check import check, rules
 from esoi.structure.structure_check.rules import group_cache
 
-from test_entry_rules import project, rewrite  # noqa: F401  (the fixture and the record editor)
+from test_entry_rules import project, rewrite  # noqa: F401  (the fixture and the specification editor)
 
 
 def run(root, reuse, full=False):
@@ -63,25 +63,25 @@ def test_the_cli_says_when_groups_were_reused_and_full_runs_them_all(project):
     assert [l for l in again if "rule groups unchanged" not in l] == full
 
 
-def test_a_changed_module_leaves_the_records_only_group_alone_and_a_changed_record_reruns_every_group_that_reads_records(project):
+def test_a_changed_module_leaves_the_specs_only_group_alone_and_a_changed_record_reruns_every_group_that_reads_records(project):
     run(project, True)
     path = project / "demo" / "greet.py"
     path.write_text(path.read_text() + "\nEXTRA = 1\n")
-    assert same_as_full(project) >= 1   # the wording group reads records and configuration only
+    assert same_as_full(project) >= 1   # the wording group reads specifications and configuration only
     rewrite(project / "esoi" / "problems.csv", lambda r: r.update(name=r.get("name", "") + " again"))
-    assert same_as_full(project) == 0   # every group that is not always run reads the records
+    assert same_as_full(project) == 0   # every group that is not always run reads the specifications
 
 
-@pytest.mark.parametrize("change", ["record_prose", "add_and_remove_record", "python_body", "unowned_python_file", "doc_page", "stale_generated_page",
+@pytest.mark.parametrize("change", ["spec_prose", "add_and_remove_spec", "python_body", "unowned_python_file", "doc_page", "stale_generated_page",
                                     "results_row", "rating", "waiver", "configuration", "commit_and_dirty_tree"])
 def test_the_cached_check_equals_the_full_check_after(project, change):
     root = project
     subprocess.run(["git", "init", "-q"], cwd=root, check=True, capture_output=True)
     commit(root, "start")
     same_as_full(root)
-    if change == "record_prose":
+    if change == "spec_prose":
         rewrite(root / "esoi" / "solutions.csv", lambda r: r.update(name=r.get("name", "") + " reworded"))
-    elif change == "add_and_remove_record":
+    elif change == "add_and_remove_spec":
         path = root / "esoi" / "problems.csv"
         rows, cols = tables.read_csv(path), tables.read_header(path)
         tables.write_csv(path, cols, rows + [{**{c: "" for c in cols}, "problem_id": "extra-problem", "name": "Extra"}])

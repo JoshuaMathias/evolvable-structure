@@ -1,10 +1,10 @@
-"""The specification-quality scale and root metric: any record of the registry is rated at tier 1 and the rating counts while the record is unchanged."""
+"""The specification-quality scale and root metric: any specification of the registry is rated at tier 1 and the rating counts while the specification is unchanged."""
 from pathlib import Path
 
 import pytest
 
 from esoi.optimization.leaderboard import rating_scale, tier_one
-from esoi.structure.intent_registry import records, registry, tables
+from esoi.structure.intent_registry import specs, registry, tables
 from esoi.understanding.specification_writing import interface
 
 METRIC = interface.METRIC_ID
@@ -49,16 +49,16 @@ def test_the_scale_parses_and_its_questions_name_this_repositorys_own_records():
     assert "exact specification" in scale.questions[2][0].lower()
 
 
-def test_a_record_of_any_type_can_be_briefed_and_rated(spec_cfg):
+def test_a_spec_of_any_type_can_be_briefed_and_rated(spec_cfg):
     cfg = spec_cfg
     loaded = registry.load(cfg)
     ids = dict(problem=loaded.problems[0]["problem_id"], ideal=loaded.ideals[0]["ideal_id"], solution=loaded.solutions[0]["solution_id"],
                metric=loaded.metrics[0]["metric_id"], implementation=an_implementation_id(cfg))
-    for entity, record_id in ids.items():
-        assert record_id in interface.brief(cfg, record_id) and f"Rated record ({entity})" in interface.brief(cfg, record_id)
-        row = interface.rate(cfg, record_id, levels(cfg, 0.75))
-        assert row["impl"] == record_id and row["score"] == "0.75"
-        assert interface.passes(cfg, record_id) == (True, "")
+    for entity, spec_id in ids.items():
+        assert spec_id in interface.brief(cfg, spec_id) and f"Rated specification ({entity})" in interface.brief(cfg, spec_id)
+        row = interface.rate(cfg, spec_id, levels(cfg, 0.75))
+        assert row["impl"] == spec_id and row["score"] == "0.75"
+        assert interface.passes(cfg, spec_id) == (True, "")
 
 
 def test_a_rating_passes_at_the_pass_level_and_fails_on_the_floor(spec_cfg):
@@ -105,9 +105,9 @@ def test_the_brief_holds_the_owners_words_the_links_and_the_template_questions(s
     text = interface.brief(cfg, solution, owner_words="I want every greeting to use the person's own name.")
     assert "The owner's own words\nI want every greeting" in text
     assert "The owner's own words\nnone given" in interface.brief(cfg, solution)
-    assert "the reason quotes the words in the rated record that hold it at its level" in text
+    assert "the reason quotes the words in the rated specification that hold it at its level" in text
     assert "Connected problem" in text or "Connected ideal" in text
-    for row in records.load_template()["solution"]:
+    for row in specs.load_template()["solution"]:
         if row["group"] == "specify":
             assert row["question"] in text
     assert "Questions (weight):" in text and "Levels (each describes" in text

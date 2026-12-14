@@ -1,5 +1,5 @@
 """Admission of a technology that does not fit (goal: the structure accommodates a newly found technology, or says exactly which
-justified change it needs). Three worked examples run through `esoi admit`, `esoi records sync`, `esoi select`, `esoi lock` and
+justified change it needs). Three worked examples run through `esoi admit`, `esoi specs sync`, `esoi select`, `esoi lock` and
 `esoi leaderboard` over the scaffolded repository; docs/how-to/admit-a-technology-that-does-not-fit.md describes them."""
 import json
 import os
@@ -83,7 +83,7 @@ def rows(repo, name):
 
 
 def structural(repo, capsys):
-    """The lines `esoi check` reports that are neither the text only a person writes (R2 and R3 on a new record) nor a generated page
+    """The lines `esoi check` reports that are neither the text only a person writes (R2 and R3 on a new specification) nor a generated page
     that `esoi check --write-docs` rewrites (S8 READMEs and diagrams, S17 tracker, S39 diagram)."""
     capsys.readouterr()
     run(repo, "check")

@@ -24,7 +24,7 @@ class WhenMetricsAreRun(Protocol):
 
 @implementation("when-metrics-are-run", "on-a-decision")
 class OnADecision:
-    """The policy page beside the records: a changed file informs, and a metric runs when a decision needs its result."""
+    """The policy page beside the specifications: a changed file informs, and a metric runs when a decision needs its result."""
 
     def describe(self, project: str) -> Dict[str, int]:
         cfg, found = load_project(project)

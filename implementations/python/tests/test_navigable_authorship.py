@@ -1,4 +1,4 @@
-"""The authorship check of the navigable_records scorer: the page that names a solution is marked with the library it is adopted from."""
+"""The authorship check of the navigable_specs scorer: the page that names a solution is marked with the library it is adopted from."""
 import importlib
 import sys
 from pathlib import Path
@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "evaluation" / "components")]
-score = importlib.import_module("navigable_records.score")
+score = importlib.import_module("navigable_specs.score")
 
 
 def page(tmp_path, text):
@@ -34,6 +34,6 @@ def test_authorship_holds_only_when_the_marks_match_the_references(tmp_path, mon
     monkeypatch.setattr(score, "references", lambda cfg, loaded: (refs, []))
     assert score.authorship(None, None, tmp_path, folder, "finder") and score.authorship(None, None, tmp_path, folder, "own")
     monkeypatch.setattr(score, "references", lambda cfg, loaded: ([], []))
-    assert not score.authorship(None, None, tmp_path, folder, "finder")   # marked as adopted but the records say it is its own
+    assert not score.authorship(None, None, tmp_path, folder, "finder")   # marked as adopted but the specifications say it is its own
     monkeypatch.setattr(score, "references", lambda cfg, loaded: (refs + [SimpleNamespace(library="x", local_id="own")], []))
-    assert not score.authorship(None, None, tmp_path, folder, "own")      # adopted in the records but the page does not say so
+    assert not score.authorship(None, None, tmp_path, folder, "own")      # adopted in the specifications but the page does not say so

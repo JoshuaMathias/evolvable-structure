@@ -7,7 +7,7 @@ calls it at two points, in code, with no model:
   ``begin``   before the first attempt: the slice of the specification the work serves (``esoi.optimization.keep_metric_record.spec_slice``) becomes a short
               NEXT PRIORITY block for the brief, and when the iteration ``measures`` it reads the metric (``esoi.optimization.keep_metric_record.metric_meter``)
               and writes the ``measured`` ``before`` row. That reading is bounded and announced: it never holds the work back
-              for longer than its budget, and with no slice (no records, no folder) nothing is read and nothing waits.
+              for longer than its budget, and with no slice (no specifications, no folder) nothing is read and nothing waits.
   ``finish``  after the last attempt: it reads the metric again (``after``, by the meters that read the tree as it is now,
               never a recorded row), reconciles the ledger's rows (``esoi.optimization.keep_metric_record.metric_results.reconcile``) and returns them.
 

@@ -1,7 +1,7 @@
 """Solution coherence of every intent, model-free: the first cascade stage of `metric-solution-coherence`, and rule S38.
 
 Run as ``python3 -m esoi.structure.structure_check.coherence [root] [--json] [--gate] [--pairs]`` from a project. Standard library plus esoi's own config,
-intent discovery and records. It reads the records and the package's Python source; it runs nothing and calls no model.
+intent discovery and specifications. It reads the specifications and the package's Python source; it runs nothing and calls no model.
 
 The hierarchy is the ``uses_solution_ids`` of each solution's SELECTED implementation (the composition that runs; a rival's
 uses are an alternative, not the structure). Per intent folder:
@@ -71,7 +71,7 @@ from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.structure.structure_check.coherence_code_evidence import Code
 from esoi.structure.structure_check.coherence_diagram import diagram_agreement
 from esoi.structure.structure_check.coherence_paragraph import SOLUTION_NAMES, check_paragraph
-from esoi.structure.structure_check.coherence_records import ids, selected_record
+from esoi.structure.structure_check.coherence_specs import ids, selected_spec
 from esoi.structure.intent_registry.tables import read_csv
 
 DEFAULTS = {"max_fan_out": 9, "max_depth": 4, "code_floor": 1.0, "coverage_floor": 0.0, "min_lift": 1.0}
@@ -114,7 +114,7 @@ class Hierarchy:
 
 
 def load_hierarchy(cfg) -> Hierarchy:
-    """Read the records of every intent folder and the code evidence over them; the solution names feed the paragraph check."""
+    """Read the specifications of every intent folder and the code evidence over them; the solution names feed the paragraph check."""
     every_solution: Dict[str, Dict[str, str]] = {}
     every_impl: List[Dict[str, str]] = []
     home: Dict[str, str] = {}
@@ -126,7 +126,7 @@ def load_hierarchy(cfg) -> Hierarchy:
     every_impl += esoi_sub_intents.implementation_rows(esoi_intents.discover(cfg), [dict(r, intent_id=home[k]) for k, r in every_solution.items()], load_for(cfg))
     SOLUTION_NAMES.clear()
     SOLUTION_NAMES.update({sid: r.get("name", "") for sid, r in every_solution.items()})
-    selected = {sid: selected_record(sid, r, every_impl) for sid, r in every_solution.items()}
+    selected = {sid: selected_spec(sid, r, every_impl) for sid, r in every_solution.items()}
     uses = {sid: [t for t in ids(rec.get("uses_solution_ids", "")) if t != sid] for sid, rec in selected.items()}
     components = [r for _, folder in esoi_intents.folders(cfg) for r in read_csv(folder / "components.csv")]
     return Hierarchy(cfg, every_solution, every_impl, home, uses, Code(cfg, every_solution, every_impl, selected, components))
@@ -231,7 +231,7 @@ def diagram_problems(h: Hierarchy, intent, mine: List[str], problems: Dict[str, 
 def diagram_page_problem(h: Hierarchy, intent) -> str:
     """Why the intent's diagram page is not current, or an empty string when it is."""
     try:
-        from esoi.understanding.readable_records.interface import diagram_FILE, diagram_render
+        from esoi.understanding.readable_specs.interface import diagram_FILE, diagram_render
         from esoi.structure.intent_registry.registry import load as load_registry
         page = intent.folder / diagram_FILE
         want_text = diagram_render(load_registry(h.cfg), intent)

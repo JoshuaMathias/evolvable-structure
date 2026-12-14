@@ -1,6 +1,6 @@
 # Names and ids: the name leads, the id is the handle
 
-Every record of ESOI has an `id` and most have a `name`. They do different jobs.
+Every spec of ESOI has an `id` and most have a `name`. They do different jobs.
 
 | | Job | Example |
 |---|---|---|
@@ -18,10 +18,10 @@ Every record of ESOI has an `id` and most have a `name`. They do different jobs.
   (a whole phrase, any case, any spacing) as well as by its id. A name that appears only inside the longer name of another solution
   (`Mind` inside `Mind and body`) names the longer one. Ids are optional in the paragraph.
 - **Command-line output** that a person reads (the leaderboard's "by solution" lines, the evidence table) says `Name (id)`. Where a
-  command needs copy-paste (`esoi run <component> --impl <arm>`, a waiver key, a finding's record id) the exact id is printed, because
+  command needs copy-paste (`esoi run <component> --impl <arm>`, a waiver key, a finding's spec id) the exact id is printed, because
   the id is the argument.
 
-## Which records have a name
+## Which specs have a name
 
 Intents, solutions, implementations, metrics and ideals have a `name` in the template. **Problems** and **components** have one in the
 standard too, as a short human label, because a problem's sentence and a component's role are long: `problems.csv` and `components.csv`
@@ -30,12 +30,12 @@ sentence with the id after it, never the id first. A selected implementation is 
 
 ## Rule S46
 
-Advisory, never a failure: a record's `name` that is missing, equals its own id (or the arm part of an implementation id), is the id
+Advisory, never a failure: a spec's `name` that is missing, equals its own id (or the arm part of an implementation id), is the id
 plus a suffix or after a colon (`mind: core`), or is written kebab-case or snake_case (`card_store`) is a handle, not a name. The fix
-is to write the human name. Waive as the record id.
+is to write the human name. Waive as the spec id.
 
 ## Where this is not yet true
 
 Ids still print where they are the argument or the only identifier: the leaderboard's component and arm lines (`card_store (selected:
 local_card_store)`, which are folder and file names for `esoi run`), finding keys for waivers, `uses_solution_ids`, and sheet tabs of the
-tracker. A record with no name is shown by its id.
+tracker. A spec with no name is shown by its id.

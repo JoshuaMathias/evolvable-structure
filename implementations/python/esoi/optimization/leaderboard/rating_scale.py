@@ -36,7 +36,7 @@ values stay comparable and no description written for one rating is applied to a
 
 The same parts can be rows of a CSV (``value,meaning``: ``construct``, ``object``, ... or a number). ``default`` is ESOI's scale for a
 "How likely would ..." question about an implementation's specification (``DEFAULT_SPEC``); ``metric-fit`` is the scale for a metric's metric
-(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification record (``SPECIFICATION_QUALITY_SPEC``). A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
+(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification (``SPECIFICATION_QUALITY_SPEC``). A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
 
 How many levels: the fewest that separate the implementations selection must choose between (the owner, 2026-12-12). Too few and
 implementations that differ share a level; too many and the levels claim a precision no rater applies reliably. ``ties`` finds the first in the
@@ -67,7 +67,7 @@ DEFAULT_SPEC = (
     "construct: how likely the implementation brings about the whole of what the question names (the metric's purpose, a problem solved or "
     "an ideal reached) for the solution it implements, judged by how fully its specification provides for it; "
     "object: one implementation of the solution, as its specification describes it, before it is built or run; "
-    "domain: the records the brief shows (the intent, the solution with its problems and ideals, the record rated, the metric), and not results, "
+    "domain: the specifications the brief shows (the intent, the solution with its problems and ideals, the specification rated, the metric), and not results, "
     "code, run status or anything outside the brief; "
     "levels because: five levels separate what changes which implementation is worth building first: nothing provided, a part provided, a "
     "plausible whole with a major part open, a concrete whole with details open, and a concrete whole with its working shown, and a finer split "
@@ -78,13 +78,13 @@ DEFAULT_SPEC = (
     "0.5 means its specification gives a plausible mechanism for what the question names, but a major part of it is left open; "
     "0.75 means its specification gives a concrete mechanism for every part of what the question names, and only details are left open; "
     "1 means its specification gives a concrete mechanism for every part of what the question names and shows, within the domain, why it works; "
-    "n/a means the records in the domain say too little about what the question names to judge it")
+    "n/a means the specifications in the domain say too little about what the question names to judge it")
 
 METRIC_FIT_SPEC = (
     "construct: how validly the metric measures what its solution needs: the whole of the solution's purpose covered, resistant to being won "
     "without doing the job, and on cases like the ones the solution meets; "
     "object: one metric record, with its cascade, cases, case sources and the status of its stages; "
-    "domain: the metric record, its solution's records, its cascade and the recorded status and counts of its runs, and not the implementations' "
+    "domain: the metric record, its solution's specifications, its cascade and the recorded status and counts of its runs, and not the implementations' "
     "code or anything outside the brief; "
     "levels because: four levels separate what changes whether a metric can be trusted to choose, each boundary one test: whether its design "
     "measures what the solution needs at all, whether it measures all of it and closes the ways to win without the job, and whether runs on "
@@ -98,7 +98,7 @@ METRIC_FIT_SPEC = (
     "are not representative); "
     "1 means its design measures the whole of what its solution needs and closes the ways to score well without doing the job, and recorded "
     "runs on cases representative of the ones the solution meets show it working; "
-    "n/a means the records in the domain say too little about the metric to judge it; "
+    "n/a means the specifications in the domain say too little about the metric to judge it; "
     "questions: How validly does the metric measure what its solution needs (its purpose covered, resistant to being won without doing the "
     "job, on cases like the ones the solution meets)? = 1; "
     "weights because: one question, because each level already describes the whole of validity, and a metric weak on any one facet chooses "
@@ -107,16 +107,16 @@ METRIC_FIT_SPEC = (
 
 SPECIFICATION_QUALITY_SPEC = (
     "construct: how fully the specification has the quality the question asks for; "
-    "object: one specification record of any type (intent, problem, ideal, solution, implementation or metric), before anything is built, chosen or measured from it; "
-    "domain: the record, the records it connects to, the template's prompt for each of its fields, the skill's principles (which decide what is worth specifying and where to stop) and the owner's own words where the brief shows them, and not code, results or anything outside the brief; "
+    "object: one specification of any type (intent, problem, ideal, solution, implementation or metric), before anything is built, chosen or measured from it; "
+    "domain: the specification, the specifications it connects to, the template's prompt for each of its fields, the skill's principles (which decide what is worth specifying and where to stop) and the owner's own words where the brief shows them, and not code, results or anything outside the brief; "
     "levels because: five levels separate what the writer does next: start again from the owner's words, rework most of it, mend the part that falls short, fix what the reasons name and build on it, or leave it alone, and a finer split is a precision a reading does not support; "
     "direction: higher is better; "
     "0 (Absent) means it lacks the quality the question asks for, or works against it; "
     "0.25 (Slight) means it has the quality only in small part; "
-    "0.5 (Partial) means it has the quality in most of the record, and the rest falls short in a way likely to affect readers; "
+    "0.5 (Partial) means it has the quality in most of the specification, and the rest falls short in a way likely to affect readers; "
     "0.75 (Sound) means it has the quality throughout, and what remains to improve is unlikely to affect readers; "
     "1 (Full) means it has the quality throughout, and nothing remains to improve; "
-    "n/a (Unknown) means neither the owner's words nor the records it connects to say what is meant for this record; "
+    "n/a (Unknown) means neither the owner's words nor the specifications it connects to say what is meant for this specification; "
     "questions: How likely would the specification achieve the purpose of this metric with a scientist's precision: does each field "
     "answer its template prompt with all the intent owner means, and nothing the intent owner did not mean? = 0.5, "
     "How likely would the specification solve this problem (intent lost in its specification) with a poet's efficiency: "
@@ -151,7 +151,7 @@ SPECIFICATION_QUALITY_SPEC = (
     "pass: 0.75; floor: 0.75")
 
 DEFAULT_QUESTIONS_BECAUSE = ("the purpose question carries half the weight because the metric's purpose is what selection serves; the other "
-                             "half is shared equally by the solution's problems and ideals, which no record ranks against each other")
+                             "half is shared equally by the solution's problems and ideals, which no specification ranks against each other")
 NAMED = {DEFAULT_NAME: DEFAULT_SPEC, METRIC_FIT_NAME: METRIC_FIT_SPEC, SPECIFICATION_QUALITY_NAME: SPECIFICATION_QUALITY_SPEC}
 
 

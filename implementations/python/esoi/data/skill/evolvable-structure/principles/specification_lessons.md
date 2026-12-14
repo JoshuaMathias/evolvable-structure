@@ -1,8 +1,8 @@
 # Specification lessons
 
-Read this before you write or rewrite any field of a specification, and before you propose wording to its owner. Each lesson was drawn from corrections its owner made to AI-written fields; each is followed by a before -> after pair quoted from the repository's `corrections.csv` (`esoi records corrections`). The pairs show the level of care to match, not words to copy. The writing brief reads the lessons from this file and shows the ones that bear on the field being written.
+Read this before you write or rewrite any field of a specification, and before you propose wording to its owner. Each lesson was drawn from corrections its owner made to AI-written fields; each is followed by a before -> after pair quoted from the repository's `corrections.csv` (`esoi specs corrections`). The pairs show the level of care to match, not words to copy. The writing brief reads the lessons from this file and shows the ones that bear on the field being written.
 
-A new correction goes in the corrections data automatically when a person changes a field over earlier text (`esoi records set --by person`, `edit`, `apply`); when a pattern shows across several, add or sharpen a lesson here.
+A new correction goes in the corrections data automatically when a person changes a field over earlier text (`esoi specs set --by person`, `edit`, `apply`); when a pattern shows across several, add or sharpen a lesson here.
 
 1. Write at the level of the intent, in the intent owner's terms. A specification says what is meant, not how the current code does it. Mechanics, tools and product names belong in an implementation's artifacts.
    - `prob-best-alternative-unknown` description: "Most parts of a system can be done several ways (a model tier, a router, a retrieval method), and the one in use was chosen by whoever wrote it" -> "There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives."
@@ -74,7 +74,7 @@ A new correction goes in the corrections data automatically when a person change
    - `optimization` name: "Implementations Chosen on Evidence" -> "ESOI library's optimization tools"
 24. The final wording of a specification, and every rating of one, comes from the strongest model the owner has available; cheaper models gather, build and prepare drafts.
    - No text pair: this is how the work is divided, not what the owner changed in a field.
-25. After a label and a colon, the sentence that follows starts with a capital letter ("Trial: For the set of records...").
+25. After a label and a colon, the sentence that follows starts with a capital letter ("Trial: For the set of specifications...").
    - No text pair: a writing standard the owner stated while reviewing the root metric's tiers.
 26. A limitation names what the metric cannot do as designed. Something the metric already provides for (such as a blind rater) is not a limitation, though its cost can be.
    - `metric-specification-quality` limitations: "A writer is lenient with its own record until a blind rating says so." -> "Requires a blind rater to be objective, which may be costly."

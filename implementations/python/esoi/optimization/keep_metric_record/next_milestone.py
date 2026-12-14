@@ -252,7 +252,7 @@ def resolve(config, argument: str) -> Tuple[str, Any, Any]:
         return ("milestone", (row, key), loaded) if row is not None else ("error", f"no solution {sid!r} for milestone id {argument!r}", loaded)
     if not argument:
         top = next((i for i in found if i.is_top), None)
-        return ("intent", top, loaded) if top else ("error", "no intent records here", loaded)
+        return ("intent", top, loaded) if top else ("error", "no intent specifications here", loaded)
     row = solution_named(loaded, argument)
     if row is not None:
         return "solution", row, loaded
@@ -439,7 +439,7 @@ def write_work(config, argument: str, by: str, work: Optional[str] = None, artif
 # ---- setting a target completion time or a met date from the command line -----------------------------------------------------------------------------
 
 def set_field(config, ident: str, name: str, value: str, by: str = "person", replace_human: bool = False, say=print) -> int:
-    """``esoi next --target ID DATE`` / ``--met ID DATE``: write one parameter of one milestone through the records path (so ``human_written_fields`` is respected).
+    """``esoi next --target ID DATE`` / ``--met ID DATE``: write one parameter of one milestone through the specifications path (so ``human_written_fields`` is respected).
     An empty value clears it."""
     from esoi.structure.intent_registry import rowedit
     sid, key = milestones.split_id(ident)

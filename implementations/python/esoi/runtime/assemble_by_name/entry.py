@@ -18,7 +18,7 @@ What comes back depends on the solution's declared kind (``@solution(id, kind=..
 
 An intent is reached through its root solution (the one solution of the intent that nothing inside it uses, on the selected
 implementations); a sub-intent with several roots is reached as the implementation of its parent's solution that it is.
-Every seat is filled from the records (the arm the metric selected); keywords override only what differs (``arms``,
+Every seat is filled from the specifications (the arm the metric selected); keywords override only what differs (``arms``,
 ``options``, ``provided``, ``lock``). ``environ`` defaults to the process environment. A seat that cannot run until something is
 set raises ``Pending``, whose lines (and structured ``reasons``) name exactly what to set; nothing is attempted. Standard library and ``esoi`` only.
 """
@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any, Callable, List, Mapping, Optional, Tuple, Type, TypeVar, overload
 
 from esoi.runtime.assemble_by_name.entry_types import EntryError, Pending
-from esoi.runtime.assemble_by_name.intent_map import intent_target, packaged_map, records_root, tree
+from esoi.runtime.assemble_by_name.intent_map import intent_target, packaged_map, specs_root, tree
 from esoi.runtime.assemble_by_name.seat_blockers import blockers
 from esoi.runtime.assemble_by_name.target_lookup import declared, locate, solution_of
 from esoi.runtime.implementation_selection import declare
@@ -160,10 +160,10 @@ def runner(assembler: Any) -> Runner:
 
 
 def targets(assembler: Any) -> List[Tuple[str, str, str, Any]]:
-    """Every id the package's one line can be called with: ``(id, level, kind, example)`` for each solution of its records or
+    """Every id the package's one line can be called with: ``(id, level, kind, example)`` for each solution of its specifications or
     packaged intent map (own scope only) and each intent. ``kind`` is empty where no interface is declared yet."""
     assembler.prepare()
-    root = records_root(assembler)
+    root = specs_root(assembler)
     out: List[Tuple[str, str, str, Any]] = []
 
     def row(ident: str, level: str, sid: str) -> Tuple[str, str, str, Any]:
@@ -208,7 +208,7 @@ def own_modules(package: Path) -> Tuple[str, ...]:
 
 
 def own_runner() -> Runner:
-    """``run`` bound to esoi's own solutions (each ``interface.py``), with this checkout's records when there is one."""
+    """``run`` bound to esoi's own solutions (each ``interface.py``), with this checkout's specifications when there is one."""
     from esoi.runtime.assemble_by_name.assemble import Assembler
     package = Path(__file__).resolve().parents[2]
     root = package.parents[2] if (package.parents[2] / "esoi.toml").is_file() else None

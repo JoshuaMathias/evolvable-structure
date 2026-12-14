@@ -1,13 +1,13 @@
 # The optional Python tools (`esoi`)
 
 The ESOI repository (https://github.com/JoshuaMathias/evolvable-structure) also ships a Python package and command, `esoi`.
-You never need it to apply ESOI: the principles, the record types and `steps.md` work with a pen, a spreadsheet or a few
+You never need it to apply ESOI: the principles, the specification types and `steps.md` work with a pen, a spreadsheet or a few
 markdown files. The tools only automate the parts that are tedious by hand, so offer them when they would save real work, and
 never install or require them on your own.
 
 ## What they do
 
-- `esoi check` runs the structural rules over records kept as plain CSV: every record links up, every solution has a metric
+- `esoi check` runs the structural rules over specifications kept as plain CSV: every specification links up, every solution has a metric
   and a selected implementation, every file belongs to a component, and recorded results are current.
 - `esoi run` runs each implementation of a solution on the same cases and records the result; `esoi leaderboard` ranks them
   and says which one the metric selects.
@@ -19,9 +19,9 @@ never install or require them on your own.
   reviewing problems, ideals and metrics instead of reading implementations.
 - The runtime part is meant for production, and is declared once where the code is: `@solution("greet")` on the
   interface and `@implementation("greet", "loud")` on each alternative. Calling the interface runs the implementation the
-  records select; `using="loud"` per call, an `override(...)` block, `ESOI_SELECT_<ID>` or `[selection]` in `esoi.toml`
-  choose another by context. `esoi records sync` writes the record rows the declarations imply, `esoi new solution <id>`
-  starts records, code and cases in one step, and `esoi select --promote` switches the selection when a rival wins on
+  specifications select; `using="loud"` per call, an `override(...)` block, `ESOI_SELECT_<ID>` or `[selection]` in `esoi.toml`
+  choose another by context. `esoi specs sync` writes the specification rows the declarations imply, `esoi new solution <id>`
+  starts specifications, code and cases in one step, and `esoi select --promote` switches the selection when a rival wins on
   the solution's own metric (or prints the proposal when a person must decide). The older selection table
   (`Selector(...).resolve("greet")`) still works underneath. `esoi consumer check` verifies a repository that builds on a
   library this way.
@@ -42,8 +42,8 @@ Add `@<commit>` after `.git` to pin a version. The full guide is "Apply ESOI wit
 
 | The work | Suggest the tools? |
 |---|---|
-| A code repository where the user wants ESOI's records enforced over time, with several implementations to measure, compare and select between | Yes: `check`, `run` and `leaderboard` for development, and `esoi.select` if the selection should apply in production |
-| A first pass on a project or any non-code intent (a course, a team process, a plan) | No: use the templates and `steps.md` by hand. Mention the tools only if the records grow past what is comfortable to check by eye |
+| A code repository where the user wants ESOI's specifications enforced over time, with several implementations to measure, compare and select between | Yes: `check`, `run` and `leaderboard` for development, and `esoi.select` if the selection should apply in production |
+| A first pass on a project or any non-code intent (a course, a team process, a plan) | No: use the templates and `steps.md` by hand. Mention the tools only if the specifications grow past what is comfortable to check by eye |
 | A public repository about to be pushed | Offer `esoi hygiene` alone, as a one-off scan |
 | The user asks whether a tool exists, or wants the checks automated | Yes, and explain the choices below |
 
@@ -53,9 +53,9 @@ Before installing anything or editing any project file, ask the user. Say in two
 their task, then offer the options that apply and wait. There are two separate uses, so ask about each that applies: checking
 and measuring the project (development time), and resolving implementations at run time (production).
 
-1. **Do it by hand.** No tools; records live as markdown or a spreadsheet. Always a fine answer.
+1. **Do it by hand.** No tools; specifications live as markdown or a spreadsheet. Always a fine answer.
 2. **Use `esoi` as a separate tool.** Install it outside the project (a throwaway virtual environment or `pipx`) and point it
-   at the project's records. Nothing is added to the project's dependency files. Reversible, so a good first try.
+   at the project's specifications. Nothing is added to the project's dependency files. Reversible, so a good first try.
 3. **Add it as a development dependency** (code projects). Pin it to a commit in the dev or test requirements so
    `esoi check` and `esoi run` can run in the project's own checks and CI.
 4. **Add it as a runtime dependency** (code projects whose solutions have more than one implementation). The project's code

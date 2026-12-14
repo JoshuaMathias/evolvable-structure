@@ -1,4 +1,4 @@
-"""PAID: A cheap model chooses among every solution of the records. One model call per case through the provider the environment names (shared_fixtures.model_arms); run only within an
+"""PAID: A cheap model chooses among every solution of the specifications. One model call per case through the provider the environment names (shared_fixtures.model_arms); run only within an
 approved budget."""
 from pathlib import Path
 

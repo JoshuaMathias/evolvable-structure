@@ -9,10 +9,10 @@ from esoi.structure.intent_registry import edges, milestone_migration as migrati
 from esoi.structure.intent_registry.milestones import MetricRef, Milestone
 from esoi.structure.intent_registry.tables import read_csv
 from esoi.structure.structure_check import check
-from esoi.understanding.readable_records import record_fields as rf
+from esoi.understanding.readable_specs import spec_fields as rf
 from esoi.understanding.remote_copy_sync import remote_values
-from esoi.understanding.specification_correction import record_page_commands as commands
-from esoi.understanding.specification_correction import record_page_sync as sync
+from esoi.understanding.specification_correction import spec_page_commands as commands
+from esoi.understanding.specification_correction import spec_page_sync as sync
 
 SAY = lambda text: None  # noqa: E731
 CELL = "first [metric=purpose-met@tier-2 | met=2026-10-26] > second [metric=purpose-met@tier-final | target=2027-02-01T09:30] > third"
@@ -27,7 +27,7 @@ def solution_row(extra=None):
 
 
 def put(cfg, cell=CELL, words=WORDS, by="person"):
-    """Write structured milestones to the project-purpose solution through the records path."""
+    """Write structured milestones to the project-purpose solution through the specifications path."""
     found = rowedit.locate(cfg, "project-purpose")
     changes = {"milestones": cell, **{edges.column("milestones", n): edges.write(words.get(n, {}), list(words.get(n, {}))) for n in milestones.TEXT_FIELDS}}
     rowedit.write_changes(cfg, found, changes, by)
@@ -61,11 +61,11 @@ def test_a_prose_cell_is_not_the_structured_form_and_still_reads():
 def test_a_page_shows_each_milestone_and_a_person_s_edit_reaches_the_file_and_the_list_of_human_fields(cfg):
     put(cfg)
     sync.sync(cfg, lambda: registry.load(cfg), "write", say=SAY)
-    page = (cfg.structure / "RECORDS.md").read_text(encoding="utf-8")
+    page = (cfg.structure / "SPECS.md").read_text(encoding="utf-8")
     assert "- second [metric=purpose-met@tier-final | target=2027-02-01T09:30]\n  - **Sentence**: People confirm it." in page
     assert "  - **End condition**: When the product ends." in page
     assert sync.problems_of(sync.plans(cfg, registry.load(cfg)), cfg) == []   # reads back without a change
-    path = cfg.structure / "RECORDS.md"
+    path = cfg.structure / "SPECS.md"
     path.write_text(page.replace("People confirm it.", "People confirm it, in their words.").replace("- third\n", "- third [target=2027-03-01]\n"), encoding="utf-8")
     sync.sync(cfg, lambda: registry.load(cfg), "apply", by="person", say=SAY)
     row = next(r for r in read_csv(cfg.structure / "solutions.csv") if r["solution_id"] == "project-purpose")
@@ -95,7 +95,7 @@ def test_the_check_reads_the_list_and_each_metric_and_tier_it_names(cfg):
     text = "\n".join(check.check(cfg))
     assert "S66" in text and "used twice" in text
     put(cfg, cell="first [metric=nope@tier-1]", words={"sentence": {"first": "x"}})
-    assert "S66 solutions.csv project-purpose#first: metric nope is not a metric record" in check.check(cfg)
+    assert "S66 solutions.csv project-purpose#first: metric nope is not a metric specification" in check.check(cfg)
     put(cfg, cell="1. Prose still validates. Met: Not yet.", words={})
     assert not any(line.startswith("S66") for line in check.check(cfg))
 
@@ -259,7 +259,7 @@ def test_latest_work_is_never_on_the_page_and_adds_no_column_to_the_row(cfg):
     put(cfg)
     next_milestone.write_work(cfg, "project-purpose#second", "ai", "noted toward it", say=SAY)
     sync.sync(cfg, lambda: registry.load(cfg), "write", say=SAY)
-    page = (cfg.structure / "RECORDS.md").read_text(encoding="utf-8")
+    page = (cfg.structure / "SPECS.md").read_text(encoding="utf-8")
     assert "Latest work" not in page and "noted toward it" not in page
     row = next(r for r in read_csv(cfg.structure / "solutions.csv") if r["solution_id"] == "project-purpose")
     assert "latest_work" not in row and "latest_artifacts" not in row

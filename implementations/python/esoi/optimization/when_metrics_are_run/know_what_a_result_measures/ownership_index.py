@@ -1,4 +1,4 @@
-"""Which files each component, solution and implementation owns, read once per state of the records, and the staleness rule in force."""
+"""Which files each component, solution and implementation owns, read once per state of the specifications, and the staleness rule in force."""
 from __future__ import annotations
 
 import os
@@ -27,7 +27,7 @@ class Index:
     solutions: List[Dict[str, str]] = field(default_factory=list)
     implementations: List[Dict[str, str]] = field(default_factory=list)
     selected: str = ""
-    hosts: Optional[Set[Path]] = None                  # the folders that may hold records beside code, found once
+    hosts: Optional[Set[Path]] = None                  # the folders that may hold specifications beside code, found once
     code_folders: Dict[int, Optional[Path]] = field(default_factory=dict)   # id of an implementation row -> the folder of its code
 
 
@@ -40,7 +40,7 @@ def normal(name: str) -> str:
     return name.split(":")[-1].split("::")[0].strip().lower().replace("-", "_")
 
 
-def record_folders(config: Config) -> list:
+def spec_folders(config: Config) -> list:
     from esoi.structure.intent_registry import intents
     return intents.folders(config)
 
@@ -49,10 +49,10 @@ SIGNED_FILES = ("components.csv", "implementations.csv", "solutions.csv", "metri
 
 
 def signature(config: Config) -> tuple:
-    """Each record file the index reads, with its modification time and size. Asked many times per command, so it stats plain path strings
+    """Each specification file the index reads, with its modification time and size. Asked many times per command, so it stats plain path strings
     (one ``os.stat`` per file, no ``Path`` objects) and a file that is not there is one failed stat."""
     found = []
-    for _, folder in record_folders(config):
+    for _, folder in spec_folders(config):
         base = os.fspath(folder)
         for name in SIGNED_FILES:
             path = f"{base}/{name}"
@@ -66,7 +66,7 @@ def signature(config: Config) -> tuple:
 
 
 def index_of(config: Config) -> Index:
-    """The ownership map, read once per state of the records."""
+    """The ownership map, read once per state of the specifications."""
     from esoi.structure.intent_registry.registry import load
     key = signature(config)
     cached = INDEXES.get(str(config.root))
@@ -85,7 +85,7 @@ def index_of(config: Config) -> Index:
 
 
 def rule_for(config: Config) -> str:
-    """The rule in force: the configuration, else the records' selected arm, else the library default."""
+    """The rule in force: the configuration, else the specifications' selected arm, else the library default."""
     if config.staleness_rule:
         return config.staleness_rule
     chosen = index_of(config).selected
@@ -125,7 +125,7 @@ def shared_with_others(index: Index, code_folder, solutions: List[str], host: Pa
 
 
 def beside_folders(config: Config, index: Index, solutions: List[str]) -> List[str]:
-    """The beside-code folder of a solution, when the records live beside the code and its code is alone in that folder."""
+    """The beside-code folder of a solution, when the specifications live beside the code and its code is alone in that folder."""
     from esoi.structure.intent_registry import besidecode
     if index.hosts is None:
         index.hosts = set(besidecode.hosts(config))

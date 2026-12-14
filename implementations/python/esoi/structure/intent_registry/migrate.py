@@ -1,4 +1,4 @@
-"""``esoi intent migrate``: move a legacy two-level repository (an ``overall`` network plus detailed records) to the
+"""``esoi intent migrate``: move a legacy two-level repository (an ``overall`` network plus detailed specifications) to the
 intent layout, as far as that can be done without inventing anything.
 
 What it does, when applied:
@@ -6,7 +6,7 @@ What it does, when applied:
 * writes ``intent.csv`` for the top intent with its name and vision statement left empty. The top intent is why the
   project exists, in the project's own words (a product's is about the product, not about ESOI); no tool can say that, so the check
   reports both until a person fills them, and the overall network's ideals are the place to draw them from;
-* moves the overall network's records into the structure folder beside the detailed ones, so the structure folder is
+* moves the overall network's specifications into the structure folder beside the detailed ones, so the structure folder is
   the top intent. An overall solution becomes a solution with no metric command (so a specification) whose ``selected`` is its
   selected implementation;
 * turns each detailed solution's ``overall_solution_ids`` into ``uses_solution_ids`` on the selected implementation of
@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.records import FILES
+from esoi.structure.intent_registry.specs import FILES
 from esoi.structure.intent_registry.tables import SEP, ids, read_csv, read_header, write_csv
 
 Row = Dict[str, str]
@@ -69,7 +69,7 @@ def placed_uses(structure: Path, selected_of: Dict[str, str], first_of: Dict[str
 
 @dataclass(frozen=True)
 class Legacy:
-    """The two record folders being merged, with what the overall network chose and which solutions its implementations build on."""
+    """The two specification folders being merged, with what the overall network chose and which solutions its implementations build on."""
     overall: Path
     structure: Path
     selected_of: Dict[str, str]
@@ -77,8 +77,8 @@ class Legacy:
     overall_solutions: int
 
 
-def merge_records(legacy: Legacy, entity: str, filename: str) -> Tuple[List[str], List[Row]]:
-    """The header and rows of one record file with the overall network's records first, then the detailed ones."""
+def merge_specs(legacy: Legacy, entity: str, filename: str) -> Tuple[List[str], List[Row]]:
+    """The header and rows of one specification file with the overall network's specifications first, then the detailed ones."""
     overall, structure, selected_of, uses = legacy.overall, legacy.structure, legacy.selected_of, legacy.uses
     header_o = read_header(overall / filename) if (overall / filename).is_file() else []
     header_d = read_header(structure / filename) if (structure / filename).is_file() else []
@@ -106,7 +106,7 @@ def manual_steps(config: Config, unplaced: Dict[str, List[str]]) -> List[str]:
         "exists, in its own words, and are not about ESOI. The check reports both until you do.",
         "The evolvable structure this project applies is a solution inside the top intent; its implementation may use the "
         "esoi solutions (uses_solution_ids, @project_id/solution_id for another project).",
-        f"Delete {config.overall}/ and remove `overall` from the configuration once the merged records check.",
+        f"Delete {config.overall}/ and remove `overall` from the configuration once the merged specifications check.",
         "Decide which, if any, implementations become sub-intents: only one that brings insights on opportunities that "
         "do not emerge from its parent intent or the solution it implements. Move its solutions into a subfolder with "
         "its own intent.csv (implements, opportunities) and name it in the implementation's sub_intent.",
@@ -138,8 +138,8 @@ def plan(config: Config, apply: bool = False) -> Tuple[List[str], List[str]]:
     legacy = Legacy(overall, structure, selected_of, uses, len(solutions_o))
     merged: Dict[str, Tuple[List[str], List[Row]]] = {}
     for entity, (filename, _) in FILES.items():
-        merged[filename] = merge_records(legacy, entity, filename)
-        done.append(f"merge {len(merged[filename][1])} {entity} record(s) of the overall network and the detailed records into "
+        merged[filename] = merge_specs(legacy, entity, filename)
+        done.append(f"merge {len(merged[filename][1])} {entity} specification(s) of the overall network and the detailed specifications into "
                     f"{config.structure_dir}/{filename}")
     if uses:
         done.append("turn overall_solution_ids into uses_solution_ids on: " + ", ".join(sorted(uses)))

@@ -1,7 +1,7 @@
-"""What implements a solution, read from the records, the declarations and the ownership map; never hand-kept.
+"""What implements a solution, read from the specifications, the declarations and the ownership map; never hand-kept.
 
-An implementation record points to what implements it with the code and folder entries of its ``artifacts`` cell, and what an entry points to says which form it is
-(no new field; the standard is ``docs/reference/records-beside-code.md``):
+An implementation specification points to what implements it with the code and folder entries of its ``artifacts`` cell, and what an entry points to says which form it is
+(no new field; the standard is ``docs/reference/specs-beside-code.md``):
 
 * **code**: a source file (a declared class or function, or any language's file; ``path`` or ``path::symbol``);
 * **reference**: a registry file that lists the files, services or practices that implement the solution: a CSV whose
@@ -24,7 +24,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.intents import RECORD_FILES
+from esoi.structure.intent_registry.intents import SPEC_FILES
 from esoi.structure.intent_registry.tables import glob_re, ids, read_csv, repo_files
 
 REFERENCE_SUFFIXES = {".csv", ".tsv", ".md", ".txt"}
@@ -96,7 +96,7 @@ def component_files(config: Config, registry, solution_id: str, files: Optional[
     files = repo_files(config.root) if files is None else files
     patterns = [glob_re(p.strip()) for c in registry.components if solution_id in ids(c.get("solutions", ""))
                 for p in c.get("path", "").split(";") if p.strip()]
-    generated = {"README.md", "RECORDS.md", "diagram.md", "intent.csv", *RECORD_FILES}   # what the library writes or reads as records is not an implementation
+    generated = {"README.md", "SPECS.md", "diagram.md", "intent.csv", *SPEC_FILES}   # what the library writes or reads as specifications is not an implementation
     return sorted(f for f in files if f.rsplit("/", 1)[-1] not in generated and any(p.match(f) for p in patterns))
 
 
@@ -135,7 +135,7 @@ def problems(config: Config, registry, declared=None) -> List[Tuple[str, str]]:
         ident, sid = row.get("implementation_id", ""), row.get("solution_id", "").strip()
         for form in (form_of(config, ref) for ref in refs_of(row)):
             for wrong in form.wrong:
-                out.append((ident, f"S40 {ident}: its reference is wrong, {wrong}; next: fix the `artifacts` of the record or the row it names"))
+                out.append((ident, f"S40 {ident}: its reference is wrong, {wrong}; next: fix the `artifacts` of the specification or the row it names"))
             for path in unresolved(config, form):
                 out.append((ident, f"S40 {ident}: {form.file} lists {path}, which does not resolve; next: correct or remove that entry"))
             if form.kind in ("reference", "registry-row"):

@@ -1,11 +1,11 @@
 """``esoi admit``: take a newly found technology into the structure, or record a justified change to the structure.
 
-Two moves, both written to the records and never to the code:
+Two moves, both written to the specifications and never to the code:
 
 * ``esoi admit <solution> <name> --why TEXT [--uses <solution>]... [--artifact REFERENCE]`` registers the technology as an
   implementation of a solution that already exists. With no code yet it is a rival with no arm: the row has no artifacts,
   nothing runs, and the leaderboard lists it as not measured so the gap stays visible. When its code is declared
-  (``@implementation``), ``esoi records sync`` adds the code to its artifacts and the row becomes an arm. ``--uses`` names the solutions a
+  (``@implementation``), ``esoi specs sync`` adds the code to its artifacts and the row becomes an arm. ``--uses`` names the solutions a
   composite arm is built over (a reranker as a stage of a search arm).
 * ``esoi admit <solution> --changed WHAT --why TEXT`` records a change to the specification itself (an interface widened, two
   solutions merged, one split, the hierarchy reorganized) as a dated line in the solution's ``knowledge``, so the reason outlives the
@@ -22,7 +22,7 @@ from typing import List, Optional, Sequence
 
 from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.records import TEMPLATE_DATA, load_template
+from esoi.structure.intent_registry.specs import TEMPLATE_DATA, load_template
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.rowedit import add_row, edit_row
 from esoi.structure.intent_registry.tables import ids
@@ -34,7 +34,7 @@ def slug(text: str) -> str:
 
 def solution_folder(config: Config, registry: Registry, solution_id: str) -> Path:
     if solution_id not in {r.get("solution_id", "") for r in registry.every_solution()}:
-        raise ValueError(f"no solution {solution_id!r} in the records; a technology that fits no solution needs a new one "
+        raise ValueError(f"no solution {solution_id!r} in the specifications; a technology that fits no solution needs a new one "
                          f"(`esoi new solution <id>`), recorded with `esoi admit <id> --changed ... --why ...`")
     return declarations.holder(config, config.structure, "solutions.csv", "solution_id", solution_id)
 
@@ -108,5 +108,5 @@ def run_cli(config: Config, registry: Registry, solution_id: str, name: str, why
         say(line)
     if not changed:
         say("next: fill the advantages and disadvantages, declare the code with `@implementation` when there is some, then "
-            "`esoi records sync`, `esoi run`, `esoi leaderboard`")
+            "`esoi specs sync`, `esoi run`, `esoi leaderboard`")
     return 0

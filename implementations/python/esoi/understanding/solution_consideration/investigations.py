@@ -1,10 +1,10 @@
-"""Investigation records: one piece of information gathering done to answer a question, kept as data so it can be checked,
+"""Investigation specifications: one piece of information gathering done to answer a question, kept as data so it can be checked,
 applied and revisited (standard: ``docs/reference/knowledge-search-standard.md``).
 
 An investigation finds new evidence (a trial, an observation, an interview: primary) or gathers existing evidence (a review of what is
-already known: secondary). One record shape holds both, with a ``kind`` naming the activity, so there is one standard and no parallel one.
+already known: secondary). One specification shape holds both, with a ``kind`` naming the activity, so there is one standard and no parallel one.
 An experiment is a research direction (``experiments.py``, ``experiments.csv``); an investigation happens inside one or on its own,
-and each row may name its experiment in ``experiment_id``. The role is loose on purpose: a record is a question, a method fixed beforehand, what was observed, what it means, what it changed and when to revisit.
+and each row may name its experiment in ``experiment_id``. The role is loose on purpose: a specification is a question, a method fixed beforehand, what was observed, what it means, what it changed and when to revisit.
 Everything else is optional unless the kind asks for it, and a qualitative investigation is never forced to carry a number.
 
 Files named before the rename (``research.csv``, ``research_items.csv``, the column ``research_id``) are still read when the new
@@ -17,7 +17,7 @@ a stale or partial one is extended. When nothing narrower fits, an investigation
 parent intent, and at the top intent to the solution that best stands for the whole. Other link kinds (problem, ideal, metric,
 implementation, knowledge, intent) stay optional extras. A row naming no solution is advised, never failed.
 
-Everything here is advice: a malformed or incomplete record is listed, never failed. Standard library only; no model call.
+Everything here is advice: a malformed or incomplete specification is listed, never failed. Standard library only; no model call.
 
 ``investigations.csv`` columns: ``investigation_id``, ``kind`` (review, trial, observation, interview, other), ``intent_id``,
 ``experiment_id`` (the row of ``experiments.csv`` the activity belongs to; optional), ``links``
@@ -33,8 +33,8 @@ rejecting values), ``stop`` (end condition: date, sample or cost), ``done_on`` (
 ``investigation_items.csv`` columns: ``investigation_id``, ``item_id``, ``claim`` (a finding or observation), ``source`` (where it is recorded),
 ``source_date``, ``independent`` (yes, no, unknown), ``verified`` (opened, cross-checked, snippet, not-opened, observed), ``licence``
 (for code; ``n/a`` otherwise), ``grade`` (A to D, the grading of ``esoi evidence``; optional outside a review), ``knowledge_id``,
-``applied`` (what it changed, as ``kind:record id`` entries, kind one of ``APPLIED_KINDS``, or ``not-applied: reason``). Knowledge it
-produced carries ``investigation_id``, so a record created or changed because of an investigation points back to it; the page of a solution
+``applied`` (what it changed, as ``kind:specification id`` entries, kind one of ``APPLIED_KINDS``, or ``not-applied: reason``). Knowledge it
+produced carries ``investigation_id``, so a specification created or changed because of an investigation points back to it; the page of a solution
 lists them (``readme_lines``).
 """
 from __future__ import annotations
@@ -85,30 +85,30 @@ def parts(cell: str) -> List[str]:
 
 
 def renamed(row: Mapping[str, str]) -> Dict[str, str]:
-    """The row with a ``research_id`` cell read as ``investigation_id`` (the one mapping for records written before the rename)."""
+    """The row with a ``research_id`` cell read as ``investigation_id`` (the one mapping for specifications written before the rename)."""
     out = dict(row)
     if LEGACY_ID in out and "investigation_id" not in out:
         out["investigation_id"] = out.pop(LEGACY_ID)
     return out
 
 
-def read_records(folder, name: str, legacy: str) -> List[Dict[str, str]]:
-    """The rows of ``name`` in a records folder, or of ``legacy`` when only the file named before the rename exists."""
+def read_specs(folder, name: str, legacy: str) -> List[Dict[str, str]]:
+    """The rows of ``name`` in a specifications folder, or of ``legacy`` when only the file named before the rename exists."""
     return [renamed(r) for r in read_csv(folder / (name if (folder / name).exists() else legacy))]
 
 
 def rows(config) -> List[Dict[str, str]]:
-    """Every row of every ``investigations.csv`` in the records folders."""
-    return [r for _, folder in intents.folders(config) for r in read_records(folder, FILE, LEGACY_FILE)]
+    """Every row of every ``investigations.csv`` in the specification folders."""
+    return [r for _, folder in intents.folders(config) for r in read_specs(folder, FILE, LEGACY_FILE)]
 
 
 def item_rows(config) -> List[Dict[str, str]]:
-    """Every row of every ``investigation_items.csv`` in the records folders."""
-    return [r for _, folder in intents.folders(config) for r in read_records(folder, ITEMS_FILE, LEGACY_ITEMS_FILE)]
+    """Every row of every ``investigation_items.csv`` in the specification folders."""
+    return [r for _, folder in intents.folders(config) for r in read_specs(folder, ITEMS_FILE, LEGACY_ITEMS_FILE)]
 
 
 def linked(row: Mapping[str, str], kind: str = "") -> List[str]:
-    """The ids a record links to, all or of one link kind."""
+    """The ids a specification links to, all or of one link kind."""
     out = []
     for entry in parts(row.get("links", "")):
         link_kind, _, rid = entry.partition(":")
@@ -189,7 +189,7 @@ def to_int(text: str) -> Optional[int]:
 
 
 def row_problems(row: Mapping[str, str], items: List[Mapping[str, str]]) -> List[str]:
-    """What one investigation record lacks against the standard for its kind and size."""
+    """What one investigation specification lacks against the standard for its kind and size."""
     out: List[str] = []
     kind = (row.get("kind") or "").strip().lower()
     size = (row.get("size") or "").strip().lower()
@@ -261,7 +261,7 @@ def applied_problems(row: Mapping[str, str], items: List[Mapping[str, str]], on:
         for entry in parts(text):
             kind, _, rid = entry.partition(":")
             if kind.strip() not in APPLIED_KINDS or not rid.strip():
-                out.append(f"item {who} applied entry {entry!r} reads `kind:record id`, kind one of {', '.join(APPLIED_KINDS)}")
+                out.append(f"item {who} applied entry {entry!r} reads `kind:specification id`, kind one of {', '.join(APPLIED_KINDS)}")
     return out
 
 
@@ -300,7 +300,7 @@ def uninvestigated_knowledge(config) -> List[str]:
 
 
 def advice(config, on: Optional[datetime.date] = None) -> List[Tuple[str, str]]:
-    """``(key, advice)`` for every record gap, an investigation past its revisit date, and knowledge citing sources with no investigation."""
+    """``(key, advice)`` for every specification gap, an investigation past its revisit date, and knowledge citing sources with no investigation."""
     on = on or datetime.date.today()
     by_research: Dict[str, List[Mapping[str, str]]] = {}
     for item in item_rows(config):

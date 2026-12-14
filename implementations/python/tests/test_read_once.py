@@ -1,4 +1,4 @@
-"""Within an ``intents.session`` a record file is parsed once; outside one nothing is remembered."""
+"""Within an ``intents.session`` a specification file is parsed once; outside one nothing is remembered."""
 import os
 
 from esoi.structure.intent_registry import intents, tables

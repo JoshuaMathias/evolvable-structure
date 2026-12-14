@@ -1,6 +1,6 @@
-"""ALTERNATIVE: the record tables only, the page as it was before the at-a-glance standard (the rival `full` layout of ``esoi.understanding.readable_records.readme``). Zero model calls."""
+"""ALTERNATIVE: the specification tables only, the page as it was before the at-a-glance standard (the rival `full` layout of ``esoi.understanding.readable_specs.readme``). Zero model calls."""
 from shared_fixtures.interface import glance_fixture
-from esoi.understanding.readable_records.interface import readme_render
+from esoi.understanding.readable_specs.interface import readme_render
 
 
 def build(meter):

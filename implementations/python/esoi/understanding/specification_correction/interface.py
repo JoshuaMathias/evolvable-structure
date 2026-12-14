@@ -3,10 +3,10 @@ from typing import List, Protocol, runtime_checkable
 
 from esoi.runtime.implementation_selection.declare import implementation, solution
 from esoi.structure.intent_registry.registry import load_project
-from esoi.understanding.specification_correction import record_page_commands as record_commands
-from esoi.understanding.specification_correction import record_page_sync as record_sync
+from esoi.understanding.specification_correction import spec_page_commands as spec_commands
+from esoi.understanding.specification_correction import spec_page_sync as record_sync
 
-__all__ = ["SpecificationCorrecting", "record_commands", "record_sync"]
+__all__ = ["SpecificationCorrecting", "spec_commands", "record_sync"]
 
 
 @solution("specification-correction", kind="evaluate", entry="pending", example=".")
@@ -17,7 +17,7 @@ class SpecificationCorrecting(Protocol):
     def pending(self, project: str) -> List[str]: ...
 
 
-@implementation("specification-correction", "records_page")
+@implementation("specification-correction", "specs_page")
 class EditablePage:
     """One page per folder that shows every specification as a document; a field edited on it is written into that field alone, merged with any change made elsewhere."""
 

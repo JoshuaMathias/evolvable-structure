@@ -23,7 +23,7 @@ from esoi.understanding.the_standard.interface import init
 
 PORTS = ('"""The fixture port."""\nfrom typing import Protocol\n\n\nclass Greeter(Protocol):\n'
          '    """Says hello."""\n\n    def greet(self, name: str) -> str: ...\n')
-# the table holds no default of its own: the records' `selected` is the one copy (a table that still holds one is a case)
+# the table holds no default of its own: the specifications' `selected` is the one copy (a table that still holds one is a case)
 SELECTION = ('"""Selection as data."""\nSELECTION = {"greet-a-person": {"implementations": '
              '{"plain": "demo.greet:greet"}}}\n')
 ADAPTERS = '"""Fixture adapters layer."""\n'

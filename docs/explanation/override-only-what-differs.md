@@ -13,11 +13,11 @@ states nothing for a solution gets whatever the hub currently ships, and a child
 ## Why every override says why
 
 A default is the arm a metric picked for the cases that metric holds. A child that overrides it claims its situation is different or
-its measurement says otherwise. That claim belongs in the child's own ESOI records: the problem it has that the default does not
+its measurement says otherwise. That claim belongs in the child's own ESOI specifications: the problem it has that the default does not
 solve, the ideal it is after, or the metric whose result differs. A choice that cites none is a preference that cannot be examined,
 and it will outlive the reason it was made for. So a choice carries `reasons`, `explain` shows them next to the arm, and rule S35
-reports an override that cites no record of the child's own. The text `unconfirmed:` is allowed as a placeholder (the work is not yet
-done), but it never satisfies the rule, so it stays visible until a record replaces it. A waiver can name the pending decision, as with
+reports an override that cites no specification of the child's own. The text `unconfirmed:` is allowed as a placeholder (the work is not yet
+done), but it never satisfies the rule, so it stays visible until a specification replaces it. A waiver can name the pending decision, as with
 the other rules that accept exceptions.
 
 ## What stays as it was

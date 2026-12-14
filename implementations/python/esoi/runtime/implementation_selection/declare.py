@@ -22,15 +22,15 @@ Which implementation runs is decided by one cascade, the innermost layer that na
     3. environment        ``ESOI_SELECT_<SOLUTION_ID>=name`` (the id upper-cased, ``-`` as ``_``); a package that
                           kept an older variable lists it under ``[selection_env]`` in ``esoi.toml``
     4. deployment         ``[selection]`` in ``esoi.toml``: ``greet-a-person = "name"``
-    5. project default    the solution's ``selected`` in the records (read at run time; or a snapshot, see below)
+    5. project default    the solution's ``selected`` in the specifications (read at run time; or a snapshot, see below)
 
 A name may be a variant, ``name@key=value`` (see ``esoi.runtime.implementation_selection.variants``): the implementation ``name`` is called with the
 parameters as keyword arguments.
 
-The project default is never written a second time in code: the records hold it, and ``esoi select --promote`` changes
+The project default is never written a second time in code: the specifications hold it, and ``esoi select --promote`` changes
 it when a rival wins on the solution's own metric. An unknown solution or name raises ``SelectionError`` listing the
 choices and the layer (and variable) that supplied the bad name, so a typo fails loudly instead of falling through. An
-implementation declared in a module that is not imported yet is imported lazily, from the ``filepath`` of its record, only
+implementation declared in a module that is not imported yet is imported lazily, from the ``filepath`` of its specification, only
 when it is chosen, so an optional dependency is needed only when its implementation is picked.
 
 Several packages in one process may use the same solution id (two projects can each have a ``call-a-model``): a
@@ -39,9 +39,9 @@ scope (``resolve(id, scope="mylib")``) reaches that package's alone. Without ``s
 package. A scope also gives the lookup somewhere to start before anything is imported: the package's own location.
 A scoped solution reads ``ESOI_SELECT_<SCOPE>_<SOLUTION_ID>`` first, then the plain variable.
 
-The records are found from ``ESOI_ROOT`` or, upward from the declaring module, the nearest ``esoi.toml``; a package
+The specifications are found from ``ESOI_ROOT`` or, upward from the declaring module, the nearest ``esoi.toml``; a package
 installed into ``site-packages`` is not looked up in the folders around it, because those belong to whatever installed
-it. A package installed without its records reads ``esoi_selection.json`` (written by ``esoi select --snapshot``)
+it. A package installed without its specifications reads ``esoi_selection.json`` (written by ``esoi select --snapshot``)
 beside its top package.
 
 This sits on ``esoi.runtime.implementation_selection.select``: a repository's selection table and ``Selector`` keep working, their names join the

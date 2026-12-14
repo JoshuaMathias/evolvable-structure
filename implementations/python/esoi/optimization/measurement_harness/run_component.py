@@ -15,7 +15,7 @@ the repository. ``esoi run <component> --impl <name>`` drives it:
     and the check (rules S16, S20) rely on, and ``sample`` (``sample:N`` for ``--sample N``, ``only:ids`` for
     ``--only``, blank for the full set), so the leaderboard compares arms only on the same cases.
   * an implementation needs no ``impls/<name>.py`` wrapper when the code declares it (``@implementation`` in
-    ``esoi.runtime.implementation_selection.declare``): the harness imports the module the records name, and calls the implementation with each case's
+    ``esoi.runtime.implementation_selection.declare``): the harness imports the module the specifications name, and calls the implementation with each case's
     ``args`` as keyword arguments (a ``score.py`` may define ``adapt(implementation, meter) -> fn`` to say otherwise).
     Wrapper files stay for baselines and reference arms, and for implementations that need the meter.
   * an arm that meters a deterministic stand-in for a model (it counts the calls the real model would make, with no
@@ -241,7 +241,7 @@ def open_run(component: str, argv: List[str], config: Config, say: Callable[[str
         circumstances.check_fields(circs, cases)
     except ValueError as exc:
         raise RunError(str(exc)) from exc
-    impl = args.impl if ":" in args.impl else variants.canonical(args.impl)   # one spelling of a variant in every record
+    impl = args.impl if ":" in args.impl else variants.canonical(args.impl)   # one spelling of a variant in every specification
     refuse_offline_network(config, component, impl)
     cases_sha = cases_digest(component, config.evaluation)
     name_cases_to_run(args, Target(config, component, impl, cases_sha), say, guards)

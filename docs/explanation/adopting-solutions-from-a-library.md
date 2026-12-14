@@ -1,9 +1,9 @@
 # Adopting solutions from a library
 
-An application often needs solutions a shared library of ESOI records already defines. Picture an application adopting a shared hub of AI
+An application often needs solutions a shared library of ESOI specifications already defines. Picture an application adopting a shared hub of AI
 solutions: the hub defines how to route a request to a model, how to remember a conversation, how to judge an answer. The application needs
-all of that, and it also needs things only it has: its own users, its own data, its own metrics. If it copies the hub's solution records, it
-ends up with about seventy-four records of which many restate the hub's. Each copy has its own vision, problems and ideals, so the
+all of that, and it also needs things only it has: its own users, its own data, its own metrics. If it copies the hub's solution specifications, it
+ends up with about seventy-four specifications of which many restate the hub's. Each copy has its own vision, problems and ideals, so the
 structure is large, two places say the same thing in different words, and the copies drift as the hub changes.
 
 ## The principle
@@ -19,17 +19,17 @@ run-time selection, the lock file and `esoi run --stale` treat it like any solut
 purpose, approach, scope, milestones, problems, ideals and role) is inherited, so the rules that read those words (the template fields,
 problems and ideals of S26 and S20, S46, S48) do not apply to an adopted row.
 
-This is [override only what differs](override-only-what-differs.md) applied to records, with [a metric building on its
+This is [override only what differs](override-only-what-differs.md) applied to specifications, with [a metric building on its
 foundation](a-metric-builds-on-its-foundation.md) as the way the two measure together and [dependence by name](cross-dependency-by-name.md)
 as the way the reference is written.
 
-## Three kinds of record
+## Three kinds of specification
 
 | Kind | What the library has | What the application records | Where its vision, problems, ideals and role come from |
 |---|---|---|---|
 | **Adopted** | The solution is defined | A reference (`adopts`), its binding, and its own arms, metrics, ports and components | The library, never copied |
-| **Specialized** | A general solution that needs the application's data to do its job | A full record with its own short vision, naming the library solution it specializes (`specializes`) | Its own, scoped to the one part the library cannot know |
-| **Own** | Nothing for this job | Full records: problems, ideals, role, metrics and code | Its own |
+| **Specialized** | A general solution that needs the application's data to do its job | A full specification with its own short vision, naming the library solution it specializes (`specializes`) | Its own, scoped to the one part the library cannot know |
+| **Own** | Nothing for this job | Full specifications: problems, ideals, role, metrics and code | Its own |
 
 ### The test for choosing
 
@@ -43,15 +43,15 @@ Ask of the job in front of you: would a stranger's use of the library need this?
 An own solution that proves general, because a second application wants it, is proposed back to the library, which then owns it and the
 application adopts it. Until then it stays yours.
 
-## What an adopted record holds
+## What an adopted specification holds
 
 An adopted solution is one row in the application's `solutions.csv`. It has an id, a name and an `adopts` cell written
-`@<library>/<solution id>`, the same form a record already uses to name another project's solution in `uses_solution_ids`. Everything the
+`@<library>/<solution id>`, the same form a specification already uses to name another project's solution in `uses_solution_ids`. Everything the
 library defines stays empty in the row: the description, purpose, approach, scope, milestones, knowledge, measures of success, problems,
 ideals, delegation and change driver. The row may carry what is the application's: the implementations it adds, which one is selected,
 and the interface name.
 
-Which repository `<library>` means is configuration, not a record: `[adopts.<library>] repo = "../hub"` in `esoi.toml`, with an optional
+Which repository `<library>` means is configuration, not a specification: `[adopts.<library>] repo = "../hub"` in `esoi.toml`, with an optional
 `url` that the generated pages link to instead of a relative path.
 
 ### How the application's own arms register
@@ -66,26 +66,26 @@ application does not write a second set of cases for a job the library already m
 The metric that scores the adopted solution in the application is declared with `[builds_on]`, so the library's recorded per-case results
 are reused when current and the application runs only the cases that are its own (its real requests, its own data). The application's
 number is one balanced score at rising fidelity, never a second criterion. The rules of that mechanism are in [A metric builds on its
-foundation](a-metric-builds-on-its-foundation.md); adoption adds only the record that says which solution the metric is about.
+foundation](a-metric-builds-on-its-foundation.md); adoption adds only the specification that says which solution the metric is about.
 
 ## What the checks say
 
 `esoi check` informs (rule S53) and never fails:
 
 - an adoption that does not resolve: the library is not configured, cannot be read, or has no such solution;
-- an adopted record that restates what the library already says (a description, problems or ideals of its own);
+- an adopted specification that restates what the library already says (a description, problems or ideals of its own);
 - an own solution whose purpose and description say the same job as a library solution, with the next action: adopt it, specialize it, or
   record why the job differs;
 - an arm under an adopted solution whose code does not declare the library's solution id, so the library's interface does not reach it.
 
 The generated page of an intent shows an adopted solution as a link to the library's page with the library's own description of it, read
-from the library at generation time and never written into the application's records. Specialized and own solutions appear as any
+from the library at generation time and never written into the application's specifications. Specialized and own solutions appear as any
 solution does.
 
 ## What this does not do
 
-It does not copy, vendor or snapshot the library's records. It does not decide that two solutions are the same job: a person does, and
-the check only points at likely cases. It does not make the library a dependency of the application's runtime: adoption is about records,
+It does not copy, vendor or snapshot the library's specifications. It does not decide that two solutions are the same job: a person does, and
+the check only points at likely cases. It does not make the library a dependency of the application's runtime: adoption is about specifications,
 and how the code reaches the library's arms is [assembly by name](cross-dependency-by-name.md).
 
 How to adopt a solution is in [Adopt a solution from a library](../how-to/adopt-a-solution-from-a-library.md). What is general and what

@@ -662,7 +662,7 @@ def test_metric_order_ranks_arms_from_the_scopes_own_results(repo, monkeypatch, 
 def test_metric_order_falls_back_to_snapshot_order_and_says_so(toy):
     parts, _ = toy
     order, lead, note = parts.metric_order("seat-a", "")
-    assert lead is None and "no records packaged" in note and "snapshot" in note
+    assert lead is None and "no specifications packaged" in note and "snapshot" in note
 
 
 def test_a_results_file_without_the_arms_falls_back_to_record_order(repo, monkeypatch, demo_cleanup):
@@ -670,7 +670,7 @@ def test_a_results_file_without_the_arms_falls_back_to_record_order(repo, monkey
     parts = Assembler("demo", repo / "demo", modules=("demo.greet",), records=repo)
     parts.prepare()
     order, lead, note = parts.metric_order("greet-a-person", "greet")
-    assert lead is None and "record order" in note and order[0] == "greet"
+    assert lead is None and "specification order" in note and order[0] == "greet"
 
 
 def test_the_ladder_uses_the_leaderboard_by_default_and_hooks_override(toy, monkeypatch):

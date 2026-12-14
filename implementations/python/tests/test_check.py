@@ -258,7 +258,7 @@ def commit(root, message="change"):
 
 def test_a_solutions_file_without_an_interface_name_column_is_a_problem_when_something_needs_it_not_a_crash(cfg):
     drop_column(cfg, "solutions.csv", "interface_name")
-    check.write_docs(cfg, say=lambda text: None)   # the tracker follows the records
+    check.write_docs(cfg, say=lambda text: None)   # the tracker follows the specifications
     assert check.check(cfg) == []   # no interface_name, no selection table: nothing reads the column
     (cfg.root / "demo" / "ports.py").write_text(PORT)
     found = check.check(cfg)
@@ -300,7 +300,7 @@ def test_several_implementations_in_one_module_are_listed_by_the_path_of_their_r
     edit(cfg, "solutions.csv", "solution_id", "greet-a-person", "implementations",
          tables.read_csv(cfg.structure / "solutions.csv")[0]["implementations"] + ";demo/providers.py::alpha;demo/providers.py::beta")
     check.write_docs(cfg, say=lambda text: None)
-    assert check.check(cfg) == []   # records are matched by path, so their ids need not follow a pattern
+    assert check.check(cfg) == []   # specifications are matched by path, so their ids need not follow a pattern
 
 
 def test_s3_allows_a_named_root_script_and_a_waiver_can_excuse_one(cfg):

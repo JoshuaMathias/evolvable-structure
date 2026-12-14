@@ -46,7 +46,7 @@
    "ownership-map": "esoi",
    "promote-the-winner": "esoi",
    "public-evidence": "esoi",
-   "readable-records": "esoi",
+   "readable-specs": "esoi",
    "remote-copy-sync": "esoi",
    "review-tracker": "esoi",
    "skill-distribution": "esoi",
@@ -214,7 +214,7 @@
  "local-application-index": {
   "default": "live_index",
   "evidence": {
-   "detail": "live_index is better than records_only (two-sided exact McNemar test, Holm-adjusted p=0.0312, 7 of 10 cases disagree); live_index leads skill_rows (skill_rows 0.6 against live_index 1; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 10 cases disagree)",
+   "detail": "live_index is better than specs_only (two-sided exact McNemar test, Holm-adjusted p=0.0312, 7 of 10 cases disagree); live_index leads skill_rows (skill_rows 0.6 against live_index 1; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 10 cases disagree)",
    "p": 0.03125,
    "verdict": "WIN"
   },
@@ -266,7 +266,7 @@
    "graded": "esoi.optimization.when_metrics_are_run.public_evidence.evidence_grading"
   }
  },
- "readable-records": {
+ "readable-specs": {
   "default": "at_a_glance",
   "evidence": {
    "detail": "at_a_glance leads full_page (full_page 0 against at_a_glance 0.5; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 2 of 4 cases disagree); at_a_glance leads links_page (links_page 0 against at_a_glance 0.5; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 2 of 4 cases disagree)",
@@ -274,9 +274,9 @@
    "verdict": "WIN"
   },
   "modules": {
-   "at_a_glance": "esoi.understanding.readable_records.interface",
-   "full_page": "esoi.understanding.readable_records.interface",
-   "links_page": "esoi.understanding.readable_records.interface"
+   "at_a_glance": "esoi.understanding.readable_specs.interface",
+   "full_page": "esoi.understanding.readable_specs.interface",
+   "links_page": "esoi.understanding.readable_specs.interface"
   }
  },
  "remote-copy-sync": {
@@ -343,9 +343,9 @@
   }
  },
  "specification-correction": {
-  "default": "records_page",
+  "default": "specs_page",
   "modules": {
-   "records_page": "esoi.understanding.specification_correction.interface"
+   "specs_page": "esoi.understanding.specification_correction.interface"
   }
  },
  "specification-writing": {

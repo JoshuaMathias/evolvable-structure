@@ -130,7 +130,7 @@ def arm_label(name: str, impl: str, is_selected: bool) -> str:
 
 @dataclass(frozen=True)
 class TableContext:
-    """What every solution's rows read: the records, the results and per-case logs, the switching policies and the graded public evidence."""
+    """What every solution's rows read: the specifications, the results and per-case logs, the switching policies and the graded public evidence."""
     config: Config
     registry: Registry
     history: dict

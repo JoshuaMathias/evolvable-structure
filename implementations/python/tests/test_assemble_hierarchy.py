@@ -2,7 +2,7 @@
 
 A throwaway parent package (``esoihub``: two solutions, two store arms, a snapshot with defaults) and a child (``esoichild``:
 one arm of its own for the parent's store solution, a snapshot whose default differs) are written to a temporary folder. Nothing is
-read from this repository's records, the process environment or the network.
+read from this repository's specifications, the process environment or the network.
 """
 import json
 import sys
@@ -183,7 +183,7 @@ def test_a_reason_is_recorded_in_the_choice_and_the_reason_line(pair):
     assert child.choice(STORE).reasons == ()
 
 
-def test_overrides_lists_what_differs_from_the_parent_and_whether_a_record_id_justifies_it(pair):
+def test_overrides_lists_what_differs_from_the_parent_and_whether_a_spec_id_justifies_it(pair):
     hub, child = pair
     assert hub.overrides() == []
     found = child.overrides()                                                        # the child's own default differs
@@ -264,7 +264,7 @@ def test_s35_is_silent_without_a_parent_and_when_the_default_is_the_parents(cfg)
     assert s35(with_parent(cfg, "greet")) == []                                      # the repository selects greet
 
 
-def test_s35_flags_an_override_without_a_cited_reason_and_accepts_a_record_id_or_a_waiver(cfg):
+def test_s35_flags_an_override_without_a_cited_reason_and_accepts_a_spec_id_or_a_waiver(cfg):
     cfg = with_parent(cfg)
     found = s35(cfg)
     assert len(found) == 1 and found[0].startswith("S35 greet-a-person: selected is greet but the parent's default is shout")

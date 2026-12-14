@@ -50,7 +50,7 @@ tiers cannot be read under is refused by `tier_allowed` and `stage_allowed` with
  The questions and weights
 alone are `esoi.tier_one_solution_questions(loaded_registry, solution_id)`. An explicit choice is `esoi.tier_one_choose`, never a top rating.
 
-Any record (an intent, problem, ideal, solution, implementation or metric) is rated at tier 1 on the `specification-quality` scale: `esoi.specification_brief(cfg, record_id, owner_words="")` shows the record, its links and the template's questions for its type.
-`esoi.rate_specification(cfg, record_id, [(level, reason), ...])` records the rating and `esoi.specification_passes(cfg, record_id)` returns `(passed, why)`.
+Any specification (an intent, problem, ideal, solution, implementation or metric) is rated at tier 1 on the `specification-quality` scale: `esoi.specification_brief(cfg, spec_id, owner_words="")` shows the specification, its links and the template's questions for its type.
+`esoi.rate_specification(cfg, spec_id, [(level, reason), ...])` records the rating and `esoi.specification_passes(cfg, spec_id)` returns `(passed, why)`.
 
 Policy beyond the cascade (a study clock, a freeze) belongs to the program: it calls `tier_allowed` and adds its own refusals.

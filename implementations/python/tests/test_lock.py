@@ -251,7 +251,7 @@ def test_the_command_line_has_stable_exit_codes(toy, monkeypatch, capsys, tmp_pa
     assert cli.main(["--config", str(folder), "lock", "--package", "no_such_package_here", "--file", path]) == 2
 
 
-def test_a_checkout_with_records_records_the_leaderboard_verdict_and_the_snapshot_carries_it(repo, monkeypatch):
+def test_a_checkout_with_specs_records_the_leaderboard_verdict_and_the_snapshot_carries_it(repo, monkeypatch):
     import os
     cwd = os.getcwd()
     os.chdir(repo)

@@ -4,7 +4,7 @@
 
 The best implementation of a solution should run without anyone editing three files by hand, but only on evidence that
 counts and only where the solution's policy allows it. The cases drive the LIVE ``esoi.optimization.promote_the_winner.promote`` over synthetic results
-tables and records in a temporary folder. Deterministic and offline.
+tables and specifications in a temporary folder. Deterministic and offline.
 
 Kinds and the dict an implementation returns:
   decide  args {rows: [results rows], selected, promotion?: "automatic", records?: [{implementation_id, filepath}],

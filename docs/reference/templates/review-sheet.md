@@ -2,7 +2,7 @@
 
 # Review sheet layout
 
-One spreadsheet tab per intent type, so a person can review problems, ideals, solutions, implementations and metrics, with the latest verdict, without reading code. Structural columns are generated from the records and never edited in the sheet; the four `tracking_*` columns are the reviewers' own and are kept when the sheet is rebuilt. A blank `tracking_status` means "use `auto_status`".
+One spreadsheet tab per intent type, so a person can review problems, ideals, solutions, implementations and metrics, with the latest verdict, without reading code. Structural columns are generated from the specs and never edited in the sheet; the four `tracking_*` columns are the reviewers' own and are kept when the sheet is rebuilt. A blank `tracking_status` means "use `auto_status`".
 
 ## problems
 

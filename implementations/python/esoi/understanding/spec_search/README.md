@@ -13,7 +13,7 @@ Part of [ESOI library's understanding tools](../README.md)
 - Entry call: `esoi.run("spec-search", ...)`
 - Selected implementation: Staged search with a confidence gate (`lexical-vector-gated`)
 - Metric: Search relevance
-- Implemented by: [`docs/explanation/choosing-by-metric.md`](../../../../../docs/explanation/choosing-by-metric.md), [`docs/explanation/first-stage-needs-no-model.md`](../../../../../docs/explanation/first-stage-needs-no-model.md), [`docs/explanation/one-search-for-records-and-items.md`](../../../../../docs/explanation/one-search-for-records-and-items.md), [`docs/how-to/search-specs-and-items.md`](../../../../../docs/how-to/search-specs-and-items.md), [`implementations/python/esoi/understanding/spec_search/spec_search.py`](spec_search.py), [`implementations/python/evaluation/components/spec_search/__init__.py`](../../../evaluation/components/spec_search/__init__.py), [`implementations/python/evaluation/components/spec_search/broken/__init__.py`](../../../evaluation/components/spec_search/broken/__init__.py), [`implementations/python/evaluation/components/spec_search/broken/naive_order.py`](../../../evaluation/components/spec_search/broken/naive_order.py) and 7 more
+- Implemented by: [`docs/explanation/choosing-by-metric.md`](../../../../../docs/explanation/choosing-by-metric.md), [`docs/explanation/first-stage-needs-no-model.md`](../../../../../docs/explanation/first-stage-needs-no-model.md), [`docs/explanation/one-search-for-specs-and-items.md`](../../../../../docs/explanation/one-search-for-specs-and-items.md), [`docs/how-to/search-specs-and-items.md`](../../../../../docs/how-to/search-specs-and-items.md), [`implementations/python/esoi/understanding/spec_search/spec_search.py`](spec_search.py), [`implementations/python/evaluation/components/spec_search/__init__.py`](../../../evaluation/components/spec_search/__init__.py), [`implementations/python/evaluation/components/spec_search/broken/__init__.py`](../../../evaluation/components/spec_search/broken/__init__.py), [`implementations/python/evaluation/components/spec_search/broken/naive_order.py`](../../../evaluation/components/spec_search/broken/naive_order.py) and 7 more
 
 ### Top implementations of Specification search
 
@@ -67,6 +67,6 @@ flowchart LR
 - Intent: [ESOI library's understanding tools](../README.md)
 - Down: [implementations/python/esoi/understanding/spec_search/word_ranking](word_ranking/README.md)
 - Repository: [top README](../../../../../README.md)
-- Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

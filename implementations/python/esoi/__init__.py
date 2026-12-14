@@ -1,6 +1,6 @@
 """esoi: Evolvable Structure that Optimizes Intent (ESOI) as a library and a command.
 
-An adopting repository keeps its intent as records (problems, ideals, solutions, implementations, metrics),
+An adopting repository keeps its intent as specifications (problems, ideals, solutions, implementations, metrics),
 its placement as components, and its measurements as a results log. This package checks them against each
 other (``esoi check``), runs and records evaluations (``esoi run``), ranks implementations
 (``esoi leaderboard``), resolves a selection table at run time and builds a review tracker (``esoi tracker``).
@@ -16,7 +16,7 @@ In code, declare a solution once where it lives and call it::
     @implementation("greet-a-person", "plain")
     def plain(name): return f"Hello, {name}!"
 
-    greet("Ada")                      # the project default, from the records
+    greet("Ada")                      # the project default, from the specifications
     greet("Ada", using="loud")        # this call only
     with override("greet-a-person", "loud"): ...   # a block
 
@@ -79,8 +79,8 @@ PUBLIC: Dict[str, Tuple[str, str]] = {
     "assembly_plan": ("esoi.runtime.assemble_by_name.installation.assembly_plan", "assembly_plan"),
     "call_entry": ("esoi.runtime.assemble_by_name.entry", "call_entry"),
     "check_consumer": ("esoi.runtime.consumer_check.consumer", "check_consumer"),
-    "check_headers": ("esoi.structure.intent_registry.records", "check_headers"),
-    "check_records": ("esoi.structure.intent_registry.records", "check_records"),
+    "check_headers": ("esoi.structure.intent_registry.specs", "check_headers"),
+    "check_specs": ("esoi.structure.intent_registry.specs", "check_specs"),
     "check_structure": ("esoi.structure.structure_check.check", "check"),
     "compare_structure_quality": ("esoi.structure.structure_check.rules.structure_quality_rules", "compare_refs"),
     "consumer_cases_hash": ("esoi.runtime.consumer_check.consumer", "cases_hash"),
@@ -96,7 +96,7 @@ PUBLIC: Dict[str, Tuple[str, str]] = {
     "index_tokens": ("esoi.understanding.spec_search.spec_index", "tokens"),
     "load": ("esoi.structure.intent_registry.registry", "load"),
     "load_cases": ("esoi.optimization.measurement_harness.case_loading", "load_cases"),
-    "load_template": ("esoi.structure.intent_registry.records", "load_template"),
+    "load_template": ("esoi.structure.intent_registry.specs", "load_template"),
     "meters_from_names": ("esoi.optimization.keep_metric_record.metric_meter", "meters_from_names"),
     "own_code_paths": ("esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance", "own_code_paths"),
     "parse_tags": ("esoi.structure.intent_registry.fields", "parse_tags"),
@@ -119,7 +119,7 @@ PUBLIC: Dict[str, Tuple[str, str]] = {
     "tier_one_validity": ("esoi.optimization.leaderboard.tiers", "validity"),
     "read_tree": ("esoi.structure.intent_registry.intents", "read_tree"),
     "reconcile": ("esoi.optimization.keep_metric_record.metric_results", "reconcile"),
-    "record_fields": ("esoi.structure.intent_registry.records", "fields"),
+    "spec_fields": ("esoi.structure.intent_registry.specs", "fields"),
     "render_line": ("esoi.optimization.keep_metric_record.metric_results", "render_line"),
     "run_entry": ("esoi.runtime.assemble_by_name.entry", "run"),
     "served_by_solution": ("esoi.understanding.spec_search.spec_search", "served_by_solution"),
@@ -127,7 +127,7 @@ PUBLIC: Dict[str, Tuple[str, str]] = {
     "skill_text": ("esoi.understanding.the_standard.skill_distribution.skill", "skill_text"),
     "split_ids": ("esoi.structure.intent_registry.tables", "ids"),
     "stratified_sample": ("esoi.optimization.measurement_harness.case_loading", "stratified_sample"),
-    "tables_of": ("esoi.structure.intent_registry.records", "tables_of"),
+    "tables_of": ("esoi.structure.intent_registry.specs", "tables_of"),
     "targets": ("esoi.runtime.assemble_by_name.entry", "targets"),
     "terms_of": ("esoi.understanding.spec_search.spec_search", "terms_of"),
     "views_from_index": ("esoi.understanding.spec_search.spec_search", "views_from_index"),
@@ -193,7 +193,7 @@ NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
         "esoi.structure.intent_registry.sub_intents": ('derived_implementations', 'read_implementations'),
     },
     "intents": {
-        "esoi.structure.intent_registry.intents": ('RECORD_FILES', 'discover', 'folders', 'read_rows', 'read_tree', 'tree_folders'),
+        "esoi.structure.intent_registry.intents": ('SPEC_FILES', 'discover', 'folders', 'read_rows', 'read_tree', 'tree_folders'),
     },
     "leaderboard": {
         "esoi.optimization.leaderboard.arm_kinds": ('arm_kind', 'invariant_reason'),
@@ -231,7 +231,7 @@ NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
         "esoi.understanding.spec_search.spec_index": ('build', 'cached', 'find_specs', 'of_intent', 'related', 'show', 'tokens'),
     },
     "spec_search": {
-        "esoi.understanding.spec_search.spec_search": ('Found', 'Gate', 'RECORD_CANDIDATE_KINDS', 'RECORD_SOURCE', 'Selection', 'TagTable', 'VectorSearch', 'View', 'fuse', 'gate_decision', 'gated', 'lexical_scored', 'render', 'search', 'terms_of', 'views_from_index', 'views_from_items'),
+        "esoi.understanding.spec_search.spec_search": ('Found', 'Gate', 'SPEC_CANDIDATE_KINDS', 'SPEC_SOURCE', 'Selection', 'TagTable', 'VectorSearch', 'View', 'fuse', 'gate_decision', 'gated', 'lexical_scored', 'render', 'search', 'terms_of', 'views_from_index', 'views_from_items'),
     },
     "standards_nav": {
         "esoi.understanding.spec_search.standards_nav": ('MAX_SHOWN', 'lint', 'select_for_task'),
@@ -248,7 +248,14 @@ def run(target, input=None, **overrides):
     return own_runner()(target, input, **overrides)
 
 
+# Names this module exported before records were called specifications: they keep resolving, to the new names.
+OLD_NAMES: Dict[str, str] = {"check_records": "check_specs", "record_fields": "spec_fields", "RECORD_FILES": "SPEC_FILES",
+                             "RECORD_CANDIDATE_KINDS": "SPEC_CANDIDATE_KINDS", "RECORD_SOURCE": "SPEC_SOURCE"}
+
+
 def __getattr__(name: str) -> Any:
+    if name in OLD_NAMES and name not in PUBLIC and name not in NAMESPACES:
+        name = OLD_NAMES[name]
     if name in PUBLIC:
         module, attribute = PUBLIC[name]
         return getattr(importlib.import_module(module), attribute)
@@ -258,6 +265,9 @@ def __getattr__(name: str) -> Any:
             loaded = importlib.import_module(module)
             for attribute in attributes:
                 setattr(space, attribute, getattr(loaded, attribute))
+                for old, new in OLD_NAMES.items():
+                    if new == attribute:
+                        setattr(space, old, getattr(loaded, attribute))
         return space
     raise AttributeError(f"module 'esoi' has no attribute {name!r}")
 

@@ -1,6 +1,6 @@
-"""The repositories the navigable-records evaluation reads (this repository, and the adopters named in ``ESOI_GLANCE_ADOPTERS``, in
-the order ``adopter-1``, ``adopter-2``) and the layout each arm gives their records. ``layout`` copies only the records, the
-configuration, the root README and an empty stand-in for each file an implementation names into a temporary tree, moves the records
+"""The repositories the navigable-specs evaluation reads (this repository, and the adopters named in ``ESOI_GLANCE_ADOPTERS``, in
+the order ``adopter-1``, ``adopter-2``) and the layout each arm gives their specifications. ``layout`` copies only the specifications, the
+configuration, the root README and an empty stand-in for each file an implementation names into a temporary tree, moves the specifications
 as the arm says, writes the READMEs the library generates, and returns where it is. Nothing is written to the repository measured and no
 model is called."""
 from __future__ import annotations
@@ -15,16 +15,16 @@ from typing import Dict, Tuple
 from shared_fixtures import glance_fixture
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import besidecode, config, intents, registry
-from esoi.understanding.readable_records.interface import readme_pages
+from esoi.understanding.readable_specs.interface import readme_pages
 
 CACHE: Dict[Tuple[str, str], Tuple[Path, str]] = {}
 RECORDS: Dict[Tuple[str, str], dict] = {}   # the [records] table each laid-out tree is read with
-KEPT = ("intent.csv", *intents.RECORD_FILES)
+KEPT = ("intent.csv", *intents.SPEC_FILES)
 KEEPERS: list = []   # the temporary folders of the laid-out trees, cleaned at exit by their finalizers
 
 
-def copy_records(cfg, target: Path) -> None:
-    """The records of every folder of the tree, the configuration and the root README, at the same relative paths."""
+def copy_specs(cfg, target: Path) -> None:
+    """The specifications of every folder of the tree, the configuration and the root README, at the same relative paths."""
     for name in ("esoi.toml", "pyproject.toml", "README.md"):
         if (cfg.root / name).is_file():
             shutil.copy(cfg.root / name, target / name)
@@ -37,7 +37,7 @@ def copy_records(cfg, target: Path) -> None:
 
 
 def stand_in_code(cfg, target: Path) -> None:
-    """An empty file where each implementation record says its code is (the evaluation reads where code is, never what it says)."""
+    """An empty file where each implementation specification says its code is (the evaluation reads where code is, never what it says)."""
     for _, folder in intents.folders(cfg):
         for row in intents.read_csv(folder / "implementations.csv"):
             here = besidecode.code_folder(cfg, artifacts.code_of(row))
@@ -64,8 +64,8 @@ def layout(label: str, arm: str, fresh: bool = False) -> Tuple[Path, str]:
 
 
 def lay_out(cfg, arm: str, target: Path):
-    """Copy the records into ``target`` under one arm, move them to where the arm puts them, write the READMEs; (the final config, their digest)."""
-    copy_records(cfg, target)
+    """Copy the specifications into ``target`` under one arm, move them to where the arm puts them, write the READMEs; (the final config, their digest)."""
+    copy_specs(cfg, target)
     stand_in_code(cfg, target)
     records = dict(cfg.records) if isinstance(cfg.records, dict) else {}
     if arm == "beside_code" and not records.get("beside_code"):

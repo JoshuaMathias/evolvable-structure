@@ -17,14 +17,14 @@ __all__ = ["ARMS_SHARE_LITTLE", "Budgets", "OVERLAP", "OVERLAP_WORDS", "REFERENC
 @solution("structure-quality", kind="evaluate", entry="assess", example="docs")
 @runtime_checkable
 class StructureQualityAssessing(Protocol):
-    """How well a project's code and records divide the work: one balanced number from 0 to 1, each dimension's score, the dimensions flagged and their worst offenders."""
+    """How well a project's code and specifications divide the work: one balanced number from 0 to 1, each dimension's score, the dimensions flagged and their worst offenders."""
 
     def assess(self, project: str) -> Dict[str, Any]: ...
 
 
 @implementation("structure-quality", "balanced_static")
 class BalancedStatic:
-    """Seven dimensions read from the code and records without a model (scope, size, coupling, reuse, flow, surface, behavior), weighted into one number."""
+    """Seven dimensions read from the code and specifications without a model (scope, size, coupling, reuse, flow, surface, behavior), weighted into one number."""
 
     def assess(self, project: str) -> Dict[str, Any]:
         from esoi.structure.structure_quality import assess

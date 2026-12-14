@@ -154,7 +154,7 @@ LLM_ARM = ('PAID = True\n\n\ndef build(meter):\n    from pathlib import Path\n  
            '        return {"n": args["n"]}\n    return run\n')
 
 
-def test_a_run_records_replays_and_reports_the_replayed_cost_apart(tmp_path, monkeypatch):
+def test_a_run_specs_replays_and_reports_the_replayed_cost_apart(tmp_path, monkeypatch):
     import sys
     import types
     fake = types.ModuleType("fake_provider")

@@ -1,18 +1,18 @@
 """Score one intent folder: does its README read at a glance? Model-free checks over the text an arm writes for the folder.
 
 A case passes when every check passes; ``aggregate`` reports how many folders passed each check. The checks (budgets are in
-``esoi.understanding.readable_records.readme``): ``vision``, ``coherence`` and ``diagram`` all end inside the first screen; ``solutions`` gives every solution a row
+``esoi.understanding.readable_specs.readme``): ``vision``, ``coherence`` and ``diagram`` all end inside the first screen; ``solutions`` gives every solution a row
 with its one-line entry call and its selected implementation; ``links`` resolve, down to each sub-intent, up to the parent and to the
 repository's top README; ``finished`` has no em dash, no unconfirmed marker and no machine path; ``pure`` is the same text when
-generated again from a fresh read of the records (nothing hand-kept, no clock); ``size`` keeps the summary above the divider within
-its budget with the long record tables below it.
+generated again from a fresh read of the specifications (nothing hand-kept, no clock); ``size`` keeps the summary above the divider within
+its budget with the long specification tables below it.
 """
 import posixpath
 import re
 
 from shared_fixtures.interface import glance_fixture
 from shared_fixtures.interface import verdict_score
-from esoi.understanding.readable_records.interface import diagram_block, DIAGRAM_LINES, FIRST_SCREEN_LINES, SUMMARY_LINES, WRAP, link, one_line, readme_view_FILE, recorded_call, screen_lines
+from esoi.understanding.readable_specs.interface import diagram_block, DIAGRAM_LINES, FIRST_SCREEN_LINES, SUMMARY_LINES, WRAP, link, one_line, readme_view_FILE, recorded_call, screen_lines
 
 CHECKS = ("vision", "coherence", "diagram", "solutions", "links", "finished", "pure", "size")
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")

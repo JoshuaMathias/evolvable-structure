@@ -7,12 +7,12 @@ opens with a line saying where its words come from.
 
     templates_dir/<entity>.md                  one fill-in template per intent type (problem, ideal, solution, ...)
     templates_dir/intent-layout.md             the template for an intent folder and its sub-intents
-    templates_dir/solution-folder.md           the template for a code folder that keeps its records beside the code
+    templates_dir/solution-folder.md           the template for a code folder that keeps its specifications beside the code
     templates_dir/overall-solution-network.md  the template for the legacy two-level overall network
     templates_dir/repository-standard.md       the skeleton of a repository's own standard
     templates_dir/metric-run-policy.md         the template for when a repository's metrics are run
     templates_dir/review-sheet.md              the layout of the review sheet (tabs and columns)
-    templates_dir/record-headers/<file>.csv    the header row of each record file
+    templates_dir/spec-headers/<file>.csv    the header row of each specification file
     excerpts_file                              the skill's definitions and principles, quoted verbatim
 """
 from __future__ import annotations
@@ -24,9 +24,9 @@ from typing import Callable, Dict, List, Optional
 
 from esoi.structure.intent_registry.template_sync import versioning
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry import records
+from esoi.structure.intent_registry import specs
 from esoi.structure.intent_registry import one_liner
-from esoi.structure.intent_registry.records import FILES, OVERALL_COLUMN, HUMAN_COLUMN, PARENT_COLUMNS, REVIEW_COLUMN
+from esoi.structure.intent_registry.specs import FILES, OVERALL_COLUMN, HUMAN_COLUMN, PARENT_COLUMNS, REVIEW_COLUMN
 from esoi.structure.intent_registry.template_sync.template import (
     ENTITIES,
     apply_section,
@@ -70,16 +70,16 @@ def by_entity(rows: List[Dict[str, str]]) -> Dict[str, Dict[str, object]]:
 def entity_template(entity: str, info: Dict[str, object]) -> str:
     meta = info["meta"]
     out = [f"<!-- {ATTRIBUTION} -->", "", f"# {entity.capitalize()} (template)", "",
-           f"> {meta.get('definition', '')}", "", "Copy this file once per record. Answer every question; leave none empty. "
-           "Give the record a short stable id (a few lowercase words joined by hyphens) so other records can link to it.", "",
-           "## Id", "", "<!-- the record's id -->", ""]
+           f"> {meta.get('definition', '')}", "", "Copy this file once per specification. Answer every question; leave none empty. "
+           "Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.", "",
+           "## Id", "", "<!-- the specification's id -->", ""]
     for row in info["specify"]:
         shared = row.get("same_as", "")
         out += [f"## {label(row['field_key'])}", "", f"_{one_liner.guidance(row)}_", ""]
         if shared:
             owner, _, field = shared.partition(".")
             out += [f"The same field as the {owner}'s `{field}` ([{owner} template]({owner}.md)): when this {entity} is also a {owner}, "
-                    f"one value serves both records.", ""]
+                    f"one value serves both specifications.", ""]
         out += ["<!-- your answer -->", ""]
     if info["interface"]:
         out += ["## If the solution is technology: interface (optional)", ""]
@@ -98,14 +98,14 @@ def intent_layout_template(entities: Dict[str, Dict[str, object]]) -> str:
     out = [f"<!-- {ATTRIBUTION} The folder layout and the two structural columns are this template's own. -->", "",
            "# The intent folder (template)", "",
            f"> {meta.get('definition', '')}", "",
-           "An intent is a folder. Its record is `intent.csv` (one row) and its specifications are the five record files "
+           "An intent is a folder. Its specification is `intent.csv` (one row) and its specifications are the five specification files "
            "beside it. The top intent is why the project exists, in the project's own words (it is custom to the project, never "
            "about ESOI unless ESOI is the project); the configured folder only holds it. The evolvable structure the project "
            "applies is a solution inside the top intent, whose implementation may use the esoi solutions. A sub-intent is a subfolder, named by "
            "its `intent_id`, that holds its own `intent.csv`; it arises as an implementation of a solution in the parent intent. "
            "Recording intents as folders is one implementation of the `intent-registry` solution; its rival keeps each "
-           "solution's records beside the code they describe (see [the solution folder](solution-folder.md) and "
-           "[the standard](@DOCS@/reference/records-beside-code.md)). Which one a repository uses is chosen by the metric "
+           "solution's specifications beside the code they describe (see [the solution folder](solution-folder.md) and "
+           "[the standard](@DOCS@/reference/specs-beside-code.md)). Which one a repository uses is chosen by the metric "
            "`metric-navigable-records`, so the folder layout is one way to record the hierarchy, not the only one.", "",
            "```", "<folder>/                   holds the top intent", "  intent.csv", "  problems.csv  ideals.csv  solutions.csv  "
            "implementations.csv  metrics.csv", "  <sub-intent-id>/          a sub-intent, in a folder named by its intent_id (its own intent.csv and five files)", "```", "",
@@ -120,19 +120,19 @@ def intent_layout_template(entities: Dict[str, Dict[str, object]]) -> str:
             "`artifacts` (where it exists, code included) and `uses_solution_ids` (the solutions of other intents it uses). Its `name` is the implementation's name. |",
             f"| `{OVERALL_COLUMN}` | you | Optional: the id of the solution that stands for the whole intent (the overall solution, where an investigation no narrower solution holds is filed). "
             "Empty means its only solution, when it has exactly one. |",
-            f"| `{REVIEW_COLUMN}` | you | Optional, on every record file: who last reviewed the record and when, `<who> <date>` (`ai <date>` for a record the AI kept and no "
+            f"| `{REVIEW_COLUMN}` | you | Optional, on every specification file: who last reviewed the specification and when, `<who> <date>` (`ai <date>` for a specification the AI kept and no "
             "person reviewed). Empty means a person's. Not a question of the template: a mark beside it. |",
-            f"| `{HUMAN_COLUMN}` | library | Optional, on every record file: the `;`-joined column names of the row whose current text a person wrote. Empty means the AI wrote "
-            "every field. Written by the tools (`esoi records set --by person`, `esoi records apply`); an AI write to a listed field is refused unless `--replace-human`. Not a question of the template. |", ""]
+            f"| `{HUMAN_COLUMN}` | library | Optional, on every specification file: the `;`-joined column names of the row whose current text a person wrote. Empty means the AI wrote "
+            "every field. Written by the tools (`esoi specs set --by person`, `esoi specs apply`); an AI write to a listed field is refused unless `--replace-human`. Not a question of the template. |", ""]
     if "what_it_is_not" in meta:
         out += ["## What it is not", "", str(meta["what_it_is_not"]), ""]
     out += ["## The link from the parent", "",
             "A sub-intent is the implementation of a solution of its parent intent: `implements` names that solution, and the "
-            "implementation's fields (every field of the implementation template) are stored once, on the intent, never as a second record "
+            "implementation's fields (every field of the implementation template) are stored once, on the intent, never as a second specification "
             "in the parent. Everything that lists a solution's implementations lists the sub-intent among them (id `<solution_id>:<intent_id>`), "
-            "and its own `uses_solution_ids` plus the solutions of the sub-intent are what it uses. (The older form, an implementation record in the parent naming the intent in "
-            "`sub_intent` and `implements` naming that record, is still read; `esoi fields sub-intents --apply` migrates it.) "
-            "Record ids are unique across the whole tree, so any link can name a record in another intent.", "",
+            "and its own `uses_solution_ids` plus the solutions of the sub-intent are what it uses. (The older form, an implementation specification in the parent naming the intent in "
+            "`sub_intent` and `implements` naming that specification, is still read; `esoi fields sub-intents --apply` migrates it.) "
+            "Specification ids are unique across the whole tree, so any link can name a specification in another intent.", "",
             "## When to add a sub-intent", "",
             "Only when it brings insights on opportunities that do not emerge directly from the parent intent or the solution "
             "it implements; its `opportunities` cell states them (see [when to create a sub-intent](@DOCS@/explanation/when-to-create-a-sub-intent.md)). Risks belong in an implementation's or a "
@@ -144,19 +144,19 @@ def solution_folder_template(entities: Dict[str, Dict[str, object]]) -> str:
     meta = entities.get("solution", {"meta": {}})["meta"]
     return "\n".join([
         f"<!-- {ATTRIBUTION} The folder layout is this template's own. -->", "",
-        "# The solution folder (template, records beside the code)", "",
+        "# The solution folder (template, specifications beside the code)", "",
         f"> {meta.get('definition', '')}", "",
-        "A repository that keeps its records beside the code lists, in `esoi.toml`, the folders that may hold them "
-        "(`[records] beside_code = [\"pkg\", \"pkg/*\"]`). A folder that holds records is a code folder: it keeps the code, "
-        "the record files of the solutions whose code it holds, and a generated `README.md`. It is not an intent unless it also "
-        "holds an `intent.csv`. Each record lives once. The standard is [records beside the code](@DOCS@/reference/records-beside-code.md).", "",
+        "A repository that keeps its specifications beside the code lists, in `esoi.toml`, the folders that may hold them "
+        "(`[records] beside_code = [\"pkg\", \"pkg/*\"]`). A folder that holds specifications is a code folder: it keeps the code, "
+        "the specification files of the solutions whose code it holds, and a generated `README.md`. It is not an intent unless it also "
+        "holds an `intent.csv`. Each specification lives once. The standard is [specifications beside the code](@DOCS@/reference/specs-beside-code.md).", "",
         "```", "<top intent folder>/       the top intent only (esoi by default)", "  intent.csv", "  README.md                 generated",
-        "<code folder>/                  a solution folder: code, records and a generated README", "  solutions.csv  implementations.csv  metrics.csv"
+        "<code folder>/                  a solution folder: code, specifications and a generated README", "  solutions.csv  implementations.csv  metrics.csv"
         "  problems.csv  ideals.csv   only the files it has rows for", "  README.md                 generated: never edited",
-        "  <module>.py ...           the code the implementations name in `artifacts`", "  <code folder>/            a folder below it, with its own records when it holds code",
-        "  <sub-intent-id>/          a sub-intent beside its code: its own intent.csv and the same record files", "```", "",
-        "## Where each record goes", "",
-        "| Record | Lives in |", "|---|---|",
+        "  <module>.py ...           the code the implementations name in `artifacts`", "  <code folder>/            a folder below it, with its own specifications when it holds code",
+        "  <sub-intent-id>/          a sub-intent beside its code: its own intent.csv and the same specification files", "```", "",
+        "## Where each specification goes", "",
+        "| Specification | Lives in |", "|---|---|",
         "| Implementation | The code folder of the first code file its `artifacts` name (the nearest listed folder at or above it). |",
         "| Solution | The lowest listed folder that holds the code of all its implementations, so its spec and code are in the same folder or one link apart. |",
         "| Metric | With its solutions: the lowest listed folder that holds them all. |",
@@ -165,14 +165,14 @@ def solution_folder_template(entities: Dict[str, Dict[str, object]]) -> str:
         "| Intent | `intent.csv` in the top intent folder, or in a code folder that is a sub-intent (named by its `intent_id`). |",
         "| A row with no code to follow | Stays in the top intent folder. |", "",
         "A row never leaves the intent that owns it: the rows in and below a folder that holds an `intent.csv` belong to that "
-        "sub-intent. `esoi records place` moves the records to these folders and `esoi records gather` moves them back.", "",
+        "sub-intent. `esoi specs place` moves the specifications to these folders and `esoi specs gather` moves them back.", "",
         "## What an implementation points to", "",
         "The `artifacts` of an implementation list where it exists; a code entry names a source file in any language (code), a registry file that lists the files, services "
         "or practices that implement the solution (a reference), or `registry.csv::row-id` for a real-world system recorded as one row of a "
-        "registry. See [forms of implementation](@DOCS@/reference/records-beside-code.md#forms-of-implementation).", "",
+        "registry. See [forms of implementation](@DOCS@/reference/specs-beside-code.md#forms-of-implementation).", "",
         "## The README of the folder", "",
-        "Written by `esoi readmes` from the records of the folder, never edited: for each solution its name, purpose, entry call and "
-        "selected implementation and the files that implement it (from the records, the declarations and the ownership map); the diagram when the folders below it hold solutions it builds on; the implementations it holds, "
+        "Written by `esoi readmes` from the specifications of the folder, never edited: for each solution its name, purpose, entry call and "
+        "selected implementation and the files that implement it (from the specifications, the declarations and the ownership map); the diagram when the folders below it hold solutions it builds on; the implementations it holds, "
         "each with a link to its code; the metrics with their leaders; problems and ideals in a line each; and links up to the "
         "folder above or the intent, down to the folders below, and out to the repository's top README.", ""])
 
@@ -186,10 +186,10 @@ def overall_template(entities: Dict[str, Dict[str, object]]) -> str:
            "repository, follow [the migration guide](@DOCS@/how-to/migrate-to-intents.md).", "",
            "Every repository writes one overall network: why it exists, what it should become, what it is defined to do, "
            "the alternatives to it, and how to tell whether it succeeds. Everything practical in the repository (each detailed "
-           "solution, each module) implements a part of it, and each detailed record links up to it with "
+           "solution, each module) implements a part of it, and each detailed specification links up to it with "
            "`parent_problem_ids`, `parent_ideal_ids`, `overall_solution_ids` or `parent_metric_ids`.", "",
            "Write each item as a heading with the id and a short title, then one bullet per field, in the template's own "
-           "words. Keep ids short and stable so records can link to them.", ""]
+           "words. Keep ids short and stable so specifications can link to them.", ""]
     for entity, title, prefix in sections:
         info = entities.get(entity)
         if not info:
@@ -213,7 +213,7 @@ def overall_template(entities: Dict[str, Dict[str, object]]) -> str:
 
 SOLUTION_HINTS = {
     "name": "Name the policy after what it governs, for example \"when this repository's metrics are run\".",
-    "purpose": "Which Metric records it governs, and which runs it deliberately leaves out (paid runs, say).",
+    "purpose": "Which Metric specifications it governs, and which runs it deliberately leaves out (paid runs, say).",
     "milestones": "The policy's priorities in order, each a value of a metric, such as the share of metrics with a result at "
                   "the current commit. A milestone may carry an end condition (when it stops being a priority and is "
                   "archived) and a target completion time (when it is planned to be reached); they are separate, and "
@@ -238,7 +238,7 @@ def metric_run_policy_template(entities: Dict[str, Dict[str, object]]) -> str:
            "# When metrics are run (policy template)", "",
            "A Metric is what gets run, and when to run it is itself a solution: it has a problem, ideals, alternative "
            "implementations and a metric of its own. Record yours as a small ESOI network that the repository's other "
-           "records link to. Nothing here adds a field to the intent template: timing is not a field of the Metric "
+           "specifications link to. Nothing here adds a field to the intent template: timing is not a field of the Metric "
            "template (name, purpose, record, limitations), so it lives in the solution that governs the metrics.", "",
            "Read [when-metrics-are-run.md](@DOCS@/explanation/when-metrics-are-run.md) first.", "",
            "## 1. The problem and the ideals", "",
@@ -268,8 +268,8 @@ def metric_run_policy_template(entities: Dict[str, Dict[str, object]]) -> str:
             "cases, and wait to run the whole set until they pass. A changed file informs, it does not order a run: no commit hook "
             "and no CI step runs metrics, and expiration is never unless a metric or the project declares one.", "",
             "## 4. The metric runs this policy governs", "",
-            "One row per Metric record the policy governs, in the repository's own records (the header is in "
-            "[record-headers/metric_runs.csv](record-headers/metric_runs.csv)).", "",
+            "One row per Metric specification the policy governs, in the repository's own specifications (the header is in"
+            "[spec-headers/metric_runs.csv](spec-headers/metric_runs.csv)).", "",
             "| " + " | ".join(RUN_TABLE_COLUMNS) + " |", "|" + "---|" * len(RUN_TABLE_COLUMNS),
             "| <!-- metric id --> | offline or live | <!-- event --> | <!-- sample sizes --> | <!-- limit --> | <!-- before the "
             "run --> | <!-- person or role --> | <!-- what makes the result stale --> |", "",
@@ -284,8 +284,8 @@ def metric_run_policy_template(entities: Dict[str, Dict[str, object]]) -> str:
             "also when a stale row is worth re-running: a decision depends on it, its cascade condition says so, or a declared "
             "expiration has passed.", "",
             "## 5. Link it up", "",
-            "- On the policy's solution record, list the governed metrics in `governs_metric_ids`.",
-            "- On each governed Metric record, name the policy in `run_policy_ids`. The two must agree.",
+            "- On the policy's solution specification, list the governed metrics in `governs_metric_ids`.",
+            "- On each governed Metric specification, name the policy in `run_policy_ids`. The two must agree.",
             "- Give the policy's own solution a Metric (copy [metric.md](metric.md)): for example the share of decisions that were "
             "backed by a current result, and the spend per decision.",
             "- Link the policy's problems and ideals to the intent's own with `parent_problem_ids` and `parent_ideal_ids` "
@@ -315,7 +315,7 @@ enforce it are a reference.
 - **Solutions** are recorded in the intent they serve; an implementation that builds on solutions of other intents lists
   them in `uses_solution_ids`.
 - **Folders** are how this layout carries intents: it is the selected implementation of the `intent-registry` solution,
-  and its rival, records kept beside the code they describe, stays a listed alternative.
+  and its rival, specifications kept beside the code they describe, stays a listed alternative.
 
 ## The shape of one solution
 
@@ -335,13 +335,13 @@ recorded run, is never ranked, and keeps a deliberately naive baseline that its 
 
 ## Adding a solution
 
-1. Write the record (every template field).
+1. Write the specification (every template field).
 2. Write the cases and one implementation per alternative.
 3. Record a run per implementation on committed code.
 4. Place the files in a component that lists the solution.
 5. Run the checks; fix what they name, or record a waiver with a reason.
 
-## Record fields (generated)
+## Specification fields (generated)
 
 """
     return head + render_section(rows) + "\n"
@@ -355,7 +355,7 @@ def review_sheet(rows: List[Dict[str, str]]) -> str:
     out = [f"<!-- {ATTRIBUTION} -->", "", "# Review sheet layout", "",
            "One spreadsheet tab per intent type, so a person can review problems, ideals, solutions, implementations "
            "and metrics, with the latest verdict, without reading code. Structural columns are generated from the "
-           "records and never edited in the sheet; the four `tracking_*` columns are the reviewers' own and are kept "
+           "specifications and never edited in the sheet; the four `tracking_*` columns are the reviewers' own and are kept "
            "when the sheet is rebuilt. A blank `tracking_status` means \"use `auto_status`\".", ""]
     for tab, names in cols.items():
         out += [f"## {tab}", "", "| Column | Kind |", "|---|---|"]
@@ -367,7 +367,7 @@ def review_sheet(rows: List[Dict[str, str]]) -> str:
     return "\n".join(out)
 
 
-def record_headers(rows: List[Dict[str, str]]) -> Dict[str, str]:
+def spec_headers(rows: List[Dict[str, str]]) -> Dict[str, str]:
     template: Dict[str, List[Dict[str, str]]] = {}
     for row in rows:
         template.setdefault(row["entity"], []).append(row)
@@ -434,8 +434,8 @@ def generated_files(rows: List[Dict[str, str]], skill_text: str, config: Config)
         files[folder / "repository-standard.md"] = standard_template(rows)
         files[folder / "metric-run-policy.md"] = metric_run_policy_template(entities)
         files[folder / "review-sheet.md"] = review_sheet(rows)
-        for name, text in record_headers(rows).items():
-            files[folder / "record-headers" / name] = text
+        for name, text in spec_headers(rows).items():
+            files[folder / "spec-headers" / name] = text
     if config.excerpts_file:
         files[config.root / config.excerpts_file] = excerpts(skill_text)
     return {path: link_docs(text, path, config, docs_root) for path, text in files.items()}
@@ -455,15 +455,15 @@ def link_docs(text: str, path: Path, config: Config, docs_root: str) -> str:
 def wanted_files(config: Config, path: Path, skill_text: str, rows: List[Dict[str, str]]) -> Dict[Path, str]:
     """Every file the template sync writes, with the text it should hold: the parsed template, its stamp, the standard and the generated documents."""
     wanted: Dict[Path, str] = {template_csv_path(config): render_template_csv(rows)}
-    if records.TEMPLATE_DATA.resolve().is_relative_to(config.root.resolve()):
-        wanted[records.TEMPLATE_DATA] = wanted[template_csv_path(config)]   # the library's own shipped copy follows the template
+    if specs.TEMPLATE_DATA.resolve().is_relative_to(config.root.resolve()):
+        wanted[specs.TEMPLATE_DATA] = wanted[template_csv_path(config)]   # the library's own shipped copy follows the template
     stamp = versioning.stamp_path(config)
     if stamp is not None:
         before = template_csv_path(config)
         wanted[stamp] = versioning.render_stamp(versioning.template_stamp(
             versioning.read_stamp(stamp), before.read_text(encoding="utf-8") if before.exists() else "",
             wanted[before], versioning.source_identity(path.parent, [path.name]), skill_text,
-            released=versioning.released_state(config.root, stamp, records.TEMPLATE_DATA if records.TEMPLATE_DATA.resolve().is_relative_to(config.root.resolve()) else before)))
+            released=versioning.released_state(config.root, stamp, specs.TEMPLATE_DATA if specs.TEMPLATE_DATA.resolve().is_relative_to(config.root.resolve()) else before)))
     standard = standard_doc_path(config)
     if standard.exists():
         current = standard.read_text(encoding="utf-8")

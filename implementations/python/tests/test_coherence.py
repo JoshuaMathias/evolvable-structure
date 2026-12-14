@@ -43,7 +43,7 @@ def test_a_list_of_names_states_no_edge(project):
 
 def test_naming_the_used_solution_first_does_not_count(project):
     found = paragraph_problems(project, "greet-a-person is what project-purpose relies on to greet. project-structure is "
-                                        "what project-purpose relies on for its records.")
+                                        "what project-purpose relies on for its specifications.")
     assert any("not stated user first" in line for line in found)
 
 
@@ -339,7 +339,7 @@ def test_a_docstring_or_comment_naming_the_owned_module_is_not_evidence(tmp_path
 
 def test_a_chain_the_ownership_map_does_not_give_the_user_is_not_evidence(tmp_path):
     code = owned_code(tmp_path)
-    code.owned.clear()                                   # no record says whose any module is
+    code.owned.clear()                                   # no specification says whose any module is
     assert code.evidence("user", "used") != "E4"
 
 
@@ -469,7 +469,7 @@ def diagram_problems(root: Path, diagram: str, paragraph: str = PARAGRAPH):
 
 
 DRAWN = ('flowchart LR; G["Greeting function"]; S["Project structure"]; P["project-purpose"]; '
-         'G -->|"A greeting as text"| P; S -->|"The checked records"| P')
+         'G -->|"A greeting as text"| P; S -->|"The checked specifications"| P')
 
 
 def test_a_diagram_that_draws_the_paragraphs_edges_reports_nothing(project):
@@ -488,7 +488,7 @@ def test_an_edge_the_diagram_draws_and_the_paragraph_lacks_is_reported(project):
 
 def test_an_arrow_the_wrong_way_round_is_reported_as_the_opposite_direction(project):
     found = diagram_problems(project, 'flowchart LR; G["Greeting function"]; S["Project structure"]; P["project-purpose"]; '
-                                      'P -->|"A greeting"| G; S -->|"Records"| P')
+                                      'P -->|"A greeting"| G; S -->|"Specifications"| P')
     assert any("opposite direction" in line and "project-purpose->greet-a-person" in line for line in found)
 
 
@@ -516,10 +516,10 @@ def test_a_paragraph_may_state_a_connection_that_runs_through_a_sub_intent():
     para = "host depends on the answers sibling gives through its inner part."
     uses = {"host": [], "sibling": []}
     coherence_paragraph.check_paragraph(para, problems, ["host", "sibling"], solutions, uses, "", set(), set(), 9)
-    assert any("states a relation the records do not hold" in line for line in problems["paragraph"])
+    assert any("states a relation the specifications do not hold" in line for line in problems["paragraph"])
     problems = {"paragraph": []}
     coherence_paragraph.check_paragraph(para, problems, ["host", "sibling"], solutions, uses, "", set(), set(), 9, {("host", "sibling")})
-    assert not any("states a relation the records do not hold" in line for line in problems["paragraph"])
+    assert not any("states a relation the specifications do not hold" in line for line in problems["paragraph"])
 
 
 def test_a_connection_between_two_sub_intents_is_seen_between_the_solutions_they_implement():

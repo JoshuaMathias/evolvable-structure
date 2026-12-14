@@ -37,7 +37,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Specification restates what is built (`prob-records-copy-the-code`): A specification repeats facts that what is built already states, such as which implementations exist and where each one is, and the two statements of one fact fall out of step.
+- Specification restates what is built (`prob-specs-copy-the-code`): A specification repeats facts that what is built already states, such as which implementations exist and where each one is, and the two statements of one fact fall out of step.
 
 ## Ideals
 
@@ -48,6 +48,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Up: [implementations/python/esoi/structure/intent_registry](../README.md)
 - Intent: [ESOI library's structure tools](../../README.md)
 - Repository: [top README](../../../../../../README.md)
-- Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

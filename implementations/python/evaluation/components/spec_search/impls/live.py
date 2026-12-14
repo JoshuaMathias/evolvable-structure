@@ -1,4 +1,4 @@
-"""Shared by the arms: the live views of this repository's own records plus two items of another source, built once."""
+"""Shared by the arms: the live views of this repository's own specifications plus two items of another source, built once."""
 from pathlib import Path
 
 from esoi.structure.intent_registry import config as config_module

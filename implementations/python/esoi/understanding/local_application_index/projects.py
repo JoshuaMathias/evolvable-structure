@@ -14,7 +14,7 @@ A project row is ``project_id, name, vision_statement, location, kind, specifica
 
 The project's own top ``intent.csv`` is the single source of its name and vision statement: ``list``, ``index`` and
 ``where`` read them from it, and the ``name`` and ``vision_statement`` cells of a row are only for a project that has no
-top intent record (a URL, a board, a project not yet migrated). ``check`` reports a row whose cells disagree with the
+top intent specification (a URL, a board, a project not yet migrated). ``check`` reports a row whose cells disagree with the
 project's ``intent.csv``. ``used-by`` is derived from the ``uses`` of other rows, so only ``uses`` need be written.
 
 Nothing here touches the network: a URL is listed, never fetched. Every function takes the index folder as an
@@ -134,8 +134,8 @@ def structure_of(root: Path) -> Tuple[str, Optional[Path]]:
 
 def describe(root: Path) -> Tuple[str, str]:
     """(name, vision statement) of the project at ``root``, read from its top ``intent.csv``; empty strings when it has
-    none. A project without a top intent record (a legacy one) states its name in the index instead; nothing is guessed
-    from its other records."""
+    none. A project without a top intent specification (a legacy one) states its name in the index instead; nothing is guessed
+    from its other specifications."""
     _, folder = structure_of(root)
     if folder is None:
         return ("", "")
@@ -206,7 +206,7 @@ def project_row(location: str, flags: Flags) -> Row:
     stored = stored_location(location, path)
     own_name, own_vision, guessed_spec, guessed_start = local_facts(path)
     base = location_base(location, path)
-    # a project that has a top intent record keeps its name and vision there, so the row holds them only when given
+    # a project that has a top intent specification keeps its name and vision there, so the row holds them only when given
     return {"project_id": project_id or slug(resolve_default(name, own_name, base)),
             "name": name or ("" if own_name else base), "vision_statement": vision,
             "location": stored, "kind": kind or guess_kind(location), "specifications": resolve_default(specifications, guessed_spec),

@@ -64,7 +64,7 @@ print(*system.reasons, sep="\n")                     # store -> memory (layer: c
 ```
 
 - `modules` are imported by `parts.prepare()` (which `assemble` calls), so the Assembler knows the arms before it checks a name.
-  A module of the package that only a record names (an arm with an optional dependency) is not listed: it is imported when that
+  A module of the package that only a specification names (an arm with an optional dependency) is not listed: it is imported when that
   arm is chosen.
 - A consumer chooses an arm by name: `AssemblyConfig(selections={"store": "acme-memory"})`, after
   `parts.register("store", "acme-memory", MyStore)`. A name matches `^[a-z0-9][a-z0-9_-]*$` and must be one the solution lists
@@ -73,7 +73,7 @@ print(*system.reasons, sep="\n")                     # store -> memory (layer: c
 - A consumer can hand over a ready object: `parts.assemble(config, provided={"store": my_store})`. It must have every method
   and attribute the solution's Protocol names (presence by name, not signatures, with or without `@runtime_checkable`). A
   solution declared without a Protocol class cannot be checked, so providing for it is an error.
-- Leave a solution out of `selections` and the package default decides: the `selected` cell of the solution's record (from the
+- Leave a solution out of `selections` and the package default decides: the `selected` cell of the solution's specification (from the
   `records` folder you give the Assembler, or the `esoi_selection.json` beside the package when it is installed).
 - The cascade is: explicit name, the consumer's `selections`, `selection_environ`, then the package default. A name a layer
   supplies that is not listed is an error, never a fall-through. `selection_environ` is a mapping you pass in; only
@@ -89,11 +89,11 @@ print(*system.reasons, sep="\n")                     # store -> memory (layer: c
 
 It is strict where plain `esoi.runtime.implementation_selection.declare` is permissive. It never searches a parent folder for an `esoi.toml`, never runs a
 selection table, never reads the deployment table, `override()` or the process environment, never changes `sys.path`, and
-raises where the runtime falls through. A module is imported only if a record of the package names it, it starts with the scope,
+raises where the runtime falls through. A module is imported only if a specification of the package names it, it starts with the scope,
 and its file lies inside the package folder. `parts.register` refuses the package's own arm names; so does a later
 `runtime.register(..., replace=True)` over one, when the arm is loaded. Register through `parts`.
 
-## Keep the records in step
+## Keep the specifications in step
 
 `implementations.csv` already has a `uses_solution_ids` column. The needs the code declares are the truth, so write the
 column from them and check it in a test:

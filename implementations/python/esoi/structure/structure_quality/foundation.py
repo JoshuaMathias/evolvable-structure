@@ -1,4 +1,4 @@
-"""A project's shared kernel: the low-level modules many units import by design (configuration, the records registry, error types, a storage
+"""A project's shared kernel: the low-level modules many units import by design (configuration, the specifications registry, error types, a storage
 base), told apart from another solution's internals.
 
 A module is a kernel when three things hold. Many units depend on it: at least ``Budgets.min_kernel_importers`` other units import it. It is stable

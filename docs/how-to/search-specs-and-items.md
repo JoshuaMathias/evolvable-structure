@@ -1,6 +1,6 @@
-# Search records and items together
+# Search specifications and items together
 
-Why this exists: [One search for records and items, written once](../explanation/one-search-for-records-and-items.md).
+Why this exists: [One search for specifications and items, written once](../explanation/one-search-for-specs-and-items.md).
 
 ## Build the views
 
@@ -59,8 +59,8 @@ other, and `esoi select` chooses the default by the metric `metric-spec-search`.
 Give `views_from_index` a `TagTable` (tag -> the problems it mitigates, solution -> its tags), then pass `tags=[...]` to
 `search`: `tag_mode="boost"` (default) ranks tagged views higher, `"filter"` keeps only them.
 
-## Measure it on your records
+## Measure it on your specifications
 
-The library's cases use its own records and no stand-ins. Measure your vector search, judge and `Gate` on yours with
+The library's cases use its own specifications and no stand-ins. Measure your vector search, judge and `Gate` on yours with
 labelled requests, following [Choosing by metric](../explanation/choosing-by-metric.md) and [The first stage needs no model](../explanation/first-stage-needs-no-model.md):
-first the free offline stage over your records, then the paid arms with their approval.
+first the free offline stage over your specifications, then the paid arms with their approval.

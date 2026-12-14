@@ -11,7 +11,7 @@ A write rewrites the row whole (never appended: git keeps the history). ``latest
 reads and writes: entries joined by ``;``, each a reference or ``reference | note`` (``esoi.structure.intent_registry.artifacts``). ``by`` is ``ai`` or
 ``person``, ``at`` a date or date and minute; both are set automatically by ``write``.
 
-Excluded from every record hash, from ``human_written_fields`` (either kind of actor rewrites it without ``--replace-human``) and from the RECORDS.md
+Excluded from every specification hash, from ``human_written_fields`` (either kind of actor rewrites it without ``--replace-human``) and from the SPECS.md
 pages (so logging work never makes a page or a result out of date; rule S67 is the only check that reads it). Standard library only.
 """
 from __future__ import annotations

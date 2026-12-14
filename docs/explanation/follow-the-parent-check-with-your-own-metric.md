@@ -3,7 +3,7 @@
 A hub measures its solutions and ships the best arm of each as a default. A child that builds on the hub has parts of its own and
 often a cheaper or more specific metric. Two things go wrong between them. A child that overrides a default never looks at the
 override again, so the override outlives its reason. A child that inherits a default sees the hub's improvement only if somebody reads
-the hub's records.
+the hub's specifications.
 
 ## Why the child's metric decides
 
@@ -30,7 +30,7 @@ A child can also build on the parent's metric itself, reusing its cases and resu
 
 ## What it builds on
 
-No new record field. The parent's selections come from the same places the assembler's parent layer and rule S35 read
-(`[parent]`, a records folder, a snapshot or an Assembler's parent chain); the lock is `esoi.lock.json`; the reasons are
+No new specification field. The parent's selections come from the same places the assembler's parent layer and rule S35 read
+(`[parent]`, a specifications folder, a snapshot or an Assembler's parent chain); the lock is `esoi.lock.json`; the reasons are
 `overrides.csv`; the judgment is `esoi.optimization.leaderboard.rival_decisions.decisions`; and staleness is `esoi.optimization.when_metrics_are_run.know_what_a_result_measures.staleness`. How to run it:
 [Follow a parent repository's selections](../how-to/follow-a-parent-repositorys-selections.md).

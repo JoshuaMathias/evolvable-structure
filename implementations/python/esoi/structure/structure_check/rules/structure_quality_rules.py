@@ -1,4 +1,4 @@
-"""S54 to S59, opt-in and advisory: where the code and records of this project divide the work badly, from Structure Quality's first stage.
+"""S54 to S59, opt-in and advisory: where the code and specifications of this project divide the work badly, from Structure Quality's first stage.
 
 Each rule is one dimension of the balanced number (``esoi.structure.structure_quality``): S54 scope, S55 size and cohesion, S56 coupling, S57 reuse and
 duplication, S58 public surface, S59 behavior preserved. They run only where ``[rules.S5x] enabled = true`` and never fail a check: each finding says
@@ -45,7 +45,7 @@ def assess_path(path: Path, stage: int = 1, flow: bool = True) -> Dict[str, Any]
         from esoi.structure.structure_check import coherence as coherence_module
         try:
             coherence = coherence_module.check(path, pairs=False)
-        except Exception as exc:   # records that cannot be read leave the flow dimension unmeasured; the report says so by showing no score
+        except Exception as exc:   # specifications that cannot be read leave the flow dimension unmeasured; the report says so by showing no score
             coherence = None
             print(f"esoi structure-quality: the flow dimension is not measured ({exc})")
     return assess(str(path), stage, coherence=coherence)
@@ -76,5 +76,5 @@ def run(ctx: Context) -> List[str]:
     return []
 
 
-READS = frozenset({"tree", "records", "code", "docs", "results", "config", "git", "env"})   # structure quality: code, records and the commit history
+READS = frozenset({"tree", "records", "code", "docs", "results", "config", "git", "env"})   # structure quality: code, specifications and the commit history
 GROUP = RuleGroup(SUMMARIES, run, reads=READS)

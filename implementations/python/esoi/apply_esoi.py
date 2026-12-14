@@ -74,7 +74,7 @@ def holds(name: str, parts: Mapping[str, Any], project: str) -> Tuple[Optional[b
     chosen, names = part.get("implementation-selection"), part.get("assemble-by-name")
     if chosen is None or names is None:
         return None, "no selection or assembly report"
-    return getattr(chosen, "name", None) in names, f"the cascade picks {getattr(chosen, 'name', chosen)} from the records and the assembler offers {', '.join(names) or 'nothing'}"
+    return getattr(chosen, "name", None) in names, f"the cascade picks {getattr(chosen, 'name', chosen)} from the specifications and the assembler offers {', '.join(names) or 'nothing'}"
 
 
 def root_structure(project: str, parts: Mapping[str, Any]) -> Dict[str, Any]:
@@ -105,7 +105,7 @@ class ThroughTheFourContainers:
         self.understanding, self.structure, self.optimization, self.runtime = understanding, structure, optimization, runtime
 
     def review(self, project: str) -> Dict[str, Any]:
-        with intents.session():    # the record folders are found once for the whole review
+        with intents.session():    # the specification folders are found once for the whole review
             parts = {"understanding": self.understanding.review(project), "structure": self.structure.review(project),
                      "optimization": self.optimization.review(project), "runtime": self.runtime.review()}
             return {**parts, "root_structure": root_structure(project, parts)}

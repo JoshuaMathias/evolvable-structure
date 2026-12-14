@@ -2,12 +2,12 @@
 
 A structure that lists solutions and the ways of doing them must meet technologies it did not plan for. The wrong responses are to
 force the newcomer into the nearest slot (so a metric compares things that are not alternatives) and to rebuild the structure each time
-(so the records stop being a stable place to measure from). Admission is a short ladder of decisions that changes as little of the
+(so the specifications stop being a stable place to measure from). Admission is a short ladder of decisions that changes as little of the
 specification as the technology allows, and writes down why when it must change more.
 
 ## The idea behind the order
 
-The records separate what is wanted (a solution and its interface) from how it is done (the implementations) and how they are
+The specifications separate what is wanted (a solution and its interface) from how it is done (the implementations) and how they are
 compared (a metric). A new technology differs from what is there along exactly one of those, and the cheapest honest move changes
 only that one:
 
@@ -23,9 +23,9 @@ share a solution when one definition of best ranks them, and they do not when it
 ## A rival with no arm is information
 
 A technology often cannot be run the day it is found. Dropping it loses the finding, and inventing an arm that fakes a result breaks
-the rule that a metric must be real ([metrics-must-be-real](metrics-must-be-real.md)). The middle path is an implementation record with no
+the rule that a metric must be real ([metrics-must-be-real](metrics-must-be-real.md)). The middle path is an implementation specification with no
 code. The leaderboard lists it as not measured, so what has been left out stays on the page until someone builds it or decides it is not
-worth building, and `esoi records sync` turns the record into an arm the moment its code is declared.
+worth building, and `esoi specs sync` turns the specification into an arm the moment its code is declared.
 
 ## Why a justified change is recorded in the solution
 

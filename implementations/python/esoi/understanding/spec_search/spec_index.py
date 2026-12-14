@@ -1,13 +1,13 @@
-"""The specification index: a small, deterministic, non-AI map of a repository's intent records, so a person or a system
+"""The specification index: a small, deterministic, non-AI map of a repository's intent specifications, so a person or a system
 can find the few specifications that matter for a new use case or input without reading them all.
 
-It is built from the records and holds no copy of them that a person edits. Every record becomes one entry with a
-stable id (the record's own id), a tier-0 line (kind, id, name), a tier-1 summary (what it says in a sentence or two),
-weighted terms for lexical matching, and its links to other records in both directions. Reading goes by tiers
-(progressive disclosure): tier 0 to scan, tier 1 to decide, tier 2 (the full record row) only for what was chosen.
+It is built from the specifications and holds no copy of them that a person edits. Every specification becomes one entry with a
+stable id (the specification's own id), a tier-0 line (kind, id, name), a tier-1 summary (what it says in a sentence or two),
+weighted terms for lexical matching, and its links to other specifications in both directions. Reading goes by tiers
+(progressive disclosure): tier 0 to scan, tier 1 to decide, tier 2 (the full specification row) only for what was chosen.
 
 ``find`` ranks entries lexically (field-weighted TF-IDF over the index's own document frequencies) and can pull in the
-linked records of each hit (a problem's solutions, a solution's metrics). That is candidate narrowing and nothing more:
+linked specifications of each hit (a problem's solutions, a solution's metrics). That is candidate narrowing and nothing more:
 embeddings, vector stores and model calls are deliberately not here. A system that wants them (an agent runner is
 one) takes the index's entries as its candidate set, adds its own semantic search and a model for the final choice.
 The index is JSON-serializable (``build`` returns plain dicts) so that system can read it with no dependency on this
@@ -33,7 +33,7 @@ from esoi.structure.intent_registry import milestones
 VERSION = 1
 KINDS = {"intent": "intent", "problem": "problem_id", "ideal": "ideal_id", "solution": "solution_id",
          "implementation": "implementation_id", "metric": "metric_id"}
-# Columns that carry the words a person would use for the record, by weight. The first non-empty one is the title.
+# Columns that carry the words a person would use for the specification, by weight. The first non-empty one is the title.
 TITLE = {"intent": ["name"], "problem": ["name", "description"], "ideal": ["name", "principle"], "solution": ["name"],
          "implementation": ["name"], "metric": ["name"]}
 # The summary leads with the type's one-liner (one_liner.fields, from the template), then the fields that back it up.
@@ -52,7 +52,7 @@ TOKEN = re.compile(r"[a-z0-9]+")
 MAX_TERMS = 60
 SUMMARY_CHARS = 280
 LINK_COLUMN = re.compile(r"_ids?$")
-# When reading outward from a record, what matters most first: a problem leads to the solutions that address it and the
+# When reading outward from a specification, what matters most first: a problem leads to the solutions that address it and the
 # ideals it opposes, a solution to its metrics and implementations. Lower rank is shown first within one step.
 KIND_RANK = {"problem": 0, "solution": 1, "ideal": 2, "metric": 3, "implementation": 4, "intent": 5}
 
@@ -107,7 +107,7 @@ def digest_of(row: Dict[str, str]) -> str:
 
 
 def raw_entries(config: Config) -> List[Dict[str, Any]]:
-    """One entry per record of every intent, in tree order, each with its source row."""
+    """One entry per specification of every intent, in tree order, each with its source row."""
     loaded = registry_module.load(config)
     return raw_entries_from([dict(i.row, intent_id=i.intent_id) for i in intents.discover(config)], {
         "problem": loaded.problems, "ideal": loaded.ideals, "implementation": loaded.implementations,
@@ -115,7 +115,7 @@ def raw_entries(config: Config) -> List[Dict[str, Any]]:
 
 
 def raw_entries_from(intent_rows: List[Dict[str, str]], rows_by_kind: Dict[str, List[Dict[str, str]]]) -> List[Dict[str, Any]]:
-    """One entry per record of rows supplied by any source: intent rows (each with ``intent_id``) and the record rows by kind."""
+    """One entry per specification of rows supplied by any source: intent rows (each with ``intent_id``) and the specification rows by kind."""
     entries: List[Dict[str, Any]] = []
     for row in intent_rows:
         row = dict(row)
@@ -130,7 +130,7 @@ def raw_entries_from(intent_rows: List[Dict[str, str]], rows_by_kind: Dict[str, 
 
 
 def named_targets(entry: Dict[str, Any], known: set) -> List[str]:
-    """The known records, other than itself, that one record names in its link cells, in order and without repeats."""
+    """The known specifications, other than itself, that one specification names in its link cells, in order and without repeats."""
     found: List[str] = []
     for column, cell in entry["source"].items():
         if not LINK_COLUMN.search(column) or column in (KINDS.get(entry["kind"]), "intent_id"):
@@ -142,7 +142,7 @@ def named_targets(entry: Dict[str, Any], known: set) -> List[str]:
 
 
 def links_between(entries: List[Dict[str, Any]]) -> Tuple[Dict[str, List[str]], Dict[str, List[str]]]:
-    """The records each record names in its `*_id` and `*_ids` cells, and for each record the records that name it."""
+    """The specifications each specification names in its `*_id` and `*_ids` cells, and for each specification the specifications that name it."""
     known = {e["id"] for e in entries}
     forward: Dict[str, List[str]] = {e["id"]: named_targets(e, known) for e in entries}
     back: Dict[str, List[str]] = {i: [] for i in known}
@@ -153,8 +153,8 @@ def links_between(entries: List[Dict[str, Any]]) -> Tuple[Dict[str, List[str]], 
 
 
 def entries_of(config: Config) -> List[Dict[str, Any]]:
-    """One entry per record of every intent, in tree order. Links are the cells of ``*_id`` and ``*_ids`` columns that
-    name another record, and each link is also recorded on the record it points to."""
+    """One entry per specification of every intent, in tree order. Links are the cells of ``*_id`` and ``*_ids`` columns that
+    name another specification, and each link is also recorded on the specification it points to."""
     return linked_entries(raw_entries(config))
 
 
@@ -180,7 +180,7 @@ def build(config: Config) -> Dict[str, Any]:
 
 def build_from_rows(tables: Dict[str, List[Dict[str, str]]]) -> Dict[str, Any]:
     """The same index from rows any source supplies (a database, an API): ``tables`` maps ``intents``, ``problems``, ``ideals``,
-    ``solutions``, ``implementations`` and ``metrics`` to lists of row dicts with the record template's columns."""
+    ``solutions``, ``implementations`` and ``metrics`` to lists of row dicts with the specification template's columns."""
     kinds = {"problem": "problems", "ideal": "ideals", "implementation": "implementations", "metric": "metrics", "solution": "solutions"}
     return index_of(linked_entries(raw_entries_from([dict(r) for r in tables.get("intents", [])],
                                                     {kind: [dict(r) for r in tables.get(name, [])] for kind, name in kinds.items()})))
@@ -243,7 +243,7 @@ def with_links(index: Dict[str, Any], hits: List[Dict[str, Any]], k: int, expand
 @implementation("word-ranking", "weighted-tfidf")
 def weighted_tfidf(index: Dict[str, Any], text: str, k: int = 8, expand: int = 0) -> List[Dict[str, Any]]:
     """Field-weighted TF-IDF over the index's own document frequencies: a rare term is worth more than a common one, and
-    a word in a record's id or name is worth more than one in its body."""
+    a word in a specification's id or name is worth more than one in its body."""
     n, df = index["n"], index["df"]
     return with_links(index, ranked(index, text, lambda t: math.log((n + 1) / (df.get(t, 0) + 1)) + 1.0), k, expand)
 
@@ -257,9 +257,9 @@ def term_overlap(index: Dict[str, Any], text: str, k: int = 8, expand: int = 0) 
 
 
 def related(index: Dict[str, Any], entry_id: str, depth: int = 1, limit: int = 30) -> List[Dict[str, Any]]:
-    """The records connected to ``entry_id``, nearest first (breadth first over the links, both directions), each as
+    """The specifications connected to ``entry_id``, nearest first (breadth first over the links, both directions), each as
     ``{id, kind, depth, via}``. Within one step the order is ``KIND_RANK``. ``depth`` 1 is the direct links, 2 their links.
-    Raises KeyError for an id the index does not hold. No model, no record read."""
+    Raises KeyError for an id the index does not hold. No model, no specification read."""
     by_id = {e["id"]: e for e in index["entries"]}
     if entry_id not in by_id:
         raise KeyError(entry_id)
@@ -278,19 +278,19 @@ def related(index: Dict[str, Any], entry_id: str, depth: int = 1, limit: int = 3
 
 
 def of_intent(index: Dict[str, Any], intent_id: str = "") -> List[Dict[str, Any]]:
-    """Every record of one intent (the intent's own id; empty means all), problems first, as index entries. It is the list
-    to scan when a request is known to belong to an intent but not to a record."""
+    """Every specification of one intent (the intent's own id; empty means all), problems first, as index entries. It is the list
+    to scan when a request is known to belong to an intent but not to a specification."""
     return sorted((e for e in index["entries"] if not intent_id or e["intent"] == intent_id or e["id"] == intent_id),
                   key=lambda e: (KIND_RANK.get(e["kind"], 9), e["id"]))
 
 
 def stamp_of(config: Config) -> str:
-    """Cheap fingerprint of the record files (names, sizes, modification times): it changes when a record is edited, without
+    """Cheap fingerprint of the specification files (names, sizes, modification times): it changes when a specification is edited, without
     reading or parsing them."""
     parts = []
     from esoi.structure.intent_registry import intents
     paths = [p for p in sorted(config.structure.rglob("*.csv")) if config.tracker_folder not in p.relative_to(config.structure).parts]
-    paths += [folder / name for folder in intents.beside_folders(config) for name in (intents.INTENT_FILE, *intents.RECORD_FILES)
+    paths += [folder / name for folder in intents.beside_folders(config) for name in (intents.INTENT_FILE, *intents.SPEC_FILES)
               if (folder / name).is_file()]
     for path in paths:
         info = path.stat()
@@ -299,7 +299,7 @@ def stamp_of(config: Config) -> str:
 
 
 def cached(config: Config, path: Path) -> Dict[str, Any]:
-    """The index, from the JSON file at ``path`` when the record files have not changed since it was written, else rebuilt
+    """The index, from the JSON file at ``path`` when the specification files have not changed since it was written, else rebuilt
     and written. A reader that calls this on every task pays the build once per edit, not once per call."""
     path = Path(path)
     stamp = stamp_of(config)
@@ -321,7 +321,7 @@ def get(index: Dict[str, Any], entry_id: str) -> Optional[Dict[str, Any]]:
 
 def show(config: Config, index: Dict[str, Any], entry_id: str, tier: int = 1) -> str:
     """Progressive disclosure of one entry. Tier 0 is its one line, tier 1 adds the summary and the linked ids, tier 2 is
-    the full record row read from the records (never from the index, which holds no copy of them)."""
+    the full specification row read from the specifications (never from the index, which holds no copy of them)."""
     entry = get(index, entry_id)
     if entry is None:
         raise KeyError(entry_id)

@@ -86,7 +86,7 @@ order and new ones are placed by priority, not appended.
 ## Optional fields
 
 No field blocks anything. A field without the "(optional)" marker, left empty, is reported as the next thing to think
-through; mark a field optional when leaving it empty is a fine permanent state for many records.
+through; mark a field optional when leaving it empty is a fine permanent state for many specifications.
 
 ## Examples
 

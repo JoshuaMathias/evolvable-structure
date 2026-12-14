@@ -43,7 +43,7 @@ def declares_entry(tree: object) -> bool:
 
 
 def declared_entries(project: Project) -> Set[str]:
-    """The files that name a unit's declared way in: those implementations.csv records name as the code of an arm, and those that declare one in code."""
+    """The files that name a unit's declared way in: those implementations.csv specifications name as the code of an arm, and those that declare one in code."""
     found: Set[str] = {path for path, module in project.modules.items() if declares_entry(module.tree)}
     for row in project.rows("implementations.csv"):
         target = (artifacts.code_of(row)).partition("::")[0].strip()

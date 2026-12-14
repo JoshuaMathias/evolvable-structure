@@ -22,7 +22,7 @@ that passed. A tier is passed when every stage of it passed, in order.
 A run stopped by its stage's stop rule (``stops_on_failure``: by default at tier 4 while one implementation is under consideration) is
 recorded apart (``results_log.is_stopped``) and is never a stage's result, so its stage is not passed.
 
-The read API takes a solution id and an implementation (its arm name, or ``solution:arm`` as the records write it). The implementation must
+The read API takes a solution id and an implementation (its arm name, or ``solution:arm`` as the specifications write it). The implementation must
 be one of that solution's recorded implementations, and not archived (``records.is_archived``); otherwise nothing is allowed.
 ``passed_tier`` (the highest tier passed in order), ``tier_allowed`` (whether running tier N is allowed: every tier before it passed) and
 ``tier_status`` (both, for every implementation, with the reasons). Rescoring follows the metric run policy: a result whose implementation or
@@ -270,7 +270,7 @@ def solution_cascade(config, loaded, solution_id: str) -> Tuple[Optional[Dict[st
     from esoi.structure.intent_registry.tables import ids
     solution = next((s for s in loaded.solutions + loaded.specifications if s.get("solution_id") == solution_id), None)
     if solution is None:
-        return None, [], f"no solution {solution_id!r} in the records"
+        return None, [], f"no solution {solution_id!r} in the specifications"
     by_id = {m.get("metric_id", ""): m for m in loaded.metrics}
     authoritative = (solution.get("authoritative_metric_id") or "").strip()
     if authoritative:   # the solution names the metric that decides: it alone gates, or nothing does
@@ -292,7 +292,7 @@ def resolve(loaded, solution_id: str, impl: str) -> Tuple[str, str]:
     """``(arm, why refused)``: the arm ``impl`` names if it is a recorded, unarchived implementation of the solution (a variant ``base@k=v``
     counts as its base's), else a reason. A ``solution:`` prefix must name this solution."""
     from esoi.runtime.implementation_selection import variants
-    from esoi.structure.intent_registry.records import is_archived
+    from esoi.structure.intent_registry.specs import is_archived
     prefix, _, arm = (impl or "").strip().rpartition(":")
     if prefix and prefix != solution_id:
         return "", f"{impl} is not an implementation of {solution_id} (its prefix names {prefix})"
@@ -341,7 +341,7 @@ def tree_state(config) -> str:
 
 def remembered(stale: Callable[[Dict[str, str]], str], config=None, component: str = "") -> Callable[[Dict[str, str]], str]:
     """``stale`` asked once per distinct arm, commit, case set and sample, and remembered for the process while the repository's state is the
-    same (``tree_state``): each answer walks the records and git, and a gate asks many times while nothing changes. Without a readable state
+    same (``tree_state``): each answer walks the specifications and git, and a gate asks many times while nothing changes. Without a readable state
     nothing is remembered beyond this call."""
     state = tree_state(config) if config is not None else ""
     local: Dict[Tuple, str] = {}

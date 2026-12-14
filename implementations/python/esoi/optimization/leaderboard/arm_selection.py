@@ -1,4 +1,4 @@
-"""Which arm of a component a solution's selection means, from its records and the results log."""
+"""Which arm of a component a solution's selection means, from its specifications and the results log."""
 from __future__ import annotations
 
 from typing import Dict, List, Optional, Tuple
@@ -10,7 +10,7 @@ from esoi.optimization.leaderboard.results_log import Row, all_results
 
 
 def chosen_name(row: Row, registry: Optional[Registry]) -> str:
-    """The arm name the solution's ``selected`` cell stands for: the name of the implementation record whose file it is, else the cell's name."""
+    """The arm name the solution's ``selected`` cell stands for: the name of the implementation specification whose file it is, else the cell's name."""
     cell = (row.get("selected") or "").strip()
     if not cell:
         return ""
@@ -22,7 +22,7 @@ def chosen_name(row: Row, registry: Optional[Registry]) -> str:
 
 def selected_arm(config: Config, row: Row, component: str = "", registry: Optional[Registry] = None) -> Tuple[str, str]:
     """``(component, arm)`` the solution's selection means on ``component`` (default: the first component of its metric command).
-    The command lists the arms to measure; the choice is the solution's ``selected`` in the records: a name, ``solution:name`` or
+    The command lists the arms to measure; the choice is the solution's ``selected`` in the specifications: a name, ``solution:name`` or
     the path of the implementation's file, read as an arm when the command lists it or the results log holds a run of it on the component. The
     registry maps a file path to its arm name. With no such ``selected`` it is the first arm the command lists for the component. Promotion therefore changes
     ``selected`` and never the command."""

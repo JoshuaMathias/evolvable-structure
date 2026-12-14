@@ -184,10 +184,10 @@ def test_s38_flags_a_paragraph_that_states_what_the_records_do_not_hold(project)
         "greet-a-person sends each finished request on to project-structure.")))
     check.write_docs(config.load(project), say=lambda text: None)
     lines = findings(project, "S38")[1]
-    assert any("states a relation the records do not hold" in line and "greet-a-person->project-structure" in line for line in lines)
+    assert any("states a relation the specifications do not hold" in line and "greet-a-person->project-structure" in line for line in lines)
     rewrite(project / "esoi" / "intent.csv", lambda r: r.update(solution_coherence=(
         "project-purpose greets each person through greet-a-person and keeps its intent checked in one place through project-structure. "
-        "project-structure keeps the records. It hands every write over to greet-a-person.")))
+        "project-structure keeps the specifications. It hands every write over to greet-a-person.")))
     check.write_docs(config.load(project), say=lambda text: None)
     assert any("project-structure->greet-a-person" in line for line in findings(project, "S38")[1])
 

@@ -2,7 +2,7 @@
 
 Joshua, 2026-11-04: "that's not how cascade is used ... every stage metric must be a single number which represents what
 alternative is best across all factors". The lesson is in ``docs/explanation/a-cascade-runs-one-criterion.md``. Each finding goes to
-``esoi check --findings`` with its next action and never fails a check. Detectable from the records:
+``esoi check --findings`` with its next action and never fails a check. Detectable from the specifications:
 
 * S41: a metric with a cascade of two or more stages whose command scores more than one component. The cascade decides on the rows of the
   first component only, so the others are a second criterion beside it, not a stage of it.
@@ -14,7 +14,7 @@ alternative is best across all factors". The lesson is in ``docs/explanation/a-c
 * S44: a ``[balance.<component>]`` table (weights and budgets) that changed in a later commit of ``esoi.toml`` than the date of the
   first row scored with it.
 
-Not detectable from the records, so not checked: a solution with several metrics and no ``authoritative_metric_id`` is already rule R6
+Not detectable from the specifications, so not checked: a solution with several metrics and no ``authoritative_metric_id`` is already rule R6
 (inside S26); whether the metric is aimed at what the solution is for, and whether a stage's pass test hides a second criterion, need a
 person's reading. A waiver excuses one key: the metric id (S41), the solution id (S42) or the component (S44, S45).
 """

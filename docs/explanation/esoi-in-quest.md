@@ -45,7 +45,7 @@ about Quest belongs.
 - Milestones travel as structured data with their keys, and the latest work on each as its own item.
 
 So a person can correct a specification where they already are: on the page of a repository
-([edit specifications on a page](../how-to/edit-records-on-a-page.md)) or in Quest. Either way the correction is one
+([edit specifications on a page](../how-to/edit-specs-on-a-page.md)) or in Quest. Either way the correction is one
 that later writing learns from.
 
 ## What Quest adds that ESOI does not have

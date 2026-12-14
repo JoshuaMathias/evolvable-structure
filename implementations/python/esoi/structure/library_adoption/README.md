@@ -9,11 +9,11 @@ Part of [ESOI library's structure tools](../README.md)
 ## Solution adoption (`library-adoption`)
 
 - Out of scope: The judgement that two solutions are the same; the intent owner makes it. It's also not the reuse of what is built or of its measured results, nor the verifying that what an intent built still works with a solution it depends on.
-- Delegates to: intent-registry, structure-check, readable-records, consumer-check
+- Delegates to: intent-registry, structure-check, readable-specs, consumer-check
 - Entry call: `esoi.run("library-adoption", '.')`
 - Selected implementation: Reference kept on the specification (`reference-column`)
 - Metric: Adoption clarity
-- Implemented by: [`implementations/python/esoi/structure/library_adoption/interface.py`](interface.py), [`implementations/python/esoi/structure/library_adoption/resolve.py`](resolve.py), [`implementations/python/esoi/structure/structure_check/rules/adoption_rules.py`](../structure_check/rules/adoption_rules.py), [`implementations/python/esoi/understanding/readable_records/readme_adopted.py`](../../understanding/readable_records/readme_adopted.py)
+- Implemented by: [`implementations/python/esoi/structure/library_adoption/interface.py`](interface.py), [`implementations/python/esoi/structure/library_adoption/resolve.py`](resolve.py), [`implementations/python/esoi/structure/structure_check/rules/adoption_rules.py`](../structure_check/rules/adoption_rules.py), [`implementations/python/esoi/understanding/readable_specs/readme_adopted.py`](../../understanding/readable_specs/readme_adopted.py)
 
 ### Top implementations of Solution adoption
 
@@ -38,13 +38,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Ideals
 
-- Clear provenance (`ideal-own-records-only`): An intent's specification is most valuable when it says what only that intent contributes, and names the source of everything it builds on. What is defined once at its source improves for all who build on it.
+- Clear provenance (`ideal-own-specs-only`): An intent's specification is most valuable when it says what only that intent contributes, and names the source of everything it builds on. What is defined once at its source improves for all who build on it.
 
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
 - Intent: [ESOI library's structure tools](../README.md)
 - Repository: [top README](../../../../../README.md)
-- Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

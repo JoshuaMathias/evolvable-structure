@@ -2,7 +2,7 @@
 
 ``esoi skill sync`` and ``esoi template sync`` copy the author's skill and template into the library. Both write what they
 copied from into one small generated file, the stamp (``data/skill_version.json``, named by ``version_stamp`` in the
-configuration), so the library can say which skill it follows and an adopting repository can compare its records with it:
+configuration), so the library can say which skill it follows and an adopting repository can compare its specifications with it:
 
     skill      the skill the public copy was made from: the git commit that last touched its files in the source, whether
                the source still matches that commit (``committed``), the date, a content hash of the source SKILL.md
@@ -18,7 +18,7 @@ configuration), so the library can say which skill it follows and an adopting re
 The stamp holds no path and no name: commits and hashes only. It is reproducible: syncing again from the same source
 changes nothing (the date is the commit date, and an uncommitted source keeps the date it was first stamped).
 
-An adopting repository records the template version its records follow in ``esoi.toml``:
+An adopting repository records the template version its specifications follow in ``esoi.toml``:
 
     [records]
     template_version = 1
@@ -296,7 +296,7 @@ def note(config: Config) -> List[str]:
     version = template_version(bundled_stamp())
     if version < 1 or RECORD_KEY in (config.records if isinstance(config.records, dict) else {}):
         return []
-    return [f"note: no template version recorded; run `esoi version --record` to record that these records follow template "
+    return [f"note: no template version recorded; run `esoi version --record` to record that these specifications follow template "
             f"version {version} ([records] {RECORD_KEY} in esoi.toml), so a later template change is reported (rule S34)"]
 
 

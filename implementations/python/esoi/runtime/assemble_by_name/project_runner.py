@@ -1,4 +1,4 @@
-"""Find the one-line entry of a project: its package's ``run``, its ``assembler()``, or an Assembler over its records."""
+"""Find the one-line entry of a project: its package's ``run``, its ``assembler()``, or an Assembler over its specifications."""
 from __future__ import annotations
 
 import importlib
@@ -13,7 +13,7 @@ from esoi.structure.intent_registry import config as config_module
 
 def project_runner(root: Path) -> Callable[..., Any]:
     """The one-line entry of the project at ``root``: its package's ``run`` (bound by ``runner``), else its ``assembler()``,
-    else an Assembler over the package's records; esoi's own repository uses ``esoi.run``."""
+    else an Assembler over the package's specifications; esoi's own repository uses ``esoi.run``."""
     cfg = config_module.load(root / "esoi.toml")
     for extra in reversed([str(root / p) for p in (cfg.python_path or ["."])]):
         if extra not in sys.path:

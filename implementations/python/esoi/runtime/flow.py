@@ -22,7 +22,7 @@ class RuntimeFlow:
     consumer: Lazy[ConsumerChecking]
 
     def review(self, solution_id: str = "structure-check") -> Dict[str, Any]:
-        with intents.session():    # the record folders are found once for the whole review
+        with intents.session():    # the specification folders are found once for the whole review
             report: Dict[str, Any] = {
                 "implementation-selection": self.selection.choose(solution_id),
                 "assemble-by-name": self.assembly.names(solution_id),

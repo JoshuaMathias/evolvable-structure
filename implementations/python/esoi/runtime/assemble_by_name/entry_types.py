@@ -28,7 +28,7 @@ class Reason:
 
 class Pending(RuntimeError):
     """The solution cannot run until the caller sets something. ``lines`` name each key, install or option, one per seat;
-    ``reasons`` carry the same as structured ``Reason`` records, so nothing has to read the text."""
+    ``reasons`` carry the same as structured ``Reason`` specifications, so nothing has to read the text."""
 
     def __init__(self, solution_id: str, lines: Sequence[str], reasons: Sequence[Reason] = ()):
         self.solution_id, self.lines, self.reasons = solution_id, tuple(lines), tuple(reasons)

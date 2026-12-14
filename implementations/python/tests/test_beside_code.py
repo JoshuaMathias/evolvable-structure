@@ -1,16 +1,16 @@
-"""Records kept beside the code: folders named by ``[records] beside_code`` are read as part of the same tree."""
+"""Specifications kept beside the code: folders named by ``[records] beside_code`` are read as part of the same tree."""
 import re
 
 from conftest import fill_top_intent  # noqa: F401  (the cfg fixture fills the top intent)
 from esoi.structure.intent_registry import besidecode, config, implementedby, intents, registry, tables
 from esoi.structure.structure_check import check
-from esoi.understanding.readable_records import readme
-from esoi.understanding.readable_records import readme_view
+from esoi.understanding.readable_specs import readme
+from esoi.understanding.readable_specs import readme_view
 from test_intents import add_solution, lines, write_intent
 
 
 def keep_beside(cfg):
-    """List ``<package>/*`` as folders whose records are kept beside the code."""
+    """List ``<package>/*`` as folders whose specifications are kept beside the code."""
     toml = cfg.root / "esoi.toml"
     text = toml.read_text()
     line = f'beside_code = ["{cfg.package_dir}", "{cfg.package_dir}/*"]\n'
@@ -25,7 +25,7 @@ def advice(cfg):
 
 
 def beside(cfg, name="voice", solution="speak-a-greeting", sub_intent=""):
-    """A code folder ``demo/<name>`` that holds a solution's records, listed in esoi.toml as kept beside the code."""
+    """A code folder ``demo/<name>`` that holds a solution's specifications, listed in esoi.toml as kept beside the code."""
     folder = cfg.root / cfg.package_dir / name
     folder.mkdir()
     add_solution(cfg, folder, solution, "by-voice", sub_intent)
@@ -51,7 +51,7 @@ def test_a_repository_without_the_setting_reads_only_its_structure_folder(cfg):
     assert intents.beside_folders(cfg) == []
 
 
-def test_the_merged_tree_passes_the_record_rules(cfg):
+def test_the_merged_tree_passes_the_specification_rules(cfg):
     beside(cfg)
     assert [ln for ln in check.check(config.load(cfg.root)) if ln.split(" ")[0] in {"S26", "S28", "S29", "R1"}] == []
 
@@ -96,7 +96,7 @@ def test_a_solution_folder_gets_a_readme_with_its_solution_implementations_and_l
     assert "| `speak-a-greeting:by-voice` |" in text and "## Where to go next" in text
     assert "- Intent: [" in text and "../../README.md" in text
     top = dict(readme.pages(after, registry.load(after)))[after.structure / "README.md"]
-    assert "Records beside the code:" in top and f"{cfg.package_dir}/voice/README.md" in top
+    assert "Specifications beside the code:" in top and f"{cfg.package_dir}/voice/README.md" in top
     assert not re.search(r"/home/|\u2014|unconfirmed", text)
 
 
@@ -111,7 +111,7 @@ def test_the_check_reports_a_stale_folder_page_and_the_command_writes_it(cfg):
 
 
 def code_in(cfg, folder, name, solution):
-    """A module in ``folder`` that the records of ``solution`` name as the code of its implementation."""
+    """A module in ``folder`` that the specifications of ``solution`` name as the code of its implementation."""
     (folder / name).write_text("VALUE = 1\n")
     rewrite_implementation(cfg, solution, f"{cfg.package_dir}/{folder.name}/{name}")
 
@@ -138,7 +138,7 @@ def test_s40_informs_when_a_solutions_code_is_two_links_from_its_spec_and_never_
     assert check.run_cli(config.load(cfg.root), strict=False, write=False, say=lambda text: None) in (0, 1)
 
 
-def test_a_code_folder_with_records_and_a_readme_leaves_nothing_for_s40(cfg):
+def test_a_code_folder_with_specs_and_a_readme_leaves_nothing_for_s40(cfg):
     folder, after = beside(cfg)
     (folder / "arm.py").write_text("VALUE = 1\n")
     rewrite_implementation(cfg, "speak-a-greeting", f"{cfg.package_dir}/voice/arm.py")
@@ -148,7 +148,7 @@ def test_a_code_folder_with_records_and_a_readme_leaves_nothing_for_s40(cfg):
     assert [ln for ln in advice(after) if "speak-a-greeting" in ln or "demo/voice" in ln] == []
 
 
-def test_place_moves_each_record_beside_its_code_and_gather_moves_it_back(cfg):
+def test_place_moves_each_specification_beside_its_code_and_gather_moves_it_back(cfg):
     folder, after = beside(cfg)
     code = cfg.root / cfg.package_dir / "greet.py"
     assert code.is_file()
@@ -186,7 +186,7 @@ def test_a_row_never_leaves_the_intent_that_owns_it(cfg):
 
 
 def typescript_repo(repo):
-    """The scaffold turned into a tiny TypeScript tree: no Python package at all, three source files, and records that name them by
+    """The scaffold turned into a tiny TypeScript tree: no Python package at all, three source files, and specifications that name them by
     `artifacts`. The solution records its own entry call in `usage_notes`."""
     import shutil
     for name in ("demo", "tests", "evaluation"):
@@ -218,7 +218,7 @@ def structure_problems(cfg):
     return [ln for ln in check.check(cfg) if ln.split(" ")[0] in {"S26", "S28", "S29", "R1", "S40"}]
 
 
-def test_a_repository_with_no_python_uses_the_esoi_folder_layout_from_its_records_alone(repo):
+def test_a_repository_with_no_python_uses_the_esoi_folder_layout_from_its_specifications_alone(repo):
     cfg = typescript_repo(repo)
     assert cfg.package == "" and not cfg.records.get("beside_code")
     assert structure_problems(cfg) == []
@@ -227,7 +227,7 @@ def test_a_repository_with_no_python_uses_the_esoi_folder_layout_from_its_record
     assert advice(cfg) == []
 
 
-def test_a_repository_with_no_python_uses_the_beside_code_layout_from_its_records_alone(repo):
+def test_a_repository_with_no_python_uses_the_beside_code_layout_from_its_specifications_alone(repo):
     cfg = typescript_repo(repo)
     toml = cfg.root / "esoi.toml"
     toml.write_text(toml.read_text().replace("records.template_version", 'records.beside_code = ["src", "src/*"]\nrecords.template_version', 1))
@@ -251,7 +251,7 @@ def test_the_layout_needs_no_declaration_in_code_and_the_python_scan_finds_nothi
 
 
 def reference_to(cfg, name, text, solution_impl="greet-a-person:shout"):
-    """A reference file ``src/greet/<name>`` and the implementation record that points to it."""
+    """A reference file ``src/greet/<name>`` and the implementation specification that points to it."""
     (cfg.root / "src" / "greet" / name).write_text(text)
     rewrite_rows(cfg.structure / "implementations.csv",
                  lambda r: r["implementation_id"] == solution_impl and r.update(artifacts=f"src/greet/{name}"))
@@ -295,11 +295,11 @@ def test_code_that_declares_a_solution_is_reported_when_the_registry_leaves_it_o
                for ln in advice(config.load(cfg.root)))
 
 
-def test_the_folder_page_lists_the_files_that_implement_each_solution_from_the_records_and_the_ownership_map(repo):
+def test_the_folder_page_lists_the_files_that_implement_each_solution_from_the_specifications_and_the_ownership_map(repo):
     cfg = typescript_repo(repo)
     toml = cfg.root / "esoi.toml"
     toml.write_text(toml.read_text().replace("records.template_version", 'records.beside_code = ["src", "src/*"]\nrecords.template_version', 1))
-    rewrite_rows(cfg.structure / "components.csv", lambda r: r["component_id"] == "esoi-records" and r.update(solutions=r["solutions"]))
+    rewrite_rows(cfg.structure / "components.csv", lambda r: r["component_id"] == "esoi-specs" and r.update(solutions=r["solutions"]))
     components = tables.read_csv(cfg.structure / "components.csv")
     tables.write_csv(cfg.structure / "components.csv", tables.read_header(cfg.structure / "components.csv"),
                      components + [dict(components[0], component_id="greeter-ts", layer="core", path="src/greet/*.ts", role="Greeters.", solutions="greet-a-person")])
@@ -321,7 +321,7 @@ def test_a_program_handed_the_structure_folder_reads_and_writes_the_whole_tree(c
     assert intents.tree_folders(folder.parent.parent / "nowhere") == [(folder.parent.parent / "nowhere").resolve()]
 
 
-# ---- arms whose code lives in an evaluation/impls folder while their record belongs to the owning intent -----------------------
+# ---- arms whose code lives in an evaluation/impls folder while their specification belongs to the owning intent -----------------------
 
 def arm_in(cfg, where):
     """A solution beside the code in demo/voice whose implementation's code is the module ``where`` (a path from the root)."""

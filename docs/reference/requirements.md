@@ -70,4 +70,4 @@ files only from inside the package directory (working directory: the file's fold
 `.py`; 10 minute timeout) and stops at the first failure with the step and the masked tail of its output. Isolated arms go under
 `<project>/.esoi/venvs/`.
 
-`Assembler.metric_order(solution_id, selected)` returns `(arm names best first, lead, note)` from the scope's records and results (`lead` 1.0 when the selected arm's lead over its runner-up is significant by `leaderboard.decisions`, 0.0 otherwise, None without results). `assembly_plan(rank=..., lead=...)` hooks override it.
+`Assembler.metric_order(solution_id, selected)` returns `(arm names best first, lead, note)` from the scope's specs and results (`lead` 1.0 when the selected arm's lead over its runner-up is significant by `leaderboard.decisions`, 0.0 otherwise, None without results). `assembly_plan(rank=..., lead=...)` hooks override it.

@@ -4,7 +4,7 @@
 
 > In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as a project or organization.
 
-An intent is a folder. Its record is `intent.csv` (one row) and its specifications are the five record files beside it. The top intent is why the project exists, in the project's own words (it is custom to the project, never about ESOI unless ESOI is the project); the configured folder only holds it. The evolvable structure the project applies is a solution inside the top intent, whose implementation may use the esoi solutions. A sub-intent is a subfolder, named by its `intent_id`, that holds its own `intent.csv`; it arises as an implementation of a solution in the parent intent. Recording intents as folders is one implementation of the `intent-registry` solution; its rival keeps each solution's records beside the code they describe (see [the solution folder](solution-folder.md) and [the standard](../../reference/records-beside-code.md)). Which one a repository uses is chosen by the metric `metric-navigable-records`, so the folder layout is one way to record the hierarchy, not the only one.
+An intent is a folder. Its spec is `intent.csv` (one row) and its specifications are the five spec files beside it. The top intent is why the project exists, in the project's own words (it is custom to the project, never about ESOI unless ESOI is the project); the configured folder only holds it. The evolvable structure the project applies is a solution inside the top intent, whose implementation may use the esoi solutions. A sub-intent is a subfolder, named by its `intent_id`, that holds its own `intent.csv`; it arises as an implementation of a solution in the parent intent. Recording intents as folders is one implementation of the `intent-registry` solution; its rival keeps each solution's specs beside the code they describe (see [the solution folder](solution-folder.md) and [the standard](../../reference/specs-beside-code.md)). Which one a repository uses is chosen by the metric `metric-navigable-records`, so the folder layout is one way to record the hierarchy, not the only one.
 
 ```
 <folder>/                   holds the top intent
@@ -19,7 +19,7 @@ An intent is a folder. Its record is `intent.csv` (one row) and its specificatio
 |---|---|---|
 | `intent_id` | you | A short stable id, unique across the tree. |
 | `name` | you | What is a specific phrase which distinguishes the topic of the intent from other intents? |
-| `vision_statement` | you | What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.) |
+| `vision_statement` | you | What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: it is shown next to the name wherever specs are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.) |
 | `opportunities` | you | What potential or creativity is inspired by this intent? |
 | `owner` | you | Who has the intent or is currently responsible for it? |
 | `background` | you | What information about the intent's creator or current owner, could inform how this intent is specified? |
@@ -28,8 +28,8 @@ An intent is a folder. Its record is `intent.csv` (one row) and its specificatio
 | `implements` | you | Sub-intent only: the id of the parent intent's solution it implements (the sub-intent is that solution's implementation). Empty for the top intent. |
 | *the Implementation fields* | you | Sub-intent only: a sub-intent is an implementation by type, so its row also holds every field of the [implementation template](implementation.md) (`description`, `advantages`, `disadvantages`, and any field added later), required or optional as that template marks them, plus `artifacts` (where it exists, code included) and `uses_solution_ids` (the solutions of other intents it uses). Its `name` is the implementation's name. |
 | `overall_solution_id` | you | Optional: the id of the solution that stands for the whole intent (the overall solution, where an investigation no narrower solution holds is filed). Empty means its only solution, when it has exactly one. |
-| `reviewed_by` | you | Optional, on every record file: who last reviewed the record and when, `<who> <date>` (`ai <date>` for a record the AI kept and no person reviewed). Empty means a person's. Not a question of the template: a mark beside it. |
-| `human_written_fields` | library | Optional, on every record file: the `;`-joined column names of the row whose current text a person wrote. Empty means the AI wrote every field. Written by the tools (`esoi records set --by person`, `esoi records apply`); an AI write to a listed field is refused unless `--replace-human`. Not a question of the template. |
+| `reviewed_by` | you | Optional, on every spec file: who last reviewed the spec and when, `<who> <date>` (`ai <date>` for a spec the AI kept and no person reviewed). Empty means a person's. Not a question of the template: a mark beside it. |
+| `human_written_fields` | library | Optional, on every spec file: the `;`-joined column names of the row whose current text a person wrote. Empty means the AI wrote every field. Written by the tools (`esoi specs set --by person`, `esoi specs apply`); an AI write to a listed field is refused unless `--replace-human`. Not a question of the template. |
 
 ## What it is not
 
@@ -37,7 +37,7 @@ A general category like "parenting" or "career." An intent is also not an organi
 
 ## The link from the parent
 
-A sub-intent is the implementation of a solution of its parent intent: `implements` names that solution, and the implementation's fields (every field of the implementation template) are stored once, on the intent, never as a second record in the parent. Everything that lists a solution's implementations lists the sub-intent among them (id `<solution_id>:<intent_id>`), and its own `uses_solution_ids` plus the solutions of the sub-intent are what it uses. (The older form, an implementation record in the parent naming the intent in `sub_intent` and `implements` naming that record, is still read; `esoi fields sub-intents --apply` migrates it.) Record ids are unique across the whole tree, so any link can name a record in another intent.
+A sub-intent is the implementation of a solution of its parent intent: `implements` names that solution, and the implementation's fields (every field of the implementation template) are stored once, on the intent, never as a second spec in the parent. Everything that lists a solution's implementations lists the sub-intent among them (id `<solution_id>:<intent_id>`), and its own `uses_solution_ids` plus the solutions of the sub-intent are what it uses. (The older form, an implementation spec in the parent naming the intent in `sub_intent` and `implements` naming that spec, is still read; `esoi fields sub-intents --apply` migrates it.) Spec ids are unique across the whole tree, so any link can name a spec in another intent.
 
 ## When to add a sub-intent
 

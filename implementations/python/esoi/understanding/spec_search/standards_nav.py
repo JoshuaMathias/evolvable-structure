@@ -11,7 +11,7 @@ carries these lines (the rest of the file is read only by someone who needs the 
     **Check:** needs-test:tests/** => A change under these paths ships with a test.
 
 Tags name the risk a standard mitigates (the skill's R1 to R4 style risks, here the risk of low quality code), so a tag
-is a handle on a problem the repository's records define, never a topic. Navigation is by tag and path: ``for_file``
+is a handle on a problem the repository's specifications define, never a topic. Navigation is by tag and path: ``for_file``
 returns only the rules whose paths match the file being edited, so an author sees three lines instead of a standards
 index. Running the ``Check:`` lines on a commit is ``esoi.understanding.spec_search.standards_check``; this module is
 the one command-line front for ``for-task``, ``for-file``, ``lint``, ``measure``, ``compare``, ``train``, ``check-staged``
@@ -159,7 +159,7 @@ def for_file(file: Path, tags: Optional[Set[str]] = None) -> str:
 @dataclass(frozen=True)
 class Tag:
     tag: str
-    mitigates: str     # the id of the problem in the repository's records that the tag is a handle on
+    mitigates: str     # the id of the problem in the repository's specifications that the tag is a handle on
     meaning: str       # "Risk of X because Y", one sentence
     keywords: Tuple[str, ...]   # task-language words that suggest the risk, for matching before any code exists
 

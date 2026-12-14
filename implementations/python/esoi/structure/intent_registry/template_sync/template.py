@@ -7,7 +7,7 @@ the Intent item after an introducing line; both are one block here. An older SKI
 "Intent template definitions" without the Intent item; that heading is still read. The author refines that text, so
 it is read here instead of being copied. The parsed form is ``esoi_template.csv`` with the columns
 ``entity, field_key, question, group, required``; groups are ``specify`` (a required column of that entity's
-records), ``interface`` (optional, for a solution that is technology) and ``meta`` (the definition, "What it's
+specifications), ``interface`` (optional, for a solution that is technology) and ``meta`` (the definition, "What it's
 not" and "Connects to" text, not a column).
 
 Field keys are snake_case of the label (``Measures of Success`` -> ``measures_of_success``). A bare question has no label,
@@ -24,7 +24,7 @@ own: the sub-fields of the application question are the columns ``application_an
 field above it (the milestone's end condition, met and target time stay inside the ``milestones`` text).
 
 A field line written ``Name (optional): ...`` is optional: its row has ``required`` = ``no`` (an interface field is always
-``no``), the generated record-headers still list its column, and the checks (S26) neither demand it nor its text.
+``no``), the generated spec-headers still list its column, and the checks (S26) neither demand it nor its text.
 A field line written ``Name (one-liner): ...`` the type's one-liner: its row has ``one_liner`` = ``yes``; lists show it beside the name and writers are given
 the guidance of ``one_liner.py`` (never a length check). Markers combine (``Name (optional, one-liner): ...``) and may carry a note after a semicolon.
 
@@ -289,8 +289,8 @@ def render_template_csv(rows: List[Dict[str, str]]) -> str:
 
 
 def render_section(rows: List[Dict[str, str]]) -> str:
-    """The generated standard-document section: one table per entity of the fields its records carry."""
-    out = [START, "", "Generated from the intent template by `esoi template sync`; the records in the structure",
+    """The generated standard-document section: one table per entity of the fields its specifications carry."""
+    out = [START, "", "Generated from the intent template by `esoi template sync`; the specifications in the structure",
            "folder carry exactly these columns (a `Specify:` field is required, an interface field is optional and",
            "meant for a solution that is technology).", ""]
     for entity in ENTITIES:
@@ -331,8 +331,8 @@ def standard_doc_path(config: Config) -> Path:
 
 
 def load_for(config: Config) -> Dict[str, List[Dict[str, str]]]:
-    """The template this repository's records are checked against: its own parsed copy, else the shipped one."""
-    from esoi.structure.intent_registry.records import load_template
+    """The template this repository's specifications are checked against: its own parsed copy, else the shipped one."""
+    from esoi.structure.intent_registry.specs import load_template
     own = template_csv_path(config)
     return load_template(own if own.exists() else None)
 

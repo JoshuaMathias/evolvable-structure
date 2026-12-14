@@ -1,4 +1,4 @@
-"""The selection cascade: from the records, snapshot, environment, deployment and context, which implementation a call would run, fetched and imported when chosen, and the selection snapshot."""
+"""The selection cascade: from the specifications, snapshot, environment, deployment and context, which implementation a call would run, fetched and imported when chosen, and the selection snapshot."""
 from __future__ import annotations
 
 import importlib
@@ -13,7 +13,7 @@ from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import config as config_module
 from esoi.structure.intent_registry import registry as registry_module
 from esoi.runtime.implementation_selection import variants
-from esoi.runtime.implementation_selection.select import Selector, import_ref, records_defaults
+from esoi.runtime.implementation_selection.select import Selector, import_ref, specs_defaults
 from esoi.runtime.implementation_selection.selection_registry import Choice, ENV_PREFIX, Entry, INSTALLED_FOLDERS, LAYERS, OVERRIDES, PROJECTS, Project, REGISTRY, ROOT_ENV, SNAPSHOT_ENV, SNAPSHOT_NAME, SelectionError, entry_of, key, locate
 
 def load_project(root: Optional[Path]) -> Optional[Project]:
@@ -26,7 +26,7 @@ def load_project(root: Optional[Path]) -> Optional[Project]:
     if tag not in PROJECTS:
         try:
             cfg = config_module.load(found)
-            project = Project(config=cfg, defaults=records_defaults(cfg))
+            project = Project(config=cfg, defaults=specs_defaults(cfg))
             for row in registry_module.load(cfg).implementations:
                 sid, _, name = row.get("implementation_id", "").partition(":")
                 where = artifacts.code_of(row).strip().split("::")[0]
@@ -36,7 +36,7 @@ def load_project(root: Optional[Path]) -> Optional[Project]:
                 project.selector = Selector.from_config(cfg)
             PROJECTS[tag] = project
         except Exception:
-            PROJECTS[tag] = None   # records that cannot load fall through to the snapshot, then a loud error
+            PROJECTS[tag] = None   # specifications that cannot load fall through to the snapshot, then a loud error
     return PROJECTS[tag]
 
 
@@ -53,8 +53,8 @@ def read_snapshot(origin: Optional[Path], environ: Mapping[str, str]) -> Dict[st
 
 
 def anchor_of(scope: str, entry: Optional[Entry]) -> Optional[Path]:
-    """Where the lookup of records starts: the file that declares the solution, else the location of the scope's package
-    (so a solution nothing has imported yet can still find its package's records or snapshot)."""
+    """Where the lookup of specifications starts: the file that declares the solution, else the location of the scope's package
+    (so a solution nothing has imported yet can still find its package's specifications or snapshot)."""
     if entry is not None and entry.origin is not None:
         return entry.origin
     if scope:
@@ -140,7 +140,7 @@ def layer_values(solution_id: str, using: Optional[str], project: Optional[Proje
               ("environment", chosen, variable),
               ("deployment", key(project.config.selection_choices.get(solution_id, "")) if project and project.config else "",
                "[selection] in esoi.toml"),
-              ("project", key(project_default(solution_id, project)), "the records")]
+              ("project", key(project_default(solution_id, project)), "the specifications")]
     return [(layer, name, source) for layer, name, source in values if name]
 
 
@@ -157,7 +157,7 @@ def nothing_selected(solution_id: str, project: Optional[Project], where: str, k
     solutions = sorted({sid for scoped, sid in REGISTRY if scoped == where} | {sid for sid, _ in (project.paths if project else {})})
     return SelectionError(f"no implementation is selected for {solution_id!r}: no layer of the cascade "
                           f"({', '.join(LAYERS)}) names one" + (f"; choices: {', '.join(known)}" if known else
-                          " and none is declared or recorded (declare one with @implementation, or find the records "
+                          " and none is declared or recorded (declare one with @implementation, or find the specifications "
                           f"with {ROOT_ENV})" + (f"; solutions that have implementations: {', '.join(solutions)}"
                                                  if solutions else "")))
 
@@ -205,7 +205,7 @@ def module_for(project: Project, relative: str) -> str:
 
 
 def recorded_module(solution_id: str, name: str, project: Optional[Project]) -> str:
-    """The dotted module the records (or the packaged snapshot) name for an implementation, or an empty string."""
+    """The dotted module the specifications (or the packaged snapshot) name for an implementation, or an empty string."""
     if project is None:
         return ""
     if (solution_id, name) in project.paths:
@@ -214,7 +214,7 @@ def recorded_module(solution_id: str, name: str, project: Optional[Project]) -> 
 
 
 def import_recorded_module(module: str, project: Optional[Project]) -> None:
-    """Import the module the records name (with the project's python path), when there is one."""
+    """Import the module the specifications name (with the project's python path), when there is one."""
     if not module:
         return
     if project.config is not None:
@@ -236,7 +236,7 @@ def fetch(solution_id: str, name: str, project: Optional[Project], scope: str = 
     if project is not None and project.selector is not None and solution_id in project.selector.table:
         return project.selector.resolve(solution_id, name)
     raise SelectionError(f"{solution_id!r} lists {name!r} but no declaration of that name was found: declare it with "
-                         f"@implementation({solution_id!r}, {name!r}) in the module its record's `filepath` names")
+                         f"@implementation({solution_id!r}, {name!r}) in the module its specification's `filepath` names")
 
 
 def import_recorded(solution_id: str, name: str, project: Project, config: Any) -> None:
@@ -250,11 +250,11 @@ def import_recorded(solution_id: str, name: str, project: Project, config: Any) 
 
 
 def load_declared(config: Any, solution_id: str) -> Dict[str, Any]:
-    """Import every implementation the records list for a solution and return the declared ones by name. Used by the
+    """Import every implementation the specifications list for a solution and return the declared ones by name. Used by the
     harness, which measures declarations without an ``impls/`` wrapper."""
     project = load_project(config.root)
     if project is None:
-        raise SelectionError(f"the records of {config.root} cannot be loaded")
+        raise SelectionError(f"the specifications of {config.root} cannot be loaded")
     for sid, name in sorted(project.paths):
         if sid == solution_id:
             import_recorded(solution_id, name, project, config)
@@ -264,7 +264,7 @@ def load_declared(config: Any, solution_id: str) -> Dict[str, Any]:
 
 
 def snapshot(config: Any) -> Dict[str, Any]:
-    """``{solution_id: {"default": name, "modules": {name: dotted module}}}`` from the records, for a package that ships
+    """``{solution_id: {"default": name, "modules": {name: dotted module}}}`` from the specifications, for a package that ships
     without them (``esoi select --snapshot``). ``esoi.runtime.assemble_by_name.entry.snapshot`` adds the intent map."""
     project = load_project(config.root)
     out: Dict[str, Any] = {}

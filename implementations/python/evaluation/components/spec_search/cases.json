@@ -22,7 +22,7 @@
   "area": "top 5 holds prob-selection-default-kept-twice",
   "description": "a plain-words request finds prob-selection-default-kept-twice in the ranked keys",
   "args": {
-   "query": "we keep the same default in the selection table and in the records",
+   "query": "we keep the same default in the selection table and in the specifications",
    "k": 5
   },
   "expect": {
@@ -71,7 +71,7 @@
   "id": "SSR-005",
   "kind": "find",
   "area": "nothing credible",
-  "description": "a request about nothing in the records returns nothing",
+  "description": "a request about nothing in the specifications returns nothing",
   "args": {
    "query": "zebra quokka marmalade",
    "k": 5
@@ -86,7 +86,7 @@
   "id": "SSR-006",
   "kind": "find",
   "area": "one list across sources",
-  "description": "an item of another source and a record compete in one ranking",
+  "description": "an item of another source and a specification compete in one ranking",
   "args": {
    "query": "nightly invoice batch queue runbook",
    "k": 5

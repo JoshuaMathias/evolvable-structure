@@ -182,7 +182,7 @@ def test_skill_sync_writes_the_skill_part_of_the_stamp_and_check_finds_it_stale(
 
 def test_the_shipped_stamp_matches_the_shipped_template_and_the_package_version():
     stamp = versioning.bundled_stamp()
-    from esoi.structure.intent_registry.records import TEMPLATE_DATA
+    from esoi.structure.intent_registry.specs import TEMPLATE_DATA
     assert stamp["template"]["sha256"] == versioning.digest(TEMPLATE_DATA.read_text(encoding="utf-8"))[:12]
     assert versioning.template_version(stamp) == stamp["template"]["version"] >= 1
     pyproject = tomllib.loads((Path(__file__).resolve().parents[1] / "pyproject.toml").read_text())

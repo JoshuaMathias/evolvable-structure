@@ -251,7 +251,7 @@ consumer | | check a consuming repository
     --results | default=None |
     --fail-on-lag | action=store_true |
 follow | | compare the parent repository's current selections with this one's lock and overrides, judged on this repository's own metric (advice only)
-    --parent | default= metavar=PACKAGE_OR_PATH | the parent's records folder or esoi_selection.json, or an importable package with an assembler() (default: [parent] in the configuration)
+    --parent | default= metavar=PACKAGE_OR_PATH | the parent's specification folder or esoi_selection.json, or an importable package with an assembler() (default: [parent] in the configuration)
     --solution | action=append | only this solution id (repeatable)
     --plan | action=store_true | print only what would be run; run nothing
     --run-free | action=store_true | record the arms that are free (offline, no model); a paid arm is never run

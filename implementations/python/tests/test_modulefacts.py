@@ -95,7 +95,7 @@ def test_ctx_memo_is_invalidated_by_a_change_to_a_named_file(cfg):
 
 
 def test_a_plugin_memo_is_dropped_when_a_record_header_or_the_configuration_changes(cfg):
-    """A plugin may read a record without naming it in its globs; a changed header must not serve its old answer."""
+    """A plugin may read a specification without naming it in its globs; a changed header must not serve its old answer."""
     from esoi.structure.structure_check import check
     from esoi.structure.intent_registry import tables
     calls = []

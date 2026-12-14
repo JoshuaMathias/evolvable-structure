@@ -1049,7 +1049,7 @@
   "id": "CTS-047",
   "area": "repo",
   "kind": "repo",
-  "description": "a number in a record field",
+  "description": "a number in a specification field",
   "args": {
    "edits": [
     {
@@ -1232,7 +1232,7 @@
   "id": "CTS-055",
   "area": "repo",
   "kind": "repo",
-  "description": "an implementation with no record",
+  "description": "an implementation with no specification",
   "args": {
    "edits": [
     {
@@ -1248,7 +1248,7 @@
   },
   "expect": {
    "rule": "S26",
-   "contains": "has no record"
+   "contains": "has no specification"
   }
  },
  {
@@ -1569,7 +1569,7 @@
   "id": "CTS-069",
   "area": "repo",
   "kind": "repo",
-  "description": "two implementations in one module that no record lists",
+  "description": "two implementations in one module that no specification lists",
   "args": {
    "edits": [
     {
@@ -1594,7 +1594,7 @@
   "id": "CTS-070",
   "area": "repo",
   "kind": "repo",
-  "description": "several implementations in one module are listed by the path of their records (clean)",
+  "description": "several implementations in one module are listed by the path of their specifications (clean)",
   "args": {
    "edits": [
     {
@@ -1670,7 +1670,7 @@
   },
   "expect": {
    "rule": "S30",
-   "contains": "implementations.csv has no such record"
+   "contains": "implementations.csv has no such specification"
   }
  },
  {
@@ -1705,7 +1705,7 @@
   },
   "expect": {
    "rule": "S30",
-   "contains": "its record's `artifacts` says"
+   "contains": "its specification's `artifacts` says"
   }
  },
  {
@@ -1754,7 +1754,7 @@
   "id": "CTS-075",
   "area": "repo",
   "kind": "repo",
-  "description": "a selection table that still holds a default equal to the records' selected (clean)",
+  "description": "a selection table that still holds a default equal to the specifications' selected (clean)",
   "args": {
    "edits": [
     {

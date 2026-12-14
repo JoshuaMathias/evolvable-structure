@@ -177,7 +177,7 @@ def judged(rule_step, path, component="alpha"):
 
 def test_editing_the_arms_own_code_stales_it_and_nothing_else_does():
     step = "touch-the-measured-file"
-    assert judged(step, "pkg/alpha.py")[0] is True                                           # the record's implementation file
+    assert judged(step, "pkg/alpha.py")[0] is True                                           # the specification's implementation file
     assert judged(step, "evaluation/components/alpha_eval/impls/live.py")[0] is True         # the wrapper
     assert judged(step, "pkg/util.py")[0] is False                                           # another solution's implementation, though imported
     assert judged(step, "evaluation/components/fixture_shared.py")[0] is False               # a shared fixture the wrapper imports
@@ -234,7 +234,7 @@ def test_a_helper_shared_by_two_arms_stales_nobody_and_an_exclusive_helper_stale
     assert stale_scope.judge(cfg, beta, "pkg/only_alpha.py")[0] is False
     assert stale_scope.judge(cfg, alpha, "pkg/shared_helper.py") == (False, "a helper shared with other implementations: nobody's own code")
     assert stale_scope.judge(cfg, beta, "pkg/shared_helper.py")[0] is False
-    assert stale_scope.judge(cfg, alpha, "pkg/alpha.py")[0] is True            # the arm's own record file still counts
+    assert stale_scope.judge(cfg, alpha, "pkg/alpha.py")[0] is True            # the arm's own specification file still counts
 
 
 def test_a_non_python_file_a_component_shared_with_other_solutions_owns_stales_nobody(tmp_path):

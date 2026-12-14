@@ -1,4 +1,4 @@
-"""Read the needs the code declares for each recorded arm, compare them with the records, and write ``uses_solution_ids`` from them."""
+"""Read the needs the code declares for each recorded arm, compare them with the specifications, and write ``uses_solution_ids`` from them."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -32,7 +32,7 @@ def declared_needs(assembler: Any, implementations: Sequence[Mapping[str, str]])
 
 
 def uses_problems(assembler: Any, folder: Path) -> List[str]:
-    """Every disagreement between the records in ``folder`` and the needs the code declares. Empty means sound."""
+    """Every disagreement between the specifications in ``folder`` and the needs the code declares. Empty means sound."""
     rows = intents.read_tree(Path(folder), "implementations.csv")
     needs, findings = declared_needs(assembler, rows)
     return findings + problems(intents.read_tree(Path(folder), "solutions.csv"), rows, needs)
@@ -40,7 +40,7 @@ def uses_problems(assembler: Any, folder: Path) -> List[str]:
 
 def sync_uses(assembler: Any, folder: Path) -> List[str]:
     """Write the ``uses_solution_ids`` column of ``implementations.csv`` in ``folder`` from the constructor parameters.
-    Records beside the code are read and written where they live. A row whose arm cannot be loaded keeps its cell and is returned as a finding."""
+    Specifications beside the code are read and written where they live. A row whose arm cannot be loaded keeps its cell and is returned as a finding."""
     held = {each: read_csv(each / "implementations.csv") for each in intents.tree_folders(Path(folder))}
     needs, findings = declared_needs(assembler, [row for rows in held.values() for row in rows])
     for each, rows in held.items():

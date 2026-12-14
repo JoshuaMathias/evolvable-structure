@@ -15,7 +15,7 @@ judges the parent's arm on the CHILD's own metric by the child's own selection r
 
 A recorded row whose measured code changed (the configured staleness rule, ``esoi.optimization.when_metrics_are_run.know_what_a_result_measures.staleness``) is shown as stale with the command that
 re-records it. The output is advice only (exit 0 whatever it finds); a malformed override is reported, not failed. No new field in the
-records.
+specifications.
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ from esoi.runtime.implementation_selection.interface import lock as lock_module
 from esoi.structure.intent_registry import registry as registry_module
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.intents import read_rows
-from esoi.runtime.implementation_selection.select import default_name, records_defaults, snapshot_defaults
+from esoi.runtime.implementation_selection.select import default_name, specs_defaults, snapshot_defaults
 
 SCHEMA = "esoi.follow/1"
 VERDICTS = ("adopt", "keep", "drop", "not-measured")
@@ -92,7 +92,7 @@ class Report:
 # the parent's current selections
 
 def parent_selections(config: Config, parent: str = "") -> Tuple[Dict[str, str], str]:
-    """``({solution_id: parent arm}, label)``. ``parent`` is a path to the parent's records folder (or its ``esoi.toml``) or
+    """``({solution_id: parent arm}, label)``. ``parent`` is a path to the parent's specification folder (or its ``esoi.toml``) or
     snapshot (``esoi_selection.json``), else an importable package whose ``assembler()`` (or ``ASSEMBLER``) has a parent chain; with
     none given, the ``[parent]`` table of the configuration, else the parent chain of the configured package's assembler.
     Raises ``ValueError`` when the parent cannot be read."""
@@ -103,7 +103,7 @@ def parent_selections(config: Config, parent: str = "") -> Tuple[Dict[str, str],
         if path.is_file() and path.suffix == ".json":
             return clean(snapshot_defaults(path)), str(parent)
         if path.exists():
-            return clean(records_defaults(config_module.load(path))), str(parent)
+            return clean(specs_defaults(config_module.load(path))), str(parent)
         return from_package(parent, parent), parent
     if config.parent:
         return parent_defaults(config), "the [parent] table"
@@ -130,7 +130,7 @@ def from_package(name: str, label: str, own: bool = False) -> Dict[str, str]:
     return out
 
 
-# the child's own records
+# the child's own specifications
 
 def lock_arms(lock_file: str) -> Tuple[Dict[str, str], str]:
     """``({solution_id: locked arm}, problem)`` from the child's lock file; ``{}`` when there is none."""
@@ -215,7 +215,7 @@ def judge(config: Config, loaded: Any, row: Optional[Dict[str, str]], sid: str, 
     rows = {impl: seen[-1] for impl, seen in history.items() if seen}
     per_case = results_log.per_case_rows(config)
     if child_arm not in rows and (measured := arm_selection.selected_arm(config, row, comp, loaded)[1]) in rows:
-        child_arm, found.child_arm = measured, measured   # the records name the arm by its file; the metric knows it by its arm name
+        child_arm, found.child_arm = measured, measured   # the specifications name the arm by its file; the metric knows it by its arm name
     mine, theirs = rows.get(child_arm), rows.get(parent_arm)
     add_stale(config, comp, found, ((child_arm, mine), (parent_arm, theirs)), mine)
     pairs, unmatched = rival_pairs(rows, child_arm, config.evaluation, history) if mine is not None else ([], [])
@@ -263,7 +263,7 @@ def describe_missing(config: Config, loaded: Any, row: Dict[str, str], comp: str
     """Why there is no verdict, and the exact command that records the missing row (the child's arm first when it has none)."""
     wants = []
     if not runnable(config, loaded, row, comp, parent_arm):
-        return (f"the child's component {comp} cannot run {parent_arm}: no impls/{parent_arm}.py, no listed arm and no implementation record of that name; "
+        return (f"the child's component {comp} cannot run {parent_arm}: no impls/{parent_arm}.py, no listed arm and no implementation specification of that name; "
                 f"add it (esoi admit {row.get('solution_id', '')} {parent_arm} --why TEXT) and record it")
     if mine is None:
         wants.append((child_arm, mine, None))
@@ -291,7 +291,7 @@ def changed_arm(loaded: Any, row: Optional[Dict[str, str]], sid: str, parent_arm
 
 @dataclass(frozen=True)
 class Child:
-    """The child being followed: its records, its solution rows, the arms its lock holds, the reasons its overrides give and its metric ids."""
+    """The child being followed: its specifications, its solution rows, the arms its lock holds, the reasons its overrides give and its metric ids."""
     config: Config
     loaded: Any
     rows: Dict[str, Dict[str, str]]

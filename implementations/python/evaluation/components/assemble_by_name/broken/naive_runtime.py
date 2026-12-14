@@ -1,5 +1,5 @@
 """BASELINE: plain ``esoi.runtime.implementation_selection.declare`` with a loop that builds what it resolves, injecting needs by type. It has no name pattern,
-no build-order check, no cycle or unmet-need message, no safe loading, no frozen layers, and the records are found by walking
+no build-order check, no cycle or unmet-need message, no safe loading, no frozen layers, and the specifications are found by walking
 up from the package. Zero model calls."""
 import importlib
 import typing

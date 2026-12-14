@@ -1,4 +1,4 @@
-"""Shared by the arms: the live index of this repository's own records, built once, and the two kinds of case."""
+"""Shared by the arms: the live index of this repository's own specifications, built once, and the two kinds of case."""
 from pathlib import Path
 
 from esoi.structure.intent_registry import config as config_module, registry

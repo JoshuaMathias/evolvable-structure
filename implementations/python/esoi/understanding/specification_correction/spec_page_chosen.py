@@ -1,0 +1,142 @@
+"""The generated line of a solution on a specifications page: the implementation chosen now, as a link to that implementation's specification.
+
+The implementation chosen now is the one the solution's ``selected`` cell names (the one that runs); a solution with none selected shows
+the one its metric ranks first in the results log. Where the metric has a readable cascade, the line's note on what the metric decides comes
+from the same decision ``esoi cascade`` and the checks (S10, S33) read (``stage_standings.decide``), not a plain ranking of the latest rows: it
+names the implementation the cascade determines best and the tier that decided it, says "kept until measured at <tier>" when the selected
+arm stays only because it is a kept incumbent, and names a different implementation as a challenger rather than calling it "the leader" when
+it only led at an earlier tier. A baseline (``records.is_baseline``) never appears as the implementation the cascade determines best. A
+measured arm is an implementation when its name is an implementation's key (dashes and underscores alike) or when an implementation lists the
+arm's run command (``$ esoi run COMPONENT --impl ARM``) in its artifacts; an arm that is neither (a reference arm kept to test the metric) is
+no implementation and is not named. When that implementation is a sub-intent the link goes to the sub-intent's section. A solution with
+neither says so plainly. The line starts with ``>``, so reading a page back never takes it for an edit, and it is regenerated with the page,
+so the staleness check covers it. Standard library only.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+import re
+from pathlib import Path
+from typing import Dict, List, Optional
+
+from esoi.optimization.leaderboard import ranking, results_log
+from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.registry import Registry, first_arm, harness_arms
+from esoi.understanding.specification_correction import spec_page as rp
+
+
+def leader_of(config: Config, results: dict, command: str) -> Optional[dict]:
+    """The top-ranked row of the first component the metric command runs, or None when nothing is recorded."""
+    arms = harness_arms(config, command)
+    rows = results.get(arms[0][0], {}) if arms else {}
+    ranked = ranking.rank(rows) if rows else []
+    return ranked[0] if ranked else None
+
+
+@dataclass
+class Chosen:
+    """The implementation chosen now for a solution, and why: enough to write the line on any page, since its link depends on the page's folder."""
+    source: Path                  # the folder that holds the solution
+    solution: str
+    chosen: str = ""              # the implementation key
+    why: str = ""
+    leader: str = ""              # the implementation key of the metric's decision when it names one other than the chosen implementation
+    tier: str = ""                # the stage the decision was decided at
+    status: str = ""              # "" (plain), "kept" (the chosen one is a kept incumbent) or "challenger" (leader names a challenger)
+
+    def shown(self, index: rp.Index, folder: Path, key: str) -> str:
+        """An implementation as a link to its section by its name, or its key in code marks when the page index does not hold it."""
+        target = index.target(folder, f"{self.solution}:{key}") or index.target(folder, key)
+        name = index.names.get(f"{self.solution}:{key}") or index.names.get(key) or key
+        return f"[{name}]({target})" if target else f"`{key}`"
+
+    def line(self, index: rp.Index, page_folder: Optional[Path] = None) -> str:
+        """The blockquote line, its links written for a page in ``page_folder`` (default: the folder that holds the solution)."""
+        folder = page_folder or self.source
+        at = f" at {self.tier}" if self.tier else ""
+        if not self.leader:
+            note = ""
+        elif self.status == "kept":
+            note = f" {self.shown(index, folder, self.leader)} stays chosen, kept until measured{at}."
+        elif self.status == "challenger":
+            note = f" {self.shown(index, folder, self.leader)} is a challenger{at}."
+        else:
+            sufficient = f" at {self.tier}, the tier stated as sufficient for switching," if self.tier else ""
+            note = f" The metric's leader{sufficient} is {self.shown(index, folder, self.leader)}."
+        if not self.chosen:
+            return "> No implementation is selected yet." + note
+        return f"> Chosen now: {self.shown(index, folder, self.chosen)} ({self.why})." + note
+
+
+def implementation_of_arm(implementations: List[dict], sid: str, component: str, arm: str) -> str:
+    """The key of the implementation of ``sid`` that the measured arm ``arm`` of ``component`` is, or empty when it is none: the key equals
+    the arm's name (dashes and underscores alike), or the implementation lists the arm's run command in its artifacts."""
+    def same(text: str) -> str:
+        return text.strip().lower().replace("-", "_")
+    command = re.compile(rf"esoi run {re.escape(component)} --impl {re.escape(arm)}(?![\w-])")
+    own = [(i.get("implementation_id", "").partition(":")[2], i) for i in implementations if i.get("solution_id") == sid]
+    for key, row in own:
+        if same(key) == same(arm):
+            return key
+    return next((key for key, row in own if command.search(row.get("artifacts", ""))), "")
+
+
+def cascade_decision(config: Config, registry: Registry, row: dict, component: str):
+    """``(decision, stage name)`` of the first metric of the solution with a readable cascade that has a counting result for this component
+    (the same decision ``esoi cascade``, the checks and ``esoi select`` read: ``stage_standings.decide``), or ``(None, "")``."""
+    from esoi.optimization.leaderboard import cascade_stages, stage_standings, switching_policy
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
+    from esoi.structure.intent_registry.tables import ids
+    sid = row.get("solution_id", "")
+    history = results_log.all_results(config.results_path).get(component, {})
+    sufficient = switching_policy.sufficient_tier_for(config, sid)
+    selected = (row.get("selected") or "").strip().partition(":")[2]
+    for metric in registry.metrics if history else []:
+        if sid not in ids(metric.get("solution_ids", "")) or ids(metric.get("measures_metric_ids", "")):
+            continue
+        stages, errors = cascade_stages.load_stages(config, metric)
+        if errors or not stages:
+            continue
+        decision = stage_standings.decision_for(config, component, stages, history, lambda r: stale_reason(config, component, r, False),
+                                                None, selected, sufficient=sufficient)[1]
+        if not decision.winner:
+            return None, ""
+        return decision, (decision.sufficient or (stages[decision.stage].name if 0 <= decision.stage < len(stages) else ""))
+    return None, ""
+
+
+def chosen_lines(config: Config, registry: Registry, index: rp.Index, pages: List[rp.PageData], results=None) -> Dict[str, Chosen]:
+    """``{solution id: Chosen}`` for every solution a page holds."""
+    results = results_log.latest_results(config.results_path) if results is None else results
+    folder_of = {s.ident: p.folder for p in pages for s in p.sections}
+    out: Dict[str, Chosen] = {}
+    for row in registry.every_solution():
+        sid = row.get("solution_id", "")
+        if sid not in folder_of:
+            continue
+        component = first_arm(config, row.get("metric_command", ""))[0]
+        selected = (row.get("selected") or "").strip().partition(":")[2] or (row.get("selected") or "").strip()
+        decision, tier = cascade_decision(config, registry, row, component) if component else (None, "")
+        if decision is not None:
+            by_metric = implementation_of_arm(registry.implementations, sid, component, decision.winner)
+            top = results.get(component, {}).get(decision.winner)
+            leads = f"the metric determines it best, {top.get('passed', '?')} of {top.get('cases', '?')} cases" if top else "the metric determines it best"
+            kept = decision.winner in decision.kept
+            if selected and (by_metric == selected or not by_metric):
+                out[sid] = Chosen(folder_of[sid], sid, selected,
+                                  f"it is the one selected and kept until measured{f' at {tier}' if tier else ''}" if kept
+                                  else f"it is the one selected and {leads}" if by_metric == selected else "it is the one selected")
+            elif selected:
+                out[sid] = Chosen(folder_of[sid], sid, selected, "it is the one selected", by_metric, tier, "challenger")
+            else:
+                out[sid] = Chosen(folder_of[sid], sid, by_metric, leads)
+            continue
+        top = leader_of(config, results, row.get("metric_command", ""))   # no readable cascade with a counting result: the plain ranking
+        by_metric = implementation_of_arm(registry.implementations, sid, component, top["impl"]) if top else ""
+        leads = f"it leads the metric, {top.get('passed', '?')} of {top.get('cases', '?')} cases" if top else ""
+        if selected:
+            out[sid] = Chosen(folder_of[sid], sid, selected, f"it is the one selected and {leads}" if by_metric == selected else "it is the one selected",
+                              by_metric if by_metric != selected else "")
+        else:
+            out[sid] = Chosen(folder_of[sid], sid, by_metric, leads)
+    return out

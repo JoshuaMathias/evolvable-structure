@@ -23,7 +23,7 @@ Most components give each case a `kind`, `args` and a declarative `expect` (see 
 ## Declared implementations
 
 An implementation the code declares (`@implementation` in `esoi.runtime.implementation_selection.declare`) needs no `impls/<name>.py`: `esoi run <component>
---impl <name>` imports the module its record names and calls the implementation with each case's `args` as keyword arguments.
+--impl <name>` imports the module its specification names and calls the implementation with each case's `args` as keyword arguments.
 A `score.py` may define `adapt(implementation, meter) -> fn` to call it another way. A wrapper file stays for a baseline, a
 reference arm, or an implementation that needs the call meter.
 
@@ -44,7 +44,7 @@ package under test (rule S12), so a number measures what ships.
 ## In this repository
 
 Ten components ship in `implementations/python/evaluation/components/`: the structure check, placement and layering, the
-records, template reading, selection, the harness, the leaderboard, the tracker, the consumer check and the public copy of the skill. Their cases build
+specifications, template reading, selection, the harness, the leaderboard, the tracker, the consumer check and the public copy of the skill. Their cases build
 small synthetic repositories (`repo_fixture.py`, `harness_fixture.py`, `consumer_fixture.py`) and inject one defect at a
 time, so a case passes only when the right rule reports the right path. The shared fixtures and model arms live in one folder,
 `evaluation/components/shared_fixtures/`, entered through its `interface.py` (`from shared_fixtures.interface import repo_fixture`); the

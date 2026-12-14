@@ -28,7 +28,7 @@ metric says so.
 
 ## 3. Fix each adapter's share before scoring
 
-Write the share of the generic number each adapter carries (and the share left to your own cases) in the metric's record, with a
+Write the share of the generic number each adapter carries (and the share left to your own cases) in the metric's specification, with a
 reason, and commit it before any arm is scored. Changing a share later is a new version of the metric, and old results stay
 comparable only under the old shares. The cause is the usual one: shares chosen after seeing results drift toward the arm someone
 already prefers.

@@ -1,7 +1,7 @@
 """Reading the intent template from markdown."""
 from pathlib import Path
 
-from esoi.structure.intent_registry import records
+from esoi.structure.intent_registry import specs
 from esoi.structure.intent_registry.template_sync import template
 
 SAMPLE = """# A skill
@@ -60,7 +60,7 @@ def test_a_missing_block_parses_to_nothing():
 
 
 def test_the_shipped_copy_matches_what_the_parser_makes_of_its_own_rows():
-    shipped = records.load_template()
+    shipped = specs.load_template()
     assert set(shipped) == set(template.ENTITIES)
     assert "who_has_it" in [r["field_key"] for r in shipped["problem"]]
 
@@ -69,7 +69,7 @@ def test_render_and_read_round_trip(tmp_path):
     rows, _ = template.parse(SAMPLE)
     path = tmp_path / "t.csv"
     path.write_text(template.render_template_csv(rows))
-    loaded = records.load_template(path)
+    loaded = specs.load_template(path)
     assert [r["field_key"] for r in loaded["solution"]] == [r["field_key"] for r in rows if r["entity"] == "solution"]
 
 

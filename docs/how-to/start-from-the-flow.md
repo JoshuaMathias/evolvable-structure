@@ -23,7 +23,7 @@ vision statements, the interfaces and the paragraph are written together.
    sub-intent's flow is the implementation of its parent's solution). An implementation may be code, a document, a registry, a
    process or a person. The scope may be one solution or the whole repository.
 4. **Revise as you learn.** Implementing a level shows what an interface should take or return and whether the flow was right, so
-   change the interfaces and the flow to match, and keep the paragraph and the records true to them.
+   change the interfaces and the flow to match, and keep the paragraph and the specifications true to them.
 
 Unless the person asking says otherwise, this is the order. It keeps the intent, not the available parts, in charge of the shape.
 
@@ -31,9 +31,9 @@ Unless the person asking says otherwise, this is the order. It keeps the intent,
 
 Rule S50 (opt-in, `[rules.S50] enabled = true`, advisory) informs where the flow is not written yet in **code**, from the evidence of
 [`esoi.structure.structure_check.coherence`](../explanation/why-prose-is-not-code-evidence.md) (E1 to E5): a solution that has an implementation but no caller in
-the flow (nothing in the code of any solution the records say uses it imports, types or names it), and stated edges that no call in
+the flow (nothing in the code of any solution the specifications say uses it imports, types or names it), and stated edges that no call in
 the code shows while the used solution has another caller. Each finding names the next step: write the flow, then what it reaches.
-Only code is read; for documents, processes and organisations the same order is yours to keep, and the paragraph and the records are
+Only code is read; for documents, processes and organisations the same order is yours to keep, and the paragraph and the specifications are
 where a reviewer checks it. It never fails a check; waive it as the solution id (or `intent:solution` for one edge).
 
 See also [declare a solution's interface](declare-a-solutions-interface.md), [assemble the parts by name](assemble-by-name.md),

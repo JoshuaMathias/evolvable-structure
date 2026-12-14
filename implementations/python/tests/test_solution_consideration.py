@@ -12,7 +12,7 @@ from esoi.structure.intent_registry import config as config_module, registry
 from esoi.structure.intent_registry.tables import read_csv, write_csv
 from esoi.structure.structure_check.rules import consideration_rules
 from esoi.structure.structure_check.rules.base import Context
-from esoi.understanding.solution_consideration import fan_out, knowledge, network_records, solution_prompt
+from esoi.understanding.solution_consideration import fan_out, knowledge, network_specs, solution_prompt
 from esoi.understanding.solution_relevance import relevance, relevance_cases
 from esoi.understanding.spec_search import spec_index
 
@@ -89,10 +89,10 @@ def test_relevance_arms_and_the_shared_scorer(toy, net):
 
 def test_a_candidate_reaches_the_solution_of_the_implementation_it_names(toy):
     loaded = registry.load(toy)
-    record = network_records.RecordFile(Path("x.csv"), "finding", "id", "", "candidate")
-    reached = network_records.row_solutions(record, {"id": "1", "candidate": "Graph"}, loaded.implementations, {}, set())
+    spec = network_specs.SpecFile(Path("x.csv"), "finding", "id", "", "candidate")
+    reached = network_specs.row_solutions(spec, {"id": "1", "candidate": "Graph"}, loaded.implementations, {}, set())
     assert reached == {"card-builder": "candidate Graph is implementation card-builder:graph_groups"}
-    assert network_records.candidate_words("any-llm") == set()
+    assert network_specs.candidate_words("any-llm") == set()
 
 
 def rule_lines(cfg):

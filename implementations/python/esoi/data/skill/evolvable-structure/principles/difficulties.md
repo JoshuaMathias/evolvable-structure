@@ -20,7 +20,7 @@ alongside the patterns.
 - **Cases written by the hand that wrote the arm show it does what it says, not that it works.**
   Each solution a person touches needs a stage run through the real entry point on a plain install
   (`ahohs chat` failed on a first plain question while every scripted metric passed).
-- **Citing the principles is not applying ESOI.** Applying it means writing the records from
+- **Citing the principles is not applying ESOI.** Applying it means writing the specifications from
   `SKILL.md`'s templates through `../steps.md`, measuring the implementations on cases, and recording
   before and after. Joshua, 2026-10-24: "you have to apply esoi with real specifications not just
   principles".

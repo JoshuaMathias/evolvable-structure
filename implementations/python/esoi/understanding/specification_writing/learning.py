@@ -1,10 +1,10 @@
 """What an AI learns from the owner's corrections when it writes a specification field: the example, the correction and the lesson, within a budget.
 
-The material is data: the author's confirmed examples (records named under ``[examples]`` in ``esoi.toml``), the before and after pairs of
+The material is data: the author's confirmed examples (specifications named under ``[examples]`` in ``esoi.toml``), the before and after pairs of
 ``corrections.csv`` (``esoi.structure.intent_registry.corrections``) and the lessons (the numbered lessons of the skill's
 ``principles/specification_lessons.md`` in the project's copy of the skill, and a project's own knowledge items of kind ``lesson`` linked to the
-specification-writing solution). ``guide`` selects, for one field of one record type, the nearest of each and keeps the text under a character budget;
-``overview`` does the same for a whole record. Adding an example is naming its record in the configuration; adding a correction is making it.
+specification-writing solution). ``guide`` selects, for one field of one specification type, the nearest of each and keeps the text under a character budget;
+``overview`` does the same for a whole specification. Adding an example is naming its specification in the configuration; adding a correction is making it.
 
 ``calibrate`` is the offline check of the same pairs as labelled cases of the specification-quality metric: a rater that does not rate the author's
 text above the AI's earlier text for a field is miscalibrated. It reads stored ratings and the brief, and calls no model. Standard library only.
@@ -39,9 +39,9 @@ def skill_lessons(config: Config) -> Dict[str, str]:
 
 def lessons(config: Config) -> Dict[str, str]:
     """``{lesson id: lesson}``: the lessons of the skill, then the project's own active knowledge items of kind lesson linked to the specification-writing solution."""
-    from esoi.understanding.readable_records import record_knowledge
+    from esoi.understanding.readable_specs import spec_knowledge
     from esoi.structure.intent_registry.tables import ids
-    own = {i: row["claim"].strip() for i, row in record_knowledge.load(config).items()
+    own = {i: row["claim"].strip() for i, row in spec_knowledge.load(config).items()
            if row.get("kind", "").strip() == LESSON_KIND and SOLUTION_ID in ids(row.get("solution_ids", "")) and row.get("status", "active") in ("", "active")}
     return {**skill_lessons(config), **own}
 
@@ -53,9 +53,9 @@ def cut(text: str, size: int) -> str:
 
 
 def examples(config: Config, kind: str, field: str) -> List[Tuple[str, str]]:
-    """``(record id, text)`` of the author's confirmed example of this field: the records ``[examples]`` names, of this type, with the field filled."""
+    """``(specification id, text)`` of the author's confirmed example of this field: the specifications ``[examples]`` names, of this type, with the field filled."""
     from esoi.structure.intent_registry.rowedit import locate
-    from esoi.understanding.readable_records import field_examples
+    from esoi.understanding.readable_specs import field_examples
     out = []
     for ident in field_examples.settings(config)[1]:
         found = locate(config, ident)
@@ -96,7 +96,7 @@ def guide(config: Config, kind: str, field: str, budget: int = BUDGET) -> List[s
         lines.append(f"The author's confirmed example of {kind} {field} ({ident}): {cut(text, EXAMPLE)}")
     for r in nearest(config, kind, field):
         now = "the example above" if shown and r["after"].strip() == shown[0][1] else f"\"{cut(r['after'], EXCERPT)}\""
-        lines.append(f"The owner corrected AI text, {r['kind']} {r['field']} of {r['record_id']}: was \"{cut(r['before'], EXCERPT)}\" now {now}")
+        lines.append(f"The owner corrected AI text, {r['kind']} {r['field']} of {r['spec_id']}: was \"{cut(r['before'], EXCERPT)}\" now {now}")
     for i in lesson_for(config, kind, field)[:2]:
         if i in known:
             lines.append(f"Lesson: {known[i]}")
@@ -110,7 +110,7 @@ def guide(config: Config, kind: str, field: str, budget: int = BUDGET) -> List[s
 
 
 def overview(config: Config, kind: str, budget: int = BUDGET // 2) -> List[str]:
-    """The lessons the owner's corrections of this record type taught, one line each, within ``budget`` characters."""
+    """The lessons the owner's corrections of this specification type taught, one line each, within ``budget`` characters."""
     known = lessons(config)
     seen: List[str] = []
     for r in reversed(store.read(config)):
@@ -127,7 +127,7 @@ def overview(config: Config, kind: str, budget: int = BUDGET // 2) -> List[str]:
 
 
 def writing_lines(config: Config, kind: str, field: str = "") -> List[str]:
-    """What a brief adds for a record type, or for one field of it: the guide of the field, else the overview of the type; no lines when nothing is recorded."""
+    """What a brief adds for a specification type, or for one field of it: the guide of the field, else the overview of the type; no lines when nothing is recorded."""
     body = guide(config, kind, field) if field else overview(config, kind)
     if not body:
         return []
@@ -137,7 +137,7 @@ def writing_lines(config: Config, kind: str, field: str = "") -> List[str]:
 
 def cases(config: Config) -> List[Dict[str, str]]:
     """The labelled cases of the specification-quality metric that the corrections make: for each, the AI's earlier text and the author's text of one field."""
-    return [{"case_id": f"{r['record_id']}/{r['field']}", **r} for r in store.read(config)]
+    return [{"case_id": f"{r['spec_id']}/{r['field']}", **r} for r in store.read(config)]
 
 
 def score_of(row: Dict[str, str]) -> Optional[float]:
@@ -147,25 +147,25 @@ def score_of(row: Dict[str, str]) -> Optional[float]:
         return None
 
 
-def rated_both(config: Config, record_id: str) -> Tuple[Optional[float], Optional[float]]:
-    """``(newest stored rating of an earlier text of the record, newest stored rating of its present text)`` on the specification-quality metric."""
+def rated_both(config: Config, spec_id: str) -> Tuple[Optional[float], Optional[float]]:
+    """``(newest stored rating of an earlier text of the specification, newest stored rating of its present text)`` on the specification-quality metric."""
     from esoi.optimization.leaderboard import tier_one
     from esoi.structure.intent_registry.rowedit import locate
     from esoi.understanding.specification_writing.interface import METRIC_ID
-    found = locate(config, record_id)
-    now = tier_one.record_sha(found.row) if found else ""
-    rows = [r for r in tier_one.read_ratings(config) if r.get("metric_id") == METRIC_ID and r.get("impl") == record_id and score_of(r) is not None]
-    older = [score_of(r) for r in rows if r.get("record_sha") != now]
-    current = [score_of(r) for r in rows if r.get("record_sha") == now]
+    found = locate(config, spec_id)
+    now = tier_one.spec_sha(found.row) if found else ""
+    rows = [r for r in tier_one.read_ratings(config) if r.get("metric_id") == METRIC_ID and r.get("impl") == spec_id and score_of(r) is not None]
+    older = [score_of(r) for r in rows if r.get("spec_sha") != now]
+    current = [score_of(r) for r in rows if r.get("spec_sha") == now]
     return (older[-1] if older else None), (current[-1] if current else None)
 
 
 def calibrate(config: Config) -> Tuple[List[str], bool]:
-    """The offline check: every correction is a labelled case; the brief shows the examples and lessons for its field within the budget; where a record
+    """The offline check: every correction is a labelled case; the brief shows the examples and lessons for its field within the budget; where a specification
     has stored ratings of both its earlier and present text, the present text is rated higher. No model is called. Returns ``(lines, ok)``."""
     known = lessons(config)
     every = cases(config)
-    lines = [f"{len(every)} labelled case(s) from {len(set(c['record_id'] for c in every))} record(s)"]
+    lines = [f"{len(every)} labelled case(s) from {len(set(c['spec_id'] for c in every))} specification(s)"]
     ok = True
     for c in every:
         said = guide(config, c["kind"], c["field"])
@@ -179,14 +179,14 @@ def calibrate(config: Config) -> Tuple[List[str], bool]:
             lines.append(f"  FAIL {c['case_id']}: brief shows {len(said)} line(s); example {shown_example}, pair {shown_pair}, lesson {lesson_ok}, within budget {within}")
     lines.append("brief check: " + ("every case's field has its example, a correction and its lesson within the budget" if ok else "see the failures above"))
     compared = unrated = 0
-    for record_id in sorted({c["record_id"] for c in every}):
-        older, current = rated_both(config, record_id)
+    for spec_id in sorted({c["spec_id"] for c in every}):
+        older, current = rated_both(config, spec_id)
         if older is None or current is None:
             unrated += 1
             continue
         compared += 1
         if not current > older:
             ok = False
-            lines.append(f"  MISCALIBRATED {record_id}: the present text is rated {current}, the earlier text {older}")
-    lines.append(f"stored ratings: {compared} record(s) rated before and after, {unrated} without a stored rating of both versions (nothing to compare; no model arm was run)")
+            lines.append(f"  MISCALIBRATED {spec_id}: the present text is rated {current}, the earlier text {older}")
+    lines.append(f"stored ratings: {compared} specification(s) rated before and after, {unrated} without a stored rating of both versions (nothing to compare; no model arm was run)")
     return lines, ok

@@ -1,5 +1,5 @@
 """BASELINE: the naive promotion. It never switches anything, and reports no rival, so a person has to notice, and edit the
-records, the metric command and the reason by hand. Zero model calls."""
+specifications, the metric command and the reason by hand. Zero model calls."""
 
 
 def build(meter):

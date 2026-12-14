@@ -18,7 +18,7 @@ __all__ = ["AssemblyError", "CAP", "Circumstance", "IntentRegistering", "LockErr
 @solution("intent-registry", kind="event", entry="count", example=".")
 @runtime_checkable
 class IntentRegistering(Protocol):
-    """The project's records as the code reads them: how many rows each kind of record holds."""
+    """The project's specifications as the code reads them: how many rows each kind of specification holds."""
 
     def count(self, project: str) -> Dict[str, int]: ...
 
@@ -29,8 +29,8 @@ def counted(found) -> Dict[str, int]:
 
 
 @implementation("intent-registry", "esoi_folder")
-class CsvRecords:
-    """Records kept in the structure folder, one folder per intent (the layout before records beside the code)."""
+class CsvSpecs:
+    """Specifications kept in the structure folder, one folder per intent (the layout before specifications beside the code)."""
 
     def count(self, project: str) -> Dict[str, int]:
         cfg, found = load_project(project)
@@ -38,8 +38,8 @@ class CsvRecords:
 
 
 @implementation("intent-registry", "beside_code")
-class BesideCodeRecords:
-    """Records kept beside the code they describe (`[records] beside_code` in esoi.toml), read as one tree with the structure folder."""
+class BesideCodeSpecs:
+    """Specifications kept beside the code they describe (`[records] beside_code` in esoi.toml), read as one tree with the structure folder."""
 
     def count(self, project: str) -> Dict[str, int]:
         cfg, found = load_project(project)

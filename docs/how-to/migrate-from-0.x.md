@@ -52,7 +52,7 @@ For code that reads esoi's own files, or documents that name them:
 |---|---|
 | `access` | `optimization.measurement_harness.access` |
 | `admit` | `structure.intent_registry.admit` |
-| `assemble` | `runtime.assemble_by_name.{arm_inspection, arm_ranking, assemble, assembly, assembly_config, build_parts, cascade_layers, closure, declared_needs, dependency_graph, environ_options, lazy_need, packaged_records, pending_needs}`, and `structure.intent_registry.{assembly_errors, name_check}` |
+| `assemble` | `runtime.assemble_by_name.{arm_inspection, arm_ranking, assemble, assembly, assembly_config, build_parts, cascade_layers, closure, declared_needs, dependency_graph, environ_options, lazy_need, packaged_specs, pending_needs}`, and `structure.intent_registry.{assembly_errors, name_check}` |
 | `attest` | `optimization.when_metrics_are_run.know_what_a_result_measures.attest` |
 | `balance` | `optimization.measurement_harness.balance` |
 | `behaviour` | `understanding.esoi_for_ai.{behaviour, command_provider, esoi_behaviour_judge.behaviour_judge}` |
@@ -61,11 +61,11 @@ For code that reads esoi's own files, or documents that name them:
 | `cassette` | `optimization.measurement_harness.cassette` |
 | `check` | `structure.structure_check.check` |
 | `circumstances` | `structure.intent_registry.circumstances` |
-| `coherence` | `structure.structure_check.{coherence, coherence_code_evidence, coherence_paragraph, coherence_records}` |
+| `coherence` | `structure.structure_check.{coherence, coherence_code_evidence, coherence_paragraph, coherence_specs}` |
 | `config` | `structure.intent_registry.config` |
 | `consumer` | `runtime.consumer_check.consumer` |
 | `declarations` | `structure.intent_registry.specify_from_code.declarations` |
-| `diagram` | `understanding.readable_records.diagram` |
+| `diagram` | `understanding.readable_specs.diagram` |
 | `docs` | `understanding.the_standard.docs` |
 | `entry` | `runtime.assemble_by_name.{entry, entry_check, entry_cli, entry_outcome, entry_types, intent_map, offline_guard, project_runner, readme_example, seat_blockers, target_lookup}` |
 | `evidence` | `optimization.when_metrics_are_run.public_evidence.{evidence_grading, evidence_ranking, evidence_records, evidence_report, grading_table}` |
@@ -91,7 +91,7 @@ For code that reads esoi's own files, or documents that name them:
 | `projects` | `understanding.local_application_index.projects` |
 | `promote` | `optimization.promote_the_winner.promote` |
 | `ratchet` | `structure.structure_check.ratchet` |
-| `readme` | `understanding.readable_records.{readme, readme_folder_page, readme_intent_page, readme_view}` |
+| `readme` | `understanding.readable_specs.{readme, readme_folder_page, readme_intent_page, readme_view}` |
 | `records` | `structure.intent_registry.records` |
 | `registry` | `structure.intent_registry.registry` |
 | `requirements` | `runtime.assemble_by_name.environment_needs.{api_links, checking, closure, declarations, generated_files, python_specs, report, source_location}` |
@@ -119,8 +119,8 @@ For code that reads esoi's own files, or documents that name them:
 | `interfaces` | one interface.py per solution beside its code (esoi.<container>.<solution>.interface), the root in esoi.apply_esoi |
 | `cli` | esoi.__main__ (main, build_parser) plus esoi.<container>.commands (register) per container |
 
-## 4. A repository that adopts esoi's records
+## 4. A repository that adopts esoi's specifications
 
-Nothing changes in the records format. A repository that lists esoi's `esoi-runtime` sub-intent as a parent by id now finds it as the
+Nothing changes in the specifications format. A repository that lists esoi's `esoi-runtime` sub-intent as a parent by id now finds it as the
 container `esoi-runtime` (its folder is `runtime/`). The merged solutions are `docs-and-templates` (now `the-standard`), `structure-rules`
 (`structure-check`), `spec-index` (`spec-search`) and `runtime-selection` (`implementation-selection`).

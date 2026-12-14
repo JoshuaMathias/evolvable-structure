@@ -1,6 +1,6 @@
 # Declare a solution's interface and call it with one function
 
-Use this when a solution should answer one call, `<package>.run(id, input)`, whatever implementation the records select, and when
+Use this when a solution should answer one call, `<package>.run(id, input)`, whatever implementation the specifications select, and when
 you want `esoi check --findings` to show which of your ids do not answer yet. The declaration lives next to the code; the call needs
 nothing else.
 
@@ -25,7 +25,7 @@ class CardStore(Protocol):
 - `entry` is the method of the interface the call runs. A function solution is its own entry, and its kind is `event`.
 - `example` is an input the entry accepts offline. The check runs it, and your README can show it.
 
-Name the class or function in the solution's `interface_name` cell in `solutions.csv`, so the records and the code agree.
+Name the class or function in the solution's `interface_name` cell in `solutions.csv`, so the specifications and the code agree.
 
 ## Call it
 
@@ -57,7 +57,7 @@ store = mylib.run(CardStore)       # a CardStore
 `environ` defaults to the process environment. Override only what differs: `arms={"card-store": "memory"}`,
 `options={"card-store": {"path": "cards.db"}}`, `provided={"card-store": my_store}`, `lock=...`.
 
-A package installed without its records (from a wheel) needs the snapshot: run `esoi select --snapshot mylib/esoi_selection.json`
+A package installed without its specifications (from a wheel) needs the snapshot: run `esoi select --snapshot mylib/esoi_selection.json`
 before you build it, and ship that file inside the package. The snapshot also holds the map from each intent id to its root
 solution, so `mylib.run("mylib", ...)` works there too.
 
@@ -131,6 +131,6 @@ ownership map names whose a module is, a module several solutions own never coun
 call argument, and a string literal used as a value (a `resolve("id")` or `needs` call, a declared `uses` id) count. A module,
 class or function docstring, a comment and any bare string statement are prose and never count, so a sentence that names a
 solution does not show that the code uses it. If a relation is true and no evidence appears, show it in the code (a typed need
-on the composition, a real call through `resolve()`, a declared uses), or remove the relation from the records. A module that
+on the composition, a real call through `resolve()`, a declared uses), or remove the relation from the specifications. A module that
 does not parse falls back to its text with comment lines removed. The check reads Python modules only: a solution whose code is
 in another language has no module, so its edges are reported as not checkable (lower coverage) rather than matched by text.

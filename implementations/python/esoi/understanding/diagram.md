@@ -1,4 +1,4 @@
-These are ESOI records rendered as a diagram (evolvable structure that optimizes intent). This page is generated from the solutions' outputs and the implementations' `uses_solution_ids` by `esoi diagram`; edit those records, not this page.
+These are ESOI specifications rendered as a diagram (evolvable structure that optimizes intent). This page is generated from the solutions' outputs and the implementations' `uses_solution_ids` by `esoi diagram`; edit those specifications, not this page.
 
 # Solution diagram: ESOI library's understanding tools
 
@@ -9,7 +9,7 @@ An arrow runs from the solution that provides to the solution that builds on it;
 ```mermaid
 flowchart LR
     s0["ESOI applied to AI behaviour<br/><i>esoi-for-ai</i>"]
-    s1["Readable specifications<br/><i>readable-records</i>"]
+    s1["Readable specifications<br/><i>readable-specs</i>"]
     s2["Solution consideration<br/><i>solution-consideration</i>"]
     s3["Solution relevance<br/><i>solution-relevance</i>"]
     s4["Specification search<br/><i>spec-search</i>"]

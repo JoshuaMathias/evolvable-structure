@@ -1,6 +1,6 @@
 """The field-examples page: it covers every kind the configuration names (intent, problem, ideal, solution, implementation,
 metric), a metric's cascading conditionals render as nested settings and text, and the skill copy refreshes from it."""
-from esoi.understanding.readable_records import field_examples
+from esoi.understanding.readable_specs import field_examples
 from esoi.structure.intent_registry.tables import read_csv, write_csv, read_header
 
 

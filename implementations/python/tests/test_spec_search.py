@@ -1,4 +1,4 @@
-"""One search over records and other items: lexical, semantic, gate, judge, links and the no-solution cue. Offline."""
+"""One search over specifications and other items: lexical, semantic, gate, judge, links and the no-solution cue. Offline."""
 import json
 
 import pytest

@@ -13,7 +13,7 @@ from esoi.runtime.implementation_selection.selection_registry import SelectionEr
 
 @pytest.fixture
 def isolated(tmp_path, monkeypatch):
-    """No records, no environment: the cascade sees only what a test gives it."""
+    """No specifications, no environment: the cascade sees only what a test gives it."""
     monkeypatch.setenv(selection_registry.ROOT_ENV, str(tmp_path))
     selection_registry.PROJECTS.clear()
     yield tmp_path

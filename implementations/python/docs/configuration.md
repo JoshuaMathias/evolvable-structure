@@ -16,26 +16,26 @@ root_python_allow = ["setup.py"]       # ... or only these root files (a waiver 
 docstring_exempt = ["/vendor/"]        # paths whose modules need no docstring (rule S5)
 structure_dir = "esoi"                 # the folder that holds the top intent (default "esoi"; "structure" and "docs/structure" work when set)
 tracker_folder = "tracker"             # the generated review tracker inside structure_dir; never read as an intent
-overall = "docs/overall"               # the overall solution network's folder (five record files); detailed records link up to it
+overall = "docs/overall"               # the overall solution network's folder (five specification files); detailed specifications link up to it
 evaluation_dir = "evaluation/components"   # one folder per evaluated component
 results = "evaluation/components/results.csv"
 shared_eval_dirs = ["__pycache__"]     # folders in evaluation_dir that are not a solution's metric
 code_paths = ["mylib"]                 # what counts as the measured code when marking a result "-dirty"; an entry may point into
                                        # a sibling repository ("../sibling/pkg"): its own commit is recorded in `code_shas`
                                        # entries are git pathspecs, so ":(exclude)mylib/data" leaves bundled text out
-staleness_rule = "import_closure"      # what makes a recorded result stale: repo_wide, component_paths or import_closure (default: the arm the records select, else import_closure)
+staleness_rule = "import_closure"      # what makes a recorded result stale: repo_wide, component_paths or import_closure (default: the arm the specifications select, else import_closure)
 paid_arms = ["chat/openai"]            # arms `esoi run --stale` skips because they spend money (also: PAID = True in the module)
 prices = { "model-x" = { input = 3.0, output = 15.0 } }   # USD per million tokens; computes cost_usd when a provider reports none
 metric_command = '(?:esoi run|run\.py) (\w+) --impl (\w+)'   # how a metric's command names a component and an implementation
 live_imports = ["mylib"]               # an evaluation implementation importing these drives live code (rule S12)
 live_calls = ["common.build_app"]      # ... or calls one of these attributes
 selection = "mylib/selection.py:SELECTION"   # a selection table, file path or module (rules S7, S14, S23); an entry may omit "default"
-                                       # (the records' `selected` is then the default). Write it as a [selection] table to add deployment choices.
+                                       # (the specifications' `selected` is then the default). Write it as a [selection] table to add deployment choices.
 template_source = "path/to/SKILL.md"   # where the intent template is read from (or set ESOI_TEMPLATE_SOURCE)
 templates_dir = "docs/reference/templates"       # generated non-code templates; excerpts_file = "docs/explanation/from-the-skill.md"
 plugins = ["tools/my_rules.py"]        # extra rule modules (a file path or an importable module)
 disable = ["S13"]                      # rule ids that do not apply here
-tracker_extra = { solutions = ["area"] }   # extra record columns kept on the tracker tabs, after the key
+tracker_extra = { solutions = ["area"] }   # extra specification columns kept on the tracker tabs, after the key
 
 [selection]                            # instead of the string above: deployment choices (the third layer of the cascade of esoi.runtime.implementation_selection.declare)
 table = "mylib/selection.py:SELECTION" # optional: the selection table
@@ -54,7 +54,7 @@ library = "otherlib"
 column_prefix = "lib"
 port_modules = ["otherlib.ports"]
 pin_name = "otherlib"
-selection = "otherlib.selection:SELECTION"   # or "otherlib/esoi_selection.json", the snapshot a package ships without its records
+selection = "otherlib.selection:SELECTION"   # or "otherlib/esoi_selection.json", the snapshot a package ships without its specifications
 
 [sheets]                               # for `esoi sheet-sync`: ids and key files come from the environment
 sheet_id_env = "ESOI_SHEET_ID"
@@ -79,40 +79,40 @@ replacement = ""
 reason = "names a private folder"
 ```
 
-## Record files
+## Specification files
 
 `structure_dir` holds `components.csv` (`component_id, layer, path, role, solutions`), `waivers.csv`
-(`rule, path, reason`) and the five record files, each with the template's fields as columns plus links:
+(`rule, path, reason`) and the five specification files, each with the template's fields as columns plus links:
 `problems.csv`, `ideals.csv`, `solutions.csv`, `implementations.csv`, `metrics.csv`. Headers to copy are in
-[docs/reference/templates/record-headers/](../../../docs/reference/templates/record-headers/). A rule that reads a column a file lacks reports it
+[docs/reference/templates/spec-headers/](../../../docs/reference/templates/spec-headers/). A rule that reads a column a file lacks reports it
 (`no `interface_name` column ...`) and sees it as empty; `interface_name` is only a finding when a Protocol class or a selection table needs it.
 A module may hold several implementations: list them as `path::name` in the solution's `implementations` cell and give each
-record in `implementations.csv` the same `filepath`; rule S14 accepts a selection-table module that either lists, and the record
+specification in `implementations.csv` the same `filepath`; rule S14 accepts a selection-table module that either lists, and the specification
 ids need not follow any pattern (the default is `solution:file-stem`, `solution:name` also matches).
 
-A records file carries only the template's fields, technical columns and fields its owner approved. Technical means an id
+A specification file carries only the template's fields, technical columns and fields its owner approved. Technical means an id
 or link (any column ending `_id` or `_ids`), a file path (`filepath`), a command a machine runs (`command`),
 `interface_name`, `implementations`, `selected`, `sub_intent`, `implements`, or one of the review tracker's own `tracking_*`
-columns; the list is `TECHNICAL_COLUMNS` in `esoi/structure/intent_registry/records.py`. Any other column is a human-readable or classifying field, and a
+columns; the list is `TECHNICAL_COLUMNS` in `esoi/structure/intent_registry/specs.py`. Any other column is a human-readable or classifying field, and a
 tool or an AI never adds one on its own: rule S26 (R7) reports it with the instruction to propose it to the person who owns
 the specification. They add it to the template in `SKILL.md`, or approve it for this project only by listing it in `esoi.toml`:
 
 ```toml
 [records.approved_fields]
-solutions = ["promotion"]          # each key is a records file; each entry a column its owner approved
+solutions = ["promotion"]          # each key is a specification file; each entry a column its owner approved
 ```
 
 For example `promotion` (`automatic` lets `esoi select --promote` switch the selected implementation when a rival is
 significantly better on the solution's own metric; empty means a person applies the printed proposal) is such a column, and so is
 `selected_by` (where `select --promote` stores its evidence when the column is approved; otherwise it prints the evidence).
 The code under `code_paths` is read (not imported) for
-`@solution`, `@implementation` and `register` declarations (rule S30; `esoi records sync` writes the missing rows).
+`@solution`, `@implementation` and `register` declarations (rule S30; `esoi specs sync` writes the missing rows).
 
 ## Versions
 
 ```toml
 [records]
-template_version = 1               # the intent template version these records follow (`esoi version --record`)
+template_version = 1               # the intent template version these specifications follow (`esoi version --record`)
 ```
 
 Rule S34 compares it with the template version the installed `esoi` carries and names what changed when the library's is

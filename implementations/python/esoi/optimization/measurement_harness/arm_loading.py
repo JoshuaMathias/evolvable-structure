@@ -99,4 +99,4 @@ def load_impl(spec: str, component: str, config: Optional[Config] = None) -> Cal
         except ModuleNotFoundError:
             known = []
         raise RunError(f"{component} has no implementation {spec!r}; known: {', '.join(known) or 'none'} (an implementation "
-                       "declared with @implementation is found through the records: `esoi records sync` writes them)") from exc
+                       "declared with @implementation is found through the specifications: `esoi specs sync` writes them)") from exc

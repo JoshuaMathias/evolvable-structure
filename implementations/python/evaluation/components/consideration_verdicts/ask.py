@@ -4,7 +4,7 @@ import re
 from shared_fixtures import model_arms
 
 INSTRUCTION = ("Answer the matter for this one solution. Your first line is exactly one of: VERDICT: adopt, VERDICT: reject, "
-               "VERDICT: measure first. Then at most five sentences naming the records your verdict rests on, with their numbers. "
+               "VERDICT: measure first. Then at most five sentences naming the specifications your verdict rests on, with their numbers. "
                "Use no em dashes.")
 VERDICT = re.compile(r"verdict:\s*(adopt|reject|measure first)", re.I)
 

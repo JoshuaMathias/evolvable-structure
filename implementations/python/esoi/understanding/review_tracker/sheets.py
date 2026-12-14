@@ -93,7 +93,7 @@ def assign_blank_ids(csv_rows: List[Row], sheet_rows: List[Row], prefix: str, ke
 
 
 def merge_both(i: str, header: List[str], cr: Row, sr: Row, b: Optional[str]) -> Tuple[Optional[Row], Optional[str]]:
-    """The kept row and the log line for a record present in the CSV and the sheet."""
+    """The kept row and the log line for a specification present in the CSV and the sheet."""
     hc, hs = row_hash(header, cr), row_hash(header, sr)
     side = field_merge.changed_side(hc, hs, b)
     if side in (field_merge.SAME, field_merge.OTHER):
@@ -105,7 +105,7 @@ def merge_both(i: str, header: List[str], cr: Row, sr: Row, b: Optional[str]) ->
 
 
 def merge_csv_only(i: str, header: List[str], cr: Row, b: Optional[str]) -> Tuple[Optional[Row], str]:
-    """The kept row (None when it is deleted) and the log line for a record only the CSV has."""
+    """The kept row (None when it is deleted) and the log line for a specification only the CSV has."""
     if b is None:
         return cr, f"  {i}: new in CSV"
     if row_hash(header, cr) == b:
@@ -114,7 +114,7 @@ def merge_csv_only(i: str, header: List[str], cr: Row, b: Optional[str]) -> Tupl
 
 
 def merge_sheet_only(i: str, header: List[str], sr: Row, b: Optional[str]) -> Tuple[Optional[Row], str]:
-    """The kept row (None when it is deleted) and the log line for a record only the sheet has."""
+    """The kept row (None when it is deleted) and the log line for a specification only the sheet has."""
     if b is None:
         return sr, f"  {i}: new in sheet"
     if row_hash(header, sr) == b:

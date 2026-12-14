@@ -1,12 +1,12 @@
-"""One search over records and other items: lexical, optional semantic, a confidence gate and at most one judging call.
+"""One search over specifications and other items: lexical, optional semantic, a confidence gate and at most one judging call.
 
-``esoi.understanding.spec_search.spec_index`` narrows the repository's records lexically. A system that also wants a semantic search, a model's final
-choice, or one ranking across several sources (the records and its own notes, cards or documents) needs the stages around
+``esoi.understanding.spec_search.spec_index`` narrows the repository's specifications lexically. A system that also wants a semantic search, a model's final
+choice, or one ranking across several sources (the specifications and its own notes, cards or documents) needs the stages around
 that narrowing. They hold nothing about any one product, so they are here, and the product supplies only what is its own:
 
-  * the VIEWS. A ``View`` is one searchable item read in place: a record of the specification index (``views_from_index``)
-    or any other item (``views_from_items``). Nothing is copied into a store. A view's ``key`` is the record's own id for a
-    record, and ``kind:id`` for any other source, so an item can never shadow a record.
+  * the VIEWS. A ``View`` is one searchable item read in place: a specification of the specification index (``views_from_index``)
+    or any other item (``views_from_items``). Nothing is copied into a store. A view's ``key`` is the specification's own id for a
+    specification, and ``kind:id`` for any other source, so an item can never shadow a specification.
   * the VECTOR SEARCH, optional: ``vector_search(text, k)`` returns view keys best first (or ``(key, cosine)`` pairs). The
     library holds no embeddings.
   * the JUDGE, optional: ``judge(task, lines, limit)`` is given one line per candidate and returns the keys it chose, as a
@@ -21,10 +21,10 @@ rank fusion, then by ``strategy``:
   * ``judge-all``. The judge sees every candidate, in parallel batches of ``batch_size``.
   * ``lexical``. The best ``lexical_top`` lexical matches. No vector search, no judge.
 
-With no judge the fused candidates are the answer, never worse than lexical. Each ranked record then brings up to ``expand``
-linked records, marked ``linked_from``. When the top record is a problem or intent that no solution serves, the result says
+With no judge the fused candidates are the answer, never worse than lexical. Each ranked specification then brings up to ``expand``
+linked specifications, marked ``linked_from``. When the top specification is a problem or intent that no solution serves, the result says
 so (``no_solution_yet``), which is the cue to define one. The ``Gate`` thresholds are defaults tuned for one product's
-records and embedding model: measure them on yours (a cosine means little across embedding models).
+specifications and embedding model: measure them on yours (a cosine means little across embedding models).
 Standard library only.
 """
 from __future__ import annotations
@@ -44,11 +44,11 @@ from esoi.runtime.implementation_selection.declare import implementation, soluti
 
 log = logging.getLogger("esoi.understanding.spec_search.spec_search")
 
-RECORD_SOURCE = "records"
+SPEC_SOURCE = "records"
 STRATEGIES = ("gated", "judge-all", "lexical")
 TAG_MODES = ("boost", "filter")
 # The kinds a request is usually matched against; implementations are reached through their solution's links.
-RECORD_CANDIDATE_KINDS = ("intent", "problem", "ideal", "solution", "metric")
+SPEC_CANDIDATE_KINDS = ("intent", "problem", "ideal", "solution", "metric")
 NO_SOLUTION_KINDS = ("problem", "intent")
 RRF_OFFSET = 60            # reciprocal rank fusion: score = sum 1 / (RRF_OFFSET + rank)
 ITEM_WEIGHTS = (("title", 3.0), ("keywords", 2.0), ("text", 1.0))   # what the spec index gives a name, a short field, a body
@@ -77,7 +77,7 @@ class View:
     id: str
     title: str
     text: str = ""
-    source: str = RECORD_SOURCE
+    source: str = SPEC_SOURCE
     links: Tuple[str, ...] = ()
     tags: Tuple[str, ...] = ()
     terms: Mapping[str, float] = field(default_factory=dict)
@@ -85,7 +85,7 @@ class View:
 
     @property
     def key(self) -> str:
-        return self.id if self.source == RECORD_SOURCE else f"{self.kind}:{self.id}"
+        return self.id if self.source == SPEC_SOURCE else f"{self.kind}:{self.id}"
 
 
 @dataclass
@@ -118,7 +118,7 @@ class Found:
 class Selection:
     """Ranked items best first, each followed by the items it brought. ``route`` says how it was decided: ``sure`` and
     ``nothing`` (no judge), ``judged``, ``unjudged`` (no judge given), ``lexical``. ``no_solution_yet`` is the key of the
-    top record when it is a problem or intent that no solution serves."""
+    top specification when it is a problem or intent that no solution serves."""
     items: List[Found] = field(default_factory=list)
     candidates: List[str] = field(default_factory=list)
     sources: Dict[str, List[str]] = field(default_factory=dict)   # key -> ["lexical", "vector"] that proposed it
@@ -141,7 +141,7 @@ Judge = Callable[[str, List[str], int], Union[str, Sequence[str], None]]
 
 
 def terms_of(title: str, text: str = "", keywords: Sequence[str] = ()) -> Dict[str, float]:
-    """Field-weighted terms for an item the index did not build, folded exactly as the index folds a record."""
+    """Field-weighted terms for an item the index did not build, folded exactly as the index folds a specification."""
     out: Dict[str, float] = {}
     for (name, weight), words in zip(ITEM_WEIGHTS, (title, " ".join(map(str, keywords)), text)):
         for term in spec_index.tokens(words):
@@ -169,9 +169,9 @@ def item_view(item_id: str, item: Mapping[str, Any], kind: str, source: str, tex
     return View(kind=kind, id=str(item_id), title=title, text=text, source=source, tags=tags, terms=terms_of(title, text, keywords))
 
 
-def record_tags(entry: Dict[str, Any], links: tuple, kind_of: Dict[str, str], mitigated_by: Dict[str, List[str]],
+def spec_tags(entry: Dict[str, Any], links: tuple, kind_of: Dict[str, str], mitigated_by: Dict[str, List[str]],
                 tag_table: Optional[TagTable]) -> tuple:
-    """The tags of one index record: a solution's own plus its linked problems, a problem's id plus its mitigating tags."""
+    """The tags of one index specification: a solution's own plus its linked problems, a problem's id plus its mitigating tags."""
     if entry["kind"] == "solution":
         own = tag_table.solution_tags.get(entry["id"], ()) if tag_table else ()
         return own + tuple(r for r in links if kind_of.get(r) == "problem")
@@ -181,7 +181,7 @@ def record_tags(entry: Dict[str, Any], links: tuple, kind_of: Dict[str, str], mi
 
 
 def views_from_index(index: Mapping[str, Any], tag_table: Optional[TagTable] = None) -> List[View]:
-    """A view per record of a specification index, every kind. A solution carries its tags plus its linked problems; a
+    """A view per specification of a specification index, every kind. A solution carries its tags plus its linked problems; a
     problem carries its own id plus every tag that mitigates it."""
     entries = index["entries"]
     kind_of = {e["id"]: e["kind"] for e in entries}
@@ -192,7 +192,7 @@ def views_from_index(index: Mapping[str, Any], tag_table: Optional[TagTable] = N
     views = []
     for e in entries:
         links = tuple(e.get("refs") or ())
-        tags = record_tags(e, links, kind_of, mitigated_by, tag_table)
+        tags = spec_tags(e, links, kind_of, mitigated_by, tag_table)
         views.append(View(kind=e["kind"], id=e["id"], title=e.get("title", ""), text=e.get("summary", ""), links=links,
                           tags=tuple(dict.fromkeys(tags)), terms=e.get("terms") or {}, intent=e.get("intent", "")))
     return views
@@ -353,7 +353,7 @@ def finish(result: Selection, views: Sequence[View], chosen: List[str], expand: 
         v = by_key[key]
         result.items.append(Found(kind=v.kind, id=v.id, source=v.source, title=v.title, key=key,
                                   linked_from=brought.get(key, ""), no_solution=v.kind in NO_SOLUTION_KINDS and key not in served))
-    top = next((i for i in result.items if not i.linked_from and i.source == RECORD_SOURCE), None)
+    top = next((i for i in result.items if not i.linked_from and i.source == SPEC_SOURCE), None)
     if top is not None and top.no_solution:
         result.no_solution_yet = top.key
     return result
@@ -513,8 +513,8 @@ def render(result: Selection, budget: int = 4000) -> str:
     past ``budget`` characters are counted, not shown."""
     lines = []
     if result.no_solution_yet:
-        lines.append(f"NO SOLUTION YET for {result.no_solution_yet}: define one (a solution record that addresses it), "
-                     "then record what you did on the record.")
+        lines.append(f"NO SOLUTION YET for {result.no_solution_yet}: define one (a solution specification that addresses it), "
+                     "then record what you did on the specification.")
     for item in result.items:
         line = f"{item.kind} {item.key}: {item.title}"
         if item.linked_from:

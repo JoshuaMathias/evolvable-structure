@@ -5,7 +5,7 @@ a library that names its consumer, a refactor that deletes behavior production u
 reuse carry 0.15 each because they are the cheapest to see and the easiest to game; flow fidelity carries 0.10 and the public surface 0.05
 because they are measured on fewer repositories. No weight is above a quarter, so no single dimension can win (rule S45 reads a winner that
 does: a scorer that looks at size alone is the bound this metric must beat). A dimension that cannot be measured on a project (no interface to
-check, no records to read) is reported as not measured and the number is the weighted mean of the others, with the weight measured stated.
+check, no specifications to read) is reported as not measured and the number is the weighted mean of the others, with the weight measured stated.
 
 Changing a weight afterwards ranks earlier rows on another criterion, so a change means re-recording every arm
 (``docs/explanation/a-cascade-runs-one-criterion.md``). A consumer tightens the budgets (``Budgets``), never the weights.

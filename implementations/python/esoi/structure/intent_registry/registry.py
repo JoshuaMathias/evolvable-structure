@@ -1,4 +1,4 @@
-"""Load a repository's registry: the CSV records in its structure folder, with each solution joined to its metrics.
+"""Load a repository's registry: the CSV specifications in its structure folder, with each solution joined to its metrics.
 
 A solution links its metrics through ``metric_ids``; a metric's name and command live on the metric record
 (``metrics.csv``), so every rule and report that reads a solution's ``metric_command`` sees that one source.
@@ -23,7 +23,7 @@ def adopts(row: Dict[str, str]) -> bool:
 
 @dataclass
 class Registry:
-    """The CSV records of one repository, as lists of row dicts."""
+    """The CSV specifications of one repository, as lists of row dicts."""
     components: List[Dict[str, str]] = field(default_factory=list)
     solutions: List[Dict[str, str]] = field(default_factory=list)
     metrics: List[Dict[str, str]] = field(default_factory=list)
@@ -38,7 +38,7 @@ class Registry:
     adopted: List[Dict[str, str]] = field(default_factory=list)   # rows whose `adopts` cell references a library's solution (the same row objects as in ``solutions`` or ``specifications``)
 
     def every_solution(self) -> List[Dict[str, str]]:
-        """Measured solutions and specification solutions together, in the order the records list them."""
+        """Measured solutions and specification solutions together, in the order the specifications list them."""
         by_id = {r.get("solution_id", ""): r for r in self.solutions + self.specifications}
         return [by_id[i] for i in self.solution_order if i in by_id]
 
@@ -85,7 +85,7 @@ def fill_columns(name: str, rows: List[Dict[str, str]], missing: List[Tuple[str,
 
 
 def load(config: Config) -> Registry:
-    """The records of every intent folder as one registry (the one structure folder in the legacy layout).
+    """The specifications of every intent folder as one registry (the one structure folder in the legacy layout).
 
     A solution none of whose metrics has a command that records a run is a specification: it is defined and has alternatives, but no
     run measures it yet (its selected implementation builds on other solutions through ``uses_solution_ids`` or is a

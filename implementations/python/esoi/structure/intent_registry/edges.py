@@ -1,4 +1,4 @@
-"""Edge fields: optional fields that belong to one link between two records, not to either record.
+"""Edge fields: optional fields that belong to one link between two specifications, not to either specification.
 
 The template names them under a type's connections: a solution's link to a metric carries an optional *Limitations* (what about the solution's
 measures of success the metric does not measure), and its link to an ideal carries an optional *Limitations* (what about the ideal is not within
@@ -14,7 +14,7 @@ column, written exactly as ``json.dumps(values, ensure_ascii=False)``::
 An id with no text has no key, and a link with no edge text has an empty cell. A key that is not in the link column is a finding (R3). The column
 may be left out of a file until the first edge text is written.
 
-A metric's ``cascading_conditionals`` is the one link column that is not an ``_ids`` column: its items are stage names, not record ids, so its edge
+A metric's ``cascading_conditionals`` is the one link column that is not an ``_ids`` column: its items are stage names, not specification ids, so its edge
 columns (``cascading_conditionals_instruction``, ``_rating``, ``_pass``, ``_when``: ``esoi.optimization.leaderboard.cascade_stages.TEXT_FIELDS``) are
 named and read the same way, keyed by stage name instead. Standard library only.
 """
@@ -28,7 +28,7 @@ TARGET_COLUMN = {"Implementations": "implementations", "Metrics": "metric_ids", 
 TOKEN = re.compile(r"(?P<type>Implementations|Metrics|Problems|Ideals|Solutions) (?:that|the|would|work)|\*(?P<name>\w+)\* edge field \(optional\):\s*(?P<question>[^?]*\?)")
 COLUMN = re.compile(r"^(\w+_ids)_([a-z]+)$")
 # A cascading conditional's per-stage text (cascade_stages.TEXT_FIELDS) is an edge field of the stage list too, keyed by stage
-# name instead of a record id; its link column (``cascading_conditionals``) does not end `_ids`, so it needs its own pattern.
+# name instead of a specification id; its link column (``cascading_conditionals``) does not end `_ids`, so it needs its own pattern.
 STAGE_TEXT_COLUMN = re.compile(r"^(cascading_conditionals|milestones)_([a-z]+(?:_[a-z]+)*)$")   # milestones: the owner's words per key (milestones.py)
 Template = Dict[str, List[Dict[str, str]]]
 

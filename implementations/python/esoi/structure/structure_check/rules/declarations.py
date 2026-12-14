@@ -1,4 +1,4 @@
-"""Rule S30: what the code declares (``@solution``, ``@implementation``, ``register``) is in the records.
+"""Rule S30: what the code declares (``@solution``, ``@implementation``, ``register``) is in the specifications.
 
 The code is read, not imported (``esoi.structure.intent_registry.specify_from_code.declarations.scan``), so the check runs wherever the source is.
 """
@@ -11,8 +11,8 @@ from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
 SUMMARIES = {
     "S30": "Every solution and implementation declared in the measured code (@solution, @implementation, register) has "
-           "its solutions.csv row and implementations.csv record, and the record's filepath is the declaring file; "
-           "`esoi records sync` writes the missing rows.",
+           "its solutions.csv row and implementations.csv specification, and the specification's filepath is the declaring file; "
+           "`esoi specs sync` writes the missing rows.",
 }
 
 
@@ -22,5 +22,5 @@ def run(ctx: Context) -> List[str]:
     return declarations.drift(ctx.config, ctx.registry, declared)
 
 
-READS = frozenset({"tree", "records", "code", "config"})   # declarations: @solution declarations in code against records
+READS = frozenset({"tree", "records", "code", "config"})   # declarations: @solution declarations in code against specifications
 GROUP = RuleGroup(SUMMARIES, run, reads=READS)

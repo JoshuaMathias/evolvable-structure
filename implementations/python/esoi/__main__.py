@@ -6,15 +6,15 @@
     esoi template sync|check               keep the parsed intent template in step with its source
     esoi skill sync|check|install          the public copy of the author's skill: generate, verify, install
     esoi skill refresh-examples --source DIR   write DIR's principles/field_examples.md from docs/reference/field-examples.md
-    esoi records [check|sync]              check only the intent records, or write the rows the code declares and they lack
-    esoi records place|gather [--apply]    move records beside the code they describe (or into the structure folder); a dry run without --apply
-    esoi records where|show ID [--out FILE]   the file, row and RECORDS.md section that hold a record (an intent id too); the record as a document
-    esoi records set ID FIELD VALUE        change one field of one record wherever its row lives (--from-file FILE for long text)
-    esoi records edit ID [--file FILE]     change a record's fields in your editor (or from the document `show --out` wrote)
-    esoi records pages [--check]|apply     the RECORDS.md page of each records folder: write it, or write a person's edits on it into the CSV files
+    esoi specs [check|sync]              check only the intent specifications, or write the rows the code declares and they lack
+    esoi specs place|gather [--apply]    move specifications beside the code they describe (or into the structure folder); a dry run without --apply
+    esoi specs where|show ID [--out FILE]   the file, row and SPECS.md section that hold a specification (an intent id too); the specification as a document
+    esoi specs set ID FIELD VALUE        change one field of one specification wherever its row lives (--from-file FILE for long text)
+    esoi specs edit ID [--file FILE]     change a specification's fields in your editor (or from the document `show --out` wrote)
+    esoi specs pages [--check]|apply     the SPECS.md page of each specification folder: write it, or write a person's edits on it into the CSV files
     esoi admit SOLUTION NAME --why TEXT    register a newly found technology as an implementation of a solution (a rival with no arm until its code is declared);
                                            with --changed WHAT instead of NAME: record a justified change to the specification
-    esoi new solution ID [--intent ID]     a solution in one command: records, code with declarations, evaluation folder
+    esoi new solution ID [--intent ID]     a solution in one command: specifications, code with declarations, evaluation folder
     esoi run COMPONENT --impl NAME [--record]   run and record one implementation over a component's cases
     esoi stale --explain COMPONENT | --count   which changed files a recorded result measures, and how many rows each staleness rule calls stale
     esoi leaderboard [--strict]            rank the implementations of every evaluated solution
@@ -25,14 +25,14 @@
     esoi evidence-table [--file F]         Markdown table of arms, Wilson intervals, paired verdicts; written between markers in F
     esoi evidence [list|grade|rank|table]  public evidence others measured, graded A to D; complementary, never a result row
     esoi select --promote [SOLUTION]       switch `selected` to the rival shown better on the solution's own metric
-    esoi select --snapshot FILE            write the defaults and modules for a package shipped without the records
+    esoi select --snapshot FILE            write the defaults and modules for a package shipped without the specifications
     esoi tracker build|check               build or verify the review tracker tabs
     esoi consumer check --registry CSV     check a consuming repository's integration registry
-    esoi fields migrate [--apply]          split scoped_purpose into the new solution and metric fields in every records folder (dry run without --apply)
-    esoi fields rename [--apply]           rename or add record columns as the template renamed or added them (the map is data/column_renames.csv; dry run without --apply)
+    esoi fields migrate [--apply]          split scoped_purpose into the new solution and metric fields in every specification folder (dry run without --apply)
+    esoi fields rename [--apply]           rename or add specification columns as the template renamed or added them (the map is data/column_renames.csv; dry run without --apply)
     esoi intent migrate [--apply]          move a legacy overall layout to the intent layout (dry run without --apply)
-    esoi spec index [--out FILE]|find TEXT [-k N] [--expand N]|show ID [--tier 0|1|2]|related ID [--depth N]|intent [ID] [--cache FILE]   the specification index: find the few records a new use case needs
-    esoi spec prompt SOLUTION [--task T] [--budget N] [--with CSV] [--json]   the prompt for one solution's own consideration, formed from its network of records
+    esoi spec index [--out FILE]|find TEXT [-k N] [--expand N]|show ID [--tier 0|1|2]|related ID [--depth N]|intent [ID] [--cache FILE]   the specification index: find the few specifications a new use case needs
+    esoi spec prompt SOLUTION [--task T] [--budget N] [--with CSV] [--json]   the prompt for one solution's own consideration, formed from its network of specifications
     esoi consider TEXT [--solution ID] [--max N] [--list]   one generated prompt per solution a change or candidate concerns, and per parent level (JSON)
     esoi projects init|add|list|check|index|where   the local ESOI index (a folder named by ESOI_HOME, else ~/.esoi)
     esoi version [--record]                the package version, the skill it follows, the template version; --record writes the template version into esoi.toml
@@ -43,7 +43,7 @@
     esoi attest COMPONENT IMPL --reason TEXT [--through SHA] [--author NAME]   record that an arm's own code changed but not what its result measures
     esoi docs check|wiki [--out DIR] [--repo-url URL] [--push WIKI_GIT_URL]   the four-category docs standard; generate the wiki from docs/
     esoi sheet-sync sync|push|pull|check   two-way sync of the tracker with a Google Sheet (esoi[sheets])
-    esoi remote status|pull|push|sync [--intent ID]   keep one intent's records in step with a remote copy people edit elsewhere (adapter named in [remote])
+    esoi remote status|pull|push|sync [--intent ID]   keep one intent's specifications in step with a remote copy people edit elsewhere (adapter named in [remote])
 
 ``--config PATH`` (before the subcommand) names the configuration file or folder; by default the nearest
 ``esoi.toml`` or ``[tool.esoi]`` table from the current folder upward is used.

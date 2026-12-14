@@ -22,20 +22,20 @@ specified as sub-intents, and implementations that build on solutions of this or
 ## How a repository records intents
 
 ESOI does not require folders. A repository records its intents in one of two layouts, both implementations of the `intent-registry`
-solution and both measured by `metric-navigable-records`: the `esoi/` folder below, with every record in the structure folder, or
-[records beside the code](../reference/records-beside-code.md), where each solution's records live once in the folder that holds its
-code and each such folder has a generated README. The measurement selected records beside the code, and this repository's own
-[records](../../implementations/python/esoi/README.md) use it; a repository whose build or framework fixes its folder structure keeps
+solution and both measured by `metric-navigable-records`: the `esoi/` folder below, with every specification in the structure folder, or
+[specifications beside the code](../reference/specs-beside-code.md), where each solution's specifications live once in the folder that holds its
+code and each such folder has a generated README. The measurement selected specifications beside the code, and this repository's own
+[specifications](../../implementations/python/esoi/README.md) use it; a repository whose build or framework fixes its folder structure keeps
 the `esoi/` folder. Either way esoi helps keep the specifications and the code in step: the ownership map ties every file to a
-solution, and the check names a file with no solution and a record with no file. The layout of the `esoi/` folder:
+solution, and the check names a file with no solution and a specification with no file. The layout of the `esoi/` folder:
 
 ```text
 esoi/                       the folder that holds the top intent (the default; `structure/` and `docs/structure/` work when configured)
-  intent.csv                its record: name, vision statement
+  intent.csv                its specification: name, vision statement
   problems.csv  ideals.csv  solutions.csv  implementations.csv  metrics.csv
   network.md                optional prose view
   review-sheets/            a sub-intent: a folder named by its intent_id, with its own intent.csv
-    intent.csv              its record, plus `implements`
+    intent.csv              its specification, plus `implements`
     solutions.csv ...
 ```
 
@@ -50,7 +50,7 @@ esoi/                       the folder that holds the top intent (the default; `
 - The parent's `implementations.csv` names the sub-intent in an optional `sub_intent` column, so the link can be followed
   from either side, and lists in `uses_solution_ids` the solutions, anywhere in the tree, that the implementation builds
   on through their interfaces.
-- Ids are unique across the whole tree, so any link column can name a record in another intent.
+- Ids are unique across the whole tree, so any link column can name a specification in another intent.
 
 When to create one is in [when-to-create-a-sub-intent.md](when-to-create-a-sub-intent.md).
 
@@ -62,7 +62,7 @@ An intent operates through a coherent, evolving set of solutions, and says so in
   statement. Write it in your own words; `esoi check` prints a note (not an error) for each solution of the intent that the
   paragraph names neither by name nor by id (write the paragraph in display names; ids are optional handles), and a blank paragraph is reported like any other required field (S28).
 - **`solution_diagram`** (optional): how the solutions connect in the intent's implementation, what is transferred on each edge and
-  in which direction. The records already say most of it: an implementation builds on other solutions through their interfaces, so
+  in which direction. The specifications already say most of it: an implementation builds on other solutions through their interfaces, so
   `esoi diagram` draws the intent's solutions as nodes and, from the solution that provides to the one that builds on it, an edge
   labelled with the provider's `outputs`, as Mermaid in `diagram.md` (GitHub renders it). Keep the hand-written field for what the
   interfaces do not say: a flow no implementation declares yet, or why the edges are shaped as they are.
@@ -89,13 +89,13 @@ solutions of the top intent.
 ## The legacy two-level layout
 
 Earlier versions of ESOI described two levels: a short **overall solution network** written first from the owner's intent
-(problems, ideals, one overall solution with areas, alternatives and top metrics), and **detailed records** that named the
+(problems, ideals, one overall solution with areas, alternatives and top metrics), and **detailed specifications** that named the
 part of it they served in `parent_problem_ids`, `parent_ideal_ids`, `overall_solution_ids` and `parent_metric_ids`.
 Repositories that use `overall` in their configuration still load and check that way. It maps to intents like this:
 
 | Legacy | Intent model |
 |---|---|
-| The overall network (a folder of records) | The top intent |
+| The overall network (a folder of specifications) | The top intent |
 | The overall solution and its areas | The top solution; areas become implementations, sub-intents, or separate solutions in the intent |
 | A detailed solution with `overall_solution_ids` | A solution of the top intent (same intent) or of a sub-intent (in a subfolder), with `uses_solution_ids` where it builds on another |
 | Detailed problems and ideals with `parent_problem_ids` and `parent_ideal_ids` | Unchanged: sub-problems and sub-ideals elaborate a problem or an ideal |

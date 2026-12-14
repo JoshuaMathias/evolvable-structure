@@ -20,7 +20,7 @@ def test_a_persons_change_over_text_is_kept_as_a_pair_and_an_ai_change_is_not(sp
     assert corrections.read(cfg) == []
     rowedit.set_fields(cfg, ident, {"description": "The owner's own words."}, by="person")
     rows = corrections.read(cfg)
-    assert [(r["record_id"], r["kind"], r["field"], r["before"], r["after"], r["by"]) for r in rows] == [
+    assert [(r["spec_id"], r["kind"], r["field"], r["before"], r["after"], r["by"]) for r in rows] == [
         (ident, "problem", "description", "An AI draft.", "The owner's own words.", "person")]
     assert rows[0]["before_by"] == "" and rows[0]["source"] == "records set" and old != "An AI draft."
     rowedit.set_fields(cfg, ident, {"description": "The owner's own words."}, by="person")   # nothing changed: nothing recorded
@@ -58,7 +58,7 @@ def teach(cfg, ident):
     header = ["knowledge_id", "claim", "kind", "source", "solution_ids", "status", "status_by", "recorded", "expiration"]
     tables.write_csv(cfg.structure / "knowledge.csv", header, [dict(knowledge_id="k-specification-writing-lesson-1", claim="Write at the level of the intent.",
                                                                   kind="lesson", source="test", solution_ids="specification-writing", status="active")])
-    corrections.record(cfg, [dict(record_id="other", kind="problem", field="description", before="How the code does it.", after="What is meant.",
+    corrections.record(cfg, [dict(spec_id="other", kind="problem", field="description", before="How the code does it.", after="What is meant.",
                                   date="2026-12-13", by="person", before_by="ai", source="test", lesson_id="k-specification-writing-lesson-1")])
 
 

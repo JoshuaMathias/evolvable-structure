@@ -26,7 +26,7 @@ class OptimizationFlow:
     record: Lazy[MetricRecordKeeping]
 
     def review(self, project: str) -> Dict[str, Any]:
-        with intents.session():    # the record folders are found once for the whole review
+        with intents.session():    # the specification folders are found once for the whole review
             report: Dict[str, Any] = {
                 "measurement-harness": self.harness.components(project),
                 "when-metrics-are-run": self.when.describe(project),

@@ -10,7 +10,7 @@ A table is text. A line that starts at the left edge is a command, ``name | opti
   mutually exclusive group;
 * ``default`` is the text after the ``=`` (empty for the empty string, so ``default=8`` is ``"8"`` and ``type=int`` makes ``argparse`` turn it into 8), except the two words
   ``None`` and ``[]``, which are those values;
-* a command takes ``add_help`` and ``needs_config`` (``True`` or ``False``).
+* a command takes ``add_help`` and ``needs_config`` (``True`` or ``False``), and ``aliases`` (a comma list of old spellings that run the same command and are not shown in the help).
 
 A key, a value or a handler the table does not allow stops the build with a ``TableError`` that names the line. The handler of a command is the
 ``run_<name>`` function of the module that owns the table (dashes become underscores).
@@ -22,7 +22,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 TYPES = {"int": int}
 ARGUMENT_KEYS = ("action", "default", "choices", "type", "nargs", "metavar", "dest", "required", "group")
-COMMAND_KEYS = ("add_help", "needs_config")
+COMMAND_KEYS = ("add_help", "needs_config", "aliases")
 NARGS_WORDS = {"?": "?", "*": "*", "+": "+", "REMAINDER": argparse.REMAINDER}
 DEFAULT_WORDS = {"None": None, "[]": []}
 
@@ -118,7 +118,10 @@ def add_command(sub, line: str, handlers: Dict[str, Callable], extra: Optional[D
     handler = handlers.get("run_" + name.replace("-", "_"))
     if handler is None:
         raise TableError(f"command {name!r} has no function run_{name.replace('-', '_')}")
+    aliases = [a for a in options.pop("aliases", "").split(",") if a]
     parser = sub.add_parser(name, help=help_text, add_help=options.pop("add_help", True))
+    for alias in aliases:
+        sub.choices[alias] = parser   # runs the same command; added after the help entry, so the help shows the new spelling only
     parser.set_defaults(handler=handler, **options, **(extra or {}).get(name, {}))
     return parser
 

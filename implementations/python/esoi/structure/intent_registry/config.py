@@ -68,7 +68,7 @@ class Config:
     live_imports: List[str] = field(default_factory=list)
     live_calls: List[str] = field(default_factory=list)
     paid_arms: List[str] = field(default_factory=list)
-    staleness_rule: str = ""   # "repo_wide", "component_paths" or "import_closure": what a recorded result measures (esoi.optimization.when_metrics_are_run.know_what_a_result_measures.staleness); blank: the records' selected arm, else the library default
+    staleness_rule: str = ""   # "repo_wide", "component_paths" or "import_closure": what a recorded result measures (esoi.optimization.when_metrics_are_run.know_what_a_result_measures.staleness); blank: the specifications' selected arm, else the library default
     prices: Dict[str, Dict[str, float]] = field(default_factory=dict)
     balance: Dict[str, Dict[str, Any]] = field(default_factory=dict)   # per component: weights and budgets of the balanced score (esoi.optimization.measurement_harness.balance)
     structure_note: str = field(default="", init=False, repr=False)   # set when the folder fell back to a previous default
@@ -89,8 +89,8 @@ class Config:
     hermetic: Dict[str, Any] = field(default_factory=dict)
     consumer: Dict[str, Any] = field(default_factory=dict)
     sheets: Dict[str, Any] = field(default_factory=dict)
-    examples: Dict[str, Any] = field(default_factory=dict)   # [examples] page = "docs/...md" and records = [ids]: the worked examples the field-examples page quotes (esoi.understanding.readable_records.field_examples)
-    remote: Dict[str, Any] = field(default_factory=dict)   # [remote] adapter = "module:factory", state_file, [remote.options]: the system that holds a remote copy of an intent's records (esoi.understanding.remote_copy_sync.remote_adapter)
+    examples: Dict[str, Any] = field(default_factory=dict)   # [examples] page = "docs/...md" and records = [ids]: the worked examples the field-examples page quotes (esoi.understanding.readable_specs.field_examples)
+    remote: Dict[str, Any] = field(default_factory=dict)   # [remote] adapter = "module:factory", state_file, [remote.options]: the system that holds a remote copy of an intent's specifications (esoi.understanding.remote_copy_sync.remote_adapter)
     hygiene: Dict[str, Any] = field(default_factory=dict)
     docs: Dict[str, Any] = field(default_factory=dict)   # [docs] wiki_extra: pages outside docs/ the generated wiki carries
     skill: Dict[str, Any] = field(default_factory=dict)
@@ -100,10 +100,10 @@ class Config:
     tier_one: Dict[str, Any] = field(default_factory=dict)   # [tier_one] verifier = "module:function": who may vouch for a person's tier 1 rating (esoi.optimization.leaderboard.tier_one)
     expiration: Dict[str, Any] = field(default_factory=dict)   # [expiration] default = "90 days": when results expire unless a metric or stage says otherwise (esoi.optimization.leaderboard.cascade_stages.load_stages)
     evidence: Dict[str, Any] = field(default_factory=dict)   # [evidence] file = "path.csv" and [evidence.aliases] candidate = "implementation" (esoi.optimization.when_metrics_are_run.public_evidence.evidence_records)
-    readme: Dict[str, Any] = field(default_factory=dict)   # [readme] layout = "glance" | "full" | "links": the README layout (esoi.understanding.readable_records.readme)
+    readme: Dict[str, Any] = field(default_factory=dict)   # [readme] layout = "glance" | "full" | "links": the README layout (esoi.understanding.readable_specs.readme)
     harness: Dict[str, Any] = field(default_factory=dict)   # [harness] cassette = "dir": record and replay model calls (esoi.optimization.measurement_harness.cassette); off by default
     builds_on: Dict[str, Any] = field(default_factory=dict)   # [builds_on.<component>.<name>] repo, component, share, on_stale: metrics this one builds on (esoi.optimization.when_metrics_are_run.know_what_a_result_measures.builds_on)
-    consider: Dict[str, Any] = field(default_factory=dict)   # [consider] budget and [[consider.records]] files of findings and candidates that join a solution's prompt (esoi.understanding.solution_consideration.network_records)
+    consider: Dict[str, Any] = field(default_factory=dict)   # [consider] budget and [[consider.records]] files of findings and candidates that join a solution's prompt (esoi.understanding.solution_consideration.network_specs)
     adopts: Dict[str, Any] = field(default_factory=dict)   # [adopts.<library>] repo, url: libraries whose solutions this repository adopts (esoi.structure.library_adoption.resolve)
     source: Optional[Path] = None
 
@@ -121,7 +121,7 @@ class Config:
 
     @property
     def approved_fields(self) -> Dict[str, Set[str]]:
-        """Columns of each records file that the owner of the specification approved beyond the template, from
+        """Columns of each specification file that the owner of the specification approved beyond the template, from
         ``[records.approved_fields]`` (``solutions = ["column", ...]``; a key may also be written ``solutions.csv``)."""
         table = self.records.get("approved_fields", {}) if isinstance(self.records, dict) else {}
         out: Dict[str, Set[str]] = {}
@@ -220,14 +220,14 @@ KNOWN = {f for f in Config.__dataclass_fields__} - {"root", "source", "structure
 
 
 def holds_specifications(folder: Path) -> bool:
-    """Whether a folder holds ESOI records (a prose-only folder that happens to share a name does not count)."""
+    """Whether a folder holds ESOI specifications (a prose-only folder that happens to share a name does not count)."""
     return any((folder / name).is_file() for name in SPECIFICATION_FILES)
 
 
 def resolve_structure_dir(root: Path) -> Tuple[str, str]:
     """(folder, note) for a project whose configuration does not set ``structure_dir``. The default ``esoi`` wins when
-    it exists; when it does not and exactly one previous default holds records, that one is used with a note suggesting
-    the rename. Two candidates that both hold records are never guessed between: the error names them."""
+    it exists; when it does not and exactly one previous default holds specifications, that one is used with a note suggesting
+    the rename. Two candidates that both hold specifications are never guessed between: the error names them."""
     root = Path(root)
     previous = [name for name in PREVIOUS_STRUCTURE_DIRS if holds_specifications(root / name)]
     if (root / DEFAULT_STRUCTURE_DIR).is_dir():

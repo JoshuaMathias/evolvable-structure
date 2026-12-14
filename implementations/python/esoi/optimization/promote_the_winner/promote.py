@@ -4,7 +4,7 @@
 selected implementation (the same cases, the same sample, by the rule of ``leaderboard.decisions``: a significant one-sided paired
 test where per-case rows exist for both arms, else a best guess where the solution allows it), it either
 
-* switches the solution's ``selected`` in the records to the winner (the metric's command lists the arms to measure and is never
+* switches the solution's ``selected`` in the specifications to the winner (the metric's command lists the arms to measure and is never
   rewritten: the choice lives in ``selected``), and writes the
   evidence into ``selected_by`` where the project has that approved column, else prints it (the date of each results row,
   the commit, the cases hash, the pass counts), when the
@@ -57,7 +57,7 @@ class Proposal:
 
 @dataclass(frozen=True)
 class Subject:
-    """The solution being promoted and everything its proposal reads: records, the component's arms and rows, the incumbent."""
+    """The solution being promoted and everything its proposal reads: specifications, the component's arms and rows, the incumbent."""
     config: Config
     registry: Registry
     solution: Row
@@ -74,9 +74,9 @@ class Subject:
         return self.stale(self.config, self.component, row, True)
 
 
-def record_name(implementations: List[Row], sid: str, winner: str) -> str:
-    """The name the records give the winning arm: a harness arm ``lexical_index`` is the record ``solution:lexical-index`` when the two
-    differ only in dashes, underscores or case; the arm's own name when no record matches."""
+def spec_name(implementations: List[Row], sid: str, winner: str) -> str:
+    """The name the specifications give the winning arm: a harness arm ``lexical_index`` is the specification ``solution:lexical-index`` when the two
+    differ only in dashes, underscores or case; the arm's own name when no specification matches."""
     def key(text: str) -> str:
         return text.strip().lower().replace("-", "_")
     for row in implementations:
@@ -88,14 +88,14 @@ def record_name(implementations: List[Row], sid: str, winner: str) -> str:
 
 def new_selected(subject: Subject, winner: str) -> str:
     """The ``selected`` cell for the winner, in the style the old one is written in (a path, ``solution:name``, a name), named as the
-    records name it."""
+    specifications name it."""
     config, registry, component = subject.config, subject.registry, subject.component
     old = (subject.solution.get("selected") or "").strip()
     sid = subject.solution["solution_id"]
-    arm, winner = winner, record_name(registry.implementations, sid, winner)
+    arm, winner = winner, spec_name(registry.implementations, sid, winner)
     if "/" in old.split("::")[0]:
-        record = next((r for r in registry.implementations if r.get("implementation_id") == f"{sid}:{winner}"), {})
-        path = (artifacts.code_of(record)).strip()
+        spec = next((r for r in registry.implementations if r.get("implementation_id") == f"{sid}:{winner}"), {})
+        path = (artifacts.code_of(spec)).strip()
         guess = f"{config.evaluation_dir}/{component}/impls/{arm}.py"
         return path or (guess if (config.root / guess).is_file() else "")
     return f"{sid}:{winner}" if old.startswith(f"{sid}:") else winner
@@ -265,7 +265,7 @@ def block_reason(subject: Subject, choice: Choice, own: Row, rival: Row) -> str:
     if waits:
         return waits
     if (subject.table.get(subject.solution["solution_id"]) or {}).get("default"):
-        return ("its selection table entry holds its own default; delete that `default` so the records' "
+        return ("its selection table entry holds its own default; delete that `default` so the specifications' "
                 "`selected` is the only copy, then promote")
     return ""
 
@@ -308,7 +308,7 @@ def judge_choice(subject: Subject, choice: Choice) -> Proposal:
         return proposal
     selected = new_selected(subject, winner)
     if not selected:
-        proposal.reason = f"no implementation record or impls file of {winner} to point `selected` at"
+        proposal.reason = f"no implementation specification or impls file of {winner} to point `selected` at"
         return proposal
     proposal.selected = selected
     own, rival, reason = claim_evidence(subject, choice, own, rival, chosen_on)
@@ -329,7 +329,7 @@ def finish_switch(proposal: Proposal, solution: Row, selected: str) -> Proposal:
 
 def propose(config: Config, registry: Registry, today: Optional[str] = None,
             stale: Callable = stale_reason) -> List[Proposal]:
-    """A proposal for each evaluated solution a rival clearly beats, in record order."""
+    """A proposal for each evaluated solution a rival clearly beats, in specification order."""
     today = today or datetime.date.today().isoformat()
     history = results_log.all_results(config.results_path)
     per_case = results_log.per_case_rows(config)
@@ -356,7 +356,7 @@ def propose(config: Config, registry: Registry, today: Optional[str] = None,
 
 
 def apply(config: Config, registry: Registry, proposal: Proposal) -> None:
-    """Write a proposal's edits to the records of the intent folders that hold the rows."""
+    """Write a proposal's edits to the specifications of the intent folders that hold the rows."""
     solution = next(r for r in registry.solutions if r["solution_id"] == proposal.solution_id)
     folder = next((f for _, f in intents.folders(config) if any(r.get("solution_id") == proposal.solution_id
                                                                  for r in read_csv(f / "solutions.csv"))),
@@ -399,5 +399,5 @@ def run_cli(config: Config, solution_id: str = "", dry_run: bool = False, apply_
     if applied:
         loaded = registry_module.load(config)
         tracker.write(config, loaded, say=lambda text: None)
-        say("rebuilt the review tracker; commit the records, then `esoi run --stale` so the new selection has a current row")
+        say("rebuilt the review tracker; commit the specifications, then `esoi run --stale` so the new selection has a current row")
     return 0 if applied == len(proposals) else 1

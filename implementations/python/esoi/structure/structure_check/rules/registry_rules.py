@@ -24,11 +24,11 @@ SUMMARIES = {
            "metric command is a specification, derived, and needs no component).",
     "S14": "Every solution with an interface_name has a selection-table entry and no entry lacks a row; a default, when the entry "
            "holds one, is one of its implementations and each implementation's module is listed in the row's implementations cell or "
-           "in the `filepath` of one of its implementations.csv records (several implementations may share a module).",
+           "in the `filepath` of one of its implementations.csv specifications (several implementations may share a module).",
     "S18": "Solution and component ids are unique and no id repeats inside one cell.",
     "S19": "Every component names at least one solution.",
     "S23": "For a solution whose selection-table entry still holds a `default`, selected equals it (an entry with no "
-           "`default` takes the records' `selected`, so there is nothing to compare).",
+           "`default` takes the specifications' `selected`, so there is nothing to compare).",
 }
 
 
@@ -53,7 +53,7 @@ FILE_RULE = {"components.csv": "S2", "solutions.csv": "S7", "waivers.csv": "S9"}
 
 def listed_modules(ctx: Context, solution_id: str, row: dict) -> set:
     """The module files a solution lists: the paths in its ``implementations`` cell and the ``filepath`` of each of its
-    ``implementations.csv`` records (``filepath::name`` counts as ``filepath``), so one module may hold several of them."""
+    ``implementations.csv`` specifications (``filepath::name`` counts as ``filepath``), so one module may hold several of them."""
     paths = ids(row.get("implementations", ""))
     paths += [artifacts.code_of(r) for r in ctx.registry.implementations if r.get("solution_id") == solution_id]
     return {p.split("::")[0].strip() for p in paths if p.strip()}
@@ -143,10 +143,10 @@ def solution_problems(ctx: Context, table) -> Tuple[List[str], Set[str]]:
     for r in ctx.solutions:
         sid = r["solution_id"]
         covered.update(ids(r.get("interface_name", "")))
-        records = [x for x in ctx.registry.implementations if x.get("solution_id") == sid]
-        suffixes = {x.get("implementation_id", "").partition(":")[2] for x in records} - {""}
-        impls = ids(r["implementations"]) + sorted(suffixes) + [x.get("implementation_id", "") for x in records] \
-            + [artifacts.code_of(x) for x in records if artifacts.code_of(x)]
+        specs = [x for x in ctx.registry.implementations if x.get("solution_id") == sid]
+        suffixes = {x.get("implementation_id", "").partition(":")[2] for x in specs} - {""}
+        impls = ids(r["implementations"]) + sorted(suffixes) + [x.get("implementation_id", "") for x in specs] \
+            + [artifacts.code_of(x) for x in specs if artifacts.code_of(x)]
         bad += selection_problems(ctx, r, table, suffixes, impls)
         bad += metric_command_problems(ctx, r, suffixes)
     return bad, covered
@@ -172,13 +172,13 @@ def table_entry_problems(ctx: Context, sid: str, entry, port_rows: Dict[str, Dic
     """S14 and S23 for one selection-table entry: its default and the modules its implementations point at."""
     bad: List[str] = []
     implementations = entry.get("implementations", {})
-    has_default = bool(entry.get("default"))   # an entry without one takes the records' `selected`: nothing to compare
+    has_default = bool(entry.get("default"))   # an entry without one takes the specifications' `selected`: nothing to compare
     if has_default and entry["default"] not in implementations:
         bad.append(f"S14 {sid}: default {entry.get('default')!r} is not among its implementations")
     if has_default and sid in port_rows and port_rows[sid]["selected"] != entry.get("default"):
         bad.append(f"S23 {sid}: selected {port_rows[sid]['selected']!r} differs from the selection table default "
                    f"{entry.get('default')!r}; the registry, the table and the live default must name one "
-                   "implementation (change both together, or delete the table's `default` so the records' "
+                   "implementation (change both together, or delete the table's `default` so the specifications' "
                    "`selected` is the only copy)")
     listed = listed_modules(ctx, sid, port_rows[sid]) if sid in port_rows else set()
     for name, ref in implementations.items():
@@ -186,16 +186,16 @@ def table_entry_problems(ctx: Context, sid: str, entry, port_rows: Dict[str, Dic
     return bad
 
 
-def module_problems(ctx: Context, sid: str, name: str, ref, has_record: bool, listed: Set[str]) -> List[str]:
-    """S14 for one selection-table implementation: its module exists and the solution's records list it."""
+def module_problems(ctx: Context, sid: str, name: str, ref, has_spec: bool, listed: Set[str]) -> List[str]:
+    """S14 for one selection-table implementation: its module exists and the solution's specifications list it."""
     target = ref["target"] if isinstance(ref, dict) else ref
     module = target.partition(":")[0]
     mod_path = ctx.config.module_path(module)
     if not (ctx.config.root / mod_path).exists():
         return [f"S14 {sid}: implementation {name!r} points at {module}, which does not exist"]
-    if has_record and mod_path not in listed:
+    if has_spec and mod_path not in listed:
         return [f"S14 {sid}: implementation {name!r} lives in {mod_path}, which neither the solution's "
-                "implementations cell nor the path of any of its implementations.csv records lists"]
+                "implementations cell nor the path of any of its implementations.csv specifications lists"]
     return []
 
 
@@ -231,5 +231,5 @@ def run(ctx: Context) -> List[str]:
     return bad
 
 
-READS = frozenset({"tree", "records", "code", "docs", "results", "config"})   # registry: records, the selection table (any file it imports), module files that exist
+READS = frozenset({"tree", "records", "code", "docs", "results", "config"})   # registry: specifications, the selection table (any file it imports), module files that exist
 GROUP = RuleGroup(SUMMARIES, run, reads=READS)

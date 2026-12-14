@@ -109,7 +109,7 @@ def known_solution_ids(options: Options) -> Tuple[set, bool]:
     """Solution ids the library defines, and whether the full ``solutions.csv`` was found. A source checkout has
     the registry; a wheel install does not, and then the ids come from the selection table."""
     csv_path = Path(options.solutions_csv) if options.solutions_csv else library_solutions_csv(library_dir(options).parent)
-    rows = intents.read_tree(csv_path.parent, csv_path.name)   # the whole tree: records kept beside the code are read too
+    rows = intents.read_tree(csv_path.parent, csv_path.name)   # the whole tree: specifications kept beside the code are read too
     if rows:
         return {row["solution_id"] for row in rows}, True
     if options.selection.endswith(".json"):

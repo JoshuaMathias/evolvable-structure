@@ -3,9 +3,9 @@
 ESOI did not appear in a vacuum. Many people building with AI agents have reached pieces of the same shape: write the
 intent down, keep alternatives, measure them, let the measurement choose. This page maps that neighbourhood honestly.
 For each group it says what the work is, what it shares with ESOI, where it differs, and what ESOI could borrow. Nothing
-here is a claim that these frameworks are ESOI; most cover one or two of its five record types and none, as far as we
+here is a claim that these frameworks are ESOI; most cover one or two of its five specification types and none, as far as we
 could verify, covers all of them together with the structure itself evolving. The author's own definitions stay the
-authority ([from-the-skill.md](from-the-skill.md)). The research record, with quotes and what we could not verify, is
+authority ([from-the-skill.md](from-the-skill.md)). The research specification, with quotes and what we could not verify, is
 [kept with the skill](../../skill/evolvable-structure/sources/agentic_frameworks.md).
 
 ## Layered models of trustworthy agents
@@ -38,7 +38,7 @@ what differs. They differ in three ways: a spec is one document, not a network o
 no second implementation to compare, so the spec cannot choose anything; and review stays on the generated artifacts, the
 burden ESOI wants lifted. Bockeler's note that regenerating from one spec gave different results is the case for ESOI's
 metric: a spec alone cannot say which output is better. ESOI could borrow the spec-first, anchored, source vocabulary to
-label how binding each record is.
+label how binding each specification is.
 
 **Context engineering** ([Anthropic](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents))
 is "the smallest set of high-signal tokens" that makes the outcome likely, with just-in-time retrieval and compaction.
@@ -133,7 +133,7 @@ metric cannot measure.
 From this comparison, ESOI's contribution is the combination, not any single idea. Optimizers and evolutionary systems
 choose among implementations but take the interface and the metric as given. Spec tools and context files record intent
 but compare nothing. Eval tools measure but do not own the selection. Oversight frameworks place the human at the
-metric but do not say what the metric is measuring. ESOI ties the five records into one network, so that a problem leads
+metric but do not say what the metric is measuring. ESOI ties the five specifications into one network, so that a problem leads
 to an ideal, a solution, rival implementations and a metric that picks one, and it makes the metric and the structure
 solutions that can themselves change. We could not verify that this full combination is absent elsewhere; it is the
 claim the sources support so far.

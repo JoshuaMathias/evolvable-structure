@@ -21,7 +21,7 @@ framework examples in a final section, so a principle never depends on one frame
 | `principles/difficulties.md` | someone proposes an abstraction, scope is unclear, or a built structure failed |
 | `principles/research.md` | you search for knowledge or scope an experiment (the research standard, which points to the ESOI repository), or you need outside support or counter-evidence, or how strong the evidence is |
 | `principles/patterns_consideration.md` | evidence for pattern 16 (each solution gets its own consideration; depth reaches completion quality) |
-| `principles/documenting.md` | writing or reviewing any specification record, a restructuring, or who decides what; where a standing rule is kept |
+| `principles/documenting.md` | writing or reviewing any specification, a restructuring, or who decides what; where a standing rule is kept |
 | `principles/application_questions.md` | a person applies a specification, or you write Application Questions, order or elaborate solutions |
 | `principles/standing_work.md` | you set up, write or review instructions for work an AI repeats unattended |
 | `principles/specification_quality.md` | you write or change any specification: the root metric every specification is rated on before work proceeds from it (three questions, five defined levels) |
@@ -52,7 +52,7 @@ those ideals in the old order, mapped in `sources/INDEX.md`.)
 | 13 | A stable interface, with changes announced | 2, 3 | tests pin the contract and users hear about upgrades |
 | 14 | Parts are separated by how fast they change | 5 | changing the fastest part touches none of the slower ones |
 | 15 | Functional components: iterate inside, reuse across systems | 2, 4, 8, 9 | the measure picks between implementations with no caller changing, and a second system uses it unmodified with new parameters only |
-| 16 | Each solution gets its own consideration | 2, 5, 6 | every relevant solution is judged on its own, against its own records, and no level of the hierarchy is skipped |
+| 16 | Each solution gets its own consideration | 2, 5, 6 | every relevant solution is judged on its own, against its own specifications, and no level of the hierarchy is skipped |
 
 Pattern 16 in full, with the depth rule and the evidence: `principles/patterns_consideration.md`.
 

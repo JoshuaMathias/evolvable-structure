@@ -39,7 +39,7 @@ milestones_end_condition:   {"people": "When the product ends."}
 | `target` | `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`. |
 | `archived` | `YYYY-MM-DD`. |
 
-The parameters are written in that order, so the cell is the same wherever it is written. On a `RECORDS.md` page each milestone is a list item, with the owner's words nested under it, and `esoi records pages apply` writes an edit back exactly:
+The parameters are written in that order, so the cell is the same wherever it is written. On a `SPECS.md` page each milestone is a list item, with the owner's words nested under it, and `esoi specs pages apply` writes an edit back exactly:
 
 ```
 **Milestones**:
@@ -50,7 +50,7 @@ The parameters are written in that order, so the cell is the same wherever it is
   - **End condition**: When the product ends.
 ```
 
-`esoi records show ID` prints the same. A person's edit lists `milestones` in the row's `human_written_fields`; the cell and both text columns count as that one field. An AI may translate and date what a person wrote (change `metric`, `met` and `archived` of milestones that already exist, keeping the keys, their order and the words), and needs `--replace-human` for anything else (`esoi.structure.intent_registry.milestones.ai_may_change`).
+`esoi specs show ID` prints the same. A person's edit lists `milestones` in the row's `human_written_fields`; the cell and both text columns count as that one field. An AI may translate and date what a person wrote (change `metric`, `met` and `archived` of milestones that already exist, keeping the keys, their order and the words), and needs `--replace-human` for anything else (`esoi.structure.intent_registry.milestones.ai_may_change`).
 
 ### The older prose form
 
@@ -68,7 +68,7 @@ esoi milestones migrate [--apply]
 
 `esoi` reads the project it is run in: the nearest `esoi.toml` (or `[tool.esoi]`) from the current folder upward. `--config PATH`, before the subcommand, names the file or the folder that holds it instead (`esoi --config ../other-project next`).
 
-**`esoi next`** is computed on read from the records and the recorded results; nothing is stored. It prints one labelled block per level of the chain
+**`esoi next`** is computed on read from the specs and the recorded results; nothing is stored. It prints one labelled block per level of the chain
 described below: the intent and solution the milestone belongs to (by name), the milestone's sentence in full, what measures it, its target time, the
 next measurement toward it, and the milestone id with what it is made of (a bare id is never printed on its own: see "Reference" below).
 
@@ -95,7 +95,7 @@ first, and one whose selected implementation is a sub-intent descends as above i
 **Reference.** The id is `<solution id>#<key>` (see "Milestone id" in the Terms table); the "Reference" line always names the two parts it is made of
 alongside it, so the id is never printed bare. A task in another system (an issue, a to-do) carries this id and nothing else; ESOI stores no task.
 
-**`--target`** sets a milestone's target completion time (an empty date clears it); it goes through the same write as `esoi records set`, so a field a person wrote is protected from `--by ai`. The intent owner or a delegate (an AI, by default) sets target times in light of the containing solution's next milestone. **`--met`** records the date a milestone was reached.
+**`--target`** sets a milestone's target completion time (an empty date clears it); it goes through the same write as `esoi specs set`, so a field a person wrote is protected from `--by ai`. The intent owner or a delegate (an AI, by default) sets target times in light of the containing solution's next milestone. **`--met`** records the date a milestone was reached.
 
 **`esoi milestones migrate`** converts every prose cell, a dry run unless `--apply`. It splits the numbering, moves `[met: DATE]`, `Met: DATE` and `Met: Not yet` into `met`, reads `Tier N of <metric name> passes`, `Tier N passes`, `The final tier` and `The <stage> tier of <metric name> passes` into `metric`, makes a key from the first words of each sentence, and changes no word of any sentence. It prints each cell it could not parse (and leaves that cell alone) and each metric or tier it could not find (the milestone is converted without it).
 
@@ -124,7 +124,7 @@ only its own field. `--by` (default `person`) and the current date and minute ar
 
 ## The checks
 
-Rule S66 reads a structured cell: keys unique in the solution, every key with its sentence, `met`, `target` and `archived` as dates, each named metric a metric record that is linked to the solution or reachable from its authoritative metric (through `parent_metric_ids` or `measures_metric_ids`), and each named tier one its metric's cascade has. A solution with no milestones is reported by the template's own rule, as before.
+Rule S66 reads a structured cell: keys unique in the solution, every key with its sentence, `met`, `target` and `archived` as dates, each named metric a metric spec that is linked to the solution or reachable from its authoritative metric (through `parent_metric_ids` or `measures_metric_ids`), and each named tier one its metric's cascade has. A solution with no milestones is reported by the template's own rule, as before.
 
 Rule S67 is the only check that reads `milestone_work.csv` (it is excluded from every other rule and from the generated pages, so logging work never makes
 a result or a page out of date): each row's `milestone_id` still names a milestone that exists and is open (one that was removed, archived, or never

@@ -14,14 +14,14 @@ __all__ = ["ReviewTracking", "TRACKING", "build", "columns", "extras", "run_cli"
 @solution("review-tracker", kind="evaluate", entry="stale", example=".")
 @runtime_checkable
 class ReviewTracking(Protocol):
-    """The tracker tabs that are out of date with the records (empty when none is)."""
+    """The tracker tabs that are out of date with the specifications (empty when none is)."""
 
     def stale(self, project: str) -> List[str]: ...
 
 
 @implementation("review-tracker", "tracker-and-sheet")
 class TrackerAndSheet:
-    """Tracker tabs written beside the records, and synced with a sheet on request."""
+    """Tracker tabs written beside the specifications, and synced with a sheet on request."""
 
     def stale(self, project: str) -> List[str]:
         from esoi.understanding.review_tracker import tracker

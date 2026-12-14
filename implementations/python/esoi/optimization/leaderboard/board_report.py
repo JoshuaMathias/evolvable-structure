@@ -42,7 +42,7 @@ def format_rows(rows: Rows, sel: Optional[str], eval_dir: Optional[Path] = None)
 
 
 def has_arm_or_result(row: Row, measured: set) -> bool:
-    """Whether an implementation record has code, a sub-intent that holds its specification, or a result of any component."""
+    """Whether an implementation specification has code, a sub-intent that holds its specification, or a result of any component."""
     impl_id = row.get("implementation_id", "")
     return bool((artifacts.code_of(row)).strip() or (row.get("sub_intent") or "").strip()
                 or impl_id.split(":", 1)[-1] in measured or impl_id in measured)
@@ -56,7 +56,7 @@ def unmeasured_candidates(registry: Registry, history: Dict[str, Dict[str, List[
              f"({row.get('implementation_id', '')}) has no arm yet, so no result"
              for row in registry.implementations if not has_arm_or_result(row, measured)]
     return (["\nCandidates with no arm yet (recorded, so they are not forgotten; `esoi admit` registers one, declaring its code and "
-             "`esoi records sync` make it an arm)"] + found) if found else []
+             "`esoi specs sync` make it an arm)"] + found) if found else []
 
 
 @dataclass(frozen=True)

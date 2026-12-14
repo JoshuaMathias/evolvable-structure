@@ -1,9 +1,9 @@
-"""Each record type's one-liner: the field shown next to its Name wherever records are listed.
+"""Each specification type's one-liner: the field shown next to its Name wherever specifications are listed.
 
 The author's SKILL.md marks one field of each type ``(one-liner)``: the intent's Vision Statement, the problem's Description, the
 ideal's Principle, the solution's Approach and the metric's Purpose. ``esoi template sync`` keeps that mark as the ``one_liner``
 column of ``esoi_template.csv``, so this module reads the mapping from the template and never keeps its own list. Every list,
-table or overview of records shows a record as ``Name: <one-liner>`` through ``line``; a renderer never names the field itself.
+table or overview of specifications shows a specification as ``Name: <one-liner>`` through ``line``; a renderer never names the field itself.
 A type the template marks no field of (an implementation) is shown by its name alone.
 
 The mark is also guidance for whoever writes the field, a person or an AI, and it is no stricter than the author's own words (2026-12-13): a
@@ -23,7 +23,7 @@ Template = Dict[str, List[Dict[str, str]]]
 
 @lru_cache(maxsize=1)
 def shipped() -> Template:
-    from esoi.structure.intent_registry.records import load_template
+    from esoi.structure.intent_registry.specs import load_template
     return load_template()
 
 
@@ -45,7 +45,7 @@ def field_of(entity: str, template: Optional[Template] = None) -> str:
 
 
 def text(row: Dict[str, str], entity: str, template: Optional[Template] = None) -> str:
-    """The one-liner of a record on one line ('' when the type has none or the record leaves it empty)."""
+    """The one-liner of a specification on one line ('' when the type has none or the specification leaves it empty)."""
     key = field_of(entity, template)
     return " ".join((row.get(key, "") or "").split()) if key else ""
 
@@ -58,7 +58,7 @@ def line(name: str, row: Dict[str, str], entity: str, template: Optional[Templat
     return name or said
 
 
-GUIDANCE = ("One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a "
+GUIDANCE = ("One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a "
             "mission or vision statement is sometimes more than one sentence; the specification quality metric decides.")
 APPROACH_GUIDANCE = ("For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the "
                      "strategy in one coherent flow.")

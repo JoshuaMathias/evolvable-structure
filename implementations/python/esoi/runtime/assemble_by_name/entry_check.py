@@ -48,7 +48,7 @@ def check_entries(root: Path, workers: Optional[int] = None, only: Optional[Sequ
     run_one = project_runner(root)
     out: List[Dict[str, Any]] = []
     try:
-        with intents.session():   # the record folders are found once for every id (finding them globs the tree; an entry check edits no records)
+        with intents.session():   # the specification folders are found once for every id (finding them globs the tree; an entry check edits no specifications)
             check_each(run_one, out, only)
     finally:
         SHARED.clear()

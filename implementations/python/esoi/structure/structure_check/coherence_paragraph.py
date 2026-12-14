@@ -1,4 +1,4 @@
-"""Solution coherence, paragraph check (M1, rule S38): the solution_coherence paragraph of an intent names every solution, states every uses edge in one clause with words of its own, and claims no relation the records do not hold."""
+"""Solution coherence, paragraph check (M1, rule S38): the solution_coherence paragraph of an intent names every solution, states every uses edge in one clause with words of its own, and claims no relation the specifications do not hold."""
 from __future__ import annotations
 
 import re
@@ -199,7 +199,7 @@ def relations(parts: List[str], every_solution) -> List[Tuple[str, str, str]]:
 
 
 def claimed_problem(parts: List[str], every_solution, uses, host_sid: str, host_uses, through=()) -> List[str]:
-    """A problem for each relation the paragraph states between two solutions that no uses path of the records joins (a uses path
+    """A problem for each relation the paragraph states between two solutions that no uses path of the specifications joins (a uses path
     includes the connections that run through a sub-intent, ``through`` as ``(user, used)`` pairs)."""
     walk = {s: list(t) for s, t in uses.items()}
     if host_sid:
@@ -209,7 +209,7 @@ def claimed_problem(parts: List[str], every_solution, uses, host_sid: str, host_
     claimed = [f"{first}->{later} in \"{c[:80]}\"" for first, later, c in relations(parts, every_solution) if not reaches(walk, first, later)]
     if not claimed:
         return []
-    return ["states a relation the records do not hold (no uses path from the first to the second): " + "; ".join(dict.fromkeys(claimed))]
+    return ["states a relation the specifications do not hold (no uses path from the first to the second): " + "; ".join(dict.fromkeys(claimed))]
 
 
 def check_paragraph(para: str, problems, mine, every_solution, uses, host_sid, host_uses, inner, max_names, through=()) -> None:

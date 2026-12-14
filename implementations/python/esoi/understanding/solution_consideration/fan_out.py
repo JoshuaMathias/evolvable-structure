@@ -58,7 +58,7 @@ def consider_solution(project: str, solution_id: str = "", task: str = "", budge
 
 @implementation("solution-consideration", "network_tiered")
 def network_tiered(project: str, solution_id: str = "", task: str = "", budget: int = 0) -> Dict[str, Any]:
-    """Every record connected to the solution, by tier within the budget: definition, results and selection first, then problems,
+    """Every specification connected to the solution, by tier within the budget: definition, results and selection first, then problems,
     ideals, metric, findings, evidence and implementations, then the parent, children, dependencies and dependents."""
     from esoi.structure.intent_registry import config as config_module
     config = config_module.load(Path(project))

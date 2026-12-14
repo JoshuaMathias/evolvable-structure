@@ -35,15 +35,15 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
-from esoi.optimization.leaderboard.interface import lock_evidence_attach_evidence, lock_evidence_records_evidence
+from esoi.optimization.leaderboard.interface import lock_evidence_attach_evidence, lock_evidence_specs_evidence
 from esoi.runtime.assemble_by_name.interface import Assembler, AssemblyConfig, lock_file_CACHE, lock_file_SCHEMA, lock_file_locked_arm, lock_file_read, MET, check, members_pairs, Entry, gather, identity
 from esoi.structure.intent_registry.interface import LockError
 
 read, locked_arm, CACHE, SCHEMA = lock_file_read, lock_file_locked_arm, lock_file_CACHE, lock_file_SCHEMA
-records_evidence, attach_evidence = lock_evidence_records_evidence, lock_evidence_attach_evidence
+specs_evidence, attach_evidence = lock_evidence_specs_evidence, lock_evidence_attach_evidence
 
 __all__ = ["LockError", "Change", "Result", "SCHEMA", "STATUS_SCHEMA", "DEFAULT_FILE", "write", "update", "diff", "status", "read",
-           "latest", "locked_arm", "records_evidence", "EXIT_CURRENT", "EXIT_ERROR", "EXIT_SAFE", "EXIT_BLOCKED"]
+           "latest", "locked_arm", "specs_evidence", "EXIT_CURRENT", "EXIT_ERROR", "EXIT_SAFE", "EXIT_BLOCKED"]
 
 STATUS_SCHEMA = "esoi.runtime.implementation_selection.lock.status/1"
 DEFAULT_FILE = "esoi.lock.json"
@@ -201,9 +201,9 @@ def diff(assembler: Assembler, source: Any, config: Optional[AssemblyConfig] = N
         if old and new and old["arm"] == new.record["arm"]:
             continue
         added, removed = requirement_changes(old, new, env)
-        record = new.record if new else {}
-        out.append(Change(sid, (old or {}).get("arm", ""), record.get("arm", ""), record.get("verdict", ""), record.get("p"),
-                          record.get("evidence", ""), added, removed))
+        spec = new.record if new else {}
+        out.append(Change(sid, (old or {}).get("arm", ""), spec.get("arm", ""), spec.get("verdict", ""), spec.get("p"),
+                          spec.get("evidence", ""), added, removed))
     return out
 
 

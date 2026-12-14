@@ -1,13 +1,13 @@
-"""The prompt for one solution's own consideration, formed from its network of records and nothing written for it by hand.
+"""The prompt for one solution's own consideration, formed from its network of specifications and nothing written for it by hand.
 
 A solution is an area that deserves its own depth of focus, so a pass of AI that judges a change, a candidate or a finding against
-it is given that solution's records first: its definition and Knowledge, every recorded result of its implementations, the
+it is given that solution's specifications first: its definition and Knowledge, every recorded result of its implementations, the
 implementation the metric's cascade chose and the layer that runs it, its problems and ideals, the findings and candidates queued
 against it, and the public evidence and priors kept for it. Its connected solutions follow at the depth their edge earns: the parent
 briefly, the children and the dependencies by purpose, interface and selected implementation, the dependents by what they rely on.
 A solution with children also gets the section that judges how its children combine (the child intent's coherence and diagram).
 
-Every section has a tier (0 first). The prompt fills a size budget in tier order, so the closest and most decision-relevant records
+Every section has a tier (0 first). The prompt fills a size budget in tier order, so the closest and most decision-relevant specifications
 come first and a section that does not fit is cut at a line and named, never silently skipped. Standard library only; no model call.
 """
 from __future__ import annotations
@@ -21,18 +21,18 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 from esoi.structure.intent_registry import intents as intents_module
 from esoi.structure.intent_registry import registry as registry_module
 from esoi.structure.intent_registry.tables import ids, read_csv
-from esoi.understanding.solution_consideration import network_records
+from esoi.understanding.solution_consideration import network_specs
 
 DEFAULT_BUDGET = 24000   # characters, about six thousand tokens
 DETAIL_CHARS = 300
 FIELD_CHARS = 900
 NONE_WORDS = {"", "none", "-", "n/a"}
 INSTRUCTIONS = (
-    "You are giving one solution its own consideration. The records below are this solution's own memory and expertise: its "
-    "definition, its recorded results, its selection and the records connected to it, closest first. Judge the matter against "
+    "You are giving one solution its own consideration. The specifications below are this solution's own memory and expertise: its "
+    "definition, its recorded results, its selection and the specifications connected to it, closest first. Judge the matter against "
     "them before any general knowledge. A recorded result of this solution outranks a reputation or a public claim: when a "
-    "candidate or an arm has already been measured here, your verdict cites that measurement. Say which records your verdict "
-    "rests on, and say what is missing when the records do not settle it. Write plainly and use no em dashes.")
+    "candidate or an arm has already been measured here, your verdict cites that measurement. Say which specifications your verdict "
+    "rests on, and say what is missing when the specifications do not settle it. Write plainly and use no em dashes.")
 KNOWLEDGE_MODES = ("candidates", "ranked", "none")
 DEFINITION_FIELDS = (("description", "Description"), ("purpose", "Purpose"), ("approach", "Approach"), ("out_of_scope", "Out of scope"),
                      ("milestones", "Milestones"), ("measures_of_success", "Measures of success"),
@@ -55,7 +55,7 @@ class Network:
     registry: Any
     intents: List[Any]
     history: Dict[str, Dict[str, List[Dict[str, str]]]]
-    files: List[network_records.RecordFile]
+    files: List[network_specs.SpecFile]
     graded: Dict[Any, Any]
     today: Optional[datetime.date] = None
     stale: bool = True
@@ -68,7 +68,7 @@ class Network:
 
 
 def load(config, extra: Sequence[str] = (), stale: bool = True, today: Optional[datetime.date] = None) -> Network:
-    """The network of a repository on disk: its record folders are one source of the rows ``from_rows`` takes, and the files add what
+    """The network of a repository on disk: its specification folders are one source of the rows ``from_rows`` takes, and the files add what
     only they hold (the results log, declared finding files, graded public evidence, intent folders, staleness by git)."""
     from esoi.optimization.leaderboard import results_log
     from esoi.optimization.leaderboard.cascade_report import graded_evidence
@@ -84,7 +84,7 @@ def load(config, extra: Sequence[str] = (), stale: bool = True, today: Optional[
         network.graded = {}   # malformed evidence is a finding of its own rule, not a reason to withhold the prompt
     network.registry, network.intents = loaded, discovered
     network.history = results_log.all_results(config.results_path)
-    network.files = network_records.declared(config, extra)
+    network.files = network_specs.declared(config, extra)
     network.stale, network.on_disk = stale, True
     return network
 
@@ -94,8 +94,8 @@ TABLES = ("intents", "problems", "ideals", "solutions", "implementations", "metr
 
 def from_rows(tables: Mapping[str, Sequence[Mapping[str, str]]], config=None, today: Optional[datetime.date] = None) -> Network:
     """The same network built from rows any source supplies (a database, an API), with no file read. ``tables`` maps any of ``TABLES``
-    to lists of row dicts with the record template's columns: ``intents`` (``intent_id``, ``implements`` as ``solution:implementation``
-    for a sub-intent, ``solution_coherence``, ``solution_diagram``), records with ``intent_id`` naming their intent, ``results`` with the
+    to lists of row dicts with the specification template's columns: ``intents`` (``intent_id``, ``implements`` as ``solution:implementation``
+    for a sub-intent, ``solution_coherence``, ``solution_diagram``), specifications with ``intent_id`` naming their intent, ``results`` with the
     results log's columns (``component``, ``impl``, ``passed``, ``cases``, ``date``, ...), ``knowledge`` with the knowledge columns,
     ``findings`` with ``finding_id``, ``solution_id`` or ``candidate``, and optionally ``kind``, and ``evidence`` with the public
     evidence columns. ``config`` defaults to an empty configuration (the metric command pattern and balance tables of a real one
@@ -131,12 +131,12 @@ def history_of(results: Sequence[Mapping[str, str]]) -> Dict[str, Dict[str, List
     return out
 
 
-def finding_files(findings: Sequence[Mapping[str, str]]) -> List[network_records.RecordFile]:
-    """One record file per ``kind`` of the supplied finding rows (``finding`` when a row names none)."""
+def finding_files(findings: Sequence[Mapping[str, str]]) -> List[network_specs.SpecFile]:
+    """One specification file per ``kind`` of the supplied finding rows (``finding`` when a row names none)."""
     by_kind: Dict[str, List[Dict[str, str]]] = {}
     for row in findings:
         by_kind.setdefault(row.get("kind") or "finding", []).append({k: v for k, v in row.items() if k != "kind"})
-    return [network_records.RecordFile(Path(f"supplied {kind} rows"), kind, "finding_id", "solution_id", "candidate", "", found)
+    return [network_specs.SpecFile(Path(f"supplied {kind} rows"), kind, "finding_id", "solution_id", "candidate", "", found)
             for kind, found in by_kind.items()]
 
 
@@ -279,7 +279,7 @@ def selection_section(network: Network, sid: str) -> Section:
     from esoi.runtime.implementation_selection.select import default_name
     row = network.solutions[sid]
     selected = default_name(row, network.registry.implementations)
-    lines = [f"Selected in the records: {selected or 'none'}"]
+    lines = [f"Selected in the specifications: {selected or 'none'}"]
     lines += runtime_layer_lines(network, sid)
     lines += metric_cascade_lines(network, sid, selected)
     return Section(0, "Selection", lines)
@@ -293,7 +293,7 @@ def runtime_layer_lines(network: Network, sid: str) -> List[str]:
     environ = dict(os.environ, **{selection_registry.ROOT_ENV: str(network.config.root)})
     try:
         picked = selection_cascade.choose(sid, None, environ)
-    except Exception:   # nothing selected or nothing declared: the records line above says so
+    except Exception:   # nothing selected or nothing declared: the specifications line above says so
         return []
     return [f"Runs now: {picked.name}, chosen by the {picked.layer} layer ({picked.source})"]
 
@@ -319,7 +319,7 @@ def metric_cascade_lines(network: Network, sid: str, selected: str) -> List[str]
                                 sufficient=switching_policy.sufficient_tier_for(network.config, sid))[1]
         if decision.winner:
             lines.append(f"  chosen by the cascade: {decision.winner} at stage {stages[decision.stage].name}"
-                         + (f"; the records select {selected}" if selected and selected != decision.winner else "")
+                         + (f"; the specifications select {selected}" if selected and selected != decision.winner else "")
                          + (f"; {decision.why}" if decision.why else ""))
         lines += [f"  note: {clip(n, 240)}" for n in decision.notes]
     return lines
@@ -369,14 +369,14 @@ def implementations_section(network: Network, sid: str) -> Section:
 
 
 def queued_section(network: Network, sid: str) -> Section:
-    """Findings, candidates and other declared records about this solution."""
-    found = network_records.about(network.config, network.registry, sid, network.files)
+    """Findings, candidates and other declared specifications about this solution."""
+    found = network_specs.about(network.config, network.registry, sid, network.files)
     return Section(1, "Findings and candidates queued against it",
                    [f"{f['kind']} {f['id']} ({f['file']}; {f['via']}): {clip(f['text'], 1200)}" for f in found])
 
 
 def evidence_section(network: Network, sid: str) -> Section:
-    """Public evidence others measured for the solution's implementations (never a result of ours), and records kept beside it."""
+    """Public evidence others measured for the solution's implementations (never a result of ours), and specifications kept beside it."""
     from esoi.optimization.when_metrics_are_run.public_evidence import evidence_grading, evidence_records
     lines: List[str] = []
     if network.graded:
@@ -385,20 +385,20 @@ def evidence_section(network: Network, sid: str) -> Section:
         for impl in implementations_of(network, sid):
             short = impl.get("implementation_id", "").split(":", 1)[-1]
             keys = set(exact.get(short, "").split(",")) | {c for c in candidates
-                                                           if network_records.candidate_words(c) and network_records.candidate_words(c) <= network_records.implementation_words(impl)}
+                                                           if network_specs.candidate_words(c) and network_specs.candidate_words(c) <= network_specs.implementation_words(impl)}
             for estimate in evidence_grading.lines_for_implementation(network.graded, ",".join(sorted(k for k in keys if k))):
                 lines.append(f"{short} (as {estimate.candidate}, others' measurement): {estimate.line()}")
     for path in beside_files(network, sid):
         for row in read_csv(path):
-            lines.append(f"{path.name}: {clip(network_records.row_text(row), 500)}")
+            lines.append(f"{path.name}: {clip(network_specs.row_text(row), 500)}")
     return Section(1, "Public evidence and priors", lines)
 
 
 def beside_files(network: Network, sid: str) -> List[Path]:
-    """CSV files kept in the solution's own records folder that are not record files (priors, local registries)."""
+    """CSV files kept in the solution's own specifications folder that are not specification files (priors, local registries)."""
     if not network.on_disk:
         return []
-    skip = {intents_module.INTENT_FILE, *intents_module.RECORD_FILES, "components.csv", "waivers.csv", "results.csv", "per_case.csv", "runs.csv",
+    skip = {intents_module.INTENT_FILE, *intents_module.SPEC_FILES, "components.csv", "waivers.csv", "results.csv", "per_case.csv", "runs.csv",
             "evidence.csv", "esoi_template.csv"}
     for _, folder in intents_module.folders(network.config):
         if any(r.get("solution_id") == sid for r in read_csv(folder / "solutions.csv")):

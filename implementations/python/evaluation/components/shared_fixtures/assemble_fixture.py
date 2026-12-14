@@ -204,7 +204,7 @@ def run_docstring_example(tmp_path: Path) -> None:
 
 def run_guide(tmp_path: Path) -> None:
     """Every python block of the guide: a block headed ``# mylib/<file>.py`` is that file (``system.py`` is the module the rest
-    runs as); records for the ``sync_uses`` block are written beside, as an adopter's ``esoi/`` folder would hold them."""
+    runs as); specifications for the ``sync_uses`` block are written beside, as an adopter's ``esoi/`` folder would hold them."""
     files, script = {}, []
     for block in re.findall(r"```python\n(.*?)```", GUIDE.read_text(), re.S):
         header = re.match(r"# (mylib/\w+\.py)\n", block)

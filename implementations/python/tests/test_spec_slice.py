@@ -1,7 +1,7 @@
 """The slice of the specification a task serves: found with no model and no guessing.
 
 A clear solution, its next open milestone, the one metric that measures it. A throwaway repository written by
-``esoi.understanding.the_standard.scaffold.init`` stands in for a real one, so the records, the results log and the evaluation component are the real
+``esoi.understanding.the_standard.scaffold.init`` stands in for a real one, so the specifications, the results log and the evaluation component are the real
 shapes. Offline: no model, no network.
 """
 import csv
@@ -105,7 +105,7 @@ def test_archived_milestones_are_skipped_in_the_repository_too(greet_repo):
     assert (found.milestone_number, found.target) == (2, 0.5)
 
 
-def test_no_slice_outside_a_repository_with_records_or_without_a_folder(greet_repo, tmp_path):
+def test_no_slice_outside_a_repository_with_specs_or_without_a_folder(greet_repo, tmp_path):
     bare = tmp_path / "bare"
     bare.mkdir()
     assert RepoSliceSource().slice_for(GREETING, str(bare)) is None
@@ -167,7 +167,7 @@ def test_the_brief_block_names_the_milestone_the_metric_and_the_tool(greet_repo)
     assert "Greeting pass rate (metric_id greeting-pass-rate)" in block
     assert "Record" not in block and chr(0x2014) not in block   # the closing words are the consumer's
     assert next_priority_block(found, "Record it with the tool.").endswith("\nRecord it with the tool.")
-    assert len(block) < 700   # short: it rides in every brief of a repository that has records
+    assert len(block) < 700   # short: it rides in every brief of a repository that has specifications
     assert "none is set" in next_priority_block(SpecSlice(root="/x", solution_id="s", metric_id="m"))
 
 

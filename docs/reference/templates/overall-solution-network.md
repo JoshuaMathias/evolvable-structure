@@ -4,15 +4,15 @@
 
 This is the legacy two-level layout. New work uses [the intent layout](intent-layout.md); to move an existing repository, follow [the migration guide](../../how-to/migrate-to-intents.md).
 
-Every repository writes one overall network: why it exists, what it should become, what it is defined to do, the alternatives to it, and how to tell whether it succeeds. Everything practical in the repository (each detailed solution, each module) implements a part of it, and each detailed record links up to it with `parent_problem_ids`, `parent_ideal_ids`, `overall_solution_ids` or `parent_metric_ids`.
+Every repository writes one overall network: why it exists, what it should become, what it is defined to do, the alternatives to it, and how to tell whether it succeeds. Everything practical in the repository (each detailed solution, each module) implements a part of it, and each detailed spec links up to it with `parent_problem_ids`, `parent_ideal_ids`, `overall_solution_ids` or `parent_metric_ids`.
 
-Write each item as a heading with the id and a short title, then one bullet per field, in the template's own words. Keep ids short and stable so records can link to them.
+Write each item as a heading with the id and a short title, then one bullet per field, in the template's own words. Keep ids short and stable so specs can link to them.
 
 ## Problems
 
 ### P1 Short title
 - **What's a phrase that would remind you of this problem?** <!-- Name -->
-- **What is the problem? (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)** <!-- Description -->
+- **What is the problem? (One-liner: it is shown next to the name wherever specs are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)** <!-- Description -->
 - **Who or what has the problem?** <!-- Who has it -->
 - **Why does this problem matter and what is the size or degree of impact?** <!-- Significance -->
 - **Why was the problem not already resolved?** <!-- Impediment -->
@@ -24,7 +24,7 @@ Write each item as a heading with the id and a short title, then one bullet per 
 
 ### I1 Short title
 - **What's a combined noun with adjective that represents the ideal's direction of interest?** <!-- Name -->
-- **What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)** <!-- Principle -->
+- **What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: it is shown next to the name wherever specs are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)** <!-- Principle -->
 - **Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience.** <!-- State description -->
 - **How would you know this ideal is reached? Note: These inform metrics of solutions, but a solution's scope does not necessarily fulfill everything within the scope of the ideal.** <!-- Hints of measurement -->
 - **Opposes:** <!-- problem ids -->
@@ -35,7 +35,7 @@ Write each item as a heading with the id and a short title, then one bullet per 
 - **What's a name that describes the type of solution it is?** <!-- Name -->
 - **What is the solution's unique value proposition, which justifies its existence? (Consider how it differs from other solutions, without explicitly stating anything about other solutions)** <!-- Description -->
 - **An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant.** <!-- Purpose -->
-- **An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.)** <!-- Approach -->
+- **An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever specs are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.)** <!-- Approach -->
 - **What question would prompt the user to choose an implementation of the solution's approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation. Consider the purpose and approach fields.** <!-- Application question -->
 - **Application Answer** <!-- Application answer -->
 - **Certainty** <!-- Certainty -->
@@ -66,7 +66,7 @@ Write each item as a heading with the id and a short title, then one bullet per 
 
 ### M1 Short title
 - **What's a name that clarifies what is being measured?** <!-- Name -->
-- **A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)** <!-- Purpose -->
+- **A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever specs are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)** <!-- Purpose -->
 - **What is recorded as the metric to compare implementations?** <!-- Record -->
 - **What can the metric not see, or what could it reward wrongly?** <!-- Limitations -->
 - **If specified, this ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional.** <!-- Cascading conditionals -->

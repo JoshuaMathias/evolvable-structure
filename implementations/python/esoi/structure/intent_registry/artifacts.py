@@ -5,8 +5,8 @@ pairs on, a folder, a document, a service, a command, or, when there is no organ
 applied to different parts of an essay). It is written in one cell, entries joined by ``;``, each entry a reference and an optional note of which aspect of it
 is the implementation, after `` | ``::
 
-    implementations/python/esoi/understanding/readable_records/interface.py::AtAGlanceReadme
-    docs/how-to/apply-by-hand.md | the steps a person follows;https://example.org/guide;$ esoi run readable_records --impl at_a_glance
+    implementations/python/esoi/understanding/readable_specs/interface.py::AtAGlanceReadme
+    docs/how-to/apply-by-hand.md | the steps a person follows;https://example.org/guide;$ esoi run readable_specs --impl at_a_glance
     The thesis paragraph and the opening of each section | where the technique is applied
 
 The kind of an entry is read from its form, so nothing is declared:

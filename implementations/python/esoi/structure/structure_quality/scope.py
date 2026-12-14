@@ -5,7 +5,7 @@ solution declares (scored by the share of members lacking, on a cubic curve) wit
 of passing each call on to another object unchanged (``conformance.py``; a merge once left a whole family of arms off their interface, and a solution
 split finer than its job is a chain of pass-through arms); a unit declares no more groups of Protocols than its budget (several unrelated Protocols in one
 folder signal that it holds more than one job; layers that wrap one another count once, ``protocol_groups.py``); and the arms of one solution share one purpose, by the word-overlap measure that rules S48 and S49
-read. The records are read for the last part only where an ``implementations.csv`` sits beside the code. The arm checks are one part on purpose:
+read. The specifications are read for the last part only where an ``implementations.csv`` sits beside the code. The arm checks are one part on purpose:
 the dimension is a geometric mean of its parts, so a new part that most projects pass would dilute the others.
 """
 from __future__ import annotations

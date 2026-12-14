@@ -90,7 +90,7 @@ class Context:
         return self.registry.components
 
     def every_solution(self) -> List[Dict[str, str]]:
-        """Measured and specification solutions together, in record order."""
+        """Measured and specification solutions together, in specification order."""
         return self.registry.every_solution()
 
     def cache(self) -> Cache:
@@ -118,12 +118,12 @@ class Context:
 
     def fingerprint(self) -> str:
         """What every remembered plugin result depends on besides its own files: the configuration and the structure
-        folder (the records and their headers)."""
-        from esoi.structure.intent_registry.intents import INTENT_FILE, RECORD_FILES
+        folder (the specifications and their headers)."""
+        from esoi.structure.intent_registry.intents import INTENT_FILE, SPEC_FILES
         base = self.config.structure_dir.rstrip("/") + "/"
-        record_names = {INTENT_FILE, *RECORD_FILES}   # records kept beside the code change what a remembered result depends on
+        spec_names = {INTENT_FILE, *SPEC_FILES}   # specifications kept beside the code change what a remembered result depends on
         stats = [[f, *self.content_digest(f)]
-                 for f in self.files if (f.startswith(base) or f.rsplit("/", 1)[-1] in record_names) and (self.root / f).is_file()]
+                 for f in self.files if (f.startswith(base) or f.rsplit("/", 1)[-1] in spec_names) and (self.root / f).is_file()]
         settings = json.dumps(asdict(self.config), sort_keys=True, default=str)
         return hashlib.sha1((settings + json.dumps(stats)).encode()).hexdigest()
 

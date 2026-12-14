@@ -4,11 +4,11 @@
 
 > A definition of the future state implied by the intent, in a particular dimension or aspect. Ideals describe preferences which solutions are expected to apply. Exists to answer: What ideals represent the intended future state?
 
-Copy this file once per record. Answer every question; leave none empty. Give the record a short stable id (a few lowercase words joined by hyphens) so other records can link to it.
+Copy this file once per spec. Answer every question; leave none empty. Give the spec a short stable id (a few lowercase words joined by hyphens) so other specs can link to it.
 
 ## Id
 
-<!-- the record's id -->
+<!-- the spec's id -->
 
 ## Name
 
@@ -18,7 +18,7 @@ _What's a combined noun with adjective that represents the ideal's direction of 
 
 ## Principle
 
-_What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
+_What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: it is shown next to the name wherever specs are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
 <!-- your answer -->
 

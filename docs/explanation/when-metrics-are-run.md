@@ -3,8 +3,8 @@
 A Metric is what gets run. A set of cases, a scorer and a harness are only how a particular metric is implemented. Running
 a metric costs time and sometimes money, and a result is only worth deciding from while it is current. So *when* each metric
 is run is a design question with the same shape as any other: it is a solution, with a problem, ideals, alternative
-implementations and a metric of its own. This page writes it that way, using the records described in
-[intent-types.md](intent-types.md); the questions each record must answer are in [the templates](../reference/templates/), in the
+implementations and a metric of its own. This page writes it that way, using the specifications described in
+[intent-types.md](intent-types.md); the questions each specification must answer are in [the templates](../reference/templates/), in the
 author's words, and are not repeated here. A fill-in version for your own repository is
 [metric-run-policy.md](../reference/templates/metric-run-policy.md).
 

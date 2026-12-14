@@ -7,6 +7,6 @@ from esoi.runtime.implementation_selection.declare import solution
 @solution("esoi-structure", kind="evaluate", entry="review", example=".")
 @runtime_checkable
 class Structuring(Protocol):
-    """The project's records and code as one true and lean structure: one read-only report from each of its parts, in the order the work happens."""
+    """The project's specifications and code as one true and lean structure: one read-only report from each of its parts, in the order the work happens."""
 
     def review(self, project: str) -> Dict[str, Any]: ...

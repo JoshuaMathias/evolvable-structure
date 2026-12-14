@@ -267,7 +267,7 @@ def test_an_arm_listed_in_paid_arms_or_recorded_with_model_calls_is_paid(repo):
     assert sum("SKIPPED, not worth running" in line for line in lines) == 1
 
 
-def test_a_sampled_run_records_its_sample_and_a_full_run_leaves_it_blank(tmp_path):
+def test_a_sampled_run_specs_its_sample_and_a_full_run_leaves_it_blank(tmp_path):
     cfg = make(tmp_path, "comp_sample")
     component_folder.prepare_path(cfg)
     score = importlib.import_module("comp_sample.score").score_case

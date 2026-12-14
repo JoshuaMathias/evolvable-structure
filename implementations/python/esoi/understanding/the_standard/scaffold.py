@@ -4,15 +4,15 @@ The example is a top intent holding three solutions: ``project-purpose``, the si
 implementation builds on the other two; ``project-structure``, the evolvable structure the project applies, whose
 implementation uses esoi (``@esoi/structure-check`` names a solution of another project); and a stand-in for the
 project's own work, ``greet-a-person``, declared in code (``@solution`` on the interface, ``@implementation`` on the
-package function: calling ``greet`` runs the one the records select) with a shouting baseline, one ideal, one problem, a metric (``esoi run greet_a_person --impl live``), the component rows that own every file and a
+package function: calling ``greet`` runs the one the specifications select) with a shouting baseline, one ideal, one problem, a metric (``esoi run greet_a_person --impl live``), the component rows that own every file and a
 recorded run.
 
 The top intent is why your project exists, in your own words, and the top solution is how it is carried out, so
-``intent.csv`` and the ``project-purpose`` records are written empty and ``esoi check`` reports them until you fill
+``intent.csv`` and the ``project-purpose`` specifications are written empty and ``esoi check`` reports them until you fill
 them; nothing is filled with text about ESOI. There is no sub-intent: one needs an opportunity that a person names.
 Rename the parts, replace the example text with your own, and keep running ``esoi check``.
 
-The records carry every field of the shipped intent template. A field the template has that this module has no
+The specifications carry every field of the shipped intent template. A field the template has that this module has no
 sample text for is written empty, so ``esoi check`` names it instead of passing a placeholder.
 """
 from __future__ import annotations
@@ -26,7 +26,7 @@ from esoi.optimization.leaderboard import case_identity
 from esoi.structure.intent_registry.template_sync.interface import bundled_stamp, template_version
 from esoi.structure.intent_registry.config import DEFAULT_STRUCTURE_DIR, Config, from_mapping
 from esoi.structure.intent_registry.fields import format_tags
-from esoi.structure.intent_registry.records import FILES, TEMPLATE_DATA, fields, load_template
+from esoi.structure.intent_registry.specs import FILES, TEMPLATE_DATA, fields, load_template
 from esoi.structure.intent_registry.tables import render_csv
 
 SOLUTION = "greet-a-person"
@@ -96,7 +96,7 @@ STRUCTURE = {
     "ideal": {
         "name": "Explicit purpose",
         "principle": "Every part of the project traces up to a stated problem and ideal.",
-        "state_description": "Opening any record, you can follow it up to the project's purpose.",
+        "state_description": "Opening any specification, you can follow it up to the project's purpose.",
         "hints_of_measurement": "Every solution is reached from the top solution, through the solutions its implementation builds on."},
     "solution": {
         "name": "Project structure",
@@ -107,7 +107,7 @@ STRUCTURE = {
         "milestones": "1. Share of building blocks with a metric: 100%. 2. Share of building blocks with a recorded run: 100%.",
         "knowledge": "The project's own history and goals, and the esoi documentation.",
         "measures_of_success": "Every solution of the project is recorded with a problem, an ideal and a metric, and the check passes.",
-        "outputs": "The project's records, checked against the rules.",
+        "outputs": "The project's specifications, checked against the rules.",
         "tags": format_tags([{"tag": "records", "risk_ids": ["purpose-unrecorded"]}])},
     "metric": {
         "name": "Coverage by measured solutions",
@@ -121,7 +121,7 @@ package = "{package}"
 layers = ["core"]
 code_paths = ["{package}"]
 
-# The version of the ESOI intent template these records follow; `esoi check` says when a newer esoi changes the template.
+# The version of the ESOI intent template these specifications follow; `esoi check` says when a newer esoi changes the template.
 records.template_version = {version}
 
 # Opt-in rules (advisory: `esoi check --findings` lists what they find, nothing here ever fails a check). Turn each on when you
@@ -152,7 +152,7 @@ def greet(name: str) -> str:
 
 @implementation("greet-a-person", "greet")
 def standard_greeting(name: str) -> str:
-    """The standard greeting. The project default is the solution's `selected` in the records, not a copy here."""
+    """The standard greeting. The project default is the solution's `selected` in the specifications, not a copy here."""
     return f"Hello, {name}!"
 '''
 INIT = '''"""{package}: replace this docstring with what the package is for."""
@@ -168,7 +168,7 @@ README = '''# {package}
 
 Replace this line with what the project is for.
 
-One call reaches any solution of the project by its id (the interface it declares, built from the implementation the records select):
+One call reaches any solution of the project by its id (the interface it declares, built from the implementation the specifications select):
 
 ```pycon
 >>> import {package}
@@ -240,7 +240,7 @@ def files_for(package: str, template) -> Dict[str, str]:
                       change_driver="")
     structure_solution = record("solution", template, STRUCTURE["solution"], solution_id="project-structure",
                                 problem_ids="purpose-unrecorded", ideal_ids="explicit-purpose", metric_ids="structure-coverage",
-                                implementations="esoi-records", selected="esoi-records", delegates_to="none", change_driver="")
+                                implementations="esoi-specs", selected="esoi-specs", delegates_to="none", change_driver="")
     # The single solution at the top: why the project exists is the project's own, so every cell is left for it to write
     # and `esoi check` reports each one. Its implementation builds on the project's other solutions.
     purpose_solution = record("solution", template, {}, solution_id=PURPOSE, implementations="the-project;by-hand",
@@ -251,10 +251,10 @@ def files_for(package: str, template) -> Dict[str, str]:
         name, description, advantages, disadvantages = IMPLEMENTATIONS[stem]
         impl_rows.append(record("implementation", template, dict(name=name, description=description, advantages=advantages,
                                 disadvantages=disadvantages), implementation_id=f"{SOLUTION}:{stem}", solution_id=SOLUTION, artifacts=path))
-    impl_rows.append(record("implementation", template, dict(name="Records and checks with esoi", description="The project's intent records, checked and selected by metric with esoi, plus the solutions of this project.",
+    impl_rows.append(record("implementation", template, dict(name="Specifications and checks with esoi", description="The project's intent specifications, checked and selected by metric with esoi, plus the solutions of this project.",
                                                              advantages="Reuses the generic esoi solutions instead of building them again.",
-                                                             disadvantages="Depends on esoi; no rival has been compared yet.", artifacts="The intent records of this project and the checks that read them"),
-                            implementation_id="project-structure:esoi-records", solution_id="project-structure",
+                                                             disadvantages="Depends on esoi; no rival has been compared yet.", artifacts="The intent specifications of this project and the checks that read them"),
+                            implementation_id="project-structure:esoi-specs", solution_id="project-structure",
                             uses_solution_ids="@esoi/structure-check"))
     impl_rows.append(record("implementation", template, {}, implementation_id=f"{PURPOSE}:the-project", solution_id=PURPOSE,
                             artifacts=f"{package}/greet.py", uses_solution_ids=f"{SOLUTION};project-structure"))
@@ -287,12 +287,12 @@ def files_for(package: str, template) -> Dict[str, str]:
         [record("metric", template, SAMPLE["metric"], metric_id="greeting-pass-rate", solution_ids=SOLUTION, command=command),
          record("metric", template, STRUCTURE["metric"], metric_id="structure-coverage", solution_ids="project-structure")])
     COMPONENT_NAMES = {"package": "Package code", "evaluation": "Evaluation arms", "tests": "Test suite",
-                       "structure-registry": "Intent records", "project-files": "Root files"}
+                       "structure-registry": "Intent specifications", "project-files": "Root files"}
     components = [
         ("package", "core", f"{package}/**", "The package's code.", SOLUTION),
         ("evaluation", "evaluation", "evaluation/**", "Cases, scorers and implementations the harness runs.", SOLUTION),
         ("tests", "tests", "tests/**", "Tests that pin the package.", SOLUTION),
-        ("structure-registry", "docs", f"{structure}/**", "The intent records and the placement map.", SOLUTION),
+        ("structure-registry", "docs", f"{structure}/**", "The intent specifications and the placement map.", SOLUTION),
         ("project-files", "docs", "*", "Files at the repository root.", SOLUTION)]
     out[f"{structure}/components.csv"] = render_csv(
         ["component_id", "name", "layer", "path", "role", "solutions"],

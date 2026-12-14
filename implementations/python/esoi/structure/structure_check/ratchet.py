@@ -150,7 +150,7 @@ def effective_ceiling(rules: Dict[str, Any], intent: str, key: str) -> float:
 
 
 def waiver_sets(config: Any, root: Path, base: str) -> Tuple[Set[Tuple[str, str]], Set[Tuple[str, str]]]:
-    """The waivers now and at the base, each as ``(rule, path)`` pairs, across every records folder."""
+    """The waivers now and at the base, each as ``(rule, path)`` pairs, across every specification folder."""
     from esoi.structure.intent_registry import intents
     folders = [i.folder for i in intents.discover(config)] if config.intent_mode else [config.structure]
     now: Set[Tuple[str, str]] = set()

@@ -24,7 +24,7 @@ Why: [code quality is structure quality](../explanation/code-quality-is-structur
    the dimensions measured on both sides, so a dimension that appears or disappears cannot move the comparison), the offenders fixed and introduced, and
    the per-solution scope and per-unit coupling deltas. Keep the change only if the number holds or rises; when it falls, state in the commit what the
    number does not see and why the structure is better. From code: `from esoi import compare_structure_quality`. `--fast` leaves the flow dimension
-   unmeasured (it reads the records and takes most of the time on a large project); the report says which dimensions were measured.
+   unmeasured (it reads the specifications and takes most of the time on a large project); the report says which dimensions were measured.
 4. **Read the weak dimensions.** A dimension under 0.6 is named. Fix the worst offenders at their source: make an arm implement every member of its Protocol with matching parameters and a real body, merge a solution whose arms only pass each call on into the one they call, call another solution through its interface, move a name that only one unit takes out of the shared kernel and into that unit, write copied code once, split a part at a seam of its own job (not into fragments: the
    coupling and reuse dimensions charge for that), add one contract test that runs every arm.
 5. **Turn on the rules** to see the same findings in `esoi check --findings`. In `esoi.toml`:

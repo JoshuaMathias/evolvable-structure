@@ -32,11 +32,11 @@ For a class that lives in another package, register it instead: `register("greet
 (imported only when chosen). A Protocol class can be the interface too (`@solution` on the class, reached with
 `esoi.resolve("greet-a-person")`).
 
-Then let the records follow. `esoi records sync` reads the declarations from the source (it imports nothing) and writes the
-rows the records lack: the solution's id, the file, the signature as its parameters and outputs, the docstring as its purpose.
+Then let the specifications follow. `esoi specs sync` reads the declarations from the source (it imports nothing) and writes the
+rows the specifications lack: the solution's id, the file, the signature as its parameters and outputs, the docstring as its purpose.
 It fills only what the code knows and never touches a cell that has text; what only a person can write (the problem, the ideal,
 the metric and their words) stays empty, and `esoi check` names it. Until you sync, `esoi check` reports the gap (rule S30).
-To start a whole new solution in one command, `esoi new solution voice-greeting` writes its records, a code skeleton with the
+To start a whole new solution in one command, `esoi new solution voice-greeting` writes its specifications, a code skeleton with the
 decorators, and an evaluation folder with a scorer and one example case.
 
 ## 2. Call
@@ -54,9 +54,9 @@ Which implementation runs is decided by one cascade; the innermost layer that na
 | context | `with override("greet-a-person", "loud"): ...` | a block, a test, a request |
 | environment | `ESOI_SELECT_GREET_A_PERSON=loud` | a process |
 | deployment | `[selection]` in `esoi.toml`: `greet-a-person = "loud"` | a deployment |
-| project default | the solution's `selected` in the records | everyone else |
+| project default | the solution's `selected` in the specifications | everyone else |
 
-The project default is read from the records, so the choice is made once, where the metric decides it; it is never written a
+The project default is read from the specifications, so the choice is made once, where the metric decides it; it is never written a
 second time in code. An unknown name raises `SelectionError` listing the choices and the layer that supplied the bad name, so a
 typo fails loudly. `esoi select greet-a-person` prints what would run and which layer chose it.
 
@@ -67,7 +67,7 @@ call in its own small wrapper, so its callers never see the scope. An implementa
 names that package: `@implementation("call-a-model", "mine", scope="mylib")`, or `register(..., scope="mylib")`. Without `scope` the id must be declared by one package, or
 the call fails and says which. A scope also tells the lookup where to start before anything is imported (the package's own
 folder), and a scoped solution reads `ESOI_SELECT_<SCOPE>_<SOLUTION_ID>` before the plain variable, so two packages that share
-an id can be switched apart. The folders around a package installed into `site-packages` are never searched for records,
+an id can be switched apart. The folders around a package installed into `site-packages` are never searched for specifications,
 because they belong to whatever installed it; such a package ships the snapshot below.
 
 **An older variable.** A project that already reads its own environment variable for a choice lists it in `esoi.toml` under
@@ -75,8 +75,8 @@ because they belong to whatever installed it; such a package ships the snapshot 
 same environment layer, and an unknown value names the variable in the error. Use it only where deployed configuration still
 sets the old name; remove the entry when it no longer does.
 
-A package installed without its records reads `esoi_selection.json` beside its top package instead; `esoi select --snapshot
-esoi_selection.json` writes it from the records, with the module of each implementation, so the lazy import still works.
+A package installed without its specifications reads `esoi_selection.json` beside its top package instead; `esoi select --snapshot
+esoi_selection.json` writes it from the specifications, with the module of each implementation, so the lazy import still works.
 
 ## 3. Measure
 
@@ -84,11 +84,11 @@ esoi_selection.json` writes it from the records, with the module of each impleme
 esoi run greet_a_person --impl loud --record
 ```
 
-An implementation the code declares needs no wrapper file: the harness imports the module the record names and calls the
+An implementation the code declares needs no wrapper file: the harness imports the module the specification names and calls the
 implementation with each case's `args` as keyword arguments (a `score.py` may define `adapt(implementation, meter)` to say
 otherwise). Wrapper files in `impls/` stay for baselines and reference arms, and for anything that needs the call meter. An arm
 that meters a deterministic stand-in for a model (it counts the calls a real model would make and spends nothing) declares
-`SIMULATED = True`: its runs record model `simulated` and cost 0.0, `esoi run --stale` never treats it as paid, and the
+`SIMULATED = True`: its runs specification model `simulated` and cost 0.0, `esoi run --stale` never treats it as paid, and the
 leaderboard compares it on model calls. Free is never inferred from a missing price; the arm says so.
 
 ## 4. Promote
@@ -109,14 +109,14 @@ its own default. `--dry-run` prints without writing.
 The selection table and `Selector` are the lower layer and keep working:
 
 ```python
-selector = Selector.from_config(config)          # the table named by `selection`, defaults from the records
+selector = Selector.from_config(config)          # the table named by `selection`, defaults from the specifications
 selector.resolve("greet", overrides={"greet": "loud"})
 ```
 
-A table entry no longer needs a `default`. Leave it out and the default is the solution's `selected` in the records, so there
+A table entry no longer needs a `default`. Leave it out and the default is the solution's `selected` in the specifications, so there
 is nothing to keep in step; rule S23 compares only a table that still holds its own default. Names in a table and names
 declared in code are one set. Write `[selection]` in `esoi.toml` when the deployment layer is wanted, with `table = "pkg/sel.py:SELECTION"`
 inside it for an existing table.
 
-The Python layer is `esoi.runtime.implementation_selection.declare`; the records and the rules behind it are `esoi.structure.intent_registry.specify_from_code.declarations` (rule S30), `esoi.optimization.promote_the_winner.promote` and
+The Python layer is `esoi.runtime.implementation_selection.declare`; the specifications and the rules behind it are `esoi.structure.intent_registry.specify_from_code.declarations` (rule S30), `esoi.optimization.promote_the_winner.promote` and
 `esoi.runtime.implementation_selection.select`. Moving an existing project: [migrate-to-intents.md](../how-to/migrate-to-intents.md).
