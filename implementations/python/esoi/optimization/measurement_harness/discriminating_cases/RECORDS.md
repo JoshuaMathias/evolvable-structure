@@ -8,55 +8,66 @@
 
 ### discriminating-cases
 
-<!-- esoi-base: name=0f1a50ef description=1d2be398 purpose=506ff92f approach=6d4e47d3 out_of_scope=031912c5 measures_of_success=58cd199c milestones=fadaa00a knowledge=53745294 parameters=903ea500 inputs=2c0f991b outputs=50216101 effects=903ea500 usage_notes=3bc6b806 problem_ids=db4d8db9 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d delegates_to=140bedbf change_driver=fdf9ba08 -->
+<!-- esoi-base: name=628029a2 description=434d0c97 purpose=6d63973f approach=4f8a5766 application_question=4bb48d27 out_of_scope=fe5dd547 measures_of_success=5310e3f2 milestones=a86e9b54 knowledge=d14a647c tags=5c7bc81a parameters=903ea500 inputs=cda40e37 outputs=02162421 effects=903ea500 usage_notes=5f575aec problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=d3a87e4d -->
 
-> Chosen now: [Broken baselines](#discriminating-casesbroken-baselines) (it is the one selected).
+> Chosen now: [Naive implementations kept beside the cases](#discriminating-casesbroken-baselines) (it is the one selected).
 
-**Name**: Discriminating Cases
+**Name**: Discriminating cases
 
-**Description**: Shows that a solution's cases can actually fail, which is the only evidence a measure has when the solution has no rival to compare against.
+**Description**: A metric deserves trust only when its result is worse for a worse implementation. A solution with several implementations shows this through their differing results; a solution with one has nothing to show it, and a metric that passes everything looks the same as a metric that is satisfied. Each metric is therefore shown implementations made deliberately worse in ways that matter to the intent owner, and is relied on once it rates each of them lower. Whatever it fails to notice is where the metric improves next.
 
-**Purpose**: Prove that a solution's cases can tell a sound implementation from a naive one, even when only one implementation exists.
+**Purpose**: Show that a metric can tell a better implementation from a worse one.
 
-**Approach**: Write deliberately naive implementations and show that each one fails the cases.
+**Approach**: Present each metric with implementations made deliberately worse in ways that matter, and rely on it only where it rates each of them lower.
 
-**Out of scope**: Inventing rivals that exist only to lose a comparison.
+**Application question**: What would show that your metric can fail?
 
-**Measures of success**: No case set passes everything that is put in front of it. Standing conditions: Every invariant solution has at least one naive baseline that fails its cases.
+**Out of scope**: Whether a metric values what the intent owner values; a metric can tell worse from better and still reward the wrong thing. It's also not a source of alternatives: an implementation made worse on purpose is never a candidate for use.
 
-**Milestones**: 1. Case discrimination: a recorded run of the share of solutions whose naive baselines all fail their cases.
+**Measures of success**: The share of implementations known to be worse that a metric rates lower.
+
+**Milestones**:
+1. Every metric of a solution with one implementation rates lower each naive implementation kept beside it, shown by a test at no cost. [met]
+2. The share is kept as a result for every metric, and not only for those of solutions with one implementation.
+3. For one real metric, every implementation made worse in a way that truly occurred in its solution's history is rated lower.
+4. Across 30 metrics in 5 diverse projects, more implementations known to be worse are rated lower than the best available baseline of reviewing each metric's cases by reading them had found, and each one a metric missed has improved that metric.
 
 **Knowledge**:
-- Mutation testing. *(best guess; the solution's knowledge field of discriminating-cases, migrated 2026-11-08)* <!-- k-discriminating-cases-1 -->
-- the gap between a passing test and a meaningful one. *(best guess; the solution's knowledge field of discriminating-cases, migrated 2026-11-08)* <!-- k-discriminating-cases-2 -->
+- A set of cases that fails when small faults are introduced is likely to notice larger ones, so a metric is shown simple faults first. *(theory; The coupling effect in mutation testing: DeMillo, Lipton and Sayward, Hints on Test Data Selection, 1978)* <!-- k-discriminating-cases-1 -->
+- A claim that nothing could contradict says nothing, so a metric is relied on only once it has been shown able to fail. *(perspective; Popper, The Logic of Scientific Discovery, 1959)* <!-- k-discriminating-cases-2 -->
+- A solution with one implementation has nothing to be compared with, so its metric must be shown able to fail by other means. *(assumption; Chosen by the author; docs/explanation/choosing-by-metric.md in this repository)* <!-- k-discriminating-cases-3 -->
+
+**Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
 **Parameters**: None.
 
-**Inputs**: A solution's cases and its naive baselines.
+**Inputs**: A metric's cases, and the deliberately worse implementations kept beside them.
 
-**Outputs**: A pass or fail per baseline.
+**Outputs**: For each worse implementation, whether the metric rated it lower.
 
 **Effects**: None.
 
-**Usage notes**: Write the naive version a first draft would produce, not a deliberately silly one.
+**Usage notes**: Write the implementation a hurried first attempt would produce, not an absurd one: a metric shown only absurd faults has been shown little.
 
 **Problem ids**:
-- [prob-evaluation-detached-from-shipped-code](../RECORDS.md#prob-evaluation-detached-from-shipped-code) (Evaluation detached from shipped code)
-- [prob-measurements-untrusted](../../RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
+- [prob-metric-measures-a-stand-in](../../RECORDS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 **Ideal ids**:
 - [ideal-faithful-measurement](../../RECORDS.md#ideal-faithful-measurement) (Faithful measurement)
+  - **Limitations**: Whether what a metric measures is what is truly used is outside the measurement, which shows only that its result can fall.
 
 **Metric ids**:
-- [metric-case-discrimination](#metric-case-discrimination) (Case discrimination)
+- [metric-case-discrimination](#metric-case-discrimination) (Metric discrimination)
 
 **Interface name**: DiscriminatingCases
 
 **Implementations**:
-- [broken-baselines](#discriminating-casesbroken-baselines) (Broken baselines)
-- [mutation-testing](#discriminating-casesmutation-testing) (Mutants of the selected implementation)
+- [broken-baselines](#discriminating-casesbroken-baselines) (Naive implementations kept beside the cases)
+- [mutation-testing](#discriminating-casesmutation-testing) (Small changes made automatically)
 
-**Selected**: [broken-baselines](#discriminating-casesbroken-baselines) (Broken baselines)
+**Selected**: [broken-baselines](#discriminating-casesbroken-baselines) (Naive implementations kept beside the cases)
+
+**Authoritative metric id**: [metric-case-discrimination](#metric-case-discrimination) (Metric discrimination)
 
 **Delegates to**:
 - none
@@ -65,23 +76,23 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### discriminating-cases:broken-baselines
 
-<!-- esoi-base: solution_id=3cfab6e1 name=9b63db0c description=58aa6eb0 advantages=45a61f29 disadvantages=cdb82bcb artifacts=a54c1740 -->
+<!-- esoi-base: solution_id=3cfab6e1 name=61d91d39 description=dee9b8de advantages=66c4d1b9 disadvantages=70ab9e42 artifacts=a54c1740 -->
 
-**Solution id**: [discriminating-cases](#discriminating-cases) (Discriminating Cases)
+**Solution id**: [discriminating-cases](#discriminating-cases) (Discriminating cases)
 
-**Name**: Broken baselines
+**Name**: Naive implementations kept beside the cases
 
-**Description**: Each solution with a single implementation keeps naive implementations in its `broken/` folder, and one test proves each fails the cases.
+**Description**: Beside the cases of each metric, the project keeps a few implementations that are wrong in the ways a first attempt would be, and a test at no cost shows that the metric fails each of them. They are written by whoever knows what the solution must not get wrong, and they stay as a lasting statement of what the metric is relied on to notice.
 
-**Advantages**: Cheap proof that the cases mean something. Selected because: it is the only arm built, and one test proves each naive implementation fails its cases.
+**Advantages**: Because each naive implementation is written with a particular mistake in mind, a metric that fails it is shown to notice a mistake that matters. They cost almost nothing to run, and the next reader sees at once what the metric guards against.
 
-**Disadvantages**: Proves only against the naive versions someone thought to write.
+**Disadvantages**: A metric is shown only the mistakes someone thought to write, and each one is written and kept by hand.
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/measurement_harness/discriminating_cases/interface.py::BrokenBaselines](interface.py)
@@ -90,17 +101,17 @@
 
 ### discriminating-cases:mutation-testing
 
-<!-- esoi-base: solution_id=3cfab6e1 name=6813846c description=1a1c24c7 advantages=4c1bbfe2 disadvantages=ad78af2d -->
+<!-- esoi-base: solution_id=3cfab6e1 name=d5c093af description=47a83dcc advantages=33c7fdd3 disadvantages=a0fba440 -->
 
-**Solution id**: [discriminating-cases](#discriminating-cases) (Discriminating Cases)
+**Solution id**: [discriminating-cases](#discriminating-cases) (Discriminating cases)
 
-**Name**: Mutants of the selected implementation
+**Name**: Small changes made automatically
 
-**Description**: Changes the selected implementation automatically, one small mutation at a time, and counts the mutants the cases fail to catch.
+**Description**: The selected implementation is changed automatically, one small change at a time, and the metric is run on each changed form. The share it rates lower is its result, and each one it does not is a gap to examine.
 
-**Advantages**: Needs no hand-written naive implementations and finds gaps nobody thought to write.
+**Advantages**: Because the changes are generated, no one has to imagine the mistakes, and gaps are found across the whole implementation, including those no one thought of.
 
-**Disadvantages**: Slow on a large module, and many mutants behave the same as the original, which inflates the count of survivors.
+**Disadvantages**: Many small changes leave behaviour the same, so part of what the metric appears to miss is no fault at all and must be sorted out by a person. Running a metric once for every change is slow for a large implementation, and unaffordable for a metric that spends money.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -108,20 +119,45 @@
 
 ### metric-case-discrimination
 
-<!-- esoi-base: name=8b69b0e4 purpose=dc6fd994 record=4f871f87 solution_ids=3cfab6e1 parent_metric_ids=c6bc4732 -->
+<!-- esoi-base: name=2bf84e1f purpose=3b48ab6f record=30d50b6d limitations=ebccd079 cascading_conditionals=9ae159ef expiration=4c69ba0d solution_ids=3cfab6e1 parent_metric_ids=c6bc4732 cascading_conditionals_instruction=687c5ab2 cascading_conditionals_pass=24335ce3 cascading_conditionals_when=e2beb379 -->
 
-**Name**: Case discrimination
+**Name**: Metric discrimination
 
-**Purpose**: Share of solutions with a single implementation whose naive baselines all fail the cases. One test proves each baseline fails its cases; the share itself is not reported by a run.
+**Purpose**: Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 
-**Record**: The share of invariant solutions whose naive baselines all fail the cases, counted by the proof that each baseline fails.
+**Record**: The average share of deliberately worse implementations that a metric rates below the implementation they were made from, over all metrics evaluated.
+
+**Limitations**: It sees only the kinds of worse that someone thought to make, so a metric can pass and still miss a fault no one imagined. It cannot see whether a metric rewards the right thing, only that it does not reward everything. A deliberately worse implementation may be cruder than the mistakes that truly occur.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- baselines [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: Each naive implementation kept beside a metric's cases is measured by that metric at no cost. Today this runs as a test of the project, and the share is not yet kept as a result.
+  - **Pass**: Every naive implementation is rated lower.
+  - **When**: After the idea tier passes, and each time the implementation changes.
+- one-metric [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction**: One real metric measures implementations made worse in ways that truly occurred, drawn from the mistakes corrected in its solution's own history.
+  - **Pass**: Every one is rated lower.
+  - **When**: After the baselines pass.
+- thirty-metrics [sample=sample:30 | real=yes | gate=all-pass | tier=4]
+  - **Instruction**: Thirty metrics across five or more diverse projects are shown worse implementations in the same way, stopping at the first metric that rates one no lower.
+  - **Pass**: Every metric rates every worse implementation lower.
+  - **When**: After one metric passes.
+- in-use [sample=sample:30 | real=yes | tier=final]
+  - **Instruction**: Mistakes that reached real use are traced back to the metric in force at the time; each one that the metric had rated no lower counts against it, and improves it.
+  - **When**: As mistakes are found in real use. No separate run is needed.
+
+**Expiration**: Results expire for a metric when its cases or its scoring change; a tier's result otherwise stands.
 
 **Solution ids**:
-- [discriminating-cases](#discriminating-cases) (Discriminating Cases)
+- [discriminating-cases](#discriminating-cases) (Discriminating cases)
 
 **Parent metric ids**:
-- [metric-provenance-completeness](../RECORDS.md#metric-provenance-completeness) (Provenance completeness)
+- [metric-provenance-completeness](../RECORDS.md#metric-provenance-completeness) (Measurement fidelity)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals, Command, Run policy ids.
+> Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.

@@ -8,19 +8,19 @@ An arrow runs from the solution that provides to the solution that builds on it;
 
 ```mermaid
 flowchart LR
-    s0["Implementation Leaderboard<br/><i>leaderboard</i>"]
-    s1["Measurement Harness<br/><i>measurement-harness</i>"]
-    s2["Promote the Winner<br/><i>promote-the-winner</i>"]
-    s3["When Metrics Are Run<br/><i>when-metrics-are-run</i>"]
-    s4["Discriminating Cases<br/><i>discriminating-cases</i>"]
-    s5["Know What a Result Measures<br/><i>know-what-a-result-measures</i>"]
-    s6["Grade Public Evidence<br/><i>public-evidence</i>"]
-    s0 -->|"A verdict per solution and a ranked board"| s1
-    s0 -->|"A verdict per solution and a ranked board"| s2
-    s0 -->|"A verdict per solution and a ranked board"| s6
-    s1 -->|"A results row per run"| s2
-    s3 -->|"A row per run in the results log with the commit and the hash of the cases; the strict check's verdict"| s1
-    s4 -->|"A pass or fail per baseline"| s1
-    s5 -->|"Stale or current for the row, the reason naming the changed file and its owner, and the files that were ignored with their owners"| s3
-    s6 -->|"Dict(Tuple(str, str), Estimate)"| s3
+    s0["Cascading comparison<br/><i>leaderboard</i>"]
+    s1["Real measurement<br/><i>measurement-harness</i>"]
+    s2["Automatic promotion<br/><i>promote-the-winner</i>"]
+    s3["Measurement policy<br/><i>when-metrics-are-run</i>"]
+    s4["Discriminating cases<br/><i>discriminating-cases</i>"]
+    s5["Result currency<br/><i>know-what-a-result-measures</i>"]
+    s6["Public evidence<br/><i>public-evidence</i>"]
+    s0 -->|"For each solution: the implementation determined best, how certain its lead is, where each implementation stands at each tier, and the next tier worth running"| s1
+    s0 -->|"For each solution: the implementation determined best, how certain its lead is, where each implementation stands at each tier, and the next tier worth running"| s2
+    s0 -->|"For each solution: the implementation determined best, how certain its lead is, where each implementation stands at each tier, and the next tier worth running"| s6
+    s1 -->|"One result for each run, kept with what produced it, and the outcome of each case"| s2
+    s3 -->|"For a proposed run: whether it may proceed, and the reason where it is declined. For results already kept: which no longer describe their implementation, and which of those are worth renewing"| s1
+    s4 -->|"For each worse implementation, whether the metric rated it lower"| s1
+    s5 -->|"For each result: current or overtaken, the reason naming what changed and which part owns it, and what changed that was judged not to bear on the result"| s3
+    s6 -->|"For each candidate and dimension: a grade from A to D, the concerns raised, and the one measurement of one's own that would settle the question. Candidates can be ordered by dimension and compared with one's own results"| s3
 ```

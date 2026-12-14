@@ -8,107 +8,121 @@
 
 ### leaderboard
 
-<!-- esoi-base: name=96c067ca description=e901333c purpose=e847c465 approach=9771a120 out_of_scope=00543c49 measures_of_success=27283e7f milestones=dfa3efcc knowledge=5aab996e parameters=510c285e inputs=81e5d423 outputs=d85f2f3c effects=903ea500 usage_notes=832ef4a6 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 delegates_to=cbb371be change_driver=fdf9ba08 -->
+<!-- esoi-base: name=742d2e72 description=603558b4 purpose=2c36fc25 approach=06c5fec4 application_question=09f1f063 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=2e4adcd9 knowledge=e73f57d9 tags=883c14b3 parameters=fcfd57e7 inputs=7f857fb3 outputs=f3883738 effects=844bf4ec usage_notes=1099d32a problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e delegates_to=cbb371be change_driver=fdf9ba08 ideal_ids_limitations=8dca809f -->
 
-> Chosen now: [Margin leaderboard](#leaderboardmargin-leaderboard) (it is the one selected). The metric's leader is `live_leaderboard`.
+> Chosen now: [Highest result, with exact tests of its lead](#leaderboardmargin-leaderboard) (it is the one selected). The metric's leader is `live_leaderboard`.
 
-**Name**: Implementation Leaderboard
+**Name**: Cascading comparison
 
-**Description**: Turns recorded results into an honest verdict on which implementation is best, and says so plainly when the result is a tie or the evidence is not comparable.
+**Description**: No one knows beforehand which implementation is best, so the implementations of each solution are compared on its one authoritative metric, and the comparison determines the best. The metric is run as cascading tiers, from an idea rated before anything is built to the most objective measure available, so many alternatives are explored at little cost and only those that pass are measured further. The implementation with the highest result at the latest tier run is determined best, so a new solution uses the best it has without waiting for certainty. Each determination states how certain it is, and a metric may require a greater lead before what many depend on is replaced. Only results produced under the same conditions are compared, and repeated measurements count together. A metric is itself an implementation that is compared and improved: the intent owner rates whether it represents what they value, on a scale whose every value is defined, and a person's judgement is kept apart from an AI's and overrides it.
 
-**Purpose**: Decide from recorded results which implementation is best, or whether they tie.
+**Purpose**: Determine the best implementation of each solution by its metric.
 
-**Approach**: Compare the recorded scores of the implementations on the same cases and call a winner only when the gap is beyond the noise.
+**Approach**: Compare the implementations of each solution on its authoritative metric through tiers of rising cost and fidelity, and determine as best the one with the highest result at the latest tier run, stating how certain its lead is.
 
-**Out of scope**: Running; switching the selection.
+**Application question**: How will your metric determine which implementation is best?
 
-**Measures of success**: Its verdicts match known rankings on pinned cases and never call a tie a win. Standing conditions: A win is called only outside the noise margin; ties, losses and unmeasured arms are labelled as such; comparison-only arms are never rivals.
+**Out of scope**: The results themselves; this solution compares the results it is given and produces none. It's also not a judgement beyond the metric: what the metric does not weigh, the comparison does not see, and a determination puts nothing into use.
 
-**Milestones**: 1. Ranking correctness: the verdict matches the known right verdict on every pinned result set, ties and different case sets included. [met: 2026-10-26]
+**Measures of success**: The share of determinations that match the choice of an intent owner with full knowledge of the same results.
+
+**Milestones**:
+1. Every prepared comparison with a known right determination is determined rightly, at no cost. [met: 2026-10-26]
+2. For one real solution with two or more implementations, the determination matches the choice its intent owner makes from the same results.
+3. Across 30 comparisons in 5 diverse real solutions, determinations match the intent owner's choice more often than the best available baseline way of choosing, and each mismatch has improved the comparison or the metric it exposed.
+4. Human intent owners of 5 intents would have chosen the same for their own solutions.
 
 **Knowledge**:
-- Statistical noise in small judged samples. *(best guess; the solution's knowledge field of leaderboard, migrated 2026-11-08)* <!-- k-leaderboard-1 -->
-- cost and token accounting. *(best guess; the solution's knowledge field of leaderboard, migrated 2026-11-08)* <!-- k-leaderboard-2 -->
-- Pareto comparison of quality and cost. *(best guess; the solution's knowledge field of leaderboard, migrated 2026-11-08)* <!-- k-leaderboard-3 -->
-- A cascading conditional's own text (instruction, rating, pass, when) does not fit the one-cell bracket form (prose can hold `` > ``, `` | `` or ``]``), so it is stored beside it, one JSON cell per field from stage name to text, the same shape as any other edge field. *(best guess; the author's build, 2026-12-13 (cascade_stages.TEXT_FIELDS, edges.py))* <!-- k-leaderboard-4 -->
+- A small sample says little, and an interval around a rate shows how little, so every result is shown with the range it could truly lie in. *(theory; Wilson, Probable Inference, the Law of Succession, and Statistical Inference, 1927)* <!-- k-leaderboard-1 -->
+- When two implementations are measured on the same cases, only the cases on which they differ say which is better. *(theory; McNemar, Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages, 1947)* <!-- k-leaderboard-2 -->
+- Comparing many alternatives produces a significant lead by chance unless the comparison accounts for how many were looked at. *(theory; Holm, A Simple Sequentially Rejective Multiple Test Procedure, 1979)* <!-- k-leaderboard-3 -->
+- Those who depend on a solution use the implementation with the highest result on the latest tier ever run, so a new solution uses the best it has without waiting for certainty. *(assumption; Chosen by the author; principle 10 in the skill)* <!-- k-leaderboard-4 -->
+- A rating is a measurement only when the meaning of every rating value is specified, and the first tier represents the preference of the intent owner. *(assumption; Chosen by the author; principles 4 and 10 in the skill)* <!-- k-leaderboard-5 -->
 
-**Parameters**: Noise margin and spend tolerance per component.
+**Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Inputs**: The results log.
+**Parameters**: For a project or one solution: the level of significance, the fewest shared cases a significant lead needs, a tier the best must have reached, and whether a lead must be significant to replace the selected implementation. A tier of a metric may state the lead it requires.
 
-**Outputs**: A verdict per solution and a ranked board.
+**Inputs**: The kept results of each implementation, the tiers of the solution's metric, and the intent owner's ratings of ideas.
 
-**Effects**: None.
+**Outputs**: For each solution: the implementation determined best, how certain its lead is, where each implementation stands at each tier, and the next tier worth running.
 
-**Usage notes**: The check requires the selected implementation to be the winner or a declared tie with a reason.
+**Effects**: Reads results and changes no selection. An intent owner's rating of an idea is kept with the results, and a table of the evidence is written into a page when asked.
+
+**Usage notes**: `esoi leaderboard` shows the determination for each solution; `esoi cascade SOLUTION` shows its metric's tiers and the next one worth running; `esoi check` reports a selected implementation that is not the one determined best.
 
 **Problem ids**:
-- [prob-any-lead-replaces-the-selected-arm](../RECORDS.md#prob-any-lead-replaces-the-selected-arm) (Any lead replaces the selected arm)
+- [prob-any-lead-replaces-the-selected-arm](../RECORDS.md#prob-any-lead-replaces-the-selected-arm) (Selection follows any lead)
 - [prob-best-alternative-unknown](../../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
-- [prob-measurements-untrusted](../RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
-- [prob-one-run-decides-a-ranking](../RECORDS.md#prob-one-run-decides-a-ranking) (One run decides a ranking)
-- [prob-simulated-arm-false-loss](../RECORDS.md#prob-simulated-arm-false-loss) (Simulated arm shows a false loss)
+- [prob-measurements-untrusted](../RECORDS.md#prob-measurements-untrusted) (Results untrusted)
+- [prob-one-run-decides-a-ranking](../RECORDS.md#prob-one-run-decides-a-ranking) (One measurement decides)
+- [prob-simulated-arm-false-loss](../RECORDS.md#prob-simulated-arm-false-loss) (Simulation compared as real)
 
 **Ideal ids**:
-- [ideal-metric-chosen-defaults](../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+- [ideal-metric-chosen-defaults](../RECORDS.md#ideal-metric-chosen-defaults) (Humble selection)
 - [ideal-trustworthy-evidence](../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
-- [ideal-best-available-implementation](../RECORDS.md#ideal-best-available-implementation) (Best available implementation)
+- [ideal-best-available-implementation](../RECORDS.md#ideal-best-available-implementation) (Realized improvement)
+  - **Limitations**: Whether the implementation determined best comes into use is outside the measurement, which ends at the determination.
 
 **Metric ids**:
-- [metric-ranking-correctness](#metric-ranking-correctness) (Ranking correctness)
+- [metric-ranking-correctness](#metric-ranking-correctness) (Determination accuracy)
 
 **Interface name**: Leaderboarding
 
 **Implementations**:
-- [margin-leaderboard](#leaderboardmargin-leaderboard) (Margin leaderboard)
-- [posterior-ranking](#leaderboardposterior-ranking) (Probability each arm is best)
+- [margin-leaderboard](#leaderboardmargin-leaderboard) (Highest result, with exact tests of its lead)
+- [posterior-ranking](#leaderboardposterior-ranking) (Probability each is best)
 
-**Selected**: [margin-leaderboard](#leaderboardmargin-leaderboard) (Margin leaderboard)
+**Selected**: [margin-leaderboard](#leaderboardmargin-leaderboard) (Highest result, with exact tests of its lead)
+
+**Authoritative metric id**: [metric-ranking-correctness](#metric-ranking-correctness) (Determination accuracy)
 
 **Delegates to**:
-- [measurement-harness](../measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
-- [promote-the-winner](../promote_the_winner/RECORDS.md#promote-the-winner) (Promote the Winner)
+- [measurement-harness](../measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
+- [promote-the-winner](../promote_the_winner/RECORDS.md#promote-the-winner) (Automatic promotion)
 
 **Change driver**: ML task accuracy
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### leaderboard:margin-leaderboard
 
-<!-- esoi-base: solution_id=6a86dd61 name=64ce9cbd description=e82b1925 advantages=06be1a48 disadvantages=de69e281 artifacts=30df9a69 -->
+<!-- esoi-base: solution_id=6a86dd61 name=9943a19a description=740296b4 advantages=6cc05b1a disadvantages=835e929b artifacts=64a2538d -->
 
-**Solution id**: [leaderboard](#leaderboard) (Implementation Leaderboard)
+**Solution id**: [leaderboard](#leaderboard) (Cascading comparison)
 
-**Name**: Margin leaderboard
+**Name**: Highest result, with exact tests of its lead
 
-**Description**: Compares the result of each implementation on the same case hash (the pool of its repeated runs of the same code on those cases, else its latest run), calls a win only beyond a pass-rate margin or spend tolerance, and labels ties, losses, unmeasured and comparison-only arms.
+**Description**: The implementation with the highest result at the latest tier run is determined best, and the certainty of its lead is stated through exact statistical tests on the cases two implementations share: a paired test where the outcome of each case is kept, a test on totals where it is not, and a labelled best guess where no test is possible. Repeated measurements of one implementation on the same cases are pooled, results on unlike cases are never compared, and a metric may require a significant lead, on the whole or on the part of its cases that matters most, before the selected implementation is replaced. Ideas are compared before they are built, through the intent owner's ratings on a scale whose every value is defined. A metric's own fitness is rated in the same way. Metrics compared as solutions within an intent hierarchy of their own are expected of it and not yet built.
 
-**Advantages**: Honest about noise; one ranking reused by the check. Selected because: the only implementation built; its cases pin the behaviour any rival must keep
+**Advantages**: Because the highest result is used whether or not its lead is certain, a solution always runs the best it has, and no arbitrary margin delays an improvement. Because each test is exact and small enough to verify by hand, a stated certainty can be trusted at the small samples that early tiers afford. Because certainty is stated and not imposed, each solution decides how much it requires.
 
-**Disadvantages**: Fixed margins are a rough stand-in for proper confidence intervals.
+**Disadvantages**: A test of whether a lead is significant says less than how likely each implementation is to be best, so close alternatives remain a best guess until more cases are measured. Its tests need cases that pass or fail, or paired scores, and say nothing for a result kept as a single figure. An implementation measured on other cases stays uncompared.
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/leaderboard/interface.py::MarginLeaderboard](interface.py)
+- $ esoi leaderboard | shows the determination for each solution
+- $ esoi cascade | shows a metric's tiers and the next one worth running
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### leaderboard:posterior-ranking
 
-<!-- esoi-base: solution_id=6a86dd61 name=d96d2457 description=f747462b advantages=8486c3d1 disadvantages=bebdad99 -->
+<!-- esoi-base: solution_id=6a86dd61 name=709603b8 description=d4249b03 advantages=32a6d47b disadvantages=d2e398ed -->
 
-**Solution id**: [leaderboard](#leaderboard) (Implementation Leaderboard)
+**Solution id**: [leaderboard](#leaderboard) (Cascading comparison)
 
-**Name**: Probability each arm is best
+**Name**: Probability each is best
 
-**Description**: Ranks the arms by the probability, given their per-case results, that each is the best, instead of calling a winner past a margin.
+**Description**: From the outcome of each case, the probability that each implementation is the best of those compared is estimated, and the one most likely to be best is determined best. The probabilities are updated as each tier adds cases, so what early tiers showed carries into later ones, and how much the probabilities could still change says what further measurement is worth.
 
-**Advantages**: Says how likely each arm is to be best, and is informative at small samples.
+**Advantages**: Because it states how likely each implementation is to be best, it informs a choice at the small samples where a test of significance says only not yet. Because the probabilities show what further measurement could change, it also says when measuring more is worthwhile.
 
-**Disadvantages**: Needs a prior that has to be justified, and a probability is harder to read than a verdict.
+**Disadvantages**: It needs a prior belief about each implementation, which must be justified and can decide the outcome when cases are few. A probability asks more of a reader than a verdict does. It costs more to compute, and to verify by hand.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -116,29 +130,48 @@
 
 ### metric-ranking-correctness
 
-<!-- esoi-base: name=cf8460da purpose=09f8955e record=70dd2096 solution_ids=6a86dd61 command=7cf24453 parent_metric_ids=f5678275 run_policy_ids=a8083038 -->
+<!-- esoi-base: name=757f036a purpose=6f6b5607 record=2b12284a limitations=16df78c5 cascading_conditionals=06b783e7 expiration=bd451f12 solution_ids=6a86dd61 command=7cf24453 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=c5065b3a cascading_conditionals_pass=76f75ed1 cascading_conditionals_when=f21dc04b -->
 
-**Name**: Ranking correctness
+**Name**: Determination accuracy
 
-**Purpose**: Share of pinned result sets where the leaderboard's verdict matches the known right verdict, including ties and different case sets.
+**Purpose**: Ensures the implementation determined best is the one the intent owner would choose with full knowledge of the same results.
 
-**Record**: The share of pinned result sets where the leaderboard's verdict matches the known right verdict, per run of the ranking cases.
+**Record**: The share of comparisons in which the implementation determined best, and the certainty stated for its lead, match the choice of an intent owner who knows how each result was produced, over all comparisons evaluated.
+
+**Limitations**: The intent owner's choice is itself a judgement, and a mismatch may reveal a metric that lacks a factor more than a fault in the comparison. A prepared comparison has a right answer by construction, which a real one lacks. Alternatives that were never measured are not seen.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- cases [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: Prepared sets of results whose right determination is known by construction are compared at no cost, including ties, results on unlike cases, repeated measurements, simulated results and required leads.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes, and each time the implementation changes.
+- one-solution [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction**: The kept results of one real solution with two or more implementations are compared, and its intent owner, shown the same results and how each was produced, says which implementation they would choose and how sure they are.
+  - **Pass**: The determination matches the intent owner's choice.
+  - **When**: After the cases pass.
+- thirty-comparisons [sample=sample:30 | real=yes | gate=all-pass | tier=4]
+  - **Instruction**: Thirty comparisons across five or more diverse real solutions are judged in the same way, an AI acting as intent owner from each intent's specification where no person is available, stopping at the first mismatch.
+  - **Pass**: All match.
+  - **When**: After one solution passes.
+- owners [sample=sample:30 | real=yes | tier=final | by=human]
+  - **Instruction**: Human intent owners of five or more intents are shown the determinations made for their own solutions and say whether they would have chosen the same; each mismatch is traced to the comparison or to the metric, and improves the one at fault.
+  - **When**: After thirty comparisons pass.
+
+**Expiration**: Results expire when how implementations are compared changes; a tier's result otherwise stands.
 
 **Solution ids**:
-- [leaderboard](#leaderboard) (Implementation Leaderboard)
+- [leaderboard](#leaderboard) (Cascading comparison)
 
 **Command**: esoi run rank_implementations --impl live_leaderboard
 
 **Parent metric ids**:
-- [metric-provenance-completeness](../measurement_harness/RECORDS.md#metric-provenance-completeness) (Provenance completeness)
-- [metric-check-dependability](../../structure/structure_check/RECORDS.md#metric-check-dependability) (Check dependability)
-- [metric-review-coverage](../../understanding/review_tracker/RECORDS.md#metric-review-coverage) (Review coverage)
-- [metric-promotion-correctness](../promote_the_winner/RECORDS.md#metric-promotion-correctness) (Promotion correctness)
-- [metric-public-evidence](../when_metrics_are_run/public_evidence/RECORDS.md#metric-public-evidence) (Public evidence graded)
+- [metric-intent-owner-value-efficiency](../../RECORDS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
 
 **Run policy ids**:
-- [when-metrics-are-run](../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
-
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals.

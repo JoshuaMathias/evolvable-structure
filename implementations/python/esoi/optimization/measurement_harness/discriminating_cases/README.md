@@ -1,36 +1,36 @@
-# Discriminating Cases
+# Discriminating cases
 
-**Purpose:** Prove that a solution's cases can tell a sound implementation from a naive one, even when only one implementation exists.
+**Purpose:** Show that a metric can tell a better implementation from a worse one.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [Measurement Harness](../README.md) > Discriminating Cases
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [Real measurement](../README.md) > Discriminating cases
 
-Part of [Measurement Harness](../README.md)
+Part of [Real measurement](../README.md)
 
-## Discriminating Cases (`discriminating-cases`)
+## Discriminating cases (`discriminating-cases`)
 
-- Out of scope: Inventing rivals that exist only to lose a comparison.
+- Out of scope: Whether a metric values what the intent owner values; a metric can tell worse from better and still reward the wrong thing. It's also not a source of alternatives: an implementation made worse on purpose is never a candidate for use.
 - Entry call: `esoi.run("discriminating-cases", '.')`
-- Selected implementation: Broken baselines (`broken-baselines`)
-- Metric: Case discrimination
+- Selected implementation: Naive implementations kept beside the cases (`broken-baselines`)
+- Metric: Metric discrimination
 - Implemented by: [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/interface.py`](interface.py)
 
-### Top implementations of Discriminating Cases
+### Top implementations of Discriminating cases
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Case discrimination. Share of solutions with a single implementation whose naive baselines all fail the cases.
+**How it is scored:** Metric discrimination. Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Broken baselines | `discriminating-cases:broken-baselines` | Each solution with a single implementation keeps naive implementations in its `broken/` folder, and one test proves each fails the cases. | [`interface.py`](interface.py) | selected |
-| Mutants of the selected implementation | `discriminating-cases:mutation-testing` | Changes the selected implementation automatically, one small mutation at a time, and counts the mutants the cases fail to catch. | no code yet |  |
+| Naive implementations kept beside the cases | `discriminating-cases:broken-baselines` | Beside the cases of each metric, the project keeps a few implementations that are wrong in the ways a first attempt would be, and a test at no cost shows that the metric fails each of them. They are written by whoever knows what the solution must not get wrong, and they stay as a lasting statement of what the metric is relied on to notice. | [`interface.py`](interface.py) | selected |
+| Small changes made automatically | `discriminating-cases:mutation-testing` | The selected implementation is changed automatically, one small change at a time, and the metric is run on each changed form. The share it rates lower is its result, and each one it does not is a gap to examine. | no code yet |  |
 
 ## Metrics
 
-- Case discrimination (`metric-case-discrimination`): Share of solutions with a single implementation whose naive baselines all fail the cases. One test proves each baseline fails its cases; the share itself is not reported by a run.
+- Metric discrimination (`metric-case-discrimination`): Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 
 ## Where to go next
 

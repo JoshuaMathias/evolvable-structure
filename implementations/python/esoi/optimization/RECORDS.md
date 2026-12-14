@@ -42,255 +42,294 @@
 
 ### prob-measurements-untrusted
 
-<!-- esoi-base: name=316b52a6 description=a20608f0 who_has_it=1833f62f significance=46037d26 impediment=50e17314 workarounds=262416d2 solution_ids=c107081b ideal_ids=d27fc6ad parent_problem_ids=aae851f8 -->
+<!-- esoi-base: name=53f6819a description=a3b2d8d1 who_has_it=404c4feb significance=a2f9de06 impediment=ea8bec9f constraints=080a265f workarounds=d8275942 solution_ids=d2d12c10 ideal_ids=bb0687e8 parent_problem_ids=aae851f8 -->
 
-**Name**: Measurements untrusted
+**Name**: Results untrusted
 
-**Description**: A number recorded on uncommitted code, on a different case set, typed by hand, or copied into prose that goes stale looks like evidence but cannot be reproduced. Two numbers from different conditions get compared as if they were alike.
+**Description**: A reported result cannot be relied on to describe the implementation it is used to judge, because what produced it is unknown, cannot be produced again, or differs from what it is compared with.
 
-**Who has it**: Anyone deciding from a result: reviewers, Joshua, the selection itself.
+**Who has it**: Intent owners, and all who choose or improve an implementation by its metric.
 
-**Significance**: A wrong number leads to the wrong default, and once people notice untrustworthy numbers they stop reading metrics and go back to reading code.
+**Significance**: On one extreme, a result that deserves no trust decides which implementation is used; on the other extreme, sound results are doubted, and every decision returns to personal judgement and the review of implementations.
 
-**Impediment**: Provenance needs discipline every single time, several agents edit the same working copy at once, and noise makes small differences look real.
+**Impediment**: A number carries no trace of what produced it, keeping that trace costs effort each time something is measured, and chance makes small differences appear real.
 
-**Workarounds**: Experiment trackers (MLflow, Weights and Biases), CI artifacts, lab notebooks, statistical significance tests.
+**Constraints**: Keep with each result what produced it, so that anyone can produce it again. Compare only results produced under the same conditions. State how certain a difference is. Cost less effort than the trust returns.
+
+**Workarounds**: Repeating a measurement, keeping a notebook of experiments, tests of statistical significance, and review by a second person.
 
 **Solution ids**:
-- [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
-- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
-- [discriminating-cases](measurement_harness/discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating Cases)
+- [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
+- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 - [structure-check](../structure/structure_check/RECORDS.md#structure-check) (Structure Check)
-- [keep-metric-record](keep_metric_record/RECORDS.md#keep-metric-record) (Keep a Metric Record)
-- [public-evidence](when_metrics_are_run/public_evidence/RECORDS.md#public-evidence) (Grade Public Evidence)
+- [public-evidence](when_metrics_are_run/public_evidence/RECORDS.md#public-evidence) (Public evidence)
 - [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
 
 **Ideal ids**:
 - [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
-- [ideal-faithful-measurement](#ideal-faithful-measurement) (Faithful measurement)
 
 **Parent problem ids**:
 - [prob-best-alternative-unknown](../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-simulated-arm-false-loss
 
-<!-- esoi-base: name=997b88fc description=8e850390 who_has_it=33e1ca79 significance=28c4941b impediment=979888fd workarounds=7bb93419 solution_ids=a247d845 ideal_ids=f7567552 parent_problem_ids=97efeebd -->
+<!-- esoi-base: name=750123cb description=3ece099f who_has_it=4ec8d8eb significance=38a16860 impediment=20615cd0 constraints=824cfc3a workarounds=7114b11f solution_ids=a247d845 ideal_ids=f7567552 parent_problem_ids=97efeebd -->
 
-**Name**: Simulated arm shows a false loss
+**Name**: Simulation compared as real
 
-**Description**: An arm that meters a deterministic stand-in for a model counts the calls a real model would make at no cost. It is recorded with an unknown model and cost, so the harness skips it as paid and the ranking rates a free rival cheaper than a cost that is merely unknown, reporting a loss that is not real.
+**Description**: A result from simulation and a result from real operation are compared as if alike, so what a simulation cannot show, such as real cost, is counted as a difference between implementations.
 
-**Who has it**: Maintainers of a project whose evaluations run offline stand-ins beside paid model arms.
+**Who has it**: Intent owners, and those who improve implementations through the early, low-cost tiers of a metric.
 
-**Significance**: A false loss sends a person to fix a selection that is right, and a skipped arm leaves its result stale.
+**Significance**: On one extreme, effort goes to correcting a selection that was right, or a sound implementation is passed over; on the other extreme, simulation is avoided and every comparison waits for costly real measurement.
 
-**Impediment**: A missing price looks the same for a free stand-in and for a paid model whose price was not entered, so being free cannot be inferred from the cost alone; the arm has to declare itself.
+**Impediment**: A simulated result and a real one have the same form, and what a simulation leaves unknown looks the same as what was not measured.
 
-**Workarounds**: Listing the arm as paid in configuration, or recording a zero cost by hand.
+**Constraints**: Make each result declare whether it was simulated. Treat what is unknown as unknown, and not as a value. Keep simulation available wherever it lowers the cost of learning.
+
+**Workarounds**: Labelling results by hand, and repeating every comparison in real operation.
 
 **Solution ids**:
-- [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
-- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
+- [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
+- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 
 **Ideal ids**:
 - [ideal-faithful-measurement](#ideal-faithful-measurement) (Faithful measurement)
 - [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 **Parent problem ids**:
-- [prob-measurements-untrusted](#prob-measurements-untrusted) (Measurements untrusted)
+- [prob-measurements-untrusted](#prob-measurements-untrusted) (Results untrusted)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-one-run-decides-a-ranking
 
-<!-- esoi-base: name=14140afa description=f54321c5 who_has_it=95600cda significance=99ba6cac impediment=0ad9a0b5 workarounds=6d44a631 solution_ids=6a86dd61 ideal_ids=bb0687e8 parent_problem_ids=97efeebd -->
+<!-- esoi-base: name=04866742 description=ba06c7e7 who_has_it=93e234e3 significance=3c71aafb impediment=6d93c51f constraints=00aecc8f workarounds=54754a62 solution_ids=6a86dd61 ideal_ids=bb0687e8 parent_problem_ids=97efeebd -->
 
-**Name**: One run decides a ranking
+**Name**: One measurement decides
 
-**Description**: An arm that is run again and again has several results on the same cases and the same code, and the ranking reads only the newest, so a lucky or unlucky last run decides which arm leads and a record of the repeats changes nothing.
+**Description**: A single measurement decides which implementation is best, although repeated measurements of the same implementation differ by chance.
 
-**Who has it**: Anyone whose selection rests on repeated runs of the arms: the check, the promotion and the cascade.
+**Who has it**: Intent owners, and those who depend on a solution whose implementations vary in what they produce.
 
-**Significance**: A model-calling arm passes a different number of cases on each run, so the newest run alone picks the leader by noise, and a consumer's own metric that pools its repeats then disagrees with the library's check.
+**Significance**: On one extreme, the implementation in use changes with the luck of the latest measurement; on the other extreme, measurement is repeated far beyond what the decision is worth.
 
-**Impediment**: Only runs of the same code on the same cases are repeats, so the pool has to leave out a run of other code and a run on uncommitted code, and one pooled result must still compare with an arm run once.
+**Impediment**: Each measurement appears complete in itself, the latest seems the most relevant, and repeating a measurement costs as much as making it.
 
-**Workarounds**: A waiver on each disagreement naming the pending decision; a consumer's own pooling that the library's check does not see.
+**Constraints**: Combine repeated measurements of the same implementation under the same conditions into one result. Exclude measurements of anything that has since changed. Keep an implementation measured once comparable with one measured many times.
+
+**Workarounds**: Averaging several measurements by hand, and choosing a larger sample.
 
 **Solution ids**:
-- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
+- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 
 **Ideal ids**:
 - [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 **Parent problem ids**:
-- [prob-measurements-untrusted](#prob-measurements-untrusted) (Measurements untrusted)
+- [prob-measurements-untrusted](#prob-measurements-untrusted) (Results untrusted)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-any-lead-replaces-the-selected-arm
 
-<!-- esoi-base: name=b69a8d28 description=4996c841 who_has_it=ae210d3f significance=b20d986b impediment=d866531c workarounds=73653564 solution_ids=6a86dd61 ideal_ids=bb0687e8 parent_problem_ids=97efeebd -->
+<!-- esoi-base: name=61420b41 description=4c7147e1 who_has_it=69a79333 significance=b6a9c81d impediment=84aa8615 constraints=1df7b2ef workarounds=5e8befb2 solution_ids=6a86dd61 ideal_ids=9c0ce18c parent_problem_ids=97efeebd -->
 
-**Name**: Any lead replaces the selected arm
+**Name**: Selection follows any lead
 
-**Description**: The cascade ranks arms by the pooled score alone, so an arm one case ahead of the selected one replaces it even when that lead is within noise and the selected arm is cheaper, and a metric cannot say what lead is enough, for the whole metric or for a part of its cases.
+**Description**: The selected implementation is replaced on any lead, whether or not the lead is beyond chance or worth what the change costs those who depend on the solution.
 
-**Who has it**: Anyone whose metric separates arms that are close on accuracy but differ in cost or time: the check, the promotion and a consumer's own selection rule.
+**Who has it**: Those who depend on a solution, and intent owners whose metric weighs more than one factor.
 
-**Significance**: Switching on noise flips the selection back and forth between runs and pays more for no shown gain, while a consumer that writes its own rule for significance and cost tie-breaks then disagrees with the library's check and needs a waiver.
+**Significance**: On one extreme, the selection changes back and forth with chance, and each change costs those who depend on it for no shown gain; on the other extreme, a demand for certainty keeps a better implementation out of use.
 
-**Impediment**: A lead has to be judged on the pooled counts of repeated runs, per part of the cases when one part matters most, and the arms it does not separate need a rule of their own (cheaper per case, else the selected arm stays), all in the cascade grammar the records already use.
+**Impediment**: How much lead is enough differs with what a solution's dependents risk, with which part of a metric matters most, and with how the implementations compare on everything else the intent owner values.
 
-**Workarounds**: A waiver on each disagreement naming the pending decision; a consumer's own stage rule that the library's check does not see; the switching policy in the configuration (one alpha for a whole solution; not per stage or part).
+**Constraints**: Let each metric state the lead required to replace the selected implementation, for the whole metric or for the part that matters most. Use the best known implementation by default where no requirement is stated. Decide between implementations that a lead does not separate by the remaining factors the intent owner values, such as cost.
+
+**Workarounds**: A fixed margin, a person's approval of each change, and tests of statistical significance.
 
 **Solution ids**:
-- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
+- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 
 **Ideal ids**:
+- [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Humble selection)
 - [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 **Parent problem ids**:
-- [prob-measurements-untrusted](#prob-measurements-untrusted) (Measurements untrusted)
+- [prob-measurements-untrusted](#prob-measurements-untrusted) (Results untrusted)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-metric-measures-a-stand-in
 
-<!-- esoi-base: name=4bc5ce1f description=0f8a3ce5 who_has_it=b914153d significance=cd0e1f71 impediment=e6877d69 workarounds=52dcf1f1 solution_ids=05f1eae6 ideal_ids=f7567552 parent_problem_ids=aae851f8 -->
+<!-- esoi-base: name=4bc5ce1f description=175d0ac3 who_has_it=7e2167ea significance=bcca59f6 impediment=bec2e17b constraints=8c31e4a0 workarounds=b72dcdf1 solution_ids=0be57f73 ideal_ids=a7e324b5 parent_problem_ids=aae851f8 -->
 
 **Name**: Metric measures a stand-in
 
-**Description**: A metric scores a scripted judge, a mocked model or a canned answer instead of the real thing, so its number measures the plumbing around the thing and not the thing. A scripted judge that passes everything scores perfectly, and a decision built on the number has no evidence about the real thing behind it.
+**Description**: A metric's result does not move with what the intent owner values, because it measures a substitute that is easier to measure, or cannot tell a better implementation from a worse one.
 
-**Who has it**: Anyone choosing between alternatives by a metric, and the people who review the metric instead of the implementations.
+**Who has it**: Intent owners, and those who rely on a metric in place of reviewing implementations.
 
-**Significance**: Review by metric only works if the metric is real; a stand-in number looks like evidence and sends a person to adopt, or keep, the wrong implementation.
+**Significance**: On one extreme, a substitute is optimized faithfully while the real outcome stays the same or declines, and a high result hides it; on the other extreme, metrics are distrusted altogether, and a person reviews every implementation again.
 
-**Impediment**: A stand-in is the easy way to make a model-backed metric cheap, fast and repeatable, and a scripted run does test something real (the plumbing), so the number looks respectable.
+**Impediment**: The real thing is costly, slow or variable to measure, a substitute gives a quick and repeatable number, and the number alone does not show which of the two it came from.
 
-**Workarounds**: Declaring the arm SIMULATED so the harness does not rank it as paid; unit tests of the plumbing. Neither stops a stand-in from being a solution's only metric.
+**Constraints**: Measure the real thing, the problem solved in the wild, at the latest tier of every metric. Make evident which results came from a substitute. Show that a metric can fail before it is relied on. Leverage substitutes where they lower the cost of early tiers.
+
+**Workarounds**: Trials in real conditions, comparing a metric with later outcomes, and review by those who use the result.
 
 **Solution ids**:
-- [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
+- [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
+- [discriminating-cases](measurement_harness/discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating cases)
 - [structure-check](../structure/structure_check/RECORDS.md#structure-check) (Structure Check)
 
 **Ideal ids**:
 - [ideal-faithful-measurement](#ideal-faithful-measurement) (Faithful measurement)
-- [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 **Parent problem ids**:
 - [prob-best-alternative-unknown](../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
+
+### prob-improvement-unaccounted
+
+<!-- esoi-base: name=c54077a4 description=6d965c7d who_has_it=08ffb418 significance=ede2204e impediment=927c999e constraints=44aacf95 workarounds=d54c9319 solution_ids=afdb9271 ideal_ids=09e53d05 parent_problem_ids=38c8dced -->
+
+**Name**: Unaccounted improvement
+
+**Description**: Work to improve an implementation begins without knowing which priority it should serve, and ends without knowing what it changed in the metric it was meant to raise.
+
+**Who has it**: Intent owners, and the people and AI who improve implementations on their behalf.
+
+**Significance**: On one extreme, effort goes to what is not the priority; on the other extreme, work that left the metric unchanged, or lowered it, is reported as progress and built upon.
+
+**Impediment**: Whoever does the work is focused on the task at hand and is also the one who reports its outcome, and measuring before and after competes with the work for attention.
+
+**Constraints**: Give whoever does the work its next priority without further instruction. Take the measure of a change independently of whoever made it. Avoid holding the work back for the sake of measuring it.
+
+**Workarounds**: Status reports, review of completed work, and retrospectives.
+
+**Solution ids**:
+- [keep-metric-record](keep_metric_record/RECORDS.md#keep-metric-record) (Measured improvement)
+
+**Ideal ids**:
+- [ideal-best-available-implementation](#ideal-best-available-implementation) (Realized improvement)
+- [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
+
+**Parent problem ids**:
+- [prob-progress-waits-on-people](../RECORDS.md#prob-progress-waits-on-people) (Progress waits on people)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Ideals
 
 ### ideal-best-available-implementation
 
-<!-- esoi-base: name=4be344b0 principle=c2c979ce state_description=75afde8d hints_of_measurement=2f794523 problem_ids=b2c434e3 solution_ids=5406cb5c parent_ideal_ids=161e6357 -->
+<!-- esoi-base: name=562057f0 principle=ce3f59bf state_description=e46ba3fd hints_of_measurement=c48dbfbe problem_ids=31dfbc30 solution_ids=35a6a506 parent_ideal_ids=a7913531 -->
 
-**Name**: Best available implementation
+**Name**: Realized improvement
 
-**Principle**: A solution is served by the best implementation anyone can offer for its job, not by the one that was built first or is most familiar.
+**Principle**: A better alternative has value only once it is in use, and an improvement is real only once the metric shows it. What is best is sought across all known perspectives, resources and methods, and serves all who depend on the solution.
 
-**State description**: The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
+**State description**: I am at the tiller before dawn when the mate, who learned to sail on another coast, shows me a different way to set the foresail. I don't weigh it by how strange it looks. I read the log line, we reset the sail, and I read the line again: half a knot more, in the same wind. We keep it. I chalk both readings on the slate by the mast, where the next watch will see them without asking me. At first light I look astern, and the boats that follow our lantern have set their foresails the same way, though I sent no word. The harbor we were to reach by dusk is in sight a little after noon.
 
-**Hints of measurement**: Each selected implementation is the leader of its solution's leaderboard, the alternatives on that board include the ones outside evidence points to (public results graded before any paid run), and a better alternative that appears is measured and promoted rather than left unread.
+**Hints of measurement**: The time between a better alternative becoming known and all who depend on the solution benefiting from it declines, the share of completed work whose effect on its metric is known rises, and fewer selected implementations are later surpassed by an alternative that was knowable when they were selected.
 
 **Problem ids**:
 - [prob-best-alternative-unknown](../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
-- [prob-winner-not-adopted](promote_the_winner/RECORDS.md#prob-winner-not-adopted) (Winner not adopted)
+- [prob-winner-not-adopted](promote_the_winner/RECORDS.md#prob-winner-not-adopted) (Best implementation not in use)
+- [prob-improvement-unaccounted](#prob-improvement-unaccounted) (Unaccounted improvement)
 
 **Solution ids**:
 - [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
-- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
-- [promote-the-winner](promote_the_winner/RECORDS.md#promote-the-winner) (Promote the Winner)
-- [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
+- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
+- [promote-the-winner](promote_the_winner/RECORDS.md#promote-the-winner) (Automatic promotion)
+- [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
+- [keep-metric-record](keep_metric_record/RECORDS.md#keep-metric-record) (Measured improvement)
 
 **Parent ideal ids**:
-- [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+- [ideal-review-by-metric](../RECORDS.md#ideal-review-by-metric) (Optimized human value)
 
 ### ideal-metric-chosen-defaults
 
-<!-- esoi-base: name=4554c16e principle=543a7fa9 state_description=41fd8c67 hints_of_measurement=049f9392 problem_ids=fe211049 solution_ids=5406cb5c parent_ideal_ids=a7913531 -->
+<!-- esoi-base: name=00d0d8c0 principle=d77ba88d state_description=fa76d31f hints_of_measurement=26a2ea8b problem_ids=7dc6d688 solution_ids=5406cb5c parent_ideal_ids=a7913531 -->
 
-**Name**: Metric-chosen defaults
+**Name**: Humble selection
 
-**Principle**: The implementation that runs is the one the solution's authoritative metric ranks best.
+**Principle**: No one knows beforehand which implementation is best. The metric that a solution's intent owner chose determines it, and what the metric determines is what is used. Familiarity, authorship and effort already spent do not make an implementation better.
 
-**State description**: When an alternative measures better it becomes the default without debate; when results tie, the record says so and why the default was kept.
+**State description**: I carry my loaf into the village hall and set it on the long table among the others, each on a plain plate with no name beside it. I have baked this recipe for twenty years. The tasters come down the table holding the same card, the one we all agreed on before anyone lit an oven: crust, crumb, how it keeps until evening. When the cards are counted, the plate that wins is not mine. I taste it, and I understand at once. No one argues, and no one asks whose it is. By the next morning its recipe hangs beside every oven in the village, mine included, and I find I am glad to be kneading it. In the corner of the card there is a note in my handwriting about the crust, added for next year.
 
-**Hints of measurement**: Every selected implementation is the measured winner or a declared tie.
+**Hints of measurement**: The share of solutions whose implementation in use is the one its authoritative metric determines best rises toward all, while selections decided by a person's preference against the metric decline; where an intent owner disagrees with a selection, the disagreement changes the metric.
 
 **Problem ids**:
 - [prob-best-alternative-unknown](../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
-- [prob-winner-not-adopted](promote_the_winner/RECORDS.md#prob-winner-not-adopted) (Winner not adopted)
-- [prob-selection-default-kept-twice](../runtime/implementation_selection/RECORDS.md#prob-selection-default-kept-twice) (Selection default kept twice)
+- [prob-winner-not-adopted](promote_the_winner/RECORDS.md#prob-winner-not-adopted) (Best implementation not in use)
+- [prob-selection-default-kept-twice](../runtime/implementation_selection/RECORDS.md#prob-selection-default-kept-twice) (Decision and use diverge)
+- [prob-any-lead-replaces-the-selected-arm](#prob-any-lead-replaces-the-selected-arm) (Selection follows any lead)
 
 **Solution ids**:
 - [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
-- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
-- [promote-the-winner](promote_the_winner/RECORDS.md#promote-the-winner) (Promote the Winner)
-- [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
+- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
+- [promote-the-winner](promote_the_winner/RECORDS.md#promote-the-winner) (Automatic promotion)
+- [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
 
 **Parent ideal ids**:
 - [ideal-review-by-metric](../RECORDS.md#ideal-review-by-metric) (Optimized human value)
 
 ### ideal-trustworthy-evidence
 
-<!-- esoi-base: name=b60bfbae principle=3a3a362e state_description=c7b87ef9 hints_of_measurement=e3395bbf problem_ids=33177c7d solution_ids=a4d7a605 parent_ideal_ids=161e6357 -->
+<!-- esoi-base: name=b60bfbae principle=86a21fca state_description=2b863401 hints_of_measurement=30a36c69 problem_ids=58fba27d solution_ids=a4d7a605 parent_ideal_ids=161e6357 -->
 
 **Name**: Trustworthy evidence
 
-**Principle**: Every number can be reproduced from the code and the cases that produced it, and only like is compared with like.
+**Principle**: A decision is only as sound as the evidence beneath it. Evidence is trustworthy when what produced it is known, when it can be produced again, and when it is compared only with what is comparable. A metric remains a limited approximation, so honest evidence states its own uncertainty.
 
-**State description**: Seeing a result, you know exactly what code and cases produced it and can rerun it; numbers live in one place and are never retyped.
+**State description**: I kneel at a brass marker set in the rock of a hillside and read the height stamped on it. Beside the number are the date, the instrument, and the marker it was measured from. I did not set it, and I have never met who did. I level my own instrument, sight back along the same line, and arrive at the same height, within the width the stamp told me to expect. So I build on it: my line runs on from this marker across the valley, and beside each height I leave, I stamp how I came by it. Far along, two of my readings differ by less than that width, and I write them down as the same. Someone I will never meet is going to kneel here.
 
-**Hints of measurement**: Every result carries its commit and case hash on clean code, and no number appears outside the results.
+**Hints of measurement**: The share of results that can be produced again from what is kept with them approaches all, comparisons between results of unlike conditions decline toward none, and differences reported as certain are rarely reversed by further measurement.
 
 **Problem ids**:
-- [prob-measurements-untrusted](#prob-measurements-untrusted) (Measurements untrusted)
-- [prob-one-run-decides-a-ranking](#prob-one-run-decides-a-ranking) (One run decides a ranking)
-- [prob-simulated-arm-false-loss](#prob-simulated-arm-false-loss) (Simulated arm shows a false loss)
-- [prob-metric-measures-a-stand-in](#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
-- [prob-any-lead-replaces-the-selected-arm](#prob-any-lead-replaces-the-selected-arm) (Any lead replaces the selected arm)
+- [prob-measurements-untrusted](#prob-measurements-untrusted) (Results untrusted)
+- [prob-one-run-decides-a-ranking](#prob-one-run-decides-a-ranking) (One measurement decides)
+- [prob-simulated-arm-false-loss](#prob-simulated-arm-false-loss) (Simulation compared as real)
+- [prob-any-lead-replaces-the-selected-arm](#prob-any-lead-replaces-the-selected-arm) (Selection follows any lead)
+- [prob-improvement-unaccounted](#prob-improvement-unaccounted) (Unaccounted improvement)
 
 **Solution ids**:
 - [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
-- [keep-metric-record](keep_metric_record/RECORDS.md#keep-metric-record) (Keep a Metric Record)
-- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
-- [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
+- [keep-metric-record](keep_metric_record/RECORDS.md#keep-metric-record) (Measured improvement)
+- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
+- [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
 - [structure-check](../structure/structure_check/RECORDS.md#structure-check) (Structure Check)
-- [public-evidence](when_metrics_are_run/public_evidence/RECORDS.md#public-evidence) (Grade Public Evidence)
+- [public-evidence](when_metrics_are_run/public_evidence/RECORDS.md#public-evidence) (Public evidence)
 
 **Parent ideal ids**:
-- [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+- [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Humble selection)
 
 ### ideal-faithful-measurement
 
-<!-- esoi-base: name=30baa0d1 principle=05ef544d state_description=e22b067d hints_of_measurement=e2077dd1 problem_ids=cf415b61 solution_ids=f801c930 parent_ideal_ids=bb0687e8 -->
+<!-- esoi-base: name=30baa0d1 principle=3f843255 state_description=1125b54e hints_of_measurement=b7567412 problem_ids=beadf9d6 solution_ids=538cbc4c parent_ideal_ids=bb0687e8 -->
 
 **Name**: Faithful measurement
 
-**Principle**: What is measured is what ships.
+**Principle**: The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.
 
-**State description**: Every evaluation drives the live code path, so a better score means better behaviour for users.
+**State description**: I have cast a bell for the tower of a town in the hills. In the foundry yard I strike it, and it rings clean against the stone walls. I am pleased, and I know this tells me little: the bell was not made for my yard. So I have this very bell hauled up and hung where it will hang for a hundred years, and I walk out past the last houses to the far pasture, where the shepherds must hear it at dusk. I wait there among the sheep. When it rings, the note is thinner than I hoped, and a shepherd does not turn his head. I walk back knowing exactly what to change, and grateful that I did not ask the yard.
 
-**Hints of measurement**: Every measured implementation calls shipped code, and every case set can tell a broken implementation from a sound one.
+**Hints of measurement**: The agreement between an implementation's measured result and the outcome observed where it is truly used rises with each tier of a metric, and the share of metrics shown able to tell a worse implementation from a better one approaches all.
 
 **Problem ids**:
-- [prob-evaluation-detached-from-shipped-code](measurement_harness/RECORDS.md#prob-evaluation-detached-from-shipped-code) (Evaluation detached from shipped code)
-- [prob-measurements-untrusted](#prob-measurements-untrusted) (Measurements untrusted)
-- [prob-simulated-arm-false-loss](#prob-simulated-arm-false-loss) (Simulated arm shows a false loss)
+- [prob-evaluation-detached-from-shipped-code](measurement_harness/RECORDS.md#prob-evaluation-detached-from-shipped-code) (Measurement of a copy)
+- [prob-simulated-arm-false-loss](#prob-simulated-arm-false-loss) (Simulation compared as real)
 - [prob-metric-measures-a-stand-in](#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 **Solution ids**:
-- [keep-metric-record](keep_metric_record/RECORDS.md#keep-metric-record) (Keep a Metric Record)
-- [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
-- [discriminating-cases](measurement_harness/discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating Cases)
+- [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
+- [discriminating-cases](measurement_harness/discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating cases)
 
 **Parent ideal ids**:
 - [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)

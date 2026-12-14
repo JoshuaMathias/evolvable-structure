@@ -1,3 +1,4 @@
 knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
-k-promote-the-winner-1,Model registry promotion gates.,best guess,"the solution's knowledge field of promote-the-winner, migrated 2026-11-08",promote-the-winner,active,,2026-11-08,
-k-promote-the-winner-2,the leaderboard's same-cases comparison and noise margins.,best guess,"the solution's knowledge field of promote-the-winner, migrated 2026-11-08",promote-the-winner,active,,2026-11-08,
+k-promote-the-winner-1,"People keep what they already have even when a better option is known, so the change to a better implementation is made without waiting on anyone's initiative.",evidence,"Samuelson and Zeckhauser, Status Quo Bias in Decision Making, 1988",promote-the-winner,active,,2026-12-13,
+k-promote-the-winner-2,"Automation that acts without showing its reasons is either trusted too much or left unused, so every change keeps its evidence and a person can require approval.",evidence,"Parasuraman and Riley, Humans and Automation: Use, Misuse, Disuse, Abuse, 1997",promote-the-winner,active,,2026-12-13,
+k-promote-the-winner-3,"Structure enables the automatic use of the best implementation for a solution, so the intent owner need only review metrics.",assumption,Chosen by the author; principle 4 in the skill,promote-the-winner,active,,2026-12-13,

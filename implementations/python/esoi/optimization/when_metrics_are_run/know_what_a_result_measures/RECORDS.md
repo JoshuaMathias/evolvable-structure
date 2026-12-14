@@ -8,133 +8,145 @@
 
 ### prob-results-stale-when-nothing-measured-changed
 
-<!-- esoi-base: name=9f80c59e description=1e4661da who_has_it=f662e831 significance=adf581b2 impediment=a52e333e workarounds=5ed4de7d solution_ids=46599b51 ideal_ids=d0848c23 parent_problem_ids=f645e307 -->
+<!-- esoi-base: name=8ddf1150 description=17c23469 who_has_it=242db085 significance=c381f8a9 impediment=424a78b6 constraints=5df6e78f workarounds=83334856 solution_ids=46599b51 ideal_ids=d0848c23 parent_problem_ids=f645e307 -->
 
-**Name**: Results called stale when what they measure did not change
+**Name**: Result's currency unknown
 
-**Description**: A recorded result is called stale when any file of the repository's measured code changed, so every component's metrics are re-run after every commit although what most of them measure did not change. The reruns cost time and money, and people learn to ignore the staleness test or to stop running metrics.
+**Description**: After a change, it is not known which results still describe what they measured, so everything is measured again, or results are relied on that no longer hold.
 
-**Who has it**: Maintainers and AI agents who commit often, and whoever pays for a re-run.
+**Who has it**: Those who improve implementations, and intent owners, who bear the cost of measurement.
 
-**Significance**: A result that still describes the code it measured is current evidence, and re-measuring it repeats what is known. When code changes many times a day, a rule that stales everything turns each commit into a full re-run or into a habit of not checking.
+**Significance**: On one extreme, every change costs a full remeasurement, most of which repeats what is known; on the other extreme, a result is kept after what it measured has changed, and a decision rests on it. The second is the greater harm, since it stays hidden.
 
-**Impediment**: What a result measures is not written in the result: it depends on which files the arm's module reads, which of them are shared, and which cases it runs. A rule narrow enough to save reruns can keep a result whose measured code changed, which is worse than a rerun.
+**Impediment**: What a result measured is not written in the result, and what an implementation depends on reaches further than what appears to belong to it.
 
-**Workarounds**: Staling every result when any measured file changed (one list of code paths for the whole repository), and re-recording by hand when someone remembers.
+**Constraints**: Keep a result as current while what it measured is unchanged, and only then. Name what changed, so the judgement can be reviewed. Inform, and leave the decision to measure again to its worth.
+
+**Workarounds**: Measuring everything again after any change, measuring again when someone remembers, and results that expire by age.
 
 **Solution ids**:
-- [know-what-a-result-measures](#know-what-a-result-measures) (Know What a Result Measures)
+- [know-what-a-result-measures](#know-what-a-result-measures) (Result currency)
 
 **Ideal ids**:
-- [ideal-stale-only-when-measured-changed](#ideal-stale-only-when-measured-changed) (Stale only when what it measures changed)
+- [ideal-stale-only-when-measured-changed](#ideal-stale-only-when-measured-changed) (Current evidence)
 
 **Parent problem ids**:
-- [prob-metrics-run-at-the-wrong-time](../RECORDS.md#prob-metrics-run-at-the-wrong-time) (Metrics run at the wrong time)
+- [prob-metrics-run-at-the-wrong-time](../RECORDS.md#prob-metrics-run-at-the-wrong-time) (Measurement at the wrong time)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Ideals
 
 ### ideal-stale-only-when-measured-changed
 
-<!-- esoi-base: name=35dd4d8d principle=ecd12f47 state_description=09250381 hints_of_measurement=4b77d800 problem_ids=e6124c11 solution_ids=46599b51 parent_ideal_ids=9ec1141a -->
+<!-- esoi-base: name=39c36d7c principle=74a2db34 state_description=7953d547 hints_of_measurement=7f8f672d problem_ids=e6124c11 solution_ids=46599b51 parent_ideal_ids=9ec1141a -->
 
-**Name**: Stale only when what it measures changed
+**Name**: Current evidence
 
-**Principle**: A recorded result goes stale if and only if the code, cases or circumstances it measures changed.
+**Principle**: A result is knowledge about exactly what it measured: it remains true for as long as that is unchanged, and says nothing once it has changed. Knowing which is the case is what lets past measurement keep its value.
 
-**State description**: Touching code, cases or documents that a result does not measure leaves that result current, and touching anything it does measure is reported against that result with the changed file and the component that owns it; no result is kept whose measured code changed.
+**State description**: I open my stall before the market fills and lay out my brass weights in their row. Each carries the assayer's seal from the spring. A child knocks the tray, and the half-pound weight rings on the cobbles and comes up with a chipped edge. I don't close the stall, and I don't send the whole row away. I tie a ribbon on that one weight, and on the small measure I had balanced against it, and set the two aside. I go on selling with the rest, whose seals I trust exactly as I did this morning. At noon the assayer passes, weighs the two, and stamps them again. No one who waited at my stall has reason to wonder about the flour they carry home.
 
-**Hints of measurement**: Across a fixture of commits, no result is kept whose measured code changed (a hard fail) and the results re-run for nothing are few.
+**Hints of measurement**: The share of results kept as current after what they measured changed stays at none, while the share of results measured again although what they measured did not change declines.
 
 **Problem ids**:
-- [prob-results-stale-when-nothing-measured-changed](#prob-results-stale-when-nothing-measured-changed) (Results called stale when what they measure did not change)
+- [prob-results-stale-when-nothing-measured-changed](#prob-results-stale-when-nothing-measured-changed) (Result's currency unknown)
 
 **Solution ids**:
-- [know-what-a-result-measures](#know-what-a-result-measures) (Know What a Result Measures)
+- [know-what-a-result-measures](#know-what-a-result-measures) (Result currency)
 
 **Parent ideal ids**:
-- [ideal-timely-affordable-evidence](../RECORDS.md#ideal-timely-affordable-evidence) (Timely affordable evidence)
+- [ideal-timely-affordable-evidence](../RECORDS.md#ideal-timely-affordable-evidence) (Worthwhile measurement)
 
 ## Solutions
 
 ### know-what-a-result-measures
 
-<!-- esoi-base: name=82bb4dd8 description=4f0b513b purpose=6c70a353 approach=d3a874f1 out_of_scope=2785fc94 measures_of_success=870c8852 milestones=2afbbb75 knowledge=bed378af parameters=d29ccb24 inputs=fa7fde32 outputs=7dea70d8 effects=0590d4d1 usage_notes=c8fc7c9d problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 delegates_to=a8083038 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=3275f88b description=8ad7ea87 purpose=d87981da approach=f95b584a application_question=c5d8ab84 out_of_scope=0e812c68 measures_of_success=f26df842 milestones=a9b3deb1 knowledge=df498a2c tags=5c7bc81a parameters=b4527c91 inputs=0ab201d2 outputs=efe41b8a effects=e4eac102 usage_notes=2c40ddb2 problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 delegates_to=a8083038 change_driver=fdf9ba08 -->
 
-> Chosen now: [Import closure](#know-what-a-result-measuresimport_closure) (it leads the metric, 46 of 55 cases).
+> Chosen now: [Changes within what is truly used](#know-what-a-result-measuresimport_closure) (it leads the metric, 46 of 55 cases).
 
-**Name**: Know What a Result Measures
+**Name**: Result currency
 
-**Description**: Decides which changed files make a recorded result stale, by what the result's arm measures instead of by the whole repository.
+**Description**: A result keeps its value for as long as what it measured is unchanged, so knowing exactly what each result measured is what lets past measurement be relied on. After any change, each kept result is judged on its own: it remains current when nothing it measured changed, and it is reported as overtaken when something did, with what changed and why that bears on the result. Where what a result measured cannot be told with confidence, the result is treated as overtaken, since a result wrongly kept is the greater harm. A person who knows that a change cannot have moved a result can attest to it, and their reason is kept. How to tell what a result measured is itself a choice between alternatives, compared on how seldom each keeps a result it should not and how seldom it gives up one it could have kept.
 
-**Purpose**: Tell, for one recorded result, whether the code, cases or circumstances it measures changed since its commit, and say which changed file and which component's ownership explains the answer.
+**Purpose**: Tell which results still describe what they measured.
 
-**Approach**: Compare the files changed since a result's commit with the files that result's arm measures (its own code, never test files, shared fixtures or another arm's code), and name the changed file and the component that owns it; a result whose measured files cannot be told apart counts every measured file, so it is never silently fresh.
+**Approach**: Compare what changed since each result was produced with what that result measured, report as overtaken every result whose implementation, cases or circumstances changed, and name what changed.
 
-**Out of scope**: Deciding when a stale result is run again, and how the metric itself is implemented.
+**Application question**: How will you know which of your results still hold after a change?
 
-**Measures of success**: No result is kept whose measured code changed, and a commit to one component leaves the results of the others current. Standing conditions: an arm without an ownership entry keeps the whole-repository rule; a changed file informs and never blocks a commit.
+**Out of scope**: Whether an overtaken result is worth renewing; this solution says what is no longer known, not what to do about it. It's also not a judgement of whether a change was an improvement, only of which results can still speak for what is in use.
 
-**Milestones**: 1. Staleness precision: no staleness case keeps a result whose measured code changed, and the selected rule re-runs for nothing in fewer cases than the whole-repository rule.
+**Measures of success**: The share of results judged rightly as current or overtaken, with none kept that was overtaken.
+
+**Milestones**:
+1. On the prepared changes, no result is kept whose measured implementation changed, and fewer results are given up for nothing than by the best available baseline of treating every change as overtaking every result (9 against 43 of 55). [met]
+2. Every prepared change is judged rightly (46 of 55 today).
+3. Replaying the history of one real project, no result judged current has changed when measured again, and fewer are measured again than by the same baseline.
+4. The same holds for 100 changes drawn from the histories of 5 diverse real projects.
 
 **Knowledge**:
-- Static import analysis. *(best guess; the solution's knowledge field of know-what-a-result-measures, migrated 2026-11-08)* <!-- k-know-what-a-result-measures-1 -->
-- the ownership map of this repository. *(best guess; the solution's knowledge field of know-what-a-result-measures, migrated 2026-11-08)* <!-- k-know-what-a-result-measures-2 -->
-- the cost of a needless re-run against the cost of trusting a result whose code changed. *(best guess; the solution's knowledge field of know-what-a-result-measures, migrated 2026-11-08)* <!-- k-know-what-a-result-measures-3 -->
+- Measuring again only what a change can affect is safe when everything whose result could change is included, and its worth lies in how little else it includes; safety comes first. *(theory; Rothermel and Harrold, Analyzing Regression Test Selection Techniques, 1996)* <!-- k-know-what-a-result-measures-1 -->
+- Following what is used at the level of whole files is precise enough to spare most remeasurement and coarse enough to stay safe and cheap. *(evidence; Gligoric, Eloussi and Marinov, Practical Regression Test Selection with Dynamic File Dependencies, 2015)* <!-- k-know-what-a-result-measures-2 -->
+- A metric may state which changes to an implementation require measuring again, and measuring again happens only when what may be learned is worth more than its cost. *(assumption; Chosen by the author; principle 10 in the skill)* <!-- k-know-what-a-result-measures-3 -->
 
-**Parameters**: staleness_rule in esoi.toml: repo_wide, component_paths or import_closure; otherwise the arm the records select for this solution.
+**Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Inputs**: The results row (its commit), the files changed since that commit in the working tree, the ownership map (components.csv), the implementation records and the arm's source.
+**Parameters**: Which way of judging is in force (`staleness_rule`: `repo_wide`, `component_paths` or `import_closure`); otherwise the implementation selected for this solution.
 
-**Outputs**: Stale or current for the row, the reason naming the changed file and its owner, and the files that were ignored with their owners.
+**Inputs**: A kept result and the point in the project's history at which it was produced, what changed since, the map of which part owns which files, and the source of the implementation.
 
-**Effects**: Reads git and the source files; runs nothing from the measured code and calls no model.
+**Outputs**: For each result: current or overtaken, the reason naming what changed and which part owns it, and what changed that was judged not to bear on the result.
 
-**Usage notes**: `esoi stale --explain COMPONENT` lists, per arm, the changed files that count and the ones ignored; `esoi stale --count` counts the rows each rule calls stale now.
+**Effects**: Reads the project's history and source; runs nothing of what it judges and calls no model. A person's attestation is kept beside the results with its reason.
+
+**Usage notes**: `esoi stale --explain COMPONENT` lists, for each implementation, the changes that count and those set aside; `esoi stale --count` counts what each way of judging reports now; `esoi attest COMPONENT IMPL --reason "..."` keeps a person's statement that a change cannot have moved a result.
 
 **Problem ids**:
-- [prob-results-stale-when-nothing-measured-changed](#prob-results-stale-when-nothing-measured-changed) (Results called stale when what they measure did not change)
+- [prob-results-stale-when-nothing-measured-changed](#prob-results-stale-when-nothing-measured-changed) (Result's currency unknown)
 
 **Ideal ids**:
-- [ideal-stale-only-when-measured-changed](#ideal-stale-only-when-measured-changed) (Stale only when what it measures changed)
+- [ideal-stale-only-when-measured-changed](#ideal-stale-only-when-measured-changed) (Current evidence)
 
 **Metric ids**:
-- [metric-staleness-precision](#metric-staleness-precision) (Staleness precision)
+- [metric-staleness-precision](#metric-staleness-precision) (Currency accuracy)
 
 **Interface name**: stale_results
 
 **Implementations**:
-- [repo_wide](#know-what-a-result-measuresrepo_wide) (Repo wide)
-- [component_paths](#know-what-a-result-measurescomponent_paths) (Component paths)
-- [import_closure](#know-what-a-result-measuresimport_closure) (Import closure)
+- [repo_wide](#know-what-a-result-measuresrepo_wide) (Any change overtakes every result)
+- [component_paths](#know-what-a-result-measurescomponent_paths) (Changes within the owning part)
+- [import_closure](#know-what-a-result-measuresimport_closure) (Changes within what is truly used)
 
-**Selected**: [import_closure](#know-what-a-result-measuresimport_closure) (Import closure)
+**Selected**: [import_closure](#know-what-a-result-measuresimport_closure) (Changes within what is truly used)
+
+**Authoritative metric id**: [metric-staleness-precision](#metric-staleness-precision) (Currency accuracy)
 
 **Delegates to**:
-- [when-metrics-are-run](../RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 **Change driver**: ML task accuracy
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### know-what-a-result-measures:repo_wide
 
-<!-- esoi-base: solution_id=46599b51 name=54192d41 description=8d22e72d advantages=a9f30cce disadvantages=24764b5d artifacts=6b142b3c -->
+<!-- esoi-base: solution_id=46599b51 name=7dc3e1dd description=f30b74c0 advantages=b6bdd5e8 disadvantages=7d207f6a artifacts=6b142b3c -->
 
-**Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Know What a Result Measures)
+**Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Result currency)
 
-**Name**: Repo wide
+**Name**: Any change overtakes every result
 
-**Description**: Any tracked file of the repository's code paths or evaluation folder that changed since the row's commit makes every row stale.
+**Description**: A result is overtaken when anything in the project's measured code or cases changed since it was produced, whatever the result itself measured.
 
-**Advantages**: Safe: it never keeps a result whose measured code changed; needs no ownership map.
+**Advantages**: Because it never asks what a result measured, it can never keep a result it should not, and it needs no knowledge of how a project is organized.
 
-**Disadvantages**: Every commit stales every component, so metrics are re-run for components whose measured code did not change.
+**Disadvantages**: Every change overtakes every result, so nearly all of what is measured again repeats what was known, and that cost grows with the size of the project and the pace of change.
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py](staleness.py)
@@ -143,17 +155,17 @@
 
 ### know-what-a-result-measures:component_paths
 
-<!-- esoi-base: solution_id=46599b51 name=74f892a7 description=69a2cbf7 advantages=8688e499 disadvantages=9c9bd3a9 artifacts=6b142b3c -->
+<!-- esoi-base: solution_id=46599b51 name=8b655d6f description=72e24e4c advantages=5863c133 disadvantages=2268d566 artifacts=6b142b3c -->
 
-**Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Know What a Result Measures)
+**Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Result currency)
 
-**Name**: Component paths
+**Name**: Changes within the owning part
 
-**Description**: Only the files the arm's solution and implementation own in the ownership map (path globs mapped to solutions, the implementation records' files, a records folder that holds the solution's code alone, the component's evaluation folder and the shared fixtures) make the row stale; an unowned file counts for every arm and a component with no ownership entry keeps the whole-repository rule.
+**Description**: A result is overtaken when a file changed that the project's map of ownership assigns to the part the result measured, to its cases, or to no part at all. A part the map does not cover is judged as if any change overtook it.
 
-**Advantages**: Needs only the ownership map the repository already keeps; an unrelated component's commit leaves the row current.
+**Advantages**: Because it reads only a map of ownership the project already keeps, it is simple to follow and to verify, and a change to an unrelated part leaves a result current.
 
-**Disadvantages**: Keeps a result when a shared utility the arm imports is owned by another component, which the ownership map does not say.
+**Disadvantages**: Ownership is not use: a result is wrongly kept when its implementation relies on something another part owns, which the map does not say. It is only as right as the map is kept.
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py](staleness.py)
@@ -162,17 +174,17 @@
 
 ### know-what-a-result-measures:import_closure
 
-<!-- esoi-base: solution_id=46599b51 name=85d38ec1 description=6d049af0 advantages=20ab5171 disadvantages=ae2f92d1 artifacts=6b142b3c -->
+<!-- esoi-base: solution_id=46599b51 name=a99ea485 description=24567786 advantages=e1caa3c9 disadvantages=d0687fe0 artifacts=6b142b3c -->
 
-**Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Know What a Result Measures)
+**Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Result currency)
 
-**Name**: Import closure
+**Name**: Changes within what is truly used
 
-**Description**: For a Python arm, the repository files its implementation module imports, transitively, found by reading the source (nothing is run), plus its evaluation folder; a changed file that is not Python, a non-Python arm or a computed import falls back to the component rule.
+**Description**: A result is overtaken when a file changed among those its implementation truly uses, found by following from the implementation's source to everything it draws on, and on to what those draw on, without running anything; its cases count as well. Where what is used cannot be read in full, ownership is counted in addition, so what cannot be followed is never assumed unused.
 
-**Advantages**: Follows what the code really imports, so a shared utility counts for the arms that use it and not for the others.
+**Advantages**: Because it follows what an implementation truly uses, something shared counts for exactly the results that rely on it and for no others, which neither a judgement of the whole project nor a map of ownership can do.
 
-**Disadvantages**: Cannot see what code reads at run time by a computed name or a data file outside the ownership map, so those fall back to the component rule.
+**Disadvantages**: It reads only source of a kind it understands, and cannot see what is chosen while running or read as data, so its precision is lost in those cases. Following everything used costs more to compute than reading a map.
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py](staleness.py)
@@ -183,27 +195,48 @@
 
 ### metric-staleness-precision
 
-<!-- esoi-base: name=756e95ba purpose=6cc08211 record=58567b9b limitations=2b2e8e3e solution_ids=46599b51 command=dfa0e5d8 parent_metric_ids=67538bb8 run_policy_ids=a8083038 -->
+<!-- esoi-base: name=20ab5dc4 purpose=46c1069f record=2caf0864 limitations=ae578fc4 cascading_conditionals=d719c095 expiration=3de259e4 solution_ids=46599b51 command=dfa0e5d8 parent_metric_ids=67538bb8 run_policy_ids=a8083038 cascading_conditionals_instruction=77efc47f cascading_conditionals_pass=bcad2b27 cascading_conditionals_when=ea783c0b -->
 
-**Name**: Staleness precision
+**Name**: Currency accuracy
 
-**Purpose**: Measures, over a fixture of commits to a small repository with several components, whether each rule keeps a result whose measured code changed (false-fresh, a hard fail) and how often it calls a result stale when nothing it measures changed (false-stale).
+**Purpose**: Ensures no result is relied on after what it measured changed, and that as few results as possible are measured again when it did not.
 
-**Record**: Per run of the staleness precision cases: cases passed out of cases run, with the false-fresh and false-stale counts in the details, one row per run in the results log pinned to the commit and the case hash; an arm with any false-fresh decision is recorded as disqualified.
+**Record**: The share of results judged rightly, over all results evaluated across a set of changes: a result is judged rightly when it is kept as current and nothing it measured changed, or reported as overtaken and something did. An implementation that keeps any result whose measured implementation changed is disqualified, whatever its share.
 
-**Limitations**: The fixture is small and written by hand, so it shows what each rule can and cannot see, not how often a real repository's commits fall in each case.
+**Limitations**: The prepared changes are few and written by hand, so they show what each way of judging can and cannot notice, not how often real changes fall in each case. What a result truly measured is itself a person's judgement for each prepared change. A change in circumstances outside the implementation, such as a service it relies on, is seen only where it is declared.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- cases [sample=full | real=no | gate=competitive | tier=2]
+  - **Instruction**: Each implementation judges, at no cost, prepared changes to a small project of several parts, where which results each change overtakes is known; a result wrongly kept disqualifies.
+  - **Pass**: No result is wrongly kept, and no other implementation judges more results rightly.
+  - **When**: After the idea tier passes, and each time the implementation changes.
+- one-history [sample=sample:1 | real=yes | gate=competitive | tier=3]
+  - **Instruction**: The changes in the history of one real project are replayed, and after each, the results judged current are measured again to see whether they still hold.
+  - **Pass**: No result judged current has changed, and fewer results are measured again than by treating every change as overtaking every result.
+  - **When**: After the cases pass.
+- hundred-changes [sample=sample:100 | real=yes | gate=competitive | tier=4]
+  - **Instruction**: One hundred changes drawn from the histories of five or more diverse real projects are replayed in the same way, without stopping at a failure, so that every kind of change it misjudges is found.
+  - **Pass**: No result judged current has changed.
+  - **When**: After one history passes.
+- in-use [sample=sample:100 | real=yes | tier=final]
+  - **Instruction**: In projects that rely on it, each result that was kept and later found to have changed, and each that was measured again and found unchanged, is counted as it occurs.
+  - **When**: As results are renewed in real use. No separate run is needed.
+
+**Expiration**: Results expire when how what a result measured is told changes, or when the prepared changes do; a tier's result otherwise stands.
 
 **Solution ids**:
-- [know-what-a-result-measures](#know-what-a-result-measures) (Know What a Result Measures)
+- [know-what-a-result-measures](#know-what-a-result-measures) (Result currency)
 
 **Command**: esoi run staleness_precision --impl repo_wide; esoi run staleness_precision --impl component_paths; esoi run staleness_precision --impl import_closure
 
 **Parent metric ids**:
-- [metric-decisions-backed-by-current-results](../RECORDS.md#metric-decisions-backed-by-current-results) (Decisions backed by current results)
+- [metric-decisions-backed-by-current-results](../RECORDS.md#metric-decisions-backed-by-current-results) (Measurement worth)
 
 **Run policy ids**:
-- [when-metrics-are-run](../RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
-
-> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals.

@@ -1,39 +1,39 @@
-# Grade Public Evidence
+# Public evidence
 
-**Purpose:** Grade what others have measured about a candidate, so a measurement that costs money is made only when outside evidence cannot settle the question.
+**Purpose:** Leverage what others have measured before paying to measure it again.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [When Metrics Are Run](../README.md) > Grade Public Evidence
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [Measurement policy](../README.md) > Public evidence
 
-Part of [When Metrics Are Run](../README.md)
+Part of [Measurement policy](../README.md)
 
-## Grade Public Evidence (`public-evidence`)
+## Public evidence (`public-evidence`)
 
-- Out of scope: Searching the literature for more evidence, merging different measures or comparators, converting units outside the table, and replacing the repository's own results.
+- Out of scope: Finding what others have published; this solution weighs evidence that has been gathered, and seeks none. It's also not a replacement for one's own results: where the two disagree, the disagreement is reported and one's own measurement decides.
 - Delegates to: leaderboard
 - Entry call: `esoi.run("public-evidence", {'evidence': []})`
-- Selected implementation: Letter grades by weighted evidence (`graded`)
-- Metric: Public evidence graded
+- Selected implementation: Grades by visible weights (`graded`)
+- Metric: Evidence grading accuracy
 - Implemented by: [`implementations/python/esoi/optimization/when_metrics_are_run/public_evidence/evidence_grading.py`](evidence_grading.py), [`implementations/python/evaluation/components/public_evidence/__init__.py`](../../../../evaluation/components/public_evidence/__init__.py), [`implementations/python/evaluation/components/public_evidence/broken/__init__.py`](../../../../evaluation/components/public_evidence/broken/__init__.py), [`implementations/python/evaluation/components/public_evidence/broken/trust_the_number.py`](../../../../evaluation/components/public_evidence/broken/trust_the_number.py), [`implementations/python/evaluation/components/public_evidence/cases.json`](../../../../evaluation/components/public_evidence/cases.json), [`implementations/python/evaluation/components/public_evidence/impls/__init__.py`](../../../../evaluation/components/public_evidence/impls/__init__.py), [`implementations/python/evaluation/components/public_evidence/impls/graded.py`](../../../../evaluation/components/public_evidence/impls/graded.py), [`implementations/python/evaluation/components/public_evidence/impls/live.py`](../../../../evaluation/components/public_evidence/impls/live.py) and 2 more
 
-### Top implementations of Grade Public Evidence
+### Top implementations of Public evidence
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Letter grades by weighted evidence (`graded`) | 100% (11 of 11 cases) | free | selected |
+| 1 | Grades by visible weights (`graded`) | 100% (11 of 11 cases) | free | selected |
 
-**How it is scored:** Public evidence graded. Measures whether a public result that bears on a candidate implementation is found and graded before a paid measurement is made.
+**How it is scored:** Evidence grading accuracy. Ensures what others measured is trusted as far as it deserves, so that a measurement of one's own is made only where it would teach something new.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Letter grades by weighted evidence | `public-evidence:graded` | Grades each candidate and dimension from the evidence rows by the visible weights table: a letter from A to D, the flags raised, and the one run of the repository's own that would settle it. | [`evidence_grading.py`](evidence_grading.py) | selected |
-| A model summarizes the sources | `public-evidence:model-summary` | A model reads the reported results and writes a verdict per candidate in words. | no code yet |  |
+| Grades by visible weights | `public-evidence:graded` | Each reported result is scored on its source, its independence, whether its method was disclosed, its sample, the standing of its benchmark, its age and its known differences of conditions, by a table in which every weight is visible with its reason. Results are grouped by what they measure and against what, a grade from A to D is capped by the kind of sources behind it, and agreement or contradiction between sources moves it. Each grade names the concerns raised and the one measurement of one's own that would settle the question. No model is called. | [`evidence_grading.py`](evidence_grading.py) | selected |
+| A model's reading of the sources | `public-evidence:model-summary` | A model reads what others have published about a candidate, in whatever form it was published, and states in words how far each claim can be trusted and what remains to be measured. | no code yet |  |
 
 ## Metrics
 
-- Public evidence graded (`metric-public-evidence`): Measures whether a public result that bears on a candidate implementation is found and graded before a paid measurement is made. (leader `graded`, 11 of 11 cases)
+- Evidence grading accuracy (`metric-public-evidence`): Ensures what others measured is trusted as far as it deserves, so that a measurement of one's own is made only where it would teach something new. (leader `graded`, 11 of 11 cases)
 
 ## Where to go next
 

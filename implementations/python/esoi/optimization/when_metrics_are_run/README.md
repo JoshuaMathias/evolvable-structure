@@ -1,21 +1,21 @@
-# When Metrics Are Run
+# Measurement policy
 
-**Purpose:** Decide when each metric is run, in what stages, with what limit, who approves the spend, and when its result stops counting.
+**Purpose:** Spend measurement only where what it teaches is worth its cost.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > When Metrics Are Run
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > Measurement policy
 
 Part of [ESOI library's optimization tools](../README.md)
 
-## When Metrics Are Run (`when-metrics-are-run`)
+## Measurement policy (`when-metrics-are-run`)
 
-- Out of scope: How a metric is implemented; which alternative wins.
+- Out of scope: What a metric measures, and how; this solution decides only whether and when measuring is worthwhile. It's also not a duty to keep results fresh: a result that no longer describes its implementation informs, and is renewed only when something depends on it.
 - Delegates to: measurement-harness, leaderboard
 - Entry call: `esoi.run("when-metrics-are-run", '.')`
-- Selected implementation: On a decision (`on-a-decision`)
-- Metric: Decisions backed by current results
+- Selected implementation: When a decision depends on it (`on-a-decision`)
+- Metric: Measurement worth
 - Implemented by: [`implementations/python/esoi/optimization/when_metrics_are_run/interface.py`](interface.py), [`implementations/python/evaluation/components/know_stale_results/__init__.py`](../../../evaluation/components/know_stale_results/__init__.py), [`implementations/python/evaluation/components/know_stale_results/broken/__init__.py`](../../../evaluation/components/know_stale_results/broken/__init__.py), [`implementations/python/evaluation/components/know_stale_results/broken/never_stale.py`](../../../evaluation/components/know_stale_results/broken/never_stale.py), [`implementations/python/evaluation/components/know_stale_results/cases.json`](../../../evaluation/components/know_stale_results/cases.json), [`implementations/python/evaluation/components/know_stale_results/impls/__init__.py`](../../../evaluation/components/know_stale_results/impls/__init__.py), [`implementations/python/evaluation/components/know_stale_results/impls/live_checker.py`](../../../evaluation/components/know_stale_results/impls/live_checker.py), [`implementations/python/evaluation/components/know_stale_results/interface.py`](../../../evaluation/components/know_stale_results/interface.py) and 21 more
 
-### Top implementations of When Metrics Are Run
+### Top implementations of Measurement policy
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
@@ -23,13 +23,13 @@ Part of [ESOI library's optimization tools](../README.md)
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** Decisions backed by current results. Measures the share of selection decisions that cited a current result, and the spend per decision.
+**How it is scored:** Measurement worth. Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
 
-- [Know What a Result Measures](know_what_a_result_measures/README.md) (solution with implementations): Tell, for one recorded result, whether the code, cases or circumstances it measures changed since its commit, and say which changed file and which component's ownership explains the answer.
-- [Grade Public Evidence](public_evidence/README.md) (solution with implementations): Grade what others have measured about a candidate, so a measurement that costs money is made only when outside evidence cannot settle the question.
+- [Result currency](know_what_a_result_measures/README.md) (solution with implementations): Tell which results still describe what they measured.
+- [Public evidence](public_evidence/README.md) (solution with implementations): Leverage what others have measured before paying to measure it again.
 
 ## Diagram
 
@@ -37,33 +37,33 @@ An arrow runs from the solution that provides to the solution that builds on it;
 
 ```mermaid
 flowchart LR
-    s0["When Metrics Are Run<br/><i>when-metrics-are-run</i>"]
-    s1["Know What a Result Measures<br/><i>know-what-a-result-measures</i>"]
-    s2["Grade Public Evidence<br/><i>public-evidence</i>"]
-    s1 -->|"Stale or current for the row, the reason naming the changed file and its owner, and the files that were ignored with their owners"| s0
-    s2 -->|"Dict(Tuple(str, str), Estimate)"| s0
+    s0["Measurement policy<br/><i>when-metrics-are-run</i>"]
+    s1["Result currency<br/><i>know-what-a-result-measures</i>"]
+    s2["Public evidence<br/><i>public-evidence</i>"]
+    s1 -->|"For each result: current or overtaken, the reason naming what changed and which part owns it, and what changed that was judged not to bear on the result"| s0
+    s2 -->|"For each candidate and dimension: a grade from A to D, the concerns raised, and the one measurement of one's own that would settle the question. Candidates can be ordered by dimension and compared with one's own results"| s0
 ```
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| On a decision | `when-metrics-are-run:on-a-decision` | Run a metric when a choice depends on its result: a new alternative, a selection change or a suspected regression. | [`interface.py`](interface.py) | selected |
-| On every change | `when-metrics-are-run:on-every-change` | Run a metric whenever the measured code or its cases change. | no code yet |  |
-| On a schedule | `when-metrics-are-run:on-a-schedule` | Run a metric at a fixed interval whatever changed. | no code yet |  |
-| On drift | `when-metrics-are-run:on-drift` | Run a metric when a cheap probe or an announcement says the world moved. | no code yet |  |
+| When a decision depends on it | `when-metrics-are-run:on-a-decision` | A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason. | [`interface.py`](interface.py) | selected |
+| After every change | `when-metrics-are-run:on-every-change` | A metric is run each time the implementation it measures, or its cases, change. | no code yet |  |
+| At a fixed interval | `when-metrics-are-run:on-a-schedule` | A metric is run at a set interval, whatever has or has not changed. | no code yet |  |
+| When a sign of change appears | `when-metrics-are-run:on-drift` | A cheap and frequent observation watches for a sign that results may no longer hold, such as an announced change to something relied on or a shift in a quick sample, and the metric is run when the sign appears. | no code yet |  |
 
 ## Metrics
 
-- Decisions backed by current results (`metric-decisions-backed-by-current-results`): Measures the share of selection decisions that cited a current result, and the spend per decision. (leader `live_checker`, 16 of 16 cases)
+- Measurement worth (`metric-decisions-backed-by-current-results`): Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between. (leader `live_checker`, 16 of 16 cases)
 
 ## Problems
 
-- Metrics run at the wrong time (`prob-metrics-run-at-the-wrong-time`): Results are stale when a choice depends on them, or paid runs happen with no decision behind them, so people either decide on numbers that no longer describe the code or stop running the metrics at all.
+- Measurement at the wrong time (`prob-metrics-run-at-the-wrong-time`): A metric is run where what it would teach is worth less than its cost, or is not run where a decision depends on what it would teach.
 
 ## Ideals
 
-- Timely affordable evidence (`ideal-timely-affordable-evidence`): Every choice between alternatives is backed by a current result, and what it cost to get was proportionate to the choice and approved.
+- Worthwhile measurement (`ideal-timely-affordable-evidence`): A measurement is worth making only where what may be learned from it provides more value than it costs. Improving an implementation comes before measuring it, and the cheapest evidence that can inform a decision comes before the most rigorous.
 
 ## Where to go next
 

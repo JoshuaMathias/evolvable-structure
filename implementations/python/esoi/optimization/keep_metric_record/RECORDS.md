@@ -8,56 +8,67 @@
 
 ### keep-metric-record
 
-<!-- esoi-base: name=6bcb6089 description=64ff10e6 purpose=56c3af6b approach=19b1d373 out_of_scope=72245cbb measures_of_success=cb88acd1 milestones=1b5570a3 knowledge=8e4f1e95 parameters=3b500642 inputs=159c9333 outputs=97effc30 effects=f78444c3 usage_notes=39831baf problem_ids=97efeebd ideal_ids=d27fc6ad metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=048c4b71 selected=976f0c60 delegates_to=d96dea04 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=8e56e1ac description=3d930e8e purpose=92f8f35f approach=88d3e854 application_question=57f2f8b6 out_of_scope=d254737d measures_of_success=4f02f581 milestones=b93e6190 knowledge=ae8a4e84 tags=5c7bc81a parameters=0a6051e3 inputs=dd33bfac outputs=2ffc97f7 effects=0430897d usage_notes=92bd7184 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=048c4b71 selected=976f0c60 authoritative_metric_id=c12fd2ba delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6ae5467c -->
 
-> Chosen now: [Library modules](#keep-metric-recordlibrary-modules) (it is the one selected). The metric's leader is `live_record`.
+> Chosen now: [Readings taken by a program](#keep-metric-recordlibrary-modules) (it is the one selected). The metric's leader is `live_record`.
 
-**Name**: Keep a Metric Record
+**Name**: Measured improvement
 
-**Description**: Lets a program keep a piece of work's metric value before and after the change itself, so the record never rests on the worker's closing words.
+**Description**: Work on an implementation creates value only where it moves the metric of the solution it serves, and whoever does the work is the least independent witness of whether it did. Each piece of work is given the solution it serves and that solution's next priority before it begins, so direction needs no further instruction. The solution's metric is read before the work and again after it, by a means independent of whoever does the work, and both readings are kept. Progress is then judged from what the metric showed, and what the worker reports is kept beside it, so any disagreement between the two is evident. Reading the metric never holds the work back: where a reading would take more than a moment, the work goes on without it.
 
-**Purpose**: Keep the relevant metric's value before and after each piece of work, so the change can be judged later.
+**Purpose**: Direct each piece of work to its solution's next priority, and show what it changed.
 
-**Approach**: Find the solution a request serves and its next milestone, read the metric with a bounded meter before and after the work, and keep the readings as rows in a ledger that the worker's own claims can sit beside.
+**Approach**: Give each piece of work the next milestone of the solution it serves, read that solution's metric independently before and after the work, and keep both readings beside what the worker reports.
 
-**Out of scope**: Choosing the metric; finding the slice of the specification; calling a model.
+**Application question**: How will you know what each piece of work changed in the metric it serves?
 
-**Measures of success**: Every offline case of the live record implementation passes. Standing conditions: A reading never holds the work back past its budget; a reading with no number writes no row; the slice lookup, the meters and the ledger never raise into the work they record and never call a model.
+**Out of scope**: The work itself, and the judgement of whether it was good; this solution gives direction and keeps what the metric showed. It's also not a new measurement of the implementation: a reading takes what can be known at once, and a metric that is costly to run stays unread until running it is worthwhile.
 
-**Milestones**: 1. Metric record correctness: every offline case of the live record implementation passes (slice, milestone, reading, result, reconcile, iteration and arm cases).
+**Measures of success**: The share of pieces of work whose direction and effect on the metric are known independently of whoever did the work.
+
+**Milestones**:
+1. Every prepared piece of work with a known right outcome is accounted for, at no cost. [met]
+2. For one real piece of work, its intent owner confirms the priority it was given and both readings of the metric.
+3. Across 30 real pieces of work in 5 diverse solutions, more are accounted for than through the best available baseline of the worker's own report, and each one that was not has improved how work is accounted.
+4. Human intent owners of 5 intents find that the accounts of work on their intents match what they then observed.
 
 **Knowledge**:
-- ESOI's rule for work is the relevant metric result before and after the change. *(best guess; the solution's knowledge field of keep-metric-record, migrated 2026-11-08)* <!-- k-keep-metric-record-1 -->
-- a worker's closing words are only a claim, so a program takes the reading. *(best guess; the solution's knowledge field of keep-metric-record, migrated 2026-11-08)* <!-- k-keep-metric-record-2 -->
-- a recorded row says nothing about a tree that has changed since, so a reading after the work is taken from the tree as it is now. *(best guess; the solution's knowledge field of keep-metric-record, migrated 2026-11-08)* <!-- k-keep-metric-record-3 -->
+- Most changes believed to be improvements are found, when measured, not to improve the metric they were meant for, so each piece of work is measured before and after. *(evidence; Kohavi, Tang and Xu, Trustworthy Online Controlled Experiments, 2020)* <!-- k-keep-metric-record-1 -->
+- A specific goal with feedback on progress raises performance more than an urging to do one's best, so each piece of work is given its next milestone and shown what it changed. *(evidence; Locke and Latham, Building a Practically Useful Theory of Goal Setting and Task Motivation, 2002)* <!-- k-keep-metric-record-2 -->
+- Every application of ESOI reports the relevant metric result before and after the change, and a solution's milestones are the priorities that all effort serves. *(assumption; Chosen by the author; the Purpose section and principle 1 in the skill)* <!-- k-keep-metric-record-3 -->
 
-**Parameters**: MetricIteration: ledger, run_id, source, meters, measures, task_id, request, working_dir, status, budget_seconds (15 by default), closing, statuses. meters_from_names(names, environ) builds the meters (recorded_row, offline_arm).
+**Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Inputs**: A ledger directory and a run id, the request text and working folder, a slice source and the meters; the repository's records and results log are read through them.
+**Parameters**: For one piece of work: where its readings are kept, a name for the work, the request and the folder worked in, the source of the intent specification, the means of reading a metric (its latest current result, or an offline run that calls no model), and the time a reading may take (15 seconds by default).
 
-**Outputs**: From begin, the NEXT PRIORITY block for the brief; from finish, the reconciled MetricResult rows (solution_id, metric_id, name, milestone, before, after, delta, source, reason, disagrees) and whether the work did anything for them to describe.
+**Inputs**: The request for the work, the intent specification, and the results already kept for the solution's metric.
 
-**Effects**: Writes one JSON-lines file per run in the ledger directory. The offline_arm meter runs the metric's esoi run command with zero model calls and a time limit, and only for an arm that cannot spend money.
+**Outputs**: Before the work: the solution the request serves, its next milestone and its metric, for the worker's brief. After the work: for each metric, its reading before and after, the difference, what the worker reported, and whether the two disagree.
 
-**Usage notes**: Create one MetricIteration per piece of work, call begin before the first attempt and finish after the last. With no source it adds nothing, a source alone gives the slice for the brief, and a source with meters also reads the metric before and after; an ambiguous request gets no slice and a metric no meter can read gets no reading. See docs/how-to/measure-before-and-after.md.
+**Effects**: Writes one file of readings for each piece of work. An offline reading runs the metric's command with no call to a model and within a time limit, and only for an implementation that cannot spend money.
+
+**Usage notes**: Create one `MetricIteration` for each piece of work; call `begin` before the first attempt and `finish` after the last. A request that fits no single solution is given no direction, and a metric that cannot be read at once is given no reading. See docs/how-to/measure-before-and-after.md.
 
 **Problem ids**:
-- [prob-measurements-untrusted](../RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
+- [prob-improvement-unaccounted](../RECORDS.md#prob-improvement-unaccounted) (Unaccounted improvement)
 
 **Ideal ids**:
 - [ideal-trustworthy-evidence](../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
-- [ideal-faithful-measurement](../RECORDS.md#ideal-faithful-measurement) (Faithful measurement)
+- [ideal-best-available-implementation](../RECORDS.md#ideal-best-available-implementation) (Realized improvement)
+  - **Limitations**: Whether an improvement comes into use for those who depend on the solution is outside the measurement, which ends at what the work changed in the metric.
 
 **Metric ids**:
-- [metric-keep-metric-record](#metric-keep-metric-record) (Metric record kept)
+- [metric-keep-metric-record](#metric-keep-metric-record) (Improvement accounting)
 
 **Interface name**: MetricRecordKeeping;MetricMeter;MetricLedger;SliceSource
 
 **Implementations**:
-- [library-modules](#keep-metric-recordlibrary-modules) (Library modules)
+- [library-modules](#keep-metric-recordlibrary-modules) (Readings taken by a program)
 - [worker-reported](#keep-metric-recordworker-reported) (Values the worker reports)
 
-**Selected**: [library-modules](#keep-metric-recordlibrary-modules) (Library modules)
+**Selected**: [library-modules](#keep-metric-recordlibrary-modules) (Readings taken by a program)
+
+**Authoritative metric id**: [metric-keep-metric-record](#metric-keep-metric-record) (Improvement accounting)
 
 **Delegates to**:
 - [spec-search](../../understanding/spec_search/RECORDS.md#spec-search) (Spec Search)
@@ -66,23 +77,23 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### keep-metric-record:library-modules
 
-<!-- esoi-base: solution_id=afdb9271 name=20014d64 description=8f335738 advantages=48fd7c41 disadvantages=b54b5931 artifacts=723c03a8 -->
+<!-- esoi-base: solution_id=afdb9271 name=91afa695 description=de5c8716 advantages=5d3b35b7 disadvantages=26bc490e artifacts=723c03a8 -->
 
-**Solution id**: [keep-metric-record](#keep-metric-record) (Keep a Metric Record)
+**Solution id**: [keep-metric-record](#keep-metric-record) (Measured improvement)
 
-**Name**: Library modules
+**Name**: Readings taken by a program
 
-**Description**: The spec_slice, metric_meter, metric_results and iteration modules wired for one piece of work: a slice of the specification, meters that read the metric, a ledger of rows and MetricIteration around them.
+**Description**: A program stands around each piece of work and calls no model. Before the work, it finds in the intent specification the solution the request serves and that solution's next milestone, and reads the solution's metric from its latest current result or from an offline run within a time limit. After the work, it reads the metric again, writes both readings to a ledger of its own, and sets them beside what the worker reported. The source of the specification, the means of reading and the ledger are each given to it, so each can be replaced alone.
 
-**Advantages**: A program reads the values, so the record does not depend on a model or on the worker's word; every setting is an argument and nothing is read from the environment; the slice source, the meters and the ledger can each be replaced alone.
+**Advantages**: Because a program takes the readings, they depend neither on the worker's account nor on any model's judgement. Because a reading is bounded in time and never raises an error into the work, it can stand around any work without risk to it. Because each part is given to it, it fits systems that keep their specifications and results differently.
 
-**Disadvantages**: A metric that has no current recorded row and no offline arm gets no reading after the work, and a reading that exceeds its budget is dropped, so some work is recorded with only one of the two values.
+**Disadvantages**: A metric with no current result and no offline run gets no reading, so work on the costliest metrics, which most needs measuring, is most often left with one value or none. It finds the solution a request serves without a model, so a request worded unlike the specification is given no direction. It attributes the whole difference between two readings to the work.
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/keep_metric_record/interface.py::LibraryModules](interface.py)
@@ -91,17 +102,17 @@
 
 ### keep-metric-record:worker-reported
 
-<!-- esoi-base: solution_id=afdb9271 name=48a8c45b description=923ef24c advantages=d58a2f43 disadvantages=a71d10bb -->
+<!-- esoi-base: solution_id=afdb9271 name=48a8c45b description=d198d631 advantages=cc69d15e disadvantages=67d5c0a6 -->
 
-**Solution id**: [keep-metric-record](#keep-metric-record) (Keep a Metric Record)
+**Solution id**: [keep-metric-record](#keep-metric-record) (Measured improvement)
 
 **Name**: Values the worker reports
 
-**Description**: The worker states the metric before and after in its closing message, and a reviewer checks it later.
+**Description**: Whoever does the work states in their own closing account which solution and priority the work served and what the metric was before and after, and a reviewer verifies the account when they choose to.
 
-**Advantages**: Nothing to build; works for any metric a person can read.
+**Advantages**: Because the worker reads the metric with full understanding of the work, they can report a metric no program can read at once, and explain what a number alone does not. Nothing needs to be built.
 
-**Disadvantages**: The record rests on the worker's own words, which is the problem the solution exists to remove.
+**Disadvantages**: The account comes from the one whose work is judged, and it is given whether or not anything was measured. Accounts differ in form from one piece of work to the next, so progress cannot be gathered across them without reading each.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -109,27 +120,48 @@
 
 ### metric-keep-metric-record
 
-<!-- esoi-base: name=0f503f05 purpose=3d2d3aa8 record=4ca47554 limitations=72508597 solution_ids=afdb9271 command=97037595 parent_metric_ids=954550da run_policy_ids=a8083038 -->
+<!-- esoi-base: name=1c5eb1e2 purpose=72c818f8 record=b171bfe9 limitations=66933b4e cascading_conditionals=8d6612c3 expiration=28d5b20d solution_ids=afdb9271 command=97037595 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=20dbad69 cascading_conditionals_pass=d750c3ba cascading_conditionals_when=d569a936 -->
 
-**Name**: Metric record kept
+**Name**: Improvement accounting
 
-**Purpose**: Measures whether a piece of work records its metric before and after, as rows in the results log pinned to the commit, so the change can be judged later.
+**Purpose**: Ensures every piece of work is directed to its solution's next priority, and that its effect on the solution's metric is known independently of whoever did the work.
 
-**Record**: Cases passed out of cases run for the live record implementation, one row per run in the results log pinned to the commit and the case hash.
+**Record**: The share of pieces of work that are accounted for, over all work evaluated: a piece of work is accounted for when it was given the right solution and next priority, and the readings kept before and after it are the values the metric truly had.
 
-**Limitations**: It sees that the rows exist and carry the slice, not whether the metric chosen for the work was the right one.
+**Limitations**: It sees whether the right metric was read rightly, not whether the work was worth doing. A metric too costly to read at once leaves a piece of work with one reading or none, which counts against the share although nothing went wrong. A difference between two readings may have a cause other than the work.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- cases [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: Prepared pieces of work with a known right outcome are accounted at no cost: finding the solution a request serves and its next milestone, reading the metric within a time limit, keeping both readings, and reconciling them with what the worker reported.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes, and each time the implementation changes.
+- one-work [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction**: One real piece of work is accounted, and its intent owner verifies the solution and priority it was given and both readings of the metric.
+  - **Pass**: The intent owner confirms all of them.
+  - **When**: After the cases pass.
+- thirty-works [sample=sample:30 | real=yes | gate=all-pass | tier=4]
+  - **Instruction**: Thirty real pieces of work across five or more diverse solutions are accounted and verified in the same way, an AI acting as intent owner where no person is available, stopping at the first that is not confirmed.
+  - **Pass**: All are confirmed.
+  - **When**: After one piece of work passes. No separate run is needed: the work is the case.
+- owners [sample=sample:30 | real=yes | tier=final | by=human]
+  - **Instruction**: Human intent owners of five or more intents compare the accounts of work on their intents with what they then observed; each account that did not match improves how work is accounted.
+  - **When**: After thirty pieces of work pass.
+
+**Expiration**: Results expire when how work is directed, or how a metric is read, changes; a tier's result otherwise stands.
 
 **Solution ids**:
-- [keep-metric-record](#keep-metric-record) (Keep a Metric Record)
+- [keep-metric-record](#keep-metric-record) (Measured improvement)
 
 **Command**: esoi run keep_metric_record --impl live_record
 
 **Parent metric ids**:
-- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Application effort)
+- [metric-intent-owner-value-efficiency](../../RECORDS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
 
 **Run policy ids**:
-- [when-metrics-are-run](../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
-
-> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals.

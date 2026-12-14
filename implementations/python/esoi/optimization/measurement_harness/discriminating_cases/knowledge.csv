@@ -1,3 +1,4 @@
 knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
-k-discriminating-cases-1,Mutation testing.,best guess,"the solution's knowledge field of discriminating-cases, migrated 2026-11-08",discriminating-cases,active,,2026-11-08,
-k-discriminating-cases-2,the gap between a passing test and a meaningful one.,best guess,"the solution's knowledge field of discriminating-cases, migrated 2026-11-08",discriminating-cases,active,,2026-11-08,
+k-discriminating-cases-1,"A set of cases that fails when small faults are introduced is likely to notice larger ones, so a metric is shown simple faults first.",theory,"The coupling effect in mutation testing: DeMillo, Lipton and Sayward, Hints on Test Data Selection, 1978",discriminating-cases,active,,2026-12-13,
+k-discriminating-cases-2,"A claim that nothing could contradict says nothing, so a metric is relied on only once it has been shown able to fail.",perspective,"Popper, The Logic of Scientific Discovery, 1959",discriminating-cases,active,,2026-12-13,
+k-discriminating-cases-3,"A solution with one implementation has nothing to be compared with, so its metric must be shown able to fail by other means.",assumption,Chosen by the author; docs/explanation/choosing-by-metric.md in this repository,discriminating-cases,active,,2026-12-13,
