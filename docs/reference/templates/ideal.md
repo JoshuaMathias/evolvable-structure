@@ -18,19 +18,19 @@ _What's a combined noun with adjective that represents the ideal's direction of 
 
 ## Principle
 
-_What does this ideal ask for, which serves as an assumed truth or moral? Can be worded as a command, standard, or policy. (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)_
+_What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)_
 
 <!-- your answer -->
 
 ## State description
 
-_Describe what it would be like to experience this ideal._
+_Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience._
 
 <!-- your answer -->
 
 ## Hints of measurement
 
-_How would you know this ideal is reached?_
+_How would you know this ideal is reached? Note: These inform metrics of solutions, but a solution's scope does not necessarily fulfill everything within the scope of the ideal._
 
 <!-- your answer -->
 
@@ -40,4 +40,4 @@ A practical metric or solution, or technology.
 
 ## Connects to
 
-Problems the ideal opposes.
+Problems the ideal opposes Solutions that work towards the ideal

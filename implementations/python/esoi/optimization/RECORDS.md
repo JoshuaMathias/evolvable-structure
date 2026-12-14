@@ -15,7 +15,7 @@
 
 **Vision statement**: Solution implementations continuously improve through a pragmatic balance of measurement and efficient iteration.
 
-**Implements**: [esoi-optimization](../RECORDS.md#esoi-optimization) (Optimization)
+**Implements**: [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
 
 **Opportunities**: An evidence engine for any project's evaluations: public evidence before paying, selection per circumstance, replayed model calls, ranking by probability. This creative space goes beyond picking one arm in one repository.
 
@@ -56,7 +56,7 @@
 - [structure-check](../structure/structure_check/RECORDS.md#structure-check) (Structure Check)
 - [keep-metric-record](keep_metric_record/RECORDS.md#keep-metric-record) (Keep a Metric Record)
 - [public-evidence](when_metrics_are_run/public_evidence/RECORDS.md#public-evidence) (Grade Public Evidence)
-- [esoi-optimization](../RECORDS.md#esoi-optimization) (Optimization)
+- [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
 
 **Ideal ids**:
 - [ideal-trustworthy-evidence](../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)

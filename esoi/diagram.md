@@ -11,10 +11,10 @@ flowchart LR
     s0["Apply ESOI to a Project<br/><i>apply-esoi</i>"]
     s1["Understanding<br/><i>esoi-understanding</i>"]
     s2["Structure<br/><i>esoi-structure</i>"]
-    s3["Optimization<br/><i>esoi-optimization</i>"]
+    s3["Pragmatic optimization<br/><i>esoi-optimization</i>"]
     s4["Runtime<br/><i>esoi-runtime</i>"]
     s1 -->|"One read-only report from each part: what each says about the project"| s0
     s2 -->|"One read-only report from each part: records counted, files unowned, findings by rule and the budget"| s0
-    s3 -->|"One read-only report from each part: components measured, what a run costs, the standings, the proposals and the metric readings"| s0
+    s3 -->|"The optimal fulfilling of the intent"| s0
     s4 -->|"One read-only report from each part: the choice for the solution, the names it assembles and the ids a consumer knows"| s0
 ```

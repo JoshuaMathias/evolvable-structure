@@ -39,7 +39,10 @@ budgets, which follow or have a default. Offer inventive restructurings as optio
    to make a solution look needed. Say what is missing, for whom, how often and at what cost, in plain words (7, 13).
 6. **Gather what is already known, and what already exists.** Collect knowledge about these people and problems, and
    look for existing structure to reuse before building any: earlier work of your own, open-source tools, science,
-   data, advice (8). Link each source to the records it affects.
+   data, advice (8). Link each source to the records it affects. Search every repo the product's data lives in,
+   not only the one you are editing: a Concept AI design that searched only the conceptai repo invented its own
+   workspaces, projects and datasets while quest-backend's research endpoints already had all three (Joshua,
+   2026-12-12).
 7. **Review the problems again** in light of what step 6 found. Merge, split, reword or drop them.
 
 ## Part 2: Define what "better" means

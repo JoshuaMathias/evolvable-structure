@@ -38,13 +38,13 @@ For this policy: Which Metric records it governs, and which runs it deliberately
 
 ### Approach
 
-_An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)_
+_An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)_
 
 <!-- your answer -->
 
 ### Application question
 
-_What question would prompt the user to choose an implementation of the solution's Approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation._
+_What question would prompt the user to choose an implementation of the solution's approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation. Consider the purpose and approach fields. Application Answer (optional) Certainty (optional)_
 
 <!-- your answer -->
 
@@ -54,9 +54,17 @@ _What type of use cases is the solution intentionally avoiding, which exclusions
 
 <!-- your answer -->
 
+### Measures of success
+
+_What would indicate the solution is successful? Measure every aspect of the approach, and move towards all ideals this solution's scope can address. Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. It also represents the ideal measurement for this solution, which may or may not match exactly to metric solutions._
+
+For this policy: How you would know the policy works: decisions backed by current results, spend inside the budget, no stale result found late.
+
+<!-- your answer -->
+
 ### Milestones
 
-_What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value of one or more metrics, which doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed._
+_What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value or tier of one or more metrics; this doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed._
 
 For this policy: The policy's priorities in order, each a value of a metric, such as the share of metrics with a result at the current commit. A milestone may carry an end condition (when it stops being a priority and is archived) and a target completion time (when it is planned to be reached); they are separate, and each is written only when it is known. A budget shared by many intents is specified once in its own intent, not as a milestone here.
 
@@ -67,14 +75,6 @@ For this policy: The policy's priorities in order, each a value of a metric, suc
 _What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations._
 
 For this policy: What informed it: how noisy the metrics are, what a run costs, how fast the measured code changes, how often the models or prices behind a metric change.
-
-<!-- your answer -->
-
-### Measures of success
-
-_What would indicate the solution is successful? Consider relevant ideals of the intent. Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics._
-
-For this policy: How you would know the policy works: decisions backed by current results, spend inside the budget, no stale result found late.
 
 <!-- your answer -->
 

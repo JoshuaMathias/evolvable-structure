@@ -36,9 +36,9 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `approach` | generated |
 | `application_question` | generated |
 | `out_of_scope` | generated |
+| `measures_of_success` | generated |
 | `milestones` | generated |
 | `knowledge` | generated |
-| `measures_of_success` | generated |
 | `tags` | generated |
 | `parameters` | generated |
 | `inputs` | generated |
@@ -72,6 +72,7 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `description` | generated |
 | `advantages` | generated |
 | `disadvantages` | generated |
+| `artifacts` | generated |
 | `kind` | generated |
 | `selected` | generated |
 | `latest_result` | generated |

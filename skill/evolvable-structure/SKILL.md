@@ -54,33 +54,40 @@ The five specification templates within an intent (each intent can have multiple
         - Constraints (optional): What do solutions to this problem have to satisfy?
         - Workarounds (optional): What solutions or workarounds already attempt to address the problem?
     - What it's not: A decision, task, recommendation, or component, but all of these can *have* problems.
-    - Connects to: **Ideals** that oppose at least one aspect of the problem, **Solutions** that would solve at least one aspect of the problem
+    - Connects to:
+        - **Ideals** that oppose at least one aspect of the problem
+        - **Solutions** that would solve at least one aspect of the problem
 - **Ideal**: A definition of the future state implied by the intent, in a particular dimension or aspect. Ideals describe preferences which solutions are expected to apply.
     - Exists to answer: What ideals represent the intended future state?
     - Specify:
         - Name: What's a combined noun with adjective that represents the ideal's direction of interest?
-        - Principle (one-liner): What does this ideal ask for, which serves as an assumed truth or moral? Can be worded as a command, standard, or policy.
-        - State Description: Describe what it would be like to experience this ideal.
+        - Principle (one-liner): What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command).
+        - State Description: Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience.
         - Hints of Measurement: How would you know this ideal is reached?
+            - Note: These inform metrics of solutions, but a solution's scope does not necessarily fulfill everything within the scope of the ideal.
     - What it's not: A practical metric or solution, or technology.
-    - Connects to: Problems the ideal opposes.
+    - Connects to:
+        - **Problems** the ideal opposes
+        - **Solutions** that work towards the ideal
 - **Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent.
     - Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals? 
     - Specify:
         - Name: What's a name that describes the type of solution it is?
         - Description: What is the solution's unique value proposition, which justifies its existence? (Consider how it differs from other solutions, without explicitly stating anything about other solutions)
         - Purpose: An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant.
-        - Approach (one-liner): An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility).
-        - Application Question (optional): What question would prompt the user to choose an implementation of the solution's Approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation.
+        - Approach (one-liner): An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility).
+        - Application Question (optional): What question would prompt the user to choose an implementation of the solution's approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation. Consider the purpose and approach fields.
+            - Application Answer (optional)
+            - Certainty (optional)
         - Out of Scope (optional): What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope)
+        - Measures of Success: What would indicate the solution is successful? Measure every aspect of the approach, and move towards all ideals this solution's scope can address.
+            - Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. It also represents the ideal measurement for this solution, which may or may not match exactly to metric solutions.
         - Milestones: What are the solution's priorities in order? Every solution specifies at least one.
-            - Each milestone is a value of one or more metrics, which doesn't have to be the authoritative metric directly but it should relate to it.
+            - Each milestone is a value or tier of one or more metrics; this doesn't have to be the authoritative metric directly but it should relate to it.
             - End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived.
             - Met: Whether the milestone has been reached, and when.
             - Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed.
         - Knowledge (optional): What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations.
-        - Measures of Success: What would indicate the solution is successful? Consider relevant ideals of the intent.
-            - Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics.
         - Tags (optional): What classifications may be necessary to avoid risk?
             - Risk Addressed: Every tag should name what risk it mitigates, which are linked problems, whether from the same intent as the solution or from other intents (such as R1-R4 below which are problems defined for ESOI). Tags are not problems themselves; they help mitigate structural problems such as through tagging topics or types of technology used.
             - Note: Possible risks (structural problems):
@@ -95,7 +102,13 @@ The five specification templates within an intent (each intent can have multiple
         - Effects (other than outputs)
         - Other information on when and how to use the solution
     - What it's not: Fully functional code or solution, but it can be an abstract class, template, or routing which a separate structure solution network defines.
-    - Connects to: **Implementations** that build what the solution defines, **Metrics** that define and implement the solution's measures of success, **Problems** the solution addresses.
+    - Connects to:
+        - **Implementations** that build what the solution defines
+        - **Metrics** that define and implement the solution's measures of success
+            - *Limitations* edge field (optional): What about the solution's measures of success is not measured by the metric?
+        - **Problems** the solution addresses
+        - **Ideals** the solution works towards
+            - *Limitations* edge field (optional): What about the ideal is not within the solution's scope of measurement?
 - **Implementation**: The built structure which carries out its associated solution; also known as an alternative.
     - Exists to answer: What are alternative implementations of the solution?
     - Specify:
@@ -103,6 +116,8 @@ The five specification templates within an intent (each intent can have multiple
         - Description: What are the implementation's design choices and unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)
         - Advantages
         - Disadvantages
+        - Artifacts (optional): What are references to the implementation's tangible existence in the real world?
+            - Note: Only optional when the implementation is at the idea consideration phase only or for the human writing of specifications. It is not always technical, however, such as a writing technique applied to different parts of an essay.
         - Dependencies (optional): Solutions that the implementation uses.
             - Note: Ideally the ESOI framework used enables automatic dependency awareness.
     - What it's not: What end users of the relevant solution directly interact with. The solution provides an interface on top of the implementation. A structure solution defines how solutions will define interfaces.
@@ -137,6 +152,7 @@ The below principles are ordered such that conflict can be effectively resolved 
         - Nondeterministic: At the metric of an intent solution's metric, with a tier 1 cascading conditional. 
             - Tier 1 should be evaluated by the perspective of the intent's owner with full specifications of the intent and connections to the solution the metric is for. Humans can carry out tier 1 through explicit choice. Humans or intent owners may also improve metrics through dataset labeling or dataset choice.
         - Deterministic or not worth the complexity: At a single implementation of the metric, with no metric's metric.
+    - Note on "root": A root metric is the initial or eventual highest point of value to refine, where "root" means it affects downstream components that are the same in some way, and anything can be more and more root; there are also infinite dimensions or areas in which something can be root.
 5. **Every structure is improved over time to serve its defined purpose and niche.** The evolvable structure itself also improves, and this is a key way in which such structure enables progress over time, because the relatively stable structure addresses the most challenging risks, even if indirectly through providing a clear place to define and iterate on solutions of a particular type. Here, purpose is a problem, niche is a solution, and the implementation is what is intentionally changeable vs what is not in the structure. The ESOI specifications ensure that it's clear how to improve and what the next highest priority improvement is without further instruction, so iteration can be automated and efficient (for both humans and AI).
 6. The philosophy and structure of solutions is applied not only to tangible artifacts directly but to **high level principles**, which encourages **proactively** defining problems, ideals, solutions as needed to cover all gaps. This also **addresses risk** of implementations not being reviewed, through ensuring problems, solutions, and metrics are thought through from all necessary angles and perspectives.
 7. **Be humble.** We don't know what is best; we let metrics determine, and even then it's a limited approximation of an intent which words have a limited ability to express, and the intent itself may or may not be worthwhile. We value collaboration and alternative perspectives, as we don't know which perspective is best for a particular purpose; perspectives are implementations. Humility provides space for improvement. Metrics are defined to quantify intellectual humility and uncertainty, with sensible weights for different factors to take into account.

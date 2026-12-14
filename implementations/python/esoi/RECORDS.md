@@ -36,7 +36,7 @@
 
 ### prob-best-alternative-unknown
 
-<!-- esoi-base: name=e3c750dc description=e7695439 who_has_it=f230220f significance=b31dba77 impediment=cb9c15b6 constraints=0bd06ea9 workarounds=d6cdc396 solution_ids=e7da8ac0 ideal_ids=0b1c717f parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=e3c750dc description=e7695439 who_has_it=f230220f significance=b31dba77 impediment=cb9c15b6 constraints=0bd06ea9 workarounds=d6cdc396 solution_ids=e7da8ac0 ideal_ids=f08313ee parent_problem_ids=4013cee1 -->
 
 **Name**: Best alternative unknown
 
@@ -56,9 +56,10 @@
 - [implementation-selection](runtime/implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
 - [measurement-harness](optimization/measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
 - [leaderboard](optimization/leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
-- [esoi-optimization](#esoi-optimization) (Optimization)
+- [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
 
 **Ideal ids**:
+- [ideal-review-by-metric](#ideal-review-by-metric) (Optimized human value)
 - [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Metric-chosen defaults)
 - [ideal-best-available-implementation](optimization/RECORDS.md#ideal-best-available-implementation) (Best available implementation)
 
@@ -209,9 +210,9 @@
 
 ### ideal-review-by-metric
 
-<!-- esoi-base: name=f4881bea principle=c06161c7 state_description=1cfdb7bf hints_of_measurement=779ebb28 problem_ids=ee9a592f parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=4769c47a principle=c06161c7 state_description=1cfdb7bf hints_of_measurement=779ebb28 problem_ids=264c116c parent_ideal_ids=ade3d4a6 -->
 
-**Name**: Metric-level review
+**Name**: Optimized human value
 
 **Principle**: An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
 
@@ -220,6 +221,7 @@
 **Hints of measurement**: Posterior probabilities of the likelihood of a normalized unit of value of the intent owner's contribution across all specifications and implementations' artifacts, move towards a higher ranking of metrics, with root metrics having the highest eventual value.
 
 **Problem ids**:
+- [prob-best-alternative-unknown](#prob-best-alternative-unknown) (Best alternative unknown)
 - [prob-review-needs-implementations](understanding/review_tracker/RECORDS.md#prob-review-needs-implementations) (Review needs implementations)
 - [prob-winner-not-adopted](optimization/promote_the_winner/RECORDS.md#prob-winner-not-adopted) (Winner not adopted)
 
@@ -326,7 +328,7 @@
 **Delegates to**:
 - none
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
 
 ### esoi-understanding
 
@@ -381,12 +383,12 @@
 
 **Delegates to**:
 - [esoi-structure](#esoi-structure) (Structure)
-- [esoi-optimization](#esoi-optimization) (Optimization)
+- [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
 - [esoi-runtime](#esoi-runtime) (Runtime)
 
 **Change driver**: alignment with humans or policies
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-structure
 
@@ -443,40 +445,45 @@
 
 **Delegates to**:
 - [esoi-understanding](#esoi-understanding) (Understanding)
-- [esoi-optimization](#esoi-optimization) (Optimization)
+- [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
 - [esoi-runtime](#esoi-runtime) (Runtime)
 
 **Change driver**: the system's own data model or code
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-optimization
 
-<!-- esoi-base: name=72244ea5 description=eb8667a9 purpose=54192a35 approach=1b9d2343 out_of_scope=1375268f milestones=5b841e0c knowledge=2b6cf541 measures_of_success=fdd00e83 parameters=f88af4b8 inputs=0286872d outputs=41fdfeb7 effects=77b0bd19 usage_notes=20a2d61a problem_ids=ecdc89ab ideal_ids=61759337 metric_ids=e40a6d7a interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=e40a6d7a delegates_to=dabe0dce change_driver=fdf9ba08 -->
+<!-- esoi-base: name=b37f3bf2 description=ab2a492f purpose=9b4a516c approach=122a3b19 application_question=28d7bf1e out_of_scope=f3cb85bb milestones=fa07d03f knowledge=93253ff9 measures_of_success=020ca4fe parameters=f88af4b8 inputs=50a6c91f outputs=8c37a741 effects=77b0bd19 usage_notes=20a2d61a problem_ids=ecdc89ab ideal_ids=7bbe1706 metric_ids=e40a6d7a interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=e40a6d7a delegates_to=dabe0dce change_driver=fdf9ba08 -->
 
 > Chosen now: [Implementations Chosen on Evidence](optimization/RECORDS.md#optimization) (it is the one selected).
 
-**Name**: Optimization
+**Name**: Pragmatic optimization
 
-**Description**: This is how a project comes to run its best implementations on evidence rather than habit. It runs the shipped code on fixed cases, proves the cases can fail, decides when a run is worth its cost (checking first whether the result is still current and whether others have already measured it), calls winners only beyond the noise, switches the selection, and keeps a before-and-after record of each piece of work. It improves when new implementations, cases or results arrive.
+**Description**: Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution. A solution represents a strategic container of improvement; those who depend on the solution trust the interface while implementations inside a solution improve or change to raise scores on the solution's metric. Whichever implementation has the best metric value is automatically selected as the current best, and those who depend on the solution by default benefit from it. Components within a solution are solutions within an implementation that is a sub-intent, not different implementations playing different roles at the same time. Exploration of alternatives is informed through the systematic diversity of consideration and perspective. Metrics use tiers of cascading conditionals to lower cost while exploring and improve metric approaches over time. Reusability of metrics is achieved through metrics also being solutions as part of a metric intent hierarchy separate from the intent of the solution it's used for, and an authoritative metric often combines multiple metrics; since metrics result in convergence, all solutions differ in authoritative metric, but this difference can be through parameters of the same metric solution. ESOI's library of tools supports the automation of all of these points.
 
-**Purpose**: Make each solution run the implementation the evidence shows is best, with evidence that is trustworthy, current and worth what it cost.
+**Purpose**: Scale the value of the intent owner's contributions.
 
-**Approach**: Compose the harness that measures, the decision of when to measure, the leaderboard that judges, the promotion that switches and the record of each piece of work. It stands apart from its siblings because its scores (provenance completeness, case discrimination, ranking correctness, staleness precision, public evidence graded, promotion correctness, decisions backed by current results, metric record kept) move when evidence changes: a new arm, a new case set, a new public result. It is the Optimizes in ESOI's name. For ESOI the driver ML task accuracy is read as how accurately evidence is gathered and judged.
+**Approach**: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs intention.
 
-**Out of scope**: Keeping records true; serving the selected implementation inside a program; teaching.
+**Application question**: What structure would pragmatically scale the value of the intent owner's contribution?
 
-**Milestones**: 1. The coherence of this container's intent: one paragraph and one diagram that explain its parts as the code builds them (metric-solution-coherence).
+**Out of scope**: The instance of the metric and implementation itself; this solution is structure and adaptable standard. It's also not the actor who makes improvements the metrics inform, but it does give them direction and awareness of when to work.
 
-**Knowledge**: knowledge.csv: k-esoi-optimization-1;k-esoi-optimization-2
+**Milestones**:
+1. All of 7 simulated AIs have measureable improvements to the combined efficiency and value of their contributions as a result of ESOI's pragmatic optimization, compared to the best available baselines.
+2. All of 7 humans indicate the same, and any previous feedback to the contrary has been addressed and re-evaluated on the same person if available.
+3. A formal research study of 30 or more participants finds that the efficiency of human value improves as a result of ESOI compared to top alternative frameworks.
 
-**Measures of success**: Each solution's selected implementation is the measured winner or a declared tie, on evidence that is current and traceable. Standing conditions: each part reports on a project in one read-only call.
+**Knowledge**: knowledge.csv: k-esoi-optimization-1;k-esoi-optimization-2;k-esoi-optimization-3;k-esoi-optimization-4;k-esoi-optimization-5;k-esoi-optimization-6;k-esoi-optimization-7;k-esoi-optimization-8
+
+**Measures of success**: The estimated efficiency of intent owner value provided through ESOI's structure.
 
 **Parameters**: The project folder.
 
-**Inputs**: A project folder.
+**Inputs**: An intent owner, an intent
 
-**Outputs**: One read-only report from each part: components measured, what a run costs, the standings, the proposals and the metric readings.
+**Outputs**: The optimal fulfilling of the intent
 
 **Effects**: Reads the project's records and results; writes nothing.
 
@@ -487,6 +494,7 @@
 - [prob-measurements-untrusted](optimization/RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
 
 **Ideal ids**:
+- [ideal-review-by-metric](#ideal-review-by-metric) (Optimized human value)
 - [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Metric-chosen defaults)
 - [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
 - [ideal-best-available-implementation](optimization/RECORDS.md#ideal-best-available-implementation) (Best available implementation)
@@ -563,12 +571,12 @@
 **Authoritative metric id**: [metric-solution-coherence](#metric-solution-coherence) (Intents whose solutions one paragraph and one diagram explain as the code bui...)
 
 **Delegates to**:
-- [esoi-optimization](#esoi-optimization) (Optimization)
+- [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
 - [esoi-structure](#esoi-structure) (Structure)
 
 **Change driver**: outside systems
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -612,7 +620,7 @@
 **Uses solution ids**:
 - [esoi-understanding](#esoi-understanding) (Understanding)
 - [esoi-structure](#esoi-structure) (Structure)
-- [esoi-optimization](#esoi-optimization) (Optimization)
+- [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
 - [esoi-runtime](#esoi-runtime) (Runtime)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
@@ -651,7 +659,7 @@
 - [apply-esoi](#apply-esoi) (Apply ESOI to a Project)
 - [esoi-understanding](#esoi-understanding) (Understanding)
 - [esoi-structure](#esoi-structure) (Structure)
-- [esoi-optimization](#esoi-optimization) (Optimization)
+- [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
 - [esoi-runtime](#esoi-runtime) (Runtime)
 
 **Command**: python3 -m esoi.structure.structure_check.coherence --gate

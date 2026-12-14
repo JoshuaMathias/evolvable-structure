@@ -57,18 +57,18 @@ No implementation has a recorded result yet, so the choice is not backed by a me
 **How it is scored:** Intents whose solutions one paragraph and one diagram explain as the code builds them. Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## Optimization (`esoi-optimization`)
+## Pragmatic optimization (`esoi-optimization`)
 
-Make each solution run the implementation the evidence shows is best, with evidence that is trustworthy, current and worth what it cost.
+Scale the value of the intent owner's contributions.
 
-- Out of scope: Keeping records true; serving the selected implementation inside a program; teaching.
+- Out of scope: The instance of the metric and implementation itself; this solution is structure and adaptable standard. It's also not the actor who makes improvements the metrics inform, but it does give them direction and awareness of when to work.
 - Delegates to: esoi-structure, esoi-runtime, esoi-understanding
 - Entry call: `esoi.run("esoi-optimization", '.')`
 - Selected implementation: Implementations Chosen on Evidence (`optimization`)
 - Metric: Intents whose solutions one paragraph and one diagram explain as the code builds them
 - Implemented by: [`implementations/python/esoi/optimization/flow.py`](optimization/flow.py), [`implementations/python/esoi/optimization/interface.py`](optimization/interface.py)
 
-### Top implementations of Optimization
+### Top implementations of Pragmatic optimization
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
@@ -133,11 +133,11 @@ flowchart LR
     s0["Apply ESOI to a Project<br/><i>apply-esoi</i>"]
     s1["Understanding<br/><i>esoi-understanding</i>"]
     s2["Structure<br/><i>esoi-structure</i>"]
-    s3["Optimization<br/><i>esoi-optimization</i>"]
+    s3["Pragmatic optimization<br/><i>esoi-optimization</i>"]
     s4["Runtime<br/><i>esoi-runtime</i>"]
     s1 -->|"One read-only report from each part: what each says about the project"| s0
     s2 -->|"One read-only report from each part: records counted, files unowned, findings by rule and the budget"| s0
-    s3 -->|"One read-only report from each part: components measured, what a run costs, the standings, the proposals and the metric readings"| s0
+    s3 -->|"The optimal fulfilling of the intent"| s0
     s4 -->|"One read-only report from each part: the choice for the solution, the names it assembles and the ids a consumer knows"| s0
 ```
 
@@ -166,7 +166,7 @@ flowchart LR
 - Metric-chosen defaults (`ideal-metric-chosen-defaults`): The implementation that runs is the one the solution's authoritative metric ranks best.
 - Trustworthy evidence (`ideal-trustworthy-evidence`): Every number can be reproduced from the code and the cases that produced it, and only like is compared with like.
 - Effortless substitution (`ideal-effortless-substitution`): Switching the implementation of a solution changes no code that depends on it.
-- Metric-level review (`ideal-review-by-metric`): An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
+- Optimized human value (`ideal-review-by-metric`): An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
 - Faithful measurement (`ideal-faithful-measurement`): What is measured is what ships.
 - Declared once (`ideal-declared-once`): Each fact is stated once, where it belongs, and every place that shows it agrees with it without anyone keeping a copy in step.
 

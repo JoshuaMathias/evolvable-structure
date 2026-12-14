@@ -81,20 +81,20 @@ What it is not: A general category like "parenting" or "career." An intent is al
 
 What it is not: A decision, task, recommendation, or component, but all of these can *have* problems.
 
-Connects to: Ideals that oppose at least one aspect of the problem, Solutions that would solve at least one aspect of the problem
+Connects to: Ideals that oppose at least one aspect of the problem Solutions that would solve at least one aspect of the problem
 
 **Ideal**: A definition of the future state implied by the intent, in a particular dimension or aspect. Ideals describe preferences which solutions are expected to apply. Exists to answer: What ideals represent the intended future state?
 
 | Column | Required | Question |
 |---|---|---|
 | `name` | yes | What's a combined noun with adjective that represents the ideal's direction of interest? |
-| `principle` | yes | What does this ideal ask for, which serves as an assumed truth or moral? Can be worded as a command, standard, or policy. (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.) |
-| `state_description` | yes | Describe what it would be like to experience this ideal. |
-| `hints_of_measurement` | yes | How would you know this ideal is reached? |
+| `principle` | yes | What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.) |
+| `state_description` | yes | Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience. |
+| `hints_of_measurement` | yes | How would you know this ideal is reached? Note: These inform metrics of solutions, but a solution's scope does not necessarily fulfill everything within the scope of the ideal. |
 
 What it is not: A practical metric or solution, or technology.
 
-Connects to: Problems the ideal opposes.
+Connects to: Problems the ideal opposes Solutions that work towards the ideal
 
 **Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent. Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals?
 
@@ -103,12 +103,12 @@ Connects to: Problems the ideal opposes.
 | `name` | yes | What's a name that describes the type of solution it is? |
 | `description` | yes | What is the solution's unique value proposition, which justifies its existence? (Consider how it differs from other solutions, without explicitly stating anything about other solutions) |
 | `purpose` | yes | An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant. |
-| `approach` | yes | An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.) |
-| `application_question` | no | What question would prompt the user to choose an implementation of the solution's Approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation. |
+| `approach` | yes | An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.) |
+| `application_question` | no | What question would prompt the user to choose an implementation of the solution's approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation. Consider the purpose and approach fields. Application Answer (optional) Certainty (optional) |
 | `out_of_scope` | no | What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope) |
-| `milestones` | yes | What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value of one or more metrics, which doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed. |
+| `measures_of_success` | yes | What would indicate the solution is successful? Measure every aspect of the approach, and move towards all ideals this solution's scope can address. Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. It also represents the ideal measurement for this solution, which may or may not match exactly to metric solutions. |
+| `milestones` | yes | What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value or tier of one or more metrics; this doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed. |
 | `knowledge` | no | What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations. |
-| `measures_of_success` | yes | What would indicate the solution is successful? Consider relevant ideals of the intent. Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. |
 | `tags` | no | What classifications may be necessary to avoid risk? Risk Addressed: Every tag should name what risk it mitigates, which are linked problems, whether from the same intent as the solution or from other intents (such as R1-R4 below which are problems defined for ESOI). Tags are not problems themselves; they help mitigate structural problems such as through tagging topics or types of technology used. Note: Possible risks (structural problems): R1 (duplication): Adding a new solution that duplicates an existing one. R2 (opportunity): Not leveraging the benefits of an existing solution, such as partial overlap of purpose. R3 (dependency): Not being aware of solutions that need to change definition or implementation due to something else changing. R4 (mistake): Using a solution when it should not be for the particular use case. |
 | `parameters` | no | Parameters |
 | `inputs` | no | Inputs |
@@ -118,7 +118,7 @@ Connects to: Problems the ideal opposes.
 
 What it is not: Fully functional code or solution, but it can be an abstract class, template, or routing which a separate structure solution network defines.
 
-Connects to: Implementations that build what the solution defines, Metrics that define and implement the solution's measures of success, Problems the solution addresses.
+Connects to: Implementations that build what the solution defines Metrics that define and implement the solution's measures of success *Limitations* edge field (optional): What about the solution's measures of success is not measured by the metric? Problems the solution addresses Ideals the solution works towards *Limitations* edge field (optional): What about the ideal is not within the solution's scope of measurement?
 
 **Implementation**: The built structure which carries out its associated solution; also known as an alternative. Exists to answer: What are alternative implementations of the solution?
 
@@ -128,6 +128,7 @@ Connects to: Implementations that build what the solution defines, Metrics that 
 | `description` | yes | What are the implementation's design choices and unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations) |
 | `advantages` | yes | Advantages |
 | `disadvantages` | yes | Disadvantages |
+| `artifacts` | no | What are references to the implementation's tangible existence in the real world? Note: Only optional when the implementation is at the idea consideration phase only or for the human writing of specifications. It is not always technical, however, such as a writing technique applied to different parts of an essay. |
 | `dependencies` | no | Solutions that the implementation uses. Note: Ideally the ESOI framework used enables automatic dependency awareness. |
 
 What it is not: What end users of the relevant solution directly interact with. The solution provides an interface on top of the implementation. A structure solution defines how solutions will define interfaces.

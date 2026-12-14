@@ -97,25 +97,46 @@
    "skill_committed": false,
    "skill_md_sha256": "62ea57533679a83803e6cac48b14d3fe72f0f9d0d5b27aea2f7b9754d9918765",
    "version": 8
+  },
+  {
+   "changes": [
+    "intent.owner: added (optional)",
+    "intent.background: added (optional)"
+   ],
+   "date": "2026-12-12",
+   "sha256": "f8d66465284f",
+   "skill_commit": "2f1a9388e887a91aff1148332f91a39fcd72953a",
+   "skill_committed": false,
+   "skill_md_sha256": "fdeab26212abaabf0d09b3efc4b2fdd475d5851ccc9cc0c0d32684385ecc3a5a",
+   "version": 9
   }
  ],
  "skill": {
-  "commit": "5f3d1cda794aec584882268401caa96015ef6fbc",
+  "commit": "e7529a37745446bcbd6ebf97ecba3662fb7ab42a",
   "committed": false,
-  "copy_sha256": "eaf7748118073cddf8f1b1cc87a4da1380be65d36ac8c3d12e059a4067a93cf2",
-  "date": "2026-12-12",
-  "skill_md_sha256": "fdeab26212abaabf0d09b3efc4b2fdd475d5851ccc9cc0c0d32684385ecc3a5a"
+  "copy_sha256": "00feab9ca55638a6ef6168248cd6082133853f3ce8f215212156306b808698ba",
+  "date": "2026-12-13",
+  "skill_md_sha256": "68ee212753a2ff6fbdfc9572ad87ec91b6bfe640ce7727c41c96118e527f5faa"
  },
  "template": {
   "changes": [
-   "intent.owner: added (optional)",
-   "intent.background: added (optional)"
+   "problem.connects_to: question reworded",
+   "ideal.principle: question reworded",
+   "ideal.state_description: question reworded",
+   "ideal.hints_of_measurement: question reworded",
+   "ideal.connects_to: question reworded",
+   "solution.approach: question reworded",
+   "solution.application_question: question reworded",
+   "solution.measures_of_success: question reworded",
+   "solution.milestones: question reworded",
+   "solution.connects_to: question reworded",
+   "implementation.artifacts: added (optional)"
   ],
-  "date": "2026-12-12",
-  "sha256": "f8d66465284f",
-  "skill_commit": "2f1a9388e887a91aff1148332f91a39fcd72953a",
-  "skill_committed": false,
-  "skill_md_sha256": "fdeab26212abaabf0d09b3efc4b2fdd475d5851ccc9cc0c0d32684385ecc3a5a",
-  "version": 9
+  "date": "2026-12-13",
+  "sha256": "c2e17ae1d7c1",
+  "skill_commit": "e7529a37745446bcbd6ebf97ecba3662fb7ab42a",
+  "skill_committed": true,
+  "skill_md_sha256": "68ee212753a2ff6fbdfc9572ad87ec91b6bfe640ce7727c41c96118e527f5faa",
+  "version": 10
  }
 }

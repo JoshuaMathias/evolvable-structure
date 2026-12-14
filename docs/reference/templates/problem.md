@@ -58,4 +58,4 @@ A decision, task, recommendation, or component, but all of these can *have* prob
 
 ## Connects to
 
-Ideals that oppose at least one aspect of the problem, Solutions that would solve at least one aspect of the problem
+Ideals that oppose at least one aspect of the problem Solutions that would solve at least one aspect of the problem

@@ -30,13 +30,13 @@ _An inspiring sentence which clarifies the niche of utility that the solution se
 
 ## Approach
 
-_An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)_
+_An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)_
 
 <!-- your answer -->
 
 ## Application question
 
-_What question would prompt the user to choose an implementation of the solution's Approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation._
+_What question would prompt the user to choose an implementation of the solution's approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation. Consider the purpose and approach fields. Application Answer (optional) Certainty (optional)_
 
 <!-- your answer -->
 
@@ -46,21 +46,21 @@ _What type of use cases is the solution intentionally avoiding, which exclusions
 
 <!-- your answer -->
 
+## Measures of success
+
+_What would indicate the solution is successful? Measure every aspect of the approach, and move towards all ideals this solution's scope can address. Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. It also represents the ideal measurement for this solution, which may or may not match exactly to metric solutions._
+
+<!-- your answer -->
+
 ## Milestones
 
-_What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value of one or more metrics, which doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed._
+_What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value or tier of one or more metrics; this doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed._
 
 <!-- your answer -->
 
 ## Knowledge
 
 _What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations._
-
-<!-- your answer -->
-
-## Measures of success
-
-_What would indicate the solution is successful? Consider relevant ideals of the intent. Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics._
 
 <!-- your answer -->
 
@@ -108,4 +108,4 @@ Fully functional code or solution, but it can be an abstract class, template, or
 
 ## Connects to
 
-Implementations that build what the solution defines, Metrics that define and implement the solution's measures of success, Problems the solution addresses.
+Implementations that build what the solution defines Metrics that define and implement the solution's measures of success *Limitations* edge field (optional): What about the solution's measures of success is not measured by the metric? Problems the solution addresses Ideals the solution works towards *Limitations* edge field (optional): What about the ideal is not within the solution's scope of measurement?

@@ -34,6 +34,12 @@ _Disadvantages_
 
 <!-- your answer -->
 
+## Artifacts
+
+_What are references to the implementation's tangible existence in the real world? Note: Only optional when the implementation is at the idea consideration phase only or for the human writing of specifications. It is not always technical, however, such as a writing technique applied to different parts of an essay._
+
+<!-- your answer -->
+
 ## Dependencies
 
 _Solutions that the implementation uses. Note: Ideally the ESOI framework used enables automatic dependency awareness._

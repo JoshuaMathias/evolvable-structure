@@ -27,7 +27,7 @@
 
 **Ideal ids**:
 - [ideal-metric-chosen-defaults](../../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
-- [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Metric-level review)
+- [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Optimized human value)
 - [ideal-best-available-implementation](../RECORDS.md#ideal-best-available-implementation) (Best available implementation)
 
 **Parent problem ids**:
@@ -74,7 +74,7 @@
 
 **Ideal ids**:
 - [ideal-metric-chosen-defaults](../../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
-- [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Metric-level review)
+- [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Optimized human value)
 - [ideal-best-available-implementation](../RECORDS.md#ideal-best-available-implementation) (Best available implementation)
 
 **Metric ids**:
