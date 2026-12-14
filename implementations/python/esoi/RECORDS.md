@@ -495,7 +495,7 @@
 
 ### apply-esoi
 
-<!-- esoi-base: name=21b011bb description=0609a400 purpose=4b57f2a7 approach=2640facb application_question=f659902f out_of_scope=d2257d00 measures_of_success=dc9a13f7 milestones=524e0b0b knowledge=ce493065 tags=7f0bd032 parameters=3dc2b9e9 inputs=8d58588d outputs=77c6e107 usage_notes=e8d71766 problem_ids=db1e4c34 ideal_ids=82e33341 metric_ids=954550da interface_name=77bca628 implementations=7dff7d0e selected=fb41eb6d authoritative_metric_id=954550da delegates_to=38ca7b3f metric_ids_limitations=6539bfd6 ideal_ids_limitations=ee6231cd -->
+<!-- esoi-base: name=21b011bb description=0609a400 purpose=4b57f2a7 approach=2640facb application_question=f659902f out_of_scope=d2257d00 measures_of_success=dc9a13f7 milestones=bd9d8c8b knowledge=ce493065 tags=7f0bd032 parameters=3dc2b9e9 inputs=8d58588d outputs=77c6e107 usage_notes=e8d71766 problem_ids=db1e4c34 ideal_ids=82e33341 metric_ids=954550da interface_name=77bca628 implementations=7dff7d0e selected=fb41eb6d authoritative_metric_id=954550da delegates_to=38ca7b3f metric_ids_limitations=6539bfd6 ideal_ids_limitations=ee6231cd -->
 
 > Chosen now: [ESOI library applied to every part](#apply-esoithrough-the-four-containers) (it is the one selected).
 
@@ -514,12 +514,9 @@
 **Measures of success**: The time and attention an intent owner spends, from first stating an intent until every part of the framework is in place for it and one later change of the intent is carried through, relative to the best available baseline framework.
 
 **Milestones**:
-1. Tier 1 of Application effort passes: the intent owner, or an AI acting as them, rates every idea question Sound or Full for the selected implementation. Met: Not yet.
-2. Tier 2 passes: a check with no cost finds that the guidance covers every field of every specification template and each of the four statements that make ESOI an intent's root structure. Met: Not yet.
-3. Tier 3 passes: one simulated AI intent owner establishes ESOI as the root structure of an intent, and carries one later change of that intent through, with less time and attention than the best available baseline framework takes them. Met: Not yet.
-4. Tier 4 passes: the same holds for all of 30 diverse simulated AI intent owners. Met: Not yet.
-5. Tier 5 passes: all of 7 humans do the same with an intent of their own, and any obstacle one of them met has been addressed and re-evaluated on the same person if available. Met: Not yet.
-6. The final tier: a formal research study of 30 or more participants finds that ESOI takes less time and attention to establish as the root structure of an intent, and to carry through a later change, than top alternative frameworks. Met: Not yet.
+1. All of 30 diverse simulated AI intent owners establish ESOI as the root structure of an intent, and carry one later change of that intent through, with less of their time and attention than the best available baseline framework takes them. Met: Not yet.
+2. All of 7 humans do the same with an intent of their own, and any obstacle one of them met has been addressed and re-evaluated on the same person if available. Met: Not yet.
+3. A formal research study of 30 or more participants finds that ESOI takes less time and attention to establish as the root structure of an intent, and to carry through a later change, than top alternative frameworks. Met: Not yet.
 
 **Knowledge**:
 - A complex system that works is found to have evolved from a simple system that worked, so application begins with the simplest form that serves the intent. *(perspective; Gall's Law: Gall, Systemantics, 1975)* <!-- k-apply-esoi-1 -->
@@ -570,7 +567,7 @@
 
 ### esoi-understanding
 
-<!-- esoi-base: name=e3a8c8c5 description=609f5d7a purpose=2acd05aa approach=c7ef9d15 application_question=5320dcc3 out_of_scope=f476f09b measures_of_success=e3bbd09f milestones=c777ec19 knowledge=daba01fd tags=d60c1c2c inputs=50a6c91f outputs=381b1390 effects=4deab790 usage_notes=0cd03546 problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 delegates_to=2da691a4 change_driver=59e094f3 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 -->
+<!-- esoi-base: name=e3a8c8c5 description=609f5d7a purpose=2acd05aa approach=c7ef9d15 application_question=5320dcc3 out_of_scope=f476f09b measures_of_success=e3bbd09f milestones=e81a38cd knowledge=daba01fd tags=d60c1c2c inputs=50a6c91f outputs=381b1390 effects=4deab790 usage_notes=0cd03546 problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 delegates_to=2da691a4 change_driver=59e094f3 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 -->
 
 > Chosen now: [ESOI library's understanding tools](understanding/RECORDS.md#understanding) (it is the one selected).
 
@@ -589,12 +586,9 @@
 **Measures of success**: The fidelity with which delegates act as the intent owner would, from the intent specification alone, for the attention spent, and its rise with each of the owner's corrections.
 
 **Milestones**:
-1. Tier 1 of Intent fidelity passes: the intent owner, or an AI acting as them, rates every idea question Sound or Full for the selected implementation. Met: Not yet.
-2. Tier 2 passes: a check with no cost finds every specification complete and connected. Met: Not yet.
-3. Tier 3 passes: one AI delegate, given only the ESOI specification of one simulated AI intent owner's intent, acts closer to how the owner would, for the attention spent, than from the best available baseline documentation of the same intent. Met: Not yet.
-4. Tier 4 passes: the same holds for all of 30 diverse simulated AI intent owners. Met: Not yet.
-5. Tier 5 passes: all of 7 humans find the same for delegates of their own intents, and any mismatch found has improved the specification that allowed it and been re-evaluated on the same person if available. Met: Not yet.
-6. The final tier: a formal research study of 30 or more intent owners finds that delegates act with greater fidelity, for the attention spent, from ESOI specifications than from top alternative forms of specification. Met: Not yet.
+1. For all of 30 diverse simulated AI intent owners, delegates given only an ESOI intent specification act closer to how the owner would, for the attention spent, than delegates given the best available baseline documentation of the same intent. Met: Not yet.
+2. All of 7 humans find the same for delegates of their own intents, and any mismatch found has improved the specification that allowed it and been re-evaluated on the same person if available. Met: Not yet.
+3. A formal research study of 30 or more intent owners finds that delegates act with greater fidelity, for the attention spent, from ESOI specifications than from top alternative forms of specification. Met: Not yet.
 
 **Knowledge**:
 - People coordinate without constant communication when they hold the same model of the task, so the job of a specification is to build that shared model. *(theory; Shared mental models: Cannon-Bowers, Salas and Converse, Shared Mental Models in Expert Team Decision Making, 1993)* <!-- k-esoi-understanding-1 -->
@@ -654,7 +648,7 @@
 
 ### esoi-structure
 
-<!-- esoi-base: name=d6d9fe75 description=df8f2828 purpose=5912cbbd approach=73b5ba66 application_question=a7b9074b out_of_scope=3b68124e measures_of_success=888cb215 milestones=c8c9a5bc knowledge=7458cb20 tags=7f0bd032 inputs=06e4c3d0 outputs=327dfb22 effects=3a2cbd5a usage_notes=389143ad problem_ids=5ceff020 ideal_ids=0220da27 metric_ids=3845908f interface_name=624b82ed implementations=520cdb56 selected=520cdb56 authoritative_metric_id=3845908f delegates_to=b9697668 change_driver=f0371d4d metric_ids_limitations=c3982bc4 ideal_ids_limitations=48547ae2 -->
+<!-- esoi-base: name=d6d9fe75 description=df8f2828 purpose=5912cbbd approach=73b5ba66 application_question=a7b9074b out_of_scope=3b68124e measures_of_success=888cb215 milestones=3194a26a knowledge=7458cb20 tags=7f0bd032 inputs=06e4c3d0 outputs=327dfb22 effects=3a2cbd5a usage_notes=389143ad problem_ids=5ceff020 ideal_ids=0220da27 metric_ids=3845908f interface_name=624b82ed implementations=520cdb56 selected=520cdb56 authoritative_metric_id=3845908f delegates_to=b9697668 change_driver=f0371d4d metric_ids_limitations=c3982bc4 ideal_ids_limitations=48547ae2 -->
 
 > Chosen now: [ESOI library's structure tools](structure/RECORDS.md#structure) (it is the one selected).
 
@@ -673,12 +667,9 @@
 **Measures of success**: The benefit a structure retains through changes of intent, for the human input those changes require, with the next highest priority improvement clear from the structure alone.
 
 **Milestones**:
-1. Tier 1 of Evolvability passes: the intent owner, or an AI acting as them, rates every idea question Sound or Full for the selected implementation. Met: Not yet.
-2. Tier 2 passes: a check with no cost finds everything implemented under a solution, and every solution connected to a problem, an ideal and a metric. Met: Not yet.
-3. Tier 3 passes: through one simulated change of intent, a structure built on ESOI's evolvable structure retains more of its prior benefit, for the human input required, than the best available baseline structure for the same intent, and a delegate names the owner's next highest priority improvement from the structure alone. Met: Not yet.
-4. Tier 4 passes: the same holds across 30 diverse simulated changes of intent. Met: Not yet.
-5. Tier 5 passes: all of 7 humans find the same through real changes to intents of their own, and any previous feedback to the contrary has been addressed and re-evaluated on the same person if available. Met: Not yet.
-6. The final tier: a formal research study that follows 30 or more intents through real changes finds that more benefit is retained, for the human input required, with ESOI than with top alternative frameworks. Met: Not yet.
+1. Across 30 diverse simulated changes of intent, structures built on ESOI's evolvable structure retain more of their prior benefit, for the human input required, than the same intents built on the best available baseline structures, and a delegate names the owner's next highest priority improvement from the structure alone. Met: Not yet.
+2. All of 7 humans find the same through real changes to intents of their own, and any previous feedback to the contrary has been addressed and re-evaluated on the same person if available. Met: Not yet.
+3. A formal research study that follows 30 or more intents through real changes finds that more benefit is retained, for the human input required, with ESOI than with top alternative frameworks. Met: Not yet.
 
 **Knowledge**:
 - Complex systems evolve far faster when built from stable intermediate forms, so a structure that stays stable is what lets everything built on it change. *(theory; Simon, The Architecture of Complexity, 1962)* <!-- k-esoi-structure-1 -->
@@ -734,13 +725,13 @@
 
 ### esoi-optimization
 
-<!-- esoi-base: name=b37f3bf2 description=5ac626ed purpose=9b4a516c approach=0701cd95 application_question=28d7bf1e out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=e0080843 knowledge=079c4b11 tags=5bcba984 parameters=90c10a53 inputs=50a6c91f outputs=8c37a741 effects=3f4702b7 problem_ids=8db30cca ideal_ids=c43ff6c8 metric_ids=31632b05 interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 delegates_to=dabe0dce change_driver=fdf9ba08 -->
+<!-- esoi-base: name=b37f3bf2 description=b864fe91 purpose=9b4a516c approach=0701cd95 application_question=28d7bf1e out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=e0080843 knowledge=079c4b11 tags=5bcba984 parameters=90c10a53 inputs=50a6c91f outputs=8c37a741 effects=3f4702b7 problem_ids=8db30cca ideal_ids=c43ff6c8 metric_ids=31632b05 interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 delegates_to=dabe0dce change_driver=fdf9ba08 -->
 
 > Chosen now: [ESOI library's optimization tools](optimization/RECORDS.md#optimization) (it is the one selected).
 
 **Name [human]**: Pragmatic optimization
 
-**Description [human]**: Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution. A solution represents a strategic container of improvement; those who depend on the solution trust the interface while implementations inside a solution improve or change to raise scores on the solution's metric. Whichever implementation has the best metric value is automatically selected as the current best, and those who depend on the solution by default benefit from it. A solution's components are not implementations playing different roles at once: They are solutions within a single implementation, which is a sub-intent. Exploration of alternatives is informed through the systematic diversity of consideration and perspective. Metrics use tiers of cascading conditionals to lower cost while exploring and improve metric approaches over time. Reusability of metrics is achieved through metrics also being solutions as part of a metric intent hierarchy separate from the intent of the solution it's used for, and an authoritative metric often combines multiple metrics. Because optimizing on a metric makes implementations converge, every solution's authoritative metric differs from every other's, though the difference may lie only in the parameters of a shared metric solution. Automation supports all of these points.
+**Description [human]**: Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution. A solution represents a strategic container of improvement; those who depend on the solution trust the interface while implementations inside a solution improve or change to raise scores on the solution's metric. Whichever implementation has the best metric value is automatically selected as the current best, and those who depend on the solution by default benefit from it. A solution's components are not implementations playing different roles at once: They are solutions within a single implementation, which is a sub-intent. Exploration of alternatives is informed through the systematic diversity of consideration and perspective. Metrics use tiers of cascading conditionals to lower cost while exploring and improve metric approaches over time. Reusability of metrics is achieved through metrics also being solutions as part of a metric intent hierarchy separate from the intent of the solution it's used for, and an authoritative metric often combines multiple metrics. Because optimizing on a metric makes implementations converge, every solution's authoritative metric differs from every other's, though the difference may lie only in the parameters of a shared metric solution. Automation supports all of these points. Full policies and connotations for pragmatic optimization are described at ESOI's SKILL.md file.
 
 **Purpose [human]**: Scale the value of the intent owner's contributions.
 
@@ -810,7 +801,7 @@
 
 ### esoi-runtime
 
-<!-- esoi-base: name=8196f02f description=adc11776 purpose=7b308d9c approach=0adda28e application_question=34eda14f out_of_scope=da3d0786 measures_of_success=2dd5cede milestones=4224a092 knowledge=d6ce57df tags=c48320b0 inputs=d59b1642 outputs=ba6c1441 effects=10e0a86d usage_notes=2e68e37f problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=01cac221 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 delegates_to=d265272f change_driver=82edf9a2 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d -->
+<!-- esoi-base: name=8196f02f description=adc11776 purpose=7b308d9c approach=0adda28e application_question=34eda14f out_of_scope=da3d0786 measures_of_success=2dd5cede milestones=e4c0eedf knowledge=d6ce57df tags=c48320b0 inputs=d59b1642 outputs=ba6c1441 effects=10e0a86d usage_notes=2e68e37f problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=01cac221 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 delegates_to=d265272f change_driver=82edf9a2 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d -->
 
 > Chosen now: [ESOI library's runtime tools](runtime/RECORDS.md#runtime) (it is the one selected).
 
@@ -829,12 +820,9 @@
 **Measures of success**: The share of dependents that benefit from an improvement without changing themselves, each served the implementation that is best for its context, less the share that the improvement causes to fail.
 
 **Milestones**:
-1. Tier 1 of Contribution reach passes: the intent owner, or an AI acting as them, rates every idea question Sound or Full for the selected implementation. Met: Not yet.
-2. Tier 2 passes: a check with no cost finds that every dependent reaches each solution through its interface, and that a selection naming an implementation that does not exist is refused. Met: Not yet.
-3. Tier 3 passes: one improvement to one solution benefits a greater share of dependents without them changing, with fewer failing, in a simulated system connected by ESOI's adaptable operation than in the same system connected in the best available baseline way. Met: Not yet.
-4. Tier 4 passes: the same holds across 30 diverse simulated improvements. Met: Not yet.
-5. Tier 5 passes: in all of 7 systems that humans operate for real purposes, improvements reach a greater share of dependents by default than before, and any failure a change caused among dependents has been addressed and re-evaluated in the same system. Met: Not yet.
-6. The final tier: a formal research study of 30 or more systems in operation finds that improvements reach a greater share of dependents, with fewer failures, with ESOI than with top alternative frameworks. Met: Not yet.
+1. Across 30 diverse simulated improvements, a greater share of dependents benefit without changing, each served what is best for its context, and fewer fail, with ESOI's adaptable operation than with the best available baseline way of connecting dependents. Met: Not yet.
+2. In all of 7 systems that humans operate for real purposes, improvements reach a greater share of dependents by default than before, and any failure a change caused among dependents has been addressed and re-evaluated in the same system. Met: Not yet.
+3. A formal research study of 30 or more systems in operation finds that improvements reach a greater share of dependents, with fewer failures, with ESOI than with top alternative frameworks. Met: Not yet.
 
 **Knowledge**:
 - What depends on an abstraction, and not on a particular implementation, is unaffected when the implementation changes. *(theory; Martin, The Dependency Inversion Principle, 1996)* <!-- k-esoi-runtime-1 -->

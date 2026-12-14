@@ -29,6 +29,7 @@ An intent is a folder. Its record is `intent.csv` (one row) and its specificatio
 | *the Implementation fields* | you | Sub-intent only: a sub-intent is an implementation by type, so its row also holds every field of the [implementation template](implementation.md) (`description`, `advantages`, `disadvantages`, and any field added later), required or optional as that template marks them, plus `artifacts` (where it exists, code included) and `uses_solution_ids` (the solutions of other intents it uses). Its `name` is the implementation's name. |
 | `overall_solution_id` | you | Optional: the id of the solution that stands for the whole intent (the overall solution, where an investigation no narrower solution holds is filed). Empty means its only solution, when it has exactly one. |
 | `reviewed_by` | you | Optional, on every record file: who last reviewed the record and when, `<who> <date>` (`ai <date>` for a record the AI kept and no person reviewed). Empty means a person's. Not a question of the template: a mark beside it. |
+| `human_written_fields` | library | Optional, on every record file: the `;`-joined column names of the row whose current text a person wrote. Empty means the AI wrote every field. Written by the tools (`esoi records set --by person`, `esoi records apply`); an AI write to a listed field is refused unless `--replace-human`. Not a question of the template. |
 
 ## What it is not
 
