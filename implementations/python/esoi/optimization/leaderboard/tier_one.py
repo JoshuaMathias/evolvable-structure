@@ -169,7 +169,7 @@ def drop_ratings_of_removed_specs(config, loaded=None) -> List[Dict[str, str]]:
 
 
 def every_spec(config, loaded) -> List[Tuple[str, Dict[str, str]]]:
-    """``(entity, record)`` for every specification of the registry, in the order of ``ENTITY_KEYS``."""
+    """``(entity, row)`` for every specification of the registry, in the order of ``ENTITY_KEYS``."""
     from esoi.structure.intent_registry import intents
     rows = {"intent": intents.read_tree(config.structure, "intent.csv"), "problem": loaded.problems, "ideal": loaded.ideals,
             "solution": loaded.solutions + loaded.specifications, "implementation": loaded.implementations, "metric": loaded.metrics}
@@ -177,7 +177,7 @@ def every_spec(config, loaded) -> List[Tuple[str, Dict[str, str]]]:
 
 
 def any_spec(config, loaded, arm: str) -> Tuple[str, Optional[Dict[str, str]]]:
-    """``(entity, record)`` with the id ``arm``, or ``("", None)``."""
+    """``(entity, row)`` with the id ``arm``, or ``("", None)``."""
     keys = dict(ENTITY_KEYS)
     return next(((entity, row) for entity, row in every_spec(config, loaded) if (row.get(keys[entity]) or "").strip() == arm), ("", None))
 

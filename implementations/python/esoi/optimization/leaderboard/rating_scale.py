@@ -83,7 +83,7 @@ DEFAULT_SPEC = (
 METRIC_FIT_SPEC = (
     "construct: how validly the metric measures what its solution needs: the whole of the solution's purpose covered, resistant to being won "
     "without doing the job, and on cases like the ones the solution meets; "
-    "object: one metric record, with its cascade, cases, case sources and the status of its stages; "
+    "object: one metric specification, with its cascade, cases, case sources and the status of its stages; "
     "domain: the metric record, its solution's specifications, its cascade and the recorded status and counts of its runs, and not the implementations' "
     "code or anything outside the brief; "
     "levels because: four levels separate what changes whether a metric can be trusted to choose, each boundary one test: whether its design "
