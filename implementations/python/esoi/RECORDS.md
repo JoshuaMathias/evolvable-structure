@@ -209,15 +209,15 @@
 
 ### ideal-review-by-metric
 
-<!-- esoi-base: name=52a6d969 principle=ac18aaa4 state_description=afc3cc24 hints_of_measurement=e0975df3 problem_ids=ee9a592f parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=f4881bea principle=c06161c7 state_description=1cfdb7bf hints_of_measurement=779ebb28 problem_ids=ee9a592f parent_ideal_ids=ade3d4a6 -->
 
-**Name**: Review by metric
+**Name**: Metric-level review
 
-**Principle**: People can steer by reviewing problems, ideals, metrics and results alone, without needing to read implementations; anyone may still review or improve an implementation, and that still adds value.
+**Principle**: An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
 
-**State description**: Joshua opens one sheet, sees each solution's ideal, metric, current result and verdict, corrects any of them there, and the correction reaches the source.
+**State description**: I see a complex system of moving gears in front of me, segmented into connected components of smaller gear systems. At the center is a component labeled metric, and all other components are solutions. A drive gear in the center of the metric component moves the whole system. I notice that outer edges of the metric's gear system are causing a connecting gear between the metric and a solution to get stuck, and I can easily slide gears around and change their speed and size. I change configurations of the metric's gears until it doesn't cause gears connecting components to get stuck. Then I notice I can move around components and create or remove components, and some solutions are built of connecting components surrounding an inner metric. I notice some gears in solutions that aren't making a difference and make changes to the gears to improve their contribution to the overall system. Then I find my perspective zooming out until I see the gear system inside a heart, and then zoom out further to see a body of connected gear components. I realize it's my own body.
 
-**Hints of measurement**: Every review decision can be made and recorded from the sheet.
+**Hints of measurement**: Posterior probabilities of the likelihood of a normalized unit of value of the intent owner's contribution across all specifications and implementations' artifacts, move towards a higher ranking of metrics, with root metrics having the highest eventual value.
 
 **Problem ids**:
 - [prob-review-needs-implementations](understanding/review_tracker/RECORDS.md#prob-review-needs-implementations) (Review needs implementations)

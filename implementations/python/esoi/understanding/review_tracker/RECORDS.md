@@ -27,7 +27,7 @@
 - [review-tracker](#review-tracker) (Review Tracker)
 
 **Ideal ids**:
-- [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Review by metric)
+- [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Metric-level review)
 
 **Parent problem ids**:
 - [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
@@ -72,7 +72,7 @@
 - [prob-review-needs-implementations](#prob-review-needs-implementations) (Review needs implementations)
 
 **Ideal ids**:
-- [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Review by metric)
+- [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Metric-level review)
 
 **Metric ids**:
 - [metric-review-coverage](#metric-review-coverage) (Review coverage)
