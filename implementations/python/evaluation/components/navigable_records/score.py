@@ -9,6 +9,9 @@ arm lays out. A case passes when every check passes; ``aggregate`` reports how m
   the reference or registry file an implementation names).
 * ``unduplicated``: no record of the solution (its row, its implementations) is kept in two places.
 * ``readme``: every folder that holds the code of one of its implementations has a README.md.
+* ``authorship``: a reader of the page that names the solution can tell whose words its specification holds: a solution adopted from or
+  specialized from a library is marked on that page with the library it comes from, and a solution the repository writes itself carries
+  no such mark (the model-free side of the readers' question, "are these words the intent owner's"; only readers tell whether they are).
 * ``pure``: laying the records out again writes the same READMEs (nothing hand-kept, no clock).
 """
 import posixpath
@@ -20,9 +23,10 @@ from shared_fixtures.interface import navigable_fixture
 from shared_fixtures.interface import verdict_score
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import besidecode, intents
+from esoi.structure.library_adoption.interface import references
 from esoi.structure.structure_check.interface import distance
 
-CHECKS = ("together", "clicks", "implemented", "unduplicated", "readme", "pure")
+CHECKS = ("together", "clicks", "implemented", "unduplicated", "readme", "authorship", "pure")
 CLICKS = 3
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s#]+)")
 
@@ -61,6 +65,25 @@ def hop(root, goal_folder, solution_id, files):
     return wanted <= reached
 
 
+def marked_with_library(root, goal_folder, solution_id):
+    """The libraries the pages of ``goal_folder`` that name the solution say it comes from, on the line that names it."""
+    found = set()
+    for page, text in pages(root).items():
+        if page.parent == goal_folder.resolve():
+            for line in text.splitlines():
+                if f"`{solution_id}`" in line:
+                    found.update(re.findall(r"(?:Adopted from|Specializes) the library `([^`]+)`", line) +
+                                 re.findall(r"\((?:adopted|specializes) `@([^/`]+)/", line))
+    return found
+
+
+def authorship(cfg, loaded, root, spec, sid):
+    """Whether the page that names the solution says whose words it holds: the libraries it is marked with are exactly the ones its records reference."""
+    refs, _ = references(cfg, loaded)
+    wanted = {ref.library for ref in refs if ref.local_id == sid}
+    return marked_with_library(root, spec, sid) == wanted
+
+
 def spec_folder(held: dict, sid: str, repo: str):
     """The folder that holds the solution's record; LookupError when the repository has none."""
     spec = next((folder for row, folder, _ in held["solutions.csv"] if row.get("solution_id", "").strip() == sid), None)
@@ -84,6 +107,7 @@ def verdicts(arm, args, again):
     ids = {sid, *(row.get("implementation_id", "").strip() for row, _ in mine)}
     out["unduplicated"] = not any(ident in ids for _, ident, _ in intents.duplicate_rows(cfg))
     out["readme"] = all((c / "README.md").is_file() for c in code)
+    out["authorship"] = authorship(cfg, loaded, root, spec, sid)
     out["pure"] = digest == again
     return out
 
