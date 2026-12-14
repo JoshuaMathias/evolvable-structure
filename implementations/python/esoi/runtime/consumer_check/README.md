@@ -1,14 +1,14 @@
 # Dependent verification
 
-**Purpose:** Assure every system built on another's solutions that its dependence on them is sound.
+**Purpose:** Show every system built on another's solutions whether its dependence on them is sound.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's runtime tools](../README.md) > Dependent verification
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's operation tools](../README.md) > Dependent verification
 
-Part of [ESOI library's runtime tools](../README.md)
+Part of [ESOI library's operation tools](../README.md)
 
 ## Dependent verification (`consumer-check`)
 
-- Out of scope: Changing the dependent system; this solution makes its state evident and advises, and the dependent system's owner decides when to move. It's also not the measurement by which an improvement is judged, nor the assembly or selection it reports on: it reads each where its owner keeps it.
+- Out of scope: Changing the dependent system; this solution makes its state evident and advises, and the dependent system's owner decides when to move. It's also not the measurement by which an improvement is judged; results are read where their owner keeps them.
 - Delegates to: implementation-selection, assemble-by-name, measurement-harness, leaderboard
 - Entry call: `esoi.run("consumer-check", 'esoi')`
 - Selected implementation: Declared list, verified by command (`consumer-command`)
@@ -30,8 +30,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Declared list, verified by command | `consumer-check:consumer-command` | The dependent system keeps one list of every point where it touches the solutions it builds on: which solution each serves, how it is chosen, which tests and metric cover it, and what is still missing. One command, run within the dependent system, verifies that list against the solutions as installed: each point names a solution that exists, each part built in a solution's place offers everything the solution's interface requires and has a current result on that solution's own cases, and how far the installed version of those solutions is behind their latest is reported. A second command compares what the system it builds on now selects with what the dependent system holds, both read from Contextual selection. It reads the choices the dependent system inherits, and the reason given for each one it makes differently, from Assembly by interface. It takes the dependent system's results on its own metric from Real measurement, has Cascading comparison rank the newly selected implementation among them, and advises taking it or keeping the difference. Nothing of the dependent system is sent anywhere. | [`interface.py`](interface.py) | selected |
-| Installed contract tests | `consumer-check:contract-test-plugin` | The cases of each solution are shipped as tests that a dependent system installs and runs within its own tests. Each part it builds in a solution's place is registered with those tests, which is how its points of dependence become known. A failing case appears among the dependent system's own failures, as do installed cases older than their source, and a newly selected implementation is run on the dependent system's own cases in the same test run. | no code yet |  |
+| Declared list, verified by command | `consumer-check:consumer-command` | The dependent system keeps one list of every point where it touches the solutions it builds on: which solution each serves, how it is chosen, which tests and metric cover it, and what is still missing. One command, run within the dependent system, verifies that list against the solutions as installed: each point names a solution that exists, each implementation the dependent system supplies for one of those solutions offers everything the solution's interface requires and has a current result on that solution's own cases, and how far the installed version of those solutions is behind their latest, counted in changes to the source, is reported. A second command compares what the system it builds on now selects with what the dependent system holds, reads the choices it inherits and the reason for each one it makes differently, ranks the newly selected implementation among the dependent system's results on its own metric, and advises taking it or keeping the difference. Nothing of the dependent system is sent anywhere. | [`interface.py`](interface.py) | selected |
+| Shipped cases run as tests | `consumer-check:contract-test-plugin` | The cases of each solution are shipped as tests that a dependent system installs and runs within its own tests. Each implementation it supplies for one of those solutions is registered with those tests, which is how its points of dependence become known, and the same registration states the choices it inherits and the reason for each one it makes differently or holds back. A failing case appears among the dependent system's own failures, and so does any installed case that is older than its source. A newly selected implementation is run on the dependent system's own cases in the same test run. | no code yet |  |
 
 ## Metrics
 
@@ -48,7 +48,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [ESOI library's runtime tools](../README.md)
+- Intent: [ESOI library's operation tools](../README.md)
 - Repository: [top README](../../../../../README.md)
 - Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
 

@@ -83,7 +83,7 @@ Deliver every improvement to all who depend on a solution.
 - Out of scope: The interfaces and implementations themselves; this solution is how they connect in operation. It's also not the decision of which implementation is best, in general or for a context: each solution's metric decides that, and this solution ensures that what is decided is what is used.
 - Delegates to: esoi-optimization, esoi-structure
 - Entry call: `esoi.run("esoi-runtime", 'structure-check')`
-- Selected implementation: ESOI library's runtime tools (`runtime`)
+- Selected implementation: ESOI library's operation tools (`runtime`)
 - Metric: Contribution reach
 - Implemented by: [`implementations/python/esoi/runtime/flow.py`](runtime/flow.py), [`implementations/python/esoi/runtime/interface.py`](runtime/interface.py)
 
@@ -97,7 +97,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## One level below
 
 - [ESOI library's optimization tools](optimization/README.md) (sub-intent): The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and implementations keep improving through immediate improvement and a pragmatic balance of exploration vs decision.
-- [ESOI library's runtime tools](runtime/README.md) (sub-intent): Each use of a solution is served the best implementation for its context, with no change to what depends on it, and every dependence stays sound as implementations change.
+- [ESOI library's operation tools](runtime/README.md) (sub-intent): Each use of a solution is served the best implementation for its context, with no change to what depends on it, and every dependence stays sound as implementations change.
 - [ESOI library's structure tools](structure/README.md) (sub-intent): Every intent stands on a network of specifications that keeps the benefit of what is built as the intent changes, shows its next highest priority improvement, and improves by its own metrics.
 - [ESOI library's understanding tools](understanding/README.md) (sub-intent): An intent is understood as its owner means it by everyone who carries it out.
 - [Alternative exploration](optimization/alternative_exploration/README.md) (solution with implementations): Widen the alternatives compared for a solution beyond what its contributors already know.
@@ -108,7 +108,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - [Automatic promotion](optimization/promote_the_winner/README.md) (solution with implementations): Make the best implementation of each solution its selection, for all who depend on it.
 - [Measurement policy](optimization/when_metrics_are_run/README.md) (solution with implementations and parts below it): Spend measurement only where what it teaches is worth its cost.
 - [Assembly by interface](runtime/assemble_by_name/README.md) (solution with implementations): Compose any system from parts that depend only on each other's interfaces.
-- [Dependent verification](runtime/consumer_check/README.md) (solution with implementations): Assure every system built on another's solutions that its dependence on them is sound.
+- [Dependent verification](runtime/consumer_check/README.md) (solution with implementations): Show every system built on another's solutions whether its dependence on them is sound.
 - [Contextual selection](runtime/implementation_selection/README.md) (solution with implementations): Serve every use of a solution with the implementation decided as best for its context.
 - [Intent registry](structure/intent_registry/README.md) (solution with implementations and parts below it): Hold an intent's specifications as one source of truth for all who work on it.
 - [Solution adoption](structure/library_adoption/README.md) (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.

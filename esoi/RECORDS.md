@@ -7,7 +7,7 @@
 
 **Sub-intents**:
 - [optimization](../implementations/python/esoi/optimization/RECORDS.md#optimization) (ESOI library's optimization tools)
-- [runtime](../implementations/python/esoi/runtime/RECORDS.md#runtime) (ESOI library's runtime tools)
+- [runtime](../implementations/python/esoi/runtime/RECORDS.md#runtime) (ESOI library's operation tools)
 - [structure](../implementations/python/esoi/structure/RECORDS.md#structure) (ESOI library's structure tools)
 - [understanding](../implementations/python/esoi/understanding/RECORDS.md#understanding) (ESOI library's understanding tools)
 

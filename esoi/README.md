@@ -36,7 +36,7 @@ flowchart LR
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
 - [ESOI library's optimization tools](../implementations/python/esoi/optimization/README.md) (sub-intent): The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and implementations keep improving through immediate improvement and a pragmatic balance of exploration vs decision.
-- [ESOI library's runtime tools](../implementations/python/esoi/runtime/README.md) (sub-intent): Each use of a solution is served the best implementation for its context, with no change to what depends on it, and every dependence stays sound as implementations change.
+- [ESOI library's operation tools](../implementations/python/esoi/runtime/README.md) (sub-intent): Each use of a solution is served the best implementation for its context, with no change to what depends on it, and every dependence stays sound as implementations change.
 - [ESOI library's structure tools](../implementations/python/esoi/structure/README.md) (sub-intent): Every intent stands on a network of specifications that keeps the benefit of what is built as the intent changes, shows its next highest priority improvement, and improves by its own metrics.
 - [ESOI library's understanding tools](../implementations/python/esoi/understanding/README.md) (sub-intent): An intent is understood as its owner means it by everyone who carries it out.
 - [Framework application](../implementations/python/esoi/README.md) (solution with implementations and parts below it): Establish ESOI as the root structure of any intent.
@@ -49,7 +49,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Pragmatic understanding: Establish specification that represents an intent with precision, efficiency and clarity, provides each reader only what is relevant to them, and improves through the intent owner's corrections. | `esoi-understanding` | `esoi.run("esoi-understanding", '.')` | ESOI library's understanding tools (`understanding`) | Intent fidelity, Coherence accuracy |
 | Evolvable structure: Establish a network of intent specifications that defines what is stable and what is changeable, places everything implemented under a solution, and makes the next highest priority improvement clear. | `esoi-structure` | `esoi.run("esoi-structure", '.')` | ESOI library's structure tools (`structure`) | Evolvability |
 | Pragmatic optimization: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision. | `esoi-optimization` | `esoi.run("esoi-optimization", '.')` | ESOI library's optimization tools (`optimization`) | Intent owner value efficiency |
-| Adaptable operation: Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change. | `esoi-runtime` | `esoi.run("esoi-runtime", 'structure-check')` | ESOI library's runtime tools (`runtime`) | Contribution reach |
+| Adaptable operation: Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change. | `esoi-runtime` | `esoi.run("esoi-runtime", 'structure-check')` | ESOI library's operation tools (`runtime`) | Contribution reach |
 
 ## Problems and ideals
 
@@ -88,7 +88,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 ## Where to go next
 
 - Sub-intent: [ESOI library's optimization tools](../implementations/python/esoi/optimization/README.md): The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and implementations keep improving through immediate improvement and a pragmatic balance of exploration vs decision.
-- Sub-intent: [ESOI library's runtime tools](../implementations/python/esoi/runtime/README.md): Each use of a solution is served the best implementation for its context, with no change to what depends on it, and every dependence stays sound as implementations change.
+- Sub-intent: [ESOI library's operation tools](../implementations/python/esoi/runtime/README.md): Each use of a solution is served the best implementation for its context, with no change to what depends on it, and every dependence stays sound as implementations change.
 - Sub-intent: [ESOI library's structure tools](../implementations/python/esoi/structure/README.md): Every intent stands on a network of specifications that keeps the benefit of what is built as the intent changes, shows its next highest priority improvement, and improves by its own metrics.
 - Sub-intent: [ESOI library's understanding tools](../implementations/python/esoi/understanding/README.md): An intent is understood as its owner means it by everyone who carries it out.
 - Repository: [top README](../README.md)
@@ -133,7 +133,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Pragmatic understanding: Establish specification that represents an intent with precision, efficiency and clarity, provides each reader only what is relevant to them, and improves through the intent owner's corrections. | `esoi-understanding` | ESOI library's understanding tools (`understanding`) | Intent fidelity, Coherence accuracy |
 | Evolvable structure: Establish a network of intent specifications that defines what is stable and what is changeable, places everything implemented under a solution, and makes the next highest priority improvement clear. | `esoi-structure` | ESOI library's structure tools (`structure`) | Evolvability |
 | Pragmatic optimization: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision. | `esoi-optimization` | ESOI library's optimization tools (`optimization`) | Intent owner value efficiency |
-| Adaptable operation: Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change. | `esoi-runtime` | ESOI library's runtime tools (`runtime`) | Contribution reach |
+| Adaptable operation: Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change. | `esoi-runtime` | ESOI library's operation tools (`runtime`) | Contribution reach |
 
 ### Implementations
 
@@ -142,7 +142,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Documentation applied by hand | `apply-esoi:documents-only` | [implementations/python/esoi/apply_esoi.py::DocumentsOnly](../implementations/python/esoi/apply_esoi.py) |  |
 | ESOI library applied to every part | `apply-esoi:through-the-four-containers` | [implementations/python/esoi/apply_esoi.py::ThroughTheFourContainers](../implementations/python/esoi/apply_esoi.py) |  |
 | ESOI library's optimization tools | `esoi-optimization:optimization` | [implementations/python/esoi/optimization/flow.py::OptimizationFlow](../implementations/python/esoi/optimization/flow.py) | [optimization](../implementations/python/esoi/optimization/README.md) |
-| ESOI library's runtime tools | `esoi-runtime:runtime` | [implementations/python/esoi/runtime/flow.py::RuntimeFlow](../implementations/python/esoi/runtime/flow.py) | [runtime](../implementations/python/esoi/runtime/README.md) |
+| ESOI library's operation tools | `esoi-runtime:runtime` | [implementations/python/esoi/runtime/flow.py::RuntimeFlow](../implementations/python/esoi/runtime/flow.py) | [runtime](../implementations/python/esoi/runtime/README.md) |
 | ESOI library's structure tools | `esoi-structure:structure` | [implementations/python/esoi/structure/flow.py::StructureFlow](../implementations/python/esoi/structure/flow.py) | [structure](../implementations/python/esoi/structure/README.md) |
 | ESOI library's understanding tools | `esoi-understanding:understanding` | [implementations/python/esoi/understanding/flow.py::UnderstandingFlow](../implementations/python/esoi/understanding/flow.py) | [understanding](../implementations/python/esoi/understanding/README.md) |
 

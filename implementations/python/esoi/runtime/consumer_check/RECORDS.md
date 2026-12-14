@@ -2,13 +2,13 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's runtime tools](../RECORDS.md#runtime)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's operation tools](../RECORDS.md#runtime)
 
 ## Problems
 
 ### prob-embedding-soundness-unknown
 
-<!-- esoi-base: name=fa877d48 description=355dc53f who_has_it=4f6d64d7 significance=0b391306 impediment=39993cbb constraints=d4ba306b workarounds=8a6f1df4 solution_ids=fa09114c ideal_ids=9baa4450 parent_problem_ids=c96d5a96 -->
+<!-- esoi-base: name=fa877d48 description=355dc53f who_has_it=4f6d64d7 significance=0b391306 impediment=39993cbb constraints=33790338 workarounds=8a6f1df4 solution_ids=fa09114c ideal_ids=9baa4450 parent_problem_ids=c96d5a96 -->
 
 **Name**: Dependence unverified
 
@@ -20,7 +20,7 @@
 
 **Impediment**: The two systems have different owners and change at different rates, and much of the dependent system is private to it, so neither owner sees the whole connection.
 
-**Constraints**: Verify the dependence from the dependent system's side, without exposing what is private to it. Hold what the dependent system builds to the standard of the solutions it builds on, without copying that standard. Let the dependent system take improvements on its own schedule, judged by its own metric.
+**Constraints**: Verify the dependence from the dependent system's side, without exposing what is private to it. Hold each implementation the dependent system supplies for one of those solutions to the standard of that solution, without copying that standard. Let the dependent system take improvements on its own schedule, judged by its own metric.
 
 **Workarounds**: Pinned versions, announcements of changes, tests of the agreed interface, and periodic upgrades.
 
@@ -40,13 +40,13 @@
 
 ### ideal-sound-integration
 
-<!-- esoi-base: name=3b613196 principle=6df9f4c3 state_description=5b974dcf hints_of_measurement=06953395 problem_ids=d0e41aff solution_ids=8a03099b parent_ideal_ids=31cf60cb -->
+<!-- esoi-base: name=3b613196 principle=6df9f4c3 state_description=a8f67ea8 hints_of_measurement=06953395 problem_ids=d0e41aff solution_ids=8a03099b parent_ideal_ids=31cf60cb -->
 
 **Name**: Sound dependence
 
 **Principle**: A system is only as sound as its dependence on what it builds on. What is built on something sound inherits that soundness only where the dependence itself is known and proven.
 
-**State description**: I walk my orchard in the first warm week, among trees I grafted onto rootstock another grower raised. I press my thumb to each union as I pass and find it closed and hard, the bark above it the color of the bark below. She has written that she has a hardier stock this year. I read her letter under the oldest tree, think of my own wet ground, and decide to try it on the next row and leave these as they are. Over my head the buds have opened on every branch, and I can't find the place where her tree ends and mine begins.
+**State description**: I walk my orchard in the first warm week, among trees I grafted onto rootstock another grower raised. I press my thumb to each union as I pass and find it closed and hard, the bark above it the color of the bark below. She has written that she has a hardier stock this year. I read her letter under the oldest tree, think of my own wet ground, and decide to try it on the next row and leave these as they are. Over my head the buds have opened on every branch, and I know every union by its line and trust each one.
 
 **Hints of measurement**: The share of a dependent system's failures that are traced to its dependence on what it builds on declines toward none, while the time from an improvement at the source to the dependent system's informed decision to take it or decline it shortens.
 
@@ -65,29 +65,30 @@
 
 ### consumer-check
 
-<!-- esoi-base: name=e8807bb0 description=69486119 purpose=a348228d approach=44259ccb application_question=a556dd39 out_of_scope=6ca97301 measures_of_success=9f5573e1 milestones=44aa366b knowledge=3889b6c7 tags=6206ffff parameters=12f8790f inputs=a7691089 outputs=6c21e04b effects=d11d06b1 usage_notes=c6cf8133 problem_ids=d0e41aff ideal_ids=9baa4450 metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 delegates_to=dec5ed98 change_driver=82edf9a2 ideal_ids_limitations=73c291a0 -->
+<!-- esoi-base: name=e8807bb0 description=928966e3 purpose=77ef3881 approach=44259ccb application_question=a556dd39 out_of_scope=1ee74472 measures_of_success=7d50c492 milestones=dd49daaa knowledge=3889b6c7 tags=6206ffff parameters=12f8790f inputs=a7691089 outputs=7f3b0b7e effects=d11d06b1 usage_notes=c6cf8133 problem_ids=d11d776f ideal_ids=bd4ef76c metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 delegates_to=dec5ed98 change_driver=82edf9a2 ideal_ids_limitations=73c291a0 -->
 
 > Chosen now: [Declared list, verified by command](#consumer-checkconsumer-command) (it is the one selected and it leads the metric, 22 of 22 cases).
 
 **Name**: Dependent verification
 
-**Description**: An improvement that crosses from one system to another reaches people only when the system that receives it is still soundly connected to its source. A system built on another's solutions verifies that connection from its own side: every point where it touches those solutions is known and tied to the solution it serves, what it builds in a solution's place is held to the same cases as the original, and the distance between what it uses and what is now selected is visible. Where it is assembled from the other system's parts, the choices it inherits, and the reason for each one it makes differently, are verified as well. When the solutions it builds on select something better, the dependent system judges that selection by its own metric, and takes it or keeps its difference with the reason stated. The standard it is verified against stays with the owner of those solutions and is built on, never copied, and what is private to the dependent system stays private. A system that depends on what changes is thereby neither left silently behind nor broken by a change that didn't fit it.
+**Description**: An improvement that crosses from one system to another reaches people only when the system that receives it is still soundly connected to its source. A system built on another's solutions verifies that connection from its own side: every point where it touches those solutions is known and tied to the solution it serves, where it supplies its own implementation of one of those solutions, that implementation is held to the same cases as the original, and the distance between what it uses and what is now selected is visible. Where it is assembled from the other system's parts, the choices it inherits, and the reason for each one it makes differently, are verified as well. When the solutions it builds on select something better, the dependent system judges that selection by its own metric, and takes it or keeps its difference with the reason stated. The standard it is verified against stays with the owner of those solutions and is built on, never copied, and what is private to the dependent system stays private. A system that depends on what changes is thereby neither left silently behind nor broken by a change that didn't fit it.
 
-**Purpose**: Assure every system built on another's solutions that its dependence on them is sound.
+**Purpose**: Show every system built on another's solutions whether its dependence on them is sound.
 
 **Approach**: Verify from the dependent system's side that each point of dependence is known, meets the standard of the solution it serves and is current or knowingly held back, and judge each improvement offered by the dependent system's own metric.
 
 **Application question**: How does your system know that it still soundly uses the solutions it builds on?
 
-**Out of scope**: Changing the dependent system; this solution makes its state evident and advises, and the dependent system's owner decides when to move. It's also not the measurement by which an improvement is judged, nor the assembly or selection it reports on: it reads each where its owner keeps it.
+**Out of scope**: Changing the dependent system; this solution makes its state evident and advises, and the dependent system's owner decides when to move. It's also not the measurement by which an improvement is judged; results are read where their owner keeps them.
 
-**Measures of success**: The share of a dependent system's points of dependence whose state is made evident as it truly is: known, meeting the standard of the solution it serves, and current or knowingly held back, or else what is wrong with it; with every improvement offered judged by the dependent system's own metric before it is taken.
+**Measures of success**: The share of a dependent system's points of dependence whose state is made evident as it truly is, and the share of improvements offered that are judged by the dependent system's own metric before they are taken.
 
 **Milestones**:
 1. Every constructed dependent system is reported as it was constructed: each sound point of dependence passes, and each kind of unsound dependence is detected. [met: 2026-10-26]
 2. For one real system built on another's solutions, the state reported for every point of dependence matches what its owner finds on independent inspection, and nothing found by the best available baseline way of staying current is missed.
 3. Across three diverse real dependent systems, one of them built on another dependent system, each kind of change at the source is made evident to every dependent system it affects before that system fails, and to no other.
 4. Through thirty consecutive changes at the source, across every known dependent system in real operation, no failure in a dependent system is traced to a cause that the verification had not made evident beforehand.
+5. A solution that depends on another within the same system is verified in the same way when a newly selected implementation takes effect, so a failure the change causes there is evident at once.
 
 **Knowledge**:
 - What those who depend on a provider expect of it, stated as tests, reveals which changes would break them before the changes are made. *(perspective; Robinson, Consumer-Driven Contracts: A Service Evolution Pattern, 2006)* <!-- k-consumer-check-1 -->
@@ -102,7 +103,7 @@
 
 **Inputs**: A dependent system, with its own solutions and results, and the solutions it builds on as they now are
 
-**Outputs**: What is unsound, each with the point of dependence it concerns, and how far the dependent system is behind
+**Outputs**: What is unsound, each with the point of dependence it concerns; how far the dependent system is behind; and for each improvement offered, the advice to take it or keep the difference
 
 **Effects**: Reads both systems; writes nothing.
 
@@ -111,10 +112,12 @@
 **Problem ids**:
 - [prob-embedding-soundness-unknown](#prob-embedding-soundness-unknown) (Dependence unverified)
 - [prob-dependents-unaware-of-change](../../RECORDS.md#prob-dependents-unaware-of-change) (Unseen dependencies)
+- [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Contributions stay local)
 
 **Ideal ids**:
 - [ideal-sound-integration](#ideal-sound-integration) (Sound dependence)
   - **Limitations**: Whether the dependent system then becomes sound is outside the measurement, which observes whether the state of its dependence is reported as it truly is; the time from an improvement to the dependent system's decision about it is not measured either.
+- [ideal-effortless-substitution](../../RECORDS.md#ideal-effortless-substitution) (Scaled impact)
 
 **Metric ids**:
 - [metric-consumer-soundness](#metric-consumer-soundness) (Verification fidelity)
@@ -123,7 +126,7 @@
 
 **Implementations**:
 - [consumer-command](#consumer-checkconsumer-command) (Declared list, verified by command)
-- [contract-test-plugin](#consumer-checkcontract-test-plugin) (Installed contract tests)
+- [contract-test-plugin](#consumer-checkcontract-test-plugin) (Shipped cases run as tests)
 
 **Selected**: [consumer-command](#consumer-checkconsumer-command) (Declared list, verified by command)
 
@@ -152,13 +155,13 @@
 
 ### consumer-check:consumer-command
 
-<!-- esoi-base: solution_id=fa09114c name=e09eda61 description=a08e580c advantages=fddc3cf0 disadvantages=4b374ea8 artifacts=eaef648b uses_solution_ids=ed2c6df7 -->
+<!-- esoi-base: solution_id=fa09114c name=e09eda61 description=13c8ff94 advantages=fddc3cf0 disadvantages=4b374ea8 artifacts=eaef648b uses_solution_ids=ed2c6df7 -->
 
 **Solution id**: [consumer-check](#consumer-check) (Dependent verification)
 
 **Name**: Declared list, verified by command
 
-**Description**: The dependent system keeps one list of every point where it touches the solutions it builds on: which solution each serves, how it is chosen, which tests and metric cover it, and what is still missing. One command, run within the dependent system, verifies that list against the solutions as installed: each point names a solution that exists, each part built in a solution's place offers everything the solution's interface requires and has a current result on that solution's own cases, and how far the installed version of those solutions is behind their latest is reported. A second command compares what the system it builds on now selects with what the dependent system holds, both read from Contextual selection. It reads the choices the dependent system inherits, and the reason given for each one it makes differently, from Assembly by interface. It takes the dependent system's results on its own metric from Real measurement, has Cascading comparison rank the newly selected implementation among them, and advises taking it or keeping the difference. Nothing of the dependent system is sent anywhere.
+**Description**: The dependent system keeps one list of every point where it touches the solutions it builds on: which solution each serves, how it is chosen, which tests and metric cover it, and what is still missing. One command, run within the dependent system, verifies that list against the solutions as installed: each point names a solution that exists, each implementation the dependent system supplies for one of those solutions offers everything the solution's interface requires and has a current result on that solution's own cases, and how far the installed version of those solutions is behind their latest, counted in changes to the source, is reported. A second command compares what the system it builds on now selects with what the dependent system holds, reads the choices it inherits and the reason for each one it makes differently, ranks the newly selected implementation among the dependent system's results on its own metric, and advises taking it or keeping the difference. Nothing of the dependent system is sent anywhere.
 
 **Advantages**: Because the verification lives with the solutions and reads the dependent system where it is, every dependent system is held to one standard that improves in one place, and nothing private leaves it. Because the list is plain data, a person, a test run or an AI can read what is missing and act on it. Because each improvement offered is judged by the dependent system's own metric, it is taken only where it is better there.
 
@@ -181,17 +184,17 @@
 
 ### consumer-check:contract-test-plugin
 
-<!-- esoi-base: solution_id=fa09114c name=555c30c0 description=bf4a4032 advantages=fb2e0d45 disadvantages=83866942 -->
+<!-- esoi-base: solution_id=fa09114c name=36ebc285 description=05aab80e advantages=fb2e0d45 disadvantages=2e32307f -->
 
 **Solution id**: [consumer-check](#consumer-check) (Dependent verification)
 
-**Name**: Installed contract tests
+**Name**: Shipped cases run as tests
 
-**Description**: The cases of each solution are shipped as tests that a dependent system installs and runs within its own tests. Each part it builds in a solution's place is registered with those tests, which is how its points of dependence become known. A failing case appears among the dependent system's own failures, as do installed cases older than their source, and a newly selected implementation is run on the dependent system's own cases in the same test run.
+**Description**: The cases of each solution are shipped as tests that a dependent system installs and runs within its own tests. Each implementation it supplies for one of those solutions is registered with those tests, which is how its points of dependence become known, and the same registration states the choices it inherits and the reason for each one it makes differently or holds back. A failing case appears among the dependent system's own failures, and so does any installed case that is older than its source. A newly selected implementation is run on the dependent system's own cases in the same test run.
 
 **Advantages**: Because the cases run inside the tests a dependent system already runs, verification needs no separate step and is hard to forget.
 
-**Disadvantages**: A point of dependence that isn't a part built in a solution's place, such as a call or a setting, has nothing to register and stays unknown. The cases have to run in the dependent system's own language and test tools. Judging each newly selected implementation inside the test run adds the cost of that measurement to every run.
+**Disadvantages**: A point of dependence that isn't an implementation supplied for a solution, such as a call or a setting, has nothing to register and stays unknown. The cases have to run in the dependent system's own language and test tools. Judging each newly selected implementation inside the test run adds the cost of that measurement to every run.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -199,7 +202,7 @@
 
 ### metric-consumer-soundness
 
-<!-- esoi-base: name=d142c317 purpose=11df9a10 record=2f36230a limitations=5696ee5a cascading_conditionals=3fb7318f solution_ids=fa09114c command=70fa7d9d parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=4e8ff634 cascading_conditionals_pass=c0a8dc2b cascading_conditionals_when=4153a703 expiration=b0bd820a -->
+<!-- esoi-base: name=d142c317 purpose=11df9a10 record=2f36230a limitations=eda7cd71 cascading_conditionals=3fb7318f solution_ids=fa09114c command=70fa7d9d parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=4e8ff634 cascading_conditionals_pass=c0a8dc2b cascading_conditionals_when=4153a703 expiration=b0bd820a -->
 
 **Name**: Verification fidelity
 
@@ -207,7 +210,7 @@
 
 **Record**: The share of points of dependence whose state the implementation reports as it truly is, sound or unsound with what is wrong, counted together over all dependent systems evaluated; a point the implementation never brings to light counts as reported wrongly.
 
-**Limitations**: A point of dependence that neither the implementation nor an independent inspection brings to light is not counted. A true report that a part meets the cases of the solution it serves doesn't show that those cases represent what the dependent system's own users need. A constructed dependent system is simpler than a real one.
+**Limitations**: A point of dependence that neither the implementation nor an independent inspection brings to light is not counted. A true report that a part meets the cases of the solution it serves doesn't show that those cases represent what the dependent system's own users need. A constructed dependent system is simpler than a real one. Whether each improvement offered was judged rightly by the dependent system's own metric is not seen.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]

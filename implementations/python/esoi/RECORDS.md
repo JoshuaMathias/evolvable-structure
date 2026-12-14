@@ -127,7 +127,7 @@
 
 ### prob-switching-means-editing-code
 
-<!-- esoi-base: name=fa78f6a7 description=99623bc0 who_has_it=9ca94f7d significance=58708d40 impediment=deec4075 constraints=902bdc04 workarounds=41556cc8 solution_ids=00fa1f52 ideal_ids=31cf60cb parent_problem_ids=db1e4c34 -->
+<!-- esoi-base: name=fa78f6a7 description=99623bc0 who_has_it=9ca94f7d significance=58708d40 impediment=deec4075 constraints=902bdc04 workarounds=41556cc8 solution_ids=6a134399 ideal_ids=31cf60cb parent_problem_ids=db1e4c34 -->
 
 **Name**: Contributions stay local
 
@@ -147,6 +147,7 @@
 - [esoi-runtime](#esoi-runtime) (Adaptable operation)
 - [implementation-selection](runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
 - [assemble-by-name](runtime/assemble_by_name/RECORDS.md#assemble-by-name) (Assembly by interface)
+- [consumer-check](runtime/consumer_check/RECORDS.md#consumer-check) (Dependent verification)
 
 **Ideal ids**:
 - [ideal-effortless-substitution](#ideal-effortless-substitution) (Scaled impact)
@@ -417,7 +418,7 @@
 
 ### ideal-effortless-substitution
 
-<!-- esoi-base: name=5b150719 principle=35603d00 state_description=cdc0834d hints_of_measurement=8e1289a4 problem_ids=62b20636 solution_ids=47df29cb parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=5b150719 principle=35603d00 state_description=cdc0834d hints_of_measurement=8e1289a4 problem_ids=62b20636 solution_ids=2afc5664 parent_ideal_ids=82e33341 -->
 
 **Name**: Scaled impact
 
@@ -430,12 +431,13 @@
 **Problem ids**:
 - [prob-switching-means-editing-code](#prob-switching-means-editing-code) (Contributions stay local)
 - [prob-dependents-unaware-of-change](#prob-dependents-unaware-of-change) (Unseen dependencies)
-- [prob-swappable-needs-ceremony](runtime/RECORDS.md#prob-swappable-needs-ceremony) (Replaceability deferred)
+- [prob-swappable-needs-ceremony](runtime/RECORDS.md#prob-swappable-needs-ceremony) (Replaceability mistimed)
 
 **Solution ids**:
 - [esoi-runtime](#esoi-runtime) (Adaptable operation)
 - [assemble-by-name](runtime/assemble_by_name/RECORDS.md#assemble-by-name) (Assembly by interface)
 - [implementation-selection](runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
+- [consumer-check](runtime/consumer_check/RECORDS.md#consumer-check) (Dependent verification)
 
 **Parent ideal ids**:
 - [ideal-adoptable-structure](#ideal-adoptable-structure) (Rooted intention)
@@ -803,7 +805,7 @@
 
 <!-- esoi-base: name=8196f02f description=adc11776 purpose=7b308d9c approach=0adda28e application_question=34eda14f out_of_scope=da3d0786 measures_of_success=2dd5cede milestones=e4c0eedf knowledge=d6ce57df tags=c48320b0 inputs=d59b1642 outputs=ba6c1441 effects=10e0a86d usage_notes=2e68e37f problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=01cac221 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 delegates_to=d265272f change_driver=82edf9a2 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d -->
 
-> Chosen now: [ESOI library's runtime tools](runtime/RECORDS.md#runtime) (it is the one selected).
+> Chosen now: [ESOI library's operation tools](runtime/RECORDS.md#runtime) (it is the one selected).
 
 **Name**: Adaptable operation
 
@@ -858,9 +860,9 @@
 **Interface name**: RuntimeServing
 
 **Implementations**:
-- [runtime](runtime/RECORDS.md#runtime) (ESOI library's runtime tools)
+- [runtime](runtime/RECORDS.md#runtime) (ESOI library's operation tools)
 
-**Selected**: [runtime](runtime/RECORDS.md#runtime) (ESOI library's runtime tools)
+**Selected**: [runtime](runtime/RECORDS.md#runtime) (ESOI library's operation tools)
 
 **Authoritative metric id**: [metric-contribution-reach](#metric-contribution-reach) (Contribution reach)
 
