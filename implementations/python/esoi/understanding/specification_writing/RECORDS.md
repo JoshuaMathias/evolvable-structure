@@ -8,24 +8,24 @@
 
 ### prob-intent-lost-in-specification
 
-<!-- esoi-base: name=a7d78d3c description=6323d281 who_has_it=b8d1ebaf significance=9e26afd6 impediment=4ab88098 constraints=48aee7d1 workarounds=786218cc solution_ids=78c76024 ideal_ids=8f7d156a parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=a7d78d3c description=89ab1404 who_has_it=e8bb3227 significance=e11176be impediment=cc6c2dc2 constraints=610dd39d workarounds=602a4113 solution_ids=78c76024 ideal_ids=8f7d156a parent_problem_ids=4013cee1 -->
 
 **Name**: Intent lost in its specification
 
-**Description**: A specification can pass every check of form and still misstate its owner's intent: vague where the intent is specific, padded, silent where a reader needs it, or adding what was not meant.
+**Description**: A specification can be complete in form and still misrepresent what its intent owner means: vague where the meaning is specific, diluted by words that add nothing, silent where a reader needs it, or adding what was not meant.
 
-**Who has it**: Owners whose intent an AI specifies, and whoever builds on the records.
+**Who has it**: Intent owners, and the people and AI who act on their specifications.
 
-**Significance**: Builds, ratings and selections read the record, not the owner, so a misstated record misdirects the work built on it and a padded one costs every reader time, in every project that uses ESOI.
+**Significance**: On one extreme, the intent owner rereads and corrects every specification, so their attention limits how much can be specified; on the other extreme, a specification is trusted because its form is complete, and everything built, rated and selected from it inherits what it misstates.
 
-**Impediment**: Fidelity to an intent cannot be read from a record's form, and judging it takes a reader for every record.
+**Impediment**: How well words represent a meaning can't be read from the words alone: it takes a reader who holds the meaning. Whoever wrote a specification reads into it what they meant to say.
 
-**Constraints**: Any record type, with or without tools; cheap enough for every record; no number without defined levels.
+**Constraints**: Apply to every type of specification, with or without tools. Judge each field by the role it serves. Give every judgement a defined meaning and a reason that names the words at fault. Cost little enough to apply to every specification, with more rigor only where more depends on it. Represent the intent owner's meaning, not the writer's own reading of it.
 
-**Workarounds**: The template's field questions; the structure check and its advisory word rules; the owner reading each record, which fails once AI writes more records than the owner can read.
+**Workarounds**: The prompts of a template, checks of form, the intent owner reading everything, and review by a colleague.
 
 **Solution ids**:
-- [specification-writing](#specification-writing) (Specification Writing)
+- [specification-writing](#specification-writing) (Specification writing)
 
 **Ideal ids**:
 - [ideal-exact-specification](#ideal-exact-specification) (Exact specification)
@@ -37,50 +37,53 @@
 
 ### prob-owner-corrections-unlearned
 
-<!-- esoi-base: name=adba9c19 description=805d156c who_has_it=38cd07e9 significance=a25592ba impediment=fca360e9 constraints=e6c0cd45 workarounds=2122eca9 solution_ids=78c76024 ideal_ids=8f7d156a -->
+<!-- esoi-base: name=b1c7e300 description=0df53809 who_has_it=28c9ff48 significance=49ee5870 impediment=e7727af3 constraints=7ef517e7 workarounds=9e6129fb solution_ids=78c76024 ideal_ids=8f7d156a parent_problem_ids=0437d879 -->
 
-**Name**: Owner corrections unlearned
+**Name**: Corrections repeated
 
-**Description**: An AI repeats a specification fault its owner already corrected, because the correction is not kept or shown to the next writer.
+**Description**: A correction an intent owner makes to one specification improves that specification alone, and the same fault returns in the next one written.
 
-**Who has it**: Intent owners, and whoever writes their specifications.
+**Who has it**: Intent owners, and those who write specifications on their behalf.
 
-**Significance**: Each repeated fault costs the owner the same correction again, so the owner's effort does not accumulate and trust in AI-written records falls.
+**Significance**: On one extreme, the intent owner makes the same correction again and again, and their most valuable input is spent without accumulating; on the other extreme, the owner stops correcting, and specifications settle at the level their writers reach alone.
 
-**Impediment**: A correction changes the record and leaves no trace of what it replaced or why.
+**Impediment**: A correction replaces what it corrects, and leaves no trace of what was wrong or why. The intent owner knows the general lesson behind a correction and states only the particular change, and whoever writes next was not present.
 
-**Constraints**: Keep each correction as it is made, without asking anyone to record it; show the next writer only what bears on the field it writes.
+**Constraints**: Retain each correction as it is made, without asking more of the intent owner. Bring to a writer only the corrections relevant to what they are writing. Draw the general lesson from the particular change, and convey the level of care to match, not words to copy. Use the intent owner's own words unchanged wherever they are given.
 
-**Workarounds**: The owner repeats the correction; a writer reads the owner's earlier records for examples.
+**Workarounds**: Repeating the correction, guides to style written after the fact, examples of approved work, and memory of what the intent owner prefers.
 
 **Solution ids**:
-- [specification-writing](#specification-writing) (Specification Writing)
+- [specification-writing](#specification-writing) (Specification writing)
 
 **Ideal ids**:
 - [ideal-exact-specification](#ideal-exact-specification) (Exact specification)
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
+**Parent problem ids**:
+- [prob-intent-lost-in-specification](#prob-intent-lost-in-specification) (Intent lost in its specification)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Ideals
 
 ### ideal-exact-specification
 
-<!-- esoi-base: name=830da3c2 principle=609a4895 state_description=6c699fc2 hints_of_measurement=dafdb52b problem_ids=d693590e solution_ids=78c76024 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=830da3c2 principle=f8724a87 state_description=f8ecfbce hints_of_measurement=4ef8b583 problem_ids=d693590e solution_ids=78c76024 parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Exact specification
 
-**Principle**: Every specification says exactly what its owner means: enough for a reader to act alone, and no more.
+**Principle**: A specification is exact when it says all its intent owner means and nothing else, in words that carry that meaning to a reader who has nothing more. Exactness is reached through correction, and a correction once understood need not be made again.
 
-**State description**: A reader who was not there opens a record and understands it as its owner does. They act without asking, and the owner finds the result is what they meant.
+**State description**: I cut a paper pattern for a coat and send it to a tailor I will not meet. Every line on it is one she will cut along, and where a seam turns I have drawn the turn and nothing beside it. Months later a photograph arrives: the coat hangs on its wearer as it hung in my mind, and she made it alone, without writing to ask. She mentions only a sleeve I drew a finger too long. I trim the paper, and as I do, I notice that my hand has already drawn the sleeves of my next pattern true. I lay her note with the few others. There are fewer each year, and the patterns have not grown larger.
 
-**Hints of measurement**: A reader holding only the records restates the intent and the owner agrees. Questions back to the owner and the owner's corrections become fewer while records do not lengthen.
+**Hints of measurement**: The probability that a reader with only the specification acts as its intent owner would approaches one, while the owner's corrections per specification decline, corrections of a kind already made decline toward none, and specifications do not lengthen.
 
 **Problem ids**:
 - [prob-intent-lost-in-specification](#prob-intent-lost-in-specification) (Intent lost in its specification)
-- [prob-owner-corrections-unlearned](#prob-owner-corrections-unlearned) (Owner corrections unlearned)
+- [prob-owner-corrections-unlearned](#prob-owner-corrections-unlearned) (Corrections repeated)
 
 **Solution ids**:
-- [specification-writing](#specification-writing) (Specification Writing)
+- [specification-writing](#specification-writing) (Specification writing)
 
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
@@ -89,31 +92,34 @@
 
 ### specification-writing
 
-<!-- esoi-base: name=4c1dd29f description=f4b72ebc purpose=cfb79e32 approach=2c7cb7b1 out_of_scope=48bf63ad measures_of_success=49509f7b milestones=8ecc5685 knowledge=ad96df0a parameters=33d0bf04 inputs=e342b578 outputs=0dc65556 effects=5a437170 usage_notes=1279d69c problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=4b877a3e selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=2bf7d23b change_driver=59e094f3 -->
+<!-- esoi-base: name=34db89e6 description=8001a78d purpose=84e06a5f approach=d6baace2 application_question=ff3623b4 out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=2ff9d472 knowledge=857f2f50 tags=ec591713 parameters=8935da39 inputs=674d34f6 outputs=13638972 effects=e07d3159 usage_notes=6025f539 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=4b877a3e selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=2bf7d23b change_driver=59e094f3 -->
 
 > Chosen now: [Rate and rewrite](#specification-writingrate-and-rewrite) (it is the one selected).
 
-**Name**: Specification Writing
+**Name**: Specification writing
 
-**Description**: Rates each specification for precision, efficiency and clarity against its owner's words, and rewrites it until it passes.
+**Description**: A specification is worth building on only when it says what its intent owner means, and words can't be assumed to do so because they are complete. Every specification is judged against the meaning it stands for in three areas held together: precision, that each field answers its role with all that is meant and nothing else; efficiency, that every word carries meaning; and clarity, that a reader with only the specification understands it as the owner would. Each judgement has a defined meaning and a reason naming the words at fault, so a rating directs its own rewrite. Rigor rises only where more depends on a specification: the writer's own rating first, then a rater who did not write it, then the work of a delegate who acts from it, and finally the intent owner. Each correction the owner makes is retained with what it replaced and brought to whoever next writes a field of that kind, so the owner's standard is learned and not asked for twice.
 
-**Purpose**: Help any writer of specifications, an AI above all, say exactly what the owner means, briefly, so a reader can act on it alone.
+**Purpose**: Represent the intent owner's meaning exactly in every specification.
 
-**Approach**: Judge each specification against the intent it stands for before work proceeds from it.
+**Approach**: Judge each specification against its intent owner's meaning for precision, efficiency and clarity, rewrite until all three hold, and bring the owner's earlier corrections to each new writing.
 
-**Out of scope**: Whether fields are filled and links resolve; whether the intent is worthwhile; how well an implementation or a metric fits its solution.
+**Application question**: How will you know a specification says what its intent owner means?
 
-**Measures of success**: A reader holding only the records acts as the owner would; every record others build on passes; the owner's corrections per record fall.
+**Out of scope**: Whether the intent is worthwhile; a mistaken intent stated exactly is well written. It's also not whether a specification is complete in form, and not a means of choosing between implementations.
+
+**Measures of success**: The quality with which specifications represent their intent owner, as the owner would judge it.
 
 **Milestones**:
-1. Specification quality: every record of this solution passes before anything is built from it.
-2. Reliability: ten answers compared with a person's blind rating of the same record, agreement (weighted kappa) at least 0.4.
-3. Specification quality: one trial passes: an agent holding only the records acts as the owner meant.
+1. Every specification of ESOI's own intent passes its writer's self-rating: Sound or Full in all three areas.
+2. Every specification of ESOI's own intent that other work builds on passes review by a rater that did not write it.
+3. In all of 7 trials, a delegate holding only the specifications applies them as the intent owner would (Sound or Full), and closer than a delegate given specifications written from the template prompts alone.
+4. The intent owner confirms ESOI's intent specification, and across the 30 specifications written next, no correction of a kind already made recurs.
 
 **Knowledge**:
-- Useful context can be lost when an intent is translated into written records. *(perspective; the author's skill, definition of Intent)* <!-- k-specification-writing-1 -->
-- AI-written records are usually published without a person reading each one, so their content is judged by no one unless the writer judges it. *(assumption; the author's practice in his own projects, 2026-10)* <!-- k-specification-writing-2 -->
-- A rating is reviewable only when every level it can take is defined and each answer gives a reason. *(lesson; the tier 1 standard of 0.14.0, 2026-12-12)* <!-- k-specification-writing-3 -->
+- Useful context can be lost when consciousness is translated into words, so a specification is judged against the meaning it came from and not by its own completeness. *(assumption; Chosen by the author; the definition of Intent in the skill)* <!-- k-specification-writing-1 -->
+- Writers and speakers overestimate how well their words convey what they meant, so the objective rating of a specification comes from a rater that did not write it. *(evidence; Keysar and Henly, Speakers' Overestimation of Their Effectiveness, 2002)* <!-- k-specification-writing-2 -->
+- A rating can be reviewed and repeated only when every level it can take is defined in observable terms and each rating gives its reason. *(evidence; Behaviourally anchored rating scales: Smith and Kendall, Retranslation of Expectations, 1963)* <!-- k-specification-writing-3 -->
 - Write at the level of the intent, in the intent owner's terms. A record says what is meant, not how the current code does it. Mechanics, tools and product names belong in an implementation's artifacts. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: prob-best-alternative-unknown/description))* <!-- k-specification-writing-lesson-1 -->
 - Who has it names people by their relation to the intent (its owners, those who rely on what it produces), not by job role. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: prob-best-alternative-unknown/who_has_it))* <!-- k-specification-writing-lesson-2 -->
 - Significance states the degree of harm, across its range where there are two ways to fail, not an anecdote. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: prob-best-alternative-unknown/significance))* <!-- k-specification-writing-lesson-3 -->
@@ -144,19 +150,21 @@
 - A metric's purpose says what it ensures for the intent owner, in terms of the outcome that matters. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md))* <!-- k-specification-writing-lesson-28 -->
 - The words are the author's: one filled-in template is a specification (or spec), the form is a specification template, the whole set for an intent is the intent specification. "Record" is kept for what a metric records and for recorded results. A fundamental term is put to the owner before it is adopted. *(lesson; the author's vocabulary decision, 2026-12-13 (principles/specification_lessons.md))* <!-- k-specification-writing-lesson-29 -->
 
-**Parameters**: The record rated, the owner's own words where there are any, and who rates in which role.
+**Tags**: [{"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Inputs**: One specification record of any type, with the records it links to.
+**Parameters**: The specification rated, the intent owner's own words where there are any, and who rates in which role.
 
-**Outputs**: A brief for the rater; a level and a reason per question, the computed score, and whether the record passes.
+**Inputs**: One specification of any type, with the specifications it connects to
 
-**Effects**: A row in the ratings file per rating; the writer rewrites a record that does not pass.
+**Outputs**: A brief for whoever writes or rates, a level and a reason in each area, and whether the specification passes
 
-**Usage notes**: See the skill's principles/specification_quality.md. Rate when a record is written or changed, and rewrite before building on a record that does not pass.
+**Effects**: Each rating is recorded; a person's change over earlier text is retained as a correction.
+
+**Usage notes**: The metric is described in the skill's principles/specification_quality.md and the lessons in principles/specification_lessons.md. Rate when a specification is written or changed, and rewrite before building on one that does not pass.
 
 **Problem ids**:
 - [prob-intent-lost-in-specification](#prob-intent-lost-in-specification) (Intent lost in its specification)
-- [prob-owner-corrections-unlearned](#prob-owner-corrections-unlearned) (Owner corrections unlearned)
+- [prob-owner-corrections-unlearned](#prob-owner-corrections-unlearned) (Corrections repeated)
 
 **Ideal ids**:
 - [ideal-exact-specification](#ideal-exact-specification) (Exact specification)
@@ -168,11 +176,11 @@
 
 **Implementations**:
 - [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rate and rewrite)
-- [template-questions-alone](#specification-writingtemplate-questions-alone) (Template questions alone)
-- [form-check-only](#specification-writingform-check-only) (Form check only)
-- [owner-reads-every-record](#specification-writingowner-reads-every-record) (Owner reads every record)
-- [fresh-reader-restatement](#specification-writingfresh-reader-restatement) (Fresh reader restatement)
-- [learn-from-corrections](#specification-writinglearn-from-corrections) (Learn from corrections)
+- [template-questions-alone](#specification-writingtemplate-questions-alone) (Template prompts alone)
+- [form-check-only](#specification-writingform-check-only) (Check of form)
+- [owner-reads-every-record](#specification-writingowner-reads-every-record) (Owner reads every specification)
+- [fresh-reader-restatement](#specification-writingfresh-reader-restatement) (Restatement by a fresh reader)
+- [learn-from-corrections](#specification-writinglearn-from-corrections) (Learning from corrections)
 
 **Selected**: [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rate and rewrite)
 
@@ -186,121 +194,123 @@
 
 **Delegates to**:
 - [structure-check](../../structure/structure_check/RECORDS.md#structure-check) (Structure Check)
-- [the-steps](../the_standard/the_steps/RECORDS.md#the-steps) (The ESOI Steps)
-- [the-standard](../the_standard/RECORDS.md#the-standard) (The Standard)
-- [leaderboard](../../optimization/leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
+- [the-steps](../the_standard/the_steps/RECORDS.md#the-steps) (Application steps)
+- [the-standard](../the_standard/RECORDS.md#the-standard) (Framework guidance)
+- [leaderboard](../../optimization/leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 
 **Change driver**: alignment with humans or policies
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Governs metric ids.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Governs metric ids.
 
 ## Implementations
 
 ### specification-writing:rate-and-rewrite
 
-<!-- esoi-base: solution_id=78c76024 name=c4452de2 description=58e88415 advantages=b158fe9c disadvantages=84ae0726 artifacts=f918083c uses_solution_ids=6a86dd61 -->
+<!-- esoi-base: solution_id=78c76024 name=c4452de2 description=7bd5fb23 advantages=3f227b02 disadvantages=22909239 artifacts=f918083c uses_solution_ids=6a86dd61 -->
 
-**Solution id**: [specification-writing](#specification-writing) (Specification Writing)
+**Solution id**: [specification-writing](#specification-writing) (Specification writing)
 
 **Name**: Rate and rewrite
 
-**Description**: The writer rates each record on the metric's three questions, each reason quoting the words in the record that hold it at its level, and rewrites what falls below the pass level; a rater that did not write it rates blind where much else rests on the record.
+**Description**: The writer rates each specification in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Where more depends on a specification, a rater that did not write it rates it blind, then the work of a delegate who acts from it serves as a trial, and the intent owner confirms.
 
-**Advantages**: Seconds per record, usable by hand, and each rating leaves a reason the next writer learns from. Selected because: a declared decision pending measurement: it alone judges content at a cost every record can bear.
+**Advantages**: Because the writer rates as they write, every specification is judged at almost no cost, by hand as well as with tools. Because each reason quotes the words at fault, a rating says what to rewrite.
 
-**Disadvantages**: A writer is lenient with its own record until a blind rating says so.
+**Disadvantages**: A writer is lenient with their own words, so its first tier is only as objective as the writer. Objectivity comes from a rater that did not write the specification, which costs attention or model calls each time.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/specification_writing/interface.py::RateAndRewrite](interface.py)
 
 **Uses solution ids**:
-- [leaderboard](../../optimization/leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
+- [leaderboard](../../optimization/leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### specification-writing:template-questions-alone
 
-<!-- esoi-base: solution_id=78c76024 name=8c99d8a0 description=a3b121e4 advantages=aa2a1908 disadvantages=03589a7f -->
+<!-- esoi-base: solution_id=78c76024 name=dc884587 description=5dd8a44f advantages=ff9f39ec disadvantages=9a058052 -->
 
-**Solution id**: [specification-writing](#specification-writing) (Specification Writing)
+**Solution id**: [specification-writing](#specification-writing) (Specification writing)
 
-**Name**: Template questions alone
+**Name**: Template prompts alone
 
-**Description**: The writer answers the template's field questions and stops.
+**Description**: The writer answers the prompt of each field of the specification template, and the specification stands as written, judged by no one.
 
-**Advantages**: No added cost.
+**Advantages**: Because nothing follows the writing, it adds no cost and a specification is ready at once.
 
-**Disadvantages**: Nothing judges the answers, so the problem stays as it is.
+**Disadvantages**: Whether an answer represents the intent owner's meaning stays unknown, so a fault remains until work built on it reveals it.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### specification-writing:form-check-only
 
-<!-- esoi-base: solution_id=78c76024 name=5b5f8df8 description=2c514018 advantages=c7f61847 disadvantages=c7609850 -->
+<!-- esoi-base: solution_id=78c76024 name=7bd57a43 description=b12d2626 advantages=b7b8c4ef disadvantages=d4116cff -->
 
-**Solution id**: [specification-writing](#specification-writing) (Specification Writing)
+**Solution id**: [specification-writing](#specification-writing) (Specification writing)
 
-**Name**: Form check only
+**Name**: Check of form
 
-**Description**: The structure check and its advisory word rules stand in for judging content.
+**Description**: A specification is accepted when every required field is filled, every connection resolves, and no word from a list of vague or absolute words appears.
 
-**Advantages**: Free and automatic.
+**Advantages**: Because it's automatic, it costs nothing and gives the same answer every time, for any number of specifications.
 
-**Disadvantages**: Sees form and a word list, not meaning.
+**Disadvantages**: It sees whether words are present, not what they mean, so a specification that misstates its intent in complete, well-formed fields passes.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### specification-writing:owner-reads-every-record
 
-<!-- esoi-base: solution_id=78c76024 name=a71bef81 description=91787fd8 advantages=11af81bd disadvantages=c544f5f0 -->
+<!-- esoi-base: solution_id=78c76024 name=f8306539 description=d0cc97a3 advantages=d1030d52 disadvantages=59c21798 -->
 
-**Solution id**: [specification-writing](#specification-writing) (Specification Writing)
+**Solution id**: [specification-writing](#specification-writing) (Specification writing)
 
-**Name**: Owner reads every record
+**Name**: Owner reads every specification
 
-**Description**: The owner reads and corrects each record before anything is built from it.
+**Description**: The intent owner reads each specification and corrects it before anything is built from it.
 
-**Advantages**: Judges the meaning at its source.
+**Advantages**: Because the intent owner holds the meaning, each judgement is made at its source and needs no interpretation.
 
-**Disadvantages**: Costs the owner's attention on every record, and fails once AI writes more records than the owner can read.
+**Disadvantages**: It spends the intent owner's attention on every specification, so it limits how much can be specified, most of all when AI writes more than a person can read. The owner also reads their own meaning into words that would not carry it to another reader.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### specification-writing:fresh-reader-restatement
 
-<!-- esoi-base: solution_id=78c76024 name=8ddcf415 description=79fcbe00 advantages=87c81c40 disadvantages=391ff69a -->
+<!-- esoi-base: solution_id=78c76024 name=b889a43c description=d781bc57 advantages=d8f88683 disadvantages=aff152af -->
 
-**Solution id**: [specification-writing](#specification-writing) (Specification Writing)
+**Solution id**: [specification-writing](#specification-writing) (Specification writing)
 
-**Name**: Fresh reader restatement
+**Name**: Restatement by a fresh reader
 
-**Description**: An agent holding only the records restates what it would build, and that is compared with the owner's words.
+**Description**: A reader who holds only the specifications states what they would do from them, and the intent owner compares that statement with what they mean.
 
-**Advantages**: Tests directly whether a reader can act alone.
+**Advantages**: Because it observes a reader acting alone, it tests directly what a specification is for, including what the reader assumed where the words were silent.
 
-**Disadvantages**: A model call per record; not built or measured yet.
+**Disadvantages**: Each specification costs a reader's full attention, and a difference shows that something was misunderstood without naming the words at fault.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### specification-writing:learn-from-corrections
 
-<!-- esoi-base: solution_id=78c76024 name=f37bdc2b description=f910f049 advantages=949e9adf disadvantages=cffca4ff artifacts=9fd11ca2 -->
+<!-- esoi-base: solution_id=78c76024 name=5f1a4891 description=3ef15e5f advantages=f591bfa5 disadvantages=e67dd3db artifacts=45d1cfdf -->
 
-**Solution id**: [specification-writing](#specification-writing) (Specification Writing)
+**Solution id**: [specification-writing](#specification-writing) (Specification writing)
 
-**Name**: Learn from corrections
+**Name**: Learning from corrections
 
-**Description**: Each time a person changes a field over earlier text, the before and after pair is kept; the writing brief shows, for the field written, the author's confirmed example, the nearest correction and its lesson, and the pairs are labelled cases for the metric's raters.
+**Description**: Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. Whoever next writes a field of that kind is shown the intent owner's confirmed example, the nearest correction and the general lesson drawn from it, within a small budget of attention. The same pairs serve as labelled cases for raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated.
 
-**Advantages**: The owner corrects a fault once. Examples and lessons are data, so more are added by naming a record or making a correction.
+**Advantages**: Because corrections are retained as they are made, the intent owner corrects a fault once, and their standard accumulates. Because examples, corrections and lessons are data, more are added simply by correcting, and the same pairs calibrate raters at no further cost.
 
-**Disadvantages**: Corrections are few, so lessons come from a handful of records until more accumulate.
+**Disadvantages**: It improves writing only in the kinds of field the intent owner has already corrected, and a few corrections can be mistaken for the owner's whole standard. Drawing a general lesson from a particular change is itself a judgement that can be wrong. It informs the writer and judges nothing, so a fault of a new kind passes.
 
 **Artifacts**:
-- [implementations/python/esoi/understanding/specification_writing/learning.py](learning.py)
-- [implementations/python/esoi/structure/intent_registry/corrections.py](../../structure/intent_registry/corrections.py)
+- [implementations/python/esoi/understanding/specification_writing/learning.py](learning.py) | selects the example, correction and lesson shown for a field, and checks raters against the pairs
+- [implementations/python/esoi/structure/intent_registry/corrections.py](../../structure/intent_registry/corrections.py) | retains each correction as it is made
+- $ esoi records corrections | lists the corrections retained
+- with --calibrate, checks raters against them
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
@@ -338,7 +348,7 @@
 **Expiration**: Per specification, when the language of its fields is changed.
 
 **Solution ids**:
-- [specification-writing](#specification-writing) (Specification Writing)
+- [specification-writing](#specification-writing) (Specification writing)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

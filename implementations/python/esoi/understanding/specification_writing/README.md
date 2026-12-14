@@ -1,21 +1,21 @@
-# Specification Writing
+# Specification writing
 
-**Purpose:** Help any writer of specifications, an AI above all, say exactly what the owner means, briefly, so a reader can act on it alone.
+**Purpose:** Represent the intent owner's meaning exactly in every specification.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Specification Writing
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Specification writing
 
 Part of [ESOI library's understanding tools](../README.md)
 
-## Specification Writing (`specification-writing`)
+## Specification writing (`specification-writing`)
 
-- Out of scope: Whether fields are filled and links resolve; whether the intent is worthwhile; how well an implementation or a metric fits its solution.
+- Out of scope: Whether the intent is worthwhile; a mistaken intent stated exactly is well written. It's also not whether a specification is complete in form, and not a means of choosing between implementations.
 - Delegates to: structure-check, the-steps, the-standard, leaderboard
 - Entry call: `esoi.run("specification-writing", '.')`
 - Selected implementation: Rate and rewrite (`rate-and-rewrite`)
 - Metric: Specification quality
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/corrections.py`](../../structure/intent_registry/corrections.py), [`implementations/python/esoi/understanding/specification_writing/interface.py`](interface.py), [`implementations/python/esoi/understanding/specification_writing/learning.py`](learning.py)
 
-### Top implementations of Specification Writing
+### Top implementations of Specification writing
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
@@ -26,12 +26,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Rate and rewrite | `specification-writing:rate-and-rewrite` | The writer rates each record on the metric's three questions, each reason quoting the words in the record that hold it at its level, and rewrites what falls below the pass level; a rater that did not write it rates blind where much else rests on the record. | [`interface.py`](interface.py) | selected |
-| Template questions alone | `specification-writing:template-questions-alone` | The writer answers the template's field questions and stops. | no code yet |  |
-| Form check only | `specification-writing:form-check-only` | The structure check and its advisory word rules stand in for judging content. | no code yet |  |
-| Owner reads every record | `specification-writing:owner-reads-every-record` | The owner reads and corrects each record before anything is built from it. | no code yet |  |
-| Fresh reader restatement | `specification-writing:fresh-reader-restatement` | An agent holding only the records restates what it would build, and that is compared with the owner's words. | no code yet |  |
-| Learn from corrections | `specification-writing:learn-from-corrections` | Each time a person changes a field over earlier text, the before and after pair is kept; the writing brief shows, for the field written, the author's confirmed example, the nearest correction and its lesson, and the pairs are labelled cases for the metric's raters. | [`learning.py`](learning.py) |  |
+| Rate and rewrite | `specification-writing:rate-and-rewrite` | The writer rates each specification in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Where more depends on a specification, a rater that did not write it rates it blind, then the work of a delegate who acts from it serves as a trial, and the intent owner confirms. | [`interface.py`](interface.py) | selected |
+| Template prompts alone | `specification-writing:template-questions-alone` | The writer answers the prompt of each field of the specification template, and the specification stands as written, judged by no one. | no code yet |  |
+| Check of form | `specification-writing:form-check-only` | A specification is accepted when every required field is filled, every connection resolves, and no word from a list of vague or absolute words appears. | no code yet |  |
+| Owner reads every specification | `specification-writing:owner-reads-every-record` | The intent owner reads each specification and corrects it before anything is built from it. | no code yet |  |
+| Restatement by a fresh reader | `specification-writing:fresh-reader-restatement` | A reader who holds only the specifications states what they would do from them, and the intent owner compares that statement with what they mean. | no code yet |  |
+| Learning from corrections | `specification-writing:learn-from-corrections` | Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. Whoever next writes a field of that kind is shown the intent owner's confirmed example, the nearest correction and the general lesson drawn from it, within a small budget of attention. The same pairs serve as labelled cases for raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated. | [`learning.py`](learning.py) |  |
 
 ## Metrics
 
@@ -39,12 +39,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Intent lost in its specification (`prob-intent-lost-in-specification`): A specification can pass every check of form and still misstate its owner's intent: vague where the intent is specific, padded, silent where a reader needs it, or adding what was not meant.
-- Owner corrections unlearned (`prob-owner-corrections-unlearned`): An AI repeats a specification fault its owner already corrected, because the correction is not kept or shown to the next writer.
+- Intent lost in its specification (`prob-intent-lost-in-specification`): A specification can be complete in form and still misrepresent what its intent owner means: vague where the meaning is specific, diluted by words that add nothing, silent where a reader needs it, or adding what was not meant.
+- Corrections repeated (`prob-owner-corrections-unlearned`): A correction an intent owner makes to one specification improves that specification alone, and the same fault returns in the next one written.
 
 ## Ideals
 
-- Exact specification (`ideal-exact-specification`): Every specification says exactly what its owner means: enough for a reader to act alone, and no more.
+- Exact specification (`ideal-exact-specification`): A specification is exact when it says all its intent owner means and nothing else, in words that carry that meaning to a reader who has nothing more. Exactness is reached through correction, and a correction once understood need not be made again.
 
 ## Where to go next
 
