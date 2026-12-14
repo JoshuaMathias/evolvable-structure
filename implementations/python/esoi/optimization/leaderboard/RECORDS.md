@@ -8,13 +8,13 @@
 
 ### leaderboard
 
-<!-- esoi-base: name=742d2e72 description=969da6ca purpose=2c36fc25 approach=499fda80 application_question=09f1f063 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=127c427a knowledge=652c8dd5 tags=883c14b3 parameters=ee5103b6 inputs=7f857fb3 outputs=f3883738 effects=844bf4ec usage_notes=1099d32a problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e delegates_to=cbb371be change_driver=fdf9ba08 ideal_ids_limitations=8dca809f -->
+<!-- esoi-base: name=742d2e72 description=8318883d purpose=2c36fc25 approach=499fda80 application_question=09f1f063 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=127c427a knowledge=652c8dd5 tags=883c14b3 parameters=27087f8f inputs=7f857fb3 outputs=f3883738 effects=844bf4ec usage_notes=1099d32a problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e delegates_to=cbb371be change_driver=fdf9ba08 ideal_ids_limitations=8dca809f -->
 
 > Chosen now: [Highest result, with exact tests of its lead](#leaderboardmargin-leaderboard) (it is the one selected and it leads the metric, 57 of 57 cases).
 
 **Name**: Cascading comparison
 
-**Description**: No one knows beforehand which implementation is best, so the implementations of each solution are compared on its one authoritative metric, and the comparison determines the best. The metric is run as cascading tiers, from an idea rated before anything is built to the most objective measure available, so many alternatives are explored at little cost and only those that pass a tier are measured at the next. The implementation with the highest result at the latest tier run is determined best, unless another scored higher at an earlier tier and is not yet measured at the latest, so a new solution uses the best it has without waiting for certainty. Each determination states how certain it is: only results produced under the same conditions are compared, repeated measurements of one implementation count as one result, and an intent owner may require a greater lead before an implementation that many depend on is replaced.
+**Description**: No one knows beforehand which implementation is best, so the implementations of each solution are compared on its one authoritative metric, and the comparison determines the best. The metric is run as cascading tiers, from an idea rated before anything is built to the most objective measure available, so many alternatives are explored at little cost and only those that pass a tier are measured at the next. The implementation with the highest result at the latest tier run is determined best, unless another scored higher at an earlier tier and is not yet measured at the latest, so a new solution uses the best it has without waiting for certainty. Those who call a solution may state the tier that is sufficient for switching to the best implementation, with a default that the solution or its metric may give; results at a higher tier on the same versions of those implementations still supersede. Each determination states how certain it is: only results produced under the same conditions are compared, repeated measurements of one implementation count as one result, and an intent owner may require a greater lead before an implementation that many depend on is replaced.
 
 **Purpose**: Determine the best implementation of each solution by its metric.
 
@@ -41,7 +41,7 @@
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters**: For a project or one solution: how certain a lead must be before the selected implementation is replaced, and a tier the best must have reached. A tier of a metric may state the lead it requires.
+**Parameters**: For a project or one solution: how certain a lead must be before the selected implementation is replaced, and a tier the best must have reached. A tier of a metric may state the lead it requires. For a caller of a solution: the tier that is sufficient for switching to the best implementation.
 
 **Inputs**: The kept results of each implementation, the tiers of the solution's metric, and the intent owner's ratings of ideas.
 
