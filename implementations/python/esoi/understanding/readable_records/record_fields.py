@@ -26,6 +26,7 @@ from __future__ import annotations
 import re
 from typing import Callable, Dict, List, Optional, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.tables import SEP
 
 LIST_COLUMNS = {"implementations", "delegates_to"}   # ``;`` lists whose name does not end ``_ids``
@@ -112,12 +113,34 @@ def edge_lines(ident: str, edges: Dict[str, Dict[str, str]]) -> List[str]:
     return [f"  - **{label_of(name)}**: {' '.join(values[ident].split())}" for name, values in edges.items() if values.get(ident, "").strip()]
 
 
+def artifact_line(entry: artifacts.Artifact, solution: str, resolve: Resolver) -> str:
+    """One artifact as a list item: a link when it is a URL or resolves to a file or folder, the reference as written otherwise, then `` | note``."""
+    target = entry.reference if entry.kind == "url" else (resolve(entry.reference, solution) if entry.kind in ("code", "folder") else None)
+    return (f"[{entry.reference}]({target})" if target else entry.reference) + (f" | {entry.note}" if entry.note else "")
+
+
+def artifact_cell(items: List[str]) -> str:
+    """The ``artifacts`` cell for the lines of the field: a link line gives its text and the note after ``|``, a plain line may hold several entries joined by ``;``."""
+    entries: List[str] = []
+    for text in items:
+        found = LINK.match(text.strip())
+        if found:
+            rest = text.strip()[found.end():].strip()
+            note = rest[1:].strip() if rest.startswith("|") else ""
+            entries.append(artifacts.entry(found.group(1).strip(), note) if (note or not rest or rest.startswith("|")) else f"{found.group(1).strip()} {rest}")
+        else:
+            entries += [e.strip() for e in text.split(SEP) if e.strip()]
+    return SEP.join(entries)
+
+
 def render_lines(column: str, cell: str, key: str, solution: str, resolve: Resolver, names: Dict[str, str],
                  edges: Optional[Dict[str, Dict[str, str]]] = None) -> List[str]:
     """The lines that follow a field's name on a page (the first is joined to the name), for a non-empty cell. ``edges`` are the edge fields of a link column."""
     cell = norm(cell)
     if not cell:
         return [""]
+    if column == "artifacts":
+        return [""] + [f"- {artifact_line(a, solution, resolve)}" for a in artifacts.parse(cell)]
     if is_list(column):
         out = [""]
         for token in (t.strip() for t in cell.split(SEP) if t.strip()):
@@ -167,6 +190,8 @@ def parse_lines(column: str, key: str, first: str, rest: List[str]) -> str:
     items, paragraph = items_of(rest)
     if first.strip():
         paragraph.insert(0, first.strip())
+    if column == "artifacts":
+        return artifact_cell(items + paragraph)
     if is_list(column):
         parts = [id_of(t) for t in (items + paragraph)]
         return SEP.join(p for chunk in parts for p in (x.strip() for x in chunk.split(SEP)) if p)

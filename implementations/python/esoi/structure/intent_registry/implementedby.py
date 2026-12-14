@@ -1,6 +1,6 @@
 """What implements a solution, read from the records, the declarations and the ownership map; never hand-kept.
 
-An implementation record points to what implements it with its ``filepath`` cell, and what it points to says which form it is
+An implementation record points to what implements it with the code and folder entries of its ``artifacts`` cell, and what an entry points to says which form it is
 (no new field; the standard is ``docs/reference/records-beside-code.md``):
 
 * **code**: a source file (a declared class or function, or any language's file; ``path`` or ``path::symbol``);
@@ -22,12 +22,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.intents import RECORD_FILES
 from esoi.structure.intent_registry.tables import glob_re, ids, read_csv, repo_files
 
 REFERENCE_SUFFIXES = {".csv", ".tsv", ".md", ".txt"}
-PATH_COLUMNS = ("filepath", "path", "paths", "file", "files")
+PATH_COLUMNS = ("artifacts", "filepath", "path", "paths", "file", "files")
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s#]+)")
 CAP = 8   # files a generated page lists before it says how many more there are
 
@@ -99,6 +100,11 @@ def component_files(config: Config, registry, solution_id: str, files: Optional[
     return sorted(f for f in files if f.rsplit("/", 1)[-1] not in generated and any(p.match(f) for p in patterns))
 
 
+def refs_of(row: Dict[str, str]) -> List[str]:
+    """The code and folder references of an implementation: its ``artifacts`` entries of those kinds, or the one ``filepath`` of a file not yet migrated."""
+    return artifacts.paths(row["artifacts"]) if "artifacts" in row else [artifacts.code_of(row)]
+
+
 def implementing_rows(registry, solution_id: str) -> List[Dict[str, str]]:
     return [r for r in registry.implementations if r.get("solution_id", "").strip() == solution_id]
 
@@ -108,10 +114,10 @@ def implemented_by(config: Config, registry, solution_id: str, declared=None, fi
     code declares it in, and the files of its components. Only files that exist."""
     found: Set[str] = set()
     for row in implementing_rows(registry, solution_id):
-        form = form_of(config, row.get("filepath", ""))
-        if form.file:
-            found.add(form.file)
-        found.update(p for p in form.listed if (config.root / p).is_file())
+        for form in (form_of(config, ref) for ref in refs_of(row)):
+            if form.file:
+                found.add(form.file)
+            found.update(p for p in form.listed if (config.root / p).is_file())
     for (sid, _), decl in (getattr(declared, "implementations", {}) or {}).items():
         if sid == solution_id:
             found.add(decl.file)
@@ -126,15 +132,15 @@ def problems(config: Config, registry, declared=None) -> List[Tuple[str, str]]:
     listed_by: Dict[str, Set[str]] = {}
     has_registry: Dict[str, str] = {}
     for row in registry.implementations:
-        form = form_of(config, row.get("filepath", ""))
         ident, sid = row.get("implementation_id", ""), row.get("solution_id", "").strip()
-        for wrong in form.wrong:
-            out.append((ident, f"S40 {ident}: its reference is wrong, {wrong}; next: fix the `filepath` of the record or the row it names"))
-        for path in unresolved(config, form):
-            out.append((ident, f"S40 {ident}: {form.file} lists {path}, which does not resolve; next: correct or remove that entry"))
-        if form.kind in ("reference", "registry-row"):
-            listed_by.setdefault(sid, set()).update(form.listed)
-            has_registry[sid] = form.file
+        for form in (form_of(config, ref) for ref in refs_of(row)):
+            for wrong in form.wrong:
+                out.append((ident, f"S40 {ident}: its reference is wrong, {wrong}; next: fix the `artifacts` of the record or the row it names"))
+            for path in unresolved(config, form):
+                out.append((ident, f"S40 {ident}: {form.file} lists {path}, which does not resolve; next: correct or remove that entry"))
+            if form.kind in ("reference", "registry-row"):
+                listed_by.setdefault(sid, set()).update(form.listed)
+                has_registry[sid] = form.file
     for (sid, _), decl in sorted((getattr(declared, "implementations", {}) or {}).items()):
         if sid in has_registry and decl.file not in listed_by.get(sid, set()):
             out.append((sid, f"S40 {sid}: {decl.file} declares it but {has_registry[sid]} does not list it; next: add {decl.file} to {has_registry[sid]}"))

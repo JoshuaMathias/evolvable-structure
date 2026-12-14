@@ -127,7 +127,7 @@ class LocalServer:
     assert run(base, "records", "sync") == 0
     forget_demo_package(base)
     ids = {r["implementation_id"]: r for r in rows(base, "implementations.csv")}
-    assert ids["model-call:local-server"]["filepath"] == "demo/memory.py"
+    assert ids["model-call:local-server"]["artifacts"] == "demo/memory.py"
     after = [r for r in rows(base, "solutions.csv") if r["solution_id"] == "model-call"]
     assert {k: v for k, v in after[0].items() if k != "implementations"} == {k: v for k, v in before[0].items() if k != "implementations"}
     assert "local-server" in after[0]["implementations"]
@@ -163,7 +163,7 @@ class CrossEncoder:
                "--why", "ordering the hits has its own definition of best, precision at the top") == 0
     assert "no arm yet" in capsys.readouterr().out
     row = next(r for r in rows(base, "implementations.csv") if r["implementation_id"] == "search:bm25-then-rerank")
-    assert row["uses_solution_ids"] == "rerank" and row["filepath"] == ""
+    assert row["uses_solution_ids"] == "rerank" and row["artifacts"] == ""
     note = next(r for r in rows(base, "solutions.csv") if r["solution_id"] == "search")["knowledge"]
     assert "add the solution rerank that search arms may build on. Because ordering the hits has its own definition of best" in note
     run(base, "leaderboard")
@@ -182,7 +182,7 @@ class Bm25ThenRerank:
     assert run(base, "records", "sync") == 0
     forget_demo_package(base)
     row = next(r for r in rows(base, "implementations.csv") if r["implementation_id"] == "search:bm25-then-rerank")
-    assert row["filepath"] == "demo/memory.py" and row["uses_solution_ids"] == "rerank"      # sync turned the candidate into an arm
+    assert row["artifacts"] == "demo/memory.py" and row["uses_solution_ids"] == "rerank"      # sync turned the candidate into an arm
     capsys.readouterr()
     run(base, "leaderboard")
     assert "NOT MEASURED  search" not in capsys.readouterr().out

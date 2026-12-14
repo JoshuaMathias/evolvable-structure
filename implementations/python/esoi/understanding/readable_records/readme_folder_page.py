@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Dict, List, Tuple
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import besidecode, intents, one_liner
 from esoi.understanding.readable_records import diagram, readme_top_implementations, readme_trail
 from esoi.structure.intent_registry.config import Config
@@ -199,7 +200,7 @@ def arm_table(registry: Registry, view: View, folder: Path) -> List[str]:
     config = view.config
     mine = []
     for row in registry.implementations:
-        path = (row.get("filepath", "") or "").split("::")[0].strip()
+        path = (artifacts.code_of(row)).split("::")[0].strip()
         if path and (config.root / path).resolve().parent == folder.resolve():
             mine.append(row)
     chosen = {r.get("solution_id", ""): one_line(r.get("selected", "")) for r in registry.every_solution()}

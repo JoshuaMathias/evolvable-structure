@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import intents, one_liner
 from esoi.optimization.leaderboard import ranking, results_log
 from esoi.structure.intent_registry.config import Config
@@ -49,7 +50,7 @@ def impl_label(registry: Registry, solution_id: str, selected: str) -> str:
     for row in registry.implementations:
         ident = row.get("implementation_id", "")
         if row.get("solution_id") == solution_id and (ident == picked or ident == f"{solution_id}:{picked}"
-                                                      or (row.get("filepath", "").partition("::")[0].strip() == picked)):
+                                                      or (artifacts.code_of(row).partition("::")[0].strip() == picked)):
             name = one_line(row.get("name", ""))
             if name and name.lower() != picked.lower():
                 return f"{name} (`{picked}`)"

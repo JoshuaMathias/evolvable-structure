@@ -11,7 +11,7 @@ a repository chooses with its own configuration. The fill-in version is [the sol
 
 Both layouts are arms of `intent-registry` and both stay available; a repository chooses in `esoi.toml` (the presence of
 `beside_code` is its choice), and `esoi select intent-registry` shows which arm the measurement favours. Neither depends on Python.
-A record reaches its code only through the `filepath` column (`path`, or `path::symbol`), never by importing or a decorator, so a
+A record reaches its code only through the code entries of the `artifacts` column (`path`, or `path::symbol`; see [artifacts](artifacts.md)), never by importing or a decorator, so a
 JavaScript, TypeScript, Go or mixed repository uses either layout, and folders, READMEs and diagrams come from the records alone. What
 needs Python is optional and switches on only where the repository declares Python code (`package` in `esoi.toml`): the
 `@solution` and `@implementation` scan (`esoi records sync`), the typed `run(Interface)` call and the one-line entry check
@@ -50,7 +50,7 @@ mypackage/                     a solution folder (it holds code, records and a g
   solutions.csv  implementations.csv  metrics.csv  problems.csv  ideals.csv     only the files it has rows for
   README.md                    generated, never edited
   RECORDS.md                   generated: every record of the folder as a document with links; its fields may be edited and applied
-  module.py                    the code the implementations name in `filepath`
+  module.py                    the code the implementations name in `artifacts`
   area/                        a code folder below it, with its own records and README when it holds an implementation
   sub-intent-id/               a sub-intent beside its code: intent.csv, the same record files, a generated README
 ```
@@ -72,7 +72,7 @@ Each record lives once, in one folder. `esoi records place` (a dry run without `
 
 | Record | Lives in |
 |---|---|
-| Implementation | The listed folder at or above the folder of the file its `filepath` names, the nearest one. |
+| Implementation | The listed folder at or above the folder of the first code file its `artifacts` name, the nearest one. |
 | Solution | The lowest listed folder that holds the code of all its implementations. One code folder: that folder. Code in two folders: the folder above both. So its spec and its code are in the same folder or one link apart. |
 | Metric | With its solutions: the lowest listed folder that holds them all. |
 | Problem | With its solutions, likewise. |
@@ -82,20 +82,12 @@ Each record lives once, in one folder. `esoi records place` (a dry run without `
 A row never leaves the intent that owns it: the rows in and below a sub-intent folder belong to that sub-intent, and `place` skips any
 move that would change the owner. An id is unique across the whole tree, so a link in one folder may name a record in another.
 
-## Code reference and artifacts
-
-An implementation has two reference fields and each value has one home. `filepath` is the code reference the library pairs on (`path` or `path::symbol`,
-the forms below). `artifacts` (the template's optional field: references to the implementation's tangible existence in the real world, not always technical)
-lists the other references: a document, a service, a process, a physical thing. It never repeats the `filepath` (rule R8). The library keeps `filepath` as the code
-key because its checks, the generated pages and the declarations in code pair on it; folding it into `artifacts` would make every pairing parse a free list.
-A sub-intent that implements a solution carries both fields on its `intent.csv` row.
-
 ## Forms of implementation
 
-What an implementation record's `filepath` points to says which form it takes (no new field; `description` and `uses_solution_ids`
+What a code entry of an implementation's `artifacts` points to says which form it takes (no new field; `description` and `uses_solution_ids`
 say the rest):
 
-| Form | `filepath` points to | Example |
+| Form | the code entry points to | Example |
 |---|---|---|
 | Code | A source file in any language: a declared class or function, optionally `path::symbol` | `src/greet/greet.ts`, `mypackage/recall/store.py::LocalStore` |
 | Reference | A registry file that lists the files, services or practices that implement the solution: a CSV whose `filepath`, `path`, `paths`, `file` or `files` column holds repository paths (`;` separated), or a markdown or text file whose relative links name them | `mypackage/registry/hub_integrations.csv` |

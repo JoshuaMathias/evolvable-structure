@@ -133,11 +133,9 @@
 
 ### library-adoption:reference-column
 
-<!-- esoi-base: solution_id=98c14fb8 filepath=add5dd05 name=9d608268 description=8ab21e6c advantages=748971e0 disadvantages=a28deb81 uses_solution_ids=841740c4 -->
+<!-- esoi-base: solution_id=98c14fb8 name=9d608268 description=8ab21e6c advantages=748971e0 disadvantages=a28deb81 artifacts=add5dd05 uses_solution_ids=841740c4 -->
 
 **Solution id**: [library-adoption](#library-adoption) (Library Adoption)
-
-**Filepath**: implementations/python/esoi/structure/library_adoption/interface.py::ReferenceColumn
 
 **Name**: Reference column
 
@@ -147,10 +145,13 @@
 
 **Disadvantages**: The library's repository must be reachable where the check runs.
 
+**Artifacts**:
+- [implementations/python/esoi/structure/library_adoption/interface.py::ReferenceColumn](interface.py)
+
 **Uses solution ids**:
 - [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent Registry)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### library-adoption:copied-records
 
@@ -166,7 +167,7 @@
 
 **Disadvantages**: The copies restate the library's job and drift from it.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

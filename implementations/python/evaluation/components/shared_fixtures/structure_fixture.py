@@ -90,7 +90,7 @@ def implementations_csv(unit: str) -> str:
             "planner": "orders tasks by their dates and reports what is due next",
             "mailer": "writes each message for its recipient and reports delivery",
             "catalog": "lists each item with its price and reports what is in stock"}[unit]
-    return ("implementation_id,solution_id,filepath,name,description,advantages,disadvantages,sub_intent,uses_solution_ids\n"
+    return ("implementation_id,solution_id,artifacts,name,description,advantages,disadvantages,sub_intent,uses_solution_ids\n"
             f"{unit}:plain,{unit},app/{unit}/interface.py::Plain,Plain,{unit} {desc} the plain way,,,,\n"
             f"{unit}:careful,{unit},app/{unit}/interface.py::Careful,Careful,{unit} {desc} the careful way,,,,\n")
 
@@ -376,7 +376,7 @@ def split_into_many() -> Dict[str, str]:
         files[f"app/{unit}/__init__.py"] = ""
         files[f"app/{unit}/solutions.csv"] = f"solution_id,name\n{unit},{cls}\n"
         files[f"app/{unit}/implementations.csv"] = (
-            "implementation_id,solution_id,filepath,name,description,advantages,disadvantages,sub_intent,uses_solution_ids\n"
+            "implementation_id,solution_id,artifacts,name,description,advantages,disadvantages,sub_intent,uses_solution_ids\n"
             f"{unit}:plain,{unit},app/{unit}/interface.py::Plain,Plain,{unit} hands the listing on the plain way,,,,\n"
             f"{unit}:careful,{unit},app/{unit}/interface.py::Careful,Careful,{unit} hands the listing on the careful way,,,,\n")
         arms = "".join(f'@implementation("{unit}", "{arm.lower()}")\nclass {arm}:\n    """The {arm.lower()} way."""\n\n    def __init__(self, following: {next_cls}Doing):\n'

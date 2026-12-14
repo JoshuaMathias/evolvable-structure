@@ -771,11 +771,9 @@
 
 ### apply-esoi:documents-only
 
-<!-- esoi-base: solution_id=c87117c2 filepath=3fdc84f4 name=ef4cd88d description=a5eb3b08 advantages=c6f3a4a5 disadvantages=9ca15c97 uses_solution_ids=34704295 -->
+<!-- esoi-base: solution_id=c87117c2 name=ef4cd88d description=a5eb3b08 advantages=c6f3a4a5 disadvantages=9ca15c97 artifacts=3fdc84f4 uses_solution_ids=34704295 -->
 
 **Solution id**: [apply-esoi](#apply-esoi) (Apply ESOI to a Project)
-
-**Filepath**: implementations/python/esoi/apply_esoi.py::DocumentsOnly
 
 **Name**: Documents only, applied by hand
 
@@ -785,18 +783,19 @@
 
 **Disadvantages**: Nothing checks the records, links drift unnoticed, and nothing selects the best implementation, so reviewers fall back to reading implementations.
 
+**Artifacts**:
+- [implementations/python/esoi/apply_esoi.py::DocumentsOnly](apply_esoi.py)
+
 **Uses solution ids**:
 - [esoi-understanding](#esoi-understanding) (Understanding)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### apply-esoi:through-the-four-containers
 
-<!-- esoi-base: solution_id=c87117c2 filepath=104a911d name=995e5441 description=10984f43 advantages=039e1866 disadvantages=d01a4635 uses_solution_ids=38ca7b3f -->
+<!-- esoi-base: solution_id=c87117c2 name=995e5441 description=10984f43 advantages=039e1866 disadvantages=d01a4635 artifacts=104a911d uses_solution_ids=38ca7b3f -->
 
 **Solution id**: [apply-esoi](#apply-esoi) (Apply ESOI to a Project)
-
-**Filepath**: implementations/python/esoi/apply_esoi.py::ThroughTheFourContainers
 
 **Name**: Through the four containers
 
@@ -806,13 +805,16 @@
 
 **Disadvantages**: The tools are Python and cost upkeep; a reader who skips the documents still builds records the tools cannot judge.
 
+**Artifacts**:
+- [implementations/python/esoi/apply_esoi.py::ThroughTheFourContainers](apply_esoi.py)
+
 **Uses solution ids**:
 - [esoi-understanding](#esoi-understanding) (Understanding)
 - [esoi-structure](#esoi-structure) (Structure)
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
 - [esoi-runtime](#esoi-runtime) (Runtime)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ## Metrics
 

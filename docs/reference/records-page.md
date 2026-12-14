@@ -29,7 +29,7 @@ Reading is case blind and takes `**Name:**` as well, a leading `-` or `*`, and a
 | One line of text | `**Name**: text`. A person may reflow it over several lines: the lines are joined with one space, so a line break never reaches the one-paragraph cell. |
 | Several lines (a `knowledge` cell grows one dated line at a time) | A bullet list, one line per item; a bullet (`-`, `*`, `+`) is removed on reading, a line starting `1.` is kept as written. |
 | A list column (`*_ids`, `implementations`, `delegates_to`) | A bullet list of links, each id a link to its record when the record exists, with its name in parentheses (ignored on reading). A plain id, several ids in one item separated by `;`, or a list written on one line are read too. |
-| A single id column (`solution_id`, `selected`, `sub_intent`, `implements`, `filepath` ...) | The id as a link when it names a record or a file. |
+| A single id column (`solution_id`, `selected`, `sub_intent`, `implements` ...); `artifacts` is a list of references (see [artifacts](artifacts.md)) | The id as a link when it names a record or a file. |
 | `milestones` (`1. a 2. b`) and `cascading_conditionals` (`a > b`) | One item per milestone or stage, joined back with the separator. |
 | Empty and required by the template | The name with nothing after it, so a person sees what can be filled. |
 | Empty and optional | Named in one `>` line at the end of the record; write `**Name**: text` to fill it. |

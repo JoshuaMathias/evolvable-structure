@@ -44,7 +44,7 @@ the globs of a metric whose command runs the component is not counted; every oth
 ## Make the narrow rules pay off
 
 - Give every component of `components.csv` its path globs and its `solutions`, and keep each measured solution's implementation row's
-  `filepath` current; the rules read nothing else.
+  `artifacts` current; the rules read nothing else.
 - A file in the code paths that no component owns counts for every arm. Add it to a component to say whom it belongs to.
 - A data file the code reads at run time (a prompt, a table) is not found by the import scan; it is judged by ownership, so list it in
   the component that reads it.

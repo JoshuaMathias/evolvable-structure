@@ -1615,7 +1615,7 @@
      "key": "greet-a-person:greet",
      "row": {
       "implementation_id": "custom-alpha",
-      "filepath": "demo/providers.py::alpha"
+      "artifacts": "demo/providers.py::alpha"
      }
     },
     {
@@ -1695,7 +1695,7 @@
       "description": "Says hi.",
       "advantages": "Warm.",
       "disadvantages": "Informal.",
-      "filepath": "demo/elsewhere.py"
+      "artifacts": "demo/elsewhere.py"
      }
     },
     {
@@ -1705,7 +1705,7 @@
   },
   "expect": {
    "rule": "S30",
-   "contains": "its record's `filepath` says"
+   "contains": "its record's `artifacts` says"
   }
  },
  {
@@ -1730,7 +1730,7 @@
       "description": "Says hi.",
       "advantages": "Warm.",
       "disadvantages": "Informal.",
-      "filepath": "demo/friendly.py"
+      "artifacts": "demo/friendly.py"
      }
     },
     {

@@ -124,11 +124,9 @@
 
 ### know-what-a-result-measures:repo_wide
 
-<!-- esoi-base: solution_id=46599b51 filepath=6b142b3c name=54192d41 description=8d22e72d advantages=a9f30cce disadvantages=24764b5d -->
+<!-- esoi-base: solution_id=46599b51 name=54192d41 description=8d22e72d advantages=a9f30cce disadvantages=24764b5d artifacts=6b142b3c -->
 
 **Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Know What a Result Measures)
-
-**Filepath**: implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py
 
 **Name**: Repo wide
 
@@ -138,15 +136,16 @@
 
 **Disadvantages**: Every commit stales every component, so metrics are re-run for components whose measured code did not change.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py](staleness.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### know-what-a-result-measures:component_paths
 
-<!-- esoi-base: solution_id=46599b51 filepath=6b142b3c name=74f892a7 description=69a2cbf7 advantages=8688e499 disadvantages=9c9bd3a9 -->
+<!-- esoi-base: solution_id=46599b51 name=74f892a7 description=69a2cbf7 advantages=8688e499 disadvantages=9c9bd3a9 artifacts=6b142b3c -->
 
 **Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Know What a Result Measures)
-
-**Filepath**: implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py
 
 **Name**: Component paths
 
@@ -156,15 +155,16 @@
 
 **Disadvantages**: Keeps a result when a shared utility the arm imports is owned by another component, which the ownership map does not say.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py](staleness.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### know-what-a-result-measures:import_closure
 
-<!-- esoi-base: solution_id=46599b51 filepath=6b142b3c name=85d38ec1 description=6d049af0 advantages=20ab5171 disadvantages=ae2f92d1 -->
+<!-- esoi-base: solution_id=46599b51 name=85d38ec1 description=6d049af0 advantages=20ab5171 disadvantages=ae2f92d1 artifacts=6b142b3c -->
 
 **Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Know What a Result Measures)
-
-**Filepath**: implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py
 
 **Name**: Import closure
 
@@ -174,7 +174,10 @@
 
 **Disadvantages**: Cannot see what code reads at run time by a computed name or a data file outside the ownership map, so those fall back to the component rule.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py](staleness.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 

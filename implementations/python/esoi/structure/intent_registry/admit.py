@@ -2,10 +2,10 @@
 
 Two moves, both written to the records and never to the code:
 
-* ``esoi admit <solution> <name> --why TEXT [--uses <solution>]... [--filepath FILE]`` registers the technology as an
-  implementation of a solution that already exists. With no code yet it is a rival with no arm: the row has an empty ``filepath``,
+* ``esoi admit <solution> <name> --why TEXT [--uses <solution>]... [--artifact REFERENCE]`` registers the technology as an
+  implementation of a solution that already exists. With no code yet it is a rival with no arm: the row has no artifacts,
   nothing runs, and the leaderboard lists it as not measured so the gap stays visible. When its code is declared
-  (``@implementation``), ``esoi records sync`` fills the ``filepath`` and the row becomes an arm. ``--uses`` names the solutions a
+  (``@implementation``), ``esoi records sync`` adds the code to its artifacts and the row becomes an arm. ``--uses`` names the solutions a
   composite arm is built over (a reranker as a stage of a search arm).
 * ``esoi admit <solution> --changed WHAT --why TEXT`` records a change to the specification itself (an interface widened, two
   solutions merged, one split, the hierarchy reorganized) as a dated line in the solution's ``knowledge``, so the reason outlives the
@@ -54,7 +54,7 @@ def checked_request(registry: Registry, name: str, why: str, uses: Sequence[str]
 
 
 def admit(config: Config, registry: Registry, solution_id: str, name: str, why: str, uses: Sequence[str] = (),
-          filepath: str = "") -> List[str]:
+          artifact: str = "") -> List[str]:
     """Add the implementation row ``<solution_id>:<slug of name>`` and list it in the solution's ``implementations``. Returns the
     changes, one line each. Raises ``ValueError`` when the solution is unknown, the technology is already there, the reason is empty,
     or a used solution does not exist."""
@@ -67,9 +67,9 @@ def admit(config: Config, registry: Registry, solution_id: str, name: str, why: 
     template = load_template(TEMPLATE_DATA)
     columns, _ = declarations.table_rows(impl_folder, "implementations.csv", "implementation_id", template, "implementation")
     add_row(impl_folder, "implementations.csv", columns, declarations.blank(
-        columns, implementation_id=impl_id, solution_id=solution_id, filepath=filepath, name=name.strip(),
+        columns, implementation_id=impl_id, solution_id=solution_id, artifacts=artifact, name=name.strip(),
         description=why.strip(), uses_solution_ids=";".join(uses)))
-    done = [f"implementations.csv: add {impl_id}" + ("" if filepath else " (no arm yet: not measured until its code is declared)")]
+    done = [f"implementations.csv: add {impl_id}" + ("" if artifact else " (no arm yet: not measured until its code is declared)")]
     _, sol_rows = declarations.table_rows(folder, "solutions.csv", "solution_id", template, "solution")
     row = next(r for r in sol_rows if r.get("solution_id") == solution_id)
     if "implementations" in row and key not in ids(row["implementations"]):
@@ -94,13 +94,13 @@ def record_change(config: Config, registry: Registry, solution_id: str, what: st
     return [f"solutions.csv: record the change in the knowledge of {solution_id}"]
 
 
-def run_cli(config: Config, registry: Registry, solution_id: str, name: str, why: str, uses: Sequence[str], filepath: str,
+def run_cli(config: Config, registry: Registry, solution_id: str, name: str, why: str, uses: Sequence[str], artifact: str,
             changed: str, say=print) -> int:
     try:
         if changed:
             done = record_change(config, registry, solution_id, changed, why)
         else:
-            done = admit(config, registry, solution_id, name, why, uses, filepath)
+            done = admit(config, registry, solution_id, name, why, uses, artifact)
     except ValueError as exc:
         say(f"esoi: {exc}")
         return 2

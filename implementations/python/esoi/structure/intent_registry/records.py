@@ -41,6 +41,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import edges
 from esoi.structure.intent_registry.fields import load_renames, upgrade_rows
 from esoi.structure.intent_registry.tables import DEFAULT_METRIC_COMMAND, ids, is_command, overflow_rows, read_csv, read_header
@@ -111,11 +112,11 @@ TECHNICAL_COLUMNS = {
     "solutions.csv": {"interface_name", "implementations", "selected",
                       "adopts", "specializes",   # @library/solution: the library solution this row adopts (a reference only) or specializes
                       "delegates_to", "change_driver"},   # the role statement: who owns what the solution is not responsible for; what kind of change moves its metric
-    "implementations.csv": {"filepath", "sub_intent", "selected",   # selected: the legacy overall network flags its chosen way
+    "implementations.csv": {"sub_intent", "selected",   # selected: the legacy overall network flags its chosen way
                             "archived"},   # ARCHIVED_COLUMN: a date and reason; the implementation is no longer under consideration
     "metrics.csv": {"command",   # measures_metric_ids (a metric's metric, the skill's principle 4) is a link, so it needs no listing
                     "rescore_ignores"},   # file globs whose changes never require rescoring the metric's results (code_changed.RESCORE_COLUMN)
-    "intent.csv": {"implements", "filepath"},
+    "intent.csv": {"implements"},
     "problems.csv": {"name"},   # the short human label every generated page leads with (the sentence is long); S46 informs when it is missing
 }
 for review_file in REVIEW_FILES:
@@ -259,7 +260,7 @@ def match_implementations(solution_id: str, entries: List[str], records: Dict[st
         name = entry.partition("::")[2]
         wanted = [implementation_id(solution_id, entry)] + ([f"{solution_id}:{name}"] if name else [])
         hit = next((i for i in wanted if i in records), None) \
-            or next((i for i, r in records.items() if r.get("filepath", "").strip() == entry), None)
+            or next((i for i, r in records.items() if artifacts.code_of(r).strip() == entry), None)
         claimed[entry] = hit or ""
     return claimed, sorted(set(records) - set(claimed.values()))
 
@@ -368,11 +369,12 @@ def check_columns(rs: RecordSet, entity: str, rows: List[Dict[str, str]], need: 
                   approved: Optional[Dict[str, Set[str]]]) -> None:
     """R1 for template columns a record file lacks, old column names, and columns nobody approved."""
     name = FILES[entity][0]
-    missing = [k for k in [rs.keys[entity], *need] if k not in rows[0]]
+    header = [k for k in rows[0] if not (k == "filepath" and "artifacts" in rows[0])]   # ``filepath`` beside ``artifacts`` is the registry's read-only view, not a column
+    missing = [k for k in [rs.keys[entity], *need] if k not in header]
     if missing:
         rs.bad.append(f"R1 {name}: missing template column(s) {', '.join(missing)} (run `esoi template sync`, then fill them)")
-    rs.bad += renamed_column_problems(name, rows[0], name)
-    rs.bad += unapproved_column_problems(name, rows[0], template, name, approved)
+    rs.bad += renamed_column_problems(name, header, name)
+    rs.bad += unapproved_column_problems(name, header, template, name, approved)
 
 
 def check_row_fields(rs: RecordSet, entity: str, row: Dict[str, str], need: List[str], template: Template) -> None:
@@ -530,9 +532,6 @@ def check_implementations_and_metrics(rs: RecordSet, require_command: bool) -> N
     """R3 for an implementation of no solution and a metric that measures none; R2 for a metric without a command where one is required."""
     solutions = rs.index["solution"]
     for iid, row in rs.index["implementation"].items():
-        path = row.get("filepath", "").strip()
-        if path and path in ids(row.get("artifacts", "")):
-            rs.bad.append(f"R8 {iid}: artifacts lists the filepath again; a value has one home (filepath is the code reference, artifacts the other references)")
         if row.get("solution_id") not in solutions:
             rs.bad.append(f"R3 {iid}: solution_id {row.get('solution_id')!r} is not a solution")
     for mid, row in rs.index["metric"].items():

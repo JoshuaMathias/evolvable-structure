@@ -124,11 +124,9 @@
 
 ### skill-distribution:generated-public-copy
 
-<!-- esoi-base: solution_id=d1dcadf0 filepath=4d612ccd name=ec58db50 description=79e4be28 advantages=d9ef7795 disadvantages=82cbe5ef -->
+<!-- esoi-base: solution_id=d1dcadf0 name=ec58db50 description=79e4be28 advantages=d9ef7795 disadvantages=82cbe5ef artifacts=4d612ccd -->
 
 **Solution id**: [skill-distribution](#skill-distribution) (Skill Distribution)
-
-**Filepath**: implementations/python/esoi/understanding/the_standard/skill_distribution/interface.py::GeneratedPublicCopy
 
 **Name**: Generated public copy
 
@@ -138,7 +136,10 @@
 
 **Disadvantages**: The source must mark its private passages, and the private term list lives outside the repository so only the author can run the full check.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/understanding/the_standard/skill_distribution/interface.py::GeneratedPublicCopy](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### skill-distribution:hand-copied-folder
 
@@ -154,7 +155,7 @@
 
 **Disadvantages**: Drifts at the first edit and nothing catches a missed private fragment.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### skill-distribution:publish-the-private-folder
 
@@ -170,7 +171,7 @@
 
 **Disadvantages**: Publishes people, paths and internal process; not acceptable.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

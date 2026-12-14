@@ -31,7 +31,7 @@ scale = "construct: whether the candidate should be adopted for the solution, al
 INTENT = ["intent_id", "name", "vision_statement", "implements", "opportunities", "solution_coherence", "solution_diagram"]
 SOLUTION = ["solution_id", "name", "description", "purpose", "approach", "out_of_scope", "milestones", "knowledge", "inputs", "outputs",
             "problem_ids", "ideal_ids", "metric_ids", "implementations", "selected", "delegates_to"]
-IMPLEMENTATION = ["implementation_id", "solution_id", "filepath", "name", "description", "advantages", "disadvantages", "uses_solution_ids"]
+IMPLEMENTATION = ["implementation_id", "solution_id", "artifacts", "name", "description", "advantages", "disadvantages", "uses_solution_ids"]
 METRIC = ["metric_id", "name", "purpose", "record", "cascading_conditionals", "solution_ids", "command"]
 PROBLEM = ["problem_id", "name", "description", "significance", "solution_ids", "ideal_ids"]
 IDEAL = ["ideal_id", "name", "principle", "hints_of_measurement", "problem_ids"]

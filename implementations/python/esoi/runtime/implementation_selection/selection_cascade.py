@@ -9,6 +9,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Tuple
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import config as config_module
 from esoi.structure.intent_registry import registry as registry_module
 from esoi.runtime.implementation_selection import variants
@@ -28,7 +29,7 @@ def load_project(root: Optional[Path]) -> Optional[Project]:
             project = Project(config=cfg, defaults=records_defaults(cfg))
             for row in registry_module.load(cfg).implementations:
                 sid, _, name = row.get("implementation_id", "").partition(":")
-                where = row.get("filepath", "").strip().split("::")[0]
+                where = artifacts.code_of(row).strip().split("::")[0]
                 if where.endswith(".py") and name and not where.startswith(cfg.evaluation_dir + "/"):   # a harness wrapper is no runtime choice
                     project.paths[(sid, key(name))] = where
             if cfg.selection_table:

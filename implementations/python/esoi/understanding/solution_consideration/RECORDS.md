@@ -133,11 +133,9 @@
 
 ### solution-consideration:network_tiered
 
-<!-- esoi-base: solution_id=f0784809 filepath=d0f62e98 name=fe35439a description=c89fb46a advantages=bd1ebd72 disadvantages=c74c6684 uses_solution_ids=6b704032 -->
+<!-- esoi-base: solution_id=f0784809 name=fe35439a description=c89fb46a advantages=bd1ebd72 disadvantages=c74c6684 artifacts=d0f62e98 uses_solution_ids=6b704032 -->
 
 **Solution id**: [solution-consideration](#solution-consideration) (Solution Consideration)
-
-**Filepath**: implementations/python/esoi/understanding/solution_consideration/fan_out.py
 
 **Name**: Network by tiers
 
@@ -147,18 +145,19 @@
 
 **Disadvantages**: A record that is linked by no column (a finding with no solution or candidate column, a note in prose) is not reached; reading staleness costs a git call per arm.
 
+**Artifacts**:
+- [implementations/python/esoi/understanding/solution_consideration/fan_out.py](fan_out.py)
+
 **Uses solution ids**:
 - [solution-relevance](../solution_relevance/RECORDS.md#solution-relevance) (Solution Relevance)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### solution-consideration:definition_only
 
-<!-- esoi-base: solution_id=f0784809 filepath=b135430d name=fcde5008 description=21f1ad70 advantages=8e802653 disadvantages=fc83e517 -->
+<!-- esoi-base: solution_id=f0784809 name=fcde5008 description=21f1ad70 advantages=8e802653 disadvantages=fc83e517 artifacts=b135430d -->
 
 **Solution id**: [solution-consideration](#solution-consideration) (Solution Consideration)
-
-**Filepath**: implementations/python/evaluation/components/solution_consideration/impls/definition_only.py
 
 **Name**: The solution's record alone
 
@@ -168,15 +167,16 @@
 
 **Disadvantages**: Holds none of the results, findings, parent or children, so it misses every verdict that depends on them.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/evaluation/components/solution_consideration/impls/definition_only.py](../../../evaluation/components/solution_consideration/impls/definition_only.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### solution-consideration:all_knowledge
 
-<!-- esoi-base: solution_id=f0784809 filepath=72ca1541 name=278e2a4e description=a60fcc36 advantages=349c8835 disadvantages=4207a772 -->
+<!-- esoi-base: solution_id=f0784809 name=278e2a4e description=a60fcc36 advantages=349c8835 disadvantages=4207a772 artifacts=72ca1541 -->
 
 **Solution id**: [solution-consideration](#solution-consideration) (Solution Consideration)
-
-**Filepath**: implementations/python/evaluation/components/solution_consideration/impls/all_knowledge.py
 
 **Name**: Every knowledge item written in
 
@@ -186,15 +186,16 @@
 
 **Disadvantages**: Hands a pass items that do not bear on the situation, and contradicted or expired ones beside current ones.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/evaluation/components/solution_consideration/impls/all_knowledge.py](../../../evaluation/components/solution_consideration/impls/all_knowledge.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### solution-consideration:no_knowledge
 
-<!-- esoi-base: solution_id=f0784809 filepath=40ef3f94 name=09f1e9e0 description=d475b4f3 advantages=3270bac8 disadvantages=5d961bbc -->
+<!-- esoi-base: solution_id=f0784809 name=09f1e9e0 description=d475b4f3 advantages=3270bac8 disadvantages=5d961bbc artifacts=40ef3f94 -->
 
 **Solution id**: [solution-consideration](#solution-consideration) (Solution Consideration)
-
-**Filepath**: implementations/python/evaluation/components/solution_consideration/impls/no_knowledge.py
 
 **Name**: No knowledge
 
@@ -204,7 +205,10 @@
 
 **Disadvantages**: Misses the assumption, lesson or person's words a verdict depends on.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/evaluation/components/solution_consideration/impls/no_knowledge.py](../../../evaluation/components/solution_consideration/impls/no_knowledge.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 

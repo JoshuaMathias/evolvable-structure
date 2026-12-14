@@ -268,7 +268,7 @@
       "implementation_id": "greet-a-person:friendly",
       "solution_id": "greet-a-person",
       "name": "Mine",
-      "filepath": "demo/elsewhere.py"
+      "artifacts": "demo/elsewhere.py"
      }
     }
    ]

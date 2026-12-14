@@ -101,11 +101,9 @@
 
 ### remote-copy-sync:adapter_sync
 
-<!-- esoi-base: solution_id=c1105401 filepath=b795fa73 name=7af5c9ba description=c60ddc13 advantages=ccce2f2a disadvantages=d6f37fb2 -->
+<!-- esoi-base: solution_id=c1105401 name=7af5c9ba description=c60ddc13 advantages=ccce2f2a disadvantages=d6f37fb2 artifacts=b795fa73 -->
 
 **Solution id**: [remote-copy-sync](#remote-copy-sync) (Remote Copy Sync)
-
-**Filepath**: implementations/python/esoi/understanding/remote_copy_sync/interface.py::AdapterSync
 
 **Name**: Sync through an adapter
 
@@ -115,7 +113,10 @@
 
 **Disadvantages**: An adapter is code each adopter writes and keeps; the id map and base hashes in the state file are one more thing to lose (a first sync matches by the recorded local id, then by name, and reports before writing); two places to edit one set of fields invite disagreement that only the conflicts report shows.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/understanding/remote_copy_sync/interface.py::AdapterSync](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### remote-copy-sync:export_only
 
@@ -131,7 +132,7 @@
 
 **Disadvantages**: An edit made in the other system is lost or carried by hand, so people stop editing there; the copy is stale between exports.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

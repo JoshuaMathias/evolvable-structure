@@ -192,7 +192,7 @@ another is clean when it lands on that unit's declared entry, or on the shared k
 into a module that is neither. The evidence of an entry is what the project already declares:
 
 - the unit's `interface.py` (a Protocol is the declared entry of a solution) and the unit's own `__init__.py`, for the names it names;
-- the module an `implementations.csv` record names in `filepath` (the entry call's code), and a module that declares a `@solution` or `@implementation`;
+- the module an `implementations.csv` record names in its `artifacts` (the entry call's code), and a module that declares a `@solution` or `@implementation`;
 - a name that a project's front door re-exports **only when the name resolves to one of the above**.
 
 A project's front door is its public API module: a file called `api.py`, or the top package's `__init__.py` when that folder is not itself a solution's.

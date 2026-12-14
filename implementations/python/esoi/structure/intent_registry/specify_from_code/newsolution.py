@@ -55,7 +55,7 @@ def new_record_rows(tables: Dict[str, tuple], sid: str, module: str, command: st
                                         problem_ids=f"prob-{sid}", ideal_ids=f"ideal-{sid}", metric_ids=f"metric-{sid}",
                                         implementations=IMPLEMENTATION, selected=IMPLEMENTATION),
         "implementations": declarations.blank(tables["implementations"][0], implementation_id=f"{sid}:{IMPLEMENTATION}",
-                                              solution_id=sid, filepath=module, name=declarations.title(IMPLEMENTATION)),
+                                              solution_id=sid, artifacts=module, name=declarations.title(IMPLEMENTATION)),
         "metrics": declarations.blank(tables["metrics"][0], metric_id=f"metric-{sid}", solution_ids=sid, command=command),
     }
 

@@ -101,11 +101,9 @@
 
 ### review-tracker:tracker-and-sheet
 
-<!-- esoi-base: solution_id=c6305e42 filepath=bf291e46 name=d2396af8 description=0ab55825 advantages=279d92c2 disadvantages=2ba48b66 -->
+<!-- esoi-base: solution_id=c6305e42 name=d2396af8 description=0ab55825 advantages=279d92c2 disadvantages=2ba48b66 artifacts=bf291e46 -->
 
 **Solution id**: [review-tracker](#review-tracker) (Review Tracker)
-
-**Filepath**: implementations/python/esoi/understanding/review_tracker/interface.py::TrackerAndSheet
 
 **Name**: Tracker and sheet
 
@@ -115,7 +113,10 @@
 
 **Disadvantages**: Only review columns flow back, so other edits in the sheet are overwritten.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/understanding/review_tracker/interface.py::TrackerAndSheet](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### review-tracker:pull-request-review
 
@@ -131,7 +132,7 @@
 
 **Disadvantages**: The reviewer sees only what changed, never the whole network in one view, and needs a repository account.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

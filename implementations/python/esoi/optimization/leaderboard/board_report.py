@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry
 from esoi.optimization.leaderboard.arm_kinds import arm_kind, invariant_reason
@@ -43,7 +44,7 @@ def format_rows(rows: Rows, sel: Optional[str], eval_dir: Optional[Path] = None)
 def has_arm_or_result(row: Row, measured: set) -> bool:
     """Whether an implementation record has code, a sub-intent that holds its specification, or a result of any component."""
     impl_id = row.get("implementation_id", "")
-    return bool((row.get("filepath") or "").strip() or (row.get("sub_intent") or "").strip()
+    return bool((artifacts.code_of(row)).strip() or (row.get("sub_intent") or "").strip()
                 or impl_id.split(":", 1)[-1] in measured or impl_id in measured)
 
 

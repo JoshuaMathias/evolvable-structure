@@ -70,11 +70,9 @@
 
 ### public-evidence:graded
 
-<!-- esoi-base: solution_id=19f78287 filepath=a4097037 name=e8d175f9 description=73aa5048 advantages=27350ac9 disadvantages=23f922d1 uses_solution_ids=6a86dd61 -->
+<!-- esoi-base: solution_id=19f78287 name=e8d175f9 description=73aa5048 advantages=27350ac9 disadvantages=23f922d1 artifacts=a4097037 uses_solution_ids=6a86dd61 -->
 
 **Solution id**: [public-evidence](#public-evidence) (Grade Public Evidence)
-
-**Filepath**: implementations/python/esoi/optimization/when_metrics_are_run/public_evidence/evidence_grading.py
 
 **Name**: Letter grades by weighted evidence
 
@@ -84,10 +82,13 @@
 
 **Disadvantages**: It grades only evidence a person has already collected, and the weights are judgments, so another table can grade the same rows differently.
 
+**Artifacts**:
+- [implementations/python/esoi/optimization/when_metrics_are_run/public_evidence/evidence_grading.py](evidence_grading.py)
+
 **Uses solution ids**:
 - [leaderboard](../../leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### public-evidence:model-summary
 
@@ -103,7 +104,7 @@
 
 **Disadvantages**: Costs a call per question, cannot be reproduced exactly, and may overstate what a weak source shows.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

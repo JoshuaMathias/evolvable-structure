@@ -173,11 +173,9 @@
 
 ### structure-budget:written-weighing-rule
 
-<!-- esoi-base: solution_id=4df95d9c filepath=c694819d name=ee2a5862 description=fb7d00b9 advantages=6f546cfc disadvantages=13c0c9b6 uses_solution_ids=a5ee610b -->
+<!-- esoi-base: solution_id=4df95d9c name=ee2a5862 description=fb7d00b9 advantages=6f546cfc disadvantages=13c0c9b6 artifacts=c694819d uses_solution_ids=a5ee610b -->
 
 **Solution id**: [structure-budget](#structure-budget) (Structure Budget)
-
-**Filepath**: implementations/python/esoi/structure/structure_budget/interface.py::WrittenWeighingRule
 
 **Name**: Written weighing rule
 
@@ -187,10 +185,13 @@
 
 **Disadvantages**: Depends on people applying it; nothing measures the structure's cost automatically.
 
+**Artifacts**:
+- [implementations/python/esoi/structure/structure_budget/interface.py::WrittenWeighingRule](interface.py)
+
 **Uses solution ids**:
 - [structure-check](../structure_check/RECORDS.md#structure-check) (Structure Check)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### structure-budget:measured-cost-and-catches
 
@@ -206,7 +207,7 @@
 
 **Disadvantages**: Needs tooling and a history of catches; not every project merits it.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

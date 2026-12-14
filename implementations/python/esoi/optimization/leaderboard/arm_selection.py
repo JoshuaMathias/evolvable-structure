@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry, harness_arms
 from esoi.optimization.leaderboard.results_log import Row, all_results
@@ -15,7 +16,7 @@ def chosen_name(row: Row, registry: Optional[Registry]) -> str:
         return ""
     sid = row.get("solution_id", "")
     records = {r.get("implementation_id", ""): r for r in (registry.implementations if registry is not None else [])}
-    by_path = next((i.split(":", 1)[-1] for i, r in records.items() if i.startswith(f"{sid}:") and (r.get("filepath") or "").strip() == cell), "")
+    by_path = next((i.split(":", 1)[-1] for i, r in records.items() if i.startswith(f"{sid}:") and (artifacts.code_of(r)).strip() == cell), "")
     return by_path or cell.split(":", 1)[-1]
 
 

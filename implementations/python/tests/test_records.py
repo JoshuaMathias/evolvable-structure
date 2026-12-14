@@ -130,8 +130,8 @@ def test_implementation_records_are_matched_by_path_or_name_not_only_by_a_fixed_
     path = cfg.structure / "implementations.csv"
     rows, cols = tables.read_csv(path), tables.read_header(path)
     first = rows[0]
-    extra = [dict(first, implementation_id="any-id-one", filepath="demo/providers.py::one"),
-             dict(first, implementation_id="greet-a-person:two", filepath="demo/providers.py")]
+    extra = [dict(first, implementation_id="any-id-one", artifacts="demo/providers.py::one"),
+             dict(first, implementation_id="greet-a-person:two", artifacts="demo/providers.py")]
     tables.write_csv(path, cols, rows + extra)
     solutions = cfg.structure / "solutions.csv"
     cells, scols = tables.read_csv(solutions), tables.read_header(solutions)
@@ -217,9 +217,9 @@ def test_ids_links_paths_commands_and_tracking_columns_are_technical(cfg):
     add_column(cfg, "solutions.csv", "custom_id", "x")
     add_column(cfg, "solutions.csv", "custom_ids", "x")
     add_column(cfg, "solutions.csv", "tracking_note", "x")
-    assert not [p for p in check(cfg) if p.startswith("R7")]   # patterns and the library's own list: filepath, command, ...
+    assert not [p for p in check(cfg) if p.startswith("R7")]   # patterns and the library's own list: command, ...
     from esoi.structure.intent_registry import records
-    assert {"filepath", "command", "interface_name", "implementations", "selected", "sub_intent", "implements"} <= \
+    assert {"command", "interface_name", "implementations", "selected", "sub_intent", "implements"} <= \
         set().union(*records.TECHNICAL_COLUMNS.values())
 
 
@@ -238,10 +238,10 @@ def rename_header(cfg, name, old, new):
 
 def test_a_repository_with_the_old_column_names_gets_a_finding_not_a_crash(cfg):
     rename_header(cfg, "solutions.csv", "interface_name", "port")
-    rename_header(cfg, "implementations.csv", "filepath", "path")
+    rename_header(cfg, "implementations.csv", "artifacts", "path")
     found = check(cfg)
     assert any("`port`, renamed `interface_name`" in line for line in found)
-    assert any("`path`, renamed `filepath`" in line for line in found)
+    assert any("`path`, renamed `artifacts`" in line for line in found)
     assert any("`port`" in line for line in records.check_headers(cfg.structure, template.load_for(cfg)))
     assert any("`path`" in line for line in records.check_headers(cfg.structure, template.load_for(cfg)))
 
@@ -249,8 +249,8 @@ def test_a_repository_with_the_old_column_names_gets_a_finding_not_a_crash(cfg):
 def test_a_row_with_more_cells_than_the_header_is_reported(tmp_path):
     from esoi.structure.intent_registry.tables import overflow_rows, read_csv
     path = tmp_path / "implementations.csv"
-    path.write_text("implementation_id,disadvantages,filepath\nfine,\"one, quoted\",a.py\nshifted,one, unquoted,b.py\n", encoding="utf-8")
-    assert read_csv(path)[1]["filepath"] == " unquoted"          # the silent shift the check exists to name
+    path.write_text("implementation_id,disadvantages,artifacts\nfine,\"one, quoted\",a.py\nshifted,one, unquoted,b.py\n", encoding="utf-8")
+    assert read_csv(path)[1]["artifacts"] == " unquoted"          # the silent shift the check exists to name
     assert overflow_rows(path) == ["line 3 (shifted)"]
     assert overflow_rows(tmp_path / "absent.csv") == []
 

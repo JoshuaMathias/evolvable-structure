@@ -17,6 +17,7 @@ from __future__ import annotations
 import ast
 from typing import Dict, List, Optional
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.library_adoption.interface import Libraries, Reference, references, unresolved
 from esoi.structure.intent_registry.parsed_source import decorator_calls, nodes_of, tree_of
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
@@ -95,7 +96,7 @@ def arms(ctx: Context, refs: Dict[str, Reference]) -> List[str]:
     out: List[str] = []
     for impl in ctx.registry.implementations:
         ref = refs.get(impl.get("solution_id", ""))
-        path = (impl.get("filepath") or "").strip()
+        path = (artifacts.code_of(impl)).strip()
         if ref is None or not path or ctx.waived("S53", impl.get("implementation_id", "")):
             continue
         declared = declared_for(path, ctx)

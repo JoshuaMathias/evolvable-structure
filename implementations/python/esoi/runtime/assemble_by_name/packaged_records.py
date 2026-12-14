@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Mapping, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.optimization.leaderboard.interface import lock_evidence_records_evidence
 from esoi.runtime.assemble_by_name import hierarchy
 from esoi.structure.intent_registry.interface import AssemblyError
@@ -48,7 +49,7 @@ def arm_modules(cfg: Any, loaded: Any) -> Dict[Tuple[str, str], str]:
     modules = {}
     for row in loaded.implementations:
         sid, name = row.get("implementation_id", "").split(":", 1) if ":" in row.get("implementation_id", "") else ("", "")
-        where = row.get("filepath", "").strip().split("::")[0]
+        where = artifacts.code_of(row).strip().split("::")[0]
         if where.endswith(".py") and name and not where.startswith(cfg.evaluation_dir + "/"):
             modules[(sid, selection_registry.key(name))] = selection_cascade.module_for(project, where)
     return modules

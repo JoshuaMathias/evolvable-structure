@@ -21,6 +21,7 @@ from collections import defaultdict
 from pathlib import PurePosixPath
 from typing import Dict, List, Optional, Set, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.structure_quality import foundation
 from esoi.structure.structure_quality.balance import Budgets, Dimension, from_parts, share
 from esoi.structure.structure_quality.project import Project
@@ -45,7 +46,7 @@ def declared_entries(project: Project) -> Set[str]:
     """The files that name a unit's declared way in: those implementations.csv records name as the code of an arm, and those that declare one in code."""
     found: Set[str] = {path for path, module in project.modules.items() if declares_entry(module.tree)}
     for row in project.rows("implementations.csv"):
-        target = (row.get("filepath") or "").partition("::")[0].strip()
+        target = (artifacts.code_of(row)).partition("::")[0].strip()
         if target:
             found.add(target)
     return found

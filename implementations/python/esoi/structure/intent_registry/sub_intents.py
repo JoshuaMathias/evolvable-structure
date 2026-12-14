@@ -2,7 +2,7 @@
 
 It therefore carries every field of the Implementation template on its own intent record, stored once (``name`` is the intent's own
 name; ``description``, ``advantages``, ``disadvantages`` and any field the template adds later are columns of ``intent.csv``; the
-code that runs it is ``filepath``, its dependencies on solutions of other intents are ``uses_solution_ids``). Nothing is listed
+where it exists is ``artifacts``, its dependencies on solutions of other intents are ``uses_solution_ids``). Nothing is listed
 for it in SKILL.md: the hierarchy rule (a sub-intent arises as an implementation of a solution in the parent intent) is enough, and
 the Implementation template's own required and optional marks apply, to sub-intents only.
 
@@ -20,17 +20,18 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.tables import SEP, read_csv, read_header, write_csv
 
 Row = Dict[str, str]
 SHARED = ("name",)                      # the intent's own name is the implementation's name
 CARRIED_ELSEWHERE = ("dependencies",)   # the template's dependencies are the ``uses_solution_ids`` column
-EXTRA = ("filepath", "uses_solution_ids")   # technical columns an implementation carries beside the template fields
+EXTRA = ("uses_solution_ids",)   # technical columns an implementation carries beside the template fields
 
 
 def field_keys(template: Dict[str, List[Row]]) -> List[str]:
     """The columns a sub-intent carries because it is an implementation: every Implementation template field except the shared name and
-    the dependencies (carried as ``uses_solution_ids``), then ``filepath`` and ``uses_solution_ids``."""
+    the dependencies (carried as ``uses_solution_ids``), then ``uses_solution_ids``."""
     keys = [r["field_key"] for r in template.get("implementation", []) if r["group"] in ("specify", "interface")
             and r["field_key"] not in SHARED + CARRIED_ELSEWHERE]
     return keys + [k for k in EXTRA if k not in keys]
@@ -64,6 +65,7 @@ def implementation_rows(found: list, solutions: List[Row], template: Dict[str, L
         row = {"implementation_id": f"{solution_id}:{intent.intent_id}", "solution_id": solution_id, "intent_id": intent.parent,
                "name": intent.row.get("name", ""), "sub_intent": intent.intent_id}
         row.update({key: intent.row.get(key, "") for key in keys})
+        row["filepath"] = artifacts.code_reference(row.get("artifacts", ""))   # the read-only view the readers that pair on one code reference use
         row["uses_solution_ids"] = SEP.join(dict.fromkeys(declared + own))
         out.append(row)
     return out

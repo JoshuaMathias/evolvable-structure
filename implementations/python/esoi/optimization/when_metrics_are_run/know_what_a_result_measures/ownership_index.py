@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.config import Config, STALENESS_RULES
 from esoi.structure.intent_registry.tables import glob_source, ids as cells
 
@@ -108,7 +109,7 @@ def implementation_files(index: Index, solutions: List[str]) -> List[str]:
     files = []
     for row in index.implementations:
         if row.get("solution_id") in solutions:
-            path = (row.get("filepath") or "").partition("::")[0].strip()
+            path = (artifacts.code_of(row)).partition("::")[0].strip()
             if path and not path.startswith("@") and path not in files:
                 files.append(path)
     return files
@@ -135,7 +136,7 @@ def beside_folders(config: Config, index: Index, solutions: List[str]) -> List[s
 
     def code_folder(row: Dict[str, str]) -> Optional[Path]:
         if id(row) not in index.code_folders:
-            index.code_folders[id(row)] = besidecode.code_folder(config, row.get("filepath", ""))
+            index.code_folders[id(row)] = besidecode.code_folder(config, artifacts.code_of(row))
         return index.code_folders[id(row)]
     found = []
     for sid in solutions:

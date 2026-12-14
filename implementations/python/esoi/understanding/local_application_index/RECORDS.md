@@ -124,11 +124,9 @@
 
 ### local-application-index:live_index
 
-<!-- esoi-base: solution_id=d1112797 filepath=7738f708 name=9e3f43bd description=bdba4e98 advantages=2ed73ef0 disadvantages=9cb45a5b -->
+<!-- esoi-base: solution_id=d1112797 name=9e3f43bd description=bdba4e98 advantages=2ed73ef0 disadvantages=9cb45a5b artifacts=7738f708 -->
 
 **Solution id**: [local-application-index](#local-application-index) (Local ESOI Index)
-
-**Filepath**: implementations/python/esoi/understanding/local_application_index/interface.py::LiveIndex
 
 **Name**: Index folder in the user's home
 
@@ -138,15 +136,16 @@
 
 **Disadvantages**: One more place to keep current; only as complete as the person makes it.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/understanding/local_application_index/interface.py::LiveIndex](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### local-application-index:skill_rows
 
-<!-- esoi-base: solution_id=d1112797 filepath=02cf5712 name=a38490e2 description=bc4538da advantages=f2f7ac65 disadvantages=23b8db1b -->
+<!-- esoi-base: solution_id=d1112797 name=a38490e2 description=bc4538da advantages=f2f7ac65 disadvantages=23b8db1b artifacts=02cf5712 -->
 
 **Solution id**: [local-application-index](#local-application-index) (Local ESOI Index)
-
-**Filepath**: implementations/python/evaluation/components/index_projects/impls/skill_rows.py
 
 **Name**: Routing rows in the skill's index
 
@@ -156,15 +155,16 @@
 
 **Disadvantages**: Names projects the public reader does not work on, goes stale when a project moves, and cannot know a project added later.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/evaluation/components/index_projects/impls/skill_rows.py](../../../evaluation/components/index_projects/impls/skill_rows.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### local-application-index:records_only
 
-<!-- esoi-base: solution_id=d1112797 filepath=87487c40 name=ba42e1c3 description=6d84a687 advantages=7fe05864 disadvantages=c4a1097f -->
+<!-- esoi-base: solution_id=d1112797 name=ba42e1c3 description=6d84a687 advantages=7fe05864 disadvantages=c4a1097f artifacts=87487c40 -->
 
 **Solution id**: [local-application-index](#local-application-index) (Local ESOI Index)
-
-**Filepath**: implementations/python/evaluation/components/index_projects/impls/records_only.py
 
 **Name**: Each project's own records only
 
@@ -174,7 +174,10 @@
 
 **Disadvantages**: Knows no other project, no file to read first and no relation between projects, and cannot list.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/evaluation/components/index_projects/impls/records_only.py](../../../evaluation/components/index_projects/impls/records_only.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 

@@ -38,7 +38,7 @@ The rules that decide what counts as strong evidence of "A uses B", in the order
    document has no import to follow, so the evidence is the link a reader follows: an inline link, an image, a reference
    definition or an include directive, resolved from the linking document's folder. A document is a solution's when
    a `components.csv` row names it in its `documents` column (`path=solution-id`, see
-   [Component documents](../reference/component-documents.md)) or the solution's selected implementation names it as its `filepath`. The same
+   [Component documents](../reference/component-documents.md)) or the solution's selected implementation names it in its `artifacts`. The same
    discipline as the code rules holds: a link shown inside a fenced block, inline code or an HTML comment is not a link, a path
    mentioned in prose is not a link, URLs and bare anchors point nowhere in the project, and a document several solutions own
    (a whole `docs/**` folder) counts on neither side. An edge whose ends have no module is checkable when both own a document.

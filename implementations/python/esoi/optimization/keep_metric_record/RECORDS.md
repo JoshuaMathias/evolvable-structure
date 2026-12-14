@@ -72,11 +72,9 @@
 
 ### keep-metric-record:library-modules
 
-<!-- esoi-base: solution_id=afdb9271 filepath=723c03a8 name=20014d64 description=8f335738 advantages=48fd7c41 disadvantages=b54b5931 -->
+<!-- esoi-base: solution_id=afdb9271 name=20014d64 description=8f335738 advantages=48fd7c41 disadvantages=b54b5931 artifacts=723c03a8 -->
 
 **Solution id**: [keep-metric-record](#keep-metric-record) (Keep a Metric Record)
-
-**Filepath**: implementations/python/esoi/optimization/keep_metric_record/interface.py::LibraryModules
 
 **Name**: Library modules
 
@@ -86,7 +84,10 @@
 
 **Disadvantages**: A metric that has no current recorded row and no offline arm gets no reading after the work, and a reading that exceeds its budget is dropped, so some work is recorded with only one of the two values.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/optimization/keep_metric_record/interface.py::LibraryModules](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### keep-metric-record:worker-reported
 
@@ -102,7 +103,7 @@
 
 **Disadvantages**: The record rests on the worker's own words, which is the problem the solution exists to remove.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

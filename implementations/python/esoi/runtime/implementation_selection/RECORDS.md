@@ -115,11 +115,9 @@
 
 ### implementation-selection:declarations
 
-<!-- esoi-base: solution_id=88d8e555 filepath=f3cca704 name=52aa6b2d description=36f4168d advantages=91de755e disadvantages=92e55769 -->
+<!-- esoi-base: solution_id=88d8e555 name=52aa6b2d description=36f4168d advantages=91de755e disadvantages=92e55769 artifacts=f3cca704 -->
 
 **Solution id**: [implementation-selection](#implementation-selection) (Implementation Selection)
-
-**Filepath**: implementations/python/esoi/runtime/implementation_selection/interface.py::Declarations
 
 **Name**: Declarations in code
 
@@ -129,7 +127,10 @@
 
 **Disadvantages**: Declaring needs the esoi package at run time, and the module of an implementation must be named in its record so it can be imported when chosen.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/runtime/implementation_selection/interface.py::Declarations](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### implementation-selection:entry-point-plugins
 
@@ -145,15 +146,13 @@
 
 **Disadvantages**: Discovery depends on installation state, and the default is harder to see.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### implementation-selection:select
 
-<!-- esoi-base: solution_id=88d8e555 filepath=07d9be0b name=977308b1 description=6424fe1a advantages=dfdb8c41 disadvantages=d7dab14f -->
+<!-- esoi-base: solution_id=88d8e555 name=977308b1 description=6424fe1a advantages=dfdb8c41 disadvantages=d7dab14f artifacts=07d9be0b -->
 
 **Solution id**: [implementation-selection](#implementation-selection) (Implementation Selection)
-
-**Filepath**: implementations/python/esoi/runtime/implementation_selection/select.py
 
 **Name**: Selector class and table
 
@@ -163,7 +162,10 @@
 
 **Disadvantages**: Python only, and the embedding program must ship the table; kept as the lower layer under the declared one.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/runtime/implementation_selection/select.py](select.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 

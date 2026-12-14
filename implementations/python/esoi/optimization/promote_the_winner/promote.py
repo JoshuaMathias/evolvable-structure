@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
+from esoi.structure.intent_registry import artifacts
 from esoi.optimization.leaderboard import arm_selection, case_identity, ranking, results_log, rival_decisions, switching_policy, cascade_stages
 from esoi.optimization.leaderboard.interface import held_out_parts, rival_pairing, stage_standings
 from esoi.structure.intent_registry import intents
@@ -94,7 +95,7 @@ def new_selected(subject: Subject, winner: str) -> str:
     arm, winner = winner, record_name(registry.implementations, sid, winner)
     if "/" in old.split("::")[0]:
         record = next((r for r in registry.implementations if r.get("implementation_id") == f"{sid}:{winner}"), {})
-        path = (record.get("filepath") or "").strip()
+        path = (artifacts.code_of(record)).strip()
         guess = f"{config.evaluation_dir}/{component}/impls/{arm}.py"
         return path or (guess if (config.root / guess).is_file() else "")
     return f"{sid}:{winner}" if old.startswith(f"{sid}:") else winner

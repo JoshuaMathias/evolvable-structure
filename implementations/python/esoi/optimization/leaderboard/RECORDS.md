@@ -78,11 +78,9 @@
 
 ### leaderboard:margin-leaderboard
 
-<!-- esoi-base: solution_id=6a86dd61 filepath=30df9a69 name=64ce9cbd description=e82b1925 advantages=06be1a48 disadvantages=de69e281 -->
+<!-- esoi-base: solution_id=6a86dd61 name=64ce9cbd description=e82b1925 advantages=06be1a48 disadvantages=de69e281 artifacts=30df9a69 -->
 
 **Solution id**: [leaderboard](#leaderboard) (Implementation Leaderboard)
-
-**Filepath**: implementations/python/esoi/optimization/leaderboard/interface.py::MarginLeaderboard
 
 **Name**: Margin leaderboard
 
@@ -92,7 +90,10 @@
 
 **Disadvantages**: Fixed margins are a rough stand-in for proper confidence intervals.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/optimization/leaderboard/interface.py::MarginLeaderboard](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### leaderboard:posterior-ranking
 
@@ -108,7 +109,7 @@
 
 **Disadvantages**: Needs a prior that has to be justified, and a probability is harder to read than a verdict.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

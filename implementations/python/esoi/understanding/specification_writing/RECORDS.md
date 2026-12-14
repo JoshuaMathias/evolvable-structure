@@ -142,11 +142,9 @@
 
 ### specification-writing:rate-and-rewrite
 
-<!-- esoi-base: solution_id=78c76024 filepath=f918083c name=c4452de2 description=58e88415 advantages=b158fe9c disadvantages=84ae0726 uses_solution_ids=6a86dd61 -->
+<!-- esoi-base: solution_id=78c76024 name=c4452de2 description=58e88415 advantages=b158fe9c disadvantages=84ae0726 artifacts=f918083c uses_solution_ids=6a86dd61 -->
 
 **Solution id**: [specification-writing](#specification-writing) (Specification Writing)
-
-**Filepath**: implementations/python/esoi/understanding/specification_writing/interface.py::RateAndRewrite
 
 **Name**: Rate and rewrite
 
@@ -156,10 +154,13 @@
 
 **Disadvantages**: A writer is lenient with its own record until a blind rating says so.
 
+**Artifacts**:
+- [implementations/python/esoi/understanding/specification_writing/interface.py::RateAndRewrite](interface.py)
+
 **Uses solution ids**:
 - [leaderboard](../../optimization/leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### specification-writing:template-questions-alone
 
@@ -175,7 +176,7 @@
 
 **Disadvantages**: Nothing judges the answers, so the problem stays as it is.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### specification-writing:form-check-only
 
@@ -191,7 +192,7 @@
 
 **Disadvantages**: Sees form and a word list, not meaning.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### specification-writing:owner-reads-every-record
 
@@ -207,7 +208,7 @@
 
 **Disadvantages**: Costs the owner's attention on every record, and fails once AI writes more records than the owner can read.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### specification-writing:fresh-reader-restatement
 
@@ -223,7 +224,7 @@
 
 **Disadvantages**: A model call per record; not built or measured yet.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

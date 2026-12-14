@@ -74,11 +74,9 @@
 
 ### ownership-map:component-rows
 
-<!-- esoi-base: solution_id=d453eae8 filepath=95360b20 name=a1de3048 description=682c3b5e advantages=88fc8063 disadvantages=20366417 -->
+<!-- esoi-base: solution_id=d453eae8 name=a1de3048 description=682c3b5e advantages=88fc8063 disadvantages=20366417 artifacts=95360b20 -->
 
 **Solution id**: [ownership-map](#ownership-map) (Ownership Map)
-
-**Filepath**: implementations/python/esoi/structure/ownership_map/interface.py::ComponentRows
 
 **Name**: Component rows
 
@@ -88,7 +86,10 @@
 
 **Disadvantages**: Globs need upkeep as files move.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/structure/ownership_map/interface.py::ComponentRows](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### ownership-map:inferred-from-imports
 
@@ -104,7 +105,7 @@
 
 **Disadvantages**: Files nothing imports (documents, data, fixtures) still need rows, and a wrong inference is silent unless something checks it.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

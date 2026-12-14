@@ -71,11 +71,9 @@
 
 ### discriminating-cases:broken-baselines
 
-<!-- esoi-base: solution_id=3cfab6e1 filepath=a54c1740 name=9b63db0c description=58aa6eb0 advantages=45a61f29 disadvantages=cdb82bcb -->
+<!-- esoi-base: solution_id=3cfab6e1 name=9b63db0c description=58aa6eb0 advantages=45a61f29 disadvantages=cdb82bcb artifacts=a54c1740 -->
 
 **Solution id**: [discriminating-cases](#discriminating-cases) (Discriminating Cases)
-
-**Filepath**: implementations/python/esoi/optimization/measurement_harness/discriminating_cases/interface.py::BrokenBaselines
 
 **Name**: Broken baselines
 
@@ -85,7 +83,10 @@
 
 **Disadvantages**: Proves only against the naive versions someone thought to write.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/optimization/measurement_harness/discriminating_cases/interface.py::BrokenBaselines](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### discriminating-cases:mutation-testing
 
@@ -101,7 +102,7 @@
 
 **Disadvantages**: Slow on a large module, and many mutants behave the same as the original, which inflates the count of survivors.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

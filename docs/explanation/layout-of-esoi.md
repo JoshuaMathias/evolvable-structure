@@ -30,7 +30,7 @@ the top intent), its own `solutions.csv` and the other record files where they h
 arm named by the sub-intent's id (the sub-intent is the implementation of its parent's solution): the order in which it calls its parts, each one a typed `Lazy` need on the part's interface.
 
 A solution's folder holds its records, the generated `README.md`, its `interface.py` (the Protocol the solution declares with
-`@solution`, and the arm it ships) and the code of its arms, beside the records that name them in `filepath`. A solution that a
+`@solution`, and the arm it ships) and the code of its arms, beside the records that name them in `artifacts`. A solution that a
 second-level solution's selected implementation names in `uses_solution_ids` is a third-level solution and has its own folder
 inside it: `the_standard/the_steps`, `the_standard/skill_distribution`, `esoi_for_ai/esoi_behaviour_judge`,
 `intent_registry/template_sync`, `intent_registry/specify_from_code`, `measurement_harness/discriminating_cases`,

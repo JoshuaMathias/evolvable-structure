@@ -107,11 +107,9 @@
 
 ### measurement-harness:component-harness
 
-<!-- esoi-base: solution_id=554efb0d filepath=b272f75f name=4a4be632 description=c60e13e0 advantages=a0e0fd54 disadvantages=85c711ab uses_solution_ids=c6cc2bd4 -->
+<!-- esoi-base: solution_id=554efb0d name=4a4be632 description=c60e13e0 advantages=a0e0fd54 disadvantages=85c711ab artifacts=b272f75f uses_solution_ids=c6cc2bd4 -->
 
 **Solution id**: [measurement-harness](#measurement-harness) (Measurement Harness)
-
-**Filepath**: implementations/python/esoi/optimization/measurement_harness/interface.py::ComponentHarness
 
 **Name**: Component harness
 
@@ -121,12 +119,15 @@
 
 **Disadvantages**: Built and maintained by us; less tooling than dedicated eval platforms.
 
+**Artifacts**:
+- [implementations/python/esoi/optimization/measurement_harness/interface.py::ComponentHarness](interface.py)
+
 **Uses solution ids**:
 - [leaderboard](../leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
 - [when-metrics-are-run](../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
 - [discriminating-cases](discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating Cases)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### measurement-harness:external-eval-platform
 
@@ -142,7 +143,7 @@
 
 **Disadvantages**: Results outside the repository, harder to tie to the selection and the check, often tests prompts apart from the shipped code.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

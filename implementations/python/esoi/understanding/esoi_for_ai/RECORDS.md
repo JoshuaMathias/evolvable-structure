@@ -126,11 +126,9 @@
 
 ### esoi-for-ai:skill-as-standing-instructions
 
-<!-- esoi-base: solution_id=a2ccf46f filepath=e6bfb117 name=3b92cbca description=125fa66e advantages=6aba069d disadvantages=605daf32 uses_solution_ids=2048ae6f -->
+<!-- esoi-base: solution_id=a2ccf46f name=3b92cbca description=125fa66e advantages=6aba069d disadvantages=605daf32 artifacts=e6bfb117 uses_solution_ids=2048ae6f -->
 
 **Solution id**: [esoi-for-ai](#esoi-for-ai) (ESOI Applied to AI Behaviour)
-
-**Filepath**: implementations/python/esoi/understanding/esoi_for_ai/interface.py::SkillAsStandingInstructions
 
 **Name**: Skill as standing instructions
 
@@ -140,18 +138,19 @@
 
 **Disadvantages**: Costs the skill's tokens on every task, including tasks it does not fit, and can push an agent to add structure where none is wanted unless the restraint cases are met.
 
+**Artifacts**:
+- [implementations/python/esoi/understanding/esoi_for_ai/interface.py::SkillAsStandingInstructions](interface.py)
+
 **Uses solution ids**:
 - [esoi-behaviour-judge](esoi_behaviour_judge/RECORDS.md#esoi-behaviour-judge) (ESOI Behaviour Judge)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### esoi-for-ai:skill-on-request
 
-<!-- esoi-base: solution_id=a2ccf46f filepath=34d2d43e name=83880a09 description=ebcf5d26 advantages=30e6f6b2 disadvantages=5d13c004 -->
+<!-- esoi-base: solution_id=a2ccf46f name=83880a09 description=ebcf5d26 advantages=30e6f6b2 disadvantages=5d13c004 artifacts=34d2d43e -->
 
 **Solution id**: [esoi-for-ai](#esoi-for-ai) (ESOI Applied to AI Behaviour)
-
-**Filepath**: implementations/python/evaluation/components/behave_by_esoi/impls/skill_on_request.py
 
 **Name**: Skill on request
 
@@ -161,15 +160,16 @@
 
 **Disadvantages**: Two to three model calls per measured case, and it depends on the agent recognising when the principles apply: a missed load means no principles at all.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/evaluation/components/behave_by_esoi/impls/skill_on_request.py](../../../evaluation/components/behave_by_esoi/impls/skill_on_request.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### esoi-for-ai:no-skill
 
-<!-- esoi-base: solution_id=a2ccf46f filepath=d44d3211 name=b4fe4dd7 description=6f21975f advantages=fd9ec1d7 disadvantages=4ecd8982 -->
+<!-- esoi-base: solution_id=a2ccf46f name=b4fe4dd7 description=6f21975f advantages=fd9ec1d7 disadvantages=4ecd8982 artifacts=d44d3211 -->
 
 **Solution id**: [esoi-for-ai](#esoi-for-ai) (ESOI Applied to AI Behaviour)
-
-**Filepath**: implementations/python/evaluation/components/behave_by_esoi/impls/no_skill.py
 
 **Name**: No skill
 
@@ -179,7 +179,10 @@
 
 **Disadvantages**: Corrections are forgotten between sessions, and the behaviour cannot be improved by a measure.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/evaluation/components/behave_by_esoi/impls/no_skill.py](../../../evaluation/components/behave_by_esoi/impls/no_skill.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### esoi-for-ai:perspective-review
 
@@ -195,7 +198,7 @@
 
 **Disadvantages**: Several more calls per task, and not built or measured yet.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

@@ -44,10 +44,10 @@ PARENT_CELLS = {"problem": ["parent_problem_ids", "parent_ideal_ids"], "ideal": 
                 "solution": ["parent_problem_ids", "parent_ideal_ids", "parent_metric_ids"],
                 "implementation": ["sub_intent", "uses_solution_ids"], "metric": ["parent_metric_ids"]}
 INTENT_COLUMNS = ["intent_id", "implements", OVERALL_COLUMN]
-LINKS = {"problem": ["solution_ids", "ideal_ids"], "ideal": ["problem_ids"],
+LINKS = {"problem": ["solution_ids", "ideal_ids"], "ideal": ["problem_ids", "solution_ids"],
          "solution": ["problem_ids", "ideal_ids", "metric_ids", "interface_name", "implementations", "selected",
                       "authoritative_metric_id", "governs_metric_ids", "delegates_to", "change_driver"],
-         "implementation": ["solution_id", "filepath"], "metric": ["solution_ids", "command", "run_policy_ids"]}
+         "implementation": ["solution_id"], "metric": ["solution_ids", "command", "run_policy_ids"]}
 KEYS = {"problem": "problem_id", "ideal": "ideal_id", "solution": "solution_id", "implementation": "implementation_id",
         "metric": "metric_id"}
 
@@ -117,7 +117,7 @@ def intent_layout_template(entities: Dict[str, Dict[str, object]]) -> str:
             "(the sub-intent is that solution's implementation). Empty for the top intent. |",
             "| *the Implementation fields* | you | Sub-intent only: a sub-intent is an implementation by type, so its row also holds every field of the "
             "[implementation template](implementation.md) (`description`, `advantages`, `disadvantages`, and any field added later), required or optional as that template marks them, plus "
-            "`filepath` (the code that runs it) and `uses_solution_ids` (the solutions of other intents it uses). Its `name` is the implementation's name. |",
+            "`artifacts` (where it exists, code included) and `uses_solution_ids` (the solutions of other intents it uses). Its `name` is the implementation's name. |",
             f"| `{OVERALL_COLUMN}` | you | Optional: the id of the solution that stands for the whole intent (the overall solution, where an investigation no narrower solution holds is filed). "
             "Empty means its only solution, when it has exactly one. |",
             f"| `{REVIEW_COLUMN}` | you | Optional, on every record file: who last reviewed the record and when, `<who> <date>` (`ai <date>` for a record the AI kept and no "
@@ -151,11 +151,11 @@ def solution_folder_template(entities: Dict[str, Dict[str, object]]) -> str:
         "```", "<top intent folder>/       the top intent only (esoi by default)", "  intent.csv", "  README.md                 generated",
         "<code folder>/                  a solution folder: code, records and a generated README", "  solutions.csv  implementations.csv  metrics.csv"
         "  problems.csv  ideals.csv   only the files it has rows for", "  README.md                 generated: never edited",
-        "  <module>.py ...           the code the implementations name in `filepath`", "  <code folder>/            a folder below it, with its own records when it holds code",
+        "  <module>.py ...           the code the implementations name in `artifacts`", "  <code folder>/            a folder below it, with its own records when it holds code",
         "  <sub-intent-id>/          a sub-intent beside its code: its own intent.csv and the same record files", "```", "",
         "## Where each record goes", "",
         "| Record | Lives in |", "|---|---|",
-        "| Implementation | The code folder of the file its `filepath` names (the nearest listed folder at or above it). |",
+        "| Implementation | The code folder of the first code file its `artifacts` name (the nearest listed folder at or above it). |",
         "| Solution | The lowest listed folder that holds the code of all its implementations, so its spec and code are in the same folder or one link apart. |",
         "| Metric | With its solutions: the lowest listed folder that holds them all. |",
         "| Problem | With its solutions, likewise. |",
@@ -165,7 +165,7 @@ def solution_folder_template(entities: Dict[str, Dict[str, object]]) -> str:
         "A row never leaves the intent that owns it: the rows in and below a folder that holds an `intent.csv` belong to that "
         "sub-intent. `esoi records place` moves the records to these folders and `esoi records gather` moves them back.", "",
         "## What an implementation points to", "",
-        "The `filepath` of an implementation names a source file in any language (code), a registry file that lists the files, services "
+        "The `artifacts` of an implementation list where it exists; a code entry names a source file in any language (code), a registry file that lists the files, services "
         "or practices that implement the solution (a reference), or `registry.csv::row-id` for a real-world system recorded as one row of a "
         "registry. See [forms of implementation](@DOCS@/reference/records-beside-code.md#forms-of-implementation).", "",
         "## The README of the folder", "",
@@ -374,7 +374,7 @@ def record_headers(rows: List[Dict[str, str]]) -> Dict[str, str]:
         fields = [r["field_key"] for r in template.get(entity, []) if r["group"] in ("specify", "interface")]
         cols = [key] + (["name"] if entity == "problem" else []) + fields + LINKS[entity] + PARENT_CELLS[entity]
         if entity == "implementation":
-            cols = [key, "solution_id", "filepath"] + fields + PARENT_CELLS[entity]
+            cols = [key, "solution_id"] + fields + PARENT_CELLS[entity]
         out[name] = ",".join(dict.fromkeys(cols + [REVIEW_COLUMN])) + "\n"
     intent_fields = [r["field_key"] for r in template.get("intent", []) if r["group"] in ("specify", "interface")]
     out["intent.csv"] = ",".join(["intent_id"] + intent_fields + INTENT_COLUMNS[1:] + [REVIEW_COLUMN]) + "\n"

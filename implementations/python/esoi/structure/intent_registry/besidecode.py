@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Set, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.import_base import statement_modules
@@ -59,7 +60,7 @@ def code_hosts(config: Config) -> List[str]:
     found: Set[str] = set()
     for _, folder in intents.folders(config):
         for row in read_csv(folder / "implementations.csv"):
-            here = code_folder(config, row.get("filepath", ""))
+            here = code_folder(config, artifacts.code_of(row))
             while here is not None and here != root and root in here.parents:
                 found.add(here.relative_to(root).as_posix())
                 here = here.parent
@@ -86,7 +87,7 @@ def arm_folders(config: Config) -> Dict[Path, List[Tuple[str, Path]]]:
     holders = {folder.resolve() for _, folder in intents.folders(config)}
     out: Dict[Path, List[Tuple[str, Path]]] = {}
     for row, folder, owner in rows_by_file(config)["implementations.csv"]:
-        here = code_folder(config, row.get("filepath", ""))
+        here = code_folder(config, artifacts.code_of(row))
         if here is None or not owner or here in holders:
             continue
         folder = folder.resolve()
@@ -186,7 +187,7 @@ def code_targets(config: Config, held, allowed: Set[Path], root: Path) -> Tuple[
     want: Dict[Tuple[str, str], Path] = {}
     impl_dirs: Dict[str, List[Path]] = {}
     for row, folder, _ in held["implementations.csv"]:
-        here = code_folder(config, row.get("filepath", ""))
+        here = code_folder(config, artifacts.code_of(row))
         if here is not None:
             impl_dirs.setdefault(row.get("solution_id", "").strip(), []).append(here)
             target = host_for(allowed, here, root)

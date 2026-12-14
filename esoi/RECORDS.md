@@ -29,4 +29,4 @@
 
 **Solution coherence**: Apply ESOI to a Project is how a project takes up ESOI, in the order the work happens. Apply ESOI to a Project reaches people and agents through Understanding, which teaches the record types, the steps and the principles in the author's words and helps each reader find the part in front of them. It keeps the project's records and code one honest and lean whole through Structure, which ties every file to a purpose and lets the whole improve itself where it falls short. It learns which implementation is best through Optimization, which measures alternatives on the same cases, judges the evidence and moves each selection to the winner. It carries that choice into running programs through Runtime, so a better measurement changes what runs without anyone editing a call site.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Implements, Solution diagram.
+> Not filled in (add a line such as `**Implements**: text` to fill one): Implements, Solution diagram.

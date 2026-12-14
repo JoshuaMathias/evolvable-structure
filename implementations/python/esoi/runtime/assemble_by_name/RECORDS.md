@@ -79,11 +79,9 @@
 
 ### assemble-by-name:assembler
 
-<!-- esoi-base: solution_id=ebae0942 filepath=9d42e61c name=4cdfc282 description=ad0b880a advantages=cfd994fb disadvantages=89e75d43 uses_solution_ids=88d8e555 -->
+<!-- esoi-base: solution_id=ebae0942 name=4cdfc282 description=ad0b880a advantages=cfd994fb disadvantages=89e75d43 artifacts=9d42e61c uses_solution_ids=88d8e555 -->
 
 **Solution id**: [assemble-by-name](#assemble-by-name) (Assemble Parts by Name)
-
-**Filepath**: implementations/python/esoi/runtime/assemble_by_name/interface.py::AssemblerByName
 
 **Name**: Dependency-ordered assembler
 
@@ -93,10 +91,13 @@
 
 **Disadvantages**: Strict by design: it ignores the deployment table, override() and the process environment and refuses dots and colons in names, and a part nothing can build fails at assembly (at first use for a Lazy part).
 
+**Artifacts**:
+- [implementations/python/esoi/runtime/assemble_by_name/interface.py::AssemblerByName](interface.py)
+
 **Uses solution ids**:
 - [implementation-selection](../implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### assemble-by-name:injection-container
 
@@ -112,7 +113,7 @@
 
 **Disadvantages**: Wires by type or import path rather than by the names in the records, so a misspelled choice may fall back silently and the records cannot say which part runs.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

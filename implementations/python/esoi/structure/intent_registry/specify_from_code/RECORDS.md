@@ -100,11 +100,9 @@
 
 ### specify-from-code:declarations-and-sync
 
-<!-- esoi-base: solution_id=65af4ab9 filepath=5c68a0e1 name=44951638 description=8775d3f1 advantages=6f27c01c disadvantages=25e6d565 -->
+<!-- esoi-base: solution_id=65af4ab9 name=44951638 description=8775d3f1 advantages=6f27c01c disadvantages=25e6d565 artifacts=5c68a0e1 -->
 
 **Solution id**: [specify-from-code](#specify-from-code) (Specify from the Code)
-
-**Filepath**: implementations/python/esoi/structure/intent_registry/specify_from_code/interface.py::DeclarationsAndSync
 
 **Name**: Declarations read from the code, rows synced
 
@@ -114,7 +112,10 @@
 
 **Disadvantages**: Python only, and the scan reads the decorators by name, so an unusual alias of them is missed; the text only a person can write is still theirs to write.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/structure/intent_registry/specify_from_code/interface.py::DeclarationsAndSync](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### specify-from-code:hand-kept-records
 
@@ -130,7 +131,7 @@
 
 **Disadvantages**: A second copy held in step by upkeep, skipped under deadline, and the drift is found late.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

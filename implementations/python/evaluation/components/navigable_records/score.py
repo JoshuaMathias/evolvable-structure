@@ -18,6 +18,7 @@ from pathlib import Path
 
 from shared_fixtures.interface import navigable_fixture
 from shared_fixtures.interface import verdict_score
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import besidecode, intents
 from esoi.structure.structure_check.interface import distance
 
@@ -75,11 +76,11 @@ def verdicts(arm, args, again):
     sid = args["solution"]
     spec = spec_folder(held, sid, args["repo"])
     mine = [(row, folder) for row, folder, _ in held["implementations.csv"] if row.get("solution_id", "").strip() == sid]
-    code = [c for c in (besidecode.code_folder(cfg, row.get("filepath", "")) for row, _ in mine) if c is not None]
+    code = [c for c in (besidecode.code_folder(cfg, artifacts.code_of(row)) for row, _ in mine) if c is not None]
     out = {"together": all(distance(spec, c) <= 1 for c in code)}
     reached = clicks_to(root, spec, sid)
     out["clicks"] = reached is not None and reached <= CLICKS
-    out["implemented"] = hop(root, spec, sid, [besidecode.root_relative_file(cfg, row.get("filepath", "")) for row, _ in mine])
+    out["implemented"] = hop(root, spec, sid, [besidecode.root_relative_file(cfg, artifacts.code_of(row)) for row, _ in mine])
     ids = {sid, *(row.get("implementation_id", "").strip() for row, _ in mine)}
     out["unduplicated"] = not any(ident in ids for _, ident, _ in intents.duplicate_rows(cfg))
     out["readme"] = all((c / "README.md").is_file() for c in code)

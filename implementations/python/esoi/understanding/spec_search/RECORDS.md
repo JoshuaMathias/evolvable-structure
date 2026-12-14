@@ -184,11 +184,9 @@
 
 ### spec-search:lexical-only
 
-<!-- esoi-base: solution_id=d96dea04 filepath=aa87f0d0 name=29667eda description=120f8e14 advantages=07648ba2 disadvantages=45839c3c -->
+<!-- esoi-base: solution_id=d96dea04 name=29667eda description=120f8e14 advantages=07648ba2 disadvantages=45839c3c artifacts=aa87f0d0 -->
 
 **Solution id**: [spec-search](#spec-search) (Spec Search)
-
-**Filepath**: implementations/python/esoi/understanding/spec_search/spec_search.py
 
 **Name**: Lexical only
 
@@ -198,15 +196,16 @@
 
 **Disadvantages**: Finds nothing when the request shares no word with a record.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/understanding/spec_search/spec_search.py](spec_search.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### spec-search:lexical-vector-gated
 
-<!-- esoi-base: solution_id=d96dea04 filepath=aa87f0d0 name=ac26cd00 description=35c42448 advantages=6b4db0ec disadvantages=c2baba59 -->
+<!-- esoi-base: solution_id=d96dea04 name=ac26cd00 description=35c42448 advantages=6b4db0ec disadvantages=c2baba59 artifacts=aa87f0d0 -->
 
 **Solution id**: [spec-search](#spec-search) (Spec Search)
-
-**Filepath**: implementations/python/esoi/understanding/spec_search/spec_search.py
 
 **Name**: Lexical vector gated
 
@@ -216,15 +215,16 @@
 
 **Disadvantages**: The gate thresholds were tuned for one product's records and embedding model and need measuring on another's.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/understanding/spec_search/spec_search.py](spec_search.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### spec-search:weighted-tfidf
 
-<!-- esoi-base: solution_id=d96dea04 filepath=72c7a12c name=a8b66529 description=74d2757e advantages=925adf7c disadvantages=0f421e32 -->
+<!-- esoi-base: solution_id=d96dea04 name=a8b66529 description=74d2757e advantages=925adf7c disadvantages=0f421e32 artifacts=72c7a12c -->
 
 **Solution id**: [spec-search](#spec-search) (Spec Search)
-
-**Filepath**: implementations/python/esoi/understanding/spec_search/spec_index.py
 
 **Name**: Field-weighted TF-IDF over the index
 
@@ -234,15 +234,16 @@
 
 **Disadvantages**: Lexical only: a request that shares no word with a record's text finds nothing, which is why a consumer adds semantic search.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/understanding/spec_search/spec_index.py](spec_index.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### spec-search:term-overlap
 
-<!-- esoi-base: solution_id=d96dea04 filepath=72c7a12c name=ab20b061 description=09a22840 advantages=3506604f disadvantages=bc71c9ff -->
+<!-- esoi-base: solution_id=d96dea04 name=ab20b061 description=09a22840 advantages=3506604f disadvantages=bc71c9ff artifacts=72c7a12c -->
 
 **Solution id**: [spec-search](#spec-search) (Spec Search)
-
-**Filepath**: implementations/python/esoi/understanding/spec_search/spec_index.py
 
 **Name**: Plain term overlap
 
@@ -252,7 +253,10 @@
 
 **Disadvantages**: Common words in a long record outweigh the rare word that identifies it.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/understanding/spec_search/spec_index.py](spec_index.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 

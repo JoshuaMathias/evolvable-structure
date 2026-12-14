@@ -22,6 +22,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import besidecode, intents
 from esoi.structure.intent_registry.interface import problems
 from esoi.structure.intent_registry.specify_from_code import declarations
@@ -192,9 +193,9 @@ def findings(ctx: Context) -> List[str]:
     intent_code: Dict[Path, set] = {}
     resolved = {rel_file: (config.root / rel_file).resolve() for rel_file in graph}
     for row, folder, _ in held["implementations.csv"]:
-        here = besidecode.code_folder(config, row.get("filepath", ""))
+        here = besidecode.code_folder(config, artifacts.code_of(row))
         if here is not None:
-            code_file = besidecode.root_relative_file(config, row.get("filepath", ""))
+            code_file = besidecode.root_relative_file(config, artifacts.code_of(row))
             codes.setdefault(row.get("solution_id", "").strip(), []).append((here, folder, code_file))
             intent_code.setdefault(folder.resolve(), set()).add(code_file)
             out += readme_finding(ctx, row, here, arms)

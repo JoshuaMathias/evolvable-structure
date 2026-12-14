@@ -229,7 +229,7 @@ def make_legacy(repo):
         if name == "implementations.csv":
             for r in top:
                 r["selected"] = "yes"
-            top_cols = [c for c in cols if c not in ("filepath", "sub_intent", "uses_solution_ids")] + ["selected"]
+            top_cols = [c for c in cols if c not in ("artifacts", "sub_intent", "uses_solution_ids")] + ["selected"]
             tables.write_csv(overall / name, top_cols, top)
         else:
             tables.write_csv(overall / name, [c for c in cols if not c.startswith("parent_") and c != "overall_solution_ids"

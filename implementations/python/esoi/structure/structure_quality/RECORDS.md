@@ -140,11 +140,9 @@
 
 ### structure-quality:balanced_static
 
-<!-- esoi-base: solution_id=528efada filepath=14cb5bdc name=862626cd description=10984ec6 advantages=997244bb disadvantages=57855cb9 -->
+<!-- esoi-base: solution_id=528efada name=862626cd description=10984ec6 advantages=997244bb disadvantages=57855cb9 artifacts=14cb5bdc -->
 
 **Solution id**: [structure-quality](#structure-quality) (Structure Quality)
-
-**Filepath**: implementations/python/esoi/structure/structure_quality/interface.py::BalancedStatic
 
 **Name**: Balanced static scorer
 
@@ -154,15 +152,16 @@
 
 **Disadvantages**: Judges structure by what code shows, so a well-named split that is wrong for the domain scores the same as a right one; budgets are defaults a project tunes.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/structure/structure_quality/interface.py::BalancedStatic](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### structure-quality:file_size_only
 
-<!-- esoi-base: solution_id=528efada filepath=2a6de99c name=18588b4d description=5b1fca68 advantages=bc4b04f8 disadvantages=f64dfdc2 -->
+<!-- esoi-base: solution_id=528efada name=18588b4d description=5b1fca68 advantages=bc4b04f8 disadvantages=f64dfdc2 artifacts=2a6de99c -->
 
 **Solution id**: [structure-quality](#structure-quality) (Structure Quality)
-
-**Filepath**: implementations/python/esoi/structure/structure_quality/interface.py::FileSizeOnly
 
 **Name**: File size only
 
@@ -172,15 +171,16 @@
 
 **Disadvantages**: Shrinking files and functions wins it, so it prefers the project cut into tiny files and cannot see an arm off its interface, a library that names its consumer, copied arithmetic or a missing contract.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/structure/structure_quality/interface.py::FileSizeOnly](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### structure-quality:expert_review
 
-<!-- esoi-base: solution_id=528efada filepath=65c954e2 name=fb372b33 description=cd4360f7 advantages=73c62dfe disadvantages=a8620f67 -->
+<!-- esoi-base: solution_id=528efada name=fb372b33 description=cd4360f7 advantages=73c62dfe disadvantages=a8620f67 artifacts=65c954e2 -->
 
 **Solution id**: [structure-quality](#structure-quality) (Structure Quality)
-
-**Filepath**: implementations/python/esoi/structure/structure_quality/interface.py::ExpertScopingReview
 
 **Name**: Expert scoping review
 
@@ -190,7 +190,10 @@
 
 **Disadvantages**: Costs money, varies between runs and models, and an expert that reads only an outline can be wrong about what the code does.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/structure/structure_quality/interface.py::ExpertScopingReview](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 

@@ -9,6 +9,7 @@ import re
 from collections import Counter
 from typing import Dict, Iterable, List, Set, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.runtime.implementation_selection import variants
 from esoi.structure.intent_registry.registry import RULE_COLUMNS
 from esoi.structure.intent_registry.tables import ids
@@ -54,7 +55,7 @@ def listed_modules(ctx: Context, solution_id: str, row: dict) -> set:
     """The module files a solution lists: the paths in its ``implementations`` cell and the ``filepath`` of each of its
     ``implementations.csv`` records (``filepath::name`` counts as ``filepath``), so one module may hold several of them."""
     paths = ids(row.get("implementations", ""))
-    paths += [r.get("filepath", "") for r in ctx.registry.implementations if r.get("solution_id") == solution_id]
+    paths += [artifacts.code_of(r) for r in ctx.registry.implementations if r.get("solution_id") == solution_id]
     return {p.split("::")[0].strip() for p in paths if p.strip()}
 
 
@@ -145,7 +146,7 @@ def solution_problems(ctx: Context, table) -> Tuple[List[str], Set[str]]:
         records = [x for x in ctx.registry.implementations if x.get("solution_id") == sid]
         suffixes = {x.get("implementation_id", "").partition(":")[2] for x in records} - {""}
         impls = ids(r["implementations"]) + sorted(suffixes) + [x.get("implementation_id", "") for x in records] \
-            + [x["filepath"].strip() for x in records if x.get("filepath", "").strip()]
+            + [artifacts.code_of(x) for x in records if artifacts.code_of(x)]
         bad += selection_problems(ctx, r, table, suffixes, impls)
         bad += metric_command_problems(ctx, r, suffixes)
     return bad, covered

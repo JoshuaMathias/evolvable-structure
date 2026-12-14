@@ -162,7 +162,7 @@ def run_record_pages(config, args: argparse.Namespace) -> int:
 def run_admit(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry import registry
     from esoi.structure.intent_registry.interface import admit_run_cli
-    return admit_run_cli(config, registry.load(config), args.solution, args.name, args.why, args.uses, args.filepath, args.changed,
+    return admit_run_cli(config, registry.load(config), args.solution, args.name, args.why, args.uses, args.artifact, args.changed,
                          say=lambda text: print(text, file=sys.stderr if text.startswith("esoi:") else sys.stdout))
 
 
@@ -261,7 +261,7 @@ admit | | take a newly found technology into the structure, or record a justifie
     name | nargs=? default= | the technology (an implementation of the solution)
     --why | required=True | why it is worth measuring, or why the specification changes
     --uses | action=append default=[] metavar=SOLUTION | a solution a composite arm is built over (repeatable)
-    --filepath | default= | the file that holds the arm, when it exists
+    --artifact,--filepath | default= | where the implementation exists (a code file or `file::Symbol`, a document, a URL; `--filepath` is the old name), when it does
     --changed | default= | record a change to the specification (interface, merge, split, hierarchy) in the solution's knowledge
 new | | create something new from one command
     what | choices=solution |

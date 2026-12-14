@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.config import Config
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.import_scan import STATS, closure_of, is_test_file
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.ownership_index import Index, normal, signature
@@ -15,7 +16,7 @@ def foreign_files(config: Config, index: Index, own: Set[str]) -> Set[str]:
     an ``impls`` folder of the evaluation folder, except the arm's own."""
     found: Set[str] = set()
     for row in index.implementations:
-        path = (row.get("filepath") or "").partition("::")[0].strip()
+        path = (artifacts.code_of(row)).partition("::")[0].strip()
         if path and not path.startswith("@"):
             found.add(path)
     root = config.root.resolve()
@@ -61,7 +62,7 @@ WORLDS: Dict[str, World] = {}
 def all_implementation_files(config: Config, index: Index) -> Set[str]:
     found: Set[str] = set()
     for row in index.implementations:
-        path = (row.get("filepath") or "").partition("::")[0].strip()
+        path = (artifacts.code_of(row)).partition("::")[0].strip()
         if path and not path.startswith("@"):
             found.add(path)
     root = config.root.resolve()
@@ -119,7 +120,7 @@ def recorded_files(index: Index, impl: str, solutions: List[str]) -> List[str]:
     """The files the records name for the implementation (else for the solution's implementations), without references to other records."""
     named = [r for r in index.implementations if r.get("solution_id") in solutions]
     mine = [r for r in named if normal(r.get("implementation_id", "")) == normal(impl)] or named
-    files = [(r.get("filepath") or "").partition("::")[0].strip() for r in mine]
+    files = [(artifacts.code_of(r)).partition("::")[0].strip() for r in mine]
     return [f for f in files if f and not f.startswith("@")]
 
 

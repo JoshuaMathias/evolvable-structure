@@ -10,6 +10,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.import_base import import_base, statement_modules
 from esoi.structure.intent_registry.parsed_source import decorator_calls, first_string, nodes_of, tree_of
 from esoi.structure.intent_registry.tables import glob_re
@@ -133,7 +134,7 @@ class Code:
 
     def read_declarations(self, solutions: Dict[str, Dict[str, str]], selected: Dict[str, Dict[str, str]]) -> None:
         """What the solutions and selected implementations declare: selected modules, interface names, @solution ids, assemblers."""
-        self.selected_module = {sid: self.module_of(r.get("filepath", "")) for sid, r in selected.items() if r}
+        self.selected_module = {sid: self.module_of(artifacts.code_of(r)) for sid, r in selected.items() if r}
         self.interface: Dict[str, List[str]] = {sid: ids(r.get("interface_name") or "") for sid, r in solutions.items()}   # every name of the cell, never the cell as one string
         self.declared = {sid for text in self.source.values() for sid in re.findall(r"@solution\(\s*[\"']([\w.-]+)[\"']", text)}
         self.assemblers = {m for m, text in self.source.items() if "Assembler(" in text or "assemble_defaults(" in text}
@@ -163,7 +164,7 @@ class Code:
         """Map each solution to the modules its implementation records and ``@implementation`` declarations name."""
         self.modules: Dict[str, Set[str]] = defaultdict(set)
         for row in implementations:
-            module = self.module_of(row.get("filepath", ""))
+            module = self.module_of(artifacts.code_of(row))
             if module:
                 self.modules[row["solution_id"]].add(module)
         for m, text in self.source.items():
@@ -217,7 +218,7 @@ class Code:
                 if solution and path in self.documents:
                     out[path].add(solution)
         for sid, row in selected.items():
-            rel = ((row or {}).get("filepath") or "").strip().split("::")[0]
+            rel = artifacts.code_of(row or {}).split("::")[0]
             if rel in self.documents:
                 out[rel].add(sid)
         return out

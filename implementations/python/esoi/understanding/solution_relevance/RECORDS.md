@@ -131,11 +131,9 @@
 
 ### solution-relevance:index_with_links
 
-<!-- esoi-base: solution_id=6b704032 filepath=4f8ac68d name=5c1c4440 description=9dce5632 advantages=076ce4de disadvantages=6701e459 uses_solution_ids=d96dea04 -->
+<!-- esoi-base: solution_id=6b704032 name=5c1c4440 description=9dce5632 advantages=076ce4de disadvantages=6701e459 artifacts=4f8ac68d uses_solution_ids=d96dea04 -->
 
 **Solution id**: [solution-relevance](#solution-relevance) (Solution Relevance)
-
-**Filepath**: implementations/python/esoi/understanding/solution_relevance/relevance.py
 
 **Name**: Index with links
 
@@ -145,18 +143,19 @@
 
 **Disadvantages**: Finds nothing for a text that shares no word with any record; links can bring a neighbour that was not needed.
 
+**Artifacts**:
+- [implementations/python/esoi/understanding/solution_relevance/relevance.py](relevance.py)
+
 **Uses solution ids**:
 - [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### solution-relevance:lexical_index
 
-<!-- esoi-base: solution_id=6b704032 filepath=4f8ac68d name=d15737a5 description=21508991 advantages=395c2965 disadvantages=81a3f5c9 uses_solution_ids=d96dea04 -->
+<!-- esoi-base: solution_id=6b704032 name=d15737a5 description=21508991 advantages=395c2965 disadvantages=81a3f5c9 artifacts=4f8ac68d uses_solution_ids=d96dea04 -->
 
 **Solution id**: [solution-relevance](#solution-relevance) (Solution Relevance)
-
-**Filepath**: implementations/python/esoi/understanding/solution_relevance/relevance.py
 
 **Name**: Lexical index
 
@@ -166,18 +165,19 @@
 
 **Disadvantages**: A match on a problem or metric reaches its solution only when the record links it directly.
 
+**Artifacts**:
+- [implementations/python/esoi/understanding/solution_relevance/relevance.py](relevance.py)
+
 **Uses solution ids**:
 - [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### solution-relevance:model_classifier
 
-<!-- esoi-base: solution_id=6b704032 filepath=16142b95 name=c48669a7 description=dde49b4a advantages=79303c60 disadvantages=bf3b4c4b uses_solution_ids=d96dea04 -->
+<!-- esoi-base: solution_id=6b704032 name=c48669a7 description=dde49b4a advantages=79303c60 disadvantages=bf3b4c4b artifacts=16142b95 uses_solution_ids=d96dea04 -->
 
 **Solution id**: [solution-relevance](#solution-relevance) (Solution Relevance)
-
-**Filepath**: implementations/python/evaluation/components/solution_relevance/impls/model_classifier.py
 
 **Name**: Cheap model over every solution
 
@@ -187,18 +187,19 @@
 
 **Disadvantages**: One model call per matter, and the summaries of a large project make a long prompt.
 
+**Artifacts**:
+- [implementations/python/evaluation/components/solution_relevance/impls/model_classifier.py](../../../evaluation/components/solution_relevance/impls/model_classifier.py)
+
 **Uses solution ids**:
 - [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### solution-relevance:lexical_then_model
 
-<!-- esoi-base: solution_id=6b704032 filepath=f97e19f3 name=5ec5e08c description=40308312 advantages=f40273ce disadvantages=344b232d uses_solution_ids=d96dea04 -->
+<!-- esoi-base: solution_id=6b704032 name=5ec5e08c description=40308312 advantages=f40273ce disadvantages=344b232d artifacts=f97e19f3 uses_solution_ids=d96dea04 -->
 
 **Solution id**: [solution-relevance](#solution-relevance) (Solution Relevance)
-
-**Filepath**: implementations/python/evaluation/components/solution_relevance/impls/lexical_then_model.py
 
 **Name**: Lexical candidates, then a cheap model
 
@@ -208,10 +209,13 @@
 
 **Disadvantages**: Cannot recover a solution the lexical candidates missed.
 
+**Artifacts**:
+- [implementations/python/evaluation/components/solution_relevance/impls/lexical_then_model.py](../../../evaluation/components/solution_relevance/impls/lexical_then_model.py)
+
 **Uses solution ids**:
 - [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ## Metrics
 

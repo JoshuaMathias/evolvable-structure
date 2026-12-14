@@ -86,10 +86,12 @@ def test_rename_map_renames_keeps_cells_and_adds_empty_columns_in_template_order
     assert fields.rename_folder(tmp_path, renames, template) == []
 
 
-def test_rename_leaves_an_existing_new_column_alone(tmp_path):
-    tables.write_csv(tmp_path / "problems.csv", ["problem_id", "name", "problem", "description"], [{"problem_id": "p", "name": "N", "problem": "old", "description": "new"}])
+def test_rename_onto_an_existing_new_column_merges_the_old_one_into_it_and_keeps_text_already_there(tmp_path):
+    tables.write_csv(tmp_path / "problems.csv", ["problem_id", "name", "problem", "description"],
+                     [{"problem_id": "p", "name": "N", "problem": "old", "description": "new"}, {"problem_id": "q", "name": "N", "problem": "moves", "description": ""}])
     fields.rename_folder(tmp_path, {"problems.csv": [("problem", "description"), ("", "name")]}, {})
-    assert tables.read_header(tmp_path / "problems.csv") == ["problem_id", "name", "problem", "description"]
+    assert tables.read_header(tmp_path / "problems.csv") == ["problem_id", "name", "description"]
+    assert [r["description"] for r in tables.read_csv(tmp_path / "problems.csv")] == ["new", "moves"]
 
 
 def test_migrating_a_metrics_file_with_the_old_disadvantages_column_leaves_no_emptied_column_behind(tmp_path):

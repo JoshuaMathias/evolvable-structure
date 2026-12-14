@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Dict, Tuple
 
 from shared_fixtures import glance_fixture
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import besidecode, config, intents, registry
 from esoi.understanding.readable_records.interface import readme_pages
 
@@ -39,8 +40,8 @@ def stand_in_code(cfg, target: Path) -> None:
     """An empty file where each implementation record says its code is (the evaluation reads where code is, never what it says)."""
     for _, folder in intents.folders(cfg):
         for row in intents.read_csv(folder / "implementations.csv"):
-            here = besidecode.code_folder(cfg, row.get("filepath", ""))
-            entry = (row.get("filepath") or "").split("::")[0].strip()
+            here = besidecode.code_folder(cfg, artifacts.code_of(row))
+            entry = (artifacts.code_of(row)).split("::")[0].strip()
             if here is not None and entry:
                 path = target / entry
                 path.parent.mkdir(parents=True, exist_ok=True)

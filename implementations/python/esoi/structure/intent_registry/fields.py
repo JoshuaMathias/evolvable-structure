@@ -204,6 +204,9 @@ def upgrade_row(entity: str, row: Row) -> Row:
     ``scoped_purpose`` gets the split text in the new fields (a new field that already has text is never overwritten) and
     loses ``scoped_purpose``; a flat ``risk_addressed`` is dropped after being attached to the tags when there is exactly one
     tag. Other entities are returned unchanged."""
+    if entity == "implementation":   # the read-only view ``filepath`` of the code reference in ``artifacts`` (see ``artifacts.derive``)
+        from esoi.structure.intent_registry import artifacts
+        return artifacts.derive(row)
     if entity == "metric" and OLD_LIMITATIONS in row:
         row = dict(row)
         old = row.pop(OLD_LIMITATIONS)
@@ -320,6 +323,9 @@ def renamed_header(name: str, header: List[str], renames: Dict[str, List[Tuple[s
     template_order = list(order)
     for old, new in renames.get(name, []):
         if new in out:
+            if old and old in out:   # the new column is already there (empty or not): the old one merges into it and goes
+                out.remove(old)
+                moved[old] = new
             continue
         if old:
             if old in out:
@@ -341,6 +347,17 @@ def reordered(header: List[str], order: List[str]) -> List[str]:
     return [next(slots) if column in set(wanted) else column for column in header]
 
 
+def renamed_row(row: Row, moved: Dict[str, str]) -> Row:
+    """``row`` with each old column's cell under its new name; when the new column already holds text and the old cell is empty, the text stays."""
+    out: Row = {}
+    for key, value in row.items():
+        name = moved.get(key, key)
+        if out.get(name) and not value:
+            continue
+        out[name] = value
+    return out
+
+
 def rename_folder(folder: Path, renames: Dict[str, List[Tuple[str, str]]], template: Dict[str, List[Dict[str, str]]],
                   apply: bool = True) -> List[str]:
     """Apply the rename map to the records files of one folder. Returns one line per file that changed or would change."""
@@ -355,7 +372,7 @@ def rename_folder(folder: Path, renames: Dict[str, List[Tuple[str, str]]], templ
         if new_header == header:
             continue
         if apply:
-            rows = [{moved.get(k, k): v for k, v in row.items()} for row in read_csv(path)]
+            rows = [renamed_row(row, moved) for row in read_csv(path)]
             write_csv(path, new_header, rows)
         added = [c for c in new_header if c not in header and c not in moved.values()]
         done.append(f"{path}: " + "; ".join([f"{o} -> {n}" for o, n in moved.items()] + [f"+{c} (empty)" for c in added])

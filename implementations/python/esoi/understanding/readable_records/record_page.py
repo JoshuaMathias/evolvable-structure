@@ -137,7 +137,7 @@ class Index:
                 if target:
                     return target
             code = token.partition("::")[0]
-            if "/" in code and (self.config.root / code).is_file():
+            if "/" in code and (self.config.root / code).exists():
                 return self.relative(source, self.config.root / code)
             return None
         return resolve

@@ -137,11 +137,9 @@
 
 ### structure-check:rule-script
 
-<!-- esoi-base: solution_id=a5ee610b filepath=77fbe1c1 name=e60c4633 description=92ddd1b7 advantages=91610149 disadvantages=43535aa4 uses_solution_ids=2cab3ffc -->
+<!-- esoi-base: solution_id=a5ee610b name=e60c4633 description=92ddd1b7 advantages=91610149 disadvantages=43535aa4 artifacts=77fbe1c1 uses_solution_ids=2cab3ffc -->
 
 **Solution id**: [structure-check](#structure-check) (Structure Check)
-
-**Filepath**: implementations/python/esoi/structure/structure_check/interface.py::RuleScript
 
 **Name**: Rule script
 
@@ -151,12 +149,15 @@
 
 **Disadvantages**: A custom tool to maintain; the reason for a rule is not recorded beside it.
 
+**Artifacts**:
+- [implementations/python/esoi/structure/structure_check/interface.py::RuleScript](interface.py)
+
 **Uses solution ids**:
 - [ownership-map](../ownership_map/RECORDS.md#ownership-map) (Ownership Map)
 - [template-sync](../intent_registry/template_sync/RECORDS.md#template-sync) (Template Sync)
 - [structure-quality](../structure_quality/RECORDS.md#structure-quality) (Structure Quality)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### structure-check:linter-plugins
 
@@ -172,7 +173,7 @@
 
 **Disadvantages**: A linter reads one file at a time, so rules that compare the records with the code across files do not fit.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### structure-check:prose-rules
 
@@ -188,7 +189,7 @@
 
 **Disadvantages**: Followed by whoever read them and broken by the next agent.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

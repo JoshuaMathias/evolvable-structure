@@ -126,11 +126,9 @@
 
 ### the-steps:esoi-steps
 
-<!-- esoi-base: solution_id=3def7e2c filepath=66fd167e name=79bafc01 description=f3710b57 advantages=d4b34396 disadvantages=3a7e496e -->
+<!-- esoi-base: solution_id=3def7e2c name=79bafc01 description=f3710b57 advantages=d4b34396 disadvantages=3a7e496e artifacts=66fd167e -->
 
 **Solution id**: [the-steps](#the-steps) (The ESOI Steps)
-
-**Filepath**: implementations/python/esoi/understanding/the_standard/the_steps/interface.py::EsoiSteps
 
 **Name**: The ESOI steps
 
@@ -140,7 +138,10 @@
 
 **Disadvantages**: Longer than a newcomer may want for a small task, so it relies on sizing each step to the work.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/understanding/the_standard/the_steps/interface.py::EsoiSteps](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### the-steps:board-checklist
 
@@ -156,7 +157,7 @@
 
 **Disadvantages**: Leaves out the split test, interfaces, metric checks and cost, perspectives, a baseline, recorded selection and retirement.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### the-steps:one-hour-pass
 
@@ -172,7 +173,7 @@
 
 **Disadvantages**: Covers early steps only briefly and skips the review from other perspectives.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### the-steps:no-stated-order
 
@@ -188,7 +189,7 @@
 
 **Disadvantages**: It leaves the problem this solution exists to address as it is.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

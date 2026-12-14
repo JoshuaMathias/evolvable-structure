@@ -9,7 +9,7 @@
 
 ### runtime
 
-<!-- esoi-base: name=905a0244 vision_statement=8ba2c87b implements=677e08c5 opportunities=cf27a1ee filepath=bae05a0e description=1fa86a32 advantages=668d0a1e disadvantages=ae1732ad solution_coherence=6c5f97cf -->
+<!-- esoi-base: name=905a0244 vision_statement=8ba2c87b implements=677e08c5 opportunities=cf27a1ee description=1fa86a32 advantages=668d0a1e disadvantages=ae1732ad artifacts=bae05a0e solution_coherence=6c5f97cf -->
 
 **Name**: ESOI Inside Other People's Running Code
 
@@ -19,17 +19,18 @@
 
 **Opportunities**: The Python package can become a runtime dependency inside other people's production code, not only a tool run on a repository: selection at run time, graceful declarations of alternatives (decorators, for example) and embedding without forking. That is a creative space beyond selecting an implementation from a table in one repository.
 
-**Filepath**: implementations/python/esoi/runtime/flow.py::RuntimeFlow
-
 **Description**: The flow calls the one-line entry of each part of Runtime in turn and gathers what each reports; the parts are typed needs, so each one can be replaced without changing the flow.
 
 **Advantages**: One call shows how a solution is chosen, assembled and checked by a consumer, and each part can be measured and replaced on its own.
 
 **Disadvantages**: A specification of the order only: it adds no behaviour of its own, so its value is the clarity of the hierarchy.
 
+**Artifacts**:
+- [implementations/python/esoi/runtime/flow.py::RuntimeFlow](flow.py)
+
 **Solution coherence**: Runtime carries ESOI into other people's running programs. Implementation Selection serves each call with the declared implementation chosen by a per-call name, an override, the environment, the lock or the recorded default, and refuses an unknown name by listing the valid choices. Assemble Parts by Name builds whole programs from named parts in dependency order, choosing each part through Implementation Selection and checking what each part needs from its environment before it runs. Consumer Check lets a system built on the library show which library solution each of its parts serves and scores those parts with the library's cases, and it reads the pins that Implementation Selection keeps to show how far they trail the library.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Solution diagram.
+> Not filled in (add a line such as `**Solution diagram**: text` to fill one): Solution diagram.
 
 ## Problems
 

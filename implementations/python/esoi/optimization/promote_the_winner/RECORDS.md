@@ -104,11 +104,9 @@
 
 ### promote-the-winner:margin-promotion
 
-<!-- esoi-base: solution_id=541c80e4 filepath=7ac5ff11 name=359b2d1c description=ad6df75f advantages=8d0373b3 disadvantages=6de933e0 uses_solution_ids=77f645af -->
+<!-- esoi-base: solution_id=541c80e4 name=359b2d1c description=ad6df75f advantages=8d0373b3 disadvantages=6de933e0 artifacts=7ac5ff11 uses_solution_ids=77f645af -->
 
 **Solution id**: [promote-the-winner](#promote-the-winner) (Promote the Winner)
-
-**Filepath**: implementations/python/esoi/optimization/promote_the_winner/interface.py::MarginPromotion
 
 **Name**: Promotion on the leaderboard's verdict
 
@@ -118,11 +116,14 @@
 
 **Disadvantages**: Rests on the leaderboard's fixed margins; knows only the metric's own cases, not whether the rival is acceptable in other ways.
 
+**Artifacts**:
+- [implementations/python/esoi/optimization/promote_the_winner/interface.py::MarginPromotion](interface.py)
+
 **Uses solution ids**:
 - [leaderboard](../leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
 - [measurement-harness](../measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### promote-the-winner:person-edits-the-records
 
@@ -138,7 +139,7 @@
 
 **Disadvantages**: A chore that is postponed, and the evidence for the switch is often not written down.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

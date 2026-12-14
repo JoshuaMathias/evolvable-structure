@@ -9,7 +9,7 @@
 
 ### optimization
 
-<!-- esoi-base: name=b262e4e9 vision_statement=d9b97a65 implements=2d995142 opportunities=c9498ea8 filepath=7e1db23d description=7bda14ed advantages=a7f0fd11 disadvantages=ae1732ad solution_coherence=07572b0f -->
+<!-- esoi-base: name=b262e4e9 vision_statement=d9b97a65 implements=2d995142 opportunities=c9498ea8 description=7bda14ed advantages=a7f0fd11 disadvantages=ae1732ad artifacts=7e1db23d solution_coherence=07572b0f -->
 
 **Name**: Implementations Chosen on Evidence
 
@@ -19,17 +19,18 @@
 
 **Opportunities**: An evidence engine for any project's evaluations: public evidence before paying, selection per circumstance, replayed model calls, ranking by probability. This creative space goes beyond picking one arm in one repository.
 
-**Filepath**: implementations/python/esoi/optimization/flow.py::OptimizationFlow
-
 **Description**: The flow calls the one-line entry of each part of Optimization in turn and gathers what each reports; the parts are typed needs, so each one can be replaced without changing the flow.
 
 **Advantages**: One call shows what is measured, what it costs, who leads and what would be promoted, and each part can be measured and replaced on its own.
 
 **Disadvantages**: A specification of the order only: it adds no behaviour of its own, so its value is the clarity of the hierarchy.
 
+**Artifacts**:
+- [implementations/python/esoi/optimization/flow.py::OptimizationFlow](flow.py)
+
 **Solution coherence**: Optimization is how a project comes to run its best implementation on evidence. The Measurement Harness runs each implementation through the shipped code on its solution's cases and records every result with its commit, cases and cost, and it shows through Discriminating Cases that those cases can fail a naive implementation. The Measurement Harness leaves the decision to run to When Metrics Are Run, which says whether a run is worth what it costs. When Metrics Are Run relies on the answer of Know What a Result Measures to tell whether the code a result measured has changed, and it consults Grade Public Evidence before paying to measure what others already have. Grade Public Evidence reads the standings of the Implementation Leaderboard to weigh what others measured. The Measurement Harness hands its rows to the Implementation Leaderboard, which turns them into an honest verdict, calling a winner only beyond the noise. Promote the Winner switches a selection when the Implementation Leaderboard shows a clear winner among the rows the Measurement Harness recorded, or proposes the switch when a person must approve it. Keep a Metric Record reads the relevant metric before and after each piece of work and keeps both readings, so progress is judged from a ledger rather than a closing message.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Solution diagram.
+> Not filled in (add a line such as `**Solution diagram**: text` to fill one): Solution diagram.
 
 ## Problems
 

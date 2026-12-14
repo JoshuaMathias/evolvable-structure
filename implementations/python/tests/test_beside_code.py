@@ -121,8 +121,8 @@ def rewrite_implementation(cfg, solution, path):
         if (folder / "implementations.csv").is_file():
             rows, cols = tables.read_csv(folder / "implementations.csv"), tables.read_header(folder / "implementations.csv")
             if any(r["solution_id"] == solution for r in rows):
-                tables.write_csv(folder / "implementations.csv", cols + (["filepath"] if "filepath" not in cols else []),
-                                 [dict(r, filepath=path) if r["solution_id"] == solution else r for r in rows])
+                tables.write_csv(folder / "implementations.csv", cols + (["artifacts"] if "artifacts" not in cols else []),
+                                 [dict(r, artifacts=path) if r["solution_id"] == solution else r for r in rows])
 
 
 def test_s40_informs_when_a_solutions_code_is_two_links_from_its_spec_and_never_fails_the_check(cfg):
@@ -187,7 +187,7 @@ def test_a_row_never_leaves_the_intent_that_owns_it(cfg):
 
 def typescript_repo(repo):
     """The scaffold turned into a tiny TypeScript tree: no Python package at all, three source files, and records that name them by
-    `filepath`. The solution records its own entry call in `usage_notes`."""
+    `artifacts`. The solution records its own entry call in `usage_notes`."""
     import shutil
     for name in ("demo", "tests", "evaluation"):
         shutil.rmtree(repo / name)
@@ -201,7 +201,7 @@ def typescript_repo(repo):
     toml.write_text(toml.read_text().replace('package = "demo"', 'package = ""').replace('code_paths = ["demo"]', 'code_paths = ["src"]'))
     where = {"greet-a-person:greet": "src/greet/greet.ts", "greet-a-person:live": "src/greet/greet.ts",
              "greet-a-person:shout": "src/greet/shout.ts", "project-purpose:the-project": "src/app/main.ts"}
-    rewrite_rows(repo / "esoi" / "implementations.csv", lambda r: r.update(filepath=where.get(r["implementation_id"], r["filepath"])))
+    rewrite_rows(repo / "esoi" / "implementations.csv", lambda r: r.update(artifacts=where.get(r["implementation_id"], r["artifacts"])))
     rewrite_rows(repo / "esoi" / "solutions.csv", lambda r: r["solution_id"] == "greet-a-person" and r.update(
         usage_notes='Call `greet("Ada")` wherever a greeting is needed instead of building the text inline.'))
     return config.load(repo)
@@ -254,7 +254,7 @@ def reference_to(cfg, name, text, solution_impl="greet-a-person:shout"):
     """A reference file ``src/greet/<name>`` and the implementation record that points to it."""
     (cfg.root / "src" / "greet" / name).write_text(text)
     rewrite_rows(cfg.structure / "implementations.csv",
-                 lambda r: r["implementation_id"] == solution_impl and r.update(filepath=f"src/greet/{name}"))
+                 lambda r: r["implementation_id"] == solution_impl and r.update(artifacts=f"src/greet/{name}"))
     return config.load(cfg.root)
 
 
@@ -275,9 +275,9 @@ def test_a_registry_row_must_exist_and_a_markdown_reference_lists_the_files_it_l
     toml = cfg.root / "esoi.toml"
     toml.write_text(toml.read_text().replace("records.template_version", "rules.S40.enabled = true\nrecords.template_version", 1))
     cfg = reference_to(config.load(cfg.root), "services.csv", "id,filepath\nstripe,\n")
-    rewrite_rows(cfg.structure / "implementations.csv", lambda r: r["implementation_id"] == "greet-a-person:shout" and r.update(filepath="src/greet/services.csv::paypal"))
+    rewrite_rows(cfg.structure / "implementations.csv", lambda r: r["implementation_id"] == "greet-a-person:shout" and r.update(artifacts="src/greet/services.csv::paypal"))
     assert any("paypal is not a row of src/greet/services.csv" in ln for ln in advice(config.load(cfg.root)))
-    rewrite_rows(cfg.structure / "implementations.csv", lambda r: r["implementation_id"] == "greet-a-person:shout" and r.update(filepath="src/greet/services.csv::stripe"))
+    rewrite_rows(cfg.structure / "implementations.csv", lambda r: r["implementation_id"] == "greet-a-person:shout" and r.update(artifacts="src/greet/services.csv::stripe"))
     assert advice(config.load(cfg.root)) == []
     cfg = reference_to(config.load(cfg.root), "how.md", "The greeter is [here](greet.ts) and [there](missing.ts).\n")
     assert any("src/greet/missing.ts, which does not resolve" in ln for ln in advice(config.load(cfg.root)))
@@ -288,7 +288,7 @@ def test_a_registry_row_must_exist_and_a_markdown_reference_lists_the_files_it_l
 def test_code_that_declares_a_solution_is_reported_when_the_registry_leaves_it_out(repo):
     cfg = config.load(repo)
     (cfg.root / "demo" / "registry.csv").write_text("filepath\n")
-    rewrite_rows(cfg.structure / "implementations.csv", lambda r: r["implementation_id"] == "greet-a-person:shout" and r.update(filepath="demo/registry.csv"))
+    rewrite_rows(cfg.structure / "implementations.csv", lambda r: r["implementation_id"] == "greet-a-person:shout" and r.update(artifacts="demo/registry.csv"))
     toml = cfg.root / "esoi.toml"
     toml.write_text(toml.read_text().replace("records.template_version", "rules.S40.enabled = true\nrecords.template_version", 1))
     assert any(ln.startswith("S40 greet-a-person: demo/greet.py declares it but demo/registry.csv does not list it") and "next: " in ln

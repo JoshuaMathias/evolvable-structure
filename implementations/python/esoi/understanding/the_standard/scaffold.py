@@ -250,14 +250,14 @@ def files_for(package: str, template) -> Dict[str, str]:
         stem = path.rsplit("/", 1)[-1][:-3]
         name, description, advantages, disadvantages = IMPLEMENTATIONS[stem]
         impl_rows.append(record("implementation", template, dict(name=name, description=description, advantages=advantages,
-                                disadvantages=disadvantages), implementation_id=f"{SOLUTION}:{stem}", solution_id=SOLUTION, filepath=path))
+                                disadvantages=disadvantages), implementation_id=f"{SOLUTION}:{stem}", solution_id=SOLUTION, artifacts=path))
     impl_rows.append(record("implementation", template, dict(name="Records and checks with esoi", description="The project's intent records, checked and selected by metric with esoi, plus the solutions of this project.",
                                                              advantages="Reuses the generic esoi solutions instead of building them again.",
-                                                             disadvantages="Depends on esoi; no rival has been compared yet."),
+                                                             disadvantages="Depends on esoi; no rival has been compared yet.", artifacts="The intent records of this project and the checks that read them"),
                             implementation_id="project-structure:esoi-records", solution_id="project-structure",
                             uses_solution_ids="@esoi/structure-check"))
     impl_rows.append(record("implementation", template, {}, implementation_id=f"{PURPOSE}:the-project", solution_id=PURPOSE,
-                            filepath=f"{package}/greet.py", uses_solution_ids=f"{SOLUTION};project-structure"))
+                            artifacts=f"{package}/greet.py", uses_solution_ids=f"{SOLUTION};project-structure"))
     impl_rows.append(record("implementation", template, dict(name="Greet by hand", description="Each person writing a greeting types it themselves.",
                                                              advantages="Needs no code.", disadvantages="Greetings come out different every time."),
                             implementation_id=f"{PURPOSE}:by-hand", solution_id=PURPOSE))
@@ -280,7 +280,7 @@ def files_for(package: str, template) -> Dict[str, str]:
                   "authoritative_metric_id", "delegates_to", "change_driver", "parent_problem_ids", "parent_ideal_ids"]),
         [solution, structure_solution, purpose_solution])
     out[f"{structure}/implementations.csv"] = render_csv(
-        ["implementation_id", "solution_id", "filepath"] + fields(template, "implementation", True)
+        ["implementation_id", "solution_id"] + fields(template, "implementation", True)
         + ["sub_intent", "uses_solution_ids"], impl_rows)
     out[f"{structure}/metrics.csv"] = render_csv(
         ["metric_id"] + fields(template, "metric", True) + ["solution_ids", "command", "parent_metric_ids"],

@@ -220,11 +220,9 @@
 
 ### intent-registry:esoi_folder
 
-<!-- esoi-base: solution_id=841740c4 filepath=ab8822f7 name=46b050df description=c0bd451f advantages=43fcae8b disadvantages=5498458e -->
+<!-- esoi-base: solution_id=841740c4 name=46b050df description=c0bd451f advantages=43fcae8b disadvantages=5498458e artifacts=ab8822f7 -->
 
 **Solution id**: [intent-registry](#intent-registry) (Intent Registry)
-
-**Filepath**: implementations/python/esoi/structure/intent_registry/interface.py::CsvRecords
 
 **Name**: Records in the esoi folder
 
@@ -234,15 +232,16 @@
 
 **Disadvantages**: The spec of a solution is far from its code, so the reader moves between two trees; a code folder carries no page of its own; long text is awkward in CSV, and concurrent edits by several agents can collide in one file.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/structure/intent_registry/interface.py::CsvRecords](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### intent-registry:beside_code
 
-<!-- esoi-base: solution_id=841740c4 filepath=ecf73b7e name=55c1b4d4 description=45ea2075 advantages=79a3d592 disadvantages=97f1e347 uses_solution_ids=3de3f0b5 -->
+<!-- esoi-base: solution_id=841740c4 name=55c1b4d4 description=45ea2075 advantages=79a3d592 disadvantages=97f1e347 artifacts=ecf73b7e uses_solution_ids=3de3f0b5 -->
 
 **Solution id**: [intent-registry](#intent-registry) (Intent Registry)
-
-**Filepath**: implementations/python/esoi/structure/intent_registry/interface.py::BesideCodeRecords
 
 **Name**: Records beside the code
 
@@ -252,11 +251,14 @@
 
 **Disadvantages**: Cross-cutting problems and ideals live with the lowest folder that holds all of their solutions, so the whole network is read through the top README and the generated pages rather than one file; the code folders carry data files and a README that are not code.
 
+**Artifacts**:
+- [implementations/python/esoi/structure/intent_registry/interface.py::BesideCodeRecords](interface.py)
+
 **Uses solution ids**:
 - [template-sync](template_sync/RECORDS.md#template-sync) (Template Sync)
 - [specify-from-code](specify_from_code/RECORDS.md#specify-from-code) (Specify from the Code)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### intent-registry:sheet-as-source
 
@@ -272,7 +274,7 @@
 
 **Disadvantages**: Not versioned with the code, needs credentials, and a public repository cannot depend on a private sheet.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### intent-registry:edit_by_id
 
@@ -288,7 +290,7 @@
 
 **Disadvantages**: Needs a terminal and the id of the record, so it serves a person who already knows what to change; it shows one record at a time, not the network around it; the CSV files are still the only place the change is made, so a person who works elsewhere has to come here.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

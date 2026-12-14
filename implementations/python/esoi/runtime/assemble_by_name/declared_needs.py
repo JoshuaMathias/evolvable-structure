@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Sequence, Set, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.interface import AssemblyError
 from esoi.runtime.assemble_by_name.dependency_graph import problems
 from esoi.structure.intent_registry import intents
@@ -24,7 +25,7 @@ def declared_needs(assembler: Any, implementations: Sequence[Mapping[str, str]])
         try:
             found[iid] = set(assembler.needs_of(assembler.load(sid, name)).values())
         except AssemblyError as error:
-            if not (row.get("filepath") or "").strip():
+            if not (artifacts.code_of(row)).strip():
                 continue    # a described alternative names no code and no declaration: it has no needs and nothing to load
             findings.append(f"{iid}: cannot be loaded to read its needs ({error})")
     return found, findings

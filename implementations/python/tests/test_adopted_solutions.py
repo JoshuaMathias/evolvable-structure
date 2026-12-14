@@ -27,7 +27,7 @@ def attach_own_parts(repo):
     tables.write_csv(path, cols, rows)
     add_row(repo, "metrics.csv", {"metric_id": "greeting-polite", "name": "Greeting polite", "solution_ids": "greet-people",
                                   "purpose": "Ensure each greeting is polite.", "record": "Reviewed by hand; no run measures it yet."})
-    add_row(repo, "implementations.csv", {"implementation_id": "greet-people:warm", "solution_id": "greet-people", "filepath": "demo/arm.py::Warm", "name": "Warm",
+    add_row(repo, "implementations.csv", {"implementation_id": "greet-people:warm", "solution_id": "greet-people", "artifacts": "demo/arm.py::Warm", "name": "Warm",
                                           "description": "Greets with a warm opening.", "advantages": "Friendly.", "disadvantages": "Longer."})
     add_row(repo, "components.csv", {"component_id": "greeter", "layer": "core", "path": "demo/arm.py", "role": "Greets warmly.", "solutions": "greet-people"})
     (repo / "demo" / "arm.py").write_text('from esoi import implementation\n\n\nclass GreetingPort:\n    pass\n\n\n@implementation("greet-a-person", "warm")\nclass Warm(GreetingPort):\n    pass\n')

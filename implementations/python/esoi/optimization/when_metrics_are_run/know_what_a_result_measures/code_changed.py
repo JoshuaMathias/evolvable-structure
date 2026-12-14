@@ -4,6 +4,7 @@ from __future__ import annotations
 import fnmatch
 from typing import Callable, Dict, List, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import attest, ownership_index, staleness
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance import changed_since
 from esoi.structure.intent_registry.config import Config
@@ -60,7 +61,7 @@ def measured(config: Config, component: str, impl: str) -> Callable[[str], bool]
     scope = stale_scope.scope_for(config, component, impl, "import_closure")
     loaded = load(config)
     owners = owners_of(config, loaded, component)
-    named = {(r.get("filepath") or "").split("::")[0].strip() for r in loaded.implementations if r.get("solution_id") in owners} - {""}
+    named = {(artifacts.code_of(r)).split("::")[0].strip() for r in loaded.implementations if r.get("solution_id") in owners} - {""}
     return lambda path: path.strip() in named or stale_scope.judge(config, scope, path.strip())[0]
 
 

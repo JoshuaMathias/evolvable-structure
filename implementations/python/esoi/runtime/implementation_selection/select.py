@@ -33,6 +33,8 @@ The graceful layer on top of this table (decorators, a per-call ``using=``, a ca
 """
 from __future__ import annotations
 
+from esoi.structure.intent_registry import artifacts
+
 import importlib
 import importlib.util
 from pathlib import Path
@@ -79,7 +81,7 @@ def default_name(solution: Mapping[str, str], implementations: List[Mapping[str,
         return ""
     module, _, named = selected.partition("::")
     for record in (r for r in implementations if r.get("solution_id") == sid):
-        iid, path = record.get("implementation_id", ""), (record.get("filepath") or "").strip()
+        iid, path = record.get("implementation_id", ""), (artifacts.code_of(record)).strip()
         suffix = iid.partition(":")[2].strip().lower()
         if names_record(selected, sid, iid, path, (module, named, suffix)):
             return suffix or selected.lower()

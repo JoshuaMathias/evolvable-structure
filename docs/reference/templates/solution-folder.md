@@ -13,7 +13,7 @@ A repository that keeps its records beside the code lists, in `esoi.toml`, the f
 <code folder>/                  a solution folder: code, records and a generated README
   solutions.csv  implementations.csv  metrics.csv  problems.csv  ideals.csv   only the files it has rows for
   README.md                 generated: never edited
-  <module>.py ...           the code the implementations name in `filepath`
+  <module>.py ...           the code the implementations name in `artifacts`
   <code folder>/            a folder below it, with its own records when it holds code
   <sub-intent-id>/          a sub-intent beside its code: its own intent.csv and the same record files
 ```
@@ -22,7 +22,7 @@ A repository that keeps its records beside the code lists, in `esoi.toml`, the f
 
 | Record | Lives in |
 |---|---|
-| Implementation | The code folder of the file its `filepath` names (the nearest listed folder at or above it). |
+| Implementation | The code folder of the first code file its `artifacts` name (the nearest listed folder at or above it). |
 | Solution | The lowest listed folder that holds the code of all its implementations, so its spec and code are in the same folder or one link apart. |
 | Metric | With its solutions: the lowest listed folder that holds them all. |
 | Problem | With its solutions, likewise. |
@@ -34,7 +34,7 @@ A row never leaves the intent that owns it: the rows in and below a folder that 
 
 ## What an implementation points to
 
-The `filepath` of an implementation names a source file in any language (code), a registry file that lists the files, services or practices that implement the solution (a reference), or `registry.csv::row-id` for a real-world system recorded as one row of a registry. See [forms of implementation](../../reference/records-beside-code.md#forms-of-implementation).
+The `artifacts` of an implementation list where it exists; a code entry names a source file in any language (code), a registry file that lists the files, services or practices that implement the solution (a reference), or `registry.csv::row-id` for a real-world system recorded as one row of a registry. See [forms of implementation](../../reference/records-beside-code.md#forms-of-implementation).
 
 ## The README of the folder
 

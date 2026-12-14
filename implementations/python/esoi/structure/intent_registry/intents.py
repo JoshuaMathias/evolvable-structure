@@ -194,7 +194,7 @@ def folders(config: Config) -> List[Tuple[str, Path]]:
     return found
 
 
-ENTITY_OF_FILE = {"solutions.csv": "solution", "metrics.csv": "metric"}
+ENTITY_OF_FILE = {"solutions.csv": "solution", "metrics.csv": "metric", "implementations.csv": "implementation"}
 
 
 def read_rows(config: Config, name: str) -> List[Row]:

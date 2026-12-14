@@ -159,11 +159,9 @@
 
 ### when-metrics-are-run:on-a-decision
 
-<!-- esoi-base: solution_id=a8083038 filepath=083ced82 name=0d45cb31 description=598870af advantages=363597b3 disadvantages=afca6326 uses_solution_ids=40b1c9e1 -->
+<!-- esoi-base: solution_id=a8083038 name=0d45cb31 description=598870af advantages=363597b3 disadvantages=afca6326 artifacts=083ced82 uses_solution_ids=40b1c9e1 -->
 
 **Solution id**: [when-metrics-are-run](#when-metrics-are-run) (When Metrics Are Run)
-
-**Filepath**: implementations/python/esoi/optimization/when_metrics_are_run/interface.py::OnADecision
 
 **Name**: On a decision
 
@@ -173,11 +171,14 @@
 
 **Disadvantages**: Someone has to notice that a decision is coming.
 
+**Artifacts**:
+- [implementations/python/esoi/optimization/when_metrics_are_run/interface.py::OnADecision](interface.py)
+
 **Uses solution ids**:
 - [know-what-a-result-measures](know_what_a_result_measures/RECORDS.md#know-what-a-result-measures) (Know What a Result Measures)
 - [public-evidence](public_evidence/RECORDS.md#public-evidence) (Grade Public Evidence)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### when-metrics-are-run:on-every-change
 
@@ -193,7 +194,7 @@
 
 **Disadvantages**: Unaffordable for a paid or slow metric.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### when-metrics-are-run:on-a-schedule
 
@@ -209,7 +210,7 @@
 
 **Disadvantages**: Runs that change nothing; a stale result can still be used between runs.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### when-metrics-are-run:on-drift
 
@@ -225,7 +226,7 @@
 
 **Disadvantages**: Needs a probe that is itself maintained.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

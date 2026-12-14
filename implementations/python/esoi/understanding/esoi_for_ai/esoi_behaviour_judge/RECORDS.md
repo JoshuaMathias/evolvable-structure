@@ -124,11 +124,9 @@
 
 ### esoi-behaviour-judge:model-judge-on-the-rubric
 
-<!-- esoi-base: solution_id=2048ae6f filepath=2edd27ae name=9fb3e624 description=c1e4329d advantages=c09c2e7e disadvantages=63361db9 -->
+<!-- esoi-base: solution_id=2048ae6f name=9fb3e624 description=c1e4329d advantages=c09c2e7e disadvantages=63361db9 artifacts=2edd27ae -->
 
 **Solution id**: [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI Behaviour Judge)
-
-**Filepath**: implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge/interface.py::ModelJudgeOnTheRubric
 
 **Name**: Model judge on the rubric
 
@@ -138,15 +136,16 @@
 
 **Disadvantages**: Costs a call per reply, may favour its own phrasing, and is only as good as its agreement with people.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge/interface.py::ModelJudgeOnTheRubric](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### esoi-behaviour-judge:regex-checks-only
 
-<!-- esoi-base: solution_id=2048ae6f filepath=b96e400a name=3ca9aba8 description=9af7f271 advantages=94ab1f1a disadvantages=b1e14651 -->
+<!-- esoi-base: solution_id=2048ae6f name=3ca9aba8 description=9af7f271 advantages=94ab1f1a disadvantages=b1e14651 artifacts=b96e400a -->
 
 **Solution id**: [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI Behaviour Judge)
-
-**Filepath**: implementations/python/evaluation/components/judge_esoi_behaviour/impls/regex_only.py
 
 **Name**: Regex checks only
 
@@ -156,7 +155,10 @@
 
 **Disadvantages**: Passes keyword stuffing, fails a correct reply in other words, and agrees with its author's labels by construction, so its agreement shows that circularity rather than calibration.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/evaluation/components/judge_esoi_behaviour/impls/regex_only.py](../../../../evaluation/components/judge_esoi_behaviour/impls/regex_only.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### esoi-behaviour-judge:human-review-of-every-reply
 
@@ -172,7 +174,7 @@
 
 **Disadvantages**: Does not scale and uses the scarcest time. It is the source of the labels that calibrate the other judges, not a replacement for them.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

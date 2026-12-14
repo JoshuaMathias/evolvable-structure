@@ -36,6 +36,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry import intents
 from esoi.runtime.implementation_selection.declare import KINDS
@@ -242,7 +243,7 @@ def entry_problems(found: Dict[str, object]) -> List[str]:
 
 def in_package_code(record: Dict[str, str], package_dir: str, evaluation: str) -> bool:
     """Whether an implementation record points at a Python file of the package that is not evaluation code."""
-    path = record.get("filepath") or ""
+    path = artifacts.code_of(record)
     return path.split("::")[0].endswith(".py") and path.startswith(package_dir) and not path.startswith(evaluation)
 
 
@@ -256,7 +257,7 @@ def interfaces(ctx: Context) -> List[str]:
         sid = row.get("solution_id", "")
         in_code = [r for r in ctx.registry.implementations if r.get("solution_id") == sid and in_package_code(r, package_dir, evaluation)]
         if in_code and not ctx.waived("S37", sid):
-            bad += interface_finding(row, sid, in_code[0]["filepath"], declared.get(sid))
+            bad += interface_finding(row, sid, artifacts.code_of(in_code[0]), declared.get(sid))
     return bad
 
 

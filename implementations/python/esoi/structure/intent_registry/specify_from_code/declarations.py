@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry import artifacts, intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
 from esoi.structure.intent_registry.records import TEMPLATE_DATA, fields, load_template
@@ -206,7 +206,7 @@ def record_of(decl: ImplementationDecl, sid: str, records, declared: Declared):
     whose path is the declaring file when it is also the only declaration there. None when there is none."""
     record = records.get(decl.implementation_id)
     if record is None:
-        alone = [r for r in records.values() if r.get("solution_id") == sid and (r.get("filepath") or "").strip() == decl.file]
+        alone = [r for r in records.values() if r.get("solution_id") == sid and (artifacts.code_of(r)).strip() == decl.file]
         siblings = [d for (s, _), d in declared.implementations.items() if s == sid and d.file == decl.file]
         record = alone[0] if len(alone) == 1 and len(siblings) == 1 else None
     return record
@@ -221,9 +221,9 @@ def implementation_drift(decl: ImplementationDecl, sid: str, name: str, records,
     if record is None:
         return [f"S30 {decl.implementation_id}: declared at {decl.file}:{decl.line} but implementations.csv has no "
                 "such record (`esoi records sync` writes it)"]
-    if (record.get("filepath") or "").strip().split("::")[0] != decl.file and decl.line:
-        return [f"S30 {decl.implementation_id}: declared in {decl.file} but its record's `filepath` says "
-                f"{(record.get('filepath') or '').strip() or 'nothing'} (`esoi records sync` fills an empty filepath; "
+    if (artifacts.code_of(record)).strip().split("::")[0] != decl.file and decl.line:
+        return [f"S30 {decl.implementation_id}: declared in {decl.file} but its record's `artifacts` says "
+                f"{(record.get('filepath') or '').strip() or 'nothing'} (`esoi records sync` adds the code to the artifacts; "
                 "a wrong one is yours to correct)"]
     return []
 
@@ -255,7 +255,7 @@ def table_rows(folder: Path, name: str, key: str, template: Dict[str, List[Dict[
     path = folder / name
     if path.is_file():
         return read_header(path), read_csv(path)
-    extra = {"implementation": ["filepath", "sub_intent", "uses_solution_ids"]}.get(entity, [])
+    extra = {"implementation": ["sub_intent", "uses_solution_ids"]}.get(entity, [])
     columns = [key] + fields(template, entity, True) + extra
     return columns, []
 
@@ -316,19 +316,19 @@ def add_solution(config: Config, default: Path, tables: HeldTables, sid: str, de
 
 
 def sync_implementation(config: Config, default: Path, tables: HeldTables, sid: str, decl: ImplementationDecl, known_records: set) -> List[str]:
-    """Add the record of a declared implementation the records lack, or fill the empty filepath of the one they have."""
+    """Add the record of a declared implementation the records lack, or add the code to the artifacts of the one they have."""
     if decl.implementation_id not in known_records:
         t = tables.of(code_home(config, default, decl.file))
-        t["ir"].append(blank(t["ic"], implementation_id=decl.implementation_id, solution_id=sid, filepath=decl.file,
+        t["ir"].append(blank(t["ic"], implementation_id=decl.implementation_id, solution_id=sid, artifacts=decl.file,
                              name=title(decl.name), description=decl.purpose))
         t["changed"] = True
         return [f"implementations.csv: add {decl.implementation_id} (from {decl.file}:{decl.line})"]
     t = tables.of(holder(config, default, "implementations.csv", "implementation_id", decl.implementation_id))
     record = next((r for r in t["ir"] if r.get("implementation_id") == decl.implementation_id), None)
-    if record is not None and "filepath" in record and not record["filepath"].strip():
-        record["filepath"] = decl.file
+    if record is not None and "artifacts" in record and not artifacts.code_reference(record["artifacts"]):
+        record["artifacts"] = artifacts.add(record["artifacts"], decl.file)
         t["changed"] = True
-        return [f"implementations.csv: fill the empty filepath of {decl.implementation_id}"]
+        return [f"implementations.csv: add the code of {decl.implementation_id} to its artifacts"]
     return []
 
 

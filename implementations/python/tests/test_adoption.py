@@ -93,7 +93,7 @@ def test_an_arm_under_an_adopted_solution_must_declare_the_librarys_solution_id(
     code.write_text('from esoi import implementation\n\n\n@implementation("greet-people", "warm")\nclass Warm:\n    pass\n')
     path = repo / "esoi" / "implementations.csv"
     cols, rows = tables.read_header(path), tables.read_csv(path)
-    rows.append({**{c: "" for c in cols}, "implementation_id": "greet-people:warm", "solution_id": "greet-people", "filepath": "demo/arm.py::Warm", "name": "Warm"})
+    rows.append({**{c: "" for c in cols}, "implementation_id": "greet-people:warm", "solution_id": "greet-people", "artifacts": "demo/arm.py::Warm", "name": "Warm"})
     tables.write_csv(path, cols, rows)
     found = s53(config.load(repo))
     assert any(line.startswith("S53 greet-people:warm:") and f'@implementation("{LIBRARY_SOLUTION}"' in line for line in found)

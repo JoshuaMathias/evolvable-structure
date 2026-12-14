@@ -130,11 +130,9 @@
 
 ### the-standard:standard-document
 
-<!-- esoi-base: solution_id=bab5b2e1 filepath=e5184733 name=699a11c2 description=93da08e2 advantages=718de9da disadvantages=8c14eea9 uses_solution_ids=1a47eac7 -->
+<!-- esoi-base: solution_id=bab5b2e1 name=699a11c2 description=93da08e2 advantages=718de9da disadvantages=8c14eea9 artifacts=e5184733 uses_solution_ids=1a47eac7 -->
 
 **Solution id**: [the-standard](#the-standard) (The Standard)
-
-**Filepath**: implementations/python/esoi/understanding/the_standard/interface.py::StandardDocument
 
 **Name**: Standard document
 
@@ -144,11 +142,14 @@
 
 **Disadvantages**: Prose can drift from the rules unless updated with them.
 
+**Artifacts**:
+- [implementations/python/esoi/understanding/the_standard/interface.py::StandardDocument](interface.py)
+
 **Uses solution ids**:
 - [the-steps](the_steps/RECORDS.md#the-steps) (The ESOI Steps)
 - [skill-distribution](skill_distribution/RECORDS.md#skill-distribution) (Skill Distribution)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### the-standard:worked-example-repository
 
@@ -164,15 +165,13 @@
 
 **Disadvantages**: Readers copy the example's specifics along with the shape, and it has to be kept passing as the standard changes.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### the-standard:documentation-folder
 
-<!-- esoi-base: solution_id=bab5b2e1 filepath=466ffad8 name=84ea7b96 description=e4dfa14a advantages=77bc2d12 disadvantages=cd149c68 -->
+<!-- esoi-base: solution_id=bab5b2e1 name=84ea7b96 description=e4dfa14a advantages=77bc2d12 disadvantages=cd149c68 artifacts=466ffad8 -->
 
 **Solution id**: [the-standard](#the-standard) (The Standard)
-
-**Filepath**: implementations/python/esoi/understanding/the_standard/interface.py::DocumentationFolder
 
 **Name**: Documentation folder
 
@@ -182,7 +181,10 @@
 
 **Disadvantages**: Prose can drift unless regenerated and reviewed.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/understanding/the_standard/interface.py::DocumentationFolder](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### the-standard:guided-questionnaire
 
@@ -198,7 +200,7 @@
 
 **Disadvantages**: Needs a tool before anything else, and the answers lose the context a person gets from reading why each field exists.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

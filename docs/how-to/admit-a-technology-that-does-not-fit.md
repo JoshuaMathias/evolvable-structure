@@ -27,7 +27,7 @@ Stop at the first step that fits. Each step changes less of the specification th
 ## The commands
 
 ```bash
-# a rival with no code yet (a row with an empty filepath; the reason becomes its description)
+# a rival with no code yet (a row with no artifacts; the reason becomes its description)
 esoi admit search "BM25 then rerank" --uses rerank --why "orders the top hits by relevance"
 
 # a change to the specification, with its reason, written to the solution's knowledge
@@ -35,7 +35,7 @@ esoi admit search --changed "add the solution rerank that search arms may build 
     --why "ordering the hits has its own definition of best, precision at the top"
 
 # once the code declares it
-esoi records sync        # fills the empty filepath; a row that has code is an arm
+esoi records sync        # adds the code to the artifacts; a row that has code is an arm
 esoi check               # the structure still holds
 esoi leaderboard         # lists every candidate still with no arm, as NOT MEASURED
 esoi select <solution>   # the default does not change when an arm is added

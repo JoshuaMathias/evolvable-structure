@@ -153,11 +153,9 @@
 
 ### template-sync:template-parser
 
-<!-- esoi-base: solution_id=289155a5 filepath=51c224a3 name=ae2b902f description=b8cd92c3 advantages=33ae3d60 disadvantages=f3e11b2f -->
+<!-- esoi-base: solution_id=289155a5 name=ae2b902f description=b8cd92c3 advantages=33ae3d60 disadvantages=f3e11b2f artifacts=51c224a3 -->
 
 **Solution id**: [template-sync](#template-sync) (Template Sync)
-
-**Filepath**: implementations/python/esoi/structure/intent_registry/template_sync/interface.py::TemplateParser
 
 **Name**: Template parser
 
@@ -167,7 +165,10 @@
 
 **Disadvantages**: Depends on the template keeping a parseable shape; wording changes can rename fields.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/structure/intent_registry/template_sync/interface.py::TemplateParser](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### template-sync:hand-kept-field-list
 
@@ -183,7 +184,7 @@
 
 **Disadvantages**: Drifts exactly as the problem describes.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

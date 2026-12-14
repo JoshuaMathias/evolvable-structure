@@ -135,11 +135,9 @@
 
 ### readable-records:full_page
 
-<!-- esoi-base: solution_id=2b26ad7d filepath=eac854ad name=d6bfcd40 description=f7673b16 advantages=674286ee disadvantages=2814567c -->
+<!-- esoi-base: solution_id=2b26ad7d name=d6bfcd40 description=f7673b16 advantages=674286ee disadvantages=2814567c artifacts=eac854ad -->
 
 **Solution id**: [readable-records](#readable-records) (Readable Records)
-
-**Filepath**: implementations/python/esoi/understanding/readable_records/interface.py::FullPageReadme
 
 **Name**: Record tables only
 
@@ -149,15 +147,16 @@
 
 **Disadvantages**: A reader meets the whole record before learning what the intent is; it shows no diagram, no entry calls and no links to sub-intents, the parent or the repository.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/understanding/readable_records/interface.py::FullPageReadme](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### readable-records:at_a_glance
 
-<!-- esoi-base: solution_id=2b26ad7d filepath=44b73fa1 name=859422e6 description=32bfd38c advantages=8c604b15 disadvantages=78cbc81c -->
+<!-- esoi-base: solution_id=2b26ad7d name=859422e6 description=32bfd38c advantages=8c604b15 disadvantages=78cbc81c artifacts=44b73fa1 -->
 
 **Solution id**: [readable-records](#readable-records) (Readable Records)
-
-**Filepath**: implementations/python/esoi/understanding/readable_records/interface.py::AtAGlanceReadme
 
 **Name**: At a glance, full record below
 
@@ -167,15 +166,16 @@
 
 **Disadvantages**: Longer than the record tables alone, because the summary repeats ids; a long coherence paragraph pushes the diagram down the page.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/understanding/readable_records/interface.py::AtAGlanceReadme](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### readable-records:links_page
 
-<!-- esoi-base: solution_id=2b26ad7d filepath=18226200 name=9f9dc4f0 description=ba0529c2 advantages=54cb0867 disadvantages=d8afacc8 -->
+<!-- esoi-base: solution_id=2b26ad7d name=9f9dc4f0 description=ba0529c2 advantages=54cb0867 disadvantages=d8afacc8 artifacts=18226200 -->
 
 **Solution id**: [readable-records](#readable-records) (Readable Records)
-
-**Filepath**: implementations/python/esoi/understanding/readable_records/interface.py::LinksPageReadme
 
 **Name**: Compact page of links
 
@@ -185,7 +185,10 @@
 
 **Disadvantages**: The reader must open other files to learn how the solutions fit or what to call.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- [implementations/python/esoi/understanding/readable_records/interface.py::LinksPageReadme](interface.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### readable-records:hand-written-readme
 
@@ -201,7 +204,7 @@
 
 **Disadvantages**: Repeats the records, so it drifts from them, and nothing notices.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### readable-records:records_page
 
@@ -217,7 +220,7 @@
 
 **Disadvantages**: A second generated view of the records beside the README; an editor that reformats a page in an unusual way can give text the parser reports instead of applying; a page changes the records only after `apply`, so an edit not applied is a finding and not a change; the list of links in a field is longer than the cell it comes from.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

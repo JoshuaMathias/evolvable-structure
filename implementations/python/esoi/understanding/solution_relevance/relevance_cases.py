@@ -16,6 +16,8 @@ mean precision, mean F-score and the misses. Standard library only; no model cal
 """
 from __future__ import annotations
 
+from esoi.structure.intent_registry import artifacts
+
 import hashlib
 import re
 import subprocess
@@ -32,7 +34,7 @@ def file_owners(registry) -> Dict[str, List[str]]:
     """``{repository-relative file: [solution ids]}`` from the implementations' ``filepath`` cells (a ``::name`` suffix is dropped)."""
     out: Dict[str, List[str]] = {}
     for row in registry.implementations:
-        path = (row.get("filepath") or "").split("::", 1)[0].strip()
+        path = (artifacts.code_of(row)).split("::", 1)[0].strip()
         sid = row.get("solution_id", "")
         if path and sid and sid not in out.setdefault(path, []):
             out[path].append(sid)

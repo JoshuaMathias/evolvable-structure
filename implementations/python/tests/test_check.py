@@ -269,7 +269,7 @@ def test_several_implementations_in_one_module_are_listed_by_the_path_of_their_r
     assert sum("demo/providers.py, which" in line for line in found) == 2   # not listed anywhere yet
     rows = tables.read_csv(cfg.structure / "implementations.csv")
     first = next(r for r in rows if r["solution_id"] == "greet-a-person")
-    rows += [dict(first, implementation_id=f"greet-a-person:{name}", filepath="demo/providers.py::" + name) for name in ("alpha", "beta")]
+    rows += [dict(first, implementation_id=f"greet-a-person:{name}", artifacts="demo/providers.py::" + name) for name in ("alpha", "beta")]
     tables.write_csv(cfg.structure / "implementations.csv", tables.read_header(cfg.structure / "implementations.csv"), rows)
     edit(cfg, "solutions.csv", "solution_id", "greet-a-person", "implementations",
          tables.read_csv(cfg.structure / "solutions.csv")[0]["implementations"] + ";demo/providers.py::alpha;demo/providers.py::beta")

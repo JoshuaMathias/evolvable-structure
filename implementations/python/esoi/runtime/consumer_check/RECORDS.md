@@ -123,11 +123,9 @@
 
 ### consumer-check:consumer-command
 
-<!-- esoi-base: solution_id=fa09114c filepath=7e5663ef name=374347b9 description=864ba8f8 advantages=704c3041 disadvantages=609570a7 uses_solution_ids=88d8e555 -->
+<!-- esoi-base: solution_id=fa09114c name=374347b9 description=864ba8f8 advantages=704c3041 disadvantages=609570a7 artifacts=7e5663ef uses_solution_ids=88d8e555 -->
 
 **Solution id**: [consumer-check](#consumer-check) (Consumer Check)
-
-**Filepath**: implementations/python/esoi/runtime/consumer_check/interface.py::ConsumerCommand
 
 **Name**: Consumer command
 
@@ -137,10 +135,13 @@
 
 **Disadvantages**: The consumer must keep its registry in the library's shape.
 
+**Artifacts**:
+- [implementations/python/esoi/runtime/consumer_check/interface.py::ConsumerCommand](interface.py)
+
 **Uses solution ids**:
 - [implementation-selection](../implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### consumer-check:contract-test-plugin
 
@@ -156,7 +157,7 @@
 
 **Disadvantages**: Only works for consumers in the same language, and the version lag still needs a report of its own.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
