@@ -25,8 +25,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Perspectives taken in turn | `alternative-exploration:perspectives-in-turn` | A set of perspectives chosen for their difference (other fields that solve a like problem, other methods, those who depend on the solution, those who would choose differently) is taken up one at a time, and from each an alternative is proposed and specified as an idea. Every idea is rated on the first tier of the solution's metric, and exploration stops when another alternative is unlikely to gain more than delaying the decision costs. | no code yet | selected |
-| Search of what others have built | `alternative-exploration:prior-work-search` | For the purpose a solution serves, what others have published, built and measured is searched across the fields that meet a like problem, and each distinct way found is specified as an idea with its source. Every idea is rated on the first tier of the solution's metric, and the search stops when another alternative is unlikely to gain more than delaying the decision costs. | no code yet |  |
+| Perspectives taken in turn | `alternative-exploration:perspectives-in-turn` | A set of perspectives chosen for their difference (other fields that solve a like problem, other methods, those who depend on the solution, those who would choose differently) is taken up one at a time, and from each an alternative is proposed and specified as an idea. | no code yet | selected |
+| Search of what others have built | `alternative-exploration:prior-work-search` | For the purpose a solution serves, what others have published, built and measured is searched across the fields that meet a like problem, and each distinct way found is specified as an idea with its source. | no code yet |  |
 
 ## Metrics
 

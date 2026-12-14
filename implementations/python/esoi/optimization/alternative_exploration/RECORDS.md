@@ -39,7 +39,7 @@
 
 ### alternative-exploration
 
-<!-- esoi-base: name=883439c9 description=a2f57682 purpose=aa0dfffc approach=c61ffd3b application_question=75b41e76 out_of_scope=e056fcd2 measures_of_success=8a960405 milestones=17b6e0b2 knowledge=1880c82d parameters=f3817021 inputs=6b4b5ac9 outputs=43a080a1 effects=54b89046 usage_notes=914c74ab problem_ids=15ff88ec ideal_ids=161e6357 metric_ids=50d2e734 implementations=eba57543 selected=fad6827e parent_problem_ids=aae851f8 authoritative_metric_id=50d2e734 delegates_to=6cb60697 -->
+<!-- esoi-base: name=883439c9 description=a2f57682 purpose=aa0dfffc approach=c61ffd3b application_question=75b41e76 out_of_scope=e056fcd2 measures_of_success=8a960405 milestones=d772d3b1 knowledge=1880c82d parameters=f3817021 inputs=6b4b5ac9 outputs=43a080a1 effects=54b89046 usage_notes=914c74ab problem_ids=15ff88ec ideal_ids=161e6357 metric_ids=50d2e734 implementations=eba57543 selected=fad6827e parent_problem_ids=aae851f8 authoritative_metric_id=50d2e734 delegates_to=6cb60697 -->
 
 > Chosen now: [Perspectives taken in turn](#alternative-explorationperspectives-in-turn) (it is the one selected).
 
@@ -58,7 +58,7 @@
 **Measures of success**: The alternatives that exploration yields beyond those a solution's contributors had considered, and that pass the first tier of the solution's metric, for the effort spent exploring.
 
 **Milestones**:
-1. Tier 2 of Exploration yield passes: a check with no cost, which is yet to be built, finds that each alternative proposed is specified as an idea of its solution, with the perspective or source it came from, and was not already among the solution's implementations.
+1. A check with no cost finds that each alternative proposed is specified as an idea of its solution, with the perspective or source it came from, and was not already among the solution's implementations.
 2. For all of 7 simulated AI contributors, each exploring a different solution, the yield is above that of the best available baseline, the same contributors proposing what comes to mind.
 3. The same holds for all of 30.
 4. For all of 3 human intent owners exploring a solution of their own, the yield is above the baseline's, counting only alternatives that were built, measured and determined best.
@@ -108,13 +108,13 @@
 
 ### alternative-exploration:perspectives-in-turn
 
-<!-- esoi-base: solution_id=5ac77110 name=a6f24e53 description=44611650 advantages=24a4c957 disadvantages=0f369bc9 -->
+<!-- esoi-base: solution_id=5ac77110 name=a6f24e53 description=49c4664a advantages=24a4c957 disadvantages=0f369bc9 -->
 
 **Solution id**: [alternative-exploration](#alternative-exploration) (Alternative exploration)
 
 **Name**: Perspectives taken in turn
 
-**Description**: A set of perspectives chosen for their difference (other fields that solve a like problem, other methods, those who depend on the solution, those who would choose differently) is taken up one at a time, and from each an alternative is proposed and specified as an idea. Every idea is rated on the first tier of the solution's metric, and exploration stops when another alternative is unlikely to gain more than delaying the decision costs.
+**Description**: A set of perspectives chosen for their difference (other fields that solve a like problem, other methods, those who depend on the solution, those who would choose differently) is taken up one at a time, and from each an alternative is proposed and specified as an idea.
 
 **Advantages**: Because each perspective is taken up deliberately, it reaches alternatives that lie outside the experience of the solution's contributors, and because each is rated as an idea, considering many costs little.
 
@@ -124,13 +124,13 @@
 
 ### alternative-exploration:prior-work-search
 
-<!-- esoi-base: solution_id=5ac77110 name=18fb53eb description=17c08b05 advantages=76518b89 disadvantages=78b1665d -->
+<!-- esoi-base: solution_id=5ac77110 name=18fb53eb description=773f5798 advantages=76518b89 disadvantages=78b1665d -->
 
 **Solution id**: [alternative-exploration](#alternative-exploration) (Alternative exploration)
 
 **Name**: Search of what others have built
 
-**Description**: For the purpose a solution serves, what others have published, built and measured is searched across the fields that meet a like problem, and each distinct way found is specified as an idea with its source. Every idea is rated on the first tier of the solution's metric, and the search stops when another alternative is unlikely to gain more than delaying the decision costs.
+**Description**: For the purpose a solution serves, what others have published, built and measured is searched across the fields that meet a like problem, and each distinct way found is specified as an idea with its source.
 
 **Advantages**: Because each alternative already exists somewhere, it arrives with evidence of how it has served others, and building it can start from what is published.
 
@@ -142,7 +142,7 @@
 
 ### metric-exploration-yield
 
-<!-- esoi-base: name=5cf5ad3c purpose=1fee3a04 record=c586c792 limitations=189c3281 cascading_conditionals=f339bfda expiration=8da02f3d solution_ids=5ac77110 parent_metric_ids=31632b05 cascading_conditionals_instruction=b9be6461 cascading_conditionals_rating=50204f85 cascading_conditionals_pass=17f11b29 cascading_conditionals_when=faeca759 -->
+<!-- esoi-base: name=5cf5ad3c purpose=1fee3a04 record=c586c792 limitations=d3b209ca cascading_conditionals=f339bfda expiration=8da02f3d solution_ids=5ac77110 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=b9be6461 cascading_conditionals_rating=50204f85 cascading_conditionals_pass=17f11b29 cascading_conditionals_when=faeca759 -->
 
 **Name**: Exploration yield
 
@@ -150,7 +150,7 @@
 
 **Record**: The number of alternatives proposed that were not already among the solution's implementations and that pass the first tier of the solution's metric, divided by the effort spent exploring.
 
-**Limitations**: It counts alternatives that pass a first tier, not those that prove best once built, so it can reward many plausible ideas over the one that matters. It can't see an alternative that no source of exploration reached.
+**Limitations**: It counts alternatives that pass a first tier, not those that prove best once built, so it can reward many plausible ideas over the one that matters. It can't see an alternative that no source of exploration reached. Effort is the explorer's own estimate, so an explorer who underestimates it raises the value.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -184,6 +184,9 @@
 **Parent metric ids**:
 - [metric-intent-owner-value-efficiency](../../RECORDS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
 
+**Run policy ids**:
+- [when-metrics-are-run](../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.
+> Not filled in (add a line such as `**Command**: text` to fill one): Command.

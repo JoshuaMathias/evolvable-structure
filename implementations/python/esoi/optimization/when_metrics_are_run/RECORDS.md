@@ -64,7 +64,7 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=a84a5bd7 description=fc01a3c1 purpose=7c8e34ed approach=ca35ddc2 application_question=f4b4a6a6 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=7f6c294a knowledge=5aaf0473 tags=5c7bc81a parameters=11e0d410 inputs=063bcb03 outputs=cadd2456 effects=3b8ff621 usage_notes=9bce9457 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=c69deb85 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=a84a5bd7 description=fc01a3c1 purpose=7c8e34ed approach=ca35ddc2 application_question=f4b4a6a6 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=7f6c294a knowledge=5aaf0473 tags=5c7bc81a parameters=11e0d410 inputs=063bcb03 outputs=cadd2456 effects=59095d96 usage_notes=9bce9457 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=bdcfe0e5 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 -->
 
 > Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
 
@@ -102,7 +102,7 @@
 
 **Outputs**: For a proposed run: whether it may proceed, and the reason where it is declined. For results already kept: which no longer describe their implementation, and which of those are worth renewing.
 
-**Effects**: Declines a run before anything is spent, and stops a run that exceeds its limit. Keeps a log of every run, finished or not. Calls no model and no network.
+**Effects**: Declines a run before anything is spent, and stops a run that exceeds its limit. Keeps a log of every run, finished or not.
 
 **Usage notes**: `esoi run --stale --plan` lists the results that no longer describe their implementation; `esoi run --stale --for-decision` renews those a decision depends on. A run that may spend money needs an estimate of its cost, a small first sample, a limit on calls, and the approval the project's policy names.
 
@@ -155,6 +155,9 @@
 - [metric-solution-relevance](../../understanding/solution_relevance/RECORDS.md#metric-solution-relevance) (Relevance completeness)
 - [metric-record-editability](../../understanding/specification_correction/RECORDS.md#metric-record-editability) (Specification editability)
 - [metric-remote-sync-fidelity](../../understanding/remote_copy_sync/RECORDS.md#metric-remote-sync-fidelity) (Sync fidelity)
+- [metric-owner-representation](../metric_refinement/RECORDS.md#metric-owner-representation) (Owner representation)
+- [metric-exploration-yield](../alternative_exploration/RECORDS.md#metric-exploration-yield) (Exploration yield)
+- [metric-case-discrimination](../measurement_harness/discriminating_cases/RECORDS.md#metric-case-discrimination) (Metric discrimination)
 
 **Authoritative metric id**: [metric-decisions-backed-by-current-results](#metric-decisions-backed-by-current-results) (Measurement worth)
 
@@ -190,7 +193,7 @@
 - $ esoi run know_stale_results --impl live_checker | measures this implementation on its solution's metric
 
 **Uses solution ids**:
-- [know-what-a-result-measures](know_what_a_result_measures/RECORDS.md#know-what-a-result-measures) (Result currency)
+- [know-what-a-result-measures](know_what_a_result_measures/RECORDS.md#know-what-a-result-measures) (Result freshness)
 - [public-evidence](public_evidence/RECORDS.md#public-evidence) (Public evidence)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.

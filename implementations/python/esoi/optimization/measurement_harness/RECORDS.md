@@ -39,7 +39,7 @@
 
 ### measurement-harness
 
-<!-- esoi-base: name=56997757 description=5c1a7900 purpose=01a1af5b approach=80d4cb4e application_question=b7da00ac out_of_scope=0f0978bc measures_of_success=96cb9c7d milestones=26e6f0e3 knowledge=0f6e4a2e tags=5c7bc81a parameters=47cc8736 inputs=4220702f outputs=648e1ae4 effects=2da00977 usage_notes=12d417c7 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 delegates_to=af8b6932 change_driver=fdf9ba08 ideal_ids_limitations=77793832 -->
+<!-- esoi-base: name=56997757 description=5c1a7900 purpose=01a1af5b approach=80d4cb4e application_question=b7da00ac out_of_scope=0f0978bc measures_of_success=13eda415 milestones=02bc1928 knowledge=0f6e4a2e tags=5c7bc81a parameters=47cc8736 inputs=4220702f outputs=648e1ae4 effects=2da00977 usage_notes=12d417c7 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 delegates_to=af8b6932 change_driver=fdf9ba08 ideal_ids_limitations=77793832 -->
 
 > Chosen now: [Cases kept beside the implementation](#measurement-harnesscomponent-harness) (it is the one selected and it leads the metric, 29 of 29 cases).
 
@@ -55,12 +55,12 @@
 
 **Out of scope**: What a metric should value; the intent owner decides that through the metric's specification. It's also not a verdict: a result says how an implementation performed, and nothing about what should follow from it.
 
-**Measures of success**: The agreement of an implementation's measured result with the outcome observed where it is truly used.
+**Measures of success**: The agreement of an implementation's measured result with the outcome observed where it is truly used, and with the same measurement produced again by someone else.
 
 **Milestones**:
-1. Every case made for the metric, each a run with a known right outcome, is confirmed at no cost. [met: 2026-10-26]
+1. Every case made for the metric, each a run with a known right outcome, is measured rightly at no cost. [met: 2026-10-26]
 2. For one real solution, a result is confirmed: produced again by someone who did not make the first measurement, and in agreement with the outcome observed in use.
-3. All of 30 results across 5 diverse real solutions are confirmed, a greater share than for the best available baseline way of measuring the same solutions, and each result that was not confirmed on the way has improved how results are produced and been measured again.
+3. All of 30 results across 5 diverse real solutions are confirmed, a greater share than for the best of the workarounds named in Results untrusted, applied to the same solutions, and each result that was not confirmed on the way has improved how results are produced and been measured again.
 4. Human intent owners of 5 intents find that 30 measured results of their own solutions matched what they then experienced in use.
 
 **Knowledge**:
@@ -140,23 +140,23 @@
 **Uses solution ids**:
 - [leaderboard](../leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 - [when-metrics-are-run](../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
-- [discriminating-cases](discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating cases)
+- [discriminating-cases](discriminating_cases/RECORDS.md#discriminating-cases) (Known-worse implementations)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### measurement-harness:external-eval-platform
 
-<!-- esoi-base: solution_id=554efb0d name=3b21af61 description=0b88d40e advantages=f30a2bea disadvantages=b468396e -->
+<!-- esoi-base: solution_id=554efb0d name=3b21af61 description=fe0b7537 advantages=f30a2bea disadvantages=23feaf74 -->
 
 **Solution id**: [measurement-harness](#measurement-harness) (Real measurement)
 
 **Name**: A service made for evaluation
 
-**Description**: A service made for evaluation holds the cases, runs each implementation on them, and keeps and displays the results.
+**Description**: A service made for evaluation holds the cases and keeps and displays the results. Each implementation is run from within its project, through the same path its dependents use, and reports each case's outcome to the service. The weights that combine what is valued are fixed in the solution's specification before any run, and each result is stored in the service with the form of the implementation and the cases that produced it.
 
 **Advantages**: Because such a service is made for comparison, it offers views, histories and collaboration that take long to build oneself. Cases and results can be shared across projects and with people who do not work in the code.
 
-**Disadvantages**: Results live apart from the implementation they measured, so tying a result to the exact form measured, and acting on it automatically, takes further work. An implementation must be made reachable from outside the project, which can differ from the path by which its dependents use it. The project comes to depend on another party's availability, prices and form of data.
+**Disadvantages**: Results live apart from the implementation they measured, so tying a result to the exact form measured, and acting on it automatically, takes further work. Every run has to carry what produced it into the service, and a run that fails to report leaves no result. The project comes to depend on another party's availability, prices and form of data.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 

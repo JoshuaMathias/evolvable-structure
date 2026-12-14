@@ -41,7 +41,7 @@
 
 ### promote-the-winner
 
-<!-- esoi-base: name=372f3c68 description=3a007725 purpose=ae927d59 approach=9c8bb915 application_question=a44e3701 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=386480c6 knowledge=3c1b7d97 tags=51a91ab8 parameters=ee916ef7 inputs=4ef7c784 outputs=3dabbee7 effects=98412c01 usage_notes=e9864157 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 delegates_to=fa28d557 change_driver=fdf9ba08 ideal_ids_limitations=c5cc3798 -->
+<!-- esoi-base: name=372f3c68 description=3a007725 purpose=ae927d59 approach=9c8bb915 application_question=a44e3701 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=386480c6 knowledge=3c1b7d97 tags=51a91ab8 parameters=ee916ef7 inputs=4ef7c784 outputs=3dabbee7 effects=fc4292db usage_notes=e9864157 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 delegates_to=fa28d557 change_driver=fdf9ba08 ideal_ids_limitations=c5cc3798 -->
 
 > Chosen now: [Promotion written into the specification](#promote-the-winnermargin-promotion) (it is the one selected and it leads the metric, 17 of 17 cases).
 
@@ -78,7 +78,7 @@
 
 **Outputs**: For each solution: the change made, the change prepared for a person, or the reason nothing changes.
 
-**Effects**: Where permitted, changes which implementation the solution selects, the stated reason for the selection, and the command that runs its metric, so that it measures the implementation now selected; then rebuilds the review tracker.
+**Effects**: Where permitted, changes which implementation the solution selects and the stated reason for the selection, so that what is measured from then on is the implementation now selected.
 
 **Usage notes**: `esoi select --promote` shows what would change, and `--apply` applies it. Set a solution's `promotion` to `automatic` where its metric may decide alone.
 

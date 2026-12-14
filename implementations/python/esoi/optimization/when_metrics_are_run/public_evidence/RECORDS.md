@@ -8,7 +8,7 @@
 
 ### public-evidence
 
-<!-- esoi-base: name=9a142ae4 description=573bb449 purpose=cdf66901 approach=a9afe31d application_question=0a3f79ef out_of_scope=7bec5b92 measures_of_success=adbff35a milestones=83c11180 knowledge=cd30c80d tags=5c7bc81a parameters=3cfca31a inputs=b1ce1fa0 outputs=919b67de effects=e0da2910 usage_notes=fb24101b problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=c9c50b9d selected=a20f6f94 authoritative_metric_id=06a0ddb1 delegates_to=6a86dd61 change_driver=fdf9ba08 ideal_ids_limitations=e4c305d0 -->
+<!-- esoi-base: name=9a142ae4 description=573bb449 purpose=cdf66901 approach=a9afe31d application_question=0a3f79ef out_of_scope=7bec5b92 measures_of_success=adbff35a milestones=90186d69 knowledge=cd30c80d tags=5c7bc81a parameters=3cfca31a inputs=b1ce1fa0 outputs=919b67de effects=f96b4283 usage_notes=fb24101b problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=c9c50b9d selected=a20f6f94 authoritative_metric_id=06a0ddb1 delegates_to=6a86dd61 change_driver=fdf9ba08 ideal_ids_limitations=e4c305d0 -->
 
 > Chosen now: [Grades by visible weights](#public-evidencegraded) (it is the one selected and it leads the metric, 11 of 11 cases).
 
@@ -29,7 +29,7 @@
 **Milestones**:
 1. Every case made for the metric, each a set of reported results whose right grade and order are known, is graded and ordered rightly at no cost. [met: 2026-10-31]
 2. For one real alternative, the conclusion of the graded evidence holds against one's own measurement.
-3. Across 30 real alternatives, every graded conclusion holds, a greater share than for the best available baseline of trusting the most prominent reported figure.
+3. Across 30 real alternatives of five or more diverse solutions, every graded conclusion holds, a greater share than for the best available baseline of trusting the most prominent reported figure.
 4. Human intent owners of 5 intents find that 30 decisions which rested on graded evidence were borne out in use.
 
 **Knowledge**:
@@ -46,7 +46,7 @@
 
 **Outputs**: For each alternative and what was measured: a grade, the concerns raised, and the one measurement of one's own that would settle the question.
 
-**Effects**: None. A malformed entry is refused, with every problem named.
+**Effects**: Refuses a malformed entry, with every problem named. Otherwise none.
 
 **Usage notes**: `esoi evidence list`, `grade` and `rank` read the kept entries (`esoi/evidence.csv` by default); `evidence.estimates(rows)` grades from code. See docs/how-to/use-public-evidence.md.
 
@@ -126,7 +126,7 @@
 
 ### metric-public-evidence
 
-<!-- esoi-base: name=d050c35d purpose=17f9d4cf record=04097fe6 limitations=fc0acb65 cascading_conditionals=cd963457 expiration=2581c5fc solution_ids=19f78287 command=9409680c parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=57ad1afb cascading_conditionals_pass=7045eb32 cascading_conditionals_when=fdf4674b -->
+<!-- esoi-base: name=d050c35d purpose=17f9d4cf record=04097fe6 limitations=8f0f0b4c cascading_conditionals=cd963457 expiration=2581c5fc solution_ids=19f78287 command=9409680c parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=57ad1afb cascading_conditionals_pass=7045eb32 cascading_conditionals_when=fdf4674b -->
 
 **Name**: Evidence grading accuracy
 
@@ -134,7 +134,7 @@
 
 **Record**: The share of graded conclusions that hold, over all conclusions evaluated: a conclusion that outside evidence settles a question holds when one's own later measurement agrees with that evidence, and a conclusion that it does not holds when one's own measurement differs from what that evidence reported.
 
-**Limitations**: It grades only evidence that someone has gathered, and cannot see what was never found. A grade is a judgement, so another way of grading would grade the same evidence differently. A conclusion can be verified only where one's own measurement is eventually made, which happens least where outside evidence was trusted most.
+**Limitations**: It grades only evidence that someone has gathered, and cannot see what was never found. Evidence rightly judged unsettled can still prove right in what it reported, and that counts against the grading though the caution was sound. A conclusion can be verified only where one's own measurement is eventually made, which happens least where outside evidence was trusted most.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]

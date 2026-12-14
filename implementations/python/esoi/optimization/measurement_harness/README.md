@@ -28,7 +28,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## One level below
 
-- [Discriminating cases](discriminating_cases/README.md) (solution with implementations): Show that a metric can tell a better implementation from a worse one.
+- [Known-worse implementations](discriminating_cases/README.md) (solution with implementations): Show that a metric can tell a better implementation from a worse one.
 
 ## Diagram
 
@@ -37,7 +37,7 @@ An arrow runs from the solution that provides to the solution that builds on it;
 ```mermaid
 flowchart LR
     s0["Real measurement<br/><i>measurement-harness</i>"]
-    s1["Discriminating cases<br/><i>discriminating-cases</i>"]
+    s1["Known-worse implementations<br/><i>discriminating-cases</i>"]
     s1 -->|"For each worse implementation, whether the metric rated it lower"| s0
 ```
 
@@ -46,7 +46,7 @@ flowchart LR
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
 | Cases kept beside the implementation | `measurement-harness:component-harness` | Each solution's metric is kept in the same repository as its implementations: its cases, its scorer, and for each implementation the call by which its dependents use it. Because cases and implementation are versioned together, a result is tied to the exact form of both. What a run spends is counted as it runs and enters the one number by the weights written beforehand. A run declared offline is refused any call to a model or connection to a network, and a model's earlier answers can be replayed, so measuring again need not spend again. People's corrections to cases are kept apart from what AI wrote. | [`interface.py`](interface.py) | selected |
-| A service made for evaluation | `measurement-harness:external-eval-platform` | A service made for evaluation holds the cases, runs each implementation on them, and keeps and displays the results. | no code yet |  |
+| A service made for evaluation | `measurement-harness:external-eval-platform` | A service made for evaluation holds the cases and keeps and displays the results. Each implementation is run from within its project, through the same path its dependents use, and reports each case's outcome to the service. The weights that combine what is valued are fixed in the solution's specification before any run, and each result is stored in the service with the form of the implementation and the cases that produced it. | no code yet |  |
 
 ## Metrics
 

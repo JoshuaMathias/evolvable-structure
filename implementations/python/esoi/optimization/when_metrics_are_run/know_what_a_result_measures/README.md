@@ -1,12 +1,12 @@
-# Result currency
+# Result freshness
 
 **Purpose:** Tell which results still describe what they measured.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [Measurement policy](../README.md) > Result currency
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [Measurement policy](../README.md) > Result freshness
 
 Part of [Measurement policy](../README.md)
 
-## Result currency (`know-what-a-result-measures`)
+## Result freshness (`know-what-a-result-measures`)
 
 - Out of scope: Whether an overtaken result is worth renewing; this solution says what is no longer known, not what to do about it. It's also not a judgement of whether a change was an improvement, only of which results can still speak for what is in use.
 - Delegates to: when-metrics-are-run
@@ -15,7 +15,7 @@ Part of [Measurement policy](../README.md)
 - Metric: Currency accuracy
 - Implemented by: [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/attest.py`](attest.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/import_scan.py`](import_scan.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/import_world.py`](import_world.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/interface.py`](interface.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/ownership_index.py`](ownership_index.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/stale_scope.py`](stale_scope.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py`](staleness.py), [`implementations/python/esoi/optimization/when_metrics_are_run/public_evidence/evidence_grading.py`](../public_evidence/evidence_grading.py) and 16 more
 
-### Top implementations of Result currency
+### Top implementations of Result freshness
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Any change overtakes every result | `know-what-a-result-measures:repo_wide` | A result is overtaken when anything in the project's measured code or cases changed since it was produced, whatever the result itself measured. | [`staleness.py`](staleness.py) |  |
+| Any change overtakes every result | `know-what-a-result-measures:repo_wide` | Every result is taken to have measured the whole project, the coarsest account of what a result measured. A result is therefore overtaken when anything in the project's measured code or cases changed since it was produced, and the change is named. | [`staleness.py`](staleness.py) |  |
 | Changes within the owning part | `know-what-a-result-measures:component_paths` | A result is overtaken when a file changed that the project's map of ownership assigns to the part the result measured, to its cases, or to no part at all. A part the map does not cover is judged as if any change overtook it. | [`staleness.py`](staleness.py) |  |
 | Changes within what is truly used | `know-what-a-result-measures:import_closure` | A result is overtaken when a file changed among those its implementation truly uses, found by following from the implementation's source to everything it draws on, and on to what those draw on, without running anything; its cases count as well. Where what is used cannot be read in full, ownership is counted in addition, so what cannot be followed is never assumed unused. | [`staleness.py`](staleness.py) | selected |
 
@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Result's currency unknown (`prob-results-stale-when-nothing-measured-changed`): After a change, it is not known which results still describe what they measured, so everything is measured again, or results are relied on that no longer hold.
+- Result freshness unknown (`prob-results-stale-when-nothing-measured-changed`): After a change, it is not known which results still describe what they measured, so everything is measured again, or results are relied on that no longer hold.
 
 ## Ideals
 

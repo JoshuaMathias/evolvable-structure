@@ -28,7 +28,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## One level below
 
-- [Result currency](know_what_a_result_measures/README.md) (solution with implementations): Tell which results still describe what they measured.
+- [Result freshness](know_what_a_result_measures/README.md) (solution with implementations): Tell which results still describe what they measured.
 - [Public evidence](public_evidence/README.md) (solution with implementations): Leverage what others have measured before paying to measure it again.
 
 ## Diagram
@@ -38,7 +38,7 @@ An arrow runs from the solution that provides to the solution that builds on it;
 ```mermaid
 flowchart LR
     s0["Measurement policy<br/><i>when-metrics-are-run</i>"]
-    s1["Result currency<br/><i>know-what-a-result-measures</i>"]
+    s1["Result freshness<br/><i>know-what-a-result-measures</i>"]
     s2["Public evidence<br/><i>public-evidence</i>"]
     s1 -->|"For each result: current or overtaken, the reason naming what changed, and what changed that was judged not to bear on the result"| s0
     s2 -->|"For each alternative and what was measured: a grade, the concerns raised, and the one measurement of one's own that would settle the question"| s0

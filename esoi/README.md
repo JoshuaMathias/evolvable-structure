@@ -35,7 +35,7 @@ flowchart LR
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
-- [ESOI library's optimization tools](../implementations/python/esoi/optimization/README.md) (sub-intent): The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and implementations keep improving through immediate improvement and a pragmatic balance of exploration vs decision.
+- [ESOI library's optimization tools](../implementations/python/esoi/optimization/README.md) (sub-intent): The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and real world value is prioritized through immediate improvement and a pragmatic balance of exploration vs decision.
 - [ESOI library's operation tools](../implementations/python/esoi/runtime/README.md) (sub-intent): Each use of a solution is served the best implementation for its context, with no change to what depends on it, and every dependence stays sound as implementations change.
 - [ESOI library's structure tools](../implementations/python/esoi/structure/README.md) (sub-intent): Every intent stands on a network of specifications that keeps the benefit of what is built as the intent changes, shows its next highest priority improvement, and improves by its own metrics.
 - [ESOI library's understanding tools](../implementations/python/esoi/understanding/README.md) (sub-intent): An intent is understood as its owner means it by everyone who carries it out.
@@ -87,7 +87,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Where to go next
 
-- Sub-intent: [ESOI library's optimization tools](../implementations/python/esoi/optimization/README.md): The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and implementations keep improving through immediate improvement and a pragmatic balance of exploration vs decision.
+- Sub-intent: [ESOI library's optimization tools](../implementations/python/esoi/optimization/README.md): The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and real world value is prioritized through immediate improvement and a pragmatic balance of exploration vs decision.
 - Sub-intent: [ESOI library's operation tools](../implementations/python/esoi/runtime/README.md): Each use of a solution is served the best implementation for its context, with no change to what depends on it, and every dependence stays sound as implementations change.
 - Sub-intent: [ESOI library's structure tools](../implementations/python/esoi/structure/README.md): Every intent stands on a network of specifications that keeps the benefit of what is built as the intent changes, shows its next highest priority improvement, and improves by its own metrics.
 - Sub-intent: [ESOI library's understanding tools](../implementations/python/esoi/understanding/README.md): An intent is understood as its owner means it by everyone who carries it out.

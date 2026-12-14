@@ -71,7 +71,7 @@
 
 **Implementations**:
 - [margin-leaderboard](#leaderboardmargin-leaderboard) (Highest result, with exact tests of its lead)
-- [posterior-ranking](#leaderboardposterior-ranking) (Probability each is best)
+- [posterior-ranking](#leaderboardposterior-ranking) (Lead stated as a probability)
 
 **Selected**: [margin-leaderboard](#leaderboardmargin-leaderboard) (Highest result, with exact tests of its lead)
 
@@ -116,13 +116,13 @@
 
 ### leaderboard:posterior-ranking
 
-<!-- esoi-base: solution_id=6a86dd61 name=709603b8 description=d4249b03 advantages=32a6d47b disadvantages=d2e398ed -->
+<!-- esoi-base: solution_id=6a86dd61 name=4c23b147 description=33c13480 advantages=32a6d47b disadvantages=d2e398ed -->
 
 **Solution id**: [leaderboard](#leaderboard) (Cascading comparison)
 
-**Name**: Probability each is best
+**Name**: Lead stated as a probability
 
-**Description**: From the outcome of each case, the probability that each implementation is the best of those compared is estimated, and the one most likely to be best is determined best. The probabilities are updated as each tier adds cases, so what early tiers showed carries into later ones, and how much the probabilities could still change says what further measurement is worth.
+**Description**: The implementation with the highest result at the latest tier run is determined best, and the one in use is kept as the solution's approach says; what differs is how the certainty of a lead is stated. From the outcome of each case, the probability that each implementation is truly the best of those compared is estimated and updated as each tier adds cases, so what early tiers showed carries into later ones, and how much the probabilities could still change says what further measurement is worth.
 
 **Advantages**: Because it states how likely each implementation is to be best, it informs a choice at the small samples where a test of significance says only not yet. Because the probabilities show what further measurement could change, it also says when measuring more is worthwhile.
 

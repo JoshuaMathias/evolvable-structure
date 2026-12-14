@@ -8,7 +8,7 @@
 
 ### keep-metric-record
 
-<!-- esoi-base: name=8e56e1ac description=3d930e8e purpose=92f8f35f approach=88d3e854 application_question=57f2f8b6 out_of_scope=d254737d measures_of_success=4f02f581 milestones=c15095f3 knowledge=ae8a4e84 tags=5c7bc81a parameters=0a6051e3 inputs=dd33bfac outputs=2ffc97f7 effects=0430897d usage_notes=92bd7184 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6ae5467c -->
+<!-- esoi-base: name=8e56e1ac description=3d930e8e purpose=92f8f35f approach=88d3e854 application_question=57f2f8b6 out_of_scope=d254737d measures_of_success=4f02f581 milestones=c15095f3 knowledge=ae8a4e84 tags=5c7bc81a parameters=92ce1c4c inputs=dd33bfac outputs=2ffc97f7 effects=235b7bba usage_notes=92bd7184 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6ae5467c -->
 
 > Chosen now: [Readings taken by a program](#keep-metric-recordlibrary-modules) (it is the one selected and it leads the metric, 67 of 67 cases).
 
@@ -39,13 +39,13 @@
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters**: For one piece of work: where its readings are kept, a name for the work, the request and the folder worked in, the source of the intent specification, the means of reading a metric (its latest current result, or an offline run that calls no model), and the time a reading may take (15 seconds by default).
+**Parameters**: For one piece of work: the work and the request it serves, the means of reading a metric (its latest current result, or a reading made without spending), and the time a reading may take.
 
 **Inputs**: The request for the work, the intent specification, and the results already kept for the solution's metric.
 
 **Outputs**: Before the work: the solution the request serves, its next milestone and its metric, for the worker's brief. After the work: for each metric, its reading before and after, the difference, what the worker reported, and whether the two disagree.
 
-**Effects**: Writes one file of readings for each piece of work. An offline reading runs the metric's command with no call to a model and within a time limit, and only for an implementation that cannot spend money.
+**Effects**: Keeps the readings of each piece of work. A reading made without spending stays within its time limit.
 
 **Usage notes**: Create one `MetricIteration` for each piece of work; call `begin` before the first attempt and `finish` after the last. A request that fits no single solution is given no direction, and a metric that cannot be read at once is given no reading. See docs/how-to/measure-before-and-after.md.
 
@@ -101,7 +101,7 @@
 **Uses solution ids**:
 - [spec-search](../../understanding/spec_search/RECORDS.md#spec-search) (Specification search)
 - [leaderboard](../leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
-- [know-what-a-result-measures](../when_metrics_are_run/know_what_a_result_measures/RECORDS.md#know-what-a-result-measures) (Result currency)
+- [know-what-a-result-measures](../when_metrics_are_run/know_what_a_result_measures/RECORDS.md#know-what-a-result-measures) (Result freshness)
 - [measurement-harness](../measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
 - [when-metrics-are-run](../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 

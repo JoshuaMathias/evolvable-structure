@@ -8,11 +8,11 @@
 
 ### discriminating-cases
 
-<!-- esoi-base: name=628029a2 description=bf13481e purpose=6d63973f approach=4f8a5766 application_question=4bb48d27 out_of_scope=e2d4349d measures_of_success=c69433fe milestones=e466626a knowledge=d14a647c tags=5c7bc81a parameters=903ea500 inputs=cda40e37 outputs=02162421 effects=903ea500 usage_notes=5f575aec problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=d3a87e4d -->
+<!-- esoi-base: name=0e079355 description=bf13481e purpose=6d63973f approach=4f8a5766 application_question=4bb48d27 out_of_scope=e2d4349d measures_of_success=c69433fe milestones=c56aaddf knowledge=d14a647c tags=5c7bc81a parameters=903ea500 inputs=cda40e37 outputs=02162421 effects=903ea500 usage_notes=5f575aec problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=d3a87e4d -->
 
 > Chosen now: [Naive implementations kept beside the cases](#discriminating-casesbroken-baselines) (it is the one selected).
 
-**Name**: Discriminating cases
+**Name**: Known-worse implementations
 
 **Description**: A metric deserves trust only when its result is worse for a worse implementation, and a metric that passes everything looks the same as a metric that is satisfied. Each metric is therefore shown implementations made deliberately worse in ways that matter to the intent owner, and is relied on once it rates each of them lower. Whatever it fails to notice is where the metric improves next.
 
@@ -27,7 +27,7 @@
 **Measures of success**: The share of implementations known to be worse that a metric rates lower than the implementation in use.
 
 **Milestones**:
-1. Tier 2 of Metric discrimination passes with a recorded result: one command, which is yet to be built, measures every deliberately worse implementation kept beside a metric's cases by that metric at no cost, and each is rated lower.
+1. Every deliberately worse implementation kept beside a metric's cases is rated lower by that metric, measured at no cost, with the result recorded.
 2. For one real metric, every implementation made worse in a way that truly occurred in its solution's history is rated lower.
 3. Across 30 metrics in 5 diverse projects, every such implementation is rated lower, a greater share than for metrics relied on through the best available baseline of reviewing their cases by reading, and each one a metric missed on the way has improved that metric.
 4. Thirty mistakes that reached real use are traced to the metric in force at the time, and each one that metric had rated no lower has improved it.
@@ -84,7 +84,7 @@
 
 <!-- esoi-base: solution_id=3cfab6e1 name=61d91d39 description=dee9b8de advantages=66c4d1b9 disadvantages=70ab9e42 artifacts=a54c1740 -->
 
-**Solution id**: [discriminating-cases](#discriminating-cases) (Discriminating cases)
+**Solution id**: [discriminating-cases](#discriminating-cases) (Known-worse implementations)
 
 **Name**: Naive implementations kept beside the cases
 
@@ -101,13 +101,13 @@
 
 ### discriminating-cases:mutation-testing
 
-<!-- esoi-base: solution_id=3cfab6e1 name=d5c093af description=47a83dcc advantages=33c7fdd3 disadvantages=a0fba440 -->
+<!-- esoi-base: solution_id=3cfab6e1 name=d5c093af description=db98228e advantages=33c7fdd3 disadvantages=a0fba440 -->
 
-**Solution id**: [discriminating-cases](#discriminating-cases) (Discriminating cases)
+**Solution id**: [discriminating-cases](#discriminating-cases) (Known-worse implementations)
 
 **Name**: Small changes made automatically
 
-**Description**: The selected implementation is changed automatically, one small change at a time, and the metric is run on each changed form. The share it rates lower is its result, and each one it does not is a gap to examine.
+**Description**: The selected implementation is changed automatically, one small change at a time, and the metric is run on each changed form. Changes are drawn from the kinds of mistake that matter for the solution, such as a dropped step or a reversed condition, and a change that leaves behaviour the same is set aside before it counts. The share the metric rates lower is its result, and each one it does not is a gap to examine.
 
 **Advantages**: Because the changes are generated, no one has to imagine the mistakes, and gaps are found across the whole implementation, including those no one thought of.
 
@@ -119,15 +119,15 @@
 
 ### metric-case-discrimination
 
-<!-- esoi-base: name=2bf84e1f purpose=3b48ab6f record=446557e0 limitations=ebccd079 cascading_conditionals=9ae159ef expiration=4c69ba0d solution_ids=3cfab6e1 parent_metric_ids=31632b05 cascading_conditionals_instruction=cffcce8a cascading_conditionals_pass=5ea18262 cascading_conditionals_when=e2beb379 -->
+<!-- esoi-base: name=2bf84e1f purpose=3b48ab6f record=45a59a7f limitations=463b168a cascading_conditionals=9ae159ef expiration=4c69ba0d solution_ids=3cfab6e1 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=cffcce8a cascading_conditionals_pass=5ea18262 cascading_conditionals_when=e2beb379 -->
 
 **Name**: Metric discrimination
 
 **Purpose**: Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 
-**Record**: The average share of implementations known to be worse that a metric rates below the implementation in use, over all metrics evaluated.
+**Record**: The average share of implementations known to be worse that a metric rates below the implementation in use, over all metrics relied on through the implementation being compared.
 
-**Limitations**: It sees only the kinds of worse that someone thought to make, so a metric can pass and still miss a fault no one imagined. It cannot see whether a metric rewards the right thing, only that it does not reward everything. A deliberately worse implementation may be cruder than the mistakes that truly occur.
+**Limitations**: It sees only the kinds of worse that someone thought to make, so a metric can pass and still miss a fault no one imagined. It cannot see whether a metric rewards the right thing, only that it does not reward everything. A deliberately worse implementation may be cruder than the mistakes that truly occur. Crude faults are the easiest to rate lower, so a high value from made-up faults says less than one from mistakes that truly occurred.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -153,11 +153,14 @@
 **Expiration**: Results expire for a metric when its cases or its scoring change; a tier's result otherwise stands.
 
 **Solution ids**:
-- [discriminating-cases](#discriminating-cases) (Discriminating cases)
+- [discriminating-cases](#discriminating-cases) (Known-worse implementations)
 
 **Parent metric ids**:
 - [metric-intent-owner-value-efficiency](../../../RECORDS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
 
+**Run policy ids**:
+- [when-metrics-are-run](../../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.
+> Not filled in (add a line such as `**Command**: text` to fill one): Command.

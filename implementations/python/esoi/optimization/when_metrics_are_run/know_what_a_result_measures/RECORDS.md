@@ -8,9 +8,9 @@
 
 ### prob-results-stale-when-nothing-measured-changed
 
-<!-- esoi-base: name=8ddf1150 description=17c23469 who_has_it=242db085 significance=c381f8a9 impediment=424a78b6 constraints=e658180d workarounds=83334856 solution_ids=46599b51 ideal_ids=d0848c23 parent_problem_ids=f645e307 -->
+<!-- esoi-base: name=5c9ce605 description=17c23469 who_has_it=242db085 significance=c381f8a9 impediment=424a78b6 constraints=e658180d workarounds=83334856 solution_ids=46599b51 ideal_ids=d0848c23 parent_problem_ids=f645e307 -->
 
-**Name**: Result's currency unknown
+**Name**: Result freshness unknown
 
 **Description**: After a change, it is not known which results still describe what they measured, so everything is measured again, or results are relied on that no longer hold.
 
@@ -25,7 +25,7 @@
 **Workarounds**: Measuring everything again after any change, measuring again when someone remembers, and results that expire by age.
 
 **Solution ids**:
-- [know-what-a-result-measures](#know-what-a-result-measures) (Result currency)
+- [know-what-a-result-measures](#know-what-a-result-measures) (Result freshness)
 
 **Ideal ids**:
 - [ideal-stale-only-when-measured-changed](#ideal-stale-only-when-measured-changed) (Current evidence)
@@ -50,10 +50,10 @@
 **Hints of measurement**: The share of results kept as current after what they measured changed stays at none, while the share of results measured again although what they measured did not change declines.
 
 **Problem ids**:
-- [prob-results-stale-when-nothing-measured-changed](#prob-results-stale-when-nothing-measured-changed) (Result's currency unknown)
+- [prob-results-stale-when-nothing-measured-changed](#prob-results-stale-when-nothing-measured-changed) (Result freshness unknown)
 
 **Solution ids**:
-- [know-what-a-result-measures](#know-what-a-result-measures) (Result currency)
+- [know-what-a-result-measures](#know-what-a-result-measures) (Result freshness)
 
 **Parent ideal ids**:
 - [ideal-timely-affordable-evidence](../RECORDS.md#ideal-timely-affordable-evidence) (Worthwhile measurement)
@@ -62,11 +62,11 @@
 
 ### know-what-a-result-measures
 
-<!-- esoi-base: name=3275f88b description=29a42f9f purpose=d87981da approach=f95b584a application_question=c5d8ab84 out_of_scope=0e812c68 measures_of_success=f26df842 milestones=bf3442b0 knowledge=df498a2c tags=5c7bc81a parameters=b4527c91 inputs=8d1f01b1 outputs=9409b6f5 effects=e4eac102 usage_notes=2c40ddb2 problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 delegates_to=a8083038 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=69fac44e description=29a42f9f purpose=d87981da approach=f95b584a application_question=c5d8ab84 out_of_scope=0e812c68 measures_of_success=f26df842 milestones=9b5c75c0 knowledge=df498a2c tags=5c7bc81a parameters=ff8e73a4 inputs=8d1f01b1 outputs=9409b6f5 effects=e4eac102 usage_notes=2c40ddb2 problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 delegates_to=a8083038 change_driver=fdf9ba08 -->
 
 > Chosen now: [Changes within what is truly used](#know-what-a-result-measuresimport_closure) (it is the one selected and it leads the metric, 46 of 55 cases).
 
-**Name**: Result currency
+**Name**: Result freshness
 
 **Description**: A result keeps its value for as long as what it measured is unchanged, so knowing exactly what each result measured is what lets past measurement be relied on. After any change, each kept result is judged on its own: it remains current when nothing it measured changed, and it is reported as overtaken when something did, with what changed and why that bears on the result. Where what a result measured cannot be told with confidence, the result is treated as overtaken, since a result wrongly kept is the greater harm. A person who knows that a change cannot have moved a result can attest to it, and their reason is kept.
 
@@ -85,6 +85,7 @@
 2. Every such case is judged rightly.
 3. Replaying the history of one real project, no result judged current has changed when measured again, and fewer are measured again than by the same baseline.
 4. The same holds for 100 changes drawn from the histories of 5 diverse real projects.
+5. In real use, no decision is found to have rested on a result that had been overtaken.
 
 **Knowledge**:
 - Measuring again only what a change can affect is safe when everything whose result could change is included, and its worth lies in how little else it includes; safety comes first. *(theory; Rothermel and Harrold, Analyzing Regression Test Selection Techniques, 1996)* <!-- k-know-what-a-result-measures-1 -->
@@ -93,7 +94,7 @@
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters**: Which way of judging is in force (`staleness_rule`: `repo_wide`, `component_paths` or `import_closure`); otherwise the implementation selected for this solution.
+**Parameters**: Which way of judging is in force, where it differs from the implementation selected for this solution.
 
 **Inputs**: A kept result and the point in the project's history at which it was produced, what changed since, and what the project knows of what each implementation uses.
 
@@ -104,7 +105,7 @@
 **Usage notes**: `esoi stale --explain COMPONENT` lists, for each implementation, the changes that count and those set aside; `esoi stale --count` counts what each way of judging reports now; `esoi attest COMPONENT IMPL --reason "..."` keeps a person's statement that a change cannot have moved a result.
 
 **Problem ids**:
-- [prob-results-stale-when-nothing-measured-changed](#prob-results-stale-when-nothing-measured-changed) (Result's currency unknown)
+- [prob-results-stale-when-nothing-measured-changed](#prob-results-stale-when-nothing-measured-changed) (Result freshness unknown)
 
 **Ideal ids**:
 - [ideal-stale-only-when-measured-changed](#ideal-stale-only-when-measured-changed) (Current evidence)
@@ -136,13 +137,13 @@
 
 ### know-what-a-result-measures:repo_wide
 
-<!-- esoi-base: solution_id=46599b51 name=7dc3e1dd description=f30b74c0 advantages=b6bdd5e8 disadvantages=7d207f6a artifacts=6b142b3c -->
+<!-- esoi-base: solution_id=46599b51 name=7dc3e1dd description=ba6e2382 advantages=b6bdd5e8 disadvantages=7d207f6a artifacts=6b142b3c -->
 
-**Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Result currency)
+**Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Result freshness)
 
 **Name**: Any change overtakes every result
 
-**Description**: A result is overtaken when anything in the project's measured code or cases changed since it was produced, whatever the result itself measured.
+**Description**: Every result is taken to have measured the whole project, the coarsest account of what a result measured. A result is therefore overtaken when anything in the project's measured code or cases changed since it was produced, and the change is named.
 
 **Advantages**: Because it never asks what a result measured, it can never keep a result it should not, and it needs no knowledge of how a project is organized.
 
@@ -157,7 +158,7 @@
 
 <!-- esoi-base: solution_id=46599b51 name=8b655d6f description=72e24e4c advantages=5863c133 disadvantages=2268d566 artifacts=6b142b3c -->
 
-**Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Result currency)
+**Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Result freshness)
 
 **Name**: Changes within the owning part
 
@@ -176,7 +177,7 @@
 
 <!-- esoi-base: solution_id=46599b51 name=a99ea485 description=24567786 advantages=e1caa3c9 disadvantages=d6b5934f artifacts=6b142b3c -->
 
-**Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Result currency)
+**Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Result freshness)
 
 **Name**: Changes within what is truly used
 
@@ -195,7 +196,7 @@
 
 ### metric-staleness-precision
 
-<!-- esoi-base: name=20ab5dc4 purpose=46c1069f record=79609e6c limitations=10ce76f7 cascading_conditionals=d719c095 expiration=bbc00856 solution_ids=46599b51 command=dfa0e5d8 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=3e0d9178 cascading_conditionals_pass=830f03d1 cascading_conditionals_when=ea783c0b -->
+<!-- esoi-base: name=20ab5dc4 purpose=46c1069f record=79609e6c limitations=2fcf445a cascading_conditionals=d719c095 expiration=bbc00856 solution_ids=46599b51 command=dfa0e5d8 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=3e0d9178 cascading_conditionals_pass=830f03d1 cascading_conditionals_when=ea783c0b -->
 
 **Name**: Currency accuracy
 
@@ -203,7 +204,7 @@
 
 **Record**: The share of results judged rightly, over all results evaluated across a set of changes: a result is judged rightly when it is kept as current and nothing it measured changed, or reported as overtaken and something did.
 
-**Limitations**: The cases made for the metric are few and written by hand, so they show what each way of judging can and cannot notice, not how often real changes fall in each case. What a result truly measured is itself a person's judgement for each such case. A change in circumstances outside the implementation, such as a service it relies on, is seen only where it is declared.
+**Limitations**: It weighs a result wrongly kept the same as one wrongly given up; the greater harm of the first is carried only by the pass conditions. Cases written by hand show what each way of judging can and cannot notice, not how often real changes fall in each case. What a result truly measured is itself a person's judgement for each such case. A change in circumstances outside the implementation, such as a service it relies on, is seen only where it is declared.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -229,7 +230,7 @@
 **Expiration**: Results expire when how what a result measured is told changes, or when the cases made for the metric do; a tier's result otherwise stands.
 
 **Solution ids**:
-- [know-what-a-result-measures](#know-what-a-result-measures) (Result currency)
+- [know-what-a-result-measures](#know-what-a-result-measures) (Result freshness)
 
 **Command**: esoi run staleness_precision --impl repo_wide; esoi run staleness_precision --impl component_paths; esoi run staleness_precision --impl import_closure
 

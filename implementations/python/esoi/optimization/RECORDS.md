@@ -9,11 +9,11 @@
 
 ### optimization
 
-<!-- esoi-base: name=eaac6d8c vision_statement=c9a3912d implements=2d995142 opportunities=0c47f29a description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=db613759 uses_solution_ids=8bda1017 solution_coherence=043ce693 solution_diagram=9c9d6993 -->
+<!-- esoi-base: name=eaac6d8c vision_statement=63c03eb9 implements=2d995142 opportunities=0c47f29a description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=db613759 uses_solution_ids=8bda1017 solution_coherence=072dd549 solution_diagram=7dcf6c50 -->
 
 **Name [human]**: ESOI library's optimization tools
 
-**Vision statement**: The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and implementations keep improving through immediate improvement and a pragmatic balance of exploration vs decision.
+**Vision statement**: The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and real world value is prioritized through immediate improvement and a pragmatic balance of exploration vs decision.
 
 **Implements**: [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
 
@@ -40,15 +40,15 @@
 - [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
 - [spec-search](../understanding/spec_search/RECORDS.md#spec-search) (Specification search)
 
-**Solution coherence**: Each solution here supplies one thing that continuous improvement by metric needs: a metric that represents its intent owner, alternatives worth comparing, results that can be trusted, measuring only where it is worth its cost, a sound determination of the best, its selection by default, and an account of what each piece of work changed. Metric refinement holds each metric to its intent owner's own judgement, and keeps the owner's ratings on the scale that Cascading comparison defines. Alternative exploration widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Real measurement measures every implementation as it is truly used and keeps each result with what produced it. Before anything is spent, Real measurement asks whether the run is worth its cost, which Measurement policy decides. Real measurement also shows, by the worse implementations that Discriminating cases supplies, that a metric rates a worse implementation lower, and adds each result to the log that Cascading comparison reads. To decide what is worth measuring, Measurement policy learns which results still describe what they measured from Result currency, and turns for what others have already measured to Public evidence. Public evidence grades what others report and sets each grade beside the standings that Cascading comparison holds. Cascading comparison reads each solution, its implementations and its metric from Intent registry, and determines the best implementation tier by tier, stating how certain its lead is. Automatic promotion makes that implementation its solution's selection, acting only on a lead determined by Cascading comparison and only on results that were produced on the same cases by Real measurement; Contextual selection then serves the selection to all who depend on the solution. Measured improvement finds the solution a request serves through Specification search, directs the work to that solution's next priority, and shows what the work changed in the metric. For each reading, Measured improvement takes the metric's latest result from the log of Cascading comparison when Result currency judges that result current, and otherwise makes an offline run through Real measurement within the limits of Measurement policy. The metric thereby carries the intent owner's judgement through every step, so implementations keep improving where the owner is not attending.
+**Solution coherence**: Ten solutions together make improvement by metric continuous. Metric refinement holds each metric to its intent owner's own judgement, and has Cascading comparison compare alternative forms of a metric by the owner's ratings, as it compares any implementations. Alternative exploration widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Real measurement measures every implementation as it is truly used and keeps each result with what produced it. Before anything is spent, Real measurement asks whether the run is worth its cost, which Measurement policy decides. Real measurement also measures the deliberately worse implementations that Known-worse implementations supplies, which shows whether a metric rates a worse implementation lower, and adds each result to the log that Cascading comparison reads. To decide what is worth measuring, Measurement policy learns which results still describe what they measured from Result freshness, and turns for what others have already measured to Public evidence. Public evidence grades what others report and sets each grade beside the standings that Cascading comparison holds. Cascading comparison reads each solution, its implementations and its metric from Intent registry, and determines the best implementation tier by tier, stating how certain its lead is. Automatic promotion makes that implementation its solution's selection, acting only on a lead determined by Cascading comparison and only on results that were produced on the same cases by Real measurement; Contextual selection then serves the selection to all who depend on the solution. Measured improvement finds the solution a request serves through Specification search, directs the work to that solution's next priority, and shows what the work changed in the metric. For each reading, Measured improvement takes the metric's latest result from the log of Cascading comparison when Result freshness judges that result current, and otherwise makes an offline run through Real measurement within the limits of Measurement policy. The metric thereby carries the intent owner's judgement through every step, so implementations keep improving where the owner is not attending.
 
-**Solution diagram**: flowchart LR; MR["Metric refinement"]; AE["Alternative exploration"]; RM["Real measurement"]; DC["Discriminating cases"]; MP["Measurement policy"]; RC["Result currency"]; PE["Public evidence"]; CC["Cascading comparison"]; AP["Automatic promotion"]; MI["Measured improvement"]; IR["Intent registry"]; CS["Contextual selection"]; SS["Specification search"]; CC -->|"The scale on which an intent owner rates a metric"| MR; MR -->|"The intent owner's ratings of each metric"| CC; IR -->|"Each solution, its implementations and its metric"| CC; DC -->|"Whether the metric rated each worse implementation lower"| RM; MP -->|"Whether a run is worth its cost"| RM; RM -->|"Results kept with what produced them"| CC; RC -->|"Which results still describe what they measured"| MP; PE -->|"Graded evidence that others measured"| MP; CC -->|"The standings of one's own results"| PE; CC -->|"The implementation determined best and how certain its lead is"| AP; RM -->|"The results behind a determination, on the same cases"| AP; SS -->|"The solution a request serves"| MI; CC -->|"The latest result of a solution's metric"| MI; RC -->|"Whether that result is still current"| MI; RM -->|"An offline reading of the metric"| MI; MP -->|"The limits of an offline reading"| MI
+**Solution diagram**: flowchart LR; MR["Metric refinement"]; AE["Alternative exploration"]; RM["Real measurement"]; DC["Known-worse implementations"]; MP["Measurement policy"]; RC["Result freshness"]; PE["Public evidence"]; CC["Cascading comparison"]; AP["Automatic promotion"]; MI["Measured improvement"]; IR["Intent registry"]; CS["Contextual selection"]; SS["Specification search"]; CC -->|"The comparison of alternative forms of a metric"| MR; MR -->|"The intent owner's ratings of each metric"| CC; IR -->|"Each solution, its implementations and its metric"| CC; DC -->|"Implementations made deliberately worse, to be measured"| RM; MP -->|"Whether a run is worth its cost"| RM; RM -->|"Results kept with what produced them"| CC; RC -->|"Which results still describe what they measured"| MP; PE -->|"Graded evidence that others measured"| MP; CC -->|"The standings of one's own results"| PE; CC -->|"The implementation determined best and how certain its lead is"| AP; RM -->|"The results behind a determination, on the same cases"| AP; SS -->|"The solution a request serves"| MI; CC -->|"The latest result of a solution's metric"| MI; RC -->|"Whether that result is still current"| MI; RM -->|"An offline reading of the metric"| MI; MP -->|"The limits of an offline reading"| MI
 
 ## Problems
 
 ### prob-measurements-untrusted
 
-<!-- esoi-base: name=53f6819a description=a3b2d8d1 who_has_it=404c4feb significance=a2f9de06 impediment=ea8bec9f constraints=771cb003 workarounds=d8275942 solution_ids=f1a216db ideal_ids=bb0687e8 parent_problem_ids=aae851f8 -->
+<!-- esoi-base: name=53f6819a description=a3b2d8d1 who_has_it=404c4feb significance=a2f9de06 impediment=ea8bec9f constraints=c9c5ee0f workarounds=d8275942 solution_ids=f1a216db ideal_ids=bb0687e8 parent_problem_ids=aae851f8 -->
 
 **Name**: Results untrusted
 
@@ -60,7 +60,7 @@
 
 **Impediment**: A number carries no trace of what produced it, keeping that trace costs effort each time something is measured, and chance makes small differences appear real.
 
-**Constraints**: Keep with each result what produced it, so that anyone can produce it again. Compare only results produced under the same conditions. State how certain a difference is. Keep what produced a result at less effort than doubting the result would cost.
+**Constraints**: Keep with each result what produced it, so that anyone can produce it again. Compare only results produced under the same conditions. State how certain a difference is. Keeping what produced a result must cost little, less than doubting the result would.
 
 **Workarounds**: Repeating a measurement, keeping a notebook of experiments, tests of statistical significance, and review by a second person.
 
@@ -189,7 +189,7 @@
 **Solution ids**:
 - [metric-refinement](metric_refinement/RECORDS.md#metric-refinement) (Metric refinement)
 - [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
-- [discriminating-cases](measurement_harness/discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating cases)
+- [discriminating-cases](measurement_harness/discriminating_cases/RECORDS.md#discriminating-cases) (Known-worse implementations)
 - [structure-check](../structure/structure_check/RECORDS.md#structure-check) (Structure check)
 
 **Ideal ids**:
@@ -261,11 +261,11 @@
 
 ### ideal-metric-chosen-defaults
 
-<!-- esoi-base: name=00d0d8c0 principle=d94209e4 state_description=205a942d hints_of_measurement=26a2ea8b problem_ids=00f47ee8 solution_ids=3ee044d3 parent_ideal_ids=a7913531 -->
+<!-- esoi-base: name=00d0d8c0 principle=02336762 state_description=205a942d hints_of_measurement=26a2ea8b problem_ids=00f47ee8 solution_ids=3ee044d3 parent_ideal_ids=a7913531 -->
 
 **Name**: Humble selection
 
-**Principle**: No one knows beforehand which implementation is best, or from which perspective a better one will come. The metric that a solution's intent owner chose determines the best among those compared, and what it determines is what is used. Even then the metric is a limited approximation of the intent, so it stays open to improvement as the alternatives do. Familiarity, authorship and effort already spent do not make an implementation better.
+**Principle**: No one knows beforehand which implementation is best, or from which perspective a better one will come. The metric that a solution's intent owner chose determines the best among those compared. Even then the metric is a limited approximation of the intent, so it stays open to improvement as the alternatives do. Familiarity, authorship and effort already spent do not make an implementation better.
 
 **State description**: It is my bakery, and for twenty years the loaf on its shelves has been my own recipe. This morning I set that loaf on the long table among the others my bakers made, each on a plain plate with no name beside it. One comes from the new hand, who learned her trade in another country. The tasters come down the table holding the same card, the one I wrote before anyone lit an oven: crust, crumb, how it keeps until evening. When the cards are counted, the plate that wins is not mine. I taste it, and I understand at once. No one asks whose it is. By the next morning its recipe hangs beside every oven in the bakery, and I find I am glad to be kneading it. In the corner of the card I add a line about the crust: the card did not ask about it, and it mattered.
 
@@ -291,7 +291,7 @@
 
 ### ideal-trustworthy-evidence
 
-<!-- esoi-base: name=b60bfbae principle=fa7a53bc state_description=2b863401 hints_of_measurement=30a36c69 problem_ids=58fba27d solution_ids=1b32ac93 parent_ideal_ids=161e6357 -->
+<!-- esoi-base: name=b60bfbae principle=fa7a53bc state_description=2b863401 hints_of_measurement=30a36c69 problem_ids=58fba27d solution_ids=1b32ac93 parent_ideal_ids=a7913531 -->
 
 **Name**: Trustworthy evidence
 
@@ -316,7 +316,7 @@
 - [public-evidence](when_metrics_are_run/public_evidence/RECORDS.md#public-evidence) (Public evidence)
 
 **Parent ideal ids**:
-- [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Humble selection)
+- [ideal-review-by-metric](../RECORDS.md#ideal-review-by-metric) (Optimized human value)
 
 ### ideal-faithful-measurement
 
@@ -337,7 +337,7 @@
 
 **Solution ids**:
 - [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
-- [discriminating-cases](measurement_harness/discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating cases)
+- [discriminating-cases](measurement_harness/discriminating_cases/RECORDS.md#discriminating-cases) (Known-worse implementations)
 - [metric-refinement](metric_refinement/RECORDS.md#metric-refinement) (Metric refinement)
 
 **Parent ideal ids**:
