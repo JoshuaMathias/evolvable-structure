@@ -63,7 +63,7 @@
 
 ### solution-consideration
 
-<!-- esoi-base: name=e7820e85 description=b5d3ffe7 purpose=7f95bd4a approach=7453aa42 application_question=8deaa2cc out_of_scope=ec2e2462 measures_of_success=384c1f25 milestones=e5dbb1f3 knowledge=e08b332a parameters=66602b59 inputs=f0827901 outputs=8f9ac877 effects=6b393ae8 usage_notes=9807d2cf problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 delegates_to=6b704032 change_driver=59e094f3 ideal_ids_limitations=5f6a6478 -->
+<!-- esoi-base: name=e7820e85 description=b5d3ffe7 purpose=7f95bd4a approach=7453aa42 application_question=8deaa2cc out_of_scope=ec2e2462 measures_of_success=384c1f25 milestones=1f18fd11 knowledge=e08b332a parameters=66602b59 inputs=f0827901 outputs=8f9ac877 effects=6b393ae8 usage_notes=9807d2cf problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 delegates_to=6b704032 change_driver=59e094f3 ideal_ids_limitations=5f6a6478 -->
 
 > Chosen now: [Network by closeness](#solution-considerationnetwork_tiered) (it is the one selected and it leads the metric, 22 of 22 cases).
 
@@ -83,8 +83,8 @@
 
 **Milestones**:
 1. Tier 2 of Consideration soundness passes: on all of 22 cases whose deciding fact is held only in the network of specifications, the briefing holds that fact within the attention allowed, where the solution's specification alone, the best available baseline, holds it on 1. [met: 2026-11-08]
-2. Tier 3 passes: an AI of the fast tier reaches the supported verdict from the briefing on a real case, and over the 6 real cases run it does so on 5, against 2 from the solution's specification alone. [met: 2026-11-08]
-3. The tier of ten cases passes: on 10 cases drawn from intents other than ESOI's own, the supported verdict is reached more often from the briefing than from the specification alone.
+2. An AI of the fast tier reaches the supported verdict from the briefing on a real case more often than from the solution's specification alone. [met: 2026-11-08]
+3. On 10 cases drawn from intents other than ESOI's own, the supported verdict is reached more often from the briefing than from the specification alone.
 4. The final tier: all of 5 people who judge matters across many solutions indicate that a briefing brought them a deciding fact they would otherwise have missed.
 
 **Knowledge**:
@@ -135,7 +135,7 @@
 
 **Change driver**: alignment with humans or policies
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 

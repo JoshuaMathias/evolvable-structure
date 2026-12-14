@@ -39,7 +39,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Review needs implementations (`prob-review-needs-implementations`): An intent owner who wants to steer a system must read its implementations, because what is intended, how it is measured and the latest results aren't together where they can be reviewed.
+- Review requires reading implementations (`prob-review-needs-implementations`): An intent owner who wants to steer a system must read its implementations, because what is intended, how it is measured and the latest results aren't together where they can be reviewed.
 
 ## Where to go next
 

@@ -8,9 +8,9 @@
 
 ### prob-review-needs-implementations
 
-<!-- esoi-base: name=43311251 description=d33e2406 who_has_it=45e8d1e5 significance=0cb9c2c3 impediment=19469141 constraints=6a31aa1a workarounds=9aa58ff0 solution_ids=c6305e42 ideal_ids=a7913531 parent_problem_ids=38c8dced -->
+<!-- esoi-base: name=94eb0e97 description=d33e2406 who_has_it=45e8d1e5 significance=0cb9c2c3 impediment=19469141 constraints=6a31aa1a workarounds=9aa58ff0 solution_ids=c6305e42 ideal_ids=a7913531 parent_problem_ids=38c8dced -->
 
-**Name**: Review needs implementations
+**Name**: Review requires reading implementations
 
 **Description**: An intent owner who wants to steer a system must read its implementations, because what is intended, how it is measured and the latest results aren't together where they can be reviewed.
 
@@ -39,13 +39,13 @@
 
 ### review-tracker
 
-<!-- esoi-base: name=821f9455 description=f4968360 purpose=8d65c1c5 approach=eebb3ed1 application_question=e14f04cf out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=73baaefc knowledge=3bb3daae parameters=9c311e53 inputs=be092d96 outputs=2fc74cab effects=b7c9d98b usage_notes=05cb41dd problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc delegates_to=9ef33d0f change_driver=59e094f3 ideal_ids_limitations=2a93fe08 -->
+<!-- esoi-base: name=821f9455 description=60f83785 purpose=8d65c1c5 approach=eebb3ed1 application_question=e14f04cf out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=73baaefc knowledge=3bb3daae parameters=9c311e53 inputs=be092d96 outputs=2fc74cab effects=b7c9d98b usage_notes=05cb41dd problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc delegates_to=9ef33d0f change_driver=59e094f3 ideal_ids_limitations=2a93fe08 -->
 
 > Chosen now: [Spreadsheet of the whole network](#review-trackertracker-and-sheet) (it is the one selected and it leads the metric, 10 of 10 cases).
 
 **Name**: Review tracker
 
-**Description**: An intent owner's most practical value may be at any part of a structure, and they can find where only when every part is seen with its latest result. The whole network of an intent (its problems, ideals, solutions, implementations and metrics) comes before its owner where they already review, each part beside its latest result and whether that result passed. What the owner notes in response is kept with the part it concerns, however often what they see is refreshed. Nothing but the review itself is held there, so it can't become a second source of truth.
+**Description**: An intent owner's most practical value may be at any part of a structure, and they find where more readily when every part is seen with its latest result. The whole network of an intent (its problems, ideals, solutions, implementations and metrics) comes before its owner where they already review, each part beside its latest result and whether that result passed. What the owner notes in response is kept with the part it concerns, however often what they see is refreshed. Nothing but the review itself is held there, so it can't become a second source of truth.
 
 **Purpose**: Bring the whole of an intent and its latest results before its owner for review.
 
@@ -78,7 +78,7 @@
 **Usage notes**: Use when an intent owner reviews an intent or its results.
 
 **Problem ids**:
-- [prob-review-needs-implementations](#prob-review-needs-implementations) (Review needs implementations)
+- [prob-review-needs-implementations](#prob-review-needs-implementations) (Review requires reading implementations)
 
 **Ideal ids**:
 - [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Optimized human value)
@@ -103,7 +103,7 @@
 
 **Change driver**: alignment with humans or policies
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 

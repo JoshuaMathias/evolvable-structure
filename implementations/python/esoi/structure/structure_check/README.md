@@ -13,7 +13,7 @@ Part of [ESOI library's structure tools](../README.md)
 - Entry call: `esoi.run("structure-check", '.')`
 - Selected implementation: Whole-intent rule runner (`rule-script`)
 - Metric: Departure detection, Verification time
-- Implemented by: [`.github/workflows/publish.yml`](../../../../../.github/workflows/publish.yml), [`implementations/python/LICENSE`](../../../LICENSE), [`implementations/python/NOTICE`](../../../NOTICE), [`implementations/python/conftest.py`](../../../conftest.py), [`implementations/python/docs/configuration.md`](../../../docs/configuration.md), [`implementations/python/docs/evaluation-components.md`](../../../docs/evaluation-components.md), [`implementations/python/docs/rules.md`](../../../docs/rules.md), [`implementations/python/esoi/__main__.py`](../../__main__.py) and 208 more
+- Implemented by: [`.github/workflows/publish.yml`](../../../../../.github/workflows/publish.yml), [`implementations/python/LICENSE`](../../../LICENSE), [`implementations/python/NOTICE`](../../../NOTICE), [`implementations/python/conftest.py`](../../../conftest.py), [`implementations/python/docs/configuration.md`](../../../docs/configuration.md), [`implementations/python/docs/evaluation-components.md`](../../../docs/evaluation-components.md), [`implementations/python/docs/rules.md`](../../../docs/rules.md), [`implementations/python/esoi/__main__.py`](../../__main__.py) and 210 more
 
 ### Top implementations of Structure check
 
@@ -32,7 +32,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 |---|---|---|---|---|
 | Whole-intent rule runner | `structure-check:rule-script` | One runner applies every rule, each written as an independent numbered rule to a common interface, to the whole of an intent at once: its files, its specifications, its recorded results and its granted exceptions. Each finding is led by its rule and place and states the next action. Rules whose inputs have not changed since the last run are not run again, so the whole check stays quick enough to run on every change. An intent disables rules, sets their limits and adds rules of its own, and an exception that no longer applies is itself reported. | [`interface.py`](interface.py) | selected |
 | Rules inside tools already in use | `structure-check:linter-plugins` | Each rule is written as a plugin of a checking tool that those who contribute already run, so departures appear where they already look: beside the line as it is written, and in the verification they already have. | no code yet |  |
-| Rules in prose | `structure-check:prose-rules` | The rules are written in a document, and those who contribute are expected to read and follow them, with review by someone who knows the rules as the verification. | no code yet |  |
+| Rules in prose | `structure-check:prose-rules` | The rules are written in a document, and those who contribute are expected to read and follow them, and a reviewer who knows the rules verifies every one of them on each change, by reading. | no code yet |  |
 
 ## Metrics
 

@@ -8,13 +8,13 @@
 
 ### word-ranking
 
-<!-- esoi-base: name=66f0e465 description=5e6e9571 purpose=78747f1e approach=3de317e9 application_question=c497dac7 out_of_scope=2720aa1b measures_of_success=484fcbef milestones=d38e17a3 knowledge=60139df7 parameters=b07b53fa inputs=c2aa71db outputs=d43a975c effects=903ea500 usage_notes=a0223b09 problem_ids=5ad31ec5 ideal_ids=66e0fcc4 metric_ids=47b1aee9 interface_name=24801d7c implementations=e4035d44 selected=56b5f859 authoritative_metric_id=47b1aee9 delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=2a1449d7 -->
+<!-- esoi-base: name=66f0e465 description=8251dbb5 purpose=78747f1e approach=3de317e9 application_question=c497dac7 out_of_scope=2720aa1b measures_of_success=484fcbef milestones=2ab6b4d2 knowledge=60139df7 parameters=b07b53fa inputs=c2aa71db outputs=d43a975c effects=903ea500 usage_notes=a0223b09 problem_ids=5ad31ec5 ideal_ids=66e0fcc4 metric_ids=47b1aee9 interface_name=24801d7c implementations=e4035d44 selected=56b5f859 authoritative_metric_id=47b1aee9 delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=2a1449d7 -->
 
 > Chosen now: [Weighted words](#word-rankingweighted-tfidf) (it is the one selected and it leads the metric, 31 of 35 cases).
 
 **Name**: Word ranking
 
-**Description**: Most tasks share words with the specifications that bear on them, and comparing words costs nothing. Every specification is ranked by the words it shares with a task, so the few most likely to bear on it are proposed at once, identically each time and with no judgement spent. Judgement of meaning, where an intent can afford it, then goes to those few instead of to everything specified, and where none is available the ranking is itself the answer. Reading one line of each specification stays a small fraction of reading them all, so a reader can also scan what was not proposed.
+**Description**: Where a task shares words with the specifications that bear on it, comparing words finds them at no cost. Every specification is ranked by the words it shares with a task, so the few most likely to bear on it are proposed at once, identically each time and with no judgement spent. Judgement of meaning, where an intent can afford it, then goes to those few instead of to everything specified, and where none is available the ranking is itself the answer. Reading one line of each specification stays a small fraction of reading them all, so a reader can also scan what was not proposed.
 
 **Purpose**: Narrow an intent's specifications to the few a task's words point to, at no cost to whoever judges their relevance.
 
@@ -27,7 +27,7 @@
 **Measures of success**: The rate at which every specification a task concerns is among the few proposed, while one line for each specification, all taken together, stays a small fraction of reading them all in full.
 
 **Milestones**:
-1. The offline tier of Candidate recall passes: over labelled tasks on this library's own specifications, the selected implementation passes more than the plain overlap of words, the best available baseline. [met: 2026-11-03]
+1. Tier 2 of Candidate recall passes: over labelled tasks on this library's own specifications, the selected implementation passes more than the plain overlap of words, the best available baseline. [met: 2026-11-03]
 2. Tier 3 passes: for one real task on another intent's specifications, worded by someone who doesn't know them, every specification the task shares a word with and concerns is among the few proposed.
 3. The final tier: across 30 real tasks on 5 diverse intents, the selected implementation passes more than the baseline, and every miss is a task that shares no word with what it concerns.
 
@@ -69,7 +69,7 @@
 
 **Change driver**: ML task accuracy
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 

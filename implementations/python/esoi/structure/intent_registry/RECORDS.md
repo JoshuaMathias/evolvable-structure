@@ -8,15 +8,15 @@
 
 ### prob-spec-far-from-code
 
-<!-- esoi-base: name=3ad897ad description=4541ec53 who_has_it=7cd49cb2 significance=78f3fadb impediment=833570d9 constraints=221c247e workarounds=8e9eb95e solution_ids=841740c4 ideal_ids=05270764 parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=3ad897ad description=f39c2d5c who_has_it=7cd49cb2 significance=f2b5cdc2 impediment=833570d9 constraints=221c247e workarounds=8e9eb95e solution_ids=841740c4 ideal_ids=05270764 parent_problem_ids=4013cee1 -->
 
 **Name**: Reason and result apart
 
-**Description**: Those who work on a part of what is built do not meet the reason for it, and those who specify a reason do not see what fulfills it.
+**Description**: Those who work on a part of what is built do not come across the reason for it, and those who specify a reason do not see what fulfills it.
 
 **Who has it**: Those who change what is built, those who change its specification, and the intent owner who relies on the two agreeing.
 
-**Significance**: On one extreme, a specification is never met where the work happens, so it goes stale and what is built drifts from what was meant; on the other extreme, every reason is repeated wherever it might be needed, and the repetitions come to disagree.
+**Significance**: On one extreme, a specification is never seen where the work happens, so it goes stale and what is built drifts from what was meant; on the other extreme, every reason is repeated wherever it might be needed, and the repetitions come to disagree.
 
 **Impediment**: One specification relates to many parts and one part to many specifications, so wherever a specification is kept, some of what it describes is elsewhere.
 
@@ -91,7 +91,7 @@
 
 ### intent-registry
 
-<!-- esoi-base: name=a427f43c description=a6b7cb01 purpose=0a35a751 approach=ef1b680e application_question=f7031d2f out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=36c16f27 knowledge=d7beeb4b tags=2cb0e73a parameters=a442510a inputs=477e3b90 outputs=aa62ecf2 effects=a07c559b usage_notes=ae8605e1 problem_ids=3e2c385b ideal_ids=95c673aa metric_ids=c20e2053 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=47cc0184 change_driver=f0371d4d ideal_ids_limitations=10647df9 metric_ids_limitations=f9eb3d31 -->
+<!-- esoi-base: name=a427f43c description=a6b7cb01 purpose=0a35a751 approach=ef1b680e application_question=f7031d2f out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=d09e86c5 knowledge=3d278c66 tags=2cb0e73a parameters=a442510a inputs=477e3b90 outputs=aa62ecf2 effects=a07c559b usage_notes=c00d6536 problem_ids=3e2c385b ideal_ids=95c673aa metric_ids=c20e2053 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=47cc0184 change_driver=f0371d4d ideal_ids_limitations=10647df9 metric_ids_limitations=f9eb3d31 -->
 
 > Chosen now: [Specifications beside what is built](#intent-registrybeside_code) (it is the one selected and it leads the metric, 23 of 50 cases).
 
@@ -115,13 +115,12 @@
 3. Tier 4 passes: all of 30 simulated AI readers across 7 or more diverse intents find more specifications, and tell whose words they hold, than with the best available baseline arrangement.
 4. The final tier: all of 5 humans find the same in intents they work on, and any place where one of them was lost has been addressed and re-evaluated on the same person if available.
 5. Network wholeness passes its cases tier: every sample network that is whole passes unreported. [met: 2026-12-14]
+6. For every solution of three real intents, the next unmet milestone and the next act toward it are shown from the network alone, and a delegate acts on it without asking.
 
 **Knowledge**:
 - Each piece of knowledge has one authoritative representation, and whatever repeats it comes to contradict it, so each specification is kept once and everything else reads that one. *(theory; Don't Repeat Yourself: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-intent-registry-1 -->
-- k-intent-registry-2 *()* <!-- k-intent-registry-2 -->
 - Documentation kept beside what it describes, and changed in the same act, stays current where documentation kept apart does not. *(perspective; Winters, Manshreck and Wright, Software Engineering at Google, 2020 (the chapter on documentation))* <!-- k-intent-registry-3 -->
 - In the first comparison of two arrangements, no solution kept in one central folder passed every check of reach, while about half of those kept beside what they describe did, so where specifications are placed decides whether they are reached. *(evidence; result:navigable_records/esoi_folder@2026-11-06)* <!-- k-intent-registry-4 -->
-- k-intent-registry-5 *()* <!-- k-intent-registry-5 -->
 - A consistent structure provides a source of truth for iterating on implementations of solutions, knowing which is selected, and knowing the metrics. *(assumption; Chosen by the author; principle 3 in the skill)* <!-- k-intent-registry-6 -->
 
 **Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}, {"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
@@ -134,7 +133,7 @@
 
 **Effects**: None on reading. A change writes only the field asked for, with who made it.
 
-**Usage notes**: Specify before building a new capability; `esoi check` names anything missing. `esoi records where ID` finds a specification, `esoi records set ID FIELD VALUE` changes one field, and `esoi records edit ID` changes several.
+**Usage notes**: Keep each specification beside what it specifies, and change it through the registry so its connections stay whole.
 
 **Problem ids**:
 - [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -170,7 +169,7 @@
 
 **Change driver**: the system's own data model or code
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
@@ -284,7 +283,7 @@
 
 ### metric-navigable-records
 
-<!-- esoi-base: name=74d73340 purpose=a84af778 record=9ab19384 limitations=f19134ae cascading_conditionals=9eb4db12 solution_ids=841740c4 command=bbccb824 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=9104310c cascading_conditionals_pass=c91f3911 cascading_conditionals_when=d77da898 expiration=e590c795 -->
+<!-- esoi-base: name=74d73340 purpose=a84af778 record=9ab19384 limitations=f19134ae cascading_conditionals=9eb4db12 solution_ids=841740c4 command=bbccb824 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=5108bc10 cascading_conditionals_pass=c91f3911 cascading_conditionals_when=d77da898 expiration=e590c795 -->
 
 **Name**: Specification navigability
 
@@ -308,7 +307,7 @@
   - **Pass**: No alternative arrangement has more found.
   - **When**: After the offline tier passes.
 - thirty-readers [sample=sample:30 | real=yes | gate=all-pass | tier=4]
-  - **Instruction**: Thirty simulated AI readers across seven or more diverse intents are each given one part and look for its specification, and given one specification look for what fulfills it and say whether its words are the intent owner's, with the implementation and with the best available baseline arrangement, stopping at the first failure, so the first seven passing is reached on the way.
+  - **Instruction**: Thirty simulated AI readers across seven or more diverse intents are each given one part and look for its specification, and given one specification look for what fulfills it and say whether its words are the intent owner's, with the implementation and with the best available baseline arrangement, stopping at the first failure.
   - **Pass**: Every reader finds more, and tells authorship rightly more often, than with the baseline.
   - **When**: After the human tier passes.
 - five-people [sample=sample:5 | real=yes | tier=final | by=human]

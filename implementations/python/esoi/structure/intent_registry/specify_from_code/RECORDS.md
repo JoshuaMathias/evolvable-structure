@@ -8,7 +8,7 @@
 
 ### prob-records-copy-the-code
 
-<!-- esoi-base: name=e00a82c0 description=3818dc3c who_has_it=69d081c6 significance=de06e1f5 impediment=564e422a constraints=c5317112 workarounds=14cf0269 solution_ids=65af4ab9 ideal_ids=1ebe22d6 parent_problem_ids=887459ad -->
+<!-- esoi-base: name=e00a82c0 description=3818dc3c who_has_it=69d081c6 significance=de06e1f5 impediment=564e422a constraints=e18af17c workarounds=14cf0269 solution_ids=65af4ab9 ideal_ids=1ebe22d6 parent_problem_ids=887459ad -->
 
 **Name**: Specification restates what is built
 
@@ -20,7 +20,7 @@
 
 **Impediment**: Most of a specification is meaning only its intent owner can give, so it cannot simply be generated from what is built, and what can be derived sits in the same place as what cannot.
 
-**Constraints**: State each fact once, where it is first true. Derive into the specification only what is already stated by what is built. Preserve every word a person or their delegate wrote. Write a derived fact once only, however often the derivation runs.
+**Constraints**: State each fact once, where it is first true. Derive into the specification only what is already stated by what is built. Preserve every word a person or their delegate wrote.
 
 **Workarounds**: Writing both by hand, a comparison that reports where they differ for a person to resolve, and generated documentation kept apart from the specification.
 
@@ -28,7 +28,7 @@
 - [specify-from-code](#specify-from-code) (Fact derivation)
 
 **Ideal ids**:
-- [ideal-single-statement](#ideal-single-statement) (Single statement)
+- [ideal-single-statement](#ideal-single-statement) (Consistent facts)
 
 **Parent problem ids**:
 - [prob-structure-costs-more-than-it-returns](../../structure_budget/RECORDS.md#prob-structure-costs-more-than-it-returns) (Structure costs more than it returns)
@@ -39,9 +39,9 @@
 
 ### ideal-single-statement
 
-<!-- esoi-base: name=514ddf32 principle=c687daf4 state_description=5330105b hints_of_measurement=f261e966 problem_ids=abcc3ec4 solution_ids=65af4ab9 parent_ideal_ids=6170bc12 -->
+<!-- esoi-base: name=e40d8ccb principle=c687daf4 state_description=5330105b hints_of_measurement=f261e966 problem_ids=abcc3ec4 solution_ids=65af4ab9 parent_ideal_ids=6170bc12 -->
 
-**Name**: Single statement
+**Name**: Consistent facts
 
 **Principle**: A fact has one place where it is first true, and every other statement of it is either derived from that place or a chance to disagree with it. Attention spent restating what is already stated is taken from what only a person can say.
 
@@ -62,7 +62,7 @@
 
 ### specify-from-code
 
-<!-- esoi-base: name=93afb09a description=0c3824fb purpose=0f3f68eb approach=1b03bc89 application_question=46a8ced9 out_of_scope=26c0704b measures_of_success=d1072819 milestones=26dd250d knowledge=abab9b78 parameters=401ee613 inputs=acc56804 outputs=a1c60b6a effects=bb70d43c usage_notes=8b8bad53 problem_ids=abcc3ec4 ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be delegates_to=140bedbf change_driver=f0371d4d -->
+<!-- esoi-base: name=93afb09a description=0c3824fb purpose=0f3f68eb approach=1b03bc89 application_question=46a8ced9 out_of_scope=26c0704b measures_of_success=d1072819 milestones=26dd250d knowledge=abab9b78 parameters=401ee613 inputs=acc56804 outputs=a1c60b6a effects=bb70d43c usage_notes=02db12f0 problem_ids=abcc3ec4 ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be delegates_to=140bedbf change_driver=f0371d4d -->
 
 > Chosen now: [Declarations derived into specifications](#specify-from-codedeclarations-and-sync) (it is the one selected and it leads the metric, 14 of 14 cases).
 
@@ -99,13 +99,13 @@
 
 **Effects**: Writes specifications that were missing; never changes a field that has text.
 
-**Usage notes**: Run `esoi records sync` after declaring an implementation, then write what only you can. `esoi new solution <id>` begins a solution with its declarations already in place.
+**Usage notes**: Derive after each change to what is built, and write by hand only what cannot be derived.
 
 **Problem ids**:
 - [prob-records-copy-the-code](#prob-records-copy-the-code) (Specification restates what is built)
 
 **Ideal ids**:
-- [ideal-single-statement](#ideal-single-statement) (Single statement)
+- [ideal-single-statement](#ideal-single-statement) (Consistent facts)
 
 **Metric ids**:
 - [metric-declaration-sync](#metric-declaration-sync) (Declaration agreement)
@@ -124,7 +124,7 @@
 
 **Change driver**: the system's own data model or code
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 

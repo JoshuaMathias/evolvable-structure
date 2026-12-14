@@ -215,7 +215,7 @@
 
 **Ideal ids**:
 - [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
-- [ideal-found-structure](understanding/local_application_index/RECORDS.md#ideal-found-structure) (Found structure)
+- [ideal-found-structure](understanding/local_application_index/RECORDS.md#ideal-found-structure) (Known structure)
 
 **Parent problem ids**:
 - [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
@@ -404,7 +404,7 @@
 
 **Problem ids**:
 - [prob-best-alternative-unknown](#prob-best-alternative-unknown) (Best alternative unknown)
-- [prob-review-needs-implementations](understanding/review_tracker/RECORDS.md#prob-review-needs-implementations) (Review needs implementations)
+- [prob-review-needs-implementations](understanding/review_tracker/RECORDS.md#prob-review-needs-implementations) (Review requires reading implementations)
 - [prob-winner-not-adopted](optimization/promote_the_winner/RECORDS.md#prob-winner-not-adopted) (Best implementation not in use)
 - [prob-progress-waits-on-people](#prob-progress-waits-on-people) (Progress waits on people)
 
@@ -563,7 +563,7 @@
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
 - [esoi-runtime](#esoi-runtime) (Adaptable operation)
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Effects, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
 
@@ -644,7 +644,7 @@
 
 **Change driver**: alignment with humans or policies
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parameters, Parent problem ids, Parent ideal ids, Governs metric ids.
 
@@ -721,7 +721,7 @@
 
 **Change driver**: the system's own data model or code
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parameters, Parent problem ids, Parent ideal ids, Governs metric ids.
 
@@ -797,7 +797,7 @@
 
 **Change driver [human]**: ML task accuracy
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
@@ -872,7 +872,7 @@
 
 **Change driver**: outside systems
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parameters, Parent problem ids, Parent ideal ids, Governs metric ids.
 

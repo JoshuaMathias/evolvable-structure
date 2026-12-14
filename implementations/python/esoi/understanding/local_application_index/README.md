@@ -43,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Ideals
 
-- Found structure (`ideal-found-structure`): Structure that already exists can serve only where it is known to exist. Knowing where each intent is specified, and how intents relate, is what lets work begin from what exists.
+- Known structure (`ideal-found-structure`): Structure that already exists can serve only where it is known to exist. Knowing where each intent is specified, and how intents relate, is what lets work begin from what exists.
 
 ## Where to go next
 

@@ -8,7 +8,7 @@
 
 ### prob-copied-library-solutions
 
-<!-- esoi-base: name=084c307a description=4e100d42 who_has_it=d6a84cfd significance=8a23c535 impediment=5fdbc87f constraints=e6a6a49d workarounds=b4c75eb4 solution_ids=98c14fb8 ideal_ids=c2f2c99a parent_problem_ids=b40de728 -->
+<!-- esoi-base: name=084c307a description=4e100d42 who_has_it=d6a84cfd significance=8a23c535 impediment=5fdbc87f constraints=970345c8 workarounds=b4c75eb4 solution_ids=98c14fb8 ideal_ids=c2f2c99a parent_problem_ids=b40de728 -->
 
 **Name**: Borrowed solutions restated
 
@@ -20,7 +20,7 @@
 
 **Impediment**: Whether two specifications describe the same solution is a judgement of meaning, and an intent's own need can resemble a shared solution at first.
 
-**Constraints**: Specify each solution once, under the intent where it is defined. Make evident which solutions an intent adopts as they are, which it specializes, and which are its own. Keep what an intent adds to an adopted solution with that intent. Leave the judgement that two solutions are the same to a person.
+**Constraints**: Specify each solution once, under the intent where it is defined. Make evident which solutions an intent adopts as they are, which it specializes, and which are its own. Keep what an intent adds to an adopted solution with that intent. Leave the judgement that two solutions are the same to the intent owner.
 
 **Workarounds**: Copying the foundation's specifications and editing them, and keeping a note of where each one came from.
 
@@ -63,13 +63,13 @@
 
 ### library-adoption
 
-<!-- esoi-base: name=ca9d4648 description=d9323536 purpose=867b48e6 approach=16cb4933 application_question=780da87f out_of_scope=d0e5b133 measures_of_success=5df8156d milestones=31cad715 knowledge=792aa928 tags=6206ffff parameters=40d47df6 inputs=619acb0d outputs=b3192bca effects=872c6502 usage_notes=df2ecbdf problem_ids=0bc6552b ideal_ids=c2f2c99a metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd delegates_to=2e4ba5fb change_driver=5e2cbcb1 -->
+<!-- esoi-base: name=ca9d4648 description=c09a4d1d purpose=867b48e6 approach=16cb4933 application_question=780da87f out_of_scope=c634f841 measures_of_success=5df8156d milestones=31cad715 knowledge=792aa928 tags=6206ffff parameters=40d47df6 inputs=619acb0d outputs=b3192bca effects=872c6502 problem_ids=0bc6552b ideal_ids=c2f2c99a metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd delegates_to=2e4ba5fb change_driver=5e2cbcb1 -->
 
-> Chosen now: [Adopted by reference](#library-adoptionreference-column) (it is the one selected).
+> Chosen now: [Reference kept on the specification](#library-adoptionreference-column) (it is the one selected).
 
 **Name**: Solution adoption
 
-**Description**: An intent rarely stands alone: much of what it needs is already defined under another intent, such as a shared library. A solution defined elsewhere is adopted by reference, so it keeps one definition, at its source, and every intent that builds on it benefits when it improves. Each solution of an intent is evidently one of three kinds: adopted as it is, specialized with what only this intent's situation requires, or the intent's own. A reader therefore sees at once what the intent contributes, and the intent's specification stays as small as its contribution. When one of an intent's own solutions proves general, it moves to the shared foundation and is adopted back.
+**Description**: An intent rarely stands alone: much of what it needs is already defined under another intent, such as a shared library. A solution defined elsewhere is adopted by reference, so it keeps one definition, at its source, and every intent that builds on it benefits when it improves. Each solution of an intent is evidently one of three kinds: adopted as it is, specialized with what only this intent's situation requires, or the intent's own. A reader therefore sees at once what the intent contributes, and the intent's specification stays as small as its contribution.
 
 **Purpose**: Let an intent build on solutions defined elsewhere while specifying only what is its own.
 
@@ -77,7 +77,7 @@
 
 **Application question**: Which of your solutions are already defined under another intent?
 
-**Out of scope**: The judgement that two solutions are the same; a person makes it. It's also not the reuse of what is built or of its measured results, nor the verifying that what an intent built still works with a solution it depends on.
+**Out of scope**: The judgement that two solutions are the same; the intent owner makes it. It's also not the reuse of what is built or of its measured results, nor the verifying that what an intent built still works with a solution it depends on.
 
 **Measures of success**: The share of an intent's solutions whose kind (adopted, specialized or its own) a reader names correctly, with no adopted solution restated.
 
@@ -102,8 +102,6 @@
 
 **Effects**: None beyond reading the library's specifications.
 
-**Usage notes**: `esoi.run("library-adoption", ".")` lists the references that do not resolve; the steps are in docs/how-to/adopt-a-solution-from-a-library.md.
-
 **Problem ids**:
 - [prob-copied-library-solutions](#prob-copied-library-solutions) (Borrowed solutions restated)
 - [prob-duplicate-solution](../../RECORDS.md#prob-duplicate-solution) (Duplicate solution)
@@ -119,9 +117,9 @@
 **Interface name**: LibraryAdopting
 
 **Implementations**:
-- [reference-column](#library-adoptionreference-column) (Adopted by reference)
+- [reference-column](#library-adoptionreference-column) (Reference kept on the specification)
 
-**Selected**: [reference-column](#library-adoptionreference-column) (Adopted by reference)
+**Selected**: [reference-column](#library-adoptionreference-column) (Reference kept on the specification)
 
 **Authoritative metric id**: [metric-adoption-clarity](#metric-adoption-clarity) (Adoption clarity)
 
@@ -133,19 +131,19 @@
 
 **Change driver**: the way people write their records
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### library-adoption:reference-column
 
-<!-- esoi-base: solution_id=98c14fb8 name=033d2677 description=0c071b89 advantages=c5104751 disadvantages=1bb0f1f3 artifacts=23a86fd7 uses_solution_ids=841740c4 -->
+<!-- esoi-base: solution_id=98c14fb8 name=a22d61d0 description=0c071b89 advantages=c5104751 disadvantages=1bb0f1f3 artifacts=23a86fd7 uses_solution_ids=841740c4 -->
 
 **Solution id**: [library-adoption](#library-adoption) (Solution adoption)
 
-**Name**: Adopted by reference
+**Name**: Reference kept on the specification
 
 **Description**: Each solution an intent adopts or specializes names the solution it refers to and the library that defines it. The intent states once where each library is found. Adopted solutions are kept apart from the intent's own wherever its solutions are listed, each reference is resolved against the library's specifications, and an adopted solution that restates its source is reported. Where specifications are displayed, an adopted solution links to its page at the source.
 
@@ -167,7 +165,7 @@
 
 ### metric-adoption-clarity
 
-<!-- esoi-base: name=cdeae860 purpose=60bfc45d record=e7f2f3a9 limitations=ff725eb0 cascading_conditionals=a5cd9898 expiration=67d1a85c solution_ids=98c14fb8 parent_metric_ids=3845908f cascading_conditionals_instruction=d7caddab cascading_conditionals_pass=784e8ef4 cascading_conditionals_when=abd0da4c -->
+<!-- esoi-base: name=cdeae860 purpose=60bfc45d record=e7f2f3a9 limitations=05e017df cascading_conditionals=a5cd9898 expiration=67d1a85c solution_ids=98c14fb8 parent_metric_ids=3845908f cascading_conditionals_instruction=fc3cd2c9 cascading_conditionals_pass=784e8ef4 cascading_conditionals_when=abd0da4c -->
 
 **Name**: Adoption clarity
 
@@ -175,7 +173,7 @@
 
 **Record**: The share of an intent's solutions whose kind a reader names correctly and that are not restated, averaged over all intents evaluated.
 
-**Limitations**: Whether two solutions are truly the same is a person's judgement, so a restatement in different words, made without a reference, is not seen. The sample intents cover the kinds of reference foreseen, not what real intents will invent. It does not see whether the library's solution suits the intent that adopts it.
+**Limitations**: Whether two solutions are truly the same is the intent owner's judgement, so a restatement in different words, made without a reference, is not seen. The sample intents cover the kinds of reference foreseen, not what real intents will invent. It does not see whether the library's solution suits the intent that adopts it.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -191,7 +189,7 @@
   - **Pass**: Every kind is named correctly, and no fewer than with the baseline.
   - **When**: After the cases tier passes.
 - thirty-readers [sample=sample:30 | real=yes | gate=all-pass | tier=4]
-  - **Instruction**: Thirty diverse simulated AI readers across seven or more intents do the same, stopping at the first failure, so the first seven passing is reached on the way.
+  - **Instruction**: Thirty diverse simulated AI readers across seven or more intents do the same, stopping at the first failure.
   - **Pass**: All name every kind correctly.
   - **When**: After one reader passes.
 - three-intents [sample=sample:3 | real=yes | tier=final | by=human]

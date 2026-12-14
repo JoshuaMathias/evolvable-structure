@@ -39,13 +39,13 @@
 
 ### ideal-structural-integrity
 
-<!-- esoi-base: name=d2c6bf2b principle=168571b9 state_description=97793df3 hints_of_measurement=025b68e8 problem_ids=ddb44d9a solution_ids=a5ee610b parent_ideal_ids=357834a0 -->
+<!-- esoi-base: name=d2c6bf2b principle=168571b9 state_description=adea1470 hints_of_measurement=025b68e8 problem_ids=ddb44d9a solution_ids=a5ee610b parent_ideal_ids=357834a0 -->
 
 **Name**: Structural integrity
 
 **Principle**: A structure gives its benefits only while it holds. A departure is least costly to mend at the moment it is made, and a structure known to be sound after every change can be built on without inspection.
 
-**State description**: I am weaving on a loom whose pattern I did not design. When I pass a thread over where it should go under, a small bell on the frame sounds before my hand has left the shuttle, and a card beside it shows the row and the stroke to redo. I undo one pass and go on. The bell has never rung for a row that was right, so I never doubt it. Once I choose to break the pattern, for a border this cloth needs; I pin a note to that edge, and the bell lets it be. Months later the border is cut away, and the bell reminds me of my note. I take it down. When the cloth comes off the loom I do not look it over, and others are already sewing with it.
+**State description**: I am weaving on a loom whose pattern I did not design. When I pass a thread over where it should go under, a small bell on the frame sounds before my hand has left the shuttle, and a card beside it shows the row and the stroke to redo. I undo one pass and go on. The bell has never rung for a row that was right. Once I choose to break the pattern, for a border this cloth needs; I pin a note to that edge, and the bell lets it be. Months later the border is cut away, and the bell reminds me of my note. I take it down. When the cloth comes off the loom I do not look it over, and others are already sewing with it.
 
 **Hints of measurement**: The share of departures from a structure's rules that are noticed when they are made approaches one, and the time from a departure to its mending and the share of reports that are false decline toward none, while what verification takes from each change stays small enough that it is never skipped.
 
@@ -62,7 +62,7 @@
 
 ### structure-check
 
-<!-- esoi-base: name=081a8322 description=85200474 purpose=2cc91701 approach=7605f7ce application_question=44399a5a out_of_scope=67c41789 measures_of_success=cd64c24b milestones=c70f5989 knowledge=b483e02c tags=7f0bd032 parameters=f6a66951 inputs=6e5ae616 outputs=796cd446 effects=f1a3b7fd usage_notes=4a7c7f2d problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e delegates_to=bd0c89f3 change_driver=f0371d4d ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f -->
+<!-- esoi-base: name=081a8322 description=85200474 purpose=2cc91701 approach=7605f7ce application_question=44399a5a out_of_scope=67c41789 measures_of_success=cd64c24b milestones=c70f5989 knowledge=b483e02c tags=7f0bd032 parameters=2f924404 inputs=1e2d8585 outputs=f7680a9f effects=5f077fb8 usage_notes=2e1423bb problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e delegates_to=bd0c89f3 change_driver=f0371d4d ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f -->
 
 > Chosen now: [Whole-intent rule runner](#structure-checkrule-script) (it is the one selected and it leads the metric, 76 of 76 cases).
 
@@ -95,15 +95,15 @@
 
 **Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
-**Parameters**: Strict mode; the rules to disable; the plugins to load; the settings of individual rules.
+**Parameters**: Which rules apply, and the settings of each.
 
-**Inputs**: The project: its files, its specifications, its recorded results, its exceptions and its configuration.
+**Inputs**: An intent's specifications and what is built from them
 
-**Outputs**: A list of findings, each led by its rule and place with the next action, and an exit code.
+**Outputs**: Each departure from a rule, with the rule, where it is and what would resolve it
 
-**Effects**: Stops a commit or a test run that departs from a rule; a rule an intent marks as advisory informs without stopping.
+**Effects**: Holds back a change that breaks a rule, where it is set to.
 
-**Usage notes**: `esoi check` runs every rule and `esoi rules` lists them. A new rule is a rule group written to the rule interface, never a change to the runner.
+**Usage notes**: Verify on every change, before it is kept, and resolve or justify each departure where it is reported.
 
 **Problem ids**:
 - [prob-structure-rules-decay](#prob-structure-rules-decay) (Structure rules decay)
@@ -141,7 +141,7 @@
 
 **Change driver**: the system's own data model or code
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
@@ -200,13 +200,13 @@
 
 ### structure-check:prose-rules
 
-<!-- esoi-base: solution_id=a5ee610b name=3d08c9f0 description=edb694dd advantages=487eb7c4 disadvantages=cd218f54 -->
+<!-- esoi-base: solution_id=a5ee610b name=3d08c9f0 description=402199ef advantages=487eb7c4 disadvantages=cd218f54 -->
 
 **Solution id**: [structure-check](#structure-check) (Structure check)
 
 **Name**: Rules in prose
 
-**Description**: The rules are written in a document, and those who contribute are expected to read and follow them, with review by someone who knows the rules as the verification.
+**Description**: The rules are written in a document, and those who contribute are expected to read and follow them, and a reviewer who knows the rules verifies every one of them on each change, by reading.
 
 **Advantages**: Because nothing is built, a rule costs nothing to state or change, and it can express what no tool can verify. It applies to any intent, technical or not.
 

@@ -20,7 +20,7 @@ flowchart LR
     s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s2
     s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s4
     s2 -->|"For each part, its group and the solutions it serves; for each solution, the parts that exist for it"| s4
-    s4 -->|"A list of findings, each led by its rule and place with the next action, and an exit code"| s3
+    s4 -->|"Each departure from a rule, with the rule, where it is and what would resolve it"| s3
     s5 -->|"One number from 0 to 1, the score of each quality, the qualities flagged and the worst places of each"| s4
     s6 -->|"The facts stated by what is built and not yet specified, and the specifications written from them"| s0
     s7 -->|"The list of fields for each type of specification, as every tool reads it"| s0

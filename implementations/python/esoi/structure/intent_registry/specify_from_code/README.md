@@ -41,7 +41,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Ideals
 
-- Single statement (`ideal-single-statement`): A fact has one place where it is first true, and every other statement of it is either derived from that place or a chance to disagree with it. Attention spent restating what is already stated is taken from what only a person can say.
+- Consistent facts (`ideal-single-statement`): A fact has one place where it is first true, and every other statement of it is either derived from that place or a chance to disagree with it. Attention spent restating what is already stated is taken from what only a person can say.
 
 ## Where to go next
 

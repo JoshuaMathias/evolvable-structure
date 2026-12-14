@@ -79,7 +79,7 @@
 
 ### prob-change-reach-unknown
 
-<!-- esoi-base: name=12e62cb0 description=bda97815 who_has_it=0650d07f significance=90f92893 impediment=50e04790 constraints=ab9896c4 workarounds=5cc130b6 solution_ids=39b8e94f ideal_ids=357834a0 parent_problem_ids=0b42a250 -->
+<!-- esoi-base: name=12e62cb0 description=bda97815 who_has_it=0650d07f significance=90f92893 impediment=50e04790 constraints=d1c6891e workarounds=5cc130b6 solution_ids=39b8e94f ideal_ids=357834a0 parent_problem_ids=0b42a250 -->
 
 **Name**: Reach of a change unknown
 
@@ -91,7 +91,7 @@
 
 **Impediment**: The connections between a purpose and what serves it are made one at a time as the work is done, and stay in the memory of whoever did it.
 
-**Constraints**: Lead from any specification to everything that depends on it or exists for it. Keep that lead current as the work is done. Leave untouched what a change does not reach.
+**Constraints**: Lead from any specification to everything that depends on it or exists for it. Keep those connections current as the work is done. Leave untouched what a change does not reach.
 
 **Workarounds**: Searching for every mention, asking those who built it, and testing everything again after each change.
 

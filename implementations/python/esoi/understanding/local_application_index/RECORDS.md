@@ -8,7 +8,7 @@
 
 ### prob-applied-structure-is-rediscovered
 
-<!-- esoi-base: name=50c91efb description=fd97b186 who_has_it=d5761a7c significance=35bf7082 impediment=92133db8 constraints=53a391fa workarounds=223d9f74 solution_ids=d1112797 ideal_ids=62a48992 parent_problem_ids=5ad31ec5 -->
+<!-- esoi-base: name=50c91efb description=fd97b186 who_has_it=d5761a7c significance=35bf7082 impediment=92133db8 constraints=4f20ce1a workarounds=223d9f74 solution_ids=d1112797 ideal_ids=62a48992 parent_problem_ids=5ad31ec5 -->
 
 **Name**: Applied structure rediscovered
 
@@ -20,7 +20,7 @@
 
 **Impediment**: Which intents a person works with differs from person to person and changes over time, as does where each specification is kept.
 
-**Constraints**: Specify nothing twice. Indicate when work belongs to no specified intent. Remain true as intents are added and moved. Cost less attention to keep than the rediscovery it saves.
+**Constraints**: Specify nothing twice. Indicate when work belongs to no specified intent. Remain true as intents are added and moved. Cost less attention than the rediscovery it saves.
 
 **Workarounds**: Memory, personal notes of where things are, asking those who know, and searching anew.
 
@@ -28,7 +28,7 @@
 - [local-application-index](#local-application-index) (Intent orientation)
 
 **Ideal ids**:
-- [ideal-found-structure](#ideal-found-structure) (Found structure)
+- [ideal-found-structure](#ideal-found-structure) (Known structure)
 
 **Parent problem ids**:
 - [prob-intent-specs-not-found-for-new-input](../spec_search/RECORDS.md#prob-intent-specs-not-found-for-new-input) (Relevant specifications not found)
@@ -39,9 +39,9 @@
 
 ### ideal-found-structure
 
-<!-- esoi-base: name=c50a0b52 principle=e20852d4 state_description=049a7fcc hints_of_measurement=9d7ebd98 problem_ids=7b095c78 solution_ids=d1112797 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=c6311816 principle=e20852d4 state_description=049a7fcc hints_of_measurement=9d7ebd98 problem_ids=7b095c78 solution_ids=d1112797 parent_ideal_ids=ade3d4a6 -->
 
-**Name**: Found structure
+**Name**: Known structure
 
 **Principle**: Structure that already exists can serve only where it is known to exist. Knowing where each intent is specified, and how intents relate, is what lets work begin from what exists.
 
@@ -63,7 +63,7 @@
 
 ### local-application-index
 
-<!-- esoi-base: name=7342720a description=e1e4b97d purpose=b1614836 approach=8aab98ef application_question=6fe0e029 out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=d1c241fc knowledge=9a561310 parameters=903ea500 inputs=c8a5f7a0 outputs=3e008306 effects=89d1b170 usage_notes=d194a6dc problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=8e7c8d5d selected=e902e47e authoritative_metric_id=ba94b040 delegates_to=140bedbf change_driver=59e094f3 -->
+<!-- esoi-base: name=7342720a description=e1e4b97d purpose=b1614836 approach=8aab98ef application_question=6fe0e029 out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=d96fe516 knowledge=9a561310 parameters=903ea500 inputs=c8a5f7a0 outputs=3e008306 effects=89d1b170 usage_notes=d194a6dc problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=8e7c8d5d selected=e902e47e authoritative_metric_id=ba94b040 delegates_to=140bedbf change_driver=59e094f3 -->
 
 > Chosen now: [Index kept by the person](#local-application-indexlive_index) (it is the one selected and it leads the metric, 10 of 10 cases).
 
@@ -82,7 +82,7 @@
 **Measures of success**: The rate at which those beginning work are pointed correctly to where an intent is specified, for the attention spent.
 
 **Milestones**:
-1. Tier 2 of Orientation accuracy passes: all of 10 questions of where to begin are answered correctly, where the best available baselines answer 6 and 3. [met: 2026-10-26]
+1. Tier 2 of Orientation accuracy passes: more questions of where to begin are answered correctly than by any baseline. [met: 2026-10-26]
 2. Tier 4 passes: for all of 5 simulated AIs beginning work that spans several intents, less attention is spent before the first relevant specification is read than with the best available baseline, with no intent missed.
 3. The final tier: all of 3 people who work across several intents indicate the same over 30 starts of their own work between them, and any time they were pointed wrongly has improved the implementation and been re-evaluated on the same person if available.
 
@@ -106,7 +106,7 @@
 - [prob-duplicate-solution](../../RECORDS.md#prob-duplicate-solution) (Duplicate solution)
 
 **Ideal ids**:
-- [ideal-found-structure](#ideal-found-structure) (Found structure)
+- [ideal-found-structure](#ideal-found-structure) (Known structure)
 
 **Metric ids**:
 - [metric-local-index-lookup](#metric-local-index-lookup) (Orientation accuracy)
@@ -127,7 +127,7 @@
 
 **Change driver**: alignment with humans or policies
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 

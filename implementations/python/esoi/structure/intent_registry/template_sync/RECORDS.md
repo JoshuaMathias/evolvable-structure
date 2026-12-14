@@ -37,7 +37,7 @@
 
 ### prob-records-lag-template-renames
 
-<!-- esoi-base: name=4468e4bc description=f0d2820e who_has_it=24c28dfd significance=959360cc impediment=f7327a33 constraints=f21852a1 workarounds=f4f47de7 solution_ids=289155a5 ideal_ids=04ee9e23 parent_problem_ids=0b42a250 -->
+<!-- esoi-base: name=4468e4bc description=f0d2820e who_has_it=24c28dfd significance=959360cc impediment=f7327a33 constraints=b58c96ca workarounds=f4f47de7 solution_ids=289155a5 ideal_ids=04ee9e23 parent_problem_ids=0b42a250 -->
 
 **Name**: Specifications stranded by a changed template
 
@@ -49,7 +49,7 @@
 
 **Impediment**: The change is made by the templates' author, far from the specifications it affects, and how the earlier template maps to the new one is known only if someone states it.
 
-**Constraints**: Preserve every word already written. State each change to a template once, so that every intent carries its specifications across in the same way. Leave a new field empty for the intent owner to fill. Carry a specification across once only, however often the change is applied.
+**Constraints**: Preserve every word already written. State each change to a template once, so that every intent carries its specifications across in the same way. Leave a new field empty for the intent owner to fill.
 
 **Workarounds**: Finding and replacing in each intent, a conversion written once for each change, and leaving old specifications as they are.
 
@@ -68,13 +68,13 @@
 
 ### ideal-living-template
 
-<!-- esoi-base: name=03094228 principle=fbe25c63 state_description=c3e0b122 hints_of_measurement=726f80c3 problem_ids=f96a4606 solution_ids=289155a5 parent_ideal_ids=357834a0 -->
+<!-- esoi-base: name=03094228 principle=fbe25c63 state_description=309a018d hints_of_measurement=726f80c3 problem_ids=f96a4606 solution_ids=289155a5 parent_ideal_ids=357834a0 -->
 
 **Name**: Living template
 
 **Principle**: The specification templates evolve with their author's understanding, and a refinement is realized when everything written to the templates follows it. What was already written keeps its meaning through every change.
 
-**State description**: One evening I redraw a single letter of an alphabet I designed, because its old shape was often misread. I change it in one place, on the master sheet on my desk. In the morning I walk through town, and the new stroke is on the bakery sign, on the street names and in the newspaper under my arm. I open a book printed years ago and find the letter redrawn there too, with every word still saying what it said. Last night I also added a new mark, and in the baker's window her sign shows a space left open for it, since only she knows what belongs there. She is chalking it in as I pass.
+**State description**: One evening I redraw a single letter of an alphabet I designed, because its old shape was often misread. I change it in one place, on the master sheet on my desk. In the morning I walk through town, and the new stroke is on the bakery sign, on the street names and in the newspaper under my arm. I open a book printed years ago and find the letter redrawn there too, with every word still saying what it said. Last night I also added a new mark, and in the baker's window her sign shows a space left open for it. She is chalking it in as I pass.
 
 **Hints of measurement**: The time between a refinement to the templates and everything written to them following it declines toward none, and so does the effort each intent spends to follow a change, while the meaning lost from existing specifications through a change stays at none.
 
@@ -92,7 +92,7 @@
 
 ### template-sync
 
-<!-- esoi-base: name=f95b3e7a description=d223f165 purpose=88b0691a approach=141d8767 application_question=cf9f8920 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=29be7e0a knowledge=35cc7c71 tags=7f0bd032 parameters=41aad042 inputs=11a73950 outputs=378d5f3a effects=c061c68e usage_notes=7737be6f problem_ids=f96a4606 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 delegates_to=140bedbf change_driver=f0371d4d -->
+<!-- esoi-base: name=f95b3e7a description=d223f165 purpose=88b0691a approach=141d8767 application_question=cf9f8920 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=29be7e0a knowledge=35cc7c71 tags=7f0bd032 parameters=41aad042 inputs=11a73950 outputs=378d5f3a effects=c061c68e usage_notes=fe93db4d problem_ids=f96a4606 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 delegates_to=140bedbf change_driver=f0371d4d -->
 
 > Chosen now: [Template parser](#template-synctemplate-parser) (it is the one selected and it leads the metric, 17 of 17 cases).
 
@@ -133,7 +133,7 @@
 
 **Effects**: Reports the list of fields as stale when it no longer matches the author's templates.
 
-**Usage notes**: Run `esoi template sync` after the author refines the templates and `esoi fields rename --apply` when a field was renamed or added. Where the author's text cannot be read, specifications are verified against the list last read from it.
+**Usage notes**: Follow the author's templates after each refinement, before specifications are written or verified against them.
 
 **Problem ids**:
 - [prob-template-copies-drift](#prob-template-copies-drift) (Template copies drift)
@@ -159,7 +159,7 @@
 
 **Change driver**: the system's own data model or code
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 

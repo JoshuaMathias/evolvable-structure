@@ -28,7 +28,7 @@ flowchart LR
     s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s2
     s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s4
     s2 -->|"For each part, its group and the solutions it serves; for each solution, the parts that exist for it"| s4
-    s4 -->|"A list of findings, each led by its rule and place with the next action, and an exit code"| s3
+    s4 -->|"Each departure from a rule, with the rule, where it is and what would resolve it"| s3
     s5 -->|"One number from 0 to 1, the score of each quality, the qualities flagged and the worst places of each"| s4
     s6 -->|"The facts stated by what is built and not yet specified, and the specifications written from them"| s0
     s7 -->|"The list of fields for each type of specification, as every tool reads it"| s0
@@ -51,9 +51,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
 | Intent registry: Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network. | `intent-registry` | `esoi.run("intent-registry", '.')` | Specifications beside what is built (`beside_code`) | Specification navigability, Network wholeness |
-| Solution adoption: Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | `esoi.run("library-adoption", '.')` | Adopted by reference (`reference-column`) | Adoption clarity |
-| Purpose map: Place each part of what is built in one group that states the solutions it serves, so that every part is traced to a problem and an ideal. | `ownership-map` | `esoi.run("ownership-map", '.')` | Written list of groups (`component-rows`) | Trace completeness |
-| Structure weighing: Admit each element of structure with the mistake that justifies it, weigh what the structure costs each change against what it prevents, and remove what no longer returns its cost. | `structure-budget` | `esoi.run("structure-budget", '.')` | Written weighing rule (`written-weighing-rule`) | Structure return for cost |
+| Solution adoption: Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | `esoi.run("library-adoption", '.')` | Reference kept on the specification (`reference-column`) | Adoption clarity |
+| Purpose map: Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal. | `ownership-map` | `esoi.run("ownership-map", '.')` | Written list of groups (`component-rows`) | Trace completeness |
+| Structure weighing: Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost. | `structure-budget` | `esoi.run("structure-budget", '.')` | Written weighing rule (`written-weighing-rule`) | Structure return for cost |
 | Structure check: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies. | `structure-check` | `esoi.run("structure-check", '.')` | Whole-intent rule runner (`rule-script`) | Departure detection, Verification time |
 | Division quality: Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst. | `structure-quality` | `esoi.run("structure-quality", 'docs')` | Balanced read-only scorer (`balanced_static`) | Division quality agreement, Metric fit |
 | Fact derivation: Derive into each specification the facts that what is built already states of itself, and leave every written word untouched. | `specify-from-code` | `esoi.run("specify-from-code", '.')` | Declarations derived into specifications (`declarations-and-sync`) | Declaration agreement |
@@ -65,7 +65,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 - Purpose untraceable (`prob-purposeless-oversized-code`): Parts of what is built can no longer be traced to a purpose they serve, and they are kept because what removing them would cost is unknown.
 - Reach of a change unknown (`prob-change-reach-unknown`): When an intent changes, what the change touches among everything specified and built is not known.
-- Reason and result apart (`prob-spec-far-from-code`): Those who work on a part of what is built do not meet the reason for it, and those who specify a reason do not see what fulfills it.
+- Reason and result apart (`prob-spec-far-from-code`): Those who work on a part of what is built do not come across the reason for it, and those who specify a reason do not see what fulfills it.
 - Authorship unknown (`prob-review-not-recorded`): A specification does not say whether its words are its intent owner's or were written on the owner's behalf and not yet confirmed, so words the owner chose are changed as freely as a draft, and a draft is trusted as the owner's.
 - Borrowed solutions restated (`prob-copied-library-solutions`): An intent that builds on solutions defined under another intent restates them as its own, so one solution is specified in two places and the two drift apart.
 - Structure costs more than it returns (`prob-structure-costs-more-than-it-returns`): Every rule, specification and check adds work to each change, and past a point contributors spend more on satisfying the structure than the structure returns to them.
@@ -84,7 +84,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Justified rules (`ideal-rules-earn-their-place`): A rule is a cost paid on every change, and what justifies it is the mistake it prevents. A rule whose mistake can no longer happen has finished its work.
 - Structural integrity (`ideal-structural-integrity`): A structure gives its benefits only while it holds. A departure is least costly to mend at the moment it is made, and a structure known to be sound after every change can be built on without inspection.
 - Well-divided work (`ideal-well-divided-work`): A structure serves change when each part has one purpose, is small enough to be understood whole, and connects to others only through what it declares. The qualities of a good division hold together: gaining one at the expense of another is not improvement.
-- Single statement (`ideal-single-statement`): A fact has one place where it is first true, and every other statement of it is either derived from that place or a chance to disagree with it. Attention spent restating what is already stated is taken from what only a person can say.
+- Consistent facts (`ideal-single-statement`): A fact has one place where it is first true, and every other statement of it is either derived from that place or a chance to disagree with it. Attention spent restating what is already stated is taken from what only a person can say.
 - Living template (`ideal-living-template`): The specification templates evolve with their author's understanding, and a refinement is realized when everything written to the templates follows it. What was already written keeps its meaning through every change.
 
 ## Metrics and their leaders
@@ -118,7 +118,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 - Purpose untraceable (`prob-purposeless-oversized-code`): Parts of what is built can no longer be traced to a purpose they serve, and they are kept because what removing them would cost is unknown.
 - Reach of a change unknown (`prob-change-reach-unknown`): When an intent changes, what the change touches among everything specified and built is not known.
-- Reason and result apart (`prob-spec-far-from-code`): Those who work on a part of what is built do not meet the reason for it, and those who specify a reason do not see what fulfills it.
+- Reason and result apart (`prob-spec-far-from-code`): Those who work on a part of what is built do not come across the reason for it, and those who specify a reason do not see what fulfills it.
 - Authorship unknown (`prob-review-not-recorded`): A specification does not say whether its words are its intent owner's or were written on the owner's behalf and not yet confirmed, so words the owner chose are changed as freely as a draft, and a draft is trusted as the owner's.
 - Borrowed solutions restated (`prob-copied-library-solutions`): An intent that builds on solutions defined under another intent restates them as its own, so one solution is specified in two places and the two drift apart.
 - Structure costs more than it returns (`prob-structure-costs-more-than-it-returns`): Every rule, specification and check adds work to each change, and past a point contributors spend more on satisfying the structure than the structure returns to them.
@@ -138,7 +138,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Justified rules (`ideal-rules-earn-their-place`): A rule is a cost paid on every change, and what justifies it is the mistake it prevents. A rule whose mistake can no longer happen has finished its work.
 - Structural integrity (`ideal-structural-integrity`): A structure gives its benefits only while it holds. A departure is least costly to mend at the moment it is made, and a structure known to be sound after every change can be built on without inspection.
 - Well-divided work (`ideal-well-divided-work`): A structure serves change when each part has one purpose, is small enough to be understood whole, and connects to others only through what it declares. The qualities of a good division hold together: gaining one at the expense of another is not improvement.
-- Single statement (`ideal-single-statement`): A fact has one place where it is first true, and every other statement of it is either derived from that place or a chance to disagree with it. Attention spent restating what is already stated is taken from what only a person can say.
+- Consistent facts (`ideal-single-statement`): A fact has one place where it is first true, and every other statement of it is either derived from that place or a chance to disagree with it. Attention spent restating what is already stated is taken from what only a person can say.
 - Living template (`ideal-living-template`): The specification templates evolve with their author's understanding, and a refinement is realized when everything written to the templates follows it. What was already written keeps its meaning through every change.
 
 ### Solutions
@@ -146,9 +146,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
 | Intent registry: Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network. | `intent-registry` | Specifications beside what is built (`beside_code`) | Specification navigability, Network wholeness |
-| Solution adoption: Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | Adopted by reference (`reference-column`) | Adoption clarity |
-| Purpose map: Place each part of what is built in one group that states the solutions it serves, so that every part is traced to a problem and an ideal. | `ownership-map` | Written list of groups (`component-rows`) | Trace completeness |
-| Structure weighing: Admit each element of structure with the mistake that justifies it, weigh what the structure costs each change against what it prevents, and remove what no longer returns its cost. | `structure-budget` | Written weighing rule (`written-weighing-rule`) | Structure return for cost |
+| Solution adoption: Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | Reference kept on the specification (`reference-column`) | Adoption clarity |
+| Purpose map: Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal. | `ownership-map` | Written list of groups (`component-rows`) | Trace completeness |
+| Structure weighing: Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost. | `structure-budget` | Written weighing rule (`written-weighing-rule`) | Structure return for cost |
 | Structure check: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies. | `structure-check` | Whole-intent rule runner (`rule-script`) | Departure detection, Verification time |
 | Division quality: Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst. | `structure-quality` | Balanced read-only scorer (`balanced_static`) | Division quality agreement, Metric fit |
 | Fact derivation: Derive into each specification the facts that what is built already states of itself, and leave every written word untouched. | `specify-from-code` | Declarations derived into specifications (`declarations-and-sync`) | Declaration agreement |
@@ -161,7 +161,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Specifications in one central folder | `intent-registry:esoi_folder` | [implementations/python/esoi/structure/intent_registry/interface.py::CsvRecords](intent_registry/interface.py) |  |
 | Specifications beside what is built | `intent-registry:beside_code` | [implementations/python/esoi/structure/intent_registry/interface.py::BesideCodeRecords](intent_registry/interface.py) |  |
 | Shared sheet as source | `intent-registry:sheet-as-source` |  |  |
-| Adopted by reference | `library-adoption:reference-column` | [implementations/python/esoi/structure/library_adoption/interface.py::ReferenceColumn](library_adoption/interface.py) |  |
+| Reference kept on the specification | `library-adoption:reference-column` | [implementations/python/esoi/structure/library_adoption/interface.py::ReferenceColumn](library_adoption/interface.py) |  |
 | Written list of groups | `ownership-map:component-rows` | [implementations/python/esoi/structure/ownership_map/interface.py::ComponentRows](ownership_map/interface.py) |  |
 | Purpose inferred from dependence and declarations | `ownership-map:inferred-from-imports` |  |  |
 | Written weighing rule | `structure-budget:written-weighing-rule` | [implementations/python/esoi/structure/structure_budget/interface.py::WrittenWeighingRule](structure_budget/interface.py) |  |

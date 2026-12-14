@@ -8,7 +8,7 @@
 
 ### prob-remote-copy-drifts
 
-<!-- esoi-base: name=e58a24e1 description=b0e58e90 who_has_it=c4981a86 significance=d66e993b impediment=f1154304 constraints=5bfb2b38 workarounds=5748a324 solution_ids=c1105401 ideal_ids=6f96074a parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=e58a24e1 description=b0e58e90 who_has_it=c4981a86 significance=d66e993b impediment=f1154304 constraints=e0b5ba5f workarounds=5748a324 solution_ids=c1105401 ideal_ids=6f96074a parent_problem_ids=4013cee1 -->
 
 **Name**: Copies of a specification drift apart
 
@@ -20,7 +20,7 @@
 
 **Impediment**: Each system holds a specification in its own form, with its own identifiers and fewer or different fields, and changes are made in both between the moments they are compared.
 
-**Constraints**: Lose no correction and no text that either side wrote. Leave everyone who carries out the intent acting on one version. Serve any system people work in, with nothing particular to one of them built into what serves them all.
+**Constraints**: Lose no correction and no text that either side wrote. Leave everyone who carries out the intent acting on one version. Serve any system people work in.
 
 **Workarounds**: Copying text between systems by hand, a copy that people are asked not to edit, and comments carried back by whoever remembers.
 
@@ -39,13 +39,13 @@
 
 ### remote-copy-sync
 
-<!-- esoi-base: name=a81e8ead description=144beb5c purpose=77070e14 approach=e84c1824 application_question=a959d6bf out_of_scope=b66993af measures_of_success=5fc50f5c milestones=7176a1dc knowledge=09438018 parameters=e7a51fbd inputs=0833e3b1 outputs=ea528d6a effects=587d489d usage_notes=d82c1b28 problem_ids=afba5eff ideal_ids=6f96074a metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e delegates_to=841740c4 change_driver=bf22eee9 -->
+<!-- esoi-base: name=a81e8ead description=7af0495d purpose=77070e14 approach=e84c1824 application_question=a959d6bf out_of_scope=b66993af measures_of_success=5fc50f5c milestones=7176a1dc knowledge=09438018 parameters=e7a51fbd inputs=0833e3b1 outputs=ea528d6a effects=587d489d usage_notes=d82c1b28 problem_ids=afba5eff ideal_ids=6f96074a metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e delegates_to=841740c4 change_driver=bf22eee9 -->
 
 > Chosen now: [Two-way sync through an adapter](#remote-copy-syncadapter_sync) (it is the one selected).
 
 **Name**: Remote copy sync
 
-**Description**: People correct an intent where they already work, which is often not where its specification is kept. A copy of the specification lives in the system people use, and the two are kept in step, so a correction made there reaches the source of truth and a change made at the source reaches them. Nothing either side wrote is lost: where both changed the same text, both versions stay in view until a person has seen them. What is particular to the other system stays with that system, so any system people work in can be served.
+**Description**: People correct an intent where they already work, which is often not where its specification is kept. A copy of the specification lives in the system people use, and the two are kept in step, so a correction made there reaches the source of truth and a change made at the source reaches them. Nothing either side wrote is lost: where both changed the same text, both versions stay in view until the conflict is resolved. What is particular to the other system stays with that system, so any system people work in can be served.
 
 **Purpose**: Let people correct an intent specification in the system where they already work.
 
@@ -101,7 +101,7 @@
 
 **Change driver**: the other system's data model or interface
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 

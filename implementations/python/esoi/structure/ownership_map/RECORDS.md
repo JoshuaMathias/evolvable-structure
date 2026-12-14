@@ -8,17 +8,17 @@
 
 ### ownership-map
 
-<!-- esoi-base: name=af922140 description=b737f994 purpose=a5be1ece approach=a64589eb application_question=e75d60b9 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=b613885e knowledge=abe4aeba tags=7f0bd032 parameters=817c9d79 inputs=0a864f53 outputs=ce806928 effects=903ea500 usage_notes=738526a4 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 delegates_to=841740c4 change_driver=f0371d4d ideal_ids_limitations=77a57f11 -->
+<!-- esoi-base: name=af922140 description=2165d197 purpose=a5be1ece approach=73d94c6d application_question=e75d60b9 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=b613885e knowledge=20a2ccd1 tags=7f0bd032 parameters=27b528ca inputs=0a864f53 outputs=ce806928 effects=903ea500 usage_notes=738526a4 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 delegates_to=841740c4 change_driver=f0371d4d ideal_ids_limitations=77a57f11 -->
 
 > Chosen now: [Written list of groups](#ownership-mapcomponent-rows) (it is the one selected and it leads the metric, 16 of 16 cases).
 
 **Name**: Purpose map
 
-**Description**: Everything that exists under an intent serves a solution, and says which. Each part of what is built belongs to one named group, and each group states the solutions it serves, so any part leads to the problems and ideals that justify it. A part that leads nowhere is evident at once and can be removed as a routine decision, without fear of what it might have been for. The same trace runs the other way: from a solution to everything that exists for it, which is what must be understood, and what may be affected, when that solution changes.
+**Description**: Everything that exists under an intent serves a solution, and says which. Each part of what is built is tied to the solutions it serves, and each group states the solutions it serves, so any part leads to the problems and ideals that justify it. A part that leads nowhere is evident at once and can be removed as a routine decision, without fear of what it might have been for. The same trace runs the other way: from a solution to everything that exists for it, which is what must be understood, and what may be affected, when that solution changes.
 
 **Purpose**: Give every part of what is built a known purpose.
 
-**Approach**: Place each part of what is built in one group that states the solutions it serves, so that every part is traced to a problem and an ideal.
+**Approach**: Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal.
 
 **Application question**: How will each part of what you build be traced to the solution it serves?
 
@@ -34,13 +34,11 @@
 
 **Knowledge**:
 - The link from a need to what fulfills it is rarely recovered after the work is done, so a part is given its purpose in the change that makes it. *(evidence; Gotel and Finkelstein, An Analysis of the Requirements Traceability Problem, 1994)* <!-- k-ownership-map-1 -->
-- k-ownership-map-2 *()* <!-- k-ownership-map-2 -->
-- k-ownership-map-3 *()* <!-- k-ownership-map-3 -->
 - Everything implemented falls under a solution. *(assumption; Chosen by the author; principle 2 in the skill (comprehensiveness))* <!-- k-ownership-map-4 -->
 
 **Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
-**Parameters**: Which parts count as built, and the groups they may belong to.
+**Parameters**: Which parts count as built.
 
 **Inputs**: The parts of what is built, and the groups that state which solutions they serve.
 
@@ -78,7 +76,7 @@
 
 **Change driver**: the system's own data model or code
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
@@ -111,7 +109,7 @@
 
 ### ownership-map:inferred-from-imports
 
-<!-- esoi-base: solution_id=d453eae8 name=341f252f description=f5b4feb3 advantages=dc37ebb7 disadvantages=8cb04534 -->
+<!-- esoi-base: solution_id=d453eae8 name=341f252f description=f5b4feb3 advantages=10e36a43 disadvantages=8cb04534 -->
 
 **Solution id**: [ownership-map](#ownership-map) (Purpose map)
 
@@ -119,7 +117,7 @@
 
 **Description**: The solution each part serves is inferred from what the part declares about itself and from what depends on it, and only the parts that nothing declares or depends on are assigned by hand.
 
-**Advantages**: Because the trace follows the dependencies that already exist, almost nothing is kept by hand and a moved part keeps its purpose. The trace cannot fall behind what is built.
+**Advantages**: Because the trace follows the dependencies that already exist, almost nothing is kept by hand and a moved part keeps its purpose. The trace falls behind only for the parts assigned by hand.
 
 **Disadvantages**: An inference can be wrong without anyone noticing, since no one stated what was meant. Parts that nothing depends on, such as documents and data, still need assigning. A part reached from several solutions has no single evident purpose.
 

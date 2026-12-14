@@ -62,13 +62,13 @@
 
 ### structure-quality
 
-<!-- esoi-base: name=90bd693f description=aee0a280 purpose=9f5d6ccb approach=903f3e5d application_question=b27ffb6f out_of_scope=d1234aeb measures_of_success=78967d9b milestones=fb56ceaa knowledge=77d209aa tags=f1cb5154 parameters=a6be9b2f inputs=d9146690 outputs=5d7e867f effects=4c76cd79 usage_notes=0c929e85 problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=72b3ed85 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 delegates_to=a5ee610b -->
+<!-- esoi-base: name=90bd693f description=a04ed0bd purpose=9f5d6ccb approach=903f3e5d application_question=b27ffb6f out_of_scope=d1234aeb measures_of_success=78967d9b milestones=fb56ceaa knowledge=4c1c5660 tags=f1cb5154 parameters=a6be9b2f inputs=d9146690 outputs=5d7e867f effects=4c76cd79 usage_notes=4097fd92 problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=72b3ed85 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 delegates_to=a5ee610b -->
 
 > Chosen now: [Balanced read-only scorer](#structure-qualitybalanced_static) (it is the one selected and it leads the metric, 49 of 49 cases).
 
 **Name**: Division quality
 
-**Description**: How well a structure divides its work decides how easily it can change, and that quality is rarely seen, since it lies between parts where no single change shows it. The division is measured as one number, by qualities and weights fixed before any structure is scored: whether each part has one purpose, can be understood whole, connects to others only through what it declares, repeats nothing, and keeps what the structure did for those who depend on it. With the number come the places where the division is worst, so the next improvement is clear without instruction. A change to the division is then an alternative structure like any other, compared before and after, and those who shape the structure keep it only if the number holds or rises. A measure that weighs the qualities together shows a gain in one at the expense of another for what it is.
+**Description**: How well a structure divides its work decides how easily it can change, and that quality is rarely seen, since it lies between parts where no single change shows it. The division is measured as one number, by qualities and weights fixed before any structure is scored: whether each part has one purpose, can be understood whole, connects to others only through what it declares, repeats nothing, and keeps what the structure did for those who depend on it. With the number come the places where the division is worst, so the next improvement is clear without instruction. A change to the division is then an alternative structure like any other, compared before and after, and those who shape the structure see whether the number holds or rises. A measure that weighs the qualities together shows a gain in one at the expense of another for what it is.
 
 **Purpose**: Show those who shape a structure how well it divides its work, and where to improve it next.
 
@@ -90,9 +90,7 @@
 - A part is easiest to change when it hides much behind a small interface, and a part that only passes work on adds an interface and hides little. *(perspective; Deep modules: Ousterhout, A Philosophy of Software Design, 2018)* <!-- k-structure-quality-1 -->
 - A division is judged by what each part hides from the others, since that decides what can change independently. *(theory; Parnas, On the Criteria To Be Used in Decomposing Systems into Modules, 1972)* <!-- k-structure-quality-2 -->
 - What many parts depend on should itself depend on little, and parts should not depend on each other in a cycle. *(theory; Stable and acyclic dependencies: Martin, Agile Software Development: Principles, Patterns, and Practices, 2002)* <!-- k-structure-quality-3 -->
-- k-structure-quality-4 *()* <!-- k-structure-quality-4 -->
 - Parts that repeatedly change together are coupled, whether or not either refers to the other. *(evidence; Logical coupling: Gall, Hajek and Jazayeri, Detection of Logical Coupling Based on Product Release History, 1998)* <!-- k-structure-quality-5 -->
-- k-structure-quality-6 *()* <!-- k-structure-quality-6 -->
 - A measure used as a target is gamed along whatever it leaves out, so the qualities are weighed into one number and each known way of gaming one is kept as a case. *(theory; Goodhart 1975; Campbell 1979)* <!-- k-structure-quality-7 -->
 - How well a division fits its subject, and whether two solutions are in truth one, can be judged from meaning and not from form. *(assumption; Chosen for a scorer that reads meaning; untested until such a scorer is run)* <!-- k-structure-quality-8 -->
 - Judging a structure by size alone missed most of the known kinds of fault that a measure of all the qualities saw. *(evidence; result:score_structure_quality/file_size_only@2026-11-07)* <!-- k-structure-quality-9 -->
@@ -107,7 +105,7 @@
 
 **Effects**: None: It reads and reports.
 
-**Usage notes**: Run `esoi structure-quality [--stage 1|2] [path]` before a restructuring and `esoi structure-quality --compare <before> <after>` after it. An intent that builds on this measure tightens limits and adds cases of its own, and keeps no copy of the scorer.
+**Usage notes**: Score a structure before and after reshaping it, and compare the two.
 
 **Problem ids**:
 - [prob-scope-and-modularity-drift](#prob-scope-and-modularity-drift) (Scope and modularity drift)
@@ -133,7 +131,7 @@
 **Delegates to**:
 - [structure-check](../structure_check/RECORDS.md#structure-check) (Structure check)
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
 > Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
 
@@ -163,13 +161,13 @@
 
 ### structure-quality:file_size_only
 
-<!-- esoi-base: solution_id=528efada name=e8ee9bb6 description=a144933a advantages=b8bbeae8 disadvantages=858bad48 artifacts=a756ff54 -->
+<!-- esoi-base: solution_id=528efada name=e8ee9bb6 description=65aa1712 advantages=b8bbeae8 disadvantages=858bad48 artifacts=a756ff54 -->
 
 **Solution id**: [structure-quality](#structure-quality) (Division quality)
 
 **Name**: Size only
 
-**Description**: The structure is read as it stands and scored on size alone: whether each part, and each group of parts, stays within a budget fixed beforehand.
+**Description**: The structure is read as it stands and scored on one quality, size, which is given the whole weight beforehand: whether each part, and each group of parts, stays within a budget fixed beforehand.
 
 **Advantages**: Because size is the one quality nearly every tool already measures, it needs nothing new and is understood by everyone at once.
 
@@ -182,7 +180,7 @@
 
 ### structure-quality:expert_review
 
-<!-- esoi-base: solution_id=528efada name=659da0fc description=94f95155 advantages=2381b4b9 disadvantages=598a225d artifacts=284e0c9c -->
+<!-- esoi-base: solution_id=528efada name=659da0fc description=94f95155 advantages=2381b4b9 disadvantages=e9d41dfc artifacts=284e0c9c -->
 
 **Solution id**: [structure-quality](#structure-quality) (Division quality)
 
@@ -192,7 +190,7 @@
 
 **Advantages**: Because it judges meaning, it can see what form does not show: whether the division fits its subject, and whether two solutions are in truth one.
 
-**Disadvantages**: Each review costs money and time, so it is run on a small sample before a larger one, and two reviews of the same structure can differ, so before and after are harder to compare. It reads an outline, so it can be wrong about what a part does.
+**Disadvantages**: Each review costs money and time, and two reviews of the same structure can differ, so before and after are harder to compare. It reads an outline, so it can be wrong about what a part does.
 
 **Artifacts**:
 - [implementations/python/esoi/structure/structure_quality/interface.py::ExpertScopingReview](interface.py) | the entry that reviews a project's outline

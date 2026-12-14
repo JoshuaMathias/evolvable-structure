@@ -89,13 +89,13 @@
 
 ### ideal-rules-earn-their-place
 
-<!-- esoi-base: name=b0d467b4 principle=1138f2c1 state_description=a612daf2 hints_of_measurement=e7ace8d0 problem_ids=e224bda9 solution_ids=4df95d9c parent_ideal_ids=7c87f20e -->
+<!-- esoi-base: name=b0d467b4 principle=1138f2c1 state_description=383d561d hints_of_measurement=e7ace8d0 problem_ids=e224bda9 solution_ids=4df95d9c parent_ideal_ids=7c87f20e -->
 
 **Name**: Justified rules
 
 **Principle**: A rule is a cost paid on every change, and what justifies it is the mistake it prevents. A rule whose mistake can no longer happen has finished its work.
 
-**State description**: I drive a coast road where every sign makes sense to me. Below each one a small plate tells what happened here: the bend where a truck went over, the crossing where the fog gathers. I slow down gladly, because I know what I am being spared. Around the next headland I pass a bare post. The narrow tunnel it warned of was widened years ago, and someone took the sign down. There are few signs on this road, and I read every one of them.
+**State description**: I drive a coast road where every sign makes sense to me. Below each one a small plate tells what happened here: the bend where a truck went over, the crossing where the fog gathers. I slow down. Around the next headland I pass a bare post. The narrow tunnel it warned of was widened years ago, and someone took the sign down. There are few signs on this road, and I read every one of them.
 
 **Hints of measurement**: The share of rules that state the mistake they prevent approaches one, and the time a rule remains in force after its mistake can no longer happen declines toward none, while mistakes that return after a rule is removed stay at none.
 
@@ -112,7 +112,7 @@
 
 ### structure-budget
 
-<!-- esoi-base: name=c592e751 description=aeb373da purpose=e37f5baf approach=5f322234 application_question=12a3ea41 out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=3b039923 knowledge=38aa1982 parameters=903ea500 inputs=0c4b1a00 outputs=0a0a8b0c effects=903ea500 usage_notes=382fbf69 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba delegates_to=a5ee610b change_driver=f0371d4d -->
+<!-- esoi-base: name=c592e751 description=aeb373da purpose=e37f5baf approach=f5d8ef84 application_question=12a3ea41 out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=3b039923 knowledge=38aa1982 parameters=903ea500 inputs=0c4b1a00 outputs=0a0a8b0c effects=903ea500 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba delegates_to=a5ee610b change_driver=f0371d4d -->
 
 > Chosen now: [Written weighing rule](#structure-budgetwritten-weighing-rule) (it is the one selected).
 
@@ -122,7 +122,7 @@
 
 **Purpose**: Keep a structure worth more than it costs those who contribute to it.
 
-**Approach**: Admit each element of structure with the mistake that justifies it, weigh what the structure costs each change against what it prevents, and remove what no longer returns its cost.
+**Approach**: Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost.
 
 **Application question**: How will you know that each element of your structure returns more than it costs?
 
@@ -151,8 +151,6 @@
 
 **Effects**: None.
 
-**Usage notes**: `esoi.run("structure-budget", ".")` returns the count of rules and exceptions a structure carries now, which is as far as the selected implementation reports, and `esoi check` shows how that count moved since an earlier state. Weigh a new element by docs/explanation/when-to-create-a-sub-intent.md before admitting it.
-
 **Problem ids**:
 - [prob-structure-costs-more-than-it-returns](#prob-structure-costs-more-than-it-returns) (Structure costs more than it returns)
 - [prob-rules-unjustified](#prob-rules-unjustified) (Rules unjustified)
@@ -179,9 +177,9 @@
 
 **Change driver**: the system's own data model or code
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
