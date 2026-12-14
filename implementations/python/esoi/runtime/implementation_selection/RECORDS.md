@@ -8,7 +8,7 @@
 
 ### prob-selection-default-kept-twice
 
-<!-- esoi-base: name=f7c96bb1 description=56eeb8db who_has_it=9b9ba71c significance=427f8f0b impediment=8ca6a7d8 constraints=82009261 workarounds=c39c9add solution_ids=88d8e555 ideal_ids=161e6357 -->
+<!-- esoi-base: name=f7c96bb1 description=56eeb8db who_has_it=9b9ba71c significance=162dc1df impediment=8ca6a7d8 constraints=82009261 workarounds=c39c9add solution_ids=88d8e555 ideal_ids=161e6357 -->
 
 **Name**: Decision and use diverge
 
@@ -16,7 +16,7 @@
 
 **Who has it**: Those who decide which implementation is best, and those who depend on the solution.
 
-**Significance**: On one extreme, a better implementation is selected while the earlier one keeps being used, so an improvement appears delivered while those who depend on the solution go without it; on the other extreme, what is used is not what was measured, so its results describe something else.
+**Significance**: On one extreme, each place of use keeps its own copy of the decision, so a better implementation is selected while the earlier one keeps being used, and what runs is not what was measured; on the other extreme, every use is held to the one decision, and a context it doesn't suit is served poorly or departs from it unseen.
 
 **Impediment**: A solution is used in other systems and at other times than where its implementations are compared, and each place that must know the decision tends to keep its own copy of it.
 
@@ -36,19 +36,19 @@
 
 ### implementation-selection
 
-<!-- esoi-base: name=c206ae29 description=88a286b3 purpose=954dd8da approach=a1d9761a application_question=88d26b9a out_of_scope=bf8d7b54 measures_of_success=d1ba3bd2 milestones=78b6350b knowledge=6ce27cd0 tags=51a91ab8 parameters=9b68003a inputs=088942ea outputs=7fcf888b effects=4ca9fd29 usage_notes=30254837 problem_ids=02919e31 ideal_ids=610210ab metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=7683dbe6 selected=35e2c3de parent_problem_ids=8a205962 parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 delegates_to=d5f90c94 change_driver=82edf9a2 ideal_ids_limitations=9241f529 -->
+<!-- esoi-base: name=c206ae29 description=1bc40c59 purpose=93bd9a69 approach=a1d9761a application_question=94b82988 out_of_scope=bf8d7b54 measures_of_success=d1ba3bd2 milestones=5ae6b9f6 knowledge=d562a1b3 tags=51a91ab8 parameters=e88ace44 inputs=088942ea outputs=7fcf888b effects=88c123fa usage_notes=ae0a011f problem_ids=02919e31 ideal_ids=610210ab metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 delegates_to=d5f90c94 change_driver=82edf9a2 ideal_ids_limitations=953e6661 -->
 
 > Chosen now: [Declarations in code](#implementation-selectiondeclarations) (it is the one selected). The metric's leader is `live_selector`.
 
 **Name**: Contextual selection
 
-**Description**: Those who depend on a solution benefit from its best implementation only when it is what they are served each time they use it. A use states the solution it needs and nothing of how the solution is carried out, so the implementation selected as best serves every use by default, and a newly selected one takes effect without any dependent changing. What is best can differ with the situation: a single use, a scope of work, an environment or a deployment may each name the implementation that suits it, the most specific choice prevails, and every use can be explained by the choice that served it. The default is held in one place, the solution's own specification, so what is used can't drift from what was decided. A choice that names no known implementation fails at once and names the valid choices, and nothing else is ever served in its place. An alternative becomes available by being declared where it is defined, so making a part replaceable costs one statement.
+**Description**: Those who depend on a solution benefit from its best implementation only when it is what they are served each time they use it. A use states the solution it needs and nothing of how the solution is carried out, so the implementation selected as best serves every use by default, and a newly selected one takes effect without any dependent changing. What is best can differ with the situation: a single use, a scope of work, an environment or a deployment may each name the implementation that suits it, the most specific choice prevails, and every use can be explained by the choice that served it. The default is held in one place, the solution's own specification, so what is used can't drift from what was decided. A choice that names no known implementation fails at once and names the valid choices.
 
-**Purpose**: Serve every use of a solution with the implementation that is best for its context.
+**Purpose**: Serve every use of a solution with the implementation decided as best for its context.
 
 **Approach**: Resolve each use of a solution to the most specific choice that applies to its context, default to the implementation the solution's metric selected, and refuse a choice that names no known implementation.
 
-**Application question**: What determines which implementation serves a given use of your solution?
+**Application question**: Where does each use of your solution learn which implementation serves it?
 
 **Out of scope**: Deciding which implementation is best; this solution serves what was decided, whether by a metric or by an explicit choice for a context. It's also not a place for logic about alternatives: a use never branches on which implementation it receives.
 
@@ -59,26 +59,25 @@
 2. In one system in real operation, a newly selected implementation serves every use with no dependent changed, and a context that names its own choice is served that choice, where the best available baseline way of choosing requires dependents to change.
 3. Across three diverse systems in real operation, one of them built on another, every kind of choice is changed at least once and every use is served as decided or fails evidently.
 4. Through thirty consecutive changes of selection in real operation, across every system known to use it, no use is found to have been served an implementation other than the one decided for its context.
-5. For every context of one system in real operation that has results enough to tell implementations apart, the implementation served is the one the solution's metric shows best for that context, with no choice named by a person.
 
 **Knowledge**:
 - What reaches a part only through a port can have the adapter behind that port replaced without the part changing, so a use names the solution and never an implementation. *(perspective; Ports and adapters: Cockburn, Hexagonal Architecture, 2005)* <!-- k-implementation-selection-1 -->
 - Configuration kept apart from code lets one build serve every deployment, so a choice for a context is a setting of that context and never a change to code. *(perspective; Wiggins, The Twelve-Factor App, 2011)* <!-- k-implementation-selection-2 -->
 - A fact held in two places comes to disagree with itself, so the default is held once, in the solution's specification. *(perspective; Don't repeat yourself: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-implementation-selection-3 -->
-- An error that passes silently is found later and farther from its cause, so a choice that names no known implementation is refused and nothing is served in its place. *(perspective; Peters, The Zen of Python (PEP 20), 2004)* <!-- k-implementation-selection-4 -->
+- A failure made evident where it occurs is found sooner and nearer its cause than one that passes silently, so a choice that names no known implementation is refused and nothing is served in its place. *(perspective; Shore, Fail Fast, IEEE Software, 2004)* <!-- k-implementation-selection-4 -->
 - Those who depend on a solution use, by default, the implementation with the best result on its authoritative metric. *(assumption; Chosen by the author; principle 4 in the skill)* <!-- k-implementation-selection-5 -->
 
 **Tags**: [{"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters**: A solution id; optionally an implementation name for one use (`using=`), for a scope of work (`override`), for an environment (`ESOI_SELECT_<SOLUTION_ID>`) or for a deployment (`[selection]` in the configuration). A name may carry parameters as a variant (`name@key=value`).
+**Parameters**: A solution; optionally a choice of implementation for one use, for a scope of work, for an environment or for a deployment. A choice may name an implementation together with settings for it.
 
 **Inputs**: A use of a solution, the context of that use, and the implementation selected in the solution's specification
 
 **Outputs**: The implementation that serves the use, and the choice that led to it
 
-**Effects**: Loads the chosen implementation when it is first used; writes nothing.
+**Effects**: None beyond serving the use; nothing is written.
 
-**Usage notes**: Declare the interface with `@solution` and each alternative with `@implementation`, then call the interface. `esoi select SOLUTION` shows which implementation serves now and which choice led to it. Let the solution's metric decide the default, and state any other choice in the narrowest context that needs it. See docs/how-to/declare-a-solutions-interface.md.
+**Usage notes**: Let the solution's metric decide the default, and state any other choice in the narrowest context that needs it, with its reason.
 
 **Problem ids**:
 - [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Contributions stay local)
@@ -87,7 +86,7 @@
 
 **Ideal ids**:
 - [ideal-effortless-substitution](../../RECORDS.md#ideal-effortless-substitution) (Scaled impact)
-  - **Limitations**: How many depend on a solution, and how much each gains, are outside the measurement, which observes whether each use is served as decided.
+  - **Limitations**: How many depend on a solution, how much each gains, and the effort of making a part replaceable are outside the measurement, which observes whether each use is served as decided.
 - [ideal-metric-chosen-defaults](../../optimization/RECORDS.md#ideal-metric-chosen-defaults) (Humble selection)
   - **Limitations**: Whether the default was in fact chosen by a metric is outside the measurement, which begins once a default is decided.
 - [ideal-best-available-implementation](../../optimization/RECORDS.md#ideal-best-available-implementation) (Realized improvement)
@@ -100,15 +99,13 @@
 
 **Implementations**:
 - [declarations](#implementation-selectiondeclarations) (Declarations in code)
-- [select](#implementation-selectionselect) (Selection table)
 - [entry-point-plugins](#implementation-selectionentry-point-plugins) (Installed plugins)
-- [metric-per-context](#implementation-selectionmetric-per-context) (Selection by each context's results)
+- [metric-per-context](#implementation-selectionmetric-per-context) (Defaults per context)
 
 **Selected**: [declarations](#implementation-selectiondeclarations) (Declarations in code)
 
 **Parent problem ids**:
 - [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Contributions stay local)
-- [prob-best-alternative-unknown](../../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
 **Parent ideal ids**:
 - [ideal-effortless-substitution](../../RECORDS.md#ideal-effortless-substitution) (Scaled impact)
@@ -129,75 +126,60 @@
 
 ### implementation-selection:declarations
 
-<!-- esoi-base: solution_id=88d8e555 name=52aa6b2d description=3791e86b advantages=db722df2 disadvantages=72a41bbb artifacts=a37c8134 -->
+<!-- esoi-base: solution_id=88d8e555 name=52aa6b2d description=2fd03e09 advantages=70b3514f disadvantages=fe22b9c2 artifacts=22bae60d uses_solution_ids=841740c4 -->
 
 **Solution id**: [implementation-selection](#implementation-selection) (Contextual selection)
 
 **Name**: Declarations in code
 
-**Description**: Each alternative is declared beside its own code, and the interface is declared once with the solution it stands for; a use is a call to that interface. One ordered set of layers resolves each use: a name given for the single use, a choice held for a scope of work, a setting of the environment, a setting of the deployment, and last the implementation selected in the solution's specification, read when the use happens. The chosen implementation is loaded only when first used, so what an unused alternative requires is never needed. A name the solution doesn't list is refused with the valid names. The same implementation with other parameters is a named variant, chosen like any other. A system that must hold still pins the selections it runs with, sees with evidence what a newer selection would change, and moves when its owner chooses.
+**Description**: Each alternative is declared beside its own code, and the interface is declared once with the solution it stands for; a use is a call to that interface. The implementation is composed of two parts. A table of each solution's implementations by name, kept as plain data that the declarations fill, turns a name into its implementation and reads nothing from its surroundings. An ordered set of layers gives the table the name for each use: a name given for the single use, a choice held for a scope of work, a setting of the environment, a setting of the deployment, and last the implementation selected in the solution's specification, read from Intent registry when the use happens. The chosen implementation is loaded only when first used, so what an unused alternative requires is never needed. A name the solution doesn't list is refused with the valid names. A name may carry settings for its implementation, and the same implementation with other settings is then one more alternative, chosen like any other. A system that must hold still pins the selections it runs with, and a newer selection waits until its owner moves the pin.
 
-**Advantages**: Because alternatives are declared where they are defined, there is no separate list to keep in step with the code, and making a part replaceable costs one statement. Because the default is read from the solution's specification at the moment of use, a newly selected implementation serves every use without a change to anything that depends on it. Because each layer is explicit, any use can be explained: which implementation served it and which layer chose it.
+**Advantages**: Because alternatives are declared where they are defined, there is no separate list to keep in step with the code. Because the default is read from the solution's specification at the moment of use, a newly selected implementation serves every use without a change to anything that depends on it. Because each layer is explicit, any use can be explained: which implementation served it and which layer chose it. Because the table reads nothing from its surroundings, the same name always gives the same implementation, which keeps it simple to test.
 
-**Disadvantages**: Whatever uses it depends on the library while running. Which implementation runs can't be known from reading the calling code alone; it has to be asked. It serves only what is written in Python, and reading the default at the moment of use requires the specifications, or a snapshot of them, to be shipped with the system.
+**Disadvantages**: Whatever uses it can't run without the library. Which implementation runs can't be known from reading the calling code; the library has to be asked. It serves only what is written in Python, and reading the default at the moment of use requires the specifications, or a snapshot of them, to be shipped with the system.
 
 **Artifacts**:
 - [implementations/python/esoi/runtime/implementation_selection/interface.py::Declarations](interface.py)
 - [implementations/python/esoi/runtime/implementation_selection/declare.py](declare.py) | the declarations, and the layers that resolve a use
+- [implementations/python/esoi/runtime/implementation_selection/select.py](select.py) | the table of implementations by name, which also serves alone where a caller passes it the choice
 - $ esoi select SOLUTION | shows which implementation serves now and which layer chose it
-- $ esoi lock | pins the selections in use and shows what a newer selection would change
+- $ esoi lock | pins the selections in use and lists what has been selected since
 - [docs/how-to/](../../../../../docs/how-to) | how an interface and its alternatives are declared (declare-a-solutions-interface), and how a system holds still and moves on its own schedule (pin-selections-for-production)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids**:
+- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### implementation-selection:entry-point-plugins
 
-<!-- esoi-base: solution_id=88d8e555 name=d6ee4272 description=9022209c advantages=a945841c disadvantages=c645fc82 -->
+<!-- esoi-base: solution_id=88d8e555 name=d6ee4272 description=0f4d9beb advantages=a945841c disadvantages=1eec26ff -->
 
 **Solution id**: [implementation-selection](#implementation-selection) (Contextual selection)
 
 **Name**: Installed plugins
 
-**Description**: Each alternative announces itself through the packaging system when it is installed, and a use is served from whichever alternatives the environment holds, by name or by a default. Anyone can contribute an alternative as a separate package, with no change to the solution or to the other alternatives.
+**Description**: Each alternative announces itself through the packaging system when it is installed, so anyone can contribute one as a separate package, with no change to the solution or to the other alternatives. A use is served the choice named for it or for its environment, and otherwise the default in the solution's specification; a name that isn't installed is refused with the names that are.
 
 **Advantages**: Because an alternative is found by being installed, those outside the solution's owners can contribute one without touching what exists.
 
-**Disadvantages**: What can be served depends on what happens to be installed, so one system can behave differently in two environments with no choice on file to explain why. The solution's specification can't list every alternative, so not all of them are compared on its metric before one is served.
+**Disadvantages**: What can be served depends on what happens to be installed, so one system can behave differently in two environments with no choice on file to explain why, and a default that isn't installed can't serve. The solution's specification can't list every alternative, so not all of them are compared on its metric before one is served.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
-### implementation-selection:select
-
-<!-- esoi-base: solution_id=88d8e555 name=16eeca52 description=92ebdd47 advantages=c80c89a6 disadvantages=11d49fef artifacts=07d9be0b -->
-
-**Solution id**: [implementation-selection](#implementation-selection) (Contextual selection)
-
-**Name**: Selection table
-
-**Description**: A table kept as plain data lists each solution's implementations and its default. A use passes the table the solution and, where it differs from the default, a name or a set of overrides, and receives the implementation, loaded only then. The table reads nothing from its surroundings: whatever calls it decides the choice and passes it in. An implementation can be added to the table while the system runs.
-
-**Advantages**: Because the table is plain data that reads nothing from its surroundings, the same inputs always resolve to the same implementation, which makes it simple to test and to reason about. It needs none of the solution's specifications where the system runs.
-
-**Disadvantages**: The table is a second list of the implementations and of the default, which has to be kept in step with the code and with what the solution's metric selected. It doesn't adapt to context by itself: each caller has to carry the choice to it.
-
-**Artifacts**:
-- [implementations/python/esoi/runtime/implementation_selection/select.py](select.py)
-
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
-
 ### implementation-selection:metric-per-context
 
-<!-- esoi-base: solution_id=88d8e555 name=7500f06d description=958c3de7 advantages=0ee18099 disadvantages=3f2a5bd6 -->
+<!-- esoi-base: solution_id=88d8e555 name=078d4ace description=4157a223 advantages=3ab141ec disadvantages=4a0de4d5 -->
 
 **Solution id**: [implementation-selection](#implementation-selection) (Contextual selection)
 
-**Name**: Selection by each context's results
+**Name**: Defaults per context
 
-**Description**: Each result of a solution's metric is kept with the context of the case that produced it, and a use is served the implementation whose results are best among cases of its own context. Where a context has too few results to tell implementations apart, the use is served the implementation that is best overall. No one names a choice for a context; the choice follows the evidence of that context.
+**Description**: The solution's specification holds, beside its default, the implementation decided for each context its metric's cases distinguish, and lists the alternatives. Each use states its context and is served the implementation decided for that context, or the default where the context has none; a name the specification doesn't list is refused with the valid names. No choice is a setting kept by those who use the solution: every difference between contexts is held where the default is held.
 
-**Advantages**: Because the choice for each context follows the metric, what is best for a situation is used there without anyone having to know it or state it.
+**Advantages**: Because every choice for a context is held with the solution's default, no dependent keeps a choice that can outlive its reason, and what is decided for a situation serves there without anyone who uses the solution having to know it.
 
-**Disadvantages**: It needs results enough within each context to tell implementations apart, so a rare context is served the overall choice. Each use has to state its context, and two contexts can be served differently with only the results to explain why.
+**Disadvantages**: A context the metric's cases never distinguished can't be given its own choice, so an unusual situation is served the default until cases exist for it. Each use has to state its context in terms the specification knows. A choice can't be tried in one place before it is decided for every use of that context.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -205,7 +187,7 @@
 
 ### metric-resolution-correctness
 
-<!-- esoi-base: name=1a518fc7 purpose=8effd82d record=296947ff limitations=9669b088 cascading_conditionals=3fb7318f solution_ids=88d8e555 command=38a0e364 parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=22b2cb8e cascading_conditionals_pass=0a9be693 cascading_conditionals_when=4153a703 expiration=b9d36fbe -->
+<!-- esoi-base: name=1a518fc7 purpose=8effd82d record=296947ff limitations=9669b088 cascading_conditionals=3fb7318f solution_ids=88d8e555 command=38a0e364 parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=36e9a4c4 cascading_conditionals_pass=73355308 cascading_conditionals_when=4153a703 expiration=b9d36fbe -->
 
 **Name**: Selection fidelity
 
@@ -217,15 +199,15 @@
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would ensure that every use of a solution is served by the implementation decided for its context, and never silently by another, and how likely it would resolve each problem and bring about each ideal connected to Contextual selection. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - cases [sample=full | real=no | gate=all-pass | tier=2]
   - **Instruction**: Constructed uses are resolved by the implementation at no cost: each kind of choice a context can make, the default, each unknown name, and every implementation a solution lists. An implementation that falls back silently must fail them.
   - **Pass**: All pass.
   - **When**: After the idea tier passes, and again when the implementation changes before a decision or a release depends on it.
 - one-system [sample=sample:1 | real=yes | gate=all-pass | tier=3]
-  - **Instruction**: In one system in real operation, simulated where needed, an improved implementation is selected and one context names its own choice; every use is observed for which implementation served it, with the implementation and with the best available baseline way of choosing.
+  - **Instruction**: In one system in real operation, or in a simulated one where none is available, an improved implementation is selected and one context names its own choice; every use is observed for which implementation served it, with the implementation and with the best available baseline way of choosing.
   - **Pass**: Every use is served as decided with no dependent changed, where the baseline requires a change.
   - **When**: After the cases pass.
 - three-systems [sample=sample:3 | real=yes | gate=all-pass | tier=4]

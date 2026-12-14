@@ -8,13 +8,13 @@
 
 ### assemble-by-name
 
-<!-- esoi-base: name=14d8a463 description=2164ac04 purpose=52e1b46f approach=c14e9fc7 application_question=63410306 out_of_scope=041aa42e measures_of_success=f5551585 milestones=616329ee knowledge=f3478dbe tags=4999fd2f parameters=a2c60738 inputs=1c3a7b2d outputs=41e4c47f effects=f76ac258 usage_notes=fb9639e4 problem_ids=40b1b61d ideal_ids=31cf60cb metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 delegates_to=88d8e555 change_driver=82edf9a2 ideal_ids_limitations=679de0d7 -->
+<!-- esoi-base: name=14d8a463 description=4fdbc343 purpose=52e1b46f approach=c14e9fc7 application_question=63410306 out_of_scope=149c33d2 measures_of_success=f5551585 milestones=a61d4d57 knowledge=f3478dbe tags=4999fd2f parameters=e3e23b7c inputs=1c3a7b2d outputs=41e4c47f effects=6ca6e23a usage_notes=816e8a45 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 delegates_to=88d8e555 change_driver=82edf9a2 ideal_ids_limitations=6d1f171f -->
 
 > Chosen now: [Dependency-ordered assembler](#assemble-by-nameassembler) (it is the one selected). The metric's leader is `live_assembler`.
 
 **Name**: Assembly by interface
 
-**Description**: A system refines itself as its parts improve only when each part depends on what the others are for, and not on how they are carried out. An implementation states what it needs as other solutions' interfaces, never as particular implementations, and the system is assembled by giving each need the implementation chosen for the context, in the order the needs require. Every dependency is thereby a place where an improvement can enter without the dependent changing, and the dependencies become known as they form, in both directions. A need that nothing can meet, a circle of needs, or a requirement the environment doesn't satisfy is evident before anything runs, with the chain that led to it. Only what the solutions' specifications name can become part of the system, so a choice is always a name and never a path to something unreviewed. A system built on another inherits its choices and states only where it differs and why. Any solution or intent, at any level, is reached in the same way, through its interface.
+**Description**: A system refines itself as its parts improve only when each part depends on what the others are for, and not on how they are carried out. An implementation states what it needs as other solutions' interfaces, never as particular implementations, and the system is assembled by giving each need the implementation chosen for the context, in the order the needs require. Every dependency is thereby a place where an improvement can enter without the dependent changing, and because each need is stated, a dependency is known from both sides as soon as it forms. A need that nothing can meet, a circle of needs, or a requirement the environment doesn't satisfy is evident before anything runs, with the chain that led to it. Only an implementation that a solution's specification names can become part of the system. A system built on another inherits its choices and states only where it differs and why. Any solution or intent, at any level, is reached in the same way, through its interface.
 
 **Purpose**: Compose any system from parts that depend only on each other's interfaces.
 
@@ -22,12 +22,12 @@
 
 **Application question**: How are the parts of your system connected to the solutions they need?
 
-**Out of scope**: Choosing which implementation fills a need; this solution builds from choices made elsewhere. It's also not a way to load whatever a configuration points to: what no specification names never becomes part of the system.
+**Out of scope**: Choosing which implementation fills a need; this solution builds from choices made elsewhere. It's also not assurance that a part behaves as its interface promises, only that every need is met by a part chosen for it.
 
 **Measures of success**: The share of dependencies between solutions that are met through interfaces alone, where every one that cannot be met is evident before the system runs.
 
 **Milestones**:
-1. Every constructed system is either built with all needs met through interfaces or refused before anything runs, including hostile names, circles of needs, unmet needs and concurrent assemblies. [met: 2026-10-30]
+1. Every constructed system is either built with all needs met through interfaces or refused before anything runs, including systems with a circle of needs, a need nothing meets, a name crafted to load what no specification lists, and several assemblies at the same time. [met: 2026-10-30]
 2. One real system, assembled end to end in the environment it runs in, does what it is for with every dependency between its solutions met through an interface, where the best available baseline way of connecting its parts leaves some dependent on a particular implementation.
 3. Across three diverse real systems, one of them built on another, every replaced implementation, added or removed need, and unmet requirement of the environment either leaves the system sound with no dependent changed or is refused before anything runs.
 4. Through thirty consecutive changes to systems in real operation, across every system known to be assembled this way, no failure is traced to a dependency that was unmet, circular or unverified at start.
@@ -42,24 +42,26 @@
 
 **Tags**: [{"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "dependency", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
-**Parameters**: The package's scope and folder, and optionally a parent system whose choices it inherits (`Assembler`); the solutions to build, the choices for this context, options, a pinned selection and the circumstances of use (`AssemblyConfig`).
+**Parameters**: Optionally: the system this one builds on, whose choices it inherits; a pinned selection; and the settings each part is built with.
 
 **Inputs**: The solutions a system is for, the needs each implementation declares, and the choices that apply to the context
 
 **Outputs**: The assembled system: each solution's part with its needs met, the implementation chosen for it and the reason, unchangeable once built
 
-**Effects**: Loads only what a specification of the package names from inside the package's folder; reads no environment beyond what it is given; raises before anything runs on a circle of needs or a need nothing meets.
+**Effects**: Refuses the start, with the chain that led to it, on a circle of needs, a need nothing meets, or a requirement of the environment that isn't met. Installs what the parts in use require only when asked to; otherwise changes nothing.
 
-**Usage notes**: Declare each interface once with `@solution`; an implementation needs a solution by typing a constructor parameter with its interface. Build one `Assembler` per package and call `assemble` at start; `run(id, input)` reaches any solution or intent in one line. `esoi requirements --check` verifies what the parts in use need from their environment. See docs/how-to/assemble-by-name.md.
+**Usage notes**: Assemble once, at start, and reach every solution through its interface from then on. Verify what the parts in use require of the environment before the system is deployed.
 
 **Problem ids**:
 - [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Contributions stay local)
 - [prob-swappable-needs-ceremony](../RECORDS.md#prob-swappable-needs-ceremony) (Replaceability deferred)
-- [prob-dependents-unaware-of-change](../../RECORDS.md#prob-dependents-unaware-of-change) (Dependents unaware of change)
+- [prob-dependents-unaware-of-change](../../RECORDS.md#prob-dependents-unaware-of-change) (Unseen dependencies)
 
 **Ideal ids**:
 - [ideal-effortless-substitution](../../RECORDS.md#ideal-effortless-substitution) (Scaled impact)
-  - **Limitations**: Whether dependents then benefit from an improvement is outside the measurement, which observes that each dependency is met through an interface.
+  - **Limitations**: Whether dependents then benefit from an improvement, and the effort of stating each need as an interface, are outside the measurement, which observes that each dependency is met through an interface.
+- [ideal-sound-integration](../consumer_check/RECORDS.md#ideal-sound-integration) (Sound dependence)
+  - **Limitations**: Only that each dependency is known and met at start is within the measurement; whether what is depended on is proven for the system that depends on it is not.
 
 **Metric ids**:
 - [metric-assemble-by-name](#metric-assemble-by-name) (Assembly soundness)
@@ -93,43 +95,44 @@
 
 ### assemble-by-name:assembler
 
-<!-- esoi-base: solution_id=ebae0942 name=4cdfc282 description=5c19c292 advantages=32062c1c disadvantages=dbc13226 artifacts=51fa1cd4 uses_solution_ids=88d8e555 -->
+<!-- esoi-base: solution_id=ebae0942 name=4cdfc282 description=dba1d302 advantages=a81ce5b6 disadvantages=2f985664 artifacts=deec185b uses_solution_ids=80c4f2f2 -->
 
 **Solution id**: [assemble-by-name](#assemble-by-name) (Assembly by interface)
 
 **Name**: Dependency-ordered assembler
 
-**Description**: Each interface is declared once with the solution it stands for, and an implementation states a need by naming that interface as the type of what it is given. One assembler per package reads the needs from the code, resolves each solution to a name through the choices given for the context, a pinned selection and the defaults in the specifications, and builds the parts in the order their needs require, handing each its needs. It accepts only names the solution's specification lists and loads only code those specifications name from inside the package. A package built on another names its parent and holds only the choices that differ, each with a reason from its own specifications. What each chosen implementation requires of its environment is declared beside it and is verified, or installed, for exactly the parts in use. A need can be marked to be built on first use, and any solution or intent is reached in one line through its interface.
+**Description**: Each interface is declared once with the solution it stands for, and an implementation states a need by declaring that what it is given is of that interface. One assembler for each system reads the needs from the code and the defaults from the solutions' specifications in Intent registry, obtains the part for each need from Contextual selection, and builds the parts in the order their needs require, handing each its needs. The context it gives Contextual selection is only what the system states at start: its own choices, a pinned selection, and an environment's choice only where the system passes that environment on, so nothing outside what it was given can change what is assembled. It accepts only names the solution's specification lists and loads only code those specifications name from inside the system. A system built on another names it and holds only the choices that differ, each with a reason from its own specifications. What each chosen implementation requires of its environment is declared beside it and is verified, or installed on request, for exactly the parts in use. A need can be marked to be built when it is first used and not at start, and any solution or intent is reached in one line through its interface.
 
-**Advantages**: Because needs are read from the types the code already states, the dependencies between solutions are known without a second list, and the specifications can be kept true to them. Because every need is resolved before anything is built, a circle or an unmet need is refused at start with the chain that led to it. Because only names the specifications list are accepted, nothing unreviewed can be made part of the system through configuration. Because a package built on another holds only its differences, it receives the other's improvements by default.
+**Advantages**: Because needs are read from what the code already states, the dependencies between solutions are known without a second list, and the specifications can be kept true to them. Because every need is resolved before anything is built, a circle or an unmet need is refused at start with the chain that led to it. Because only names the specifications list are accepted, nothing unreviewed can be made part of the system through configuration. Because a system built on another holds only its differences, it receives the other's improvements by default.
 
-**Disadvantages**: It is strict: A choice made outside what it is given, such as a setting of the process environment, is ignored, which surprises those who expect it to apply. A need built on first use moves its failure from start to that first use. It serves only what is written in Python, and the specifications, or a snapshot of them, have to be shipped with the package.
+**Disadvantages**: A choice set in the environment applies only where the system passes that environment on, which surprises those who expect such a setting to apply by itself. A need built on first use moves its failure from start to that first use. It serves only what is written in Python, and the specifications, or a snapshot of them, have to be shipped with the system.
 
 **Artifacts**:
 - [implementations/python/esoi/runtime/assemble_by_name/interface.py::AssemblerByName](interface.py)
 - [implementations/python/esoi/runtime/assemble_by_name/assemble.py](assemble.py) | the assembler: needs read from the code, parts built in order
 - $ esoi requirements --check | verifies what the parts in use need from their environment
 - $ esoi install | installs only what the parts in use need
-- [docs/how-to/](../../../../../docs/how-to) | how a package assembles its parts (assemble-by-name), holds only its differences from the package it builds on (hierarchical-defaults), and declares what a part needs from its environment (declare-environment-needs)
+- [docs/how-to/](../../../../../docs/how-to) | how a system assembles its parts (assemble-by-name), holds only its differences from the system it builds on (hierarchical-defaults), and declares what a part needs from its environment (declare-environment-needs)
 
 **Uses solution ids**:
 - [implementation-selection](../implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
+- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### assemble-by-name:injection-container
 
-<!-- esoi-base: solution_id=ebae0942 name=659871a4 description=6e7dbde7 advantages=9b821b78 disadvantages=f4bdba4e -->
+<!-- esoi-base: solution_id=ebae0942 name=659871a4 description=f81f40b9 advantages=39950e91 disadvantages=1c85bffa -->
 
 **Solution id**: [assemble-by-name](#assemble-by-name) (Assembly by interface)
 
 **Name**: General-purpose injection container
 
-**Description**: An established, general-purpose container is given the parts and connects them by their types, building each when it is first asked for. Which implementation fills a type is registered with the container, in code or in the container's own configuration, apart from the solutions' specifications.
+**Description**: An established, general-purpose container is given the parts and connects them by the types they ask for, each type standing for a solution's interface. Which implementation fills a type is registered with the container at start, from the choices made for the context, and the container is asked to build every part then, so a need nothing meets refuses the start.
 
-**Advantages**: Because such containers are mature and widely known, those who join a system already understand how its parts are connected, and capabilities such as scopes and lifetimes come ready.
+**Advantages**: Because such containers are mature and widely known, those who join a system already understand how its parts are connected, and what they already provide comes ready, such as building a part once for the whole system or anew for each piece of work.
 
-**Disadvantages**: Because the container knows types and not solutions, which implementation fills a need is held apart from the solution's specification and its metric, so a newly selected implementation doesn't reach the system by default. Many containers resolve a need only when it is first asked for, so a need nothing meets is found in operation and not at start.
+**Disadvantages**: Because the container knows types and not solutions, its registrations state a second time what the specifications already decide and have to be kept in step with them, and nothing prevents registering what no specification names. What a part requires of its environment is outside what the container verifies.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -137,7 +140,7 @@
 
 ### metric-assemble-by-name
 
-<!-- esoi-base: name=34edbe8f purpose=16697401 record=2a57940e limitations=8577508b cascading_conditionals=3fb7318f solution_ids=ebae0942 command=fbe7e356 parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=e2c42f34 cascading_conditionals_pass=784bd6e8 cascading_conditionals_when=4153a703 expiration=fc959ce1 -->
+<!-- esoi-base: name=34edbe8f purpose=16697401 record=2a57940e limitations=8577508b cascading_conditionals=3fb7318f solution_ids=ebae0942 command=fbe7e356 parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=0bd7b9f0 cascading_conditionals_pass=4a7f8120 cascading_conditionals_when=4153a703 expiration=fc959ce1 -->
 
 **Name**: Assembly soundness
 
@@ -149,11 +152,11 @@
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would ensure that a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet, and how likely it would resolve each problem and bring about each ideal connected to Assembly by interface. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - cases [sample=full | real=no | gate=all-pass | tier=2]
-  - **Instruction**: Constructed systems are assembled by the implementation at no cost: sound ones, and ones with a hostile name, a circle of needs, a need nothing meets, a shadowed part or concurrent assemblies, and the examples its documentation gives. An implementation that builds without verifying must fail them.
+  - **Instruction**: Constructed systems are assembled by the implementation at no cost: sound ones, the examples its documentation gives, and ones built to fail, with a circle of needs, a need nothing meets, a name crafted to load what no specification lists, a part that takes the name of one already declared, or several assemblies at the same time. An implementation that builds without verifying must fail them.
   - **Pass**: All pass.
   - **When**: After the idea tier passes, and again when the implementation changes before a decision or a release depends on it.
 - one-system [sample=sample:1 | real=yes | gate=all-pass | tier=3]
