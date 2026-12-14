@@ -276,7 +276,7 @@ _Prompt: What type of use cases is the solution intentionally avoiding, which ex
 
 <details><summary>What it replaced</summary>
 
-> Keeping specifications true; serving the selected implementation inside a program; teaching.
+> Keeping records true; serving the selected implementation inside a program; teaching.
 
 Lesson: Out of scope says what the solution is not, where that is not obvious. It does not list what its siblings do.
 
@@ -376,7 +376,7 @@ _Prompt: Effects (other than outputs)_
 
 <details><summary>What it replaced</summary>
 
-> Reads the project's specifications and results; writes nothing.
+> Reads the project's records and results; writes nothing.
 
 </details>
 
