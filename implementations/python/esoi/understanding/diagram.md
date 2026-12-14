@@ -8,17 +8,20 @@ An arrow runs from the solution that provides to the solution that builds on it;
 
 ```mermaid
 flowchart LR
-    s0["ESOI Applied to AI Behaviour<br/><i>esoi-for-ai</i>"]
-    s1["Solution Consideration<br/><i>solution-consideration</i>"]
-    s2["Solution Relevance<br/><i>solution-relevance</i>"]
-    s3["Spec Search<br/><i>spec-search</i>"]
-    s4["The Standard<br/><i>the-standard</i>"]
-    s5["ESOI Behaviour Judge<br/><i>esoi-behaviour-judge</i>"]
-    s6["Skill Distribution<br/><i>skill-distribution</i>"]
-    s7["The ESOI Steps<br/><i>the-steps</i>"]
-    s2 -->|"Solutions best first, each with a score and the records that reached it; the caller adds the parents"| s1
-    s3 -->|"A Selection: ranked items best first with their linked items, the candidates, which search proposed each, the number of judge calls, the route and the no-solution cue"| s2
-    s5 -->|"A verdict (pass or fail) and a one-line reason"| s0
-    s6 -->|"A public skill folder, a plugin manifest and marketplace file, and an installed copy"| s4
-    s7 -->|"Linked records, a checked metric, measured implementations and a recorded selection; a short summary of how the steps were applied"| s4
+    s0["ESOI applied to AI behaviour<br/><i>esoi-for-ai</i>"]
+    s1["Readable Specifications<br/><i>readable-records</i>"]
+    s2["Solution consideration<br/><i>solution-consideration</i>"]
+    s3["Solution relevance<br/><i>solution-relevance</i>"]
+    s4["Spec Search<br/><i>spec-search</i>"]
+    s5["Specification correction<br/><i>specification-correction</i>"]
+    s6["Framework guidance<br/><i>the-standard</i>"]
+    s7["ESOI behaviour judge<br/><i>esoi-behaviour-judge</i>"]
+    s8["Guidance distribution<br/><i>skill-distribution</i>"]
+    s9["Application steps<br/><i>the-steps</i>"]
+    s1 -->|"An overview page of the intent in each folder that holds specifications, and the form in which each field of a specification is shown"| s5
+    s3 -->|"Solutions best first, each with a score and the specifications that brought it"| s2
+    s4 -->|"The specifications that bear on the task, best first, each with what it connects to; which stage proposed each; how many times the judge was called; and an indication when nothing bears on the task"| s3
+    s7 -->|"A verdict, pass or fail, with its reason in one line"| s0
+    s8 -->|"Shared copies equal to what the source produces, and an installed copy for whoever receives one"| s6
+    s9 -->|"The next step, until the intent is specified, built, measured and its best implementation selected"| s6
 ```

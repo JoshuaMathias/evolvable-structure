@@ -26,11 +26,11 @@ from esoi.structure.intent_registry.rowedit import KINDS, Located, add_row, edit
 from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.structure.intent_registry.tables import ids, read_csv
-from esoi.understanding.readable_records import record_page as rp
-from esoi.understanding.readable_records import record_page_chosen as chosen_module
+from esoi.understanding.specification_correction import record_page as rp
+from esoi.understanding.specification_correction import record_page_chosen as chosen_module
 from esoi.understanding.readable_records import record_fields as rf
 from esoi.understanding.readable_records import record_knowledge
-from esoi.understanding.readable_records.record_page_parse import ParsedRecord, parse
+from esoi.understanding.specification_correction.record_page_parse import ParsedRecord, parse
 from esoi.understanding.review_tracker import field_merge
 
 

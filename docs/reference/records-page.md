@@ -2,7 +2,7 @@
 
 Every folder that holds records (the structure folder, each intent folder, each solution folder beside the code) has a `RECORDS.md`: all of
 its records as one document that a person reads, follows links through and edits. The CSV files stay what code reads; the page is generated
-from them and written back to them by `esoi records apply`. The solution is `readable-records` (its implementation `records_page`).
+from them and written back to them by `esoi records apply`. The solution is `specification-correction` (its implementation `records_page`).
 
 ## What a page holds
 

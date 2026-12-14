@@ -48,7 +48,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Intent Registry: Keep each specification once in a consistent form, connected in both directions to those it relates to, placed where its subject is worked on, and marked with who chose its words. | `intent-registry` | `esoi.run("intent-registry", '.')` | Specifications beside the code (`beside_code`) | Specification navigability, Specification completeness, Specification editability |
+| Intent Registry: Keep each specification once in a consistent form, connected in both directions to those it relates to, placed where its subject is worked on, and marked with who chose its words. | `intent-registry` | `esoi.run("intent-registry", '.')` | Specifications beside the code (`beside_code`) | Specification navigability, Specification completeness |
 | Library Adoption: Refer to a solution at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | `esoi.run("library-adoption", '.')` | Adopted by reference (`reference-column`) | Adoption clarity |
 | Ownership Map: Assign each part of what is built to one owner and each owner to the solutions it serves, so that everything is traced to a problem and an ideal and what serves no solution is evident. | `ownership-map` | `esoi.run("ownership-map", '.')` | Component rows (`component-rows`) | Trace completeness |
 | Structure Budget: Admit each element of structure with the reason that justifies it, weigh what the structure costs each change against what it prevents, and remove what no longer returns its cost. | `structure-budget` | `esoi.run("structure-budget", '.')` | Written weighing rule (`written-weighing-rule`) | Structure return for cost |
@@ -64,20 +64,19 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Purpose untraceable (`prob-purposeless-oversized-code`): Parts of what is built can no longer be traced to a purpose they serve, and they are kept and keep growing because what removing them would cost is unknown.
 - Specification far from what it describes (`prob-spec-far-from-code`): The specification of a part is kept apart from the part itself, so whoever works on one does not meet the other.
 - Authorship unknown (`prob-review-not-recorded`): A specification does not say whether its words are its intent owner's or were written on the owner's behalf and not yet confirmed, so words the owner chose are changed as freely as a draft, and a draft is trusted as the owner's.
-- Correction out of reach (`prob-record-hand-editing-is-hard`): An intent owner who notices that a specification doesn't say what they mean can't correct it at the moment and place they notice, because the specification is kept in a form and a place made for tools.
 - Borrowed solutions restated (`prob-copied-library-solutions`): An intent that builds on solutions defined under another intent restates them as its own, so one solution is specified in two places and the two drift apart.
 - Structure costs more than it returns (`prob-structure-costs-more-than-it-returns`): Every rule, specification and check adds work to each change, and past a point contributors spend more on satisfying the structure than the structure returns to them.
 - Rules unjustified (`prob-rules-unjustified`): A rule is kept with no account of the mistake that justified it or of what it has prevented since, so whether it still earns its place cannot be told.
 - Structure rules decay (`prob-structure-rules-decay`): The rules a structure depends on are followed by whoever knows them and broken by whoever comes next, and each departure goes unnoticed until others have built on it.
 - Scope and modularity drift (`prob-scope-and-modularity-drift`): A structure that was divided well when it was made loses its shape as it is added to: parts take on more than one purpose, grow beyond what can be understood whole, repeat each other, and come to depend on one another's insides.
 - Specification restates what is built (`prob-records-copy-the-code`): A specification repeats facts that what is built already states, such as which implementations exist and where each one is, and the two statements of one fact fall out of step.
-- and 2 more: all 12 are in [problems](#problems) of the full record below
+- Template copies drift (`prob-template-copies-drift`): The form of a specification is refined by its author, while every copy of that form held by a tool or a person keeps the wording it was copied with, and each copy drifts from the original.
+- and 1 more: all 11 are in [problems](#problems) of the full record below
 
 **Ideals**
 
 - Evident purpose (`ideal-purposeful-code`): Whatever exists in a structure exists to serve a solution, and its purpose stays evident for as long as it exists. What serves no solution takes attention that the rest deserves.
 - Navigable specification (`ideal-navigable-records`): A specification serves where it is met. The reason for a part is known at the part, and what fulfills a specification is known at the specification.
-- Effortless correction (`ideal-records-edited-where-people-work`): An intent owner's correction is among their most valuable contributions, since it improves both the specification and how future specifications are written. A correction is made when it costs no more than noticing the fault, and it holds its value when it changes only what was meant and reaches everywhere the intent is read.
 - Clear provenance (`ideal-own-records-only`): An intent's specification is most valuable when it says what only that intent contributes, and names the source of everything it builds on. What is defined once at its source improves for all who build on it.
 - Proportionate structure (`ideal-proportionate-structure`): Structure is worth what it returns beyond what it costs, for the purpose and niche it serves. A small change carries a small cost, and less structure is better wherever more would not return its cost.
 - Justified rules (`ideal-rules-earn-their-place`): A rule is a cost paid on every change, and what justifies it is the mistake it prevents. A rule whose mistake can no longer happen has finished its work.
@@ -88,7 +87,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 - Specification completeness (`metric-record-completeness`): Ensures a gap in an intent's network of specifications (an unanswered field, a connection held from one end only, a specification that connects to nothing) is found, so the network stays whole.: leader `live_checker`, 11 of 14 cases
 - Specification navigability (`metric-navigable-records`): Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it.: leader `beside_code`, 23 of 50 cases
-- Specification editability (`metric-record-editability`): Ensures a person can correct a specification where they already work, with the correction changing only what they changed and nothing lost.
 - Adoption clarity (`metric-adoption-clarity`): Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.
 - Trace completeness (`metric-trace-completeness`): Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident.: leader `live_checker`, 16 of 16 cases
 - Structure return for cost (`metric-structure-cost-against-catches`): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
@@ -96,7 +94,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Check dependability (`metric-check-dependability`): Ensures verification of a structure can be trusted and afforded on every change: what is sound is never reported, an exception that no longer applies is reported, and the time verification takes stays small.: leader `live_checker`, 76 of 76 cases
 - Structure quality agreement (`metric-structure-quality-agreement`): Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be won by improving one quality at the expense of another.: leader `balanced_static`, 49 of 49 cases
 - Structure quality agreement fit (`metric-structure-quality-agreement-fit`): Ensures the metric of structure quality measures what its solution needs, as the intent owner judges it.
-- and 2 more: all 12 are in [metrics](#metrics) of the full record below
+- Declaration sync (`metric-declaration-sync`): Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed.: leader `live_declarations`, 14 of 14 cases
+- and 1 more: all 11 are in [metrics](#metrics) of the full record below
 
 ## Where to go next
 
@@ -117,7 +116,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Purpose untraceable (`prob-purposeless-oversized-code`): Parts of what is built can no longer be traced to a purpose they serve, and they are kept and keep growing because what removing them would cost is unknown.
 - Specification far from what it describes (`prob-spec-far-from-code`): The specification of a part is kept apart from the part itself, so whoever works on one does not meet the other.
 - Authorship unknown (`prob-review-not-recorded`): A specification does not say whether its words are its intent owner's or were written on the owner's behalf and not yet confirmed, so words the owner chose are changed as freely as a draft, and a draft is trusted as the owner's.
-- Correction out of reach (`prob-record-hand-editing-is-hard`): An intent owner who notices that a specification doesn't say what they mean can't correct it at the moment and place they notice, because the specification is kept in a form and a place made for tools.
 - Borrowed solutions restated (`prob-copied-library-solutions`): An intent that builds on solutions defined under another intent restates them as its own, so one solution is specified in two places and the two drift apart.
 - Structure costs more than it returns (`prob-structure-costs-more-than-it-returns`): Every rule, specification and check adds work to each change, and past a point contributors spend more on satisfying the structure than the structure returns to them.
 - Rules unjustified (`prob-rules-unjustified`): A rule is kept with no account of the mistake that justified it or of what it has prevented since, so whether it still earns its place cannot be told.
@@ -131,7 +129,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 - Evident purpose (`ideal-purposeful-code`): Whatever exists in a structure exists to serve a solution, and its purpose stays evident for as long as it exists. What serves no solution takes attention that the rest deserves.
 - Navigable specification (`ideal-navigable-records`): A specification serves where it is met. The reason for a part is known at the part, and what fulfills a specification is known at the specification.
-- Effortless correction (`ideal-records-edited-where-people-work`): An intent owner's correction is among their most valuable contributions, since it improves both the specification and how future specifications are written. A correction is made when it costs no more than noticing the fault, and it holds its value when it changes only what was meant and reaches everywhere the intent is read.
 - Clear provenance (`ideal-own-records-only`): An intent's specification is most valuable when it says what only that intent contributes, and names the source of everything it builds on. What is defined once at its source improves for all who build on it.
 - Proportionate structure (`ideal-proportionate-structure`): Structure is worth what it returns beyond what it costs, for the purpose and niche it serves. A small change carries a small cost, and less structure is better wherever more would not return its cost.
 - Justified rules (`ideal-rules-earn-their-place`): A rule is a cost paid on every change, and what justifies it is the mistake it prevents. A rule whose mistake can no longer happen has finished its work.
@@ -142,7 +139,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Intent Registry: Keep each specification once in a consistent form, connected in both directions to those it relates to, placed where its subject is worked on, and marked with who chose its words. | `intent-registry` | Specifications beside the code (`beside_code`) | Specification navigability, Specification completeness, Specification editability |
+| Intent Registry: Keep each specification once in a consistent form, connected in both directions to those it relates to, placed where its subject is worked on, and marked with who chose its words. | `intent-registry` | Specifications beside the code (`beside_code`) | Specification navigability, Specification completeness |
 | Library Adoption: Refer to a solution at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | Adopted by reference (`reference-column`) | Adoption clarity |
 | Ownership Map: Assign each part of what is built to one owner and each owner to the solutions it serves, so that everything is traced to a problem and an ideal and what serves no solution is evident. | `ownership-map` | Component rows (`component-rows`) | Trace completeness |
 | Structure Budget: Admit each element of structure with the reason that justifies it, weigh what the structure costs each change against what it prevents, and remove what no longer returns its cost. | `structure-budget` | Written weighing rule (`written-weighing-rule`) | Structure return for cost |
@@ -158,7 +155,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Specifications in one central folder | `intent-registry:esoi_folder` | [implementations/python/esoi/structure/intent_registry/interface.py::CsvRecords](intent_registry/interface.py) |  |
 | Specifications beside the code | `intent-registry:beside_code` | [implementations/python/esoi/structure/intent_registry/interface.py::BesideCodeRecords](intent_registry/interface.py) |  |
 | Sheet as source | `intent-registry:sheet-as-source` |  |  |
-| One specification found and changed by id | `intent-registry:edit_by_id` | [implementations/python/esoi/structure/intent_registry/rowedit.py](intent_registry/rowedit.py) |  |
 | Adopted by reference | `library-adoption:reference-column` | [implementations/python/esoi/structure/library_adoption/interface.py::ReferenceColumn](library_adoption/interface.py) |  |
 | Copied specifications | `library-adoption:copied-records` |  |  |
 | Component rows | `ownership-map:component-rows` | [implementations/python/esoi/structure/ownership_map/interface.py::ComponentRows](ownership_map/interface.py) |  |
@@ -180,7 +176,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 - Specification completeness (`metric-record-completeness`): Ensures a gap in an intent's network of specifications (an unanswered field, a connection held from one end only, a specification that connects to nothing) is found, so the network stays whole.; `esoi run record_intent --impl live_checker`
 - Specification navigability (`metric-navigable-records`): Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it.; `esoi run navigable_records --impl beside_code; esoi run navigable_records --impl esoi_folder`
-- Specification editability (`metric-record-editability`): Ensures a person can correct a specification where they already work, with the correction changing only what they changed and nothing lost.; `python -m pytest implementations/python/tests/test_row_edit.py implementations/python/tests/test_record_pages.py implementations/python/tests/test_remote_sync.py -q`
 - Adoption clarity (`metric-adoption-clarity`): Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.; `none`
 - Trace completeness (`metric-trace-completeness`): Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident.; `esoi run own_every_file --impl live_checker`
 - Structure return for cost (`metric-structure-cost-against-catches`): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.; `none`

@@ -28,7 +28,7 @@
 - [remote-copy-sync](#remote-copy-sync) (Remote Copy Sync)
 
 **Ideal ids**:
-- [ideal-records-edited-where-people-work](../../structure/intent_registry/RECORDS.md#ideal-records-edited-where-people-work) (Effortless correction)
+- [ideal-records-edited-where-people-work](../specification_correction/RECORDS.md#ideal-records-edited-where-people-work) (Effortless correction)
 
 **Parent problem ids**:
 - [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -78,10 +78,10 @@
 
 **Problem ids**:
 - [prob-remote-copy-drifts](#prob-remote-copy-drifts) (Copies of an intent drift apart)
-- [prob-record-hand-editing-is-hard](../../structure/intent_registry/RECORDS.md#prob-record-hand-editing-is-hard) (Correction out of reach)
+- [prob-record-hand-editing-is-hard](../specification_correction/RECORDS.md#prob-record-hand-editing-is-hard) (Correction out of reach)
 
 **Ideal ids**:
-- [ideal-records-edited-where-people-work](../../structure/intent_registry/RECORDS.md#ideal-records-edited-where-people-work) (Effortless correction)
+- [ideal-records-edited-where-people-work](../specification_correction/RECORDS.md#ideal-records-edited-where-people-work) (Effortless correction)
 
 **Metric ids**:
 - [metric-remote-sync-fidelity](#metric-remote-sync-fidelity) (Sync fidelity)
@@ -181,10 +181,10 @@
 **Command**: python -m pytest implementations/python/tests/test_remote_sync.py -q
 
 **Parent metric ids**:
-- [metric-record-editability](../../structure/intent_registry/RECORDS.md#metric-record-editability) (Specification editability)
+- [metric-record-editability](../specification_correction/RECORDS.md#metric-record-editability) (Specification editability)
 
 **Run policy ids**:
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 **Expiration**: Results expire when how specifications are matched or fields are merged changes; a tier's result otherwise stands.
 

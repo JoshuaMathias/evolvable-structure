@@ -155,7 +155,7 @@
 - [metric-structure-quality-agreement](../../structure/structure_quality/RECORDS.md#metric-structure-quality-agreement) (Structure quality agreement)
 - [metric-solution-consideration](../../understanding/solution_consideration/RECORDS.md#metric-solution-consideration) (Consideration soundness)
 - [metric-solution-relevance](../../understanding/solution_relevance/RECORDS.md#metric-solution-relevance) (Relevance completeness)
-- [metric-record-editability](../../structure/intent_registry/RECORDS.md#metric-record-editability) (Specification editability)
+- [metric-record-editability](../../understanding/specification_correction/RECORDS.md#metric-record-editability) (Specification editability)
 - [metric-remote-sync-fidelity](../../understanding/remote_copy_sync/RECORDS.md#metric-remote-sync-fidelity) (Sync fidelity)
 
 **Authoritative metric id**: [metric-decisions-backed-by-current-results](#metric-decisions-backed-by-current-results) (Measurement worth)

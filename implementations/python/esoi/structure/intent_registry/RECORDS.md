@@ -64,37 +64,6 @@
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
-### prob-record-hand-editing-is-hard
-
-<!-- esoi-base: name=f5c5ff2d description=406e7da4 who_has_it=9db03f20 significance=5300770e impediment=1606ffd8 constraints=f4eec1fb workarounds=7d788954 solution_ids=8ed62287 ideal_ids=6f96074a parent_problem_ids=4013cee1 -->
-
-**Name**: Correction out of reach
-
-**Description**: An intent owner who notices that a specification doesn't say what they mean can't correct it at the moment and place they notice, because the specification is kept in a form and a place made for tools.
-
-**Who has it**: Intent owners, and those who review or correct specifications on their behalf.
-
-**Significance**: On one extreme, corrections are put off, and the specification drifts from what its owner means while work continues to proceed from it; on the other extreme, a correction made in haste overwrites another's change or is itself overwritten, and trust in correcting is lost. Each correction lost is also lost to how future specifications are written.
-
-**Impediment**: A specification is one source of truth for people and tools at once: tools need a strict form kept in a fixed place, while people correct in passing, wherever they already read and work.
-
-**Constraints**: Let a person correct a single field where they already work, in the time it takes to notice the fault. Change only what the person changed. Keep both changes when a person and another contributor change the same specification, and show both when they change the same field. Keep a person's change distinguishable from AI's. Keep one source of truth that tools read.
-
-**Workarounds**: Asking someone who knows the form to make the change, leaving a comment to be applied later, editing a copy and carrying it back by hand, and correcting the work instead of the specification.
-
-**Solution ids**:
-- [intent-registry](#intent-registry) (Intent Registry)
-- [readable-records](../../understanding/readable_records/RECORDS.md#readable-records) (Readable Specifications)
-- [remote-copy-sync](../../understanding/remote_copy_sync/RECORDS.md#remote-copy-sync) (Remote Copy Sync)
-
-**Ideal ids**:
-- [ideal-records-edited-where-people-work](#ideal-records-edited-where-people-work) (Effortless correction)
-
-**Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
-
-> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
-
 ## Ideals
 
 ### ideal-navigable-records
@@ -118,35 +87,11 @@
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
 
-### ideal-records-edited-where-people-work
-
-<!-- esoi-base: name=8a5b238f principle=1268d20f state_description=40b11a1c hints_of_measurement=0d0d3f94 problem_ids=c6e064bd solution_ids=8ed62287 parent_ideal_ids=ade3d4a6 -->
-
-**Name**: Effortless correction
-
-**Principle**: An intent owner's correction is among their most valuable contributions, since it improves both the specification and how future specifications are written. A correction is made when it costs no more than noticing the fault, and it holds its value when it changes only what was meant and reaches everywhere the intent is read.
-
-**State description**: I am reading a letter that will go out under my name, one of many pages on my desk, and a word in it is not what I mean. I cross it out and write the right one above it with the pen already in my hand, and keep reading. I don't look for the original or ask who keeps it. By evening the page has come back in a clean copy with my word in it and my initials beside it. A sentence further down has changed too, by another hand, and both changes are there. On one line where we each wrote something different, our words stand side by side, waiting for me. In the next letter that arrives, the word is already right.
-
-**Hints of measurement**: The time from noticing a fault in a specification to its correction being in effect declines toward the time it takes to write the correction, while changes lost or overwritten stay at none and the share of corrections made by intent owners themselves rises.
-
-**Problem ids**:
-- [prob-record-hand-editing-is-hard](#prob-record-hand-editing-is-hard) (Correction out of reach)
-- [prob-remote-copy-drifts](../../understanding/remote_copy_sync/RECORDS.md#prob-remote-copy-drifts) (Copies of an intent drift apart)
-
-**Solution ids**:
-- [intent-registry](#intent-registry) (Intent Registry)
-- [readable-records](../../understanding/readable_records/RECORDS.md#readable-records) (Readable Specifications)
-- [remote-copy-sync](../../understanding/remote_copy_sync/RECORDS.md#remote-copy-sync) (Remote Copy Sync)
-
-**Parent ideal ids**:
-- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
-
 ## Solutions
 
 ### intent-registry
 
-<!-- esoi-base: name=38602627 description=8088032d purpose=0a35a751 approach=6422421f application_question=f7031d2f out_of_scope=bebae6d1 measures_of_success=cab2fc0c milestones=0c021fe7 knowledge=facaccda tags=2cb0e73a parameters=a442510a inputs=477e3b90 outputs=aa62ecf2 effects=a07c559b usage_notes=ae8605e1 problem_ids=7fc913cc ideal_ids=4b8d27ff metric_ids=b2962c39 interface_name=e4b76294 implementations=1f93f2de selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=552ca9d4 change_driver=f0371d4d ideal_ids_limitations=adf0846f metric_ids_limitations=1ece7569 -->
+<!-- esoi-base: name=38602627 description=8088032d purpose=0a35a751 approach=6422421f application_question=f7031d2f out_of_scope=8b91a958 measures_of_success=cab2fc0c milestones=0c021fe7 knowledge=facaccda tags=2cb0e73a parameters=a442510a inputs=477e3b90 outputs=aa62ecf2 effects=a07c559b usage_notes=ae8605e1 problem_ids=41ff40a0 ideal_ids=95c673aa metric_ids=c20e2053 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=47cc0184 change_driver=f0371d4d ideal_ids_limitations=303a6b79 metric_ids_limitations=6be18864 -->
 
 > Chosen now: [Specifications beside the code](#intent-registrybeside_code) (it leads the metric, 23 of 50 cases).
 
@@ -160,7 +105,7 @@
 
 **Application question**: Where will your intent's specifications live as one connected source of truth?
 
-**Out of scope**: What a specification says, and how well it says it; this solution holds specifications and their connections. It's also not the measured results of metrics, nor how specifications are displayed to a reader.
+**Out of scope**: What a specification says, and how well it says it; this solution holds specifications and their connections. It's also not the measured results of metrics, nor how specifications are displayed to a reader or corrected by one.
 
 **Measures of success**: The share of an intent's solutions whose specification and what is built from it are each reached from the other.
 
@@ -194,21 +139,16 @@
 - [prob-review-needs-implementations](../../understanding/review_tracker/RECORDS.md#prob-review-needs-implementations) (Review needs implementations)
 - [prob-review-not-recorded](#prob-review-not-recorded) (Authorship unknown)
 - [prob-spec-far-from-code](#prob-spec-far-from-code) (Specification far from what it describes)
-- [prob-record-hand-editing-is-hard](#prob-record-hand-editing-is-hard) (Correction out of reach)
 
 **Ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
   - **Limitations**: Whether a specification says what its intent owner means is outside the measurement, which observes whether it is reached.
 - [ideal-navigable-records](#ideal-navigable-records) (Navigable specification)
-- [ideal-records-edited-where-people-work](#ideal-records-edited-where-people-work) (Effortless correction)
-  - **Limitations**: The effort of a correction is outside the authoritative measurement; Specification editability observes it.
 
 **Metric ids**:
 - [metric-navigable-records](#metric-navigable-records) (Specification navigability)
 - [metric-record-completeness](#metric-record-completeness) (Specification completeness)
   - **Limitations**: It measures whether a gap in the network is found, not whether a specification is reached from what it describes.
-- [metric-record-editability](#metric-record-editability) (Specification editability)
-  - **Limitations**: It measures the effort of a correction, one of this solution's ideals, not the solution as a whole.
 
 **Interface name**: IntentRegistering
 
@@ -216,7 +156,6 @@
 - [esoi_folder](#intent-registryesoi_folder) (Specifications in one central folder)
 - [beside_code](#intent-registrybeside_code) (Specifications beside the code)
 - [sheet-as-source](#intent-registrysheet-as-source) (Sheet as source)
-- [edit_by_id](#intent-registryedit_by_id) (One specification found and changed by id)
 
 **Selected**: [beside_code](#intent-registrybeside_code) (Specifications beside the code)
 
@@ -225,6 +164,7 @@
 **Delegates to**:
 - [measurement-harness](../../optimization/measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
 - [readable-records](../../understanding/readable_records/RECORDS.md#readable-records) (Readable Specifications)
+- [specification-correction](../../understanding/specification_correction/RECORDS.md#specification-correction) (Specification correction)
 
 **Change driver**: the system's own data model or code
 
@@ -297,29 +237,6 @@
 - [remote-copy-sync](../../understanding/remote_copy_sync/RECORDS.md#remote-copy-sync) (Remote Copy Sync)
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
-
-### intent-registry:edit_by_id
-
-<!-- esoi-base: solution_id=841740c4 name=911b06a5 description=8af1e722 advantages=d7b4ff57 disadvantages=b70c268b artifacts=b451d501 -->
-
-**Solution id**: [intent-registry](#intent-registry) (Intent Registry)
-
-**Name**: One specification found and changed by id
-
-**Description**: Any specification of an intent, the intent itself included, is found by its id alone: one command says where it is kept, another shows it as a document, and another changes one field of it, or several from an edited document. One locator and one writer serve every tool that changes a specification, so only the field asked for changes, an unknown field is refused with the valid ones named, who made the change is marked, and the specification is verified at once after the change.
-
-**Advantages**: Because the id is all that is needed, whoever knows what to change need not know how or where specifications are kept. Because every tool writes through the same writer, a change by a person, a script or an AI behaves identically and touches nothing else.
-
-**Disadvantages**: It serves someone who already knows which specification to change, and it shows one at a time, not the network around it. It is used from a command line, so a person who works elsewhere must come to it.
-
-**Artifacts**:
-- [implementations/python/esoi/structure/intent_registry/rowedit.py](rowedit.py) | the one locator and one writer of a specification
-- $ esoi records where | says where a specification is kept
-- $ esoi records show | shows it as a document
-- $ esoi records set | changes one field
-- $ esoi records edit | changes several fields from an edited document
-
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 
@@ -407,46 +324,5 @@
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 **Expiration**: Results expire when where specifications are kept, or how they connect to what is built, changes; a tier's result otherwise stands.
-
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
-
-### metric-record-editability
-
-<!-- esoi-base: name=3ba1f9d4 purpose=276845b0 record=eee13f18 limitations=7df5b674 cascading_conditionals=929e854f solution_ids=8a7e5b59 command=600448a7 parent_metric_ids=087b8f57 run_policy_ids=a8083038 cascading_conditionals_instruction=d90b05ca cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=e7db7da0 cascading_conditionals_when=8491f616 expiration=30812c82 -->
-
-**Name**: Specification editability
-
-**Purpose**: Ensures a person can correct a specification where they already work, with the correction changing only what they changed and nothing lost.
-
-**Record**: The share of kinds of change (a field, a long field, a new specification, a field of the intent itself) that a way of editing lets a person make where they already work, with only that change reaching the specifications.
-
-**Limitations**: It shows that only what was edited changes, not that a person finds the way of editing natural. A trial by one person on one change doesn't show how a way of editing holds across people and the systems they work in.
-
-**Cascading conditionals**:
-- idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
-  - **When**: Before an implementation is built.
-- offline [sample=full | real=no | gate=all-pass | tier=2]
-  - **Instruction**: The focused tests of a way of editing are run: only the field asked for changes, an edit on one side is told from a change on the other, and a field changed on both sides loses neither text.
-  - **Pass**: All pass.
-  - **When**: After the idea tier passes, and when the way of editing changes.
-- human [sample=sample:1 | real=yes | gate=competitive | tier=final | by=human]
-  - **Instruction**: A person changes one field of one specification with the way of editing, in the place they already work, and says whether they would use it again.
-  - **When**: After the offline tier passes.
-
-**Solution ids**:
-- [intent-registry](#intent-registry) (Intent Registry)
-- [readable-records](../../understanding/readable_records/RECORDS.md#readable-records) (Readable Specifications)
-
-**Command**: python -m pytest implementations/python/tests/test_row_edit.py implementations/python/tests/test_record_pages.py implementations/python/tests/test_remote_sync.py -q
-
-**Parent metric ids**:
-- [metric-check-dependability](../structure_check/RECORDS.md#metric-check-dependability) (Check dependability)
-
-**Run policy ids**:
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
-
-**Expiration**: Results expire when a way of editing changes; a tier's result otherwise stands.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.

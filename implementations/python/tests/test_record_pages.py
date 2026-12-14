@@ -6,8 +6,8 @@ from conftest import fill_top_intent  # noqa: F401  (the cfg fixture fills the t
 from esoi.structure.intent_registry import intents, registry, rowedit
 from esoi.structure.intent_registry.tables import read_csv
 from esoi.understanding.readable_records import record_fields as rf
-from esoi.understanding.readable_records import record_page, record_page_commands as commands
-from esoi.understanding.readable_records import record_page_sync as sync
+from esoi.understanding.specification_correction import record_page, record_page_commands as commands
+from esoi.understanding.specification_correction import record_page_sync as sync
 from test_beside_code import beside
 
 SAY = lambda text: None  # noqa: E731

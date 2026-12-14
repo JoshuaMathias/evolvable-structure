@@ -13,7 +13,7 @@ Establish ESOI as the root structure of any intent.
 - Entry call: `esoi.run("apply-esoi", '.')`
 - Selected implementation: ESOI library applied to every part (`through-the-four-containers`)
 - Metric: Application effort, Solution coherence
-- Implemented by: [`implementations/python/esoi/apply_esoi.py`](apply_esoi.py), [`implementations/python/esoi/esoi_selection.json`](esoi_selection.json), [`implementations/python/esoi/optimization/__init__.py`](optimization/__init__.py), [`implementations/python/esoi/optimization/keep_metric_record/__init__.py`](optimization/keep_metric_record/__init__.py), [`implementations/python/esoi/optimization/leaderboard/__init__.py`](optimization/leaderboard/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/__init__.py`](optimization/measurement_harness/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/__init__.py`](optimization/measurement_harness/discriminating_cases/__init__.py), [`implementations/python/esoi/optimization/promote_the_winner/__init__.py`](optimization/promote_the_winner/__init__.py) and 79 more
+- Implemented by: [`implementations/python/esoi/apply_esoi.py`](apply_esoi.py), [`implementations/python/esoi/esoi_selection.json`](esoi_selection.json), [`implementations/python/esoi/optimization/__init__.py`](optimization/__init__.py), [`implementations/python/esoi/optimization/keep_metric_record/__init__.py`](optimization/keep_metric_record/__init__.py), [`implementations/python/esoi/optimization/leaderboard/__init__.py`](optimization/leaderboard/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/__init__.py`](optimization/measurement_harness/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/__init__.py`](optimization/measurement_harness/discriminating_cases/__init__.py), [`implementations/python/esoi/optimization/promote_the_winner/__init__.py`](optimization/promote_the_winner/__init__.py) and 80 more
 
 ### Top implementations of Framework application
 
@@ -116,12 +116,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - [Structure Quality](structure/structure_quality/README.md) (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
 - [ESOI applied to AI behaviour](understanding/esoi_for_ai/README.md) (solution with implementations and parts below it): Ensure AI acts by ESOI's principles in its own work.
 - [Local ESOI Index](understanding/local_application_index/README.md) (solution with implementations): Orient those who carry out intents to where each intent is specified.
-- [Readable Specifications](understanding/readable_records/README.md) (solution with implementations): Display an intent specification for people to understand at a glance and correct in place.
+- [Readable Specifications](understanding/readable_records/README.md) (solution with implementations): Display an intent specification for people to understand at a glance.
 - [Remote Copy Sync](understanding/remote_copy_sync/README.md) (solution with implementations): Let people correct an intent specification in the system where they already work.
 - [Review Tracker](understanding/review_tracker/README.md) (solution with implementations): Give an intent owner the whole intent and its latest results to review in one place.
 - [Solution consideration](understanding/solution_consideration/README.md) (solution with implementations): Inform every judgement about a solution with what that solution has already learned.
 - [Solution relevance](understanding/solution_relevance/README.md) (solution with implementations): Identify every solution a change, proposal or request concerns.
 - [Spec Search](understanding/spec_search/README.md) (solution with implementations): Bring each reader the specifications that bear on their task.
+- [Specification correction](understanding/specification_correction/README.md) (solution with implementations): Let an intent owner correct a specification at the moment and place they notice a fault.
 - [Specification writing](understanding/specification_writing/README.md) (solution with implementations): Represent the intent owner's meaning exactly in every specification.
 - [Framework guidance](understanding/the_standard/README.md) (solution with implementations and parts below it): Enable anyone to apply ESOI without its author.
 
@@ -206,6 +207,7 @@ flowchart LR
 - Down: [implementations/python/esoi/understanding/solution_consideration](understanding/solution_consideration/README.md)
 - Down: [implementations/python/esoi/understanding/solution_relevance](understanding/solution_relevance/README.md)
 - Down: [implementations/python/esoi/understanding/spec_search](understanding/spec_search/README.md)
+- Down: [implementations/python/esoi/understanding/specification_correction](understanding/specification_correction/README.md)
 - Down: [implementations/python/esoi/understanding/specification_writing](understanding/specification_writing/README.md)
 - Down: [implementations/python/esoi/understanding/the_standard](understanding/the_standard/README.md)
 - Repository: [top README](../../../README.md)

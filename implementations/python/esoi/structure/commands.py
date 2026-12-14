@@ -166,7 +166,7 @@ def run_corrections(config, args: argparse.Namespace) -> int:
 
 def run_record_pages(config, args: argparse.Namespace) -> int:
     """``esoi records where|show|set|edit|pages|apply``: one record by id, and the pages that show the records as documents."""
-    from esoi.understanding.readable_records.interface import record_commands as commands
+    from esoi.understanding.specification_correction.interface import record_commands as commands
     if args.action in ("where", "show", "set", "edit") and not args.target:
         print(f"esoi: records {args.action} needs the id of a record", file=sys.stderr)
         return 2

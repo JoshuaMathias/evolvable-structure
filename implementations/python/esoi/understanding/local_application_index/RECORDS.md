@@ -233,7 +233,7 @@
 - [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Application effort)
 
 **Run policy ids**:
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 **Expiration**: Results expire when how a system is looked up or the lookup cases change; a tier's result otherwise stands.
 

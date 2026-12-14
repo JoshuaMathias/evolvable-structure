@@ -285,11 +285,11 @@
 **Command**: esoi run spec_index --impl weighted_tfidf; esoi run spec_index --impl term_overlap
 
 **Parent metric ids**:
-- [metric-keep-metric-record](../../optimization/keep_metric_record/RECORDS.md#metric-keep-metric-record) (Metric record kept)
+- [metric-keep-metric-record](../../optimization/keep_metric_record/RECORDS.md#metric-keep-metric-record) (Improvement accounting)
 - [metric-spec-search](#metric-spec-search) (Search relevance)
 
 **Run policy ids**:
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -338,7 +338,7 @@
 - [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Application effort)
 
 **Run policy ids**:
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 **Expiration**: Results expire when the ranking, the thresholds of the gate or the labelled tasks change; a tier's result otherwise stands.
 

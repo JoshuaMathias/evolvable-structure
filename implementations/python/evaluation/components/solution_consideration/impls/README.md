@@ -4,9 +4,9 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understand
 
 | Implementation | Handle | Code | Selected |
 |---|---|---|---|
-| Every knowledge item written in | `solution-consideration:all_knowledge` | [`all_knowledge.py`](all_knowledge.py) |  |
-| The solution's record alone | `solution-consideration:definition_only` | [`definition_only.py`](definition_only.py) |  |
-| No knowledge | `solution-consideration:no_knowledge` | [`no_knowledge.py`](no_knowledge.py) |  |
+| All knowledge included | `solution-consideration:all_knowledge` | [`all_knowledge.py`](all_knowledge.py) |  |
+| Specification alone | `solution-consideration:definition_only` | [`definition_only.py`](definition_only.py) |  |
+| No knowledge included | `solution-consideration:no_knowledge` | [`no_knowledge.py`](no_knowledge.py) |  |
 
 ## Where to go next
 

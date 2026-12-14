@@ -9,27 +9,27 @@
 
 ### understanding
 
-<!-- esoi-base: name=559d6147 vision_statement=a1a42458 implements=34704295 opportunities=061d4b91 description=219479e1 advantages=63ac10af disadvantages=f9d54aa7 artifacts=fb556b22 solution_coherence=3119ab82 -->
+<!-- esoi-base: name=559d6147 vision_statement=da405c29 implements=34704295 opportunities=50a9fa59 description=03e5b483 advantages=b80b6da2 disadvantages=1fc6fd1c artifacts=3492502e solution_coherence=3119ab82 -->
 
 **Name**: ESOI library's understanding tools
 
-**Vision statement**: Documentation ensures that an intent is optimally carried out.
+**Vision statement**: An intent is understood as its owner means it by everyone who carries it out.
 
 **Implements**: [esoi-understanding](../RECORDS.md#esoi-understanding) (Pragmatic understanding)
 
-**Opportunities**: Understanding of an intent could reach people and AI in whatever medium each learns best, and every correction an intent owner makes could improve how all future specifications are written.
+**Opportunities**: Understanding of an intent could reach people and AI in whatever medium each learns best.
 
-**Description**: An open-source library of documentation, specification templates and automation tools, applicable to any system and intent. The documentation explains ESOI's definitions, principles and steps in the author's words, and is distributed as a skill that guides AI to apply them. Each specification template gives every field a prompt for the role it serves. Every specification is displayed as a page that people can read and edit, and search brings a reader only the specifications relevant to the task at hand. Specifications are rated for precision, efficiency and clarity, and an intent owner's corrections are tracked and learned from in later writing.
+**Description**: An open-source library of documentation, specification templates and automation tools, applicable to any system and intent. The documentation explains ESOI's definitions, principles and steps in the words of ESOI's intent owner, and is also packaged as instructions an AI loads before it works. Each specification template gives every field a prompt for the role it serves. Every specification is displayed as a page that people can read and edit, and search brings a reader only the specifications relevant to the task at hand. Specifications are rated for precision, efficiency and clarity, and an intent owner's corrections are tracked and learned from in later writing.
 
-**Advantages**: The documentation and templates need no installation, so a person can begin by hand and an AI can begin from the skill alone. Because the tools are a library in an open-source repository, the same tools serve any system and intent, and many people can contribute and benefit. Displaying specifications as editable pages, with corrections tracked, makes it efficient for a person to correct what AI wrote and for AI to learn from it.
+**Advantages**: The documentation and templates need no installation, so a person can begin by hand and an AI can begin from its instructions alone. Because the tools are an open-source library, the same tools serve any system and intent. Displaying specifications as editable pages, with corrections tracked, makes it efficient for a person to correct what AI wrote and for AI to learn from it.
 
-**Disadvantages**: Its guidance is written in one author's words, so readers of a different background may need those words translated before they understand. Its tools read specifications kept in the library's conventions and layout; specifications kept elsewhere are understood by hand. Rating the quality of a specification relies on judgement, which costs attention or model calls each time.
+**Disadvantages**: Its guidance is written in one person's words, so readers of a different background may need those words translated before they understand. Its tools read specifications kept in the library's conventions and layout; specifications kept elsewhere are understood by hand. Rating the quality of a specification relies on judgement, which costs attention or model calls each time.
 
 **Artifacts**:
-- [implementations/python/esoi/understanding/flow.py::UnderstandingFlow](flow.py) | the entry that calls each tool in turn
+- [implementations/python/esoi/understanding/flow.py::UnderstandingFlow](flow.py) | the entry that calls each tool in turn, run as esoi.run("esoi-understanding", ".")
 - [implementations/python/esoi/understanding/](.) | the tools themselves, one folder per solution
 - [docs/](../../../../docs) | the documentation, with the specification templates under reference/templates
-- [skill/](../../../../skill) | the skill distributed to AI
+- [skill/](../../../../skill) | the instructions an AI loads
 - $ esoi records show | displays a specification as a document
 - $ esoi spec find | finds the specifications a task concerns
 - $ esoi tracker build | gathers the specifications and their latest results for review

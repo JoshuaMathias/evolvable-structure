@@ -99,7 +99,7 @@
 
 **Delegates to**:
 - [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
-- [leaderboard](../../optimization/leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
+- [leaderboard](../../optimization/leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 
 **Change driver**: alignment with humans or policies
 
@@ -188,10 +188,10 @@
 
 **Parent metric ids**:
 - [metric-check-dependability](../../structure/structure_check/RECORDS.md#metric-check-dependability) (Check dependability)
-- [metric-promotion-correctness](../../optimization/promote_the_winner/RECORDS.md#metric-promotion-correctness) (Promotion correctness)
+- [metric-promotion-correctness](../../optimization/promote_the_winner/RECORDS.md#metric-promotion-correctness) (Promotion soundness)
 
 **Run policy ids**:
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 **Expiration**: Results expire when how the view is gathered or what it shows changes; a tier's result otherwise stands.
 

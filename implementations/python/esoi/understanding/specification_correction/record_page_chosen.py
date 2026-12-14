@@ -14,7 +14,7 @@ from typing import Dict, List, Optional
 from esoi.optimization.leaderboard import ranking, results_log
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry, harness_arms
-from esoi.understanding.readable_records import record_page as rp
+from esoi.understanding.specification_correction import record_page as rp
 
 
 def leader_of(config: Config, results: dict, command: str) -> Optional[dict]:

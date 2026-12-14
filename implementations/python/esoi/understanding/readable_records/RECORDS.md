@@ -62,60 +62,54 @@
 
 ### readable-records
 
-<!-- esoi-base: name=ce91f6b2 description=ed1bf2ec purpose=5a17adf9 approach=7a88d05d application_question=71a0931d out_of_scope=4f68cd59 measures_of_success=8019a33d milestones=b40fd5ab knowledge=57549888 parameters=903ea500 inputs=76015d34 outputs=24446efa effects=4bf9f074 usage_notes=cf412845 problem_ids=7ccd33af ideal_ids=68593d88 metric_ids=6cfe277e interface_name=6675f667 implementations=c71faa5c selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=ea8b5c0f change_driver=59e094f3 ideal_ids_limitations=9979815b -->
+<!-- esoi-base: name=ce91f6b2 description=7f090174 purpose=9c54bf6b approach=de5db0de application_question=5ce121c3 out_of_scope=f4dd2d7a measures_of_success=8019a33d milestones=f10c61fe knowledge=d4fdeac3 parameters=903ea500 inputs=c2ed4051 outputs=fd70343d effects=84400a4e usage_notes=a95fb452 problem_ids=705835ca ideal_ids=a138da57 metric_ids=4b757344 interface_name=6675f667 implementations=346b0862 selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=15f488ad change_driver=59e094f3 -->
 
 > Chosen now: [At a glance, full specification below](#readable-recordsat_a_glance) (it leads the metric, 2 of 4 cases).
 
 **Name**: Readable Specifications
 
-**Description**: A specification serves understanding only when people read it, and it stays true only when its owner can correct it. Every intent is displayed as pages generated from its specifications, so a page can't say anything the specifications don't. A reader sees first what an intent is, how its solutions fit together and where to go next, and each connection between specifications is a link, so understanding proceeds from a glance to whatever depth the task needs. The same pages are where a person corrects a field: the correction is written back to the specification, changes only that field, and is kept beside any change made elsewhere in the meantime. A page that no longer matches its specifications, or holds a correction not yet applied, is reported.
+**Description**: A specification serves understanding only when people read it. Every intent is displayed as pages generated from its specifications, so a page can't say anything the specifications don't. A reader sees first what an intent is, how its solutions fit together and where to go next, and each connection between specifications is a link, so understanding proceeds from a glance to whatever depth the task needs. A page that no longer matches its specifications is reported.
 
-**Purpose**: Display an intent specification for people to understand at a glance and correct in place.
+**Purpose**: Display an intent specification for people to understand at a glance.
 
-**Approach**: Generate pages from the specifications that give a reader first what they need first, write a person's corrections on a page back to the specifications, and report any page that differs from them.
+**Approach**: Generate pages from the specifications that give a reader first what they need first, and report any page that differs from them.
 
-**Application question**: How is your intent specification displayed for people to read and correct?
+**Application question**: How is your intent specification displayed for people to read?
 
-**Out of scope**: Holding the specifications; a page is a view, and the source of truth stays where tools read it. It's also not what a person writes about the intent in their own words, which stays theirs.
+**Out of scope**: Holding the specifications; a page is a view, and the source of truth stays where tools read it. It's also not where a specification is corrected, nor what a person writes about the intent in their own words, which stays theirs.
 
 **Measures of success**: The rate at which first-time readers understand an intent from its page at a glance, with every page saying only what is specified.
 
 **Milestones**:
 1. Every generated page says what its specifications say, and a page made to differ is reported, in every case tested. [met: 2026-10-26]
 2. The selected page gives what a reader needs within the first screen for every intent measured, where the best available baselines do so for none.
-3. A correction made on a page reaches its specification alone for every kind of change tested, and a change made elsewhere in the meantime is never overwritten.
-4. For all of 5 simulated first-time readers, each shown one screen of a different intent, what the intent is, how its solutions fit together and where to go next are answered correctly more often from the selected page than from the best available baseline.
-5. All of 3 people reading intents that are not their own indicate the same, and each corrects a field on a page at the first attempt.
+3. For all of 5 simulated first-time readers, each shown one screen of a different intent, what the intent is, how its solutions fit together and where to go next are answered correctly more often from the selected page than from the best available baseline.
+4. All of 3 people reading intents that are not their own indicate the same.
 
 **Knowledge**:
-- A view generated from its source can't drift from it, where one kept by hand does, so pages are generated and only their fields are edited. *(perspective; One authoritative representation of every piece of knowledge: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-readable-records-1 -->
+- A view generated from its source can't drift from it, where one kept by hand does, so pages are generated and never written by hand. *(perspective; One authoritative representation of every piece of knowledge: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-readable-records-1 -->
 - Readers scan and decide within the first screen whether to read on, so a page gives first what matters most. *(evidence; Nielsen, How Users Read on the Web, 1997)* <!-- k-readable-records-2 -->
 - An intent's vision statement, solution coherence and solution diagram say what it is and how its solutions fit together, so a page opens with them. *(assumption; Chosen by the author; the Intent template in the skill)* <!-- k-readable-records-3 -->
-- Comparing each side with what both last held tells a person's edit from a change made elsewhere, so neither overwrites the other. *(theory; Three-way merge: Khanna, Kunal and Pierce, A Formal Investigation of Diff3, 2007)* <!-- k-readable-records-4 -->
 
 **Parameters**: None.
 
-**Inputs**: The specifications of one intent, and a person's edits on its pages.
+**Inputs**: The specifications of one intent.
 
-**Outputs**: An overview page and a page of every specification, in each folder that holds specifications.
+**Outputs**: An overview page of the intent in each folder that holds specifications, and the form in which each field of a specification is shown.
 
-**Effects**: Writes the pages when they are generated, and writes a person's edits on a page into the specifications when they are applied.
+**Effects**: Writes the pages when they are generated.
 
-**Usage notes**: Run `esoi check --write-docs` after specifications change. To correct a field, edit it on a RECORDS.md page and run `esoi records apply`; a README.md is generated and never edited.
+**Usage notes**: Run `esoi check --write-docs` after specifications change. A README.md is generated and never edited.
 
 **Problem ids**:
 - [prob-records-unreadable-at-a-glance](#prob-records-unreadable-at-a-glance) (Specifications unreadable at a glance)
-- [prob-record-hand-editing-is-hard](../../structure/intent_registry/RECORDS.md#prob-record-hand-editing-is-hard) (Correction out of reach)
 
 **Ideal ids**:
 - [ideal-glanceable-intent](#ideal-glanceable-intent) (Glanceable intent)
-- [ideal-records-edited-where-people-work](../../structure/intent_registry/RECORDS.md#ideal-records-edited-where-people-work) (Effortless correction)
-  - **Limitations**: The authoritative metric measures reading at a glance; correcting on a page is measured by Specification editability.
 
 **Metric ids**:
 - [metric-readme-glanceability](#metric-readme-glanceability) (Understanding at a glance)
 - [metric-readme-fidelity](#metric-readme-fidelity) (Page fidelity)
-- [metric-record-editability](../../structure/intent_registry/RECORDS.md#metric-record-editability) (Specification editability)
 
 **Interface name**: ReadableRecording
 
@@ -124,7 +118,6 @@
 - [at_a_glance](#readable-recordsat_a_glance) (At a glance, full specification below)
 - [links_page](#readable-recordslinks_page) (Compact page of links)
 - [hand-written-readme](#readable-recordshand-written-readme) (Page written by hand)
-- [records_page](#readable-recordsrecords_page) (Editable specification page per folder)
 
 **Selected**: [at_a_glance](#readable-recordsat_a_glance) (At a glance, full specification below)
 
@@ -133,6 +126,7 @@
 **Delegates to**:
 - [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
 - [review-tracker](../review_tracker/RECORDS.md#review-tracker) (Review Tracker)
+- [specification-correction](../specification_correction/RECORDS.md#specification-correction) (Specification correction)
 
 **Change driver**: alignment with humans or policies
 
@@ -215,27 +209,6 @@
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
-### readable-records:records_page
-
-<!-- esoi-base: solution_id=2b26ad7d name=07d106c2 description=4b821c8c advantages=2664a326 disadvantages=287b61c0 artifacts=f494c587 -->
-
-**Solution id**: [readable-records](#readable-records) (Readable Specifications)
-
-**Name**: Editable specification page per folder
-
-**Description**: Each folder that holds specifications gets one page on which every specification is a section named by its id, with its fields in the order of the specification template, lists as bullets, and every connection a link to the section it names. Fields left empty are visible, so what is missing can be seen and filled. A person edits a field on the page where they read it, and applying the page writes the edit into the specification: each field is compared with what the page held when it was generated, so a person's edit, a change made elsewhere and a conflict between the two are told apart, and neither overwrites the other. A new section becomes a new specification. A page with edits not yet applied, and a page out of date, are each reported.
-
-**Advantages**: Specifications are read and corrected as one linked document in the place where a team already reviews work, so a correction takes no knowledge of how specifications are kept. Because fields merge one by one, a person's edit and a change made elsewhere to the same specification both stay. A change by a person is marked as the person's.
-
-**Disadvantages**: An edit takes effect only once the page is applied, so a correction can wait unnoticed until then. An editor that reformats the page unusually can produce text that is reported instead of applied. The page shows everything, so it doesn't serve a reader who wants the intent at a glance.
-
-**Artifacts**:
-- $ esoi records pages | writes the page of each folder
-- $ esoi records apply | writes a person's edits on a page into the specifications
-- $ esoi records show ID | displays one specification as a document
-
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
-
 ## Metrics
 
 ### metric-readme-fidelity
@@ -259,7 +232,7 @@
 - [metric-check-dependability](../../structure/structure_check/RECORDS.md#metric-check-dependability) (Check dependability)
 
 **Run policy ids**:
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -309,7 +282,7 @@
 - [metric-check-dependability](../../structure/structure_check/RECORDS.md#metric-check-dependability) (Check dependability)
 
 **Run policy ids**:
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 **Expiration**: Results expire when a page's layout or the specification templates change; a tier's result otherwise stands.
 

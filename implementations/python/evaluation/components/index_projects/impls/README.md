@@ -4,8 +4,8 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understand
 
 | Implementation | Handle | Code | Selected |
 |---|---|---|---|
-| Each project's own records only | `local-application-index:records_only` | [`records_only.py`](records_only.py) |  |
-| Routing rows in the skill's index | `local-application-index:skill_rows` | [`skill_rows.py`](skill_rows.py) |  |
+| Each system's own specifications only | `local-application-index:records_only` | [`records_only.py`](records_only.py) |  |
+| Routing written into the guidance | `local-application-index:skill_rows` | [`skill_rows.py`](skill_rows.py) |  |
 
 ## Where to go next
 

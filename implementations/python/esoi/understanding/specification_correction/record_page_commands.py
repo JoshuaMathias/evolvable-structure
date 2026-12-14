@@ -22,9 +22,9 @@ from esoi.structure.intent_registry.rowedit import KINDS, UnknownField, Located,
 from esoi.structure.intent_registry.tables import read_csv
 from esoi.understanding.readable_records import record_fields as rf
 from esoi.understanding.readable_records import record_knowledge
-from esoi.understanding.readable_records import record_page as rp
-from esoi.understanding.readable_records import record_page_sync as sync
-from esoi.understanding.readable_records.record_page_parse import parse
+from esoi.understanding.specification_correction import record_page as rp
+from esoi.understanding.specification_correction import record_page_sync as sync
+from esoi.understanding.specification_correction.record_page_parse import parse
 from esoi.understanding.review_tracker import field_merge
 
 Say = Callable[[str], None]

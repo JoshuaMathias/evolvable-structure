@@ -15,7 +15,7 @@ from esoi.structure.intent_registry import edges
 from esoi.structure.intent_registry.tables import ids
 from esoi.understanding.readable_records import record_fields as rf
 from esoi.understanding.readable_records import record_knowledge
-from esoi.understanding.readable_records.record_page import BASE_MARK, TITLES
+from esoi.understanding.specification_correction.record_page import BASE_MARK, TITLES
 
 H2 = re.compile(r"^##\s+(.+?)\s*#*\s*$")
 H3 = re.compile(r"^###\s+(.+?)\s*#*\s*$")

@@ -4,8 +4,8 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understand
 
 | Implementation | Handle | Code | Selected |
 |---|---|---|---|
-| Lexical candidates, then a cheap model | `solution-relevance:lexical_then_model` | [`lexical_then_model.py`](lexical_then_model.py) |  |
-| Cheap model over every solution | `solution-relevance:model_classifier` | [`model_classifier.py`](model_classifier.py) |  |
+| Word matches, then an AI | `solution-relevance:lexical_then_model` | [`lexical_then_model.py`](lexical_then_model.py) |  |
+| AI reads every solution | `solution-relevance:model_classifier` | [`model_classifier.py`](model_classifier.py) |  |
 
 ## Where to go next
 
