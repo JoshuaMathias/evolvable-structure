@@ -93,8 +93,11 @@ def columns_of(pages: List[rp.PageData], folder: Path, kind: str, template) -> L
 
 
 def edge_links_of(template) -> Dict[str, Dict[str, List[str]]]:
-    """``{kind: {link column: [edge field]}}`` the template gives each kind of record."""
-    return {kind: {link: [name for name, _ in found] for link, found in edges.edge_fields(template, kind).items()} for kind in KINDS}
+    """``{kind: {link column: [edge field]}}`` the template gives each kind of record, plus a cascading conditional's own
+    text fields on a metric (``record_fields.cascade_edge_links``: not a template connection, but kept the same way)."""
+    from esoi.understanding.readable_records import record_fields as rf
+    return {kind: {**{link: [name for name, _ in found] for link, found in edges.edge_fields(template, kind).items()},
+                  **rf.cascade_edge_links(kind)} for kind in KINDS}
 
 
 def compare(page: rp.PageData, expected: str, pages: List[rp.PageData], template, prefer: str = "", knowledge=None) -> PagePlan:

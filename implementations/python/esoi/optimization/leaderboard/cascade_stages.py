@@ -27,8 +27,18 @@ the condition for moving on, joined by `` | ``::
 * ``lead``, ``lead-on``, ``tie-break``: what lead a challenger needs over the selected arm at this stage (``any`` by default, ``margin:<x>``,
   ``significant:<alpha>``), for the whole metric or for a named part, and how arms whose lead is not shown are told apart (``esoi.optimization.leaderboard.lead_requirement``).
   The stage the choice rests on (the latest run) decides which requirement applies.
-* ``max-age-days``: a result older than this has expired. ``when``: any other condition, for a person or an AI to judge;
-  it is reported, never evaluated. Its text cannot contain ` > `, ` | ` or ``]``.
+* ``max-age-days``: a result older than this has expired.
+* A conditional's own text, kept out of the bracket (safe for prose with ` > `, ` | ` or ``]`` in it, unlike a bracket key):
+  ``instruction`` (what is done in this conditional), ``rating`` (optional: the definition of the rating or value this
+  conditional produces, and who rates and how ratings apply, when the metric's general ``record`` field does not say it),
+  ``pass`` (the value required to move on to the next conditional, in words; it accompanies the machine-read ``gate``/``floor``
+  bracket keys, it does not replace them) and ``when`` (only the condition under which the conditional is worth running; a
+  short qualifier, now that instruction and pass carry what used to be crammed into it). None is required: a final tier
+  needs no ``pass``, and a stage with nothing to add needs none of the four. They are reported, never evaluated, and are
+  stored one JSON cell per field (``cascading_conditionals_instruction``, ``_rating``, ``_pass``, ``_when``), each from
+  stage name to its text, beside the ``cascading_conditionals`` cell itself (``esoi.structure.intent_registry.edges``;
+  ``TEXT_FIELDS`` below). Edit them on a records page under the stage's bullet (nested `` - **Instruction**: ...`` lines) or
+  directly in the metric's CSV file.
 * ``kind=idea`` (with ``scale``): a stage that needs no implementation. Qualitative questions about an idea are answered and
   converted to a number by ratings or weights, and ``scale`` says where the meaning of every rating value is written (a path or
   a sentence). It evaluates ideas before anything is built, claims no results row, is never the stage a choice rests on and needs
@@ -41,8 +51,9 @@ the condition for moving on, joined by `` | ``::
 * ``stop``: when a run of this stage stops early: ``failure`` (at the first failing case), ``failures:N`` (after N failing cases),
   ``failure-if-one`` (at the first failing case while only one implementation is under consideration) or ``never``. Blank, the tier's default
   applies: ``failure-if-one`` at tier 4, ``never`` otherwise.
-* ``by``: who performs the stage, ``ai``, ``human`` or ``both``; reported with the stage, and a person's corrections to an AI judgement are kept
-  apart from it (tier 1: ``tier_one``; cases: ``case_corrections``).
+* ``by``: who performs the stage, ``ai``, ``human``, ``both`` (the two together) or ``either`` (an AI or a human, whichever is
+  available); reported with the stage, and a person's corrections to an AI judgement are kept apart from it (tier 1:
+  ``tier_one``; cases: ``case_corrections``).
 
 Expiration (the metric's optional ``expiration`` field, the skill's "when do metrics need to be rerun?") is ``never`` or a number
 of days (``90 days``). Precedence, most specific first: a stage's ``max-age-days``, the metric's ``expiration``, the project's
@@ -80,16 +91,19 @@ from typing import Dict, List, Optional, Tuple
 
 from esoi.optimization.leaderboard.lead_requirement import Requirement, build_requirement
 from esoi.optimization.leaderboard.results_log import Row
+from esoi.structure.intent_registry import edges as edge_fields
 
 
 SEPARATOR, PAIR_SEPARATOR = " > ", " | "
 PUBLIC_STAGE = "public"
-KEYS = ("sample", "real", "gate", "min-pass-rate", "max-age-days", "when", "kind", "scale", "inherits", "lead", "lead-on", "tie-break", "requires",
+KEYS = ("sample", "real", "gate", "min-pass-rate", "max-age-days", "kind", "scale", "inherits", "lead", "lead-on", "tie-break", "requires",
         "tier", "stop", "by")
 FINAL_TIER = "final"
 STOPS = ("failure", "failure-if-one", "never")   # or failures:N, stop after N failing cases
 STOP = re.compile(r"^(?:failure|failure-if-one|never|failures:[1-9]\d*)$")
-PERFORMERS = ("ai", "human", "both")   # by=: who performs the stage (the skill: "metrics may be performed by human, AI, or both")
+PERFORMERS = ("ai", "human", "both", "either")   # by=: who performs the stage (the skill: "metrics may be performed by human, AI, or both"; "either" is ESOI's own addition, an AI or a human, whichever is available)
+TEXT_COLUMN = "cascading_conditionals"
+TEXT_FIELDS = ("instruction", "rating", "pass", "when")   # a conditional's own text, one JSON cell per field (edges.py), keyed by stage name
 TIER = re.compile(r"^(?:[1-9]\d?|final)$")
 IDEA_KIND = "idea"
 KINDS = (IDEA_KIND,)
@@ -109,14 +123,17 @@ class Stage:
     gate: str = ""
     min_pass_rate: Optional[float] = None
     max_age_days: Optional[int] = None
-    when: str = ""
     kind: str = ""
     scale: str = ""
     inherits: str = ""
     requirement: Requirement = Requirement()
     tier: str = ""                 # the written tier ("1".."99" or "final"); blank is inferred (``esoi.optimization.leaderboard.tiers.stage_tiers``)
     stop: str = ""                 # when a run of the stage stops early; blank takes the tier's default
-    by: str = ""                   # who performs the stage: ai, human or both (blank: as its command runs)
+    by: str = ""                   # who performs the stage: ai, human, both or either (blank: as its command runs)
+    instruction: str = ""          # what is done in this conditional (TEXT_FIELDS; never in the bracket, see the module docstring)
+    rating: str = ""               # optional: the rating or value this conditional produces, who rates and how, when `record` does not say it
+    pass_text: str = ""            # the value required to move on, in words (the template's "pass" field; accompanies gate/floor, does not replace them)
+    when: str = ""                 # only the condition under which the conditional is worth running
 
     @property
     def inherited(self) -> bool:
@@ -265,7 +282,7 @@ def build(name: str, values: Dict[str, str]) -> Tuple[Stage, List[str]]:
     if by and by not in PERFORMERS:
         problems.append(f"by={by} is not one of {', '.join(PERFORMERS)}")
         by = ""
-    return Stage(name, sample, real, gate, floor, age, values.get("when", ""), kind, values.get("scale", ""), values.get("inherits", ""), required,
+    return Stage(name, sample, real, gate, floor, age, kind, values.get("scale", ""), values.get("inherits", ""), required,
                  tier, stop, by), problems
 
 
@@ -288,10 +305,51 @@ def default_days(config) -> Tuple[Optional[int], str]:
     return parse_expiration(str((getattr(config, "expiration", None) or {}).get("default", "")))
 
 
+ATTR_OF_FIELD = {"pass": "pass_text"}   # a text field's Stage attribute, when it differs from the template's field name (`pass` is a Python keyword)
+
+
+def stage_texts(metric: Row) -> Dict[str, Dict[str, str]]:
+    """``{field: {stage name: text}}`` of a metric's conditional text fields (``TEXT_FIELDS``), from their JSON cells
+    (``cascading_conditionals_instruction`` and so on; ``esoi.structure.intent_registry.edges``)."""
+    out: Dict[str, Dict[str, str]] = {}
+    for name in TEXT_FIELDS:
+        try:
+            values = edge_fields.read(metric.get(edge_fields.column(TEXT_COLUMN, name), ""))
+        except ValueError:
+            values = {}
+        if values:
+            out[name] = values
+    return out
+
+
+def with_texts(stages: List[Stage], texts: Dict[str, Dict[str, str]]) -> List[Stage]:
+    """``stages`` with each one's text fields filled in from ``texts`` by stage name (see ``stage_texts``)."""
+    out = []
+    for stage in stages:
+        changes = {ATTR_OF_FIELD.get(name, name): values[stage.name] for name, values in texts.items() if stage.name in values}
+        out.append(dataclasses.replace(stage, **changes) if changes else stage)
+    return out
+
+
+def unknown_stage_text(stages: List[Stage], texts: Dict[str, Dict[str, str]]) -> List[str]:
+    """Problems: a conditional text field names a stage the cascade does not have (a stale or mistyped key)."""
+    names = {s.name for s in stages}
+    return [f"{edge_fields.column(TEXT_COLUMN, field)}: text for stage {stage!r}, which is not one of this metric's stages"
+            for field, values in texts.items() for stage in values if stage not in names]
+
+
+def missing_instruction(stages: List[Stage]) -> List[str]:
+    """The names of stages (other than ``public``, which stands for evidence we did not run) that have no ``instruction`` yet."""
+    return [s.name for s in stages if not s.public and not s.instruction]
+
+
 def load_stages(config, metric: Row) -> Tuple[List[Stage], List[str]]:
     """The stages of a metric's cascade with their expiry settled: a stage's own ``max-age-days``, else the metric's ``expiration``,
     else the project's default, else none (see the module docstring). Also the problems with the list and with the expiration cells."""
     stages, errors = parse(metric.get("cascading_conditionals", ""))
+    texts = stage_texts(metric)
+    errors += unknown_stage_text(stages, texts)
+    stages = with_texts(stages, texts)
     days, problem = parse_expiration(metric.get("expiration", ""))
     errors = errors + ([problem] if problem else [])
     if not metric.get("expiration", "").strip():

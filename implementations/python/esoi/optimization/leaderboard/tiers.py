@@ -49,8 +49,9 @@ TIER_QUESTIONS = {
 
 
 def label(tier: Optional[int]) -> str:
-    """``"final"`` for the final tier, else the number (blank for no tier)."""
-    return "" if tier is None else FINAL_TIER if tier == FINAL else str(tier)
+    """``"Final"`` for the final tier, else the number (blank for no tier). The written cell value stays lowercase
+    (``tier=final``, ``FINAL_TIER``); this is the display form."""
+    return "" if tier is None else "Final" if tier == FINAL else str(tier)
 
 
 def number(tier) -> int:

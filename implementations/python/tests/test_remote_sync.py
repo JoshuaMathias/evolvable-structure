@@ -193,3 +193,19 @@ def test_an_edge_field_travels_as_a_dict_from_remote_id_to_text_and_comes_back_a
     sync(cfg, remote)
     assert remote.records[sent["remote_id"]]["fields"]["metric_ids_limitations"] == {remote_metric: "Ours."}
     assert sync(cfg, remote).lines == ["nothing differs"]
+
+
+def test_a_cascading_conditional_s_text_fields_travel_as_a_dict_by_stage_name(cfg):
+    """A metric's ``cascading_conditionals`` is not an ``_ids`` column, so its own text fields (instruction, rating,
+    pass, when) are edge fields keyed by stage name, not a record id: the remote sees and sends back a plain dict,
+    with no id translation (a stage name is not in the local/remote id map)."""
+    held = dict(HELD, metric=HELD["metric"] + ["cascading_conditionals", "cascading_conditionals_instruction"])
+    remote = MemoryAdapter(held=held)
+    rowedit.set_fields(cfg, "purpose-met", {"cascading_conditionals": "offline [sample=full | real=no | gate=all-pass]"})
+    sync(cfg, remote)
+    sent = remote_of(remote, "purpose-met", cfg)
+    assert sent["fields"]["cascading_conditionals"] == "offline [sample=full | real=no | gate=all-pass]"
+    remote.edit(sent["remote_id"], {"cascading_conditionals_instruction": {"offline": "Run the free check."}})
+    sync(cfg, remote)
+    assert rowedit.locate(cfg, "purpose-met").row["cascading_conditionals_instruction"] == '{"offline": "Run the free check."}'
+    assert sync(cfg, remote).lines == ["nothing differs"]

@@ -245,11 +245,13 @@
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
 
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
 > Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals.
 
 ### metric-readme-glanceability
 
-<!-- esoi-base: name=ebbba4bd purpose=8984859a record=b2d23011 limitations=945f0288 cascading_conditionals=45caef75 solution_ids=2b26ad7d command=088e264f parent_metric_ids=087b8f57 run_policy_ids=a8083038 -->
+<!-- esoi-base: name=ebbba4bd purpose=8984859a record=b2d23011 limitations=945f0288 cascading_conditionals=342cc190 solution_ids=2b26ad7d command=088e264f parent_metric_ids=087b8f57 run_policy_ids=a8083038 cascading_conditionals_when=38cddb4e -->
 
 **Name**: README glanceability
 
@@ -261,8 +263,10 @@
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=construct: how many of the folders a proposed page layout's first screen would pass, for one check this metric runs; object: the cases of one kind of this metric, for one proposed page layout, before it is built; domain: the layout's description and the folders it would cover, and not a built page's results; levels because: five levels separate what changes which proposal is worth building: none, some, about half, most and every folder, and a finer split is a precision a reading of a proposal does not support; direction: higher is better; 0 means it would pass on no folder, the first screen as a whole failing the check; 1 means it would pass on some folders, more than none and up to about a third; 2 means it would pass on about half of the folders, from about a third to about two thirds; 3 means it would pass on most folders, more than about two thirds but not all; 4 means it would pass on every folder; questions: case kinds; weights because: each kind of case weighs by its share of the cases, as the metric's own runs count them, and the levels already describe how many of a kind's cases pass, so one question per kind asks what the levels define; pass: 3; floor: 1 ]
-- offline [sample=full | real=no | gate=competitive | when=the checks pass the selected layout on every folder and fail the page-less baseline]
-- human [sample=sample:3 | real=yes | gate=competitive | when=a person has opened three intent folders in each layout, side by side, and named the layout they would rather open first]
+- offline [sample=full | real=no | gate=competitive]
+  - **When**: the checks pass the selected layout on every folder and fail the page-less baseline
+- human [sample=sample:3 | real=yes | gate=competitive]
+  - **When**: a person has opened three intent folders in each layout, side by side, and named the layout they would rather open first
 
 **Solution ids**:
 - [readable-records](#readable-records) (Readable Records)
@@ -274,3 +278,5 @@
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.

@@ -12,7 +12,10 @@ Why: [a cascade runs one criterion](../explanation/a-cascade-runs-one-criterion.
    ```
    free [sample=full | real=no | gate=all-pass] > sample [sample=sample:30 | real=yes | gate=competitive] > whole [sample=full | real=yes]
    ```
-   Do not give a stage its own component, its own cases or a "must not regress" gate on a different measure.
+   Do not give a stage its own component, its own cases or a "must not regress" gate on a different measure. Write each
+   stage's own text beside the bracket, not in it: `instruction` (what the stage does), `pass` (the bar in words, beside
+   `gate`/`min-pass-rate`), `rating` (if the metric's `record` does not already define it) and `when` (only the condition
+   it is worth running under). See [a cascading conditional's fields](../reference/cascading-conditional-fields.md).
 4. **Let the metric judge every arm.** No arm is excluded by a mark. If a trivial arm (one that does nothing, or returns a fixed answer)
    scores best, the metric is missing a factor the solution cares about: add it to the balanced score, and declare the diagnostics that
    show a degenerate arm so S45 can point at it.

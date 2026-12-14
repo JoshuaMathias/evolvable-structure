@@ -133,7 +133,7 @@ def stage_notes(text, ideas=False):
 
 def test_a_free_full_set_stage_then_one_real_case_then_more_is_the_expected_order():
     assert stage_notes("free [sample=full | real=no | gate=all-pass] > one [sample=sample:1 | real=yes | gate=all-pass] > "
-                       "three [sample=sample:3 | real=yes | gate=all-pass] > real-use [real=yes | when=used in production]") == []
+                       "three [sample=sample:3 | real=yes | gate=all-pass] > real-use [real=yes]") == []
     assert stage_notes("free [sample=full | real=no | gate=all-pass] > one [sample=sample:1 | real=yes]") == []
 
 

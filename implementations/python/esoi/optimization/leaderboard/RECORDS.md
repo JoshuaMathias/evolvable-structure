@@ -8,7 +8,7 @@
 
 ### leaderboard
 
-<!-- esoi-base: name=96c067ca description=e901333c purpose=e847c465 approach=9771a120 out_of_scope=00543c49 measures_of_success=27283e7f milestones=dfa3efcc knowledge=4fced87a parameters=510c285e inputs=81e5d423 outputs=d85f2f3c effects=903ea500 usage_notes=832ef4a6 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 delegates_to=cbb371be change_driver=fdf9ba08 -->
+<!-- esoi-base: name=96c067ca description=e901333c purpose=e847c465 approach=9771a120 out_of_scope=00543c49 measures_of_success=27283e7f milestones=dfa3efcc knowledge=5aab996e parameters=510c285e inputs=81e5d423 outputs=d85f2f3c effects=903ea500 usage_notes=832ef4a6 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 delegates_to=cbb371be change_driver=fdf9ba08 -->
 
 > Chosen now: [Margin leaderboard](#leaderboardmargin-leaderboard) (it is the one selected). The metric's leader is `live_leaderboard`.
 
@@ -30,6 +30,7 @@
 - Statistical noise in small judged samples. *(best guess; the solution's knowledge field of leaderboard, migrated 2026-11-08)* <!-- k-leaderboard-1 -->
 - cost and token accounting. *(best guess; the solution's knowledge field of leaderboard, migrated 2026-11-08)* <!-- k-leaderboard-2 -->
 - Pareto comparison of quality and cost. *(best guess; the solution's knowledge field of leaderboard, migrated 2026-11-08)* <!-- k-leaderboard-3 -->
+- A cascading conditional's own text (instruction, rating, pass, when) does not fit the one-cell bracket form (prose can hold `` > ``, `` | `` or ``]``), so it is stored beside it, one JSON cell per field from stage name to text, the same shape as any other edge field. *(best guess; the author's build, 2026-12-13 (cascade_stages.TEXT_FIELDS, edges.py))* <!-- k-leaderboard-4 -->
 
 **Parameters**: Noise margin and spend tolerance per component.
 
@@ -137,5 +138,7 @@
 
 **Run policy ids**:
 - [when-metrics-are-run](../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
 > Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals.

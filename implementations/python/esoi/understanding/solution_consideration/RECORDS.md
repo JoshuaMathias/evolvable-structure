@@ -214,7 +214,7 @@
 
 ### metric-solution-consideration
 
-<!-- esoi-base: name=be1c4226 purpose=ae9cc83b record=46ac8c9f limitations=29e9c339 cascading_conditionals=74ecb5cb solution_ids=f0784809 command=82ee0dd7 parent_metric_ids=19500e18 run_policy_ids=a8083038 -->
+<!-- esoi-base: name=be1c4226 purpose=ae9cc83b record=46ac8c9f limitations=29e9c339 cascading_conditionals=5707f687 solution_ids=f0784809 command=82ee0dd7 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_when=3649ffbb -->
 
 **Name**: Deciding records reach the pass
 
@@ -225,9 +225,12 @@
 **Limitations**: The free stage checks that the deciding record is in the prompt, not that a model uses it; the cases are a synthetic repository shaped like one real incident plus this repository's own records. The knowledge cases are five, on one synthetic solution, and the reference retriever's cut was set while writing them, so they show the mechanism, not a measured edge; held-out knowledge cases from real repositories are the next stage.
 
 **Cascading conditionals**:
-- free [sample=full | real=no | gate=all-pass | when=the prompt of each case is assembled from the synthetic repository and this repository's records: seconds, no model]
-- one [sample=sample:1 | real=yes | gate=competitive | when=a person approved one model call per arm: a cheap model judges the reputed candidate of the synthetic repository given the network prompt and given the record alone, and passes when only the first cites the measured loss; and on the knowledge cases, a pass given the knowledge the situation chose against one given every item and one given none]
-- sample [sample=sample:10 | real=yes | when=ten network-only cases from real repositories, with an approved budget]
+- free [sample=full | real=no | gate=all-pass]
+  - **When**: the prompt of each case is assembled from the synthetic repository and this repository's records: seconds, no model
+- one [sample=sample:1 | real=yes | gate=competitive]
+  - **When**: a person approved one model call per arm: a cheap model judges the reputed candidate of the synthetic repository given the network prompt and given the record alone, and passes when only the first cites the measured loss; and on the knowledge cases, a pass given the knowledge the situation chose against one given every item and one given none
+- sample [sample=sample:10 | real=yes]
+  - **When**: ten network-only cases from real repositories, with an approved budget
 
 **Solution ids**:
 - [solution-consideration](#solution-consideration) (Solution Consideration)
@@ -240,11 +243,13 @@
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
 
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
 > Not filled in (add a line such as `**Measures metric ids**: text` to fill one): Measures metric ids.
 
 ### metric-solution-consideration-fit
 
-<!-- esoi-base: name=85c54e40 purpose=fe56c102 record=d2932c71 limitations=4cc998de cascading_conditionals=42ed1bbf solution_ids=f0784809 parent_metric_ids=d7e91467 measures_metric_ids=0a12fff7 -->
+<!-- esoi-base: name=85c54e40 purpose=fe56c102 record=d2932c71 limitations=4cc998de cascading_conditionals=2f544929 solution_ids=f0784809 parent_metric_ids=d7e91467 measures_metric_ids=0a12fff7 cascading_conditionals_when=ba47fc56 -->
 
 **Name**: Whether metric-solution-consideration fits its solution
 
@@ -254,7 +259,7 @@
 
 **Limitations**: One person's judgement at one time; it does not test the metric on cases.
 
-**Cascading conditionals**: idea [kind=idea | scale=metric-fit | tier=1 | when=the intent owner (usually the AI acting as owner, a person able to override) rates it from esoi.tier_one_brief]
+**Cascading conditionals**: idea [kind=idea | scale=metric-fit | tier=1]
 
 **Solution ids**:
 - [solution-consideration](#solution-consideration) (Solution Consideration)
@@ -264,5 +269,7 @@
 
 **Measures metric ids**:
 - [metric-solution-consideration](#metric-solution-consideration) (Deciding records reach the pass)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
 > Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.

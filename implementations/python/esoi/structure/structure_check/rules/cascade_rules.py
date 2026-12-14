@@ -1,7 +1,7 @@
-"""Rules about cascading conditionals: S32, S33 and S62.
+"""Rules about cascading conditionals: S32, S33, S62 and S65.
 
 S32 a metric's cascading conditionals can be read, S33 the selected implementation is the one the cascade chooses, S62 (advisory) metric
-recursion stops where the skill's principle 4 says by default.
+recursion stops where the skill's principle 4 says by default, S65 (advisory) a conditional states what it does.
 """
 from __future__ import annotations
 
@@ -21,7 +21,9 @@ SUMMARIES = {
            "known keys and values, unique stage names, a gate or floor on every stage but the last (not on a `public` or `kind=idea` stage, which needs a `scale`), "
            "and a metric `expiration` (and the project's `[expiration] default`) that is `never` or a number of days. An idea stage's `scale` "
            "defines every value a rating can take (`default`, a CSV of value,meaning rows, or `<value> means <meaning>` for each), since no "
-           "number is given whose meaning the metric does not define.",
+           "number is given whose meaning the metric does not define. A stage's own text (`instruction`, `rating`, `pass`, `when`: what it does, "
+           "how its rating is defined, what passing means in words and only the condition it is worth running under) lives beside the bracket, "
+           "one JSON cell per field keyed by stage name (`cascading_conditionals_instruction` and so on), and names only stages the cascade has.",
     "S33": "Where a metric's cascade has counting results, the solution's selected implementation is the one the cascade "
            "chooses (the highest result at the latest stage run, or the arm the stage's `lead`, `lead-on` and `tie-break` requirement lets stand, unless another scored higher at an earlier shared stage "
            "and has not been run there yet), or a waiver names the pending decision (waive as `<solution>`). A metric whose "
@@ -36,6 +38,8 @@ SUMMARIES = {
            "metric's metric (a `metrics.csv` row naming it in `measures_metric_ids`, one tier 1 stage the intent owner rates) or a validity arm; "
            "a metric's metric has no tier above 1 and names existing metrics, each rated by the owner; the metric of a solution that calls no "
            "model has no metric of its own (waive as the metric id).",
+    "S65": "Advisory: a conditional (other than `public`, which stands for evidence nobody here ran) says what it does: its `instruction` is "
+           "filled in. A stage with none yet is not a failure, since the wording may still be settled; it is a to-do (waive as `<metric>:<stage>`).",
 }
 
 
@@ -159,6 +163,9 @@ def run(ctx: Context) -> list:
                    for st in stages if st.idea and (why := rating_scale.problem(st.scale, ctx.config.root)))
         bad.extend(f"S32 metrics.csv {mid}: stage {st.name} rates on levels, so its bar is a level: write `pass: <level>` in its scale, not "
                    "min-pass-rate" for st in stages if st.idea and st.min_pass_rate is not None)
+        if not ctx.config.is_disabled("S65"):
+            ctx.advisory.extend(f"S65 {mid}:{name}: this conditional has no instruction yet (what it does)"
+                                for name in cascade_stages.missing_instruction(stages) if not ctx.waived("S65", f"{mid}:{name}"))
         component, selected = next(iter(ctx.harness_arms(metric.get("command", ""))), ("", ""))   # the command names the selected arm
         if errors or not stages or component not in ctx.history:
             continue

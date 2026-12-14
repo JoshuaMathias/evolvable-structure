@@ -317,11 +317,13 @@
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
 
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
 > Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals.
 
 ### metric-navigable-records
 
-<!-- esoi-base: name=6474d4a2 purpose=09aeacce record=3388a8d0 limitations=396c1423 cascading_conditionals=ab4b1194 solution_ids=841740c4 command=bbccb824 parent_metric_ids=087b8f57 run_policy_ids=a8083038 -->
+<!-- esoi-base: name=6474d4a2 purpose=09aeacce record=3388a8d0 limitations=396c1423 cascading_conditionals=ecd38dbb solution_ids=841740c4 command=bbccb824 parent_metric_ids=087b8f57 run_policy_ids=a8083038 cascading_conditionals_when=05d65cfb -->
 
 **Name**: Navigable records
 
@@ -333,8 +335,10 @@
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=construct: how many of the folders a proposed records layout would let a reader find their way through, for one check this metric runs; object: the cases of one kind of this metric, for one proposed layout, before it is built; domain: the layout's description and the folders of the repositories it would cover, and not a built layout's results; levels because: five levels separate what changes which proposal is worth building: none, some, about half, most and every folder, and a finer split is a precision a reading of a proposal does not support; direction: higher is better; 0 means it would pass on no folder, the layout as a whole failing the check; 1 means it would pass on some folders, more than none and up to about a third; 2 means it would pass on about half of the folders, from about a third to about two thirds; 3 means it would pass on most folders, more than about two thirds but not all; 4 means it would pass on every folder; questions: case kinds; weights because: each kind of case weighs by its share of the cases, as the metric's own runs count them, and the levels already describe how many of a kind's cases pass, so one question per kind asks what the levels define; pass: 3; floor: 1 ]
-- offline [sample=full | real=no | gate=competitive | when=the layout the checks pass on more solutions is the selected one]
-- human [sample=sample:3 | real=yes | gate=competitive | when=a person has looked for the spec of three solutions from their code in each layout and named the layout they would rather work in]
+- offline [sample=full | real=no | gate=competitive]
+  - **When**: the layout the checks pass on more solutions is the selected one
+- human [sample=sample:3 | real=yes | gate=competitive]
+  - **When**: a person has looked for the spec of three solutions from their code in each layout and named the layout they would rather work in
 
 **Solution ids**:
 - [intent-registry](#intent-registry) (Intent Registry)
@@ -347,9 +351,11 @@
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
 
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
 ### metric-record-editability
 
-<!-- esoi-base: name=82da69a8 purpose=75e235e0 record=3eaccbca limitations=1d506d7f cascading_conditionals=ca207c9c solution_ids=8a7e5b59 command=600448a7 parent_metric_ids=087b8f57 run_policy_ids=a8083038 -->
+<!-- esoi-base: name=82da69a8 purpose=75e235e0 record=3eaccbca limitations=1d506d7f cascading_conditionals=c749a637 solution_ids=8a7e5b59 command=600448a7 parent_metric_ids=087b8f57 run_policy_ids=a8083038 cascading_conditionals_when=cb66489c -->
 
 **Name**: Record editability
 
@@ -361,8 +367,10 @@
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=construct: how many of the kinds of change a person makes to a record (one field, a long field, a new record, a field of the intent itself) a proposed way of editing would let them make where they already work, the change reaching the records alone; object: the cases of one kind of this metric (one kind of change to a record), for one proposed way of editing, before it is built; domain: the way's description and the kinds of change, and not a built tool's results; levels because: five levels separate what changes which proposal is worth building: none, some, about half, most and every kind of change, and a finer split is a precision a reading of a proposal does not support; direction: higher is better; 0 means it would serve no kind of change; 1 means it would serve some kinds, more than none and up to about a third; 2 means it would serve about half of the kinds, from about a third to about two thirds; 3 means it would serve most kinds, more than about two thirds but not all; 4 means it would serve every kind; questions: case kinds; weights because: each kind of case weighs by its share of the cases, as the metric's own runs count them, and the levels already describe how many of a kind's cases are served, so one question per kind asks what the levels define; pass: 3; floor: 1 ]
-- offline [sample=full | real=no | gate=all-pass | when=the focused tests of the way pass: only the asked cell of a file changes, an edit from either side is told from a change to the other, and a field changed on both sides loses neither text]
-- human [sample=sample:1 | real=yes | gate=competitive | when=a person has changed one field of one record with the way, in the place they already work, and said whether they would use it again]
+- offline [sample=full | real=no | gate=all-pass]
+  - **When**: the focused tests of the way pass: only the asked cell of a file changes, an edit from either side is told from a change to the other, and a field changed on both sides loses neither text
+- human [sample=sample:1 | real=yes | gate=competitive]
+  - **When**: a person has changed one field of one record with the way, in the place they already work, and said whether they would use it again
 
 **Solution ids**:
 - [intent-registry](#intent-registry) (Intent Registry)
@@ -375,3 +383,5 @@
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.

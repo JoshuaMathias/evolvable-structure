@@ -22,6 +22,16 @@ def run_skill(config, args: argparse.Namespace) -> int:
         return install(args.project, args.dest, args.from_dir, args.force)
     if args.action == "sync":
         return sync(config, args.source)
+    if args.action == "refresh-examples":
+        import os
+        from pathlib import Path as P
+        from esoi.understanding.readable_records import field_examples
+        source = args.source or os.environ.get("ESOI_SKILL_SOURCE")
+        if not source:
+            print("esoi skill refresh-examples: pass --source (else set $ESOI_SKILL_SOURCE)", file=sys.stderr)
+            return 2
+        field_examples.refresh_skill_source(config, P(source).expanduser())
+        return 0
     return check(config, args.source, args.denylist)
 
 
@@ -277,8 +287,8 @@ init | needs_config=False | scaffold a passing example repository
     --package | default= | the package name (default: the folder name)
     --force | action=store_true | overwrite files that exist
 skill | | the public copy of the author's skill
-    action | choices=sync,check,install |
-    --source | default=None | sync, check: the author's skill folder (else $ESOI_SKILL_SOURCE)
+    action | choices=sync,check,install,refresh-examples |
+    --source | default=None | sync, check, refresh-examples: the author's skill folder (else $ESOI_SKILL_SOURCE)
     --denylist | default=None | check: a file of private terms (else $ESOI_SKILL_DENYLIST)
     --project | default=None | install: a project folder; the skill goes in its .claude/skills
     --dest | default=None | install: a skills folder of another agent

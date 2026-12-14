@@ -115,7 +115,9 @@ TECHNICAL_COLUMNS = {
     "implementations.csv": {"sub_intent", "selected",   # selected: the legacy overall network flags its chosen way
                             "archived"},   # ARCHIVED_COLUMN: a date and reason; the implementation is no longer under consideration
     "metrics.csv": {"command",   # measures_metric_ids (a metric's metric, the skill's principle 4) is a link, so it needs no listing
-                    "rescore_ignores"},   # file globs whose changes never require rescoring the metric's results (code_changed.RESCORE_COLUMN)
+                    "rescore_ignores",   # file globs whose changes never require rescoring the metric's results (code_changed.RESCORE_COLUMN)
+                    "cascading_conditionals_instruction", "cascading_conditionals_rating", "cascading_conditionals_pass",
+                    "cascading_conditionals_when"},   # a stage's text fields, one JSON cell per field keyed by stage name (edges.py, cascade_stages.TEXT_FIELDS)
     "intent.csv": {"implements"},
     "problems.csv": {"name"},   # the short human label every generated page leads with (the sentence is long); S46 informs when it is missing
 }

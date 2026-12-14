@@ -139,11 +139,16 @@ when the metric says so (if it should not win, the metric lacks a factor).
 
 A metric that costs to run lists its stages, cheapest first, in its `cascading_conditionals` field. A stage names which
 results belong to it (`sample`, `real`), what a result must show before the next stage is worth running (`gate`,
-`min-pass-rate`), when a result expires (`max-age-days`) and any other condition (`when`):
+`min-pass-rate`) and when a result expires (`max-age-days`), all machine-read keys in one bracket:
 
 ```
-offline [sample=full | real=no | gate=all-pass] > staged [sample=sample | real=yes | gate=competitive | max-age-days=90 | when=a person approved the spend] > whole [sample=full | real=yes]
+offline [sample=full | real=no | gate=all-pass] > staged [sample=sample | real=yes | gate=competitive | max-age-days=90] > whole [sample=full | real=yes]
 ```
+
+A conditional's own text (what it does, how its rating is defined, what passing means in words, and only the condition it is
+worth running under) is never crammed into the bracket, since prose can hold ` > `, ` | ` or `]`: see [a cascading
+conditional's fields](../reference/cascading-conditional-fields.md) for `instruction`, `rating`, `pass` and the narrowed
+`when`, and where they are stored, shown and edited.
 
 `esoi cascade [SOLUTION]` shows, for every implementation, the result at each stage (a stage that was not run says so; it
 is never estimated), which implementation the cascade chooses, and the next stage worth running with the `esoi run` line
@@ -303,7 +308,8 @@ decides nothing.
 `provenance.counts(rows)` says how much came from people and how much from an AI.
 
 **Stopping and who performs a stage.** `stop=failure`, `stop=failures:N` (after N failing cases), `stop=failure-if-one` or
-`stop=never` overrides the stop default. `by=ai`, `by=human` or `by=both` says who performs a stage; `esoi cascade` shows it. On
+`stop=never` overrides the stop default. `by=ai`, `by=human`, `by=both` (the two together) or `by=either` (an AI or a person,
+whichever is available) says who performs a stage; `esoi cascade` shows it. On
 the tier 1 stage, `by=human` requires a person's decision: an AI's rating, even as owner, does not pass it, no higher result
 stands in for the person, and the metric's case corrections need a person's decision too. Like `owner = "human"`, it needs a
 `[tier_one] verifier`; without one the tiers refuse, with the reason. A recorded run (`esoi run --record`)

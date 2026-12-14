@@ -251,4 +251,6 @@
 **Run policy ids**:
 - [when-metrics-are-run](#when-metrics-are-run) (When Metrics Are Run)
 
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
 > Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals.

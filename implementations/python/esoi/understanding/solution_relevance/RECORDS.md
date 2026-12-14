@@ -221,7 +221,7 @@
 
 ### metric-solution-relevance
 
-<!-- esoi-base: name=7c24c1c4 purpose=987632ff record=4c68eaa6 limitations=714535e3 cascading_conditionals=faf8b503 solution_ids=6b704032 command=e03daa36 parent_metric_ids=47b1aee9 run_policy_ids=a8083038 -->
+<!-- esoi-base: name=7c24c1c4 purpose=987632ff record=4c68eaa6 limitations=714535e3 cascading_conditionals=81875c8a solution_ids=6b704032 command=e03daa36 parent_metric_ids=47b1aee9 run_policy_ids=a8083038 cascading_conditionals_when=ef4870bd -->
 
 **Name**: Relevant solutions named, recall first
 
@@ -232,10 +232,14 @@
 **Limitations**: A commit subject is shorter and more technical than a request; a commit that changed a file for an unrelated reason labels a solution that did not need consideration; the hand-labelled cases are few. The model arms are priced by an estimate of four characters a token.
 
 **Cascading conditionals**:
-- free [sample=full | real=no | gate=competitive | when=the free arms classify every mined and hand-labelled case of this repository: seconds]
-- one [sample=sample:1 | real=yes | gate=competitive | when=a cheap model arm and an approved budget: one case end to end]
-- sample [sample=sample:10 | real=yes | gate=competitive | when=the model arm passed its one case: ten cases]
-- whole [sample=full | real=yes | when=the model arm leads on the sample, within the approved budget]
+- free [sample=full | real=no | gate=competitive]
+  - **When**: the free arms classify every mined and hand-labelled case of this repository: seconds
+- one [sample=sample:1 | real=yes | gate=competitive]
+  - **When**: a cheap model arm and an approved budget: one case end to end
+- sample [sample=sample:10 | real=yes | gate=competitive]
+  - **When**: the model arm passed its one case: ten cases
+- whole [sample=full | real=yes]
+  - **When**: the model arm leads on the sample, within the approved budget
 
 **Solution ids**:
 - [solution-relevance](#solution-relevance) (Solution Relevance)
@@ -248,11 +252,13 @@
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
 
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
 > Not filled in (add a line such as `**Measures metric ids**: text` to fill one): Measures metric ids.
 
 ### metric-solution-relevance-fit
 
-<!-- esoi-base: name=e6ba50cd purpose=5e9d9663 record=d2932c71 limitations=4cc998de cascading_conditionals=42ed1bbf solution_ids=6b704032 parent_metric_ids=d7e91467 measures_metric_ids=0b22358e -->
+<!-- esoi-base: name=e6ba50cd purpose=5e9d9663 record=d2932c71 limitations=4cc998de cascading_conditionals=2f544929 solution_ids=6b704032 parent_metric_ids=d7e91467 measures_metric_ids=0b22358e cascading_conditionals_when=ba47fc56 -->
 
 **Name**: Whether metric-solution-relevance fits its solution
 
@@ -262,7 +268,7 @@
 
 **Limitations**: One person's judgement at one time; it does not test the metric on cases.
 
-**Cascading conditionals**: idea [kind=idea | scale=metric-fit | tier=1 | when=the intent owner (usually the AI acting as owner, a person able to override) rates it from esoi.tier_one_brief]
+**Cascading conditionals**: idea [kind=idea | scale=metric-fit | tier=1]
 
 **Solution ids**:
 - [solution-relevance](#solution-relevance) (Solution Relevance)
@@ -272,5 +278,7 @@
 
 **Measures metric ids**:
 - [metric-solution-relevance](#metric-solution-relevance) (Relevant solutions named, recall first)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
 > Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.

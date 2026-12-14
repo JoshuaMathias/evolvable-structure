@@ -89,7 +89,7 @@
 
 ### specification-writing
 
-<!-- esoi-base: name=4c1dd29f description=f4b72ebc purpose=cfb79e32 approach=2c7cb7b1 out_of_scope=48bf63ad measures_of_success=49509f7b milestones=8ecc5685 knowledge=f55e9fe5 parameters=33d0bf04 inputs=e342b578 outputs=0dc65556 effects=5a437170 usage_notes=1279d69c problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=4b877a3e selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=2bf7d23b change_driver=59e094f3 -->
+<!-- esoi-base: name=4c1dd29f description=f4b72ebc purpose=cfb79e32 approach=2c7cb7b1 out_of_scope=48bf63ad measures_of_success=49509f7b milestones=8ecc5685 knowledge=ad96df0a parameters=33d0bf04 inputs=e342b578 outputs=0dc65556 effects=5a437170 usage_notes=1279d69c problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=4b877a3e selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=2bf7d23b change_driver=59e094f3 -->
 
 > Chosen now: [Rate and rewrite](#specification-writingrate-and-rewrite) (it is the one selected).
 
@@ -138,6 +138,11 @@
 - Before proposing wording to the owner, improve it as far as the specification quality metric allows, and say what still holds it below Full. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md))* <!-- k-specification-writing-lesson-22 -->
 - Where the owner writes or picks his own words, they are used verbatim; only clear typos are corrected. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: optimization/name))* <!-- k-specification-writing-lesson-23 -->
 - The final wording of a specification, and every rating of one, comes from the strongest model the owner has available; cheaper models gather, build and prepare drafts. *(lesson; the author's rule for his specifications, 2026-12-13 (principles/specification_lessons.md))* <!-- k-specification-writing-lesson-24 -->
+- After a label and a colon, the sentence that follows starts with a capital letter ("Trial: For the set of records..."). *(lesson; the author's writing standard, stated while reviewing the root metric's tiers, 2026-12-13 (principles/specification_lessons.md))* <!-- k-specification-writing-lesson-25 -->
+- A limitation names what the metric cannot do as designed. Something the metric already provides for (such as a blind rater) is not a limitation, though its cost can be. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md))* <!-- k-specification-writing-lesson-26 -->
+- A metric's record states the number that is compared, plainly. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md))* <!-- k-specification-writing-lesson-27 -->
+- A metric's purpose says what it ensures for the intent owner, in terms of the outcome that matters. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md))* <!-- k-specification-writing-lesson-28 -->
+- The words are the author's: one filled-in template is a specification (or spec), the form is a specification template, the whole set for an intent is the intent specification. "Record" is kept for what a metric records and for recorded results. A fundamental term is put to the owner before it is adopted. *(lesson; the author's vocabulary decision, 2026-12-13 (principles/specification_lessons.md))* <!-- k-specification-writing-lesson-29 -->
 
 **Parameters**: The record rated, the owner's own words where there are any, and who rates in which role.
 
@@ -303,7 +308,7 @@
 
 ### metric-specification-quality
 
-<!-- esoi-base: name=d5d4eb8f purpose=b3f0292f record=e439558d limitations=606d9043 cascading_conditionals=1706c375 expiration=e336c225 solution_ids=78c76024 -->
+<!-- esoi-base: name=d5d4eb8f purpose=b3f0292f record=e439558d limitations=606d9043 cascading_conditionals=6a1b5b28 expiration=a42bf60b solution_ids=78c76024 cascading_conditionals_instruction=db564d84 cascading_conditionals_rating=a4aeebff cascading_conditionals_pass=b7886a2f cascading_conditionals_when=0953d3a2 -->
 
 **Name**: Specification quality
 
@@ -314,14 +319,27 @@
 **Limitations**: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
 
 **Cascading conditionals**:
-- self-rating [kind=idea | scale=specification-quality | tier=1 | when=Each time a record is written or changed: its writer rates it, with no blind rater. A whole intent is rated the same way, as all the specifications directly in the intent container, and that is the most important measurement]
-- review [kind=idea | scale=specification-quality | tier=2 | when=Only when improving the specification is the current task, or the record is worth it as a foundation for other work expected: a rater that did not write it rates it blind]
-- trial [sample=full | real=yes | gate=all-pass | tier=3 | by=both | when=For the set of records being measured, a delegate intent owner is told to apply their understanding of them. The intent owner (AI or human) rates how well it matches how they would apply the records]
-- confirmation [sample=full | real=yes | tier=4 | by=human | when=Human intent owner ratings with optional feedback, or direct confirmation, in which case their words or the prompt they were given is used to translate the confirmation into the rating values. The human or a project-specific policy may also define a non-human intent owner delegate for confirmation]
+- self-rating [kind=idea | scale=specification-quality | tier=1 | by=either]
+  - **Instruction**: The writer rates the specification on the specification quality scale, with no blind rater. A whole intent is rated the same way, as all the specifications directly in the intent container; this is the most important measurement.
+  - **Pass**: Sound or Full in all three areas.
+  - **When**: Each time a specification is written or changed.
+- review [kind=idea | scale=specification-quality | tier=2 | by=either]
+  - **Instruction**: A rater that did not write the specification rates it blind on the same scale.
+  - **Pass**: Sound or Full in all three areas.
+  - **When**: Only when improving the specification is the current task, or the specification is worth it as a foundation for other work expected.
+- trial [sample=full | real=yes | gate=all-pass | tier=3 | by=either]
+  - **Instruction**: For the set of specifications being measured, a delegate intent owner is told to apply their understanding of them. The intent owner (AI or human) rates how well it matches how they would apply the specifications. Every correction improves the specification that allowed the mistake before it is applied to the work, so the specifications continually improve.
+  - **Rating**: On the metric's scale, how closely a delegate intent owner's application of the specifications matches how the intent owner would apply them. Full: The owner would change nothing. Sound: The owner would change only what is unlikely to affect the outcome. Partial: The owner corrects something likely to affect the outcome. Slight: The owner corrects most of it. Absent: The delegate acted against what the owner meant. The human intent owner's rating most often comes implicitly: Each correction they give to a delegate's work on the intent is translated into a rating of the specifications that work rested on. Where there is no human feedback, an AI intent owner rates instead, from the parent intent's perspective; the highest intent's perspective has the highest priority, and AI can simulate it. A human's rating overrides an AI's.
+  - **Pass**: Sound or Full.
+  - **When**: Whenever a delegate works from the specifications. No separate run is needed: The work is the trial.
+- confirmation [sample=full | real=yes | tier=final | by=human]
+  - **Instruction**: Human intent owner ratings with optional feedback, or direct confirmation, in which case their words or the prompt they were given is used to translate the confirmation into the rating values. The human or a project-specific policy may also define a non-human intent owner delegate for confirmation.
 
-**Expiration**: Per record, when the language of its fields is changed.
+**Expiration**: Per specification, when the language of its fields is changed.
 
 **Solution ids**:
 - [specification-writing](#specification-writing) (Specification Writing)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
 > Not filled in (add a line such as `**Command**: text` to fill one): Command, Parent metric ids, Run policy ids.

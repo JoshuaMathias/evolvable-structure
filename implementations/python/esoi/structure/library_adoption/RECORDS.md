@@ -189,4 +189,6 @@
 **Parent metric ids**:
 - [metric-navigable-records](../intent_registry/RECORDS.md#metric-navigable-records) (Navigable records)
 
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
 > Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Command, Run policy ids.

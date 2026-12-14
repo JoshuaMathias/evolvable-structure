@@ -420,7 +420,7 @@ _(this example leaves it empty)_
 
 _Prompt: What are the implementation's design choices and unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)_
 
-> An open-source library of automation tools and documentation, applicable to any system and intent. For each solution it keeps one authoritative metric, runs the metric's cascading tiers from least to most costly, and automatically selects the implementation with the best value, so all who depend on the solution benefit by default. Metrics are themselves solutions in their own intent hierarchy, reused through parameters and improved to better represent the intent owner. Exploration draws on systematic diversity of consideration and perspective and is weighed against the intention at hand, with immediate improvement placed before further measurement. ESOI records are displayed for people, and their corrections are tracked.
+> An open-source library of automation tools and documentation, applicable to any system and intent. For each solution it keeps one authoritative metric, runs the metric's cascading tiers from least to most costly, and automatically selects the implementation with the best value, so all who depend on the solution benefit by default. Metrics are themselves solutions in their own intent hierarchy, reused through parameters and improved to better represent the intent owner. Exploration draws on systematic diversity of consideration and perspective and is weighed against the intention at hand, with immediate improvement placed before further measurement. ESOI specifications are displayed for people, and their corrections are tracked.
 
 <details><summary>What it replaced</summary>
 
@@ -434,7 +434,7 @@ Lesson: An implementation's description covers what its solution's specification
 
 _Prompt: Advantages_
 
-> The library tools enable use of the same tools by any system and intent. Because it's an open-source repository, many people can contribute and benefit. The automation tools and associated documentation make it efficient for AI to continuously iterate on a human intent, while ensuring ESOI is appropriately applied. The automated display of ESOI records and tracking of human corrections facilitates human intervention.
+> The library tools enable use of the same tools by any system and intent. Because it's an open-source repository, many people can contribute and benefit. The automation tools and associated documentation make it efficient for AI to continuously iterate on a human intent, while ensuring ESOI is appropriately applied. The automated display of ESOI specifications and tracking of human corrections facilitates human intervention.
 
 <details><summary>What it replaced</summary>
 
@@ -463,3 +463,115 @@ Lesson: Advantages and disadvantages are about the implementation as a whole and
 _Prompt: What are references to the implementation's tangible existence in the real world? Note: Only optional when the implementation is at the idea consideration phase only or for the human writing of specifications. It is not always technical, however, such as a writing technique applied to different parts of an essay._
 
 > implementations/python/esoi/optimization/flow.py::OptimizationFlow | the entry that calls each tool in turn;implementations/python/esoi/optimization/ | the tools themselves, one folder per solution;$ esoi run | measures one implementation on a solution's cases;$ esoi leaderboard | ranks the implementations of each solution;$ esoi cascade | shows a metric's tiers and what to run next;$ esoi select | shows or switches the implementation in use;docs/how-to/ | how each tool is applied
+
+## Metric: Intent owner value efficiency (`metric-intent-owner-value-efficiency`)
+
+### Name
+
+_Prompt: What's a name that clarifies what is being measured?_
+
+> Intent owner value efficiency
+
+### Purpose
+
+_Prompt: A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
+
+> Ensures an intent owner's contributions fulfill as much of their intent as possible through ESOI's structure.
+
+### Record
+
+_Prompt: What is recorded as the metric to compare implementations?_
+
+> The average normalized increase in intent fulfilment divided by the normalized resources spent by the intent owner, over all intent owners evaluated (each intent owner represented as average of multiple intents where applicable).
+
+### Limitations (optional)
+
+_Prompt: What can the metric not see, or what could it reward wrongly?_
+
+> Value and contribution are estimates, so the metric inherits the judgement of whoever estimates them. A simulated owner contributes differently from a person. Value that arrives after the measured period is not seen.
+
+### Cascading conditionals (optional)
+
+_Prompt: If specified, this ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional._
+
+- **idea** (kind=idea, scale=specification-quality, tier=1)
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- **form** (sample=full, real=no, gate=all-pass, tier=2)
+  - **Instruction**: A check with no cost that each solution has one authoritative metric and that its best-scoring implementation is the one selected.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes.
+- **one-owner** (sample=sample:1, real=yes, gate=all-pass, tier=3)
+  - **Instruction**: One simulated AI intent owner pursues one intent with ESOI's structure and with the best available baseline.
+  - **Pass**: The value is above the baseline's.
+  - **When**: After the form tier passes.
+- **thirty-owners** (sample=sample:30, real=yes, gate=all-pass, tier=4)
+  - **Instruction**: Thirty diverse simulated AI intent owners do the same, stopping at the first failure, so the first seven passing is reached on the way.
+  - **Pass**: All improve.
+  - **When**: After one owner passes; extended beyond thirty where that is worth its cost before people are asked.
+- **seven-people** (sample=sample:7, real=yes, gate=all-pass, tier=5, by=human)
+  - **Instruction**: Seven people use ESOI's structure and indicate whether the efficiency and value of their contributions improved; any earlier feedback to the contrary is addressed and re-evaluated with the same person where available.
+  - **Pass**: All seven indicate improvement.
+  - **When**: After thirty owners pass.
+- **study** (sample=sample:30, real=yes, tier=final, by=human)
+  - **Instruction**: A formal research study of thirty or more participants compares ESOI with top alternative frameworks.
+  - **When**: After seven people pass.
+
+### Expiration (optional)
+
+_Prompt: When do metrics need to be rerun? Never by default, and ESOI projects can have a default which individual metrics can override._
+
+> Results expire when the structure's standard changes how an intent owner contributes or how solutions are optimized; a tier's result otherwise stands.
+
+## Metric: Specification quality (`metric-specification-quality`)
+
+### Name
+
+_Prompt: What's a name that clarifies what is being measured?_
+
+> Specification quality
+
+### Purpose
+
+_Prompt: A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
+
+> Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
+
+### Record
+
+_Prompt: What is recorded as the metric to compare implementations?_
+
+> The weighted average of the three ratings (half precision, half efficiency and clarity).
+
+### Limitations (optional)
+
+_Prompt: What can the metric not see, or what could it reward wrongly?_
+
+> It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
+
+### Cascading conditionals (optional)
+
+_Prompt: If specified, this ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional._
+
+- **self-rating** (kind=idea, scale=specification-quality, tier=1, by=either)
+  - **Instruction**: The writer rates the specification on the specification quality scale, with no blind rater. A whole intent is rated the same way, as all the specifications directly in the intent container; this is the most important measurement.
+  - **Pass**: Sound or Full in all three areas.
+  - **When**: Each time a specification is written or changed.
+- **review** (kind=idea, scale=specification-quality, tier=2, by=either)
+  - **Instruction**: A rater that did not write the specification rates it blind on the same scale.
+  - **Pass**: Sound or Full in all three areas.
+  - **When**: Only when improving the specification is the current task, or the specification is worth it as a foundation for other work expected.
+- **trial** (sample=full, real=yes, gate=all-pass, tier=3, by=either)
+  - **Instruction**: For the set of specifications being measured, a delegate intent owner is told to apply their understanding of them. The intent owner (AI or human) rates how well it matches how they would apply the specifications. Every correction improves the specification that allowed the mistake before it is applied to the work, so the specifications continually improve.
+  - **Rating**: On the metric's scale, how closely a delegate intent owner's application of the specifications matches how the intent owner would apply them. Full: The owner would change nothing. Sound: The owner would change only what is unlikely to affect the outcome. Partial: The owner corrects something likely to affect the outcome. Slight: The owner corrects most of it. Absent: The delegate acted against what the owner meant. The human intent owner's rating most often comes implicitly: Each correction they give to a delegate's work on the intent is translated into a rating of the specifications that work rested on. Where there is no human feedback, an AI intent owner rates instead, from the parent intent's perspective; the highest intent's perspective has the highest priority, and AI can simulate it. A human's rating overrides an AI's.
+  - **Pass**: Sound or Full.
+  - **When**: Whenever a delegate works from the specifications. No separate run is needed: The work is the trial.
+- **confirmation** (sample=full, real=yes, tier=final, by=human)
+  - **Instruction**: Human intent owner ratings with optional feedback, or direct confirmation, in which case their words or the prompt they were given is used to translate the confirmation into the rating values. The human or a project-specific policy may also define a non-human intent owner delegate for confirmation.
+
+### Expiration (optional)
+
+_Prompt: When do metrics need to be rerun? Never by default, and ESOI projects can have a default which individual metrics can override._
+
+> Per specification, when the language of its fields is changed.

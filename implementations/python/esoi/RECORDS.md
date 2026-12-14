@@ -833,6 +833,8 @@
 - [apply-esoi](#apply-esoi) (Apply ESOI to a Project)
 - [the-standard](understanding/the_standard/RECORDS.md#the-standard) (The Standard)
 
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
 > Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals, Expiration, Command, Parent metric ids, Run policy ids.
 
 ### metric-solution-coherence
@@ -859,11 +861,13 @@
 **Parent metric ids**:
 - [metric-adoption-effort](#metric-adoption-effort) (Adoption effort)
 
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
 > Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration, Run policy ids.
 
 ### metric-intent-owner-value-efficiency
 
-<!-- esoi-base: name=69ceda95 purpose=07d48be6 record=fc993df2 limitations=9d2e39f1 cascading_conditionals=d7fcbb92 expiration=702e376a solution_ids=2d995142 -->
+<!-- esoi-base: name=69ceda95 purpose=07d48be6 record=fc993df2 limitations=9d2e39f1 cascading_conditionals=23f25ecd expiration=702e376a solution_ids=2d995142 cascading_conditionals_instruction=bb3b62f5 cascading_conditionals_pass=33eefb0d cascading_conditionals_when=be32b227 -->
 
 **Name**: Intent owner value efficiency
 
@@ -874,16 +878,35 @@
 **Limitations**: Value and contribution are estimates, so the metric inherits the judgement of whoever estimates them. A simulated owner contributes differently from a person. Value that arrives after the measured period is not seen.
 
 **Cascading conditionals**:
-- idea [kind=idea | scale=specification-quality | tier=1 | when=before an implementation is built: its specification is rated on the default first-tier questions from the intent owner's perspective; go on at Sound or above]
-- form [sample=full | real=no | gate=all-pass | tier=2 | when=after the idea stage passes: a check with no cost that each solution has one authoritative metric and that its best-scoring implementation is the one selected]
-- one-owner [sample=sample:1 | real=yes | gate=all-pass | tier=3 | when=after the form stage: one simulated AI intent owner pursues one intent with ESOI's structure and with the best available baseline; go on when the value is above 1]
-- thirty-owners [sample=sample:30 | real=yes | gate=all-pass | tier=4 | when=after one owner passes: thirty diverse simulated AI intent owners, stopping at the first failure, so the first seven passing is reached on the way; extended beyond thirty where that is worth its cost before people are asked]
-- seven-people [sample=sample:7 | real=yes | gate=all-pass | tier=5 | by=human | when=after thirty owners pass: seven people indicate improvement, and any earlier feedback to the contrary has been addressed and re-evaluated with the same person where available]
-- study [sample=sample:30 | real=yes | tier=6 | by=human | when=after seven people pass: a formal research study of thirty or more participants against top alternative frameworks]
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- form [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: A check with no cost that each solution has one authoritative metric and that its best-scoring implementation is the one selected.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes.
+- one-owner [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction**: One simulated AI intent owner pursues one intent with ESOI's structure and with the best available baseline.
+  - **Pass**: The value is above the baseline's.
+  - **When**: After the form tier passes.
+- thirty-owners [sample=sample:30 | real=yes | gate=all-pass | tier=4]
+  - **Instruction**: Thirty diverse simulated AI intent owners do the same, stopping at the first failure, so the first seven passing is reached on the way.
+  - **Pass**: All improve.
+  - **When**: After one owner passes; extended beyond thirty where that is worth its cost before people are asked.
+- seven-people [sample=sample:7 | real=yes | gate=all-pass | tier=5 | by=human]
+  - **Instruction**: Seven people use ESOI's structure and indicate whether the efficiency and value of their contributions improved; any earlier feedback to the contrary is addressed and re-evaluated with the same person where available.
+  - **Pass**: All seven indicate improvement.
+  - **When**: After thirty owners pass.
+- study [sample=sample:30 | real=yes | tier=final | by=human]
+  - **Instruction**: A formal research study of thirty or more participants compares ESOI with top alternative frameworks.
+  - **When**: After seven people pass.
 
 **Expiration**: Results expire when the structure's standard changes how an intent owner contributes or how solutions are optimized; a tier's result otherwise stands.
 
 **Solution ids**:
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
 > Not filled in (add a line such as `**Command**: text` to fill one): Command, Parent metric ids, Run policy ids.

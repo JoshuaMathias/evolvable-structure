@@ -18,6 +18,12 @@ text, so that reading a page back gives the cell exactly (rule: ``parse(render(c
 * A list column (ids joined by ``;`` in the cell) is a bullet list of links, each id a link to its record when the record exists; reading takes the link
   text, or the plain text of an item, and several ids in one item separated by ``;`` are several ids.
 * A column of numbered milestones (``1. a 2. b``) or of cascading stages (``a > b``) is a list, one item each, joined back with the separator.
+  A cascading stage's own text (``esoi.optimization.leaderboard.cascade_stages.TEXT_FIELDS``: instruction, rating, pass, when) is an edge
+  field of that list keyed by stage name instead of a record id, so it nests under the stage's bullet the same way::
+
+      - self-rating [kind=idea | scale=specification-quality | tier=1 | by=either]
+        - **Instruction**: The writer rates the specification...
+        - **Pass**: Sound or Full in all three areas.
 
 Standard library only.
 """
@@ -34,6 +40,11 @@ SINGLE_LINK_COLUMNS = {"selected", "sub_intent", "implements", "authoritative_me
 NUMBERED_COLUMNS = {"milestones"}
 STAGED_COLUMNS = {"cascading_conditionals"}
 STAGE_SEPARATOR = " > "
+STAGE_NAME = re.compile(r"^\s*([a-z][a-z0-9-]*)")
+#: A cascading stage's own text fields (instruction, rating, pass, when: ``esoi.optimization.leaderboard.cascade_stages.TEXT_FIELDS``),
+#: edge fields of ``cascading_conditionals`` by kind (the entity a metric's cascade belongs to), since the template's own
+#: ``connects_to`` wording (``edges.edge_fields``) does not name them: they are a conditional's own text, not a connection.
+STAGE_TEXT_FIELDS = ("instruction", "rating", "pass", "when")
 BULLET = re.compile(r"^\s*(?:[-*+]|\d+[.)])(?:\s+(.*))?$")
 ORDERED = re.compile(r"^\s*(\d+[.)]\s.*)$")
 LABEL = re.compile(r"^\s*(?:[-*+]\s+)?\*\*([^*]+?)\s*:?\s*\*\*\s*:?\s*(.*)$")
@@ -99,6 +110,18 @@ def item_lines(items: List[str]) -> List[str]:
     return [item if ORDERED.match(item) else f"- {item}" for item in items]
 
 
+def stage_name(item: str) -> str:
+    """The stage name that starts a ``cascading_conditionals`` item (``name [key=value | ...]`` or bare ``name``)."""
+    found = STAGE_NAME.match(item)
+    return found.group(1) if found else item.strip()
+
+
+def cascade_edge_links(kind: str) -> Dict[str, List[str]]:
+    """The cascading-stage text fields as an edge-field map (see ``STAGE_TEXT_FIELDS``), for the entity kind whose records
+    carry a cascade (``metric``); empty for any other kind."""
+    return {"cascading_conditionals": list(STAGE_TEXT_FIELDS)} if kind == "metric" else {}
+
+
 def link_text(token: str, solution: str, resolve: Resolver, names: Dict[str, str]) -> str:
     """One id as a link to its record (plus its name when it has one), or as plain text when no record has it."""
     target = resolve(token, solution)
@@ -151,7 +174,10 @@ def render_lines(column: str, cell: str, key: str, solution: str, resolve: Resol
     if column in NUMBERED_COLUMNS and len(numbered_parts(cell)) > 1:
         return [""] + numbered_parts(cell)
     if column in STAGED_COLUMNS and len(staged_parts(cell)) > 1:
-        return [""] + item_lines(staged_parts(cell))
+        out = [""]
+        for item in staged_parts(cell):
+            out += [f"- {item}"] + edge_lines(stage_name(item), edges or {})
+        return out
     if "\n" in cell:
         return [""] + item_lines(cell.split("\n"))
     return [cell]
@@ -206,9 +232,10 @@ def parse_lines(column: str, key: str, first: str, rest: List[str]) -> str:
     return " ".join(paragraph)
 
 
-def parse_edges(rest: List[str]) -> Dict[str, Dict[str, str]]:
-    """``{edge field: {id: text}}`` from the lines of a link field: a nested ``- **Field**: text`` under an item belongs to that item's id.
-    A line that follows an edge line and is neither a bullet nor another edge continues its text."""
+def parse_edges(rest: List[str], ident_of: Callable[[str], str] = id_of) -> Dict[str, Dict[str, str]]:
+    """``{edge field: {id: text}}`` from the lines of a link field: a nested ``- **Field**: text`` under an item belongs to that item's id
+    (``ident_of``: ``id_of`` for a link column, ``stage_name`` for ``cascading_conditionals``, whose items are not links). A line that
+    follows an edge line and is neither a bullet nor another edge continues its text."""
     out: Dict[str, Dict[str, str]] = {}
     ident, last = "", None
     for raw in rest:
@@ -218,7 +245,7 @@ def parse_edges(rest: List[str]) -> Dict[str, Dict[str, str]]:
             out.setdefault(last[0], {})[ident] = nested.group(2).strip()
         elif BULLET.match(raw.strip()) and raw.strip():
             item = BULLET.match(raw.strip())
-            ident, last = id_of((item.group(1) or "") if not ORDERED.match(raw.strip()) else raw.strip()), None
+            ident, last = ident_of((item.group(1) or "") if not ORDERED.match(raw.strip()) else raw.strip()), None
         elif last and raw.strip():
             out[last[0]][last[1]] = f"{out[last[0]][last[1]]} {raw.strip()}".strip()
     return out

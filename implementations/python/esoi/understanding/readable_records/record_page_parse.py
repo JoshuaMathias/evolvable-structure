@@ -69,11 +69,13 @@ def finish(record: ParsedRecord, pending: List[Tuple[str, str, List[str], int]],
         record.fields[column] = rf.parse_lines(column, key, first, rest)
         wanted = (edge_links or {}).get(column, [])
         if wanted:
-            found = rf.parse_edges(rest)
+            staged = column in rf.STAGED_COLUMNS
+            found = rf.parse_edges(rest, rf.stage_name if staged else rf.id_of)
             record.problems += [f"line {line}: `{name}` under {rf.label_of(column)} is not an edge field of it (the edge fields are: {', '.join(wanted)})"
                                 for name in found if name not in wanted]
+            order = [rf.stage_name(p) for p in rf.staged_parts(record.fields[column])] if staged else ids(record.fields[column])
             for name in wanted:
-                record.fields[edges.column(column, name)] = edges.write(found.get(name, {}), ids(record.fields[column]))
+                record.fields[edges.column(column, name)] = edges.write(found.get(name, {}), order)
 
 
 def parse(text: str, columns: Dict[str, List[str]], keys: Dict[str, str], edge_links: Optional[Dict[str, Dict[str, List[str]]]] = None) -> List[ParsedRecord]:

@@ -192,7 +192,8 @@ def record_lines(page: PageData, index: Index, section: Section, template, chose
     if section.ident in chosen:
         out += [chosen[section.ident].line(index, page.folder), ""]
     empty = []
-    links = {link: [name for name, _ in found] for link, found in edges.edge_fields(template, section.kind).items()}
+    links = {**{link: [name for name, _ in found] for link, found in edges.edge_fields(template, section.kind).items()},
+             **rf.cascade_edge_links(section.kind)}
     for column in columns:
         if column == key or edges.split_column(column):
             continue

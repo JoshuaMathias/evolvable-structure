@@ -9,7 +9,7 @@
 
 ### optimization
 
-<!-- esoi-base: name=eaac6d8c vision_statement=d9b97a65 implements=2d995142 opportunities=c9498ea8 description=bca5ee84 advantages=8af19b38 disadvantages=031f552b artifacts=fd257160 solution_coherence=07572b0f -->
+<!-- esoi-base: name=eaac6d8c vision_statement=d9b97a65 implements=2d995142 opportunities=c9498ea8 description=33365f2d advantages=a40f638c disadvantages=031f552b artifacts=fd257160 solution_coherence=07572b0f -->
 
 **Name**: ESOI library's optimization tools
 
@@ -19,9 +19,9 @@
 
 **Opportunities**: An evidence engine for any project's evaluations: public evidence before paying, selection per circumstance, replayed model calls, ranking by probability. This creative space goes beyond picking one arm in one repository.
 
-**Description**: An open-source library of automation tools and documentation, applicable to any system and intent. For each solution it keeps one authoritative metric, runs the metric's cascading tiers from least to most costly, and automatically selects the implementation with the best value, so all who depend on the solution benefit by default. Metrics are themselves solutions in their own intent hierarchy, reused through parameters and improved to better represent the intent owner. Exploration draws on systematic diversity of consideration and perspective and is weighed against the intention at hand, with immediate improvement placed before further measurement. ESOI records are displayed for people, and their corrections are tracked.
+**Description**: An open-source library of automation tools and documentation, applicable to any system and intent. For each solution it keeps one authoritative metric, runs the metric's cascading tiers from least to most costly, and automatically selects the implementation with the best value, so all who depend on the solution benefit by default. Metrics are themselves solutions in their own intent hierarchy, reused through parameters and improved to better represent the intent owner. Exploration draws on systematic diversity of consideration and perspective and is weighed against the intention at hand, with immediate improvement placed before further measurement. ESOI specifications are displayed for people, and their corrections are tracked.
 
-**Advantages**: The library tools enable use of the same tools by any system and intent. Because it's an open-source repository, many people can contribute and benefit. The automation tools and associated documentation make it efficient for AI to continuously iterate on a human intent, while ensuring ESOI is appropriately applied. The automated display of ESOI records and tracking of human corrections facilitates human intervention.
+**Advantages**: The library tools enable use of the same tools by any system and intent. Because it's an open-source repository, many people can contribute and benefit. The automation tools and associated documentation make it efficient for AI to continuously iterate on a human intent, while ensuring ESOI is appropriately applied. The automated display of ESOI specifications and tracking of human corrections facilitates human intervention.
 
 **Disadvantages**: It pursues whatever the metric says, so a metric that misrepresents the owner is optimized just as faithfully. Its automation reaches only what a program can run; elsewhere a person applies the documentation by hand. A project must adopt the library's conventions and record layout before it benefits.
 

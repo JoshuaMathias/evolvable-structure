@@ -199,7 +199,7 @@
 
 ### metric-structure-quality-agreement
 
-<!-- esoi-base: name=49270f42 purpose=19e80b1e record=dff15e9e limitations=7af71266 cascading_conditionals=4c777d5c solution_ids=528efada command=d2d52acc parent_metric_ids=2714b0ba run_policy_ids=a8083038 -->
+<!-- esoi-base: name=49270f42 purpose=19e80b1e record=dff15e9e limitations=7af71266 cascading_conditionals=7c331d76 solution_ids=528efada command=d2d52acc parent_metric_ids=2714b0ba run_policy_ids=a8083038 cascading_conditionals_when=074abc21 -->
 
 **Name**: Structure quality agreement
 
@@ -211,9 +211,12 @@
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=construct: how many variants of a labelled incident shape or clean exemplar a proposed scorer would judge right, being won by cutting files small counting as judging wrong; object: the cases of one kind of this metric (incident shapes and exemplars), for one proposed scorer, before it is built; domain: the scorer's description and the shape's labelled variants, and not a built scorer's results; levels because: five levels separate what changes which proposal is worth building: none, some, about half, most and every variant, and a finer split is a precision a reading of a proposal does not support; direction: higher is better; 0 means it would judge no variant right, being won by cutting files small counting as judging wrong; 1 means it would pass on some variants, more than none and up to about a third; 2 means it would pass on about half of the variants, from about a third to about two thirds; 3 means it would pass on most variants, more than about two thirds but not all; 4 means it would pass on every variant; questions: case kinds; weights because: each kind of case weighs by its share of the cases, as the metric's own runs count them, and the levels already describe how many of a kind's cases pass, so one question per kind asks what the levels define; pass: 3; floor: 1 ]
-- static [sample=full | real=no | gate=competitive | when=the cases are small projects built in the evaluation folder]
-- history [sample=full | real=no | gate=competitive | when=a repository has history to read]
-- expert [sample=full | real=yes | when=Joshua approved the spend, in stages of 3, 10 and 30 reviews]
+- static [sample=full | real=no | gate=competitive]
+  - **When**: the cases are small projects built in the evaluation folder
+- history [sample=full | real=no | gate=competitive]
+  - **When**: a repository has history to read
+- expert [sample=full | real=yes]
+  - **When**: Joshua approved the spend, in stages of 3, 10 and 30 reviews
 
 **Solution ids**:
 - [structure-quality](#structure-quality) (Structure Quality)
@@ -226,11 +229,13 @@
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
 
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
 > Not filled in (add a line such as `**Measures metric ids**: text` to fill one): Measures metric ids.
 
 ### metric-structure-quality-agreement-fit
 
-<!-- esoi-base: name=7739503f purpose=2481c01e record=d2932c71 limitations=4cc998de cascading_conditionals=42ed1bbf solution_ids=528efada parent_metric_ids=d7e91467 measures_metric_ids=624bf955 -->
+<!-- esoi-base: name=7739503f purpose=2481c01e record=d2932c71 limitations=4cc998de cascading_conditionals=2f544929 solution_ids=528efada parent_metric_ids=d7e91467 measures_metric_ids=624bf955 cascading_conditionals_when=ba47fc56 -->
 
 **Name**: Whether metric-structure-quality-agreement fits its solution
 
@@ -240,7 +245,7 @@
 
 **Limitations**: One person's judgement at one time; it does not test the metric on cases.
 
-**Cascading conditionals**: idea [kind=idea | scale=metric-fit | tier=1 | when=the intent owner (usually the AI acting as owner, a person able to override) rates it from esoi.tier_one_brief]
+**Cascading conditionals**: idea [kind=idea | scale=metric-fit | tier=1]
 
 **Solution ids**:
 - [structure-quality](#structure-quality) (Structure Quality)
@@ -250,5 +255,7 @@
 
 **Measures metric ids**:
 - [metric-structure-quality-agreement](#metric-structure-quality-agreement) (Structure quality agreement)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
 > Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.

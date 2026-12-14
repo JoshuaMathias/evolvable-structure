@@ -5,6 +5,7 @@
     esoi rules [--markdown]                list the rules and what each one means
     esoi template sync|check               keep the parsed intent template in step with its source
     esoi skill sync|check|install          the public copy of the author's skill: generate, verify, install
+    esoi skill refresh-examples --source DIR   write DIR's principles/field_examples.md from docs/reference/field-examples.md
     esoi records [check|sync]              check only the intent records, or write the rows the code declares and they lack
     esoi records place|gather [--apply]    move records beside the code they describe (or into the structure folder); a dry run without --apply
     esoi records where|show ID [--out FILE]   the file, row and RECORDS.md section that hold a record (an intent id too); the record as a document

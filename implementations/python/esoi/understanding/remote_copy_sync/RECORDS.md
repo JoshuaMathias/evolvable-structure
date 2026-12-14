@@ -138,7 +138,7 @@
 
 ### metric-remote-sync-fidelity
 
-<!-- esoi-base: name=692354c2 purpose=113a926b record=bf0fb3af limitations=e3d8add1 cascading_conditionals=51914f29 solution_ids=c1105401 command=cd95b00f parent_metric_ids=365222e8 run_policy_ids=a8083038 -->
+<!-- esoi-base: name=692354c2 purpose=113a926b record=bf0fb3af limitations=e3d8add1 cascading_conditionals=48122b69 solution_ids=c1105401 command=cd95b00f parent_metric_ids=365222e8 run_policy_ids=a8083038 cascading_conditionals_when=1a0d0be8 -->
 
 **Name**: Remote sync fidelity
 
@@ -150,8 +150,10 @@
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=construct: how many of the situations a remote copy meets (an edit there, an edit here, an edit of one field on each side, the same field edited on both, a record added or deleted on either side, a lost map of ids) a proposed way of keeping the copy in step would handle without losing a person's text; object: the cases of one kind of this metric (one situation of a remote copy), for one proposed way of editing, before it is built; domain: the way's description and the situations, and not a built tool's results; levels because: five levels separate what changes which proposal is worth building: none, some, about half, most and every situation, and a finer split is a precision a reading of a proposal does not support; direction: higher is better; 0 means it would handle no situation; 1 means it would handle some situations, more than none and up to about a third; 2 means it would handle about half of the situations, from about a third to about two thirds; 3 means it would handle most situations, more than about two thirds but not all; 4 means it would handle every situation; questions: case kinds; weights because: each kind of case weighs by its share of the cases, as the metric's own runs count them, and the levels already describe how many of a kind's cases are served, so one question per kind asks what the levels define; pass: 3; floor: 1 ]
-- offline [sample=full | real=no | gate=all-pass | when=the focused tests of the way pass: an edit on either side reaches the other once and whole, a field changed on both sides loses neither text, a lost map of ids is recovered by reported matches, and a deletion waits for its flag]
-- human [sample=sample:1 | real=yes | gate=competitive | when=a person has edited one field in a real remote copy, synced, and found it in the records and the records' own change in the copy]
+- offline [sample=full | real=no | gate=all-pass]
+  - **When**: the focused tests of the way pass: an edit on either side reaches the other once and whole, a field changed on both sides loses neither text, a lost map of ids is recovered by reported matches, and a deletion waits for its flag
+- human [sample=sample:1 | real=yes | gate=competitive]
+  - **When**: a person has edited one field in a real remote copy, synced, and found it in the records and the records' own change in the copy
 
 **Solution ids**:
 - [remote-copy-sync](#remote-copy-sync) (Remote Copy Sync)
@@ -163,3 +165,5 @@
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.

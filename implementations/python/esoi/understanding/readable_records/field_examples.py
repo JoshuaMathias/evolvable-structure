@@ -1,4 +1,5 @@
-"""A page of worked examples: for each field of a problem, an ideal and a solution, the template's prompt and the author's confirmed example.
+"""A page of worked examples: for each field of an intent, a problem, an ideal, a solution, an implementation and a metric, the template's
+prompt and the author's confirmed example.
 
 The examples are records of this repository that their author went through field by field; they are named in ``esoi.toml``::
 
@@ -8,7 +9,12 @@ The examples are records of this repository that their author went through field
 
 The page is generated from those records (``esoi check --write-docs``) and rule S8 reports it out of date, so it never drifts from them and the
 examples are quoted, never retyped. Each field shows its prompt as the template words it (one-liner guidance included) and the record's text, a list
-for knowledge and tags, and a plain note for a field the example leaves empty. ``render`` is also the text of the skill's examples file. Standard library only.
+for knowledge and tags, a nested list of settings and text fields for a metric's cascading conditionals, and a plain note for a field the example
+leaves empty.
+
+``render`` is also the text of the skill's examples file, ``principles/field_examples.md`` in the author's skill source: ``skill_text`` is its
+sections (the page's own title and intro left out, since the skill file keeps its own) and ``refresh_skill_source`` writes them there, kept current
+by ``esoi skill refresh-examples --source <skill folder>``. Standard library only.
 """
 from __future__ import annotations
 
@@ -23,8 +29,8 @@ from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.understanding.readable_records import record_fields as rf
 from esoi.understanding.readable_records import record_knowledge
 
-KINDS = ("intent", "problem", "ideal", "solution", "implementation")
-TITLES = {"intent": "Intent", "problem": "Problem", "ideal": "Ideal", "solution": "Solution", "implementation": "Implementation"}
+KINDS = ("intent", "problem", "ideal", "solution", "implementation", "metric")
+TITLES = {"intent": "Intent", "problem": "Problem", "ideal": "Ideal", "solution": "Solution", "implementation": "Implementation", "metric": "Metric"}
 
 
 def settings(config: Config) -> Tuple[str, List[str]]:
@@ -33,9 +39,31 @@ def settings(config: Config) -> Tuple[str, List[str]]:
     return str(table.get("page", "")), [str(r) for r in table.get("records", [])]
 
 
+def cascade_lines(row: Dict[str, str]) -> List[str]:
+    """The lines that quote a metric's ``cascading_conditionals``: each stage's settings, then its text fields
+    (instruction, rating, pass, when: ``esoi.optimization.leaderboard.cascade_stages``)."""
+    from esoi.optimization.leaderboard import cascade_stages
+    stages, errors = cascade_stages.parse(row.get("cascading_conditionals", ""))
+    if errors:
+        return [f"> {row.get('cascading_conditionals', '')}"]
+    stages = cascade_stages.with_texts(stages, cascade_stages.stage_texts(row))
+    out: List[str] = []
+    for stage in stages:
+        bracket = ", ".join(f"{k}={v}" for k, v in (
+            ("kind", stage.kind), ("scale", stage.scale), ("sample", stage.sample),
+            ("real", "" if stage.real is None else ("yes" if stage.real else "no")), ("gate", stage.gate), ("tier", stage.tier), ("by", stage.by)) if v)
+        out.append(f"- **{stage.name}** ({bracket})" if bracket else f"- **{stage.name}**")
+        for field, text in (("Instruction", stage.instruction), ("Rating", stage.rating), ("Pass", stage.pass_text), ("When", stage.when)):
+            if text:
+                out.append(f"  - **{field}**: {text}")
+    return out
+
+
 def shown(column: str, row: Dict[str, str], knowledge: Dict[str, Dict[str, str]]) -> List[str]:
     """The lines that quote one field of an example record."""
     cell = rf.norm(row.get(column, ""))
+    if column == "cascading_conditionals" and cell:
+        return cascade_lines(row)
     if not cell:
         return ["_(this example leaves it empty)_"]
     if column == "knowledge":
@@ -124,3 +152,34 @@ def write(config: Config, say=print) -> int:
         path.write_text(render(config), encoding="utf-8")
         say(f"wrote {path.relative_to(config.root)}")
     return len(late)
+
+
+SKILL_INTRO = (
+    "# Field examples\n\n"
+    "Read this when you write or review the fields of an intent, a problem, an ideal, a solution, an implementation or a metric (its "
+    "cascading conditionals included). For each field: the template's prompt, then the example its author went through field by field and "
+    "confirmed. The examples are ESOI's own records (so they stay neutral), copied from the ESOI repository's `docs/reference/field-examples.md`, "
+    "which is generated from them; refresh this file from that page with `esoi skill refresh-examples --source <this skill's folder>`. The "
+    "examples show a level of care to match, not a length or a number of sentences to copy: how long a one-liner should be is decided by the "
+    "specification quality metric, and only an approach is best kept to one sentence of careful structure.\n"
+)
+
+
+def skill_text(config: Config) -> str:
+    """The sections of the examples page, without its own title and intro (the skill file keeps its own, ``SKILL_INTRO``)."""
+    page = render(config).split("\n", 1)[1].lstrip("\n")   # drop the "# Field examples" title line
+    sections = page.split("\n\n", 1)[1] if page.startswith("For each field") else page   # drop the page's own intro paragraph
+    return SKILL_INTRO + "\n" + sections.lstrip("\n")
+
+
+def refresh_skill_source(config: Config, skill_dir: Path, say=print) -> int:
+    """Write ``principles/field_examples.md`` of the skill source at ``skill_dir`` from the records; returns 1 when it changed, 0 when it was
+    already current. The skill's other principles files are untouched: this refreshes only the generated examples."""
+    path = Path(skill_dir) / "principles" / "field_examples.md"
+    text = skill_text(config)
+    if path.is_file() and path.read_text(encoding="utf-8") == text:
+        say(f"{path} already current")
+        return 0
+    path.write_text(text, encoding="utf-8")
+    say(f"wrote {path}")
+    return 1

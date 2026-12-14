@@ -188,7 +188,7 @@ def test_a_grade_d_candidate_is_left_out_of_the_comparison_with_our_results():
 
 
 def test_the_cascade_reads_a_public_stage_as_a_stage_that_runs_nothing():
-    stages, errors = cascade_stages.parse("public [real=no | when=others measured it] > offline [sample=full | real=no | gate=all-pass]")
+    stages, errors = cascade_stages.parse("public [real=no] > offline [sample=full | real=no | gate=all-pass]")
     assert errors == [] and stages[0].public
     assert stage_standings.matches(stages[0], dict(sample="", model_calls="0", model="none")) is False
     assert cascade_stages.parse("public [real=yes]")[1]
@@ -210,7 +210,7 @@ def test_the_cascade_shows_public_evidence_per_implementation_labelled_and_never
     found = evidence_grading.estimates(rows(ev("I1", candidate="lexical_only"), ev("V1", candidate="vendor-lex", kind="vendor_reported", by="no")),
                                TODAY)
     out = []
-    stages, _ = cascade_stages.parse("public [real=no | when=others measured it] > offline [sample=full | real=no]")
+    stages, _ = cascade_stages.parse("public [real=no] > offline [sample=full | real=no]")
     cascade_report.public_lines(config, registry, "s", found, stages, out.append)
     text = "\n".join(out)
     assert "public evidence for Lexical-Only (others' measurements, not our result)" in text

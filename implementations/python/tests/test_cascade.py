@@ -7,7 +7,7 @@ from esoi.structure.intent_registry import tables
 
 TODAY = datetime.date(2026, 10, 29)
 LIST = ("offline [sample=full | real=no | gate=all-pass] > staged [sample=sample | real=yes | gate=competitive | "
-        "max-age-days=90 | when=a person approved the spend] > whole [sample=full | real=yes]")
+        "max-age-days=90] > whole [sample=full | real=yes]")
 
 
 def row(impl, passed, cases=10, sample="", calls=0, date="2026-10-20", sha="x", model=""):
@@ -40,8 +40,41 @@ def test_the_list_is_read_into_ordered_stages():
     first, second, third = stages()
     assert [s.name for s in (first, second, third)] == ["offline", "staged", "whole"]
     assert (first.sample, first.real, first.gate) == ("full", False, "all-pass")
-    assert (second.gate, second.max_age_days, second.when) == ("competitive", 90, "a person approved the spend")
+    assert (second.gate, second.max_age_days) == ("competitive", 90)
     assert not third.gated
+
+
+def test_a_stage_s_own_text_lives_beside_the_bracket_by_stage_name():
+    metric = {"cascading_conditionals": LIST,
+              "cascading_conditionals_instruction": '{"offline": "Run the free check.", "staged": "Sample the cases."}',
+              "cascading_conditionals_pass": '{"offline": "All pass."}',
+              "cascading_conditionals_when": '{"staged": "a person approved the spend"}'}
+    found, errors = cascade_stages.parse(metric["cascading_conditionals"])
+    assert errors == []
+    texts = cascade_stages.stage_texts(metric)
+    assert cascade_stages.unknown_stage_text(found, texts) == []
+    offline, staged, whole = cascade_stages.with_texts(found, texts)
+    assert (offline.instruction, offline.pass_text) == ("Run the free check.", "All pass.")
+    assert (staged.instruction, staged.when) == ("Sample the cases.", "a person approved the spend")
+    assert whole.instruction == "" and whole.when == ""
+    assert cascade_stages.missing_instruction([offline, staged, whole]) == ["whole"]
+
+
+def test_a_text_field_naming_an_unknown_stage_is_a_problem():
+    found, _ = cascade_stages.parse(LIST)
+    texts = cascade_stages.stage_texts({"cascading_conditionals_instruction": '{"nope": "x"}'})
+    assert "cascading_conditionals_instruction: text for stage 'nope', which is not one of this metric's stages" in \
+        cascade_stages.unknown_stage_text(found, texts)
+
+
+def test_when_in_the_bracket_is_now_an_unknown_key():
+    _, errors = cascade_stages.parse("a [when=x | gate=all-pass]")
+    assert any("when=x" in e and "not key=value with a key from" in e for e in errors)
+
+
+def test_either_is_a_performer():
+    stage, problems = cascade_stages.build("a", {"by": "either"})
+    assert stage.by == "either" and problems == []
 
 
 def test_an_empty_cell_is_no_cascade_and_the_unconfirmed_marker_is_not_part_of_the_list():
