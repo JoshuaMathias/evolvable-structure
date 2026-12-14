@@ -8,74 +8,78 @@
 
 ### prob-intent-specs-not-found-for-new-input
 
-<!-- esoi-base: name=4a17b665 description=71a66c10 who_has_it=ec88ddad significance=ad319c6c impediment=bbc7c12b workarounds=2a032a61 solution_ids=d96dea04 ideal_ids=66e0fcc4 parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=c4eca9b8 description=9e85d690 who_has_it=56c78987 significance=4fbe7d05 impediment=99b27987 constraints=02d89d14 workarounds=73019434 solution_ids=d96dea04 ideal_ids=66e0fcc4 parent_problem_ids=4013cee1 -->
 
-**Name**: Specifications not found for new input
+**Name**: Relevant specifications not found
 
-**Description**: A new use case or input arrives, and it is hard for a person or an AI to tell which of a project's problems, ideals, solutions, implementations and metrics apply without reading most of them. The specifications exist, but finding the relevant few is left to whoever happens to remember them.
+**Description**: Among all that an intent specifies, the few specifications that bear on the task at hand are not found, or are found only by reading most of the rest.
 
-**Who has it**: An AI system or person applying a project's specifications to a new request, and the maintainers of a repository whose records have outgrown one reading.
+**Who has it**: Those who carry out an intent, and intent owners whose specifications would have been applied.
 
-**Significance**: Applying the wrong specifications, or skipping them, loses the intent behind a request; loading every one costs tokens and attention and drowns the relevant ones. Reuse of ESOI depends on reaching the right record at the right moment.
+**Significance**: On one extreme, everything is read, and attention spent on what does not bear on the task dilutes what does; on the other extreme, a specification that would have changed the work goes unseen, and the work departs from the intent with no sign that it did. Both grow as more is specified.
 
-**Impediment**: Words in a request rarely match a record's own words; records are linked, so a good hit's neighbours matter too; the cheap lexical step must narrow without discarding the right record, and semantic search and a model's final choice belong to a system on top, not to this library.
+**Impediment**: A task is rarely worded as the specifications that bear on it are, a specification's bearing often lies in what it connects to, and relevance can't be confirmed without understanding both the task and the specification.
 
-**Workarounds**: Reading the folder's README; grep over the CSV files; a vector store with a model's final selection (an application's own retrieval); the local ESOI index, which routes to projects, not to records.
+**Constraints**: Bring the specifications that bear on a task to its reader when and only when they are useful, each with the connections needed to apply it. Indicate when no specification bears on the task. Cost a small fraction of the attention that reading everything would. Leverage a pragmatic balance of the cost of finding and the cost of what is missed.
+
+**Workarounds**: Reading everything, searching by keyword, asking those who know the intent, and relying on memory.
 
 **Solution ids**:
 - [spec-search](#spec-search) (Spec Search)
 
 **Ideal ids**:
-- [ideal-right-spec-at-the-right-time](#ideal-right-spec-at-the-right-time) (Right specification at the right time)
+- [ideal-right-spec-at-the-right-time](#ideal-right-spec-at-the-right-time) (Focused attention)
 
 **Parent problem ids**:
 - [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-spec-search
 
-<!-- esoi-base: name=fa74b711 description=938e5d6a who_has_it=fa960102 significance=d36bbc19 impediment=26fef0df workarounds=00e075b9 solution_ids=d96dea04 ideal_ids=4b330879 parent_problem_ids=5ad31ec5 -->
+<!-- esoi-base: name=4cd700e6 description=fbb5e5e3 who_has_it=969c42f3 significance=04dce62a impediment=5c0b213d constraints=36135f2f workarounds=5013323e solution_ids=d96dea04 ideal_ids=4b330879 parent_problem_ids=db1e4c34 -->
 
-**Name**: Specifications hard to search
+**Name**: Finding rebuilt by each system
 
-**Description**: A system that finds a repository's records for a request, or finds them together with its own notes or documents, rebuilds the same stages inside its own code: lexical scoring, a semantic search, rank fusion, a confidence gate, one judging call and the way a ranked record brings its links. The copy in one product cannot be reused or improved by the next.
+**Description**: Each system that brings relevant specifications to its readers builds its own way of finding them, so what one learns about finding does not improve the others.
 
-**Who has it**: Maintainers of an application that selects specifications or context for an AI run, and the next application that wants the same.
+**Who has it**: Those who build systems that carry out intents, and the readers each system serves.
 
-**Significance**: The stages hold no product knowledge. Kept in an application they drift from the library's index, are measured only there, and are copied again by the next adopter.
+**Significance**: On one extreme, a system finds crudely and its readers miss what bears on their task; on the other extreme, the effort to find well is spent again in every system, and an improvement made in one doesn't reach the rest.
 
-**Impediment**: Only the vector search and the judging prompt are the product's own, and they sit in the middle of the pipeline, so the general stages are easy to leave tangled with them.
+**Impediment**: Finding is entangled with what is particular to each system: its own content, its own means of judging meaning and its own limits of cost, so what is general is hard to see apart from them.
 
-**Workarounds**: The specification index narrows lexically and stops there; an application wrote the rest beside it (a vector search, a gated model call, a merged ranking over its cards and records).
+**Constraints**: Hold only what is general to finding, and leave each system's content and judgement of meaning to that system. Work at no cost when no such judgement is supplied. Deliver an improvement in finding to every system that relies on it, without them changing.
+
+**Workarounds**: Building search anew, copying another system's search, and general search tools that are unaware of how specifications connect.
 
 **Solution ids**:
 - [spec-search](#spec-search) (Spec Search)
 
 **Ideal ids**:
-- [ideal-spec-search](#ideal-spec-search) (Shared specification search)
+- [ideal-spec-search](#ideal-spec-search) (Shared discovery)
 
 **Parent problem ids**:
-- [prob-intent-specs-not-found-for-new-input](#prob-intent-specs-not-found-for-new-input) (Specifications not found for new input)
+- [prob-structure-reinvented](../../RECORDS.md#prob-structure-reinvented) (Structure reinvented)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Ideals
 
 ### ideal-right-spec-at-the-right-time
 
-<!-- esoi-base: name=e47e330f principle=789fe879 state_description=2a5bdb90 hints_of_measurement=aef6e282 problem_ids=5ad31ec5 solution_ids=d96dea04 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=2fc68ec1 principle=6c35d05f state_description=9b12d412 hints_of_measurement=6e80b0f1 problem_ids=5ad31ec5 solution_ids=d96dea04 parent_ideal_ids=ade3d4a6 -->
 
-**Name**: Right specification at the right time
+**Name**: Focused attention
 
-**Principle**: For any new use case or input, whoever applies a project's specifications works from the few that bear on it, at a small fraction of the cost of reading them all.
+**Principle**: Attention is the scarcest resource of those who carry out an intent. Understanding is greatest when attention goes only to what bears on the task at hand, and nothing that bears on it is missing.
 
-**State description**: A person or an AI starting on a new request has in front of it the specifications that bear on it, each with its linked records, and none that do not. Nothing relevant is missed, and nothing is read in full that was not needed.
+**State description**: I walk into a library that holds more than I could read in a lifetime, carrying one question. Before I reach the shelves, a few books are already open on the table nearest the door, each to the page I need, with a ribbon marking the passages elsewhere that the page depends on. I read for a few minutes and have my answer. On another day I bring a question that no book here addresses, and the table is empty; I know at once that the first page is mine to write. The shelves have doubled since I first came, and the table has never held more than I could read in one sitting.
 
-**Hints of measurement**: For labelled requests, the expected records are among the top few results, and the scan of every record is a small fraction of the records' full size.
+**Hints of measurement**: The share of the specifications bearing on a task that reach its reader approaches one, while the share of the reader's attention spent on specifications that do not bear on it declines toward none, and both hold as the intent specification grows.
 
 **Problem ids**:
-- [prob-intent-specs-not-found-for-new-input](#prob-intent-specs-not-found-for-new-input) (Specifications not found for new input)
+- [prob-intent-specs-not-found-for-new-input](#prob-intent-specs-not-found-for-new-input) (Relevant specifications not found)
 
 **Solution ids**:
 - [spec-search](#spec-search) (Spec Search)
@@ -85,91 +89,93 @@
 
 ### ideal-spec-search
 
-<!-- esoi-base: name=d54a1ebf principle=4f554c0a state_description=dd5b3da4 hints_of_measurement=af473a45 problem_ids=2ed8f2cf solution_ids=d96dea04 parent_ideal_ids=66e0fcc4 -->
+<!-- esoi-base: name=43085816 principle=4d1de5fe state_description=bcf1ecf9 hints_of_measurement=c5174580 problem_ids=2ed8f2cf solution_ids=d96dea04 parent_ideal_ids=6170bc12 -->
 
-**Name**: Shared specification search
+**Name**: Shared discovery
 
-**Principle**: An application that finds specifications for a request writes only what is its own, and every improvement to finding them reaches it without a change on its side.
+**Principle**: How to find what is relevant among connected specifications is general to any system; only a system's own content and judgement of meaning are particular to it. What is general serves best when held once, where each improvement benefits every system that relies on it.
 
-**State description**: An application's code for finding specifications holds only its own parts, such as its vector search and its judging prompt. When finding specifications improves in the library, every application that relies on it gets the improvement on its next upgrade.
+**State description**: I open a small shop in a town I've only just arrived in, and I don't draw my own map of its streets. I hang the town's map on my wall and mark on it only where my shop stands and what I sell. One morning a new road has appeared on the map, though I did nothing. That afternoon a visitor asks the way to a street I've never walked, and I trace the route for them with my finger. They thank me as if I had lived here all my life.
 
-**Hints of measurement**: Offline cases over the live records pass, and an adopter holds no function that reads the same with its domain words removed.
+**Hints of measurement**: The share of a system's means of finding that is particular to that system declines toward only its own content and judgement of meaning, while the number of systems that benefit from one improvement in finding rises.
 
 **Problem ids**:
-- [prob-spec-search](#prob-spec-search) (Specifications hard to search)
+- [prob-spec-search](#prob-spec-search) (Finding rebuilt by each system)
 
 **Solution ids**:
 - [spec-search](#spec-search) (Spec Search)
 
 **Parent ideal ids**:
-- [ideal-right-spec-at-the-right-time](#ideal-right-spec-at-the-right-time) (Right specification at the right time)
+- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
 
 ## Solutions
 
 ### spec-search
 
-<!-- esoi-base: name=9310f74d description=f3729250 purpose=68cd27ab approach=6c3e43ed out_of_scope=43db25e7 measures_of_success=e967d3b5 milestones=19143647 knowledge=51670f67 parameters=4b94bf2d inputs=8f41fe31 outputs=c67d627f effects=15ed1eef usage_notes=55b07917 problem_ids=fbcdaeaf ideal_ids=e2accc63 metric_ids=51e1ad24 interface_name=24193290 implementations=ebdfb22c selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=140bedbf change_driver=59e094f3 -->
+<!-- esoi-base: name=9310f74d description=f8afe2e6 purpose=32b4bdc0 approach=34c8672a application_question=76908253 out_of_scope=686866f4 measures_of_success=35afffcb milestones=86e8fc21 knowledge=2611245b parameters=9cf2a881 inputs=ee7d3d79 outputs=7f60aa29 effects=9eb76d8a usage_notes=8c9b1e49 problem_ids=fbcdaeaf ideal_ids=e2accc63 metric_ids=51e1ad24 interface_name=24193290 implementations=ebdfb22c selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=140bedbf change_driver=59e094f3 -->
 
-> Chosen now: [Lexical vector gated](#spec-searchlexical-vector-gated) (it is the one selected). The metric's leader is `gated`.
+> Chosen now: [Staged search with a confidence gate](#spec-searchlexical-vector-gated) (it is the one selected). The metric's leader is `gated`.
 
 **Name**: Spec Search
 
-**Description**: Gives any system one search over a repository's records, standards and its own items, cheapest first, with the semantic search and the judge supplied by the caller, so no model or embedding lives in the library. Its first stage is the model-free lexical index, which stays available alone as the weighted-terms arms.
+**Description**: Understanding stays pragmatic as an intent specification grows only if each reader receives the few specifications that bear on their task. Relevance is found in stages of rising cost: what is cheap and certain is settled first, and judgement of meaning is spent only where the cheaper stages leave doubt. A specification arrives with the specifications it connects to, since its meaning depends on them. When nothing bears on a task, that is itself an answer, and it indicates where the intent is yet to be specified. What is general to finding is held apart from any system's own content and judgement, so every system that carries out intents finds in the same way and benefits from each improvement.
 
-**Purpose**: Find the records, standards and product items that a request concerns, cheapest first, each with the records it links to.
+**Purpose**: Bring each reader the specifications that bear on their task.
 
-**Approach**: Score the records lexically with the index's own formula, fuse that ranking with an optional semantic search the caller supplies, let only confident results through a gate with named thresholds, and let a judge the caller supplies choose at most once, keeping the candidates when it fails.
+**Approach**: Rank specifications by their bearing on a task through stages of rising cost, return the few that matter with what each connects to, and spend judgement only where cheaper stages leave doubt.
 
-**Out of scope**: Embeddings, vector stores, prompts and model calls, which the caller supplies; judging what the work is worth.
+**Application question**: How are the specifications relevant to a task found?
 
-**Measures of success**: Offline cases over the live records pass for the selected arm and the lexical baseline is no better; adopters hold no copy of the stages.
+**Out of scope**: Understanding what is found, or judging whether work satisfies it; this solution finds and the reader understands. It's also not a system's own means of judging meaning, which each system supplies.
+
+**Measures of success**: The rate at which the specifications bearing on a task are among the few that reach its reader.
 
 **Milestones**:
-1. Spec search correctness: the offline cases over the live records pass, 6 of 6.
-2. Each adopter's search is a thin binding over this module and measures its own vector search and judge on its own records.
-3. Spec index recall: for labelled requests the expected records appear in the top results, and the first stage's scan of all records stays a small fraction of the full records.
+1. All labelled tasks over this library's own specifications return what they concern with no judgement supplied, and ranking by weighted words finds more of them than the plain overlap of words does. [met: 2026-11-06]
+2. For all of 30 real tasks worded by those who don't know the specifications, with a system's own judgement supplied, more of the specifications bearing on each task are returned than by words alone, the best available baseline.
+3. All of 7 people, each searching for five tasks from their own work on their own intents indicate that what bears on each task reached them, and any miss has improved the search and been re-evaluated on the same person if available.
 
 **Knowledge**:
-- Reciprocal rank fusion. *(best guess; the solution's knowledge field of spec-search, migrated 2026-11-08)* <!-- k-spec-search-1 -->
-- field-weighted TF-IDF as an application's context-card retrieval uses. *(best guess; the solution's knowledge field of spec-search, migrated 2026-11-08)* <!-- k-spec-search-2 -->
-- progressive disclosure. *(best guess; the solution's knowledge field of spec-search, migrated 2026-11-08)* <!-- k-spec-search-3 -->
-- confidence-gated model use. *(best guess; the solution's knowledge field of spec-search, migrated 2026-11-08)* <!-- k-spec-search-4 -->
-- the intent records' own link columns. *(best guess; the solution's knowledge field of spec-search, migrated 2026-11-08)* <!-- k-spec-search-5 -->
+- Fusing rankings by the rank each gives outperforms each ranking alone and needs no tuning, so the rankings of different stages are combined by rank. *(evidence; Reciprocal rank fusion: Cormack, Clarke and Buettcher, SIGIR 2009)* <!-- k-spec-search-1 -->
+- A word that is rare across documents identifies a document better than a common one, and a word in a title better than one in the body, so words are weighted by rarity and by the field they appear in. *(theory; Sparck Jones, A Statistical Interpretation of Term Specificity, 1972; Robertson, Zaragoza and Taylor, Simple BM25 Extension to Multiple Weighted Fields, 2004)* <!-- k-spec-search-2 -->
+- Showing a little first and more on request keeps attention on what matters, so a specification is read at the depth a task needs. *(perspective; Progressive disclosure: Nielsen, 2006)* <!-- k-spec-search-3 -->
+- Calling a costly judge only when a cheap one is unsure keeps most of the quality at a fraction of the cost, so judgement of meaning is spent only on tasks the cheaper stages leave in doubt. *(evidence; Model cascades: Chen, Zaharia and Zou, FrugalGPT, 2023)* <!-- k-spec-search-4 -->
+- A specification's meaning depends on the specifications it connects to, so whatever is found brings its connections. *(assumption; Chosen by the author; the specification templates in the skill, each of which names what it connects to)* <!-- k-spec-search-5 -->
 
-**Parameters**: strategy (gated, judge-all, lexical); k_lexical and k_vector; max_ranked; expand; ranked_kinds and link_kinds; tags and tag_mode; the Gate thresholds; batch_size; unjudged_top; for the index stage k, how many records to return, and tier, how much of one record to show.
+**Parameters**: The strategy (gated, judge every task, or words only); how many candidates each stage keeps and how many are returned; whether connections are brought along and of which kinds; tags to narrow by; and the thresholds of the gate.
 
-**Inputs**: A request text, a list of views (from the index or from the caller's items), and optionally vector_search(text, k) and judge(task, lines, limit).
+**Inputs**: The text of a task, the specifications and any items of the system's own to search, and optionally the system's search by meaning and its judge.
 
-**Outputs**: A Selection: ranked items best first with their linked items, the candidates, which search proposed each, the number of judge calls, the route and the no-solution cue.
+**Outputs**: The specifications that bear on the task, best first, each with what it connects to; which stage proposed each; how many times the judge was called; and an indication when nothing bears on the task.
 
-**Effects**: None of its own: it calls only the functions the caller injects. A failing vector search or judge leaves the lexical or fused answer.
+**Effects**: None of its own: it calls only the search by meaning and the judge it is given, and when either fails the cheaper ranking is the answer.
 
-**Usage notes**: Build views with views_from_index and views_from_items, call search(task, views, judge=..., vector_search=...). `esoi spec find TEXT` narrows by the index alone and `esoi spec show ID --tier N` reads one record. See docs/how-to/search-specs-and-items.md.
+**Usage notes**: `esoi spec find TEXT` finds by words alone and `esoi spec show ID --tier N` reads one specification at the depth asked. A system binds its own search by meaning and judge as docs/how-to/search-specs-and-items.md shows.
 
 **Problem ids**:
-- [prob-spec-search](#prob-spec-search) (Specifications hard to search)
-- [prob-intent-specs-not-found-for-new-input](#prob-intent-specs-not-found-for-new-input) (Specifications not found for new input)
+- [prob-spec-search](#prob-spec-search) (Finding rebuilt by each system)
+- [prob-intent-specs-not-found-for-new-input](#prob-intent-specs-not-found-for-new-input) (Relevant specifications not found)
 - [prob-duplicate-solution](../../RECORDS.md#prob-duplicate-solution) (Duplicate solution)
 
 **Ideal ids**:
-- [ideal-spec-search](#ideal-spec-search) (Shared specification search)
-- [ideal-right-spec-at-the-right-time](#ideal-right-spec-at-the-right-time) (Right specification at the right time)
+- [ideal-spec-search](#ideal-spec-search) (Shared discovery)
+- [ideal-right-spec-at-the-right-time](#ideal-right-spec-at-the-right-time) (Focused attention)
 
 **Metric ids**:
-- [metric-spec-search](#metric-spec-search) (Spec search correctness)
-- [metric-spec-index-recall](#metric-spec-index-recall) (Specification recall at k)
+- [metric-spec-search](#metric-spec-search) (Search relevance)
+- [metric-spec-index-recall](#metric-spec-index-recall) (Recall by words alone)
 
 **Interface name**: search
 
 **Implementations**:
-- [lexical-vector-gated](#spec-searchlexical-vector-gated) (Lexical vector gated)
-- [lexical-only](#spec-searchlexical-only) (Lexical only)
-- [weighted-tfidf](#spec-searchweighted-tfidf) (Field-weighted TF-IDF over the index)
-- [term-overlap](#spec-searchterm-overlap) (Plain term overlap)
+- [lexical-vector-gated](#spec-searchlexical-vector-gated) (Staged search with a confidence gate)
+- [lexical-only](#spec-searchlexical-only) (Words only)
+- [weighted-tfidf](#spec-searchweighted-tfidf) (Weighted words)
+- [term-overlap](#spec-searchterm-overlap) (Plain overlap of words)
 
-**Selected**: [lexical-vector-gated](#spec-searchlexical-vector-gated) (Lexical vector gated)
+**Selected**: [lexical-vector-gated](#spec-searchlexical-vector-gated) (Staged search with a confidence gate)
 
-**Authoritative metric id**: [metric-spec-search](#metric-spec-search) (Spec search correctness)
+**Authoritative metric id**: [metric-spec-search](#metric-spec-search) (Search relevance)
 
 **Delegates to**:
 - none
@@ -178,23 +184,23 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### spec-search:lexical-only
 
-<!-- esoi-base: solution_id=d96dea04 name=29667eda description=120f8e14 advantages=07648ba2 disadvantages=45839c3c artifacts=aa87f0d0 -->
+<!-- esoi-base: solution_id=d96dea04 name=fb56d1dc description=f5721214 advantages=d7853bbe disadvantages=718a2295 artifacts=aa87f0d0 -->
 
 **Solution id**: [spec-search](#spec-search) (Spec Search)
 
-**Name**: Lexical only
+**Name**: Words only
 
-**Description**: The baseline: the lexical top three, no vector search and no judge. Free and instant; shows what the rest adds.
+**Description**: Specifications are ranked only by the words they share with a task, and the first few are returned with what they connect to. Nothing is supplied by the system and nothing is judged.
 
-**Advantages**: Free, instant and deterministic; shows what the vector search and judge add.
+**Advantages**: It costs nothing, answers at once and always gives the same answer, so it needs no setup. As the simplest complete search, it shows what judgement of meaning adds.
 
-**Disadvantages**: Finds nothing when the request shares no word with a record.
+**Disadvantages**: A task worded differently from the specifications it concerns finds nothing, and a weak match can't be told from a task that nothing bears on.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/spec_search/spec_search.py](spec_search.py)
@@ -203,17 +209,17 @@
 
 ### spec-search:lexical-vector-gated
 
-<!-- esoi-base: solution_id=d96dea04 name=ac26cd00 description=35c42448 advantages=6b4db0ec disadvantages=c2baba59 artifacts=aa87f0d0 -->
+<!-- esoi-base: solution_id=d96dea04 name=6d727924 description=6f6cc3ad advantages=24d7c49b disadvantages=093e9528 artifacts=aa87f0d0 -->
 
 **Solution id**: [spec-search](#spec-search) (Spec Search)
 
-**Name**: Lexical vector gated
+**Name**: Staged search with a confidence gate
 
-**Description**: Lexical plus vector candidates, fused, then the gate: a clear case and an empty case are answered with no judge call, any other costs one call over the best ``gate.pool`` candidates. The lexical stage is the field-weighted index. ``strategy`` ``judge-all`` and ``lexical`` run the other two stagings with the same arguments.
+**Description**: Specifications are ranked by the words they share with a task, weighted by how rare each word is and where it appears, and that ranking is fused with a ranking by meaning when the system supplies one. A gate with named thresholds then decides: a clear result or an empty one is returned at once, and any other is put once to a judge the system supplies, over the best few candidates. Each specification returned brings the specifications it connects to. When no search by meaning or judge is supplied, or either fails, the cheaper ranking is the answer.
 
-**Advantages**: A clear or empty case costs no judge call and every other costs one; the judge is kept for requests that need it; with no judge the fused candidates are the answer.
+**Advantages**: Most tasks are answered at no cost, since judgement is spent only where the cheaper stages leave doubt and never more than once for a task. Because the search by meaning and the judge are supplied by the system, the same search serves any system and holds no model of its own. It can answer that nothing bears on a task.
 
-**Disadvantages**: The gate thresholds were tuned for one product's records and embedding model and need measuring on another's.
+**Disadvantages**: The thresholds of the gate suit the specifications and the measure of meaning they were set on, so each system must measure them on its own. A result the gate reads as clear is never judged, so a confident wrong ranking passes unseen. Its full quality depends on what each system supplies.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/spec_search/spec_search.py](spec_search.py)
@@ -222,36 +228,37 @@
 
 ### spec-search:weighted-tfidf
 
-<!-- esoi-base: solution_id=d96dea04 name=a8b66529 description=74d2757e advantages=925adf7c disadvantages=0f421e32 artifacts=72c7a12c -->
+<!-- esoi-base: solution_id=d96dea04 name=ab152d06 description=fc4e9234 advantages=6c3aeff7 disadvantages=e45f25f2 artifacts=673bb7cd -->
 
 **Solution id**: [spec-search](#spec-search) (Spec Search)
 
-**Name**: Field-weighted TF-IDF over the index
+**Name**: Weighted words
 
-**Description**: The lexical stage on its own: each entry's terms carry the weight of the heaviest field they appeared in (id and name 3, summary 2, body 1); a query term scores that weight times its inverse document frequency, taken from the index itself; hits can pull in linked records.
+**Description**: The ranking by words on its own: a word counts more the rarer it is across all specifications, and more in a name than in a summary, and in a summary than in the body. The index of specifications carries these statistics itself, and a specification found can bring those it connects to.
 
-**Advantages**: Rare terms count more and a word in a record's name counts more than one in its body; deterministic; the index carries its own statistics, so a consumer needs no corpus pass. Selected because: the metric: it must rank the expected records higher than plain term overlap on the same cases
+**Advantages**: The rare word that identifies a specification outweighs the common words of a long one. A system needs no pass over the specifications of its own, since the index carries its statistics. It costs nothing and always gives the same answer.
 
-**Disadvantages**: Lexical only: a request that shares no word with a record's text finds nothing, which is why a consumer adds semantic search.
+**Disadvantages**: It finds only by shared words, and the weight of each field is chosen and not learned from use.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/spec_search/spec_index.py](spec_index.py)
+- $ esoi spec find TEXT | finds by weighted words alone
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### spec-search:term-overlap
 
-<!-- esoi-base: solution_id=d96dea04 name=ab20b061 description=09a22840 advantages=3506604f disadvantages=bc71c9ff artifacts=72c7a12c -->
+<!-- esoi-base: solution_id=d96dea04 name=aa376435 description=2daa015b advantages=9fd92712 disadvantages=e80981ee artifacts=72c7a12c -->
 
 **Solution id**: [spec-search](#spec-search) (Spec Search)
 
-**Name**: Plain term overlap
+**Name**: Plain overlap of words
 
-**Description**: Count the terms a request shares with a record, every term and field worth the same.
+**Description**: Specifications are ranked by the count of words they share with a task, every word and every field counting the same.
 
-**Advantages**: The simplest possible baseline; shows what weighting buys.
+**Advantages**: Nothing is simpler to build or to explain, so it shows what weighting adds.
 
-**Disadvantages**: Common words in a long record outweigh the rare word that identifies it.
+**Disadvantages**: The common words of a long specification outweigh the rare word that identifies a short one.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/spec_search/spec_index.py](spec_index.py)
@@ -262,13 +269,15 @@
 
 ### metric-spec-index-recall
 
-<!-- esoi-base: name=3fd1e693 purpose=f5e27d1d record=50e177d7 solution_ids=d96dea04 command=7c4b6a52 parent_metric_ids=b0d9e928 run_policy_ids=a8083038 -->
+<!-- esoi-base: name=b0da185e purpose=eeba2d66 record=885ae6c1 limitations=b8e41bb7 solution_ids=d96dea04 command=7c4b6a52 parent_metric_ids=b0d9e928 run_policy_ids=a8083038 -->
 
-**Name**: Specification recall at k
+**Name**: Recall by words alone
 
-**Purpose**: Measures whether the records a request concerns are among the first few returned for labelled requests (direct, longer and noisier, naming two records, and concerning nothing), run on the live index of this repository's own records, and what share of the records' size the tier-0 scan costs. Nothing is simulated: the index and both ranking functions are the shipped code; a request whose words share nothing with its record is expected to be missed here and is the job of a consumer's vector search.
+**Purpose**: Ensures ranking by words alone places the specifications a task concerns among the first few, at a small fraction of the attention that reading every specification would take.
 
-**Record**: Cases passed out of cases run for each implementation on the same cases (a case passes when every expected record is in the top k, or the scan stays under its size ceiling), one row per run in the results log pinned to the commit and the case hash.
+**Record**: The share of cases passed: a labelled task passes when every specification it concerns is among the first few returned, and the scan of all specifications passes when it stays under its ceiling of size.
+
+**Limitations**: A task that shares no words with the specification it concerns is expected to be missed. The tasks are labelled over this library's own specifications, so the result may not hold for specifications written in another vocabulary.
 
 **Solution ids**:
 - [spec-search](#spec-search) (Spec Search)
@@ -277,26 +286,48 @@
 
 **Parent metric ids**:
 - [metric-keep-metric-record](../../optimization/keep_metric_record/RECORDS.md#metric-keep-metric-record) (Metric record kept)
-- [metric-spec-search](#metric-spec-search) (Spec search correctness)
+- [metric-spec-search](#metric-spec-search) (Search relevance)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals.
+> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration.
 
 ### metric-spec-search
 
-<!-- esoi-base: name=87655986 purpose=b2ad4cc6 record=9c3817fb limitations=7c2950d6 solution_ids=d96dea04 command=cfb62a1b parent_metric_ids=954550da run_policy_ids=a8083038 -->
+<!-- esoi-base: name=5fda9e2a purpose=52acaeb1 record=c95cf572 limitations=acd5f04c cascading_conditionals=0417d86f solution_ids=d96dea04 command=cfb62a1b parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=8085dd60 cascading_conditionals_rating=3c3021d1 cascading_conditionals_pass=a941aec0 cascading_conditionals_when=31fd9855 expiration=0f671a7c -->
 
-**Name**: Spec search correctness
+**Name**: Search relevance
 
-**Purpose**: Measures whether the records and items a request concerns are among the ranked keys for labelled requests (plain words, an item of another source, and a request about nothing) on the live records of this repository.
+**Purpose**: Ensures each reader receives the specifications that bear on their task, and an indication when none do.
 
-**Record**: Cases passed out of cases run for each implementation on the same cases, one row per run in the results log pinned to the commit and the case hash.
+**Record**: The average rate at which every specification a task concerns is among the few returned, and nothing is returned for a task that concerns nothing, over all tasks evaluated.
 
-**Limitations**: No vector search or judge is injected, because a stand-in would measure the stand-in, so the selected arm and the baseline tie here. What the vector search, the judge and the gate thresholds add is measured by the adopter that supplies them.
+**Limitations**: Which specifications a task concerns is a labeller's judgement, so the metric inherits what the labeller noticed. With no judgement of meaning supplied, a task that shares no words with what it concerns is expected to be missed, and what a system's own judgement adds is seen only where that system measures it.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- offline [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: Labelled tasks over this library's own specifications (in plain words, naming an item of another source, and concerning nothing) are searched with no search by meaning and no judge supplied.
+  - **Rating**: A task passes when every specification it concerns is among those returned, or nothing is returned when it concerns nothing; the value is the share of tasks passed.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes, and when the search changes.
+- one-task [sample=sample:1 | real=yes | gate=competitive | tier=3]
+  - **Instruction**: One real task, worded by someone who doesn't know the specifications, is searched with a system's own search by meaning and judge supplied, and by words alone as the baseline; a simulated AI intent owner who has read every specification labels which bear on the task.
+  - **Pass**: Every specification bearing on the task is returned, and no fewer than the baseline returns.
+  - **When**: After the offline tier passes, once a system supplies its own judgement and its owner approves the cost.
+- thirty-tasks [sample=sample:30 | real=yes | gate=competitive | tier=4]
+  - **Instruction**: Thirty diverse real tasks are searched and labelled in the same way, stopping at the first task that loses a specification the baseline found.
+  - **Pass**: The value is above the baseline's.
+  - **When**: After one task passes.
+- seven-people [sample=sample:35 | real=yes | tier=final | by=human]
+  - **Instruction**: Seven people each search for five tasks from their own work on their own intents and indicate what bears on each task that didn't reach them; each miss improves the search and is searched again with the same person where available.
+  - **When**: After thirty tasks pass.
 
 **Solution ids**:
 - [spec-search](#spec-search) (Spec Search)
@@ -309,6 +340,6 @@
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
 
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+**Expiration**: Results expire when the ranking, the thresholds of the gate or the labelled tasks change; a tier's result otherwise stands.
 
-> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals.
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
