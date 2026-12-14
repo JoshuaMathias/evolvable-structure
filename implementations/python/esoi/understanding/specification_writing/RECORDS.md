@@ -303,21 +303,23 @@
 
 ### metric-specification-quality
 
-<!-- esoi-base: name=d5d4eb8f purpose=d190c422 record=96668660 limitations=63be9ae2 cascading_conditionals=831f8682 solution_ids=78c76024 -->
+<!-- esoi-base: name=d5d4eb8f purpose=b3f0292f record=e439558d limitations=606d9043 cascading_conditionals=1706c375 expiration=e336c225 solution_ids=78c76024 -->
 
 **Name**: Specification quality
 
-**Purpose**: Ensures every specification says all its owner means and nothing else, in the fewest words a reader can act on alone.
+**Purpose**: Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
 
-**Record**: Per record: a level and a reason for each question, the score, and who rated. To compare ways of writing specifications (this solution's implementations): the share of the records each wrote that pass, a second rater's blind rating counting in place of the writer's wherever both exist. Case source: the owner's corrections (corrections.csv, `esoi records corrections`), each a labelled pair: a rater that does not rate the owner's text above the AI's earlier text for that field is miscalibrated; checked offline by `esoi records corrections --calibrate` from stored ratings, with no model call.
+**Record**: The weighted average of the three ratings (half precision, half efficiency and clarity).
 
-**Limitations**: It reads the records, not the owner's mind or the world: a wrong intent stated clearly passes. A writer is lenient with its own record until a blind rating says so.
+**Limitations**: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
 
 **Cascading conditionals**:
-- idea [kind=idea | scale=specification-quality | tier=1 | when=each time a record is written or changed: its writer rates it, and a rater that did not write it rates blind where much else rests on the record]
-- form [sample=full | real=no | gate=all-pass | tier=2 | when=after the idea stage passes: the structure check passes on the record]
-- trial [sample=sample:1 | real=yes | gate=all-pass | tier=3 | by=both | when=after the form stage, for one record others build on: an agent holding only the records says what it would do, and the owner finds it is what they meant]
-- thirty [sample=sample:30 | real=yes | tier=4 | when=after the trial stage: thirty records across the six types (intent, problem, ideal, solution, implementation, metric), each rated blind by a rater that did not write it]
+- self-rating [kind=idea | scale=specification-quality | tier=1 | when=Each time a record is written or changed: its writer rates it, with no blind rater. A whole intent is rated the same way, as all the specifications directly in the intent container, and that is the most important measurement]
+- review [kind=idea | scale=specification-quality | tier=2 | when=Only when improving the specification is the current task, or the record is worth it as a foundation for other work expected: a rater that did not write it rates it blind]
+- trial [sample=full | real=yes | gate=all-pass | tier=3 | by=both | when=For the set of records being measured, a delegate intent owner is told to apply their understanding of them. The intent owner (AI or human) rates how well it matches how they would apply the records]
+- confirmation [sample=full | real=yes | tier=4 | by=human | when=Human intent owner ratings with optional feedback, or direct confirmation, in which case their words or the prompt they were given is used to translate the confirmation into the rating values. The human or a project-specific policy may also define a non-human intent owner delegate for confirmation]
+
+**Expiration**: Per record, when the language of its fields is changed.
 
 **Solution ids**:
 - [specification-writing](#specification-writing) (Specification Writing)

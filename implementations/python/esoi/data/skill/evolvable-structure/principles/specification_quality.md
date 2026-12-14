@@ -69,7 +69,10 @@ A value means the same in every area. The base says what each value represents; 
 
 - Rate as you write. Rewrite first when you already see the fault.
 - A rating exists to improve the specification, not to be kept fresh. The reasons name what holds a record down: fix that at once, whatever the level, and rate again only to check the fix. A stale rating never justifies leaving a known fault.
-- A writer is lenient with its own record: where much else rests on a record (a top intent, a shared metric or scale), a rater that did not write it rates it blind.
+- A writer is lenient with its own record, so a blind rater (one that did not write it) is what makes a rating objective. It may be costly: use one only when improving the specification is the current task, or the record is worth it as a foundation for other work expected. Not every edit to a specification needs a blind rater.
+- The metric's tiers, cheapest first. Self-rating: The writer rates the record, with no blind rater. Review: A blind rater rates it, under the condition above. Trial: For the set of records being measured, a delegate intent owner is told to apply their understanding of them, and the intent owner (AI or human) rates how well it matches how they would apply the records. Confirmation: The human intent owner rates, with optional feedback, or confirms directly, in which case their words or the prompt they were given is used to translate the confirmation into the rating values; the human or a project-specific policy may also define a non-human delegate for confirmation.
+- An intent as a whole is also measured, as all the specifications directly in the intent container. This is the most important measurement.
+- A rating expires per record, when the language of its fields is changed.
 - You rate as the owner of the record's own intent; that is assumed, so say which intent only when you rate from a parent intent's
   perspective. A person's rating overrides an AI's, then a parent intent's perspective overrides a child's (principle 10), then the
   newest counts. Corrections are shown to the next rater.

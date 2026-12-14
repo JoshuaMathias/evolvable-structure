@@ -25,7 +25,7 @@ A new correction goes in the corrections data automatically when a person change
 7. An ideal's name is the value itself as a noun with an adjective, never the mechanism that serves it.
    - `ideal-review-by-metric` name: "Review by metric" -> "Optimized human value"
 
-8. An ideal's principle states a foundational truth or value descriptively. It is not a command and carries no hedge.
+8. An ideal's principle states a foundational truth or value descriptively. It is not a command.
    - `ideal-review-by-metric` principle: "People can steer by reviewing problems, ideals, metrics and results alone, without needing to read implementations" -> "An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes."
 
 9. An ideal's state description is an experience the owner notices, told so the reader can step inside it. Imagery and first person are welcome; feelings are implied by word choice.
@@ -74,3 +74,11 @@ A new correction goes in the corrections data automatically when a person change
    - `optimization` name: "Implementations Chosen on Evidence" -> "ESOI library's optimization tools"
 24. The final wording of a specification, and every rating of one, comes from the strongest model the owner has available; cheaper models gather, build and prepare drafts.
    - No text pair: this is how the work is divided, not what the owner changed in a field.
+25. After a label and a colon, the sentence that follows starts with a capital letter ("Trial: For the set of records...").
+   - No text pair: a writing standard the owner stated while reviewing the root metric's tiers.
+26. A limitation names what the metric cannot do as designed. Something the metric already provides for (such as a blind rater) is not a limitation, though its cost can be.
+   - `metric-specification-quality` limitations: "A writer is lenient with its own record until a blind rating says so." -> "Requires a blind rater to be objective, which may be costly."
+27. A metric's record states the number that is compared, plainly.
+   - `metric-specification-quality` record: "Per record: a level and a reason for each question, the score, and who rated. ..." -> "The weighted average of the three ratings (half precision, half efficiency and clarity)."
+28. A metric's purpose says what it ensures for the intent owner, in terms of the outcome that matters.
+   - `metric-specification-quality` purpose: "Ensures every specification says all its owner means and nothing else, in the fewest words a reader can act on alone." -> "Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original."

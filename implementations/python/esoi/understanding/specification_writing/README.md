@@ -19,7 +19,7 @@ Part of [How People and Agents Come to Apply ESOI](../README.md)
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Specification quality. Ensures every specification says all its owner means and nothing else, in the fewest words a reader can act on alone.
+**How it is scored:** Specification quality. Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -35,7 +35,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Specification quality (`metric-specification-quality`): Ensures every specification says all its owner means and nothing else, in the fewest words a reader can act on alone.
+- Specification quality (`metric-specification-quality`): Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
 
 ## Problems
 
