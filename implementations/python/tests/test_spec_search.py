@@ -177,7 +177,7 @@ def test_the_index_json_round_trips_into_views(cfg):
 
 
 def test_the_solution_selects_an_implementation_by_name():
-    assert ss.search("invoice batch queue", views(), using="lexical-only", expand=0).route == "lexical"
+    assert ss.search("invoice batch queue", views(), strategy="lexical", expand=0).route == "lexical"
     assert ss.search("invoice batch queue", views(), using="lexical-vector-gated", expand=0).route == "unjudged"
 
 

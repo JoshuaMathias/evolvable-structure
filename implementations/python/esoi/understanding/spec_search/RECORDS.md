@@ -39,11 +39,11 @@
 
 ### ideal-right-spec-at-the-right-time
 
-<!-- esoi-base: name=2fc68ec1 principle=6c35d05f state_description=9b12d412 hints_of_measurement=6e80b0f1 problem_ids=5ad31ec5 solution_ids=d96dea04 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=2fc68ec1 principle=b81de378 state_description=9b12d412 hints_of_measurement=6e80b0f1 problem_ids=5ad31ec5 solution_ids=d96dea04 parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Focused attention
 
-**Principle**: Attention is the scarcest resource of those who carry out an intent. Understanding is greatest when attention goes only to what bears on the task at hand, and nothing that bears on it is missing.
+**Principle**: Attention given to what does not bear on a task is taken from what does. Understanding is greatest when attention goes only to what bears on the task at hand, and nothing that bears on it is missing.
 
 **State description**: I walk into a library that holds more than I could read in a lifetime, carrying one question. Before I reach the shelves, a few books are already open on the table nearest the door, each to the page I need, with a ribbon marking the passages elsewhere that the page depends on. I read for a few minutes and have my answer. On another day I bring a question that no book here addresses, and the table is empty; I know at once that the first page is mine to write. The shelves have doubled since I first came, and the table has never held more than I could read in one sitting.
 
@@ -62,50 +62,50 @@
 
 ### spec-search
 
-<!-- esoi-base: name=0876747c description=f8afe2e6 purpose=32b4bdc0 approach=34c8672a application_question=76908253 out_of_scope=686866f4 measures_of_success=35afffcb milestones=86e8fc21 knowledge=2611245b parameters=9cf2a881 inputs=ee7d3d79 outputs=7f60aa29 effects=9eb76d8a usage_notes=8c9b1e49 problem_ids=d3fa5c70 ideal_ids=bb10f9da metric_ids=51e1ad24 interface_name=24193290 implementations=ebdfb22c selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=140bedbf change_driver=59e094f3 -->
+<!-- esoi-base: name=0876747c description=b4a396bc purpose=32b4bdc0 approach=be1b6bca application_question=76908253 out_of_scope=a6f30068 measures_of_success=35afffcb milestones=afc2a554 knowledge=8b6d59cc parameters=32cd6c9d inputs=7a8e6499 outputs=4a681e34 effects=903ea500 usage_notes=f5f1da72 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=51e1ad24 interface_name=24193290 implementations=bec26247 selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=140bedbf change_driver=59e094f3 metric_ids_limitations=70f2cf6b -->
 
 > Chosen now: [Staged search with a confidence gate](#spec-searchlexical-vector-gated) (it is the one selected). The metric's leader is `gated`.
 
 **Name**: Specification search
 
-**Description**: Understanding stays pragmatic as an intent specification grows only if each reader receives the few specifications that bear on their task. Relevance is found in stages of rising cost: what is cheap and certain is settled first, and judgement of meaning is spent only where the cheaper stages leave doubt. A specification arrives with the specifications it connects to, since its meaning depends on them. When nothing bears on a task, that is itself an answer, and it indicates where the intent is yet to be specified. What is general to finding is held apart from any system's own content and judgement, so every system that carries out intents finds in the same way and benefits from each improvement.
+**Description**: Understanding stays pragmatic as an intent specification grows only if each reader receives the few specifications that bear on their task. Every specification is ranked by its bearing on the task, and only the few that rank highest reach the reader, each with the specifications it connects to, since its meaning depends on them. When nothing bears on a task, that is itself an answer, and it indicates where the intent is yet to be specified. Finding works the same way for every intent, so each improvement to it benefits them all.
 
 **Purpose**: Bring each reader the specifications that bear on their task.
 
-**Approach**: Rank specifications by their bearing on a task through stages of rising cost, return the few that matter with what each connects to, and spend judgement only where cheaper stages leave doubt.
+**Approach**: Rank an intent's specifications by their bearing on a task, and return the few that rank highest, each with what it connects to.
 
 **Application question**: How are the specifications relevant to a task found?
 
-**Out of scope**: Understanding what is found, or judging whether work satisfies it; this solution finds and the reader understands. It's also not a system's own means of judging meaning, which each system supplies.
+**Out of scope**: Understanding what is found, or judging whether work satisfies it; this solution finds and the reader understands. It's also not a judge of meaning: where one is used, the intent that uses the search supplies it.
 
 **Measures of success**: The rate at which the specifications bearing on a task are among the few that reach its reader.
 
 **Milestones**:
-1. All labelled tasks over this library's own specifications return what they concern with no judgement supplied, and ranking by weighted words finds more of them than the plain overlap of words does. [met: 2026-11-06]
-2. For all of 30 real tasks worded by those who don't know the specifications, with a system's own judgement supplied, more of the specifications bearing on each task are returned than by words alone, the best available baseline.
-3. All of 7 people, each searching for five tasks from their own work on their own intents indicate that what bears on each task reached them, and any miss has improved the search and been re-evaluated on the same person if available.
+1. Tier 2 of Search relevance passes: every labelled task over this library's own specifications returns what it concerns, and nothing where it concerns nothing, with no judgement of meaning supplied. [met: 2026-11-06]
+2. Tier 4 passes: for all of 30 real tasks worded by those who don't know the specifications, with an intent's own judgement of meaning supplied, more of the specifications bearing on each task are returned than by weighted words alone, the best available baseline.
+3. The final tier: all of 7 people, each searching for five tasks from their own work on their own intents, indicate that what bears on each task reached them, and any miss has improved the search and been re-evaluated on the same person if available.
+4. The ranking by words that the staged search begins from is specified as a solution of its own within that implementation, which becomes a sub-intent, with Candidate recall as its authoritative metric choosing between weighted words and the plain overlap of words.
 
 **Knowledge**:
 - Fusing rankings by the rank each gives outperforms each ranking alone and needs no tuning, so the rankings of different stages are combined by rank. *(evidence; Reciprocal rank fusion: Cormack, Clarke and Buettcher, SIGIR 2009)* <!-- k-spec-search-1 -->
 - A word that is rare across documents identifies a document better than a common one, and a word in a title better than one in the body, so words are weighted by rarity and by the field they appear in. *(theory; Sparck Jones, A Statistical Interpretation of Term Specificity, 1972; Robertson, Zaragoza and Taylor, Simple BM25 Extension to Multiple Weighted Fields, 2004)* <!-- k-spec-search-2 -->
-- Showing a little first and more on request keeps attention on what matters, so a specification is read at the depth a task needs. *(perspective; Progressive disclosure: Nielsen, 2006)* <!-- k-spec-search-3 -->
+- Showing a little first and more on request keeps attention on what matters, so a specification can be read in brief before it is read in full. *(perspective; Progressive disclosure: Nielsen, Nielsen Norman Group, 2006)* <!-- k-spec-search-3 -->
 - Calling a costly judge only when a cheap one is unsure keeps most of the quality at a fraction of the cost, so judgement of meaning is spent only on tasks the cheaper stages leave in doubt. *(evidence; Model cascades: Chen, Zaharia and Zou, FrugalGPT, 2023)* <!-- k-spec-search-4 -->
 - A specification's meaning depends on the specifications it connects to, so whatever is found brings its connections. *(assumption; Chosen by the author; the specification templates in the skill, each of which names what it connects to)* <!-- k-spec-search-5 -->
 
-**Parameters**: The strategy (gated, judge every task, or words only); how many candidates each stage keeps and how many are returned; whether connections are brought along and of which kinds; tags to narrow by; and the thresholds of the gate.
+**Parameters**: How many specifications are returned, whether what they connect to is brought along and of which kinds, and tags to narrow by.
 
-**Inputs**: The text of a task, the specifications and any items of the system's own to search, and optionally the system's search by meaning and its judge.
+**Inputs**: A task in its own words and the intent's specifications; optionally, further items of the intent's own to search, and the intent's own ranking by meaning and judge.
 
-**Outputs**: The specifications that bear on the task, best first, each with what it connects to; which stage proposed each; how many times the judge was called; and an indication when nothing bears on the task.
+**Outputs**: The specifications that bear on the task, best first, each with what it connects to, and an indication when nothing bears on the task.
 
-**Effects**: None of its own: it calls only the search by meaning and the judge it is given, and when either fails the cheaper ranking is the answer.
+**Effects**: None.
 
-**Usage notes**: `esoi spec find TEXT` finds by words alone and `esoi spec show ID --tier N` reads one specification at the depth asked. A system binds its own search by meaning and judge as docs/how-to/search-specs-and-items.md shows.
+**Usage notes**: Use at the start of a task, and again when the task changes.
 
 **Problem ids**:
 - [prob-intent-specs-not-found-for-new-input](#prob-intent-specs-not-found-for-new-input) (Relevant specifications not found)
 - [prob-duplicate-solution](../../RECORDS.md#prob-duplicate-solution) (Duplicate solution)
-- [prob-structure-reinvented](../../RECORDS.md#prob-structure-reinvented) (Structure reinvented)
 
 **Ideal ids**:
 - [ideal-right-spec-at-the-right-time](#ideal-right-spec-at-the-right-time) (Focused attention)
@@ -113,13 +113,13 @@
 
 **Metric ids**:
 - [metric-spec-search](#metric-spec-search) (Search relevance)
-- [metric-spec-index-recall](#metric-spec-index-recall) (Recall by words alone)
+- [metric-spec-index-recall](#metric-spec-index-recall) (Candidate recall)
+  - **Limitations**: It judges only the ranking by words from which a search proposes its candidates, so it informs the choice of that ranking and never selects the implementation of the whole search.
 
 **Interface name**: search
 
 **Implementations**:
 - [lexical-vector-gated](#spec-searchlexical-vector-gated) (Staged search with a confidence gate)
-- [lexical-only](#spec-searchlexical-only) (Words only)
 - [weighted-tfidf](#spec-searchweighted-tfidf) (Weighted words)
 - [term-overlap](#spec-searchterm-overlap) (Plain overlap of words)
 
@@ -138,67 +138,51 @@
 
 ## Implementations
 
-### spec-search:lexical-only
-
-<!-- esoi-base: solution_id=d96dea04 name=fb56d1dc description=f5721214 advantages=d7853bbe disadvantages=718a2295 artifacts=aa87f0d0 -->
-
-**Solution id**: [spec-search](#spec-search) (Specification search)
-
-**Name**: Words only
-
-**Description**: Specifications are ranked only by the words they share with a task, and the first few are returned with what they connect to. Nothing is supplied by the system and nothing is judged.
-
-**Advantages**: It costs nothing, answers at once and always gives the same answer, so it needs no setup. As the simplest complete search, it shows what judgement of meaning adds.
-
-**Disadvantages**: A task worded differently from the specifications it concerns finds nothing, and a weak match can't be told from a task that nothing bears on.
-
-**Artifacts**:
-- [implementations/python/esoi/understanding/spec_search/spec_search.py](spec_search.py)
-
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
-
 ### spec-search:lexical-vector-gated
 
-<!-- esoi-base: solution_id=d96dea04 name=6d727924 description=6f6cc3ad advantages=24d7c49b disadvantages=093e9528 artifacts=aa87f0d0 -->
+<!-- esoi-base: solution_id=d96dea04 name=6d727924 description=cd44e281 advantages=ef21b9c2 disadvantages=9f91e77d artifacts=fbe98df7 -->
 
 **Solution id**: [spec-search](#spec-search) (Specification search)
 
 **Name**: Staged search with a confidence gate
 
-**Description**: Specifications are ranked by the words they share with a task, weighted by how rare each word is and where it appears, and that ranking is fused with a ranking by meaning when the system supplies one. A gate with named thresholds then decides: a clear result or an empty one is returned at once, and any other is put once to a judge the system supplies, over the best few candidates. Each specification returned brings the specifications it connects to. When no search by meaning or judge is supplied, or either fails, the cheaper ranking is the answer.
+**Description**: Relevance is found in stages of rising cost. Specifications are first ranked by the words they share with the task, a word counting more the rarer it is and more in a name than in the body, and that ranking is fused with a ranking by meaning when the intent supplies one. A gate then reads how strongly, and how alike, the two rankings point: a clear result or an empty one is returned at once, and any other is put once to a judge the intent supplies, over the best few candidates. Each specification returned brings the specifications it connects to. When no ranking by meaning or judge is supplied, or either fails, the ranking by words is the answer.
 
-**Advantages**: Most tasks are answered at no cost, since judgement is spent only where the cheaper stages leave doubt and never more than once for a task. Because the search by meaning and the judge are supplied by the system, the same search serves any system and holds no model of its own. It can answer that nothing bears on a task.
+**Advantages**: Most tasks are answered at no cost, since judgement is spent only where the cheaper stages leave doubt and never more than once for a task. Because the ranking by meaning and the judge are supplied by the intent that uses it, the same search serves any intent and holds no model of its own. It can answer that nothing bears on a task.
 
-**Disadvantages**: The thresholds of the gate suit the specifications and the measure of meaning they were set on, so each system must measure them on its own. A result the gate reads as clear is never judged, so a confident wrong ranking passes unseen. Its full quality depends on what each system supplies.
+**Disadvantages**: The levels at which the gate calls a result clear suit the specifications and the ranking by meaning they were set with, so each intent must measure its own. A result the gate reads as clear is never judged, so a confident wrong ranking passes unseen. Its full quality depends on what each intent supplies.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/spec_search/spec_search.py](spec_search.py)
+- [docs/how-to/search-specs-and-items.md](../../../../../docs/how-to/search-specs-and-items.md) | how an intent supplies its own ranking by meaning and judge
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### spec-search:weighted-tfidf
 
-<!-- esoi-base: solution_id=d96dea04 name=ab152d06 description=fc4e9234 advantages=6c3aeff7 disadvantages=e45f25f2 artifacts=673bb7cd -->
+<!-- esoi-base: solution_id=d96dea04 name=ab152d06 description=64b6add0 advantages=1b1f78f1 disadvantages=3256a3df artifacts=f49cde84 -->
 
 **Solution id**: [spec-search](#spec-search) (Specification search)
 
 **Name**: Weighted words
 
-**Description**: The ranking by words on its own: a word counts more the rarer it is across all specifications, and more in a name than in a summary, and in a summary than in the body. The index of specifications carries these statistics itself, and a specification found can bring those it connects to.
+**Description**: The ranking by words is the whole search: a word counts more the rarer it is across all specifications, and more in a name than in a summary, and in a summary than in the body. The first few specifications are returned, and each can bring those it connects to.
 
-**Advantages**: The rare word that identifies a specification outweighs the common words of a long one. A system needs no pass over the specifications of its own, since the index carries its statistics. It costs nothing and always gives the same answer.
+**Advantages**: The rare word that identifies a specification outweighs the common words of a long one. Because it calls no AI, it costs nothing, answers at once and gives the same answer every time.
 
-**Disadvantages**: It finds only by shared words, and the weight of each field is chosen and not learned from use.
+**Disadvantages**: A task worded differently from the specifications it concerns finds nothing, and a weak match can't be told from a task that nothing bears on. The weight of each field is chosen, not learned from use.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/spec_search/spec_index.py](spec_index.py)
 - $ esoi spec find TEXT | finds by weighted words alone
+- $ esoi spec show ID --tier N | reads one specification at the depth asked
+- [implementations/python/esoi/understanding/spec_search/spec_search.py::lexical_only](spec_search.py) | the same ranking through the entry the staged search uses, measured as the baseline of Search relevance
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### spec-search:term-overlap
 
-<!-- esoi-base: solution_id=d96dea04 name=aa376435 description=2daa015b advantages=9fd92712 disadvantages=e80981ee artifacts=72c7a12c -->
+<!-- esoi-base: solution_id=d96dea04 name=aa376435 description=2daa015b advantages=43a355f2 disadvantages=e80981ee artifacts=72c7a12c -->
 
 **Solution id**: [spec-search](#spec-search) (Specification search)
 
@@ -206,7 +190,7 @@
 
 **Description**: Specifications are ranked by the count of words they share with a task, every word and every field counting the same.
 
-**Advantages**: Nothing is simpler to build or to explain, so it shows what weighting adds.
+**Advantages**: Nothing is simpler to build or to explain.
 
 **Disadvantages**: The common words of a long specification outweigh the rare word that identifies a short one.
 
@@ -219,13 +203,13 @@
 
 ### metric-spec-index-recall
 
-<!-- esoi-base: name=b0da185e purpose=eeba2d66 record=885ae6c1 limitations=b8e41bb7 solution_ids=d96dea04 command=7c4b6a52 parent_metric_ids=b0d9e928 run_policy_ids=a8083038 -->
+<!-- esoi-base: name=e1b098ca purpose=7e5227e3 record=1532b010 limitations=b8e41bb7 solution_ids=d96dea04 command=7c4b6a52 parent_metric_ids=19500e18 run_policy_ids=a8083038 -->
 
-**Name**: Recall by words alone
+**Name**: Candidate recall
 
-**Purpose**: Ensures ranking by words alone places the specifications a task concerns among the first few, at a small fraction of the attention that reading every specification would take.
+**Purpose**: Ensures the specifications a task concerns are among the first few a search proposes before any judgement of meaning, and that scanning every specification in brief stays a small fraction of reading them all in full.
 
-**Record**: The share of cases passed: a labelled task passes when every specification it concerns is among the first few returned, and the scan of all specifications passes when it stays under its ceiling of size.
+**Record**: The share of cases passed: a labelled task passes when every specification it concerns is among the first few ranked, and the scan passes when one line for each specification, all taken together, is under a set fraction of the size of every specification in full.
 
 **Limitations**: A task that shares no words with the specification it concerns is expected to be missed. The tasks are labelled over this library's own specifications, so the result may not hold for specifications written in another vocabulary.
 
@@ -235,7 +219,6 @@
 **Command**: esoi run spec_index --impl weighted_tfidf; esoi run spec_index --impl term_overlap
 
 **Parent metric ids**:
-- [metric-keep-metric-record](../../optimization/keep_metric_record/RECORDS.md#metric-keep-metric-record) (Improvement accounting)
 - [metric-spec-search](#metric-spec-search) (Search relevance)
 
 **Run policy ids**:
@@ -247,7 +230,7 @@
 
 ### metric-spec-search
 
-<!-- esoi-base: name=5fda9e2a purpose=52acaeb1 record=c95cf572 limitations=acd5f04c cascading_conditionals=0417d86f solution_ids=d96dea04 command=cfb62a1b parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=8085dd60 cascading_conditionals_rating=3c3021d1 cascading_conditionals_pass=a941aec0 cascading_conditionals_when=31fd9855 expiration=0f671a7c -->
+<!-- esoi-base: name=5fda9e2a purpose=52acaeb1 record=c95cf572 limitations=3638ab7d cascading_conditionals=0417d86f solution_ids=d96dea04 command=cfb62a1b parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=ea97e5d2 cascading_conditionals_rating=3c3021d1 cascading_conditionals_pass=c06e91f3 cascading_conditionals_when=37691e97 expiration=76f84392 -->
 
 **Name**: Search relevance
 
@@ -255,22 +238,22 @@
 
 **Record**: The average rate at which every specification a task concerns is among the few returned, and nothing is returned for a task that concerns nothing, over all tasks evaluated.
 
-**Limitations**: Which specifications a task concerns is a labeller's judgement, so the metric inherits what the labeller noticed. With no judgement of meaning supplied, a task that shares no words with what it concerns is expected to be missed, and what a system's own judgement adds is seen only where that system measures it.
+**Limitations**: Which specifications a task concerns is a labeller's judgement, so the metric inherits what the labeller noticed. With no judgement of meaning supplied, a task that shares no words with what it concerns is expected to be missed, and what an intent's own judgement adds is seen only where that intent measures it.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would bring each reader the specifications that bear on their task, and an indication when none do, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - offline [sample=full | real=no | gate=all-pass | tier=2]
-  - **Instruction**: Labelled tasks over this library's own specifications (in plain words, naming an item of another source, and concerning nothing) are searched with no search by meaning and no judge supplied.
+  - **Instruction**: A check with no cost: labelled tasks over this library's own specifications (some worded plainly, some concerning an item that is not a specification, some concerning nothing) are searched with no ranking by meaning and no judge supplied.
   - **Rating**: A task passes when every specification it concerns is among those returned, or nothing is returned when it concerns nothing; the value is the share of tasks passed.
   - **Pass**: All pass.
   - **When**: After the idea tier passes, and when the search changes.
 - one-task [sample=sample:1 | real=yes | gate=competitive | tier=3]
-  - **Instruction**: One real task, worded by someone who doesn't know the specifications, is searched with a system's own search by meaning and judge supplied, and by words alone as the baseline; a simulated AI intent owner who has read every specification labels which bear on the task.
+  - **Instruction**: One real task, worded by someone who doesn't know the specifications, is searched with an intent's own ranking by meaning and judge supplied, and by weighted words alone as the best available baseline; a simulated AI intent owner who has read every specification labels which bear on the task.
   - **Pass**: Every specification bearing on the task is returned, and no fewer than the baseline returns.
-  - **When**: After the offline tier passes, once a system supplies its own judgement and its owner approves the cost.
+  - **When**: After the offline tier passes, once an intent supplies its own judgement of meaning and its owner approves the cost.
 - thirty-tasks [sample=sample:30 | real=yes | gate=competitive | tier=4]
   - **Instruction**: Thirty diverse real tasks are searched and labelled in the same way, stopping at the first task that loses a specification the baseline found.
   - **Pass**: The value is above the baseline's.
@@ -290,6 +273,6 @@
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
-**Expiration**: Results expire when the ranking, the thresholds of the gate or the labelled tasks change; a tier's result otherwise stands.
+**Expiration**: Results expire when the ranking, the gate or the labelled tasks change; a tier's result otherwise stands.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.

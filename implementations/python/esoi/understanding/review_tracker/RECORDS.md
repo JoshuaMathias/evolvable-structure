@@ -8,7 +8,7 @@
 
 ### prob-review-needs-implementations
 
-<!-- esoi-base: name=43311251 description=d33e2406 who_has_it=45e8d1e5 significance=65ef0900 impediment=66098646 constraints=741a0edb workarounds=9aa58ff0 solution_ids=ea8b5c0f ideal_ids=a7913531 parent_problem_ids=38c8dced -->
+<!-- esoi-base: name=43311251 description=d33e2406 who_has_it=45e8d1e5 significance=0cb9c2c3 impediment=19469141 constraints=6a31aa1a workarounds=9aa58ff0 solution_ids=c6305e42 ideal_ids=a7913531 parent_problem_ids=38c8dced -->
 
 **Name**: Review needs implementations
 
@@ -16,16 +16,15 @@
 
 **Who has it**: Intent owners, and those who wait on their review.
 
-**Significance**: On one extreme, review consumes the time it was meant to save, and the owner's attention goes to implementations, where it has the least effect; on the other extreme, review doesn't happen, and the owner's judgement doesn't reach the metrics that define what is best.
+**Significance**: On one extreme, review consumes the attention it was meant to save, spent reading implementations to learn what a result beside its metric would have shown; on the other extreme, review doesn't happen, and the owner's judgement reaches no part of the structure.
 
-**Impediment**: Specifications and results are produced in different places at different times, a result means little apart from the ideal and metric it belongs to, and a review made on a gathered view is lost unless it returns to the source.
+**Impediment**: Specifications and results are produced in different places at different times, and a result means little apart from the ideal and metric it belongs to.
 
-**Constraints**: Gather every specification with its latest result in one view that an intent owner can review without knowing how either is kept. Return what the reviewer notes to the source of truth, and keep it when the view is gathered again. Welcome review of implementations without requiring it.
+**Constraints**: Let an intent owner review any part of an intent with its latest result, without knowing how either is kept. Lose nothing the reviewer notes. Welcome review of implementations without requiring it.
 
 **Workarounds**: Dashboards, status reports, meetings, and reviewing a sample of the work itself.
 
 **Solution ids**:
-- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
 - [review-tracker](#review-tracker) (Review tracker)
 
 **Ideal ids**:
@@ -40,49 +39,50 @@
 
 ### review-tracker
 
-<!-- esoi-base: name=821f9455 description=ef09f2e0 purpose=4bc5c83b approach=4d4ea3a3 application_question=e14f04cf out_of_scope=12223ce5 measures_of_success=e715de24 milestones=5b69e413 knowledge=48cc7dbf parameters=4c6a3d06 inputs=63b3b16a outputs=86609a17 effects=6fcf0e7b usage_notes=7360e221 problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc delegates_to=9ef33d0f change_driver=59e094f3 -->
+<!-- esoi-base: name=821f9455 description=f4968360 purpose=8d65c1c5 approach=eebb3ed1 application_question=e14f04cf out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=73baaefc knowledge=3bb3daae parameters=9c311e53 inputs=be092d96 outputs=2fc74cab effects=b7c9d98b usage_notes=05cb41dd problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc delegates_to=9ef33d0f change_driver=59e094f3 ideal_ids_limitations=2a93fe08 -->
 
-> Chosen now: [Review tables and a synced sheet](#review-trackertracker-and-sheet) (it is the one selected). The metric's leader is `live_tracker`.
+> Chosen now: [Spreadsheet of the whole network](#review-trackertracker-and-sheet) (it is the one selected). The metric's leader is `live_tracker`.
 
 **Name**: Review tracker
 
-**Description**: An intent owner's review has the most value at metrics and their results, and it reaches them only when they can be seen together. The whole network of an intent (its problems, ideals, solutions, implementations and metrics) is gathered into one view, with the latest result and verdict beside each, in a medium where the reviewer already works. The reviewer's notes are kept with the view, survive every time it is gathered again, and return to the source. The view holds nothing of its own beyond the review, so it can't become a second source of truth.
+**Description**: An intent owner's most practical value may be at any part of a structure, and they can find where only when every part is seen with its latest result. The whole network of an intent (its problems, ideals, solutions, implementations and metrics) comes before its owner where they already review, each part beside its latest result and whether that result passed. What the owner notes in response is kept with the part it concerns, however often what they see is refreshed. Nothing but the review itself is held there, so it can't become a second source of truth.
 
-**Purpose**: Give an intent owner the whole intent and its latest results to review in one place.
+**Purpose**: Bring the whole of an intent and its latest results before its owner for review.
 
-**Approach**: Gather every specification and its latest result into one view for review, keep the reviewer's notes each time the view is gathered again, and return them to the source.
+**Approach**: Bring each specification of an intent before its owner beside its latest result, where they already review, and keep what they note with the specification it concerns.
 
 **Application question**: Where do you review your intent and its latest results?
 
-**Out of scope**: Deciding a verdict; this solution shows each verdict and keeps the reviewer's response to it. It's also not where a specification is written or corrected: only the reviewer's own notes return from the view.
+**Out of scope**: Judging whether a result passes; this solution shows that judgement and keeps the reviewer's response to it. It's also not where a specification is written or corrected.
 
-**Measures of success**: The share of an intent's specifications and latest results that its owner can review in one place, with every note they make kept.
+**Measures of success**: The share of review decisions an intent owner can make from what is shown, with every note they make kept, for the attention spent.
 
 **Milestones**:
-1. Every specification and its latest verdict is present in the view, and every note a reviewer makes survives the view being gathered again and reaches the source, in every case tested. [met: 2026-10-26]
-2. For all of 5 simulated AI intent owners, every review decision on a representative intent is made from the view alone, with less attention than from the best available baseline.
-3. All of 3 intent owners make thirty review decisions between them from the view without opening an implementation, and any decision that needed more has improved the view and been re-evaluated on the same person if available.
+1. Tier 2 of Review coverage passes: in every case checked, each specification is shown with its latest result, and every note a reviewer makes is found again after what is shown is refreshed. [met: 2026-10-26]
+2. Tier 4 passes: for all of 5 simulated AI intent owners, every review decision on a representative intent is made from what is shown, with less attention than from the best available baseline.
+3. The final tier: all of 3 intent owners make 30 review decisions between them from what is shown without opening an implementation, and any decision that needed more has improved the implementation and been re-evaluated on the same person if available.
 
 **Knowledge**:
-- A reviewer needs the whole before its parts, so the view shows the entire network of an intent at once and details on demand. *(perspective; Overview first, zoom and filter, then details on demand: Shneiderman, The Eyes Have It, 1996)* <!-- k-review-tracker-1 -->
-- Matching rows by a lasting identifier lets a view that is generated again keep what a person added to it, so a reviewer's notes are kept by the id of the specification they concern. *(best guess; Chosen in this library's design; not drawn from a published source)* <!-- k-review-tracker-2 -->
-- People review most readily in a medium they already use and can sort and annotate, so the view is tables that open in a spreadsheet. *(assumption; Chosen by the author, from reviewing with a team; not drawn from a published source)* <!-- k-review-tracker-3 -->
+- A reviewer needs the whole before its parts, so the entire network of an intent is shown at once and details on demand. *(perspective; Overview first, zoom and filter, then details on demand: Shneiderman, The Eyes Have It, 1996)* <!-- k-review-tracker-1 -->
+- Matching by a lasting identifier lets what is shown be generated again without losing what a person added to it, so a reviewer's notes are kept by the specification they concern. *(best guess; Chosen in this library's design; not drawn from a published source)* <!-- k-review-tracker-2 -->
+- People review most readily in a medium they already use and can sort and annotate, so the review is brought to such a medium, not the reviewer to a new one. *(assumption; Chosen by the author, from reviewing with a team; not drawn from a published source)* <!-- k-review-tracker-3 -->
 
-**Parameters**: Which tables are gathered, and which columns a reviewer may write in.
+**Parameters**: Which kinds of specification are shown.
 
-**Inputs**: The specifications of the intent and the log of results.
+**Inputs**: The specifications of an intent, and its recorded results.
 
-**Outputs**: The review tables, and a sheet kept in step with them.
+**Outputs**: Each specification beside its latest result and whether that result passed, with the reviewer's notes.
 
-**Effects**: Writes the review tables and, on request, the sheet.
+**Effects**: Keeps the reviewer's notes; changes no specification.
 
-**Usage notes**: Gather the view again with `esoi tracker build` after specifications or results change; the check reports a view that is out of date. `esoi sheet-sync` keeps the sheet in step.
+**Usage notes**: Use when an intent owner reviews an intent or its results.
 
 **Problem ids**:
 - [prob-review-needs-implementations](#prob-review-needs-implementations) (Review needs implementations)
 
 **Ideal ids**:
 - [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Optimized human value)
+  - **Limitations**: Whether the owner's contributions shift toward the parts of a structure where they yield the most value is outside the measurement, which sees only whether review decisions can be made from what is shown and whether notes are kept.
 
 **Metric ids**:
 - [metric-review-coverage](#metric-review-coverage) (Review coverage)
@@ -90,10 +90,10 @@
 **Interface name**: ReviewTracking
 
 **Implementations**:
-- [tracker-and-sheet](#review-trackertracker-and-sheet) (Review tables and a synced sheet)
+- [tracker-and-sheet](#review-trackertracker-and-sheet) (Spreadsheet of the whole network)
 - [pull-request-review](#review-trackerpull-request-review) (Review where changes are proposed)
 
-**Selected**: [tracker-and-sheet](#review-trackertracker-and-sheet) (Review tables and a synced sheet)
+**Selected**: [tracker-and-sheet](#review-trackertracker-and-sheet) (Spreadsheet of the whole network)
 
 **Authoritative metric id**: [metric-review-coverage](#metric-review-coverage) (Review coverage)
 
@@ -111,22 +111,22 @@
 
 ### review-tracker:tracker-and-sheet
 
-<!-- esoi-base: solution_id=c6305e42 name=be25375d description=ecafe89a advantages=f9e2ba1f disadvantages=8f22c9aa artifacts=a920d2c9 -->
+<!-- esoi-base: solution_id=c6305e42 name=4b3fb7fb description=2c2f110f advantages=213e6d62 disadvantages=9970910c artifacts=9d524439 -->
 
 **Solution id**: [review-tracker](#review-tracker) (Review tracker)
 
-**Name**: Review tables and a synced sheet
+**Name**: Spreadsheet of the whole network
 
-**Description**: The whole network of an intent is generated as five tables (problems, ideals, solutions, implementations and metrics), each row with its latest result and verdict, and kept beside the specifications. The tables are kept in step with a spreadsheet, row by row through each specification's id, where the reviewer reads, sorts and writes in columns of their own. Those columns are kept each time the tables are generated and return to the repository; every other column is generated again.
+**Description**: The whole network of an intent is generated as five tables (problems, ideals, solutions, implementations and metrics), one row for each specification with its latest result and whether it passed, and mirrored to a spreadsheet where the reviewer reads, sorts and writes in columns of their own. Rows are matched by the id of the specification, so the reviewer's columns are kept each time the tables are generated, and are stored beside the specifications; every other column is generated again.
 
-**Advantages**: The reviewer works in a spreadsheet they already know, with the whole network in view at once, while the repository remains the source of truth. Because only the reviewer's own columns return, the view can't alter a specification by accident.
+**Advantages**: Because it is a spreadsheet, the reviewer sorts and annotates with skills they already have, and sees the whole network at once. Because only the reviewer's own columns are kept, the review can't alter a specification by accident.
 
-**Disadvantages**: Whatever a reviewer changes outside their own columns is overwritten at the next sync, so a correction to a specification must be made elsewhere. It depends on one spreadsheet service and the access it requires.
+**Disadvantages**: Whatever a reviewer changes outside their own columns is overwritten when the tables are next generated, so a correction to a specification must be made elsewhere. It depends on one spreadsheet service and the access it requires.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/review_tracker/interface.py::TrackerAndSheet](interface.py)
-- $ esoi tracker build | gathers the review tables
-- $ esoi sheet-sync | keeps the sheet in step with the tables
+- $ esoi tracker build | generates the review tables
+- $ esoi sheet-sync | mirrors the tables to the spreadsheet and brings the reviewer's columns back
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
@@ -150,35 +150,35 @@
 
 ### metric-review-coverage
 
-<!-- esoi-base: name=b7e8dee8 purpose=677095cd record=e595bfdf limitations=e99f5853 cascading_conditionals=18d09a4d solution_ids=c6305e42 command=c86e0960 parent_metric_ids=2a427e16 run_policy_ids=a8083038 cascading_conditionals_instruction=5d7c6d51 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=edb7ac2b cascading_conditionals_when=458bb4c6 expiration=a46e1ec8 -->
+<!-- esoi-base: name=b7e8dee8 purpose=71085f2b record=86132f8a limitations=ab9d9ff1 cascading_conditionals=18d09a4d solution_ids=c6305e42 command=c86e0960 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=52be0e83 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=3d0ec76a cascading_conditionals_when=828adb61 expiration=c1cd49b7 -->
 
 **Name**: Review coverage
 
-**Purpose**: Ensures an intent owner can review every specification of an intent with its latest result in one place, and that every note they make there is kept.
+**Purpose**: Ensures an intent owner can make their review decisions from what is shown, every specification beside its latest result, and that every note they make is kept.
 
-**Record**: The share of cases passed: a case passes when a specification and its latest verdict are present in the view, or when a reviewer's note survives the view being gathered again and reaches the source.
+**Record**: The share of review decisions made from what is shown alone, with the note on each kept, over all decisions evaluated. Where no one reviews (tier 2), a decision is a case: a specification found beside its latest result, or a note found again after what is shown is refreshed.
 
-**Limitations**: It sees that everything is present and kept, not whether a reviewer can decide from what is shown, nor whether their review moves from implementations toward metrics.
+**Limitations**: It sees whether a decision could be made and a note was kept, not whether the decision was a good one, nor whether the owner's contributions move toward the parts of the structure where they yield the most value.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would let an intent owner make their review decisions from what is shown, every specification beside its latest result, with every note they make kept, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - offline [sample=full | real=no | gate=all-pass | tier=2]
-  - **Instruction**: Cases over a constructed intent are run: every specification and verdict is looked for in the view, and a reviewer's notes are written, the view is gathered again, and the notes are looked for in the view and at the source.
+  - **Instruction**: A check with no cost over an intent constructed for the check: every specification is looked for beside its latest result, a reviewer's notes are written, what is shown is generated again, and the notes are looked for.
   - **Pass**: All pass.
-  - **When**: After the idea tier passes, and when how the view is gathered changes.
+  - **When**: After the idea tier passes, and when how specifications and results are shown changes.
 - one-review [sample=sample:1 | real=yes | gate=all-pass | tier=3]
-  - **Instruction**: One simulated AI intent owner makes the review decisions of one representative intent from the view alone, and names each decision for which the view was not enough.
-  - **Pass**: Every decision is made from the view alone.
+  - **Instruction**: One simulated AI intent owner makes the review decisions of one representative intent from what is shown alone, and names each decision for which it was not enough.
+  - **Pass**: Every decision is made from what is shown alone.
   - **When**: After the offline tier passes.
 - five-reviews [sample=sample:5 | real=yes | gate=all-pass | tier=4]
   - **Instruction**: Five simulated AI intent owners of differing intents do the same, and the attention each spends is compared with reviewing from the best available baseline.
-  - **Pass**: All five decide from the view alone, with less attention than their baseline.
+  - **Pass**: All five decide from what is shown alone, with less attention than their baseline.
   - **When**: After one review passes.
 - three-owners [sample=sample:30 | real=yes | tier=final | by=human]
-  - **Instruction**: Three intent owners make thirty review decisions on their own intents between them from the view and indicate each decision that required opening an implementation; each such decision improves the view and is re-evaluated with the same person where available.
+  - **Instruction**: Three intent owners make thirty review decisions on their own intents between them from what is shown, and indicate each decision that required opening an implementation; each such decision improves the implementation and is re-evaluated with the same person where available.
   - **When**: After five reviews pass.
 
 **Solution ids**:
@@ -187,12 +187,11 @@
 **Command**: esoi run review_tracker --impl live_tracker
 
 **Parent metric ids**:
-- [metric-check-dependability](../../structure/structure_check/RECORDS.md#metric-check-dependability) (Check dependability)
-- [metric-promotion-correctness](../../optimization/promote_the_winner/RECORDS.md#metric-promotion-correctness) (Promotion soundness)
+- [metric-intent-owner-value-efficiency](../../RECORDS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
-**Expiration**: Results expire when how the view is gathered or what it shows changes; a tier's result otherwise stands.
+**Expiration**: Results expire when how specifications and results are shown changes; a tier's result otherwise stands.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.

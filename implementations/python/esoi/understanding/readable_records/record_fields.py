@@ -173,7 +173,7 @@ def render_lines(column: str, cell: str, key: str, solution: str, resolve: Resol
         return [link_text(cell, solution, resolve, names)]
     if column in NUMBERED_COLUMNS and len(numbered_parts(cell)) > 1:
         return [""] + numbered_parts(cell)
-    if column in STAGED_COLUMNS and len(staged_parts(cell)) > 1:
+    if column in STAGED_COLUMNS and (len(staged_parts(cell)) > 1 or edge_lines(stage_name(cell), edges or {})):   # a single conditional with text fields is a list too, so they show
         out = [""]
         for item in staged_parts(cell):
             out += [f"- {item}"] + edge_lines(stage_name(item), edges or {})

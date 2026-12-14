@@ -8,24 +8,24 @@
 
 ### prob-applied-structure-is-rediscovered
 
-<!-- esoi-base: name=50c91efb description=750224df who_has_it=c374208d significance=b36e93bd impediment=4fa9cde0 constraints=72fd9639 workarounds=223d9f74 solution_ids=d1112797 ideal_ids=62a48992 parent_problem_ids=5ad31ec5 -->
+<!-- esoi-base: name=50c91efb description=fd97b186 who_has_it=d5761a7c significance=35bf7082 impediment=92133db8 constraints=53a391fa workarounds=223d9f74 solution_ids=d1112797 ideal_ids=62a48992 parent_problem_ids=5ad31ec5 -->
 
 **Name**: Applied structure rediscovered
 
-**Description**: Which systems already hold an intent specification, where each begins and how they relate is rediscovered each time work starts, because it is known only to those who were there before.
+**Description**: Each time work starts, it is rediscovered which intents already have a specification, what to read first in each, and how the intents relate.
 
-**Who has it**: Those who carry out intents across more than one system, and the intent owners whose existing specifications go unread.
+**Who has it**: Those who carry out more than one intent, and the intent owners whose existing specifications go unread.
 
-**Significance**: On one extreme, attention at the start of every task goes to finding what already exists; on the other extreme, work proceeds without the specification that existed, and what a related system already solved is built again.
+**Significance**: On one extreme, attention at the start of every task goes to finding what already exists; on the other extreme, work proceeds without the specification that existed, and what a related intent already solved is built again.
 
-**Impediment**: Systems are kept in different places and move over time, and which systems a person works with is particular to that person, so general guidance can't name them, and guidance that does name them goes stale.
+**Impediment**: Which intents a person works with differs from person to person and changes over time, as does where each specification is kept.
 
-**Constraints**: Hold what is particular to a person apart from guidance that is general. Give only a pointer to where understanding begins and how systems relate, leaving each system's specification as its own source of truth. Answer that a place belongs to no known system when that is so. Remain true as systems are added and moved, with little effort to keep.
+**Constraints**: Specify nothing twice. Indicate when work belongs to no specified intent. Remain true as intents are added and moved. Cost less attention to keep than the rediscovery it saves.
 
 **Workarounds**: Memory, personal notes of where things are, asking those who know, and searching anew.
 
 **Solution ids**:
-- [local-application-index](#local-application-index) (Local ESOI index)
+- [local-application-index](#local-application-index) (Intent orientation)
 
 **Ideal ids**:
 - [ideal-found-structure](#ideal-found-structure) (Found structure)
@@ -39,22 +39,22 @@
 
 ### ideal-found-structure
 
-<!-- esoi-base: name=c50a0b52 principle=4108e5ad state_description=e713a9e5 hints_of_measurement=7814d845 problem_ids=7b095c78 solution_ids=d1112797 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=c50a0b52 principle=e20852d4 state_description=049a7fcc hints_of_measurement=9d7ebd98 problem_ids=7b095c78 solution_ids=d1112797 parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Found structure
 
-**Principle**: Structure that already exists can serve only where it is known to exist. Awareness of where each intent is specified, and of how intents relate, is particular to each person's work, and it turns what exists into the place where work begins.
+**Principle**: Structure that already exists can serve only where it is known to exist. Knowing where each intent is specified, and how intents relate, is what lets work begin from what exists.
 
-**State description**: I come home after dark to a house where I've lived for years, and I don't turn on a light. My hand finds the key on its hook, my feet know that the third stair is steep, and I know which door opens onto the room where I left my work. A friend has asked me to look in on the house next door, which I've never entered. Their key hangs on my own hook, with a tag in my handwriting that says which door to try first and that their cellar connects to mine. Later I'm handed a key that fits no house I know, and I know that too, before I've walked anywhere.
+**State description**: I come home after dark to a house where I've lived for years, and I don't turn on a light. My hand finds the key on its hook, my feet know that the third stair is steep, and I walk straight to the room where I left my work. A friend has asked me to look in on the house next door, which I've never entered. I let myself in and find I'm walking there the same way, unhurried, to the one room that matters, and I notice the wall it shares with my own. Later I'm handed a key that fits no house I know, and I know that too, before I've walked anywhere.
 
-**Hints of measurement**: The attention spent at the start of work on locating which systems hold an intent specification, and where each begins, declines toward none, including for systems that general guidance never named, while occurrences of work begun without a specification that existed decline.
+**Hints of measurement**: The attention spent at the start of work on locating which intents are specified, and what to read first in each, declines toward none, while occurrences of work begun without a specification that existed decline.
 
 **Problem ids**:
 - [prob-applied-structure-is-rediscovered](#prob-applied-structure-is-rediscovered) (Applied structure rediscovered)
 - [prob-duplicate-solution](../../RECORDS.md#prob-duplicate-solution) (Duplicate solution)
 
 **Solution ids**:
-- [local-application-index](#local-application-index) (Local ESOI index)
+- [local-application-index](#local-application-index) (Intent orientation)
 
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
@@ -63,46 +63,47 @@
 
 ### local-application-index
 
-<!-- esoi-base: name=72a0b5b8 description=33016228 purpose=b1614836 approach=69f1533f application_question=e533d319 out_of_scope=8760362d measures_of_success=204773c4 milestones=2d0dbbd3 knowledge=5abb2806 parameters=3038a3fb inputs=e0371967 outputs=0b01f25f effects=e7fd6b77 usage_notes=02a12b14 problem_ids=38477a62 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=8e7c8d5d selected=e902e47e authoritative_metric_id=ba94b040 delegates_to=d96dea04 change_driver=59e094f3 -->
+<!-- esoi-base: name=7342720a description=e1e4b97d purpose=b1614836 approach=8aab98ef application_question=6fe0e029 out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=d1c241fc knowledge=9a561310 parameters=903ea500 inputs=c8a5f7a0 outputs=3e008306 effects=89d1b170 usage_notes=d194a6dc problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=8e7c8d5d selected=e902e47e authoritative_metric_id=ba94b040 delegates_to=140bedbf change_driver=59e094f3 -->
 
-> Chosen now: [Index folder in the user's home](#local-application-indexlive_index) (it leads the metric, 10 of 10 cases).
+> Chosen now: [Index kept by the person](#local-application-indexlive_index) (it leads the metric, 10 of 10 cases).
 
-**Name**: Local ESOI index
+**Name**: Intent orientation
 
-**Description**: Understanding of an intent begins with knowing that its specification exists and where to start reading. Which systems a person works with is particular to that person, so it is kept by them, apart from guidance that is general to everyone, and it therefore serves systems that no guidance ever named. For each system it holds only a pointer to where understanding begins and how that system relates to others, so each system's specification remains its own source of truth and nothing is specified twice. A place that belongs to no known system is answered as such, which indicates where structure is yet to be applied.
+**Description**: Understanding of an intent begins with knowing that its specification exists and what to read first. Whoever begins work is pointed, from wherever they begin, to the intent that work belongs to and to the intents it relates to, before anything is searched for. Only the pointer is held, so each intent's specification remains its own source of truth and nothing is specified twice. Work that belongs to no specified intent is answered as such, which indicates where structure is yet to be applied.
 
 **Purpose**: Orient those who carry out intents to where each intent is specified.
 
-**Approach**: Keep a personal index of the systems that hold an intent specification, with where each begins and how they relate, and answer from it for any place or system asked.
+**Approach**: Point whoever begins work, from wherever they begin, to the intent that work belongs to, what to read first in its specification, and the intents it relates to.
 
-**Application question**: Where do you keep track of the systems you apply ESOI to?
+**Application question**: How does someone beginning work learn where your intents are specified?
 
-**Out of scope**: What a system's specification says, or which of its specifications bear on a task; this solution only points to where understanding begins.
+**Out of scope**: What an intent's specification says, and which of its specifications bear on a task; this solution only points to where understanding begins.
 
-**Measures of success**: The rate at which a question of where to begin is answered correctly, including for systems that general guidance never named.
+**Measures of success**: The rate at which those beginning work are pointed correctly to where an intent is specified, for the attention spent.
 
 **Milestones**:
-1. Every lookup case is answered correctly (which system a place belongs to, how systems relate, what is listed, and a place outside every system), where the best available baselines answer six and three of the ten. [met: 2026-10-26]
-2. For all of 5 simulated AIs beginning work that spans several systems, less attention is spent before the first relevant specification is read than with the best available baseline, with no system missed.
-3. All of 3 people who work across several systems indicate the same over thirty starts of their own work between them, and any time they were pointed wrongly has improved the index and been re-evaluated on the same person if available.
+1. Tier 2 of Orientation accuracy passes: all of 10 questions of where to begin are answered correctly, where the best available baselines answer 6 and 3. [met: 2026-10-26]
+2. Tier 4 passes: for all of 5 simulated AIs beginning work that spans several intents, less attention is spent before the first relevant specification is read than with the best available baseline, with no intent missed.
+3. The final tier: all of 3 people who work across several intents indicate the same over 30 starts of their own work between them, and any time they were pointed wrongly has improved the implementation and been re-evaluated on the same person if available.
 
 **Knowledge**:
-- Tools keep what is particular to a user in a known place in the user's home, apart from what is shared, so a personal index found by convention needs no setup in any system. *(perspective; XDG Base Directory Specification, freedesktop.org)* <!-- k-local-application-index-1 -->
-- Awareness of existing structure is worth maintaining when and only when it is useful, so the index holds pointers and relations and never a copy of what a system specifies. *(assumption; Chosen by the author; principle 8 in the skill)* <!-- k-local-application-index-2 -->
-- Reading only each system's own specifications answered three of ten lookup cases, and routing written into general guidance answered six, where a personal index answered all ten. *(evidence; This library's recorded results for the lookup cases, 2026-11-06)* <!-- k-local-application-index-3 -->
+- What is particular to one person is conventionally kept apart from what is shared, in a known place of that person's own, so an index kept there needs no setup in any intent. *(perspective; XDG Base Directory Specification, freedesktop.org)* <!-- k-local-application-index-1 -->
+- Awareness of existing structure is worth maintaining when and only when it is useful, so only pointers and relations are held, never a copy of what an intent specifies. *(assumption; Chosen by the author; principle 8 in the skill)* <!-- k-local-application-index-2 -->
+- Reading only each intent's own specifications answered 3 of 10 questions of where to begin, and routing written into general guidance answered 6, where an index kept by the person answered all 10. *(evidence; This library's recorded results for the questions of where to begin, 2026-11-06)* <!-- k-local-application-index-3 -->
 
-**Parameters**: Where the index is kept (an environment variable, otherwise a folder in the user's home).
+**Parameters**: None.
 
-**Inputs**: A path, the id of a system, or a request to list.
+**Inputs**: Where work is beginning, the name of an intent, or a request for every intent known.
 
-**Outputs**: The system that contains the path, with the first file to read and where its specifications are; the systems related to one in a given way; or every system listed.
+**Outputs**: The intent that the work belongs to, with what to read first and where its specifications are kept; the intents related to it; every intent known; or an indication that the work belongs to no specified intent.
 
-**Effects**: Writes only the index folder; makes no network call.
+**Effects**: None; answering changes nothing.
 
-**Usage notes**: The skill's index says to read the person's own index first. `esoi projects init`, `add`, `check`, `index` and `where` keep it and answer from it.
+**Usage notes**: Use at the start of work, before anything is searched for.
 
 **Problem ids**:
 - [prob-applied-structure-is-rediscovered](#prob-applied-structure-is-rediscovered) (Applied structure rediscovered)
+- [prob-duplicate-solution](../../RECORDS.md#prob-duplicate-solution) (Duplicate solution)
 
 **Ideal ids**:
 - [ideal-found-structure](#ideal-found-structure) (Found structure)
@@ -113,16 +114,16 @@
 **Interface name**: LocalApplicationIndexing
 
 **Implementations**:
-- [live_index](#local-application-indexlive_index) (Index folder in the user's home)
+- [live_index](#local-application-indexlive_index) (Index kept by the person)
 - [skill_rows](#local-application-indexskill_rows) (Routing written into the guidance)
-- [records_only](#local-application-indexrecords_only) (Each system's own specifications only)
+- [records_only](#local-application-indexrecords_only) (Each intent's own specifications only)
 
-**Selected**: [live_index](#local-application-indexlive_index) (Index folder in the user's home)
+**Selected**: [live_index](#local-application-indexlive_index) (Index kept by the person)
 
 **Authoritative metric id**: [metric-local-index-lookup](#metric-local-index-lookup) (Orientation accuracy)
 
 **Delegates to**:
-- [spec-search](../spec_search/RECORDS.md#spec-search) (Specification search)
+- none
 
 **Change driver**: alignment with humans or policies
 
@@ -134,36 +135,40 @@
 
 ### local-application-index:live_index
 
-<!-- esoi-base: solution_id=d1112797 name=9e3f43bd description=3e14d711 advantages=d7c7bf70 disadvantages=68e0db81 artifacts=7738f708 -->
+<!-- esoi-base: solution_id=d1112797 name=3bc44e9e description=c37945fe advantages=55b8d741 disadvantages=4d996ae5 artifacts=2ea7efca -->
 
-**Solution id**: [local-application-index](#local-application-index) (Local ESOI index)
+**Solution id**: [local-application-index](#local-application-index) (Intent orientation)
 
-**Name**: Index folder in the user's home
+**Name**: Index kept by the person
 
-**Description**: A folder found by convention in the user's home, or where an environment variable says, holds one row for each system: where it is, the first file to read, where its specifications are and how it relates to others. A page for reading is generated from the rows, and the person's own notes on that page are kept apart from the generated part. A system kept online is listed like any other.
+**Description**: The person keeps an index of their own, outside every intent: one entry for each intent they work with, holding where it is kept, what to read first, where its specifications are and how it relates to others. A page for reading is generated from the entries, with the person's own notes kept apart from the generated part.
 
-**Advantages**: It serves any system the person adds, including those no guidance named, and works without a network. Because it lives outside every system, nothing particular to the person enters a system that is shared.
+**Advantages**: Because the person keeps it, it covers exactly the intents they work with, including one added yesterday. Because it lives outside every intent, nothing particular to the person enters an intent that is shared. It answers without a network.
 
-**Disadvantages**: It's one more thing for the person to keep current, and it's only as complete as they make it. It belongs to one machine, so a person who works on several keeps one on each.
+**Disadvantages**: It's one more thing for the person to keep current, and it's only as complete as they make it. It belongs to one device, so a person who works on several keeps one on each.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/local_application_index/interface.py::LiveIndex](interface.py)
+- $ esoi projects init | creates the index in the user's home (or where ESOI_HOME says)
+- $ esoi projects add | adds an intent to the index
+- $ esoi projects where | answers which intent a path belongs to
+- $ esoi projects check | reports entries that no longer hold
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### local-application-index:skill_rows
 
-<!-- esoi-base: solution_id=d1112797 name=8612c962 description=f2ae6056 advantages=ac7b24c0 disadvantages=982f3e6d artifacts=02cf5712 -->
+<!-- esoi-base: solution_id=d1112797 name=8612c962 description=b0787a57 advantages=aee6dc4d disadvantages=56f9bc03 artifacts=02cf5712 -->
 
-**Solution id**: [local-application-index](#local-application-index) (Local ESOI index)
+**Solution id**: [local-application-index](#local-application-index) (Intent orientation)
 
 **Name**: Routing written into the guidance
 
-**Description**: The guidance that teaches the framework names particular systems itself: where each starts and what each uses.
+**Description**: The guidance that teaches the framework names particular intents itself: what to read first in each and which others it relates to.
 
-**Advantages**: It needs no setup and nothing kept by the reader for the systems it names, and it's read at the same moment the guidance is.
+**Advantages**: Nothing is kept by the reader, and the routing is read at the same moment the guidance is.
 
-**Disadvantages**: It names systems that other readers of the guidance don't work with, goes stale when a system moves, and can't know a system added after it was written.
+**Disadvantages**: It names intents that other readers of the guidance don't work with, goes stale when an intent moves, and can't know an intent added after it was written.
 
 **Artifacts**:
 - [implementations/python/evaluation/components/index_projects/impls/skill_rows.py](../../../evaluation/components/index_projects/impls/skill_rows.py)
@@ -172,17 +177,17 @@
 
 ### local-application-index:records_only
 
-<!-- esoi-base: solution_id=d1112797 name=5ae65a65 description=5ffc1c78 advantages=af48b12f disadvantages=a74675ab artifacts=87487c40 -->
+<!-- esoi-base: solution_id=d1112797 name=60252cf7 description=6d811ba5 advantages=af48b12f disadvantages=5567aa86 artifacts=87487c40 -->
 
-**Solution id**: [local-application-index](#local-application-index) (Local ESOI index)
+**Solution id**: [local-application-index](#local-application-index) (Intent orientation)
 
-**Name**: Each system's own specifications only
+**Name**: Each intent's own specifications only
 
-**Description**: From any place, the nearest configuration above it is found and that system's own specifications are read. Nothing is kept beyond what each system already holds.
+**Description**: From wherever work begins, the nearest intent that contains it is found and its own specifications are read. Nothing is kept beyond what each intent already holds.
 
 **Advantages**: There's nothing extra to keep, so nothing can go stale.
 
-**Disadvantages**: It knows no system other than the one it is in: not how systems relate, not what exists elsewhere, and it can't list them.
+**Disadvantages**: It knows no intent other than the one that contains the work: not how intents relate, not what exists elsewhere, and it can't list them.
 
 **Artifacts**:
 - [implementations/python/evaluation/components/index_projects/impls/records_only.py](../../../evaluation/components/index_projects/impls/records_only.py)
@@ -193,39 +198,39 @@
 
 ### metric-local-index-lookup
 
-<!-- esoi-base: name=b96f2036 purpose=e4b0140c record=452fa993 limitations=ebfa7fc8 cascading_conditionals=c3e6a8de solution_ids=d1112797 command=3e7b87de parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=65df2de4 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=4ad1ef6d cascading_conditionals_when=073ef895 expiration=b44f6bf1 -->
+<!-- esoi-base: name=b96f2036 purpose=fdc6effa record=16a9373d limitations=aff7a99e cascading_conditionals=c3e6a8de solution_ids=d1112797 command=3e7b87de parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=bda1388c cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=9a40a394 cascading_conditionals_when=80f13f91 expiration=43b9367b -->
 
 **Name**: Orientation accuracy
 
-**Purpose**: Ensures those beginning work are pointed to where an intent is specified and how its system relates to others, including for systems that general guidance never named.
+**Purpose**: Ensures those beginning work are pointed to where an intent is specified and to the intents it relates to, with less attention than finding them anew.
 
-**Record**: The share of questions of where to begin that are answered correctly, over all questions evaluated.
+**Record**: The share of starts of work in which whoever begins is pointed correctly to every intent the work concerns, with less attention spent before the first relevant specification is read than with the best available baseline, over all starts evaluated. Where no one begins work (tier 2), a start is a question of where to begin, and only its answer is judged.
 
-**Limitations**: The questions are posed over a constructed set of systems, so the metric doesn't see how current a person keeps their own index, on which its value in use depends. It doesn't see whether being pointed correctly led to the specification being read.
+**Limitations**: The questions and the simulated starts are constructed, so the metric doesn't see how current a person keeps whatever the implementation asks them to keep, on which its value in use depends. It doesn't see whether being pointed correctly led to the specification being read.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would point those beginning work to where an intent is specified and to the intents it relates to, with less attention than finding them anew, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - offline [sample=full | real=no | gate=competitive | tier=2]
-  - **Instruction**: Ten lookups (which system a place belongs to, how systems relate, what is listed, and a place outside every system) are answered over a constructed set of systems that the guidance never named.
+  - **Instruction**: A check with no cost: ten questions of where to begin (which intent a location belongs to, how intents relate, which intents are known, and a location outside every intent) are answered over a set of intents constructed for the check.
   - **Pass**: No other implementation answers more.
-  - **When**: After the idea tier passes, and when how a system is looked up changes.
+  - **When**: After the idea tier passes, and when how an answer is found changes.
 - one-start [sample=sample:1 | real=yes | gate=all-pass | tier=3]
-  - **Instruction**: One simulated AI begins a task that spans several systems, once with the implementation and once with the best available baseline; the attention spent before the first relevant specification is read is compared, and any system missed is counted.
-  - **Pass**: Less attention than the baseline, and no system missed.
+  - **Instruction**: One simulated AI begins a task that spans several intents, once with the implementation and once with the best available baseline; the attention spent before the first relevant specification is read is compared, and any intent missed is counted.
+  - **Pass**: Less attention than the baseline, and no intent missed.
   - **When**: After the offline tier passes.
 - five-starts [sample=sample:5 | real=yes | gate=all-pass | tier=4]
-  - **Instruction**: Five simulated AIs with differing tasks and sets of systems do the same, stopping at the first failure.
-  - **Pass**: All five spend less attention than their baseline, with no system missed.
+  - **Instruction**: Five simulated AIs with differing tasks and sets of intents do the same, stopping at the first failure.
+  - **Pass**: All five spend less attention than their baseline, with no intent missed.
   - **When**: After one start passes.
 - three-people [sample=sample:30 | real=yes | tier=final | by=human]
-  - **Instruction**: Three people who work across several systems use the implementation for thirty starts of their own work between them and indicate each time they were pointed wrongly or not at all; each such time improves the index and is re-evaluated with the same person where available.
+  - **Instruction**: Three people who work across several intents use the implementation for thirty starts of their own work between them and indicate each time they were pointed wrongly or not at all; each such time improves the implementation and is re-evaluated with the same person where available.
   - **When**: After five starts pass.
 
 **Solution ids**:
-- [local-application-index](#local-application-index) (Local ESOI index)
+- [local-application-index](#local-application-index) (Intent orientation)
 
 **Command**: esoi run index_projects --impl live_index; esoi run index_projects --impl skill_rows; esoi run index_projects --impl records_only
 
@@ -235,6 +240,6 @@
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
-**Expiration**: Results expire when how a system is looked up or the lookup cases change; a tier's result otherwise stands.
+**Expiration**: Results expire when how an answer is found or the questions change; a tier's result otherwise stands.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.

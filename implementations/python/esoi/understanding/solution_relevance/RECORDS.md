@@ -8,19 +8,19 @@
 
 ### prob-relevant-solutions-not-named
 
-<!-- esoi-base: name=d91db111 description=3b4377de who_has_it=9b01cb9f significance=3a7ea1b7 impediment=4b0c04f1 constraints=d73692c6 workarounds=01498f8d solution_ids=6b704032 ideal_ids=b05b800b parent_problem_ids=5ad31ec5 -->
+<!-- esoi-base: name=d91db111 description=7692c7c5 who_has_it=f747ced3 significance=5b03f7d6 impediment=9a9769fb constraints=f9d42f8a workarounds=01498f8d solution_ids=6b704032 ideal_ids=b05b800b parent_problem_ids=5ad31ec5 -->
 
 **Name**: Relevant solutions unknown
 
-**Description**: A change, a proposal or a request concerns some of an intent's solutions, and which ones is not known when work on it begins.
+**Description**: A matter (a change, a proposal or a request) concerns some of an intent's solutions, and which ones is not known when work on it begins.
 
-**Who has it**: Those who direct a matter to where it is considered, and the owners of the solutions it concerns.
+**Who has it**: Those who decide where a matter is taken up, and the owners of the solutions it concerns.
 
-**Significance**: On one extreme, a solution the matter concerns is left out, so what it knows is absent and its owner learns of the matter after the fact; on the other extreme, every solution is consulted on every matter, and the cost of consideration grows with the size of the intent instead of the matter.
+**Significance**: On one extreme, a solution the matter concerns is left out, so what it knows is absent and its owner learns of the matter after the fact; on the other extreme, every solution is consulted on every matter, and the cost of judging grows with the size of the intent instead of the matter.
 
-**Impediment**: A matter arrives in its own words, not in those of any specification, and it may reach a solution only through a problem that solution addresses or a metric that measures it. The answer is seldom one solution, and includes the levels above those it names.
+**Impediment**: A matter arrives in its own words, not in those of any specification, and it may reach a solution only through a problem that solution addresses or a metric that measures it. The answer is seldom one solution.
 
-**Constraints**: Identify every solution a matter concerns, counting an omitted solution as costlier than an extra one. Keep those identified few enough that each can receive its own consideration. Include the parent level of each. Cost little enough to apply to every matter.
+**Constraints**: Identify every solution a matter concerns, counting an omitted solution as costlier than an extra one. Keep those identified few enough that each can be judged on its own. Cost little enough to apply to every matter.
 
 **Workarounds**: Reading an overview of everything, asking whoever knows the system, and directing a matter by its kind instead of by what it concerns.
 
@@ -39,13 +39,13 @@
 
 ### ideal-no-solution-skipped
 
-<!-- esoi-base: name=8f4ff6b5 principle=cf6bd664 state_description=766ff513 hints_of_measurement=634cbb0d problem_ids=477ee40b solution_ids=6b704032 parent_ideal_ids=66e0fcc4 -->
+<!-- esoi-base: name=8f4ff6b5 principle=cf6bd664 state_description=d314dd8e hints_of_measurement=634cbb0d problem_ids=477ee40b solution_ids=6b704032 parent_ideal_ids=66e0fcc4 -->
 
 **Name**: Relevant awareness
 
 **Principle**: Awareness of a solution is useful when a matter concerns it, and only then. Awareness that is absent omits what the solution knows, and awareness that is everywhere costs the attention it was meant to save.
 
-**State description**: I stand at the edge of a wide pasture at dusk and call once, in my own words, naming no animal. Among a hundred grazing, three heads lift: the two I had in mind, and one at the far fence I hadn't thought of, which turns out to be the one that is limping. Their mothers lift their heads after them. All the others go on grazing and don't lose a mouthful. I walk out to the three, and each shows me what my call was about. On the way back I pass the rest of the herd, and none of them has turned toward the gate.
+**State description**: I stand at the edge of a wide pasture at dusk and call once, in my own words, naming no animal. Among a hundred grazing, three heads lift: the two I had in mind, and one at the far fence I hadn't thought of, which turns out to be the one that is limping. All the others go on grazing and don't lose a mouthful. I walk out to the three and tend to each. On the way back I pass the rest of the herd, and none of them has turned toward the gate.
 
 **Hints of measurement**: The share of matters for which every solution concerned is brought to awareness approaches one, while the share of solutions brought to awareness that the matter did not concern declines, at a cost small enough to apply to every matter.
 
@@ -63,46 +63,45 @@
 
 ### solution-relevance
 
-<!-- esoi-base: name=f438db13 description=d863b45e purpose=8a8b5ba8 approach=fd07f154 application_question=38252c31 out_of_scope=5d6ac7dd measures_of_success=85fe4677 milestones=17dee187 knowledge=4c5ff46e parameters=92eda395 inputs=ae6d48fc outputs=fe4c4f53 effects=68417e71 usage_notes=323ad221 problem_ids=477ee40b ideal_ids=b05b800b metric_ids=0b22358e interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=2adcc57f -->
+<!-- esoi-base: name=f438db13 description=8d4a6018 purpose=d67e8734 approach=e5218609 application_question=6cd9081c out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=5d1ff85d knowledge=f1d9fbbc parameters=e73afc13 inputs=388a7d45 outputs=05eec952 effects=903ea500 usage_notes=b966bbc0 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6d9028b3 -->
 
-> Chosen now: [Word matches carried along connections](#solution-relevanceindex_with_links) (it leads the metric, 53 of 86 cases).
+> Chosen now: [Word matches weighted by connections](#solution-relevanceindex_with_links) (it leads the metric, 53 of 86 cases).
 
 **Name**: Solution relevance
 
-**Description**: Each solution can receive its own consideration only once it is known which solutions a matter concerns. A matter arrives in its own words, and is carried from whatever it resembles, be it a problem, an ideal, a metric or an implementation, to the solutions those belong to, with the parent level of each. Omitting a solution costs what that solution knows, while an extra one costs only a consideration, so omission weighs most in how this solution is measured, and cost is held low enough to apply to every matter. The answer is a set of solutions, best first, each with what brought it, so a person can see why a solution was identified.
+**Description**: What an intent has already learned about a matter can be brought to it only once it is known which solutions the matter concerns. A matter arrives in its own words and may resemble a problem, an ideal or a metric more than any solution, so it is compared with everything the intent specifies and answered with the solutions it concerns and the level above each. Omitting a solution costs what that solution knows, while an extra one costs only the attention to judge it, so completeness is valued above economy, at a cost low enough to apply to every matter. Each solution is returned with what brought it, so a person can see why it was identified.
 
-**Purpose**: Identify every solution a change, proposal or request concerns.
+**Purpose**: Identify every solution a matter concerns.
 
-**Approach**: Match a matter to the specifications it resembles, carry each match to the solution it belongs or connects to, and keep those near the best with the parent level of each.
+**Approach**: Compare a matter, in its own words, with what an intent's specifications say, and return the solutions it most concerns, best first, with the level above each.
 
-**Application question**: Which of your solutions does this matter concern?
+**Application question**: How is it decided which of your solutions a matter concerns?
 
-**Out of scope**: What each solution then makes of the matter. It's also not a search for a specification to read, and not a judgement of what kind of answer a request wants.
+**Out of scope**: What each solution then makes of the matter. It's also not a search for a specification to read.
 
 **Measures of success**: The completeness with which the solutions a matter concerns are identified, with few that it does not concern, for the cost spent.
 
 **Milestones**:
-1. On 86 cases drawn from ESOI's own history and from requests labelled by hand, the selected implementation leads the balanced score at no model cost (0.629, against 0.624 for the simplest alternative). [met: 2026-11-08]
-2. Implementations that call an AI are measured on 1 case, 10 cases and all 86, and the selection stands on the balanced score (0.629 against 0.503 and 0.458). [met: 2026-11-08]
-3. Every solution concerned is identified in at least 9 of 10 cases, where it is 53 of 86 today, with at least a quarter of the solutions identified being ones the matter concerns.
-4. The same holds on cases drawn from 3 intents other than ESOI's own.
+1. Through every tier run on ESOI's own 86 cases, the selected implementation has the highest balanced score on Relevance completeness: 0.629, against 0.624 for matching by words alone, the best available baseline, and 0.503 and 0.458 for the two implementations that call an AI. [met: 2026-11-08]
+2. On those cases, every solution a matter concerns is identified in at least 9 of 10 (53 of 86 on 2026-11-08), with at least a quarter of the solutions identified being ones the matter concerns.
+3. The final tier: the same holds on cases drawn from 3 intents other than ESOI's own.
 
 **Knowledge**:
-- A project's history labels itself: a change concerned the solutions whose implementations it altered, so cases are drawn from history with no one labelling them. *(assumption; Chosen for this solution's metric; a change that altered a file for an unrelated reason labels wrongly)* <!-- k-solution-relevance-1 -->
+- An intent's history labels itself: a change concerned the solutions whose implementations it altered, so cases are drawn from history with no one labelling them. *(assumption; Chosen for this solution's metric)* <!-- k-solution-relevance-1 -->
 - Where omitting a relevant item costs more than including an irrelevant one, effectiveness is measured with recall weighted above precision by a factor fixed in advance. *(theory; The F-measure: van Rijsbergen, Information Retrieval, 1979)* <!-- k-solution-relevance-2 -->
 - Two people rarely choose the same words for the same thing, so matching by shared words misses matters stated in a person's own terms, and that is where reading for meaning earns its cost. *(evidence; Furnas, Landauer, Gomez and Dumais, The Vocabulary Problem in Human-System Communication, 1987)* <!-- k-solution-relevance-3 -->
-- The selected implementation and the simplest one identify every solution concerned in the same number of cases (53 of 86), and the selection rests on cost and time (0.6292 against 0.6237), while an implementation that calls an AI identifies more (64 of 86) at a cost that loses; so the weights of the balanced score deserve review before the next decision on this solution. *(evidence; Runs of the implementations that call no model and the recorded balanced scores, reviewed 2026-12-11)* <!-- k-solution-relevance-4 -->
-- A case passes when every solution concerned is returned, so an implementation that returned every solution would pass every case; the F-score still counts against it in the balanced score, but the pass itself does not. This is to be verified with such an implementation before the metric next chooses. *(best guess; A blind rating of this metric's fit by a rater that did not see the intent owner's answers, 2026-12-12)* <!-- k-solution-relevance-5 -->
+- Reading for meaning identified every solution concerned in more cases than matching by words (64 of 86 against 53), at a cost that put its balanced score below the selected implementation's (0.503 against 0.629); so completeness is next sought without a model call for every matter. *(evidence; This library's recorded results for the relevance cases, 2026-11-08, reviewed 2026-12-11)* <!-- k-solution-relevance-4 -->
+- An implementation that returned every solution would be complete on every case, yet its F-score is 0.14 where the selected implementation's is 0.49; so implementations are compared by the balanced score, never by the count of cases on which every solution concerned was returned. *(evidence; Measured on this metric's 106 cases as they stood on 2026-12-14, with a stand-in that returns every solution)* <!-- k-solution-relevance-5 -->
 
-**Parameters**: How many solutions to return before their parents, and which implementation classifies.
+**Parameters**: How many solutions are returned before the level above each is added.
 
-**Inputs**: The text of a change, proposal or request, and the index of a project's specifications
+**Inputs**: A matter in its own words, and the intent's specifications.
 
-**Outputs**: Solutions best first, each with a score and the specifications that brought it
+**Outputs**: Solutions best first, each with a score and the specifications that brought it.
 
-**Effects**: None; it reads only the index it is given.
+**Effects**: None.
 
-**Usage notes**: `esoi consider TEXT --list` shows the solutions a text concerns and their parents. Cases for the metric are drawn from any project's own history, beside cases labelled by hand.
+**Usage notes**: Use when a matter arrives, before any solution is judged on it.
 
 **Problem ids**:
 - [prob-relevant-solutions-not-named](#prob-relevant-solutions-not-named) (Relevant solutions unknown)
@@ -111,19 +110,22 @@
 **Ideal ids**:
 - [ideal-no-solution-skipped](#ideal-no-solution-skipped) (Relevant awareness)
   - **Limitations**: A matter that concerns something no specification yet describes is outside the measurement, since every case names solutions that exist.
+- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
+  - **Limitations**: Whether a solution identified is then leveraged is outside the measurement, which sees only whether it was identified.
 
 **Metric ids**:
 - [metric-solution-relevance](#metric-solution-relevance) (Relevance completeness)
+- [metric-solution-consideration-fit](../solution_consideration/RECORDS.md#metric-solution-consideration-fit) (Metric fit)
 
 **Interface name**: relevant_solutions
 
 **Implementations**:
-- [index_with_links](#solution-relevanceindex_with_links) (Word matches carried along connections)
+- [index_with_links](#solution-relevanceindex_with_links) (Word matches weighted by connections)
 - [lexical_index](#solution-relevancelexical_index) (Word matches alone)
 - [model_classifier](#solution-relevancemodel_classifier) (AI reads every solution)
 - [lexical_then_model](#solution-relevancelexical_then_model) (Word matches, then an AI)
 
-**Selected**: [index_with_links](#solution-relevanceindex_with_links) (Word matches carried along connections)
+**Selected**: [index_with_links](#solution-relevanceindex_with_links) (Word matches weighted by connections)
 
 **Authoritative metric id**: [metric-solution-relevance](#metric-solution-relevance) (Relevance completeness)
 
@@ -140,17 +142,17 @@
 
 ### solution-relevance:index_with_links
 
-<!-- esoi-base: solution_id=6b704032 name=f59fdfe6 description=415b6238 advantages=585fd39e disadvantages=3b1c4a1a artifacts=4f8ac68d uses_solution_ids=d96dea04 -->
+<!-- esoi-base: solution_id=6b704032 name=dd8a5cc5 description=1efe847d advantages=19e15d02 disadvantages=6122937f artifacts=4f8ac68d uses_solution_ids=d96dea04 -->
 
 **Solution id**: [solution-relevance](#solution-relevance) (Solution relevance)
 
-**Name**: Word matches carried along connections
+**Name**: Word matches weighted by connections
 
-**Description**: A matter is matched by its words against every specification, weighting the fields that say most. Each match is carried to the solution it belongs to and, at half weight, to the solutions and implementations it connects to; scores are summed per solution, and those near the best are kept.
+**Description**: A matter is matched by its words against every specification, a word counting more the rarer it is and more in a name than in the body. Each match counts toward the solutions that specification names, and counts again at half weight for each solution or implementation it connects to, so a solution approached through several of its specifications rises. Scores are summed per solution, and a solution scoring under a quarter of the best is left out.
 
-**Advantages**: Because matches travel along connections, a matter that resembles a problem, an ideal or a metric reaches the solution behind it. Because it calls no model, it costs nothing and gives the same answer every time.
+**Advantages**: Because connections add weight, a solution that a matter approaches through its problem, ideal or metric ranks above one that merely shares a word. Because it calls no AI, it costs nothing and gives the same answer every time.
 
-**Disadvantages**: A matter that shares no word with any specification finds no solution. Connections can bring a neighbouring solution the matter did not concern.
+**Disadvantages**: A matter that shares no word with any specification finds no solution. Connections can lift a neighbouring solution the matter did not concern.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/solution_relevance/relevance.py](relevance.py)
@@ -162,17 +164,17 @@
 
 ### solution-relevance:lexical_index
 
-<!-- esoi-base: solution_id=6b704032 name=7c0d47cd description=727fbfd2 advantages=c0ff6bed disadvantages=ea0aa821 artifacts=4f8ac68d uses_solution_ids=d96dea04 -->
+<!-- esoi-base: solution_id=6b704032 name=7c0d47cd description=4902fd96 advantages=677f23f2 disadvantages=a82f93c9 artifacts=4f8ac68d uses_solution_ids=d96dea04 -->
 
 **Solution id**: [solution-relevance](#solution-relevance) (Solution relevance)
 
 **Name**: Word matches alone
 
-**Description**: A matter is matched by its words against every specification, weighting the fields that say most, and each match is carried only to the solution it belongs to.
+**Description**: A matter is matched by its words against every specification, a word counting more the rarer it is and more in a name than in the body. Each match counts once toward the solutions that specification names; scores are summed per solution, and a solution scoring under a quarter of the best is left out.
 
-**Advantages**: Because it's the simplest way to answer at no cost, it shows what any addition contributes.
+**Advantages**: It's the simplest to build and to explain, costs nothing and gives the same answer every time.
 
-**Disadvantages**: A match on a problem, an ideal or a metric reaches a solution only where that specification belongs to it directly, and a matter in other words finds no solution.
+**Disadvantages**: A solution gains nothing from being approached through several of its specifications, so one that merely shares a word can outrank it, and a matter in other words finds no solution.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/solution_relevance/relevance.py](relevance.py)
@@ -184,13 +186,13 @@
 
 ### solution-relevance:model_classifier
 
-<!-- esoi-base: solution_id=6b704032 name=bba7d9fb description=de8d581d advantages=b395308d disadvantages=72c71f94 artifacts=16142b95 uses_solution_ids=d96dea04 -->
+<!-- esoi-base: solution_id=6b704032 name=bba7d9fb description=213633bd advantages=b395308d disadvantages=72c71f94 artifacts=16142b95 uses_solution_ids=d96dea04 -->
 
 **Solution id**: [solution-relevance](#solution-relevance) (Solution relevance)
 
 **Name**: AI reads every solution
 
-**Description**: An AI of the fast tier reads a one-line summary of every solution beside the matter and names the solutions it concerns.
+**Description**: An AI of the fast tier reads the matter beside a one-line summary of every solution, taken from the index of specifications that search keeps, and names the solutions it concerns.
 
 **Advantages**: Because it reads meaning, it reaches a matter stated in a person's own words that shares none with any specification.
 
@@ -230,7 +232,7 @@
 
 ### metric-solution-relevance
 
-<!-- esoi-base: name=d4e06627 purpose=1742630d record=7b305eff limitations=029d9228 cascading_conditionals=746801ed solution_ids=6b704032 command=e03daa36 parent_metric_ids=47b1aee9 run_policy_ids=a8083038 cascading_conditionals_instruction=8edfda73 cascading_conditionals_pass=3338ba5c cascading_conditionals_when=775cc910 expiration=7dabd088 -->
+<!-- esoi-base: name=d4e06627 purpose=1742630d record=7b305eff limitations=d4ae1131 cascading_conditionals=c102641e solution_ids=6b704032 command=e03daa36 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_instruction=1c3eaa43 cascading_conditionals_pass=9c868d07 cascading_conditionals_when=35c27cb4 expiration=7dabd088 -->
 
 **Name**: Relevance completeness
 
@@ -238,28 +240,32 @@
 
 **Record**: The balanced score of an implementation over all cases: the average over cases of an F-score in which recall weighs four times precision, balanced with cost and time by weights fixed before any implementation was scored (accuracy 0.7, cost 0.15, time 0.15).
 
-**Limitations**: A case drawn from history takes the summary of a change as the matter, which is shorter and more technical than a person's request, and a change that altered a file for an unrelated reason labels a solution it did not concern. The cases labelled by hand are few. A case passes when every solution concerned is returned, so returning every solution would pass every case, and only the F-score counts against that. The cost of an implementation that calls an AI is an estimate.
+**Limitations**: A case drawn from history takes the summary of a change as the matter, which is shorter and more technical than a person's request, and a change that altered something for an unrelated reason labels a solution it did not concern. The cases labelled by hand are few. The cost of an implementation that calls an AI is an estimate.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would identify every solution a matter concerns, with few that it does not concern, at a cost every matter can bear, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - free [sample=full | real=no | gate=competitive | tier=2]
-  - **Instruction**: Every implementation that calls no model classifies every case, those drawn from history and those labelled by hand.
-  - **Pass**: No comparable implementation scores strictly better.
+  - **Instruction**: A check with no model call: every implementation that calls no AI classifies every case, those drawn from history and those labelled by hand.
+  - **Pass**: No other implementation scored on the same cases has a higher balanced score.
   - **When**: After the idea tier passes, and whenever the cases or the way relevance is decided change.
 - one [sample=sample:1 | real=yes | gate=competitive | tier=3]
   - **Instruction**: An implementation that calls an AI classifies one case from end to end.
-  - **Pass**: No comparable implementation scores strictly better on the case.
-  - **When**: Once a person has approved a budget for the model calls.
+  - **Pass**: No other implementation has a higher balanced score on the case.
+  - **When**: After the free tier passes, once a person has approved a budget for the model calls.
 - sample [sample=sample:10 | real=yes | gate=competitive]
   - **Instruction**: The same implementation classifies ten cases, reusing the one already run.
-  - **Pass**: No comparable implementation scores strictly better on the ten cases.
+  - **Pass**: No other implementation has a higher balanced score on the ten cases.
   - **When**: After the one case passes.
-- whole [sample=full | real=yes | tier=final]
-  - **Instruction**: The same implementation classifies every case.
+- whole [sample=full | real=yes | gate=competitive]
+  - **Instruction**: The same implementation classifies every case drawn from ESOI's own history and labelled by hand.
+  - **Pass**: No other implementation has a higher balanced score on all cases.
   - **When**: After the ten cases pass, within the approved budget.
+- other-intents [sample=sample:90 | real=yes | tier=final]
+  - **Instruction**: Every implementation still standing classifies cases drawn in the same way from three intents other than ESOI's own, thirty from each.
+  - **When**: After all of ESOI's own cases pass, once three other intents have a history to draw cases from.
 
 **Solution ids**:
 - [solution-relevance](#solution-relevance) (Solution relevance)
@@ -267,7 +273,7 @@
 **Command**: esoi run solution_relevance --impl index_with_links; esoi run solution_relevance --impl lexical_index; esoi run solution_relevance --impl model_classifier; esoi run solution_relevance --impl lexical_then_model
 
 **Parent metric ids**:
-- [metric-spec-index-recall](../spec_search/RECORDS.md#metric-spec-index-recall) (Recall by words alone)
+- [metric-spec-search](../spec_search/RECORDS.md#metric-spec-search) (Search relevance)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
@@ -277,32 +283,3 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
 > Not filled in (add a line such as `**Measures metric ids**: text` to fill one): Measures metric ids.
-
-### metric-solution-relevance-fit
-
-<!-- esoi-base: name=2334bb10 purpose=45afb1ee record=e592d15a limitations=30191e14 cascading_conditionals=2f544929 solution_ids=6b704032 parent_metric_ids=d7e91467 measures_metric_ids=0b22358e cascading_conditionals_instruction=2dd4f917 cascading_conditionals_when=71cb5a39 expiration=dc7d225a -->
-
-**Name**: Fit of relevance completeness
-
-**Purpose**: Ensures the metric Relevance completeness measures what its solution exists to achieve, as the intent owner judges it.
-
-**Record**: The intent owner's rating of the metric: the weighted average of one defined level per question of validity (whether it covers what the solution is for, whether it resists being satisfied without the solution improving, and whether its cases represent real use).
-
-**Limitations**: It is one judgement at one time, and judges the metric's design without running it on cases.
-
-**Cascading conditionals**: idea [kind=idea | scale=metric-fit | tier=1]
-
-**Solution ids**:
-- [solution-relevance](#solution-relevance) (Solution relevance)
-
-**Parent metric ids**:
-- [metric-specification-quality](../specification_writing/RECORDS.md#metric-specification-quality) (Specification quality)
-
-**Measures metric ids**:
-- [metric-solution-relevance](#metric-solution-relevance) (Relevance completeness)
-
-**Expiration**: A rating expires when the language of the metric it rates is changed.
-
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
-
-> Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.

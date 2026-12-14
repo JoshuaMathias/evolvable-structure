@@ -1,6 +1,6 @@
 # Review tracker
 
-**Purpose:** Give an intent owner the whole intent and its latest results to review in one place.
+**Purpose:** Bring the whole of an intent and its latest results before its owner for review.
 
 Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Review tracker
 
@@ -8,10 +8,10 @@ Part of [ESOI library's understanding tools](../README.md)
 
 ## Review tracker (`review-tracker`)
 
-- Out of scope: Deciding a verdict; this solution shows each verdict and keeps the reviewer's response to it. It's also not where a specification is written or corrected: only the reviewer's own notes return from the view.
+- Out of scope: Judging whether a result passes; this solution shows that judgement and keeps the reviewer's response to it. It's also not where a specification is written or corrected.
 - Delegates to: intent-registry, leaderboard
 - Entry call: `esoi.run("review-tracker", '.')`
-- Selected implementation: Review tables and a synced sheet (`tracker-and-sheet`)
+- Selected implementation: Spreadsheet of the whole network (`tracker-and-sheet`)
 - Metric: Review coverage
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../__main__.py), [`implementations/python/esoi/command_table.py`](../../command_table.py), [`implementations/python/esoi/structure/structure_check/rules/generated.py`](../../structure/structure_check/rules/generated.py), [`implementations/python/esoi/understanding/review_tracker/field_merge.py`](field_merge.py), [`implementations/python/esoi/understanding/review_tracker/interface.py`](interface.py), [`implementations/python/esoi/understanding/review_tracker/sheets.py`](sheets.py), [`implementations/python/esoi/understanding/review_tracker/tracker.py`](tracker.py), [`implementations/python/evaluation/components/review_tracker/__init__.py`](../../../evaluation/components/review_tracker/__init__.py) and 7 more
 
@@ -23,19 +23,19 @@ Part of [ESOI library's understanding tools](../README.md)
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** Review coverage. Ensures an intent owner can review every specification of an intent with its latest result in one place, and that every note they make there is kept.
+**How it is scored:** Review coverage. Ensures an intent owner can make their review decisions from what is shown, every specification beside its latest result, and that every note they make is kept.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Review tables and a synced sheet | `review-tracker:tracker-and-sheet` | The whole network of an intent is generated as five tables (problems, ideals, solutions, implementations and metrics), each row with its latest result and verdict, and kept beside the specifications. The tables are kept in step with a spreadsheet, row by row through each specification's id, where the reviewer reads, sorts and writes in columns of their own. Those columns are kept each time the tables are generated and return to the repository; every other column is generated again. | [`interface.py`](interface.py) | selected |
+| Spreadsheet of the whole network | `review-tracker:tracker-and-sheet` | The whole network of an intent is generated as five tables (problems, ideals, solutions, implementations and metrics), one row for each specification with its latest result and whether it passed, and mirrored to a spreadsheet where the reviewer reads, sorts and writes in columns of their own. Rows are matched by the id of the specification, so the reviewer's columns are kept each time the tables are generated, and are stored beside the specifications; every other column is generated again. | [`interface.py`](interface.py) | selected |
 | Review where changes are proposed | `review-tracker:pull-request-review` | Each change proposed to a system is shown with a generated summary of the specifications and results it changes, and the reviewer responds there. | no code yet |  |
 
 ## Metrics
 
-- Review coverage (`metric-review-coverage`): Ensures an intent owner can review every specification of an intent with its latest result in one place, and that every note they make there is kept. (leader `live_tracker`, 10 of 10 cases)
+- Review coverage (`metric-review-coverage`): Ensures an intent owner can make their review decisions from what is shown, every specification beside its latest result, and that every note they make is kept. (leader `live_tracker`, 10 of 10 cases)
 
 ## Problems
 

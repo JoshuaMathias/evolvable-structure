@@ -327,7 +327,6 @@
    "verdict": "TIE"
   },
   "modules": {
-   "lexical-only": "esoi.understanding.spec_search.spec_search",
    "lexical-vector-gated": "esoi.understanding.spec_search.spec_search",
    "term-overlap": "esoi.understanding.spec_search.spec_index",
    "weighted-tfidf": "esoi.understanding.spec_search.spec_index"

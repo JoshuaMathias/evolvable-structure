@@ -496,14 +496,14 @@ def gated(task: str, views: Sequence[View], *, judge: Optional[Judge] = None, ve
     return judge_gated(result, stage, cap or unjudged_top, gate_decision(lexical, semantic, gate), gate, (lexical, semantic))
 
 
-@implementation("spec-search", "lexical-only")
 def lexical_only(task: str, views: Sequence[View], *, judge: Optional[Judge] = None, vector_search: Optional[VectorSearch] = None,
                  strategy: str = "lexical", k_lexical: int = 15, k_vector: int = 15, max_ranked: Optional[int] = None,
                  expand: int = 1, ranked_kinds: Optional[Sequence[str]] = None, link_kinds: Optional[Sequence[str]] = None,
                  tags: Optional[Sequence[str]] = None, tag_table: Optional[TagTable] = None, tag_mode: str = "boost",
                  gate: Gate = Gate(), batch_size: int = 10, max_workers: int = 4, unjudged_top: int = 3,
                  lexical_top: int = 3, line_text: Optional[int] = LINE_TEXT) -> Selection:
-    """The baseline: the lexical top three, no vector search and no judge. Free and instant; shows what the rest adds."""
+    """The baseline: the lexical top three, no vector search and no judge. Free and instant; shows what the rest adds. It is ``gated``
+    with ``strategy="lexical"``, a setting and not an implementation of its own: its design is the ``weighted-tfidf`` implementation."""
     return gated(task, views, strategy="lexical", k_lexical=k_lexical, max_ranked=max_ranked, expand=expand,
                  ranked_kinds=ranked_kinds, link_kinds=link_kinds, lexical_top=lexical_top)
 
