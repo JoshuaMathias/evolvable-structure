@@ -73,7 +73,7 @@ Scale the value of the intent owner's contributions.
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Intent owner value efficiency. Ensures an intent owner's contributions fulfill as much of their intent as possible through ESOI's structure.
+**How it is scored:** Intent owner value efficiency. Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Adaptable operation (`esoi-runtime`)
@@ -156,7 +156,7 @@ flowchart LR
 - Application effort (`metric-adoption-effort`): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own effort as possible.
 - Intent fidelity (`metric-intent-fidelity`): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 - Evolvability (`metric-evolvability`): Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
-- Intent owner value efficiency (`metric-intent-owner-value-efficiency`): Ensures an intent owner's contributions fulfill as much of their intent as possible through ESOI's structure.
+- Intent owner value efficiency (`metric-intent-owner-value-efficiency`): Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 - Contribution reach (`metric-contribution-reach`): Ensures an improvement to a solution benefits all who depend on it, without them changing.
 - Solution coherence (`metric-solution-coherence`): Ensures a reader of an intent understands how its solutions fit together, as they truly connect.
 

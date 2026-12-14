@@ -387,7 +387,7 @@
 
 ### ideal-review-by-metric
 
-<!-- esoi-base: name=4769c47a principle=c06161c7 state_description=1cfdb7bf hints_of_measurement=779ebb28 problem_ids=73da4d88 solution_ids=953af4f0 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=4769c47a principle=c06161c7 state_description=1cfdb7bf hints_of_measurement=494fe7f4 problem_ids=73da4d88 solution_ids=953af4f0 parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Optimized human value
 
@@ -395,7 +395,7 @@
 
 **State description**: I see a complex system of moving gears in front of me, segmented into connected components of smaller gear systems. At the center is a component labeled metric, and all other components are solutions. A drive gear in the center of the metric component moves the whole system. I notice that outer edges of the metric's gear system are causing a connecting gear between the metric and a solution to get stuck, and I can easily slide gears around and change their speed and size. I change configurations of the metric's gears until it doesn't cause gears connecting components to get stuck. Then I notice I can move around components and create or remove components, and some solutions are built of connecting components surrounding an inner metric. I notice some gears in solutions that aren't making a difference and make changes to the gears to improve their contribution to the overall system. Then I find my perspective zooming out until I see the gear system inside a heart, and then zoom out further to see a body of connected gear components. I realize it's my own body.
 
-**Hints of measurement**: Posterior probabilities of the likelihood of a normalized unit of value of the intent owner's contribution across all specifications and implementations' artifacts, move towards a higher ranking of metrics, with root metrics having the highest eventual value.
+**Hints of measurement**: The posterior probability that a normalized unit of the intent owner's contribution yields the most value (according to the metric of its containing solution, if applicable), estimated across all specifications and implementations' artifacts, shifts towards contributions to metrics ranking higher, with root metrics having the highest eventual value (not necessarily immediate).
 
 **Problem ids**:
 - [prob-best-alternative-unknown](#prob-best-alternative-unknown) (Best alternative unknown)
@@ -723,17 +723,17 @@
 
 ### esoi-optimization
 
-<!-- esoi-base: name=b37f3bf2 description=ab2a492f purpose=9b4a516c approach=122a3b19 application_question=28d7bf1e out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=fa07d03f knowledge=079c4b11 tags=5bcba984 parameters=f88af4b8 inputs=50a6c91f outputs=8c37a741 effects=77b0bd19 usage_notes=20a2d61a problem_ids=8db30cca ideal_ids=a7913531 metric_ids=63a6b56f interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 delegates_to=dabe0dce change_driver=fdf9ba08 -->
+<!-- esoi-base: name=b37f3bf2 description=5ac626ed purpose=9b4a516c approach=0701cd95 application_question=28d7bf1e out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=e0080843 knowledge=079c4b11 tags=5bcba984 parameters=90c10a53 inputs=50a6c91f outputs=8c37a741 effects=3f4702b7 problem_ids=8db30cca ideal_ids=a7913531 metric_ids=63a6b56f interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 delegates_to=dabe0dce change_driver=fdf9ba08 -->
 
 > Chosen now: [ESOI library's optimization tools](optimization/RECORDS.md#optimization) (it is the one selected).
 
 **Name**: Pragmatic optimization
 
-**Description**: Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution. A solution represents a strategic container of improvement; those who depend on the solution trust the interface while implementations inside a solution improve or change to raise scores on the solution's metric. Whichever implementation has the best metric value is automatically selected as the current best, and those who depend on the solution by default benefit from it. Components within a solution are solutions within an implementation that is a sub-intent, not different implementations playing different roles at the same time. Exploration of alternatives is informed through the systematic diversity of consideration and perspective. Metrics use tiers of cascading conditionals to lower cost while exploring and improve metric approaches over time. Reusability of metrics is achieved through metrics also being solutions as part of a metric intent hierarchy separate from the intent of the solution it's used for, and an authoritative metric often combines multiple metrics; since metrics result in convergence, all solutions differ in authoritative metric, but this difference can be through parameters of the same metric solution. ESOI's library of tools supports the automation of all of these points.
+**Description**: Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution. A solution represents a strategic container of improvement; those who depend on the solution trust the interface while implementations inside a solution improve or change to raise scores on the solution's metric. Whichever implementation has the best metric value is automatically selected as the current best, and those who depend on the solution by default benefit from it. A solution's components are not implementations playing different roles at once: They are solutions within a single implementation, which is a sub-intent. Exploration of alternatives is informed through the systematic diversity of consideration and perspective. Metrics use tiers of cascading conditionals to lower cost while exploring and improve metric approaches over time. Reusability of metrics is achieved through metrics also being solutions as part of a metric intent hierarchy separate from the intent of the solution it's used for, and an authoritative metric often combines multiple metrics. Because optimizing on a metric makes implementations converge, every solution's authoritative metric differs from every other's, though the difference may lie only in the parameters of a shared metric solution. Automation supports all of these points.
 
 **Purpose**: Scale the value of the intent owner's contributions.
 
-**Approach**: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs intention.
+**Approach**: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision.
 
 **Application question**: What structure would pragmatically scale the value of the intent owner's contribution?
 
@@ -742,7 +742,7 @@
 **Measures of success**: The estimated efficiency of intent owner value provided through ESOI's structure.
 
 **Milestones**:
-1. All of 7 simulated AIs have measureable improvements to the combined efficiency and value of their contributions as a result of ESOI's pragmatic optimization, compared to the best available baselines.
+1. All of 7 simulated AI intent owners have measurable improvements to the combined efficiency and value of their contributions as a result of ESOI's pragmatic optimization, compared to the best available baselines.
 2. All of 7 humans indicate the same, and any previous feedback to the contrary has been addressed and re-evaluated on the same person if available.
 3. A formal research study of 30 or more participants finds that the efficiency of human value improves as a result of ESOI compared to top alternative frameworks.
 
@@ -758,15 +758,13 @@
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}, {"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Parameters**: The project folder.
+**Parameters**: The metric and its tiers for each solution.
 
 **Inputs**: An intent owner, an intent
 
 **Outputs**: The optimal fulfilling of the intent
 
-**Effects**: Reads the project's records and results; writes nothing.
-
-**Usage notes**: `esoi.run("esoi-optimization", ".")` returns the report of each part.
+**Effects**: The implementation in use changes to the one its metric ranks best.
 
 **Problem ids**:
 - [prob-best-alternative-unknown](#prob-best-alternative-unknown) (Best alternative unknown)
@@ -797,7 +795,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-runtime
 
@@ -1075,11 +1073,11 @@
 
 ### metric-intent-owner-value-efficiency
 
-<!-- esoi-base: name=69ceda95 purpose=07d48be6 record=fc993df2 limitations=9d2e39f1 cascading_conditionals=23f25ecd expiration=702e376a solution_ids=2d995142 parent_metric_ids=954550da cascading_conditionals_instruction=bb3b62f5 cascading_conditionals_pass=33eefb0d cascading_conditionals_when=be32b227 -->
+<!-- esoi-base: name=69ceda95 purpose=61c380c0 record=fc993df2 limitations=9d2e39f1 cascading_conditionals=23f25ecd expiration=702e376a solution_ids=2d995142 parent_metric_ids=954550da cascading_conditionals_instruction=d6de6e82 cascading_conditionals_rating=0e6b8af6 cascading_conditionals_pass=a9549e45 cascading_conditionals_when=be32b227 -->
 
 **Name**: Intent owner value efficiency
 
-**Purpose**: Ensures an intent owner's contributions fulfill as much of their intent as possible through ESOI's structure.
+**Purpose**: Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 
 **Record**: The average normalized increase in intent fulfilment divided by the normalized resources spent by the intent owner, over all intent owners evaluated (each intent owner represented as average of multiple intents where applicable).
 
@@ -1087,8 +1085,8 @@
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would let an intent owner's contributions fulfill as much of their intent as possible for the resources they spend, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - form [sample=full | real=no | gate=all-pass | tier=2]
   - **Instruction**: A check with no cost that each solution has one authoritative metric and that its best-scoring implementation is the one selected.
@@ -1096,18 +1094,22 @@
   - **When**: After the idea tier passes.
 - one-owner [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **Instruction**: One simulated AI intent owner pursues one intent with ESOI's structure and with the best available baseline.
+  - **Rating**: Intent fulfilment is the intent owner's estimate, from none to complete, of how far the intent's ideals are reached. Resources are the owner's own time and attention. Both are normalized against the same owner's estimates for the best available baseline.
   - **Pass**: The value is above the baseline's.
   - **When**: After the form tier passes.
 - thirty-owners [sample=sample:30 | real=yes | gate=all-pass | tier=4]
   - **Instruction**: Thirty diverse simulated AI intent owners do the same, stopping at the first failure, so the first seven passing is reached on the way.
+  - **Rating**: Intent fulfilment is the intent owner's estimate, from none to complete, of how far the intent's ideals are reached. Resources are the owner's own time and attention. Both are normalized against the same owner's estimates for the best available baseline.
   - **Pass**: All improve.
   - **When**: After one owner passes; extended beyond thirty where that is worth its cost before people are asked.
 - seven-people [sample=sample:7 | real=yes | gate=all-pass | tier=5 | by=human]
   - **Instruction**: Seven people use ESOI's structure and indicate whether the efficiency and value of their contributions improved; any earlier feedback to the contrary is addressed and re-evaluated with the same person where available.
+  - **Rating**: Intent fulfilment is the intent owner's estimate, from none to complete, of how far the intent's ideals are reached. Resources are the owner's own time and attention. Both are normalized against the same owner's estimates for the best available baseline.
   - **Pass**: All seven indicate improvement.
   - **When**: After thirty owners pass.
 - study [sample=sample:30 | real=yes | tier=final | by=human]
   - **Instruction**: A formal research study of thirty or more participants compares ESOI with top alternative frameworks.
+  - **Rating**: Intent fulfilment is the intent owner's estimate, from none to complete, of how far the intent's ideals are reached. Resources are the owner's own time and attention. Both are normalized against the same owner's estimates for the best available baseline.
   - **When**: After seven people pass.
 
 **Expiration**: Results expire when the structure's standard changes how an intent owner contributes or how solutions are optimized; a tier's result otherwise stands.

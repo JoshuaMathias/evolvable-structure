@@ -38,7 +38,13 @@ _Prompt: Who has the intent or is currently responsible for it?_
 
 _Prompt: What information about the intent's creator or current owner, could inform how this intent is specified?_
 
+> Joshua's exceptional expertise is framed here as evolvable structure. He's had a naturally strong desire for this and focus on it throughout his career, demonstrated by his work as an entrepreneur such as Reusability Collaboratory, Writealyze, Cantr, Spiritual Data, his approach to science and personalization, and many other things. Evolvable structure is a central point where his other skills such as recommendation systems, personalization systems, project management, translation systems, and even hypnosis and coaching come together. Consequently, his perspective is a (limited) source of truth which is informing AI how to behave. This perspective provides the intention for which the ESOI is an implementation.
+
+<details><summary>What it replaced</summary>
+
 > Joshua's exceptional expertise is framed here as evolvable structure. He's had a naturally strong desire for this and focus on it throughout his career, demonstrated by his work as an entrepreneur such as Reusability Collaboratory, Writealyze, Cantr, Spiritual Data, his approach to science and personalization, and many other things. This skill is a central point where his other skills such as recommendation systems, personalization systems, project management, translation systems, and even hypnosis and coaching come together. Consequently, his perspective is a (limited) source of truth which is informing AI how to behave. This perspective provides the intention for which the ESOI is an implementation.
+
+</details>
 
 ### Solution coherence (optional)
 
@@ -184,13 +190,11 @@ Lesson: An ideal's state description is an experience the owner notices, told so
 
 _Prompt: How would you know this ideal is reached? Note: These inform metrics of solutions, but a solution's scope does not necessarily fulfill everything within the scope of the ideal._
 
-> Posterior probabilities of the likelihood of a normalized unit of value of the intent owner's contribution across all specifications and implementations' artifacts, move towards a higher ranking of metrics, with root metrics having the highest eventual value.
+> The posterior probability that a normalized unit of the intent owner's contribution yields the most value (according to the metric of its containing solution, if applicable), estimated across all specifications and implementations' artifacts, shifts towards contributions to metrics ranking higher, with root metrics having the highest eventual value (not necessarily immediate).
 
 <details><summary>What it replaced</summary>
 
-> Every review decision can be made and recorded from the sheet.
-
-Lesson: Hints of measurement say how one would know, and may be a formal, measurable trend.
+> Posterior probabilities of the likelihood of a normalized unit of value of the intent owner's contribution across all specifications and implementations' artifacts, move towards a higher ranking of metrics, with root metrics having the highest eventual value.
 
 </details>
 
@@ -212,13 +216,11 @@ _Prompt: What's a name that describes the type of solution it is?_
 
 _Prompt: What is the solution's unique value proposition, which justifies its existence? (Consider how it differs from other solutions, without explicitly stating anything about other solutions)_
 
-> Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution. A solution represents a strategic container of improvement; those who depend on the solution trust the interface while implementations inside a solution improve or change to raise scores on the solution's metric. Whichever implementation has the best metric value is automatically selected as the current best, and those who depend on the solution by default benefit from it. Components within a solution are solutions within an implementation that is a sub-intent, not different implementations playing different roles at the same time. Exploration of alternatives is informed through the systematic diversity of consideration and perspective. Metrics use tiers of cascading conditionals to lower cost while exploring and improve metric approaches over time. Reusability of metrics is achieved through metrics also being solutions as part of a metric intent hierarchy separate from the intent of the solution it's used for, and an authoritative metric often combines multiple metrics; since metrics result in convergence, all solutions differ in authoritative metric, but this difference can be through parameters of the same metric solution. ESOI's library of tools supports the automation of all of these points.
+> Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution. A solution represents a strategic container of improvement; those who depend on the solution trust the interface while implementations inside a solution improve or change to raise scores on the solution's metric. Whichever implementation has the best metric value is automatically selected as the current best, and those who depend on the solution by default benefit from it. A solution's components are not implementations playing different roles at once: They are solutions within a single implementation, which is a sub-intent. Exploration of alternatives is informed through the systematic diversity of consideration and perspective. Metrics use tiers of cascading conditionals to lower cost while exploring and improve metric approaches over time. Reusability of metrics is achieved through metrics also being solutions as part of a metric intent hierarchy separate from the intent of the solution it's used for, and an authoritative metric often combines multiple metrics. Because optimizing on a metric makes implementations converge, every solution's authoritative metric differs from every other's, though the difference may lie only in the parameters of a shared metric solution. Automation supports all of these points.
 
 <details><summary>What it replaced</summary>
 
-> This is how a project comes to run its best implementations on evidence rather than habit. It runs the shipped code on fixed cases, proves the cases can fail, decides when a run is worth its cost (checking first whether the result is still current and whether others have already measured it), calls winners only beyond the noise, switches the selection, and keeps a before-and-after record of each piece of work. It improves when new implementations, cases or results arrive.
-
-Lesson: A solution's description is its unique value proposition: the claims that make it worth having, as one coherent account. It is not a list of what the code does.
+> Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution. A solution represents a strategic container of improvement; those who depend on the solution trust the interface while implementations inside a solution improve or change to raise scores on the solution's metric. Whichever implementation has the best metric value is automatically selected as the current best, and those who depend on the solution by default benefit from it. Components within a solution are solutions within an implementation that is a sub-intent, not different implementations playing different roles at the same time. Exploration of alternatives is informed through the systematic diversity of consideration and perspective. Metrics use tiers of cascading conditionals to lower cost while exploring and improve metric approaches over time. Reusability of metrics is achieved through metrics also being solutions as part of a metric intent hierarchy separate from the intent of the solution it's used for, and an authoritative metric often combines multiple metrics; since metrics result in convergence, all solutions differ in authoritative metric, but this difference can be through parameters of the same metric solution. ESOI's library of tools supports the automation of all of these points.
 
 </details>
 
@@ -240,13 +242,11 @@ Lesson: A solution's purpose is short: a verb, and who or what is served.
 
 _Prompt: An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.)_
 
-> Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs intention.
+> Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision.
 
 <details><summary>What it replaced</summary>
 
-> Compose the harness that measures, the decision of when to measure, the leaderboard that judges, the promotion that switches and the record of each piece of work. It stands apart from its siblings because its scores (provenance completeness, case discrimination, ranking correctness, staleness precision, public evidence graded, promotion correctness, decisions backed by current results, metric record kept) move when evidence changes: a new arm, a new case set, a new public result. It is the Optimizes in ESOI's name. For ESOI the driver ML task accuracy is read as how accurately evidence is gathered and judged.
-
-Lesson: A solution's approach is one sentence, starting with a verb and naming no actor, with careful structure so the strategy reads in one flow.
+> Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs intention.
 
 </details>
 
@@ -298,13 +298,11 @@ _Prompt: What would indicate the solution is successful? Measure every aspect of
 
 _Prompt: What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value or tier of one or more metrics; this doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed._
 
-> 1. All of 7 simulated AIs have measureable improvements to the combined efficiency and value of their contributions as a result of ESOI's pragmatic optimization, compared to the best available baselines. 2. All of 7 humans indicate the same, and any previous feedback to the contrary has been addressed and re-evaluated on the same person if available. 3. A formal research study of 30 or more participants finds that the efficiency of human value improves as a result of ESOI compared to top alternative frameworks.
+> 1. All of 7 simulated AI intent owners have measurable improvements to the combined efficiency and value of their contributions as a result of ESOI's pragmatic optimization, compared to the best available baselines. 2. All of 7 humans indicate the same, and any previous feedback to the contrary has been addressed and re-evaluated on the same person if available. 3. A formal research study of 30 or more participants finds that the efficiency of human value improves as a result of ESOI compared to top alternative frameworks.
 
 <details><summary>What it replaced</summary>
 
-> 1. The coherence of this container's intent: one paragraph and one diagram that explain its parts as the code builds them (metric-solution-coherence).
-
-Lesson: Milestones are evidence of rising rigor toward the measure of success, each a value or tier of a metric, compared with the best available baseline.
+> 1. All of 7 simulated AIs have measureable improvements to the combined efficiency and value of their contributions as a result of ESOI's pragmatic optimization, compared to the best available baselines. 2. All of 7 humans indicate the same, and any previous feedback to the contrary has been addressed and re-evaluated on the same person if available. 3. A formal research study of 30 or more participants finds that the efficiency of human value improves as a result of ESOI compared to top alternative frameworks.
 
 </details>
 
@@ -334,7 +332,13 @@ _Prompt: What classifications may be necessary to avoid risk? Risk Addressed: Ev
 
 _Prompt: Parameters_
 
+> The metric and its tiers for each solution.
+
+<details><summary>What it replaced</summary>
+
 > The project folder.
+
+</details>
 
 ### Inputs (optional)
 
@@ -368,13 +372,25 @@ Lesson: Inputs and outputs are stated at the level of the intent when the soluti
 
 _Prompt: Effects (other than outputs)_
 
+> The implementation in use changes to the one its metric ranks best.
+
+<details><summary>What it replaced</summary>
+
 > Reads the project's records and results; writes nothing.
+
+</details>
 
 ### Usage notes (optional)
 
 _Prompt: Other information on when and how to use the solution_
 
+_(this example leaves it empty)_
+
+<details><summary>What it replaced</summary>
+
 > `esoi.run("esoi-optimization", ".")` returns the report of each part.
+
+</details>
 
 ## Implementation: ESOI library's optimization tools (`optimization`)
 
@@ -448,7 +464,7 @@ Lesson: Advantages and disadvantages are about the implementation as a whole and
 
 _Prompt: Disadvantages_
 
-> It pursues whatever the metric says, so a metric that misrepresents the owner is optimized just as faithfully. Its automation reaches only what a program can run; elsewhere a person applies the documentation by hand. A project must adopt the library's conventions and record layout before it benefits.
+> It pursues whatever the metric says, so a metric that misrepresents the owner is optimized just as faithfully. Its automation reaches only what a program can run; elsewhere a person applies the documentation by hand. A project must adopt the library's conventions and specification layout before it benefits.
 
 <details><summary>What it replaced</summary>
 
@@ -462,7 +478,7 @@ Lesson: Advantages and disadvantages are about the implementation as a whole and
 
 _Prompt: What are references to the implementation's tangible existence in the real world? Note: Only optional when the implementation is at the idea consideration phase only or for the human writing of specifications. It is not always technical, however, such as a writing technique applied to different parts of an essay._
 
-> implementations/python/esoi/optimization/flow.py::OptimizationFlow | the entry that calls each tool in turn;implementations/python/esoi/optimization/ | the tools themselves, one folder per solution;$ esoi run | measures one implementation on a solution's cases;$ esoi leaderboard | ranks the implementations of each solution;$ esoi cascade | shows a metric's tiers and what to run next;$ esoi select | shows or switches the implementation in use;docs/how-to/ | how each tool is applied
+> implementations/python/esoi/optimization/flow.py::OptimizationFlow | the entry that calls each tool in turn;implementations/python/esoi/optimization/ | the tools themselves, one folder per solution;$ esoi run | measures one implementation on a solution's cases;$ esoi leaderboard | ranks the implementations of each solution;$ esoi cascade | shows a metric's tiers and what to run next;$ esoi select | shows or switches the implementation in use;docs/how-to/ | how each tool is applied;`esoi.run("esoi-optimization", ".")` | the call from code that returns the report of each tool
 
 ## Metric: Intent owner value efficiency (`metric-intent-owner-value-efficiency`)
 
@@ -476,7 +492,13 @@ _Prompt: What's a name that clarifies what is being measured?_
 
 _Prompt: A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
+> Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+
+<details><summary>What it replaced</summary>
+
 > Ensures an intent owner's contributions fulfill as much of their intent as possible through ESOI's structure.
+
+</details>
 
 ### Record
 
@@ -495,8 +517,8 @@ _Prompt: What can the metric not see, or what could it reward wrongly?_
 _Prompt: If specified, this ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional._
 
 - **idea** (kind=idea, scale=specification-quality, tier=1)
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would let an intent owner's contributions fulfill as much of their intent as possible for the resources they spend, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - **form** (sample=full, real=no, gate=all-pass, tier=2)
   - **Instruction**: A check with no cost that each solution has one authoritative metric and that its best-scoring implementation is the one selected.
@@ -504,18 +526,22 @@ _Prompt: If specified, this ordered list is used when running the authoritative 
   - **When**: After the idea tier passes.
 - **one-owner** (sample=sample:1, real=yes, gate=all-pass, tier=3)
   - **Instruction**: One simulated AI intent owner pursues one intent with ESOI's structure and with the best available baseline.
+  - **Rating**: Intent fulfilment is the intent owner's estimate, from none to complete, of how far the intent's ideals are reached. Resources are the owner's own time and attention. Both are normalized against the same owner's estimates for the best available baseline.
   - **Pass**: The value is above the baseline's.
   - **When**: After the form tier passes.
 - **thirty-owners** (sample=sample:30, real=yes, gate=all-pass, tier=4)
   - **Instruction**: Thirty diverse simulated AI intent owners do the same, stopping at the first failure, so the first seven passing is reached on the way.
+  - **Rating**: Intent fulfilment is the intent owner's estimate, from none to complete, of how far the intent's ideals are reached. Resources are the owner's own time and attention. Both are normalized against the same owner's estimates for the best available baseline.
   - **Pass**: All improve.
   - **When**: After one owner passes; extended beyond thirty where that is worth its cost before people are asked.
 - **seven-people** (sample=sample:7, real=yes, gate=all-pass, tier=5, by=human)
   - **Instruction**: Seven people use ESOI's structure and indicate whether the efficiency and value of their contributions improved; any earlier feedback to the contrary is addressed and re-evaluated with the same person where available.
+  - **Rating**: Intent fulfilment is the intent owner's estimate, from none to complete, of how far the intent's ideals are reached. Resources are the owner's own time and attention. Both are normalized against the same owner's estimates for the best available baseline.
   - **Pass**: All seven indicate improvement.
   - **When**: After thirty owners pass.
 - **study** (sample=sample:30, real=yes, tier=final, by=human)
   - **Instruction**: A formal research study of thirty or more participants compares ESOI with top alternative frameworks.
+  - **Rating**: Intent fulfilment is the intent owner's estimate, from none to complete, of how far the intent's ideals are reached. Resources are the owner's own time and attention. Both are normalized against the same owner's estimates for the best available baseline.
   - **When**: After seven people pass.
 
 ### Expiration (optional)

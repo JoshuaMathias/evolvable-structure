@@ -9,7 +9,7 @@
 
 ### optimization
 
-<!-- esoi-base: name=eaac6d8c vision_statement=80987a04 implements=2d995142 opportunities=29ee1a9e description=33365f2d advantages=a40f638c disadvantages=031f552b artifacts=fd257160 uses_solution_ids=8bda1017 solution_coherence=5d8f8b42 solution_diagram=88a05fb5 -->
+<!-- esoi-base: name=eaac6d8c vision_statement=80987a04 implements=2d995142 opportunities=29ee1a9e description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=db613759 uses_solution_ids=8bda1017 solution_coherence=5d8f8b42 solution_diagram=88a05fb5 -->
 
 **Name**: ESOI library's optimization tools
 
@@ -23,7 +23,7 @@
 
 **Advantages**: The library tools enable use of the same tools by any system and intent. Because it's an open-source repository, many people can contribute and benefit. The automation tools and associated documentation make it efficient for AI to continuously iterate on a human intent, while ensuring ESOI is appropriately applied. The automated display of ESOI specifications and tracking of human corrections facilitates human intervention.
 
-**Disadvantages**: It pursues whatever the metric says, so a metric that misrepresents the owner is optimized just as faithfully. Its automation reaches only what a program can run; elsewhere a person applies the documentation by hand. A project must adopt the library's conventions and record layout before it benefits.
+**Disadvantages**: It pursues whatever the metric says, so a metric that misrepresents the owner is optimized just as faithfully. Its automation reaches only what a program can run; elsewhere a person applies the documentation by hand. A project must adopt the library's conventions and specification layout before it benefits.
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/flow.py::OptimizationFlow](flow.py) | the entry that calls each tool in turn
@@ -33,6 +33,7 @@
 - $ esoi cascade | shows a metric's tiers and what to run next
 - $ esoi select | shows or switches the implementation in use
 - [docs/how-to/](../../../../docs/how-to) | how each tool is applied
+- `esoi.run("esoi-optimization", ".")` | the call from code that returns the report of each tool
 
 **Uses solution ids**:
 - [intent-registry](../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)

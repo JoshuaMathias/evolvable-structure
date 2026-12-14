@@ -32,7 +32,7 @@ A new correction goes in the corrections data automatically when a person change
    - `ideal-review-by-metric` state_description: "Joshua opens one sheet, sees each solution's ideal, metric, current result and verdict, corrects any of them there" -> "I see a complex system of moving gears in front of me, segmented into connected components of smaller gear systems."
 
 10. Hints of measurement say how one would know, and may be a formal, measurable trend.
-   - `ideal-review-by-metric` hints_of_measurement: "Every review decision can be made and recorded from the sheet." -> "Posterior probabilities of the likelihood of a normalized unit of value of the intent owner's contribution across all specifications and implementations' artifacts, move towards a higher ranking of metrics"
+   - `ideal-review-by-metric` hints_of_measurement: "Every review decision can be made and recorded from the sheet." -> "The posterior probability that a normalized unit of the intent owner's contribution yields the most value (according to the metric of its containing solution, if applicable), estimated across all specifications and implementations' artifacts, shifts towards contributions to metrics ranking higher"
 
 11. A solution's description is its unique value proposition: the claims that make it worth having, as one coherent account. It is not a list of what the code does.
    - `esoi-optimization` description: "It runs the shipped code on fixed cases, proves the cases can fail, decides when a run is worth its cost" -> "Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution."
@@ -41,13 +41,13 @@ A new correction goes in the corrections data automatically when a person change
    - `esoi-optimization` purpose: "Make each solution run the implementation the evidence shows is best, with evidence that is trustworthy, current and worth what it cost." -> "Scale the value of the intent owner's contributions."
 
 13. A solution's approach is one sentence, starting with a verb and naming no actor, with careful structure so the strategy reads in one flow.
-   - `esoi-optimization` approach: "Compose the harness that measures, the decision of when to measure, the leaderboard that judges, the promotion that switches and the record of each piece of work." -> "Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs intention."
+   - `esoi-optimization` approach: "Compose the harness that measures, the decision of when to measure, the leaderboard that judges, the promotion that switches and the record of each piece of work." -> "Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision."
 
 14. Out of scope says what the solution is not, where that is not obvious. It does not list what its siblings do.
    - `esoi-optimization` out_of_scope: "Keeping records true; serving the selected implementation inside a program; teaching." -> "The instance of the metric and implementation itself; this solution is structure and adaptable standard."
 
 15. Milestones are evidence of rising rigor toward the measure of success, each a value or tier of a metric, compared with the best available baseline.
-   - `esoi-optimization` milestones: "1. The coherence of this container's intent: one paragraph and one diagram that explain its parts as the code builds them" -> "1. All of 7 simulated AIs have measureable improvements to the combined efficiency and value of their contributions as a result of ESOI's pragmatic optimization, compared to the best available baselines."
+   - `esoi-optimization` milestones: "1. The coherence of this container's intent: one paragraph and one diagram that explain its parts as the code builds them" -> "1. All of 7 simulated AI intent owners have measurable improvements to the combined efficiency and value of their contributions as a result of ESOI's pragmatic optimization, compared to the best available baselines."
 
 16. Inputs and outputs are stated at the level of the intent when the solution is structure and not a single call.
    - `esoi-optimization` outputs: "One read-only report from each part: components measured, what a run costs" -> "The optimal fulfilling of the intent"
