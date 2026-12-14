@@ -7,7 +7,7 @@ from them and written back to them by `esoi specs apply`. The solution is `speci
 ## What a page holds
 
 ```
-# Records of <folder>
+# Specifications of <folder>
 **Go to**: overview README, parent intent, sub-intents (links)
 ## Intent          the intent's spec (only where the folder holds intent.csv)
 ## Problems  ## Ideals  ## Solutions  ## Implementations  ## Metrics     only the kinds the folder has rows for

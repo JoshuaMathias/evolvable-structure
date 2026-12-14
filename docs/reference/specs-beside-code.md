@@ -20,7 +20,7 @@ needs Python is optional and switches on only where the repository declares Pyth
 
 | The repository | Use |
 |---|---|
-| Its code can be organized by solution: a library, a service, a package that is free to put a folder where it likes | Records beside the code |
+| Its code can be organized by solution: a library, a service, a package that is free to put a folder where it likes | Specifications beside the code |
 | Its build or framework fixes its folder structure (an app framework, a monorepo with generated or shared folders, generated code), or its code folders must hold only code | The `esoi/` folder |
 | Unsure | Start with the `esoi/` folder and run the metric on both: `esoi run navigable_specs --impl esoi_folder` and `--impl beside_code` with `ESOI_GLANCE_ADOPTERS` naming the repository; the layout that passes more solutions is the one to move to (`esoi specs place`). |
 
@@ -159,7 +159,7 @@ as more than one link apart. Python only: the imports are read from the syntax t
 
 The page states finished truth only (no `unconfirmed` marker, no em dash, no machine path), as in
 [the intent README standard](intent-readme.md), which also describes the README of the top intent and of a sub-intent. The top
-intent's README gains one line, "Records beside the code", that links to each solution folder it owns.
+intent's README gains one line, "Specifications beside the code", that links to each solution folder it owns.
 
 ## What is measured
 

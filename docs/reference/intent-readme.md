@@ -25,7 +25,7 @@ coherence paragraph), generated from the same lines as the diagram in the README
 
 ## Folders beside the code
 
-Where a repository keeps its specs beside the code ([the standard](specs-beside-code.md)), the top intent's page lists the solution folders under "Where to go next" ("Records beside the code"), a sub-intent beside its code gets the page above, and every solution folder gets its own generated page, described in the standard. The two kinds of page look different on purpose: an intent page lists its children ("One level below") with their kinds, and a leaf solution page, the bottom of the hierarchy, has no children section at all, only its implementations. It is never announced in words.
+Where a repository keeps its specs beside the code ([the standard](specs-beside-code.md)), the top intent's page lists the solution folders under "Where to go next" ("Specifications beside the code"), a sub-intent beside its code gets the page above, and every solution folder gets its own generated page, described in the standard. The two kinds of page look different on purpose: an intent page lists its children ("One level below") with their kinds, and a leaf solution page, the bottom of the hierarchy, has no children section at all, only its implementations. It is never announced in words.
 
 ### Top implementations (standard for every solution page)
 
