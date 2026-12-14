@@ -8,17 +8,17 @@
 
 ### ownership-map
 
-<!-- esoi-base: name=e44ac9a6 description=da160848 purpose=a5be1ece approach=df15839f application_question=e75d60b9 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=1daeb032 knowledge=4f242052 tags=7f0bd032 parameters=24d5e097 inputs=d45de118 outputs=79c8cddd effects=903ea500 usage_notes=475fa6bc problem_ids=fabf7b9e ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 delegates_to=dd5b36fd change_driver=f0371d4d ideal_ids_limitations=77a57f11 -->
+<!-- esoi-base: name=af922140 description=b737f994 purpose=a5be1ece approach=a64589eb application_question=e75d60b9 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=b613885e knowledge=abe4aeba tags=7f0bd032 parameters=817c9d79 inputs=0a864f53 outputs=ce806928 effects=903ea500 usage_notes=738526a4 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 delegates_to=841740c4 change_driver=f0371d4d ideal_ids_limitations=77a57f11 -->
 
-> Chosen now: [Component rows](#ownership-mapcomponent-rows) (it is the one selected). The metric's leader is `live_checker`.
+> Chosen now: [Written list of groups](#ownership-mapcomponent-rows) (it is the one selected). The metric's leader is `live_checker`.
 
-**Name**: Ownership map
+**Name**: Purpose map
 
-**Description**: Everything that exists under an intent serves a solution, and says which. Each part of what is built is assigned to one owner, and each owner to the solutions it serves, so any part leads to the problems and ideals that justify it. A part that leads nowhere is evident at once and can be removed as a routine decision, without fear of what it might have been for. The same trace runs the other way: from a solution to everything that exists for it, which is what must be understood, and what may be affected, when that solution changes.
+**Description**: Everything that exists under an intent serves a solution, and says which. Each part of what is built belongs to one named group, and each group states the solutions it serves, so any part leads to the problems and ideals that justify it. A part that leads nowhere is evident at once and can be removed as a routine decision, without fear of what it might have been for. The same trace runs the other way: from a solution to everything that exists for it, which is what must be understood, and what may be affected, when that solution changes.
 
 **Purpose**: Give every part of what is built a known purpose.
 
-**Approach**: Assign each part of what is built to one owner and each owner to the solutions it serves, so that everything is traced to a problem and an ideal and what serves no solution is evident.
+**Approach**: Place each part of what is built in one group that states the solutions it serves, so that every part is traced to a problem and an ideal.
 
 **Application question**: How will each part of what you build be traced to the solution it serves?
 
@@ -27,31 +27,33 @@
 **Measures of success**: The share of what is built that is traced, through a solution it serves, to a problem and an ideal.
 
 **Milestones**:
-1. In sample projects covering every way foreseen that a part can lose its purpose (owned by nothing, owned twice, owned by what serves no solution), every such part is reported and no traced part is. [met: 2026-10-26]
-2. In all of 7 diverse real intents, every part is traced to a problem and an ideal, with less effort to keep the trace than with the best available baseline way of assigning ownership.
-3. All of 5 humans, asked why each of 30 parts of an unfamiliar intent exists, answer correctly from the trace alone, and any part one of them could not explain has been addressed and re-evaluated on the same person if available.
+1. Tier 2 of Trace completeness passes: in sample projects covering every way foreseen that a part can lose its purpose (a part in no group, a part in two, a group that serves no solution), every such part is reported and no traced part is. [met: 2026-10-26]
+2. Tier 3 passes: in 1 real intent every part is traced to a problem and an ideal, with less effort to keep the trace than with the best available baseline.
+3. Tier 4 passes: the same holds in all of 7 diverse real intents.
+4. The final tier: all of 5 humans, asked why each of 30 parts of an unfamiliar intent exists and which parts a change to one of its solutions would touch, answer correctly from the trace alone, and any answer one of them could not give has been addressed and re-evaluated on the same person if available.
 
 **Knowledge**:
-- Why each part exists stays known only when the link from a need to what fulfills it is kept as the work is done, since it is rarely recovered afterwards. *(evidence; Gotel and Finkelstein, An Analysis of the Requirements Traceability Problem, 1994)* <!-- k-ownership-map-1 -->
-- Parts with one clear owner have fewer defects than parts that many touch and none owns. *(evidence; Bird, Nagappan, Murphy, Gall and Devanbu, Don't Touch My Code! Examining the Effects of Ownership on Software Quality, 2011)* <!-- k-ownership-map-2 -->
-- Dependencies that point from what is particular toward what is stable keep a change to one part from spreading to the rest. *(theory; The dependency rule: Martin, Clean Architecture, 2017)* <!-- k-ownership-map-3 -->
+- The link from a need to what fulfills it is rarely recovered after the work is done, so a part is given its purpose in the change that makes it. *(evidence; Gotel and Finkelstein, An Analysis of the Requirements Traceability Problem, 1994)* <!-- k-ownership-map-1 -->
+- k-ownership-map-2 *()* <!-- k-ownership-map-2 -->
+- k-ownership-map-3 *()* <!-- k-ownership-map-3 -->
 - Everything implemented falls under a solution. *(assumption; Chosen by the author; principle 2 in the skill (comprehensiveness))* <!-- k-ownership-map-4 -->
 
 **Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
-**Parameters**: The order of layers, and the size ceiling of a module.
+**Parameters**: Which parts count as built, and the groups they may belong to.
 
-**Inputs**: The files of the project and its components.
+**Inputs**: The parts of what is built, and the groups that state which solutions they serve.
 
-**Outputs**: For each file, the component that owns it and the solutions it serves; the generated index of components.
+**Outputs**: For each part, its group and the solutions it serves; for each solution, the parts that exist for it.
 
 **Effects**: None.
 
-**Usage notes**: A new file joins a component in the same change; a file that fits no solution is a sign that it should go.
+**Usage notes**: A new part joins a group in the same change; a part that fits no solution is a sign that it should go.
 
 **Problem ids**:
 - [prob-purposeless-oversized-code](../RECORDS.md#prob-purposeless-oversized-code) (Purpose untraceable)
 - [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
+- [prob-change-reach-unknown](../RECORDS.md#prob-change-reach-unknown) (Reach of a change unknown)
 
 **Ideal ids**:
 - [ideal-purposeful-code](../RECORDS.md#ideal-purposeful-code) (Evident purpose)
@@ -64,16 +66,15 @@
 **Interface name**: OwnershipMapping
 
 **Implementations**:
-- [component-rows](#ownership-mapcomponent-rows) (Component rows)
-- [inferred-from-imports](#ownership-mapinferred-from-imports) (Ownership inferred from imports and declarations)
+- [component-rows](#ownership-mapcomponent-rows) (Written list of groups)
+- [inferred-from-imports](#ownership-mapinferred-from-imports) (Purpose inferred from dependence and declarations)
 
-**Selected**: [component-rows](#ownership-mapcomponent-rows) (Component rows)
+**Selected**: [component-rows](#ownership-mapcomponent-rows) (Written list of groups)
 
 **Authoritative metric id**: [metric-trace-completeness](#metric-trace-completeness) (Trace completeness)
 
 **Delegates to**:
 - [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent registry)
-- [structure-budget](../structure_budget/RECORDS.md#structure-budget) (Structure budget)
 
 **Change driver**: the system's own data model or code
 
@@ -85,38 +86,41 @@
 
 ### ownership-map:component-rows
 
-<!-- esoi-base: solution_id=d453eae8 name=a1de3048 description=ea0660b3 advantages=77d48c7e disadvantages=f355523d artifacts=5216ce2e -->
+<!-- esoi-base: solution_id=d453eae8 name=b746f6f4 description=9332f81c advantages=f419670c disadvantages=f355523d artifacts=b3814075 uses_solution_ids=841740c4 -->
 
-**Solution id**: [ownership-map](#ownership-map) (Ownership map)
+**Solution id**: [ownership-map](#ownership-map) (Purpose map)
 
-**Name**: Component rows
+**Name**: Written list of groups
 
-**Description**: One list names every component of what is built: the files it owns by pattern, its role, its layer and the solutions it serves. On each change every file is matched to exactly one component, and a file matched by none or by two, a component that serves no solution, and a pattern that matches nothing are each reported. An index of components is generated from the list for readers.
+**Description**: One list names every group of parts as a component: the files it holds, by pattern, and the solutions it serves. On each change every file is matched to exactly one component, and a file matched by none or by two, a component that serves no solution, and a pattern that no file matches are each reported. An index of components is generated from the list for readers.
 
-**Advantages**: Because ownership is stated explicitly in one small list, anyone can read why a part exists without tools, and a new part must be given a purpose before the change that adds it passes. Because a pattern covers many files, most new files are owned without any edit.
+**Advantages**: Because the trace is stated explicitly in one small list, anyone can read why a part exists without tools, and a new part must be given a purpose before the change that adds it passes. Because a pattern covers many files, most new files are placed without any edit.
 
 **Disadvantages**: The patterns are kept by hand and must follow files as they move. A file can match a pattern and still not serve what its component says. It traces the files of a repository; what an intent holds elsewhere is not traced.
 
 **Artifacts**:
-- [implementations/python/esoi/structure/ownership_map/interface.py::ComponentRows](interface.py) | the entry that reports each file's owner and the solutions it serves
+- [implementations/python/esoi/structure/ownership_map/interface.py::ComponentRows](interface.py) | the entry that reports each file's component and the solutions it serves
 - $ esoi check | matches every file to its component on each change
 - The reference page component-documents | the list of components and the index generated from it
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids**:
+- [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent registry)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### ownership-map:inferred-from-imports
 
-<!-- esoi-base: solution_id=d453eae8 name=8a38af89 description=f5b4feb3 advantages=0392cb30 disadvantages=9b4ba8fe -->
+<!-- esoi-base: solution_id=d453eae8 name=341f252f description=f5b4feb3 advantages=dc37ebb7 disadvantages=8cb04534 -->
 
-**Solution id**: [ownership-map](#ownership-map) (Ownership map)
+**Solution id**: [ownership-map](#ownership-map) (Purpose map)
 
-**Name**: Ownership inferred from imports and declarations
+**Name**: Purpose inferred from dependence and declarations
 
 **Description**: The solution each part serves is inferred from what the part declares about itself and from what depends on it, and only the parts that nothing declares or depends on are assigned by hand.
 
-**Advantages**: Because ownership follows the dependencies that already exist, almost nothing is kept by hand and a moved part keeps its owner. The trace cannot fall behind what is built.
+**Advantages**: Because the trace follows the dependencies that already exist, almost nothing is kept by hand and a moved part keeps its purpose. The trace cannot fall behind what is built.
 
-**Disadvantages**: An inference can be wrong without anyone noticing, since no one stated what was meant. Parts that nothing depends on, such as documents and data, still need assigning. A part reached from several solutions has no single evident owner.
+**Disadvantages**: An inference can be wrong without anyone noticing, since no one stated what was meant. Parts that nothing depends on, such as documents and data, still need assigning. A part reached from several solutions has no single evident purpose.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -124,27 +128,27 @@
 
 ### metric-trace-completeness
 
-<!-- esoi-base: name=e5320a9c purpose=dd0a2d63 record=b680a557 limitations=ed4223d0 cascading_conditionals=9cfb2e13 expiration=7ed6f6d5 solution_ids=d453eae8 command=a583cd0a parent_metric_ids=6954269e run_policy_ids=a8083038 cascading_conditionals_instruction=4e151597 cascading_conditionals_pass=d92dbc68 cascading_conditionals_when=2c3bec19 -->
+<!-- esoi-base: name=e5320a9c purpose=dd0a2d63 record=299a02a5 limitations=ed4223d0 cascading_conditionals=9cfb2e13 expiration=fdf6e9ea solution_ids=d453eae8 command=a583cd0a parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=193f0e62 cascading_conditionals_pass=8ec5dc8c cascading_conditionals_when=2c3bec19 -->
 
 **Name**: Trace completeness
 
 **Purpose**: Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident.
 
-**Record**: The share of the parts of what is built that are traced, through one owner and a solution, to a problem and an ideal, averaged over all intents evaluated.
+**Record**: The share of the parts of what is built that are traced, through a solution they serve, to a problem and an ideal, averaged over all intents evaluated.
 
 **Limitations**: It sees that a part is assigned, not that the assignment is true: a part can be traced to a solution it does not serve. A purpose that was never specified cannot be traced to. It weighs every part equally, however much each matters.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would trace everything built under an intent to the problem and ideal it serves, so that what serves no solution is evident, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - cases [sample=full | real=no | gate=all-pass | tier=2]
-  - **Instruction**: A check with no cost that, in sample projects each with one known fault of ownership or none (a part with no owner, a part with two, an owner that serves no solution), every fault is reported and every sound project passes.
-  - **Pass**: All pass.
+  - **Instruction**: A check with no cost in which sample projects, each sound or with one known fault of the trace (a part in no group, a part in two, a group that serves no solution), are traced.
+  - **Pass**: Every fault is reported, and every sound project passes unreported.
   - **When**: After the idea tier passes.
 - one-intent [sample=sample:1 | real=yes | gate=all-pass | tier=3 | by=either]
-  - **Instruction**: Every part of one real intent is traced with the implementation and with the best available baseline way of assigning ownership, and the effort of keeping each trace is noted.
+  - **Instruction**: Every part of one real intent is traced with the implementation and with the best available baseline way of keeping a trace, and the effort of keeping each is noted.
   - **Pass**: Every part is traced, with less effort than the baseline.
   - **When**: After the cases tier passes.
 - seven-intents [sample=sample:7 | real=yes | gate=all-pass | tier=4 | by=either]
@@ -152,18 +156,18 @@
   - **Pass**: All pass.
   - **When**: After one intent passes.
 - five-people [sample=sample:5 | real=yes | tier=final | by=human]
-  - **Instruction**: Five people are each asked why thirty parts of an unfamiliar intent exist and answer from the trace alone; any part one of them could not explain is addressed and re-evaluated with the same person where available.
+  - **Instruction**: Five people are each asked why thirty parts of an unfamiliar intent exist, and which parts a change to one of its solutions would touch, and answer from the trace alone; any answer one of them could not give is addressed and re-evaluated with the same person where available.
   - **When**: After seven intents pass.
 
-**Expiration**: Results expire when the way a part is assigned to its owner changes; a tier's result otherwise stands.
+**Expiration**: Results expire when the way a part is given its group changes; a tier's result otherwise stands.
 
 **Solution ids**:
-- [ownership-map](#ownership-map) (Ownership map)
+- [ownership-map](#ownership-map) (Purpose map)
 
 **Command**: esoi run own_every_file --impl live_checker
 
 **Parent metric ids**:
-- [metric-violation-detection](../structure_check/RECORDS.md#metric-violation-detection) (Violation detection)
+- [metric-evolvability](../../RECORDS.md#metric-evolvability) (Evolvability)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)

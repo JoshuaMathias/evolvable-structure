@@ -1,21 +1,21 @@
-# Library adoption
+# Solution adoption
 
 **Purpose:** Let an intent build on solutions defined elsewhere while specifying only what is its own.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Library adoption
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Solution adoption
 
 Part of [ESOI library's structure tools](../README.md)
 
-## Library adoption (`library-adoption`)
+## Solution adoption (`library-adoption`)
 
-- Out of scope: The judgement that two solutions are the same; a person makes it. It's also not the reuse of measured results or of what is built, only of what is specified.
+- Out of scope: The judgement that two solutions are the same; a person makes it. It's also not the reuse of what is built or of its measured results, nor the verifying that what an intent built still works with a solution it depends on.
 - Delegates to: intent-registry, structure-check, readable-records, consumer-check
 - Entry call: `esoi.run("library-adoption", '.')`
 - Selected implementation: Adopted by reference (`reference-column`)
 - Metric: Adoption clarity
 - Implemented by: [`implementations/python/esoi/structure/library_adoption/interface.py`](interface.py), [`implementations/python/esoi/structure/library_adoption/resolve.py`](resolve.py), [`implementations/python/esoi/structure/structure_check/rules/adoption_rules.py`](../structure_check/rules/adoption_rules.py), [`implementations/python/esoi/understanding/readable_records/readme_adopted.py`](../../understanding/readable_records/readme_adopted.py)
 
-### Top implementations of Library adoption
+### Top implementations of Solution adoption
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
@@ -26,8 +26,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Adopted by reference | `library-adoption:reference-column` | Each solution an intent adopts or specializes names the solution it refers to and the library that defines it, in the same form used for any dependency across projects. The intent states once where each library is found. Adopted solutions are kept apart from the intent's own wherever its solutions are listed, each reference is resolved against the library's specifications, and an adopted solution that restates its source is reported. Where specifications are displayed, an adopted solution links to its page at the source. | [`interface.py`](interface.py) | selected |
-| Copied specifications | `library-adoption:copied-records` | The intent copies the specifications of the solutions it needs from the library into its own, edits them to fit, and notes where each one came from. | no code yet |  |
+| Adopted by reference | `library-adoption:reference-column` | Each solution an intent adopts or specializes names the solution it refers to and the library that defines it. The intent states once where each library is found. Adopted solutions are kept apart from the intent's own wherever its solutions are listed, each reference is resolved against the library's specifications, and an adopted solution that restates its source is reported. Where specifications are displayed, an adopted solution links to its page at the source. | [`interface.py`](interface.py) | selected |
 
 ## Metrics
 

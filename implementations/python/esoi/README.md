@@ -111,11 +111,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - [Dependent verification](runtime/consumer_check/README.md) (solution with implementations): Assure every system built on another's solutions that its dependence on them is sound.
 - [Contextual selection](runtime/implementation_selection/README.md) (solution with implementations): Serve every use of a solution with the implementation decided as best for its context.
 - [Intent registry](structure/intent_registry/README.md) (solution with implementations and parts below it): Hold an intent's specifications as one source of truth for all who work on it.
-- [Library adoption](structure/library_adoption/README.md) (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.
-- [Ownership map](structure/ownership_map/README.md) (solution with implementations): Give every part of what is built a known purpose.
-- [Structure budget](structure/structure_budget/README.md) (solution with implementations): Keep a structure worth more than it costs those who contribute to it.
+- [Solution adoption](structure/library_adoption/README.md) (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.
+- [Purpose map](structure/ownership_map/README.md) (solution with implementations): Give every part of what is built a known purpose.
+- [Structure weighing](structure/structure_budget/README.md) (solution with implementations): Keep a structure worth more than it costs those who contribute to it.
 - [Structure check](structure/structure_check/README.md) (solution with implementations): Keep a structure true to its own rules as it changes.
-- [Structure quality](structure/structure_quality/README.md) (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
+- [Division quality](structure/structure_quality/README.md) (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
 - [ESOI applied to AI behaviour](understanding/esoi_for_ai/README.md) (solution with implementations and parts below it): Ensure AI acts by ESOI's principles in its own work.
 - [Intent orientation](understanding/local_application_index/README.md) (solution with implementations): Orient those who carry out intents to where each intent is specified.
 - [Readable specifications](understanding/readable_records/README.md) (solution with implementations): Display an intent specification for people to understand at a glance.

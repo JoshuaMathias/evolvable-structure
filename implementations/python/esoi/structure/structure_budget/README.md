@@ -1,21 +1,21 @@
-# Structure budget
+# Structure weighing
 
 **Purpose:** Keep a structure worth more than it costs those who contribute to it.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Structure budget
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Structure weighing
 
 Part of [ESOI library's structure tools](../README.md)
 
-## Structure budget (`structure-budget`)
+## Structure weighing (`structure-budget`)
 
-- Out of scope: Applying the structure's rules, or measuring the quality of what the structure holds. It's also not a limit on structure: where more structure returns its cost, more is admitted.
+- Out of scope: The worth of what a structure holds; only the structure's own cost and return are weighed. It's also not a ceiling: where more structure returns its cost, more is admitted.
 - Delegates to: structure-check
 - Entry call: `esoi.run("structure-budget", '.')`
 - Selected implementation: Written weighing rule (`written-weighing-rule`)
 - Metric: Structure return for cost
 - Implemented by: [`implementations/python/esoi/structure/structure_budget/interface.py`](interface.py)
 
-### Top implementations of Structure budget
+### Top implementations of Structure weighing
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
@@ -27,7 +27,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
 | Written weighing rule | `structure-budget:written-weighing-rule` | A written rule of judgement, applied by whoever proposes an element of structure: before a rule, a specification or a sub-intent is added, its cost to build and to keep is weighed against what it would prevent or open up before the next highest priority milestone, and it is weighed again at each milestone. A count of the rules and exceptions the structure carries, and how that count has moved, informs the judgement. | [`interface.py`](interface.py) | selected |
-| Measured cost and catches | `structure-budget:measured-cost-and-catches` | What the structure adds to each change, in time and in work, is noted as changes are made, together with each mistake an element of structure prevented. Elements that prevented no mistake over a chosen period are proposed for removal, with the evidence, to the intent owner. | no code yet |  |
+| Measured cost and prevention | `structure-budget:measured-cost-and-catches` | What the structure adds to each change, in time and in work, is noted as changes are made, together with each mistake an element of structure prevented. Elements that prevented no mistake over a chosen period are proposed for removal, with the evidence, to the intent owner. | no code yet |  |
 
 ## Metrics
 

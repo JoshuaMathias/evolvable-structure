@@ -8,21 +8,21 @@
 
 ### prob-spec-far-from-code
 
-<!-- esoi-base: name=f26d61b4 description=c075575b who_has_it=7cd49cb2 significance=b682dad7 impediment=00cc3c83 constraints=f37748cc workarounds=497c4f70 solution_ids=841740c4 ideal_ids=05270764 parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=3ad897ad description=4541ec53 who_has_it=7cd49cb2 significance=78f3fadb impediment=833570d9 constraints=221c247e workarounds=8e9eb95e solution_ids=841740c4 ideal_ids=05270764 parent_problem_ids=4013cee1 -->
 
-**Name**: Specification far from what it describes
+**Name**: Reason and result apart
 
-**Description**: The specification of a part is kept apart from the part itself, so whoever works on one does not meet the other.
+**Description**: Those who work on a part of what is built do not meet the reason for it, and those who specify a reason do not see what fulfills it.
 
 **Who has it**: Those who change what is built, those who change its specification, and the intent owner who relies on the two agreeing.
 
-**Significance**: On one extreme, a specification that is not met where the work happens goes stale, and what is built drifts from what was meant; on the other extreme, what is built stays after its reason is gone, because the reason cannot be seen from the part.
+**Significance**: On one extreme, a specification is never met where the work happens, so it goes stale and what is built drifts from what was meant; on the other extreme, every reason is repeated wherever it might be needed, and the repetitions come to disagree.
 
-**Impediment**: One specification relates to many parts and one part to many specifications, so no single place is beside each of them, and the network must still be read as one whole.
+**Impediment**: One specification relates to many parts and one part to many specifications, so wherever a specification is kept, some of what it describes is elsewhere.
 
-**Constraints**: Keep each specification once, where those who work on what it describes will meet it. Let the whole network be read as one from any place in it. Keep every connection sound when a specification or a part moves.
+**Constraints**: Keep each specification once. Lead from every part to its specification, and from every specification to what fulfills it, in few steps. Let the whole network be read as one from any place in it. Keep every connection sound when a specification or a part moves.
 
-**Workarounds**: One central place for all specifications, a note written by hand beside each part, and links kept current from memory.
+**Workarounds**: A note written by hand beside each part, a separate document of reasons, and links kept current from memory.
 
 **Solution ids**:
 - [intent-registry](#intent-registry) (Intent registry)
@@ -79,7 +79,7 @@
 **Hints of measurement**: The steps needed to reach a part's specification from the part, and to reach what fulfills a specification from the specification, decline toward one for readers with no prior knowledge of the intent, while no specification is kept in two places.
 
 **Problem ids**:
-- [prob-spec-far-from-code](#prob-spec-far-from-code) (Specification far from what it describes)
+- [prob-spec-far-from-code](#prob-spec-far-from-code) (Reason and result apart)
 
 **Solution ids**:
 - [intent-registry](#intent-registry) (Intent registry)
@@ -91,35 +91,37 @@
 
 ### intent-registry
 
-<!-- esoi-base: name=a427f43c description=8088032d purpose=0a35a751 approach=6422421f application_question=f7031d2f out_of_scope=8b91a958 measures_of_success=cab2fc0c milestones=0c021fe7 knowledge=facaccda tags=2cb0e73a parameters=a442510a inputs=477e3b90 outputs=aa62ecf2 effects=a07c559b usage_notes=ae8605e1 problem_ids=41ff40a0 ideal_ids=95c673aa metric_ids=c20e2053 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=47cc0184 change_driver=f0371d4d ideal_ids_limitations=303a6b79 metric_ids_limitations=6be18864 -->
+<!-- esoi-base: name=a427f43c description=a6b7cb01 purpose=0a35a751 approach=ef1b680e application_question=f7031d2f out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=1ff7e43b knowledge=d7beeb4b tags=2cb0e73a parameters=a442510a inputs=477e3b90 outputs=aa62ecf2 effects=a07c559b usage_notes=ae8605e1 problem_ids=3e2c385b ideal_ids=95c673aa metric_ids=c20e2053 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=47cc0184 change_driver=f0371d4d ideal_ids_limitations=10647df9 metric_ids_limitations=f9eb3d31 -->
 
-> Chosen now: [Specifications beside the code](#intent-registrybeside_code) (it leads the metric, 23 of 50 cases).
+> Chosen now: [Specifications beside what is built](#intent-registrybeside_code) (it leads the metric, 23 of 50 cases).
 
 **Name**: Intent registry
 
-**Description**: An intent is held as one network of specifications that is the source of truth for all who work on it, human and AI. Every problem, ideal, solution, implementation and metric is specified once, in a consistent form, and connected to the others in both directions, so any one of them leads to its reasons and to what fulfills it. Each specification is kept where those who work on what it describes will meet it, and the whole is still read as one. An intent owner's words are told apart from words written on their behalf, so the owner's meaning is never changed without them, and a correction reaches exactly what it was meant to change. Because the network has one form for any system and intent, everything else in a structure reads it the same way.
+**Description**: An intent is held as one network of specifications that is the source of truth for all who work on it, human and AI. Every problem, ideal, solution, implementation and metric is specified once, in a consistent form, and connected to the others in both directions, so any one of them leads to its reasons, to what fulfills it and to what a change to it would touch. The network itself says what stays and what may change: a solution's specification is what those who depend on it rely on, its implementations are free to change beneath it, and its milestones give its priorities in order. An intent owner's words are told apart from words written on their behalf, so the owner's meaning is never changed without them. Because the network has one form for any system and intent, everything else in a structure reads it the same way.
 
 **Purpose**: Hold an intent's specifications as one source of truth for all who work on it.
 
-**Approach**: Keep each specification once in a consistent form, connected in both directions to those it relates to, placed where its subject is worked on, and marked with who chose its words.
+**Approach**: Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network.
 
 **Application question**: Where will your intent's specifications live as one connected source of truth?
 
-**Out of scope**: What a specification says, and how well it says it; this solution holds specifications and their connections. It's also not the measured results of metrics, nor how specifications are displayed to a reader or corrected by one.
+**Out of scope**: What a specification says, and how well it says it; this solution holds specifications and their connections. It's also not a store of measured results.
 
-**Measures of success**: The share of an intent's solutions whose specification and what is built from it are each reached from the other.
+**Measures of success**: The share of an intent's solutions whose specification is reached from what is built and back, kept once, whole in its fields and connections, and marked with who chose its words.
 
 **Milestones**:
-1. For every solution of 3 diverse intents, the specification and what is built from it are reached from each other in fewer steps than with the best available baseline arrangement of the same specifications.
-2. All of 7 simulated AI readers, each given one part of an unfamiliar intent, reach its specification, and from a specification what fulfills it, in fewer steps than with the baseline.
-3. All of 5 humans find the same in intents they work on, and any place where one of them was lost has been addressed and re-evaluated on the same person if available.
+1. Tier 2 of Specification navigability passes: over every solution of the intents available, no alternative arrangement of the same specifications has more solutions passing every check of reach. [met: 2026-11-06]
+2. Tier 3 passes: a person, starting from what is built, finds the specification of each of 3 solutions within the steps allowed, and no alternative arrangement has more found.
+3. Tier 4 passes: all of 30 simulated AI readers across 7 or more diverse intents find more specifications, and tell whose words they hold, than with the best available baseline arrangement.
+4. The final tier: all of 5 humans find the same in intents they work on, and any place where one of them was lost has been addressed and re-evaluated on the same person if available.
+5. Network wholeness passes its cases tier: every sample network that is whole passes unreported.
 
 **Knowledge**:
-- Decisions made from one authoritative statement are consistent across all who make them, so each specification is kept once and everything else reads that one. *(theory; Single source of truth: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-intent-registry-1 -->
-- Why each part exists stays known only when the link from a need to what fulfills it is kept in both directions as the work is done. *(evidence; Gotel and Finkelstein, An Analysis of the Requirements Traceability Problem, 1994)* <!-- k-intent-registry-2 -->
+- Each piece of knowledge has one authoritative representation, and whatever repeats it comes to contradict it, so each specification is kept once and everything else reads that one. *(theory; Don't Repeat Yourself: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-intent-registry-1 -->
+- k-intent-registry-2 *()* <!-- k-intent-registry-2 -->
 - Documentation kept beside what it describes, and changed in the same act, stays current where documentation kept apart does not. *(perspective; Winters, Manshreck and Wright, Software Engineering at Google, 2020 (the chapter on documentation))* <!-- k-intent-registry-3 -->
-- Keeping every specification in one central folder failed every navigation case that specifications beside what they describe passed in part. *(evidence; result:navigable_records/esoi_folder@2026-11-06)* <!-- k-intent-registry-4 -->
-- A handful of people trying a thing reveals most of the obstacles everyone will meet, so five people are asked before more. *(evidence; Nielsen and Landauer, A Mathematical Model of the Finding of Usability Problems, 1993)* <!-- k-intent-registry-5 -->
+- In the first comparison of two arrangements, no solution kept in one central folder passed every check of reach, while about half of those kept beside what they describe did, so where specifications are placed decides whether they are reached. *(evidence; result:navigable_records/esoi_folder@2026-11-06)* <!-- k-intent-registry-4 -->
+- k-intent-registry-5 *()* <!-- k-intent-registry-5 -->
 - A consistent structure provides a source of truth for iterating on implementations of solutions, knowing which is selected, and knowing the metrics. *(assumption; Chosen by the author; principle 3 in the skill)* <!-- k-intent-registry-6 -->
 
 **Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}, {"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
@@ -136,28 +138,28 @@
 
 **Problem ids**:
 - [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
-- [prob-review-needs-implementations](../../understanding/review_tracker/RECORDS.md#prob-review-needs-implementations) (Review needs implementations)
 - [prob-review-not-recorded](#prob-review-not-recorded) (Authorship unknown)
-- [prob-spec-far-from-code](#prob-spec-far-from-code) (Specification far from what it describes)
+- [prob-spec-far-from-code](#prob-spec-far-from-code) (Reason and result apart)
+- [prob-change-reach-unknown](../RECORDS.md#prob-change-reach-unknown) (Reach of a change unknown)
 
 **Ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
-  - **Limitations**: Whether a specification says what its intent owner means is outside the measurement, which observes whether it is reached.
+  - **Limitations**: Whether a specification says what its intent owner means is outside the measurement, which observes that it is reached and whose words it holds.
 - [ideal-navigable-records](#ideal-navigable-records) (Navigable specification)
 
 **Metric ids**:
 - [metric-navigable-records](#metric-navigable-records) (Specification navigability)
-- [metric-record-completeness](#metric-record-completeness) (Specification completeness)
-  - **Limitations**: It measures whether a gap in the network is found, not whether a specification is reached from what it describes.
+- [metric-record-completeness](#metric-record-completeness) (Network wholeness)
+  - **Limitations**: It measures whether the network is whole in its fields and connections, not whether a specification is reached or whose words it holds.
 
 **Interface name**: IntentRegistering
 
 **Implementations**:
 - [esoi_folder](#intent-registryesoi_folder) (Specifications in one central folder)
-- [beside_code](#intent-registrybeside_code) (Specifications beside the code)
-- [sheet-as-source](#intent-registrysheet-as-source) (Sheet as source)
+- [beside_code](#intent-registrybeside_code) (Specifications beside what is built)
+- [sheet-as-source](#intent-registrysheet-as-source) (Shared sheet as source)
 
-**Selected**: [beside_code](#intent-registrybeside_code) (Specifications beside the code)
+**Selected**: [beside_code](#intent-registrybeside_code) (Specifications beside what is built)
 
 **Authoritative metric id**: [metric-navigable-records](#metric-navigable-records) (Specification navigability)
 
@@ -176,7 +178,7 @@
 
 ### intent-registry:esoi_folder
 
-<!-- esoi-base: solution_id=841740c4 name=4b34020f description=09c58f67 advantages=5ca516e1 disadvantages=31d12276 artifacts=bfd30364 -->
+<!-- esoi-base: solution_id=841740c4 name=4b34020f description=09c58f67 advantages=5ca516e1 disadvantages=31d12276 artifacts=bfd30364 uses_solution_ids=289155a5 -->
 
 **Solution id**: [intent-registry](#intent-registry) (Intent registry)
 
@@ -191,21 +193,24 @@
 **Artifacts**:
 - [implementations/python/esoi/structure/intent_registry/interface.py::CsvRecords](interface.py) | the entry that reads specifications kept in the central folder
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids**:
+- [template-sync](template_sync/RECORDS.md#template-sync) (Template following)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### intent-registry:beside_code
 
-<!-- esoi-base: solution_id=841740c4 name=32c82e2e description=89cc4c99 advantages=78254483 disadvantages=4888edd1 artifacts=5c1fbcf8 uses_solution_ids=3de3f0b5 -->
+<!-- esoi-base: solution_id=841740c4 name=d69481dd description=0913ee0d advantages=78254483 disadvantages=13b140d2 artifacts=5c1fbcf8 uses_solution_ids=3de3f0b5 -->
 
 **Solution id**: [intent-registry](#intent-registry) (Intent registry)
 
-**Name**: Specifications beside the code
+**Name**: Specifications beside what is built
 
-**Description**: Each solution's specifications are kept once, in the folder that holds what is built from them: the lowest folder that contains all of the solution's implementations. The intent names which folders may hold specifications, and all of them are read as one network. A sub-intent is a folder that carries its own intent beside what it builds, so folders within folders show the hierarchy of intents as the work itself is organized. Each such folder gets a generated page that says what it is for.
+**Description**: Each solution's specifications are kept once, in the folder that holds what is built from them; where a solution's implementations are spread over several folders, in the nearest folder that contains them all. The intent names which folders may hold specifications, and all of them are read as one network. A sub-intent is a folder that carries its own intent beside what it builds, so folders within folders show the hierarchy of intents as the work itself is organized. Each such folder gets a generated page that says what it is for.
 
 **Advantages**: Because a specification sits with what it describes, whoever changes one meets the other, and the two are changed in the same act. Because every folder says what it is for, a reader arriving anywhere finds the reason for what they see. Nothing is copied to achieve this, so no specification exists twice.
 
-**Disadvantages**: Problems and ideals that many solutions share have no single natural folder and live at the lowest folder that holds all of them, so the network as a whole is read through generated pages and not in one place. The folders of what is built carry files that are not part of it. It assumes that what is built is organized in folders by solution.
+**Disadvantages**: Problems and ideals that many solutions share have no folder of their own and are kept in the nearest folder that contains every solution sharing them, so the network as a whole is read through generated pages and not in one place. The folders of what is built carry files that are not part of it. It assumes that what is built is organized in folders by solution.
 
 **Artifacts**:
 - [implementations/python/esoi/structure/intent_registry/interface.py::BesideCodeRecords](interface.py) | the entry that reads specifications kept beside the code as one network
@@ -214,20 +219,20 @@
 - The how-to page keep-records-beside-the-code | how to adopt it
 
 **Uses solution ids**:
-- [template-sync](template_sync/RECORDS.md#template-sync) (Template sync)
-- [specify-from-code](specify_from_code/RECORDS.md#specify-from-code) (Specification from code)
+- [template-sync](template_sync/RECORDS.md#template-sync) (Template following)
+- [specify-from-code](specify_from_code/RECORDS.md#specify-from-code) (Fact derivation)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### intent-registry:sheet-as-source
 
-<!-- esoi-base: solution_id=841740c4 name=0633e7f0 description=1aaa3d4c advantages=a4edea08 disadvantages=d2353b48 uses_solution_ids=c1105401 -->
+<!-- esoi-base: solution_id=841740c4 name=fd4e4be4 description=7191c993 advantages=a4edea08 disadvantages=d2353b48 uses_solution_ids=c1105401 -->
 
 **Solution id**: [intent-registry](#intent-registry) (Intent registry)
 
-**Name**: Sheet as source
+**Name**: Shared sheet as source
 
-**Description**: The specifications are kept where people already write together, such as a shared spreadsheet, and that copy is the source: the intent takes its specifications from there, and nothing is authored beside what is built. Keeping the two in step is the work of synchronizing a remote copy.
+**Description**: The specifications are written and kept where people already write together, such as a shared spreadsheet, and the intent reads them from there. Nothing is specified beside what is built: a part leads to its specification only through a link to the shared place.
 
 **Advantages**: Because people write where they already work, an intent owner needs no new tool or skill to specify and correct, and several people can refine the same specifications at once.
 
@@ -242,24 +247,24 @@
 
 ### metric-record-completeness
 
-<!-- esoi-base: name=8de1e1f5 purpose=2bf5cfae record=d4b6ffa2 limitations=71234f1d cascading_conditionals=44430ddd solution_ids=841740c4 command=fd09896f parent_metric_ids=028848a5 run_policy_ids=a8083038 cascading_conditionals_instruction=bc3d894b cascading_conditionals_pass=35ba7e70 cascading_conditionals_when=9e9e930a expiration=09776922 -->
+<!-- esoi-base: name=fd58f2ef purpose=c9e5fd78 record=a609fdf8 limitations=71234f1d cascading_conditionals=44430ddd solution_ids=841740c4 command=fd09896f parent_metric_ids=6d4135ee run_policy_ids=a8083038 cascading_conditionals_instruction=3978598f cascading_conditionals_pass=35c7e7ba cascading_conditionals_when=9e9e930a expiration=09776922 -->
 
-**Name**: Specification completeness
+**Name**: Network wholeness
 
-**Purpose**: Ensures a gap in an intent's network of specifications (an unanswered field, a connection held from one end only, a specification that connects to nothing) is found, so the network stays whole.
+**Purpose**: Ensures the network an intent registry holds is whole: every required field answered, every connection held from both ends, and no specification left unconnected.
 
-**Record**: The share of sample networks of specifications, each with one known gap or none, that are judged rightly: a gap is reported, and a whole network passes.
+**Record**: The share of sample networks, each whole or with one known gap, in which exactly the gap present is reported.
 
 **Limitations**: It sees that a field is answered and a connection held, not that either is right. A connection that should exist and was never made is not seen. The sample networks hold only the gaps foreseen.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would keep the network an intent registry holds whole, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - cases [sample=full | real=no | gate=all-pass | tier=2]
-  - **Instruction**: A check with no cost that each foreseen gap, placed alone in a whole sample network, is reported, and that every whole sample network passes.
-  - **Pass**: All pass.
+  - **Instruction**: A check with no cost in which each foreseen gap (an unanswered field, a connection held from one end only, a specification that connects to nothing) is placed alone in a whole sample network.
+  - **Pass**: Every gap is reported, and every whole network passes unreported.
   - **When**: After the idea tier passes.
 
 **Solution ids**:
@@ -268,9 +273,7 @@
 **Command**: esoi run record_intent --impl live_checker
 
 **Parent metric ids**:
-- [metric-template-agreement](template_sync/RECORDS.md#metric-template-agreement) (Template agreement)
-- [metric-review-coverage](../../understanding/review_tracker/RECORDS.md#metric-review-coverage) (Review coverage)
-- [metric-declaration-sync](specify_from_code/RECORDS.md#metric-declaration-sync) (Declaration sync)
+- [metric-navigable-records](#metric-navigable-records) (Specification navigability)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
@@ -281,35 +284,35 @@
 
 ### metric-navigable-records
 
-<!-- esoi-base: name=74d73340 purpose=a84af778 record=6f0f81ea limitations=b8c1acd9 cascading_conditionals=9eb4db12 solution_ids=841740c4 command=bbccb824 parent_metric_ids=087b8f57 run_policy_ids=a8083038 cascading_conditionals_instruction=756bfd3b cascading_conditionals_pass=88a17b09 cascading_conditionals_when=313f4531 expiration=e590c795 -->
+<!-- esoi-base: name=74d73340 purpose=a84af778 record=9ab19384 limitations=f19134ae cascading_conditionals=9eb4db12 solution_ids=841740c4 command=bbccb824 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=9104310c cascading_conditionals_pass=c91f3911 cascading_conditionals_when=d77da898 expiration=e590c795 -->
 
 **Name**: Specification navigability
 
 **Purpose**: Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it.
 
-**Record**: The share of solutions that pass every navigation check, over all intents evaluated: the specification and what is built from it are one step apart, the specification is reached from the intent's entry page in three steps or fewer, and it is kept in one place only.
+**Record**: The share of an intent's solutions whose specification is found within the steps allowed, from what is built and from the intent's entry, and is kept in one place only, over all intents evaluated.
 
-**Limitations**: The checks are properties a navigable arrangement has; whether a person finds a specification sooner is seen only in the tiers where readers look. An intent that is not available where the measurement runs is not counted. A specification can be reached and still be wrong.
+**Limitations**: At the offline tier it reads only what an arrangement shows, so whether a person finds a specification sooner, and whether they can tell whose words it holds, are seen only in the tiers where readers look. A specification can be reached and still be wrong.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would let anyone working on a part of an intent reach the specification of that part, and from any specification reach what fulfills it, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - offline [sample=full | real=no | gate=competitive | tier=2]
-  - **Instruction**: A check with no cost that, for every solution of the intents available, the specification and what is built from it are one step apart, the specification is reached from the intent's entry page in three steps or fewer, each specification is kept once, and arranging the specifications again changes nothing.
-  - **Pass**: No alternative arrangement passes on more solutions.
+  - **Instruction**: A check with no cost, for every solution of the intents available, of what an arrangement itself shows: the specification and what is built from it are one step apart, the specification is reached from the intent's entry page in three steps or fewer, each specification is kept in one place only, and generating the pages that link them a second time changes nothing, so no link is kept by hand.
+  - **Pass**: No alternative arrangement has more solutions passing every check.
   - **When**: After the idea tier passes.
 - human [sample=sample:3 | real=yes | gate=competitive | tier=3 | by=human]
-  - **Instruction**: A person looks for the specification of three solutions from what is built, in each alternative arrangement, and names the arrangement they would rather work in.
-  - **Pass**: The person prefers no other arrangement over it.
+  - **Instruction**: A person, starting from what is built, looks for the specification of each of three solutions in each alternative arrangement, and those found within the steps allowed are counted.
+  - **Pass**: No alternative arrangement has more found.
   - **When**: After the offline tier passes.
 - thirty-readers [sample=sample:30 | real=yes | gate=all-pass | tier=4]
-  - **Instruction**: Thirty simulated AI readers across seven or more diverse intents are each given one part and reach its specification, and given one specification reach what fulfills it, with the implementation and with the best available baseline arrangement, stopping at the first failure, so the first seven passing is reached on the way.
-  - **Pass**: Every reader takes fewer steps than with the baseline.
-  - **When**: After the human tier passes, when a new arrangement is proposed.
+  - **Instruction**: Thirty simulated AI readers across seven or more diverse intents are each given one part and look for its specification, and given one specification look for what fulfills it and say whether its words are the intent owner's, with the implementation and with the best available baseline arrangement, stopping at the first failure, so the first seven passing is reached on the way.
+  - **Pass**: Every reader finds more, and tells authorship rightly more often, than with the baseline.
+  - **When**: After the human tier passes.
 - five-people [sample=sample:5 | real=yes | tier=final | by=human]
-  - **Instruction**: Five people who work on intents of their own indicate whether they reach specifications, and what fulfills them, sooner than with what they used before; any place where one of them was lost is addressed and re-evaluated with the same person where available.
+  - **Instruction**: Five people who work on intents of their own do the same in those intents, against what they used before; any place where one of them was lost is addressed and re-evaluated with the same person where available.
   - **When**: After thirty readers pass.
 
 **Solution ids**:
@@ -318,7 +321,7 @@
 **Command**: esoi run navigable_records --impl beside_code; esoi run navigable_records --impl esoi_folder
 
 **Parent metric ids**:
-- [metric-check-dependability](../structure_check/RECORDS.md#metric-check-dependability) (Check dependability)
+- [metric-evolvability](../../RECORDS.md#metric-evolvability) (Evolvability)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)

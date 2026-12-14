@@ -1,21 +1,21 @@
-# Ownership map
+# Purpose map
 
 **Purpose:** Give every part of what is built a known purpose.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Ownership map
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Purpose map
 
 Part of [ESOI library's structure tools](../README.md)
 
-## Ownership map (`ownership-map`)
+## Purpose map (`ownership-map`)
 
 - Out of scope: What a part does, or how well; this solution says only what the part is for. It's also not the decision to remove a part that serves no solution, which stays with the intent owner.
-- Delegates to: intent-registry, structure-budget
+- Delegates to: intent-registry
 - Entry call: `esoi.run("ownership-map", '.')`
-- Selected implementation: Component rows (`component-rows`)
+- Selected implementation: Written list of groups (`component-rows`)
 - Metric: Trace completeness
 - Implemented by: [`implementations/python/esoi/structure/ownership_map/interface.py`](interface.py), [`implementations/python/esoi/structure/structure_check/rules/layout.py`](../structure_check/rules/layout.py), [`implementations/python/evaluation/components/own_every_file/__init__.py`](../../../evaluation/components/own_every_file/__init__.py), [`implementations/python/evaluation/components/own_every_file/broken/__init__.py`](../../../evaluation/components/own_every_file/broken/__init__.py), [`implementations/python/evaluation/components/own_every_file/broken/coverage_only.py`](../../../evaluation/components/own_every_file/broken/coverage_only.py), [`implementations/python/evaluation/components/own_every_file/cases.json`](../../../evaluation/components/own_every_file/cases.json), [`implementations/python/evaluation/components/own_every_file/impls/__init__.py`](../../../evaluation/components/own_every_file/impls/__init__.py), [`implementations/python/evaluation/components/own_every_file/impls/live_checker.py`](../../../evaluation/components/own_every_file/impls/live_checker.py) and 2 more
 
-### Top implementations of Ownership map
+### Top implementations of Purpose map
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
@@ -30,8 +30,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Component rows | `ownership-map:component-rows` | One list names every component of what is built: the files it owns by pattern, its role, its layer and the solutions it serves. On each change every file is matched to exactly one component, and a file matched by none or by two, a component that serves no solution, and a pattern that matches nothing are each reported. An index of components is generated from the list for readers. | [`interface.py`](interface.py) | selected |
-| Ownership inferred from imports and declarations | `ownership-map:inferred-from-imports` | The solution each part serves is inferred from what the part declares about itself and from what depends on it, and only the parts that nothing declares or depends on are assigned by hand. | no code yet |  |
+| Written list of groups | `ownership-map:component-rows` | One list names every group of parts as a component: the files it holds, by pattern, and the solutions it serves. On each change every file is matched to exactly one component, and a file matched by none or by two, a component that serves no solution, and a pattern that no file matches are each reported. An index of components is generated from the list for readers. | [`interface.py`](interface.py) | selected |
+| Purpose inferred from dependence and declarations | `ownership-map:inferred-from-imports` | The solution each part serves is inferred from what the part declares about itself and from what depends on it, and only the parts that nothing declares or depends on are assigned by hand. | no code yet |  |
 
 ## Metrics
 

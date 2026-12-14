@@ -8,7 +8,7 @@
 
 ### prob-records-copy-the-code
 
-<!-- esoi-base: name=e00a82c0 description=3818dc3c who_has_it=69d081c6 significance=de06e1f5 impediment=564e422a constraints=386aa2be workarounds=ee6d7044 solution_ids=65af4ab9 ideal_ids=6170bc12 parent_problem_ids=887459ad -->
+<!-- esoi-base: name=e00a82c0 description=3818dc3c who_has_it=69d081c6 significance=de06e1f5 impediment=564e422a constraints=c5317112 workarounds=14cf0269 solution_ids=65af4ab9 ideal_ids=1ebe22d6 parent_problem_ids=887459ad -->
 
 **Name**: Specification restates what is built
 
@@ -20,36 +20,59 @@
 
 **Impediment**: Most of a specification is meaning only its intent owner can give, so it cannot simply be generated from what is built, and what can be derived sits in the same place as what cannot.
 
-**Constraints**: State each fact once, where it is first true. Derive into the specification only what is already stated by what is built. Preserve every word a person or their delegate wrote. Make no further change when applied again.
+**Constraints**: State each fact once, where it is first true. Derive into the specification only what is already stated by what is built. Preserve every word a person or their delegate wrote. Write a derived fact once only, however often the derivation runs.
 
-**Workarounds**: Writing both by hand, a comparison that reports where they differ, and generated documentation kept apart from the specification.
+**Workarounds**: Writing both by hand, a comparison that reports where they differ for a person to resolve, and generated documentation kept apart from the specification.
 
 **Solution ids**:
-- [specify-from-code](#specify-from-code) (Specification from code)
+- [specify-from-code](#specify-from-code) (Fact derivation)
 
 **Ideal ids**:
-- [ideal-declared-once](../../../RECORDS.md#ideal-declared-once) (Leveraged structure)
+- [ideal-single-statement](#ideal-single-statement) (Single statement)
 
 **Parent problem ids**:
 - [prob-structure-costs-more-than-it-returns](../../structure_budget/RECORDS.md#prob-structure-costs-more-than-it-returns) (Structure costs more than it returns)
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
+## Ideals
+
+### ideal-single-statement
+
+<!-- esoi-base: name=514ddf32 principle=c687daf4 state_description=5330105b hints_of_measurement=f261e966 problem_ids=abcc3ec4 solution_ids=65af4ab9 parent_ideal_ids=6170bc12 -->
+
+**Name**: Single statement
+
+**Principle**: A fact has one place where it is first true, and every other statement of it is either derived from that place or a chance to disagree with it. Attention spent restating what is already stated is taken from what only a person can say.
+
+**State description**: I am the registrar of a small town. When a child is born, the midwife writes the name once, in her own book at the bedside. By the time I open my ledger the next morning the name is already there, under the right family, spelled as she spelled it, and I have copied nothing. The lines beneath it are empty and waiting for what only I can add: the blessing the parents asked me to record. I write that, and nothing else. Years later someone asks whether my ledger and the midwife's book agree, and I notice the question has never come up.
+
+**Hints of measurement**: The share of facts that are written by hand in more than one place declines toward none, and so do disagreements between a specification and what it describes, while the share of a writer's effort that goes to what only they can say rises.
+
+**Problem ids**:
+- [prob-records-copy-the-code](#prob-records-copy-the-code) (Specification restates what is built)
+
+**Solution ids**:
+- [specify-from-code](#specify-from-code) (Fact derivation)
+
+**Parent ideal ids**:
+- [ideal-declared-once](../../../RECORDS.md#ideal-declared-once) (Leveraged structure)
+
 ## Solutions
 
 ### specify-from-code
 
-<!-- esoi-base: name=d8d0d010 description=0c3824fb purpose=0f3f68eb approach=2dc3d6d9 application_question=46a8ced9 out_of_scope=26c0704b measures_of_success=d1072819 milestones=477a4f65 knowledge=abab9b78 parameters=a11e54f9 inputs=f57229b8 outputs=e152260c effects=dc4599cf usage_notes=34af6b64 problem_ids=abcc3ec4 ideal_ids=6170bc12 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=f2315201 selected=a9bdd71a authoritative_metric_id=c6ddc9be delegates_to=140bedbf change_driver=f0371d4d ideal_ids_limitations=8cdf5041 -->
+<!-- esoi-base: name=93afb09a description=0c3824fb purpose=0f3f68eb approach=1b03bc89 application_question=46a8ced9 out_of_scope=26c0704b measures_of_success=d1072819 milestones=26dd250d knowledge=abab9b78 parameters=401ee613 inputs=acc56804 outputs=a1c60b6a effects=bb70d43c usage_notes=8b8bad53 problem_ids=abcc3ec4 ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be delegates_to=140bedbf change_driver=f0371d4d -->
 
 > Chosen now: [Declarations derived into specifications](#specify-from-codedeclarations-and-sync) (it is the one selected). The metric's leader is `live_declarations`.
 
-**Name**: Specification from code
+**Name**: Fact derivation
 
 **Description**: Some of what a specification says is already stated by what is built: that a solution exists, which implementations it has and where each one is. Those facts are stated once, where they are first true, and derived into the specification from there, so the two cannot disagree and a new implementation is specified by the act of declaring it. Everything else in a specification is meaning that only the intent owner or their delegate can give, and it is left exactly as they wrote it. The effort of specification is thereby spent only where it carries intent.
 
 **Purpose**: Spare those who specify an intent from restating what is already stated by what is built.
 
-**Approach**: Read what the built implementations declare about themselves and write into their specifications only what is missing and already known, leaving every written word untouched.
+**Approach**: Derive into each specification the facts that what is built already states of itself, and leave every written word untouched.
 
 **Application question**: Which facts in your specifications are already stated by what you have built?
 
@@ -58,44 +81,43 @@
 **Measures of success**: The share of facts stated by what is built that are present and true in its specification without anyone restating them, with no written word changed.
 
 **Milestones**:
-1. Every kind of declaration foreseen reaches the specifications of a sample intent complete in what is declared and empty in what only a person knows, a second pass changes nothing, and no written word is changed. [met: 2026-10-26]
-2. In 3 diverse intents under active change, every implementation added over 30 changes is present and true in its specification, with less effort than keeping the same facts by hand.
-3. All of 5 humans who add implementations to intents of their own indicate that they no longer restate what is built, and any restating still required has been addressed and re-evaluated on the same person if available.
+1. Tier 2 of Declaration agreement passes: every way foreseen in which what is built states a fact is read rightly, what is missing is written with only what is stated, a second pass writes nothing, and no written word is changed. [met: 2026-10-26]
+2. Tier 3 passes: in 1 intent under active change, the next implementation added is present and true in its specification, with less effort than keeping the same facts by hand.
+3. Tier 4 passes: the same holds for all of 30 changes across 3 or more diverse intents.
+4. The final tier: all of 5 humans who add implementations to intents of their own indicate that they no longer restate what is built, and any restating still required has been addressed and re-evaluated on the same person if available.
 
 **Knowledge**:
 - Every piece of knowledge has one authoritative statement, and whatever repeats it is derived from that statement. *(theory; Don't Repeat Yourself: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-specify-from-code-1 -->
 - A description kept in the same source as what it describes stays in step with it, where a description kept apart does not. *(perspective; Knuth, Literate Programming, 1984)* <!-- k-specify-from-code-2 -->
 - Where a scalable source of truth could be used, it is used, so that the same thing is not kept in two places. *(assumption; Chosen by the author; principles 9 and 11 in the skill)* <!-- k-specify-from-code-3 -->
 
-**Parameters**: The intent folder to write into; the id of a new solution.
+**Parameters**: Where the intent's specifications are written.
 
-**Inputs**: The source of what is built, and the intent's specifications.
+**Inputs**: What is built, and the intent's specifications.
 
-**Outputs**: What is declared and not yet specified, the specifications written, and for a new solution its specification, a skeleton of its code and a place for its evaluation.
+**Outputs**: The facts stated by what is built and not yet specified, and the specifications written from them.
 
-**Effects**: Writes specifications that were missing and, for a new solution, a module and an evaluation folder; never changes a field that has text.
+**Effects**: Writes specifications that were missing; never changes a field that has text.
 
-**Usage notes**: Run `esoi records sync` after declaring an implementation and `esoi new solution <id>` to begin a solution, then write what only you can.
+**Usage notes**: Run `esoi records sync` after declaring an implementation, then write what only you can. `esoi new solution <id>` begins a solution with its declarations already in place.
 
 **Problem ids**:
 - [prob-records-copy-the-code](#prob-records-copy-the-code) (Specification restates what is built)
 
 **Ideal ids**:
-- [ideal-declared-once](../../../RECORDS.md#ideal-declared-once) (Leveraged structure)
-  - **Limitations**: Whether existing solutions are built upon in place of new ones is outside the measurement, which observes facts stated twice within one intent.
+- [ideal-single-statement](#ideal-single-statement) (Single statement)
 
 **Metric ids**:
-- [metric-declaration-sync](#metric-declaration-sync) (Declaration sync)
+- [metric-declaration-sync](#metric-declaration-sync) (Declaration agreement)
 
 **Interface name**: SpecifyingFromCode
 
 **Implementations**:
 - [declarations-and-sync](#specify-from-codedeclarations-and-sync) (Declarations derived into specifications)
-- [hand-kept-records](#specify-from-codehand-kept-records) (Specifications kept by hand)
 
 **Selected**: [declarations-and-sync](#specify-from-codedeclarations-and-sync) (Declarations derived into specifications)
 
-**Authoritative metric id**: [metric-declaration-sync](#metric-declaration-sync) (Declaration sync)
+**Authoritative metric id**: [metric-declaration-sync](#metric-declaration-sync) (Declaration agreement)
 
 **Delegates to**:
 - none
@@ -110,17 +132,17 @@
 
 ### specify-from-code:declarations-and-sync
 
-<!-- esoi-base: solution_id=65af4ab9 name=d70efc57 description=95647a43 advantages=3dbcad72 disadvantages=fc22fa34 artifacts=232eb41f -->
+<!-- esoi-base: solution_id=65af4ab9 name=d70efc57 description=7b451691 advantages=3dbcad72 disadvantages=991d2bec artifacts=232eb41f -->
 
-**Solution id**: [specify-from-code](#specify-from-code) (Specification from code)
+**Solution id**: [specify-from-code](#specify-from-code) (Fact derivation)
 
 **Name**: Declarations derived into specifications
 
-**Description**: What is built declares, in the place where it is defined, which solution it belongs to and which implementation it is. The declarations are read as text, without running what is built; whatever is declared and not yet specified is reported, and one command writes the missing specifications with only what the declarations state. A new solution begins the same way: one command writes its specification, the skeleton of its code with the declarations in place, and a place for its evaluation.
+**Description**: What is built declares, in the place where it is defined, which solution it belongs to and which implementation it is. The declarations are read as text, without running what is built; whatever is declared and not yet specified is reported, and one command writes the missing specifications with only what the declarations state. A new solution can be begun with its declarations already in place: one command writes its specification, the skeleton of its code and a place for its evaluation.
 
 **Advantages**: Because a declaration sits where the implementation is defined, adding an implementation and specifying it are one act, and an unspecified implementation cannot go unnoticed. Because declarations are read as text, nothing is run in order to learn what exists.
 
-**Disadvantages**: It reads one programming language, and only the declarations it knows by name, so what is built otherwise is specified by hand. What is built must carry the library's declarations. Only facts are derived; the meaning still waits for a person.
+**Disadvantages**: It reads one programming language, and only the declarations it knows by name, so what is built otherwise is specified by hand. What is built must carry the library's declarations.
 
 **Artifacts**:
 - [implementations/python/esoi/structure/intent_registry/specify_from_code/interface.py::DeclarationsAndSync](interface.py) | the entry that reports what is declared and not yet specified
@@ -130,52 +152,36 @@
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
-### specify-from-code:hand-kept-records
-
-<!-- esoi-base: solution_id=65af4ab9 name=3c6db321 description=9fa936fa advantages=9d569e57 disadvantages=5d15ea40 -->
-
-**Solution id**: [specify-from-code](#specify-from-code) (Specification from code)
-
-**Name**: Specifications kept by hand
-
-**Description**: Whoever adds or changes an implementation also writes the same facts into its specification, and a comparison of the two, where one exists, reports the difference for a person to resolve.
-
-**Advantages**: Because nothing is declared in what is built, it applies to anything, built in any language or not software at all. What is built carries no trace of the framework.
-
-**Disadvantages**: Each fact is stated twice and kept in step by diligence, so the two drift when attention is elsewhere. A difference is found only after it exists, and resolving it costs a person's time each time.
-
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
-
 ## Metrics
 
 ### metric-declaration-sync
 
-<!-- esoi-base: name=40294349 purpose=2c5958e7 record=20828efa limitations=d5e07e13 cascading_conditionals=01faa2d0 expiration=18a4e226 solution_ids=65af4ab9 command=433227f9 parent_metric_ids=c7c271f1 run_policy_ids=a8083038 cascading_conditionals_instruction=7e8b67c7 cascading_conditionals_pass=22786ff9 cascading_conditionals_when=ff887d70 -->
+<!-- esoi-base: name=8402466d purpose=2c5958e7 record=6fbd8250 limitations=d5e07e13 cascading_conditionals=01faa2d0 expiration=18a4e226 solution_ids=65af4ab9 command=433227f9 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=4ad3b2e7 cascading_conditionals_pass=3ecdf54c cascading_conditionals_when=ff887d70 -->
 
-**Name**: Declaration sync
+**Name**: Declaration agreement
 
 **Purpose**: Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed.
 
-**Record**: The share of facts declared by what is built that are present and true in its specification without having been restated, over all intents evaluated; a written word that was changed counts as a failure.
+**Record**: The share of facts stated by what is built that are present and true in its specification, over all intents evaluated; a fact a person had to write, or a written word that was changed, counts as a failure.
 
 **Limitations**: It sees only what is declared in a way it can read, so a fact stated otherwise is not seen. It cannot tell whether a declaration is itself true of what is built. The meaning a person must still write is outside it.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would keep what is built and its specification from ever disagreeing on a fact that what is built already states, with no written word lost, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - cases [sample=full | real=no | gate=all-pass | tier=2]
-  - **Instruction**: A check with no cost that sample sources declaring solutions and implementations in each foreseen way are read rightly, that missing specifications are written with only what is declared, that a second pass writes nothing, and that written text is left untouched.
-  - **Pass**: All pass.
+  - **Instruction**: A check with no cost in which sample sources stating solutions and implementations in each foreseen way are read, the missing specifications are written from them, and the writing is run a second time over text a person wrote.
+  - **Pass**: Every fact is read rightly, only what is stated is written, the second pass writes nothing, and written text is untouched.
   - **When**: After the idea tier passes.
 - one-intent [sample=sample:1 | real=yes | gate=all-pass | tier=3 | by=either]
-  - **Instruction**: One intent under active change is followed through its next change that adds an implementation, with the implementation and with the same facts kept by hand.
-  - **Pass**: The specification agrees with what is built, with less effort than by hand.
+  - **Instruction**: One intent under active change is followed through its next change that adds an implementation, with the implementation and with the best available baseline, the same facts kept by hand.
+  - **Pass**: The specification agrees with what is built, with less effort than the baseline.
   - **When**: After the cases tier passes.
 - thirty-changes [sample=sample:30 | real=yes | gate=all-pass | tier=4 | by=either]
   - **Instruction**: Thirty changes that add or move implementations, across three or more diverse intents, are followed in the same way, stopping at the first failure.
-  - **Pass**: All agree, each with less effort than by hand.
+  - **Pass**: All agree, each with less effort than the baseline.
   - **When**: After one intent passes.
 - five-people [sample=sample:5 | real=yes | tier=final | by=human]
   - **Instruction**: Five people who add implementations to intents of their own indicate whether they still restate what is built; any restating still required is addressed and re-evaluated with the same person where available.
@@ -184,12 +190,12 @@
 **Expiration**: Results expire when the way what is built declares itself changes; a tier's result otherwise stands.
 
 **Solution ids**:
-- [specify-from-code](#specify-from-code) (Specification from code)
+- [specify-from-code](#specify-from-code) (Fact derivation)
 
 **Command**: esoi run specify_from_code --impl live_declarations
 
 **Parent metric ids**:
-- [metric-promotion-correctness](../../../optimization/promote_the_winner/RECORDS.md#metric-promotion-correctness) (Promotion soundness)
+- [metric-evolvability](../../../RECORDS.md#metric-evolvability) (Evolvability)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)

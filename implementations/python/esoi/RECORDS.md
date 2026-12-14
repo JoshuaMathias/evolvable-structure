@@ -27,7 +27,7 @@
 **Solution ids**:
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
 - [intent-registry](structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
-- [ownership-map](structure/ownership_map/RECORDS.md#ownership-map) (Ownership map)
+- [ownership-map](structure/ownership_map/RECORDS.md#ownership-map) (Purpose map)
 
 **Ideal ids**:
 - [ideal-explicit-intent](#ideal-explicit-intent) (Understood intent)
@@ -158,7 +158,7 @@
 
 ### prob-progress-waits-on-people
 
-<!-- esoi-base: name=efb8c9ee description=4e189f9b who_has_it=1da02591 significance=2b342451 impediment=770797d1 constraints=e8394823 workarounds=4c6a0b72 solution_ids=1142fd5e ideal_ids=c43ff6c8 parent_problem_ids=db1e4c34 -->
+<!-- esoi-base: name=efb8c9ee description=4e189f9b who_has_it=1da02591 significance=2b342451 impediment=770797d1 constraints=e8394823 workarounds=4c6a0b72 solution_ids=de276bde ideal_ids=c43ff6c8 parent_problem_ids=db1e4c34 -->
 
 **Name**: Progress waits on people
 
@@ -177,6 +177,7 @@
 **Solution ids**:
 - [esoi-structure](#esoi-structure) (Evolvable structure)
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
+- [structure-check](structure/structure_check/RECORDS.md#structure-check) (Structure check)
 
 **Ideal ids**:
 - [ideal-review-by-metric](#ideal-review-by-metric) (Optimized human value)
@@ -208,7 +209,7 @@
 **Solution ids**:
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
 - [spec-search](understanding/spec_search/RECORDS.md#spec-search) (Specification search)
-- [library-adoption](structure/library_adoption/RECORDS.md#library-adoption) (Library adoption)
+- [library-adoption](structure/library_adoption/RECORDS.md#library-adoption) (Solution adoption)
 - [local-application-index](understanding/local_application_index/RECORDS.md#local-application-index) (Intent orientation)
 
 **Ideal ids**:
@@ -241,7 +242,7 @@
 **Solution ids**:
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
 - [solution-relevance](understanding/solution_relevance/RECORDS.md#solution-relevance) (Solution relevance)
-- [library-adoption](structure/library_adoption/RECORDS.md#library-adoption) (Library adoption)
+- [library-adoption](structure/library_adoption/RECORDS.md#library-adoption) (Solution adoption)
 
 **Ideal ids**:
 - [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
@@ -337,7 +338,7 @@
 **Solution ids**:
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
 - [intent-registry](structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
-- [ownership-map](structure/ownership_map/RECORDS.md#ownership-map) (Ownership map)
+- [ownership-map](structure/ownership_map/RECORDS.md#ownership-map) (Purpose map)
 - [the-standard](understanding/the_standard/RECORDS.md#the-standard) (Framework guidance)
 
 **Parent ideal ids**:
@@ -440,7 +441,7 @@
 
 ### ideal-self-evolving-structure
 
-<!-- esoi-base: name=18fa4c82 principle=ca1cc6d0 state_description=9d809ea3 hints_of_measurement=48367bb5 problem_ids=a493e47e solution_ids=35c70fa7 parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=18fa4c82 principle=ca1cc6d0 state_description=9d809ea3 hints_of_measurement=48367bb5 problem_ids=38c8dced solution_ids=35c70fa7 parent_ideal_ids=82e33341 -->
 
 **Name**: Self-sustaining progress
 
@@ -452,7 +453,6 @@
 
 **Problem ids**:
 - [prob-progress-waits-on-people](#prob-progress-waits-on-people) (Progress waits on people)
-- [prob-structure-rules-decay](structure/structure_check/RECORDS.md#prob-structure-rules-decay) (Structure rules decay)
 
 **Solution ids**:
 - [esoi-structure](#esoi-structure) (Evolvable structure)
@@ -481,7 +481,7 @@
 
 **Solution ids**:
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
-- [library-adoption](structure/library_adoption/RECORDS.md#library-adoption) (Library adoption)
+- [library-adoption](structure/library_adoption/RECORDS.md#library-adoption) (Solution adoption)
 - [spec-search](understanding/spec_search/RECORDS.md#spec-search) (Specification search)
 - [solution-relevance](understanding/solution_relevance/RECORDS.md#solution-relevance) (Solution relevance)
 - [solution-consideration](understanding/solution_consideration/RECORDS.md#solution-consideration) (Solution consideration)

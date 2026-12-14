@@ -2,25 +2,27 @@ These are ESOI records rendered as a diagram (evolvable structure that optimizes
 
 # Solution diagram: ESOI library's structure tools
 
-An intent's structure keeps the benefit of everything built on it when what stays is kept apart from what changes, and when the whole is known to be sound after each change. Intent registry holds the intent's specifications as one connected source of truth, which is what stays. It takes the form of every specification from the author's templates through Template sync, so a refinement of the form reaches everything written in it. It leaves what is built to state its own facts through Specification from code, so no one specifies them a second time. Library adoption lets an intent build on solutions defined elsewhere, and it resolves each reference against the specifications that Intent registry holds. Ownership map gives every part of what is built a solution it serves. Structure check verifies on every change that the network is still whole. It reads from Ownership map which solution each part serves, and it reads from Template sync which fields a specification must have. It also asks Structure quality how well the work is divided, and reports the places that score low. Structure budget keeps all of this worth its cost, and it weighs each rule that Structure check runs against the mistakes the rule has caught. What stays is thereby small, sound and worth keeping, and every implementation around it is free to change.
+An intent keeps the benefit of what is built on it when one network says what stays, what may change and what comes next, and when that network is known to be sound after every change. Intent registry holds the network, in which each solution's specification stays stable for those who depend on it, its implementations may change, and its milestones give the next priority. It takes the fields of every specification from the author's templates through Template following, so a refinement of the templates reaches everything written to them. It leaves what is built to state its own facts through Fact derivation, so no one specifies them a second time. Solution adoption lets an intent build on solutions defined under another intent, and it resolves each reference against the specifications that Intent registry holds. Purpose map gives every part of what is built a solution it serves, which it reads from Intent registry, so a change of intent shows the parts it touches. Structure check verifies on every change that the whole is still sound. It reads the network from Intent registry, the fields a specification must have from Template following, and the solution each part serves from Purpose map. It then asks Division quality how well the work is divided and reports where the division is worst, without stopping a change for it. It verifies that the pages people read and correct, and the tables they review, still say what the specifications say, through Readable specifications, Specification correction and Review tracker. It verifies each metric's tiers as Cascading comparison reads them, and each selected implementation as Contextual selection resolves it. Structure weighing keeps all of this worth its cost by weighing each rule that Structure check runs against the mistakes the rule prevents. What stays is thereby small, sound and worth keeping, and every implementation around it is free to change.
 
 An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.
 
 ```mermaid
 flowchart LR
     s0["Intent registry<br/><i>intent-registry</i>"]
-    s1["Library adoption<br/><i>library-adoption</i>"]
-    s2["Ownership map<br/><i>ownership-map</i>"]
-    s3["Structure budget<br/><i>structure-budget</i>"]
+    s1["Solution adoption<br/><i>library-adoption</i>"]
+    s2["Purpose map<br/><i>ownership-map</i>"]
+    s3["Structure weighing<br/><i>structure-budget</i>"]
     s4["Structure check<br/><i>structure-check</i>"]
-    s5["Structure quality<br/><i>structure-quality</i>"]
-    s6["Specification from code<br/><i>specify-from-code</i>"]
-    s7["Template sync<br/><i>template-sync</i>"]
+    s5["Division quality<br/><i>structure-quality</i>"]
+    s6["Fact derivation<br/><i>specify-from-code</i>"]
+    s7["Template following<br/><i>template-sync</i>"]
     s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s1
-    s2 -->|"For each file, the component that owns it and the solutions it serves; the generated index of components"| s4
+    s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s2
+    s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s4
+    s2 -->|"For each part, its group and the solutions it serves; for each solution, the parts that exist for it"| s4
     s4 -->|"A list of findings, each led by its rule and place with the next action, and an exit code"| s3
-    s5 -->|"One balanced number from 0 to 1, the score of each quality, the qualities flagged and the worst places of each"| s4
-    s6 -->|"What is declared and not yet specified, the specifications written, and for a new solution its specification, a skeleton of its code and a place for its evaluation"| s0
+    s5 -->|"One number from 0 to 1, the score of each quality, the qualities flagged and the worst places of each"| s4
+    s6 -->|"The facts stated by what is built and not yet specified, and the specifications written from them"| s0
     s7 -->|"The list of fields for each type of specification, as every tool reads it"| s0
     s7 -->|"The list of fields for each type of specification, as every tool reads it"| s4
 ```

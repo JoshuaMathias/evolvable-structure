@@ -9,21 +9,21 @@
 
 ### structure
 
-<!-- esoi-base: name=79d079cc vision_statement=1117486a implements=acaf75fc opportunities=f37bfe35 description=9b3e0620 advantages=28f9eb41 disadvantages=fa0f657a artifacts=45e8fe41 uses_solution_ids=a6c4d83e solution_coherence=45e916c4 solution_diagram=d31afad1 -->
+<!-- esoi-base: name=79d079cc vision_statement=c06e47cd implements=acaf75fc opportunities=cecec44a description=6e6f5d5d advantages=ac512d41 disadvantages=62d9ca2e artifacts=45e8fe41 uses_solution_ids=a6c4d83e solution_coherence=98fb348c solution_diagram=0548a0a7 -->
 
 **Name**: ESOI library's structure tools
 
-**Vision statement**: An intent's structure keeps the benefit of everything built on it as the intent changes.
+**Vision statement**: Every intent stands on a network of specifications that keeps the benefit of what is built as the intent changes, shows its next highest priority improvement, and improves by its own metrics.
 
 **Implements**: [esoi-structure](../RECORDS.md#esoi-structure) (Evolvable structure)
 
-**Opportunities**: A structure that verifies and measures itself could be kept almost entirely by AI. A library of reusable problems, ideals, solutions and metrics, each adaptable to the intent that takes it up, could let an intent begin from what other intents have specified. This is the intent owner's idea, and in his words "the justification is not that clear yet": solutions are already reused through the application question, ideals could be reusable values and truths, problems are generally tied closely to their containing intent, and metrics are perhaps the most important to have their own library, with metrics from industry eventually matched to solutions by meaning, and metric solutions whose implementations get better and better.
+**Opportunities**: A structure that verifies and measures itself could be kept almost entirely by AI. A library of reusable problems, ideals, solutions and metrics, each adaptable to the intent that takes it up, could let an intent begin from what other intents have specified. Metrics may gain the most from a library of their own, in which measures used across an industry are matched to solutions by meaning and each metric's implementations keep improving. Ideals could be shared as values and truths. A shared problem is the least certain to be worthwhile, since a problem is tied closely to the intent that has it.
 
-**Description**: An open-source library of automation tools and documentation, applicable to any system and intent. It holds an intent's specifications as a network kept beside what they describe, with sub-intents arising as implementations of solutions. The specification templates and the ways specifications connect are what stays stable, and every implementation is changeable. It traces everything implemented to the solution it serves, verifies on each change that the network is whole and consistent against a set of rules, and reports what falls short with the next action to take. It measures the quality of the structure itself, and lets an intent build on solutions defined elsewhere instead of defining them again.
+**Description**: An open-source library of automation tools and documentation, applicable to any system and intent. It holds an intent's specifications as one network, with sub-intents arising as implementations of solutions. Each solution's specification is what stays stable for those who depend on it, its implementations are what may change, and its milestones give its priorities in order. It traces everything implemented to the solution it serves, verifies on each change that the network is whole and consistent against a set of rules, and reports what falls short with the next action to take. It measures how well the structure divides its work and whether the structure is worth its cost, and lets an intent build on solutions defined under another intent instead of defining them again.
 
-**Advantages**: Because verification is automatic and names the next action, AI can keep a structure consistent and improving with little human input. The same tools serve any intent whose specifications are kept in the library's layout, so what one use teaches improves the tools for all. Each rule is kept only while what it catches is worth what it costs, so the structure does not grow for its own sake.
+**Advantages**: Because verification is automatic and names the next action, AI can keep a structure consistent and improving with little human input. Because the same tools serve any intent whose specifications are kept in the library's layout, what one use teaches improves the tools for all.
 
-**Disadvantages**: It verifies form and connection, not meaning: a structure can pass every check and still specify the wrong thing. Its tracing of what exists to solutions works on the files of a repository; what an intent holds elsewhere is structured by hand. Its conventions and layout must be adopted, and the rules it enforces can constrain a structure that would be better shaped differently.
+**Disadvantages**: It verifies form and connection, not meaning: a structure can pass every check and still specify the wrong thing. Its tracing of what is built to solutions works on the files of a repository; what an intent holds elsewhere is structured by hand. An intent must take up its conventions and layout, and the rules it enforces can constrain a structure that would be better shaped differently.
 
 **Artifacts**:
 - [implementations/python/esoi/structure/flow.py::StructureFlow](flow.py) | the entry that calls each tool in turn, run as esoi.run("esoi-structure", ".")
@@ -40,19 +40,19 @@
 - [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
 - [leaderboard](../optimization/leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 
-**Solution coherence**: An intent's structure keeps the benefit of everything built on it when what stays is kept apart from what changes, and when the whole is known to be sound after each change. Intent registry holds the intent's specifications as one connected source of truth, which is what stays. It takes the form of every specification from the author's templates through Template sync, so a refinement of the form reaches everything written in it. It leaves what is built to state its own facts through Specification from code, so no one specifies them a second time. Library adoption lets an intent build on solutions defined elsewhere, and it resolves each reference against the specifications that Intent registry holds. Ownership map gives every part of what is built a solution it serves. Structure check verifies on every change that the network is still whole. It reads from Ownership map which solution each part serves, and it reads from Template sync which fields a specification must have. It also asks Structure quality how well the work is divided, and reports the places that score low. Structure budget keeps all of this worth its cost, and it weighs each rule that Structure check runs against the mistakes the rule has caught. What stays is thereby small, sound and worth keeping, and every implementation around it is free to change.
+**Solution coherence**: An intent keeps the benefit of what is built on it when one network says what stays, what may change and what comes next, and when that network is known to be sound after every change. Intent registry holds the network, in which each solution's specification stays stable for those who depend on it, its implementations may change, and its milestones give the next priority. It takes the fields of every specification from the author's templates through Template following, so a refinement of the templates reaches everything written to them. It leaves what is built to state its own facts through Fact derivation, so no one specifies them a second time. Solution adoption lets an intent build on solutions defined under another intent, and it resolves each reference against the specifications that Intent registry holds. Purpose map gives every part of what is built a solution it serves, which it reads from Intent registry, so a change of intent shows the parts it touches. Structure check verifies on every change that the whole is still sound. It reads the network from Intent registry, the fields a specification must have from Template following, and the solution each part serves from Purpose map. It then asks Division quality how well the work is divided and reports where the division is worst, without stopping a change for it. It verifies that the pages people read and correct, and the tables they review, still say what the specifications say, through Readable specifications, Specification correction and Review tracker. It verifies each metric's tiers as Cascading comparison reads them, and each selected implementation as Contextual selection resolves it. Structure weighing keeps all of this worth its cost by weighing each rule that Structure check runs against the mistakes the rule prevents. What stays is thereby small, sound and worth keeping, and every implementation around it is free to change.
 
-**Solution diagram**: flowchart LR; IR["Intent registry"]; TS["Template sync"]; SF["Specification from code"]; LA["Library adoption"]; OM["Ownership map"]; CK["Structure check"]; SQ["Structure quality"]; SB["Structure budget"]; TS -->|"The fields of each type of specification"| IR; SF -->|"Specifications of what is built and declared"| IR; IR -->|"The specifications a reference resolves to"| LA; OM -->|"The solution each part serves"| CK; TS -->|"The fields a specification must have"| CK; SQ -->|"How well the work is divided, and where it is worst"| CK; CK -->|"The rules run and the exceptions granted"| SB
+**Solution diagram**: flowchart LR; IR["Intent registry"]; TF["Template following"]; FD["Fact derivation"]; SA["Solution adoption"]; PM["Purpose map"]; CK["Structure check"]; DQ["Division quality"]; SW["Structure weighing"]; RS["Readable specifications"]; SC["Specification correction"]; RT["Review tracker"]; CC["Cascading comparison"]; CS["Contextual selection"]; TF -->|"The fields of each specification template"| IR; FD -->|"The facts that what is built states of itself"| IR; IR -->|"The specifications a reference resolves to"| SA; IR -->|"The solutions a part may serve"| PM; IR -->|"The network to verify"| CK; PM -->|"The solution each part serves"| CK; TF -->|"The fields a specification must have"| CK; DQ -->|"How well the work is divided, and where it is worst"| CK; RS -->|"The pages people read"| CK; SC -->|"The corrections people make on a page"| CK; RT -->|"The tables people review"| CK; CC -->|"The tiers of each metric"| CK; CS -->|"The implementation selected for each solution"| CK; CK -->|"The rules run and the exceptions granted"| SW
 
 ## Problems
 
 ### prob-purposeless-oversized-code
 
-<!-- esoi-base: name=fd98e69a description=b56dea8e who_has_it=8f6db646 significance=f7379bcd impediment=0c5278c8 constraints=d857bd9e workarounds=c7df57a3 solution_ids=5cd4ed89 ideal_ids=35f225b7 parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=fd98e69a description=b08e668e who_has_it=8f6db646 significance=f7379bcd impediment=0c5278c8 constraints=d857bd9e workarounds=cf4c4e25 solution_ids=5cd4ed89 ideal_ids=35f225b7 parent_problem_ids=4013cee1 -->
 
 **Name**: Purpose untraceable
 
-**Description**: Parts of what is built can no longer be traced to a purpose they serve, and they are kept and keep growing because what removing them would cost is unknown.
+**Description**: Parts of what is built can no longer be traced to a purpose they serve, and they are kept because what removing them would cost is unknown.
 
 **Who has it**: Intent owners, and those who must understand what is built in order to change it.
 
@@ -62,10 +62,10 @@
 
 **Constraints**: Trace every part of what is built to a solution it serves, as the part is made. Make a part that serves no solution evident, so that removing it is a routine decision. Require less effort to keep the trace than the trace returns.
 
-**Workarounds**: Asking whoever made a part, periodic clean-up, assigning each part an owner, and leaving in place whatever is not understood.
+**Workarounds**: Asking whoever made a part, periodic clean-up, naming a person responsible for each part, and leaving in place whatever is not understood.
 
 **Solution ids**:
-- [ownership-map](ownership_map/RECORDS.md#ownership-map) (Ownership map)
+- [ownership-map](ownership_map/RECORDS.md#ownership-map) (Purpose map)
 - [structure-check](structure_check/RECORDS.md#structure-check) (Structure check)
 
 **Ideal ids**:
@@ -74,6 +74,36 @@
 
 **Parent problem ids**:
 - [prob-intent-lost-between-person-and-code](../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
+
+### prob-change-reach-unknown
+
+<!-- esoi-base: name=12e62cb0 description=bda97815 who_has_it=0650d07f significance=90f92893 impediment=50e04790 constraints=ab9896c4 workarounds=5cc130b6 solution_ids=39b8e94f ideal_ids=357834a0 parent_problem_ids=0b42a250 -->
+
+**Name**: Reach of a change unknown
+
+**Description**: When an intent changes, what the change touches among everything specified and built is not known.
+
+**Who has it**: Intent owners whose intent changes, and those who carry the change through what is built.
+
+**Significance**: On one extreme, everything is examined again at each change, so a change costs as much as the whole; on the other extreme, only what is remembered is changed, and the rest keeps serving an intent that no longer exists.
+
+**Impediment**: The connections between a purpose and what serves it are made one at a time as the work is done, and stay in the memory of whoever did it.
+
+**Constraints**: Lead from any specification to everything that depends on it or exists for it. Keep that lead current as the work is done. Leave untouched what a change does not reach.
+
+**Workarounds**: Searching for every mention, asking those who built it, and testing everything again after each change.
+
+**Solution ids**:
+- [intent-registry](intent_registry/RECORDS.md#intent-registry) (Intent registry)
+- [ownership-map](ownership_map/RECORDS.md#ownership-map) (Purpose map)
+
+**Ideal ids**:
+- [ideal-lasting-progress](../RECORDS.md#ideal-lasting-progress) (Lasting progress)
+
+**Parent problem ids**:
+- [prob-work-does-not-last](../RECORDS.md#prob-work-does-not-last) (Short-lived work)
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
@@ -95,7 +125,7 @@
 - [prob-purposeless-oversized-code](#prob-purposeless-oversized-code) (Purpose untraceable)
 
 **Solution ids**:
-- [ownership-map](ownership_map/RECORDS.md#ownership-map) (Ownership map)
+- [ownership-map](ownership_map/RECORDS.md#ownership-map) (Purpose map)
 
 **Parent ideal ids**:
 - [ideal-explicit-intent](../RECORDS.md#ideal-explicit-intent) (Understood intent)
