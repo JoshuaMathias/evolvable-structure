@@ -208,7 +208,7 @@ def test_every_link_of_every_page_of_this_repository_resolves():
                 continue
             path, _, anchor = target.partition("#")
             dest = (page.parent / path).resolve() if path else page
-            assert dest.is_file(), f"{page.relative_to(root)}: {target}"
+            assert dest.exists(), f"{page.relative_to(root)}: {target}"   # an artifact may be a folder
             if anchor and dest.suffix == ".md":
                 assert anchor in anchors_of(dest.read_text(encoding="utf-8")), f"{page.relative_to(root)}: {target}"
             checked += 1
