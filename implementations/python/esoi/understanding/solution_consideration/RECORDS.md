@@ -8,164 +8,172 @@
 
 ### prob-solution-skipped-in-a-broad-pass
 
-<!-- esoi-base: name=dddb662e description=6194d28b who_has_it=0199bbf3 significance=794a7278 impediment=87416bd9 workarounds=51178e3e solution_ids=f0784809 ideal_ids=a874d6ad parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=00a422f8 description=1b9da902 who_has_it=911233fb significance=c798c9b7 impediment=1e6f3903 constraints=390bb2a9 workarounds=48ca201c solution_ids=f0784809 ideal_ids=a874d6ad parent_problem_ids=4013cee1 -->
 
-**Name**: A solution's own records skipped in a broad pass
+**Name**: Broad consideration
 
-**Description**: One pass of AI judges a change, a candidate or a finding across many solutions from general knowledge, and the records a solution already holds (a measured result that lost, a finding, its Knowledge) are not in front of it. A candidate whose arm was already measured and lost is rated strongest by reputation.
+**Description**: A matter that concerns several solutions is judged in one broad consideration, from general knowledge, so what each solution has already specified, measured and learned does not inform the judgement.
 
-**Who has it**: An agent or a person triaging outside tools, reviewing a change or choosing arms across a project with many solutions, and the owner who acts on that triage.
+**Who has it**: Intent owners, and the people and AI who judge a change, a proposal or a finding on their behalf.
 
-**Significance**: Each solution is an area that deserves its own depth of focus; its records are the durable memory and expertise that make that depth possible. A pass that skips them repeats measurements, adopts what already lost and drops what a solution learned.
+**Significance**: On one extreme, what was already measured is measured again, and an alternative that already lost is adopted on its reputation; on the other extreme, everything known is read for every matter, and attention is exhausted before judgement begins.
 
-**Impediment**: The records that decide a verdict sit across files (the solution's row, the results log, findings, evidence, the parent's coherence), and a prompt written by hand per solution goes stale and is written for few of them. A whole project does not fit one prompt, so what goes in has to be chosen by the network's own edges.
+**Impediment**: What a solution has learned accumulates across its specifications, results and knowledge, and whoever judges a matter sees the matter and not what surrounds it. Everything known about every solution exceeds what one consideration can hold, so something has to choose.
 
-**Workarounds**: One broad prompt over the whole project; reading a solution's README page; the specification index, which finds records but does not assemble them into a pass; prompts written by hand for a few solutions.
+**Constraints**: Give each solution a matter concerns its own consideration, and each level of a hierarchy its own as a distinct scope. Bring what decides the judgement first, within the attention available, and say what was left out. Form each consideration from the specifications themselves, without writing by hand for each solution. Offer knowledge by its bearing on the situation, and leave out what is contradicted or expired.
+
+**Workarounds**: One broad review of everything, reading a solution's summary, asking whoever knows its history, and notes prepared by hand for the few solutions considered most often.
 
 **Solution ids**:
-- [solution-consideration](#solution-consideration) (Solution Consideration)
+- [solution-consideration](#solution-consideration) (Solution consideration)
 
 **Ideal ids**:
-- [ideal-each-solution-considered](#ideal-each-solution-considered) (Each solution considered on its own records)
+- [ideal-each-solution-considered](#ideal-each-solution-considered) (Informed judgement)
 
 **Parent problem ids**:
 - [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Ideals
 
 ### ideal-each-solution-considered
 
-<!-- esoi-base: name=d3c7a30c principle=39de9e33 state_description=ed059366 hints_of_measurement=c0f4f371 problem_ids=099e2742 solution_ids=f0784809 parent_ideal_ids=66e0fcc4 -->
+<!-- esoi-base: name=6e662c96 principle=33330cf1 state_description=32d64b33 hints_of_measurement=19af9042 problem_ids=099e2742 solution_ids=f0784809 parent_ideal_ids=66e0fcc4 -->
 
-**Name**: Each solution considered on its own records
+**Name**: Informed judgement
 
-**Principle**: Every solution a matter concerns receives its own consideration, against its own records, and no level of the hierarchy is skipped.
+**Principle**: Each solution is an area that deserves its own depth of focus, and what it has specified, measured and learned is the expertise that makes that depth possible. Each level of a hierarchy is a distinct scope, with value of its own in how its parts combine.
 
-**State description**: A pass of AI that judges a change for a solution starts from that solution's definition, its recorded results, its selection, the findings queued against it and its connected solutions at the right depth. A parent is judged as its own scope, on how its children combine. Nothing is written per solution: the network forms the prompt.
+**State description**: I come to an old grove with a question about one dry year. I don't look across the canopy, where every tree is green. I go to the three trees that stood in that year's path, and at each a core has already been drawn and lies on a cloth: the ring that answers my question marked first, a season I had forgotten; the rings around it after, fewer and fewer, until the cloth ends. A tag says how much of the core stayed in the tree. No tree answers for another. When I have read all three, I climb the ridge, where the grove shows as one shape, and I see what the three rings mean together. From the canopy I would have seen only green.
 
-**Hints of measurement**: On cases whose deciding record is held only in the network (a lost result, a finding), the prompt holds it within its budget, and a pass given the prompt reaches the verdict the records support where a pass given the solution's record alone does not.
+**Hints of measurement**: The share of judgements that agree with what a solution's own specifications, results and knowledge support rises, most of all where the deciding fact is held nowhere else, while the attention spent on what did not bear on the judgement declines.
 
 **Problem ids**:
-- [prob-solution-skipped-in-a-broad-pass](#prob-solution-skipped-in-a-broad-pass) (A solution's own records skipped in a broad pass)
+- [prob-solution-skipped-in-a-broad-pass](#prob-solution-skipped-in-a-broad-pass) (Broad consideration)
 - [prob-solution-misused](../../RECORDS.md#prob-solution-misused) (Solution misused)
 
 **Solution ids**:
-- [solution-consideration](#solution-consideration) (Solution Consideration)
+- [solution-consideration](#solution-consideration) (Solution consideration)
 
 **Parent ideal ids**:
-- [ideal-right-spec-at-the-right-time](../spec_search/RECORDS.md#ideal-right-spec-at-the-right-time) (Right specification at the right time)
+- [ideal-right-spec-at-the-right-time](../spec_search/RECORDS.md#ideal-right-spec-at-the-right-time) (Focused attention)
 
 ## Solutions
 
 ### solution-consideration
 
-<!-- esoi-base: name=1d3dc8bd description=6f4ba19c purpose=3832f5be approach=ec9f23a7 out_of_scope=d3bde00f measures_of_success=15a756aa milestones=a92f5e1b knowledge=56c62e29 parameters=78594931 inputs=12bb9d81 outputs=73286feb effects=46ac632c usage_notes=d701c423 problem_ids=099e2742 ideal_ids=a874d6ad metric_ids=0a12fff7 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 delegates_to=2af780c9 change_driver=59e094f3 -->
+<!-- esoi-base: name=e7820e85 description=201351ec purpose=7f95bd4a approach=4eeecab1 application_question=aa465759 out_of_scope=ed1210e0 measures_of_success=04fd0a38 milestones=7aa4eabc knowledge=b02821b0 parameters=f095a553 inputs=91faa917 outputs=cf5b36ab effects=a0f30427 usage_notes=b2448737 problem_ids=099e2742 ideal_ids=a874d6ad metric_ids=0a12fff7 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 delegates_to=2af780c9 change_driver=59e094f3 ideal_ids_limitations=0d6cbae9 -->
 
 > Chosen now: [Network by tiers](#solution-considerationnetwork_tiered) (it leads the metric, 22 of 22 cases).
 
-**Name**: Solution Consideration
+**Name**: Solution consideration
 
-**Description**: Forms, for any solution, the prompt a pass of AI reads to judge a matter against that solution's own records, from the network of records connected to it, so a solution's memory is never skipped and nothing is written per solution.
+**Description**: A judgement is only as good as what informs it, and what best informs a judgement about a solution is what that solution already knows. Each solution a matter concerns receives its own consideration, formed from the network of specifications connected to it: its definition and what it intentionally avoids, its measured results and current selection, what has been found and queued against it, and its neighbours at the depth each connection warrants. What decides the judgement comes first, and what does not fit the attention available is named, not silently dropped. A parent is considered as its own scope, on how its children combine. Knowledge is offered by its bearing on the situation, with what is contradicted or expired left out. Nothing is written by hand for any solution, so a consideration is as current as the specifications it draws from, and every solution has one.
 
-**Purpose**: Give each relevant solution its own consideration, with a prompt formed from the records it connects to, for any pass of AI that judges work against it.
+**Purpose**: Inform every judgement about a solution with what that solution has already learned.
 
-**Approach**: Gather the records connected to a solution, weight each by the kind of edge that connects it, fill a size budget with the closest and most decision-relevant records first, and offer its knowledge items for the situation to choose from.
+**Approach**: Form each consideration from the network of specifications connected to a solution, placing what decides the judgement first within the attention available, with one consideration per solution and per level of the hierarchy.
 
-**Out of scope**: Calling a model or judging the matter, which the caller does with one pass per prompt; deciding which solutions a text concerns (Solution Relevance does that); finding records for a request (Spec Search does that).
+**Application question**: What informs a judgement about one of your solutions?
 
-**Measures of success**: A pass given the prompt reaches the verdict the records support on cases where the deciding record is held only in the network; every relevant record of the solution fits the budget before any connected one.
+**Out of scope**: The judgement itself; this solution prepares what informs it, and whoever considers decides. It's also not the choice of which solutions a matter concerns.
+
+**Measures of success**: The share of judgements that reach the verdict a solution's own specifications, results and knowledge support.
 
 **Milestones**:
-1. Solution consideration, free stage: every case passes for the network arm and the definition_only baseline misses the cases whose deciding record is held only in the network (metric-solution-consideration).
-2. One real case: a cheap model given the generated prompt reaches the verdict the records support where the same model given the solution's record alone does not.
+1. On every one of 22 cases whose deciding fact is held only in the network of specifications, the consideration holds that fact within its budget, where the solution's specification alone does so on 1. [met: 2026-11-08]
+2. On 6 real cases judged by an AI of the fast tier, the supported verdict is reached more often from the consideration than from the solution's specification alone (5 against 2). [met: 2026-11-08]
+3. On 10 cases drawn from intents other than ESOI's own, the same holds, and knowledge offered by its bearing on the situation yields more supported verdicts than offering all of it or none.
+4. All of 5 people who judge matters across many solutions indicate that a consideration brought them a deciding fact they would otherwise have missed.
 
 **Knowledge**:
-- Each solution is an area that deserves its own depth of focus, and each level of a hierarchy is a different scope with its own value, such as the structure of the combination of its children (the author's pattern 16, Each solution gets its own consideration). *(best guess; the solution's knowledge field of solution-consideration, migrated 2026-11-08)* <!-- k-solution-consideration-1 -->
-- The case that motivated it: a single pass triaging many outside repositories rated a graph tool strongest while its arm had already lost clearly on the solution's own cases, a loss held only in the results log and a finding. *(best guess; the solution's knowledge field of solution-consideration, migrated 2026-11-08)* <!-- k-solution-consideration-2 -->
-- Progressive disclosure by tiers, as the specification index reads records. *(best guess; the solution's knowledge field of solution-consideration, migrated 2026-11-08)* <!-- k-solution-consideration-3 -->
-- Edges differ in what they carry: a parent gives the scope above, children and dependencies an interface, dependents what they rely on. *(best guess; the solution's knowledge field of solution-consideration, migrated 2026-11-08)* <!-- k-solution-consideration-4 -->
+- Each solution is an area that deserves its own depth of focus, and each level of a hierarchy is a different scope with value of its own, such as how its children combine. *(assumption; Chosen by the author; pattern 16 in the skill's principles, Each solution gets its own consideration)* <!-- k-solution-consideration-1 -->
+- One broad review rated an outside alternative strongest by its reputation when the solution's own results already showed it had lost, a fact held only in those results; so what a solution has measured is placed in front of whoever judges for it. *(evidence; The occasion that motivated this solution, reproduced as the first cases of its metric)* <!-- k-solution-consideration-2 -->
+- An AI uses what is placed at the start of a long context more reliably than what is placed in its middle, so what decides a judgement is placed first. *(evidence; Liu et al., Lost in the Middle: How Language Models Use Long Contexts, 2023)* <!-- k-solution-consideration-3 -->
+- Showing what is most needed first and deferring the rest keeps attention on what matters, so a consideration is filled in order of closeness and what is cut is named. *(perspective; Progressive disclosure: Nielsen, Nielsen Norman Group, 2006)* <!-- k-solution-consideration-4 -->
+- Given a solution's specification alone, the deciding fact was present in 1 of 22 cases, against 22 of 22 for the consideration formed from the network; so a solution's specification alone does not suffice to judge for it. *(evidence; result:solution_consideration/definition_only@2026-11-08)* <!-- k-solution-consideration-5 -->
 
-**Parameters**: budget (characters, from [consider] budget, else 24000); task, the matter to consider; extra record files ([[consider.records]] in the configuration, or --with on the command line); whether to judge which results describe older code.
+**Parameters**: The size budget, the matter to consider, further files of findings that a project declares, and whether to judge which results describe older code.
 
-**Inputs**: A repository's records, its results log, its public evidence and declared finding files; a solution id; the matter to consider.
+**Inputs**: A solution, the matter to consider, and the project's specifications, recorded results and declared findings
 
-**Outputs**: The prompt text, and as data its sections by tier, what the budget cut, the parent and children, and a digest of the text.
+**Outputs**: The consideration as text, its sections in order, what the budget left out, the parent and children, and the knowledge items offered beside it
 
-**Effects**: Reads the records, the results log and git history to tell which results describe older code; writes nothing.
+**Effects**: Reads specifications, results and history; writes nothing and calls no model.
 
-**Usage notes**: `esoi spec prompt SOLUTION` prints one prompt; `esoi consider TEXT` returns one per relevant solution and per parent level as JSON for a caller to run one pass each. Declare finding and candidate files in [[consider.records]], which rule S60 then checks. See docs/how-to/give-each-solution-its-own-consideration.md. Knowledge items live in knowledge.csv beside problems.csv (`esoi knowledge add|list|migrate|cards`); `--knowledge candidates` (the default) returns them beside the prompt for the caller's retrieval or card store, `ranked` writes them in, rule S61 keeps them sourced and current.
+**Usage notes**: `esoi spec prompt SOLUTION` prints one consideration. `esoi consider TEXT` returns one for each solution the text concerns and for each parent level, for a caller to judge each in a pass of its own. Knowledge items are kept with `esoi knowledge`.
 
 **Problem ids**:
-- [prob-solution-skipped-in-a-broad-pass](#prob-solution-skipped-in-a-broad-pass) (A solution's own records skipped in a broad pass)
+- [prob-solution-skipped-in-a-broad-pass](#prob-solution-skipped-in-a-broad-pass) (Broad consideration)
 - [prob-solution-misused](../../RECORDS.md#prob-solution-misused) (Solution misused)
 
 **Ideal ids**:
-- [ideal-each-solution-considered](#ideal-each-solution-considered) (Each solution considered on its own records)
+- [ideal-each-solution-considered](#ideal-each-solution-considered) (Informed judgement)
+  - **Limitations**: Attention spent on what did not bear on a judgement is seen only as the size of a consideration, which the balanced score counts.
 
 **Metric ids**:
-- [metric-solution-consideration](#metric-solution-consideration) (Deciding records reach the pass)
+- [metric-solution-consideration](#metric-solution-consideration) (Consideration soundness)
 
 **Interface name**: consider_solution
 
 **Implementations**:
 - [network_tiered](#solution-considerationnetwork_tiered) (Network by tiers)
-- [definition_only](#solution-considerationdefinition_only) (The solution's record alone)
-- [all_knowledge](#solution-considerationall_knowledge) (Every knowledge item written in)
-- [no_knowledge](#solution-considerationno_knowledge) (No knowledge)
+- [definition_only](#solution-considerationdefinition_only) (Specification alone)
+- [all_knowledge](#solution-considerationall_knowledge) (All knowledge included)
+- [no_knowledge](#solution-considerationno_knowledge) (No knowledge included)
 
 **Selected**: [network_tiered](#solution-considerationnetwork_tiered) (Network by tiers)
 
-**Authoritative metric id**: [metric-solution-consideration](#metric-solution-consideration) (Deciding records reach the pass)
+**Authoritative metric id**: [metric-solution-consideration](#metric-solution-consideration) (Consideration soundness)
 
 **Delegates to**:
-- [solution-relevance](../solution_relevance/RECORDS.md#solution-relevance) (Solution Relevance)
+- [solution-relevance](../solution_relevance/RECORDS.md#solution-relevance) (Solution relevance)
 - [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
 
 **Change driver**: alignment with humans or policies
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### solution-consideration:network_tiered
 
-<!-- esoi-base: solution_id=f0784809 name=fe35439a description=c89fb46a advantages=bd1ebd72 disadvantages=c74c6684 artifacts=d0f62e98 uses_solution_ids=6b704032 -->
+<!-- esoi-base: solution_id=f0784809 name=fe35439a description=20aa8836 advantages=dffc5920 disadvantages=36a3afdb artifacts=d0f62e98 uses_solution_ids=6b704032 -->
 
-**Solution id**: [solution-consideration](#solution-consideration) (Solution Consideration)
+**Solution id**: [solution-consideration](#solution-consideration) (Solution consideration)
 
 **Name**: Network by tiers
 
-**Description**: The solution's definition, recorded results and selection first; then its metric and cascade, problems, ideals, queued findings, public evidence and implementations; then its parent briefly, its children and dependencies by purpose, interface and selected arm, and its dependents by what they rely on. A solution with children adds how they combine. Sections fill a budget in tier order and a cut is named. Knowledge items are offered beside the prompt as candidates; without a retriever of the caller's own, the reference retriever (knowledge.select) picks those the situation bears on.
+**Description**: A consideration is assembled from the network of specifications in tiers of closeness: first the solution's definition, its recorded results and current selection; then its metric, problems, ideals, queued findings and implementations; then its parent in brief, its children and dependencies by purpose and interface, and its dependents by what they rely on. A solution with children adds how they combine. The tiers fill a size budget in order, what is cut is named, and knowledge items are offered beside the consideration for the situation to choose from.
 
-**Advantages**: Nothing is written per solution; the deciding records (a lost result, a finding) are read first; the budget keeps the closest records when space is short. Selected because: it passes every free case, including those the definition_only baseline misses.
+**Advantages**: Because it follows connections that already exist, nothing is written per solution, and every solution has a consideration that is current. Because tiers fill in order of closeness, what decides a judgement is read first and survives when space is short.
 
-**Disadvantages**: A record that is linked by no column (a finding with no solution or candidate column, a note in prose) is not reached; reading staleness costs a git call per arm.
+**Disadvantages**: It reaches only what is connected: a finding kept in prose, or connected to no solution, is not seen. Closeness in the network stands in for bearing on the matter, so a distant fact that decides this matter can be cut.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/solution_consideration/fan_out.py](fan_out.py)
 
 **Uses solution ids**:
-- [solution-relevance](../solution_relevance/RECORDS.md#solution-relevance) (Solution Relevance)
+- [solution-relevance](../solution_relevance/RECORDS.md#solution-relevance) (Solution relevance)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### solution-consideration:definition_only
 
-<!-- esoi-base: solution_id=f0784809 name=fcde5008 description=21f1ad70 advantages=8e802653 disadvantages=fc83e517 artifacts=b135430d -->
+<!-- esoi-base: solution_id=f0784809 name=6c6a40a5 description=5032ded3 advantages=b5fa2ef6 disadvantages=fc683d12 artifacts=b135430d -->
 
-**Solution id**: [solution-consideration](#solution-consideration) (Solution Consideration)
+**Solution id**: [solution-consideration](#solution-consideration) (Solution consideration)
 
-**Name**: The solution's record alone
+**Name**: Specification alone
 
-**Description**: BASELINE: the solution's own row and nothing connected to it, cut to the budget. It is what a pass reads when no network forms its prompt.
+**Description**: The solution's own specification and nothing connected to it, cut to the budget.
 
-**Advantages**: The smallest prompt; free and instant.
+**Advantages**: Because it's the smallest consideration, it costs the least attention and is available for any solution.
 
-**Disadvantages**: Holds none of the results, findings, parent or children, so it misses every verdict that depends on them.
+**Disadvantages**: It holds no result, finding, parent or child, so a judgement that depends on what the solution has measured or learned is made without it.
 
 **Artifacts**:
 - [implementations/python/evaluation/components/solution_consideration/impls/definition_only.py](../../../evaluation/components/solution_consideration/impls/definition_only.py)
@@ -174,17 +182,17 @@
 
 ### solution-consideration:all_knowledge
 
-<!-- esoi-base: solution_id=f0784809 name=278e2a4e description=a60fcc36 advantages=349c8835 disadvantages=4207a772 artifacts=72ca1541 -->
+<!-- esoi-base: solution_id=f0784809 name=351d1c1c description=173f4ab8 advantages=5b54ad2c disadvantages=d73221f5 artifacts=72ca1541 -->
 
-**Solution id**: [solution-consideration](#solution-consideration) (Solution Consideration)
+**Solution id**: [solution-consideration](#solution-consideration) (Solution consideration)
 
-**Name**: Every knowledge item written in
+**Name**: All knowledge included
 
-**Description**: BASELINE: the same prompt with every knowledge item of the solution written into it in the no-retriever order, inactive ones labelled.
+**Description**: The consideration formed from the network, with every knowledge item of the solution written into it and those no longer active labelled.
 
-**Advantages**: Nothing the solution knows is left out.
+**Advantages**: Because nothing is chosen, no knowledge item the solution holds can be missed by a mistaken choice.
 
-**Disadvantages**: Hands a pass items that do not bear on the situation, and contradicted or expired ones beside current ones.
+**Disadvantages**: Items with no bearing on the matter compete for attention with those that decide it, and contradicted or expired items sit beside current ones. It grows with everything the solution learns.
 
 **Artifacts**:
 - [implementations/python/evaluation/components/solution_consideration/impls/all_knowledge.py](../../../evaluation/components/solution_consideration/impls/all_knowledge.py)
@@ -193,17 +201,17 @@
 
 ### solution-consideration:no_knowledge
 
-<!-- esoi-base: solution_id=f0784809 name=09f1e9e0 description=d475b4f3 advantages=3270bac8 disadvantages=5d961bbc artifacts=40ef3f94 -->
+<!-- esoi-base: solution_id=f0784809 name=c106af2e description=d8cf0424 advantages=fbabaf51 disadvantages=5e34fcf5 artifacts=40ef3f94 -->
 
-**Solution id**: [solution-consideration](#solution-consideration) (Solution Consideration)
+**Solution id**: [solution-consideration](#solution-consideration) (Solution consideration)
 
-**Name**: No knowledge
+**Name**: No knowledge included
 
-**Description**: BASELINE: the same prompt with no knowledge item at all.
+**Description**: The consideration formed from the network, with no knowledge item of the solution.
 
-**Advantages**: The smallest stable prompt.
+**Advantages**: Because knowledge is left out, the consideration is the same for every matter and the smallest of those formed from the network.
 
-**Disadvantages**: Misses the assumption, lesson or person's words a verdict depends on.
+**Disadvantages**: An assumption, a lesson or a person's own words that the judgement depends on is absent.
 
 **Artifacts**:
 - [implementations/python/evaluation/components/solution_consideration/impls/no_knowledge.py](../../../evaluation/components/solution_consideration/impls/no_knowledge.py)
@@ -214,34 +222,49 @@
 
 ### metric-solution-consideration
 
-<!-- esoi-base: name=be1c4226 purpose=ae9cc83b record=46ac8c9f limitations=29e9c339 cascading_conditionals=5707f687 solution_ids=f0784809 command=82ee0dd7 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_when=3649ffbb -->
+<!-- esoi-base: name=aaadcba1 purpose=a43b843b record=a9348f26 limitations=e6114ce8 cascading_conditionals=a0f15fc3 solution_ids=f0784809 command=82ee0dd7 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_instruction=bb4a5cc2 cascading_conditionals_pass=bb68a6ee cascading_conditionals_when=d6bf4ab6 expiration=581a6547 -->
 
-**Name**: Deciding records reach the pass
+**Name**: Consideration soundness
 
-**Purpose**: Measures whether a pass of AI that considers one solution is given the records its verdict depends on, the ones held only in the network (a recorded result, a finding, the parent, the children's coherence, a dependency's interface) included, within a size budget, closest first; and, at the paid stages, whether such a pass reaches the verdict the records support where a pass without them does not. Knowledge cases ask whether the items a situation bears on reach the pass while contradicted, expired and unrelated ones do not.
+**Purpose**: Ensures a judgement about a solution is informed by what that solution has specified, measured and learned, most of all where the deciding fact is held nowhere else.
 
-**Record**: Cases passed out of cases run for each arm on the same cases, one row per run in the results log pinned to the commit and the case hash; the balanced score with [balance.solution_consideration].
+**Record**: The balanced score of an implementation over all cases: the share of cases in which the consideration holds the facts the supported verdict depends on and leaves out what the case says to leave out, balanced with its cost, time and size by weights fixed before any implementation was scored.
 
-**Limitations**: The free stage checks that the deciding record is in the prompt, not that a model uses it; the cases are a synthetic repository shaped like one real incident plus this repository's own records. The knowledge cases are five, on one synthetic solution, and the reference retriever's cut was set while writing them, so they show the mechanism, not a measured edge; held-out knowledge cases from real repositories are the next stage.
+**Limitations**: At the tier with no cost it sees whether the deciding fact is present, not whether a reader uses it. Most cases are constructed after one real occasion or drawn from ESOI's own specifications, so other intents may differ. The cases on knowledge are few and were written alongside the selection they test.
 
 **Cascading conditionals**:
-- free [sample=full | real=no | gate=all-pass]
-  - **When**: the prompt of each case is assembled from the synthetic repository and this repository's records: seconds, no model
-- one [sample=sample:1 | real=yes | gate=competitive]
-  - **When**: a person approved one model call per arm: a cheap model judges the reputed candidate of the synthetic repository given the network prompt and given the record alone, and passes when only the first cites the measured loss; and on the knowledge cases, a pass given the knowledge the situation chose against one given every item and one given none
-- sample [sample=sample:10 | real=yes]
-  - **When**: ten network-only cases from real repositories, with an approved budget
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- free [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: For each case a consideration is formed, from a constructed project or from ESOI's own specifications, and checked for the facts it has to hold and those it has to leave out; no model is called.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes, and whenever the way a consideration is formed changes.
+- one [sample=sample:1 | real=yes | gate=competitive | tier=3]
+  - **Instruction**: An AI of the fast tier judges a case given the consideration and given the solution's specification alone, and its verdict is compared with the one the specifications support; on the cases on knowledge, it is given the knowledge chosen for the situation, all of it, and none.
+  - **Pass**: The supported verdict is reached from the consideration, and no comparable implementation scores strictly better.
+  - **When**: Once a person has approved the model calls.
+- sample [sample=sample:10 | real=yes | gate=competitive]
+  - **Instruction**: Ten cases whose deciding fact is held only in the network, drawn from intents other than ESOI's own, are judged in the same way.
+  - **Pass**: The supported verdict is reached more often from the consideration than from the specification alone, and no comparable implementation scores strictly better.
+  - **When**: After one case passes, within an approved budget.
+- five-people [sample=sample:5 | real=yes | tier=final | by=human]
+  - **Instruction**: Five people who judge matters across many solutions use considerations in their own work and indicate whether one brought them a deciding fact they would otherwise have missed.
+  - **When**: After the ten cases pass.
 
 **Solution ids**:
-- [solution-consideration](#solution-consideration) (Solution Consideration)
+- [solution-consideration](#solution-consideration) (Solution consideration)
 
 **Command**: esoi run solution_consideration --impl network_tiered; esoi run solution_consideration --impl definition_only; esoi run solution_consideration --impl all_knowledge; esoi run solution_consideration --impl no_knowledge; esoi run consideration_verdicts --impl network_prompt_model; esoi run consideration_verdicts --impl record_alone_model
 
 **Parent metric ids**:
-- [metric-spec-search](../spec_search/RECORDS.md#metric-spec-search) (Spec search correctness)
+- [metric-spec-search](../spec_search/RECORDS.md#metric-spec-search) (Search relevance)
 
 **Run policy ids**:
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
+
+**Expiration**: Results expire when the way a consideration is formed changes; a tier's result otherwise stands.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -249,26 +272,28 @@
 
 ### metric-solution-consideration-fit
 
-<!-- esoi-base: name=85c54e40 purpose=fe56c102 record=d2932c71 limitations=4cc998de cascading_conditionals=2f544929 solution_ids=f0784809 parent_metric_ids=d7e91467 measures_metric_ids=0a12fff7 cascading_conditionals_when=ba47fc56 -->
+<!-- esoi-base: name=6b7f9806 purpose=90df3a7b record=e592d15a limitations=30191e14 cascading_conditionals=2f544929 solution_ids=f0784809 parent_metric_ids=d7e91467 measures_metric_ids=0a12fff7 cascading_conditionals_instruction=2dd4f917 cascading_conditionals_when=71cb5a39 expiration=dc7d225a -->
 
-**Name**: Whether metric-solution-consideration fits its solution
+**Name**: Fit of consideration soundness
 
-**Purpose**: The intent owner's judgement of whether metric-solution-consideration measures what its solution needs; its solution calls a model, so the skill's principle 4 checks its metric.
+**Purpose**: Ensures the metric Consideration soundness measures what its solution exists to achieve, as the intent owner judges it.
 
-**Record**: The intent owner's tier 1 rating of the metric on the metric-fit scale: one defined level and a reason per validity question (coverage, resistance to gaming, representative cases), the score computed from them (esoi.record_tier_one with role=owner; the AI acting as owner, a person able to override).
+**Record**: The intent owner's rating of the metric: the weighted average of one defined level per question of validity (whether it covers what the solution is for, whether it resists being satisfied without the solution improving, and whether its cases represent real use).
 
-**Limitations**: One person's judgement at one time; it does not test the metric on cases.
+**Limitations**: It is one judgement at one time, and judges the metric's design without running it on cases.
 
 **Cascading conditionals**: idea [kind=idea | scale=metric-fit | tier=1]
 
 **Solution ids**:
-- [solution-consideration](#solution-consideration) (Solution Consideration)
+- [solution-consideration](#solution-consideration) (Solution consideration)
 
 **Parent metric ids**:
 - [metric-specification-quality](../specification_writing/RECORDS.md#metric-specification-quality) (Specification quality)
 
 **Measures metric ids**:
-- [metric-solution-consideration](#metric-solution-consideration) (Deciding records reach the pass)
+- [metric-solution-consideration](#metric-solution-consideration) (Consideration soundness)
+
+**Expiration**: A rating expires when the language of the metric it rates is changed.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
