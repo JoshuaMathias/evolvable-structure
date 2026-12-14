@@ -4,7 +4,6 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understand
 
 | Implementation | Handle | Code | Selected |
 |---|---|---|---|
-| No principles given | `esoi-for-ai:no-skill` | [`no_skill.py`](no_skill.py) |  |
 | Principles on request | `esoi-for-ai:skill-on-request` | [`skill_on_request.py`](skill_on_request.py) |  |
 
 ## Where to go next

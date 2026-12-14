@@ -8,19 +8,19 @@
 
 ### prob-others-cannot-adopt
 
-<!-- esoi-base: name=3de9ae05 description=1a31a92b who_has_it=3b62ec46 significance=aaa4fa5a impediment=ab9625c3 constraints=aef52080 workarounds=20fee076 solution_ids=bab5b2e1 ideal_ids=82e33341 parent_problem_ids=db1e4c34 -->
+<!-- esoi-base: name=3de9ae05 description=dee1fb2d who_has_it=15326c25 significance=ecd66c8d impediment=ab9625c3 constraints=450ba6f3 workarounds=20fee076 solution_ids=bab5b2e1 ideal_ids=82e33341 parent_problem_ids=db1e4c34 -->
 
 **Name**: Framework bound to its author
 
-**Description**: A framework is applied as intended only by those its author has taught, because what is written about it does not suffice alone.
+**Description**: ESOI is applied as its author intends only by those the author has taught, because what is written about it does not suffice alone.
 
-**Who has it**: The framework's author, and the people and AI who would apply it to intents of their own.
+**Who has it**: ESOI's author, and the people and AI who would apply ESOI to intents of their own.
 
-**Significance**: On one extreme, the framework reaches only as far as its author's attention, and each new person or AI waits to be taught; on the other extreme, it is applied from a partial reading, and what is built carries the framework's name without its benefits.
+**Significance**: On one extreme, ESOI reaches only as far as its author's attention, and each new person or AI waits to be taught; on the other extreme, it is applied from a partial reading, and what is built carries its name without its benefits.
 
 **Impediment**: Whoever knows a framework well underestimates what a newcomer needs to be told, and guidance general enough for any intent is hard to recognize in a particular one.
 
-**Constraints**: Suffice alone, with no access to the author. Serve people and AI from the same source. Require only the reading relevant to the step at hand. Remain true to the author's words as the framework evolves. Allow a beginning by hand, before anything is installed.
+**Constraints**: Suffice alone, with no access to the author. Serve people and AI from the same source. Require only the reading relevant to the step at hand. Remain true to the author's words as ESOI evolves. Allow a beginning with nothing but the guidance.
 
 **Workarounds**: Teaching in person, articles and talks, worked examples, and imitating an earlier application.
 
@@ -31,7 +31,7 @@
 - [ideal-adoptable-structure](../../RECORDS.md#ideal-adoptable-structure) (Ready foundation)
 
 **Parent problem ids**:
-- [prob-structure-reinvented](../../RECORDS.md#prob-structure-reinvented) (Structure reinvented)
+- [prob-structure-reinvented](../../RECORDS.md#prob-structure-reinvented) (Missing root structure)
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
@@ -39,46 +39,46 @@
 
 ### the-standard
 
-<!-- esoi-base: name=0e706d88 description=28d2e461 purpose=25b10d76 approach=96d5f5ae application_question=c05a094a out_of_scope=00300c13 measures_of_success=46ad6373 milestones=5455b646 knowledge=226d9cf1 tags=ec591713 parameters=f88af4b8 inputs=403bf132 outputs=5d4037ba effects=dd06d5e0 usage_notes=29f2fc1d problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=7d8cc6d5 authoritative_metric_id=51b8749b delegates_to=b3b286ae change_driver=59e094f3 ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a -->
+<!-- esoi-base: name=0e706d88 description=0c3090a9 purpose=25b10d76 approach=77bf960c application_question=c05a094a out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=88e906cf knowledge=5cc02610 tags=ec591713 parameters=3a15878d inputs=7d209e24 outputs=5d4037ba effects=37a49029 usage_notes=e5bad964 problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b delegates_to=b3b286ae change_driver=59e094f3 ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a -->
 
-> Chosen now: [Single reference document](#the-standardstandard-document) (it is the one selected).
+> Chosen now: [Documentation by reader need](#the-standarddocumentation-folder) (it is the one selected).
 
 **Name**: Framework guidance
 
-**Description**: A framework spreads only as far as it can be applied without its author. The author's own words are the one source: definitions, principles and the prompt of each field are quoted from them and never restated, so guidance stays true as the author refines it. Around that source, guidance is organized by what a reader needs at the moment: explanation for why, steps for how, and specification templates to fill in. A person and an AI learn from the same guidance, and either can begin by hand before anything is installed. Guidance is held to the standard it teaches: it is specified, measured by whether those who hold only the guidance apply the framework as its author would, and improved wherever one of them had to ask.
+**Description**: ESOI spreads only as far as it can be applied without its author. The author's own words are the one source of what ESOI says, so guidance stays true to them as the author refines them. A person and an AI learn from the same guidance, and either can begin with nothing but the guidance. Wherever a newcomer had to ask, the guidance improves, so a question is asked once.
 
 **Purpose**: Enable anyone to apply ESOI without its author.
 
-**Approach**: Provide the author's own words as one source, organized by what a reader needs at each step of application, and improve it wherever a reader had to ask.
+**Approach**: Convey ESOI as its author states it in a form a newcomer can act on alone, and improve that form wherever a newcomer had to ask.
 
 **Application question**: What would a newcomer read to apply ESOI to their intent alone?
 
-**Out of scope**: What the framework says; its author decides that, and this solution is how it is conveyed. It's also not verification that an application is correct, only the understanding needed to make one.
+**Out of scope**: What ESOI says; its author decides that, and this solution is how it is conveyed. It's also not verification that an application is correct, only the understanding needed to make one.
 
 **Measures of success**: The correctness with which newcomers apply ESOI from the guidance alone, for the attention they spend.
 
 **Milestones**:
-1. All of 5 simulated AI newcomers given only the guidance apply ESOI to an intent closer to how its author would, for the attention spent, than newcomers given the best available baseline guidance.
-2. All of 30 diverse simulated AI newcomers do the same.
-3. All of 5 people new to ESOI do the same with an intent of their own, and each question one of them had to ask has improved the guidance and been re-evaluated with the same person where available.
+1. The first 5 of the 30 simulated AI newcomers of tier 4 of Guidance sufficiency, each given only the guidance, apply ESOI to an intent closer to how its author would, for the attention spent, than newcomers given the best available baseline guidance.
+2. Tier 4 passes: all 30 do the same.
+3. The final tier: all of 5 people new to ESOI do the same with an intent of their own, and each question one of them had to ask has improved the guidance and been re-evaluated with the same person where available.
 
 **Knowledge**:
-- A reader comes to documentation with one of four needs, to learn, to complete a task, to understand or to look something up, and is served best when each is met by its own kind of page, so guidance is organized by those needs. *(perspective; Procida, Diataxis: A systematic approach to technical documentation)* <!-- k-the-standard-1 -->
-- The author's own words are the authority on the framework and supersede anything written about them, so guidance quotes them and restates nothing in other words. *(assumption; Chosen by the author; the Purpose section of the skill)* <!-- k-the-standard-2 -->
+- A reader comes to documentation with one of four needs, to learn, to complete a task, to understand or to look something up, and is served best when each is met by its own kind of page, so one form for every reader costs each of them reading they did not need. *(perspective; Procida, Diataxis: A systematic approach to technical documentation)* <!-- k-the-standard-1 -->
+- The author's own words are the authority on ESOI and supersede anything written about them, so guidance is generated from them where it can be and yields to them wherever it restates. *(assumption; Chosen by the author; the Purpose section of the skill)* <!-- k-the-standard-2 -->
 - Learners given the least instruction they need to begin a real task succeed sooner than those given a comprehensive manual, so guidance lets a newcomer begin by hand before reading everything. *(evidence; Carroll, The Nurnberg Funnel: Designing Minimalist Instruction for Practical Computer Skill, 1990)* <!-- k-the-standard-3 -->
 - About five people trying a thing reveal most of the obstacles everyone will meet, so guidance is tried by five newcomers before it is tried by many. *(evidence; Nielsen and Landauer, A Mathematical Model of the Finding of Usability Problems, 1993)* <!-- k-the-standard-4 -->
 
 **Tags**: [{"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Parameters**: The project folder.
+**Parameters**: The intent a newcomer would apply ESOI to, and whether the newcomer is a person or an AI.
 
-**Inputs**: The author's words on the framework, and a newcomer with an intent
+**Inputs**: The author's words on ESOI, and a newcomer with an intent
 
 **Outputs**: A newcomer able to apply ESOI alone
 
-**Effects**: Reading changes nothing. `esoi init` writes a small worked example into a new project, and `esoi docs wiki` writes pages generated from the documentation.
+**Effects**: None beyond what a newcomer goes on to specify.
 
-**Usage notes**: Read an explanation for why, then follow a how-to guide with a specification template beside it. `esoi docs check` verifies that every page sits in its category and every link resolves.
+**Usage notes**: Use when beginning to apply ESOI, and return whenever a step is unclear. A question the guidance did not answer is worth reporting, since it improves the guidance.
 
 **Problem ids**:
 - [prob-others-cannot-adopt](#prob-others-cannot-adopt) (Framework bound to its author)
@@ -97,11 +97,11 @@
 
 **Implementations**:
 - [standard-document](#the-standardstandard-document) (Single reference document)
-- [worked-example-repository](#the-standardworked-example-repository) (Worked example)
+- [worked-example-repository](#the-standardworked-example-repository) (Worked example alone)
 - [documentation-folder](#the-standarddocumentation-folder) (Documentation by reader need)
 - [guided-questionnaire](#the-standardguided-questionnaire) (Guided questions)
 
-**Selected**: [standard-document](#the-standardstandard-document) (Single reference document)
+**Selected**: [documentation-folder](#the-standarddocumentation-folder) (Documentation by reader need)
 
 **Authoritative metric id**: [metric-docs-and-templates](#metric-docs-and-templates) (Guidance sufficiency)
 
@@ -119,64 +119,67 @@
 
 ### the-standard:standard-document
 
-<!-- esoi-base: solution_id=bab5b2e1 name=58573e48 description=2f0740fc advantages=39a69c7b disadvantages=4a7e66c3 artifacts=e5184733 uses_solution_ids=1a47eac7 -->
+<!-- esoi-base: solution_id=bab5b2e1 name=58573e48 description=78f6504e advantages=39a69c7b disadvantages=e4c09f79 artifacts=d007d61c -->
 
 **Solution id**: [the-standard](#the-standard) (Framework guidance)
 
 **Name**: Single reference document
 
-**Description**: Guidance is one document that carries what a newcomer needs: the definition and the specification template of each type, quoted from the author's words and regenerated whenever they change, read from start to end before beginning.
+**Description**: Guidance is one document that holds everything a newcomer needs: each definition, each principle and the specification template of each type of specification, generated from the author's words whenever they change, and read from start to end before beginning.
 
 **Advantages**: Because it's one document, a newcomer knows when they have read everything, and an AI can be given it whole. Because it's generated from the author's words, it can't drift from them.
 
-**Disadvantages**: One document serves every reader the same, so a reader with one question reads past everything else, and it lengthens as the framework grows. It says what a specification is more than how to proceed or why.
+**Disadvantages**: One document serves every reader the same, so a reader with one question reads past everything else, and it lengthens as ESOI grows. It holds what ESOI is, and leaves the order of the work and the reasons behind it for the reader to infer.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/the_standard/interface.py::StandardDocument](interface.py)
+- [docs/reference/templates/repository-standard.md](../../../../../docs/reference/templates/repository-standard.md) | the document
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+
+### the-standard:worked-example-repository
+
+<!-- esoi-base: solution_id=bab5b2e1 name=fa3677e6 description=149fa3d3 advantages=b18ad36d disadvantages=bc6e5c42 -->
+
+**Solution id**: [the-standard](#the-standard) (Framework guidance)
+
+**Name**: Worked example alone
+
+**Description**: Guidance is a small, complete application of ESOI to a simple intent, read and copied in place of explanation: every type of specification filled in, connected and measured.
+
+**Advantages**: Because every part of the framework is seen applied, a newcomer imitates instead of interpreting, and can begin from a copy.
+
+**Disadvantages**: Readers copy the example's particulars along with its form, and one example teaches little about intents unlike it. It has to be kept true as the framework changes.
+
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+
+### the-standard:documentation-folder
+
+<!-- esoi-base: solution_id=bab5b2e1 name=fae8f171 description=8aa3263f advantages=a314e4ea disadvantages=7bf23774 artifacts=51b48cfe uses_solution_ids=1a47eac7 -->
+
+**Solution id**: [the-standard](#the-standard) (Framework guidance)
+
+**Name**: Documentation by reader need
+
+**Description**: Guidance is many short pages of four kinds, by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up. The reference holds the definitions, the principles and the specification template of each type of specification, generated from the author's words whenever they change. A newcomer begins from a small worked example written into their own project, and the how-to guides follow the author's steps.
+
+**Advantages**: Because each page answers one need, a reader opens only what the moment requires, and one page can be improved without touching the rest. Because the reference is generated, it stays true to the author's words. Because a newcomer begins from a worked example, their first specification is changed from one that works, not invented.
+
+**Disadvantages**: A newcomer has to choose where to begin and can't tell when they have read enough. Pages written by hand restate the author's ideas, and can drift from the author's words unless each is reviewed when those words change.
+
+**Artifacts**:
+- [implementations/python/esoi/understanding/the_standard/interface.py::DocumentationFolder](interface.py)
+- [docs/](../../../../../docs) | the pages, in their four kinds
+- [docs/reference/templates/](../../../../../docs/reference/templates) | the reference generated from the author's words
+- $ esoi init | writes a small worked example into a new project as a starting point
+- $ esoi docs check | verifies that every page sits in its kind and every link resolves
+- $ esoi docs wiki | writes the pages for reading outside the repository
 
 **Uses solution ids**:
 - [the-steps](the_steps/RECORDS.md#the-steps) (Application steps)
 - [skill-distribution](skill_distribution/RECORDS.md#skill-distribution) (Guidance distribution)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
-
-### the-standard:worked-example-repository
-
-<!-- esoi-base: solution_id=bab5b2e1 name=4c272744 description=5749c72c advantages=b18ad36d disadvantages=bc6e5c42 artifacts=55649200 -->
-
-**Solution id**: [the-standard](#the-standard) (Framework guidance)
-
-**Name**: Worked example
-
-**Description**: Guidance is a small, complete application of ESOI to a simple intent, which a newcomer reads and copies in place of explanation: every type of specification filled in, connected and measured.
-
-**Advantages**: Because every part of the framework is seen applied, a newcomer imitates instead of interpreting, and can begin from a copy.
-
-**Disadvantages**: Readers copy the example's particulars along with its form, and one example teaches little about intents unlike it. It has to be kept true as the framework changes.
-
-**Artifacts**:
-- $ esoi init | writes a small worked example into a new project as a starting point
-
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
-
-### the-standard:documentation-folder
-
-<!-- esoi-base: solution_id=bab5b2e1 name=fae8f171 description=84c03329 advantages=e0cd4755 disadvantages=e0ab26c8 artifacts=466ffad8 -->
-
-**Solution id**: [the-standard](#the-standard) (Framework guidance)
-
-**Name**: Documentation by reader need
-
-**Description**: Guidance is kept as many short pages in four categories by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up, with the specification templates generated from the author's words among the reference.
-
-**Advantages**: Because each page answers one need, a reader opens only what the moment requires, and one page can be improved without touching the rest. Because the templates are generated, they stay true to the author's words.
-
-**Disadvantages**: A newcomer has to choose where to begin and can't tell when they have read enough. Pages written by hand restate the author's ideas, and can drift from his words unless each is reviewed when those words change.
-
-**Artifacts**:
-- [implementations/python/esoi/understanding/the_standard/interface.py::DocumentationFolder](interface.py)
-
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### the-standard:guided-questionnaire
 
@@ -198,7 +201,7 @@
 
 ### metric-docs-and-templates
 
-<!-- esoi-base: name=3fb9ae65 purpose=a999127f record=ed7c5169 limitations=551fd71a cascading_conditionals=4071ebc4 solution_ids=bab5b2e1 command=140bedbf parent_metric_ids=954550da cascading_conditionals_instruction=6e50f1ab cascading_conditionals_rating=e1e7c31e cascading_conditionals_pass=565f988d cascading_conditionals_when=20c7fe64 expiration=64123734 -->
+<!-- esoi-base: name=3fb9ae65 purpose=a999127f record=ed7c5169 limitations=619c1e40 cascading_conditionals=4071ebc4 solution_ids=bab5b2e1 command=140bedbf parent_metric_ids=954550da cascading_conditionals_instruction=79495ede cascading_conditionals_rating=c51d56e7 cascading_conditionals_pass=0f9182f2 cascading_conditionals_when=20c7fe64 expiration=64123734 -->
 
 **Name**: Guidance sufficiency
 
@@ -206,20 +209,20 @@
 
 **Record**: The average rating of how closely each newcomer's application of ESOI matches how its author would apply it, divided by the normalized attention the newcomer spent, over all newcomers evaluated; a question a newcomer had to ask counts as attention.
 
-**Limitations**: A simulated newcomer misreads and asks differently from a person. Each rating is the judgement of the author or of a delegate, so the metric inherits what they notice. Whether an application goes on to benefit its intent is not seen.
+**Limitations**: A simulated newcomer misreads and asks differently from a person. Each rating is the judgement of ESOI's author or of a delegate, so the metric inherits what they notice. Whether an application goes on to benefit its intent is not seen.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would let a newcomer apply ESOI as its author would from the guidance alone, with as little of their attention as possible, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - form [sample=full | real=no | gate=all-pass | tier=2]
-  - **Instruction**: A check with no cost that every page of guidance sits in its category, every link between pages resolves, and everything quoted from the author's words equals what those words say now.
+  - **Instruction**: A check with no cost that everything the guidance quotes from the author's words equals what those words say now, and that every reference within the guidance leads where it says.
   - **Pass**: All pass.
   - **When**: After the idea tier passes, and whenever the guidance changes.
 - one-newcomer [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **Instruction**: One simulated AI newcomer, given only the guidance, applies ESOI to one intent, and the application is rated; the same is done with the best available baseline guidance.
-  - **Rating**: On the specification quality scale, how closely the newcomer's application matches how the framework's author would apply ESOI to the same intent. Full: The author would change nothing. Sound: The author would change only what is unlikely to affect the outcome. Partial: The author corrects something likely to affect the outcome. Slight: The author corrects most of it. Absent: The application works against the framework. An AI rates from the author's perspective where the author does not, and the author's rating overrides it.
+  - **Rating**: How closely the newcomer's application matches how ESOI's author would apply ESOI to the same intent, as a level whose number is the value: Full (1): The author would change nothing. Sound (0.75): The author would change only what is unlikely to affect the outcome. Partial (0.5): The author corrects something likely to affect the outcome. Slight (0.25): The author corrects most of it. Absent (0): The application works against the framework. An AI rates from the author's perspective where the author does not, and the author's rating overrides it. Attention is what the newcomer read and each question they had to ask, normalized against that of the newcomer given the best available baseline guidance for the same intent.
   - **Pass**: The value is above the baseline's.
   - **When**: After the form tier passes.
 - thirty-newcomers [sample=sample:30 | real=yes | gate=all-pass | tier=4]

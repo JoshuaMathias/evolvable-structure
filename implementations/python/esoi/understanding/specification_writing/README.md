@@ -9,11 +9,11 @@ Part of [ESOI library's understanding tools](../README.md)
 ## Specification writing (`specification-writing`)
 
 - Out of scope: Whether the intent is worthwhile; a mistaken intent stated exactly is well written. It's also not whether a specification is complete in form, and not a means of choosing between implementations.
-- Delegates to: structure-check, the-steps, the-standard, leaderboard
+- Delegates to: structure-check, leaderboard
 - Entry call: `esoi.run("specification-writing", '.')`
-- Selected implementation: Rate and rewrite (`rate-and-rewrite`)
+- Selected implementation: Rate, rewrite and learn from corrections (`rate-and-rewrite`)
 - Metric: Specification quality
-- Implemented by: [`implementations/python/esoi/structure/intent_registry/corrections.py`](../../structure/intent_registry/corrections.py), [`implementations/python/esoi/understanding/specification_writing/interface.py`](interface.py), [`implementations/python/esoi/understanding/specification_writing/learning.py`](learning.py)
+- Implemented by: [`implementations/python/esoi/structure/intent_registry/corrections.py`](../../structure/intent_registry/corrections.py), [`implementations/python/esoi/understanding/specification_writing/interface.py`](interface.py), [`implementations/python/esoi/understanding/specification_writing/learning.py`](learning.py), [`skill/evolvable-structure/principles/specification_lessons.md`](../../../../../skill/evolvable-structure/principles/specification_lessons.md), [`skill/evolvable-structure/principles/specification_quality.md`](../../../../../skill/evolvable-structure/principles/specification_quality.md)
 
 ### Top implementations of Specification writing
 
@@ -26,12 +26,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Rate and rewrite | `specification-writing:rate-and-rewrite` | The writer rates each specification in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Where more depends on a specification, a rater that did not write it rates it blind, then the work of a delegate who acts from it serves as a trial, and the intent owner confirms. | [`interface.py`](interface.py) | selected |
-| Template prompts alone | `specification-writing:template-questions-alone` | The writer answers the prompt of each field of the specification template, and the specification stands as written, judged by no one. | no code yet |  |
-| Check of form | `specification-writing:form-check-only` | A specification is accepted when every required field is filled, every connection resolves, and no word from a list of vague or absolute words appears. | no code yet |  |
-| Owner reads every specification | `specification-writing:owner-reads-every-record` | The intent owner reads each specification and corrects it before anything is built from it. | no code yet |  |
-| Restatement by a fresh reader | `specification-writing:fresh-reader-restatement` | A reader who holds only the specifications states what they would do from them, and the intent owner compares that statement with what they mean. | no code yet |  |
-| Learning from corrections | `specification-writing:learn-from-corrections` | Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. Whoever next writes a field of that kind is shown the intent owner's confirmed example, the nearest correction and the general lesson drawn from it, within a small budget of attention. The same pairs serve as labelled cases for raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated. | [`learning.py`](learning.py) |  |
+| Rate, rewrite and learn from corrections | `specification-writing:rate-and-rewrite` | For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated. | [`interface.py`](interface.py) | selected |
+| Owner reads and teaches | `specification-writing:owner-reads-every-record` | The intent owner reads each specification against what they mean, corrects it until precision, efficiency and clarity hold, and tells its writer the reason for each correction, so the writer brings it to the next. | no code yet |  |
 
 ## Metrics
 
@@ -44,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Ideals
 
-- Exact specification (`ideal-exact-specification`): A specification is exact when it says all its intent owner means and nothing else, in words that carry that meaning to a reader who has nothing more. Exactness is reached through correction, and a correction once understood need not be made again.
+- Exact specification (`ideal-exact-specification`): An intent reaches as far as its specification carries it: a reader with nothing more acts as the intent owner would only when the words say all that is meant and nothing else. Meaning an intent owner has once given need not be given again.
 
 ## Where to go next
 

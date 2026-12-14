@@ -8,7 +8,7 @@
 
 ### prob-records-unreadable-at-a-glance
 
-<!-- esoi-base: name=e8052eb8 description=887819f8 who_has_it=45253abb significance=3e431e10 impediment=7b33d415 constraints=602fd3f6 workarounds=95796be1 solution_ids=2b26ad7d ideal_ids=a138da57 parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=e8052eb8 description=887819f8 who_has_it=45253abb significance=3e431e10 impediment=7b33d415 constraints=6c183a11 workarounds=95796be1 solution_ids=2b26ad7d ideal_ids=a138da57 parent_problem_ids=4013cee1 -->
 
 **Name**: Specifications unreadable at a glance
 
@@ -20,7 +20,7 @@
 
 **Impediment**: The form that keeps a specification exact, complete and connected differs from the order in which a reader comes to understand, and any second account kept for readers must change whenever the specification does.
 
-**Constraints**: Say only what the specifications say, at all times. Give first what a reader needs first, and keep the whole available to one who reads on. Keep a person's own words as theirs. Stay current without a person's effort.
+**Constraints**: Say only what the specifications say, at all times. Give first what a reader needs first, and keep the whole available to one who reads on. Leave untouched whatever a person has written about the intent beside its specifications. Stay current without a person's effort.
 
 **Workarounds**: Summaries written by hand, diagrams drawn apart from the specification, walkthroughs by those who know the intent, and reading everything.
 
@@ -39,7 +39,7 @@
 
 ### ideal-glanceable-intent
 
-<!-- esoi-base: name=64a929d7 principle=46cd7811 state_description=638402d8 hints_of_measurement=70e9fd6b problem_ids=705835ca solution_ids=2b26ad7d parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=64a929d7 principle=46cd7811 state_description=638402d8 hints_of_measurement=cd7abba5 problem_ids=705835ca solution_ids=2b26ad7d parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Glanceable intent
 
@@ -47,7 +47,7 @@
 
 **State description**: I step into the entrance hall of a large building I've never visited. On the wall facing the door is a single plan: the name of the place, one line saying what it is for, and a drawing of its wings with the passages between them. Within a breath I know where I am and which wing I want. Each wing on the plan is a door I can walk through, and inside I find the same kind of plan for that wing. Once, doubting the plan, I walk a corridor to check it, and the room is where the plan said. Returning, I notice the plan was never painted on the wall. It is a window, and I have been looking at the building itself.
 
-**Hints of measurement**: The share of first-time readers who can say what an intent is, how its solutions fit together and where to go next after one screen approaches one, while differences between what a page says and what is specified stay at none.
+**Hints of measurement**: The share of first-time readers who can say what an intent is, how its solutions fit together and where to go next after a glance approaches one, while differences between what is displayed and what is specified stay at none.
 
 **Problem ids**:
 - [prob-records-unreadable-at-a-glance](#prob-records-unreadable-at-a-glance) (Specifications unreadable at a glance)
@@ -62,7 +62,7 @@
 
 ### readable-records
 
-<!-- esoi-base: name=78bf1786 description=7f090174 purpose=9c54bf6b approach=de5db0de application_question=5ce121c3 out_of_scope=f4dd2d7a measures_of_success=8019a33d milestones=f10c61fe knowledge=d4fdeac3 parameters=903ea500 inputs=c2ed4051 outputs=fd70343d effects=84400a4e usage_notes=a95fb452 problem_ids=705835ca ideal_ids=a138da57 metric_ids=4b757344 interface_name=6675f667 implementations=346b0862 selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=15f488ad change_driver=59e094f3 -->
+<!-- esoi-base: name=78bf1786 description=7f090174 purpose=9c54bf6b approach=de5db0de application_question=5ce121c3 out_of_scope=7655b95d measures_of_success=8019a33d milestones=9e2fe723 knowledge=d4fdeac3 parameters=903ea500 inputs=c2ed4051 outputs=653d6b34 effects=84400a4e usage_notes=ed760ffd problem_ids=705835ca ideal_ids=a138da57 metric_ids=4b757344 interface_name=6675f667 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=15f488ad change_driver=59e094f3 -->
 
 > Chosen now: [At a glance, full specification below](#readable-recordsat_a_glance) (it leads the metric, 2 of 4 cases).
 
@@ -76,15 +76,15 @@
 
 **Application question**: How is your intent specification displayed for people to read?
 
-**Out of scope**: Holding the specifications; a page is a view, and the source of truth stays where tools read it. It's also not where a specification is corrected, nor what a person writes about the intent in their own words, which stays theirs.
+**Out of scope**: Holding the specifications; a page is a view, and the source of truth stays where tools read it. It's also not where a specification is corrected, nor a person's own account of the intent, which is kept apart from the generated pages and left as written.
 
 **Measures of success**: The rate at which first-time readers understand an intent from its page at a glance, with every page saying only what is specified.
 
 **Milestones**:
-1. Every generated page says what its specifications say, and a page made to differ is reported, in every case tested. [met: 2026-10-26]
-2. The selected page gives what a reader needs within the first screen for every intent measured, where the best available baselines do so for none.
-3. For all of 5 simulated first-time readers, each shown one screen of a different intent, what the intent is, how its solutions fit together and where to go next are answered correctly more often from the selected page than from the best available baseline.
-4. All of 3 people reading intents that are not their own indicate the same.
+1. Every case of Page fidelity passes: each generated page says what its specifications say, and a page made to differ is reported. [met: 2026-10-26]
+2. The offline tier of Understanding at a glance passes: the selected page shows what a reader needs at first sight for every intent measured, and no other layout does so for more.
+3. Tier 4 passes: for all of 5 simulated first-time readers, each shown a different intent, what the intent is, how its solutions fit together and where to go next are answered correctly more often from the selected page than from the best available baseline.
+4. The final tier: all of 3 people, each reading three intents that are not their own, indicate the same.
 
 **Knowledge**:
 - A view generated from its source can't drift from it, where one kept by hand does, so pages are generated and never written by hand. *(perspective; One authoritative representation of every piece of knowledge: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-readable-records-1 -->
@@ -95,11 +95,11 @@
 
 **Inputs**: The specifications of one intent.
 
-**Outputs**: An overview page of the intent in each folder that holds specifications, and the form in which each field of a specification is shown.
+**Outputs**: A page of each intent that opens with what a reader needs first, and every field of a specification as text a person can read, with lists as lists and connections as links
 
 **Effects**: Writes the pages when they are generated.
 
-**Usage notes**: Run `esoi check --write-docs` after specifications change. A README.md is generated and never edited.
+**Usage notes**: Generate the pages again after specifications change. A generated page is never edited by hand.
 
 **Problem ids**:
 - [prob-records-unreadable-at-a-glance](#prob-records-unreadable-at-a-glance) (Specifications unreadable at a glance)
@@ -114,10 +114,9 @@
 **Interface name**: ReadableRecording
 
 **Implementations**:
-- [full_page](#readable-recordsfull_page) (Specification tables only)
+- [full_page](#readable-recordsfull_page) (Whole specification in order)
 - [at_a_glance](#readable-recordsat_a_glance) (At a glance, full specification below)
 - [links_page](#readable-recordslinks_page) (Compact page of links)
-- [hand-written-readme](#readable-recordshand-written-readme) (Page written by hand)
 
 **Selected**: [at_a_glance](#readable-recordsat_a_glance) (At a glance, full specification below)
 
@@ -138,17 +137,17 @@
 
 ### readable-records:full_page
 
-<!-- esoi-base: solution_id=2b26ad7d name=07d3b3d9 description=aee878b5 advantages=2d9d9e9a disadvantages=113c1154 artifacts=eac854ad -->
+<!-- esoi-base: solution_id=2b26ad7d name=827b8905 description=dba2413e advantages=2d9d9e9a disadvantages=5c97b3f2 artifacts=eac854ad -->
 
 **Solution id**: [readable-records](#readable-records) (Readable specifications)
 
-**Name**: Specification tables only
+**Name**: Whole specification in order
 
-**Description**: A page in every intent folder holds what the intent is, one paragraph on how its solutions fit together, and then every problem, ideal, solution, implementation and metric by id, in the order they are kept.
+**Description**: A page wherever an intent's specifications are kept states what the intent is and, in one paragraph, how its solutions fit together, and then gives every problem, ideal, solution, implementation and metric in full, one type after another.
 
 **Advantages**: Nothing is left out and nothing is summarized, so the page can't mislead by omission, and it is the simplest to generate.
 
-**Disadvantages**: A reader meets the whole specification before learning what the intent is. There's no diagram, and nothing shows where to go next.
+**Disadvantages**: A reader meets the whole specification before learning how to move within it. There's no diagram, and nothing shows where to go next.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/readable_records/interface.py::FullPageReadme](interface.py)
@@ -157,17 +156,17 @@
 
 ### readable-records:at_a_glance
 
-<!-- esoi-base: solution_id=2b26ad7d name=7153f4b2 description=89685fd8 advantages=8217c3a0 disadvantages=2529e12c artifacts=44b73fa1 -->
+<!-- esoi-base: solution_id=2b26ad7d name=7153f4b2 description=7e37e65b advantages=994a68d8 disadvantages=1117a925 artifacts=44b73fa1 -->
 
 **Solution id**: [readable-records](#readable-records) (Readable specifications)
 
 **Name**: At a glance, full specification below
 
-**Description**: The page opens with the intent's name, vision statement and opportunities, the paragraph on how its solutions fit together, and their diagram. Then come each solution with how it is called and its selected implementation, the problems and ideals in a line each, the metrics with their current leader, and links to the sub-intents, the parent intent and the top of the repository. Below a divider, every specification follows in full.
+**Description**: The page opens with the intent's name, vision statement and opportunities, the paragraph on how its solutions fit together, and their diagram. Then come each solution with its selected implementation and how to use it, the problems and ideals in a line each, the metrics with the implementation that leads each, and links to the sub-intents and the parent intent. Below a divider, every specification follows in full.
 
-**Advantages**: A reader learns what the intent is, how it fits together and where to go next within the first screen, and loses nothing by reading on. Everything shown comes from the specifications and the code, so nothing is kept by hand.
+**Advantages**: A reader learns what the intent is, how it fits together and where to go next at first sight, and loses nothing by reading on. Because the summary is generated with the rest, it stays current without anyone's effort.
 
-**Disadvantages**: The page is longer, since its summary repeats what is below it, and a long paragraph of solution coherence pushes the diagram past the first screen.
+**Disadvantages**: The page is longer, since its summary repeats what is below it, and a long paragraph of solution coherence pushes the diagram out of first sight.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/readable_records/interface.py::AtAGlanceReadme](interface.py)
@@ -193,22 +192,6 @@
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
-### readable-records:hand-written-readme
-
-<!-- esoi-base: solution_id=2b26ad7d name=61b8432c description=ebc69807 advantages=1b1255cb disadvantages=3cb7d74b -->
-
-**Solution id**: [readable-records](#readable-records) (Readable specifications)
-
-**Name**: Page written by hand
-
-**Description**: A person writes an account of the intent beside its specifications, in their own words and order.
-
-**Advantages**: It can say what the specifications don't, in the voice and order that suit its readers.
-
-**Disadvantages**: It repeats the specifications, so it drifts from them as they change, and nothing reports that it did. It costs a person's attention at every change.
-
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
-
 ## Metrics
 
 ### metric-readme-fidelity
@@ -229,7 +212,7 @@
 **Command**: esoi run readable_records --impl live_readme
 
 **Parent metric ids**:
-- [metric-check-dependability](../../structure/structure_check/RECORDS.md#metric-check-dependability) (Check dependability)
+- [metric-check-dependability](../../structure/structure_check/RECORDS.md#metric-check-dependability) (Verification time)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
@@ -240,29 +223,29 @@
 
 ### metric-readme-glanceability
 
-<!-- esoi-base: name=f7d07850 purpose=e5c49997 record=74cccb8f limitations=ef924009 cascading_conditionals=9b0e1a89 solution_ids=2b26ad7d command=088e264f parent_metric_ids=087b8f57 run_policy_ids=a8083038 cascading_conditionals_instruction=1a518262 cascading_conditionals_rating=7468e123 cascading_conditionals_pass=eec469c3 cascading_conditionals_when=064524ee expiration=7c69d389 -->
+<!-- esoi-base: name=f7d07850 purpose=32ac48e3 record=2bfbf87c limitations=59a92e13 cascading_conditionals=9b0e1a89 solution_ids=2b26ad7d command=088e264f parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=9ff54e42 cascading_conditionals_rating=4003109a cascading_conditionals_pass=dbccbaa4 cascading_conditionals_when=064524ee expiration=7c69d389 -->
 
 **Name**: Understanding at a glance
 
-**Purpose**: Ensures a person who opens an intent understands at a glance what it is, how its solutions fit together and where to go next, from a page that says only what is specified.
+**Purpose**: Ensures a person who opens an intent understands at a glance what it is, how its solutions fit together and where to go next.
 
-**Record**: The share of intents whose page gives a first-time reader what the intent is, how its solutions fit together and where to go next within the first screen, over all intents evaluated.
+**Record**: The average, over all intents evaluated, of how much of what an intent is, how its solutions fit together and where to go next a first-time reader gains from its page at first sight.
 
-**Limitations**: Without a reader, it checks properties that a clear page has, which can't say whether a person finds the page clear. A simulated reader reads differently from a person. The intents of other repositories are evaluated only on a machine that has them.
+**Limitations**: Without a reader, it checks properties that a clear page has, which can't say whether a person finds the page clear. A simulated reader reads differently from a person. What a reader sees at first sight depends on where and how they read, which a count of lines only approximates.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would let a person who opens an intent understand at a glance what it is, how its solutions fit together and where to go next, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - offline [sample=full | real=no | gate=competitive | tier=2]
-  - **Instruction**: For each intent folder, the generated page is checked: the vision statement, the solution coherence and the diagram end within the first screen; every solution shows how it is called and its selected implementation; every link resolves, and the page links its sub-intents and its parent; the text is finished; the page is identical when generated again; and the summary stays within its size.
-  - **Rating**: An intent passes when every check passes; the value is the share of intents passed.
-  - **Pass**: No other layout passes more intents.
+  - **Instruction**: With no reader, the generated page of each intent is checked: what the intent is, how its solutions fit together and their diagram appear before a reader scrolls; each solution names its selected implementation and how to use it; every link leads where it says, to the sub-intents and the parent among them; and the page equals what its specifications generate now.
+  - **Rating**: An intent counts as one when every check passes and as zero otherwise.
+  - **Pass**: No other layout has a higher value.
   - **When**: After the idea tier passes, and when a layout changes.
 - one-reader [sample=sample:1 | real=yes | gate=competitive | tier=3]
-  - **Instruction**: One simulated first-time reader is shown the first screen of one intent's page in each layout and asked what the intent is, how its solutions fit together and where to go next; the intent owner rates each answer.
-  - **Rating**: The intent owner rates each answer as what they would have said (1), partly so (0.5) or not so (0); a layout's value is the average over its answers.
+  - **Instruction**: One simulated first-time reader is shown, in each layout, what the page of one intent shows at first sight, and is asked what the intent is, how its solutions fit together and where to go next.
+  - **Rating**: The intent owner rates each of the three answers as what they would have said (1), partly so (0.5) or not so (0); an intent counts as the average of its three answers.
   - **Pass**: The value is above every other layout's.
   - **When**: After the offline tier passes.
 - five-readers [sample=sample:5 | real=yes | gate=competitive | tier=4]
@@ -279,7 +262,7 @@
 **Command**: esoi run readme_at_a_glance --impl at_a_glance; esoi run readme_at_a_glance --impl full_page; esoi run readme_at_a_glance --impl links_page
 
 **Parent metric ids**:
-- [metric-check-dependability](../../structure/structure_check/RECORDS.md#metric-check-dependability) (Check dependability)
+- [metric-intent-fidelity](../../RECORDS.md#metric-intent-fidelity) (Intent fidelity)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)

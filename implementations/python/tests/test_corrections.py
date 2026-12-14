@@ -81,3 +81,14 @@ def test_the_corrections_are_cases_checked_offline(spec_cfg):
     lines, ok = learning.calibrate(cfg)
     assert ok and lines[0].startswith("1 labelled case") and "no model arm was run" in lines[-1]
     assert [c["case_id"] for c in learning.cases(cfg)] == ["other/description"]
+
+
+def test_the_lessons_are_read_from_the_projects_copy_of_the_skill():
+    from pathlib import Path
+    from esoi.structure.intent_registry.registry import load_project
+    repo, _ = load_project(str(Path(__file__).resolve().parents[3]))
+    known = learning.lessons(repo)
+    lines = (repo.root / "skill" / "evolvable-structure" / learning.LESSONS_FILE).read_text(encoding="utf-8").splitlines()
+    numbered = [line for line in lines if line[:1].isdigit() and ". " in line[:5]]
+    assert numbered and all(learning.LESSON_ID.format(line.split(". ", 1)[0]) in known for line in numbered)
+    assert known[learning.LESSON_ID.format(1)] == numbered[0].split(". ", 1)[1].strip()

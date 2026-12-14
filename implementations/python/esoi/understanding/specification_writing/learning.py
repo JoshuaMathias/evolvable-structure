@@ -1,7 +1,8 @@
 """What an AI learns from the owner's corrections when it writes a specification field: the example, the correction and the lesson, within a budget.
 
 The material is data: the author's confirmed examples (records named under ``[examples]`` in ``esoi.toml``), the before and after pairs of
-``corrections.csv`` (``esoi.structure.intent_registry.corrections``) and the lessons (knowledge items of kind ``lesson`` linked to the
+``corrections.csv`` (``esoi.structure.intent_registry.corrections``) and the lessons (the numbered lessons of the skill's
+``principles/specification_lessons.md`` in the project's copy of the skill, and a project's own knowledge items of kind ``lesson`` linked to the
 specification-writing solution). ``guide`` selects, for one field of one record type, the nearest of each and keeps the text under a character budget;
 ``overview`` does the same for a whole record. Adding an example is naming its record in the configuration; adding a correction is making it.
 
@@ -22,12 +23,27 @@ EXAMPLE = 420          # characters of the author's example
 LESSON_KIND = "lesson"
 
 
+LESSONS_FILE = "principles/specification_lessons.md"   # in the project's copy of the skill: the one source of the lessons' words
+LESSON_ID = "k-specification-writing-lesson-{}"       # the id of lesson N of that file, as the corrections name it
+
+
+def skill_lessons(config: Config) -> Dict[str, str]:
+    """``{lesson id: lesson}`` of the numbered lessons in the project's copy of the skill; empty when the project keeps no copy."""
+    import re
+    from esoi.structure.intent_registry.tables import read_lines
+    from esoi.understanding.the_standard.skill_distribution.interface import skill_file
+    path = skill_file(str(config.root), LESSONS_FILE)
+    found = (re.match(r"(\d+)\. (.+)", line) for line in (read_lines(path) if path.is_file() else []))
+    return {LESSON_ID.format(hit.group(1)): hit.group(2).strip() for hit in found if hit}
+
+
 def lessons(config: Config) -> Dict[str, str]:
-    """``{knowledge id: claim}`` of the active lessons linked to the specification-writing solution."""
+    """``{lesson id: lesson}``: the lessons of the skill, then the project's own active knowledge items of kind lesson linked to the specification-writing solution."""
     from esoi.understanding.readable_records import record_knowledge
     from esoi.structure.intent_registry.tables import ids
-    return {i: row["claim"].strip() for i, row in record_knowledge.load(config).items()
-            if row.get("kind", "").strip() == LESSON_KIND and SOLUTION_ID in ids(row.get("solution_ids", "")) and row.get("status", "active") in ("", "active")}
+    own = {i: row["claim"].strip() for i, row in record_knowledge.load(config).items()
+           if row.get("kind", "").strip() == LESSON_KIND and SOLUTION_ID in ids(row.get("solution_ids", "")) and row.get("status", "active") in ("", "active")}
+    return {**skill_lessons(config), **own}
 
 
 def cut(text: str, size: int) -> str:

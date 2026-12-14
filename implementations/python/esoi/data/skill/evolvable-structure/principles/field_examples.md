@@ -168,7 +168,7 @@ _Prompt: What foundational assumed truth or value does this ideal establish? Thi
 
 > People can steer by reviewing problems, ideals, metrics and results alone, without needing to read implementations; anyone may still review or improve an implementation, and that still adds value.
 
-Lesson: An ideal's principle states a foundational truth or value descriptively. It is not a command and carries no hedge.
+Lesson: An ideal's principle states a foundational truth or value descriptively. It is not a command.
 
 </details>
 

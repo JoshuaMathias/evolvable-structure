@@ -1,10 +1,10 @@
 # Specification lessons
 
-Read this before you write or rewrite any field of a specification record, and before you propose wording to its owner. Each lesson was drawn from corrections its owner made to AI-written fields; each is followed by a before -> after pair quoted from the repository's `corrections.csv` (`esoi records corrections`). The pairs show the level of care to match, not words to copy. The lessons are also knowledge items of kind `lesson` on the `specification-writing` solution, and the writing brief shows the ones that bear on the field being written.
+Read this before you write or rewrite any field of a specification, and before you propose wording to its owner. Each lesson was drawn from corrections its owner made to AI-written fields; each is followed by a before -> after pair quoted from the repository's `corrections.csv` (`esoi records corrections`). The pairs show the level of care to match, not words to copy. The writing brief reads the lessons from this file and shows the ones that bear on the field being written.
 
 A new correction goes in the corrections data automatically when a person changes a field over earlier text (`esoi records set --by person`, `edit`, `apply`); when a pattern shows across several, add or sharpen a lesson here.
 
-1. Write at the level of the intent, in the intent owner's terms. A record says what is meant, not how the current code does it. Mechanics, tools and product names belong in an implementation's artifacts.
+1. Write at the level of the intent, in the intent owner's terms. A specification says what is meant, not how the current code does it. Mechanics, tools and product names belong in an implementation's artifacts.
    - `prob-best-alternative-unknown` description: "Most parts of a system can be done several ways (a model tier, a router, a retrieval method), and the one in use was chosen by whoever wrote it" -> "There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives."
 
 2. Who has it names people by their relation to the intent (its owners, those who rely on what it produces), not by job role.
@@ -61,7 +61,7 @@ A new correction goes in the corrections data automatically when a person change
 19. A one-liner is not a sentence count. Like a mission statement it is sometimes more than one sentence; the specification quality metric decides. Only the approach is best held to one sentence.
    - `ideal-review-by-metric` principle: "People can steer by reviewing problems, ideals, metrics and results alone, without needing to read implementations; anyone may still review or improve an implementation, and that still adds value." -> "An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric."
 
-20. Records are written as a connected set: a problem, the ideal that opposes it and the solution that addresses it name each other.
+20. Specifications are written as a connected set: a problem, the ideal that opposes it and the solution that addresses it name each other.
    - No text pair: the owner's change here is to the link columns (the ideal now names its solutions), which are ids, not words.
 
 21. Knowledge is a short list for people: one claim saying what it implies for the solution, its kind, its source.
@@ -84,3 +84,5 @@ A new correction goes in the corrections data automatically when a person change
    - `metric-specification-quality` purpose: "Ensures every specification says all its owner means and nothing else, in the fewest words a reader can act on alone." -> "Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original."
 29. The words are the author's: one filled-in template is a specification (or spec), the form is a specification template, the whole set for an intent is the intent specification. "Record" is kept for what a metric records and for recorded results. A fundamental term is put to the owner before it is adopted.
    - No text pair: a vocabulary decision, made after the library had called specifications "records" throughout.
+30. Write a specification for what should be, not for what is, and make the improvements a changed specification implies. A specification is never weakened to fit what is built today: what is too large to do now is carried as an unmet milestone or as an implementation that is still an idea, and nothing is marked met or described as existing that is not. The owner's words: "Make sure improvements implied by the spec changes, happen, and specs are written for what should be rather than what is where applicable".
+   - No pair from the corrections data: the owner stated this as a rule. A neutral illustration, a metric's purpose: "Ensures the check of a page passes on the pages written today" -> "Ensures a first-time reader understands an intent at a glance", with the tiers that need a reader kept as unmet milestones and the check the new purpose implied added in the same pass.

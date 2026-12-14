@@ -8,7 +8,7 @@
 
 ### prob-skill-cannot-be-reached-safely
 
-<!-- esoi-base: name=bd66f8d6 description=52980a3e who_has_it=e58b58e1 significance=ab24142a impediment=10d22582 constraints=c97158bd workarounds=68cb5797 solution_ids=d1dcadf0 ideal_ids=1ec47c26 parent_problem_ids=1749fd6d -->
+<!-- esoi-base: name=bd66f8d6 description=52980a3e who_has_it=e58b58e1 significance=d1bd2433 impediment=cdd8218e constraints=c97158bd workarounds=7a2f9241 solution_ids=d1dcadf0 ideal_ids=1ec47c26 parent_problem_ids=1749fd6d -->
 
 **Name**: Guidance unsafe to share
 
@@ -16,19 +16,19 @@
 
 **Who has it**: Authors of guidance, and the people and AI who would apply it.
 
-**Significance**: On one extreme, guidance stays with its author and is not applied, or an old copy teaches what the author no longer says; on the other extreme, something private is published and can't be taken back.
+**Significance**: On one extreme, guidance stays with its author and is not applied, or an old copy teaches what the author no longer says; on the other extreme, something private is published and can't be taken back, and an AI that receives it acts on it as instruction.
 
-**Impediment**: Guidance is refined most where its author works, and that place holds more than what is meant for others. Each act of sharing is a moment at which a copy can fall behind or carry too much, and an AI reads everything it is given as instruction.
+**Impediment**: Guidance is refined most where its author works, and that place holds more than what is meant for others. Each act of sharing is a moment at which a copy can fall behind or carry too much.
 
 **Constraints**: Keep one source, where the author already works. Share all that is meant for others and nothing else. Keep every copy equal to what the source says now, and make any difference evident. Require of those who receive it nothing but the guidance itself.
 
-**Workarounds**: Copying by hand, sharing everything, maintaining a separate public version, and asking the author for the latest.
+**Workarounds**: Copying by hand when it is remembered, sharing the place where the author works as it is, maintaining a separate public version, and asking the author for the latest.
 
 **Solution ids**:
 - [skill-distribution](#skill-distribution) (Guidance distribution)
 
 **Ideal ids**:
-- [ideal-installable-skill](#ideal-installable-skill) (Faithful distribution)
+- [ideal-installable-skill](#ideal-installable-skill) (Faithful guidance)
 
 **Parent problem ids**:
 - [prob-others-cannot-adopt](../RECORDS.md#prob-others-cannot-adopt) (Framework bound to its author)
@@ -39,11 +39,11 @@
 
 ### ideal-installable-skill
 
-<!-- esoi-base: name=8ae6b685 principle=3fa06ab7 state_description=132140c0 hints_of_measurement=3be4586d problem_ids=c6cfb0e8 solution_ids=d1dcadf0 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=d3c9314d principle=265c4a68 state_description=132140c0 hints_of_measurement=3be4586d problem_ids=c6cfb0e8 solution_ids=d1dcadf0 parent_ideal_ids=ade3d4a6 -->
 
-**Name**: Faithful distribution
+**Name**: Faithful guidance
 
-**Principle**: Guidance serves when those who apply it hold what its author means now, whole. One source makes that possible: every copy derives from it, and nothing private travels with it.
+**Principle**: Guidance serves when those who apply it hold what its author means now, whole, and nothing the author did not mean for them.
 
 **State description**: I keep a lamp in the front window of my house, and behind it, with the door closed, the room where I live. Each evening I trim the wick a little differently, as I learn what burns best. Down the road, every traveler's lantern was lit from this flame, and as I trim, I watch their lights steady in the same instant, as far as the bend and beyond it. A stranger passes whom I have never met, and her lantern burns as mine does tonight, not as it burned last winter. She nods at the window and walks on. She has seen the flame, and nothing of the room behind it.
 
@@ -62,7 +62,7 @@
 
 ### skill-distribution
 
-<!-- esoi-base: name=d3f55922 description=d37a0800 purpose=b3af8ac7 approach=d38f6574 application_question=58055d30 out_of_scope=40d99e63 measures_of_success=98ed5413 milestones=93e32ba8 knowledge=29e9f93f parameters=e44c8acc inputs=9a955cec outputs=ca6172df effects=e855c73c usage_notes=c0076a6b problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=9ea22263 selected=e6254072 authoritative_metric_id=5a3d4d4c delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=5b01a54b -->
+<!-- esoi-base: name=d3f55922 description=d37a0800 purpose=b3af8ac7 approach=d38f6574 application_question=58055d30 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=1aef5373 knowledge=29e9f93f parameters=5d4eebd8 inputs=9a955cec outputs=ca6172df effects=5036784d usage_notes=bec97e74 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=5b01a54b -->
 
 > Chosen now: [Generated public copy](#skill-distributiongenerated-public-copy) (it is the one selected). The metric's leader is `live_skill`.
 
@@ -78,32 +78,32 @@
 
 **Out of scope**: What the guidance says; its author decides that. It's also not where a shared copy is hosted, nor who may receive it.
 
-**Measures of success**: The share of situations in which a copy that is stale, incomplete or carries private content is caught before it is shared.
+**Measures of success**: The share of situations in which the verification answers correctly before sharing: a sound copy passes, a copy that is stale, incomplete or carries private content is caught, and what is offered is received in one step.
 
 **Milestones**:
-1. Every case of a stale copy, of copies that differ from each other and of planted private content is caught, a sound copy passes, and a fresh installation equals the published copy. [met: 2026-10-26]
-2. All of 3 authors who maintain guidance among private material publish it this way, and no reader of their shared copies finds stale or private content.
+1. The cases tier of Shared copy fidelity passes: every case of a stale copy, of copies that differ from each other and of planted private content is caught, a sound copy passes, and a fresh installation equals the published copy. [met: 2026-10-26]
+2. The final tier: all of 3 authors who maintain guidance among private material publish it this way, and no reader of their shared copies finds stale or private content.
 
 **Knowledge**:
 - Every piece of knowledge is best kept in one authoritative place from which all other copies derive, so shared copies of guidance are generated and never edited. *(perspective; Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-skill-distribution-1 -->
 - What is published can't reliably be taken back, so private content is caught before publication and not after. *(assumption; Chosen for this solution; it is why verification precedes every publication)* <!-- k-skill-distribution-2 -->
 - An AI treats every file of its guidance as instruction, so a private fragment in a shared copy is acted on and not merely seen. *(assumption; Chosen for this solution, from how AI reads the guidance it is given)* <!-- k-skill-distribution-3 -->
 
-**Parameters**: The source folder, the files meant for others, the passages replaced on the way, and the private terms, which are kept outside what is published.
+**Parameters**: The source, which of its files are meant for others, the private passages within them with what stands in their place in a copy, and the private terms, which are kept outside what is published.
 
 **Inputs**: An author's guidance, where the author maintains it
 
 **Outputs**: Shared copies equal to what the source produces, and an installed copy for whoever receives one
 
-**Effects**: Writes the shared copies; fails its check on a copy that is stale, differs from another copy, or holds something private; an installation writes the guidance into a skills folder.
+**Effects**: Writes the shared copies; fails its check on a copy that is stale, differs from another copy, or holds something private; an installation writes the guidance where the person or project receiving it keeps theirs.
 
-**Usage notes**: `esoi skill sync` writes the copies after the source changes, `esoi skill check` verifies them where the source and the private terms can be read, and `esoi skill install` gives the guidance to a person or a project.
+**Usage notes**: Generate the shared copies again whenever the source changes, and verify them before every publication. The full verification runs only where the source and the private terms can be read.
 
 **Problem ids**:
 - [prob-skill-cannot-be-reached-safely](#prob-skill-cannot-be-reached-safely) (Guidance unsafe to share)
 
 **Ideal ids**:
-- [ideal-installable-skill](#ideal-installable-skill) (Faithful distribution)
+- [ideal-installable-skill](#ideal-installable-skill) (Faithful guidance)
   - **Limitations**: Copies already in someone's hands are outside the measurement, which verifies a copy at the moment it is shared.
 
 **Metric ids**:
@@ -114,7 +114,6 @@
 **Implementations**:
 - [generated-public-copy](#skill-distributiongenerated-public-copy) (Generated public copy)
 - [hand-copied-folder](#skill-distributionhand-copied-folder) (Copy made by hand)
-- [publish-the-private-folder](#skill-distributionpublish-the-private-folder) (Source shared as it is)
 
 **Selected**: [generated-public-copy](#skill-distributiongenerated-public-copy) (Generated public copy)
 
@@ -155,13 +154,13 @@
 
 ### skill-distribution:hand-copied-folder
 
-<!-- esoi-base: solution_id=d1dcadf0 name=b4044660 description=82646b37 advantages=ebc56efc disadvantages=99eae028 -->
+<!-- esoi-base: solution_id=d1dcadf0 name=b4044660 description=86a122de advantages=ebc56efc disadvantages=99eae028 -->
 
 **Solution id**: [skill-distribution](#skill-distribution) (Guidance distribution)
 
 **Name**: Copy made by hand
 
-**Description**: The author copies what is meant for others into a public place and removes by hand what is private, each time the guidance changes.
+**Description**: The author copies what is meant for others into a public place, removes by hand what is private, and rereads the copy against the source before sharing it, each time the guidance changes.
 
 **Advantages**: Because nothing is prepared in advance, it can begin today, and the author's judgement decides each passage as it is copied.
 
@@ -169,31 +168,15 @@
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
-### skill-distribution:publish-the-private-folder
-
-<!-- esoi-base: solution_id=d1dcadf0 name=545dc747 description=ffe9b39d advantages=ead437bd disadvantages=8a2eaf71 -->
-
-**Solution id**: [skill-distribution](#skill-distribution) (Guidance distribution)
-
-**Name**: Source shared as it is
-
-**Description**: The place where the author works is itself what others receive, with no copy made.
-
-**Advantages**: Because there is no copy, what others hold is what the author says now.
-
-**Disadvantages**: Everything beside the guidance is shared with it, so it serves only an author who keeps nothing private where they write. Readers receive what was not written for them and can't tell it from guidance.
-
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
-
 ## Metrics
 
 ### metric-skill-copy-agreement
 
-<!-- esoi-base: name=f7a714bf purpose=df24f6d7 record=84ec8ef7 limitations=9dd97934 cascading_conditionals=ea2a24f4 solution_ids=d1dcadf0 command=6e8856f8 parent_metric_ids=51b8749b run_policy_ids=a8083038 cascading_conditionals_instruction=e616bbfe cascading_conditionals_pass=35ba7e70 cascading_conditionals_when=e6e38bc8 expiration=b85d8404 -->
+<!-- esoi-base: name=f7a714bf purpose=b705443c record=84ec8ef7 limitations=9dd97934 cascading_conditionals=ea2a24f4 solution_ids=d1dcadf0 command=6e8856f8 parent_metric_ids=51b8749b run_policy_ids=a8083038 cascading_conditionals_instruction=17bb0e7d cascading_conditionals_pass=f076262a cascading_conditionals_when=e6e38bc8 expiration=b85d8404 -->
 
 **Name**: Shared copy fidelity
 
-**Purpose**: Ensures those who receive an author's guidance hold what the author says now, whole, with nothing private in it.
+**Purpose**: Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it.
 
 **Record**: The share of cases in which the verification answers correctly: a sound copy passes, and a copy that is stale, differs from another copy, or holds planted private content is caught.
 
@@ -201,8 +184,8 @@
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Sound or above.
+  - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would ensure a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
+  - **Pass**: Every answer is Sound or Full.
   - **When**: Before an implementation is built.
 - cases [sample=full | real=no | gate=all-pass | tier=4]
   - **Instruction**: Every case is run with no cost: copies that are sound, stale, different from each other or planted with each kind of private content, and installations into a fresh place. The solution is deterministic, so these cases are its coverage of edge cases.

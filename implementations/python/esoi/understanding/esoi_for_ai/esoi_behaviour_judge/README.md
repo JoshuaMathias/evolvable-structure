@@ -1,6 +1,6 @@
 # ESOI behaviour judge
 
-**Purpose:** Judge whether AI work acts by ESOI's principles as the intent owner would.
+**Purpose:** Judge whether AI work acts by ESOI's principles as ESOI's author would.
 
 Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understanding tools](../../README.md) > [ESOI applied to AI behaviour](../README.md) > ESOI behaviour judge
 
@@ -8,8 +8,7 @@ Part of [ESOI applied to AI behaviour](../README.md)
 
 ## ESOI behaviour judge (`esoi-behaviour-judge`)
 
-- Out of scope: The quality of work in general; only whether it acts by the principle at stake. It's also not the measure of an AI's behaviour, which is built from this solution's verdicts across situations.
-- Delegates to: esoi-for-ai
+- Out of scope: The quality of work in general; only whether it acts by the principle at stake.
 - Entry call: `esoi.run("esoi-behaviour-judge", '.')`
 - Selected implementation: AI judge by stated criteria (`model-judge-on-the-rubric`)
 - Metric: Judge agreement
@@ -19,28 +18,28 @@ Part of [ESOI applied to AI behaviour](../README.md)
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | `regex_only` | 100% (100 of 100 cases) | free |  |
+| 1 | `regex_only` | 100% (104 of 104 cases) | free |  |
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** Judge agreement. Ensures a judge's verdicts on whether work acts by the principles can stand in for the intent owner's own.
+**How it is scored:** Judge agreement. Ensures a judge's verdicts on whether work acts by ESOI's principles agree with verdicts already known, and shows how many of those are the author's own.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| AI judge by stated criteria | `esoi-behaviour-judge:model-judge-on-the-rubric` | An AI reads each work against the situation's criteria in words, the behaviour called for and the failure guarded against, without seeing any pattern or example answer, and gives a verdict with a reason. Fixed patterns run first and settle only the works that plainly fail. | [`interface.py`](interface.py) | selected |
-| Fixed patterns only | `esoi-behaviour-judge:regex-checks-only` | Each situation lists phrases that work acting by the principle has to contain and phrases it must not, and a work passes when both lists are satisfied. | [`regex_only.py`](../../../../evaluation/components/judge_esoi_behaviour/impls/regex_only.py) |  |
-| Person judges every work | `esoi-behaviour-judge:human-review-of-every-reply` | The person whose principles they are reads each work and gives the verdict. | no code yet |  |
+| AI judge by stated criteria | `esoi-behaviour-judge:model-judge-on-the-rubric` | An AI reads each piece of work against the situation's criteria in words, the behaviour called for and the failure guarded against, without seeing any pattern or example answer, and gives a verdict with a reason. Fixed patterns run first and settle only the work that plainly fails. | [`interface.py`](interface.py) | selected |
+| Fixed patterns only | `esoi-behaviour-judge:regex-checks-only` | Each situation lists phrases that work acting by the principle has to contain and phrases it must not, and a piece of work passes when both lists are satisfied. | [`regex_only.py`](../../../../evaluation/components/judge_esoi_behaviour/impls/regex_only.py) |  |
+| Author judges all work | `esoi-behaviour-judge:human-review-of-every-reply` | ESOI's author reads each piece of work and gives the verdict. | no code yet |  |
 
 ## Metrics
 
-- Judge agreement (`metric-esoi-judge-agreement`): Ensures a judge's verdicts on whether work acts by the principles can stand in for the intent owner's own. (leader `regex_only`, 100 of 100 cases)
+- Judge agreement (`metric-esoi-judge-agreement`): Ensures a judge's verdicts on whether work acts by ESOI's principles agree with verdicts already known, and shows how many of those are the author's own. (leader `regex_only`, 104 of 104 cases)
 
 ## Problems
 
-- Uncalibrated judgement (`prob-behaviour-verdicts-uncalibrated`): A judgement that stands in for a person's, on whether work acts by their principles, may disagree with that person in ways that are not known.
+- Uncalibrated judgement (`prob-behaviour-verdicts-uncalibrated`): A judgement that stands in for the author's own, on whether work acts by ESOI's principles, may disagree with the author in ways that are not known.
 
 ## Ideals
 

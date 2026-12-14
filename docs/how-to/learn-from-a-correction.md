@@ -11,8 +11,9 @@ relevant ones when a field is written.
 3. **Name an example.** The author's confirmed examples are the records named under `[examples]` in `esoi.toml` (`records = [...]`, and `corrections = "path"` to keep
    the pairs elsewhere than beside the records). Naming a record adds it to the brief and to `docs/reference/field-examples.md` (`esoi check --write-docs`), where
    each field shows its prompt, the example, and collapsed what it replaced with its lesson.
-4. **Write the lesson.** A pattern across corrections becomes a knowledge item of kind `lesson` on the `specification-writing` solution, and the pairs that show it carry its
-   id in `lesson_id`. The skill's `principles/specification_lessons.md` lists the lessons with a pair each.
+4. **Write the lesson.** A pattern across corrections becomes a numbered lesson in the skill's `principles/specification_lessons.md`, with a pair that shows it; the brief
+   reads the lessons from the project's copy of that file, and lesson `N` has the id `k-specification-writing-lesson-N`, which the pairs that show it carry in `lesson_id`.
+   A project's own lessons are knowledge items of kind `lesson` on the `specification-writing` solution, read the same way.
 5. **Write with the brief.** `esoi.specification_brief(cfg, record_id, field="principle")` adds, for the field being written, its template prompt, the author's
    example, the nearest corrections (same type and field first) and the lesson, within a character budget. Without `field` it adds the lessons of the record's type.
 6. **Check the cases offline.** Each pair is a labelled case of the specification quality metric: a rater that does not rate the owner's text above the AI's earlier

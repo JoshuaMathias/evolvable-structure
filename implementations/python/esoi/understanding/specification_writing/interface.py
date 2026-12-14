@@ -1,7 +1,8 @@
 """The interface of Specification Writing: a Protocol declared with ``@solution``, and the arm this solution ships beside it. Importing this module runs nothing."""
-from typing import Any, Dict, Protocol, Sequence, Tuple, runtime_checkable
+from typing import Any, Dict, List, Protocol, Sequence, Tuple, runtime_checkable
 
 from esoi.runtime.implementation_selection.declare import implementation, solution
+from esoi.understanding.specification_writing import learning
 
 METRIC_ID = "metric-specification-quality"
 
@@ -53,7 +54,16 @@ def passes(config: Any, record_id: str) -> Tuple[bool, str]:
 
 @implementation("specification-writing", "rate-and-rewrite")
 class RateAndRewrite:
-    """The writer rates each record from a brief on the metric's three questions, through tier 1 of the Implementation Leaderboard."""
+    """The writer is shown what the owner's corrections teach about a field, rates each specification from a brief on the metric's three questions
+    (tier 1 of the Implementation Leaderboard) and rewrites; the corrections a person makes are the cases its raters are checked against."""
+
+    def guide(self, config: Any, kind: str, field: str) -> List[str]:
+        """What the owner's corrections teach about writing one field of one specification type: the example, the nearest correction and the lesson."""
+        return learning.guide(config, kind, field)
+
+    def calibrate(self, config: Any) -> Tuple[List[str], bool]:
+        """The offline check of raters against the owner's corrections."""
+        return learning.calibrate(config)
 
     def describe(self, project: str) -> Dict[str, Any]:
         return describe(project)

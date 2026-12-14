@@ -9,7 +9,7 @@ Part of [Framework guidance](../README.md)
 ## Application steps (`the-steps`)
 
 - Out of scope: What each specification asks for; this solution is only the order in which specifications are written and applied. It's also not a schedule: it says what comes next, not when.
-- Delegates to: the-standard, skill-distribution
+- Delegates to: the-standard
 - Entry call: `esoi.run("the-steps", '.')`
 - Selected implementation: Complete ordered steps (`esoi-steps`)
 - Metric: Steps followed
@@ -26,10 +26,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Complete ordered steps | `the-steps:esoi-steps` | Every principle of the framework is carried out by at least one step, in one order from purpose to selection by metric and on to continued improvement. The steps where a person is needed are marked, each step says how to size it to the work, a map names the step to return to for each kind of change, and the steps are applied to themselves. | [`interface.py`](interface.py) | selected |
+| Complete ordered steps | `the-steps:esoi-steps` | Every principle of the framework is carried out by at least one step, in one order from purpose to selection by metric and on to continued improvement. The steps where a person is needed are marked, each step says how to size it to the work, a map names the step to return to for each kind of change, and the steps are applied to themselves. A first pass of about an hour takes a newcomer through the whole order once, briefly, and ends in a measured choice. | [`interface.py`](interface.py) | selected |
 | Project documentation checklist | `the-steps:board-checklist` | A checklist of eighteen short items kept beside the work it documents, from purpose, audience and problems through knowledge and ideals to implementations, better alternatives and continued improvement. | no code yet |  |
-| One-hour first pass | `the-steps:one-hour-pass` | A first pass through the framework in about an hour: the overall network of an intent, one solution specified in detail, a small metric, one recorded choice, then the habits that continue from there. | no code yet |  |
-| No stated order | `the-steps:no-stated-order` | The framework's definitions and principles are given, and each person or AI applies them in the order their own judgement suggests. | no code yet |  |
 
 ## Metrics
 
@@ -37,11 +35,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- No order to follow (`prob-no-order-to-follow`): Those who apply a framework know its parts and not the order in which to apply them, so they begin with what is most familiar and omit what addresses the greatest risks.
+- No order to follow (`prob-no-order-to-follow`): Those who apply ESOI know its parts and not the order in which to apply them, so they begin with what is most familiar and omit what addresses the greatest risks.
 
 ## Ideals
 
-- Evident next step (`ideal-followable-process`): The order in which work is done shapes what it can become: what is best is defined before anything is built, and measurement continues after. An order serves when the next step is evident at every point, including the point to return to when something changes.
+- Evident next step (`ideal-followable-process`): Work proceeds well when the next step is evident at every point, including the point to return to when something changes. What is evident is done, and what has to be remembered is what gets omitted.
 
 ## Where to go next
 

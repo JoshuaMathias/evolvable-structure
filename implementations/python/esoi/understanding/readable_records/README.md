@@ -8,7 +8,7 @@ Part of [ESOI library's understanding tools](../README.md)
 
 ## Readable specifications (`readable-records`)
 
-- Out of scope: Holding the specifications; a page is a view, and the source of truth stays where tools read it. It's also not where a specification is corrected, nor what a person writes about the intent in their own words, which stays theirs.
+- Out of scope: Holding the specifications; a page is a view, and the source of truth stays where tools read it. It's also not where a specification is corrected, nor a person's own account of the intent, which is kept apart from the generated pages and left as written.
 - Delegates to: intent-registry, review-tracker, specification-correction
 - Entry call: `esoi.run("readable-records", '.')`
 - Selected implementation: At a glance, full specification below (`at_a_glance`)
@@ -30,15 +30,14 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Specification tables only | `readable-records:full_page` | A page in every intent folder holds what the intent is, one paragraph on how its solutions fit together, and then every problem, ideal, solution, implementation and metric by id, in the order they are kept. | [`interface.py`](interface.py) |  |
-| At a glance, full specification below | `readable-records:at_a_glance` | The page opens with the intent's name, vision statement and opportunities, the paragraph on how its solutions fit together, and their diagram. Then come each solution with how it is called and its selected implementation, the problems and ideals in a line each, the metrics with their current leader, and links to the sub-intents, the parent intent and the top of the repository. Below a divider, every specification follows in full. | [`interface.py`](interface.py) | selected |
+| Whole specification in order | `readable-records:full_page` | A page wherever an intent's specifications are kept states what the intent is and, in one paragraph, how its solutions fit together, and then gives every problem, ideal, solution, implementation and metric in full, one type after another. | [`interface.py`](interface.py) |  |
+| At a glance, full specification below | `readable-records:at_a_glance` | The page opens with the intent's name, vision statement and opportunities, the paragraph on how its solutions fit together, and their diagram. Then come each solution with its selected implementation and how to use it, the problems and ideals in a line each, the metrics with the implementation that leads each, and links to the sub-intents and the parent intent. Below a divider, every specification follows in full. | [`interface.py`](interface.py) | selected |
 | Compact page of links | `readable-records:links_page` | The page holds the intent's name, its vision statement and links: to each sub-intent, the parent intent, the top of the repository and each file of specifications with its count. | [`interface.py`](interface.py) |  |
-| Page written by hand | `readable-records:hand-written-readme` | A person writes an account of the intent beside its specifications, in their own words and order. | no code yet |  |
 
 ## Metrics
 
 - Page fidelity (`metric-readme-fidelity`): Ensures a generated page says exactly what its specifications say, and that a page which differs is reported. (leader `live_readme`, 10 of 10 cases)
-- Understanding at a glance (`metric-readme-glanceability`): Ensures a person who opens an intent understands at a glance what it is, how its solutions fit together and where to go next, from a page that says only what is specified. (leader `at_a_glance`, 2 of 4 cases)
+- Understanding at a glance (`metric-readme-glanceability`): Ensures a person who opens an intent understands at a glance what it is, how its solutions fit together and where to go next. (leader `at_a_glance`, 2 of 4 cases)
 
 ## Problems
 

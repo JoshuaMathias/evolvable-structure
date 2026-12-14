@@ -8,8 +8,8 @@ Part of [ESOI library's understanding tools](../README.md)
 
 ## ESOI applied to AI behaviour (`esoi-for-ai`)
 
-- Out of scope: The general ability of an AI; only whether it acts by the principles. It's also not how people learn the framework, and not the judgement of one piece of work, only of how an AI behaves across situations.
-- Delegates to: the-standard, spec-search
+- Out of scope: The general ability of an AI; only whether it acts by the principles. It's also not the judgement of one piece of work, only of how an AI behaves across situations.
+- Delegates to: esoi-behaviour-judge
 - Entry call: `esoi.run("esoi-for-ai", '.')`
 - Selected implementation: Standing instructions (`skill-as-standing-instructions`)
 - Metric: Behaviour adherence
@@ -24,12 +24,12 @@ Part of [ESOI library's understanding tools](../README.md)
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** Behaviour adherence. Ensures an AI's work acts by the intent owner's principles, in restraint as much as in action, as a result of how it was given them.
+**How it is scored:** Behaviour adherence. Ensures an AI's work acts by ESOI's principles, in restraint as much as in action, as a result of how it was given them.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
 
-- [ESOI behaviour judge](esoi_behaviour_judge/README.md) (solution with implementations): Judge whether AI work acts by ESOI's principles as the intent owner would.
+- [ESOI behaviour judge](esoi_behaviour_judge/README.md) (solution with implementations): Judge whether AI work acts by ESOI's principles as ESOI's author would.
 
 ## Diagram
 
@@ -46,22 +46,21 @@ flowchart LR
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Standing instructions | `esoi-for-ai:skill-as-standing-instructions` | The author's principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them. | [`interface.py`](interface.py) | selected |
-| Principles on request | `esoi-for-ai:skill-on-request` | The AI sees only a short description of the principles and reads them in full when it judges that a task concerns design, reuse or how it should behave; that judgement is part of what is measured. | [`skill_on_request.py`](../../../evaluation/components/behave_by_esoi/impls/skill_on_request.py) |  |
-| No principles given | `esoi-for-ai:no-skill` | The AI works from its general training and from whatever a person corrects in conversation. | [`no_skill.py`](../../../evaluation/components/behave_by_esoi/impls/no_skill.py) |  |
-| Review by perspectives | `esoi-for-ai:perspective-review` | After drafting its work, the AI has it reviewed from several named perspectives, each holding the principles with a different concern, and revises the work by what they find. | no code yet |  |
+| Standing instructions | `esoi-for-ai:skill-as-standing-instructions` | The principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them. | [`interface.py`](interface.py) | selected |
+| Principles on request | `esoi-for-ai:skill-on-request` | The AI sees only a short description of the principles and reads them in full when it judges that a task concerns design, reuse or how it should behave. | [`skill_on_request.py`](../../../evaluation/components/behave_by_esoi/impls/skill_on_request.py) |  |
+| Principles held by reviewers | `esoi-for-ai:perspective-review` | The principles are given to reviewers and not to the AI that drafts: its work is read from several named perspectives, each holding the principles with a different concern, and revised by what they find. | no code yet |  |
 
 ## Metrics
 
-- Behaviour adherence (`metric-esoi-behaviour-adherence`): Ensures an AI's work acts by the intent owner's principles, in restraint as much as in action, as a result of how it was given them. (leader `reference_good`, 52 of 52 cases)
+- Behaviour adherence (`metric-esoi-behaviour-adherence`): Ensures an AI's work acts by ESOI's principles, in restraint as much as in action, as a result of how it was given them. (leader `reference_good`, 52 of 52 cases)
 
 ## Problems
 
-- AI behaviour drifts from principles (`prob-ai-behaviour-drifts-from-principles`): An AI given an intent owner's principles applies them inconsistently in its own work, and whether a change to how it is given them made its behaviour better or worse is not known.
+- AI behaviour drifts from principles (`prob-ai-behaviour-drifts-from-principles`): An AI given ESOI's principles applies them inconsistently in its own work, and whether a change to how it is given them made its behaviour better or worse is not known.
 
 ## Ideals
 
-- Principled behaviour (`ideal-principled-behaviour`): A principle exists to the degree that it is acted on. An AI that holds an intent owner's principles acts by them where they call for action and where they call for restraint, so its work can be trusted without being read.
+- Principled behaviour (`ideal-principled-behaviour`): A principle exists to the degree that it is acted on. Work by an AI that acts by ESOI's principles, where they call for action and where they call for restraint, can be trusted without being read.
 
 ## Where to go next
 

@@ -385,7 +385,7 @@
   }
  },
  "the-standard": {
-  "default": "standard-document",
+  "default": "documentation-folder",
   "modules": {
    "documentation-folder": "esoi.understanding.the_standard.interface",
    "standard-document": "esoi.understanding.the_standard.interface"

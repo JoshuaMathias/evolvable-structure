@@ -22,7 +22,7 @@ Part of [Framework guidance](../README.md)
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** Shared copy fidelity. Ensures those who receive an author's guidance hold what the author says now, whole, with nothing private in it.
+**How it is scored:** Shared copy fidelity. Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -30,12 +30,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
 | Generated public copy | `skill-distribution:generated-public-copy` | The author lists which files of the source are meant for others and marks any private passage within them. The shared copies are generated from that list, and a verification compares each copy with what the source would generate now and searches it for private terms, paths and addresses before anything is published. The copy is packaged so that receiving it takes one step. | [`interface.py`](interface.py) | selected |
-| Copy made by hand | `skill-distribution:hand-copied-folder` | The author copies what is meant for others into a public place and removes by hand what is private, each time the guidance changes. | no code yet |  |
-| Source shared as it is | `skill-distribution:publish-the-private-folder` | The place where the author works is itself what others receive, with no copy made. | no code yet |  |
+| Copy made by hand | `skill-distribution:hand-copied-folder` | The author copies what is meant for others into a public place, removes by hand what is private, and rereads the copy against the source before sharing it, each time the guidance changes. | no code yet |  |
 
 ## Metrics
 
-- Shared copy fidelity (`metric-skill-copy-agreement`): Ensures those who receive an author's guidance hold what the author says now, whole, with nothing private in it. (leader `live_skill`, 26 of 26 cases)
+- Shared copy fidelity (`metric-skill-copy-agreement`): Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it. (leader `live_skill`, 26 of 26 cases)
 
 ## Problems
 
@@ -43,7 +42,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Ideals
 
-- Faithful distribution (`ideal-installable-skill`): Guidance serves when those who apply it hold what its author means now, whole. One source makes that possible: every copy derives from it, and nothing private travels with it.
+- Faithful guidance (`ideal-installable-skill`): Guidance serves when those who apply it hold what its author means now, whole, and nothing the author did not mean for them.
 
 ## Where to go next
 

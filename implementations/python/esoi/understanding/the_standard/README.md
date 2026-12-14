@@ -8,10 +8,10 @@ Part of [ESOI library's understanding tools](../README.md)
 
 ## Framework guidance (`the-standard`)
 
-- Out of scope: What the framework says; its author decides that, and this solution is how it is conveyed. It's also not verification that an application is correct, only the understanding needed to make one.
+- Out of scope: What ESOI says; its author decides that, and this solution is how it is conveyed. It's also not verification that an application is correct, only the understanding needed to make one.
 - Delegates to: structure-check, esoi-for-ai
 - Entry call: `esoi.run("the-standard", '.')`
-- Selected implementation: Single reference document (`standard-document`)
+- Selected implementation: Documentation by reader need (`documentation-folder`)
 - Metric: Guidance sufficiency, Application effort
 - Implemented by: [`.gitignore`](../../../../../.gitignore), [`CHANGELOG.md`](../../../../../CHANGELOG.md), [`CLAUDE.md`](../../../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../../../CONTRIBUTING.md), [`LICENSE`](../../../../../LICENSE), [`NOTICE`](../../../../../NOTICE), [`SECURITY.md`](../../../../../SECURITY.md), [`docs/assets/esoi-structure.svg`](../../../../../docs/assets/esoi-structure.svg) and 118 more
 
@@ -19,7 +19,7 @@ Part of [ESOI library's understanding tools](../README.md)
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Application effort. Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own effort as possible.
+**How it is scored:** Application effort. Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -37,6 +37,7 @@ flowchart LR
     s1["Guidance distribution<br/><i>skill-distribution</i>"]
     s2["Application steps<br/><i>the-steps</i>"]
     s1 -->|"Shared copies equal to what the source produces, and an installed copy for whoever receives one"| s0
+    s1 -->|"Shared copies equal to what the source produces, and an installed copy for whoever receives one"| s2
     s2 -->|"The next step, until the intent is specified, built, measured and its best implementation selected"| s0
 ```
 
@@ -44,9 +45,9 @@ flowchart LR
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Single reference document | `the-standard:standard-document` | Guidance is one document that carries what a newcomer needs: the definition and the specification template of each type, quoted from the author's words and regenerated whenever they change, read from start to end before beginning. | [`interface.py`](interface.py) | selected |
-| Worked example | `the-standard:worked-example-repository` | Guidance is a small, complete application of ESOI to a simple intent, which a newcomer reads and copies in place of explanation: every type of specification filled in, connected and measured. | no code yet |  |
-| Documentation by reader need | `the-standard:documentation-folder` | Guidance is kept as many short pages in four categories by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up, with the specification templates generated from the author's words among the reference. | [`interface.py`](interface.py) |  |
+| Single reference document | `the-standard:standard-document` | Guidance is one document that holds everything a newcomer needs: each definition, each principle and the specification template of each type of specification, generated from the author's words whenever they change, and read from start to end before beginning. | [`interface.py`](interface.py) |  |
+| Worked example alone | `the-standard:worked-example-repository` | Guidance is a small, complete application of ESOI to a simple intent, read and copied in place of explanation: every type of specification filled in, connected and measured. | no code yet |  |
+| Documentation by reader need | `the-standard:documentation-folder` | Guidance is many short pages of four kinds, by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up. The reference holds the definitions, the principles and the specification template of each type of specification, generated from the author's words whenever they change. A newcomer begins from a small worked example written into their own project, and the how-to guides follow the author's steps. | [`interface.py`](interface.py) | selected |
 | Guided questions | `the-standard:guided-questionnaire` | Guidance is given as questions: the prompt of each field of the specification templates is asked of a newcomer one at a time, in order, and the specifications are written from the answers. | no code yet |  |
 
 ## Metrics
@@ -55,7 +56,7 @@ flowchart LR
 
 ## Problems
 
-- Framework bound to its author (`prob-others-cannot-adopt`): A framework is applied as intended only by those its author has taught, because what is written about it does not suffice alone.
+- Framework bound to its author (`prob-others-cannot-adopt`): ESOI is applied as its author intends only by those the author has taught, because what is written about it does not suffice alone.
 
 ## Where to go next
 
