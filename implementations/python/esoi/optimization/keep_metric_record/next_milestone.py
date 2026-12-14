@@ -127,18 +127,41 @@ def act_for(config, loaded, solution: Dict[str, str], found: Milestone, today: O
             "text": text + (f": {command}" if command else "")}
 
 
+def work_folder(config, sid: str):
+    """The folder that holds a solution's ``solutions.csv`` row, where its ``milestone_work.csv`` lives beside it, or ``None``."""
+    from esoi.structure.intent_registry import rowedit
+    found = rowedit.locate(config, sid)
+    return found.folder if found is not None else None
+
+
+def work_of(config, mid: str):
+    """The logged work of a milestone id, or ``None`` when it has none or no id."""
+    from esoi.structure.intent_registry import milestone_work
+    if not mid:
+        return None
+    sid, _ = milestones.split_id(mid)
+    folder = work_folder(config, sid) if sid else None
+    return milestone_work.of(folder, mid) if folder is not None else None
+
+
+def work_fields(config, mid: str) -> Dict[str, str]:
+    work = work_of(config, mid)
+    return {"latest_work": work.latest_work if work else "", "latest_artifacts": work.latest_artifacts if work else "",
+            "latest_by": work.by if work else "", "latest_at": work.at if work else ""}
+
+
 def entry(config, loaded, solution: Dict[str, str], found: Milestone, position: int, total: int, today: Optional[datetime.date],
           tree=None, informs: bool = False) -> Dict[str, Any]:
-    """One result: the milestone as data (id first), its place in the list, and the next measurement toward it."""
+    """One result: the milestone as data (id first), its place in the list, the work last logged toward it, and the next measurement toward it."""
     sid = solution.get("solution_id", "")
     data = milestones.as_data(sid, [found])[0]
     return {**data, "solution_id": sid, "solution_name": solution.get("name", "") or sid, "position": position, "total": total, "structured": True,
             "target_text": found.target or NO_TARGET, "informs": informs, "intent_name": owning_intent_name(tree, solution) if tree is not None else "",
-            "act": act_for(config, loaded, solution, found, today)}
+            **work_fields(config, data["id"]), "act": act_for(config, loaded, solution, found, today)}
 
 
 def prose_entry(solution: Dict[str, str], tree=None, informs: bool = False) -> Optional[Dict[str, Any]]:
-    """The first unmet prose milestone of a solution not yet converted (no id, no metric)."""
+    """The first unmet prose milestone of a solution not yet converted (no id, no metric, and so no logged work either)."""
     from esoi.optimization.keep_metric_record import spec_slice
     cell = solution.get("milestones", "")
     step = spec_slice.next_milestone(cell)
@@ -148,6 +171,7 @@ def prose_entry(solution: Dict[str, str], tree=None, informs: bool = False) -> O
             "solution_id": solution.get("solution_id", ""), "solution_name": solution.get("name", "") or solution.get("solution_id", ""),
             "position": step.number, "total": len(spec_slice.parse_milestones(cell)), "structured": False, "target_text": NO_TARGET, "informs": informs,
             "intent_name": owning_intent_name(tree, solution) if tree is not None else "",
+            "latest_work": "", "latest_artifacts": "", "latest_by": "", "latest_at": "",
             "act": {"kind": "migrate", "text": "migrate it with `esoi milestones migrate` (keeps every word)"}}
 
 
@@ -281,16 +305,31 @@ def heading_of(e: Dict[str, Any], prefix: str = "Next milestone") -> str:
     return f'{prefix} ({e["position"]} of {e["total"]}) of solution "{e["solution_name"] or e["solution_id"]}"'
 
 
+def artifact_lines(cell: str) -> List[str]:
+    """The ``latest_artifacts`` cell's entries as written (``esoi.structure.intent_registry.artifacts``), in order."""
+    from esoi.structure.intent_registry import artifacts
+    return [a.text for a in artifacts.parse(cell)]
+
+
 def block(loaded, e: Dict[str, Any], heading: str, depth: int = 0) -> List[str]:
-    """One labelled block: the intent and solution it belongs to, the milestone in full, what measures it, and the next measurement."""
+    """One labelled block: the intent and solution it belongs to, the milestone in full, what measures it, the work last logged toward it (when
+    there is any), and the next measurement."""
     pad = "    " * depth
     fpad = pad + "  "
-    return [f"{pad}Intent: {e.get('intent_name') or '(its intent)'}", "", f"{pad}{heading}",
-            put(fpad, "Milestone", e["sentence"] or "(no words yet)"),
-            put(fpad, "Measured by", metric_text(loaded, e)),
-            put(fpad, "Target time", e["target"] or "none set"),
-            put(fpad, "Next measurement", e["act"]["text"]),
-            put(fpad, "Reference", reference_text(e))]
+    out = [f"{pad}Intent: {e.get('intent_name') or '(its intent)'}", "", f"{pad}{heading}",
+           put(fpad, "Milestone", e["sentence"] or "(no words yet)"),
+           put(fpad, "Measured by", metric_text(loaded, e)),
+           put(fpad, "Target time", e["target"] or "none set")]
+    if e.get("latest_work"):
+        out.append(put(fpad, "Latest work", e["latest_work"]))
+    entries = artifact_lines(e.get("latest_artifacts", ""))
+    if entries:
+        out.append(put(fpad, "Latest artifacts", entries[0]))
+        out += [f"{fpad}{' ' * FIELD_WIDTH}{a}" for a in entries[1:]]
+    if e.get("latest_work") or entries:
+        out.append(put(fpad, "Updated", ", ".join(x for x in (e.get("latest_by", ""), e.get("latest_at", "")) if x)))
+    out += [put(fpad, "Next measurement", e["act"]["text"]), put(fpad, "Reference", reference_text(e))]
+    return out
 
 
 def chain_lines(loaded, levels: List[Dict[str, Any]], depth: int) -> List[str]:
@@ -349,6 +388,52 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         for line in render(loaded, result):
             say(line)
     return 1 if result.get("error") else 0
+
+
+# ---- logging the latest work toward a milestone from the command line ---------------------------------------------------------------------------------
+
+def target_milestone_id(config, argument: str) -> Tuple[str, Optional[str]]:
+    """``(milestone id, error)`` that ``argument`` writes to for ``--work``/``--artifacts``: its own id when it already is one, else the id of
+    the next milestone the same argument would show for ``esoi next`` (a solution, an intent, or nothing for the top intent)."""
+    kind, subject, loaded = resolve(config, argument)
+    if kind == "error":
+        return "", subject
+    if kind == "milestone":
+        row, key = subject
+        found, _, structured = milestones.of_row(row)
+        if not structured or key not in [m.key for m in found]:
+            return "", f"{row.get('solution_id')} has no milestone {key!r}" + ("" if structured else " (its milestones are still prose)")
+        return milestones.milestone_id(row.get("solution_id", ""), key), None
+    if kind == "solution":
+        found = next_of(config, loaded, subject, None)
+        return (found["id"], None) if found and found.get("id") else ("", f"{subject.get('solution_id', '')} has no open structured milestone to write to")
+    result = for_intent(config, loaded, subject, None, False)
+    own = result["next"]
+    return (own[0]["id"], None) if own and own[0].get("id") else ("", "this intent's next milestone has no id yet (not structured, or none left)")
+
+
+def write_work(config, argument: str, by: str, work: Optional[str] = None, artifacts_cell: Optional[str] = None, say=print) -> int:
+    """``esoi next --work TEXT [--artifacts ENTRIES] [MILESTONE_ID]``: rewrite the latest actor's own account of the latest work toward a
+    milestone, and what it last edited or monitored toward it, whole (never appended; git keeps the history). Neither is protected by
+    ``human_written_fields``: any actor may rewrite them without ``--replace-human``."""
+    from esoi.structure.intent_registry import artifacts, milestone_work
+    mid, error = target_milestone_id(config, argument)
+    if error:
+        say(f"esoi next: {error}")
+        return 2
+    if artifacts_cell is not None:
+        bad = artifacts.unresolved(artifacts_cell, lambda p: (config.root / p).exists())
+        if bad:
+            say(f"esoi next: latest_artifacts path {bad!r} does not exist")
+            return 2
+    sid, _ = milestones.split_id(mid)
+    folder = work_folder(config, sid)
+    if folder is None:
+        say(f"esoi next: no solution {sid!r}")
+        return 2
+    milestone_work.write(folder, mid, by, work, artifacts_cell)
+    say(f"{mid}: latest work updated ({by}, {milestone_work.moment()})")
+    return 0
 
 
 # ---- setting a target completion time or a met date from the command line -----------------------------------------------------------------------------

@@ -5,7 +5,7 @@ import pytest
 
 from conftest import fill_top_intent  # noqa: F401  (the cfg fixture fills the top intent)
 from esoi.optimization.keep_metric_record import next_milestone
-from esoi.structure.intent_registry import edges, milestone_migration as migration, milestones, registry, rowedit
+from esoi.structure.intent_registry import edges, milestone_migration as migration, milestone_work, milestones, registry, rowedit
 from esoi.structure.intent_registry.milestones import MetricRef, Milestone
 from esoi.structure.intent_registry.tables import read_csv
 from esoi.structure.structure_check import check
@@ -220,3 +220,55 @@ def test_next_goes_down_to_the_lowest_solution_through_the_intents_that_implemen
         assert [l["entry"]["solution_id"] for l in next_milestone.descend(None, Loaded(), [top, sub, leaf], "s-b", None)] == ["s-d"]
     finally:
         next_milestone.next_of = original
+
+
+def test_work_writes_to_the_next_open_milestone_and_round_trips_through_its_own_table(cfg):
+    put(cfg)
+    say = []
+    assert next_milestone.write_work(cfg, "project-purpose", "ai", "Ran the harness once.",
+                                      "https://example.org/log | the run", say=say.append) == 0
+    assert "project-purpose#second" in say[0] and "ai" in say[0]
+    folder = next_milestone.work_folder(cfg, "project-purpose")
+    rows = read_csv(folder / milestone_work.FILE)
+    assert len(rows) == 1 and rows[0]["milestone_id"] == "project-purpose#second"
+    assert rows[0]["latest_work"] == "Ran the harness once." and rows[0]["latest_artifacts"] == "https://example.org/log | the run" and rows[0]["by"] == "ai"
+    loaded = registry.load(cfg)
+    found = next_milestone.next_of(cfg, loaded, next(s for s in loaded.every_solution() if s["solution_id"] == "project-purpose"))
+    assert found["latest_work"] == "Ran the harness once." and found["latest_by"] == "ai" and found["latest_at"] == rows[0]["at"]
+    lines = []
+    next_milestone.run_cli(cfg, "project-purpose", False, say=lines.append)
+    text = "\n".join(lines)
+    assert "Latest work:       Ran the harness once." in text
+    assert "Latest artifacts:  https://example.org/log | the run" in text
+    assert f"Updated:           ai, {rows[0]['at']}" in text
+    # a second write rewrites the row whole, never appending
+    next_milestone.write_work(cfg, "project-purpose#second", "person", "Ran it again.", say=SAY)
+    rows = read_csv(folder / milestone_work.FILE)
+    assert len(rows) == 1 and rows[0]["latest_work"] == "Ran it again." and rows[0]["by"] == "person"
+    assert rows[0]["latest_artifacts"] == "https://example.org/log | the run"   # --work alone leaves latest_artifacts as it was
+
+
+def test_work_refuses_an_artifact_path_that_does_not_exist(cfg):
+    put(cfg)
+    say = []
+    assert next_milestone.write_work(cfg, "project-purpose#second", "ai", None, "no/such/file.py", say=say.append) == 2
+    assert "does not exist" in say[0]
+
+
+def test_latest_work_is_never_on_the_page_and_adds_no_column_to_the_row(cfg):
+    put(cfg)
+    next_milestone.write_work(cfg, "project-purpose#second", "ai", "noted toward it", say=SAY)
+    sync.sync(cfg, lambda: registry.load(cfg), "write", say=SAY)
+    page = (cfg.structure / "RECORDS.md").read_text(encoding="utf-8")
+    assert "Latest work" not in page and "noted toward it" not in page
+    row = next(r for r in read_csv(cfg.structure / "solutions.csv") if r["solution_id"] == "project-purpose")
+    assert "latest_work" not in row and "latest_artifacts" not in row
+
+
+def test_s67_flags_a_row_whose_milestone_is_gone_and_one_with_an_unresolved_path(cfg):
+    put(cfg)
+    folder = next_milestone.work_folder(cfg, "project-purpose")
+    milestone_work.write(folder, "project-purpose#second", "ai", "ok", "no/such/file.py")
+    milestone_work.write(folder, "project-purpose#gone", "ai", "stale")
+    text = "\n".join(check.check(cfg))
+    assert "S67" in text and "does not exist" in text and "project-purpose#gone" in text and "removed" in text

@@ -43,7 +43,7 @@ KINDS = ("tree", *FILE_KINDS, "git", "env", "chain")
 STORE = "groups.json"
 VERSION = 1
 RECORD_NAMES = {"intent.csv", "problems.csv", "ideals.csv", "solutions.csv", "implementations.csv", "metrics.csv", "components.csv",
-                "waivers.csv", "principles.csv", "knowledge.csv", "circumstances.csv"}
+                "waivers.csv", "principles.csv", "knowledge.csv", "circumstances.csv", "milestone_work.csv"}
 DATA_SUFFIXES = {".csv", ".json", ".jsonl", ".tsv", ".log", ".yaml", ".yml", ".lock"}
 CONFIG_NAMES = {"esoi.toml", "pyproject.toml"}
 LIBRARY_FOLDERS = ("structure/structure_check", "structure/intent_registry")   # the check's own source, under the esoi package

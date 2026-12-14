@@ -62,6 +62,8 @@ def run_next(config, args: argparse.Namespace) -> int:
     for name, value in (("target", args.target), ("met", args.met)):
         if value:
             return next_milestone.set_field(config, value[0], name, value[1] if name != "met" or len(value) > 1 else "", args.by, args.replace_human)
+    if args.work is not None or args.artifacts is not None:
+        return next_milestone.write_work(config, args.subject, args.by, args.work, args.artifacts)
     return next_milestone.run_cli(config, args.subject, args.json, args.all)
 
 
@@ -146,7 +148,9 @@ next | | the next milestone to work on for a solution, an intent or a milestone 
     --all | action=store_true | for an intent: every solution's next milestone, earliest target completion time first
     --target | nargs=2 default=None metavar=MILESTONE_ID,DATE | set a milestone's target completion time (a date or YYYY-MM-DDTHH:MM; an empty text clears it)
     --met | nargs=2 default=None metavar=MILESTONE_ID,DATE | record a milestone as met on this date
-    --by | choices=person,ai default=person | with --target or --met: who made the change (a field a person wrote is refused to an AI unless --replace-human)
+    --work | default=None metavar=TEXT | rewrite the latest actor's own account of the latest work toward SUBJECT's milestone (a milestone id, or the next milestone SUBJECT would show), stamped with --by and the current time; never protected by human_written_fields
+    --artifacts | default=None metavar=ENTRIES | rewrite what was last edited or monitored toward that milestone, in the artifacts format (entries joined by ;, each `reference` or `reference | note`)
+    --by | choices=person,ai default=person | with --target, --met, --work or --artifacts: who made the change (a field a person wrote is refused to an AI unless --replace-human)
     --replace-human | action=store_true | with --by ai: replace a milestones cell a person wrote
 evidence | | public evidence: list, grade or rank what others measured, never counted as a result
     action | nargs=? default=list choices=list,grade,rank,table |

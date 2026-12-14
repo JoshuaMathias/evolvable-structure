@@ -18,6 +18,8 @@ This page is the format of the structured milestones, the commands that read and
 | Archived | The date its end condition occurred. An archived milestone is no longer a priority. |
 | Target completion time | Optional. The planned completion, a date or a date and minute. Other milestones may depend on it. It is not an end condition: a missed target usually leaves the milestone a priority. |
 | Next measurement | Derived, never stored: the first tier of the milestone's metric (up to the tier named) with no passing recorded result, and the command that runs it; or, when the selected implementation is a sub-intent, that it is carried out through that intent. |
+| Latest work | The latest actor's own account, in its own words, of the latest work toward the milestone. Rewritten whole by each actor that works toward it, never appended; git keeps the history. |
+| Latest artifacts | What the latest actor last edited or monitored toward the milestone, in exactly the `artifacts` field's format. Rewritten whole alongside Latest work. |
 | Task | Work toward a milestone, kept in another system. ESOI stores none. |
 
 ## The format
@@ -60,6 +62,7 @@ A cell such as `1. Text [met: 2026-10-26] 2. Text. Met: Not yet.` is still read 
 esoi next [SOLUTION | INTENT | MILESTONE_ID] [--json] [--all]
 esoi next --target MILESTONE_ID DATE [--by person|ai] [--replace-human]
 esoi next --met MILESTONE_ID DATE
+esoi next --work TEXT [--artifacts ENTRIES] [MILESTONE_ID] [--by person|ai]
 esoi milestones migrate [--apply]
 ```
 
@@ -96,9 +99,37 @@ alongside it, so the id is never printed bare. A task in another system (an issu
 
 **`esoi milestones migrate`** converts every prose cell, a dry run unless `--apply`. It splits the numbering, moves `[met: DATE]`, `Met: DATE` and `Met: Not yet` into `met`, reads `Tier N of <metric name> passes`, `Tier N passes`, `The final tier` and `The <stage> tier of <metric name> passes` into `metric`, makes a key from the first words of each sentence, and changes no word of any sentence. It prints each cell it could not parse (and leaves that cell alone) and each metric or tier it could not find (the milestone is converted without it).
 
+## Logged work
+
+Each milestone also carries what the latest actor (a person or an AI) last did toward it: **Latest work** (free-form, the actor's own words) and
+**Latest artifacts** (what it last edited or monitored, joined by `;`, each a reference or `reference | note`, exactly the `artifacts` field's format;
+`esoi.structure.intent_registry.artifacts`). Every actor that works toward a milestone rewrites both, whole, at the end of its work; neither is appended
+(git keeps the history), and neither needs `--replace-human`, since any actor may rewrite an account of its own latest work.
+
+This is kept in `milestone_work.csv`, one such table beside each `solutions.csv` (one row per milestone id, columns `milestone_id`, `latest_work`,
+`latest_artifacts`, `by`, `at`), not as more columns of the milestone itself. A milestone's specification (its sentence, metric and tier) is the stable
+part other things depend on; what was last done toward it changes with every piece of work, so keeping it in the row would mark the row's ratings and
+results stale and churn the generated pages on every log, for something that is state about work, like a recorded result, not specification.
+
+`esoi next --work "TEXT" [--artifacts "a | note; b"] [MILESTONE_ID]` writes it: `MILESTONE_ID` defaults to the next milestone the same arguments
+(a solution, an intent, or nothing for the top intent) would show for plain `esoi next`; `--work` and `--artifacts` may be given alone, and each rewrites
+only its own field. `--by` (default `person`) and the current date and minute are stamped automatically. `esoi next` then shows, after Target time:
+
+```
+  Latest work:       <text, as written>        (the line is left out when empty)
+  Latest artifacts:  <first entry>
+                     <each further entry on its own line, aligned under it>
+  Updated:           <who>, <date and minute>
+```
+
 ## The checks
 
 Rule S66 reads a structured cell: keys unique in the solution, every key with its sentence, `met`, `target` and `archived` as dates, each named metric a metric record that is linked to the solution or reachable from its authoritative metric (through `parent_metric_ids` or `measures_metric_ids`), and each named tier one its metric's cascade has. A solution with no milestones is reported by the template's own rule, as before.
+
+Rule S67 is the only check that reads `milestone_work.csv` (it is excluded from every other rule and from the generated pages, so logging work never makes
+a result or a page out of date): each row's `milestone_id` still names a milestone that exists and is open (one that was removed, archived, or never
+existed, is reported for removal), and `latest_artifacts` parses and resolves by the same artifact rules as any other artifacts field (a path entry that
+does not exist is a finding; a URL or a command entry is always allowed, since neither is a repository path).
 
 ## How a task refers to a milestone
 
@@ -107,6 +138,8 @@ A task in another system stores the milestone id (`template-sync#tier-passes-rea
 ## Through a remote adapter
 
 `esoi remote` passes a structured `milestones` cell as a **list of dicts in priority order**, each `{"key", "metrics": [{"metric_id", "tier", "value"}], "met", "target", "archived"}`, with each `metric_id` translated through the id map like any link; the adapter maps each to the other system's milestone and keeps the key (the milestone id is `<solution id>#<key>`). The owner's words pass as the two edge columns, each a dict from key to text (`milestones_sentence`, `milestones_end_condition`). An adapter that wants one object per milestone zips the list with the two dicts by key. A pull hands the same list back and the cell is written in its fixed form. A prose cell passes as text, as before. The merge is per column, so a change to a sentence on one side and a change of `met` on the other do not collide only when the adapter holds them as separate columns; an adapter that holds `milestones` whole decides the merge of the list itself. `authors` (`person` or `ai`) applies to the `milestones` field as a whole.
+
+Logged work passes as its own item, keyed by milestone id (`esoi.structure.intent_registry.milestone_work.to_remote`): `{"latest_work", "latest_artifacts", "by", "at"}` per id, never merged into the milestone dict above. It maps to and from whatever the other system holds as its own notes or updates on the goal a milestone maps to (`docs/explanation/esoi-in-quest.md`'s goal updates, for example), not to the goal's own description or fields.
 
 ## Names in the author's own product
 
