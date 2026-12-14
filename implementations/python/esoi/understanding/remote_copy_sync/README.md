@@ -1,6 +1,6 @@
 # Remote Copy Sync
 
-**Purpose:** Keep the records of one intent in step, both ways, with a copy that people edit in another system.
+**Purpose:** Let people correct an intent specification in the system where they already work.
 
 Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Remote Copy Sync
 
@@ -8,34 +8,34 @@ Part of [ESOI library's understanding tools](../README.md)
 
 ## Remote Copy Sync (`remote-copy-sync`)
 
-- Out of scope: Holding the records, which stay in the CSV files for code to read; any one outside system, whose adapter belongs to the application that uses it; choosing between two people's conflicting edits.
+- Out of scope: Deciding between two people's conflicting corrections; both are shown and a person decides. It's also not the connection to any particular system, which belongs to whoever uses that system.
 - Delegates to: intent-registry, review-tracker
 - Entry call: `esoi.run("remote-copy-sync", '.')`
-- Selected implementation: Sync through an adapter (`adapter_sync`)
-- Metric: Remote sync fidelity
+- Selected implementation: Two-way sync through an adapter (`adapter_sync`)
+- Metric: Sync fidelity
 - Implemented by: [`implementations/python/esoi/understanding/remote_copy_sync/interface.py`](interface.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_adapter.py`](remote_adapter.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_commands.py`](remote_commands.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_sync.py`](remote_sync.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_values.py`](remote_values.py), [`implementations/python/esoi/understanding/review_tracker/field_merge.py`](../review_tracker/field_merge.py)
 
 ### Top implementations of Remote Copy Sync
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Remote sync fidelity. Measures whether an edit made in the remote copy and a change made here both reach the other side whole, and whether a conflict or a lost map of ids loses either text.
+**How it is scored:** Sync fidelity. Ensures a correction made in either copy of an intent's specification reaches the other whole, and that no text either side wrote is lost.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Sync through an adapter | `remote-copy-sync:adapter_sync` | `esoi remote status/pull/push/sync` keeps the records of one intent in step, both ways, with a copy another system holds and people edit, through an adapter the repository names in `[remote]` of esoi.toml (a `module:factory` and its options). The library holds the stages: match records by a map of local and remote ids, merge per field against the last sync, translate link columns through the map, create and delete (a deletion is a dry run unless `--delete`). A folder adapter, which keeps the copy in one JSON file, is the worked example and the test double and no adapter for a product lives in the library. The remote's edit wins a conflict by default, and the local text is kept in a conflicts report. | [`interface.py`](interface.py) | selected |
-| One-way export | `remote-copy-sync:export_only` | The repository writes a read-only copy of its records to the other system on each change; people comment there and a person applies what they say by hand. | no code yet |  |
+| Two-way sync through an adapter | `remote-copy-sync:adapter_sync` | The specifications of one intent are kept in step, both ways, with a copy in another system that people edit. Each specification is matched with its copy through a kept map of identifiers, each field is merged against what both sides held at the last sync, connections between specifications are translated through the map, and a specification added on either side is created on the other; a removal is only reported unless it is asked for. When the same field changed on both sides, the other system's text takes effect by default and the local text is kept in a report of conflicts. Everything particular to the other system is behind an adapter that the repository names in its configuration, and an adapter that keeps the copy in a file serves as the worked example. | [`interface.py`](interface.py) | selected |
+| One-way export | `remote-copy-sync:export_only` | A copy of the specifications that can only be read is written to the other system at each change. People read and comment there, and a person applies what the comments say to the specifications. | no code yet |  |
 
 ## Metrics
 
-- Remote sync fidelity (`metric-remote-sync-fidelity`): Measures whether an edit made in the remote copy and a change made here both reach the other side whole, and whether a conflict or a lost map of ids loses either text.
+- Sync fidelity (`metric-remote-sync-fidelity`): Ensures a correction made in either copy of an intent's specification reaches the other whole, and that no text either side wrote is lost.
 
 ## Problems
 
-- A remote copy of the records drifts (`prob-remote-copy-drifts`): A copy of an intent's records that people edit in another system drifts from the repository: edits made there do not reach the records, and changes made here overwrite them, so two versions of one intent are kept and reconciled by hand.
+- Copies of an intent drift apart (`prob-remote-copy-drifts`): An intent's specification is read and corrected in more than one system, and the copies drift apart: a correction made in one doesn't reach the others, or a later change from elsewhere overwrites it.
 
 ## Where to go next
 
