@@ -69,6 +69,7 @@ Why it is built this way. Start with the idea, then the pieces.
 - [Intents and the five specification types](explanation/intent-types.md): an intent as the container; problems, ideals,
   solutions, implementations and metrics.
 - [How the records connect](explanation/how-they-connect.md)
+- [ESOI in Quest](explanation/esoi-in-quest.md): how a quest maps to an intent, why tasks stay in Quest, and how the two are kept in step.
 - [Edit the records where you work](explanation/edit-the-records-where-you-work.md): where the records are, editing `RECORDS.md` on GitHub, what `esoi records apply` and `esoi check` then do, and keeping a copy in another system in step.
 - [A problem says what is true; an ideal says the state you want](explanation/a-problem-says-what-is-true.md): no overstated absolutes or strawmen in problems; absolutes belong in ideals, which describe a state, never a means.
 - [Intents and sub-intents](explanation/intents-and-sub-intents.md): the hierarchy, and the legacy two-level layout.
