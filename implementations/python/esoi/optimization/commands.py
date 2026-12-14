@@ -140,7 +140,7 @@ leaderboard | | rank implementations
 cascade | | the stages of a costly metric, what each implementation reached, and what to run next
     solution | nargs=? default= |
     --strict | action=store_true | exit 1 when the cascade chooses another implementation than `selected`
-next | | the next milestone to work on for a solution, an intent or a milestone id, and the next act toward it (computed, never stored; a task in another system carries the milestone id)
+next | | the next milestone to work on for a solution, an intent or a milestone id, and the next measurement toward it (computed, never stored; a task in another system carries the milestone id)
     subject | nargs=? default= | a solution id, an intent id or a milestone id (<solution id>#<key>); none means the top intent
     --json | action=store_true | the same as data, with the milestone id
     --all | action=store_true | for an intent: every solution's next milestone, earliest target completion time first

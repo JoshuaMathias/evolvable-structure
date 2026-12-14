@@ -1,15 +1,23 @@
-"""``esoi next [SOLUTION | INTENT | MILESTONE_ID]``: the next milestone to work on and the next act toward it. A view computed on read; nothing here is stored.
+"""``esoi next [SOLUTION | INTENT | MILESTONE_ID]``: the next milestone to work on and the next measurement toward it. A view computed on read; nothing here is
+stored.
 
-* A solution: its first milestone that is neither met nor archived (the list is in priority order), and the next act toward it.
-* An intent: first the next milestone of the solution it implements in its parent intent (the containing solution, when it has one), which informs which of the
-  intent's own milestones come first; then the next milestone of each of the intent's own solutions, earliest target completion time first (a milestone with
-  no target time follows those with one, in the solutions' listed order). With ``all_solutions`` every solution's is listed; otherwise only the first.
-* No argument: the top intent. A milestone id (``<solution id>#<key>``): that milestone and its next act, met or not.
+* A solution: its first milestone that is neither met nor archived (the list is in priority order), and the next measurement toward it.
+* An intent: first the next milestone of the solution it implements in its parent intent (the containing solution, when it has one), labelled "Informs
+  priorities" because it informs which of the intent's own milestones come first; then the next milestone of each of the intent's own solutions, earliest
+  target completion time first (a milestone with no target time follows those with one, in the solutions' listed order). With ``all_solutions`` every
+  solution's is listed; otherwise only the first.
+* No argument: the top intent. A milestone id (``<solution id>#<key>``): that milestone and its next measurement, met or not.
 
-The next act toward a milestone that names a tier of a metric is the first tier of that metric's cascade, up to the named tier, that the selected implementation has no
-passing recorded result for (the walk ``esoi cascade`` and ``esoi.optimization.leaderboard.tiers`` make), with the command that records it when the metric has one.
-A task in another system carries the milestone id and nothing else; ESOI stores no task. Prose milestones (not yet converted by ``esoi milestones migrate``) have
-no id and no metric, so their act is to convert them.
+Whichever of these a block shows, when its solution's selected implementation is itself a sub-intent (an intent that implements the solution), the chain
+descends into that sub-intent and shows its own next milestone the same way, indented one level further, down to a solution whose next measurement is
+concrete (a tier with a command, or a translation to make): see ``descend``.
+
+The next measurement toward a milestone that names a tier of a metric is the first tier of that metric's cascade, up to the named tier, that the selected
+implementation has no passing recorded result for (the walk ``esoi cascade`` and ``esoi.optimization.leaderboard.tiers`` make), with the command that
+records it when the metric has one. A task in another system carries the milestone id and nothing else; ESOI stores no task. Prose milestones (not yet
+converted by ``esoi milestones migrate``) have no id and no metric, so their act is to convert them.
+
+``run_cli`` prints one labelled, indented block per level of the chain (``render``); ``--json`` gives the same data, nested, with names and ids.
 """
 from __future__ import annotations
 
@@ -22,6 +30,7 @@ from esoi.structure.intent_registry import milestones
 from esoi.structure.intent_registry.milestones import Milestone
 
 NO_TARGET = "no target completion time yet"
+FIELD_WIDTH = 19   # every label, with its colon, padded to this width before the value ("Next measurement:" is the longest)
 
 
 def moment(text: str) -> str:
@@ -29,85 +38,120 @@ def moment(text: str) -> str:
     return text if "T" in text else f"{text}T00:00"
 
 
-def act_for_tier(config, loaded, sid: str, metric: Dict[str, str], ref: milestones.MetricRef, today: Optional[datetime.date]) -> Dict[str, Any]:
-    """The act toward a tier of one metric: the first tier (up to the named one) with no passing result for the selected implementation."""
+def owning_intent_name(tree, solution: Dict[str, str]) -> str:
+    """The name of the intent a solution belongs to (``tree`` is ``intents.discover``'s result), or its id when the intent is not found."""
+    iid = solution.get("intent_id", "")
+    hit = next((i for i in tree if i.intent_id == iid), None) if tree else None
+    return (hit.row.get("name", "") if hit else "") or iid or "(its intent)"
+
+
+def chosen_sub_intent(config, solution: Dict[str, str]):
+    """The sub-intent (an intent whose ``implements`` names this solution) that the solution's ``selected`` cell names, or ``None`` when its selected
+    implementation is not one."""
+    from esoi.structure.intent_registry import intents
+    selected = (solution.get("selected") or "").strip().rsplit(":", 1)[-1]
+    if not selected:
+        return None
+    sid = solution.get("solution_id", "")
+    return next((i for i in sub_intents_of(intents.discover(config), sid) if i.intent_id == selected), None)
+
+
+def act_for_tier(config, loaded, solution: Dict[str, str], metric: Dict[str, str], ref: milestones.MetricRef, today: Optional[datetime.date]) -> Dict[str, Any]:
+    """The next measurement toward a tier of one metric: the first tier (up to the named one) with no passing result for the selected implementation."""
     from esoi.optimization.leaderboard import cascade_report, tiers
     from esoi.optimization.leaderboard.cascade_stages import load_stages
+    sid = solution.get("solution_id", "")
     mid = metric.get("metric_id", "")
+    name = metric.get("name", "") or mid
     stages, errors = load_stages(config, metric)
     if errors or not stages:
-        return {"kind": "describe", "metric_id": mid, "text": f"{mid} has no readable cascading conditionals ({errors[0] if errors else 'none written'}): write its tiers first"}
+        return {"kind": "describe", "metric_id": mid, "metric_name": name,
+                "text": f"{name} has no readable cascading conditionals ({errors[0] if errors else 'none written'}): write its tiers first"}
     cascade = tiers.cascade_of(config, loaded, sid, metric, stages, today)
     component, arm = cascade_report.metric_arm(config, loaded, metric, [sid])
     status = tiers.status_of(cascade, arm) if arm else tiers.TierStatus("", mid)
     wanted = tiers.number(ref.at)
-    for name, tier, how in status.stages:
+    for stage_name, tier, how in status.stages:
         if tier is not None and tier <= wanted and not how.startswith("passed"):
-            stage = next(s for s in stages if s.name == name)
-            act: Dict[str, Any] = {"kind": "run", "metric_id": mid, "tier": tiers.label(tier).lower(), "stage": name, "implementation": arm, "why": how}
+            stage = next(s for s in stages if s.name == stage_name)
+            label = tiers.label(tier)
+            act: Dict[str, Any] = {"kind": "run", "metric_id": mid, "metric_name": name, "tier": label.lower(), "stage": stage_name, "implementation": arm}
             if stage.idea:
-                act.update(kind="rate", text=f"tier {tiers.label(tier)} of {mid} ({name}) has no passing rating: the intent owner rates the specification ({how})")
+                act.update(kind="rate", text=f"tier {label} ({stage_name}) of {name}: the intent owner rates the specification")
             elif component and arm and not stage.unrun:
                 command = cascade_report.run_command(component, arm, stage)
-                act.update(command=command, text=f"tier {tiers.label(tier)} of {mid} ({name}) has no passing result for {arm} ({how}): {command}")
+                act.update(command=command, text=f"tier {label} ({stage_name}) of {name}: {command}")
             else:
-                act.update(text=f"tier {tiers.label(tier)} of {mid} ({name}) is not passed ({how}); no command records it")
+                act.update(text=f"tier {label} ({stage_name}) of {name}: not yet run; no command records it")
             return act
     if not arm:
-        return {"kind": "describe", "metric_id": mid, "text": f"{mid} names no implementation to measure yet: add an implementation and its command"}
-    return {"kind": "mark-met", "metric_id": mid, "tier": ref.at,
-            "text": f"every tier of {mid} up to {ref.at} passes for {arm}: record the milestone as met (`esoi next --met MILESTONE_ID DATE`)"}
+        sub = chosen_sub_intent(config, solution)
+        if sub is not None:
+            iname = sub.row.get("name", "") or sub.intent_id
+            return {"kind": "sub-intent", "metric_id": mid, "metric_name": name, "intent_id": sub.intent_id, "intent_name": iname,
+                    "text": f"carried out through intent {iname}"}
+        return {"kind": "describe", "metric_id": mid, "metric_name": name,
+                "text": f"{name} names no implementation to measure yet: add an implementation and its command"}
+    return {"kind": "mark-met", "metric_id": mid, "metric_name": name, "tier": ref.at,
+            "text": "none left to run; record the milestone as met (`esoi next --met MILESTONE_ID DATE`)"}
 
 
 def act_for(config, loaded, solution: Dict[str, str], found: Milestone, today: Optional[datetime.date]) -> Dict[str, Any]:
-    """The next act toward one structured milestone."""
+    """The next measurement toward one structured milestone."""
     by_id = {m.get("metric_id", ""): m for m in loaded.metrics}
-    sid = solution.get("solution_id", "")
     if not found.metrics:
-        return {"kind": "translate", "text": "no metric is named yet: an AI or the owner translates the sentence into a metric and tier "
-                                              "(`esoi records set SOLUTION milestones ...`, then `milestones` lists `metric=<id>@tier-<N>`)"}
+        return {"kind": "translate", "text": "none yet (the milestone names no metric)"}
     for ref in found.metrics:
         metric = by_id.get(ref.metric_id)
         if metric is None:
-            return {"kind": "describe", "metric_id": ref.metric_id, "text": f"metric {ref.metric_id} is not a metric record"}
+            return {"kind": "describe", "metric_id": ref.metric_id, "metric_name": ref.metric_id, "text": f"{ref.metric_id} is not a metric record"}
         if ref.kind == "tier":
             try:
-                return act_for_tier(config, loaded, sid, metric, ref, today)
+                return act_for_tier(config, loaded, solution, metric, ref, today)
             except (ValueError, OSError) as exc:
-                return {"kind": "describe", "metric_id": ref.metric_id, "text": f"the cascade of {ref.metric_id} cannot be read: {exc}"}
+                name = metric.get("name", "") or ref.metric_id
+                return {"kind": "describe", "metric_id": ref.metric_id, "metric_name": name, "text": f"the cascade of {name} cannot be read: {exc}"}
     ref = found.metrics[0]
-    command = by_id[ref.metric_id].get("command", "")
-    text = f"measure {ref.metric_id}" + (f" and compare with {ref.at}" if ref.kind == "value" else " and say which tier or value this milestone stands for")
-    return {"kind": "measure", "metric_id": ref.metric_id, **({"command": command} if command else {}), "text": text + (f": {command}" if command else "")}
+    metric = by_id[ref.metric_id]
+    name = metric.get("name", "") or ref.metric_id
+    command = metric.get("command", "")
+    text = name + (f": compare with {ref.at}" if ref.kind == "value" else ": say which tier or value this milestone stands for")
+    return {"kind": "measure", "metric_id": ref.metric_id, "metric_name": name, **({"command": command} if command else {}),
+            "text": text + (f": {command}" if command else "")}
 
 
-def entry(config, loaded, solution: Dict[str, str], found: Milestone, position: int, today: Optional[datetime.date], informs: bool = False) -> Dict[str, Any]:
-    """One result: the milestone as data (id first), its place in the list, and its next act."""
+def entry(config, loaded, solution: Dict[str, str], found: Milestone, position: int, total: int, today: Optional[datetime.date],
+          tree=None, informs: bool = False) -> Dict[str, Any]:
+    """One result: the milestone as data (id first), its place in the list, and the next measurement toward it."""
     sid = solution.get("solution_id", "")
     data = milestones.as_data(sid, [found])[0]
-    return {**data, "solution_id": sid, "solution_name": solution.get("name", ""), "position": position, "structured": True,
-            "target_text": found.target or NO_TARGET, "informs": informs, "act": act_for(config, loaded, solution, found, today)}
+    return {**data, "solution_id": sid, "solution_name": solution.get("name", "") or sid, "position": position, "total": total, "structured": True,
+            "target_text": found.target or NO_TARGET, "informs": informs, "intent_name": owning_intent_name(tree, solution) if tree is not None else "",
+            "act": act_for(config, loaded, solution, found, today)}
 
 
-def prose_entry(solution: Dict[str, str], informs: bool = False) -> Optional[Dict[str, Any]]:
+def prose_entry(solution: Dict[str, str], tree=None, informs: bool = False) -> Optional[Dict[str, Any]]:
     """The first unmet prose milestone of a solution not yet converted (no id, no metric)."""
     from esoi.optimization.keep_metric_record import spec_slice
-    step = spec_slice.next_milestone(solution.get("milestones", ""))
+    cell = solution.get("milestones", "")
+    step = spec_slice.next_milestone(cell)
     if step is None:
         return None
-    return {"id": "", "key": "", "sentence": step.text, "metrics": [], "met": "", "end_condition": "", "target": "", "archived": "", "solution_id": solution.get("solution_id", ""),
-            "solution_name": solution.get("name", ""), "position": step.number, "structured": False, "target_text": NO_TARGET, "informs": informs,
-            "act": {"kind": "migrate", "text": "this milestone is still prose, so it has no id, metric or target time: `esoi milestones migrate` converts it without changing its words"}}
+    return {"id": "", "key": "", "sentence": step.text, "metrics": [], "met": "", "end_condition": "", "target": "", "archived": "",
+            "solution_id": solution.get("solution_id", ""), "solution_name": solution.get("name", "") or solution.get("solution_id", ""),
+            "position": step.number, "total": len(spec_slice.parse_milestones(cell)), "structured": False, "target_text": NO_TARGET, "informs": informs,
+            "intent_name": owning_intent_name(tree, solution) if tree is not None else "",
+            "act": {"kind": "migrate", "text": "migrate it with `esoi milestones migrate` (keeps every word)"}}
 
 
-def next_of(config, loaded, solution: Dict[str, str], today: Optional[datetime.date] = None, informs: bool = False) -> Optional[Dict[str, Any]]:
+def next_of(config, loaded, solution: Dict[str, str], today: Optional[datetime.date] = None, informs: bool = False, tree=None) -> Optional[Dict[str, Any]]:
     """The next milestone of a solution (first unmet, unarchived) with its act, or None when it has none left."""
     found, _, structured = milestones.of_row(solution)
     if not structured:
-        return prose_entry(solution, informs)
+        return prose_entry(solution, tree, informs)
     for position, m in enumerate(found, 1):
         if m.open:
-            return entry(config, loaded, solution, m, position, today, informs)
+            return entry(config, loaded, solution, m, position, len(found), today, tree, informs)
     return None
 
 
@@ -135,33 +179,35 @@ def order(found: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return sorted(found, key=rank)
 
 
-def sub_intents_of(found, solution_id: str) -> list:
+def sub_intents_of(tree, solution_id: str) -> list:
     """The intents that implement a solution (their ``implements`` cell names it): where its work is specified in more detail."""
     from esoi.structure.intent_registry import sub_intents
-    return [i for i in found if not i.is_top and sub_intents.solution_of(i.row.get("implements", "")) == solution_id]
+    return [i for i in tree if not i.is_top and sub_intents.solution_of(i.row.get("implements", "")) == solution_id]
 
 
-def descend(config, loaded, found, solution_id: str, today: Optional[datetime.date], depth: int = 0) -> List[Dict[str, Any]]:
-    """The chain below a solution's milestone: in the intents that implement the solution, the next milestone among their solutions (earliest target time first;
-    across several such intents, the one whose next comes first), then the same inside the solution that milestone belongs to, down to the lowest."""
+def descend(config, loaded, tree, solution_id: str, today: Optional[datetime.date], depth: int = 0) -> List[Dict[str, Any]]:
+    """The chain below a solution's milestone: in the intents that implement the solution, the next milestone among their solutions (earliest target time
+    first; across several such intents, the one whose next comes first), then the same inside the solution that milestone belongs to, down to the lowest."""
     best: Optional[Tuple[Any, Dict[str, Any]]] = None
-    for sub in sub_intents_of(found, solution_id) if depth < 12 else []:
-        mine = order([e for e in (next_of(config, loaded, s, today) for s in intent_solutions(loaded, sub.intent_id)) if e])
+    for sub in sub_intents_of(tree, solution_id) if depth < 12 else []:
+        mine = order([e for e in (next_of(config, loaded, s, today, False, tree) for s in intent_solutions(loaded, sub.intent_id)) if e])
         if mine and (best is None or rank(mine[0]) < rank(best[1])):
             best = (sub, mine[0])
     if best is None:
         return []
-    return [{"intent_id": best[0].intent_id, "entry": best[1]}] + descend(config, loaded, found, best[1]["solution_id"], today, depth + 1)
+    return [{"intent_id": best[0].intent_id, "intent_name": best[0].row.get("name", "") or best[0].intent_id, "entry": best[1]}] + \
+        descend(config, loaded, tree, best[1]["solution_id"], today, depth + 1)
 
 
-def for_intent(config, loaded, intent, today: Optional[datetime.date] = None, all_solutions: bool = False, found=None) -> Dict[str, Any]:
+def for_intent(config, loaded, intent, today: Optional[datetime.date] = None, all_solutions: bool = False, tree=None) -> Dict[str, Any]:
     from esoi.structure.intent_registry import intents
-    found = found if found is not None else intents.discover(config)
+    tree = tree if tree is not None else intents.discover(config)
     outer = containing_solution(config, intent, loaded)
-    containing = next_of(config, loaded, outer, today, True) if outer is not None else None
-    own = order([e for e in (next_of(config, loaded, s, today) for s in intent_solutions(loaded, intent.intent_id)) if e])
-    down = descend(config, loaded, found, own[0]["solution_id"], today) if own else []
-    return {"kind": "intent", "intent_id": intent.intent_id, "containing": containing, "next": own if all_solutions else own[:1], "down": down}
+    containing = next_of(config, loaded, outer, today, True, tree) if outer is not None else None
+    own = order([e for e in (next_of(config, loaded, s, today, False, tree) for s in intent_solutions(loaded, intent.intent_id)) if e])
+    down = descend(config, loaded, tree, own[0]["solution_id"], today) if own else []
+    return {"kind": "intent", "intent_id": intent.intent_id, "intent_name": intent.row.get("name", "") or intent.intent_id,
+            "containing": containing, "next": own if all_solutions else own[:1], "down": down}
 
 
 def resolve(config, argument: str) -> Tuple[str, Any, Any]:
@@ -184,45 +230,94 @@ def resolve(config, argument: str) -> Tuple[str, Any, Any]:
 
 
 def milestone_result(config, loaded, subject, today) -> Dict[str, Any]:
+    from esoi.structure.intent_registry import intents
     row, key = subject
     found, _, structured = milestones.of_row(row)
     position = next((i for i, m in enumerate(found, 1) if m.key == key), 0)
     if not structured or not position:
         return {"kind": "milestone", "error": f"{row.get('solution_id')} has no milestone with key {key!r}" + ("" if structured else " (its milestones are still prose)")}
-    return {"kind": "milestone", "milestone": entry(config, loaded, row, found[position - 1], position, today)}
+    tree = intents.discover(config)
+    return {"kind": "milestone", "milestone": entry(config, loaded, row, found[position - 1], position, len(found), today, tree)}
 
 
-def render(result: Dict[str, Any]) -> List[str]:
-    """The text lines of a result."""
-    def lines(e: Dict[str, Any], lead: str) -> List[str]:
-        place = f"milestone {e['id']}" if e["id"] else f"milestone of {e['solution_id']} (not yet structured)"
-        out = [f"{lead}{place} (number {e['position']}): {e['sentence']}"]
-        if e["id"]:
-            refs = ", ".join(f"{m['metric_id']}" + (f" tier {m['tier']}" if m["tier"] else f" value {m['value']}" if m["value"] else "") for m in e["metrics"]) or "none yet"
-            out.append(f"    metric: {refs}; target: {e['target'] or NO_TARGET}" + (f"; end condition: {e['end_condition']}" if e["end_condition"] else ""))
-        out.append(f"    next act: {e['act']['text']}")
-        return out
-    def below(levels: List[Dict[str, Any]]) -> List[str]:
-        out: List[str] = []
-        for level in levels:
-            out += lines(level["entry"], f"  down in intent {level['intent_id']}: ")
-        return out
-    if result["kind"] == "solution":
-        head = lines(result["milestone"], f"solution {result['solution_id']}, next ") if result.get("milestone") else [f"{result['solution_id']}: no milestone left to work on (every one is met or archived, or none is written)"]
-        return head + below(result.get("down", []))
-    if result["kind"] == "milestone":
-        return [result["error"]] if "error" in result else lines(result["milestone"], "")
-    out = [f"intent {result['intent_id']}:"]
-    if result["containing"]:
-        out += lines(result["containing"], "  informs priorities (the containing solution's next): ")
-    elif result.get("has_container"):
-        out.append("  the containing solution has no milestone left")
-    if not result["next"]:
-        out.append("  none of its solutions has a milestone left to work on")
-    for i, e in enumerate(result["next"]):
-        out += lines(e, "  next: " if i == 0 else "  then: ")
-    out += below(result.get("down", []))
+# ---- text rendering -----------------------------------------------------------------------------------------------------------------------------------
+
+def put(pad: str, label: str, value: str) -> str:
+    return f"{pad}{(label + ':').ljust(FIELD_WIDTH)}{value}"
+
+
+def metric_text(loaded, e: Dict[str, Any]) -> str:
+    """The ``Measured by`` value: each named metric's name, with its tier or value."""
+    if not e["metrics"]:
+        return "none yet"
+    from esoi.optimization.leaderboard import tiers
+    by_id = {m.get("metric_id", ""): m for m in loaded.metrics}
+    parts = []
+    for m in e["metrics"]:
+        name = by_id.get(m["metric_id"], {}).get("name", "") or m["metric_id"]
+        if m["tier"]:
+            parts.append(f"{name}, tier {tiers.label(tiers.number(m['tier']))}")
+        elif m["value"]:
+            parts.append(f"{name}, value {m['value']}")
+        else:
+            parts.append(name)
+    return "; ".join(parts)
+
+
+def reference_text(e: Dict[str, Any]) -> str:
+    """The ``Reference`` value: the milestone's id, with what it is made of, since a bare id says nothing on its own."""
+    if not e["id"]:
+        return f"{e['solution_id']} (not yet structured, so it has no id yet)"
+    return f"{e['id']} (solution id # milestone key)"
+
+def heading_of(e: Dict[str, Any], prefix: str = "Next milestone") -> str:
+    return f'{prefix} ({e["position"]} of {e["total"]}) of solution "{e["solution_name"] or e["solution_id"]}"'
+
+
+def block(loaded, e: Dict[str, Any], heading: str, depth: int = 0) -> List[str]:
+    """One labelled block: the intent and solution it belongs to, the milestone in full, what measures it, and the next measurement."""
+    pad = "    " * depth
+    fpad = pad + "  "
+    return [f"{pad}Intent: {e.get('intent_name') or '(its intent)'}", "", f"{pad}{heading}",
+            put(fpad, "Milestone", e["sentence"] or "(no words yet)"),
+            put(fpad, "Measured by", metric_text(loaded, e)),
+            put(fpad, "Target time", e["target"] or "none set"),
+            put(fpad, "Next measurement", e["act"]["text"]),
+            put(fpad, "Reference", reference_text(e))]
+
+
+def chain_lines(loaded, levels: List[Dict[str, Any]], depth: int) -> List[str]:
+    out: List[str] = []
+    for level in levels:
+        out.append("")
+        out += block(loaded, level["entry"], heading_of(level["entry"]), depth)
     return out
+
+
+def render(loaded, result: Dict[str, Any]) -> List[str]:
+    """The text lines of a result."""
+    if result["kind"] == "milestone":
+        return [result["error"]] if "error" in result else block(loaded, result["milestone"], heading_of(result["milestone"], "Milestone"))
+    if result["kind"] == "solution":
+        if not result.get("milestone"):
+            return [f"{result['solution_id']}: no milestone left to work on (every one is met or archived, or none is written)"]
+        out = block(loaded, result["milestone"], heading_of(result["milestone"]))
+        out += chain_lines(loaded, result.get("down", []), 1)
+        return out
+    out: List[str] = []
+    if result["containing"]:
+        out += block(loaded, result["containing"], heading_of(result["containing"], "Informs priorities: next milestone"))
+        out.append("")
+    elif result.get("has_container"):
+        out += ["(the containing solution has no milestone left to inform priorities)", ""]
+    if not result["next"]:
+        out.append("(none of this intent's solutions has a milestone left to work on)")
+        return out
+    for i, e in enumerate(result["next"]):
+        out += block(loaded, e, heading_of(e, "Next milestone" if i == 0 else "Then milestone"))
+        out.append("")
+    out += chain_lines(loaded, result.get("down", []), 1)
+    return out[:-1] if out and out[-1] == "" else out
 
 
 def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bool = False, today: Optional[datetime.date] = None, say=print) -> int:
@@ -231,10 +326,11 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
         say(f"esoi next: {subject}")
         return 2
     if kind == "solution":
-        found = next_of(config, loaded, subject, today)
         from esoi.structure.intent_registry import intents
+        tree = intents.discover(config)
+        found = next_of(config, loaded, subject, today, False, tree)
         result: Dict[str, Any] = {"kind": "solution", "solution_id": subject.get("solution_id", ""), "milestone": found,
-                                  "down": descend(config, loaded, intents.discover(config), subject.get("solution_id", ""), today)}
+                                  "down": descend(config, loaded, tree, subject.get("solution_id", ""), today)}
     elif kind == "milestone":
         result = milestone_result(config, loaded, subject, today)
     else:
@@ -243,7 +339,7 @@ def run_cli(config, argument: str = "", as_json: bool = False, all_solutions: bo
     if as_json:
         say(json.dumps(result, indent=1, ensure_ascii=False))
     else:
-        for line in render(result):
+        for line in render(loaded, result):
             say(line)
     return 1 if result.get("error") else 0
 

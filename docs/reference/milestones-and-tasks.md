@@ -17,7 +17,7 @@ This page is the format of the structured milestones, the commands that read and
 | End condition | Optional. The circumstance or date at which it stops being a priority. |
 | Archived | The date its end condition occurred. An archived milestone is no longer a priority. |
 | Target completion time | Optional. The planned completion, a date or a date and minute. Other milestones may depend on it. It is not an end condition: a missed target usually leaves the milestone a priority. |
-| Next act | Derived, never stored: the first tier of the milestone's metric (up to the tier named) with no passing recorded result, and the command that runs it. |
+| Next measurement | Derived, never stored: the first tier of the milestone's metric (up to the tier named) with no passing recorded result, and the command that runs it; or, when the selected implementation is a sub-intent, that it is carried out through that intent. |
 | Task | Work toward a milestone, kept in another system. ESOI stores none. |
 
 ## The format
@@ -65,15 +65,32 @@ esoi milestones migrate [--apply]
 
 `esoi` reads the project it is run in: the nearest `esoi.toml` (or `[tool.esoi]`) from the current folder upward. `--config PATH`, before the subcommand, names the file or the folder that holds it instead (`esoi --config ../other-project next`).
 
-**`esoi next`** is computed on read from the records and the recorded results; nothing is stored.
+**`esoi next`** is computed on read from the records and the recorded results; nothing is stored. It prints one labelled block per level of the chain
+described below: the intent and solution the milestone belongs to (by name), the milestone's sentence in full, what measures it, its target time, the
+next measurement toward it, and the milestone id with what it is made of (a bare id is never printed on its own: see "Reference" below).
 
-- A **solution**: its first milestone that is neither met nor archived, and the next act toward it.
-- An **intent**: first the next milestone of the solution it implements in its parent intent (the containing solution), which informs which of the intent's own milestones to take first; then the next milestone among the intent's own solutions, earliest target completion time first (milestones with no target time follow, in the solutions' listed order, and the output says so). `--all` lists each solution's next in that order. Then, below the solution whose next milestone comes first, the same choice inside the intents that implement that solution, and so on down to the lowest.
+- A **solution**: its first milestone that is neither met nor archived, and the next measurement toward it.
+- An **intent**: first the next milestone of the solution it implements in its parent intent (the containing solution), labelled "Informs priorities"
+  because it informs which of the intent's own milestones to take first; then the next milestone among the intent's own solutions, earliest target
+  completion time first (milestones with no target time follow, in the solutions' listed order). `--all` lists each solution's next in that order, the
+  first headed "Next milestone" and the rest "Then milestone".
 - No argument: the top intent.
-- A **milestone id**: that milestone and its next act, whether or not it is the first open one.
-- `--json` gives the same as data, each milestone with its `id`.
+- A **milestone id**: that milestone and its next measurement, whether or not it is the first open one.
+- `esoi next SOLUTION` starts the same chain at that solution, skipping the "Informs priorities" step (a solution has no parent solution of its own).
+- `--json` gives the same data, nested, with every block's names and ids.
 
-The next act for a milestone that names a tier is read the way `esoi cascade` reads it: the first stage of that metric's cascade, up to the tier named, that the selected implementation has no passing result for, with the `esoi run ... --record` line that records it (or the rating the owner gives, for tier 1). With every tier up to the one named passing, the act is to record the milestone as met. A milestone with no metric yet is translated first.
+**Recursion.** Whichever block is shown, when its solution's selected implementation is itself a sub-intent (an intent whose `implements` names the
+solution: `docs/explanation/layout-of-esoi.md`), the next measurement reads "carried out through intent `<name>`", and the output descends: a further
+block, indented one level, shows that sub-intent's own next milestone the same way. This repeats down through further sub-intents until a block's next
+measurement is concrete (a tier with a command to run, a rating to give, or a translation to make).
+
+The next measurement for a milestone that names a tier is read the way `esoi cascade` reads it: the first stage of that metric's cascade, up to the tier
+named, that the selected implementation has no passing result for, with the `esoi run ... --record` line that records it (or the rating the owner gives,
+for tier 1). With every tier up to the one named passing, the measurement is to record the milestone as met. A milestone with no metric yet is translated
+first, and one whose selected implementation is a sub-intent descends as above instead of naming a command.
+
+**Reference.** The id is `<solution id>#<key>` (see "Milestone id" in the Terms table); the "Reference" line always names the two parts it is made of
+alongside it, so the id is never printed bare. A task in another system (an issue, a to-do) carries this id and nothing else; ESOI stores no task.
 
 **`--target`** sets a milestone's target completion time (an empty date clears it); it goes through the same write as `esoi records set`, so a field a person wrote is protected from `--by ai`. The intent owner or a delegate (an AI, by default) sets target times in light of the containing solution's next milestone. **`--met`** records the date a milestone was reached.
 
@@ -85,7 +102,7 @@ Rule S66 reads a structured cell: keys unique in the solution, every key with it
 
 ## How a task refers to a milestone
 
-A task in another system stores the milestone id (`template-sync#tier-passes-real`) in whatever field it has for a link or a label. To know what the task is for, run `esoi next MILESTONE_ID --json`: the sentence, the metric and tier, the target time and the next act. To know whether the task is still wanted, read `met` and `archived` of that id. When the milestone is reordered or reworded the id still names it, because the key is stable; when it is removed, the id names nothing and the task has lost its purpose.
+A task in another system stores the milestone id (`template-sync#tier-passes-real`) in whatever field it has for a link or a label. To know what the task is for, run `esoi next MILESTONE_ID --json`: the sentence, the metric and tier, the target time and the next measurement. To know whether the task is still wanted, read `met` and `archived` of that id. When the milestone is reordered or reworded the id still names it, because the key is stable; when it is removed, the id names nothing and the task has lost its purpose.
 
 ## Through a remote adapter
 

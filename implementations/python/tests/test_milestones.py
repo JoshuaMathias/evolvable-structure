@@ -109,14 +109,15 @@ def test_next_names_the_first_open_milestone_with_its_id_and_act(cfg):
     assert next_milestone.run_cli(cfg, "project-purpose", True, say=lines.append) == 0
     assert json.loads("\n".join(lines))["milestone"]["id"] == "project-purpose#second"
     lines.clear()
-    assert next_milestone.run_cli(cfg, "project-purpose#first", False, say=lines.append) == 0 and "milestone project-purpose#first" in lines[0]
+    assert next_milestone.run_cli(cfg, "project-purpose#first", False, say=lines.append) == 0 and "project-purpose#first" in "\n".join(lines)
     assert next_milestone.run_cli(cfg, "nonsense", False, say=lines.append) == 2
 
 
 def test_next_for_a_prose_cell_points_at_the_migration(cfg):
     lines = []
     next_milestone.run_cli(cfg, "project-purpose", False, say=lines.append)
-    assert "not yet structured" in lines[0] and "esoi milestones migrate" in lines[1]
+    text = "\n".join(lines)
+    assert "not yet structured" in text and "esoi milestones migrate" in text
 
 
 def test_an_intents_next_milestones_are_ordered_by_target_time_with_none_last():
@@ -213,7 +214,7 @@ def test_next_goes_down_to_the_lowest_solution_through_the_intents_that_implemen
         def every_solution(self):
             return [r for rs in rows.values() for r in rs]
     original = next_milestone.next_of
-    next_milestone.next_of = lambda config, loaded, solution, today=None, informs=False: entries[solution["solution_id"]]
+    next_milestone.next_of = lambda config, loaded, solution, today=None, informs=False, tree=None: entries[solution["solution_id"]]
     try:
         assert [l["entry"]["solution_id"] for l in next_milestone.descend(None, Loaded(), [top, sub, leaf], "s-a", None)] == ["s-c"]   # s-c has a target time, s-b has none
         assert [l["entry"]["solution_id"] for l in next_milestone.descend(None, Loaded(), [top, sub, leaf], "s-b", None)] == ["s-d"]
