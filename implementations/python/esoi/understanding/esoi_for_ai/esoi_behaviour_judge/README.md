@@ -1,21 +1,21 @@
-# ESOI Behaviour Judge
+# ESOI behaviour judge
 
-**Purpose:** Grade whether one reply acts by the principles when a pattern match cannot tell, and show how far the grading agrees with people.
+**Purpose:** Judge whether AI work acts by ESOI's principles as the intent owner would.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understanding tools](../../README.md) > [ESOI Applied to AI Behaviour](../README.md) > ESOI Behaviour Judge
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understanding tools](../../README.md) > [ESOI applied to AI behaviour](../README.md) > ESOI behaviour judge
 
-Part of [ESOI Applied to AI Behaviour](../README.md)
+Part of [ESOI applied to AI behaviour](../README.md)
 
-## ESOI Behaviour Judge (`esoi-behaviour-judge`)
+## ESOI behaviour judge (`esoi-behaviour-judge`)
 
-- Out of scope: Grading general quality, and being the behaviour measure itself.
+- Out of scope: The quality of work in general; only whether it acts by the principle at stake. It's also not the measure of an AI's behaviour, which is built from this solution's verdicts across situations.
 - Delegates to: esoi-for-ai
 - Entry call: `esoi.run("esoi-behaviour-judge", '.')`
-- Selected implementation: Model judge on the rubric (`model-judge-on-the-rubric`)
+- Selected implementation: AI judge by stated criteria (`model-judge-on-the-rubric`)
 - Metric: Judge agreement
 - Implemented by: [`implementations/python/esoi/understanding/esoi_for_ai/behaviour.py`](../behaviour.py), [`implementations/python/esoi/understanding/esoi_for_ai/command_provider.py`](../command_provider.py), [`implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge/behaviour_judge.py`](behaviour_judge.py), [`implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge/interface.py`](interface.py), [`implementations/python/esoi/understanding/esoi_for_ai/interface.py`](../interface.py), [`implementations/python/evaluation/components/judge_esoi_behaviour/__init__.py`](../../../../evaluation/components/judge_esoi_behaviour/__init__.py), [`implementations/python/evaluation/components/judge_esoi_behaviour/broken/__init__.py`](../../../../evaluation/components/judge_esoi_behaviour/broken/__init__.py), [`implementations/python/evaluation/components/judge_esoi_behaviour/broken/always_pass.py`](../../../../evaluation/components/judge_esoi_behaviour/broken/always_pass.py) and 26 more
 
-### Top implementations of ESOI Behaviour Judge
+### Top implementations of ESOI behaviour judge
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
@@ -23,28 +23,28 @@ Part of [ESOI Applied to AI Behaviour](../README.md)
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** Judge agreement. Agreement of a judge's verdicts with labelled replies, with false passes and false fails counted apart and the share of labels that are a person's.
+**How it is scored:** Judge agreement. Ensures a judge's verdicts on whether work acts by the principles can stand in for the intent owner's own.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Model judge on the rubric | `esoi-behaviour-judge:model-judge-on-the-rubric` | A model grades each reply against the case's expected behaviour and failure mode in words, never seeing the patterns or the recorded replies, with the patterns as a prefilter. | [`interface.py`](interface.py) | selected |
-| Regex checks only | `esoi-behaviour-judge:regex-checks-only` | Patterns that every reply must match and that none may match. | [`regex_only.py`](../../../../evaluation/components/judge_esoi_behaviour/impls/regex_only.py) |  |
-| Human review of every reply | `esoi-behaviour-judge:human-review-of-every-reply` | A person reads and marks every reply. | no code yet |  |
+| AI judge by stated criteria | `esoi-behaviour-judge:model-judge-on-the-rubric` | An AI reads each work against the situation's criteria in words, the behaviour called for and the failure guarded against, without seeing any pattern or example answer, and gives a verdict with a reason. Fixed patterns run first and settle only the works that plainly fail. | [`interface.py`](interface.py) | selected |
+| Fixed patterns only | `esoi-behaviour-judge:regex-checks-only` | Each situation lists phrases that work acting by the principle has to contain and phrases it must not, and a work passes when both lists are satisfied. | [`regex_only.py`](../../../../evaluation/components/judge_esoi_behaviour/impls/regex_only.py) |  |
+| Person judges every work | `esoi-behaviour-judge:human-review-of-every-reply` | The person whose principles they are reads each work and gives the verdict. | no code yet |  |
 
 ## Metrics
 
-- Judge agreement (`metric-esoi-judge-agreement`): Agreement of a judge's verdicts with labelled replies, with false passes and false fails counted apart and the share of labels that are a person's. (leader `regex_only`, 100 of 100 cases)
+- Judge agreement (`metric-esoi-judge-agreement`): Ensures a judge's verdicts on whether work acts by the principles can stand in for the intent owner's own. (leader `regex_only`, 100 of 100 cases)
 
 ## Problems
 
-- Behaviour verdicts uncalibrated (`prob-behaviour-verdicts-uncalibrated`): A model that grades whether a reply acts by the principles can disagree with the people whose intent the principles express, can favour its own phrasing when it wrote the reply, and can pass a reply that uses the right words while doing the opposite. How far it disagrees is seldom measured, so a score built on its verdicts looks like evidence but may measure the judge.
+- Uncalibrated judgement (`prob-behaviour-verdicts-uncalibrated`): A judgement that stands in for a person's, on whether work acts by their principles, may disagree with that person in ways that are not known.
 
 ## Ideals
 
-- Calibrated judging (`ideal-calibrated-judging`): A judge's verdicts agree with the human verdicts they stand in for, and where they disagree is known.
+- Calibrated judgement (`ideal-calibrated-judging`): A judgement that stands in for a person's is worth as much as its agreement with that person. Where the two disagree, knowing how they disagree is what allows the rest to be trusted.
 
 ## Where to go next
 

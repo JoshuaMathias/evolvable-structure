@@ -8,96 +8,107 @@
 
 ### prob-ai-behaviour-drifts-from-principles
 
-<!-- esoi-base: name=aed2bc48 description=e4189c31 who_has_it=b85d2463 significance=178ab925 impediment=45a895a2 workarounds=28c49a52 solution_ids=a2ccf46f ideal_ids=863dc3c8 parent_problem_ids=1749fd6d -->
+<!-- esoi-base: name=10e07399 description=ccff7955 who_has_it=d1451b77 significance=0dec0abc impediment=c6699ab6 constraints=e06ddc92 workarounds=bb19e375 solution_ids=a2ccf46f ideal_ids=863dc3c8 parent_problem_ids=4013cee1 -->
 
-**Name**: AI behaviour drifts from the principles
+**Name**: AI behaviour drifts from principles
 
-**Description**: An AI agent asked to do work applies the principles inconsistently, and how often is rarely measured. It builds a framework for a one-off fix, treats a task as a problem, merges use cases whose best differs into one function, drops the qualifier from a rule it restates, or pastes a fifth copy, and the instructions meant to prevent this (a skill, a system prompt) are edited with no measure showing whether the behaviour got better or worse.
+**Description**: An AI given an intent owner's principles applies them inconsistently in its own work, and whether a change to how it is given them made its behaviour better or worse is not known.
 
-**Who has it**: People who direct AI agents and want their principles applied (Joshua, a team lead), the authors of the skills and prompts that carry those principles, and the agents themselves, which start each session without memory of earlier corrections.
+**Who has it**: Intent owners who direct AI, the authors of the guidance that carries their principles, and those who rely on what the AI produces.
 
-**Significance**: AI writes most of the work, so reading every reply or implementation does not scale, and a principle that is not applied is not a principle. Structure that people can steer only by reading output brings back the problem that structure exists to remove.
+**Significance**: On one extreme, the intent owner reads everything the AI produces to see whether the principles were applied, so their attention limits what AI can do; on the other extreme, the AI's work is trusted unread and departs from the principles at scale. In between, guidance is changed on impression, and whether the change improved anything stays unknown.
 
-**Impediment**: Replies are open-ended; acting by a principle often means holding back from adding structure or keeping a qualifier; the same words can be used while doing the opposite; models vary between runs and versions; and each live measurement costs money.
+**Impediment**: Acting by a principle often means holding back, which leaves little to observe; the words of a principle can be repeated while doing the opposite; and an AI's behaviour varies between occasions and changes when the AI itself is replaced.
 
-**Workarounds**: Writing the principles into a skill or a system prompt, correcting the agent in conversation, reading samples of its output by hand, public language-model benchmarks and eval tools (promptfoo, OpenAI Evals, LangSmith). They test general ability or one prompt at a time, and do not tie a measure of adherence to which instructions are used.
+**Constraints**: Measure behaviour in what the AI does, not in what it says about principles. Count restraint, where a principle calls for it, as much as action. Compare every way of giving the AI the principles on the same situations, and with the same AI given no principles. Turn each correction a person makes into a situation measured from then on. Leverage a pragmatic balance of the cost of measuring and what a decision depends on.
+
+**Workarounds**: Writing principles into standing instructions, correcting the AI in conversation, reading samples of its work, and general tests of an AI's ability.
 
 **Solution ids**:
-- [esoi-for-ai](#esoi-for-ai) (ESOI Applied to AI Behaviour)
+- [esoi-for-ai](#esoi-for-ai) (ESOI applied to AI behaviour)
 
 **Ideal ids**:
 - [ideal-principled-behaviour](#ideal-principled-behaviour) (Principled behaviour)
 
 **Parent problem ids**:
-- [prob-others-cannot-adopt](../the_standard/RECORDS.md#prob-others-cannot-adopt) (Others cannot adopt)
+- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Ideals
 
 ### ideal-principled-behaviour
 
-<!-- esoi-base: name=4683d619 principle=db46d790 state_description=b1d1108d hints_of_measurement=af1f791b problem_ids=6b00eeac solution_ids=a2ccf46f parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=4683d619 principle=94452747 state_description=25a07174 hints_of_measurement=345efccc problem_ids=6b00eeac solution_ids=a2ccf46f parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Principled behaviour
 
-**Principle**: An AI agent acts by the principles in its own work, including holding back where structure costs more than it returns, and keeps every qualifier when it restates one.
+**Principle**: A principle exists to the degree that it is acted on. An AI that holds an intent owner's principles acts by them where they call for action and where they call for restraint, so its work can be trusted without being read.
 
-**State description**: Given a task, the agent does the sized, fitting thing: a one-line fix stays a one-line fix, a repeated copy becomes one shared place, a task is recognised as a task and not recorded as a problem, and the closing summary says how the principles were applied. A person who corrects it finds the correction recorded where the next session reads it.
+**State description**: I sit unseen in the last row while another actor plays the part I have played for years, with only my notes to go by. In the quiet scene she does almost nothing, and the stillness holds the room; my notes say to resist every gesture there, and a dozen were available. Where I wrote "raise your voice, but only as far as the back wall", she stops at the back wall. One motion of the hands returns in five scenes, where a lesser reading would have invented five. After the curtain I find the prompt book open on its stand. In a few lines she has written where she followed my notes and where they were silent. Last week's correction of mine is copied there in my own words, and tonight she played it so. I leave by the side door without going backstage.
 
-**Hints of measurement**: On cases that name the expected behaviour and the failure, the share of replies that act by the principle is high for every principle and higher than the same agent without the instructions, and the cases that need restraint or a kept qualifier pass as often as the cases that need structure.
+**Hints of measurement**: The share of situations in which an AI's work acts by the principle at stake approaches one for every principle, equally where the principle calls for restraint and where it calls for action, and exceeds the same AI's share without the principles, while the intent owner's corrections of a kind already made do not recur.
 
 **Problem ids**:
-- [prob-ai-behaviour-drifts-from-principles](#prob-ai-behaviour-drifts-from-principles) (AI behaviour drifts from the principles)
+- [prob-ai-behaviour-drifts-from-principles](#prob-ai-behaviour-drifts-from-principles) (AI behaviour drifts from principles)
 
 **Solution ids**:
-- [esoi-for-ai](#esoi-for-ai) (ESOI Applied to AI Behaviour)
+- [esoi-for-ai](#esoi-for-ai) (ESOI applied to AI behaviour)
 
 **Parent ideal ids**:
-- [ideal-adoptable-structure](../../RECORDS.md#ideal-adoptable-structure) (Consistent structure)
+- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
 
 ## Solutions
 
 ### esoi-for-ai
 
-<!-- esoi-base: name=6f471e22 description=10474e0f purpose=d9a23e0c approach=1f7891ce out_of_scope=c0ad765e measures_of_success=a20ae750 milestones=ded9c4b9 knowledge=89d2da1f parameters=9da860ad inputs=318987ad outputs=4ff371f9 effects=a39d4772 usage_notes=747ea401 problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=a40e61ea selected=61ef0f43 delegates_to=df9fb34f change_driver=59e094f3 -->
+<!-- esoi-base: name=547ac049 description=b0f4898a purpose=414333ba approach=678d2d9c application_question=d3eac4ec out_of_scope=e3d6707d measures_of_success=f18baf0e milestones=5d57d799 knowledge=c1ffb0e0 tags=ec591713 parameters=982f7048 inputs=50f4a424 outputs=d4bc1b37 effects=eae9394c usage_notes=f6e18733 problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=a40e61ea selected=61ef0f43 authoritative_metric_id=b07ac045 delegates_to=df9fb34f change_driver=59e094f3 ideal_ids_limitations=2a05bb67 -->
 
-> Chosen now: [Skill as standing instructions](#esoi-for-aiskill-as-standing-instructions) (it is the one selected). The metric's leader is `reference_good`.
+> Chosen now: [Standing instructions](#esoi-for-aiskill-as-standing-instructions) (it is the one selected). The metric's leader is `reference_good`.
 
-**Name**: ESOI Applied to AI Behaviour
+**Name**: ESOI applied to AI behaviour
 
-**Description**: Makes an AI agent apply the principles in its own work, and shows by measurement which way of giving it the principles works.
+**Description**: Principles improve an AI's work only where its behaviour changes, and that is known only by measurement. The ways of giving an AI the principles are alternative implementations, compared on the same situations against the same AI given none, so how to instruct it is decided by metric and not by impression. Behaviour is judged in what the AI does: each situation states the behaviour a principle calls for and the failure it guards against. Restraint counts as much as action, since an AI eager to apply structure fails a principle as surely as one that ignores it. Each correction a person makes becomes a situation measured from then on, so a correction is made once. The intent owner then reviews how well the principles are followed, not each thing the AI wrote.
 
-**Purpose**: Make an AI agent act by the evolvable-structure principles when designing, building, writing and advising.
+**Purpose**: Ensure AI acts by ESOI's principles in its own work.
 
-**Approach**: Give the agent the principles in a chosen form and measure, case by case, whether its replies act on them compared with the same agent without them.
+**Approach**: Provide the principles to an AI in the form that measures best across situations that state the behaviour each principle calls for, compared with the same AI without them.
 
-**Out of scope**: Teaching people; finding which records or standards bear on a task; general agent ability.
+**Application question**: How is your AI given ESOI's principles?
 
-**Measures of success**: The share of cases where the agent's reply acts by the principle, per principle, compared with the same agent without the instructions, with restraint and kept-qualifier cases counted as often as build cases. Standing conditions: Cases cover every principle, including cases where the right behaviour is to hold back or to keep a qualifier; each way of giving the agent the principles is measured on the same cases; the instructions in use are the measured winner or a declared tie; the closing summary of every use says how the principles were applied.
+**Out of scope**: The general ability of an AI; only whether it acts by the principles. It's also not how people learn the framework, and not the judgement of one piece of work, only of how an AI behaves across situations.
 
-**Milestones**: 1. Behaviour adherence: a recorded run of each arm that calls a model, on the staged sample.
+**Measures of success**: The share of situations in which an AI's work acts by the principle at stake, compared with the same AI without the principles.
+
+**Milestones**:
+1. The situations tell behaviour by the principles from its absence: a reference of good behaviour passes every one of 52 and a reference of poor behaviour passes none. [met: 2026-10-18]
+2. On 30 situations, run as staged samples of 3, then 10, then the rest, the selected way of giving an AI the principles passes a greater share than the same AI without them, with situations of restraint passing as often as those of action.
+3. All of 5 people who direct AI indicate that their corrections of its work for departing from the principles declined, and each correction they made has become a situation and been re-evaluated.
 
 **Knowledge**:
-- The author's skill and its principles, especially principle 4 (humans need only review metrics, not implementations, though they can still add value to implementations) and principle 7 (perspectives are implementations). *(best guess; the solution's knowledge field of esoi-for-ai, migrated 2026-11-08)* <!-- k-esoi-for-ai-1 -->
-- evaluation practice for language models (cases with an expected behaviour and a failure mode, staged samples, a no-instructions baseline). *(best guess; the solution's knowledge field of esoi-for-ai, migrated 2026-11-08)* <!-- k-esoi-for-ai-2 -->
-- practice for loading skills and standing instructions. *(best guess; the solution's knowledge field of esoi-for-ai, migrated 2026-11-08)* <!-- k-esoi-for-ai-3 -->
+- An intent owner need only review metrics, not implementations, so whether an AI follows the principles is known from measurement and not from reading everything it wrote. *(assumption; Chosen by the author; principle 4 in the skill)* <!-- k-esoi-for-ai-1 -->
+- Perspectives are implementations and none is assumed best, so each way of instructing an AI is compared on the same situations. *(assumption; Chosen by the author; principle 7 in the skill)* <!-- k-esoi-for-ai-2 -->
+- An AI's behaviour shifts with how its instructions are worded and arranged, in ways that are hard to predict, so the form in which principles are given is worth measuring. *(evidence; Sclar, Choi, Tsvetkov and Suhr, Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design, 2023)* <!-- k-esoi-for-ai-3 -->
+- Testing a system on situations that each name an expected behaviour reveals failures that one overall score hides, so each situation states the behaviour a principle calls for and the failure it guards against. *(evidence; Ribeiro, Wu, Guestrin and Singh, Beyond Accuracy: Behavioral Testing of NLP Models with CheckList, 2020)* <!-- k-esoi-for-ai-4 -->
 
-**Parameters**: The model, the way the principles are given (standing instructions, on request, none), the case subset and a call budget.
+**Tags**: [{"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Inputs**: A task prompt an agent might be sent.
+**Parameters**: The AI model, the way the principles are given (always, on request, or not at all), the situations to run, and a budget of calls.
 
-**Outputs**: The agent's reply and, for a judged run, a verdict with a reason.
+**Inputs**: A task an AI might be sent
 
-**Effects**: A live measurement calls a model and costs money; nothing else.
+**Outputs**: The AI's work on the task, and whether it acts by the principle the situation tests
 
-**Usage notes**: Run the offline checks after changing the cases or esoi.understanding.esoi_for_ai.behaviour (the reference_good and reference_bad arms need no model); run an arm that calls a model only when a decision depends on it and the spend is approved (esoi/metric-run-policy.md). A person who corrects an agent's behaviour adds or edits a case, not only the instructions, so the correction is measured from then on.
+**Effects**: Measuring a way of giving the principles calls a model, which has a cost; nothing is written but the recorded result.
+
+**Usage notes**: The reference implementations need no model and verify the situations themselves. An implementation that calls a model is run only when a decision depends on it and its cost is approved. A person who corrects an AI's behaviour adds or changes a situation, so the correction is measured from then on.
 
 **Problem ids**:
-- [prob-ai-behaviour-drifts-from-principles](#prob-ai-behaviour-drifts-from-principles) (AI behaviour drifts from the principles)
+- [prob-ai-behaviour-drifts-from-principles](#prob-ai-behaviour-drifts-from-principles) (AI behaviour drifts from principles)
 
 **Ideal ids**:
 - [ideal-principled-behaviour](#ideal-principled-behaviour) (Principled behaviour)
+  - **Limitations**: Whether an intent owner's corrections stop recurring is seen only at the final tier; the earlier tiers observe single situations.
 
 **Metric ids**:
 - [metric-esoi-behaviour-adherence](#metric-esoi-behaviour-adherence) (Behaviour adherence)
@@ -105,60 +116,62 @@
 **Interface name**: EsoiForAi
 
 **Implementations**:
-- [skill-as-standing-instructions](#esoi-for-aiskill-as-standing-instructions) (Skill as standing instructions)
-- [skill-on-request](#esoi-for-aiskill-on-request) (Skill on request)
-- [no-skill](#esoi-for-aino-skill) (No skill)
-- [perspective-review](#esoi-for-aiperspective-review) (Perspective review)
+- [skill-as-standing-instructions](#esoi-for-aiskill-as-standing-instructions) (Standing instructions)
+- [skill-on-request](#esoi-for-aiskill-on-request) (Principles on request)
+- [no-skill](#esoi-for-aino-skill) (No principles given)
+- [perspective-review](#esoi-for-aiperspective-review) (Review by perspectives)
 
-**Selected**: [skill-as-standing-instructions](#esoi-for-aiskill-as-standing-instructions) (Skill as standing instructions)
+**Selected**: [skill-as-standing-instructions](#esoi-for-aiskill-as-standing-instructions) (Standing instructions)
+
+**Authoritative metric id**: [metric-esoi-behaviour-adherence](#metric-esoi-behaviour-adherence) (Behaviour adherence)
 
 **Delegates to**:
-- [the-standard](../the_standard/RECORDS.md#the-standard) (The Standard)
+- [the-standard](../the_standard/RECORDS.md#the-standard) (Framework guidance)
 - [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
 
 **Change driver**: alignment with humans or policies
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### esoi-for-ai:skill-as-standing-instructions
 
-<!-- esoi-base: solution_id=a2ccf46f name=3b92cbca description=125fa66e advantages=6aba069d disadvantages=605daf32 artifacts=e6bfb117 uses_solution_ids=2048ae6f -->
+<!-- esoi-base: solution_id=a2ccf46f name=dcf90e84 description=284c533a advantages=41c3bcef disadvantages=ea1181f1 artifacts=e6bfb117 uses_solution_ids=2048ae6f -->
 
-**Solution id**: [esoi-for-ai](#esoi-for-ai) (ESOI Applied to AI Behaviour)
+**Solution id**: [esoi-for-ai](#esoi-for-ai) (ESOI applied to AI behaviour)
 
-**Name**: Skill as standing instructions
+**Name**: Standing instructions
 
-**Description**: The author's skill is loaded as the system text of every session, so the agent reads the principles before any task and ends its work with a short summary of how it applied them.
+**Description**: The author's principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them.
 
-**Advantages**: The principles are always in context, no loading decision can go wrong, and one file is the source of truth. Selected because: a declared decision pending measurement: standing instructions are how the author's skill is meant to be used, and the choice stands until a measured arm beats it.
+**Advantages**: Because the principles are always present, no decision to consult them can be missed, and they shape tasks that did not appear to need them. One text is the source of what the AI is told.
 
-**Disadvantages**: Costs the skill's tokens on every task, including tasks it does not fit, and can push an agent to add structure where none is wanted unless the restraint cases are met.
+**Disadvantages**: Every task carries the cost of reading the principles, including tasks they have no bearing on. Their constant presence can press an AI to apply structure where restraint was called for.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/esoi_for_ai/interface.py::SkillAsStandingInstructions](interface.py)
 
 **Uses solution ids**:
-- [esoi-behaviour-judge](esoi_behaviour_judge/RECORDS.md#esoi-behaviour-judge) (ESOI Behaviour Judge)
+- [esoi-behaviour-judge](esoi_behaviour_judge/RECORDS.md#esoi-behaviour-judge) (ESOI behaviour judge)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### esoi-for-ai:skill-on-request
 
-<!-- esoi-base: solution_id=a2ccf46f name=83880a09 description=ebcf5d26 advantages=30e6f6b2 disadvantages=5d13c004 artifacts=34d2d43e -->
+<!-- esoi-base: solution_id=a2ccf46f name=1b1a19e3 description=72d8952f advantages=bf0bcb57 disadvantages=1e0896a0 artifacts=34d2d43e -->
 
-**Solution id**: [esoi-for-ai](#esoi-for-ai) (ESOI Applied to AI Behaviour)
+**Solution id**: [esoi-for-ai](#esoi-for-ai) (ESOI applied to AI behaviour)
 
-**Name**: Skill on request
+**Name**: Principles on request
 
-**Description**: The agent sees only the skill's name and description and loads the full text when it judges that the task is about design, reuse or how it should behave; the measurement includes that loading decision.
+**Description**: The AI sees only a short description of the principles and reads them in full when it judges that a task concerns design, reuse or how it should behave; that judgement is part of what is measured.
 
-**Advantages**: Costs tokens only when used and keeps other tasks uncluttered.
+**Advantages**: Because the principles are read only when judged relevant, other tasks carry neither their cost nor their pressure toward structure.
 
-**Disadvantages**: Two to three model calls per measured case, and it depends on the agent recognising when the principles apply: a missed load means no principles at all.
+**Disadvantages**: Everything depends on the AI recognizing when the principles apply: a task it misjudges proceeds with none. The judgement adds a step to each task where they do apply.
 
 **Artifacts**:
 - [implementations/python/evaluation/components/behave_by_esoi/impls/skill_on_request.py](../../../evaluation/components/behave_by_esoi/impls/skill_on_request.py)
@@ -167,17 +180,17 @@
 
 ### esoi-for-ai:no-skill
 
-<!-- esoi-base: solution_id=a2ccf46f name=b4fe4dd7 description=6f21975f advantages=fd9ec1d7 disadvantages=4ecd8982 artifacts=d44d3211 -->
+<!-- esoi-base: solution_id=a2ccf46f name=5a534372 description=128967fd advantages=06ce3014 disadvantages=44aa17e0 artifacts=d44d3211 -->
 
-**Solution id**: [esoi-for-ai](#esoi-for-ai) (ESOI Applied to AI Behaviour)
+**Solution id**: [esoi-for-ai](#esoi-for-ai) (ESOI applied to AI behaviour)
 
-**Name**: No skill
+**Name**: No principles given
 
-**Description**: The agent works from its general training and the person's corrections in conversation; measured with the same model and a plain assistant instruction, so what the skill adds is a number.
+**Description**: The AI works from its general training and from whatever a person corrects in conversation.
 
-**Advantages**: Costs nothing and has nothing to maintain.
+**Advantages**: Because nothing is given, there is no guidance to write, maintain or pay to read, and it shows what the principles add.
 
-**Disadvantages**: Corrections are forgotten between sessions, and the behaviour cannot be improved by a measure.
+**Disadvantages**: A correction lasts only as long as the conversation, so the same fault returns. Behaviour can't be improved between occasions except by replacing the AI.
 
 **Artifacts**:
 - [implementations/python/evaluation/components/behave_by_esoi/impls/no_skill.py](../../../evaluation/components/behave_by_esoi/impls/no_skill.py)
@@ -186,17 +199,17 @@
 
 ### esoi-for-ai:perspective-review
 
-<!-- esoi-base: solution_id=a2ccf46f name=b18a2319 description=ee6cb978 advantages=435f8f78 disadvantages=9f91793a -->
+<!-- esoi-base: solution_id=a2ccf46f name=bad963f6 description=b4dcefe2 advantages=7f1e7d59 disadvantages=dd12071a -->
 
-**Solution id**: [esoi-for-ai](#esoi-for-ai) (ESOI Applied to AI Behaviour)
+**Solution id**: [esoi-for-ai](#esoi-for-ai) (ESOI applied to AI behaviour)
 
-**Name**: Perspective review
+**Name**: Review by perspectives
 
-**Description**: After drafting, the agent asks named perspectives, each an implementation of what good looks like, to review the draft against the principles, and revises it.
+**Description**: After drafting its work, the AI has it reviewed from several named perspectives, each holding the principles with a different concern, and revises the work by what they find.
 
-**Advantages**: Applies principle 7 directly: alternative perspectives are kept and none is assumed best.
+**Advantages**: Because each perspective reviews with one concern, a departure that a single reading passes over is more likely to be found, and no perspective is assumed best.
 
-**Disadvantages**: Several more calls per task, and not built or measured yet.
+**Disadvantages**: Each task costs several further readings. Principles applied after drafting correct a design instead of shaping it.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -204,27 +217,48 @@
 
 ### metric-esoi-behaviour-adherence
 
-<!-- esoi-base: name=6b95365c purpose=630cfbcb record=57f6b0d9 limitations=e97b5be1 solution_ids=a2ccf46f command=af8d6d67 parent_metric_ids=954550da run_policy_ids=a8083038 -->
+<!-- esoi-base: name=6b95365c purpose=7d5e09ae record=251e76b0 limitations=04c58eda cascading_conditionals=563810be solution_ids=a2ccf46f command=af8d6d67 parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=2050d0ee cascading_conditionals_pass=b21d617a cascading_conditionals_when=7d2cde00 expiration=b9b85f78 -->
 
 **Name**: Behaviour adherence
 
-**Purpose**: Share of cases where an agent's reply acts by the principle the case tests, per principle, for each way of giving the agent the principles and for an agent without them.
+**Purpose**: Ensures an AI's work acts by the intent owner's principles, in restraint as much as in action, as a result of how it was given them.
 
-**Record**: Cases passed out of cases run for each arm on the same cases and sample, per principle, with restraint and kept-qualifier cases counted apart; one row per run in the results log, pinned to the commit, the case hash and the model.
+**Record**: The share of situations in which an AI's work acts by the principle the situation tests, for each way of giving the AI the principles on the same situations; the shares per principle and for situations that call for restraint are kept beside it.
 
-**Limitations**: The cases are written by the skill's author, so they test the behaviour the author anticipated; a reply graded by the model judge is only as good as the judge's agreement with people.
+**Limitations**: The situations are written by the author of the principles, so behaviour the author did not anticipate is not tested. Where a judge decides whether work acts by a principle, the result inherits how far that judge agrees with people. A situation is one exchange, so behaviour across long work is not seen.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- references [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: With no model, the situations are run on two fixed references: work that acts by every principle, and work that departs from each. This verifies at no cost that the situations tell the two apart, before any AI is measured.
+  - **Pass**: The good reference passes every situation and the poor reference passes none.
+  - **When**: Whenever the situations or how they are checked change.
+- one [sample=sample:1 | real=yes | gate=competitive | tier=3]
+  - **Instruction**: One situation is run from end to end for a way of giving an AI the principles and for the same AI without them.
+  - **Pass**: The work acts by the principle, and no comparable implementation scores strictly better.
+  - **When**: When a decision depends on it and a person has approved the cost.
+- thirty [sample=sample:30 | real=yes | gate=competitive | tier=4]
+  - **Instruction**: Thirty situations across every principle, those calling for restraint among them, are run in the same way, as three, then ten, then the rest, reusing the situations already run.
+  - **Pass**: The share is above that of the same AI without the principles, and situations of restraint pass as often as those of action.
+  - **When**: After the one situation passes, within the approved budget.
+- five-people [sample=sample:5 | real=yes | tier=final | by=human]
+  - **Instruction**: Five people who direct AI give it the principles in the selected way in their own work and indicate whether their corrections for departing from the principles declined; each correction becomes a situation and is re-evaluated.
+  - **When**: After thirty pass.
 
 **Solution ids**:
-- [esoi-for-ai](#esoi-for-ai) (ESOI Applied to AI Behaviour)
+- [esoi-for-ai](#esoi-for-ai) (ESOI applied to AI behaviour)
 
 **Command**: esoi run behave_by_esoi --impl standing_instructions
 
 **Parent metric ids**:
-- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Application effort)
+- [metric-intent-fidelity](../../RECORDS.md#metric-intent-fidelity) (Intent fidelity)
 
 **Run policy ids**:
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
+
+**Expiration**: Results expire when the principles, the way they are given or the AI model changes; a tier's result otherwise stands.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
-
-> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals.

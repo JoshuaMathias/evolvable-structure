@@ -8,50 +8,52 @@
 
 ### prob-behaviour-verdicts-uncalibrated
 
-<!-- esoi-base: name=029f4aa8 description=86b2427e who_has_it=8467a3a3 significance=e16e7409 impediment=8bf8a8f4 workarounds=14a97125 solution_ids=2048ae6f ideal_ids=4997ef1b parent_problem_ids=97efeebd -->
+<!-- esoi-base: name=05480ef0 description=4a324f33 who_has_it=b63c7e5f significance=a9474a03 impediment=e39c8ecf constraints=ef365fcb workarounds=17b871cc solution_ids=2048ae6f ideal_ids=4997ef1b parent_problem_ids=97efeebd -->
 
-**Name**: Behaviour verdicts uncalibrated
+**Name**: Uncalibrated judgement
 
-**Description**: A model that grades whether a reply acts by the principles can disagree with the people whose intent the principles express, can favour its own phrasing when it wrote the reply, and can pass a reply that uses the right words while doing the opposite. How far it disagrees is seldom measured, so a score built on its verdicts looks like evidence but may measure the judge.
+**Description**: A judgement that stands in for a person's, on whether work acts by their principles, may disagree with that person in ways that are not known.
 
-**Who has it**: Joshua and others who review the behaviour metric to steer, and the maintainers who choose instructions by that metric.
+**Who has it**: Intent owners who rely on a metric built from such judgements, and those who improve their work by it.
 
-**Significance**: A miscalibrated judge makes the behaviour metric steer toward whatever the judge likes. A reviewer who finds its verdicts wrong stops trusting the metric and goes back to reading output, which is the problem of untrusted measurements again.
+**Significance**: On one extreme, a lenient judge passes work that departs from the principles, and the metric built on it steers toward whatever the judge favours; on the other extreme, an intent owner who finds its verdicts wrong returns to reading everything. In both, a number is taken as evidence while it measures the judge.
 
-**Impediment**: The people whose verdicts would calibrate it are few and their time is the scarcest input; the labelled replies are written by the same author as the checks, so agreement can be circular; and a judge changes whenever the model behind it does.
+**Impediment**: The person whose judgement is the standard has the least attention to give. Examples labelled by whoever wrote the judge's criteria agree with those criteria by construction, and a judge changes whenever what performs it does.
 
-**Workarounds**: Pattern checks alone, which agree with their author by construction; using the strongest available model as judge without measuring it; agreement statistics on small samples; hand review of every verdict.
+**Constraints**: Measure every judge by its agreement with the judgements of the person it stands in for. Count passing what should fail apart from failing what should pass. Draw labels from that person, not from whoever wrote the criteria. Measure again when the judge changes. Spend the person's attention only where it calibrates most.
+
+**Workarounds**: Fixed patterns in place of judgement, trusting the most capable judge available without measuring it, checking a few verdicts by hand, and a person reviewing every verdict.
 
 **Solution ids**:
-- [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI Behaviour Judge)
+- [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
 
 **Ideal ids**:
-- [ideal-calibrated-judging](#ideal-calibrated-judging) (Calibrated judging)
+- [ideal-calibrated-judging](#ideal-calibrated-judging) (Calibrated judgement)
 
 **Parent problem ids**:
-- [prob-measurements-untrusted](../../../optimization/RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
+- [prob-measurements-untrusted](../../../optimization/RECORDS.md#prob-measurements-untrusted) (Results untrusted)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Ideals
 
 ### ideal-calibrated-judging
 
-<!-- esoi-base: name=ab42397f principle=cd7258fb state_description=7ca06abc hints_of_measurement=94cd0abb problem_ids=d879589e solution_ids=2048ae6f parent_ideal_ids=bb0687e8 -->
+<!-- esoi-base: name=a3f4ddfd principle=9ec64866 state_description=f5c3b5eb hints_of_measurement=9a7b6047 problem_ids=d879589e solution_ids=2048ae6f parent_ideal_ids=bb0687e8 -->
 
-**Name**: Calibrated judging
+**Name**: Calibrated judgement
 
-**Principle**: A judge's verdicts agree with the human verdicts they stand in for, and where they disagree is known.
+**Principle**: A judgement that stands in for a person's is worth as much as its agreement with that person. Where the two disagree, knowing how they disagree is what allows the rest to be trusted.
 
-**State description**: A reviewer opens the judge's verdicts beside their own on the same replies and finds few disagreements, each one named as a kind (too strict on restraint, too lenient on keywords). When the model behind the judge changes, the disagreement is measured again before the behaviour scores are trusted.
+**State description**: I keep a clock on my wall and live by it all month. On the first clear noon I carry it out to the sundial in the yard. Today its hand is a minute behind the shadow, as it was last month, and I write that on the card tucked behind its glass: behind by a minute, and not once ahead. For the rest of the month I don't look at the sky, and when an hour feels wrong, the card tells me by how much. One morning a new clock arrives. I leave it face down on the table until the next clear noon.
 
-**Hints of measurement**: Agreement with human verdicts on held-out replies, with false passes and false fails counted apart, and the share of labels that are a person's own.
+**Hints of measurement**: A judge's agreement with the person's own judgements, on work the judge has not seen, approaches one, with passing what should fail and failing what should pass each declining, while the share of the person's attention spent on judging declines.
 
 **Problem ids**:
-- [prob-behaviour-verdicts-uncalibrated](#prob-behaviour-verdicts-uncalibrated) (Behaviour verdicts uncalibrated)
+- [prob-behaviour-verdicts-uncalibrated](#prob-behaviour-verdicts-uncalibrated) (Uncalibrated judgement)
 
 **Solution ids**:
-- [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI Behaviour Judge)
+- [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
 
 **Parent ideal ids**:
 - [ideal-trustworthy-evidence](../../../optimization/RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
@@ -60,44 +62,52 @@
 
 ### esoi-behaviour-judge
 
-<!-- esoi-base: name=cfacab38 description=145b0423 purpose=713d3550 approach=1d66b3fc out_of_scope=951e558e measures_of_success=23ec1ec1 milestones=546aab41 knowledge=8fce71fd parameters=61fca36d inputs=4e8d44ba outputs=fe157275 effects=4a34b533 usage_notes=93edc5d2 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 delegates_to=a2ccf46f change_driver=59e094f3 -->
+<!-- esoi-base: name=ba0d9868 description=43ab498e purpose=64245ff4 approach=584febfb application_question=b0771117 out_of_scope=275d84d9 measures_of_success=6d3f3712 milestones=5cfe1bcb knowledge=551cd016 tags=5c7bc81a parameters=e2114035 inputs=75326a17 outputs=5b41273a effects=c7650281 usage_notes=d07e1ae2 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb delegates_to=a2ccf46f change_driver=59e094f3 ideal_ids_limitations=76602ef3 -->
 
-> Chosen now: [Model judge on the rubric](#esoi-behaviour-judgemodel-judge-on-the-rubric) (it is the one selected). The metric's leader is `regex_only`.
+> Chosen now: [AI judge by stated criteria](#esoi-behaviour-judgemodel-judge-on-the-rubric) (it is the one selected). The metric's leader is `regex_only`.
 
-**Name**: ESOI Behaviour Judge
+**Name**: ESOI behaviour judge
 
-**Description**: Grades the replies a pattern match cannot grade and shows how far its grading agrees with people, so a lenient judge is caught.
+**Description**: Whether work acts by a principle can't always be read from its words: work can act well in words that were not anticipated, or repeat the right words while doing the opposite. A judge reads what the work does against the behaviour a principle calls for and the failure it guards against, and gives a verdict with its reason. The judge is itself measured, by its agreement with the judgements of the person whose principles they are, so a judge that passes everything is caught and each kind of disagreement is known. That measurement is what allows a metric built on the judge's verdicts to be trusted, and it is repeated whenever the judge changes. A person's attention goes to labelling a few examples, not to reading every verdict.
 
-**Purpose**: Grade whether one reply acts by the principles when a pattern match cannot tell, and show how far the grading agrees with people.
+**Purpose**: Judge whether AI work acts by ESOI's principles as the intent owner would.
 
-**Approach**: Grade each reply against a rubric and score the grader against labelled replies, counting false passes and false fails apart.
+**Approach**: Judge each work against the behaviour a principle calls for and the failure it guards against, and measure the judge by its agreement with the intent owner's own judgements.
 
-**Out of scope**: Grading general quality, and being the behaviour measure itself.
+**Application question**: What judges whether work acts by your principles?
 
-**Measures of success**: Agreement with human verdicts on held-out replies, with the two kinds of error visible, and a judge that passes everything is caught. Standing conditions: Every judge is scored by its agreement with labelled replies, with false passes and false fails counted apart; the labels move from the case author's to a person's; the judge is measured again when the model behind it changes.
+**Out of scope**: The quality of work in general; only whether it acts by the principle at stake. It's also not the measure of an AI's behaviour, which is built from this solution's verdicts across situations.
 
-**Milestones**: 1. Judge agreement: a person's label on a sample of recorded replies, and the judge's agreement with those labels recorded.
+**Measures of success**: The agreement of a judge's verdicts with the intent owner's own, on work the judge has not seen.
+
+**Milestones**:
+1. Every judge is scored on 100 labelled examples with passing what should fail counted apart from failing what should pass, and a judge built to pass everything is caught. [met: 2026-10-17]
+2. The intent owner's own verdicts on 30 of the examples replace the labels of whoever wrote the criteria, and the selected judge agrees with at least 27 of them, where a judge of fixed patterns agrees with fewer.
+3. After the AI behind the selected judge changes, its agreement with the owner's verdicts is measured again and holds.
 
 **Knowledge**:
-- Practice for model judges (agreement with human labels, preference for its own phrasing, position and length bias). *(best guess; the solution's knowledge field of esoi-behaviour-judge, migrated 2026-11-08)* <!-- k-esoi-behaviour-judge-1 -->
-- the author's verdicts as the authority on what counts as acting by the principles. *(best guess; the solution's knowledge field of esoi-behaviour-judge, migrated 2026-11-08)* <!-- k-esoi-behaviour-judge-2 -->
-- the case rubric of expected behaviour and failure mode. *(best guess; the solution's knowledge field of esoi-behaviour-judge, migrated 2026-11-08)* <!-- k-esoi-behaviour-judge-3 -->
+- An AI used as a judge agrees with people to a degree that varies with the task and shows biases of its own, such as toward a position, toward length and toward its own phrasing, so its agreement is measured and not assumed. *(evidence; Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, 2023)* <!-- k-esoi-behaviour-judge-1 -->
+- Two judges agree part of the time by chance alone, and a judge that passes everything agrees with every label of pass, so the two kinds of error are counted apart. *(theory; Cohen, A Coefficient of Agreement for Nominal Scales, 1960)* <!-- k-esoi-behaviour-judge-2 -->
+- The intent owner chooses the metric implementations of their intent, so the owner's own verdicts are the authority on what counts as acting by the principles. *(assumption; Chosen by the author; the note on metric recursion under principle 4 in the skill)* <!-- k-esoi-behaviour-judge-3 -->
 
-**Parameters**: The judge model, the rubric and the labelled replies.
+**Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Inputs**: A behaviour case and one reply.
+**Parameters**: The judge, the criteria of each situation, and the labelled examples.
 
-**Outputs**: A verdict (pass or fail) and a one-line reason.
+**Inputs**: A situation, and one work produced for it
 
-**Effects**: A model call per reply, which costs money.
+**Outputs**: A verdict, pass or fail, with its reason in one line
 
-**Usage notes**: Kept apart from ESOI Applied to AI Behaviour because its best is agreement with a person's verdict, not acting by the principles (docs/explanation/esoi-for-ai.md). Fill human_verdict in the judge's cases.csv to move the labels from the case author's to a person's; a behaviour score graded by a judge no person has checked is reported as such.
+**Effects**: A judge that is an AI makes one model call for each work judged, which has a cost.
+
+**Usage notes**: A judge is used for a metric only with its agreement shown beside the result. Labels move from the criteria's author to a person as that person's verdict is filled in on the labelled examples; a metric judged by a judge no person has verified is reported as such.
 
 **Problem ids**:
-- [prob-behaviour-verdicts-uncalibrated](#prob-behaviour-verdicts-uncalibrated) (Behaviour verdicts uncalibrated)
+- [prob-behaviour-verdicts-uncalibrated](#prob-behaviour-verdicts-uncalibrated) (Uncalibrated judgement)
 
 **Ideal ids**:
-- [ideal-calibrated-judging](#ideal-calibrated-judging) (Calibrated judging)
+- [ideal-calibrated-judging](#ideal-calibrated-judging) (Calibrated judgement)
+  - **Limitations**: The attention a person spends on judging is outside the measurement, which counts agreement.
 
 **Metric ids**:
 - [metric-esoi-judge-agreement](#metric-esoi-judge-agreement) (Judge agreement)
@@ -105,36 +115,38 @@
 **Interface name**: EsoiBehaviourJudging
 
 **Implementations**:
-- [model-judge-on-the-rubric](#esoi-behaviour-judgemodel-judge-on-the-rubric) (Model judge on the rubric)
-- [regex-checks-only](#esoi-behaviour-judgeregex-checks-only) (Regex checks only)
-- [human-review-of-every-reply](#esoi-behaviour-judgehuman-review-of-every-reply) (Human review of every reply)
+- [model-judge-on-the-rubric](#esoi-behaviour-judgemodel-judge-on-the-rubric) (AI judge by stated criteria)
+- [regex-checks-only](#esoi-behaviour-judgeregex-checks-only) (Fixed patterns only)
+- [human-review-of-every-reply](#esoi-behaviour-judgehuman-review-of-every-reply) (Person judges every work)
 
-**Selected**: [model-judge-on-the-rubric](#esoi-behaviour-judgemodel-judge-on-the-rubric) (Model judge on the rubric)
+**Selected**: [model-judge-on-the-rubric](#esoi-behaviour-judgemodel-judge-on-the-rubric) (AI judge by stated criteria)
+
+**Authoritative metric id**: [metric-esoi-judge-agreement](#metric-esoi-judge-agreement) (Judge agreement)
 
 **Delegates to**:
-- [esoi-for-ai](../RECORDS.md#esoi-for-ai) (ESOI Applied to AI Behaviour)
+- [esoi-for-ai](../RECORDS.md#esoi-for-ai) (ESOI applied to AI behaviour)
 
 **Change driver**: alignment with humans or policies
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### esoi-behaviour-judge:model-judge-on-the-rubric
 
-<!-- esoi-base: solution_id=2048ae6f name=9fb3e624 description=c1e4329d advantages=c09c2e7e disadvantages=63361db9 artifacts=2edd27ae -->
+<!-- esoi-base: solution_id=2048ae6f name=6567d39b description=09bed10b advantages=cf4efc3f disadvantages=a08f9383 artifacts=2edd27ae -->
 
-**Solution id**: [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI Behaviour Judge)
+**Solution id**: [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
 
-**Name**: Model judge on the rubric
+**Name**: AI judge by stated criteria
 
-**Description**: A model grades each reply against the case's expected behaviour and failure mode in words, never seeing the patterns or the recorded replies, with the patterns as a prefilter.
+**Description**: An AI reads each work against the situation's criteria in words, the behaviour called for and the failure guarded against, without seeing any pattern or example answer, and gives a verdict with a reason. Fixed patterns run first and settle only the works that plainly fail.
 
-**Advantages**: Credits a reply that acts well in other words and catches vocabulary without behaviour. Selected because: a declared decision pending measurement: it is the only arm that can credit a reply that acts well in other words, and it is used only with its agreement shown.
+**Advantages**: Because it reads meaning, it credits work that acts well in unanticipated words and catches work that repeats the right words without the behaviour. Its reasons let a person see how it judged.
 
-**Disadvantages**: Costs a call per reply, may favour its own phrasing, and is only as good as its agreement with people.
+**Disadvantages**: Each work judged costs a model call. It can favour work phrased as it would phrase it, and it changes whenever the AI behind it does.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge/interface.py::ModelJudgeOnTheRubric](interface.py)
@@ -143,17 +155,17 @@
 
 ### esoi-behaviour-judge:regex-checks-only
 
-<!-- esoi-base: solution_id=2048ae6f name=3ca9aba8 description=9af7f271 advantages=94ab1f1a disadvantages=b1e14651 artifacts=b96e400a -->
+<!-- esoi-base: solution_id=2048ae6f name=6547de14 description=53ff528e advantages=68f29bd5 disadvantages=58217874 artifacts=b96e400a -->
 
-**Solution id**: [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI Behaviour Judge)
+**Solution id**: [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
 
-**Name**: Regex checks only
+**Name**: Fixed patterns only
 
-**Description**: Patterns that every reply must match and that none may match.
+**Description**: Each situation lists phrases that work acting by the principle has to contain and phrases it must not, and a work passes when both lists are satisfied.
 
-**Advantages**: Free, instant, deterministic and easy to review, and it makes the circularity of the labels visible.
+**Advantages**: Because it's fixed, it costs nothing, gives the same verdict every time, and can be read in full by a person.
 
-**Disadvantages**: Passes keyword stuffing, fails a correct reply in other words, and agrees with its author's labels by construction, so its agreement shows that circularity rather than calibration.
+**Disadvantages**: It passes work that repeats the expected words without the behaviour, and fails work that acts well in other words. Written by whoever wrote the examples, it agrees with their labels by construction, which says little about agreement with anyone else.
 
 **Artifacts**:
 - [implementations/python/evaluation/components/judge_esoi_behaviour/impls/regex_only.py](../../../../evaluation/components/judge_esoi_behaviour/impls/regex_only.py)
@@ -162,17 +174,17 @@
 
 ### esoi-behaviour-judge:human-review-of-every-reply
 
-<!-- esoi-base: solution_id=2048ae6f name=ea49dd7a description=a0b87d8c advantages=3c9f5aa9 disadvantages=11db053b -->
+<!-- esoi-base: solution_id=2048ae6f name=4cf56e29 description=ef0819fb advantages=838b85d8 disadvantages=23d7dcc3 -->
 
-**Solution id**: [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI Behaviour Judge)
+**Solution id**: [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
 
-**Name**: Human review of every reply
+**Name**: Person judges every work
 
-**Description**: A person reads and marks every reply.
+**Description**: The person whose principles they are reads each work and gives the verdict.
 
-**Advantages**: The authority on what counts, so it needs no calibration.
+**Advantages**: Because the person is the standard, the verdicts need no calibration.
 
-**Disadvantages**: Does not scale and uses the scarcest time. It is the source of the labels that calibrate the other judges, not a replacement for them.
+**Disadvantages**: It spends the scarcest attention on every work, so it can't keep pace with what AI produces. A person's verdicts also vary with time and fatigue, and nothing here measures that.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -180,18 +192,39 @@
 
 ### metric-esoi-judge-agreement
 
-<!-- esoi-base: name=30a1012f purpose=599c9d17 record=e122a827 limitations=4391fbeb solution_ids=2048ae6f command=9dbe1011 parent_metric_ids=b07ac045 run_policy_ids=a8083038 -->
+<!-- esoi-base: name=30a1012f purpose=817baebe record=1611f4c6 limitations=647c780d cascading_conditionals=30c2e11b solution_ids=2048ae6f command=9dbe1011 parent_metric_ids=b07ac045 run_policy_ids=a8083038 cascading_conditionals_instruction=78ab484c cascading_conditionals_pass=acab6afb cascading_conditionals_when=ce377a9e expiration=405fbb76 -->
 
 **Name**: Judge agreement
 
-**Purpose**: Agreement of a judge's verdicts with labelled replies, with false passes and false fails counted apart and the share of labels that are a person's.
+**Purpose**: Ensures a judge's verdicts on whether work acts by the principles can stand in for the intent owner's own.
 
-**Record**: Replies graded the same as their label out of replies graded for each judge on the same cases and sample, with false passes, false fails and the labels that are a person's; one row per run in the results log, pinned to the commit and the case hash.
+**Record**: The share of labelled examples to which a judge gives the same verdict as the label; beside it, the counts of examples it passed that should fail and failed that should pass, and the share of labels that are a person's own.
 
-**Limitations**: While every label is the case author's, agreement shows consistency with that author, not calibration against people.
+**Limitations**: While the labels come from whoever wrote the criteria, agreement shows consistency with that author, not calibration against the intent owner. The examples are few and were written for the purpose, so agreement on work as it arises may differ.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- examples [sample=full | real=no | gate=competitive | tier=2]
+  - **Instruction**: With no model, every judge that needs none is scored on every labelled example, and a judge built to pass everything is run to confirm that the scoring catches it.
+  - **Pass**: The judge built to pass everything is caught, and no comparable judge scores strictly better.
+  - **When**: Whenever the examples or the scoring change.
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction**: A judge that is an AI judges one labelled example from end to end.
+  - **Pass**: The verdict equals its label.
+  - **When**: When a metric is to be built on the judge's verdicts and a person has approved the cost.
+- thirty [sample=sample:30 | real=yes | min-pass-rate=0.9 | tier=4]
+  - **Instruction**: The same judge judges thirty labelled examples across the principles, as three, then ten, then the rest, reusing those already judged.
+  - **Pass**: At least 27 of 30 verdicts equal their labels, with no more than one work passed that should fail.
+  - **When**: After the one example passes, within the approved budget.
+- owner-labels [sample=sample:30 | real=yes | tier=final | by=both]
+  - **Instruction**: The intent owner gives their own verdict on thirty examples without seeing the labels, and each judge is scored against the owner's verdicts in place of the labels.
+  - **When**: After thirty pass, and again whenever the AI behind the selected judge changes.
 
 **Solution ids**:
-- [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI Behaviour Judge)
+- [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
 
 **Command**: esoi run judge_esoi_behaviour --impl model_judge
 
@@ -199,8 +232,8 @@
 - [metric-esoi-behaviour-adherence](../RECORDS.md#metric-esoi-behaviour-adherence) (Behaviour adherence)
 
 **Run policy ids**:
-- [when-metrics-are-run](../../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
+
+**Expiration**: Results expire when the AI behind a judge, the criteria or the labelled examples change; a tier's result otherwise stands.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
-
-> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals.
