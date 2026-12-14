@@ -1041,5 +1041,104 @@
     "error": ""
    }
   }
+ },
+ {
+  "id": "ASM-042",
+  "kind": "assemble",
+  "area": "an unmet requirement of the environment refuses the start",
+  "description": "an unmet requirement of the environment refuses the start, naming the chain and the variable",
+  "args": {
+   "register": [
+    [
+     "toy-store",
+     "keyed",
+     "consumer:KeyedStore",
+     false
+    ],
+    [
+     "toy-index",
+     "acme-index",
+     "consumer:StoreIndex",
+     false
+    ],
+    [
+     "toy-report",
+     "acme-report",
+     "consumer:IndexReport",
+     false
+    ]
+   ],
+   "config": {
+    "solutions": [
+     "toy-report"
+    ],
+    "selections": {
+     "toy-store": "keyed",
+     "toy-index": "acme-index",
+     "toy-report": "acme-report"
+    }
+   }
+  },
+  "expect": {
+   "eq": {
+    "error": "AssemblyError"
+   },
+   "contains": [
+    "toy-store (keyed) has an unmet requirement of the environment",
+    "chain: toy-report -> toy-index -> toy-store",
+    "ESOI_TOY_KEY"
+   ]
+  }
+ },
+ {
+  "id": "ASM-043",
+  "kind": "assemble",
+  "area": "an unmet requirement of the environment refuses the start",
+  "description": "the same requirement met by the consumer's environment builds every part",
+  "args": {
+   "register": [
+    [
+     "toy-store",
+     "keyed",
+     "consumer:KeyedStore",
+     false
+    ],
+    [
+     "toy-index",
+     "acme-index",
+     "consumer:StoreIndex",
+     false
+    ],
+    [
+     "toy-report",
+     "acme-report",
+     "consumer:IndexReport",
+     false
+    ]
+   ],
+   "config": {
+    "solutions": [
+     "toy-report"
+    ],
+    "selections": {
+     "toy-store": "keyed",
+     "toy-index": "acme-index",
+     "toy-report": "acme-report"
+    },
+    "consumer_environ": {
+     "ESOI_TOY_KEY": "set"
+    }
+   }
+  },
+  "expect": {
+   "eq": {
+    "error": "",
+    "order": [
+     "toy-store",
+     "toy-index",
+     "toy-report"
+    ]
+   }
+  }
  }
 ]

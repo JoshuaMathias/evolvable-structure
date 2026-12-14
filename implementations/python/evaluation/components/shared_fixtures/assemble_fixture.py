@@ -65,7 +65,21 @@ class Memory:
         return self.rows[key]
 '''
 CONSUMER = '''
+from esoi.runtime.assemble_by_name.environment_needs.declarations import env
 from PKG.solutions import Index, Report, Store
+
+
+class KeyedStore:
+    REQUIRES = (env("ESOI_TOY_KEY", secret=True),)
+
+    def __init__(self):
+        self.rows = {}
+
+    def put(self, key, value):
+        self.rows[key] = value
+
+    def get(self, key):
+        return self.rows[key]
 
 
 class Mine:

@@ -12,7 +12,7 @@ from esoi.runtime.assemble_by_name.interface import AssemblyConfig
 def configure(pkg, raw):
     environ = {key.replace("PKG", pkg.upper()): value for key, value in raw.get("selection_environ", {}).items()}
     return AssemblyConfig(solutions=tuple(raw.get("solutions", ())), names=raw.get("names", {}), selections=raw.get("selections", {}),
-                          options=raw.get("options", {}), selection_environ=environ)
+                          options=raw.get("options", {}), selection_environ=environ, consumer_environ=raw.get("consumer_environ", {}))
 
 
 def strategy(pkg, site, consumer, args):
