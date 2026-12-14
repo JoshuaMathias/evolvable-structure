@@ -20,12 +20,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry import edges, intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.rowedit import KINDS
 from esoi.structure.intent_registry.tables import read_csv, read_header
 from esoi.understanding.review_tracker import field_merge
 from esoi.understanding.readable_records import record_fields as rf
+from esoi.understanding.readable_records import record_knowledge
 
 PAGE = "RECORDS.md"
 BASE_MARK = "esoi-base"
@@ -100,6 +101,7 @@ class Index:
         self.config = config
         self.where: Dict[str, Tuple[Path, str]] = {}
         self.names: Dict[str, str] = {}
+        self.knowledge = record_knowledge.load(config)
         for page in pages:
             used: Dict[str, int] = {}
             for kind, text in headings(page):
@@ -147,14 +149,36 @@ def optional_columns(config: Config, kind: str, template: Dict[str, List[Dict[st
     return [c for c in columns if c not in required]
 
 
-def base_comment(row: Dict[str, str], columns: List[str], key: str) -> str:
-    """The hidden comment of a record: the hash of each non-empty field."""
-    pairs = field_merge.base_of({c: rf.norm(row.get(c, "")) for c in columns if c != key})
+def base_comment(row: Dict[str, str], columns: List[str], key: str, shown: Optional[Dict[str, str]] = None) -> str:
+    """The hidden comment of a record: the hash of each non-empty field (``shown`` gives the text of a field whose page form differs from its cell)."""
+    pairs = field_merge.base_of({c: (shown or {}).get(c, rf.norm(row.get(c, ""))) for c in columns if c != key})
     return "<!-- " + BASE_MARK + ": " + " ".join(f"{c}={h}" for c, h in pairs.items()) + " -->"
 
 
-def field_block(page: PageData, index: Index, section: Section, column: str, key: str) -> List[str]:
-    lines = rf.render_lines(column, section.row.get(column, ""), key, section.row.get("solution_id", section.ident), index.resolver(page.folder), index.names)
+def edge_values(section: Section, column: str, links: Dict[str, List[str]]) -> Dict[str, Dict[str, str]]:
+    """``{edge field: {id: text}}`` of a link column, from the edge columns of the row."""
+    out: Dict[str, Dict[str, str]] = {}
+    for name in links.get(column, []):
+        try:
+            values = edges.read(section.row.get(edges.column(column, name), ""))
+        except ValueError:
+            values = {}
+        if values:
+            out[name] = values
+    return out
+
+
+def knowledge_items(section: Section, column: str, knowledge) -> Optional[List[Dict[str, str]]]:
+    """The knowledge items of a solution's ``knowledge`` field, or None when the field is another or is free text."""
+    return record_knowledge.items_of(section.row.get(column, ""), knowledge) if section.kind == "solution" and column == "knowledge" else None
+
+
+def field_block(page: PageData, index: Index, section: Section, column: str, key: str, links: Dict[str, List[str]]) -> List[str]:
+    items = knowledge_items(section, column, index.knowledge)
+    if items is not None:
+        return [f"**{rf.label_of(column)}**:"] + record_knowledge.render(items) + [""]
+    lines = rf.render_lines(column, section.row.get(column, ""), key, section.row.get("solution_id", section.ident), index.resolver(page.folder), index.names,
+                            edge_values(section, column, links))
     return [f"**{rf.label_of(column)}**:" + (f" {lines[0]}" if lines[0] else "")] + lines[1:] + [""]
 
 
@@ -163,17 +187,22 @@ def record_lines(page: PageData, index: Index, section: Section, template, chose
     key = KINDS[section.kind][1]
     columns = page.header[section.kind]
     optional = optional_columns(index.config, section.kind, template, columns)
-    out = [f"### {section.ident}", "", base_comment(section.row, columns, key), ""]
+    items = knowledge_items(section, "knowledge", index.knowledge)
+    out = [f"### {section.ident}", "", base_comment(section.row, columns, key, {"knowledge": record_knowledge.view(items)} if items is not None else None), ""]
     if section.ident in chosen:
         out += [chosen[section.ident].line(index, page.folder), ""]
     empty = []
+    links = {link: [name for name, _ in found] for link, found in edges.edge_fields(template, section.kind).items()}
     for column in columns:
-        if column == key:
+        if column == key or edges.split_column(column):
             continue
         if not rf.norm(section.row.get(column, "")) and column in optional:
             empty.append(rf.label_of(column))
             continue
-        out += field_block(page, index, section, column, key)
+        out += field_block(page, index, section, column, key, links)
+    if links:
+        shown = [f"{rf.label_of(link)} ({', '.join(rf.label_of(n).lower() for n in names)})" for link, names in links.items()]
+        out += [f"> Edge fields (optional): under an item of {' or '.join(shown)} write a nested bullet such as `  - **{rf.label_of(next(iter(links.values()))[0])}**: text`.", ""]
     if empty:
         out += [f"> Not filled in (add a line such as `**{empty[0]}**: text` to fill one): {', '.join(empty)}.", ""]
     return out

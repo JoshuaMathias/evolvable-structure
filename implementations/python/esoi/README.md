@@ -11,7 +11,7 @@ Turn a project's intent into specifications that are checked, measured and selec
 - Out of scope: Deciding what a project is for: that is the project's own top intent.
 - Entry call: `esoi.run("apply-esoi", '.')`
 - Selected implementation: Through the four containers (`through-the-four-containers`)
-- Metric: Adoption effort, Intents whose solutions one paragraph and one diagram explain as the code builds them
+- Metric: Adoption effort, Solution coherence
 - Implemented by: [`implementations/python/esoi/apply_esoi.py`](apply_esoi.py), [`implementations/python/esoi/esoi_selection.json`](esoi_selection.json), [`implementations/python/esoi/optimization/__init__.py`](optimization/__init__.py), [`implementations/python/esoi/optimization/keep_metric_record/__init__.py`](optimization/keep_metric_record/__init__.py), [`implementations/python/esoi/optimization/leaderboard/__init__.py`](optimization/leaderboard/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/__init__.py`](optimization/measurement_harness/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/__init__.py`](optimization/measurement_harness/discriminating_cases/__init__.py), [`implementations/python/esoi/optimization/promote_the_winner/__init__.py`](optimization/promote_the_winner/__init__.py) and 79 more
 
 ### Top implementations of Apply ESOI to a Project
@@ -29,14 +29,14 @@ Bring ESOI to the people and agents who apply it, in the author's own words, and
 - Delegates to: esoi-structure, esoi-optimization, esoi-runtime
 - Entry call: `esoi.run("esoi-understanding", '.')`
 - Selected implementation: How People and Agents Come to Apply ESOI (`understanding`)
-- Metric: Intents whose solutions one paragraph and one diagram explain as the code builds them
+- Metric: Solution coherence
 - Implemented by: [`implementations/python/esoi/understanding/flow.py`](understanding/flow.py), [`implementations/python/esoi/understanding/interface.py`](understanding/interface.py)
 
 ### Top implementations of Understanding
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Intents whose solutions one paragraph and one diagram explain as the code builds them. Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
+**How it is scored:** Solution coherence. Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Structure (`esoi-structure`)
@@ -47,14 +47,14 @@ Keep a project's records and code one true and lean structure that says why ever
 - Delegates to: esoi-understanding, esoi-optimization, esoi-runtime
 - Entry call: `esoi.run("esoi-structure", '.')`
 - Selected implementation: A Project's Records and Code as One Structure (`structure`)
-- Metric: Intents whose solutions one paragraph and one diagram explain as the code builds them
+- Metric: Solution coherence
 - Implemented by: [`implementations/python/esoi/structure/flow.py`](structure/flow.py), [`implementations/python/esoi/structure/interface.py`](structure/interface.py)
 
 ### Top implementations of Structure
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Intents whose solutions one paragraph and one diagram explain as the code builds them. Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
+**How it is scored:** Solution coherence. Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Pragmatic optimization (`esoi-optimization`)
@@ -65,14 +65,14 @@ Scale the value of the intent owner's contributions.
 - Delegates to: esoi-structure, esoi-runtime, esoi-understanding
 - Entry call: `esoi.run("esoi-optimization", '.')`
 - Selected implementation: Implementations Chosen on Evidence (`optimization`)
-- Metric: Intents whose solutions one paragraph and one diagram explain as the code builds them
+- Metric: Solution coherence
 - Implemented by: [`implementations/python/esoi/optimization/flow.py`](optimization/flow.py), [`implementations/python/esoi/optimization/interface.py`](optimization/interface.py)
 
 ### Top implementations of Pragmatic optimization
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Intents whose solutions one paragraph and one diagram explain as the code builds them. Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
+**How it is scored:** Solution coherence. Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Runtime (`esoi-runtime`)
@@ -83,14 +83,14 @@ Carry ESOI into other people's running programs, so a better measurement changes
 - Delegates to: esoi-optimization, esoi-structure
 - Entry call: `esoi.run("esoi-runtime", 'structure-check')`
 - Selected implementation: ESOI Inside Other People's Running Code (`runtime`)
-- Metric: Intents whose solutions one paragraph and one diagram explain as the code builds them
+- Metric: Solution coherence
 - Implemented by: [`implementations/python/esoi/runtime/flow.py`](runtime/flow.py), [`implementations/python/esoi/runtime/interface.py`](runtime/interface.py)
 
 ### Top implementations of Runtime
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Intents whose solutions one paragraph and one diagram explain as the code builds them. Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
+**How it is scored:** Solution coherence. Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -151,7 +151,7 @@ flowchart LR
 ## Metrics
 
 - Adoption effort (`metric-adoption-effort`): Steps and files needed for a newcomer, following only the standard, to add a passing solution or a passing new repository. It cannot yet separate the two ways of applying ESOI, from the documents only or with the tools, because no trial of either is recorded.
-- Intents whose solutions one paragraph and one diagram explain as the code builds them (`metric-solution-coherence`): Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
+- Solution coherence (`metric-solution-coherence`): Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
 
 ## Problems
 
@@ -159,6 +159,10 @@ flowchart LR
 - Best alternative unknown (`prob-best-alternative-unknown`): There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives.
 - Switching means editing code (`prob-switching-means-editing-code`): Switching a provider, runner or backend means finding and editing the call sites, often an `if` chain, and an embedding system cannot switch without forking.
 - Metric measures a stand-in (`prob-metric-measures-a-stand-in`): A metric scores a scripted judge, a mocked model or a canned answer instead of the real thing, so its number measures the plumbing around the thing and not the thing. A scripted judge that passes everything scores perfectly, and a decision built on the number has no evidence about the real thing behind it.
+- Duplicate solution (`prob-duplicate-solution`): A new solution can duplicate an existing one, so two solutions do the same job and their alternatives do not compete on one metric.
+- Existing solution left unused (`prob-existing-solution-unused`): An existing solution that serves part of a need can go unused because its purpose only partly overlaps the need, so work is rebuilt that the solution would have improved.
+- Dependents unaware of a change (`prob-dependents-unaware-of-change`): A solution can change its definition or implementation without the solutions that depend on it being aware, so they keep assumptions that no longer hold.
+- Solution used where it does not fit (`prob-solution-misused`): A solution can be used for a case it was not defined for, so its result looks sound and is wrong for that case.
 
 ## Ideals
 

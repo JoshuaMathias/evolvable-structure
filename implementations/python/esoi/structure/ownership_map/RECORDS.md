@@ -8,7 +8,7 @@
 
 ### ownership-map
 
-<!-- esoi-base: name=3905d755 description=f8ba0b14 purpose=f0dea3a6 approach=eed41a3a out_of_scope=f0e37891 milestones=0235458e knowledge=0795f085 measures_of_success=d49b2c3f parameters=18fe15b8 inputs=e17ab8c8 outputs=20d98dea effects=903ea500 usage_notes=78d4ad0d problem_ids=fabf7b9e ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f delegates_to=dd5b36fd change_driver=f0371d4d -->
+<!-- esoi-base: name=3905d755 description=f8ba0b14 purpose=f0dea3a6 approach=eed41a3a out_of_scope=f0e37891 measures_of_success=d49b2c3f milestones=0235458e knowledge=39104a9a parameters=18fe15b8 inputs=e17ab8c8 outputs=20d98dea effects=903ea500 usage_notes=78d4ad0d problem_ids=fabf7b9e ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f delegates_to=dd5b36fd change_driver=f0371d4d -->
 
 > Chosen now: [Component rows](#ownership-mapcomponent-rows) (it is the one selected). The metric's leader is `live_checker`.
 
@@ -22,11 +22,14 @@
 
 **Out of scope**: Describing what code does; deciding whether a part is worth its cost.
 
+**Measures of success**: Code that serves no solution is found and removed. Standing conditions: No file unowned, no component serving nothing, no module past the size ceiling, imports pointing inward.
+
 **Milestones**: 1. Trace completeness: every file reaches a problem and an ideal through a component and a solution, and all ownership cases pass. [met: 2026-10-26]
 
-**Knowledge**: knowledge.csv: k-ownership-map-1;k-ownership-map-2;k-ownership-map-3
-
-**Measures of success**: Code that serves no solution is found and removed. Standing conditions: No file unowned, no component serving nothing, no module past the size ceiling, imports pointing inward.
+**Knowledge**:
+- Layered and hexagonal architecture. *(best guess; the solution's knowledge field of ownership-map, migrated 2026-11-08)* <!-- k-ownership-map-1 -->
+- code owners practice. *(best guess; the solution's knowledge field of ownership-map, migrated 2026-11-08)* <!-- k-ownership-map-2 -->
+- the repository's split rule. *(best guess; the solution's knowledge field of ownership-map, migrated 2026-11-08)* <!-- k-ownership-map-3 -->
 
 **Parameters**: Layer order, size ceiling.
 
@@ -63,7 +66,9 @@
 
 **Change driver**: the system's own data model or code
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -83,7 +88,7 @@
 
 **Disadvantages**: Globs need upkeep as files move.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### ownership-map:inferred-from-imports
 
@@ -99,7 +104,7 @@
 
 **Disadvantages**: Files nothing imports (documents, data, fixtures) still need rows, and a wrong inference is silent unless something checks it.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

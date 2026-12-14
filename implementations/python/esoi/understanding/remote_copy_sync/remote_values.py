@@ -5,8 +5,10 @@ the map does not know is passed through unchanged (it names a record of another 
 """
 from __future__ import annotations
 
+import json
 from typing import Dict, List, Union
 
+from esoi.structure.intent_registry import edges
 from esoi.structure.intent_registry.tables import SEP
 from esoi.understanding.readable_records import record_fields as rf
 
@@ -22,9 +24,11 @@ def is_list_column(column: str) -> bool:
     return rf.is_list(column)
 
 
-def to_remote(column: str, key: str, cell: str, local_to_remote: Dict[str, str]) -> Union[str, List[str]]:
-    """The value the remote is given for a local cell."""
+def to_remote(column: str, key: str, cell: str, local_to_remote: Dict[str, str]) -> Union[str, List[str], Dict[str, str]]:
+    """The value the remote is given for a local cell. An edge column (``metric_ids_limitations``) is a dict from remote id to text."""
     cell = rf.norm(cell)
+    if edges.split_column(column):
+        return {local_to_remote.get(i, i): text for i, text in edges.read(cell).items()}
     if is_list_column(column):
         parts = [p.strip() for p in cell.split(SEP) if p.strip()]
         return [local_to_remote.get(p, p) for p in parts] if is_link(column, key) else parts
@@ -32,9 +36,12 @@ def to_remote(column: str, key: str, cell: str, local_to_remote: Dict[str, str])
 
 
 def to_cell(column: str, key: str, value: object, remote_to_local: Dict[str, str]) -> str:
-    """The local cell for a value the remote holds (list, text or nothing)."""
+    """The local cell for a value the remote holds (list, text, dict for an edge column, or nothing)."""
     if value is None:
         return ""
+    if edges.split_column(column):
+        return json.dumps({remote_to_local.get(str(i), str(i)): str(text) for i, text in dict(value).items() if str(text).strip()}, ensure_ascii=False, sort_keys=True) \
+            if value else ""
     parts = [str(v).strip() for v in value] if isinstance(value, (list, tuple)) else [str(value).strip()]
     if is_link(column, key):
         parts = [remote_to_local.get(p, p) for p in parts]

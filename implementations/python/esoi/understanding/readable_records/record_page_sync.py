@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 
-from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry import edges, intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.rowedit import KINDS, Located, add_row, edit_row, new_id, review_mark
@@ -29,6 +29,7 @@ from esoi.structure.intent_registry.tables import ids, read_csv
 from esoi.understanding.readable_records import record_page as rp
 from esoi.understanding.readable_records import record_page_chosen as chosen_module
 from esoi.understanding.readable_records import record_fields as rf
+from esoi.understanding.readable_records import record_knowledge
 from esoi.understanding.readable_records.record_page_parse import ParsedRecord, parse
 from esoi.understanding.review_tracker import field_merge
 
@@ -42,6 +43,7 @@ class PagePlan:
     changes: Dict[str, Dict[str, str]] = field(default_factory=dict)       # record id -> {column: new cell} a person edited on the page
     conflicts: List[Tuple[str, str, str, str]] = field(default_factory=list)   # (record id, column, records value, page value)
     new: List[ParsedRecord] = field(default_factory=list)
+    knowledge: Dict[str, List[Dict[str, str]]] = field(default_factory=dict)   # record id -> the knowledge items its list holds on the page, when a person changed them
     problems: List[str] = field(default_factory=list)
 
     @property
@@ -90,15 +92,21 @@ def columns_of(pages: List[rp.PageData], folder: Path, kind: str, template) -> L
     return declarations.table_rows(folder, name, key, template, kind)[0]
 
 
-def compare(page: rp.PageData, expected: str, pages: List[rp.PageData], template, prefer: str = "") -> PagePlan:
+def edge_links_of(template) -> Dict[str, Dict[str, List[str]]]:
+    """``{kind: {link column: [edge field]}}`` the template gives each kind of record."""
+    return {kind: {link: [name for name, _ in found] for link, found in edges.edge_fields(template, kind).items()} for kind in KINDS}
+
+
+def compare(page: rp.PageData, expected: str, pages: List[rp.PageData], template, prefer: str = "", knowledge=None) -> PagePlan:
     """Compare one page's text with its records, field by field."""
     existing = page.path.read_text(encoding="utf-8") if page.path.is_file() else None
     plan = PagePlan(page, expected, existing)
     if existing is None:
         return plan
     keys = {k: v[1] for k, v in KINDS.items()}
-    columns = {k: columns_of(pages, page.folder, k, template) for k in KINDS}
-    parsed = parse(existing, columns, keys)
+    columns = {k: [c for c in columns_of(pages, page.folder, k, template) if not edges.split_column(c)] for k in KINDS}
+    links = edge_links_of(template)
+    parsed = parse(existing, columns, keys, links)
     by_id = {(p.kind, p.heading): p for p in parsed}
     for p in parsed:
         plan.problems += [f"{page.path.name} {line}" for line in p.problems]
@@ -113,8 +121,11 @@ def compare(page: rp.PageData, expected: str, pages: List[rp.PageData], template
         if p is None:
             continue   # not on the page yet: the page is out of date
         key = keys[s.kind]
-        names = [c for c in columns[s.kind] if c != key]
+        names = [c for c in columns[s.kind] if c != key] + edges.columns_of(template, s.kind)
         mine = {c: rf.norm(s.row.get(c, "")) for c in names}
+        shown = record_knowledge.items_of(s.row.get("knowledge", ""), knowledge or {}) if s.kind == "solution" else None
+        if shown is not None:
+            mine["knowledge"] = record_knowledge.view(shown)   # a list of items is compared as the page shows it
         theirs = {c: rf.norm(p.fields.get(c, "")) for c in names}
         merged = field_merge.merge_fields(names, mine, theirs, p.base or {}, prefer=field_merge.OTHER)
         edits = {c: theirs[c] for c in merged.took_other}
@@ -125,6 +136,8 @@ def compare(page: rp.PageData, expected: str, pages: List[rp.PageData], template
                 plan.conflicts.append((s.ident, c, mine[c], theirs[c]))
         if edits:
             plan.changes[s.ident] = edits
+            if "knowledge" in edits and p.knowledge is not None:
+                plan.knowledge[s.ident] = p.knowledge
     return plan
 
 
@@ -137,7 +150,11 @@ def apply_plan(config: Config, plan: PagePlan, pages: List[rp.PageData], templat
         section = next(s for (k, i), s in where.items() if i == ident)
         name, key = keys[section.kind]
         located = Located(ident, section.kind, plan.data.folder, name, key, section.row, tuple(plan.data.header[section.kind]))
-        wrote = edit_row(plan.data.folder, name, key, ident, {**edits, **review_mark(located, by)})
+        if ident in plan.knowledge:   # a list of knowledge items: the rows of knowledge.csv change, and the solution's list of ids
+            for line in record_knowledge.change(config, ident, plan.data.folder, section.row, plan.knowledge[ident]):
+                say(f"  {line}")
+            edits = {c: v for c, v in edits.items() if c != "knowledge"}
+        wrote = edit_row(plan.data.folder, name, key, ident, {**edits, **review_mark(located, by)}) if edits else False
         count += len(edits) if wrote else 0
         for column, cell in edits.items():
             say(f"  {ident}: {rf.label_of(column)} changed from the page")
@@ -146,13 +163,19 @@ def apply_plan(config: Config, plan: PagePlan, pages: List[rp.PageData], templat
         kind = p.kind
         name, key = keys[kind]
         columns = columns_of(pages, plan.data.folder, kind, template)
+        columns = columns + [c for c in p.fields if c not in columns and p.fields[c]]   # an edge column the file does not have yet
         row = {c: p.fields.get(c, "") for c in columns}
         if kind == "implementation" and not row.get("solution_id"):
             plan.problems.append(f"{plan.rel} line {p.line}: a new implementation needs its Solution id")
             continue
         row[key] = new_id(kind, row, taken)
         taken.add(row[key])
+        items = p.knowledge if kind == "solution" else None
+        if items is not None:
+            row["knowledge"] = ""
         add_row(plan.data.folder, name, columns, row)
+        if items is not None:
+            record_knowledge.change(config, row[key], plan.data.folder, row, items)
         if kind == "implementation":
             link_to_solution(config, row)
         say(f"  new {kind} {row[key]}")
@@ -176,7 +199,8 @@ def plans(config: Config, registry: Registry, prefer: str = "", results=None) ->
     """The comparison of every page with its records (writes nothing)."""
     pages, texts = expected_pages(config, registry, results)
     template = load_for(config)
-    return [compare(p, texts[p.folder], pages, template, prefer) for p in pages]
+    kmap = record_knowledge.load(config)
+    return [compare(p, texts[p.folder], pages, template, prefer, kmap) for p in pages]
 
 
 def sync(config: Config, load: Callable[[], Registry], mode: str = "apply", prefer: str = "", by: str = "person",
@@ -185,7 +209,7 @@ def sync(config: Config, load: Callable[[], Registry], mode: str = "apply", pref
     that hold no edit of a person; edits are listed and left). Returns the final plans."""
     with intents.session():
         found = plans(config, load(), prefer)
-    applied, held_back = set(), {}
+    applied, held_back, blocked = set(), {}, set()
     if mode == "apply" and any(p.human for p in found):
         pages = [p.data for p in found]
         template = load_for(config)
@@ -193,6 +217,9 @@ def sync(config: Config, load: Callable[[], Registry], mode: str = "apply", pref
             if plan.human:
                 say(f"{plan.data.path.relative_to(config.root)}:")
                 apply_plan(config, plan, pages, template, by, say)
+                if plan.conflicts:
+                    held_back.setdefault(plan.data.folder, [])
+                    blocked.add(plan.data.folder)
                 if plan.problems:
                     held_back[plan.data.folder] = list(plan.problems)
                 else:
@@ -201,7 +228,7 @@ def sync(config: Config, load: Callable[[], Registry], mode: str = "apply", pref
         with intents.session():
             found = plans(config, load(), prefer)
         for plan in found:
-            settled = plan.data.folder in applied and not plan.conflicts and not plan.problems   # its person's edits are in the records now
+            settled = plan.data.folder in applied and plan.data.folder not in blocked and not plan.problems   # its person's edits are in the records now
             if plan.stale or plan.existing is None or (settled and plan.existing != plan.expected):
                 plan.data.path.write_text(plan.expected, encoding="utf-8")
                 say(f"wrote {plan.data.path.relative_to(config.root)}")

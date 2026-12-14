@@ -249,6 +249,9 @@ def migrated_header(entity: str, header: List[str]) -> List[str]:
     for column in header:
         if column == OLD:
             out += [c for c in new if c not in header and c not in out]
+        elif column == OLD_LIMITATIONS and entity == "metric":
+            if "limitations" not in header and "limitations" not in out:
+                out.append("limitations")   # the renamed column keeps the old one's place; its cells moved with the rows
         elif column != FLAT_RISK:
             out.append(column)
     add_new_columns(entity, out)
@@ -260,7 +263,7 @@ FILES = {"solution": "solutions.csv", "metric": "metrics.csv"}
 
 def is_current(entity: str, header: List[str]) -> bool:
     """Whether a records file's header already has the current fields and none of the old ones."""
-    if OLD in header or FLAT_RISK in header:
+    if OLD in header or FLAT_RISK in header or (entity == "metric" and OLD_LIMITATIONS in header):
         return False
     needed = NEW_SOLUTION_COLUMNS + ["tags"] if entity == "solution" else ["limitations", "purpose"]
     return all(c in header for c in needed)
@@ -324,16 +327,25 @@ def renamed_header(name: str, header: List[str], renames: Dict[str, List[Tuple[s
                 moved[old] = new
             continue
         before = template_order[:template_order.index(new)] if new in template_order else []
-        anchor = next((out.index(k) for k in reversed(before) if k in out), 0)
+        links = [i for i, c in enumerate(out) if c.endswith("_ids")]
+        anchor = next((out.index(k) for k in reversed(before) if k in out), links[0] if new.endswith("_ids") and links else 0)
         out.insert(min(anchor + 1, len(out)), new)
-    return out, moved
+    return reordered(out, template_order), moved
+
+
+def reordered(header: List[str], order: List[str]) -> List[str]:
+    """``header`` with the template's fields in the template's order. The columns that are not template fields (ids, links, file paths)
+    stay where they are: the template's fields only trade places among the slots they already hold."""
+    wanted = [k for k in order if k in header]
+    slots = iter(wanted)
+    return [next(slots) if column in set(wanted) else column for column in header]
 
 
 def rename_folder(folder: Path, renames: Dict[str, List[Tuple[str, str]]], template: Dict[str, List[Dict[str, str]]],
                   apply: bool = True) -> List[str]:
     """Apply the rename map to the records files of one folder. Returns one line per file that changed or would change."""
     done: List[str] = []
-    for name in sorted(renames):
+    for name in sorted(set(renames) | set(FILE_ENTITY)):
         path = Path(folder) / name
         if not path.is_file():
             continue
@@ -355,4 +367,29 @@ def rename_tree(folders: Iterable[Path], template: Dict[str, List[Dict[str, str]
                 renames: Optional[Dict[str, List[Tuple[str, str]]]] = None) -> List[str]:
     """``rename_folder`` over every records folder, with the shipped rename map unless one is given."""
     renames = load_renames() if renames is None else renames
-    return [line for folder in folders for line in rename_folder(folder, renames, template, apply)]
+    folders = list(folders)
+    return [line for folder in folders for line in rename_folder(folder, renames, template, apply)] + fill_ideal_solutions(folders, apply)
+
+
+def fill_ideal_solutions(folders: List[Path], apply: bool = True) -> List[str]:
+    """Fill the empty ``solution_ids`` of each ideal from the solutions that list it in their ``ideal_ids`` (an ideal connects to the solutions that work towards it, and
+    the two sides agree). A cell that already has entries is never changed. Returns one line per file written or that would be."""
+    towards: Dict[str, List[str]] = {}
+    for folder in folders:
+        for row in read_csv(Path(folder) / "solutions.csv"):
+            for ideal in [i.strip() for i in row.get("ideal_ids", "").split(SEP) if i.strip()]:
+                towards.setdefault(ideal, []).append(row.get("solution_id", ""))
+    done: List[str] = []
+    for folder in folders:
+        path = Path(folder) / "ideals.csv"
+        if not path.is_file() or "solution_ids" not in read_header(path):
+            continue
+        rows = read_csv(path)
+        changed = [r for r in rows if not r.get("solution_ids", "").strip() and towards.get(r.get("ideal_id", ""))]
+        for row in changed:
+            row["solution_ids"] = SEP.join(towards[row["ideal_id"]])
+        if changed:
+            if apply:
+                write_csv(path, read_header(path), rows)
+            done.append(f"{path}: solution_ids filled for {len(changed)} ideal(s)" + ("" if apply else " (dry run)"))
+    return done

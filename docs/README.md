@@ -115,6 +115,7 @@ Facts to look up.
 - [Experiments in ESOI](reference/experiments-in-esoi.md): an experiment as a record of an intent's current focused exploration: it directs attention, fixes choices for a trial period, ends in a reevaluation; the fields, how several coexist, how an AI uses it, what to check in a consumer application's own experiment feature.
 - [Records beside the code](reference/records-beside-code.md): the layout, the folder kinds, where each record lives, what is generated and what is measured.
 - [The records page](reference/records-page.md): `RECORDS.md`, the format of a field, link and new record, the hidden comment, the commands `esoi records where|show|set|edit|pages|apply` and what `esoi check` reports.
+- [Field examples](reference/field-examples.md): for each field of a problem, an ideal and a solution, the template's prompt and the author's confirmed example, quoted from the records.
 - [Remote sync](reference/remote-sync.md): `esoi remote`, the `[remote]` table, the adapter contract, the state file and the merge rules.
 - [The README of an intent folder](reference/intent-readme.md): the layout every generated page follows, and how it is measured.
 - [Docs commands](reference/docs-commands.md): `esoi docs check` and `esoi docs wiki`.

@@ -6,10 +6,12 @@ column of ``esoi_template.csv``, so this module reads the mapping from the templ
 table or overview of records shows a record as ``Name: <one-liner>`` through ``line``; a renderer never names the field itself.
 A type the template marks no field of (an implementation) is shown by its name alone.
 
-The mark is also guidance for whoever writes the field, a person or an AI: keep it to a single short sentence (a problem's
-Description names the problem in one sentence, while a solution's Description may run longer). It is guidance for judgement,
-never a length limit or a failing check: ``guidance`` adds it to the field's question wherever the library shows a writer what to
-write.
+The mark is also guidance for whoever writes the field, a person or an AI, and it is no stricter than the author's own words (2026-12-13): a
+one-liner is neither always one sentence nor always more than one; like a mission or vision statement it is sometimes more than one
+sentence, and how long it should be is decided by the specification quality metric. The one exception is the solution's approach, where it
+helps to limit it to one sentence with careful sentence structure and word choice, to summarize the strategy in one coherent flow. It is
+guidance for judgement, never a length limit or a failing check: ``guidance`` adds it to the field's question wherever the library shows a
+writer what to write.
 """
 from __future__ import annotations
 
@@ -56,10 +58,16 @@ def line(name: str, row: Dict[str, str], entity: str, template: Optional[Templat
     return name or said
 
 
-GUIDANCE = "One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed."
+GUIDANCE = ("One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a "
+            "mission or vision statement is sometimes more than one sentence; the specification quality metric decides.")
+APPROACH_GUIDANCE = ("For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the "
+                     "strategy in one coherent flow.")
 
 
 def guidance(row: Dict[str, str]) -> str:
     """A template row's question as a writer reads it: with the one-liner guidance after it when the template marks the field."""
     question = row.get("question", "")
-    return f"{question} ({GUIDANCE})" if row.get("one_liner") == "yes" else question
+    if row.get("one_liner") != "yes":
+        return question
+    extra = f" {APPROACH_GUIDANCE}" if row.get("field_key") == "approach" else ""
+    return f"{question} ({GUIDANCE}{extra})"

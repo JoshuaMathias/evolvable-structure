@@ -1,0 +1,91 @@
+"""Edge fields: optional fields that belong to one link between two records, not to either record.
+
+The template names them under a type's connections: a solution's link to a metric carries an optional *Limitations* (what about the solution's
+measures of success the metric does not measure), and its link to an ideal carries an optional *Limitations* (what about the ideal is not within
+the solution's scope of measurement). ``edge_fields`` reads them from the template, so a later edge field on any link is found without new code.
+
+Where an edge field is stored. A link is a column of ids joined by ``;`` (``metric_ids``). An edge field of that link is a column of the same
+file named ``<link column>_<field>`` (``metric_ids_limitations``) whose cell is a JSON object from a linked id to the text, in the order of the link
+column, written exactly as ``json.dumps(values, ensure_ascii=False)``::
+
+    metric_ids,metric_ids_limitations
+    metric-a;metric-b,"{""metric-a"": ""It cannot see tone.""}"
+
+An id with no text has no key, and a link with no edge text has an empty cell. A key that is not in the link column is a finding (R3). The column
+may be left out of a file until the first edge text is written. Standard library only.
+"""
+from __future__ import annotations
+
+import json
+import re
+from typing import Dict, List, Optional, Tuple
+
+TARGET_COLUMN = {"Implementations": "implementations", "Metrics": "metric_ids", "Problems": "problem_ids", "Ideals": "ideal_ids", "Solutions": "solution_ids"}
+TOKEN = re.compile(r"(?P<type>Implementations|Metrics|Problems|Ideals|Solutions) (?:that|the|would|work)|\*(?P<name>\w+)\* edge field \(optional\):\s*(?P<question>[^?]*\?)")
+COLUMN = re.compile(r"^(\w+_ids)_([a-z]+)$")
+Template = Dict[str, List[Dict[str, str]]]
+
+
+def edge_fields(template: Template, entity: str) -> Dict[str, List[Tuple[str, str]]]:
+    """``{link column: [(edge field, its question)]}`` that the template gives the connections of ``entity``."""
+    text = " ".join(r.get("question", "") for r in template.get(entity, []) if r.get("field_key") == "connects_to")
+    out: Dict[str, List[Tuple[str, str]]] = {}
+    link = ""
+    for found in TOKEN.finditer(text):
+        if found.group("type"):
+            link = TARGET_COLUMN[found.group("type")]
+        elif link:
+            out.setdefault(link, []).append((found.group("name").lower(), found.group("question").strip()))
+    return out
+
+
+def column(link: str, name: str) -> str:
+    """The column that holds edge field ``name`` of link column ``link``."""
+    return f"{link}_{name}"
+
+
+def split_column(name: str) -> Optional[Tuple[str, str]]:
+    """``(link column, edge field)`` when ``name`` has the form of an edge column, else None."""
+    found = COLUMN.match(name)
+    return (found.group(1), found.group(2)) if found else None
+
+
+def columns_of(template: Template, entity: str) -> List[str]:
+    """Every edge column the template gives ``entity``."""
+    return [column(link, name) for link, fields in edge_fields(template, entity).items() for name, _ in fields]
+
+
+def read(cell: str) -> Dict[str, str]:
+    """The ``{id: text}`` of an edge cell (empty for an empty cell). Raises ``ValueError`` for anything but a JSON object of texts."""
+    text = (cell or "").strip()
+    if not text:
+        return {}
+    try:
+        values = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"an edge cell is a JSON object from id to text: {exc}") from exc
+    if not isinstance(values, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in values.items()):
+        raise ValueError("an edge cell is a JSON object from id to text")
+    return values
+
+
+def write(values: Dict[str, str], ids: List[str]) -> str:
+    """The cell for ``values``: the ids of the link in its order first, then any other key; an empty text is left out."""
+    ordered = {i: values[i].strip() for i in [*ids, *values] if i in values and values[i].strip()}
+    return json.dumps(ordered, ensure_ascii=False) if ordered else ""
+
+
+def problems(row: Dict[str, str], label: str, links: Dict[str, List[str]]) -> List[str]:
+    """R3 lines for each edge cell of ``row`` that is not a JSON object of texts or names an id its link column does not hold."""
+    out: List[str] = []
+    for name, cell in row.items():
+        split = split_column(name)
+        if not split or not (cell or "").strip():
+            continue
+        try:
+            values = read(cell)
+        except ValueError as exc:
+            out.append(f"R3 {label}: {name}: {exc}")
+            continue
+        out += [f"R3 {label}: {name} has text for {i!r}, which {split[0]} does not list" for i in values if i not in links.get(split[0], [])]
+    return out

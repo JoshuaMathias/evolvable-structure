@@ -37,6 +37,7 @@ BULLET = re.compile(r"^\s*(?:[-*+]|\d+[.)])(?:\s+(.*))?$")
 ORDERED = re.compile(r"^\s*(\d+[.)]\s.*)$")
 LABEL = re.compile(r"^\s*(?:[-*+]\s+)?\*\*([^*]+?)\s*:?\s*\*\*\s*:?\s*(.*)$")
 LINK = re.compile(r"^\[([^\]]+)\]\([^)]*\)")
+NESTED = re.compile(r"^\s+[-*+]\s+\*\*([^*]+?)\s*:?\*\*\s*:?\s*(.*)$")   # an edge field written under a link item
 Resolver = Callable[[str, str], Optional[str]]   # (id, solution id for a short implementation key) -> link target or None
 
 
@@ -106,13 +107,22 @@ def link_text(token: str, solution: str, resolve: Resolver, names: Dict[str, str
     return f"[{token}]({target})" + (f" ({name})" if name else "")
 
 
-def render_lines(column: str, cell: str, key: str, solution: str, resolve: Resolver, names: Dict[str, str]) -> List[str]:
-    """The lines that follow a field's name on a page (the first is joined to the name), for a non-empty cell."""
+def edge_lines(ident: str, edges: Dict[str, Dict[str, str]]) -> List[str]:
+    """The nested lines of a link item: each edge field that has text for ``ident`` (``edges`` is ``{field: {id: text}}``)."""
+    return [f"  - **{label_of(name)}**: {' '.join(values[ident].split())}" for name, values in edges.items() if values.get(ident, "").strip()]
+
+
+def render_lines(column: str, cell: str, key: str, solution: str, resolve: Resolver, names: Dict[str, str],
+                 edges: Optional[Dict[str, Dict[str, str]]] = None) -> List[str]:
+    """The lines that follow a field's name on a page (the first is joined to the name), for a non-empty cell. ``edges`` are the edge fields of a link column."""
     cell = norm(cell)
     if not cell:
         return [""]
     if is_list(column):
-        return [""] + [f"- {link_text(t, solution, resolve, names)}" for t in cell.split(SEP) if t.strip()]
+        out = [""]
+        for token in (t.strip() for t in cell.split(SEP) if t.strip()):
+            out += [f"- {link_text(token, solution, resolve, names)}"] + edge_lines(token, edges or {})
+        return out
     if is_single_link(column, key) and " " not in cell:
         return [link_text(cell, solution, resolve, names)]
     if column in NUMBERED_COLUMNS and len(numbered_parts(cell)) > 1:
@@ -140,7 +150,7 @@ def items_of(lines: List[str]) -> Tuple[List[str], List[str]]:
     paragraph: List[str] = []
     for raw in lines:
         line = raw.strip()
-        if not line:
+        if not line or NESTED.match(raw):
             continue
         found = BULLET.match(line)
         if found:
@@ -169,3 +179,21 @@ def parse_lines(column: str, key: str, first: str, rest: List[str]) -> str:
     if items:
         return "\n".join(paragraph + items)
     return " ".join(paragraph)
+
+
+def parse_edges(rest: List[str]) -> Dict[str, Dict[str, str]]:
+    """``{edge field: {id: text}}`` from the lines of a link field: a nested ``- **Field**: text`` under an item belongs to that item's id.
+    A line that follows an edge line and is neither a bullet nor another edge continues its text."""
+    out: Dict[str, Dict[str, str]] = {}
+    ident, last = "", None
+    for raw in rest:
+        nested = NESTED.match(raw)
+        if nested and ident:
+            last = (nested.group(1).strip().lower().replace(" ", "_"), ident)
+            out.setdefault(last[0], {})[ident] = nested.group(2).strip()
+        elif BULLET.match(raw.strip()) and raw.strip():
+            item = BULLET.match(raw.strip())
+            ident, last = id_of((item.group(1) or "") if not ORDERED.match(raw.strip()) else raw.strip()), None
+        elif last and raw.strip():
+            out[last[0]][last[1]] = f"{out[last[0]][last[1]]} {raw.strip()}".strip()
+    return out

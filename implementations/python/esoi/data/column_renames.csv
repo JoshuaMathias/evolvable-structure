@@ -8,3 +8,9 @@ problems.csv,existing_attempts,workarounds
 solutions.csv,port,interface_name
 implementations.csv,path,filepath
 metrics.csv,disadvantages,limitations
+solutions.csv,,application_question
+solutions.csv,,application_answer
+solutions.csv,,certainty
+implementations.csv,,artifacts
+ideals.csv,,solution_ids
+intent.csv,,artifacts

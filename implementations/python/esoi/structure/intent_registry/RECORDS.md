@@ -92,7 +92,7 @@
 
 ### ideal-navigable-records
 
-<!-- esoi-base: name=6474d4a2 principle=ee00299a state_description=ab31405f hints_of_measurement=a56b5f73 problem_ids=ca2d89b0 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=6474d4a2 principle=ee00299a state_description=ab31405f hints_of_measurement=a56b5f73 problem_ids=ca2d89b0 solution_ids=841740c4 parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Navigable records
 
@@ -105,12 +105,15 @@
 **Problem ids**:
 - [prob-spec-far-from-code](#prob-spec-far-from-code) (Specification far from the code)
 
+**Solution ids**:
+- [intent-registry](#intent-registry) (Intent Registry)
+
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Explicit intent)
 
 ### ideal-records-edited-where-people-work
 
-<!-- esoi-base: name=9ba0c665 principle=bc036b3c state_description=b9f0f746 hints_of_measurement=2da8ea74 problem_ids=c6e064bd parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=9ba0c665 principle=bc036b3c state_description=b9f0f746 hints_of_measurement=2da8ea74 problem_ids=c6e064bd solution_ids=8ed62287 parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Records edited where people work
 
@@ -124,6 +127,11 @@
 - [prob-record-hand-editing-is-hard](#prob-record-hand-editing-is-hard) (Editing one record by hand is hard)
 - [prob-remote-copy-drifts](../../understanding/remote_copy_sync/RECORDS.md#prob-remote-copy-drifts) (A remote copy of the records drifts)
 
+**Solution ids**:
+- [intent-registry](#intent-registry) (Intent Registry)
+- [readable-records](../../understanding/readable_records/RECORDS.md#readable-records) (Readable Records)
+- [remote-copy-sync](../../understanding/remote_copy_sync/RECORDS.md#remote-copy-sync) (Remote Copy Sync)
+
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Explicit intent)
 
@@ -131,7 +139,7 @@
 
 ### intent-registry
 
-<!-- esoi-base: name=38602627 description=2753c393 purpose=e6a629cc approach=111c6d4c out_of_scope=de44043f milestones=9ca10e46 knowledge=ebe643cd measures_of_success=5a2124f9 parameters=9bc04b08 inputs=fc145572 outputs=b6ba0680 effects=903ea500 usage_notes=b95f970a problem_ids=ce543003 ideal_ids=a79efade metric_ids=b2962c39 interface_name=e4b76294 implementations=1f93f2de selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=552ca9d4 change_driver=f0371d4d -->
+<!-- esoi-base: name=38602627 description=2753c393 purpose=e6a629cc approach=111c6d4c out_of_scope=de44043f measures_of_success=5a2124f9 milestones=9ca10e46 knowledge=d80f2ae2 parameters=9bc04b08 inputs=fc145572 outputs=b6ba0680 effects=903ea500 usage_notes=b95f970a problem_ids=ce543003 ideal_ids=a79efade metric_ids=b2962c39 interface_name=e4b76294 implementations=1f93f2de selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=552ca9d4 change_driver=f0371d4d -->
 
 > Chosen now: [Records beside the code](#intent-registrybeside_code) (it leads the metric, 23 of 50 cases).
 
@@ -145,14 +153,17 @@
 
 **Out of scope**: Measured results; pages for readers.
 
+**Measures of success**: A reader can follow any file to its problem and ideal, and every record is complete. Standing conditions: Every intent item is one record with every template field filled; every link resolves both ways; every file reaches a solution through the ownership map.
+
 **Milestones**:
 1. Record completeness: every record has every template field filled and every link resolving both ways, and all record cases pass. [met: 2026-10-26]
 2. Navigable records: for each solution, its spec and its code are in the same folder or one link apart, the spec is within three clicks of the top README, no record is kept twice, and each folder that holds an implementation has a README.
 3. Record editability: a person changes one field of one record where they already work and the change reaches the records alone, rated at tier 1, tested at tier 2 and tried by a person at tier 3.
 
-**Knowledge**: knowledge.csv: k-intent-registry-1;k-intent-registry-2;k-intent-registry-3
-
-**Measures of success**: A reader can follow any file to its problem and ideal, and every record is complete. Standing conditions: Every intent item is one record with every template field filled; every link resolves both ways; every file reaches a solution through the ownership map.
+**Knowledge**:
+- The intent template in the evolvable-structure skill. *(best guess; the solution's knowledge field of intent-registry, migrated 2026-11-08)* <!-- k-intent-registry-1 -->
+- Joshua's Project Documentation board (solution definitions apart from implementations). *(best guess; the solution's knowledge field of intent-registry, migrated 2026-11-08)* <!-- k-intent-registry-2 -->
+- requirements traceability practice. *(best guess; the solution's knowledge field of intent-registry, migrated 2026-11-08)* <!-- k-intent-registry-3 -->
 
 **Parameters**: The template's fields per type.
 
@@ -201,7 +212,9 @@
 
 **Change driver**: the system's own data model or code
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -221,7 +234,7 @@
 
 **Disadvantages**: The spec of a solution is far from its code, so the reader moves between two trees; a code folder carries no page of its own; long text is awkward in CSV, and concurrent edits by several agents can collide in one file.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### intent-registry:beside_code
 
@@ -243,7 +256,7 @@
 - [template-sync](template_sync/RECORDS.md#template-sync) (Template Sync)
 - [specify-from-code](specify_from_code/RECORDS.md#specify-from-code) (Specify from the Code)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### intent-registry:sheet-as-source
 
@@ -259,7 +272,7 @@
 
 **Disadvantages**: Not versioned with the code, needs credentials, and a public repository cannot depend on a private sheet.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ### intent-registry:edit_by_id
 
@@ -275,7 +288,7 @@
 
 **Disadvantages**: Needs a terminal and the id of the record, so it serves a person who already knows what to change; it shows one record at a time, not the network around it; the CSV files are still the only place the change is made, so a person who works elsewhere has to come here.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

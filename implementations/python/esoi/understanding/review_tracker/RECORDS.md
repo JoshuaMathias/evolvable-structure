@@ -38,7 +38,7 @@
 
 ### review-tracker
 
-<!-- esoi-base: name=f4738d01 description=06138f34 purpose=e230758c approach=4351f674 out_of_scope=de719a89 milestones=1a6c5716 knowledge=12437390 measures_of_success=91aa90e0 parameters=f2c7d5f8 inputs=175b60fe outputs=469969b9 effects=3db77562 usage_notes=f18eb8c8 problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 delegates_to=9ef33d0f change_driver=59e094f3 -->
+<!-- esoi-base: name=f4738d01 description=06138f34 purpose=e230758c approach=4351f674 out_of_scope=de719a89 measures_of_success=91aa90e0 milestones=1a6c5716 knowledge=3b085b9a parameters=f2c7d5f8 inputs=175b60fe outputs=469969b9 effects=3db77562 usage_notes=f18eb8c8 problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 delegates_to=9ef33d0f change_driver=59e094f3 -->
 
 > Chosen now: [Tracker and sheet](#review-trackertracker-and-sheet) (it is the one selected). The metric's leader is `live_tracker`.
 
@@ -52,11 +52,13 @@
 
 **Out of scope**: Holding truth beyond the review columns; calling verdicts.
 
+**Measures of success**: Joshua can make and record every review decision from the sheet. Standing conditions: Every record and its latest verdict appears in one sheet; reviewer edits survive rebuilds and flow back to the repository.
+
 **Milestones**: 1. Review coverage: every record and verdict is present in the sheet and every reviewer edit survives a rebuild and reaches the repository, and all tracker cases pass. [met: 2026-10-26]
 
-**Knowledge**: knowledge.csv: k-review-tracker-1;k-review-tracker-2
-
-**Measures of success**: Joshua can make and record every review decision from the sheet. Standing conditions: Every record and its latest verdict appears in one sheet; reviewer edits survive rebuilds and flow back to the repository.
+**Knowledge**:
+- Spreadsheets as the team's review medium. *(best guess; the solution's knowledge field of review-tracker, migrated 2026-11-08)* <!-- k-review-tracker-1 -->
+- two-way sync keyed by record id. *(best guess; the solution's knowledge field of review-tracker, migrated 2026-11-08)* <!-- k-review-tracker-2 -->
 
 **Parameters**: Which tabs, which columns a reviewer may edit.
 
@@ -91,7 +93,9 @@
 
 **Change driver**: alignment with humans or policies
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -111,7 +115,7 @@
 
 **Disadvantages**: Only review columns flow back, so other edits in the sheet are overwritten.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### review-tracker:pull-request-review
 
@@ -127,7 +131,7 @@
 
 **Disadvantages**: The reviewer sees only what changed, never the whole network in one view, and needs a repository account.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

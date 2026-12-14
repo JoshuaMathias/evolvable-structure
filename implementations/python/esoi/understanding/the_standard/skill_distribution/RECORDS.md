@@ -37,7 +37,7 @@
 
 ### ideal-installable-skill
 
-<!-- esoi-base: name=4b4215cf principle=28efa0cf state_description=7a389069 hints_of_measurement=430f3405 problem_ids=c6cfb0e8 parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=4b4215cf principle=28efa0cf state_description=7a389069 hints_of_measurement=430f3405 problem_ids=c6cfb0e8 solution_ids=d1dcadf0 parent_ideal_ids=82e33341 -->
 
 **Name**: Installable skill
 
@@ -50,6 +50,9 @@
 **Problem ids**:
 - [prob-skill-cannot-be-reached-safely](#prob-skill-cannot-be-reached-safely) (Skill cannot be reached safely)
 
+**Solution ids**:
+- [skill-distribution](#skill-distribution) (Skill Distribution)
+
 **Parent ideal ids**:
 - [ideal-adoptable-structure](../RECORDS.md#ideal-adoptable-structure) (Adoptable structure)
 
@@ -57,7 +60,7 @@
 
 ### skill-distribution
 
-<!-- esoi-base: name=560c6124 description=c4da744a purpose=dbc52ae7 approach=b65d0e1a out_of_scope=4f14892b milestones=d93bc8a4 knowledge=9728cff0 measures_of_success=9e0e98b6 parameters=f9267f44 inputs=8ec8dd5d outputs=808f6278 effects=612111f1 usage_notes=73f3f688 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=9ea22263 selected=e6254072 delegates_to=140bedbf change_driver=59e094f3 -->
+<!-- esoi-base: name=560c6124 description=c4da744a purpose=dbc52ae7 approach=b65d0e1a out_of_scope=4f14892b measures_of_success=9e0e98b6 milestones=d93bc8a4 knowledge=edd5f77b parameters=f9267f44 inputs=8ec8dd5d outputs=808f6278 effects=612111f1 usage_notes=73f3f688 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=9ea22263 selected=e6254072 delegates_to=140bedbf change_driver=59e094f3 -->
 
 > Chosen now: [Generated public copy](#skill-distributiongenerated-public-copy) (it is the one selected). The metric's leader is `live_skill`.
 
@@ -71,11 +74,14 @@
 
 **Out of scope**: Deciding what the skill says, and hosting the published copy.
 
+**Measures of success**: After any edit of the source, a check names exactly what is stale; a planted private term, path or email is always caught; a fresh install equals the published copy. Standing conditions: The public copy always equals what the source generates, nothing private is in it, and installing it is one step in each of three ways.
+
 **Milestones**: 1. Skill copy agreement: each public copy equals what the source generates and every planted leak is caught, and all skill cases pass. [met: 2026-10-26]
 
-**Knowledge**: knowledge.csv: k-skill-distribution-1;k-skill-distribution-2;k-skill-distribution-3
-
-**Measures of success**: After any edit of the source, a check names exactly what is stale; a planted private term, path or email is always caught; a fresh install equals the published copy. Standing conditions: The public copy always equals what the source generates, nothing private is in it, and installing it is one step in each of three ways.
+**Knowledge**:
+- The skill's own layout (one authoritative file and supporting notes). *(best guess; the solution's knowledge field of skill-distribution, migrated 2026-11-08)* <!-- k-skill-distribution-1 -->
+- plugin and skill folder conventions of the agents that read them. *(best guess; the solution's knowledge field of skill-distribution, migrated 2026-11-08)* <!-- k-skill-distribution-2 -->
+- derived-copy practice used for the intent template. *(best guess; the solution's knowledge field of skill-distribution, migrated 2026-11-08)* <!-- k-skill-distribution-3 -->
 
 **Parameters**: The source folder, the include list, the substitutions, the list of private terms.
 
@@ -110,7 +116,9 @@
 
 **Change driver**: alignment with humans or policies
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -130,7 +138,7 @@
 
 **Disadvantages**: The source must mark its private passages, and the private term list lives outside the repository so only the author can run the full check.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### skill-distribution:hand-copied-folder
 
@@ -146,7 +154,7 @@
 
 **Disadvantages**: Drifts at the first edit and nothing catches a missed private fragment.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ### skill-distribution:publish-the-private-folder
 
@@ -162,7 +170,7 @@
 
 **Disadvantages**: Publishes people, paths and internal process; not acceptable.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

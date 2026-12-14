@@ -25,12 +25,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry import edges, intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.rowedit import KINDS, Located, add_row, edit_row, new_id, remove_row, review_mark
 from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.intent_registry.template_sync.template import load_for
-from esoi.structure.intent_registry.tables import read_csv, read_header
+from esoi.structure.intent_registry.tables import ids, read_csv, read_header
 from esoi.understanding.readable_records import record_fields as rf
 from esoi.understanding.remote_copy_sync import remote_values
 from esoi.understanding.review_tracker import field_merge
@@ -177,13 +177,18 @@ class Run:
     # per record --------------------------------------------------------------------------------------------------------------
     def held(self, kind: str, header: List[str]) -> List[str]:
         key = KINDS[kind][1] if kind in KINDS else "intent_id"
-        return [c for c in self.adapter.columns(kind) if c in header and c != key]
+        return [c for c in self.adapter.columns(kind) if (c in header or edges.split_column(c)) and c != key]
 
     def derived(self, kind: str) -> set:
         return set(getattr(self.adapter, "derived_columns", lambda k: [])(kind))
 
     def local_cells(self, rec: Local, held: List[str]) -> Dict[str, str]:
-        return {c: rf.norm(rec.row.get(c, "")) for c in held}
+        return {c: self.canonical(c, rf.norm(rec.row.get(c, ""))) for c in held}
+
+    @staticmethod
+    def canonical(column: str, text: str) -> str:
+        """An edge cell compared with its keys sorted, so the order of ids does not make two equal cells differ."""
+        return json.dumps(edges.read(text), ensure_ascii=False, sort_keys=True) if edges.split_column(column) and text else text
 
     def remote_cells(self, kind: str, key: str, fields: Dict[str, Any], held: List[str]) -> Dict[str, str]:
         return {c: rf.norm(remote_values.to_cell(c, key, fields.get(c), self.r2l)) for c in held}
@@ -217,7 +222,7 @@ class Run:
         if pull:
             self.say(f"{rec.kind} {rec.ident}: {', '.join(rf.label_of(c) for c in pull)} changed on the remote" + (f" (by {who})" if remote.get("author") else ""))
             if self.can_local:
-                edit_row(rec.folder, rec.name, rec.key, rec.ident, {**pull, **review_mark(rec.located(), self.by)})
+                edit_row(rec.folder, rec.name, rec.key, rec.ident, {**self.ordered(pull, rec.row), **review_mark(rec.located(), self.by)})
                 after.update(pull)
                 self.out.count("local updates", len(pull))
         if push:
@@ -231,6 +236,16 @@ class Run:
                 except RevisionChanged:
                     self.say(f"  {rec.ident}: the remote record changed again while this ran; left for the next run")
         self.remember(rec.ident, held, after, theirs, base)
+
+    @staticmethod
+    def ordered(cells: Dict[str, str], row: Dict[str, str]) -> Dict[str, str]:
+        """``cells`` with each edge column written in the order of its link column (the one the cells carry, else the row's)."""
+        out = dict(cells)
+        for column, text in cells.items():
+            split = edges.split_column(column)
+            if split:
+                out[column] = edges.write(edges.read(text), ids(cells.get(split[0], row.get(split[0], ""))))
+        return out
 
     def remember(self, ident: str, held: List[str], mine: Dict[str, str], theirs: Dict[str, str], old: Dict[str, str]) -> None:
         """The base after this run: the hash of every field both sides now hold equal, and the old hash of those still apart."""
@@ -261,7 +276,8 @@ class Run:
         cells = self.remote_cells(kind, key, rec["fields"], held)
         self.say(f"{kind} {lid}: new on the remote" + (f" (by {rec['author']})" if rec.get("author") else "") + ("; created here" if self.can_local else "; `pull` would create it here"))
         if self.can_local:
-            add_row(folder, name, header, {key: lid, **cells, **review_mark(Located(lid, kind, folder, name, key, {}, tuple(header)), self.by)})
+            header = header + [c for c in cells if c not in header]
+            add_row(folder, name, header, {key: lid, **self.ordered(cells, {}), **review_mark(Located(lid, kind, folder, name, key, {}, tuple(header)), self.by)})
             self.out.count("local creates")
             self.base[lid] = {c: field_merge.text_hash(v) for c, v in cells.items() if v}
         else:

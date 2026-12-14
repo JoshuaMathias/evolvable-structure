@@ -58,5 +58,8 @@ with options `path`, `columns` and `derived`) are the worked examples. No adapte
    (`prob-<name>`, ...) and lands in the intent's folder that already holds that kind of file. A record deleted on one side and unchanged on the other is deleted on the other
    only with `--delete` (otherwise the run says what it would delete); a record deleted on one side and changed on the other is kept and created again.
 
+An **edge field** of a link (see [the records page](records-page.md#knowledge-and-edge-fields)) is a column of its own, `metric_ids_limitations`: at the adapter interface
+its value is a dict from remote id to text (the keys are translated through the map like any link), and the library stores it as the JSON cell of the local file.
+
 State file format: `{"intents": {"<intent id>": {"map": {local id: remote id}, "base": {local id: {field: hash}}, "intent_base": {field: hash}, "synced": date}}}`.
 The per-field merge is `esoi.understanding.review_tracker.field_merge`, shared with the sheet sync and the records pages.

@@ -175,3 +175,21 @@ def test_the_folder_adapter_keeps_the_remote_copy_in_one_file_and_loads_from_the
     assert sync(cfg, again).lines == ["nothing differs"]
     with pytest.raises(ValueError):
         remote_adapter.load_adapter("no_colon", {}, cfg.root)
+
+
+def test_an_edge_field_travels_as_a_dict_from_remote_id_to_text_and_comes_back_as_json_of_local_ids(cfg):
+    held = dict(HELD, solution=HELD["solution"] + ["metric_ids", "metric_ids_limitations"])
+    remote = MemoryAdapter(held=held)
+    sync(cfg, remote)
+    top = rowedit.locate(cfg, "project-structure")
+    metric = top.row["metric_ids"].split(";")[0]
+    sent = remote_of(remote, "project-structure", cfg)
+    assert sent["fields"]["metric_ids"] and all(m.startswith("r-") for m in sent["fields"]["metric_ids"])
+    remote_metric = sent["fields"]["metric_ids"][0]
+    remote.edit(sent["remote_id"], {"metric_ids_limitations": {remote_metric: "Cannot see tone."}})
+    sync(cfg, remote)
+    assert rowedit.locate(cfg, "project-structure").row["metric_ids_limitations"] == '{"%s": "Cannot see tone."}' % metric
+    rowedit.set_fields(cfg, "project-structure", {"metric_ids_limitations": '{"%s": "Ours."}' % metric})
+    sync(cfg, remote)
+    assert remote.records[sent["remote_id"]]["fields"]["metric_ids_limitations"] == {remote_metric: "Ours."}
+    assert sync(cfg, remote).lines == ["nothing differs"]

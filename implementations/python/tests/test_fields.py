@@ -90,3 +90,18 @@ def test_rename_leaves_an_existing_new_column_alone(tmp_path):
     tables.write_csv(tmp_path / "problems.csv", ["problem_id", "name", "problem", "description"], [{"problem_id": "p", "name": "N", "problem": "old", "description": "new"}])
     fields.rename_folder(tmp_path, {"problems.csv": [("problem", "description"), ("", "name")]}, {})
     assert tables.read_header(tmp_path / "problems.csv") == ["problem_id", "name", "problem", "description"]
+
+
+def test_migrating_a_metrics_file_with_the_old_disadvantages_column_leaves_no_emptied_column_behind(tmp_path):
+    path = tmp_path / "metrics.csv"
+    tables.write_csv(path, ["metric_id", "name", "purpose", "record", "disadvantages", "solution_ids"],
+                     [{"metric_id": "m", "name": "M", "purpose": "p", "record": "r", "disadvantages": "Cannot see tone.", "solution_ids": "s"}])
+    done = fields.migrate_folder(tmp_path)
+    header = tables.read_header(path)
+    assert done and "disadvantages" not in header and header.index("limitations") == 4
+    assert tables.read_csv(path)[0]["limitations"] == "Cannot see tone."
+    assert fields.migrate_folder(tmp_path) == []   # now current: a second run changes nothing
+    tables.write_csv(path, ["metric_id", "name", "purpose", "record", "limitations", "disadvantages"],
+                     [{"metric_id": "m", "limitations": "Kept.", "disadvantages": "Old."}])
+    fields.migrate_folder(tmp_path)
+    assert "disadvantages" not in tables.read_header(path) and tables.read_csv(path)[0]["limitations"] == "Kept."

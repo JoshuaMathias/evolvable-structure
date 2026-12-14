@@ -35,7 +35,7 @@
 
 ### ideal-adoptable-structure
 
-<!-- esoi-base: name=9f30cf83 principle=57787987 state_description=cd0a1cff hints_of_measurement=0f507df3 problem_ids=1749fd6d -->
+<!-- esoi-base: name=9f30cf83 principle=57787987 state_description=cd0a1cff hints_of_measurement=0f507df3 problem_ids=1749fd6d solution_ids=48fbb72c -->
 
 **Name**: Adoptable structure
 
@@ -48,13 +48,18 @@
 **Problem ids**:
 - [prob-others-cannot-adopt](#prob-others-cannot-adopt) (Others cannot adopt)
 
+**Solution ids**:
+- [apply-esoi](../../RECORDS.md#apply-esoi) (Apply ESOI to a Project)
+- [esoi-understanding](../../RECORDS.md#esoi-understanding) (Understanding)
+- [the-standard](#the-standard) (The Standard)
+
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Solutions
 
 ### the-standard
 
-<!-- esoi-base: name=9a59391a description=6fc73146 purpose=87557c38 approach=eb347198 out_of_scope=0058185d milestones=10e2ad33 knowledge=03fad70c measures_of_success=7cdc9c46 parameters=903ea500 inputs=3c725ce3 outputs=8dd5e7b8 effects=903ea500 usage_notes=9d4e1115 problem_ids=2c7664b9 ideal_ids=82e33341 metric_ids=efa33cda interface_name=07c8ba83 implementations=b5d7a2d4 selected=7d8cc6d5 authoritative_metric_id=954550da delegates_to=b3b286ae change_driver=59e094f3 -->
+<!-- esoi-base: name=9a59391a description=6fc73146 purpose=87557c38 approach=eb347198 out_of_scope=0058185d measures_of_success=7cdc9c46 milestones=10e2ad33 knowledge=a25d201d parameters=903ea500 inputs=3c725ce3 outputs=8dd5e7b8 effects=903ea500 usage_notes=9d4e1115 problem_ids=2c7664b9 ideal_ids=82e33341 metric_ids=efa33cda interface_name=07c8ba83 implementations=b5d7a2d4 selected=7d8cc6d5 authoritative_metric_id=954550da delegates_to=b3b286ae change_driver=59e094f3 -->
 
 > Chosen now: [Standard document](#the-standardstandard-document) (it is the one selected).
 
@@ -68,13 +73,15 @@
 
 **Out of scope**: What the automated checks already enforce; making an agent act by the principles.
 
+**Measures of success**: Someone following it alone reaches a passing check. Standing conditions: One document gives the shape of a solution end to end and the steps to adopt it elsewhere; A newcomer can write an overall network and a first solution from the templates alone.
+
 **Milestones**:
 1. Adoption effort: one recorded newcomer trial of following only the standard in a fresh repository.
 2. Newcomer effort: one recorded run of a newcomer following the guides in a fresh repository.
 
-**Knowledge**: knowledge.csv: k-the-standard-1;k-the-standard-2
-
-**Measures of success**: Someone following it alone reaches a passing check. Standing conditions: One document gives the shape of a solution end to end and the steps to adopt it elsewhere; A newcomer can write an overall network and a first solution from the templates alone.
+**Knowledge**:
+- The adopting repositories as worked examples. *(best guess; the solution's knowledge field of the-standard, migrated 2026-11-08)* <!-- k-the-standard-1 -->
+- the evolvable-structure skill: its definitions, principles and intent template, quoted. *(best guess; the solution's knowledge field of the-standard, migrated 2026-11-08)* <!-- k-the-standard-2 -->
 
 **Parameters**: None.
 
@@ -115,7 +122,9 @@
 
 **Change driver**: alignment with humans or policies
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -139,7 +148,7 @@
 - [the-steps](the_steps/RECORDS.md#the-steps) (The ESOI Steps)
 - [skill-distribution](skill_distribution/RECORDS.md#skill-distribution) (Skill Distribution)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### the-standard:worked-example-repository
 
@@ -155,7 +164,7 @@
 
 **Disadvantages**: Readers copy the example's specifics along with the shape, and it has to be kept passing as the standard changes.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ### the-standard:documentation-folder
 
@@ -173,7 +182,7 @@
 
 **Disadvantages**: Prose can drift unless regenerated and reviewed.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### the-standard:guided-questionnaire
 
@@ -189,7 +198,7 @@
 
 **Disadvantages**: Needs a tool before anything else, and the answers lose the context a person gets from reading why each field exists.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

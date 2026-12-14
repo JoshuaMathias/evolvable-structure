@@ -39,7 +39,7 @@
 
 ### promote-the-winner
 
-<!-- esoi-base: name=2671abf2 description=e7d74b93 purpose=267eaf15 approach=d44106c3 out_of_scope=424607f6 milestones=7947dae3 knowledge=8eb239d8 measures_of_success=56d3e3cf parameters=21fdde49 inputs=fef1a73c outputs=54ca2d35 effects=ed56a606 usage_notes=ad41218e problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=3a45a642 selected=cf30fb10 delegates_to=fa28d557 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=2671abf2 description=e7d74b93 purpose=267eaf15 approach=d44106c3 out_of_scope=424607f6 measures_of_success=56d3e3cf milestones=7947dae3 knowledge=f3f2f15b parameters=21fdde49 inputs=fef1a73c outputs=54ca2d35 effects=ed56a606 usage_notes=ad41218e problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=3a45a642 selected=cf30fb10 delegates_to=fa28d557 change_driver=fdf9ba08 -->
 
 > Chosen now: [Promotion on the leaderboard's verdict](#promote-the-winnermargin-promotion) (it is the one selected). The metric's leader is `live_promote`.
 
@@ -53,11 +53,13 @@
 
 **Out of scope**: Deciding what is best; promoting on stale or incomparable results.
 
+**Measures of success**: A switch happens only on current, comparable, verified results beyond the noise and only where the solution allows it; otherwise the exact proposal is printed. Standing conditions: A clear winner becomes the selected implementation without hand editing, and every switch carries its evidence.
+
 **Milestones**: 1. Promotion correctness: a winner is promoted only on current, comparable, verified results beyond the noise, and the exact proposal is printed otherwise. [met: 2026-10-26]
 
-**Knowledge**: knowledge.csv: k-promote-the-winner-1;k-promote-the-winner-2
-
-**Measures of success**: A switch happens only on current, comparable, verified results beyond the noise and only where the solution allows it; otherwise the exact proposal is printed. Standing conditions: A clear winner becomes the selected implementation without hand editing, and every switch carries its evidence.
+**Knowledge**:
+- Model registry promotion gates. *(best guess; the solution's knowledge field of promote-the-winner, migrated 2026-11-08)* <!-- k-promote-the-winner-1 -->
+- the leaderboard's same-cases comparison and noise margins. *(best guess; the solution's knowledge field of promote-the-winner, migrated 2026-11-08)* <!-- k-promote-the-winner-2 -->
 
 **Parameters**: A solution id (optional) and a dry run.
 
@@ -94,7 +96,9 @@
 
 **Change driver**: ML task accuracy
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -118,7 +122,7 @@
 - [leaderboard](../leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
 - [measurement-harness](../measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### promote-the-winner:person-edits-the-records
 
@@ -134,7 +138,7 @@
 
 **Disadvantages**: A chore that is postponed, and the evidence for the switch is often not written down.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

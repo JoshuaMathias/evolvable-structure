@@ -29,7 +29,7 @@
 
 **Solution coherence**: Runtime carries ESOI into other people's running programs. Implementation Selection serves each call with the declared implementation chosen by a per-call name, an override, the environment, the lock or the recorded default, and refuses an unknown name by listing the valid choices. Assemble Parts by Name builds whole programs from named parts in dependency order, choosing each part through Implementation Selection and checking what each part needs from its environment before it runs. Consumer Check lets a system built on the library show which library solution each of its parts serves and scores those parts with the library's cases, and it reads the pins that Implementation Selection keeps to show how far they trail the library.
 
-> Not filled in (add a line such as `**Solution diagram**: text` to fill one): Solution diagram.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Solution diagram.
 
 ## Problems
 

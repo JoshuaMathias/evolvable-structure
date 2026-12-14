@@ -11,7 +11,10 @@ import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
+from esoi.structure.intent_registry import edges
+from esoi.structure.intent_registry.tables import ids
 from esoi.understanding.readable_records import record_fields as rf
+from esoi.understanding.readable_records import record_knowledge
 from esoi.understanding.readable_records.record_page import BASE_MARK, TITLES
 
 H2 = re.compile(r"^##\s+(.+?)\s*#*\s*$")
@@ -29,6 +32,7 @@ class ParsedRecord:
     line: int
     fields: Dict[str, str] = field(default_factory=dict)
     base: Optional[Dict[str, str]] = None
+    knowledge: Optional[List[Dict[str, str]]] = None   # the knowledge items a solution's list holds, when it is one
     problems: List[str] = field(default_factory=list)
 
     @property
@@ -43,8 +47,9 @@ def base_of(text: str) -> Optional[Dict[str, str]]:
     return {k: v for k, _, v in (pair.partition("=") for pair in found.group(1).split()) if k and v}
 
 
-def finish(record: ParsedRecord, pending: List[Tuple[str, str, List[str], int]], columns: List[str], key: str) -> None:
-    """Turn the field blocks gathered under a record's heading into cells."""
+def finish(record: ParsedRecord, pending: List[Tuple[str, str, List[str], int]], columns: List[str], key: str,
+           edge_links: Optional[Dict[str, List[str]]] = None) -> None:
+    """Turn the field blocks gathered under a record's heading into cells; ``edge_links`` says which link columns carry edge fields (``{link: [field]}``)."""
     for label, first, rest, line in pending:
         column = rf.column_of(label, columns)
         gone = column is None and (rf.column_of(label, list(record.base or {})) is not None or not (first.strip() or any(x.strip() for x in rest)))
@@ -56,11 +61,23 @@ def finish(record: ParsedRecord, pending: List[Tuple[str, str, List[str], int]],
             continue
         if column in record.fields:
             record.problems.append(f"line {line}: the field `{label}` is written twice")
+        found_items = record_knowledge.parse(first, rest) if record.kind == "solution" and column == "knowledge" else None
+        if found_items is not None:
+            record.knowledge = found_items
+            record.fields[column] = record_knowledge.view(found_items)
+            continue
         record.fields[column] = rf.parse_lines(column, key, first, rest)
+        wanted = (edge_links or {}).get(column, [])
+        if wanted:
+            found = rf.parse_edges(rest)
+            record.problems += [f"line {line}: `{name}` under {rf.label_of(column)} is not an edge field of it (the edge fields are: {', '.join(wanted)})"
+                                for name in found if name not in wanted]
+            for name in wanted:
+                record.fields[edges.column(column, name)] = edges.write(found.get(name, {}), ids(record.fields[column]))
 
 
-def parse(text: str, columns: Dict[str, List[str]], keys: Dict[str, str]) -> List[ParsedRecord]:
-    """The records of a page. ``columns`` maps a kind to its file's columns and ``keys`` a kind to its id column."""
+def parse(text: str, columns: Dict[str, List[str]], keys: Dict[str, str], edge_links: Optional[Dict[str, Dict[str, List[str]]]] = None) -> List[ParsedRecord]:
+    """The records of a page. ``columns`` maps a kind to its file's columns, ``keys`` a kind to its id column and ``edge_links`` a kind to its link columns that carry edge fields."""
     out: List[ParsedRecord] = []
     kind = ""
     record: Optional[ParsedRecord] = None
@@ -68,7 +85,7 @@ def parse(text: str, columns: Dict[str, List[str]], keys: Dict[str, str]) -> Lis
 
     def close() -> None:
         if record is not None:
-            finish(record, pending, columns.get(record.kind, []), keys.get(record.kind, ""))
+            finish(record, pending, columns.get(record.kind, []), keys.get(record.kind, ""), (edge_links or {}).get(record.kind))
         pending.clear()
 
     for number, raw in enumerate(text.splitlines(), 1):
@@ -87,7 +104,7 @@ def parse(text: str, columns: Dict[str, List[str]], keys: Dict[str, str]) -> Lis
                 record.base = base_of(line)
             elif line.lstrip().startswith(">") or line.strip().startswith("<!--"):
                 continue
-            elif rf.LABEL.match(line):
+            elif rf.LABEL.match(line) and len(line) - len(line.lstrip()) < 2:
                 found = rf.LABEL.match(line)
                 pending.append((found.group(1), found.group(2), [], number))
             elif pending:

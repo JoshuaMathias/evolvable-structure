@@ -37,7 +37,7 @@
 
 ### ideal-timely-affordable-evidence
 
-<!-- esoi-base: name=7eebe09e principle=38baaca7 state_description=0e921300 hints_of_measurement=887c5c03 problem_ids=f645e307 parent_ideal_ids=161e6357 -->
+<!-- esoi-base: name=7eebe09e principle=38baaca7 state_description=0e921300 hints_of_measurement=887c5c03 problem_ids=f645e307 solution_ids=a8083038 parent_ideal_ids=161e6357 -->
 
 **Name**: Timely affordable evidence
 
@@ -50,6 +50,9 @@
 **Problem ids**:
 - [prob-metrics-run-at-the-wrong-time](#prob-metrics-run-at-the-wrong-time) (Metrics run at the wrong time)
 
+**Solution ids**:
+- [when-metrics-are-run](#when-metrics-are-run) (When Metrics Are Run)
+
 **Parent ideal ids**:
 - [ideal-metric-chosen-defaults](../../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
 
@@ -57,7 +60,7 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=e12b1e42 description=05dbfd59 purpose=970d0795 approach=6d3bfb5a out_of_scope=b33c3f88 milestones=50967f96 knowledge=684967cb measures_of_success=298c5d28 parameters=82eba41f inputs=6a158329 outputs=c3bf2111 effects=17d9af18 usage_notes=3491e0f0 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=d0577baf selected=0dac98b8 governs_metric_ids=c69deb85 delegates_to=a247d845 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=e12b1e42 description=05dbfd59 purpose=970d0795 approach=6d3bfb5a out_of_scope=b33c3f88 measures_of_success=298c5d28 milestones=50967f96 knowledge=ff0d42eb parameters=82eba41f inputs=6a158329 outputs=c3bf2111 effects=17d9af18 usage_notes=3491e0f0 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=d0577baf selected=0dac98b8 governs_metric_ids=c69deb85 delegates_to=a247d845 change_driver=fdf9ba08 -->
 
 > Chosen now: [On a decision](#when-metrics-are-runon-a-decision) (it is the one selected). The metric's leader is `live_checker`.
 
@@ -71,11 +74,14 @@
 
 **Out of scope**: How a metric is implemented; which alternative wins.
 
+**Measures of success**: Decisions are backed by current results, spend is approved and proportionate, and stale results are found at the change rather than at a release. Standing conditions: Offline metrics run on every change; paid metrics run only when a decision depends on them, in staged samples; every recorded result can be told current from stale.
+
 **Milestones**: 1. Decisions backed by current results: every staleness case passes, so a stale or missing result is reported and a current one is not. [met: 2026-10-26]
 
-**Knowledge**: knowledge.csv: k-when-metrics-are-run-1;k-when-metrics-are-run-2;k-when-metrics-are-run-3
-
-**Measures of success**: Decisions are backed by current results, spend is approved and proportionate, and stale results are found at the change rather than at a release. Standing conditions: Offline metrics run on every change; paid metrics run only when a decision depends on them, in staged samples; every recorded result can be told current from stale.
+**Knowledge**:
+- Evaluation practice for models (staged and stratified samples, call budgets, noise). *(best guess; the solution's knowledge field of when-metrics-are-run, migrated 2026-11-08)* <!-- k-when-metrics-are-run-1 -->
+- continuous integration practice. *(best guess; the solution's knowledge field of when-metrics-are-run, migrated 2026-11-08)* <!-- k-when-metrics-are-run-2 -->
+- the cost of re-running against the cost of deciding wrongly. *(best guess; the solution's knowledge field of when-metrics-are-run, migrated 2026-11-08)* <!-- k-when-metrics-are-run-3 -->
 
 **Parameters**: Trigger: every change for the offline metrics, in the test suite and in continuous integration; a paid metric only when a decision depends on it, in staged samples inside a call budget and with Joshua's approval.
 
@@ -145,7 +151,9 @@
 
 **Change driver**: ML task accuracy
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Authoritative metric id.
 
 ## Implementations
 
@@ -169,7 +177,7 @@
 - [know-what-a-result-measures](know_what_a_result_measures/RECORDS.md#know-what-a-result-measures) (Know What a Result Measures)
 - [public-evidence](public_evidence/RECORDS.md#public-evidence) (Grade Public Evidence)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### when-metrics-are-run:on-every-change
 
@@ -185,7 +193,7 @@
 
 **Disadvantages**: Unaffordable for a paid or slow metric.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ### when-metrics-are-run:on-a-schedule
 
@@ -201,7 +209,7 @@
 
 **Disadvantages**: Runs that change nothing; a stale result can still be used between runs.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ### when-metrics-are-run:on-drift
 
@@ -217,7 +225,7 @@
 
 **Disadvantages**: Needs a probe that is itself maintained.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

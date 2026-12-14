@@ -82,6 +82,14 @@ Each record lives once, in one folder. `esoi records place` (a dry run without `
 A row never leaves the intent that owns it: the rows in and below a sub-intent folder belong to that sub-intent, and `place` skips any
 move that would change the owner. An id is unique across the whole tree, so a link in one folder may name a record in another.
 
+## Code reference and artifacts
+
+An implementation has two reference fields and each value has one home. `filepath` is the code reference the library pairs on (`path` or `path::symbol`,
+the forms below). `artifacts` (the template's optional field: references to the implementation's tangible existence in the real world, not always technical)
+lists the other references: a document, a service, a process, a physical thing. It never repeats the `filepath` (rule R8). The library keeps `filepath` as the code
+key because its checks, the generated pages and the declarations in code pair on it; folding it into `artifacts` would make every pairing parse a free list.
+A sub-intent that implements a solution carries both fields on its `intent.csv` row.
+
 ## Forms of implementation
 
 What an implementation record's `filepath` points to says which form it takes (no new field; `description` and `uses_solution_ids`

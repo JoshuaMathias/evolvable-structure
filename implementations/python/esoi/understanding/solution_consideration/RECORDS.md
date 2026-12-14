@@ -37,7 +37,7 @@
 
 ### ideal-each-solution-considered
 
-<!-- esoi-base: name=d3c7a30c principle=39de9e33 state_description=ed059366 hints_of_measurement=c0f4f371 problem_ids=84d7b41e parent_ideal_ids=66e0fcc4 -->
+<!-- esoi-base: name=d3c7a30c principle=39de9e33 state_description=ed059366 hints_of_measurement=c0f4f371 problem_ids=099e2742 solution_ids=f0784809 parent_ideal_ids=66e0fcc4 -->
 
 **Name**: Each solution considered on its own records
 
@@ -49,6 +49,10 @@
 
 **Problem ids**:
 - [prob-solution-skipped-in-a-broad-pass](#prob-solution-skipped-in-a-broad-pass) (A solution's own records skipped in a broad pass)
+- [prob-solution-misused](../../RECORDS.md#prob-solution-misused) (Solution used where it does not fit)
+
+**Solution ids**:
+- [solution-consideration](#solution-consideration) (Solution Consideration)
 
 **Parent ideal ids**:
 - [ideal-right-spec-at-the-right-time](../spec_search/RECORDS.md#ideal-right-spec-at-the-right-time) (Right specification at the right time)
@@ -57,7 +61,7 @@
 
 ### solution-consideration
 
-<!-- esoi-base: name=1d3dc8bd description=6f4ba19c purpose=3832f5be approach=ec9f23a7 out_of_scope=d3bde00f milestones=a92f5e1b knowledge=fcf23cfe measures_of_success=15a756aa parameters=78594931 inputs=12bb9d81 outputs=73286feb effects=46ac632c usage_notes=d701c423 problem_ids=84d7b41e ideal_ids=a874d6ad metric_ids=0a12fff7 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 delegates_to=2af780c9 change_driver=59e094f3 -->
+<!-- esoi-base: name=1d3dc8bd description=6f4ba19c purpose=3832f5be approach=ec9f23a7 out_of_scope=d3bde00f measures_of_success=15a756aa milestones=a92f5e1b knowledge=56c62e29 parameters=78594931 inputs=12bb9d81 outputs=73286feb effects=46ac632c usage_notes=d701c423 problem_ids=099e2742 ideal_ids=a874d6ad metric_ids=0a12fff7 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 delegates_to=2af780c9 change_driver=59e094f3 -->
 
 > Chosen now: [Network by tiers](#solution-considerationnetwork_tiered) (it leads the metric, 22 of 22 cases).
 
@@ -71,13 +75,17 @@
 
 **Out of scope**: Calling a model or judging the matter, which the caller does with one pass per prompt; deciding which solutions a text concerns (Solution Relevance does that); finding records for a request (Spec Search does that).
 
+**Measures of success**: A pass given the prompt reaches the verdict the records support on cases where the deciding record is held only in the network; every relevant record of the solution fits the budget before any connected one.
+
 **Milestones**:
 1. Solution consideration, free stage: every case passes for the network arm and the definition_only baseline misses the cases whose deciding record is held only in the network (metric-solution-consideration).
 2. One real case: a cheap model given the generated prompt reaches the verdict the records support where the same model given the solution's record alone does not.
 
-**Knowledge**: knowledge.csv: k-solution-consideration-1;k-solution-consideration-2;k-solution-consideration-3;k-solution-consideration-4
-
-**Measures of success**: A pass given the prompt reaches the verdict the records support on cases where the deciding record is held only in the network; every relevant record of the solution fits the budget before any connected one.
+**Knowledge**:
+- Each solution is an area that deserves its own depth of focus, and each level of a hierarchy is a different scope with its own value, such as the structure of the combination of its children (the author's pattern 16, Each solution gets its own consideration). *(best guess; the solution's knowledge field of solution-consideration, migrated 2026-11-08)* <!-- k-solution-consideration-1 -->
+- The case that motivated it: a single pass triaging many outside repositories rated a graph tool strongest while its arm had already lost clearly on the solution's own cases, a loss held only in the results log and a finding. *(best guess; the solution's knowledge field of solution-consideration, migrated 2026-11-08)* <!-- k-solution-consideration-2 -->
+- Progressive disclosure by tiers, as the specification index reads records. *(best guess; the solution's knowledge field of solution-consideration, migrated 2026-11-08)* <!-- k-solution-consideration-3 -->
+- Edges differ in what they carry: a parent gives the scope above, children and dependencies an interface, dependents what they rely on. *(best guess; the solution's knowledge field of solution-consideration, migrated 2026-11-08)* <!-- k-solution-consideration-4 -->
 
 **Parameters**: budget (characters, from [consider] budget, else 24000); task, the matter to consider; extra record files ([[consider.records]] in the configuration, or --with on the command line); whether to judge which results describe older code.
 
@@ -91,6 +99,7 @@
 
 **Problem ids**:
 - [prob-solution-skipped-in-a-broad-pass](#prob-solution-skipped-in-a-broad-pass) (A solution's own records skipped in a broad pass)
+- [prob-solution-misused](../../RECORDS.md#prob-solution-misused) (Solution used where it does not fit)
 
 **Ideal ids**:
 - [ideal-each-solution-considered](#ideal-each-solution-considered) (Each solution considered on its own records)
@@ -116,7 +125,9 @@
 
 **Change driver**: alignment with humans or policies
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -139,7 +150,7 @@
 **Uses solution ids**:
 - [solution-relevance](../solution_relevance/RECORDS.md#solution-relevance) (Solution Relevance)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### solution-consideration:definition_only
 
@@ -157,7 +168,7 @@
 
 **Disadvantages**: Holds none of the results, findings, parent or children, so it misses every verdict that depends on them.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### solution-consideration:all_knowledge
 
@@ -175,7 +186,7 @@
 
 **Disadvantages**: Hands a pass items that do not bear on the situation, and contradicted or expired ones beside current ones.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### solution-consideration:no_knowledge
 
@@ -193,7 +204,7 @@
 
 **Disadvantages**: Misses the assumption, lesson or person's words a verdict depends on.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

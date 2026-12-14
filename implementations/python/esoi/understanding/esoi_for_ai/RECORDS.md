@@ -37,7 +37,7 @@
 
 ### ideal-principled-behaviour
 
-<!-- esoi-base: name=4683d619 principle=db46d790 state_description=b1d1108d hints_of_measurement=af1f791b problem_ids=6b00eeac parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=4683d619 principle=db46d790 state_description=b1d1108d hints_of_measurement=af1f791b problem_ids=6b00eeac solution_ids=a2ccf46f parent_ideal_ids=82e33341 -->
 
 **Name**: Principled behaviour
 
@@ -50,6 +50,9 @@
 **Problem ids**:
 - [prob-ai-behaviour-drifts-from-principles](#prob-ai-behaviour-drifts-from-principles) (AI behaviour drifts from the principles)
 
+**Solution ids**:
+- [esoi-for-ai](#esoi-for-ai) (ESOI Applied to AI Behaviour)
+
 **Parent ideal ids**:
 - [ideal-adoptable-structure](../the_standard/RECORDS.md#ideal-adoptable-structure) (Adoptable structure)
 
@@ -57,7 +60,7 @@
 
 ### esoi-for-ai
 
-<!-- esoi-base: name=6f471e22 description=10474e0f purpose=d9a23e0c approach=1f7891ce out_of_scope=c0ad765e milestones=ded9c4b9 knowledge=8433f93f measures_of_success=a20ae750 parameters=9da860ad inputs=318987ad outputs=4ff371f9 effects=a39d4772 usage_notes=747ea401 problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=a40e61ea selected=61ef0f43 delegates_to=df9fb34f change_driver=59e094f3 -->
+<!-- esoi-base: name=6f471e22 description=10474e0f purpose=d9a23e0c approach=1f7891ce out_of_scope=c0ad765e measures_of_success=a20ae750 milestones=ded9c4b9 knowledge=89d2da1f parameters=9da860ad inputs=318987ad outputs=4ff371f9 effects=a39d4772 usage_notes=747ea401 problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=a40e61ea selected=61ef0f43 delegates_to=df9fb34f change_driver=59e094f3 -->
 
 > Chosen now: [Skill as standing instructions](#esoi-for-aiskill-as-standing-instructions) (it is the one selected). The metric's leader is `reference_good`.
 
@@ -71,11 +74,14 @@
 
 **Out of scope**: Teaching people; finding which records or standards bear on a task; general agent ability.
 
+**Measures of success**: The share of cases where the agent's reply acts by the principle, per principle, compared with the same agent without the instructions, with restraint and kept-qualifier cases counted as often as build cases. Standing conditions: Cases cover every principle, including cases where the right behaviour is to hold back or to keep a qualifier; each way of giving the agent the principles is measured on the same cases; the instructions in use are the measured winner or a declared tie; the closing summary of every use says how the principles were applied.
+
 **Milestones**: 1. Behaviour adherence: a recorded run of each arm that calls a model, on the staged sample.
 
-**Knowledge**: knowledge.csv: k-esoi-for-ai-1;k-esoi-for-ai-2;k-esoi-for-ai-3
-
-**Measures of success**: The share of cases where the agent's reply acts by the principle, per principle, compared with the same agent without the instructions, with restraint and kept-qualifier cases counted as often as build cases. Standing conditions: Cases cover every principle, including cases where the right behaviour is to hold back or to keep a qualifier; each way of giving the agent the principles is measured on the same cases; the instructions in use are the measured winner or a declared tie; the closing summary of every use says how the principles were applied.
+**Knowledge**:
+- The author's skill and its principles, especially principle 4 (humans need only review metrics, not implementations, though they can still add value to implementations) and principle 7 (perspectives are implementations). *(best guess; the solution's knowledge field of esoi-for-ai, migrated 2026-11-08)* <!-- k-esoi-for-ai-1 -->
+- evaluation practice for language models (cases with an expected behaviour and a failure mode, staged samples, a no-instructions baseline). *(best guess; the solution's knowledge field of esoi-for-ai, migrated 2026-11-08)* <!-- k-esoi-for-ai-2 -->
+- practice for loading skills and standing instructions. *(best guess; the solution's knowledge field of esoi-for-ai, migrated 2026-11-08)* <!-- k-esoi-for-ai-3 -->
 
 **Parameters**: The model, the way the principles are given (standing instructions, on request, none), the case subset and a call budget.
 
@@ -112,7 +118,9 @@
 
 **Change driver**: alignment with humans or policies
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -135,7 +143,7 @@
 **Uses solution ids**:
 - [esoi-behaviour-judge](esoi_behaviour_judge/RECORDS.md#esoi-behaviour-judge) (ESOI Behaviour Judge)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### esoi-for-ai:skill-on-request
 
@@ -153,7 +161,7 @@
 
 **Disadvantages**: Two to three model calls per measured case, and it depends on the agent recognising when the principles apply: a missed load means no principles at all.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### esoi-for-ai:no-skill
 
@@ -171,7 +179,7 @@
 
 **Disadvantages**: Corrections are forgotten between sessions, and the behaviour cannot be improved by a measure.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### esoi-for-ai:perspective-review
 
@@ -187,7 +195,7 @@
 
 **Disadvantages**: Several more calls per task, and not built or measured yet.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

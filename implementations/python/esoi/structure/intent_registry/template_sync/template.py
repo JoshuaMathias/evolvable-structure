@@ -19,10 +19,14 @@ A ``Specify`` line of the Intent item that begins ``Implementation fields:`` (or
 ``implements`` names a parent's solution) is an implementation by type and carries every field of the Implementation template, so
 nothing is listed for the intent.
 
+A bare label indented under a field line, with no question (``Application Answer (optional)`` under ``Application Question``), is a field of its
+own: the sub-fields of the application question are the columns ``application_answer`` and ``certainty``. A deeper line with a colon is guidance for the
+field above it (the milestone's end condition, met and target time stay inside the ``milestones`` text).
+
 A field line written ``Name (optional): ...`` is optional: its row has ``required`` = ``no`` (an interface field is always
 ``no``), the generated record-headers still list its column, and the checks (S26) neither demand it nor its text.
-A field line written ``Name (one-liner): ...`` the type's one-liner: its row has ``one_liner`` = ``yes``; lists show it beside the name and writers are told to keep
-it to a single short sentence (guidance, never a length check; ``one_liner.py``). Markers combine (``Name (optional, one-liner): ...``) and may carry a note after a semicolon.
+A field line written ``Name (one-liner): ...`` the type's one-liner: its row has ``one_liner`` = ``yes``; lists show it beside the name and writers are given
+the guidance of ``one_liner.py`` (never a length check). Markers combine (``Name (optional, one-liner): ...``) and may carry a note after a semicolon.
 
 A field another entity defines is recorded, not copied: when an item's note says that its ``name and purpose fields are the same
 as solution's fields``, those rows carry ``same_as`` = ``solution.name`` and ``solution.purpose`` (a metric that is a solution
@@ -96,7 +100,8 @@ def template_lines(skill_text: str) -> List[str]:
     return block
 
 
-MARKED = re.compile(r"^([A-Z][A-Za-z]*(?: [A-Za-z]+){0,3})\s*\(([^)]*)\)\s*(?=:)")
+MARKED = re.compile(r"^([A-Z][A-Za-z]*(?: [A-Za-z]+){0,3})\s*\(([^)]*)\)\s*(?=:|$)")
+SUBFIELD = re.compile(r"^[A-Z][A-Za-z]*(?: [A-Za-z]+){0,3}(?:\s*\((?:optional|one-liner)(?:, (?:optional|one-liner))*\))?$")
 MARKERS = {"optional", "one-liner"}
 
 
@@ -151,7 +156,9 @@ def add_to_section(current: dict, state: dict, raw: str, line: str, stripped: st
     """Add a field line, or a continuation of the definition, to the item being read."""
     section = state["section"]
     indent = len(raw) - len(raw.lstrip())
-    if section in ("specify", "interface") and current[section] and indent > state["indent"] >= 0:
+    if section == "specify" and current[section] and indent > state["indent"] >= 0 and SUBFIELD.match(stripped):
+        current[section].append(stripped)             # deeper, a bare label such as ``Application Answer (optional)``: a field of its own
+    elif section in ("specify", "interface") and current[section] and indent > state["indent"] >= 0:
         current[section][-1] += " " + stripped        # deeper than its field line: guidance for that field
     elif section in ("specify", "interface", "not", "connects"):
         current[section].append(stripped)

@@ -8,7 +8,7 @@
 
 ### assemble-by-name
 
-<!-- esoi-base: name=6e28d8d6 description=9c753288 purpose=f8c53692 approach=75956015 out_of_scope=5876e979 milestones=b16248d3 knowledge=0c26e0a8 measures_of_success=738173ed parameters=e740a1f7 inputs=4f031cb3 outputs=c315c40e effects=3e8956c5 usage_notes=dd7d9820 problem_ids=77df0149 ideal_ids=135d0043 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb delegates_to=88d8e555 change_driver=82edf9a2 -->
+<!-- esoi-base: name=6e28d8d6 description=9c753288 purpose=f8c53692 approach=75956015 out_of_scope=5876e979 measures_of_success=738173ed milestones=b16248d3 knowledge=0ac03717 parameters=e740a1f7 inputs=4f031cb3 outputs=c315c40e effects=3e8956c5 usage_notes=dd7d9820 problem_ids=40b1b61d ideal_ids=135d0043 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb delegates_to=88d8e555 change_driver=82edf9a2 -->
 
 > Chosen now: [Dependency-ordered assembler](#assemble-by-nameassembler) (it is the one selected). The metric's leader is `live_assembler`.
 
@@ -22,11 +22,13 @@
 
 **Out of scope**: Choosing each part (it asks Implementation Selection); importing a module no record names.
 
+**Measures of success**: Every offline case of the live assembler passes. Standing conditions: A hostile name, snapshot or parent configuration runs nothing; a cycle or a need nothing meets fails at startup naming the chain; the assembled system is frozen once built.
+
 **Milestones**: 1. Assembly correctness: every offline case of the live assembler passes, hostile names, cycles, unmet needs and concurrent assembles included.
 
-**Knowledge**: knowledge.csv: k-assemble-by-name-1;k-assemble-by-name-2
-
-**Measures of success**: Every offline case of the live assembler passes. Standing conditions: A hostile name, snapshot or parent configuration runs nothing; a cycle or a need nothing meets fails at startup naming the chain; the assembled system is frozen once built.
+**Knowledge**:
+- Implementations depend on solutions, never on other implementations; a name is data, while an import path read from a file runs code nobody reviewed; a cycle or an unmet need is cheaper to find at startup than on the first call that reaches it. *(best guess; the solution's knowledge field of assemble-by-name, migrated 2026-11-08)* <!-- k-assemble-by-name-1 -->
+- See docs/explanation/cross-dependency-by-name.md. *(best guess; the solution's knowledge field of assemble-by-name, migrated 2026-11-08)* <!-- k-assemble-by-name-2 -->
 
 **Parameters**: Assembler: scope, package_dir, modules, records, parent. AssemblyConfig: solutions, selections, options, selection_environ, consumer_environ, lock, circumstances. assemble(config, provided=...).
 
@@ -41,6 +43,7 @@
 **Problem ids**:
 - [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Switching means editing code)
 - [prob-swappable-needs-ceremony](../RECORDS.md#prob-swappable-needs-ceremony) (Swappable needs ceremony)
+- [prob-dependents-unaware-of-change](../../RECORDS.md#prob-dependents-unaware-of-change) (Dependents unaware of a change)
 
 **Ideal ids**:
 - [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Declared once)
@@ -68,7 +71,9 @@
 
 **Change driver**: outside systems
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -91,7 +96,7 @@
 **Uses solution ids**:
 - [implementation-selection](../implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### assemble-by-name:injection-container
 
@@ -107,7 +112,7 @@
 
 **Disadvantages**: Wires by type or import path rather than by the names in the records, so a misspelled choice may fall back silently and the records cannot say which part runs.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

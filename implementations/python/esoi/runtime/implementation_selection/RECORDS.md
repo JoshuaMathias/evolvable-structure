@@ -35,7 +35,7 @@
 
 ### implementation-selection
 
-<!-- esoi-base: name=2ad40ecc description=70eebbec purpose=67182616 approach=9a3872cd out_of_scope=98263536 milestones=5fa3e2e5 knowledge=70997ee7 measures_of_success=630de340 parameters=0f04b94f inputs=87abd4e8 outputs=06a2b2c3 effects=9c744aa6 usage_notes=2fe89330 problem_ids=e1ca6200 ideal_ids=6fb90e6b metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=d06d6d2c selected=35e2c3de parent_problem_ids=8a205962 authoritative_metric_id=fb8b3202 delegates_to=d5f90c94 change_driver=82edf9a2 -->
+<!-- esoi-base: name=2ad40ecc description=70eebbec purpose=67182616 approach=9a3872cd out_of_scope=98263536 measures_of_success=630de340 milestones=5fa3e2e5 knowledge=09eb2e0f parameters=0f04b94f inputs=87abd4e8 outputs=06a2b2c3 effects=9c744aa6 usage_notes=2fe89330 problem_ids=e1ca6200 ideal_ids=6fb90e6b metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=d06d6d2c selected=35e2c3de parent_problem_ids=8a205962 authoritative_metric_id=fb8b3202 delegates_to=d5f90c94 change_driver=82edf9a2 -->
 
 > Chosen now: [Declarations in code](#implementation-selectiondeclarations) (it is the one selected). The metric's leader is `live_selector`.
 
@@ -49,13 +49,17 @@
 
 **Out of scope**: Deciding which is best; branching at every call site.
 
+**Measures of success**: Every switch works from configuration alone and no typo falls back silently. Standing conditions: Switching is a data change; an unknown name fails with the choices; every listed implementation loads; a program that embeds the package carries no second copy of the default.
+
 **Milestones**:
 1. Resolution correctness: a recorded run of the entry-point rival and of the chosen implementation on the selection cases.
 2. Runtime selection: the selector resolves every selection case as specified: name, override, environment and table default.
 
-**Knowledge**: knowledge.csv: k-implementation-selection-1;k-implementation-selection-2;k-implementation-selection-3;k-implementation-selection-4
-
-**Measures of success**: Every switch works from configuration alone and no typo falls back silently. Standing conditions: Switching is a data change; an unknown name fails with the choices; every listed implementation loads; a program that embeds the package carries no second copy of the default.
+**Knowledge**:
+- Ports and adapters. *(best guess; the solution's knowledge field of implementation-selection, migrated 2026-11-08)* <!-- k-implementation-selection-1 -->
+- plugin registries. *(best guess; the solution's knowledge field of implementation-selection, migrated 2026-11-08)* <!-- k-implementation-selection-2 -->
+- lazy loading of optional dependencies. *(best guess; the solution's knowledge field of implementation-selection, migrated 2026-11-08)* <!-- k-implementation-selection-3 -->
+- how libraries let an embedding program declare and select alternatives. *(best guess; the solution's knowledge field of implementation-selection, migrated 2026-11-08)* <!-- k-implementation-selection-4 -->
 
 **Parameters**: Solution id, implementation name per call, a context block, an environment variable, a deployment table, configuration overrides.
 
@@ -103,7 +107,9 @@
 
 **Change driver**: outside systems
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent ideal ids, Governs metric ids.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -123,7 +129,7 @@
 
 **Disadvantages**: Declaring needs the esoi package at run time, and the module of an implementation must be named in its record so it can be imported when chosen.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### implementation-selection:entry-point-plugins
 
@@ -139,7 +145,7 @@
 
 **Disadvantages**: Discovery depends on installation state, and the default is harder to see.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ### implementation-selection:select
 
@@ -157,7 +163,7 @@
 
 **Disadvantages**: Python only, and the embedding program must ship the table; kept as the lower layer under the declared one.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

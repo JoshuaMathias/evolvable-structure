@@ -64,7 +64,7 @@
 
 ### ideal-proportionate-structure
 
-<!-- esoi-base: name=da048c5d principle=399aa46d state_description=e18589ae hints_of_measurement=695bf549 problem_ids=887459ad parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=da048c5d principle=399aa46d state_description=e18589ae hints_of_measurement=695bf549 problem_ids=887459ad solution_ids=4df95d9c parent_ideal_ids=82e33341 -->
 
 **Name**: Proportionate structure
 
@@ -77,12 +77,15 @@
 **Problem ids**:
 - [prob-structure-costs-more-than-it-returns](#prob-structure-costs-more-than-it-returns) (Structure costs more than it returns)
 
+**Solution ids**:
+- [structure-budget](#structure-budget) (Structure Budget)
+
 **Parent ideal ids**:
 - [ideal-adoptable-structure](../../understanding/the_standard/RECORDS.md#ideal-adoptable-structure) (Adoptable structure)
 
 ### ideal-rules-earn-their-place
 
-<!-- esoi-base: name=73888a98 principle=237af3af state_description=76695d8a hints_of_measurement=8898cf2e problem_ids=e224bda9 parent_ideal_ids=7c87f20e -->
+<!-- esoi-base: name=73888a98 principle=237af3af state_description=76695d8a hints_of_measurement=8898cf2e problem_ids=e224bda9 solution_ids=4df95d9c parent_ideal_ids=7c87f20e -->
 
 **Name**: Rules earn their place
 
@@ -95,6 +98,9 @@
 **Problem ids**:
 - [prob-rules-unjustified](#prob-rules-unjustified) (Rules unjustified)
 
+**Solution ids**:
+- [structure-budget](#structure-budget) (Structure Budget)
+
 **Parent ideal ids**:
 - [ideal-proportionate-structure](#ideal-proportionate-structure) (Proportionate structure)
 
@@ -102,7 +108,7 @@
 
 ### structure-budget
 
-<!-- esoi-base: name=f9762d60 description=5e788653 purpose=5390670d approach=20b41980 out_of_scope=767a64e6 milestones=8e46a3fb knowledge=bc6a6380 measures_of_success=faeb910a parameters=bd3ce633 inputs=b875305f outputs=788412ee effects=9f295f1d usage_notes=335c5862 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f delegates_to=a5ee610b change_driver=f0371d4d -->
+<!-- esoi-base: name=f9762d60 description=5e788653 purpose=5390670d approach=20b41980 out_of_scope=767a64e6 measures_of_success=faeb910a milestones=8e46a3fb knowledge=c86270ed parameters=bd3ce633 inputs=b875305f outputs=788412ee effects=9f295f1d usage_notes=335c5862 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f delegates_to=a5ee610b change_driver=f0371d4d -->
 
 > Chosen now: [Written weighing rule](#structure-budgetwritten-weighing-rule) (it is the one selected).
 
@@ -116,11 +122,14 @@
 
 **Out of scope**: Removing what still catches real mistakes; running the rules.
 
+**Measures of success**: Small changes stay small and every rule has caught something real. Standing conditions: The effort the structure adds to a change is known; each rule has the mistake that justifies it; rules, records and checks that catch nothing are removed.
+
 **Milestones**: 1. Structure cost against catches: the time the check adds and the real violations it caught, recorded over a month.
 
-**Knowledge**: knowledge.csv: k-structure-budget-1;k-structure-budget-2;k-structure-budget-3
-
-**Measures of success**: Small changes stay small and every rule has caught something real. Standing conditions: The effort the structure adds to a change is known; each rule has the mistake that justifies it; rules, records and checks that catch nothing are removed.
+**Knowledge**:
+- Principle 12 (minimalism) and the skill's difficulties. *(best guess; the solution's knowledge field of structure-budget, migrated 2026-11-08)* <!-- k-structure-budget-1 -->
+- developer-experience research. *(best guess; the solution's knowledge field of structure-budget, migrated 2026-11-08)* <!-- k-structure-budget-2 -->
+- the repository's numbered rules. *(best guess; the solution's knowledge field of structure-budget, migrated 2026-11-08)* <!-- k-structure-budget-3 -->
 
 **Parameters**: None yet.
 
@@ -156,7 +165,9 @@
 
 **Change driver**: the system's own data model or code
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -179,7 +190,7 @@
 **Uses solution ids**:
 - [structure-check](../structure_check/RECORDS.md#structure-check) (Structure Check)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### structure-budget:measured-cost-and-catches
 
@@ -195,7 +206,7 @@
 
 **Disadvantages**: Needs tooling and a history of catches; not every project merits it.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

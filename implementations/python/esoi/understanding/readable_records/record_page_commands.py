@@ -15,11 +15,13 @@ import tempfile
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
-from esoi.structure.intent_registry import intents, registry as registry_module
+from esoi.structure.intent_registry import edges, intents, registry as registry_module
+from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.rowedit import KINDS, UnknownField, Located, edit_row, locate, review_mark, set_fields, valid_fields
 from esoi.structure.intent_registry.tables import read_csv
 from esoi.understanding.readable_records import record_fields as rf
+from esoi.understanding.readable_records import record_knowledge
 from esoi.understanding.readable_records import record_page as rp
 from esoi.understanding.readable_records import record_page_sync as sync
 from esoi.understanding.readable_records.record_page_parse import parse
@@ -114,16 +116,22 @@ def edit_text(config: Config, ident: str, text: str, prefer: str, by: str, probl
         say(f"esoi: no record has the id {ident!r}")
         return 1
     keys = {k: v[1] for k, v in KINDS.items()}
-    columns = {found.kind: list(found.header)}
-    parsed = [p for p in parse(text, columns, keys) if p.heading == ident]
+    columns = {found.kind: [c for c in found.header if not edges.split_column(c)]}
+    template = load_for(config)
+    parsed = [p for p in parse(text, columns, keys, sync.edge_links_of(template)) if p.heading == ident]
     if not parsed:
         say(f"esoi: the text has no `### {ident}` section (keep the heading as `show` wrote it)")
         return 2
     record = parsed[0]
     for line in record.problems:
         say(f"esoi: {line}")
-    names = [c for c in found.header if c != found.key]
+    names = [c for c in found.header if c != found.key and not edges.split_column(c)] + edges.columns_of(template, found.kind)
+    names = list(dict.fromkeys(names + [c for c in found.header if edges.split_column(c)]))
     mine = {c: rf.norm(found.row.get(c, "")) for c in names}
+    kmap = record_knowledge.load(config)
+    shown = record_knowledge.items_of(found.row.get("knowledge", ""), kmap) if found.kind == "solution" else None
+    if shown is not None:
+        mine["knowledge"] = record_knowledge.view(shown)
     theirs = {c: rf.norm(record.fields.get(c, "")) for c in names}
     merged = field_merge.merge_fields(names, mine, theirs, record.base or {})
     changes = {c: theirs[c] for c in merged.took_other}
@@ -137,7 +145,12 @@ def edit_text(config: Config, ident: str, text: str, prefer: str, by: str, probl
     if not changes:
         say(f"{ident}: no field changed")
         return 0
-    edit_row(found.folder, found.name, found.key, ident, {**changes, **review_mark(found, by)})
+    if "knowledge" in changes and record.knowledge is not None:
+        for line in record_knowledge.change(config, ident, found.folder, found.row, record.knowledge):
+            say(f"  {line}")
+        changes = {c: v for c, v in changes.items() if c != "knowledge"}
+    if changes:
+        edit_row(found.folder, found.name, found.key, ident, {**changes, **review_mark(found, by)})
     for c in changes:
         say(f"{ident}: {rf.label_of(c)} changed in {found.path.relative_to(config.root)}")
     findings(problems, [ident], say)

@@ -38,7 +38,7 @@
 
 ### ideal-self-evolving-structure
 
-<!-- esoi-base: name=970b13fc principle=83cd9aad state_description=548a4327 hints_of_measurement=82a101f3 problem_ids=ddb44d9a parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=970b13fc principle=83cd9aad state_description=548a4327 hints_of_measurement=82a101f3 problem_ids=ddb44d9a solution_ids=35c70fa7 parent_ideal_ids=82e33341 -->
 
 **Name**: Self-evolving structure
 
@@ -51,6 +51,10 @@
 **Problem ids**:
 - [prob-structure-rules-decay](#prob-structure-rules-decay) (Structure rules decay)
 
+**Solution ids**:
+- [esoi-structure](../../RECORDS.md#esoi-structure) (Structure)
+- [structure-check](#structure-check) (Structure Check)
+
 **Parent ideal ids**:
 - [ideal-adoptable-structure](../../understanding/the_standard/RECORDS.md#ideal-adoptable-structure) (Adoptable structure)
 
@@ -58,7 +62,7 @@
 
 ### structure-check
 
-<!-- esoi-base: name=c86fc69a description=a5af4159 purpose=facc8a76 approach=a9dae1f2 out_of_scope=d5f0753a milestones=b4baa822 knowledge=8bb10b64 measures_of_success=150a938d parameters=cc844d6c inputs=daf5e970 outputs=2e0fa361 effects=e54da289 usage_notes=161113e7 problem_ids=ece9f64b ideal_ids=adaf6a29 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e delegates_to=bd0c89f3 change_driver=f0371d4d -->
+<!-- esoi-base: name=c86fc69a description=a5af4159 purpose=facc8a76 approach=a9dae1f2 out_of_scope=d5f0753a measures_of_success=150a938d milestones=b4baa822 knowledge=2bccebe9 parameters=cc844d6c inputs=daf5e970 outputs=2e0fa361 effects=e54da289 usage_notes=161113e7 problem_ids=ece9f64b ideal_ids=adaf6a29 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e delegates_to=bd0c89f3 change_driver=f0371d4d -->
 
 > Chosen now: [Rule script](#structure-checkrule-script) (it is the one selected). The metric's leader is `live_checker`.
 
@@ -72,13 +76,17 @@
 
 **Out of scope**: Deciding whether a rule earns its place; judging quality beyond the rules.
 
+**Measures of success**: Every injected violation is reported by the right rule and path, a clean tree is never flagged, an exception that no longer applies is reported, and the run is fast enough that nobody skips it. Standing conditions: Any rule written to the rule interface runs and reports by rule and path; a repository can disable a rule or add its own; each rule catches a mistake that has happened.
+
 **Milestones**:
 1. Violation detection: every injected violation is reported by the right rule and path. [met: 2026-10-26]
 2. Check dependability: a clean tree is never flagged and an exception that no longer applies is always reported, and all mutation cases pass. [met: 2026-10-26]
 
-**Knowledge**: knowledge.csv: k-structure-check-1;k-structure-check-2;k-structure-check-3;k-structure-check-4
-
-**Measures of success**: Every injected violation is reported by the right rule and path, a clean tree is never flagged, an exception that no longer applies is reported, and the run is fast enough that nobody skips it. Standing conditions: Any rule written to the rule interface runs and reports by rule and path; a repository can disable a rule or add its own; each rule catches a mistake that has happened.
+**Knowledge**:
+- Architecture tests and linters (import-linter, ArchUnit). *(best guess; the solution's knowledge field of structure-check, migrated 2026-11-08)* <!-- k-structure-check-1 -->
+- plugin systems. *(best guess; the solution's knowledge field of structure-check, migrated 2026-11-08)* <!-- k-structure-check-2 -->
+- the repository's numbered rules (esoi rules). *(best guess; the solution's knowledge field of structure-check, migrated 2026-11-08)* <!-- k-structure-check-3 -->
+- the leaderboard (reused, not copied). *(best guess; the solution's knowledge field of structure-check, migrated 2026-11-08)* <!-- k-structure-check-4 -->
 
 **Parameters**: Strict mode; the rule ids to disable; the plugins to load; per-rule settings such as the module size ceiling and the layers.
 
@@ -121,7 +129,9 @@
 
 **Change driver**: the system's own data model or code
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -146,7 +156,7 @@
 - [template-sync](../intent_registry/template_sync/RECORDS.md#template-sync) (Template Sync)
 - [structure-quality](../structure_quality/RECORDS.md#structure-quality) (Structure Quality)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### structure-check:linter-plugins
 
@@ -162,7 +172,7 @@
 
 **Disadvantages**: A linter reads one file at a time, so rules that compare the records with the code across files do not fit.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ### structure-check:prose-rules
 
@@ -178,7 +188,7 @@
 
 **Disadvantages**: Followed by whoever read them and broken by the next agent.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

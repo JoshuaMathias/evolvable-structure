@@ -37,7 +37,7 @@
 
 ### ideal-stale-only-when-measured-changed
 
-<!-- esoi-base: name=35dd4d8d principle=ecd12f47 state_description=09250381 hints_of_measurement=4b77d800 problem_ids=e6124c11 parent_ideal_ids=9ec1141a -->
+<!-- esoi-base: name=35dd4d8d principle=ecd12f47 state_description=09250381 hints_of_measurement=4b77d800 problem_ids=e6124c11 solution_ids=46599b51 parent_ideal_ids=9ec1141a -->
 
 **Name**: Stale only when what it measures changed
 
@@ -50,6 +50,9 @@
 **Problem ids**:
 - [prob-results-stale-when-nothing-measured-changed](#prob-results-stale-when-nothing-measured-changed) (Results called stale when what they measure did not change)
 
+**Solution ids**:
+- [know-what-a-result-measures](#know-what-a-result-measures) (Know What a Result Measures)
+
 **Parent ideal ids**:
 - [ideal-timely-affordable-evidence](../RECORDS.md#ideal-timely-affordable-evidence) (Timely affordable evidence)
 
@@ -57,7 +60,7 @@
 
 ### know-what-a-result-measures
 
-<!-- esoi-base: name=82bb4dd8 description=4f0b513b purpose=6c70a353 approach=d3a874f1 out_of_scope=2785fc94 milestones=2afbbb75 knowledge=13c2251c measures_of_success=870c8852 parameters=d29ccb24 inputs=fa7fde32 outputs=7dea70d8 effects=0590d4d1 usage_notes=c8fc7c9d problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 delegates_to=a8083038 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=82bb4dd8 description=4f0b513b purpose=6c70a353 approach=d3a874f1 out_of_scope=2785fc94 measures_of_success=870c8852 milestones=2afbbb75 knowledge=bed378af parameters=d29ccb24 inputs=fa7fde32 outputs=7dea70d8 effects=0590d4d1 usage_notes=c8fc7c9d problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 delegates_to=a8083038 change_driver=fdf9ba08 -->
 
 > Chosen now: [Import closure](#know-what-a-result-measuresimport_closure) (it leads the metric, 46 of 55 cases).
 
@@ -71,11 +74,14 @@
 
 **Out of scope**: Deciding when a stale result is run again, and how the metric itself is implemented.
 
+**Measures of success**: No result is kept whose measured code changed, and a commit to one component leaves the results of the others current. Standing conditions: an arm without an ownership entry keeps the whole-repository rule; a changed file informs and never blocks a commit.
+
 **Milestones**: 1. Staleness precision: no staleness case keeps a result whose measured code changed, and the selected rule re-runs for nothing in fewer cases than the whole-repository rule.
 
-**Knowledge**: knowledge.csv: k-know-what-a-result-measures-1;k-know-what-a-result-measures-2;k-know-what-a-result-measures-3
-
-**Measures of success**: No result is kept whose measured code changed, and a commit to one component leaves the results of the others current. Standing conditions: an arm without an ownership entry keeps the whole-repository rule; a changed file informs and never blocks a commit.
+**Knowledge**:
+- Static import analysis. *(best guess; the solution's knowledge field of know-what-a-result-measures, migrated 2026-11-08)* <!-- k-know-what-a-result-measures-1 -->
+- the ownership map of this repository. *(best guess; the solution's knowledge field of know-what-a-result-measures, migrated 2026-11-08)* <!-- k-know-what-a-result-measures-2 -->
+- the cost of a needless re-run against the cost of trusting a result whose code changed. *(best guess; the solution's knowledge field of know-what-a-result-measures, migrated 2026-11-08)* <!-- k-know-what-a-result-measures-3 -->
 
 **Parameters**: staleness_rule in esoi.toml: repo_wide, component_paths or import_closure; otherwise the arm the records select for this solution.
 
@@ -110,7 +116,9 @@
 
 **Change driver**: ML task accuracy
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -130,7 +138,7 @@
 
 **Disadvantages**: Every commit stales every component, so metrics are re-run for components whose measured code did not change.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### know-what-a-result-measures:component_paths
 
@@ -148,7 +156,7 @@
 
 **Disadvantages**: Keeps a result when a shared utility the arm imports is owned by another component, which the ownership map does not say.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### know-what-a-result-measures:import_closure
 
@@ -166,7 +174,7 @@
 
 **Disadvantages**: Cannot see what code reads at run time by a computed name or a data file outside the ownership map, so those fall back to the component rule.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

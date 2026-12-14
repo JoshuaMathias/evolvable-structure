@@ -18,7 +18,7 @@ _What's a combined noun with adjective that represents the ideal's direction of 
 
 ## Principle
 
-_What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)_
+_What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
 <!-- your answer -->
 

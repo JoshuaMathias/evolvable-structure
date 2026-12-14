@@ -29,7 +29,7 @@
 
 **Solution coherence**: Structure keeps a project's records and code one true and lean whole. The Intent Registry holds every problem, ideal, solution, implementation and metric as linked records beside the code they describe. It takes its fields from the author's template through Template Sync and fills the rows the code already declares through Specify from the Code, leaving a person's words untouched. The Ownership Map ties every file to the solution it serves, so code that serves nothing has nowhere to hide. Structure Check runs every rule on each change, reading the files the Ownership Map assigns and the fields Template Sync reads from the template, and reports each finding by rule and path with the next action. Structure Check also hands the code and records to Structure Quality, which scores how well the work is divided into solutions (one job each, small and simple parts, connections only through declared entry points or the project's shared kernel, no copied code, a used public surface, behavior kept) as one balanced number with the worst offenders named, and Structure Check reports each part that scores low as an advisory finding. Library Adoption lets a repository refer to a solution another library's records define instead of copying them, resolving each reference through the Intent Registry's records so no job is described twice. Structure Budget weighs what the rules that Structure Check runs cost each change against the real mistakes they catch, admits a new rule only with the mistake that justifies it, and prunes what stops paying.
 
-> Not filled in (add a line such as `**Solution diagram**: text` to fill one): Solution diagram.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Solution diagram.
 
 ## Problems
 
@@ -68,7 +68,7 @@
 
 ### ideal-purposeful-code
 
-<!-- esoi-base: name=3dc33a60 principle=a7c3e765 state_description=77d66079 hints_of_measurement=2db8bdfa problem_ids=e9c04d89 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=3dc33a60 principle=a7c3e765 state_description=77d66079 hints_of_measurement=2db8bdfa problem_ids=e9c04d89 solution_ids=247e5999 parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Purposeful code
 
@@ -80,6 +80,11 @@
 
 **Problem ids**:
 - [prob-purposeless-oversized-code](#prob-purposeless-oversized-code) (Purposeless, oversized code)
+
+**Solution ids**:
+- [esoi-structure](../RECORDS.md#esoi-structure) (Structure)
+- [intent-registry](intent_registry/RECORDS.md#intent-registry) (Intent Registry)
+- [ownership-map](ownership_map/RECORDS.md#ownership-map) (Ownership Map)
 
 **Parent ideal ids**:
 - [ideal-explicit-intent](../RECORDS.md#ideal-explicit-intent) (Explicit intent)

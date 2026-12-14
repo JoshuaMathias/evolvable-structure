@@ -37,7 +37,7 @@
 
 ### ideal-well-divided-work
 
-<!-- esoi-base: name=a70d0ea9 principle=d2b9a35a state_description=6d0c9ce2 hints_of_measurement=437949df problem_ids=ea1250b0 parent_ideal_ids=e5d2f499 -->
+<!-- esoi-base: name=a70d0ea9 principle=d2b9a35a state_description=6d0c9ce2 hints_of_measurement=437949df problem_ids=ea1250b0 solution_ids=528efada parent_ideal_ids=e5d2f499 -->
 
 **Name**: Well-divided work
 
@@ -50,6 +50,9 @@
 **Problem ids**:
 - [prob-scope-and-modularity-drift](#prob-scope-and-modularity-drift) (Scope and modularity drift)
 
+**Solution ids**:
+- [structure-quality](#structure-quality) (Structure Quality)
+
 **Parent ideal ids**:
 - [ideal-purposeful-code](../RECORDS.md#ideal-purposeful-code) (Purposeful code)
 
@@ -57,7 +60,7 @@
 
 ### structure-quality
 
-<!-- esoi-base: name=260db6b8 description=4a676fae purpose=b669ac9a approach=ea283a34 out_of_scope=f0409344 milestones=1334d762 knowledge=633f78e4 measures_of_success=8bb07328 parameters=446651df inputs=1c2583bf outputs=c2119b91 effects=19e1488a usage_notes=040bd983 problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=624bf955 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 parent_problem_ids=e9c04d89 parent_ideal_ids=e5d2f499 authoritative_metric_id=624bf955 delegates_to=bcfb36e4 -->
+<!-- esoi-base: name=260db6b8 description=4a676fae purpose=b669ac9a approach=ea283a34 out_of_scope=f0409344 measures_of_success=8bb07328 milestones=1334d762 knowledge=43ec9aba parameters=446651df inputs=1c2583bf outputs=c2119b91 effects=19e1488a usage_notes=040bd983 problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=624bf955 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 parent_problem_ids=e9c04d89 parent_ideal_ids=e5d2f499 authoritative_metric_id=624bf955 delegates_to=bcfb36e4 -->
 
 > Chosen now: [Balanced static scorer](#structure-qualitybalanced_static) (it leads the metric, 49 of 49 cases).
 
@@ -71,15 +74,23 @@
 
 **Out of scope**: Running the structural rules on each change; deciding whether a rule earns its place; the correctness of what any one part produces; deciding that a solution's purpose is worth having.
 
+**Measures of success**: The balanced number agrees with labelled structural incidents: a clean exemplar is sound, each incident flags the dimension it damages, and the project cut into tiny files scores below the balanced real structure that a size-only scorer prefers. Standing conditions: weights and budgets are fixed before any alternative is scored; a dimension that cannot be measured is reported as not measured, never as perfect; findings inform and never fail a check.
+
 **Milestones**:
 1. Stage one scores every dimension offline on small cases and on whole repositories. [met: 2026-11-05]
 2. Stage two reads co-change from git history. [met: 2026-11-05]
 3. The expert review of scoping is specified and costed, not run. [met: 2026-11-05]
 4. A consumer states its own budgets and cases on top of this metric and keeps no copy of the scorer.
 
-**Knowledge**: knowledge.csv: k-structure-quality-1;k-structure-quality-2;k-structure-quality-3;k-structure-quality-4;k-structure-quality-5;k-structure-quality-6;k-structure-quality-7;k-structure-quality-8
-
-**Measures of success**: The balanced number agrees with labelled structural incidents: a clean exemplar is sound, each incident flags the dimension it damages, and the project cut into tiny files scores below the balanced real structure that a size-only scorer prefers. Standing conditions: weights and budgets are fixed before any alternative is scored; a dimension that cannot be measured is reported as not measured, never as perfect; findings inform and never fail a check.
+**Knowledge**:
+- Ousterhout on deep modules and pass-through methods. *(best guess; the solution's knowledge field of structure-quality, migrated 2026-11-08)* <!-- k-structure-quality-1 -->
+- Parnas on information hiding. *(best guess; the solution's knowledge field of structure-quality, migrated 2026-11-08)* <!-- k-structure-quality-2 -->
+- Martin's instability metric and the stable dependencies, acyclic dependencies, common reuse and interface segregation principles (the shared kernel and the fat interface). *(best guess; the solution's knowledge field of structure-quality, migrated 2026-11-08)* <!-- k-structure-quality-3 -->
+- McCabe's cyclomatic complexity. *(best guess; the solution's knowledge field of structure-quality, migrated 2026-11-08)* <!-- k-structure-quality-4 -->
+- PEP 8 on a package's __init__ as its interface. *(best guess; the solution's knowledge field of structure-quality, migrated 2026-11-08)* <!-- k-structure-quality-5 -->
+- clone detection by token windows. *(best guess; the solution's knowledge field of structure-quality, migrated 2026-11-08)* <!-- k-structure-quality-6 -->
+- logical coupling from co-change in version history (Gall, Zimmermann). *(best guess; the solution's knowledge field of structure-quality, migrated 2026-11-08)* <!-- k-structure-quality-7 -->
+- esoi's own S48, S49 and coherence evidence. *(best guess; the solution's knowledge field of structure-quality, migrated 2026-11-08)* <!-- k-structure-quality-8 -->
 
 **Parameters**: The project path, the stage (1 static, 2 adds history), and the budgets a consumer may tighten (function and module lines, complexity per function, files per folder, solutions per intent, depth, Protocols per unit, the clone window, the importers and instability of a shared kernel, the consumers a library must not name).
 
@@ -121,7 +132,9 @@
 - [structure-check](../structure_check/RECORDS.md#structure-check) (Structure Check)
 - [structure-budget](../structure_budget/RECORDS.md#structure-budget) (Structure Budget)
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Governs metric ids, Change driver.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Governs metric ids, Change driver.
 
 ## Implementations
 
@@ -141,7 +154,7 @@
 
 **Disadvantages**: Judges structure by what code shows, so a well-named split that is wrong for the domain scores the same as a right one; budgets are defaults a project tunes.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### structure-quality:file_size_only
 
@@ -159,7 +172,7 @@
 
 **Disadvantages**: Shrinking files and functions wins it, so it prefers the project cut into tiny files and cannot see an arm off its interface, a library that names its consumer, copied arithmetic or a missing contract.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### structure-quality:expert_review
 
@@ -177,7 +190,7 @@
 
 **Disadvantages**: Costs money, varies between runs and models, and an expert that reads only an outline can be wrong about what the code does.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

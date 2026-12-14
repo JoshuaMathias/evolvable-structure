@@ -37,7 +37,7 @@
 
 ### ideal-glanceable-intent
 
-<!-- esoi-base: name=64a929d7 principle=cac04887 state_description=f231afc3 hints_of_measurement=0bcb2810 problem_ids=705835ca parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=64a929d7 principle=cac04887 state_description=f231afc3 hints_of_measurement=0bcb2810 problem_ids=705835ca solution_ids=2b26ad7d parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Glanceable intent
 
@@ -50,6 +50,9 @@
 **Problem ids**:
 - [prob-records-unreadable-at-a-glance](#prob-records-unreadable-at-a-glance) (Records unreadable at a glance)
 
+**Solution ids**:
+- [readable-records](#readable-records) (Readable Records)
+
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Explicit intent)
 
@@ -57,7 +60,7 @@
 
 ### readable-records
 
-<!-- esoi-base: name=f6a4336d description=ecdc697b purpose=d331cf4e approach=d3f7fa5d out_of_scope=f5858be8 milestones=f7ce68d5 knowledge=93ea85f2 measures_of_success=270c7438 parameters=903ea500 inputs=a7763eee outputs=1c8350e6 effects=88908c0a usage_notes=556c1ad0 problem_ids=7ccd33af ideal_ids=68593d88 metric_ids=6cfe277e interface_name=6675f667 implementations=c71faa5c selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=ea8b5c0f change_driver=59e094f3 -->
+<!-- esoi-base: name=f6a4336d description=ecdc697b purpose=d331cf4e approach=d3f7fa5d out_of_scope=f5858be8 measures_of_success=270c7438 milestones=f7ce68d5 knowledge=2ec6c1ed parameters=903ea500 inputs=a7763eee outputs=1c8350e6 effects=88908c0a usage_notes=556c1ad0 problem_ids=7ccd33af ideal_ids=68593d88 metric_ids=6cfe277e interface_name=6675f667 implementations=c71faa5c selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=ea8b5c0f change_driver=59e094f3 -->
 
 > Chosen now: [At a glance, full record below](#readable-recordsat_a_glance) (it leads the metric, 2 of 4 cases).
 
@@ -71,13 +74,16 @@
 
 **Out of scope**: Holding records.
 
+**Measures of success**: The page states the intent and lists every record by id, and the check reports a page that no longer matches its records. Standing conditions: Opening a folder tells a reader what the intent is for, and the page cannot disagree with the records.
+
 **Milestones**:
 1. README fidelity: the generated page equals what the records say, and a page that no longer matches is reported. [met: 2026-10-26]
 2. Record editability: a person edits a field on a records page and it reaches the records alone, a change to the records never overwrites an unapplied edit, and the focused page tests pass.
 
-**Knowledge**: knowledge.csv: k-readable-records-1;k-readable-records-2;k-readable-records-3
-
-**Measures of success**: The page states the intent and lists every record by id, and the check reports a page that no longer matches its records. Standing conditions: Opening a folder tells a reader what the intent is for, and the page cannot disagree with the records.
+**Knowledge**:
+- Generated indexes of components. *(best guess; the solution's knowledge field of readable-records, migrated 2026-11-08)* <!-- k-readable-records-1 -->
+- README conventions. *(best guess; the solution's knowledge field of readable-records, migrated 2026-11-08)* <!-- k-readable-records-2 -->
+- the intent specification in the author's skill. *(best guess; the solution's knowledge field of readable-records, migrated 2026-11-08)* <!-- k-readable-records-3 -->
 
 **Parameters**: None.
 
@@ -121,7 +127,9 @@
 
 **Change driver**: alignment with humans or policies
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -141,7 +149,7 @@
 
 **Disadvantages**: A reader meets the whole record before learning what the intent is; it shows no diagram, no entry calls and no links to sub-intents, the parent or the repository.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### readable-records:at_a_glance
 
@@ -159,7 +167,7 @@
 
 **Disadvantages**: Longer than the record tables alone, because the summary repeats ids; a long coherence paragraph pushes the diagram down the page.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### readable-records:links_page
 
@@ -177,7 +185,7 @@
 
 **Disadvantages**: The reader must open other files to learn how the solutions fit or what to call.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### readable-records:hand-written-readme
 
@@ -193,7 +201,7 @@
 
 **Disadvantages**: Repeats the records, so it drifts from them, and nothing notices.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ### readable-records:records_page
 
@@ -209,7 +217,7 @@
 
 **Disadvantages**: A second generated view of the records beside the README; an editor that reformats a page in an unusual way can give text the parser reports instead of applying; a page changes the records only after `apply`, so an edit not applied is a finding and not a change; the list of links in a field is longer than the cell it comes from.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

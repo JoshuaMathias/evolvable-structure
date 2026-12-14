@@ -39,7 +39,7 @@
 
 ### remote-copy-sync
 
-<!-- esoi-base: name=78bee428 description=159c9d3c purpose=e36ff87c approach=4c377e36 out_of_scope=af6c1031 milestones=6295aae1 measures_of_success=25e785c6 parameters=6185503c inputs=f4d885f1 outputs=d0806808 effects=d0b6d7a2 usage_notes=50d7efdc problem_ids=afba5eff ideal_ids=6f96074a metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 delegates_to=ea8b5c0f change_driver=bf22eee9 -->
+<!-- esoi-base: name=78bee428 description=159c9d3c purpose=e36ff87c approach=4c377e36 out_of_scope=af6c1031 measures_of_success=25e785c6 milestones=6295aae1 parameters=6185503c inputs=f4d885f1 outputs=d0806808 effects=d0b6d7a2 usage_notes=50d7efdc problem_ids=afba5eff ideal_ids=6f96074a metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 delegates_to=ea8b5c0f change_driver=bf22eee9 -->
 
 > Chosen now: [Sync through an adapter](#remote-copy-syncadapter_sync) (it is the one selected).
 
@@ -53,11 +53,11 @@
 
 **Out of scope**: Holding the records, which stay in the CSV files for code to read; any one outside system, whose adapter belongs to the application that uses it; choosing between two people's conflicting edits.
 
+**Measures of success**: A person edits a field in the other system and finds it in the records after one pull; a change here reaches them after one push; no text either side wrote is lost; a lost map of ids is recovered by reported matches. Standing conditions: A conflict is listed with both texts and the state that maps ids stays out of version control.
+
 **Milestones**:
 1. Remote sync fidelity: a field edited remotely and another edited here both survive, a field changed on both sides loses neither text, a first sync with no map of ids recovers its matches and reports them before writing, and the focused sync tests pass. [met: 2026-12-13]
 2. One adapter written outside this library keeps a real copy of an intent in step.
-
-**Measures of success**: A person edits a field in the other system and finds it in the records after one pull; a change here reaches them after one push; no text either side wrote is lost; a lost map of ids is recovered by reported matches. Standing conditions: A conflict is listed with both texts and the state that maps ids stays out of version control.
 
 **Parameters**: The adapter (`module:factory`) and its options, the intent, which side wins a conflict, whether deletions apply.
 
@@ -93,7 +93,9 @@
 
 **Change driver**: the other system's data model or interface
 
-> Not filled in (add a line such as `**Knowledge**: text` to fill one): Knowledge, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -113,7 +115,7 @@
 
 **Disadvantages**: An adapter is code each adopter writes and keeps; the id map and base hashes in the state file are one more thing to lose (a first sync matches by the recorded local id, then by name, and reports before writing); two places to edit one set of fields invite disagreement that only the conflicts report shows.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### remote-copy-sync:export_only
 
@@ -129,7 +131,7 @@
 
 **Disadvantages**: An edit made in the other system is lost or carried by hand, so people stop editing there; the copy is stale between exports.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

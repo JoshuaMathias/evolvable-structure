@@ -66,7 +66,7 @@
 
 ### ideal-living-template
 
-<!-- esoi-base: name=03094228 principle=29e58c56 state_description=01c0702d hints_of_measurement=21f444a4 problem_ids=f96a4606 parent_ideal_ids=7e43951a -->
+<!-- esoi-base: name=03094228 principle=29e58c56 state_description=01c0702d hints_of_measurement=21f444a4 problem_ids=f96a4606 solution_ids=289155a5 parent_ideal_ids=7e43951a -->
 
 **Name**: Living template
 
@@ -80,6 +80,9 @@
 - [prob-template-copies-drift](#prob-template-copies-drift) (Template copies drift)
 - [prob-records-lag-template-renames](#prob-records-lag-template-renames) (Records lag a template rename)
 
+**Solution ids**:
+- [template-sync](#template-sync) (Template Sync)
+
 **Parent ideal ids**:
 - [ideal-self-evolving-structure](../../structure_check/RECORDS.md#ideal-self-evolving-structure) (Self-evolving structure)
 
@@ -87,7 +90,7 @@
 
 ### template-sync
 
-<!-- esoi-base: name=29775e1a description=ae424543 purpose=a117cf76 approach=73d7bd73 out_of_scope=4c31e9ee milestones=830f50e0 knowledge=5f1ebf07 measures_of_success=c8e4c923 parameters=be149766 inputs=537fa541 outputs=d57fca4a effects=e3d6fa5e usage_notes=14bba2f0 problem_ids=f96a4606 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=b23311d4 selected=6d1f6316 delegates_to=140bedbf change_driver=f0371d4d -->
+<!-- esoi-base: name=29775e1a description=ae424543 purpose=a117cf76 approach=73d7bd73 out_of_scope=4c31e9ee measures_of_success=c8e4c923 milestones=830f50e0 knowledge=5f1ebf07 parameters=be149766 inputs=537fa541 outputs=d57fca4a effects=e3d6fa5e usage_notes=14bba2f0 problem_ids=f96a4606 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=b23311d4 selected=6d1f6316 delegates_to=140bedbf change_driver=f0371d4d -->
 
 > Chosen now: [Template parser](#template-synctemplate-parser) (it is the one selected). The metric's leader is `live_parser`.
 
@@ -101,13 +104,13 @@
 
 **Out of scope**: Interpreting or extending the template.
 
+**Measures of success**: A template refinement shows up as named missing fields on the next check, with no hand edit of any schema. Standing conditions: The registry's fields equal the template's fields after every refinement.
+
 **Milestones**:
 1. Template agreement: the registry's fields equal the template's fields and no required field is left empty after a refinement, and all template cases pass. [met: 2026-10-26]
 2. Renames and added fields reach existing records by one command: a repository's records follow a template rename or addition with every cell kept, new optional columns empty and the template's column order, and a second run changes nothing (`esoi fields rename`, map in `data/column_renames.csv`). [met: 2026-12-07]
 
 **Knowledge**: knowledge.csv: k-template-sync-1;k-template-sync-2;knowledge.csv: k-template-sync-3
-
-**Measures of success**: A template refinement shows up as named missing fields on the next check, with no hand edit of any schema. Standing conditions: The registry's fields equal the template's fields after every refinement.
 
 **Parameters**: Path to the skill.
 
@@ -142,7 +145,9 @@
 
 **Change driver**: the system's own data model or code
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -162,7 +167,7 @@
 
 **Disadvantages**: Depends on the template keeping a parseable shape; wording changes can rename fields.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### template-sync:hand-kept-field-list
 
@@ -178,7 +183,7 @@
 
 **Disadvantages**: Drifts exactly as the problem describes.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

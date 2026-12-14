@@ -35,6 +35,7 @@ list projects: it routes by kind of task, and which projects exist is the user's
 | Your task | Read | Only if needed |
 |---|---|---|
 | Writing Application Questions, applying a spec to a person, ordering or generating solutions | `principles/application_questions.md` | |
+| Writing or reviewing the fields of a problem, an ideal or a solution, and wanting the author's confirmed example of each | `principles/field_examples.md` | |
 | Setting up, writing instructions for, or reviewing work an AI repeats unattended (an autopilot, a scheduled run), or dividing work between people and AI | `principles/standing_work.md` | |
 | A data model, fields, where data lives | patterns 1, 4; `coding/pipelines_and_experiments.md` (examples 4, 5) | |
 | Pipelines, stages, one function for notebook, CLI, pipeline and test | pattern 8; `coding/pipelines_and_experiments.md` (examples 3, 7); `coding/writealyze.md` (examples 13, 15) | |

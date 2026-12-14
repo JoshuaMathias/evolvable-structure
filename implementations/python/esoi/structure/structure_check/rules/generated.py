@@ -69,7 +69,8 @@ def generated_page_problems(ctx: Context) -> List[str]:
         for page, text in readme_pages(config, ctx.registry, ctx.results, written_arm_pages_only=True):
             if not page.exists() or page.read_text(encoding="utf-8") != text:
                 bad.append(f"S8 {page.relative_to(config.root)}: out of date (run `esoi readmes`)")
-        from esoi.understanding.readable_records.interface import record_sync, stale
+        from esoi.understanding.readable_records.interface import field_examples, record_sync, stale
+        bad.extend(f"S8 {path.relative_to(config.root)}: out of date (run `esoi check --write-docs`)" for path in field_examples.stale(config))
         bad.extend(record_sync.problems_of(record_sync.plans(config, ctx.registry, results=ctx.results), config))
         bad.extend(f"S8 {path.relative_to(config.root)}: out of date (run `esoi diagram` or `esoi check --write-docs`)"
                    for path in stale(config, ctx.registry))

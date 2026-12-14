@@ -22,6 +22,27 @@ One row per piece of knowledge a solution's definition or implementations rest o
 A repository that lists its record files in a component's `path` (rule S1) and excludes them from `code_paths` (so editing a record
 does not make a result stale) lists `**/knowledge.csv` the same way.
 
+## How an item is written (the standard)
+
+Knowledge is a short list for people: what is known that informs the solution, one item at a time. Write each item as:
+
+1. **One claim sentence** that says what the knowledge implies for the solution, not only what it is a fact about ("A measurement is worth running only
+   when what it could change in the decision is worth more than it costs", not "Value of information").
+2. **A kind**: `assumption` (chosen, not shown), `best guess`, `evidence` (measured or observed), `theory`, `perspective` (a view that informs without
+   being shown) or `lesson` (a recorded mistake that taught it). The template names assumptions, best guesses, evidence, theories and perspectives; `lesson` is
+   the library's addition for knowledge that came from a recorded mistake.
+3. **A source** a reader can follow: the author and year, a result, a link with its grade, a person's words, or "chosen by the author" for an assumption.
+
+On the records page a solution's knowledge is that list, one bullet per item, the claim first and a compact tail for the kind and source:
+
+```
+- A measurement is worth running only when what it could change in the decision is worth more than it costs. *(theory; Value of information: Howard, 1966)* <!-- k-example-2 -->
+```
+
+The comment holds the id of the item's row, so editing the claim, the kind or the source on the page changes that row; a bullet with no id is a new item
+(`k-<solution id>-<n>`), and a bullet taken away is unlinked from the solution (the row stays, for other solutions and for history).
+See [the records page](records-page.md).
+
 ## Commands
 
 ```bash

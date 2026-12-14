@@ -8,7 +8,7 @@
 
 ### leaderboard
 
-<!-- esoi-base: name=96c067ca description=e901333c purpose=e847c465 approach=9771a120 out_of_scope=00543c49 milestones=dfa3efcc knowledge=2bb7dd00 measures_of_success=27283e7f parameters=510c285e inputs=81e5d423 outputs=d85f2f3c effects=903ea500 usage_notes=832ef4a6 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 delegates_to=cbb371be change_driver=fdf9ba08 -->
+<!-- esoi-base: name=96c067ca description=e901333c purpose=e847c465 approach=9771a120 out_of_scope=00543c49 measures_of_success=27283e7f milestones=dfa3efcc knowledge=4fced87a parameters=510c285e inputs=81e5d423 outputs=d85f2f3c effects=903ea500 usage_notes=832ef4a6 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 delegates_to=cbb371be change_driver=fdf9ba08 -->
 
 > Chosen now: [Margin leaderboard](#leaderboardmargin-leaderboard) (it is the one selected). The metric's leader is `live_leaderboard`.
 
@@ -22,11 +22,14 @@
 
 **Out of scope**: Running; switching the selection.
 
+**Measures of success**: Its verdicts match known rankings on pinned cases and never call a tie a win. Standing conditions: A win is called only outside the noise margin; ties, losses and unmeasured arms are labelled as such; comparison-only arms are never rivals.
+
 **Milestones**: 1. Ranking correctness: the verdict matches the known right verdict on every pinned result set, ties and different case sets included. [met: 2026-10-26]
 
-**Knowledge**: knowledge.csv: k-leaderboard-1;k-leaderboard-2;k-leaderboard-3
-
-**Measures of success**: Its verdicts match known rankings on pinned cases and never call a tie a win. Standing conditions: A win is called only outside the noise margin; ties, losses and unmeasured arms are labelled as such; comparison-only arms are never rivals.
+**Knowledge**:
+- Statistical noise in small judged samples. *(best guess; the solution's knowledge field of leaderboard, migrated 2026-11-08)* <!-- k-leaderboard-1 -->
+- cost and token accounting. *(best guess; the solution's knowledge field of leaderboard, migrated 2026-11-08)* <!-- k-leaderboard-2 -->
+- Pareto comparison of quality and cost. *(best guess; the solution's knowledge field of leaderboard, migrated 2026-11-08)* <!-- k-leaderboard-3 -->
 
 **Parameters**: Noise margin and spend tolerance per component.
 
@@ -67,7 +70,9 @@
 
 **Change driver**: ML task accuracy
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -87,7 +92,7 @@
 
 **Disadvantages**: Fixed margins are a rough stand-in for proper confidence intervals.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### leaderboard:posterior-ranking
 
@@ -103,7 +108,7 @@
 
 **Disadvantages**: Needs a prior that has to be justified, and a probability is harder to read than a verdict.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

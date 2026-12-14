@@ -39,7 +39,7 @@
 
 ### ideal-exact-specification
 
-<!-- esoi-base: name=830da3c2 principle=609a4895 state_description=6c699fc2 hints_of_measurement=dafdb52b problem_ids=0437d879 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=830da3c2 principle=609a4895 state_description=6c699fc2 hints_of_measurement=dafdb52b problem_ids=0437d879 solution_ids=78c76024 parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Exact specification
 
@@ -52,6 +52,9 @@
 **Problem ids**:
 - [prob-intent-lost-in-specification](#prob-intent-lost-in-specification) (Intent lost in its specification)
 
+**Solution ids**:
+- [specification-writing](#specification-writing) (Specification Writing)
+
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Explicit intent)
 
@@ -59,7 +62,7 @@
 
 ### specification-writing
 
-<!-- esoi-base: name=4c1dd29f description=f4b72ebc purpose=cfb79e32 approach=2c7cb7b1 out_of_scope=48bf63ad milestones=8ecc5685 knowledge=4bd5be2b measures_of_success=49509f7b parameters=33d0bf04 inputs=e342b578 outputs=0dc65556 effects=5a437170 usage_notes=1279d69c problem_ids=0437d879 ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=e373575f selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=2bf7d23b change_driver=59e094f3 -->
+<!-- esoi-base: name=4c1dd29f description=f4b72ebc purpose=cfb79e32 approach=2c7cb7b1 out_of_scope=48bf63ad measures_of_success=49509f7b milestones=8ecc5685 knowledge=9906cedd parameters=33d0bf04 inputs=e342b578 outputs=0dc65556 effects=5a437170 usage_notes=1279d69c problem_ids=0437d879 ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=e373575f selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=2bf7d23b change_driver=59e094f3 -->
 
 > Chosen now: [Rate and rewrite](#specification-writingrate-and-rewrite) (it is the one selected).
 
@@ -73,14 +76,17 @@
 
 **Out of scope**: Whether fields are filled and links resolve; whether the intent is worthwhile; how well an implementation or a metric fits its solution.
 
+**Measures of success**: A reader holding only the records acts as the owner would; every record others build on passes; the owner's corrections per record fall.
+
 **Milestones**:
 1. Specification quality: every record of this solution passes before anything is built from it.
 2. Reliability: ten answers compared with a person's blind rating of the same record, agreement (weighted kappa) at least 0.4.
 3. Specification quality: one trial passes: an agent holding only the records acts as the owner meant.
 
-**Knowledge**: knowledge.csv: k-specification-writing-1;k-specification-writing-2;k-specification-writing-3
-
-**Measures of success**: A reader holding only the records acts as the owner would; every record others build on passes; the owner's corrections per record fall.
+**Knowledge**:
+- Useful context can be lost when an intent is translated into written records. *(perspective; the author's skill, definition of Intent)* <!-- k-specification-writing-1 -->
+- AI-written records are usually published without a person reading each one, so their content is judged by no one unless the writer judges it. *(assumption; the author's practice in his own projects, 2026-10)* <!-- k-specification-writing-2 -->
+- A rating is reviewable only when every level it can take is defined and each answer gives a reason. *(lesson; the tier 1 standard of 0.14.0, 2026-12-12)* <!-- k-specification-writing-3 -->
 
 **Parameters**: The record rated, the owner's own words where there are any, and who rates in which role.
 
@@ -128,7 +134,9 @@
 
 **Change driver**: alignment with humans or policies
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Governs metric ids.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Governs metric ids.
 
 ## Implementations
 
@@ -151,7 +159,7 @@
 **Uses solution ids**:
 - [leaderboard](../../optimization/leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### specification-writing:template-questions-alone
 
@@ -167,7 +175,7 @@
 
 **Disadvantages**: Nothing judges the answers, so the problem stays as it is.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ### specification-writing:form-check-only
 
@@ -183,7 +191,7 @@
 
 **Disadvantages**: Sees form and a word list, not meaning.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ### specification-writing:owner-reads-every-record
 
@@ -199,7 +207,7 @@
 
 **Disadvantages**: Costs the owner's attention on every record, and fails once AI writes more records than the owner can read.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ### specification-writing:fresh-reader-restatement
 
@@ -215,7 +223,7 @@
 
 **Disadvantages**: A model call per record; not built or measured yet.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

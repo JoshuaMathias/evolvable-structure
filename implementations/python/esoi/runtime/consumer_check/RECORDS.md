@@ -37,7 +37,7 @@
 
 ### ideal-sound-integration
 
-<!-- esoi-base: name=88327749 principle=c0da825d state_description=3ade7aa5 hints_of_measurement=228442c5 problem_ids=727d2e2b parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=88327749 principle=c0da825d state_description=3ade7aa5 hints_of_measurement=228442c5 problem_ids=727d2e2b solution_ids=fa09114c parent_ideal_ids=82e33341 -->
 
 **Name**: Sound integration
 
@@ -50,6 +50,9 @@
 **Problem ids**:
 - [prob-embedding-soundness-unknown](#prob-embedding-soundness-unknown) (Embedding soundness unknown)
 
+**Solution ids**:
+- [consumer-check](#consumer-check) (Consumer Check)
+
 **Parent ideal ids**:
 - [ideal-adoptable-structure](../../understanding/the_standard/RECORDS.md#ideal-adoptable-structure) (Adoptable structure)
 
@@ -57,7 +60,7 @@
 
 ### consumer-check
 
-<!-- esoi-base: name=bf85fbbe description=a75b08e4 purpose=0333dc82 approach=10e16333 out_of_scope=66aecef9 milestones=830d94e3 knowledge=cabb88e0 measures_of_success=d4d75fc5 parameters=6182d5d2 inputs=b64e1bbc outputs=1bbbc46e effects=903ea500 usage_notes=8a7c2fa5 problem_ids=727d2e2b ideal_ids=9baa4450 metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 delegates_to=51cfee52 change_driver=82edf9a2 -->
+<!-- esoi-base: name=bf85fbbe description=a75b08e4 purpose=0333dc82 approach=10e16333 out_of_scope=66aecef9 measures_of_success=d4d75fc5 milestones=830d94e3 knowledge=bdbf2131 parameters=6182d5d2 inputs=b64e1bbc outputs=1bbbc46e effects=903ea500 usage_notes=8a7c2fa5 problem_ids=727d2e2b ideal_ids=9baa4450 metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 delegates_to=51cfee52 change_driver=82edf9a2 -->
 
 > Chosen now: [Consumer command](#consumer-checkconsumer-command) (it is the one selected). The metric's leader is `live_consumer_check`.
 
@@ -71,11 +74,13 @@
 
 **Out of scope**: Copying the library's checks; putting the consumer's private data in the library; switching the consumer's selection for it.
 
+**Measures of success**: The consumer passes with nothing unmapped, unscored or unexplained. Standing conditions: Every integration point maps to a library solution; every consumer store is scored by the library's cases; the pin's lag is visible.
+
 **Milestones**: 1. Consumer soundness: no unmapped integration point, no consumer store unscored by the library's cases, and the pin lag visible, and all consumer cases pass. [met: 2026-10-26]
 
-**Knowledge**: knowledge.csv: k-consumer-check-1;k-consumer-check-2
-
-**Measures of success**: The consumer passes with nothing unmapped, unscored or unexplained. Standing conditions: Every integration point maps to a library solution; every consumer store is scored by the library's cases; the pin's lag is visible.
+**Knowledge**:
+- Consumer-driven contract testing. *(best guess; the solution's knowledge field of consumer-check, migrated 2026-11-08)* <!-- k-consumer-check-1 -->
+- the library's own structure check and cases. *(best guess; the solution's knowledge field of consumer-check, migrated 2026-11-08)* <!-- k-consumer-check-2 -->
 
 **Parameters**: The consumer's registry, root, requirements, solutions and results files; whether lag fails.
 
@@ -110,7 +115,9 @@
 
 **Change driver**: outside systems
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -133,7 +140,7 @@
 **Uses solution ids**:
 - [implementation-selection](../implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### consumer-check:contract-test-plugin
 
@@ -149,7 +156,7 @@
 
 **Disadvantages**: Only works for consumers in the same language, and the version lag still needs a report of its own.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

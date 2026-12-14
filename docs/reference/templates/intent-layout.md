@@ -19,7 +19,7 @@ An intent is a folder. Its record is `intent.csv` (one row) and its specificatio
 |---|---|---|
 | `intent_id` | you | A short stable id, unique across the tree. |
 | `name` | you | What is a specific phrase which distinguishes the topic of the intent from other intents? |
-| `vision_statement` | you | What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.) |
+| `vision_statement` | you | What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.) |
 | `opportunities` | you | What potential or creativity is inspired by this intent? |
 | `owner` | you | Who has the intent or is currently responsible for it? |
 | `background` | you | What information about the intent's creator or current owner, could inform how this intent is specified? |

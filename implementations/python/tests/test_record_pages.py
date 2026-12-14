@@ -222,3 +222,105 @@ def test_a_record_that_moved_or_was_removed_leaves_the_page_out_of_date_and_not_
     seen = sync.plans(after, registry.load(after))
     assert not [line for p in seen for line in p.problems] and sum(p.human for p in seen) == 0
     assert any(p.stale for p in seen)
+
+
+def edge_solution(cfg, folder):
+    """Give the solution of the beside-code folder a second metric link, so an edge field has two ids to tell apart."""
+    row = read_csv(folder / "solutions.csv")[0]
+    return row, row["metric_ids"].split(";")[0]
+
+
+def test_edge_fields_are_read_from_the_template_and_stored_as_json_beside_the_link(cfg):
+    from esoi.structure.intent_registry import edges
+    from esoi.structure.intent_registry.template_sync.template import load_for
+    found = edges.edge_fields(load_for(cfg), "solution")
+    assert set(found) == {"metric_ids", "ideal_ids"} and [n for n, q in found["metric_ids"]] == ["limitations"]
+    assert "measures of success" in found["metric_ids"][0][1] and "scope of measurement" in found["ideal_ids"][0][1]
+    assert edges.split_column("metric_ids_limitations") == ("metric_ids", "limitations") and edges.split_column("metric_ids") is None
+    assert edges.write({"b": "x", "a": " y "}, ["a", "b"]) == '{"a": "y", "b": "x"}' and edges.write({"a": " "}, ["a"]) == ""
+    assert edges.read('{"a": "y"}') == {"a": "y"}
+
+
+def test_an_edge_field_is_shown_under_its_link_edited_on_the_page_and_stored_in_link_order(cfg):
+    folder, after = beside(cfg)
+    row, metric = edge_solution(after, folder)
+    rowedit.set_fields(after, "speak-a-greeting", {"metric_ids_limitations": '{"%s": "It cannot see tone."}' % metric})
+    written(after)
+    text = page_of(after, folder).read_text()
+    assert f"- [{metric}]" in text and "  - **Limitations**: It cannot see tone." in text
+    assert "Metric ids limitations" not in text   # never a field of its own on the page
+    assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []
+    edit_page(after, folder, "  - **Limitations**: It cannot see tone.", "  - **Limitations**: It cannot see\n    tone, nor the room.")
+    sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
+    assert read_csv(folder / "solutions.csv")[0]["metric_ids_limitations"] == '{"%s": "It cannot see tone, nor the room."}' % metric
+    edit_page(after, folder, "  - **Limitations**: It cannot see tone, nor the room.\n", "")
+    sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
+    assert read_csv(folder / "solutions.csv")[0]["metric_ids_limitations"] == ""
+
+
+def test_an_edge_field_can_be_added_on_a_page_to_a_file_without_the_column(cfg):
+    folder, after = beside(cfg)
+    row, metric = edge_solution(after, folder)
+    assert "metric_ids_limitations" not in read_csv(folder / "solutions.csv")[0]
+    written(after)
+    edit_page(after, folder, f"- [{metric}]", f"- [{metric}]", )
+    path = page_of(after, folder)
+    text = path.read_text()
+    line = next(l for l in text.splitlines() if l.startswith(f"- [{metric}]"))
+    path.write_text(text.replace(line, line + "\n  - **Limitations**: Added on the page.", 1))
+    sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
+    assert read_csv(folder / "solutions.csv")[0]["metric_ids_limitations"] == '{"%s": "Added on the page."}' % metric
+
+
+def test_an_edge_text_for_an_id_the_link_does_not_hold_is_a_finding(cfg):
+    folder, after = beside(cfg)
+    rowedit.set_fields(after, "speak-a-greeting", {"metric_ids_limitations": '{"nobody": "x"}'})
+    from esoi.structure.commands import intent_tree_problems
+    assert any("metric_ids_limitations has text for 'nobody'" in line for line in intent_tree_problems(config_of(after)))
+
+
+def config_of(cfg):
+    from esoi.structure.intent_registry import config
+    return config.load(cfg.root)
+
+
+def knowledge_repo(cfg):
+    """A beside-code solution with two knowledge rows listed in its knowledge cell."""
+    from esoi.structure.intent_registry import tables
+    folder, after = beside(cfg)
+    columns = ["knowledge_id", "claim", "kind", "source", "solution_ids", "status", "status_by", "recorded", "expiration", "investigation_id"]
+    tables.write_csv(folder / "knowledge.csv", columns, [
+        {"knowledge_id": "k-speak-1", "claim": "People answer a spoken greeting faster than a written one.", "kind": "evidence", "source": "A usability study, 2019 (small)", "solution_ids": "speak-a-greeting", "status": "active"},
+        {"knowledge_id": "k-speak-2", "claim": "A greeting should be warm.", "kind": "assumption", "source": "Chosen by the owner", "solution_ids": "speak-a-greeting", "status": "active"}])
+    rowedit.set_fields(after, "speak-a-greeting", {"knowledge": "knowledge.csv: k-speak-1;k-speak-2"})
+    return folder, after
+
+
+def test_knowledge_is_a_short_list_with_a_compact_tail_and_edits_reach_knowledge_csv(cfg):
+    folder, after = knowledge_repo(cfg)
+    written(after)
+    text = page_of(after, folder).read_text()
+    assert "- People answer a spoken greeting faster than a written one. *(evidence; A usability study, 2019 (small))* <!-- k-speak-1 -->" in text
+    assert "knowledge.csv:" not in text.split("**Knowledge**:")[1].split("**")[0]
+    assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []
+    path = page_of(after, folder)
+    path.write_text(text.replace("A greeting should be warm.", "A greeting should sound warm.")
+                    .replace("*(assumption; Chosen by the owner)*", "*(perspective; Chosen by the owner)*")
+                    .replace("- A greeting should sound warm.", "- A new thought, written on the page. *(theory; Somebody, 2020)*\n- A greeting should sound warm."), encoding="utf-8")
+    sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
+    rows = {r["knowledge_id"]: r for r in read_csv(folder / "knowledge.csv")}
+    assert rows["k-speak-2"]["claim"] == "A greeting should sound warm." and rows["k-speak-2"]["kind"] == "perspective"
+    assert rows["k-speak-a-greeting-1"]["claim"] == "A new thought, written on the page." and rows["k-speak-a-greeting-1"]["kind"] == "theory" and rows["k-speak-a-greeting-1"]["solution_ids"] == "speak-a-greeting"
+    assert read_csv(folder / "solutions.csv")[0]["knowledge"] == "knowledge.csv: k-speak-1;k-speak-a-greeting-1;k-speak-2"
+    assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []
+
+
+def test_a_knowledge_item_taken_off_the_page_is_unlinked_not_deleted(cfg):
+    folder, after = knowledge_repo(cfg)
+    written(after)
+    path = page_of(after, folder)
+    lines = [l for l in path.read_text().splitlines() if "k-speak-1" not in l]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
+    rows = {r["knowledge_id"]: r for r in read_csv(folder / "knowledge.csv")}
+    assert rows["k-speak-1"]["solution_ids"] == "" and read_csv(folder / "solutions.csv")[0]["knowledge"] == "knowledge.csv: k-speak-2"

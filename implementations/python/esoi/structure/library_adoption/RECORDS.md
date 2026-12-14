@@ -37,7 +37,7 @@
 
 ### ideal-own-records-only
 
-<!-- esoi-base: name=6097e983 principle=02826ce3 state_description=72a00cee hints_of_measurement=ada77ed6 problem_ids=913c27cd parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=6097e983 principle=02826ce3 state_description=72a00cee hints_of_measurement=ada77ed6 problem_ids=913c27cd solution_ids=98c14fb8 parent_ideal_ids=ade3d4a6 -->
 
 **Name**: An application's records say only what is its own
 
@@ -50,6 +50,9 @@
 **Problem ids**:
 - [prob-copied-library-solutions](#prob-copied-library-solutions) (Copies of a library's solutions in an application)
 
+**Solution ids**:
+- [library-adoption](#library-adoption) (Library Adoption)
+
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Explicit intent)
 
@@ -57,7 +60,7 @@
 
 ### library-adoption
 
-<!-- esoi-base: name=648437f4 description=4559c914 purpose=4a1457dd approach=97e71fed out_of_scope=9886c876 milestones=435134b8 knowledge=6b3e07aa measures_of_success=59c8d59f tags=36d4cf09 parameters=ae19006b inputs=4070582d outputs=5f497f65 effects=95c6b076 usage_notes=df2ecbdf problem_ids=913c27cd ideal_ids=2389dc40 metric_ids=aabbaefd interface_name=56dbb8dd implementations=04295720 selected=d249c750 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 delegates_to=2e4ba5fb change_driver=5e2cbcb1 -->
+<!-- esoi-base: name=648437f4 description=4559c914 purpose=4a1457dd approach=97e71fed out_of_scope=9886c876 measures_of_success=59c8d59f milestones=435134b8 knowledge=9e9d93b5 tags=36d4cf09 parameters=ae19006b inputs=4070582d outputs=5f497f65 effects=95c6b076 usage_notes=df2ecbdf problem_ids=913c27cd ideal_ids=2389dc40 metric_ids=aabbaefd interface_name=56dbb8dd implementations=04295720 selected=d249c750 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 delegates_to=2e4ba5fb change_driver=5e2cbcb1 -->
 
 > Chosen now: [Reference column](#library-adoptionreference-column) (it is the one selected).
 
@@ -71,11 +74,13 @@
 
 **Out of scope**: Reading and writing the records themselves (Intent Registry); running the rules (Structure Check); drawing the pages (Readable Records); reusing the library's measured results, which is a metric building on its foundation (Consumer Check); deciding that two jobs are the same, which a person does.
 
+**Measures of success**: A reader can name, for each solution of an adopting repository, whether it is adopted, specialized or its own, and no adopted solution restates the library. Standing conditions: every reference resolves to a solution of a readable library.
+
 **Milestones**: 1. Resolution: every reference in the fixtures resolves or is reported with its next action, and all adoption cases pass.
 
-**Knowledge**: knowledge.csv: k-library-adoption-1;k-library-adoption-2
-
-**Measures of success**: A reader can name, for each solution of an adopting repository, whether it is adopted, specialized or its own, and no adopted solution restates the library. Standing conditions: every reference resolves to a solution of a readable library.
+**Knowledge**:
+- The records standard and its cross-project reference form @project/solution. *(best guess; the solution's knowledge field of library-adoption, migrated 2026-11-08)* <!-- k-library-adoption-1 -->
+- the practice of depending on a published interface instead of vendoring its source. *(best guess; the solution's knowledge field of library-adoption, migrated 2026-11-08)* <!-- k-library-adoption-2 -->
 
 **Tags**: [{"tag": "adoption", "risk_ids": ["prob-copied-library-solutions"]}]
 
@@ -120,7 +125,9 @@
 
 **Change driver**: the way people write their records
 
-> Not filled in (add a line such as `**Governs metric ids**: text` to fill one): Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -143,7 +150,7 @@
 **Uses solution ids**:
 - [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent Registry)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### library-adoption:copied-records
 
@@ -159,7 +166,7 @@
 
 **Disadvantages**: The copies restate the library's job and drift from it.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

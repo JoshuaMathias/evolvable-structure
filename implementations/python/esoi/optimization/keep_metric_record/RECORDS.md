@@ -8,7 +8,7 @@
 
 ### keep-metric-record
 
-<!-- esoi-base: name=6bcb6089 description=64ff10e6 purpose=56c3af6b approach=19b1d373 out_of_scope=72245cbb milestones=1b5570a3 knowledge=acc42d6a measures_of_success=cb88acd1 parameters=3b500642 inputs=159c9333 outputs=97effc30 effects=f78444c3 usage_notes=39831baf problem_ids=97efeebd ideal_ids=d27fc6ad metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=048c4b71 selected=976f0c60 delegates_to=d96dea04 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=6bcb6089 description=64ff10e6 purpose=56c3af6b approach=19b1d373 out_of_scope=72245cbb measures_of_success=cb88acd1 milestones=1b5570a3 knowledge=8e4f1e95 parameters=3b500642 inputs=159c9333 outputs=97effc30 effects=f78444c3 usage_notes=39831baf problem_ids=97efeebd ideal_ids=d27fc6ad metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=048c4b71 selected=976f0c60 delegates_to=d96dea04 change_driver=fdf9ba08 -->
 
 > Chosen now: [Library modules](#keep-metric-recordlibrary-modules) (it is the one selected). The metric's leader is `live_record`.
 
@@ -22,11 +22,14 @@
 
 **Out of scope**: Choosing the metric; finding the slice of the specification; calling a model.
 
+**Measures of success**: Every offline case of the live record implementation passes. Standing conditions: A reading never holds the work back past its budget; a reading with no number writes no row; the slice lookup, the meters and the ledger never raise into the work they record and never call a model.
+
 **Milestones**: 1. Metric record correctness: every offline case of the live record implementation passes (slice, milestone, reading, result, reconcile, iteration and arm cases).
 
-**Knowledge**: knowledge.csv: k-keep-metric-record-1;k-keep-metric-record-2;k-keep-metric-record-3
-
-**Measures of success**: Every offline case of the live record implementation passes. Standing conditions: A reading never holds the work back past its budget; a reading with no number writes no row; the slice lookup, the meters and the ledger never raise into the work they record and never call a model.
+**Knowledge**:
+- ESOI's rule for work is the relevant metric result before and after the change. *(best guess; the solution's knowledge field of keep-metric-record, migrated 2026-11-08)* <!-- k-keep-metric-record-1 -->
+- a worker's closing words are only a claim, so a program takes the reading. *(best guess; the solution's knowledge field of keep-metric-record, migrated 2026-11-08)* <!-- k-keep-metric-record-2 -->
+- a recorded row says nothing about a tree that has changed since, so a reading after the work is taken from the tree as it is now. *(best guess; the solution's knowledge field of keep-metric-record, migrated 2026-11-08)* <!-- k-keep-metric-record-3 -->
 
 **Parameters**: MetricIteration: ledger, run_id, source, meters, measures, task_id, request, working_dir, status, budget_seconds (15 by default), closing, statuses. meters_from_names(names, environ) builds the meters (recorded_row, offline_arm).
 
@@ -61,7 +64,9 @@
 
 **Change driver**: ML task accuracy
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -81,7 +86,7 @@
 
 **Disadvantages**: A metric that has no current recorded row and no offline arm gets no reading after the work, and a reading that exceeds its budget is dropped, so some work is recorded with only one of the two values.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### keep-metric-record:worker-reported
 
@@ -97,7 +102,7 @@
 
 **Disadvantages**: The record rests on the worker's own words, which is the problem the solution exists to remove.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

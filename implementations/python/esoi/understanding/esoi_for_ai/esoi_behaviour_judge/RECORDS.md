@@ -37,7 +37,7 @@
 
 ### ideal-calibrated-judging
 
-<!-- esoi-base: name=ab42397f principle=cd7258fb state_description=7ca06abc hints_of_measurement=94cd0abb problem_ids=d879589e parent_ideal_ids=bb0687e8 -->
+<!-- esoi-base: name=ab42397f principle=cd7258fb state_description=7ca06abc hints_of_measurement=94cd0abb problem_ids=d879589e solution_ids=2048ae6f parent_ideal_ids=bb0687e8 -->
 
 **Name**: Calibrated judging
 
@@ -50,6 +50,9 @@
 **Problem ids**:
 - [prob-behaviour-verdicts-uncalibrated](#prob-behaviour-verdicts-uncalibrated) (Behaviour verdicts uncalibrated)
 
+**Solution ids**:
+- [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI Behaviour Judge)
+
 **Parent ideal ids**:
 - [ideal-trustworthy-evidence](../../../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
 
@@ -57,7 +60,7 @@
 
 ### esoi-behaviour-judge
 
-<!-- esoi-base: name=cfacab38 description=145b0423 purpose=713d3550 approach=1d66b3fc out_of_scope=951e558e milestones=546aab41 knowledge=4c182158 measures_of_success=23ec1ec1 parameters=61fca36d inputs=4e8d44ba outputs=fe157275 effects=4a34b533 usage_notes=93edc5d2 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 delegates_to=a2ccf46f change_driver=59e094f3 -->
+<!-- esoi-base: name=cfacab38 description=145b0423 purpose=713d3550 approach=1d66b3fc out_of_scope=951e558e measures_of_success=23ec1ec1 milestones=546aab41 knowledge=8fce71fd parameters=61fca36d inputs=4e8d44ba outputs=fe157275 effects=4a34b533 usage_notes=93edc5d2 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 delegates_to=a2ccf46f change_driver=59e094f3 -->
 
 > Chosen now: [Model judge on the rubric](#esoi-behaviour-judgemodel-judge-on-the-rubric) (it is the one selected). The metric's leader is `regex_only`.
 
@@ -71,11 +74,14 @@
 
 **Out of scope**: Grading general quality, and being the behaviour measure itself.
 
+**Measures of success**: Agreement with human verdicts on held-out replies, with the two kinds of error visible, and a judge that passes everything is caught. Standing conditions: Every judge is scored by its agreement with labelled replies, with false passes and false fails counted apart; the labels move from the case author's to a person's; the judge is measured again when the model behind it changes.
+
 **Milestones**: 1. Judge agreement: a person's label on a sample of recorded replies, and the judge's agreement with those labels recorded.
 
-**Knowledge**: knowledge.csv: k-esoi-behaviour-judge-1;k-esoi-behaviour-judge-2;k-esoi-behaviour-judge-3
-
-**Measures of success**: Agreement with human verdicts on held-out replies, with the two kinds of error visible, and a judge that passes everything is caught. Standing conditions: Every judge is scored by its agreement with labelled replies, with false passes and false fails counted apart; the labels move from the case author's to a person's; the judge is measured again when the model behind it changes.
+**Knowledge**:
+- Practice for model judges (agreement with human labels, preference for its own phrasing, position and length bias). *(best guess; the solution's knowledge field of esoi-behaviour-judge, migrated 2026-11-08)* <!-- k-esoi-behaviour-judge-1 -->
+- the author's verdicts as the authority on what counts as acting by the principles. *(best guess; the solution's knowledge field of esoi-behaviour-judge, migrated 2026-11-08)* <!-- k-esoi-behaviour-judge-2 -->
+- the case rubric of expected behaviour and failure mode. *(best guess; the solution's knowledge field of esoi-behaviour-judge, migrated 2026-11-08)* <!-- k-esoi-behaviour-judge-3 -->
 
 **Parameters**: The judge model, the rubric and the labelled replies.
 
@@ -110,7 +116,9 @@
 
 **Change driver**: alignment with humans or policies
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -130,7 +138,7 @@
 
 **Disadvantages**: Costs a call per reply, may favour its own phrasing, and is only as good as its agreement with people.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### esoi-behaviour-judge:regex-checks-only
 
@@ -148,7 +156,7 @@
 
 **Disadvantages**: Passes keyword stuffing, fails a correct reply in other words, and agrees with its author's labels by construction, so its agreement shows that circularity rather than calibration.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### esoi-behaviour-judge:human-review-of-every-reply
 
@@ -164,7 +172,7 @@
 
 **Disadvantages**: Does not scale and uses the scarcest time. It is the source of the labels that calibrate the other judges, not a replacement for them.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

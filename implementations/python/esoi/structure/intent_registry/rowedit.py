@@ -79,9 +79,13 @@ def add_row(folder: Path, name: str, header_if_new: List[str], row: Row, after: 
     write_csv(path, header, rows)
 
 
-def valid_fields(found: Located) -> List[str]:
-    """The fields of a record that may be set: every column of its file but the id."""
-    return [c for c in found.header if c != found.key]
+def valid_fields(found: Located, template=None) -> List[str]:
+    """The fields of a record that may be set: every column of its file but the id, and (with the template) the edge columns of its link columns."""
+    from esoi.structure.intent_registry import edges
+    columns = [c for c in found.header if c != found.key]
+    if template is None:
+        return columns
+    return columns + [c for c in edges.columns_of(template, found.kind) if edges.split_column(c)[0] in found.header and c not in columns]
 
 
 def cell_of(value) -> str:
@@ -103,9 +107,11 @@ def set_fields(config: Config, ident: str, changes: Dict[str, object], by: str =
     found = locate(config, ident)
     if found is None:
         raise KeyError(f"no record has the id {ident!r} (try `esoi spec find TEXT`)")
-    wrong = [f for f in changes if f not in valid_fields(found)]
+    from esoi.structure.intent_registry.template_sync.template import load_for
+    allowed = valid_fields(found, load_for(config))
+    wrong = [f for f in changes if f not in allowed]
     if wrong:
-        raise UnknownField(f"{found.name} has no field {', '.join(repr(f) for f in wrong)}; the fields are: {', '.join(valid_fields(found))}")
+        raise UnknownField(f"{found.name} has no field {', '.join(repr(f) for f in wrong)}; the fields are: {', '.join(allowed)}")
     new = {field: cell_of(value) for field, value in changes.items()}
     done = {field: (found.row.get(field, ""), text) for field, text in new.items() if found.row.get(field, "") != text}
     if done:

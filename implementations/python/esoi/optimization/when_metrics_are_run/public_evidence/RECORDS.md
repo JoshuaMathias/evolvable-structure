@@ -8,7 +8,7 @@
 
 ### public-evidence
 
-<!-- esoi-base: name=231cca3c description=945ff8f8 purpose=426e667d approach=13253726 out_of_scope=7ed65c6a milestones=97e842c2 knowledge=93d34ec2 measures_of_success=f990139b parameters=51791531 inputs=7265d514 outputs=6369d389 effects=3420af57 usage_notes=59b7cd51 problem_ids=97efeebd ideal_ids=bb0687e8 metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=c9c50b9d selected=a20f6f94 delegates_to=6a86dd61 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=231cca3c description=945ff8f8 purpose=426e667d approach=13253726 out_of_scope=7ed65c6a measures_of_success=f990139b milestones=97e842c2 knowledge=34cbde48 parameters=51791531 inputs=7265d514 outputs=6369d389 effects=3420af57 usage_notes=59b7cd51 problem_ids=97efeebd ideal_ids=bb0687e8 metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=c9c50b9d selected=a20f6f94 delegates_to=6a86dd61 change_driver=fdf9ba08 -->
 
 > Chosen now: [Letter grades by weighted evidence](#public-evidencegraded) (it leads the metric, 11 of 11 cases).
 
@@ -22,11 +22,13 @@
 
 **Out of scope**: Searching the literature for more evidence, merging different measures or comparators, converting units outside the table, and replacing the repository's own results.
 
+**Measures of success**: Every offline case of the graded implementation passes. Standing conditions: Every grade is computed from the recorded columns by the visible table; a malformed row is refused with each problem named and none is dropped silently; a candidate with only vendor-side evidence ranks below every candidate with independent evidence.
+
 **Milestones**: 1. Evidence grading correctness: every offline case of the graded implementation passes (grades and rankings).
 
-**Knowledge**: knowledge.csv: k-public-evidence-1;k-public-evidence-2
-
-**Measures of success**: Every offline case of the graded implementation passes. Standing conditions: Every grade is computed from the recorded columns by the visible table; a malformed row is refused with each problem named and none is dropped silently; a candidate with only vendor-side evidence ranks below every candidate with independent evidence.
+**Knowledge**:
+- One number is one number; a vendor measured its own product; a benchmark everyone tops separates nothing; a harness difference looks like a model difference. *(best guess; the solution's knowledge field of public-evidence, migrated 2026-11-08)* <!-- k-public-evidence-1 -->
+- Each weight of the grading table carries its reason (esoi evidence table). *(best guess; the solution's knowledge field of public-evidence, migrated 2026-11-08)* <!-- k-public-evidence-2 -->
 
 **Parameters**: evidence: Iterable[Evidence], today: Optional[datetime.date]=None, p: Params=DEFAULTS
 
@@ -60,7 +62,9 @@
 
 **Change driver**: ML task accuracy
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -83,7 +87,7 @@
 **Uses solution ids**:
 - [leaderboard](../../leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### public-evidence:model-summary
 
@@ -99,7 +103,7 @@
 
 **Disadvantages**: Costs a call per question, cannot be reproduced exactly, and may overstate what a weak source shows.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

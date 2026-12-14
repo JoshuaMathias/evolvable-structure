@@ -35,6 +35,8 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `purpose` | generated |
 | `approach` | generated |
 | `application_question` | generated |
+| `application_answer` | generated |
+| `certainty` | generated |
 | `out_of_scope` | generated |
 | `measures_of_success` | generated |
 | `milestones` | generated |

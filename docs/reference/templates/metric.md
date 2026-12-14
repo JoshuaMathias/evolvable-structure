@@ -20,7 +20,7 @@ The same field as the solution's `name` ([solution template](solution.md)): when
 
 ## Purpose
 
-_A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: keep it to a single short sentence; it is shown next to the name wherever records are listed.)_
+_A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
 The same field as the solution's `purpose` ([solution template](solution.md)): when this metric is also a solution, one value serves both records.
 

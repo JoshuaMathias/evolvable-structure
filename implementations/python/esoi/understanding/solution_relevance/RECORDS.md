@@ -37,7 +37,7 @@
 
 ### ideal-no-solution-skipped
 
-<!-- esoi-base: name=dcaa3a8f principle=42fa8bb4 state_description=de367d03 hints_of_measurement=9820f733 problem_ids=81006063 parent_ideal_ids=66e0fcc4 -->
+<!-- esoi-base: name=dcaa3a8f principle=42fa8bb4 state_description=de367d03 hints_of_measurement=9820f733 problem_ids=477ee40b solution_ids=6b704032 parent_ideal_ids=66e0fcc4 -->
 
 **Name**: No relevant solution skipped
 
@@ -49,6 +49,10 @@
 
 **Problem ids**:
 - [prob-relevant-solutions-not-named](#prob-relevant-solutions-not-named) (The solutions a matter concerns are not named)
+- [prob-existing-solution-unused](../../RECORDS.md#prob-existing-solution-unused) (Existing solution left unused)
+
+**Solution ids**:
+- [solution-relevance](#solution-relevance) (Solution Relevance)
 
 **Parent ideal ids**:
 - [ideal-right-spec-at-the-right-time](../spec_search/RECORDS.md#ideal-right-spec-at-the-right-time) (Right specification at the right time)
@@ -57,7 +61,7 @@
 
 ### solution-relevance
 
-<!-- esoi-base: name=efd362d5 description=15d94cd9 purpose=20d23ade approach=ec8ca03e out_of_scope=7dd64bfe milestones=8b143528 knowledge=a9858f74 measures_of_success=43da653a parameters=700bcba3 inputs=76144c01 outputs=0aa6c12f effects=68417e71 usage_notes=605b0f5e problem_ids=81006063 ideal_ids=b05b800b metric_ids=0b22358e interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e delegates_to=d96dea04 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=efd362d5 description=15d94cd9 purpose=20d23ade approach=ec8ca03e out_of_scope=7dd64bfe measures_of_success=43da653a milestones=8b143528 knowledge=1328a998 parameters=700bcba3 inputs=76144c01 outputs=0aa6c12f effects=68417e71 usage_notes=605b0f5e problem_ids=477ee40b ideal_ids=b05b800b metric_ids=0b22358e interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e delegates_to=d96dea04 change_driver=fdf9ba08 -->
 
 > Chosen now: [Index with links](#solution-relevanceindex_with_links) (it leads the metric, 53 of 86 cases).
 
@@ -71,13 +75,16 @@
 
 **Out of scope**: Assembling the prompt for each solution (Solution Consideration does that); ranking records rather than solutions (Spec Search does that); deciding what kind of answer a request wants.
 
+**Measures of success**: Every gold solution is returned on most cases, with at least a quarter of the returned solutions gold, at no model cost for the free arms.
+
 **Milestones**:
 1. Solution relevance, free stage: recall of the gold solutions on this repository's mined and hand-labelled cases above the lexical baseline at the same precision floor (metric-solution-relevance).
 2. A cheap model classifier arm measured on a staged sample with an approved budget.
 
-**Knowledge**: knowledge.csv: k-solution-relevance-1;k-solution-relevance-2;k-solution-relevance-3
-
-**Measures of success**: Every gold solution is returned on most cases, with at least a quarter of the returned solutions gold, at no model cost for the free arms.
+**Knowledge**:
+- A commit's subject and the files it changed are an objective label: the solutions whose implementation files it touched needed consideration. *(best guess; the solution's knowledge field of solution-relevance, migrated 2026-11-08)* <!-- k-solution-relevance-1 -->
+- Recall counts most, since a missed solution is a skipped consideration; a precision floor keeps the fan-out affordable. *(best guess; the solution's knowledge field of solution-relevance, migrated 2026-11-08)* <!-- k-solution-relevance-2 -->
+- Lexical matching misses requests that share no word with a record, which is where a semantic or model arm earns its cost. *(best guess; the solution's knowledge field of solution-relevance, migrated 2026-11-08)* <!-- k-solution-relevance-3 -->
 
 **Parameters**: limit (how many solutions before their parents, default 5); arm (default: the selected one).
 
@@ -91,6 +98,7 @@
 
 **Problem ids**:
 - [prob-relevant-solutions-not-named](#prob-relevant-solutions-not-named) (The solutions a matter concerns are not named)
+- [prob-existing-solution-unused](../../RECORDS.md#prob-existing-solution-unused) (Existing solution left unused)
 
 **Ideal ids**:
 - [ideal-no-solution-skipped](#ideal-no-solution-skipped) (No relevant solution skipped)
@@ -115,7 +123,9 @@
 
 **Change driver**: ML task accuracy
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -138,7 +148,7 @@
 **Uses solution ids**:
 - [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### solution-relevance:lexical_index
 
@@ -159,7 +169,7 @@
 **Uses solution ids**:
 - [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### solution-relevance:model_classifier
 
@@ -180,7 +190,7 @@
 **Uses solution ids**:
 - [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### solution-relevance:lexical_then_model
 
@@ -201,7 +211,7 @@
 **Uses solution ids**:
 - [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ## Metrics
 

@@ -51,6 +51,26 @@ the implementation its metric ranks first when that is one of its implementation
 implementation is selected yet." When an intent's page lists its solutions, each shows its approach and that line. A line that starts with
 `>` is generated: it is regenerated with the page and never read back as an edit.
 
+## Knowledge and edge fields
+
+A solution's **Knowledge** is shown as a short list, one bullet per item, the claim first and a compact tail `*(kind; source)*`, with the item's id in a hidden
+comment; editing a bullet edits its row of `knowledge.csv` (the standard for writing an item is in [knowledge records](knowledge-records.md)).
+
+An **edge field** belongs to one link, not to either record: the template gives a solution's link to a metric, and its link to an ideal, an optional
+*Limitations*. On the page it is a nested bullet under the linked item:
+
+```
+**Metric ids**:
+- [metric-a](../x/RECORDS.md#metric-a) (Its name)
+  - **Limitations**: What about the solution's measures of success this metric does not measure.
+```
+
+In the CSV file an edge field of a link column is a column named `<link column>_<field>`, here `metric_ids_limitations` (and `ideal_ids_limitations`), whose
+cell is a JSON object from a linked id to its text, written exactly as `json.dumps(values, ensure_ascii=False)` with the ids in the order of the link column,
+or empty when no linked id has text: `{"metric-a": "It cannot see tone."}`. An id with no text has no key; a key that is not in the link column is a finding (R3).
+The column may be left out of a file until the first text is written. Which links carry edge fields is read from the template (`esoi.structure.intent_registry.edges`),
+so a later edge field on another link needs no new code. Through [the remote adapter](remote-sync.md) the same column travels as a dict from remote id to text.
+
 ## Applying edits
 
 `esoi records apply` compares, for each field of each record, three values: the CSV cell, the page text and the hash in the hidden comment (what the two

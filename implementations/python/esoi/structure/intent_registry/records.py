@@ -41,6 +41,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
+from esoi.structure.intent_registry import edges
 from esoi.structure.intent_registry.fields import load_renames, upgrade_rows
 from esoi.structure.intent_registry.tables import DEFAULT_METRIC_COMMAND, ids, is_command, overflow_rows, read_csv, read_header
 
@@ -178,7 +179,7 @@ def unapproved_column_problems(name: str, header: Iterable[str], template: Templ
     if entity == "intent":     # a sub-intent is an implementation by type: it carries the Implementation template's fields
         from esoi.structure.intent_registry.sub_intents import field_keys
         allowed |= set(field_keys(template))
-    allowed |= TECHNICAL_COLUMNS.get(name, set()) | (approved or {}).get(name, set())
+    allowed |= TECHNICAL_COLUMNS.get(name, set()) | (approved or {}).get(name, set()) | set(edge_columns(template, entity))
     removed = set(REMOVED_COLUMNS.get(name, {})) | set(RENAMED_COLUMNS.get(name, {})) | {"intent": {"opportunity"}}.get(entity, set())
     return [f"R7 {label}: column `{column}` is not in the template, is not a technical column (an id, a link, a file path "
             "or a command) and is not approved. Propose the field to the person who owns the specification; add it to "
@@ -186,6 +187,12 @@ def unapproved_column_problems(name: str, header: Iterable[str], template: Templ
             "template in SKILL.md, only once they approve."
             for column in header
             if column not in allowed and column not in removed and not is_link_or_tracking(column)]
+
+
+def edge_columns(template: Template, entity: str) -> List[str]:
+    """The columns that hold the edge fields the template gives ``entity`` (see ``edges``)."""
+    from esoi.structure.intent_registry import edges
+    return edges.columns_of(template, entity)
 
 
 def solutions_with_a_command(metric_rows: Iterable[Dict[str, str]], pattern: str = DEFAULT_METRIC_COMMAND) -> Set[str]:
@@ -416,10 +423,13 @@ def check_problem_links(rs: RecordSet, related_problem_ids: Optional[Set[str]]) 
 
 
 def check_ideal_links(rs: RecordSet) -> None:
-    """R3 for each ideal: the problems it opposes are records, it opposes one, and each lists the ideal back."""
-    problems = rs.index["problem"]
+    """R3 for each ideal: the problems it opposes and the solutions that work towards it are records, it opposes a problem, and each lists the ideal back."""
+    problems, solutions = rs.index["problem"], rs.index["solution"]
     for iid, row in rs.index["ideal"].items():
         rs.unknown(iid, "problem_ids", ids(row.get("problem_ids", "")), problems)
+        rs.unknown(iid, "solution_ids", ids(row.get("solution_ids", "")), solutions)
+        rs.bad += [f"R3 {iid}: lists solution {sid} but {sid} does not list it in ideal_ids" for sid in ids(row.get("solution_ids", ""))
+                   if sid in solutions and iid not in ids(solutions[sid].get("ideal_ids", "")) and sid not in rs.adopted]
         if not ids(row.get("problem_ids", "")):
             rs.bad.append(f"R3 {iid}: opposes no problem")
         for pid in ids(row.get("problem_ids", "")):
@@ -452,7 +462,10 @@ def check_solution_has(rs: RecordSet, sid: str, row: Dict[str, str]) -> None:
 
 def check_solution_back_links(rs: RecordSet, sid: str, row: Dict[str, str]) -> None:
     """R3 for a problem or metric a solution lists that does not list the solution back."""
-    problems, metrics = rs.index["problem"], rs.index["metric"]
+    problems, metrics, ideals = rs.index["problem"], rs.index["metric"], rs.index["ideal"]
+    for iid in ids(row.get("ideal_ids", "")):
+        if iid in ideals and "solution_ids" in ideals[iid] and sid not in ids(ideals[iid]["solution_ids"]) and sid not in rs.adopted:
+            rs.bad.append(f"R3 {sid}: lists ideal {iid} but {iid} does not list it in solution_ids")
     for pid in ids(row.get("problem_ids", "")):
         if pid in problems and sid not in ids(problems[pid].get("solution_ids", "")):
             rs.bad.append(f"R3 {sid}: lists problem {pid} but {pid} does not list it in solution_ids")
@@ -479,6 +492,7 @@ def check_solution_links(rs: RecordSet) -> None:
         rs.unknown(sid, "ideal_ids", ids(row.get("ideal_ids", "")), rs.index["ideal"])
         rs.unknown(sid, "metric_ids", ids(row.get("metric_ids", "")), rs.index["metric"])
         check_solution_has(rs, sid, row)
+        rs.bad += edges.problems(row, sid, {c: ids(row.get(c, "")) for c in ("metric_ids", "ideal_ids", "problem_ids", "implementations")})
         check_solution_back_links(rs, sid, row)
         check_solution_implementations(rs, sid, row)
 
@@ -516,6 +530,9 @@ def check_implementations_and_metrics(rs: RecordSet, require_command: bool) -> N
     """R3 for an implementation of no solution and a metric that measures none; R2 for a metric without a command where one is required."""
     solutions = rs.index["solution"]
     for iid, row in rs.index["implementation"].items():
+        path = row.get("filepath", "").strip()
+        if path and path in ids(row.get("artifacts", "")):
+            rs.bad.append(f"R8 {iid}: artifacts lists the filepath again; a value has one home (filepath is the code reference, artifacts the other references)")
         if row.get("solution_id") not in solutions:
             rs.bad.append(f"R3 {iid}: solution_id {row.get('solution_id')!r} is not a solution")
     for mid, row in rs.index["metric"].items():

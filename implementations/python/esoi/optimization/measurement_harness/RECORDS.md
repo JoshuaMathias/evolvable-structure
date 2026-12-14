@@ -38,7 +38,7 @@
 
 ### measurement-harness
 
-<!-- esoi-base: name=6451f846 description=db11e3ca purpose=0761b529 approach=b4f01d94 out_of_scope=c95dab12 milestones=11e27d4f knowledge=0e9ca615 measures_of_success=13156fda parameters=f93f22f0 inputs=8bf720ac outputs=d0f66eda effects=90ae81ef usage_notes=53b2c7e2 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 delegates_to=af8b6932 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=6451f846 description=db11e3ca purpose=0761b529 approach=b4f01d94 out_of_scope=c95dab12 measures_of_success=13156fda milestones=11e27d4f knowledge=eff84140 parameters=f93f22f0 inputs=8bf720ac outputs=d0f66eda effects=90ae81ef usage_notes=53b2c7e2 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 delegates_to=af8b6932 change_driver=fdf9ba08 -->
 
 > Chosen now: [Component harness](#measurement-harnesscomponent-harness) (it is the one selected). The metric's leader is `live_harness`.
 
@@ -52,11 +52,14 @@
 
 **Out of scope**: Ranking; deciding whether a run is worth it.
 
+**Measures of success**: Any result can be rerun from its record, and no result was produced by code other than what ships. Standing conditions: Every eval solution has cases, a scorer and implementations that drive shipped code; every recorded result carries its commit, case hash, cost and tokens; a call budget stops a run.
+
 **Milestones**: 1. Provenance completeness: every latest result has a clean commit, a case hash, cost and tokens, run through shipped code, and all provenance cases pass. [met: 2026-10-26]
 
-**Knowledge**: knowledge.csv: k-measurement-harness-1;k-measurement-harness-2;k-measurement-harness-3
-
-**Measures of success**: Any result can be rerun from its record, and no result was produced by code other than what ships. Standing conditions: Every eval solution has cases, a scorer and implementations that drive shipped code; every recorded result carries its commit, case hash, cost and tokens; a call budget stops a run.
+**Knowledge**:
+- Evaluation practice for language models (held-out cases, staged sample sizes, judged rubrics). *(best guess; the solution's knowledge field of measurement-harness, migrated 2026-11-08)* <!-- k-measurement-harness-1 -->
+- experiment tracking. *(best guess; the solution's knowledge field of measurement-harness, migrated 2026-11-08)* <!-- k-measurement-harness-2 -->
+- the eval ladder of three, ten and thirty cases. *(best guess; the solution's knowledge field of measurement-harness, migrated 2026-11-08)* <!-- k-measurement-harness-3 -->
 
 **Parameters**: Solution, implementation, case subset, call budget.
 
@@ -96,7 +99,9 @@
 
 **Change driver**: ML task accuracy
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -121,7 +126,7 @@
 - [when-metrics-are-run](../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
 - [discriminating-cases](discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating Cases)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### measurement-harness:external-eval-platform
 
@@ -137,7 +142,7 @@
 
 **Disadvantages**: Results outside the repository, harder to tie to the selection and the check, often tests prompts apart from the shipped code.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

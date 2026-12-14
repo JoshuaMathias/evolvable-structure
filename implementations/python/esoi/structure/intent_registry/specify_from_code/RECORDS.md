@@ -37,7 +37,7 @@
 
 ### specify-from-code
 
-<!-- esoi-base: name=cfc68d64 description=49a2cc79 purpose=c70542b8 approach=a66484e1 out_of_scope=38327d8f milestones=9172b261 knowledge=1db38329 measures_of_success=0fc3273d parameters=a11e54f9 inputs=958b4e60 outputs=a291f2d4 effects=342a3043 usage_notes=061a6a89 problem_ids=abcc3ec4 ideal_ids=6170bc12 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=f2315201 selected=a9bdd71a delegates_to=140bedbf change_driver=f0371d4d -->
+<!-- esoi-base: name=cfc68d64 description=49a2cc79 purpose=c70542b8 approach=a66484e1 out_of_scope=38327d8f measures_of_success=0fc3273d milestones=9172b261 knowledge=067cd842 parameters=a11e54f9 inputs=958b4e60 outputs=a291f2d4 effects=342a3043 usage_notes=061a6a89 problem_ids=abcc3ec4 ideal_ids=6170bc12 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=f2315201 selected=a9bdd71a delegates_to=140bedbf change_driver=f0371d4d -->
 
 > Chosen now: [Declarations read from the code, rows synced](#specify-from-codedeclarations-and-sync) (it is the one selected). The metric's leader is `live_declarations`.
 
@@ -51,11 +51,14 @@
 
 **Out of scope**: Writing the intent itself, and importing the code it reads.
 
+**Measures of success**: A declared solution or alternative that the records lack is reported, the rows written are complete in what the code knows and empty in what only a person knows, and a second sync writes nothing. Standing conditions: What the code declares is in the records without retyping; the missing rows are written with only what the code knows; a new solution is one command; no cell a person wrote is overwritten.
+
 **Milestones**: 1. Declaration sync: every declared solution or alternative missing from the records is reported, a second sync writes nothing, and a person's text survives. [met: 2026-10-26]
 
-**Knowledge**: knowledge.csv: k-specify-from-code-1;k-specify-from-code-2;k-specify-from-code-3
-
-**Measures of success**: A declared solution or alternative that the records lack is reported, the rows written are complete in what the code knows and empty in what only a person knows, and a second sync writes nothing. Standing conditions: What the code declares is in the records without retyping; the missing rows are written with only what the code knows; a new solution is one command; no cell a person wrote is overwritten.
+**Knowledge**:
+- Decorator registries and plugin systems. *(best guess; the solution's knowledge field of specify-from-code, migrated 2026-11-08)* <!-- k-specify-from-code-1 -->
+- schema derivation from code. *(best guess; the solution's knowledge field of specify-from-code, migrated 2026-11-08)* <!-- k-specify-from-code-2 -->
+- the author's earlier pipeline decorators, which declare a stage once. *(best guess; the solution's knowledge field of specify-from-code, migrated 2026-11-08)* <!-- k-specify-from-code-3 -->
 
 **Parameters**: The intent folder to write into; the id of a new solution.
 
@@ -89,7 +92,9 @@
 
 **Change driver**: the system's own data model or code
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -109,7 +114,7 @@
 
 **Disadvantages**: Python only, and the scan reads the decorators by name, so an unusual alias of them is missed; the text only a person can write is still theirs to write.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### specify-from-code:hand-kept-records
 
@@ -125,7 +130,7 @@
 
 **Disadvantages**: A second copy held in step by upkeep, skipped under deadline, and the drift is found late.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

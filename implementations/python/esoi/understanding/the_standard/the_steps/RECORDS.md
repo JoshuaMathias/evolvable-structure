@@ -37,7 +37,7 @@
 
 ### ideal-followable-process
 
-<!-- esoi-base: name=3153aa4c principle=e15a9ce8 state_description=c51ed48a hints_of_measurement=de51ddd9 problem_ids=ec698463 parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=3153aa4c principle=e15a9ce8 state_description=c51ed48a hints_of_measurement=de51ddd9 problem_ids=ec698463 solution_ids=3def7e2c parent_ideal_ids=82e33341 -->
 
 **Name**: Followable process
 
@@ -50,6 +50,9 @@
 **Problem ids**:
 - [prob-no-order-to-follow](#prob-no-order-to-follow) (No order to follow)
 
+**Solution ids**:
+- [the-steps](#the-steps) (The ESOI Steps)
+
 **Parent ideal ids**:
 - [ideal-adoptable-structure](../RECORDS.md#ideal-adoptable-structure) (Adoptable structure)
 
@@ -57,7 +60,7 @@
 
 ### the-steps
 
-<!-- esoi-base: name=5927d673 description=43d2c727 purpose=49199af5 approach=4fbe730a out_of_scope=5ea254cf milestones=45dc0d85 knowledge=cb2a40f4 measures_of_success=3dc38ce0 parameters=bc173956 inputs=19318d58 outputs=aa2e930d effects=19ab9782 usage_notes=f779c70e problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=edac2746 selected=bdc9407c delegates_to=01dc111a change_driver=59e094f3 -->
+<!-- esoi-base: name=5927d673 description=43d2c727 purpose=49199af5 approach=4fbe730a out_of_scope=5ea254cf measures_of_success=3dc38ce0 milestones=45dc0d85 knowledge=0bb156e0 parameters=bc173956 inputs=19318d58 outputs=aa2e930d effects=19ab9782 usage_notes=f779c70e problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=edac2746 selected=bdc9407c delegates_to=01dc111a change_driver=59e094f3 -->
 
 > Chosen now: [The ESOI steps](#the-stepsesoi-steps) (it is the one selected).
 
@@ -71,11 +74,14 @@
 
 **Out of scope**: Restating what each record type asks, prescribing tools, and shipping the steps with the skill.
 
+**Measures of success**: Trials complete the steps without asking what comes next, with no silent skips, and end with a passing check and a checked metric. Standing conditions: Every principle is carried out by at least one step; human steps are marked; metrics and their checks come before implementations; the process names how it is itself improved.
+
 **Milestones**: 1. Steps followed: one recorded trial by a newcomer and one by an agent following the steps on real work.
 
-**Knowledge**: knowledge.csv: k-the-steps-1;k-the-steps-2;k-the-steps-3
-
-**Measures of success**: Trials complete the steps without asking what comes next, with no silent skips, and end with a passing check and a checked metric. Standing conditions: Every principle is carried out by at least one step; human steps are marked; metrics and their checks come before implementations; the process names how it is itself improved.
+**Knowledge**:
+- The 2020 Project Documentation board checklist. *(best guess; the solution's knowledge field of the-steps, migrated 2026-11-08)* <!-- k-the-steps-1 -->
+- the author's skill (definitions, intent template, principles). *(best guess; the solution's knowledge field of the-steps, migrated 2026-11-08)* <!-- k-the-steps-2 -->
+- trials of people and agents applying the steps. *(best guess; the solution's knowledge field of the-steps, migrated 2026-11-08)* <!-- k-the-steps-3 -->
 
 **Parameters**: The size of the work (a sentence per step for a small change, full records for a project) and the next milestone that sets how much structure pays for itself.
 
@@ -112,7 +118,9 @@
 
 **Change driver**: alignment with humans or policies
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -132,7 +140,7 @@
 
 **Disadvantages**: Longer than a newcomer may want for a small task, so it relies on sizing each step to the work.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### the-steps:board-checklist
 
@@ -148,7 +156,7 @@
 
 **Disadvantages**: Leaves out the split test, interfaces, metric checks and cost, perspectives, a baseline, recorded selection and retirement.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ### the-steps:one-hour-pass
 
@@ -164,7 +172,7 @@
 
 **Disadvantages**: Covers early steps only briefly and skips the review from other perspectives.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ### the-steps:no-stated-order
 
@@ -180,7 +188,7 @@
 
 **Disadvantages**: It leaves the problem this solution exists to address as it is.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

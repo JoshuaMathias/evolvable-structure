@@ -64,7 +64,7 @@
 
 ### ideal-right-spec-at-the-right-time
 
-<!-- esoi-base: name=e47e330f principle=789fe879 state_description=2a5bdb90 hints_of_measurement=aef6e282 problem_ids=5ad31ec5 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=e47e330f principle=789fe879 state_description=2a5bdb90 hints_of_measurement=aef6e282 problem_ids=5ad31ec5 solution_ids=d96dea04 parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Right specification at the right time
 
@@ -77,12 +77,15 @@
 **Problem ids**:
 - [prob-intent-specs-not-found-for-new-input](#prob-intent-specs-not-found-for-new-input) (Specifications not found for new input)
 
+**Solution ids**:
+- [spec-search](#spec-search) (Spec Search)
+
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Explicit intent)
 
 ### ideal-spec-search
 
-<!-- esoi-base: name=d54a1ebf principle=4f554c0a state_description=dd5b3da4 hints_of_measurement=af473a45 problem_ids=2ed8f2cf parent_ideal_ids=66e0fcc4 -->
+<!-- esoi-base: name=d54a1ebf principle=4f554c0a state_description=dd5b3da4 hints_of_measurement=af473a45 problem_ids=2ed8f2cf solution_ids=d96dea04 parent_ideal_ids=66e0fcc4 -->
 
 **Name**: Shared specification search
 
@@ -95,6 +98,9 @@
 **Problem ids**:
 - [prob-spec-search](#prob-spec-search) (Specifications hard to search)
 
+**Solution ids**:
+- [spec-search](#spec-search) (Spec Search)
+
 **Parent ideal ids**:
 - [ideal-right-spec-at-the-right-time](#ideal-right-spec-at-the-right-time) (Right specification at the right time)
 
@@ -102,7 +108,7 @@
 
 ### spec-search
 
-<!-- esoi-base: name=9310f74d description=f3729250 purpose=68cd27ab approach=6c3e43ed out_of_scope=43db25e7 milestones=19143647 knowledge=1f4e67ea measures_of_success=e967d3b5 parameters=4b94bf2d inputs=8f41fe31 outputs=c67d627f effects=15ed1eef usage_notes=55b07917 problem_ids=d1ddae1b ideal_ids=e2accc63 metric_ids=51e1ad24 interface_name=24193290 implementations=ebdfb22c selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=140bedbf change_driver=59e094f3 -->
+<!-- esoi-base: name=9310f74d description=f3729250 purpose=68cd27ab approach=6c3e43ed out_of_scope=43db25e7 measures_of_success=e967d3b5 milestones=19143647 knowledge=51670f67 parameters=4b94bf2d inputs=8f41fe31 outputs=c67d627f effects=15ed1eef usage_notes=55b07917 problem_ids=fbcdaeaf ideal_ids=e2accc63 metric_ids=51e1ad24 interface_name=24193290 implementations=ebdfb22c selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=140bedbf change_driver=59e094f3 -->
 
 > Chosen now: [Lexical vector gated](#spec-searchlexical-vector-gated) (it is the one selected). The metric's leader is `gated`.
 
@@ -116,14 +122,19 @@
 
 **Out of scope**: Embeddings, vector stores, prompts and model calls, which the caller supplies; judging what the work is worth.
 
+**Measures of success**: Offline cases over the live records pass for the selected arm and the lexical baseline is no better; adopters hold no copy of the stages.
+
 **Milestones**:
 1. Spec search correctness: the offline cases over the live records pass, 6 of 6.
 2. Each adopter's search is a thin binding over this module and measures its own vector search and judge on its own records.
 3. Spec index recall: for labelled requests the expected records appear in the top results, and the first stage's scan of all records stays a small fraction of the full records.
 
-**Knowledge**: knowledge.csv: k-spec-search-1;k-spec-search-2;k-spec-search-3;k-spec-search-4;k-spec-search-5
-
-**Measures of success**: Offline cases over the live records pass for the selected arm and the lexical baseline is no better; adopters hold no copy of the stages.
+**Knowledge**:
+- Reciprocal rank fusion. *(best guess; the solution's knowledge field of spec-search, migrated 2026-11-08)* <!-- k-spec-search-1 -->
+- field-weighted TF-IDF as an application's context-card retrieval uses. *(best guess; the solution's knowledge field of spec-search, migrated 2026-11-08)* <!-- k-spec-search-2 -->
+- progressive disclosure. *(best guess; the solution's knowledge field of spec-search, migrated 2026-11-08)* <!-- k-spec-search-3 -->
+- confidence-gated model use. *(best guess; the solution's knowledge field of spec-search, migrated 2026-11-08)* <!-- k-spec-search-4 -->
+- the intent records' own link columns. *(best guess; the solution's knowledge field of spec-search, migrated 2026-11-08)* <!-- k-spec-search-5 -->
 
 **Parameters**: strategy (gated, judge-all, lexical); k_lexical and k_vector; max_ranked; expand; ranked_kinds and link_kinds; tags and tag_mode; the Gate thresholds; batch_size; unjudged_top; for the index stage k, how many records to return, and tier, how much of one record to show.
 
@@ -138,6 +149,7 @@
 **Problem ids**:
 - [prob-spec-search](#prob-spec-search) (Specifications hard to search)
 - [prob-intent-specs-not-found-for-new-input](#prob-intent-specs-not-found-for-new-input) (Specifications not found for new input)
+- [prob-duplicate-solution](../../RECORDS.md#prob-duplicate-solution) (Duplicate solution)
 
 **Ideal ids**:
 - [ideal-spec-search](#ideal-spec-search) (Shared specification search)
@@ -164,7 +176,9 @@
 
 **Change driver**: alignment with humans or policies
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -184,7 +198,7 @@
 
 **Disadvantages**: Finds nothing when the request shares no word with a record.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### spec-search:lexical-vector-gated
 
@@ -202,7 +216,7 @@
 
 **Disadvantages**: The gate thresholds were tuned for one product's records and embedding model and need measuring on another's.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### spec-search:weighted-tfidf
 
@@ -220,7 +234,7 @@
 
 **Disadvantages**: Lexical only: a request that shares no word with a record's text finds nothing, which is why a consumer adds semantic search.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### spec-search:term-overlap
 
@@ -238,7 +252,7 @@
 
 **Disadvantages**: Common words in a long record outweigh the rare word that identifies it.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

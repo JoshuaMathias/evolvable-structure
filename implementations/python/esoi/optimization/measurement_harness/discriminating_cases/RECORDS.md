@@ -8,7 +8,7 @@
 
 ### discriminating-cases
 
-<!-- esoi-base: name=0f1a50ef description=1d2be398 purpose=506ff92f approach=6d4e47d3 out_of_scope=031912c5 milestones=fadaa00a knowledge=775e53f6 measures_of_success=58cd199c parameters=903ea500 inputs=2c0f991b outputs=50216101 effects=903ea500 usage_notes=3bc6b806 problem_ids=db4d8db9 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d delegates_to=140bedbf change_driver=fdf9ba08 -->
+<!-- esoi-base: name=0f1a50ef description=1d2be398 purpose=506ff92f approach=6d4e47d3 out_of_scope=031912c5 measures_of_success=58cd199c milestones=fadaa00a knowledge=53745294 parameters=903ea500 inputs=2c0f991b outputs=50216101 effects=903ea500 usage_notes=3bc6b806 problem_ids=db4d8db9 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d delegates_to=140bedbf change_driver=fdf9ba08 -->
 
 > Chosen now: [Broken baselines](#discriminating-casesbroken-baselines) (it is the one selected).
 
@@ -22,11 +22,13 @@
 
 **Out of scope**: Inventing rivals that exist only to lose a comparison.
 
+**Measures of success**: No case set passes everything that is put in front of it. Standing conditions: Every invariant solution has at least one naive baseline that fails its cases.
+
 **Milestones**: 1. Case discrimination: a recorded run of the share of solutions whose naive baselines all fail their cases.
 
-**Knowledge**: knowledge.csv: k-discriminating-cases-1;k-discriminating-cases-2
-
-**Measures of success**: No case set passes everything that is put in front of it. Standing conditions: Every invariant solution has at least one naive baseline that fails its cases.
+**Knowledge**:
+- Mutation testing. *(best guess; the solution's knowledge field of discriminating-cases, migrated 2026-11-08)* <!-- k-discriminating-cases-1 -->
+- the gap between a passing test and a meaningful one. *(best guess; the solution's knowledge field of discriminating-cases, migrated 2026-11-08)* <!-- k-discriminating-cases-2 -->
 
 **Parameters**: None.
 
@@ -61,7 +63,9 @@
 
 **Change driver**: ML task accuracy
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -81,7 +85,7 @@
 
 **Disadvantages**: Proves only against the naive versions someone thought to write.
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### discriminating-cases:mutation-testing
 
@@ -97,7 +101,7 @@
 
 **Disadvantages**: Slow on a large module, and many mutants behave the same as the original, which inflates the count of survivors.
 
-> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Filepath**: text` to fill one): Filepath, Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

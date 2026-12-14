@@ -89,6 +89,7 @@ class Config:
     hermetic: Dict[str, Any] = field(default_factory=dict)
     consumer: Dict[str, Any] = field(default_factory=dict)
     sheets: Dict[str, Any] = field(default_factory=dict)
+    examples: Dict[str, Any] = field(default_factory=dict)   # [examples] page = "docs/...md" and records = [ids]: the worked examples the field-examples page quotes (esoi.understanding.readable_records.field_examples)
     remote: Dict[str, Any] = field(default_factory=dict)   # [remote] adapter = "module:factory", state_file, [remote.options]: the system that holds a remote copy of an intent's records (esoi.understanding.remote_copy_sync.remote_adapter)
     hygiene: Dict[str, Any] = field(default_factory=dict)
     docs: Dict[str, Any] = field(default_factory=dict)   # [docs] wiki_extra: pages outside docs/ the generated wiki carries

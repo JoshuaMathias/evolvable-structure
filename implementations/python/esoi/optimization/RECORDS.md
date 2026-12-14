@@ -29,7 +29,7 @@
 
 **Solution coherence**: Optimization is how a project comes to run its best implementation on evidence. The Measurement Harness runs each implementation through the shipped code on its solution's cases and records every result with its commit, cases and cost, and it shows through Discriminating Cases that those cases can fail a naive implementation. The Measurement Harness leaves the decision to run to When Metrics Are Run, which says whether a run is worth what it costs. When Metrics Are Run relies on the answer of Know What a Result Measures to tell whether the code a result measured has changed, and it consults Grade Public Evidence before paying to measure what others already have. Grade Public Evidence reads the standings of the Implementation Leaderboard to weigh what others measured. The Measurement Harness hands its rows to the Implementation Leaderboard, which turns them into an honest verdict, calling a winner only beyond the noise. Promote the Winner switches a selection when the Implementation Leaderboard shows a clear winner among the rows the Measurement Harness recorded, or proposes the switch when a person must approve it. Keep a Metric Record reads the relevant metric before and after each piece of work and keeps both readings, so progress is judged from a ledger rather than a closing message.
 
-> Not filled in (add a line such as `**Solution diagram**: text` to fill one): Solution diagram.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Solution diagram.
 
 ## Problems
 
@@ -154,7 +154,7 @@
 
 ### ideal-best-available-implementation
 
-<!-- esoi-base: name=4be344b0 principle=c2c979ce state_description=75afde8d hints_of_measurement=2f794523 problem_ids=b2c434e3 parent_ideal_ids=161e6357 -->
+<!-- esoi-base: name=4be344b0 principle=c2c979ce state_description=75afde8d hints_of_measurement=2f794523 problem_ids=b2c434e3 solution_ids=5406cb5c parent_ideal_ids=161e6357 -->
 
 **Name**: Best available implementation
 
@@ -167,6 +167,12 @@
 **Problem ids**:
 - [prob-best-alternative-unknown](../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
 - [prob-winner-not-adopted](promote_the_winner/RECORDS.md#prob-winner-not-adopted) (Winner not adopted)
+
+**Solution ids**:
+- [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
+- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
+- [promote-the-winner](promote_the_winner/RECORDS.md#promote-the-winner) (Promote the Winner)
+- [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
 
 **Parent ideal ids**:
 - [ideal-metric-chosen-defaults](../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
