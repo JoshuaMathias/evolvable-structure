@@ -12,7 +12,7 @@ def project(tmp_path):
 def test_apply_esoi_reports_every_container_in_order(tmp_path):
     import esoi
     report = esoi.run("apply-esoi", project(tmp_path))
-    assert list(report) == ["understanding", "structure", "optimization", "runtime"]
+    assert list(report) == ["understanding", "structure", "optimization", "runtime", "root_structure"]
     assert report["structure"]["structure-check"]["problems"] >= 0
 
 
@@ -34,7 +34,7 @@ def test_apply_esoi_contract_the_two_arms_agree_on_understanding(tmp_path):
     path = project(tmp_path)
     full, hand = esoi.run("apply-esoi", path), esoi.run("apply-esoi", path, arms={"apply-esoi": "documents-only"})
     assert ThroughTheFourContainers.review is not DocumentsOnly.review and ApplyingEsoi is not None
-    assert list(hand) == ["understanding"] and hand["understanding"] == full["understanding"]
+    assert list(hand) == ["understanding", "root_structure"] and hand["understanding"] == full["understanding"]
 
 
 def test_the_standard_contract_every_arm_describes_the_project_in_counts(tmp_path):
