@@ -82,7 +82,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Specifications not found for new input (`prob-intent-specs-not-found-for-new-input`): A new use case or input arrives, and it is hard for a person or an AI to tell which of a project's problems, ideals, solutions, implementations and metrics apply without reading most of them. The specifications exist, but finding the relevant few is left to whoever happens to remember them.
 - Specifications hard to search (`prob-spec-search`): A system that finds a repository's records for a request, or finds them together with its own notes or documents, rebuilds the same stages inside its own code: lexical scoring, a semantic search, rank fusion, a confidence gate, one judging call and the way a ranked record brings its links. The copy in one product cannot be reused or improved by the next.
 - Intent lost in its specification (`prob-intent-lost-in-specification`): A specification can pass every check of form and still misstate its owner's intent: vague where the intent is specific, padded, silent where a reader needs it, or adding what was not meant.
-- and 4 more: all 14 are in [problems](#problems) of the full record below
+- and 5 more: all 15 are in [problems](#problems) of the full record below
 
 **Ideals**
 
@@ -138,6 +138,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Specifications not found for new input (`prob-intent-specs-not-found-for-new-input`): A new use case or input arrives, and it is hard for a person or an AI to tell which of a project's problems, ideals, solutions, implementations and metrics apply without reading most of them. The specifications exist, but finding the relevant few is left to whoever happens to remember them.
 - Specifications hard to search (`prob-spec-search`): A system that finds a repository's records for a request, or finds them together with its own notes or documents, rebuilds the same stages inside its own code: lexical scoring, a semantic search, rank fusion, a confidence gate, one judging call and the way a ranked record brings its links. The copy in one product cannot be reused or improved by the next.
 - Intent lost in its specification (`prob-intent-lost-in-specification`): A specification can pass every check of form and still misstate its owner's intent: vague where the intent is specific, padded, silent where a reader needs it, or adding what was not meant.
+- Owner corrections unlearned (`prob-owner-corrections-unlearned`): An AI repeats a specification fault its owner already corrected, because the correction is not kept or shown to the next writer.
 - Others cannot adopt (`prob-others-cannot-adopt`): There is no worked, checked example of evolvable structure in code, so each team that wants it designs its own from prose.
 - Behaviour verdicts uncalibrated (`prob-behaviour-verdicts-uncalibrated`): A model that grades whether a reply acts by the principles can disagree with the people whose intent the principles express, can favour its own phrasing when it wrote the reply, and can pass a reply that uses the right words while doing the opposite. How far it disagrees is seldom measured, so a score built on its verdicts looks like evidence but may measure the judge.
 - Skill cannot be reached safely (`prob-skill-cannot-be-reached-safely`): A person who wants to use the author's skill cannot get it in a form that is both complete and safe to publish. The skill lives in a private folder next to material that is not public, so it cannot simply be shared; a copy made by hand starts to drift on the first edit; and a leaked name, path or internal process cannot be taken back once published.
@@ -213,6 +214,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Form check only | `specification-writing:form-check-only` |  |  |
 | Owner reads every record | `specification-writing:owner-reads-every-record` |  |  |
 | Fresh reader restatement | `specification-writing:fresh-reader-restatement` |  |  |
+| Learn from corrections | `specification-writing:learn-from-corrections` | [implementations/python/esoi/understanding/specification_writing/learning.py](specification_writing/learning.py) |  |
 | Standard document | `the-standard:standard-document` | [implementations/python/esoi/understanding/the_standard/interface.py::StandardDocument](the_standard/interface.py) |  |
 | Worked example repository | `the-standard:worked-example-repository` |  |  |
 | Documentation folder | `the-standard:documentation-folder` | [implementations/python/esoi/understanding/the_standard/interface.py::DocumentationFolder](the_standard/interface.py) |  |

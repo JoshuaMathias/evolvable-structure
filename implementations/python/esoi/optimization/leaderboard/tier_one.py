@@ -760,10 +760,12 @@ def perspective_line(config, metric: Dict[str, str], rated: Optional[Dict[str, s
     return f"You are rating as the owner of intent {intent} ({row.get('name', '')}): {(row.get('vision_statement') or '').strip()}"
 
 
-def specification_brief(config, loaded, metric: Dict[str, str], arm: str, owner_words: str, perspective: str = "") -> str:
+def specification_brief(config, loaded, metric: Dict[str, str], arm: str, owner_words: str, perspective: str = "", field: str = "") -> str:
     """The brief of a record rated on the specification-quality scale: the metric, the record, its one-hop links, the template's questions for its
-    type, the owner's own words when given, then the scale, the questions and the closing instruction."""
+    type, the owner's own words when given, what the owner's corrections of earlier AI text teach (for the one field when ``field`` is given), then the
+    scale, the questions and the closing instruction."""
     from esoi.structure.intent_registry import one_liner, records
+    from esoi.understanding.specification_writing import learning
     entity, rated = any_record(config, loaded, arm)
     if rated is None:
         raise ValueError(f"{arm!r} is not a record that {metric.get('metric_id')} rates")
@@ -775,6 +777,7 @@ def specification_brief(config, loaded, metric: Dict[str, str], arm: str, owner_
               for kind, row in linked_records(config, loaded, entity, rated)]
     asks = [r for r in records.load_template().get(entity, []) if r.get("group") == "specify"]
     lines += ["", f"The template's prompt for each field of a {entity}:"] + [f"- {r['field_key']}: {one_liner.guidance(r)}" for r in asks]
+    lines += learning.writing_lines(config, entity, field)
     lines += ["", "The owner's own words", owner_words.strip() or "none given"]
     lines += ["", "The scale:", scale.text(), "", "Questions (weight):"]
     lines += [f"- ({w:.3f}) {q}" for _, q, w in asked_for(config, loaded, metric)]
@@ -798,7 +801,7 @@ GIST = {"intent": ("vision_statement",), "problem": ("description",), "ideal": (
         "implementation": ("description",), "metric": ("purpose",)}
 
 
-def brief(config, metric_id: str, arm: str, loaded=None, owner_words: str = "", perspective: str = "") -> str:
+def brief(config, metric_id: str, arm: str, loaded=None, owner_words: str = "", perspective: str = "", field: str = "") -> str:
     """Everything a tier 1 rater needs, as text: the intent, the solution with its problems and ideals, the record rated, the metric, the scale
     (construct, object, domain, every level), the questions with their weights and the reason for them, and the corrections people made to
     earlier AI ratings of this metric, question by question."""
@@ -808,7 +811,7 @@ def brief(config, metric_id: str, arm: str, loaded=None, owner_words: str = "", 
     metric = metric_row(loaded, metric_id)
     arm = arm_of(config, metric, arm)
     if rates_any_record(config, metric):
-        return specification_brief(config, loaded, metric, arm, owner_words, perspective)
+        return specification_brief(config, loaded, metric, arm, owner_words, perspective, field)
     rated = rated_record(loaded, metric, arm, config)
     if rated is None:
         raise ValueError(f"{arm!r} is not an implementation (or measured metric) that {metric_id} rates")

@@ -18,7 +18,7 @@ from typing import Callable, Dict, List, Optional
 from esoi.structure.intent_registry import edges, intents, registry as registry_module
 from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.rowedit import KINDS, UnknownField, Located, edit_row, locate, review_mark, set_fields, valid_fields
+from esoi.structure.intent_registry.rowedit import KINDS, UnknownField, Located, locate, set_fields, valid_fields, write_changes
 from esoi.structure.intent_registry.tables import read_csv
 from esoi.understanding.readable_records import record_fields as rf
 from esoi.understanding.readable_records import record_knowledge
@@ -150,7 +150,7 @@ def edit_text(config: Config, ident: str, text: str, prefer: str, by: str, probl
             say(f"  {line}")
         changes = {c: v for c, v in changes.items() if c != "knowledge"}
     if changes:
-        edit_row(found.folder, found.name, found.key, ident, {**changes, **review_mark(found, by)})
+        write_changes(config, found, changes, by, "records edit")
     for c in changes:
         say(f"{ident}: {rf.label_of(c)} changed in {found.path.relative_to(config.root)}")
     findings(problems, [ident], say)

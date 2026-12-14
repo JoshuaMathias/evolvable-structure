@@ -46,6 +46,7 @@ Steps for a task you already know you want to do.
 - [Keep a metric's value before and after a piece of work](how-to/measure-before-and-after.md): find the slice of the specification, read the metric twice, keep the rows.
 - [Fit public benchmarks into one generic metric](how-to/fit-public-benchmarks-into-one-generic-metric.md): define the metric by what matters, add one adapter per benchmark, fix each share before scoring, reuse public results for public arms.
 - [Write a cascade that stays one number](how-to/write-a-cascade-that-stays-one-number.md): one balanced score at every stage, kinds of cases as case sources, floors marked, then `esoi check --findings`.
+- [Learn from a correction](how-to/learn-from-a-correction.md): keep the before and after of an owner's change, name examples, and show both to the next writer.
 - [Measure an implementation per circumstance](how-to/measure-per-circumstance.md): circumstances, variants, slice rows, and how to read a slice verdict as a proposal.
 - [Keep records beside the code](how-to/keep-records-beside-the-code.md): put each solution's records in the folder that holds its code, with a generated README in each.
 - [Run the check in continuous integration](how-to/run-the-check-in-ci.md): an example workflow to copy if you want the tests, the check and the hygiene scan on every push.

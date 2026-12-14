@@ -23,8 +23,8 @@ from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.understanding.readable_records import record_fields as rf
 from esoi.understanding.readable_records import record_knowledge
 
-KINDS = ("problem", "ideal", "solution")
-TITLES = {"problem": "Problem", "ideal": "Ideal", "solution": "Solution"}
+KINDS = ("intent", "problem", "ideal", "solution", "implementation")
+TITLES = {"intent": "Intent", "problem": "Problem", "ideal": "Ideal", "solution": "Solution", "implementation": "Implementation"}
 
 
 def settings(config: Config) -> Tuple[str, List[str]]:
@@ -53,19 +53,44 @@ def shown(column: str, row: Dict[str, str], knowledge: Dict[str, Dict[str, str]]
     return [f"> {cell}"]
 
 
+def replaced(config: Config, ident: str, column: str, lessons) -> List[str]:
+    """The collapsed note under an example field: what the owner's text replaced (from ``corrections.csv``) and the lesson it taught, when recorded."""
+    from esoi.structure.intent_registry import corrections
+    rows = [r for r in corrections.read(config) if r["record_id"] == ident and r["field"] == column]
+    if not rows:
+        return []
+    row = rows[-1]
+    out = ["<details><summary>What it replaced</summary>", ""] + [f"> {line}" for line in row["before"].split("\n")] + [""]
+    if row.get("lesson_id") in lessons:
+        out += [f"Lesson: {lessons[row['lesson_id']]}", ""]
+    return out + ["</details>", ""]
+
+
+def entries_of(found, template) -> List[Dict[str, str]]:
+    """The template entries of a record's type; a sub-intent (an intent that implements a parent's solution) also carries the implementation's fields."""
+    entries = list(template.get(found.kind, []))
+    if found.kind == "intent" and (found.row.get("implements") or "").strip():
+        have = {e["field_key"] for e in entries}
+        entries += [e for e in template.get("implementation", []) if e["field_key"] not in have]
+    return entries
+
+
 def section(config: Config, ident: str, template, knowledge) -> List[str]:
     """The page section of one example record, or no lines when the record is not there."""
+    from esoi.understanding.specification_writing import learning
     found = locate(config, ident)
     if found is None or found.kind not in KINDS:
         return []
-    out = [f"## {TITLES[found.kind]}: {rf.norm(found.row.get('name', '')) or ident} (`{ident}`)", ""]
-    for entry in template.get(found.kind, []):
+    lessons = learning.lessons(config)
+    kind = "implementation" if found.kind == "intent" and (found.row.get("implements") or "").strip() else found.kind
+    out = [f"## {TITLES[kind]}: {rf.norm(found.row.get('name', '')) or ident} (`{ident}`)", ""]
+    for entry in entries_of(found, template):
         column = entry["field_key"]
         if entry["group"] == "meta" or column not in found.header:
             continue
         optional = "" if entry["required"] == "yes" else " (optional)"
         prompt = " ".join(one_liner.guidance(entry).split())
-        out += [f"### {rf.label_of(column)}{optional}", "", f"_Prompt: {prompt}_", ""] + shown(column, found.row, knowledge) + [""]
+        out += [f"### {rf.label_of(column)}{optional}", "", f"_Prompt: {prompt}_", ""] + shown(column, found.row, knowledge) + [""] + replaced(config, ident, column, lessons)
     return out
 
 
@@ -75,7 +100,7 @@ def render(config: Config) -> str:
     template = load_for(config)
     knowledge = record_knowledge.load(config)
     lines = ["# Field examples", "",
-             "For each field of a problem, an ideal and a solution: the template's prompt, then the example its author went through field by field and confirmed. "
+             "For each field of an intent, a problem, an ideal, a solution and an implementation: the template's prompt, then the example its author went through field by field and confirmed, and under it (collapsed) the AI text it replaced with the lesson that taught. "
              "The examples are records of this repository, quoted from them by id, so this page is regenerated with the records and never drifts (`esoi check --write-docs`). "
              "Edit the record, not this page.", ""]
     for ident in records:

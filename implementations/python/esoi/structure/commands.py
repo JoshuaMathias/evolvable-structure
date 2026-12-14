@@ -125,6 +125,8 @@ def records_check(config, args: argparse.Namespace) -> int:
 def run_records(config, args: argparse.Namespace) -> int:
     if args.action in ("where", "show", "set", "edit", "pages", "apply"):
         return run_record_pages(config, args)
+    if args.action == "corrections":
+        return run_corrections(config, args)
     if args.action in ("place", "gather"):
         from esoi.structure.intent_registry import registry
         from esoi.structure.intent_registry.interface import besidecode_run_cli
@@ -134,6 +136,32 @@ def run_records(config, args: argparse.Namespace) -> int:
     if args.action == "sync":
         return records_sync(config, args)
     return records_check(config, args)
+
+
+def run_corrections(config, args: argparse.Namespace) -> int:
+    """``esoi records corrections [ID] [--since REV [--until REV]] [--calibrate]``: record the owner's corrections of a record from git, list them, or check them offline."""
+    from esoi.structure.intent_registry import corrections
+    if args.calibrate:
+        from esoi.understanding.specification_writing import learning
+        lines, ok = learning.calibrate(config)
+        print("\n".join(lines))
+        return 0 if ok else 1
+    if args.since:
+        if not args.target:
+            print("esoi: records corrections --since REV needs the id of a record", file=sys.stderr)
+            return 2
+        pairs, note = corrections.from_git(config, args.target, args.since, args.until, by=args.by)
+        if note:
+            print(f"esoi: {note}", file=sys.stderr)
+            return 2
+        added = corrections.record(config, pairs)
+        print(f"{args.target}: {len(pairs)} corrected field(s) between {args.since} and {args.until or 'the working copy'}; {added} newly recorded in {corrections.path_of(config).relative_to(config.root)}")
+        return 0
+    rows = [r for r in corrections.read(config) if not args.target or r["record_id"] == args.target]
+    for r in rows:
+        print(f"{r['record_id']} {r['field']} ({r['date']}, {r['by']}): {r['before'][:80]!r} -> {r['after'][:80]!r}")
+    print(f"{len(rows)} correction(s)")
+    return 0
 
 
 def run_record_pages(config, args: argparse.Namespace) -> int:
@@ -243,7 +271,7 @@ template | | the intent template
     action | choices=sync,check |
     --source | default=None | the SKILL.md-style file holding the template
 records | | check, sync, move, find, show, change or edit records, and keep the RECORDS.md pages and the CSV files in step
-    action | nargs=? default=check choices=check,sync,place,gather,where,show,set,edit,pages,apply | check (default), sync, place, gather; where ID: the file and page holding a record; show ID: it as a document; set ID FIELD VALUE: change one field; edit ID: change it in your editor or from --file; pages: write the RECORDS.md pages; apply: write a person's page edits into the CSV files
+    action | nargs=? default=check choices=check,sync,place,gather,where,show,set,edit,pages,apply,corrections | check (default), sync, place, gather; corrections ID: the owner's before and after text of a record's fields, read from git (--since REV) and recorded, or listed (no --since), and --calibrate: the offline calibration check; where ID: the file and page holding a record; show ID: it as a document; set ID FIELD VALUE: change one field; edit ID: change it in your editor or from --file; pages: write the RECORDS.md pages; apply: write a person's page edits into the CSV files
     target | nargs=? default= | where, show, set, edit: the id of the record (an intent id too)
     field | nargs=? default= | set: the field to change (its column name, or its name on the page)
     value | nargs=? default= | set: the new text (a list takes `;` between entries)
@@ -256,6 +284,9 @@ records | | check, sync, move, find, show, change or edit records, and keep the 
     --apply | action=store_true | place, gather: move the records (a dry run without it)
     --intent | default=None | sync: the intent whose folder receives new rows (default: the top intent)
     --dry-run | action=store_true | sync: list the rows without writing them
+    --since | default= | corrections: the revision that holds the text before the person's change
+    --until | default= | corrections: the revision that holds the text after (default: the working copy)
+    --calibrate | action=store_true | corrections: check the recorded pairs offline against the brief and the stored ratings (no model call)
 admit | | take a newly found technology into the structure, or record a justified change to it
     solution | |
     name | nargs=? default= | the technology (an implementation of the solution)

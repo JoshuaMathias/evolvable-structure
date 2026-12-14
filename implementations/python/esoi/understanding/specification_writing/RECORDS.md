@@ -35,11 +35,37 @@
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
+### prob-owner-corrections-unlearned
+
+<!-- esoi-base: name=adba9c19 description=805d156c who_has_it=38cd07e9 significance=a25592ba impediment=fca360e9 constraints=e6c0cd45 workarounds=2122eca9 solution_ids=78c76024 ideal_ids=8f7d156a -->
+
+**Name**: Owner corrections unlearned
+
+**Description**: An AI repeats a specification fault its owner already corrected, because the correction is not kept or shown to the next writer.
+
+**Who has it**: Intent owners, and whoever writes their specifications.
+
+**Significance**: Each repeated fault costs the owner the same correction again, so the owner's effort does not accumulate and trust in AI-written records falls.
+
+**Impediment**: A correction changes the record and leaves no trace of what it replaced or why.
+
+**Constraints**: Keep each correction as it is made, without asking anyone to record it; show the next writer only what bears on the field it writes.
+
+**Workarounds**: The owner repeats the correction; a writer reads the owner's earlier records for examples.
+
+**Solution ids**:
+- [specification-writing](#specification-writing) (Specification Writing)
+
+**Ideal ids**:
+- [ideal-exact-specification](#ideal-exact-specification) (Exact specification)
+
+> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
+
 ## Ideals
 
 ### ideal-exact-specification
 
-<!-- esoi-base: name=830da3c2 principle=609a4895 state_description=6c699fc2 hints_of_measurement=dafdb52b problem_ids=0437d879 solution_ids=78c76024 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=830da3c2 principle=609a4895 state_description=6c699fc2 hints_of_measurement=dafdb52b problem_ids=d693590e solution_ids=78c76024 parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Exact specification
 
@@ -51,6 +77,7 @@
 
 **Problem ids**:
 - [prob-intent-lost-in-specification](#prob-intent-lost-in-specification) (Intent lost in its specification)
+- [prob-owner-corrections-unlearned](#prob-owner-corrections-unlearned) (Owner corrections unlearned)
 
 **Solution ids**:
 - [specification-writing](#specification-writing) (Specification Writing)
@@ -62,7 +89,7 @@
 
 ### specification-writing
 
-<!-- esoi-base: name=4c1dd29f description=f4b72ebc purpose=cfb79e32 approach=2c7cb7b1 out_of_scope=48bf63ad measures_of_success=49509f7b milestones=8ecc5685 knowledge=9906cedd parameters=33d0bf04 inputs=e342b578 outputs=0dc65556 effects=5a437170 usage_notes=1279d69c problem_ids=0437d879 ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=e373575f selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=2bf7d23b change_driver=59e094f3 -->
+<!-- esoi-base: name=4c1dd29f description=f4b72ebc purpose=cfb79e32 approach=2c7cb7b1 out_of_scope=48bf63ad measures_of_success=49509f7b milestones=8ecc5685 knowledge=f55e9fe5 parameters=33d0bf04 inputs=e342b578 outputs=0dc65556 effects=5a437170 usage_notes=1279d69c problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=4b877a3e selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=2bf7d23b change_driver=59e094f3 -->
 
 > Chosen now: [Rate and rewrite](#specification-writingrate-and-rewrite) (it is the one selected).
 
@@ -87,6 +114,30 @@
 - Useful context can be lost when an intent is translated into written records. *(perspective; the author's skill, definition of Intent)* <!-- k-specification-writing-1 -->
 - AI-written records are usually published without a person reading each one, so their content is judged by no one unless the writer judges it. *(assumption; the author's practice in his own projects, 2026-10)* <!-- k-specification-writing-2 -->
 - A rating is reviewable only when every level it can take is defined and each answer gives a reason. *(lesson; the tier 1 standard of 0.14.0, 2026-12-12)* <!-- k-specification-writing-3 -->
+- Write at the level of the intent, in the intent owner's terms. A record says what is meant, not how the current code does it. Mechanics, tools and product names belong in an implementation's artifacts. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: prob-best-alternative-unknown/description))* <!-- k-specification-writing-lesson-1 -->
+- Who has it names people by their relation to the intent (its owners, those who rely on what it produces), not by job role. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: prob-best-alternative-unknown/who_has_it))* <!-- k-specification-writing-lesson-2 -->
+- Significance states the degree of harm, across its range where there are two ways to fail, not an anecdote. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: prob-best-alternative-unknown/significance))* <!-- k-specification-writing-lesson-3 -->
+- Impediment gives the reason inherent to the problem, the one that would remain if today's tools changed. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: prob-best-alternative-unknown/impediment))* <!-- k-specification-writing-lesson-4 -->
+- Constraints say what any solution must satisfy, each as a command, tied to the owner's ideals, the scope it must fit, and pragmatic balance. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md))* <!-- k-specification-writing-lesson-5 -->
+- Workarounds are what people already do about the problem in general, not a list of products. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: prob-best-alternative-unknown/workarounds))* <!-- k-specification-writing-lesson-6 -->
+- An ideal's name is the value itself as a noun with an adjective, never the mechanism that serves it. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: ideal-review-by-metric/name))* <!-- k-specification-writing-lesson-7 -->
+- An ideal's principle states a foundational truth or value descriptively. It is not a command and carries no hedge. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: ideal-review-by-metric/principle))* <!-- k-specification-writing-lesson-8 -->
+- An ideal's state description is an experience the owner notices, told so the reader can step inside it. Imagery and first person are welcome; feelings are implied by word choice. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: ideal-review-by-metric/state_description))* <!-- k-specification-writing-lesson-9 -->
+- Hints of measurement say how one would know, and may be a formal, measurable trend. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: ideal-review-by-metric/hints_of_measurement))* <!-- k-specification-writing-lesson-10 -->
+- A solution's description is its unique value proposition: the claims that make it worth having, as one coherent account. It is not a list of what the code does. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: esoi-optimization/description))* <!-- k-specification-writing-lesson-11 -->
+- A solution's purpose is short: a verb, and who or what is served. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: esoi-optimization/purpose))* <!-- k-specification-writing-lesson-12 -->
+- A solution's approach is one sentence, starting with a verb and naming no actor, with careful structure so the strategy reads in one flow. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: esoi-optimization/approach))* <!-- k-specification-writing-lesson-13 -->
+- Out of scope says what the solution is not, where that is not obvious. It does not list what its siblings do. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: esoi-optimization/out_of_scope))* <!-- k-specification-writing-lesson-14 -->
+- Milestones are evidence of rising rigor toward the measure of success, each a value or tier of a metric, compared with the best available baseline. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: esoi-optimization/milestones))* <!-- k-specification-writing-lesson-15 -->
+- Inputs and outputs are stated at the level of the intent when the solution is structure and not a single call. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: esoi-optimization/outputs))* <!-- k-specification-writing-lesson-16 -->
+- An implementation's description covers what its solution's specification expects of it, built or not, in that specification's language. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: optimization/description))* <!-- k-specification-writing-lesson-17 -->
+- Advantages and disadvantages are about the implementation as a whole and what distinguishes it from alternatives. They are read when choosing which implementation to build, so they never describe current status, restate the approach, or describe the metric. What brings each advantage must be clear. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: optimization/advantages))* <!-- k-specification-writing-lesson-18 -->
+- A one-liner is not a sentence count. Like a mission statement it is sometimes more than one sentence; the specification quality metric decides. Only the approach is best held to one sentence. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: ideal-review-by-metric/principle))* <!-- k-specification-writing-lesson-19 -->
+- Records are written as a connected set: a problem, the ideal that opposes it and the solution that addresses it name each other. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md))* <!-- k-specification-writing-lesson-20 -->
+- Knowledge is a short list for people: one claim saying what it implies for the solution, its kind, its source. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md))* <!-- k-specification-writing-lesson-21 -->
+- Before proposing wording to the owner, improve it as far as the specification quality metric allows, and say what still holds it below Full. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md))* <!-- k-specification-writing-lesson-22 -->
+- Where the owner writes or picks his own words, they are used verbatim; only clear typos are corrected. *(lesson; the author's corrections of AI-written fields, 2026-12-13 (principles/specification_lessons.md; corrections.csv: optimization/name))* <!-- k-specification-writing-lesson-23 -->
+- The final wording of a specification, and every rating of one, comes from the strongest model the owner has available; cheaper models gather, build and prepare drafts. *(lesson; the author's rule for his specifications, 2026-12-13 (principles/specification_lessons.md))* <!-- k-specification-writing-lesson-24 -->
 
 **Parameters**: The record rated, the owner's own words where there are any, and who rates in which role.
 
@@ -100,6 +151,7 @@
 
 **Problem ids**:
 - [prob-intent-lost-in-specification](#prob-intent-lost-in-specification) (Intent lost in its specification)
+- [prob-owner-corrections-unlearned](#prob-owner-corrections-unlearned) (Owner corrections unlearned)
 
 **Ideal ids**:
 - [ideal-exact-specification](#ideal-exact-specification) (Exact specification)
@@ -115,6 +167,7 @@
 - [form-check-only](#specification-writingform-check-only) (Form check only)
 - [owner-reads-every-record](#specification-writingowner-reads-every-record) (Owner reads every record)
 - [fresh-reader-restatement](#specification-writingfresh-reader-restatement) (Fresh reader restatement)
+- [learn-from-corrections](#specification-writinglearn-from-corrections) (Learn from corrections)
 
 **Selected**: [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rate and rewrite)
 
@@ -226,17 +279,37 @@
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
+### specification-writing:learn-from-corrections
+
+<!-- esoi-base: solution_id=78c76024 name=f37bdc2b description=f910f049 advantages=949e9adf disadvantages=cffca4ff artifacts=9fd11ca2 -->
+
+**Solution id**: [specification-writing](#specification-writing) (Specification Writing)
+
+**Name**: Learn from corrections
+
+**Description**: Each time a person changes a field over earlier text, the before and after pair is kept; the writing brief shows, for the field written, the author's confirmed example, the nearest correction and its lesson, and the pairs are labelled cases for the metric's raters.
+
+**Advantages**: The owner corrects a fault once. Examples and lessons are data, so more are added by naming a record or making a correction.
+
+**Disadvantages**: Corrections are few, so lessons come from a handful of records until more accumulate.
+
+**Artifacts**:
+- [implementations/python/esoi/understanding/specification_writing/learning.py](learning.py)
+- [implementations/python/esoi/structure/intent_registry/corrections.py](../../structure/intent_registry/corrections.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+
 ## Metrics
 
 ### metric-specification-quality
 
-<!-- esoi-base: name=d5d4eb8f purpose=d190c422 record=77b9e59d limitations=63be9ae2 cascading_conditionals=831f8682 solution_ids=78c76024 -->
+<!-- esoi-base: name=d5d4eb8f purpose=d190c422 record=96668660 limitations=63be9ae2 cascading_conditionals=831f8682 solution_ids=78c76024 -->
 
 **Name**: Specification quality
 
 **Purpose**: Ensures every specification says all its owner means and nothing else, in the fewest words a reader can act on alone.
 
-**Record**: Per record: a level and a reason for each question, the score, and who rated. To compare ways of writing specifications (this solution's implementations): the share of the records each wrote that pass, a second rater's blind rating counting in place of the writer's wherever both exist.
+**Record**: Per record: a level and a reason for each question, the score, and who rated. To compare ways of writing specifications (this solution's implementations): the share of the records each wrote that pass, a second rater's blind rating counting in place of the writer's wherever both exist. Case source: the owner's corrections (corrections.csv, `esoi records corrections`), each a labelled pair: a rater that does not rate the owner's text above the AI's earlier text for that field is miscalibrated; checked offline by `esoi records corrections --calibrate` from stored ratings, with no model call.
 
 **Limitations**: It reads the records, not the owner's mind or the world: a wrong intent stated clearly passes. A writer is lenient with its own record until a blind rating says so.
 

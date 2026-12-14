@@ -13,7 +13,7 @@ Part of [How People and Agents Come to Apply ESOI](../README.md)
 - Entry call: `esoi.run("specification-writing", '.')`
 - Selected implementation: Rate and rewrite (`rate-and-rewrite`)
 - Metric: Specification quality
-- Implemented by: [`implementations/python/esoi/understanding/specification_writing/interface.py`](interface.py)
+- Implemented by: [`implementations/python/esoi/structure/intent_registry/corrections.py`](../../structure/intent_registry/corrections.py), [`implementations/python/esoi/understanding/specification_writing/interface.py`](interface.py), [`implementations/python/esoi/understanding/specification_writing/learning.py`](learning.py)
 
 ### Top implementations of Specification Writing
 
@@ -31,6 +31,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Form check only | `specification-writing:form-check-only` | The structure check and its advisory word rules stand in for judging content. | no code yet |  |
 | Owner reads every record | `specification-writing:owner-reads-every-record` | The owner reads and corrects each record before anything is built from it. | no code yet |  |
 | Fresh reader restatement | `specification-writing:fresh-reader-restatement` | An agent holding only the records restates what it would build, and that is compared with the owner's words. | no code yet |  |
+| Learn from corrections | `specification-writing:learn-from-corrections` | Each time a person changes a field over earlier text, the before and after pair is kept; the writing brief shows, for the field written, the author's confirmed example, the nearest correction and its lesson, and the pairs are labelled cases for the metric's raters. | [`learning.py`](learning.py) |  |
 
 ## Metrics
 
@@ -39,6 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Problems
 
 - Intent lost in its specification (`prob-intent-lost-in-specification`): A specification can pass every check of form and still misstate its owner's intent: vague where the intent is specific, padded, silent where a reader needs it, or adding what was not meant.
+- Owner corrections unlearned (`prob-owner-corrections-unlearned`): An AI repeats a specification fault its owner already corrected, because the correction is not kept or shown to the next writer.
 
 ## Ideals
 

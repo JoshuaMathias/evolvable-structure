@@ -100,6 +100,16 @@ def review_mark(found: Located, by: str, today: Optional[datetime.date] = None) 
     return {REVIEW_COLUMN: f"{by} {(today or datetime.date.today()).isoformat()}"}
 
 
+def write_changes(config: Config, found: Located, changes: Dict[str, str], by: str = "", source: str = "records set") -> bool:
+    """Write ``changes`` to the row ``found`` (as it was before the change) with the review mark of ``by``. A person's change over existing text is also
+    recorded as a before and after pair (``corrections.csv``), so what the owner corrected is kept without anyone remembering to. Returns whether the file was written."""
+    wrote = edit_row(found.folder, found.name, found.key, found.ident, {**changes, **review_mark(found, by)})
+    if wrote:
+        from esoi.structure.intent_registry import corrections
+        corrections.capture(config, found, changes, by, source)
+    return wrote
+
+
 def set_fields(config: Config, ident: str, changes: Dict[str, object], by: str = "") -> Tuple[Located, Dict[str, Tuple[str, str]]]:
     """Change fields of one record wherever its row lives. ``changes`` maps field to a text or a list (a ``;`` list in the cell). Returns the
     record and ``{field: (old, new)}`` of the cells that changed. Raises ``KeyError`` when no record has the id and ``UnknownField`` when a field is not one of its file's columns.
@@ -115,7 +125,7 @@ def set_fields(config: Config, ident: str, changes: Dict[str, object], by: str =
     new = {field: cell_of(value) for field, value in changes.items()}
     done = {field: (found.row.get(field, ""), text) for field, text in new.items() if found.row.get(field, "") != text}
     if done:
-        edit_row(found.folder, found.name, found.key, ident, {**new, **review_mark(found, by)})
+        write_changes(config, found, new, by, "records set")
     return found, done
 
 

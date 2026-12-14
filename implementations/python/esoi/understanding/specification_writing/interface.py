@@ -13,7 +13,7 @@ class SpecificationWriting(Protocol):
 
     def describe(self, project: str) -> Dict[str, Any]: ...
 
-    def brief(self, config: Any, record_id: str, owner_words: str = "", perspective: str = "") -> str: ...
+    def brief(self, config: Any, record_id: str, owner_words: str = "", perspective: str = "", field: str = "") -> str: ...
 
 
 def describe(project: str) -> Dict[str, Any]:
@@ -25,10 +25,12 @@ def describe(project: str) -> Dict[str, Any]:
     return {"rated": len(rated), "passing": sum(1 for record_id in rated if passes(config, record_id)[0])}
 
 
-def brief(config: Any, record_id: str, owner_words: str = "", perspective: str = "") -> str:
-    """What a rater needs to rate the record: the record, its links, the template's questions for its type, the owner's words, the scale."""
+def brief(config: Any, record_id: str, owner_words: str = "", perspective: str = "", field: str = "") -> str:
+    """What a rater or a writer needs: the record, its links, the template's questions for its type, the owner's words, the scale, and what the owner's
+    corrections of earlier AI text teach (``learning.py``). With ``field``, the brief is for writing that field: its template prompt, the author's confirmed
+    example, the nearest correction and the lesson."""
     from esoi.optimization.leaderboard import tier_one
-    return tier_one.brief(config, METRIC_ID, record_id, owner_words=owner_words, perspective=perspective)
+    return tier_one.brief(config, METRIC_ID, record_id, owner_words=owner_words, perspective=perspective, field=field)
 
 
 def rate(config: Any, record_id: str, given: Sequence[Tuple[object, str]], judge: str = "ai", role: str = "owner", by: str = "",
@@ -56,8 +58,8 @@ class RateAndRewrite:
     def describe(self, project: str) -> Dict[str, Any]:
         return describe(project)
 
-    def brief(self, config: Any, record_id: str, owner_words: str = "", perspective: str = "") -> str:
-        return brief(config, record_id, owner_words, perspective)
+    def brief(self, config: Any, record_id: str, owner_words: str = "", perspective: str = "", field: str = "") -> str:
+        return brief(config, record_id, owner_words, perspective, field)
 
     def rate(self, config: Any, record_id: str, given: Sequence[Tuple[object, str]], **more: Any) -> Dict[str, str]:
         return rate(config, record_id, given, **more)

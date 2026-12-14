@@ -22,7 +22,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 from esoi.structure.intent_registry import edges, intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry
-from esoi.structure.intent_registry.rowedit import KINDS, Located, add_row, edit_row, new_id, review_mark
+from esoi.structure.intent_registry.rowedit import KINDS, Located, add_row, edit_row, new_id, write_changes
 from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.structure.intent_registry.tables import ids, read_csv
@@ -154,7 +154,7 @@ def apply_plan(config: Config, plan: PagePlan, pages: List[rp.PageData], templat
             for line in record_knowledge.change(config, ident, plan.data.folder, section.row, plan.knowledge[ident]):
                 say(f"  {line}")
             edits = {c: v for c, v in edits.items() if c != "knowledge"}
-        wrote = edit_row(plan.data.folder, name, key, ident, {**edits, **review_mark(located, by)}) if edits else False
+        wrote = write_changes(config, located, edits, by, "records apply") if edits else False
         count += len(edits) if wrote else 0
         for column, cell in edits.items():
             say(f"  {ident}: {rf.label_of(column)} changed from the page")
