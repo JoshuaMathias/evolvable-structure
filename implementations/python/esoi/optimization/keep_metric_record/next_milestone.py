@@ -90,8 +90,15 @@ def act_for_tier(config, loaded, solution: Dict[str, str], metric: Dict[str, str
             iname = sub.row.get("name", "") or sub.intent_id
             return {"kind": "sub-intent", "metric_id": mid, "metric_name": name, "intent_id": sub.intent_id, "intent_name": iname,
                     "text": f"carried out through intent {iname}"}
-        return {"kind": "describe", "metric_id": mid, "metric_name": name,
-                "text": f"{name} names no implementation to measure yet: add an implementation and its command"}
+        from esoi.structure.intent_registry.registry import harness_arms
+        first_index = next((i for i, t in enumerate(cascade.tiers) if t is not None), None)
+        if first_index is None:
+            return {"kind": "describe", "metric_id": mid, "metric_name": name, "text": f"{name} has no tiers to run"}
+        stage, label = stages[first_index], tiers.label(cascade.tiers[first_index])
+        listed = [i for c, i in harness_arms(config, metric.get("command", "")) if c == component] if component else []
+        detail = f"{cascade_report.run_command(component, listed[0], stage)}" if listed and not stage.unrun else "no command runs it yet"
+        return {"kind": "describe", "metric_id": mid, "metric_name": name, "tier": label.lower(), "stage": stage.name,
+                "text": f"{name}, tier {label} ({stage.name}): {detail}"}
     return {"kind": "mark-met", "metric_id": mid, "metric_name": name, "tier": ref.at,
             "text": "none left to run; record the milestone as met (`esoi next --met MILESTONE_ID DATE`)"}
 
@@ -268,7 +275,7 @@ def reference_text(e: Dict[str, Any]) -> str:
     """The ``Reference`` value: the milestone's id, with what it is made of, since a bare id says nothing on its own."""
     if not e["id"]:
         return f"{e['solution_id']} (not yet structured, so it has no id yet)"
-    return f"{e['id']} (solution id # milestone key)"
+    return f"{e['id']} (<solution ID>#<milestone key>)"
 
 def heading_of(e: Dict[str, Any], prefix: str = "Next milestone") -> str:
     return f'{prefix} ({e["position"]} of {e["total"]}) of solution "{e["solution_name"] or e["solution_id"]}"'
