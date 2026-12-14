@@ -36,7 +36,7 @@ SUMMARIES = {
            "(a problem is not a task, every problem has a solution and an ideal, links agree both ways), and "
            "parent links resolve (in the legacy layout, to the overall network; in the intent layout, anywhere in the tree). "
            "A records file carries no other column than the template's fields, technical columns (ids, links, file paths, "
-           "commands) and the fields the specification's owner approved under `[records] approved_fields` in esoi.toml (R7).",
+           "commands) and the fields the specification's owner approved under `[records] approved_fields` in esoi.toml (R7). `human_written_fields`, when present, names only real columns of its table (R8).",
     "S27": "The committed template copy equals the source it was parsed from (skipped when the source is not reachable).",
 }
 

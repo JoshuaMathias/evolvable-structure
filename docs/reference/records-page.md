@@ -91,7 +91,7 @@ a heading that is neither an id of the page nor `new`, and text outside any fiel
 | `esoi records set ID FIELD VALUE` | change one field wherever the row lives (`--from-file FILE` for long text; an unknown field is refused with the valid ones; `;` between the entries of a list) |
 | `esoi records edit ID [--file FILE]` | change a record in `$VISUAL` or `$EDITOR`, or from the document `show --out` wrote; only the fields changed in the text are written |
 | `esoi records pages [--check]` | write the pages the records changed (never over an unapplied edit), or list what is out of date |
-| `esoi records apply [--prefer page\|records] [--dry-run] [--by person\|ai]` | write a person's edits on the pages into the CSV files, then regenerate |
+| `esoi records apply [--prefer page\|records] [--dry-run] [--by person\|ai] [--replace-human]` | write a person's edits on the pages into the CSV files, then regenerate |
 
 After `set` and `edit` the cheap record checks that name the record are printed; advisory findings never undo the write. The row locator and writer
 are one public module, `esoi.structure.intent_registry.rowedit` (`locate`, `edit_row`, `add_row`, `remove_row`, `set_fields`, `new_id`), shared with

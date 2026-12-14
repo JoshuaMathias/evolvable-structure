@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from esoi.structure.intent_registry import edges, intents
+from esoi.structure.intent_registry import authorship, edges, intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.rowedit import KINDS, Located, add_row, edit_row, new_id, remove_row, review_mark
 from esoi.structure.intent_registry.specify_from_code import declarations
@@ -108,6 +108,14 @@ class Run:
         self.r2l = {v: k for k, v in self.l2r.items()}
         self.sent: Dict[str, Dict[str, Any]] = {}
         self.by_name = 0
+
+    @staticmethod
+    def call(method, *args, authors: Optional[Dict[str, str]] = None):
+        """Call an adapter method, passing ``authors`` (``{field: "person" | "ai"}``) only when the method takes it, so older adapters keep working."""
+        import inspect
+        params = inspect.signature(method).parameters
+        takes = "authors" in params or any(p.kind == p.VAR_KEYWORD for p in params.values())
+        return method(*args, authors=authors) if takes and authors else method(*args)
 
     def say(self, line: str) -> None:
         self.out.lines.append(line)
@@ -222,7 +230,11 @@ class Run:
         if pull:
             self.say(f"{rec.kind} {rec.ident}: {', '.join(rf.label_of(c) for c in pull)} changed on the remote" + (f" (by {who})" if remote.get("author") else ""))
             if self.can_local:
-                edit_row(rec.folder, rec.name, rec.key, rec.ident, {**self.ordered(pull, rec.row), **review_mark(rec.located(), self.by)})
+                marks, skipped = authorship.stamp_remote(rec.row, pull, remote.get("authors") or {}, self.by)
+                for c in skipped:
+                    pull.pop(c)
+                    self.say(f"  {rec.ident}: {rf.label_of(c)} was written by a person here; not replaced by an AI pull")
+                edit_row(rec.folder, rec.name, rec.key, rec.ident, {**self.ordered(pull, rec.row), **review_mark(rec.located(), self.by), **marks})
                 after.update(pull)
                 self.out.count("local updates", len(pull))
         if push:
@@ -230,7 +242,7 @@ class Run:
             if self.can_remote:
                 values = {c: remote_values.to_remote(c, rec.key, push[c], self.l2r) for c in push}
                 try:
-                    self.adapter.update(remote["remote_id"], values, remote.get("revision"))
+                    self.call(self.adapter.update, remote["remote_id"], values, remote.get("revision"), authors=authorship.authors_of(rec.row, push))
                     theirs.update(push)
                     self.out.count("remote updates", len(push))
                 except RevisionChanged:
@@ -277,7 +289,9 @@ class Run:
         self.say(f"{kind} {lid}: new on the remote" + (f" (by {rec['author']})" if rec.get("author") else "") + ("; created here" if self.can_local else "; `pull` would create it here"))
         if self.can_local:
             header = header + [c for c in cells if c not in header]
-            add_row(folder, name, header, {key: lid, **self.ordered(cells, {}), **review_mark(Located(lid, kind, folder, name, key, {}, tuple(header)), self.by)})
+            header = header + [c for c in authorship.stamp_remote({}, cells, rec.get("authors") or {}, self.by)[0] if c not in header]
+            add_row(folder, name, header, {key: lid, **self.ordered(cells, {}), **review_mark(Located(lid, kind, folder, name, key, {}, tuple(header)), self.by),
+                                           **authorship.stamp_remote({}, cells, rec.get("authors") or {}, self.by)[0]})
             self.out.count("local creates")
             self.base[lid] = {c: field_merge.text_hash(v) for c, v in cells.items() if v}
         else:
@@ -289,7 +303,7 @@ class Run:
         self.say(f"{rec.kind} {rec.ident}: new here" + ("; created on the remote" if self.can_remote else "; `push` would create it there"))
         if self.can_remote:
             values = {c: remote_values.to_remote(c, rec.key, v, self.l2r) for c, v in cells.items() if v}
-            rid = self.adapter.create(rec.kind, values, rec.ident)
+            rid = self.call(self.adapter.create, rec.kind, values, rec.ident, authors=authorship.authors_of(rec.row, values))
             self.l2r[rec.ident], self.r2l[rid] = rid, rec.ident
             self.sent[rid] = {"kind": rec.kind, "local": rec, "values": values}
             self.base[rec.ident] = {c: field_merge.text_hash(v) for c, v in cells.items() if v}
@@ -350,13 +364,17 @@ class Run:
         if pull:
             self.say(f"intent {self.intent_id}: {', '.join(rf.label_of(c) for c in pull)} changed on the remote")
             if self.can_local:
-                edit_row(self.own, "intent.csv", "intent_id", self.intent_id, {**pull, **review_mark(self.intent.located(), self.by)})
+                marks, skipped = authorship.stamp_remote(self.intent.row, pull, self.remote_intent.get("authors") or {}, self.by)
+                for c in skipped:
+                    pull.pop(c)
+                    self.say(f"  intent {self.intent_id}: {rf.label_of(c)} was written by a person here; not replaced by an AI pull")
+                edit_row(self.own, "intent.csv", "intent_id", self.intent_id, {**pull, **review_mark(self.intent.located(), self.by), **marks})
                 after.update(pull)
                 self.out.count("local updates", len(pull))
         if push:
             self.say(f"intent {self.intent_id}: {', '.join(rf.label_of(c) for c in push)} changed here")
             if self.can_remote:
-                self.adapter.update_intent({c: push[c] for c in push})
+                self.call(self.adapter.update_intent, {c: push[c] for c in push}, authors=authorship.authors_of(self.intent.row, push))
                 theirs.update(push)
                 self.out.count("remote updates", len(push))
         self.remember_intent(held, after, theirs)

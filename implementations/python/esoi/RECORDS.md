@@ -1,6 +1,6 @@
 # Records of esoi
 
-*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
+*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
 **Go to**: [Overview of this folder](README.md) · Part of intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../esoi/RECORDS.md#esoi)
 
@@ -96,19 +96,19 @@
 
 <!-- esoi-base: name=e3c750dc description=e7695439 who_has_it=f230220f significance=b31dba77 impediment=cb9c15b6 constraints=0bd06ea9 workarounds=d6cdc396 solution_ids=adb17ba2 ideal_ids=f08313ee parent_problem_ids=db1e4c34 -->
 
-**Name**: Best alternative unknown
+**Name [human]**: Best alternative unknown
 
-**Description**: There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives.
+**Description [human]**: There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives.
 
-**Who has it**: Intent owners and those who rely on the product of their intention.
+**Who has it [human]**: Intent owners and those who rely on the product of their intention.
 
-**Significance**: On one extreme, progress is blocked on analysis paralysis; on the other extreme, there is huge opportunity cost due to not applying a better alternative.
+**Significance [human]**: On one extreme, progress is blocked on analysis paralysis; on the other extreme, there is huge opportunity cost due to not applying a better alternative.
 
-**Impediment**: It's hard to know what you don't know, the best alternative may not be fully known until costly implementation and measurement, and the pragmatic balance of exploration vs decision could differ according to the likelihood of gains from further exploration, measurement costs, and the priorities at hand.
+**Impediment [human]**: It's hard to know what you don't know, the best alternative may not be fully known until costly implementation and measurement, and the pragmatic balance of exploration vs decision could differ according to the likelihood of gains from further exploration, measurement costs, and the priorities at hand.
 
-**Constraints**: Ensure the selection of the best alternative applies the relevant ideals of the intent owner and how they would choose if they were omniscient. Fit the scope and specification of the solution and its containing intent. Explore efficiently through incremental updates to applied knowledge. Leverage a pragmatic balance of exploration cost, opportunity cost, and long-term benefits that are also served by short-term benefits.
+**Constraints [human]**: Ensure the selection of the best alternative applies the relevant ideals of the intent owner and how they would choose if they were omniscient. Fit the scope and specification of the solution and its containing intent. Explore efficiently through incremental updates to applied knowledge. Leverage a pragmatic balance of exploration cost, opportunity cost, and long-term benefits that are also served by short-term benefits.
 
-**Workarounds**: Brainstorming, debate, seeking alternative perspectives, and comparison on metrics.
+**Workarounds [human]**: Brainstorming, debate, seeking alternative perspectives, and comparison on metrics.
 
 **Solution ids**:
 - [measurement-harness](optimization/measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
@@ -393,13 +393,13 @@
 
 <!-- esoi-base: name=4769c47a principle=c06161c7 state_description=1cfdb7bf hints_of_measurement=494fe7f4 problem_ids=73da4d88 solution_ids=953af4f0 parent_ideal_ids=82e33341 -->
 
-**Name**: Optimized human value
+**Name [human]**: Optimized human value
 
-**Principle**: An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
+**Principle [human]**: An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
 
-**State description**: I see a complex system of moving gears in front of me, segmented into connected components of smaller gear systems. At the center is a component labeled metric, and all other components are solutions. A drive gear in the center of the metric component moves the whole system. I notice that outer edges of the metric's gear system are causing a connecting gear between the metric and a solution to get stuck, and I can easily slide gears around and change their speed and size. I change configurations of the metric's gears until it doesn't cause gears connecting components to get stuck. Then I notice I can move around components and create or remove components, and some solutions are built of connecting components surrounding an inner metric. I notice some gears in solutions that aren't making a difference and make changes to the gears to improve their contribution to the overall system. Then I find my perspective zooming out until I see the gear system inside a heart, and then zoom out further to see a body of connected gear components. I realize it's my own body.
+**State description [human]**: I see a complex system of moving gears in front of me, segmented into connected components of smaller gear systems. At the center is a component labeled metric, and all other components are solutions. A drive gear in the center of the metric component moves the whole system. I notice that outer edges of the metric's gear system are causing a connecting gear between the metric and a solution to get stuck, and I can easily slide gears around and change their speed and size. I change configurations of the metric's gears until it doesn't cause gears connecting components to get stuck. Then I notice I can move around components and create or remove components, and some solutions are built of connecting components surrounding an inner metric. I notice some gears in solutions that aren't making a difference and make changes to the gears to improve their contribution to the overall system. Then I find my perspective zooming out until I see the gear system inside a heart, and then zoom out further to see a body of connected gear components. I realize it's my own body.
 
-**Hints of measurement**: The posterior probability that a normalized unit of the intent owner's contribution yields the most value (according to the metric of its containing solution, if applicable), estimated across all specifications and implementations' artifacts, shifts towards contributions to metrics ranking higher, with root metrics having the highest eventual value (not necessarily immediate).
+**Hints of measurement [human]**: The posterior probability that a normalized unit of the intent owner's contribution yields the most value (according to the metric of its containing solution, if applicable), estimated across all specifications and implementations' artifacts, shifts towards contributions to metrics ranking higher, with root metrics having the highest eventual value (not necessarily immediate).
 
 **Problem ids**:
 - [prob-best-alternative-unknown](#prob-best-alternative-unknown) (Best alternative unknown)
@@ -495,13 +495,13 @@
 
 ### apply-esoi
 
-<!-- esoi-base: name=21b011bb description=f46f2a9e purpose=4b57f2a7 approach=2640facb application_question=f659902f out_of_scope=d2257d00 measures_of_success=dc9a13f7 milestones=524e0b0b knowledge=ce493065 tags=7f0bd032 parameters=3dc2b9e9 inputs=8d58588d outputs=77c6e107 usage_notes=e8d71766 problem_ids=db1e4c34 ideal_ids=82e33341 metric_ids=954550da interface_name=77bca628 implementations=7dff7d0e selected=fb41eb6d authoritative_metric_id=954550da delegates_to=38ca7b3f metric_ids_limitations=6539bfd6 ideal_ids_limitations=ee6231cd -->
+<!-- esoi-base: name=21b011bb description=0609a400 purpose=4b57f2a7 approach=2640facb application_question=f659902f out_of_scope=d2257d00 measures_of_success=dc9a13f7 milestones=524e0b0b knowledge=ce493065 tags=7f0bd032 parameters=3dc2b9e9 inputs=8d58588d outputs=77c6e107 usage_notes=e8d71766 problem_ids=db1e4c34 ideal_ids=82e33341 metric_ids=954550da interface_name=77bca628 implementations=7dff7d0e selected=fb41eb6d authoritative_metric_id=954550da delegates_to=38ca7b3f metric_ids_limitations=6539bfd6 ideal_ids_limitations=ee6231cd -->
 
 > Chosen now: [ESOI library applied to every part](#apply-esoithrough-the-four-containers) (it is the one selected).
 
 **Name**: Framework application
 
-**Description**: A framework has value only where it is applied. ESOI becomes the root structure of an intent starting from nothing more than the intent owner's own words, and what is established first is kept: everything added later builds on the same specifications.
+**Description**: A framework has value only where it is applied. ESOI becomes the root structure of an intent starting from nothing more than the intent owner's own words, and what is established first is kept: everything added later builds on the same specifications, and they keep their benefit as the intention changes.
 
 **Purpose**: Establish ESOI as the root structure of any intent.
 
@@ -570,13 +570,13 @@
 
 ### esoi-understanding
 
-<!-- esoi-base: name=e3a8c8c5 description=837e348d purpose=2acd05aa approach=c7ef9d15 application_question=5320dcc3 out_of_scope=f476f09b measures_of_success=e3bbd09f milestones=c777ec19 knowledge=daba01fd tags=d60c1c2c inputs=50a6c91f outputs=381b1390 effects=4deab790 usage_notes=0cd03546 problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 delegates_to=2da691a4 change_driver=59e094f3 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 -->
+<!-- esoi-base: name=e3a8c8c5 description=609f5d7a purpose=2acd05aa approach=c7ef9d15 application_question=5320dcc3 out_of_scope=f476f09b measures_of_success=e3bbd09f milestones=c777ec19 knowledge=daba01fd tags=d60c1c2c inputs=50a6c91f outputs=381b1390 effects=4deab790 usage_notes=0cd03546 problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 delegates_to=2da691a4 change_driver=59e094f3 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 -->
 
 > Chosen now: [ESOI library's understanding tools](understanding/RECORDS.md#understanding) (it is the one selected).
 
 **Name**: Pragmatic understanding
 
-**Description**: An intention is carried out as its owner means only when it is understood, and understanding is pragmatic when specification is precise, efficient and clear together. An intent is specified through a consistent set of specification templates in which each field serves a distinct role, so that useful context survives translation from consciousness into words. Humans and AI are given only the specifications relevant to the task at hand, so the attention required stays small as what is specified grows, and an existing solution comes to awareness when and only when that is useful, along with what it should not be used for. An intent owner's corrections are learned from, so each correction improves how later specifications are written.
+**Description**: An intention is carried out as its owner means only when it is understood, and understanding is pragmatic when specification is precise, efficient and clear together. An intent is specified through a consistent set of specification templates in which each field serves a distinct role, so that useful context survives translation from consciousness into words. Humans and AI are given only the specifications relevant to the task at hand, so the attention required stays small as what is specified grows, and an existing solution comes to awareness when and only when that is useful, along with what it should not be used for. An intent owner's corrections are learned from, so each correction improves how later specifications are written. What a person wrote is marked as theirs and is not reworded by AI without them, and the before and after of each correction is kept.
 
 **Purpose**: Convey the intent owner's meaning to all who carry out the intent.
 
@@ -738,21 +738,21 @@
 
 > Chosen now: [ESOI library's optimization tools](optimization/RECORDS.md#optimization) (it is the one selected).
 
-**Name**: Pragmatic optimization
+**Name [human]**: Pragmatic optimization
 
-**Description**: Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution. A solution represents a strategic container of improvement; those who depend on the solution trust the interface while implementations inside a solution improve or change to raise scores on the solution's metric. Whichever implementation has the best metric value is automatically selected as the current best, and those who depend on the solution by default benefit from it. A solution's components are not implementations playing different roles at once: They are solutions within a single implementation, which is a sub-intent. Exploration of alternatives is informed through the systematic diversity of consideration and perspective. Metrics use tiers of cascading conditionals to lower cost while exploring and improve metric approaches over time. Reusability of metrics is achieved through metrics also being solutions as part of a metric intent hierarchy separate from the intent of the solution it's used for, and an authoritative metric often combines multiple metrics. Because optimizing on a metric makes implementations converge, every solution's authoritative metric differs from every other's, though the difference may lie only in the parameters of a shared metric solution. Automation supports all of these points.
+**Description [human]**: Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution. A solution represents a strategic container of improvement; those who depend on the solution trust the interface while implementations inside a solution improve or change to raise scores on the solution's metric. Whichever implementation has the best metric value is automatically selected as the current best, and those who depend on the solution by default benefit from it. A solution's components are not implementations playing different roles at once: They are solutions within a single implementation, which is a sub-intent. Exploration of alternatives is informed through the systematic diversity of consideration and perspective. Metrics use tiers of cascading conditionals to lower cost while exploring and improve metric approaches over time. Reusability of metrics is achieved through metrics also being solutions as part of a metric intent hierarchy separate from the intent of the solution it's used for, and an authoritative metric often combines multiple metrics. Because optimizing on a metric makes implementations converge, every solution's authoritative metric differs from every other's, though the difference may lie only in the parameters of a shared metric solution. Automation supports all of these points.
 
-**Purpose**: Scale the value of the intent owner's contributions.
+**Purpose [human]**: Scale the value of the intent owner's contributions.
 
-**Approach**: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision.
+**Approach [human]**: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision.
 
-**Application question**: What structure would pragmatically scale the value of the intent owner's contribution?
+**Application question [human]**: What structure would pragmatically scale the value of the intent owner's contribution?
 
-**Out of scope**: The instance of the metric and implementation itself; this solution is structure and adaptable standard. It's also not the actor who makes improvements the metrics inform, but it does give them direction and awareness of when to work.
+**Out of scope [human]**: The instance of the metric and implementation itself; this solution is structure and adaptable standard. It's also not the actor who makes improvements the metrics inform, but it does give them direction and awareness of when to work.
 
-**Measures of success**: The estimated efficiency of intent owner value provided through ESOI's structure.
+**Measures of success [human]**: The estimated efficiency of intent owner value provided through ESOI's structure.
 
-**Milestones**:
+**Milestones [human]**:
 1. All of 7 simulated AI intent owners have measurable improvements to the combined efficiency and value of their contributions as a result of ESOI's pragmatic optimization, compared to the best available baselines.
 2. All of 7 humans indicate the same, and any previous feedback to the contrary has been addressed and re-evaluated on the same person if available.
 3. A formal research study of 30 or more participants finds that the efficiency of human value improves as a result of ESOI compared to top alternative frameworks.
@@ -769,13 +769,13 @@
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}, {"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Parameters**: The metric and its tiers for each solution.
+**Parameters [human]**: The metric and its tiers for each solution.
 
-**Inputs**: An intent owner, an intent
+**Inputs [human]**: An intent owner, an intent
 
-**Outputs**: The optimal fulfilling of the intent
+**Outputs [human]**: The optimal fulfilling of the intent
 
-**Effects**: The implementation in use changes to the one its metric ranks best.
+**Effects [human]**: The implementation in use changes to the one its metric ranks best.
 
 **Problem ids**:
 - [prob-best-alternative-unknown](#prob-best-alternative-unknown) (Best alternative unknown)
@@ -797,12 +797,12 @@
 
 **Authoritative metric id**: [metric-intent-owner-value-efficiency](#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
 
-**Delegates to**:
+**Delegates to [human]**:
 - [esoi-structure](#esoi-structure) (Evolvable structure)
 - [esoi-runtime](#esoi-runtime) (Adaptable operation)
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
 
-**Change driver**: ML task accuracy
+**Change driver [human]**: ML task accuracy
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
@@ -1097,15 +1097,15 @@
 
 <!-- esoi-base: name=69ceda95 purpose=61c380c0 record=fc993df2 limitations=9d2e39f1 cascading_conditionals=23f25ecd expiration=702e376a solution_ids=2d995142 parent_metric_ids=954550da cascading_conditionals_instruction=d6de6e82 cascading_conditionals_rating=0e6b8af6 cascading_conditionals_pass=a9549e45 cascading_conditionals_when=be32b227 -->
 
-**Name**: Intent owner value efficiency
+**Name [human]**: Intent owner value efficiency
 
-**Purpose**: Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+**Purpose [human]**: Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 
-**Record**: The average normalized increase in intent fulfilment divided by the normalized resources spent by the intent owner, over all intent owners evaluated (each intent owner represented as average of multiple intents where applicable).
+**Record [human]**: The average normalized increase in intent fulfilment divided by the normalized resources spent by the intent owner, over all intent owners evaluated (each intent owner represented as average of multiple intents where applicable).
 
-**Limitations**: Value and contribution are estimates, so the metric inherits the judgement of whoever estimates them. A simulated owner contributes differently from a person. Value that arrives after the measured period is not seen.
+**Limitations [human]**: Value and contribution are estimates, so the metric inherits the judgement of whoever estimates them. A simulated owner contributes differently from a person. Value that arrives after the measured period is not seen.
 
-**Cascading conditionals**:
+**Cascading conditionals [human]**:
 - idea [kind=idea | scale=specification-quality | tier=1]
   - **Instruction**: Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely the implementation would let an intent owner's contributions fulfill as much of their intent as possible for the resources they spend, and how likely it would resolve each problem and bring about each ideal connected to the solution. Each answer is a level from Absent to Full.
   - **Pass**: Every answer is Sound or Full.
@@ -1134,7 +1134,7 @@
   - **Rating**: Intent fulfilment is the intent owner's estimate, from none to complete, of how far the intent's ideals are reached. Resources are the owner's own time and attention. Both are normalized against the same owner's estimates for the best available baseline.
   - **When**: After seven people pass.
 
-**Expiration**: Results expire when the structure's standard changes how an intent owner contributes or how solutions are optimized; a tier's result otherwise stands.
+**Expiration [human]**: Results expire when the structure's standard changes how an intent owner contributes or how solutions are optimized; a tier's result otherwise stands.
 
 **Solution ids**:
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)

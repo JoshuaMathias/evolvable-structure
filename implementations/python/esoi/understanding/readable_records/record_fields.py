@@ -53,6 +53,15 @@ NESTED = re.compile(r"^\s+[-*+]\s+\*\*([^*]+?)\s*:?\*\*\s*:?\s*(.*)$")   # an ed
 Resolver = Callable[[str, str], Optional[str]]   # (id, solution id for a short implementation key) -> link target or None
 
 
+HUMAN_MARK = "[human]"   # written inside the bold label of a field a person wrote: ``**Name [human]**: text`` (the row's ``human_written_fields``)
+
+
+def strip_mark(label: str) -> str:
+    """A field label without the ``[human]`` marker; the marker is generated, never an edit, and never part of a field name."""
+    text = label.strip()
+    return text[: -len(HUMAN_MARK)].rstrip() if text.endswith(HUMAN_MARK) else text
+
+
 def label_of(column: str) -> str:
     """The name a field has on a page: its column with spaces."""
     text = column.replace("_", " ")

@@ -585,7 +585,7 @@ _Prompt: If specified, this ordered list is used when running the authoritative 
   - **Pass**: Sound or Full in all three areas.
   - **When**: Each time a specification is written or changed.
 - **review** (kind=idea, scale=specification-quality, tier=2, by=either)
-  - **Instruction**: A rater that did not write the specification rates it blind on the same scale.
+  - **Instruction**: A rater that did not write the specification rates it blind on the same scale, representing the intent owner's perspective: The rater is given the intent owner's previous feedback, which the knowledge of the relevant solutions holds, and context about the intent owner where possible.
   - **Pass**: Sound or Full in all three areas.
   - **When**: Only when improving the specification is the current task, or the specification is worth it as a foundation for other work expected.
 - **trial** (sample=full, real=yes, gate=all-pass, tier=3, by=either)

@@ -108,7 +108,7 @@ def parse(text: str, columns: Dict[str, List[str]], keys: Dict[str, str], edge_l
                 continue
             elif rf.LABEL.match(line) and len(line) - len(line.lstrip()) < 2:
                 found = rf.LABEL.match(line)
-                pending.append((found.group(1), found.group(2), [], number))
+                pending.append((rf.strip_mark(found.group(1)), found.group(2), [], number))
             elif pending:
                 pending[-1][2].append(line)
             elif line.strip():

@@ -104,6 +104,9 @@ def renamed_column_problems(name: str, header: Iterable[str], label: str) -> Lis
 REVIEW_COLUMN = "reviewed_by"
 #: The review mark every record file may carry (approved by the owner, 2026-11-10): who last reviewed the record and when, written
 #: `<who> <date>` (`a person 2026-11-10`, or `ai 2026-11-10` for a record the AI kept and no person has reviewed). Empty means a person's.
+#: Library metadata beside the review mark (not a template field): the ``;``-joined names of the columns of this row whose current text was
+#: last written by a person. Empty means every field is the AI's. ``esoi.structure.intent_registry.authorship`` keeps it true.
+HUMAN_COLUMN = "human_written_fields"
 REVIEW_FILES = ("intent.csv", "problems.csv", "ideals.csv", "solutions.csv", "implementations.csv", "metrics.csv")
 #: The column of an intent's record that names the solution standing for the whole intent (the overall solution); read by
 #: `overall_solution`. It is a link (`*_id`), so it needs no approval.
@@ -122,7 +125,7 @@ TECHNICAL_COLUMNS = {
     "problems.csv": {"name"},   # the short human label every generated page leads with (the sentence is long); S46 informs when it is missing
 }
 for review_file in REVIEW_FILES:
-    TECHNICAL_COLUMNS[review_file] = TECHNICAL_COLUMNS.get(review_file, set()) | {REVIEW_COLUMN}   # a mark of who reviewed, not specification text
+    TECHNICAL_COLUMNS[review_file] = TECHNICAL_COLUMNS.get(review_file, set()) | {REVIEW_COLUMN, HUMAN_COLUMN}   # marks of who reviewed and who wrote, not specification text
 
 
 ARCHIVED_COLUMN = "archived"
@@ -190,6 +193,19 @@ def unapproved_column_problems(name: str, header: Iterable[str], template: Templ
             "template in SKILL.md, only once they approve."
             for column in header
             if column not in allowed and column not in removed and not is_link_or_tracking(column)]
+
+
+def human_field_problems(header: Iterable[str], rows: Iterable[Dict[str, str]], key: str, label: str, template: Optional[Template] = None, entity: str = "") -> List[str]:
+    """R8 lines for each name in a row's ``human_written_fields`` that is not a column of its table (the id and the cell itself are not either)."""
+    columns = set(header) - {key, HUMAN_COLUMN}
+    if template is not None and entity:
+        columns |= set(edge_columns(template, entity))
+    out = []
+    for row in rows:
+        for name in [n.strip() for n in (row.get(HUMAN_COLUMN) or "").split(";") if n.strip()]:
+            if name not in columns:
+                out.append(f"R8 {label}: {row.get(key, '?')} lists `{name}` in {HUMAN_COLUMN}, which is not a column of this table (the names are the table's own columns, `;` between)")
+    return out
 
 
 def edge_columns(template: Template, entity: str) -> List[str]:
@@ -306,9 +322,11 @@ def check_headers(folder: Path, template: Template, interface_required: bool = T
                        " (run `esoi template sync`, then fill them)")
         bad += renamed_column_problems(name, header, f"{label or folder}/{name}")
         bad += unapproved_column_problems(name, header, template, f"{label or folder}/{name}", approved)
+        bad += human_field_problems(header, read_csv(path), key, f"{label or folder}/{name}", template, entity)
     intent_path = Path(folder) / "intent.csv"
     if intent_path.is_file():
         bad += unapproved_column_problems("intent.csv", read_header(intent_path), template, f"{label or folder}/intent.csv", approved)
+        bad += human_field_problems(read_header(intent_path), read_csv(intent_path), "intent_id", f"{label or folder}/intent.csv")
     return bad
 
 

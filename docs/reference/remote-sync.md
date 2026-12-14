@@ -34,11 +34,11 @@ text, and a list column (several ids) is a Python list.
 | Method | Contract |
 |---|---|
 | `columns(record_type) -> list[str]` | the columns the remote holds; every other column stays local and untouched |
-| `read() -> {"intent": {field: value}, "records": [{"remote_id", "type", "fields", "revision", "local_id"?, "author"?}, ...]}` | the remote copy now; `local_id` is the local id a record was created from (optional); `author` who last edited it (optional) |
-| `create(record_type, fields, local_id) -> remote_id` | make a record from a local one |
-| `update(remote_id, changed_fields, revision) -> None` | change only these fields; `revision` is the one read returned (None for a record created in this run); raise `RevisionChanged` when the record changed since |
+| `read() -> {"intent": {field: value}, "records": [{"remote_id", "type", "fields", "revision", "local_id"?, "author"?}, ...]}` | the remote copy now; `local_id` is the local id a record was created from (optional); `author` who last edited it (optional); `authors` (optional) is `{field: "person" \| "ai"}`, the source of each field's text there: a pull lists a person's fields in the local `human_written_fields` column and clears an AI's (the intent dict may carry `"authors"` too) |
+| `create(record_type, fields, local_id[, authors]) -> remote_id` | make a record from a local one; `authors` is `{field: "person" \| "ai"}` from the row's `human_written_fields`, passed as a keyword only when the method declares it (or `**kwargs`): map it to the other system's person or AI source |
+| `update(remote_id, changed_fields, revision[, authors]) -> None` | change only these fields (with `authors` as above); `revision` is the one read returned (None for a record created in this run); raise `RevisionChanged` when the record changed since |
 | `remove(remote_id) -> None` | delete a record (called only with `--delete`) |
-| `update_intent(changed_fields) -> None` | change the intent's own fields |
+| `update_intent(changed_fields[, authors]) -> None` | change the intent's own fields |
 | `derived_columns(record_type) -> list[str]` (optional) | columns the remote computes: pulled, never pushed |
 
 `MemoryAdapter` (tests) and `FolderAdapter` (one `remote.json` in a folder, factory `esoi.understanding.remote_copy_sync.remote_adapter:folder_adapter`

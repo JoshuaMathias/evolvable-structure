@@ -1,0 +1,84 @@
+"""Which fields of a record a person wrote: the one place that keeps the ``human_written_fields`` column true.
+
+The column (``records.HUMAN_COLUMN``, on every specification table) holds the ``;``-joined names of the columns of that row whose current text was last
+written by a person; empty means the AI wrote every field. It is library metadata, not a template field. Every writer goes through ``stamp``:
+
+* a person's write (``by == "person"``) adds each text field whose text changes;
+* an AI's write (any other ``by``) to a field the list holds is refused (``HumanFieldProtected``) unless the caller says ``replace_human``, in
+  which case the field leaves the list;
+* a link column (an id, a list of ids, a place) is never protected and never listed: links need no approval.
+
+Standard library only.
+"""
+from __future__ import annotations
+
+from typing import Dict, List, Mapping, Optional, Tuple
+
+from esoi.structure.intent_registry.records import HUMAN_COLUMN, REVIEW_COLUMN, is_link_or_tracking
+from esoi.structure.intent_registry.tables import SEP
+
+LINK_COLUMNS = frozenset({"implementations", "selected", "sub_intent", "implements", "knowledge", "interface_name", "tags", "dependencies", REVIEW_COLUMN, HUMAN_COLUMN})
+FLAG = "--replace-human"
+
+
+class HumanFieldProtected(ValueError):
+    """An AI write reached a field a person wrote; the message names the fields and the flag that replaces them."""
+
+
+def is_text(column: str) -> bool:
+    """Whether a column holds text that someone words (not an id, a link list or a mark)."""
+    return column not in LINK_COLUMNS and not is_link_or_tracking(column)
+
+
+def listed(cell: Optional[str]) -> List[str]:
+    """The field names a ``human_written_fields`` cell holds."""
+    return [n.strip() for n in (cell or "").split(SEP) if n.strip()]
+
+
+def stamp(row: Mapping[str, str], changes: Mapping[str, str], by: str, replace_human: bool = False, ident: str = "") -> Dict[str, str]:
+    """The ``human_written_fields`` cell to write along with ``changes`` to ``row`` (``{}`` when it stays as it is). Only a field whose text changes counts.
+    Raises ``HumanFieldProtected`` for an AI change to a listed field unless ``replace_human``."""
+    current = listed(row.get(HUMAN_COLUMN))
+    moved = [c for c, v in changes.items() if c != HUMAN_COLUMN and is_text(c) and (row.get(c) or "") != v]
+    if by == "person":
+        new = current + [c for c in moved if c not in current]
+    else:
+        hit = [c for c in moved if c in current]
+        if hit and not replace_human:
+            raise HumanFieldProtected(f"{ident or 'this record'}: {', '.join(hit)} {'was' if len(hit) == 1 else 'were'} written by a person; an AI write is refused. "
+                                      f"To replace it anyway pass {FLAG} (the field then counts as AI-written).")
+        new = [c for c in current if c not in hit]
+    return {HUMAN_COLUMN: SEP.join(new)} if new != current else {}
+
+
+def refused(row: Mapping[str, str], changes: Mapping[str, str], by: str) -> Tuple[str, ...]:
+    """The fields of ``changes`` an AI write may not touch (a person wrote them), for a caller that skips them instead of failing."""
+    if by == "person":
+        return ()
+    current = set(listed(row.get(HUMAN_COLUMN)))
+    return tuple(c for c, v in changes.items() if c in current and is_text(c) and (row.get(c) or "") != v)
+
+
+def stamp_remote(row: Mapping[str, str], changes: Mapping[str, str], authors: Mapping[str, str], by: str = "person") -> Tuple[Dict[str, str], Tuple[str, ...]]:
+    """For text pulled from a remote copy: ``(cell, skipped)``. ``authors`` is the remote's per-field source (``person`` or ``ai``); a field it does not
+    name takes ``by``. A person's field is added to the list, an AI's removed (the remote says the AI wrote what is there now). A field the list holds
+    that arrives with no author while ``by`` is not ``person`` is skipped (returned), not written."""
+    current = listed(row.get(HUMAN_COLUMN))
+    new, skipped = list(current), []
+    for column, text in changes.items():
+        if column == HUMAN_COLUMN or not is_text(column) or (row.get(column) or "") == text:
+            continue
+        who = authors.get(column) or by
+        if who == "person":
+            new += [column] if column not in new else []
+        elif column in new and not authors.get(column):
+            skipped.append(column)
+        elif column in new:
+            new.remove(column)
+    return ({HUMAN_COLUMN: SEP.join(new)} if new != current else {}), tuple(skipped)
+
+
+def authors_of(row: Mapping[str, str], columns) -> Dict[str, str]:
+    """``{column: "person" | "ai"}`` for ``columns`` of a row: what an adapter maps to the other system's person or AI source."""
+    mine = set(listed(row.get(HUMAN_COLUMN)))
+    return {c: ("person" if c in mine else "ai") for c in columns if is_text(c)}

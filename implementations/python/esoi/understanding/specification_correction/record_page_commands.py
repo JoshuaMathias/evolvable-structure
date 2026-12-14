@@ -15,9 +15,10 @@ import tempfile
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
-from esoi.structure.intent_registry import edges, intents, registry as registry_module
+from esoi.structure.intent_registry import authorship, edges, intents, registry as registry_module
 from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.records import HUMAN_COLUMN
 from esoi.structure.intent_registry.rowedit import KINDS, UnknownField, Located, locate, set_fields, valid_fields, write_changes
 from esoi.structure.intent_registry.tables import read_csv
 from esoi.understanding.readable_records import record_fields as rf
@@ -88,7 +89,7 @@ def findings(problems: Callable[[], List[str]], idents: List[str], say: Say) -> 
         say("  check: the record checks find nothing on it")
 
 
-def set_field(config: Config, ident: str, field: str, value: str, from_file: str, by: str, problems: Callable[[], List[str]], say: Say = print) -> int:
+def set_field(config: Config, ident: str, field: str, value: str, from_file: str, by: str, problems: Callable[[], List[str]], say: Say = print, replace_human: bool = False) -> int:
     found = locate(config, ident)
     if found is None:
         say(f"esoi: no record has the id {ident!r} (try `esoi spec find TEXT`)")
@@ -96,8 +97,8 @@ def set_field(config: Config, ident: str, field: str, value: str, from_file: str
     column = rf.column_of(field, list(found.header)) or field
     text = Path(from_file).read_text(encoding="utf-8").rstrip("\n") if from_file else value
     try:
-        _, done = set_fields(config, ident, {column: text}, by)
-    except UnknownField as exc:
+        _, done = set_fields(config, ident, {column: text}, by, replace_human)
+    except (UnknownField, authorship.HumanFieldProtected) as exc:
         say(f"esoi: {exc}")
         return 2
     for name, (old, new) in done.items():
@@ -109,14 +110,14 @@ def set_field(config: Config, ident: str, field: str, value: str, from_file: str
     return 0
 
 
-def edit_text(config: Config, ident: str, text: str, prefer: str, by: str, problems: Callable[[], List[str]], say: Say) -> int:
+def edit_text(config: Config, ident: str, text: str, prefer: str, by: str, problems: Callable[[], List[str]], say: Say, replace_human: bool = False) -> int:
     """Apply the fields a person changed in the ``show`` form of a record: only those whose text differs from what the record held when it was shown."""
     found = locate(config, ident)
     if found is None:
         say(f"esoi: no record has the id {ident!r}")
         return 1
     keys = {k: v[1] for k, v in KINDS.items()}
-    columns = {found.kind: [c for c in found.header if not edges.split_column(c)]}
+    columns = {found.kind: [c for c in found.header if not edges.split_column(c) and c != HUMAN_COLUMN]}
     template = load_for(config)
     parsed = [p for p in parse(text, columns, keys, sync.edge_links_of(template)) if p.heading == ident]
     if not parsed:
@@ -125,7 +126,7 @@ def edit_text(config: Config, ident: str, text: str, prefer: str, by: str, probl
     record = parsed[0]
     for line in record.problems:
         say(f"esoi: {line}")
-    names = [c for c in found.header if c != found.key and not edges.split_column(c)] + edges.columns_of(template, found.kind)
+    names = [c for c in found.header if c not in (found.key, HUMAN_COLUMN) and not edges.split_column(c)] + edges.columns_of(template, found.kind)
     names = list(dict.fromkeys(names + [c for c in found.header if edges.split_column(c)]))
     mine = {c: rf.norm(found.row.get(c, "")) for c in names}
     kmap = record_knowledge.load(config)
@@ -150,16 +151,20 @@ def edit_text(config: Config, ident: str, text: str, prefer: str, by: str, probl
             say(f"  {line}")
         changes = {c: v for c, v in changes.items() if c != "knowledge"}
     if changes:
-        write_changes(config, found, changes, by, "records edit")
+        try:
+            write_changes(config, found, changes, by, "records edit", replace_human)
+        except authorship.HumanFieldProtected as exc:
+            say(f"esoi: {exc}")
+            return 2
     for c in changes:
         say(f"{ident}: {rf.label_of(c)} changed in {found.path.relative_to(config.root)}")
     findings(problems, [ident], say)
     return 0
 
 
-def edit(config: Config, ident: str, file: str, prefer: str, by: str, problems: Callable[[], List[str]], say: Say = print) -> int:
+def edit(config: Config, ident: str, file: str, prefer: str, by: str, problems: Callable[[], List[str]], say: Say = print, replace_human: bool = False) -> int:
     if file:
-        return edit_text(config, ident, Path(file).read_text(encoding="utf-8"), prefer, by, problems, say)
+        return edit_text(config, ident, Path(file).read_text(encoding="utf-8"), prefer, by, problems, say, replace_human)
     doc = document(config, ident)
     if doc is None:
         say(f"esoi: no record has the id {ident!r} (try `esoi spec find TEXT`)")
@@ -174,7 +179,7 @@ def edit(config: Config, ident: str, file: str, prefer: str, by: str, problems: 
         if subprocess.run([*editor.split(), str(path)]).returncode != 0:
             say("esoi: the editor did not exit cleanly; nothing was changed")
             return 2
-        return edit_text(config, ident, path.read_text(encoding="utf-8"), prefer, by, problems, say)
+        return edit_text(config, ident, path.read_text(encoding="utf-8"), prefer, by, problems, say, replace_human)
 
 
 def pages(config: Config, check: bool, say: Say = print) -> int:
@@ -189,9 +194,9 @@ def pages(config: Config, check: bool, say: Say = print) -> int:
     return 1 if lines and check else 0
 
 
-def apply(config: Config, prefer: str, by: str, dry_run: bool, say: Say = print) -> int:
+def apply(config: Config, prefer: str, by: str, dry_run: bool, say: Say = print, replace_human: bool = False) -> int:
     """Write the changes a person made on the pages into the CSV files, then regenerate the pages; conflicts are listed and left unless ``prefer``."""
-    found = sync.sync(config, lambda: registry_module.load(config), "plan" if dry_run else "apply", prefer, by, say)
+    found = sync.sync(config, lambda: registry_module.load(config), "plan" if dry_run else "apply", prefer, by, say, replace_human)
     for plan in found:
         for ident, column, mine, theirs in plan.conflicts:
             say(f"conflict in {plan.rel} for {ident}, {rf.label_of(column)}:\n  records: {mine[:100]}\n  page:    {theirs[:100]}")

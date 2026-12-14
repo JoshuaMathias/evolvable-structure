@@ -1,6 +1,6 @@
 # Records of specification_writing
 
-*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
+*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
 **Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../RECORDS.md#understanding)
 
@@ -222,23 +222,23 @@
 
 ### metric-specification-quality
 
-<!-- esoi-base: name=d5d4eb8f purpose=b3f0292f record=e439558d limitations=606d9043 cascading_conditionals=6a1b5b28 expiration=a42bf60b solution_ids=78c76024 cascading_conditionals_instruction=db564d84 cascading_conditionals_rating=a4aeebff cascading_conditionals_pass=b7886a2f cascading_conditionals_when=0953d3a2 -->
+<!-- esoi-base: name=d5d4eb8f purpose=b3f0292f record=e439558d limitations=606d9043 cascading_conditionals=6a1b5b28 expiration=a42bf60b solution_ids=78c76024 cascading_conditionals_instruction=04487549 cascading_conditionals_rating=a4aeebff cascading_conditionals_pass=b7886a2f cascading_conditionals_when=0953d3a2 -->
 
-**Name**: Specification quality
+**Name [human]**: Specification quality
 
-**Purpose**: Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
+**Purpose [human]**: Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
 
-**Record**: The weighted average of the three ratings (half precision, half efficiency and clarity).
+**Record [human]**: The weighted average of the three ratings (half precision, half efficiency and clarity).
 
-**Limitations**: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
+**Limitations [human]**: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
 
-**Cascading conditionals**:
+**Cascading conditionals [human]**:
 - self-rating [kind=idea | scale=specification-quality | tier=1 | by=either]
   - **Instruction**: The writer rates the specification on the specification quality scale, with no blind rater. A whole intent is rated the same way, as all the specifications directly in the intent container; this is the most important measurement.
   - **Pass**: Sound or Full in all three areas.
   - **When**: Each time a specification is written or changed.
 - review [kind=idea | scale=specification-quality | tier=2 | by=either]
-  - **Instruction**: A rater that did not write the specification rates it blind on the same scale.
+  - **Instruction**: A rater that did not write the specification rates it blind on the same scale, representing the intent owner's perspective: The rater is given the intent owner's previous feedback, which the knowledge of the relevant solutions holds, and context about the intent owner where possible.
   - **Pass**: Sound or Full in all three areas.
   - **When**: Only when improving the specification is the current task, or the specification is worth it as a foundation for other work expected.
 - trial [sample=full | real=yes | gate=all-pass | tier=3 | by=either]
@@ -249,7 +249,7 @@
 - confirmation [sample=full | real=yes | tier=final | by=human]
   - **Instruction**: Human intent owner ratings with optional feedback, or direct confirmation, in which case their words or the prompt they were given is used to translate the confirmation into the rating values. The human or a project-specific policy may also define a non-human intent owner delegate for confirmation.
 
-**Expiration**: Per specification, when the language of its fields is changed.
+**Expiration [human]**: Per specification, when the language of its fields is changed.
 
 **Solution ids**:
 - [specification-writing](#specification-writing) (Specification writing)

@@ -76,7 +76,7 @@ def test_a_field_a_person_edits_is_applied_alone_and_the_page_is_regenerated(cfg
     assert any("not applied" in line for line in sync.problems_of(seen, after))
     sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
     now = (folder / "solutions.csv").read_text().splitlines()
-    assert sum(a != b for a, b in zip(before, now)) == 1
+    assert sum(a != b for a, b in zip(before[1:], now[1:])) == 1   # the header gains human_written_fields; one data row changes
     assert read_csv(folder / "solutions.csv")[0]["purpose"] == "Say hello aloud, in a warm voice."
     assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []
 
@@ -338,3 +338,33 @@ def test_a_knowledge_item_taken_off_the_page_is_unlinked_not_deleted(cfg):
     sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
     rows = {r["knowledge_id"]: r for r in read_csv(folder / "knowledge.csv")}
     assert rows["k-speak-1"]["solution_ids"] == "" and read_csv(folder / "solutions.csv")[0]["knowledge"] == "knowledge.csv: k-speak-2"
+
+
+def test_a_field_a_person_wrote_carries_the_human_marker_and_the_marker_is_never_an_edit(cfg):
+    folder, after = beside(cfg)
+    written(after)
+    assert f" {rf.HUMAN_MARK}**" not in page_of(after, folder).read_text(encoding="utf-8")
+    cell = read_csv(folder / "solutions.csv")[0]["purpose"]
+    edit_page(after, folder, f"**Purpose**: {cell}", "**Purpose**: Say hello.")
+    sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
+    assert read_csv(folder / "solutions.csv")[0]["human_written_fields"] == "purpose"
+    text = page_of(after, folder).read_text(encoding="utf-8")
+    assert "**Purpose [human]**: Say hello." in text and text.count(f" {rf.HUMAN_MARK}**") == 1
+    assert "Human written fields" not in text   # the column is metadata, not a field of the page
+    assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []   # reading the marked page back finds no edit
+    edit_page(after, folder, "**Purpose [human]**: Say hello.", "**Purpose**: Say hello.")   # removing the marker by hand is no edit either
+    assert sum(p.human for p in sync.plans(after, registry.load(after))) == 0
+    shown = commands.document(after, "speak-a-greeting")
+    assert "**Purpose [human]**: Say hello." in shown
+
+
+def test_an_ai_apply_over_a_persons_field_is_refused_unless_replace_human(cfg):
+    folder, after = beside(cfg)
+    rowedit.set_fields(after, "speak-a-greeting", {"purpose": "A person wrote this."}, by="person")
+    written(after)
+    edit_page(after, folder, "**Purpose [human]**: A person wrote this.", "**Purpose [human]**: An AI rewrote it.")
+    sync.sync(after, lambda: registry.load(after), "apply", by="ai", say=SAY)
+    assert read_csv(folder / "solutions.csv")[0]["purpose"] == "A person wrote this."
+    sync.sync(after, lambda: registry.load(after), "apply", by="ai", say=SAY, replace_human=True)
+    row = read_csv(folder / "solutions.csv")[0]
+    assert row["purpose"] == "An AI rewrote it." and "purpose" not in row["human_written_fields"].split(";")

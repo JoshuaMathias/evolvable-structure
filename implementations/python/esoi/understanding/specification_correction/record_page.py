@@ -20,8 +20,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from esoi.structure.intent_registry import edges, intents
+from esoi.structure.intent_registry import authorship, edges, intents
 from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.records import HUMAN_COLUMN
 from esoi.structure.intent_registry.rowedit import KINDS
 from esoi.structure.intent_registry.tables import read_csv, read_header
 from esoi.understanding.review_tracker import field_merge
@@ -33,7 +34,7 @@ BASE_MARK = "esoi-base"
 TITLES = {"intent": "Intent", "problem": "Problems", "ideal": "Ideals", "solution": "Solutions", "implementation": "Implementations", "metric": "Metrics"}
 INTRO = ("*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on "
          "GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the "
-         "kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes "
+         "kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes "
          "not yet applied. Lines that start with `>` are generated and are not read back.*")
 
 
@@ -70,7 +71,7 @@ def collect(config: Config) -> List[PageData]:
             path = folder / name
             rows = read_csv(path) if path.is_file() else []
             if rows:
-                page.header[kind] = read_header(path)
+                page.header[kind] = [c for c in read_header(path) if c != HUMAN_COLUMN]   # metadata: shown as a marker beside each field, never as a field
                 page.sections += [Section(kind, r.get(key, "").strip(), r) for r in rows if r.get(key, "").strip()]
         if page.sections:
             out.append(page)
@@ -175,11 +176,12 @@ def knowledge_items(section: Section, column: str, knowledge) -> Optional[List[D
 
 def field_block(page: PageData, index: Index, section: Section, column: str, key: str, links: Dict[str, List[str]]) -> List[str]:
     items = knowledge_items(section, column, index.knowledge)
+    label = rf.label_of(column) + (f" {rf.HUMAN_MARK}" if column in authorship.listed(section.row.get(HUMAN_COLUMN)) else "")
     if items is not None:
-        return [f"**{rf.label_of(column)}**:"] + record_knowledge.render(items) + [""]
+        return [f"**{label}**:"] + record_knowledge.render(items) + [""]
     lines = rf.render_lines(column, section.row.get(column, ""), key, section.row.get("solution_id", section.ident), index.resolver(page.folder), index.names,
                             edge_values(section, column, links))
-    return [f"**{rf.label_of(column)}**:" + (f" {lines[0]}" if lines[0] else "")] + lines[1:] + [""]
+    return [f"**{label}**:" + (f" {lines[0]}" if lines[0] else "")] + lines[1:] + [""]
 
 
 def record_lines(page: PageData, index: Index, section: Section, template, chosen: Dict[str, Any]) -> List[str]:

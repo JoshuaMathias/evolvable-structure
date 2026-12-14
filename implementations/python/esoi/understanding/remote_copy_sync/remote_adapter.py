@@ -17,16 +17,20 @@ list column (one that holds several ids) is a Python list at this interface; the
     The columns the remote holds for that type. Every other column of the local file stays local and untouched.
 ``read() -> {"intent": {field: value}, "records": [{"remote_id", "type", "fields", "revision", "local_id"?, "author"?}, ...]}``
     The remote copy now. ``local_id`` (optional) is the local id the record was created from, so a first sync with no state can match by it;
-    ``author`` (optional) says who last edited it; ``revision`` is any text that changes with each edit.
-``create(record_type, fields, local_id) -> remote_id``
-    Make a record from the local one; the adapter may keep ``local_id`` to return it on the next ``read``.
-``update(remote_id, changed_fields, revision) -> None``
-    Change only these fields. ``revision`` is the one ``read`` returned (None for a record created in this run); an adapter that finds the
+    ``author`` (optional) says who last edited it; ``revision`` is any text that changes with each edit. ``authors`` (optional) is
+    ``{field: "person" | "ai"}``, the source of each field's current text in the remote system; a pull marks a person's fields in the local row's
+    ``human_written_fields`` column and clears an AI's. The intent dict may carry the same under ``"authors"``.
+``create(record_type, fields, local_id[, authors]) -> remote_id``
+    Make a record from the local one; the adapter may keep ``local_id`` to return it on the next ``read``. ``authors`` (``{field: "person" | "ai"}``,
+    from the row's ``human_written_fields``) is passed as a keyword only when the method declares a parameter of that name (or ``**kwargs``): map it
+    to the other system's person or AI source.
+``update(remote_id, changed_fields, revision[, authors]) -> None``
+    Change only these fields, with ``authors`` for them as in ``create``. ``revision`` is the one ``read`` returned (None for a record created in this run); an adapter that finds the
     record changed since may raise ``RevisionChanged``, and the library skips that record and says so.
 ``remove(remote_id) -> None``
     Delete a record (the library calls it only with ``--delete``).
-``update_intent(changed_fields) -> None``
-    Change fields of the intent's own record.
+``update_intent(changed_fields[, authors]) -> None``
+    Change fields of the intent's own record (``authors`` as in ``create``).
 ``derived_columns(record_type) -> list[str]``   (optional)
     Columns the remote computes and shows read-only: they are pulled and never pushed.
 
@@ -66,18 +70,20 @@ class MemoryAdapter:
     def read(self) -> Dict[str, Any]:
         return {"intent": dict(self.intent), "records": [json.loads(json.dumps(r)) for r in self.records.values()]}
 
-    def create(self, record_type: str, fields: Dict[str, Any], local_id: str) -> str:
+    def create(self, record_type: str, fields: Dict[str, Any], local_id: str, authors: Optional[Dict[str, str]] = None) -> str:
         self.counter += 1
         remote_id = f"{self.prefix}{self.counter:04d}"
-        self.records[remote_id] = {"remote_id": remote_id, "type": record_type, "fields": dict(fields), "revision": "1", "local_id": local_id}
+        self.records[remote_id] = {"remote_id": remote_id, "type": record_type, "fields": dict(fields), "revision": "1", "local_id": local_id,
+                                   "authors": dict(authors or {})}
         self.saved()
         return remote_id
 
-    def update(self, remote_id: str, changed_fields: Dict[str, Any], revision: Optional[str]) -> None:
+    def update(self, remote_id: str, changed_fields: Dict[str, Any], revision: Optional[str], authors: Optional[Dict[str, str]] = None) -> None:
         record = self.records[remote_id]
         if revision is not None and revision != record["revision"]:
             raise RevisionChanged(remote_id)
         record["fields"].update(changed_fields)
+        record.setdefault("authors", {}).update(authors or {})
         record["revision"] = str(int(record["revision"]) + 1)
         self.saved()
 
@@ -85,14 +91,17 @@ class MemoryAdapter:
         self.records.pop(remote_id, None)
         self.saved()
 
-    def update_intent(self, changed_fields: Dict[str, Any]) -> None:
+    def update_intent(self, changed_fields: Dict[str, Any], authors: Optional[Dict[str, str]] = None) -> None:
         self.intent.update(changed_fields)
+        if authors:
+            self.intent.setdefault("authors", {}).update(authors)
         self.saved()
 
     def edit(self, remote_id: str, fields: Dict[str, Any], author: str = "a person") -> None:
         """What a person does on the remote side: change fields of a record (not part of the contract)."""
         record = self.records[remote_id]
         record["fields"].update(fields)
+        record.setdefault("authors", {}).update({f: "ai" if author == "ai" else "person" for f in fields})
         record["revision"] = str(int(record["revision"]) + 1)
         record["author"] = author
         self.saved()

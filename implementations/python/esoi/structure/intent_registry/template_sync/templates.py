@@ -26,7 +26,7 @@ from esoi.structure.intent_registry.template_sync import versioning
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry import records
 from esoi.structure.intent_registry import one_liner
-from esoi.structure.intent_registry.records import FILES, OVERALL_COLUMN, PARENT_COLUMNS, REVIEW_COLUMN
+from esoi.structure.intent_registry.records import FILES, OVERALL_COLUMN, HUMAN_COLUMN, PARENT_COLUMNS, REVIEW_COLUMN
 from esoi.structure.intent_registry.template_sync.template import (
     ENTITIES,
     apply_section,
@@ -121,7 +121,9 @@ def intent_layout_template(entities: Dict[str, Dict[str, object]]) -> str:
             f"| `{OVERALL_COLUMN}` | you | Optional: the id of the solution that stands for the whole intent (the overall solution, where an investigation no narrower solution holds is filed). "
             "Empty means its only solution, when it has exactly one. |",
             f"| `{REVIEW_COLUMN}` | you | Optional, on every record file: who last reviewed the record and when, `<who> <date>` (`ai <date>` for a record the AI kept and no "
-            "person reviewed). Empty means a person's. Not a question of the template: a mark beside it. |", ""]
+            "person reviewed). Empty means a person's. Not a question of the template: a mark beside it. |",
+            f"| `{HUMAN_COLUMN}` | library | Optional, on every record file: the `;`-joined column names of the row whose current text a person wrote. Empty means the AI wrote "
+            "every field. Written by the tools (`esoi records set --by person`, `esoi records apply`); an AI write to a listed field is refused unless `--replace-human`. Not a question of the template. |", ""]
     if "what_it_is_not" in meta:
         out += ["## What it is not", "", str(meta["what_it_is_not"]), ""]
     out += ["## The link from the parent", "",
@@ -375,9 +377,9 @@ def record_headers(rows: List[Dict[str, str]]) -> Dict[str, str]:
         cols = [key] + (["name"] if entity == "problem" else []) + fields + LINKS[entity] + PARENT_CELLS[entity]
         if entity == "implementation":
             cols = [key, "solution_id"] + fields + PARENT_CELLS[entity]
-        out[name] = ",".join(dict.fromkeys(cols + [REVIEW_COLUMN])) + "\n"
+        out[name] = ",".join(dict.fromkeys(cols + [REVIEW_COLUMN, HUMAN_COLUMN])) + "\n"
     intent_fields = [r["field_key"] for r in template.get("intent", []) if r["group"] in ("specify", "interface")]
-    out["intent.csv"] = ",".join(["intent_id"] + intent_fields + INTENT_COLUMNS[1:] + [REVIEW_COLUMN]) + "\n"
+    out["intent.csv"] = ",".join(["intent_id"] + intent_fields + INTENT_COLUMNS[1:] + [REVIEW_COLUMN, HUMAN_COLUMN]) + "\n"
     out["components.csv"] = "component_id,name,layer,path,role,solutions\n"
     out["waivers.csv"] = "rule,path,reason\n"
     out["metric_runs.csv"] = ",".join(RUN_TABLE_COLUMNS) + "\n"

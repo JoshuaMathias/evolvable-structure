@@ -80,7 +80,7 @@ def test_a_conflict_keeps_the_remote_text_by_default_and_reports_ours(cfg, remot
     result = sync(cfg, remote)
     assert problem(cfg)["description"] == "Theirs." and result.conflicts[0][:2] == ("greeting-by-hand", "description")
     assert "Ours." in (cfg.root / remote_sync.CONFLICTS_FILE).read_text()
-    rowedit.set_fields(cfg, "greeting-by-hand", {"description": "Ours again."})
+    rowedit.set_fields(cfg, "greeting-by-hand", {"description": "Ours again."}, by="person")
     remote.edit(rid, {"description": "Theirs again."})
     sync(cfg, remote, prefer="local")
     assert problem(cfg)["description"] == "Ours again." and remote.records[rid]["fields"]["description"] == "Ours again."
@@ -189,7 +189,7 @@ def test_an_edge_field_travels_as_a_dict_from_remote_id_to_text_and_comes_back_a
     remote.edit(sent["remote_id"], {"metric_ids_limitations": {remote_metric: "Cannot see tone."}})
     sync(cfg, remote)
     assert rowedit.locate(cfg, "project-structure").row["metric_ids_limitations"] == '{"%s": "Cannot see tone."}' % metric
-    rowedit.set_fields(cfg, "project-structure", {"metric_ids_limitations": '{"%s": "Ours."}' % metric})
+    rowedit.set_fields(cfg, "project-structure", {"metric_ids_limitations": '{"%s": "Ours."}' % metric}, by="person")
     sync(cfg, remote)
     assert remote.records[sent["remote_id"]]["fields"]["metric_ids_limitations"] == {remote_metric: "Ours."}
     assert sync(cfg, remote).lines == ["nothing differs"]
@@ -209,3 +209,16 @@ def test_a_cascading_conditional_s_text_fields_travel_as_a_dict_by_stage_name(cf
     sync(cfg, remote)
     assert rowedit.locate(cfg, "purpose-met").row["cascading_conditionals_instruction"] == '{"offline": "Run the free check."}'
     assert sync(cfg, remote).lines == ["nothing differs"]
+
+
+def test_the_per_field_author_reaches_the_adapter_and_comes_back_into_human_written_fields(cfg, remote):
+    rowedit.set_fields(cfg, "greeting-by-hand", {"description": "A person here."}, by="person")
+    sync(cfg, remote)
+    sent = remote_of(remote, "greeting-by-hand", cfg)
+    assert sent["authors"]["description"] == "person" and sent["authors"]["name"] == "ai"
+    remote.edit(sent["remote_id"], {"name": "Named there"}, author="a reviewer")
+    remote.edit(sent["remote_id"], {"description": "AI there."}, author="ai")
+    sync(cfg, remote)
+    row = problem(cfg)
+    assert row["name"] == "Named there" and row["description"] == "AI there."
+    assert row["human_written_fields"].split(";") == ["name"]

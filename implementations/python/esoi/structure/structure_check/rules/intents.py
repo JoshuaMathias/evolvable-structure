@@ -1,7 +1,7 @@
 """Rules about intents as containers: S28 and S29, S46 (a name is a name, not a handle), S48 and S49 (the role of a solution against its siblings). They apply only where the structure folder holds an ``intent.csv``.
 
 S28 the intent folders and the link from a sub-intent to the implementation it arises from, S29 ids across the tree
-and the solutions an implementation builds on. The record rules (R1 to R7, inside S26) check each record type.
+and the solutions an implementation builds on. The record rules (R1 to R8, inside S26) check each record type.
 """
 from __future__ import annotations
 

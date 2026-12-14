@@ -179,12 +179,12 @@ def run_record_pages(config, args: argparse.Namespace) -> int:
         if not args.field or not (args.value or args.from_file):
             print("esoi: records set needs ID FIELD VALUE (or --from-file FILE)", file=sys.stderr)
             return 2
-        return commands.set_field(config, args.target, args.field, args.value, args.from_file, args.by, problems)
+        return commands.set_field(config, args.target, args.field, args.value, args.from_file, args.by, problems, replace_human=args.replace_human)
     if args.action == "edit":
-        return commands.edit(config, args.target, args.file, args.prefer, args.by, problems)
+        return commands.edit(config, args.target, args.file, args.prefer, args.by, problems, replace_human=args.replace_human)
     if args.action == "pages":
         return commands.pages(config, args.check)
-    return commands.apply(config, args.prefer, args.by, args.dry_run)
+    return commands.apply(config, args.prefer, args.by, args.dry_run, replace_human=args.replace_human)
 
 
 def run_admit(config, args: argparse.Namespace) -> int:
@@ -280,6 +280,7 @@ records | | check, sync, move, find, show, change or edit records, and keep the 
     --file | default= | edit: read the changed document from this file instead of opening an editor
     --prefer | choices=page,records default= | edit, apply: when a field changed on the page and in the records, keep the page's or the records' text (default: leave it and list it)
     --by | choices=person,ai default=person | set, edit, apply: who made the change; written to the file's reviewed_by column when it has one
+    --replace-human | action=store_true | set, edit, apply with --by ai: replace a field a person wrote (listed in human_written_fields); without it such a write is refused
     --check | action=store_true | pages: list the pages that are out of date or hold unapplied edits, writing nothing
     --apply | action=store_true | place, gather: move the records (a dry run without it)
     --intent | default=None | sync: the intent whose folder receives new rows (default: the top intent)

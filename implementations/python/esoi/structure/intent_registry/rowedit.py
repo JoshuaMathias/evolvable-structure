@@ -14,9 +14,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry import authorship, intents
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.records import FILES, REVIEW_COLUMN
+from esoi.structure.intent_registry.records import FILES, HUMAN_COLUMN, REVIEW_COLUMN
 from esoi.structure.intent_registry.tables import SEP, ids, read_csv, read_header, write_csv
 
 Row = Dict[str, str]
@@ -82,7 +82,7 @@ def add_row(folder: Path, name: str, header_if_new: List[str], row: Row, after: 
 def valid_fields(found: Located, template=None) -> List[str]:
     """The fields of a record that may be set: every column of its file but the id, and (with the template) the edge columns of its link columns."""
     from esoi.structure.intent_registry import edges
-    columns = [c for c in found.header if c != found.key]
+    columns = [c for c in found.header if c not in (found.key, HUMAN_COLUMN)]
     if template is None:
         return columns
     return columns + [c for c in edges.columns_of(template, found.kind) if edges.split_column(c)[0] in found.header and c not in columns]
@@ -100,17 +100,19 @@ def review_mark(found: Located, by: str, today: Optional[datetime.date] = None) 
     return {REVIEW_COLUMN: f"{by} {(today or datetime.date.today()).isoformat()}"}
 
 
-def write_changes(config: Config, found: Located, changes: Dict[str, str], by: str = "", source: str = "records set") -> bool:
-    """Write ``changes`` to the row ``found`` (as it was before the change) with the review mark of ``by``. A person's change over existing text is also
+def write_changes(config: Config, found: Located, changes: Dict[str, str], by: str = "", source: str = "records set", replace_human: bool = False) -> bool:
+    """Write ``changes`` to the row ``found`` (as it was before the change) with the review mark of ``by`` and the ``human_written_fields`` list
+    kept true (``authorship.stamp``: a person's text fields are added; an AI write to one is refused unless ``replace_human``). A person's change over existing text is also
     recorded as a before and after pair (``corrections.csv``), so what the owner corrected is kept without anyone remembering to. Returns whether the file was written."""
-    wrote = edit_row(found.folder, found.name, found.key, found.ident, {**changes, **review_mark(found, by)})
+    marks = authorship.stamp(found.row, changes, by, replace_human, found.ident)
+    wrote = edit_row(found.folder, found.name, found.key, found.ident, {**changes, **review_mark(found, by), **marks})
     if wrote:
         from esoi.structure.intent_registry import corrections
         corrections.capture(config, found, changes, by, source)
     return wrote
 
 
-def set_fields(config: Config, ident: str, changes: Dict[str, object], by: str = "") -> Tuple[Located, Dict[str, Tuple[str, str]]]:
+def set_fields(config: Config, ident: str, changes: Dict[str, object], by: str = "", replace_human: bool = False) -> Tuple[Located, Dict[str, Tuple[str, str]]]:
     """Change fields of one record wherever its row lives. ``changes`` maps field to a text or a list (a ``;`` list in the cell). Returns the
     record and ``{field: (old, new)}`` of the cells that changed. Raises ``KeyError`` when no record has the id and ``UnknownField`` when a field is not one of its file's columns.
     ``by`` (``person`` or ``ai``) also writes the file's ``reviewed_by`` mark when the file has one."""
@@ -125,7 +127,7 @@ def set_fields(config: Config, ident: str, changes: Dict[str, object], by: str =
     new = {field: cell_of(value) for field, value in changes.items()}
     done = {field: (found.row.get(field, ""), text) for field, text in new.items() if found.row.get(field, "") != text}
     if done:
-        write_changes(config, found, new, by, "records set")
+        write_changes(config, found, new, by, "records set", replace_human)
     return found, done
 
 

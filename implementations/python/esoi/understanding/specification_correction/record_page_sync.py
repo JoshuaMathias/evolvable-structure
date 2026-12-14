@@ -19,8 +19,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 
-from esoi.structure.intent_registry import edges, intents
+from esoi.structure.intent_registry import authorship, edges, intents
 from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.records import HUMAN_COLUMN
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.rowedit import KINDS, Located, add_row, edit_row, new_id, write_changes
 from esoi.structure.intent_registry.specify_from_code import declarations
@@ -144,7 +145,7 @@ def compare(page: rp.PageData, expected: str, pages: List[rp.PageData], template
     return plan
 
 
-def apply_plan(config: Config, plan: PagePlan, pages: List[rp.PageData], template, by: str, say: Callable[[str], None]) -> int:
+def apply_plan(config: Config, plan: PagePlan, pages: List[rp.PageData], template, by: str, say: Callable[[str], None], replace_human: bool = False) -> int:
     """Write a plan's person edits and new records into the CSV files; returns the number of fields and records written."""
     count = 0
     where = {(s.kind, s.ident): s for s in plan.data.sections}
@@ -157,7 +158,12 @@ def apply_plan(config: Config, plan: PagePlan, pages: List[rp.PageData], templat
             for line in record_knowledge.change(config, ident, plan.data.folder, section.row, plan.knowledge[ident]):
                 say(f"  {line}")
             edits = {c: v for c, v in edits.items() if c != "knowledge"}
-        wrote = write_changes(config, located, edits, by, "records apply") if edits else False
+        try:
+            wrote = write_changes(config, located, edits, by, "records apply", replace_human) if edits else False
+        except authorship.HumanFieldProtected as exc:
+            plan.problems.append(f"{plan.rel}: {exc}")
+            say(f"  {exc}")
+            continue
         count += len(edits) if wrote else 0
         for column, cell in edits.items():
             say(f"  {ident}: {rf.label_of(column)} changed from the page")
@@ -171,6 +177,8 @@ def apply_plan(config: Config, plan: PagePlan, pages: List[rp.PageData], templat
         if kind == "implementation" and not row.get("solution_id"):
             plan.problems.append(f"{plan.rel} line {p.line}: a new implementation needs its Solution id")
             continue
+        if by == "person":   # a record a person wrote on the page: every text field it has is theirs
+            row[HUMAN_COLUMN] = ";".join(c for c in columns if c != key and row.get(c) and authorship.is_text(c))
         row[key] = new_id(kind, row, taken)
         taken.add(row[key])
         items = p.knowledge if kind == "solution" else None
@@ -207,7 +215,7 @@ def plans(config: Config, registry: Registry, prefer: str = "", results=None) ->
 
 
 def sync(config: Config, load: Callable[[], Registry], mode: str = "apply", prefer: str = "", by: str = "person",
-         say: Callable[[str], None] = print) -> List[PagePlan]:
+         say: Callable[[str], None] = print, replace_human: bool = False) -> List[PagePlan]:
     """``mode`` is ``plan`` (read only), ``apply`` (write a person's edits into the records, then regenerate) or ``write`` (regenerate the pages
     that hold no edit of a person; edits are listed and left). Returns the final plans."""
     with intents.session():
@@ -219,7 +227,7 @@ def sync(config: Config, load: Callable[[], Registry], mode: str = "apply", pref
         for plan in found:
             if plan.human:
                 say(f"{plan.data.path.relative_to(config.root)}:")
-                apply_plan(config, plan, pages, template, by, say)
+                apply_plan(config, plan, pages, template, by, say, replace_human)
                 if plan.conflicts:
                     held_back.setdefault(plan.data.folder, [])
                     blocked.add(plan.data.folder)
