@@ -145,20 +145,34 @@ def test_the_latest_stage_run_decides_between_the_implementations_that_reached_i
     s = stages()
     history = {"a": [offline("a", 10), row("a", 6, 10, "sample:10", 3)], "b": [offline("b", 10), row("b", 9, 10, "sample:10", 3)]}
     decision = stage_standings.decide(s, stage_standings.standings(s, history, TODAY, fresh))
-    assert (decision.winner, decision.stage, decision.pending) == ("b", 1, [])
+    assert (decision.winner, decision.stage, decision.kept) == ("b", 1, [])
 
 
-def test_one_that_led_at_a_shared_earlier_stage_stays_chosen_until_run_at_the_latest():
+def test_the_selected_one_that_led_at_a_shared_earlier_stage_is_kept_until_run_at_the_latest():
     s = stages()
     base = {"a": [offline("a", 7), row("a", 6, 10, "sample:10", 3)], "b": [offline("b", 7), row("b", 8, 10, "sample:10", 3)]}
     assert stage_standings.decide(s, stage_standings.standings(s, base, TODAY, fresh)).winner == "b"       # b leads the latest stage
-    held = stage_standings.decide(s, stage_standings.standings(s, {**base, "c": [offline("c", 10)]}, TODAY, fresh))
-    # c scored higher than b at offline, the stage they share, and has not been run at staged
-    assert held.winner == "c" and held.pending == ["c"] and held.leader == "b"
-    assert any("run it there" in n for n in held.notes)
+    history = stage_standings.standings(s, {**base, "c": [offline("c", 10)]}, TODAY, fresh)
+    # c scored higher than b at offline, the stage they share, and has not been run at staged: only the selected arm is kept for that
+    kept = stage_standings.decide(s, history, None, "c")
+    assert kept.winner == "c" and kept.kept == ["c"] and kept.leader == "b"
+    assert any("kept until measured at staged" in n for n in kept.notes)
+    other = stage_standings.decide(s, history, None, "a")                                          # a is selected: c is only a challenger
+    assert other.winner == "b" and other.kept == [] and other.challengers == ["c"] and other.challenger_stages == {"c": "offline"}
+    assert any("c leads b at offline and is not yet measured at staged" in n for n in other.notes)
     run = {**base, "c": [offline("c", 10), row("c", 3, 10, "sample:10", 3)]}                   # once run, its later score decides
-    settled = stage_standings.decide(s, stage_standings.standings(s, run, TODAY, fresh))
-    assert settled.winner == "b" and settled.pending == []
+    settled = stage_standings.decide(s, stage_standings.standings(s, run, TODAY, fresh), None, "c")
+    assert settled.winner == "b" and settled.kept == [] and settled.challengers == []
+
+
+def test_an_archived_selected_arm_is_not_kept_and_a_non_selected_early_lead_never_wins():
+    s = stages()
+    base = {"a": [offline("a", 7), row("a", 6, 10, "sample:10", 3)], "b": [offline("b", 7), row("b", 8, 10, "sample:10", 3)], "c": [offline("c", 10)]}
+    without_c = {k: v for k, v in base.items() if k != "c"}   # archived arms are removed from the history before the decision (``without_archived``)
+    decision = stage_standings.decide(s, stage_standings.standings(s, without_c, TODAY, fresh), None, "c")
+    assert decision.winner == "b" and decision.kept == [] and decision.challengers == []
+    unselected = stage_standings.decide(s, stage_standings.standings(s, base, TODAY, fresh), None, "")
+    assert unselected.winner == "b" and unselected.challengers == ["c"]
 
 
 def test_results_on_other_cases_are_not_compared():

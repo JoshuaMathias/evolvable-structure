@@ -100,7 +100,13 @@ the `esoi.toml` of the project that uses it (`[switching]` for every solution, `
 sufficient_tier = "staged"    # a stage name, a tier number ("2") or "final"
 ```
 
-Without it, the latest tier ever run decides, as before. With it, the best implementation is decided at that tier among the implementations that
+A metric may mark a default in its own list (`sufficient=yes` on one stage, for example `staged [sample=sample | real=yes | gate=competitive | sufficient=yes]`),
+checked where the list is read; the solutions that use the metric take it, and a `sufficient_tier` the end user states always overrides it. Without either, the latest tier ever
+run decides: the best implementation is the one with the highest unexpired result at the latest tier run. An implementation that leads at an earlier tier and has no result at the
+latest one does not replace it. For example, if the old implementation A passed tiers 1 to 4 and the new B beat it on tier 1 only, callers keep A, and `esoi cascade` and `esoi leaderboard`
+report B as the challenger ("B leads A at tier 1 and is not yet measured at tier 4") and name the tier worth running on it next. B replaces A once it is run at the later tier and leads
+there, or at once when a sufficient tier at or below tier 1 is stated. The one exception protects the selected implementation: when it scored higher than the leader at an earlier tier
+they share and has not itself been run at the latest tier, it is kept until measured at that tier (an archived implementation is never kept). With a stated tier, the best implementation is decided at that tier among the implementations that
 have a result there, even when a later tier has only been run on the selected one. A later tier's results still supersede when they exist for the same
 versions of the code (the same commit, `stage_standings.same_code`) of two or more of those implementations; results at a later tier on older code do not. A tier the cascade
 does not have is an error where the setting is read. `esoi cascade` says "decided at <tier>, the tier stated as sufficient for switching", and the
@@ -169,8 +175,8 @@ conditional's fields](../reference/cascading-conditional-fields.md) for `instruc
 `esoi cascade [SOLUTION]` shows, for every implementation, the result at each stage (a stage that was not run says so; it
 is never estimated), which implementation the cascade chooses, and the next stage worth running with the `esoi run` line
 that records it. Downstream users take the implementation with the highest result at the latest stage that has been run,
-unless another implementation scored higher at an earlier stage the two share and has not been run at the latest one: it
-stays chosen until it is. A result expires when the measured code or the cases changed, or when it is older than the
+unless the selected implementation scored higher at an earlier stage it shares with that leader and has not been run at the latest one: it
+is kept until measured there. Another implementation that merely led an earlier stage is reported as a challenger and chosen only once it is run at the latest stage. A result expires when the measured code or the cases changed, or when it is older than the
 stage allows; an expired result counts as not run. Rule S32 checks that the list can be read and S33 that `selected` is the
 implementation the cascade chooses.
 

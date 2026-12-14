@@ -112,6 +112,32 @@ def say_component(report: Report, comp: Component) -> int:
     return say_flags(report, comp)
 
 
+def cascade_challengers(config: Config, registry, comp: Component, stale) -> tuple:
+    """``(challenger arms, lines)`` from the cascade of the first metric of the component that has one: the arms that lead at an earlier tier and are not yet
+    measured at the latest tier run. The plain comparison does not flag them as replacing the selected arm: the cascade keeps the selected arm until they are."""
+    if registry is None or not comp.sel:
+        return set(), []
+    from esoi.optimization.leaderboard import cascade_stages
+    from esoi.optimization.leaderboard.cascade_report import challenger_lines
+    from esoi.optimization.leaderboard.stage_standings import decision_for
+    from esoi.optimization.leaderboard.switching_policy import sufficient_tier_for
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
+    from esoi.structure.intent_registry.registry import harness_arms
+    from esoi.structure.intent_registry.tables import ids
+    check = (lambda row: stale(config, comp.name, row, False)) if stale else (lambda row: stale_reason(config, comp.name, row, False))
+    for metric in registry.metrics:
+        arms = harness_arms(config, metric.get("command", ""))
+        if not arms or arms[0][0] != comp.name or ids(metric.get("measures_metric_ids", "")):
+            continue
+        stages, errors = cascade_stages.load_stages(config, metric)
+        if errors or len(stages) < 2:
+            continue
+        standing, decision = decision_for(config, comp.name, stages, comp.history, check, None, comp.sel,
+                                          sufficient=sufficient_tier_for(config, ids(metric.get("solution_ids", ""))))
+        return set(decision.challengers), challenger_lines(stages, standing, decision) if decision.challengers else []
+    return set(), []
+
+
 def say_flags(report: Report, comp: Component) -> int:
     """Print the rivals that are not comparable, the challengers and the stale rivals; returns how many count against a strict run."""
     config, say, strict, rows, sel = report.config, report.say, report.strict, comp.rows, comp.sel
@@ -124,7 +150,10 @@ def say_flags(report: Report, comp: Component) -> int:
     if declared is not None:   # the metric's stage says what lead a challenger needs: its decision replaces the plain comparison
         say(f"  why {declared.winner} stands: {declared.why}" if declared.winner == sel else f"  ! {declared.winner} should replace the selected {sel}: {declared.why}")
         flagged += int(declared.winner != sel)
-    for r in ([] if declared is not None else challengers(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy)):
+    waiting = cascade_challengers(config, report.registry, comp, report.stale)   # arms that lead an earlier tier and are not yet measured at the latest
+    for line in waiting[1]:
+        say(f"  ? {line}")
+    for r in ([] if declared is not None else [r for r in challengers(rows, sel, config.evaluation, comp.history, comp.per_case, comp.policy) if r["impl"] not in waiting[0]]):
         flagged += 1
         say(f"  ! {r['impl']} should replace the selected {sel}: decide whether to adopt it "
             "(update the solution's `selected` and the live default together)")

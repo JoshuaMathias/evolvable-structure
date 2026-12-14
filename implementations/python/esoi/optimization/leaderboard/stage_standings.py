@@ -158,25 +158,39 @@ class Decision:
     winner: str = ""
     stage: int = -1                  # the latest stage any counting result exists for
     leader: str = ""                 # the best result at that stage
-    pending: List[str] = field(default_factory=list)   # held in place until run at `stage`
+    kept: List[str] = field(default_factory=list)   # the selected arm, kept until it is measured at `stage` (it led an earlier stage the leader shares and has no result here)
     notes: List[str] = field(default_factory=list)
     why: str = ""                    # the short phrase saying why the winner stands, when the deciding stage declares a lead requirement
     required: bool = False           # the deciding stage declares a lead requirement, so a winner below the leader on the point estimate is meant
     contenders: List[str] = field(default_factory=list)   # arms whose lead the leader did not show, best first
     sufficient: str = ""             # the name of the stage the end user stated as sufficient for switching, when it decided (results at a later stage existed but did not decide)
+    challengers: List[str] = field(default_factory=list)   # arms that lead the leader at an earlier shared stage but have no result at `stage`, best first: reported, never chosen, until run there
+    challenger_stages: Dict[str, str] = field(default_factory=dict)   # for each challenger, the name of the earlier stage it leads at
 
 
-def held_in_place(counting: Dict[str, "Standing"], latest: int, leader: str) -> Dict[str, Row]:
-    """The arms with no result at the latest stage whose earlier shared stage beat the leader's: held in place until run there."""
-    held: Dict[str, Row] = {}
-    for impl, s in counting.items():
-        if latest in s.rows:
-            continue
-        shared = [i for i in s.rows if i < latest and i in counting[leader].rows
-                  and case_identity.comparable(s.rows[i], counting[leader].rows[i])]
-        if shared and ranking.higher(s.rows[max(shared)], counting[leader].rows[max(shared)]):
-            held[impl] = s.rows[max(shared)]
-    return held
+def led_earlier(counting: Dict[str, "Standing"], latest: int, leader: str, impl: str) -> Optional[Tuple[int, Row]]:
+    """``(stage index, result)`` of ``impl`` at the latest earlier stage it shares with ``leader`` (on the same cases) when it beats the leader's there, else ``None``.
+    An arm that has a result at ``latest`` is decided there, so it has none to show."""
+    s = counting.get(impl)
+    if s is None or impl == leader or latest in s.rows:
+        return None
+    shared = [i for i in s.rows if i < latest and i in counting[leader].rows and case_identity.comparable(s.rows[i], counting[leader].rows[i])]
+    return (max(shared), s.rows[max(shared)]) if shared and ranking.higher(s.rows[max(shared)], counting[leader].rows[max(shared)]) else None
+
+
+def kept_until_measured(counting: Dict[str, "Standing"], latest: int, leader: str, incumbent: str) -> Dict[str, Row]:
+    """``{incumbent: its earlier result}`` when the selected arm scored higher than the leader at an earlier stage they share and has not itself been run at the
+    latest stage: it is kept until it is measured there. Only the selected arm is kept so; an archived arm is not under consideration, so it is never in ``counting``."""
+    found = led_earlier(counting, latest, leader, incumbent) if incumbent else None
+    return {incumbent: found[1]} if found else {}
+
+
+def challengers_to_measure(counting: Dict[str, "Standing"], latest: int, leader: str, winner: str) -> Dict[str, int]:
+    """The arms, best earlier result first, that led the leader at an earlier shared stage and have no result at the latest one, apart from the arm chosen: not
+    chosen over it, reported as challengers whose next stage is worth running."""
+    found = {impl: hit for impl in counting if impl != winner and (hit := led_earlier(counting, latest, leader, impl)) is not None}
+    order = [r["impl"] for r in ranking.rank({impl: hit[1] for impl, hit in found.items()})] if found else []
+    return {impl: found[impl][0] for impl in order}
 
 
 def sufficient_stage(stages: List[Stage], wanted: str) -> Optional[int]:
@@ -198,6 +212,13 @@ def sufficient_stage(stages: List[Stage], wanted: str) -> Optional[int]:
         raise ValueError(f"sufficient_tier {text!r} is neither a stage nor a tier of this cascade; stages: "
                          + ", ".join(f"{s.name} (tier {tiers.label(t)})" for s, t in zip(stages, found) if t is not None and not s.unrun))
     return index
+
+
+def effective_sufficient(stages: List[Stage], wanted: str) -> Optional[int]:
+    """The index of the stage switching is decided at: the caller's stated ``sufficient_tier`` (``sufficient_stage``), else the stage the metric's own list marks
+    ``sufficient=yes``, else ``None`` (the latest stage run decides). A caller's statement always overrides the metric's default."""
+    stated = sufficient_stage(stages, wanted)
+    return stated if stated is not None else next((i for i, s in enumerate(stages) if s.sufficient), None)
 
 
 def superseded_by_higher(stages: List[Stage], counting: Dict[str, "Standing"], candidates: List[str], sufficient: int, latest: int) -> Tuple[List[str], List[str]]:
@@ -233,7 +254,7 @@ def decision_for(config, component: str, stages: List[Stage], history: Dict[str,
     circumstance of that name, read as whole runs and pooled the same way. A stage that ``requires`` other components reads their results from the
     same log, their rows judged by ``others_stale(component)`` (default: the staleness test of that component). ``incumbent`` is the selected arm.
     ``sufficient`` is the end user's ``sufficient_tier`` (a stage name or tier, see ``sufficient_stage``); an unknown one raises ``ValueError`` at once."""
-    sufficient_index = sufficient_stage(stages, sufficient)
+    sufficient_index = effective_sufficient(stages, sufficient)
     from esoi.optimization.leaderboard.archived import without_archived
     history = without_archived(config, history, component=component)   # an archived implementation is no longer under consideration
     standing = standings(stages, history, today, stale, config.evaluation)
@@ -295,8 +316,8 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
     if requirement.declared:
         choice = lead_requirement.choose(requirement, case_identity.comparable_with(at_latest, reference), leader, incumbent,
                                          part_rows(parts, requirement.part_names, latest))
-    held = held_in_place(counting, latest, leader)
-    winner = ranking.rank(held)[0]["impl"] if held else choice.winner
+    held = kept_until_measured(counting, latest, leader, incumbent)
+    winner = next(iter(held), choice.winner)
     if used:
         notes.append(f"decided at {stages[latest].name}, the tier stated as sufficient for switching, though {stages[highest].name} has results too")
         names = [impl for impl in ranking_order(at_latest, reference) if impl != winner]
@@ -305,10 +326,13 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
         if kept and kept[0] != winner and not held:
             winner = kept[0]
     if held:
-        notes.append(f"{', '.join(sorted(held))} scored higher than {leader} at an earlier stage and has not been run at "
-                     f"{stages[latest].name}; run it there to settle which is better")
+        notes.append(f"{winner} stays chosen, kept until measured at {stages[latest].name}: it scored higher than {leader} at an earlier stage and has not been run "
+                     f"at {stages[latest].name} (the tier worth running on it next)")
+    challengers = challengers_to_measure(counting, latest, leader, winner)
+    notes += [f"{impl} leads {leader} at {stages[at].name} and is not yet measured at {stages[latest].name}, so {winner} stays until it is; "
+              f"run it at {stages[latest].name} to settle which is better" for impl, at in challengers.items()]
     return Decision(winner, latest, leader, sorted(held), notes, "" if held else choice.why, requirement.declared, choice.contenders,
-                    stages[latest].name if used else "")
+                    stages[latest].name if used else "", list(challengers), {impl: stages[at].name for impl, at in challengers.items()})
 
 
 def ranking_order(at_latest: Dict[str, Row], reference: Row) -> List[str]:

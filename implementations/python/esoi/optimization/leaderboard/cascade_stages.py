@@ -27,6 +27,8 @@ the condition for moving on, joined by `` | ``::
 * ``lead``, ``lead-on``, ``tie-break``: what lead a challenger needs over the selected arm at this stage (``any`` by default, ``margin:<x>``,
   ``significant:<alpha>``), for the whole metric or for a named part, and how arms whose lead is not shown are told apart (``esoi.optimization.leaderboard.lead_requirement``).
   The stage the choice rests on (the latest run) decides which requirement applies.
+* ``sufficient``: ``yes`` on one stage makes it the metric's default sufficient tier: the best implementation is decided at that stage, as when an end user
+  states ``sufficient_tier``, unless the user states another (a caller's statement overrides it). Validated here, where the list is read.
 * ``max-age-days``: a result older than this has expired.
 * A conditional's own text, kept out of the bracket (safe for prose with ` > `, ` | ` or ``]`` in it, unlike a bracket key):
   ``instruction`` (what is done in this conditional), ``rating`` (optional: the definition of the rating or value this
@@ -97,7 +99,7 @@ from esoi.structure.intent_registry import edges as edge_fields
 SEPARATOR, PAIR_SEPARATOR = " > ", " | "
 PUBLIC_STAGE = "public"
 KEYS = ("sample", "real", "gate", "min-pass-rate", "max-age-days", "kind", "scale", "inherits", "lead", "lead-on", "tie-break", "requires",
-        "tier", "stop", "by")
+        "tier", "stop", "by", "sufficient")
 FINAL_TIER = "final"
 STOPS = ("failure", "failure-if-one", "never")   # or failures:N, stop after N failing cases
 STOP = re.compile(r"^(?:failure|failure-if-one|never|failures:[1-9]\d*)$")
@@ -134,6 +136,7 @@ class Stage:
     rating: str = ""               # optional: the rating or value this conditional produces, who rates and how, when `record` does not say it
     pass_text: str = ""            # the value required to move on, in words (the template's "pass" field; accompanies gate/floor, does not replace them)
     when: str = ""                 # only the condition under which the conditional is worth running
+    sufficient: bool = False       # the metric's default sufficient tier: switching to the best implementation is decided at this stage when the caller states none
 
     @property
     def inherited(self) -> bool:
@@ -197,6 +200,10 @@ def sequence_problems(stages: List[Stage]) -> List[str]:
     errors.extend(f"stage {b[0]} has a lower tier than {a[0]} before it; tiers never fall along the cascade" for a, b in zip(written, written[1:]) if b[1] < a[1])
     errors.extend(f"stage {s.name} stands for public evidence, which is not a tier; remove tier=" for s in stages if s.public and s.tier)
     errors.extend(f"stage {s.name} is tier=final but is not the last stage" for s in stages[:-1] if s.tier == FINAL_TIER)
+    marked = [s.name for s in stages if s.sufficient]
+    if len(marked) > 1:
+        errors.append(f"sufficient=yes is on {', '.join(marked)}; one stage at most is the default sufficient tier")
+    errors.extend(f"stage {s.name} is marked sufficient but is not a stage that produces results" for s in stages if s.sufficient and s.unrun)
     errors.extend(f"stage {s.name} has no gate or min-pass-rate, so nothing says when to move on to {stages[i + 1].name}"
                   for i, s in enumerate(stages[:-1]) if not s.gated and not s.unrun and not s.inherited)
     return errors
@@ -282,8 +289,11 @@ def build(name: str, values: Dict[str, str]) -> Tuple[Stage, List[str]]:
     if by and by not in PERFORMERS:
         problems.append(f"by={by} is not one of {', '.join(PERFORMERS)}")
         by = ""
-    return Stage(name, sample, real, gate, floor, age, kind, values.get("scale", ""), values.get("inherits", ""), required,
-                 tier, stop, by), problems
+    sufficient = values.get("sufficient", "")
+    if sufficient and sufficient != "yes":
+        problems.append(f"sufficient={sufficient} is not yes (it marks the stage that is sufficient for switching; leave it out elsewhere)")
+    stage = Stage(name, sample, real, gate, floor, age, kind, values.get("scale", ""), values.get("inherits", ""), required, tier, stop, by)
+    return dataclasses.replace(stage, sufficient=sufficient == "yes"), problems
 
 
 def parse_expiration(text: str) -> Tuple[Optional[int], str]:

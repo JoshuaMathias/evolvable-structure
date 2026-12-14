@@ -65,7 +65,24 @@ def report_standings(config, stages, standing, decision, chosen: str, say: Calla
     say(f"  chosen by the cascade: {decision.winner} ({deciding}; selected in the records: {chosen or 'none'})")
     if decision.why:
         say(f"  why it stands: {decision.why}")
+    for line in challenger_lines(stages, standing, decision):
+        say(f"  {line}")
     return int(bool(chosen and chosen != decision.winner))
+
+
+def challenger_lines(stages, standing, decision) -> List[str]:
+    """What the cascade says about the arms that lead at an earlier stage and are not yet measured at the latest one (``Decision.challengers``), and about the
+    selected arm kept until it is measured there, each naming the stage worth running next."""
+    out: List[str] = []
+    latest = stages[decision.stage].name if 0 <= decision.stage < len(stages) else ""
+    for impl in decision.kept:
+        out.append(f"{impl} is kept until measured at {latest}: it scored higher than {decision.leader} at an earlier stage; next worth running on it: {latest}")
+    for impl in decision.challengers:
+        index, why = next_stage(stages, standing[impl], standing.get(decision.winner))
+        nxt = f"{stages[index].name} ({why})" if index is not None else f"nothing ({why})"
+        out.append(f"challenger: {impl} leads {decision.leader} at {decision.challenger_stages.get(impl, 'an earlier stage')} and is not yet measured at "
+                   f"{latest}, so {decision.winner} stays chosen; next worth running on {impl}: {nxt}")
+    return out
 
 
 def report_next_stages(config, stages, standing, component: str, chosen: str, say: Callable[[str], None]) -> None:
