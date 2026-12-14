@@ -1,6 +1,6 @@
 # Structure Quality
 
-**Purpose:** Measure how well a project divides its work into solutions and parts, as one balanced number with the worst offenders named, before and after code exists.
+**Purpose:** Show those who shape a structure how well it divides its work, and where to improve it next.
 
 Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Structure Quality
 
@@ -8,7 +8,7 @@ Part of [ESOI library's structure tools](../README.md)
 
 ## Structure Quality (`structure-quality`)
 
-- Out of scope: Running the structural rules on each change; deciding whether a rule earns its place; the correctness of what any one part produces; deciding that a solution's purpose is worth having.
+- Out of scope: Whether any one part does its work correctly, and whether a solution's purpose is worth having. It's also not a gate: what it finds informs, and never blocks a change.
 - Delegates to: structure-check, structure-budget
 - Entry call: `esoi.run("structure-quality", 'docs')`
 - Selected implementation: Balanced static scorer (`balanced_static`)
@@ -22,29 +22,29 @@ Part of [ESOI library's structure tools](../README.md)
 | 1 | Balanced static scorer (`balanced_static`) | score 1.00 (49 of 49 cases) | free | selected |
 | 2 | File size only (`file_size_only`) | score 0.44 (10 of 49 cases) | free |  |
 
-**How it is scored:** Structure quality agreement. Whether the scorer agrees with labelled structural incidents and clean exemplars, and cannot be won by cutting files small: each case is a small project of a generic incident shape, and a comparison case needs the balanced real structure to score above the same project cut into tiny files.
+**How it is scored:** Structure quality agreement. Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be won by improving one quality at the expense of another.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Balanced static scorer | `structure-quality:balanced_static` | Scores how well a project divides its work into solutions and parts as one balanced number: seven dimensions read from the code and records without a model, each a share inside a budget (graded by how far over it a part goes for size, with imports of the project's shared kernel told apart from reach-ins), folded by a geometric mean within a dimension and a fixed weighted mean across them; stage two adds co-change mined from git history to the coupling dimension. | [`interface.py`](interface.py) | selected |
-| File size only | `structure-quality:file_size_only` | Scores how well a project divides its work into solutions and parts as one number from the size dimension alone: functions, modules, folders and depth inside their budgets, with nothing about coupling, copies, scope or behavior. | [`interface.py`](interface.py) |  |
-| Expert scoping review | `structure-quality:expert_review` | Scores how well a project divides its work into solutions and parts as one number from an expert model's judgement: it reads an outline of the project (units, files, sizes, imports) and scores each dimension with offenders in the same report shape; it needs a provider, costs a call per project and is run only with Joshua's approval. | [`interface.py`](interface.py) |  |
+| Balanced static scorer | `structure-quality:balanced_static` | The structure is read as it stands, without running it and without a model. Seven qualities of its division (scope, size, coupling, reuse, flow, public surface and kept behavior) are each scored against budgets fixed beforehand, graded by how far a part exceeds its budget, and folded into one number by weights fixed before any structure was scored, so that no single quality can win it. A second stage adds what the history of changes shows: parts that change together without declaring a connection. Each quality comes with its worst places named, and a quality that cannot be measured is reported as not measured, never as perfect. | [`interface.py`](interface.py) | selected |
+| File size only | `structure-quality:file_size_only` | The structure is read as it stands and scored on size alone: whether each part, and each group of parts, stays within a budget fixed beforehand. | [`interface.py`](interface.py) |  |
+| Expert scoping review | `structure-quality:expert_review` | An expert model reads an outline of the structure (its solutions, its parts, their sizes and what each depends on) and judges each quality of its division, naming the worst places in the same form as any other scorer. Each review is paid for, so it is run only with the approval of whoever pays, on a small staged sample first. | [`interface.py`](interface.py) |  |
 
 ## Metrics
 
-- Structure quality agreement (`metric-structure-quality-agreement`): Whether the scorer agrees with labelled structural incidents and clean exemplars, and cannot be won by cutting files small: each case is a small project of a generic incident shape, and a comparison case needs the balanced real structure to score above the same project cut into tiny files. (leader `balanced_static`, 49 of 49 cases)
-- Whether metric-structure-quality-agreement fits its solution (`metric-structure-quality-agreement-fit`): The intent owner's judgement of whether metric-structure-quality-agreement measures what its solution needs; its solution calls a model, so the skill's principle 4 checks its metric.
+- Structure quality agreement (`metric-structure-quality-agreement`): Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be won by improving one quality at the expense of another. (leader `balanced_static`, 49 of 49 cases)
+- Structure quality agreement fit (`metric-structure-quality-agreement-fit`): Ensures the metric of structure quality measures what its solution needs, as the intent owner judges it.
 
 ## Problems
 
-- Scope and modularity drift (`prob-scope-and-modularity-drift`): Code and records that were divided well when written lose their shape as people and AI add to them: a package tree reached about a thousand files in one folder, a solution list of 74 records held 33 functions over 150 lines, a merge left a family of arms that define no method of their solution's interface, a library came to name its one consumer, and the same due-date arithmetic was written out in six places. Linters that count lines or files catch part of it; the damage that costs most (a library coupled to its consumer, copies that drift, a refactor that removes behavior production uses) is spread across files and is seen when someone reads the whole.
+- Scope and modularity drift (`prob-scope-and-modularity-drift`): A structure that was divided well when it was made loses its shape as it is added to: parts take on more than one purpose, grow beyond what can be understood whole, repeat each other, and come to depend on one another's insides.
 
 ## Ideals
 
-- Well-divided work (`ideal-well-divided-work`): Each solution has one job, each part is small enough to read whole, and parts connect only through what they declare.
+- Well-divided work (`ideal-well-divided-work`): A structure serves change when each part has one purpose, is small enough to be understood whole, and connects to others only through what it declares. The qualities of a good division hold together: gaining one at the expense of another is not improvement.
 
 ## Where to go next
 

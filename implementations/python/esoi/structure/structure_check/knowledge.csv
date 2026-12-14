@@ -1,5 +1,6 @@
 knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
-k-structure-check-1,"Architecture tests and linters (import-linter, ArchUnit).",best guess,"the solution's knowledge field of structure-check, migrated 2026-11-08",structure-check,active,,2026-11-08,
-k-structure-check-2,plugin systems.,best guess,"the solution's knowledge field of structure-check, migrated 2026-11-08",structure-check,active,,2026-11-08,
-k-structure-check-3,the repository's numbered rules (esoi rules).,best guess,"the solution's knowledge field of structure-check, migrated 2026-11-08",structure-check,active,,2026-11-08,
-k-structure-check-4,"the leaderboard (reused, not copied).",best guess,"the solution's knowledge field of structure-check, migrated 2026-11-08",structure-check,active,,2026-11-08,
+k-structure-check-1,"A defect costs less to mend the sooner after its making it is found, so each change is verified when it is made.",evidence,"Boehm, Software Engineering Economics, 1981",structure-check,active,,2026-11-08,
+k-structure-check-2,"The intended form of a system is kept only when it is verified automatically and continually, since a written description of it is soon departed from.",perspective,"Fitness functions: Ford, Parsons and Kua, Building Evolutionary Architectures, 2017",structure-check,active,,2026-11-08,
+k-structure-check-3,"People act on automated reports only when nearly all of them are true and each says what to do, so nothing sound is reported and every report names its next action.",evidence,"Sadowski, Aftandilian, Eagle, Miller-Cushon and Jaspan, Lessons from Building Static Analysis Tools at Google, 2018",structure-check,active,,2026-11-08,
+k-structure-check-4,A visible departure left unrepaired invites the next one.,perspective,"Broken windows: Hunt and Thomas, The Pragmatic Programmer, 1999",structure-check,active,,2026-11-08,
+k-structure-check-5,"Specifications make clear how to improve and what the next highest priority improvement is without further instruction, so iteration can be automated.",assumption,Chosen by the author; principle 5 in the skill,structure-check,active,,2026-12-13,

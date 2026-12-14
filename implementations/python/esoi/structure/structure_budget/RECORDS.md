@@ -8,19 +8,21 @@
 
 ### prob-structure-costs-more-than-it-returns
 
-<!-- esoi-base: name=0a3c0fc0 description=491ca6b1 who_has_it=3d631347 significance=56a153ba impediment=5e1fec0a workarounds=e13dcbf5 solution_ids=4df95d9c ideal_ids=7c87f20e parent_problem_ids=1749fd6d -->
+<!-- esoi-base: name=0a3c0fc0 description=636f7a57 who_has_it=8bd60a63 significance=bd72156a impediment=13f9878d constraints=ef080287 workarounds=a7e154de solution_ids=4df95d9c ideal_ids=7c87f20e parent_problem_ids=db1e4c34 -->
 
 **Name**: Structure costs more than it returns
 
-**Description**: Every rule, record and check adds work to each change, and past a point contributors spend more time satisfying the structure than improving the code.
+**Description**: Every rule, specification and check adds work to each change, and past a point contributors spend more on satisfying the structure than the structure returns to them.
 
-**Who has it**: Contributors making small changes, and Joshua weighing the structure's value.
+**Who has it**: Contributors to an intent, and the intent owner who weighs what its structure is worth.
 
-**Significance**: Overbuilt structure gets bypassed, faked or abandoned, which loses its benefits entirely.
+**Significance**: On one extreme, structure grows until it is bypassed, satisfied in appearance only, or abandoned, and all its benefit is lost; on the other extreme, structure is kept so thin that each contribution starts over and what was learned is not retained.
 
-**Impediment**: The value of structure shows up later and spread out, while its cost is felt now on each change.
+**Impediment**: The return of structure arrives later and is spread across many, while its cost is paid now by whoever makes a change.
 
-**Workarounds**: Lightweight conventions, opt-in tooling, waivers.
+**Constraints**: Keep the cost of structure in proportion to the size and stakes of a change. Weigh each element of structure by what it returns within the timeframe currently prioritized. Remove what no longer returns its cost.
+
+**Workarounds**: Keeping conventions light, making structure optional, and granting exceptions case by case.
 
 **Solution ids**:
 - [structure-budget](#structure-budget) (Structure Budget)
@@ -29,50 +31,52 @@
 - [ideal-proportionate-structure](#ideal-proportionate-structure) (Proportionate structure)
 
 **Parent problem ids**:
-- [prob-others-cannot-adopt](../../understanding/the_standard/RECORDS.md#prob-others-cannot-adopt) (Others cannot adopt)
+- [prob-structure-reinvented](../../RECORDS.md#prob-structure-reinvented) (Structure reinvented)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-rules-unjustified
 
-<!-- esoi-base: name=bda3263b description=d80c424f who_has_it=48526a17 significance=0428ee1b impediment=f2f12544 workarounds=e9c39d6f solution_ids=4df95d9c ideal_ids=34264c19 parent_problem_ids=887459ad -->
+<!-- esoi-base: name=bda3263b description=8bf4b3d0 who_has_it=f4ea18c9 significance=4cba7d46 impediment=87f5a4ee constraints=f6d4fd8d workarounds=b2ea4ab4 solution_ids=4df95d9c ideal_ids=34264c19 parent_problem_ids=887459ad -->
 
 **Name**: Rules unjustified
 
-**Description**: A rule is kept in code with no record of the mistake that justified it or of what it has caught since, so whether it still earns its place, or why its limit has its value, cannot be told without asking its author.
+**Description**: A rule is kept with no account of the mistake that justified it or of what it has prevented since, so whether it still earns its place cannot be told.
 
-**Who has it**: Maintainers deciding whether to keep, change or drop a rule.
+**Who has it**: Those who decide whether to keep, change or remove a rule, and all who must satisfy it meanwhile.
 
-**Significance**: Rules multiply and each adds work to every change; a rule that has stopped catching mistakes is only cost, and one with an unexplained limit gets waived or copied.
+**Significance**: On one extreme, rules only accumulate, and each one that no longer prevents a mistake is pure cost on every change; on the other extreme, a rule whose reason is forgotten is removed or waived, and the mistake it prevented returns.
 
-**Impediment**: A rule is a function whose reason lives in its author's head, the ids carry no meaning, and what a rule catches is not logged.
+**Impediment**: The reason for a rule lives with whoever wrote it, and what a rule prevents is, by its own success, not seen.
 
-**Workarounds**: Comments in the rule code; the generated list of rules; review.
+**Constraints**: State with every rule the mistake it prevents. Keep evidence of what each rule still prevents. Make a rule that no longer prevents a mistake evident, so that removing it is a routine decision.
+
+**Workarounds**: Comments beside a rule, asking its author, and periodic review of all rules.
 
 **Solution ids**:
 - [structure-budget](#structure-budget) (Structure Budget)
 
 **Ideal ids**:
-- [ideal-rules-earn-their-place](#ideal-rules-earn-their-place) (Rules earn their place)
+- [ideal-rules-earn-their-place](#ideal-rules-earn-their-place) (Justified rules)
 
 **Parent problem ids**:
 - [prob-structure-costs-more-than-it-returns](#prob-structure-costs-more-than-it-returns) (Structure costs more than it returns)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Ideals
 
 ### ideal-proportionate-structure
 
-<!-- esoi-base: name=da048c5d principle=399aa46d state_description=e18589ae hints_of_measurement=695bf549 problem_ids=887459ad solution_ids=4df95d9c parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=da048c5d principle=385c49f3 state_description=3b3ed60b hints_of_measurement=48afdfc4 problem_ids=887459ad solution_ids=4df95d9c parent_ideal_ids=82e33341 -->
 
 **Name**: Proportionate structure
 
-**Principle**: The structure costs less than it returns, and a small change carries a small cost.
+**Principle**: Structure is worth what it returns beyond what it costs, for the purpose and niche it serves. A small change carries a small cost, and less structure is better wherever more would not return its cost.
 
-**State description**: Contributors find the structure helps them, small fixes stay small, and parts of the structure that stop paying are removed.
+**State description**: I walk around a building that is being raised. Scaffolding stands only against the wall where masons are working today; yesterday's wall is bare and finished. A mason hands up a single brick, and nobody stops to sign for it. At the corner, where an arch will carry the whole upper floor, the timber frame is thick, and three people check it before the keystone goes in. I ask the foreman about a brace leaning unused by the gate. He says it held the arch last month, and has it carried away while we talk. When I leave, I notice I have been looking at the building the whole time, not the scaffolding.
 
-**Hints of measurement**: The effort and time the structure adds to a change stays small next to what it catches.
+**Hints of measurement**: The resources that structure adds to a change stay proportionate to the size and stakes of the change and below what the structure returns, while the share of structure that is bypassed or satisfied in appearance only declines toward none.
 
 **Problem ids**:
 - [prob-structure-costs-more-than-it-returns](#prob-structure-costs-more-than-it-returns) (Structure costs more than it returns)
@@ -81,19 +85,19 @@
 - [structure-budget](#structure-budget) (Structure Budget)
 
 **Parent ideal ids**:
-- [ideal-adoptable-structure](../../RECORDS.md#ideal-adoptable-structure) (Consistent structure)
+- [ideal-adoptable-structure](../../RECORDS.md#ideal-adoptable-structure) (Ready foundation)
 
 ### ideal-rules-earn-their-place
 
-<!-- esoi-base: name=73888a98 principle=237af3af state_description=76695d8a hints_of_measurement=8898cf2e problem_ids=e224bda9 solution_ids=4df95d9c parent_ideal_ids=7c87f20e -->
+<!-- esoi-base: name=b0d467b4 principle=1138f2c1 state_description=a612daf2 hints_of_measurement=f8198de6 problem_ids=e224bda9 solution_ids=4df95d9c parent_ideal_ids=7c87f20e -->
 
-**Name**: Rules earn their place
+**Name**: Justified rules
 
-**Principle**: Every rule can say which mistake it prevents, and is removed when it stops catching any.
+**Principle**: A rule is a cost paid on every change, and what justifies it is the mistake it prevents. A rule whose mistake can no longer happen has finished its work.
 
-**State description**: Asking why a rule exists, or why its limit has its value, is answered from a record, and a rule that has caught nothing for a long time is listed for removal.
+**State description**: I drive a coast road where every sign makes sense to me. Below each one a small plate tells what happened here: the bend where a truck went over, the crossing where the fog gathers. I slow down gladly, because I know what I am being spared. Around the next headland I pass a bare post. The narrow tunnel it warned of was widened years ago, and someone took the sign down. There are few signs on this road, and I read every one of them.
 
-**Hints of measurement**: The share of rules with a recorded reason, and the share that caught something in the period.
+**Hints of measurement**: The share of rules that state the mistake they prevent approaches one, the share that have prevented a mistake within a meaningful period stays high, and the time a rule that prevents no mistake remains in force declines toward none.
 
 **Problem ids**:
 - [prob-rules-unjustified](#prob-rules-unjustified) (Rules unjustified)
@@ -108,38 +112,44 @@
 
 ### structure-budget
 
-<!-- esoi-base: name=f9762d60 description=5e788653 purpose=5390670d approach=20b41980 out_of_scope=767a64e6 measures_of_success=faeb910a milestones=8e46a3fb knowledge=c86270ed parameters=bd3ce633 inputs=b875305f outputs=788412ee effects=9f295f1d usage_notes=335c5862 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f delegates_to=a5ee610b change_driver=f0371d4d -->
+<!-- esoi-base: name=f9762d60 description=d16521bc purpose=e37f5baf approach=4e121617 application_question=12a3ea41 out_of_scope=3d99354f measures_of_success=9362e9a1 milestones=1126d68b knowledge=38aa1982 parameters=903ea500 inputs=8e1c7807 outputs=922a195b effects=903ea500 usage_notes=f1082bd1 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba delegates_to=a5ee610b change_driver=f0371d4d -->
 
 > Chosen now: [Written weighing rule](#structure-budgetwritten-weighing-rule) (it is the one selected).
 
 **Name**: Structure Budget
 
-**Description**: Keeps the structure from turning into overhead: a rule, record or sub-intent is admitted only with what it prevents, and what stops paying is pruned, by weighing what the structure costs each change against what it catches.
+**Description**: Structure is an implementation of a solution, with advantages and disadvantages like any other, and it is applied only where its advantages outweigh its disadvantages for the purpose at hand. Each element of structure (a rule, a specification, a sub-intent) is admitted with the reason it exists: the mistake it prevents or the opportunity it opens, weighed against what it costs every change within the timeframe currently prioritized. What it prevents is kept as evidence, so an element that has stopped returning its cost is evident and is removed as a routine decision. A structure therefore grows where it pays and shrinks where it does not, and those who contribute experience it as help and not as a toll.
 
-**Purpose**: Keep the structure's own cost in view: admit a rule, record or sub-intent only with what it prevents, and prune what stops paying.
+**Purpose**: Keep a structure worth more than it costs those who contribute to it.
 
-**Approach**: Admit a rule only with the mistake it prevents and evidence that it still catches something; weigh the effort the structure adds to each change against the real mistakes it catches, and remove what catches nothing.
+**Approach**: Admit each element of structure with the reason that justifies it, weigh what the structure costs each change against what it prevents, and remove what no longer returns its cost.
 
-**Out of scope**: Removing what still catches real mistakes; running the rules.
+**Application question**: How will you know that each element of your structure returns more than it costs?
 
-**Measures of success**: Small changes stay small and every rule has caught something real. Standing conditions: The effort the structure adds to a change is known; each rule has the mistake that justifies it; rules, records and checks that catch nothing are removed.
+**Out of scope**: Applying the structure's rules, or measuring the quality of what the structure holds. It's also not a limit on structure: where more structure returns its cost, more is admitted.
 
-**Milestones**: 1. Structure cost against catches: the time the check adds and the real violations it caught, recorded over a month.
+**Measures of success**: The value a structure returns to an intent for the resources it adds to each change.
+
+**Milestones**:
+1. Every rule of 1 intent's structure states the mistake that justifies it, and what the structure adds to a change is known.
+2. Over 30 consecutive changes to each of 3 diverse intents, what the structure prevented is worth more than what it added, as each intent's owner estimates, and every element that prevented no mistake has been removed or justified again.
+3. All of 7 humans who contribute to an intent indicate that its structure returns more than it costs them, and any element one of them found not worth its cost has been addressed and re-evaluated on the same person if available.
 
 **Knowledge**:
-- Principle 12 (minimalism) and the skill's difficulties. *(best guess; the solution's knowledge field of structure-budget, migrated 2026-11-08)* <!-- k-structure-budget-1 -->
-- developer-experience research. *(best guess; the solution's knowledge field of structure-budget, migrated 2026-11-08)* <!-- k-structure-budget-2 -->
-- the repository's numbered rules. *(best guess; the solution's knowledge field of structure-budget, migrated 2026-11-08)* <!-- k-structure-budget-3 -->
+- Rules and process beyond what a project's risk warrants cost more than they return, so the amount of structure is balanced against the risk at hand. *(theory; Boehm and Turner, Balancing Agility and Discipline, 2003)* <!-- k-structure-budget-1 -->
+- A rule whose reason is unknown should not be removed until the reason is found, so the reason is kept with the rule. *(perspective; Chesterton's fence: Chesterton, The Thing, 1929)* <!-- k-structure-budget-2 -->
+- A warning that fires often without consequence is soon ignored, so rules that prevent no mistake weaken the ones that do. *(evidence; Alert fatigue: Ancker et al., Effects of Workload, Work Complexity, and Repeated Alerts on Alert Fatigue in a Clinical Decision Support System, 2017)* <!-- k-structure-budget-3 -->
+- Structural solutions are applied only where the disadvantages of the particular structure don't outweigh the advantages for its purpose and niche. *(assumption; Chosen by the author; principle 9 in the skill)* <!-- k-structure-budget-4 -->
 
-**Parameters**: None yet.
+**Parameters**: None.
 
-**Inputs**: The check's history, time per check, files touched per change.
+**Inputs**: The structure's rules, and the exceptions granted to them.
 
-**Outputs**: A periodic report of cost against catches.
+**Outputs**: The count of rules and of exceptions the structure carries now.
 
-**Effects**: Proposes removals.
+**Effects**: None.
 
-**Usage notes**: Not built yet beyond the written weighing rule and the ratchet that shows how waivers, enabled rules and floors moved since a base commit.
+**Usage notes**: `esoi.run("structure-budget", ".")` returns the counts, and rule S39 of `esoi check` shows how exceptions and enabled rules moved since a base commit. Weigh a new element by docs/explanation/when-to-create-a-sub-intent.md before admitting it.
 
 **Problem ids**:
 - [prob-structure-costs-more-than-it-returns](#prob-structure-costs-more-than-it-returns) (Structure costs more than it returns)
@@ -147,10 +157,10 @@
 
 **Ideal ids**:
 - [ideal-proportionate-structure](#ideal-proportionate-structure) (Proportionate structure)
-- [ideal-rules-earn-their-place](#ideal-rules-earn-their-place) (Rules earn their place)
+- [ideal-rules-earn-their-place](#ideal-rules-earn-their-place) (Justified rules)
 
 **Metric ids**:
-- [metric-structure-cost-against-catches](#metric-structure-cost-against-catches) (Structure cost against catches)
+- [metric-structure-cost-against-catches](#metric-structure-cost-against-catches) (Structure return for cost)
 
 **Interface name**: StructureBudgeting
 
@@ -160,6 +170,8 @@
 
 **Selected**: [written-weighing-rule](#structure-budgetwritten-weighing-rule) (Written weighing rule)
 
+**Authoritative metric id**: [metric-structure-cost-against-catches](#metric-structure-cost-against-catches) (Structure return for cost)
+
 **Delegates to**:
 - [structure-check](../structure_check/RECORDS.md#structure-check) (Structure Check)
 
@@ -167,26 +179,28 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### structure-budget:written-weighing-rule
 
-<!-- esoi-base: solution_id=4df95d9c name=ee2a5862 description=fb7d00b9 advantages=6f546cfc disadvantages=13c0c9b6 artifacts=c694819d uses_solution_ids=a5ee610b -->
+<!-- esoi-base: solution_id=4df95d9c name=ee2a5862 description=6681191c advantages=fd663111 disadvantages=061dbd34 artifacts=6aebb3bf uses_solution_ids=a5ee610b -->
 
 **Solution id**: [structure-budget](#structure-budget) (Structure Budget)
 
 **Name**: Written weighing rule
 
-**Description**: Before adding a sub-intent, rule or record, weigh its build and upkeep cost against what comparing alternatives and defining it clearly would gain, counted to the next highest priority milestone (docs/explanation/when-to-create-a-sub-intent.md), and weigh it again at each milestone.
+**Description**: A written rule of judgement, applied by whoever proposes an element of structure: before a rule, a specification or a sub-intent is added, its cost to build and to keep is weighed against what it would prevent or open up before the next highest priority milestone, and it is weighed again at each milestone. A count of the rules and exceptions the structure carries, and how that count has moved, informs the judgement.
 
-**Advantages**: Costs nothing to adopt, works without code, and applies to any project. Selected because: it is the only arm built; weighing measured cost against catches needs a log of what each rule catches.
+**Advantages**: Because it is a judgement in words, it applies to any intent, technical or not, and costs nothing to begin. Because a person or an AI weighs each case, it accounts for value that no measurement captures.
 
-**Disadvantages**: Depends on people applying it; nothing measures the structure's cost automatically.
+**Disadvantages**: It depends on being remembered and applied honestly, at the moment when adding structure feels most justified. What the structure costs and prevents is estimated, never observed, so an element that stopped paying can stay unnoticed.
 
 **Artifacts**:
-- [implementations/python/esoi/structure/structure_budget/interface.py::WrittenWeighingRule](interface.py)
+- [implementations/python/esoi/structure/structure_budget/interface.py::WrittenWeighingRule](interface.py) | the entry that counts the rules and exceptions a structure carries
+- The explanation page when-to-create-a-sub-intent | the written rule of weighing
+- The explanation page extend-before-adding-a-solution | the test a new solution must pass
 
 **Uses solution ids**:
 - [structure-check](../structure_check/RECORDS.md#structure-check) (Structure Check)
@@ -195,17 +209,17 @@
 
 ### structure-budget:measured-cost-and-catches
 
-<!-- esoi-base: solution_id=4df95d9c name=3d0c5984 description=012c715f advantages=765ea384 disadvantages=1db366f6 -->
+<!-- esoi-base: solution_id=4df95d9c name=3d0c5984 description=2b6d6797 advantages=0f34fd7c disadvantages=1cc778c5 -->
 
 **Solution id**: [structure-budget](#structure-budget) (Structure Budget)
 
 **Name**: Measured cost and catches
 
-**Description**: A tool records the time the check adds and which rules, records and checks caught a real violation, and proposes removing those that catch nothing over a period.
+**Description**: What the structure adds to each change, in time and in work, is noted as changes are made, together with each mistake an element of structure prevented. Elements that prevented no mistake over a chosen period are proposed for removal, with the evidence, to the intent owner.
 
-**Advantages**: Makes the cost visible and pruning evidence-based.
+**Advantages**: Because cost and prevention are observed and not estimated, the decision to keep or remove an element rests on evidence, and an element that stopped paying cannot stay unnoticed. Because proposals arrive unasked, pruning does not wait for someone to remember it.
 
-**Disadvantages**: Needs tooling and a history of catches; not every project merits it.
+**Disadvantages**: It needs a history of what was prevented before it can say anything, and keeping that history itself adds to every change. A rule that deters a mistake from being attempted prevents it invisibly and would look idle. It measures what is countable, which is not all that structure returns.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -213,13 +227,38 @@
 
 ### metric-structure-cost-against-catches
 
-<!-- esoi-base: name=9dbd4ee4 purpose=fc186eab record=6c719ea5 solution_ids=4df95d9c parent_metric_ids=6954269e -->
+<!-- esoi-base: name=78af7e29 purpose=dd6210ab record=da1af214 limitations=f3048974 cascading_conditionals=2f788a5b expiration=e30ca70f solution_ids=4df95d9c parent_metric_ids=6954269e cascading_conditionals_instruction=bb671ffe cascading_conditionals_pass=295eb158 cascading_conditionals_when=cf21df2a -->
 
-**Name**: Structure cost against catches
+**Name**: Structure return for cost
 
-**Purpose**: Time and files the structure adds per change, against real violations it caught. No run measures it yet; the written weighing rule is applied by people.
+**Purpose**: Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 
-**Record**: The time and files the structure adds per change, against the real violations it caught, noted per period.
+**Record**: The estimated value of the mistakes a structure prevented divided by the normalized resources it added to the changes made over the same period, averaged over all intents evaluated.
+
+**Limitations**: What a prevented mistake would have cost is an estimate, so the metric inherits the judgement of whoever estimates it. A mistake that a rule deterred from being attempted is not seen. Returns of structure other than prevented mistakes, such as understanding, are not counted.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- form [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: A check with no cost that every rule of the structure states the mistake that justifies it, and that the rules and exceptions the structure carries are counted.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes.
+- one-intent [sample=sample:1 | real=yes | gate=all-pass | tier=3 | by=either]
+  - **Instruction**: Over thirty consecutive changes to one intent, what its structure added to each change and each mistake it prevented are noted, and the intent owner estimates what each prevented mistake would have cost.
+  - **Pass**: The value is above one: the structure returned more than it cost.
+  - **When**: After the form tier passes.
+- three-intents [sample=sample:3 | real=yes | gate=all-pass | tier=4 | by=either]
+  - **Instruction**: The same is done over thirty changes in each of three diverse intents, stopping at the first failure, and every element that prevented no mistake is removed or justified again.
+  - **Pass**: All are above one.
+  - **When**: After one intent passes.
+- seven-people [sample=sample:7 | real=yes | tier=final | by=human]
+  - **Instruction**: Seven people who contribute to an intent indicate whether its structure returns more than it costs them; any element one of them found not worth its cost is addressed and re-evaluated with the same person where available.
+  - **When**: After three intents pass.
+
+**Expiration**: Results expire when elements are added to or removed from the structure measured; a tier's result otherwise stands.
 
 **Solution ids**:
 - [structure-budget](#structure-budget) (Structure Budget)
@@ -229,4 +268,4 @@
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals, Command, Run policy ids.
+> Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.

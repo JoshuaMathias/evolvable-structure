@@ -8,85 +8,95 @@
 
 ### prob-structure-rules-decay
 
-<!-- esoi-base: name=02979502 description=9bef986d who_has_it=b6f36c4c significance=fbbefd75 impediment=7d58e36c workarounds=e133c900 solution_ids=d065091e ideal_ids=7e43951a parent_problem_ids=1749fd6d -->
+<!-- esoi-base: name=02979502 description=ecc95e9d who_has_it=716c7af3 significance=7692b5f2 impediment=e9509ee0 constraints=b37ab4be workarounds=6ebff1a2 solution_ids=a5ee610b ideal_ids=7e43951a parent_problem_ids=0b42a250 -->
 
 **Name**: Structure rules decay
 
-**Description**: Rules written in prose (where files go, which way imports point, what must be documented) are followed by whoever read them and broken by the next agent, and generated documents drift from what they describe.
+**Description**: The rules a structure depends on are followed by whoever knows them and broken by whoever comes next, and each departure goes unnoticed until others have built on it.
 
-**Who has it**: Maintainers and every agent working in the repository.
+**Who has it**: Intent owners, and all who contribute to or build on the structure.
 
-**Significance**: The structure only gives its benefits while it holds; a rule broken once is copied.
+**Significance**: On one extreme, a structure gives its benefits only while it holds, and a rule broken once is copied until the structure exists in name only; on the other extreme, rules are enforced so heavily that those who contribute work around them.
 
-**Impediment**: Agents start without memory, rules multiply, and a check that is slow or noisy gets skipped.
+**Impediment**: Those who contribute arrive without knowledge of the rules, AI most of all, rules multiply, and verification that is slow or often wrong is skipped.
 
-**Workarounds**: Linters, pre-commit hooks, architecture tests (import-linter, ArchUnit), code review.
+**Constraints**: Verify every rule on each change, at a cost small enough that verification is not skipped. Report each departure with where it is and the next action to take. Report only what departs. Let an intent choose which rules apply to it and add its own.
+
+**Workarounds**: Writing the rules down, review by someone who knows them, and periodic audits.
 
 **Solution ids**:
 - [structure-check](#structure-check) (Structure Check)
-- [the-standard](../../understanding/the_standard/RECORDS.md#the-standard) (The Standard)
 
 **Ideal ids**:
-- [ideal-self-evolving-structure](../../RECORDS.md#ideal-self-evolving-structure) (Self-evolving structure)
+- [ideal-self-evolving-structure](../../RECORDS.md#ideal-self-evolving-structure) (Self-sustaining progress)
 
 **Parent problem ids**:
-- [prob-others-cannot-adopt](../../understanding/the_standard/RECORDS.md#prob-others-cannot-adopt) (Others cannot adopt)
+- [prob-work-does-not-last](../../RECORDS.md#prob-work-does-not-last) (Short-lived work)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Solutions
 
 ### structure-check
 
-<!-- esoi-base: name=c86fc69a description=a5af4159 purpose=facc8a76 approach=a9dae1f2 out_of_scope=d5f0753a measures_of_success=150a938d milestones=b4baa822 knowledge=2bccebe9 parameters=cc844d6c inputs=daf5e970 outputs=2e0fa361 effects=e54da289 usage_notes=161113e7 problem_ids=ece9f64b ideal_ids=adaf6a29 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e delegates_to=bd0c89f3 change_driver=f0371d4d -->
+<!-- esoi-base: name=c86fc69a description=d0e609fc purpose=2cc91701 approach=7605f7ce application_question=44399a5a out_of_scope=820ca0a8 measures_of_success=41029b2e milestones=bd1f0b51 knowledge=b483e02c tags=28426f6a parameters=f6a66951 inputs=6e5ae616 outputs=796cd446 effects=bb6ce4bc usage_notes=4a7c7f2d problem_ids=ece9f64b ideal_ids=adaf6a29 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e delegates_to=bd0c89f3 change_driver=f0371d4d ideal_ids_limitations=cf3c41de metric_ids_limitations=b5a34da1 -->
 
 > Chosen now: [Rule script](#structure-checkrule-script) (it is the one selected). The metric's leader is `live_checker`.
 
 **Name**: Structure Check
 
-**Description**: Runs every structural rule on each change quickly enough that nobody skips it, reports each finding by rule and path with its next action, and keeps rule exceptions honest by reporting those that no longer apply. The rules are numbered modules written to one interface, each with the one-line statement of what it checks.
+**Description**: A structure gives its benefits only while it holds, and it holds only if a departure from it is noticed when it is made. Every rule of a structure is verified on each change, cheaply enough that verification is never skipped, and each departure is reported with where it is and the next action to take, so whoever made the change, human or AI, can mend it at once without further instruction. What is sound is never reported, so a report is always worth reading. An exception is granted in the open with its reason, and is reported once it no longer applies. Each rule is verified independently of the others, so an intent chooses which rules apply to it and adds its own.
 
-**Purpose**: Run every structural rule on each change and report each finding by rule and path with its next action, quickly enough that nobody skips it.
+**Purpose**: Keep a structure true to its own rules as it changes.
 
-**Approach**: Run every enabled rule against the tree, report findings by rule id and path with the next action, and flag any accepted exception that no longer applies. A rule is a numbered module written to one interface, shipped with the library and extended by plugins.
+**Approach**: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies.
 
-**Out of scope**: Deciding whether a rule earns its place; judging quality beyond the rules.
+**Application question**: How will a departure from your structure's rules be noticed when it is made?
 
-**Measures of success**: Every injected violation is reported by the right rule and path, a clean tree is never flagged, an exception that no longer applies is reported, and the run is fast enough that nobody skips it. Standing conditions: Any rule written to the rule interface runs and reports by rule and path; a repository can disable a rule or add its own; each rule catches a mistake that has happened.
+**Out of scope**: Whether a rule deserves to exist, and the quality of what the rules do not cover. It's also not the mending of what it reports; it gives whoever mends direction.
+
+**Measures of success**: The share of departures from a structure's rules that are reported with their next action when they are made, with nothing sound reported.
 
 **Milestones**:
-1. Violation detection: every injected violation is reported by the right rule and path. [met: 2026-10-26]
-2. Check dependability: a clean tree is never flagged and an exception that no longer applies is always reported, and all mutation cases pass. [met: 2026-10-26]
+1. Every kind of departure foreseen, injected one at a time into a sound sample structure, is reported under the right rule and place, and no sound sample is reported. [met: 2026-10-26]
+2. In 3 diverse real intents, over 30 consecutive changes each, every departure their owners later find was reported when it was made, and no report is judged false.
+3. All of 7 humans who contribute to an intent indicate that each report told them what to do next, and any report one of them found unclear or false has been addressed and re-evaluated on the same person if available.
 
 **Knowledge**:
-- Architecture tests and linters (import-linter, ArchUnit). *(best guess; the solution's knowledge field of structure-check, migrated 2026-11-08)* <!-- k-structure-check-1 -->
-- plugin systems. *(best guess; the solution's knowledge field of structure-check, migrated 2026-11-08)* <!-- k-structure-check-2 -->
-- the repository's numbered rules (esoi rules). *(best guess; the solution's knowledge field of structure-check, migrated 2026-11-08)* <!-- k-structure-check-3 -->
-- the leaderboard (reused, not copied). *(best guess; the solution's knowledge field of structure-check, migrated 2026-11-08)* <!-- k-structure-check-4 -->
+- A defect costs less to mend the sooner after its making it is found, so each change is verified when it is made. *(evidence; Boehm, Software Engineering Economics, 1981)* <!-- k-structure-check-1 -->
+- The intended form of a system is kept only when it is verified automatically and continually, since a written description of it is soon departed from. *(perspective; Fitness functions: Ford, Parsons and Kua, Building Evolutionary Architectures, 2017)* <!-- k-structure-check-2 -->
+- People act on automated reports only when nearly all of them are true and each says what to do, so nothing sound is reported and every report names its next action. *(evidence; Sadowski, Aftandilian, Eagle, Miller-Cushon and Jaspan, Lessons from Building Static Analysis Tools at Google, 2018)* <!-- k-structure-check-3 -->
+- A visible departure left unrepaired invites the next one. *(perspective; Broken windows: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-structure-check-4 -->
+- Specifications make clear how to improve and what the next highest priority improvement is without further instruction, so iteration can be automated. *(assumption; Chosen by the author; principle 5 in the skill)* <!-- k-structure-check-5 -->
 
-**Parameters**: Strict mode; the rule ids to disable; the plugins to load; per-rule settings such as the module size ceiling and the layers.
+**Tags**: [{"tag": "low-quality-code", "risk_ids": ["prob-structure-rules-decay"]}]
 
-**Inputs**: The repository, the registry, the results log, the waivers, the configuration.
+**Parameters**: Strict mode; the rules to disable; the plugins to load; the settings of individual rules.
 
-**Outputs**: A list of violations, each led by its rule id, and an exit code.
+**Inputs**: The project: its files, its specifications, its recorded results, its exceptions and its configuration.
 
-**Effects**: Blocks a commit or a test run that breaks a rule.
+**Outputs**: A list of findings, each led by its rule and place with the next action, and an exit code.
 
-**Usage notes**: Keep the runner free of any one rule: a new rule is a rule group written to the interface, never an edit to the runner. Add a rule when a mistake has happened twice; whether a rule stays is the business of the structure budget.
+**Effects**: Stops a commit or a test run that departs from a rule.
+
+**Usage notes**: `esoi check` runs every rule and `esoi rules` lists them. A new rule is a rule group written to the rule interface, never a change to the runner.
 
 **Problem ids**:
 - [prob-structure-rules-decay](#prob-structure-rules-decay) (Structure rules decay)
-- [prob-purposeless-oversized-code](../RECORDS.md#prob-purposeless-oversized-code) (Purposeless, oversized code)
-- [prob-measurements-untrusted](../../optimization/RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
+- [prob-purposeless-oversized-code](../RECORDS.md#prob-purposeless-oversized-code) (Purpose untraceable)
+- [prob-measurements-untrusted](../../optimization/RECORDS.md#prob-measurements-untrusted) (Results untrusted)
 - [prob-metric-measures-a-stand-in](../../optimization/RECORDS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 **Ideal ids**:
-- [ideal-self-evolving-structure](../../RECORDS.md#ideal-self-evolving-structure) (Self-evolving structure)
+- [ideal-self-evolving-structure](../../RECORDS.md#ideal-self-evolving-structure) (Self-sustaining progress)
+  - **Limitations**: Whether a reported departure is then mended without instruction is outside the measurement, which ends at the report.
 - [ideal-trustworthy-evidence](../../optimization/RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+  - **Limitations**: Trust in measured evidence as a whole is outside the measurement, which observes only departures from the rules that guard it.
 
 **Metric ids**:
 - [metric-violation-detection](#metric-violation-detection) (Violation detection)
 - [metric-check-dependability](#metric-check-dependability) (Check dependability)
+  - **Limitations**: It measures whether verification can be trusted and afforded on every change, not how many departures are found.
 
 **Interface name**: StructureChecking
 
@@ -107,26 +117,30 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### structure-check:rule-script
 
-<!-- esoi-base: solution_id=a5ee610b name=e60c4633 description=92ddd1b7 advantages=91610149 disadvantages=43535aa4 artifacts=77fbe1c1 uses_solution_ids=2cab3ffc -->
+<!-- esoi-base: solution_id=a5ee610b name=e60c4633 description=8f6406d4 advantages=9e33cd63 disadvantages=77b0dde9 artifacts=168f3feb uses_solution_ids=2cab3ffc -->
 
 **Solution id**: [structure-check](#structure-check) (Structure Check)
 
 **Name**: Rule script
 
-**Description**: `esoi check` runs every registered rule group, the numbered rule modules, over the tree, registry and results, with strict mode, disabled ids, plugins and waivers; each finding is led by its rule id and path and says its next action.
+**Description**: One runner applies every rule, each written as an independent numbered rule to a common interface, to the whole of an intent at once: its files, its specifications, its recorded results and its granted exceptions. Each finding is led by its rule and place and states the next action. Rules whose inputs have not changed since the last run are not run again, so the whole check stays quick enough to run on every change. An intent disables rules, sets their limits and adds rules of its own, and an exception that no longer applies is itself reported.
 
-**Advantages**: One runner for every rule, fast, runs before commit and in tests; a plugin adds a rule without touching it; enforced in code and named by id and path. Selected because: the only implementation built; its cases pin the behaviour any rival must keep
+**Advantages**: Because one runner sees the whole intent, a rule can compare specifications with what is built, which a tool that reads one file at a time cannot. Because each rule is independent and written to one interface, an intent adds or removes one without touching the others. Because findings name the next action, AI can mend what is reported without instruction.
 
-**Disadvantages**: A custom tool to maintain; the reason for a rule is not recorded beside it.
+**Disadvantages**: It is a tool of its own to maintain, and those who contribute must run it, since the tools they already use do not show its findings. A rule exists for it only once someone has written it in code.
 
 **Artifacts**:
-- [implementations/python/esoi/structure/structure_check/interface.py::RuleScript](interface.py)
+- [implementations/python/esoi/structure/structure_check/interface.py::RuleScript](interface.py) | the entry that runs every rule and returns the findings
+- [implementations/python/esoi/structure/structure_check/rules/](rules) | the rules, one module per group
+- $ esoi check | runs every rule on the project
+- $ esoi rules | lists the rules and what each verifies
+- The how-to page run-the-check-in-ci | how to run it on every change
 
 **Uses solution ids**:
 - [ownership-map](../ownership_map/RECORDS.md#ownership-map) (Ownership Map)
@@ -137,33 +151,33 @@
 
 ### structure-check:linter-plugins
 
-<!-- esoi-base: solution_id=a5ee610b name=ddb47053 description=8b65d8c6 advantages=d100f1bc disadvantages=8aff55b5 -->
+<!-- esoi-base: solution_id=a5ee610b name=ddb47053 description=71da8306 advantages=7deea122 disadvantages=f7208cb8 -->
 
 **Solution id**: [structure-check](#structure-check) (Structure Check)
 
 **Name**: Rules as linter plugins
 
-**Description**: Runs each rule as a plugin of a linter people already use, so violations show in the editor and in existing hooks.
+**Description**: Each rule is written as a plugin of a checking tool that those who contribute already run, so departures appear where they already look: beside the line as it is written, and in the verification they already have.
 
-**Advantages**: Reuses tools and editor integration that contributors already have.
+**Advantages**: Because findings appear in tools already in use, there is nothing new to learn or run, and a departure is seen at the moment it is typed.
 
-**Disadvantages**: A linter reads one file at a time, so rules that compare the records with the code across files do not fit.
+**Disadvantages**: Such tools read one file at a time, so a rule that compares a specification with what is built, or one part with another, cannot be expressed. Each tool reaches only the kind of file it was made for.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### structure-check:prose-rules
 
-<!-- esoi-base: solution_id=a5ee610b name=3d08c9f0 description=57f39b95 advantages=6bf0400a disadvantages=71a8a789 -->
+<!-- esoi-base: solution_id=a5ee610b name=3d08c9f0 description=edb694dd advantages=487eb7c4 disadvantages=cd218f54 -->
 
 **Solution id**: [structure-check](#structure-check) (Structure Check)
 
 **Name**: Rules in prose
 
-**Description**: The rules written in the standard document and followed by whoever read it, with code review as the check.
+**Description**: The rules are written in a document, and those who contribute are expected to read and follow them, with review by someone who knows the rules as the verification.
 
-**Advantages**: Costs nothing to write or change.
+**Advantages**: Because nothing is built, a rule costs nothing to state or change, and it can express what no tool can verify. It applies to any intent, technical or not.
 
-**Disadvantages**: Followed by whoever read them and broken by the next agent.
+**Disadvantages**: A rule is followed only by whoever read and remembered it, which an AI that begins without memory has not. A departure is found only when a reviewer notices it, by which time it may have been copied.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -171,13 +185,38 @@
 
 ### metric-violation-detection
 
-<!-- esoi-base: name=fd43eeb8 purpose=f914d096 record=f3821f8c solution_ids=a5ee610b command=eb9687c0 parent_metric_ids=087b8f57 run_policy_ids=a8083038 -->
+<!-- esoi-base: name=fd43eeb8 purpose=16e55237 record=f3d20a08 limitations=51a4a675 cascading_conditionals=d6a5905c expiration=79712f6d solution_ids=a5ee610b command=eb9687c0 parent_metric_ids=087b8f57 run_policy_ids=a8083038 cascading_conditionals_instruction=59931553 cascading_conditionals_pass=7ad8d2a8 cascading_conditionals_when=72c04b0a -->
 
 **Name**: Violation detection
 
-**Purpose**: Share of injected violations reported by the right rule and path. It does not show the mistake behind each rule or what each rule has caught since.
+**Purpose**: Ensures a departure from a structure's rules is noticed when it is made, with its next action, and that nothing sound is reported.
 
-**Record**: The share of injected violations reported by the right rule and path, per run of the mutation cases.
+**Record**: The share of departures from a structure's rules that are reported under the right rule and place, with each sound structure that is reported counting against the share.
+
+**Limitations**: At its first tiers it sees only the kinds of departure someone foresaw and injected, so how often real work departs in ways no rule names is not seen. It does not see whether a rule deserves to exist. A report that is right and unclear counts as right until people are asked.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- cases [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: A check with no cost that each foreseen departure, injected alone into a sound sample structure, is reported under the right rule and place, and that every sound sample passes unreported.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes.
+- one-intent [sample=sample:1 | real=yes | gate=all-pass | tier=3 | by=either]
+  - **Instruction**: One real intent is followed through thirty consecutive changes; its owner judges every report true or false, and a departure the owner finds later counts as missed.
+  - **Pass**: None missed and none false.
+  - **When**: After the cases tier passes.
+- three-intents [sample=sample:3 | real=yes | gate=all-pass | tier=4 | by=either]
+  - **Instruction**: Three diverse real intents are followed in the same way, stopping at the first failure.
+  - **Pass**: None missed and none false in all three.
+  - **When**: After one intent passes.
+- seven-people [sample=sample:7 | real=yes | tier=final | by=human]
+  - **Instruction**: Seven people who contribute to an intent indicate whether each report told them what to do next; any report one of them found unclear or false is addressed and re-evaluated with the same person where available.
+  - **When**: After three intents pass.
+
+**Expiration**: Results expire when a rule is added, removed or changed; a tier's result otherwise stands.
 
 **Solution ids**:
 - [structure-check](#structure-check) (Structure Check)
@@ -188,21 +227,33 @@
 - [metric-check-dependability](#metric-check-dependability) (Check dependability)
 
 **Run policy ids**:
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals.
-
 ### metric-check-dependability
 
-<!-- esoi-base: name=fc379935 purpose=c686f34b record=73329220 solution_ids=a5ee610b command=eb9687c0 parent_metric_ids=954550da run_policy_ids=a8083038 -->
+<!-- esoi-base: name=fc379935 purpose=ce724354 record=c8344114 limitations=d2ee6f24 cascading_conditionals=44430ddd expiration=79712f6d solution_ids=a5ee610b command=eb9687c0 parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=62d34341 cascading_conditionals_pass=35ba7e70 cascading_conditionals_when=9e9e930a -->
 
 **Name**: Check dependability
 
-**Purpose**: Whether a clean tree is never flagged, an exception that no longer applies is reported, and how long the check takes.
+**Purpose**: Ensures verification of a structure can be trusted and afforded on every change: what is sound is never reported, an exception that no longer applies is reported, and the time verification takes stays small.
 
-**Record**: Per run of the mutation cases: whether a clean tree is flagged, whether an unused exception is reported, and the check's run time.
+**Record**: The share of sound sample structures that pass unreported and of outdated exceptions that are reported, with the time verification takes on a large structure.
+
+**Limitations**: A sample structure is smaller and simpler than a real one, so both false reports and time can be worse in real work. It does not see how often verification is skipped.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- cases [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: A check with no cost that every sound sample structure passes unreported, that an exception which no longer applies is reported, and that a structure of hundreds of parts is verified within a fixed time, on a first run and on a repeated one.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes.
+
+**Expiration**: Results expire when a rule is added, removed or changed; a tier's result otherwise stands.
 
 **Solution ids**:
 - [structure-check](#structure-check) (Structure Check)
@@ -213,8 +264,6 @@
 - [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Application effort)
 
 **Run policy ids**:
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
-
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals.

@@ -1,6 +1,6 @@
 # Structure Budget
 
-**Purpose:** Keep the structure's own cost in view: admit a rule, record or sub-intent only with what it prevents, and prune what stops paying.
+**Purpose:** Keep a structure worth more than it costs those who contribute to it.
 
 Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Structure Budget
 
@@ -8,40 +8,40 @@ Part of [ESOI library's structure tools](../README.md)
 
 ## Structure Budget (`structure-budget`)
 
-- Out of scope: Removing what still catches real mistakes; running the rules.
+- Out of scope: Applying the structure's rules, or measuring the quality of what the structure holds. It's also not a limit on structure: where more structure returns its cost, more is admitted.
 - Delegates to: structure-check
 - Entry call: `esoi.run("structure-budget", '.')`
 - Selected implementation: Written weighing rule (`written-weighing-rule`)
-- Metric: Structure cost against catches
+- Metric: Structure return for cost
 - Implemented by: [`implementations/python/esoi/structure/structure_budget/interface.py`](interface.py)
 
 ### Top implementations of Structure Budget
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Structure cost against catches. Time and files the structure adds per change, against real violations it caught.
+**How it is scored:** Structure return for cost. Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Written weighing rule | `structure-budget:written-weighing-rule` | Before adding a sub-intent, rule or record, weigh its build and upkeep cost against what comparing alternatives and defining it clearly would gain, counted to the next highest priority milestone (docs/explanation/when-to-create-a-sub-intent.md), and weigh it again at each milestone. | [`interface.py`](interface.py) | selected |
-| Measured cost and catches | `structure-budget:measured-cost-and-catches` | A tool records the time the check adds and which rules, records and checks caught a real violation, and proposes removing those that catch nothing over a period. | no code yet |  |
+| Written weighing rule | `structure-budget:written-weighing-rule` | A written rule of judgement, applied by whoever proposes an element of structure: before a rule, a specification or a sub-intent is added, its cost to build and to keep is weighed against what it would prevent or open up before the next highest priority milestone, and it is weighed again at each milestone. A count of the rules and exceptions the structure carries, and how that count has moved, informs the judgement. | [`interface.py`](interface.py) | selected |
+| Measured cost and catches | `structure-budget:measured-cost-and-catches` | What the structure adds to each change, in time and in work, is noted as changes are made, together with each mistake an element of structure prevented. Elements that prevented no mistake over a chosen period are proposed for removal, with the evidence, to the intent owner. | no code yet |  |
 
 ## Metrics
 
-- Structure cost against catches (`metric-structure-cost-against-catches`): Time and files the structure adds per change, against real violations it caught. No run measures it yet; the written weighing rule is applied by people.
+- Structure return for cost (`metric-structure-cost-against-catches`): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 
 ## Problems
 
-- Structure costs more than it returns (`prob-structure-costs-more-than-it-returns`): Every rule, record and check adds work to each change, and past a point contributors spend more time satisfying the structure than improving the code.
-- Rules unjustified (`prob-rules-unjustified`): A rule is kept in code with no record of the mistake that justified it or of what it has caught since, so whether it still earns its place, or why its limit has its value, cannot be told without asking its author.
+- Structure costs more than it returns (`prob-structure-costs-more-than-it-returns`): Every rule, specification and check adds work to each change, and past a point contributors spend more on satisfying the structure than the structure returns to them.
+- Rules unjustified (`prob-rules-unjustified`): A rule is kept with no account of the mistake that justified it or of what it has prevented since, so whether it still earns its place cannot be told.
 
 ## Ideals
 
-- Proportionate structure (`ideal-proportionate-structure`): The structure costs less than it returns, and a small change carries a small cost.
-- Rules earn their place (`ideal-rules-earn-their-place`): Every rule can say which mistake it prevents, and is removed when it stops catching any.
+- Proportionate structure (`ideal-proportionate-structure`): Structure is worth what it returns beyond what it costs, for the purpose and niche it serves. A small change carries a small cost, and less structure is better wherever more would not return its cost.
+- Justified rules (`ideal-rules-earn-their-place`): A rule is a cost paid on every change, and what justifies it is the mistake it prevents. A rule whose mistake can no longer happen has finished its work.
 
 ## Where to go next
 

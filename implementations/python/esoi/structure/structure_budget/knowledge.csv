@@ -1,4 +1,5 @@
 knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
-k-structure-budget-1,Principle 12 (minimalism) and the skill's difficulties.,best guess,"the solution's knowledge field of structure-budget, migrated 2026-11-08",structure-budget,active,,2026-11-08,
-k-structure-budget-2,developer-experience research.,best guess,"the solution's knowledge field of structure-budget, migrated 2026-11-08",structure-budget,active,,2026-11-08,
-k-structure-budget-3,the repository's numbered rules.,best guess,"the solution's knowledge field of structure-budget, migrated 2026-11-08",structure-budget,active,,2026-11-08,
+k-structure-budget-1,"Rules and process beyond what a project's risk warrants cost more than they return, so the amount of structure is balanced against the risk at hand.",theory,"Boehm and Turner, Balancing Agility and Discipline, 2003",structure-budget,active,,2026-11-08,
+k-structure-budget-2,"A rule whose reason is unknown should not be removed until the reason is found, so the reason is kept with the rule.",perspective,"Chesterton's fence: Chesterton, The Thing, 1929",structure-budget,active,,2026-11-08,
+k-structure-budget-3,"A warning that fires often without consequence is soon ignored, so rules that prevent no mistake weaken the ones that do.",evidence,"Alert fatigue: Ancker et al., Effects of Workload, Work Complexity, and Repeated Alerts on Alert Fatigue in a Clinical Decision Support System, 2017",structure-budget,active,,2026-11-08,
+k-structure-budget-4,Structural solutions are applied only where the disadvantages of the particular structure don't outweigh the advantages for its purpose and niche.,assumption,Chosen by the author; principle 9 in the skill,structure-budget,active,,2026-12-13,
