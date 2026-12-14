@@ -36,7 +36,7 @@ made, and then:
 - a field only the specifications changed makes the page out of date, and it is regenerated;
 - a field changed on both sides is listed with both texts, and neither is touched until you choose.
 
-`esoi check` tells you when you have not applied an edit ("has changes a person made that are not applied to the records"), and when a page is out
+`esoi check` tells you when you have not applied an edit ("has changes a person made that are not applied to the specifications"), and when a page is out
 of date. `esoi check --write-docs` applies clean edits and regenerates the pages, and never overwrites an edit that has not been applied.
 
 For one field from a terminal there is `esoi specs set ID FIELD VALUE`, and `esoi specs edit ID` opens a specification in your editor.

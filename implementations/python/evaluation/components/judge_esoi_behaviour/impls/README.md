@@ -11,4 +11,4 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understand
 - Owning intent: [ESOI library's understanding tools](../../../../esoi/understanding/esoi_for_ai/esoi_behaviour_judge/README.md)
 - Repository: [top README](../../../../../../README.md)
 
-*Generated from the records of the intents that own these arms by `esoi readmes`. Edit those records, not this page.*
+*Generated from the specifications of the intents that own these arms by `esoi readmes`. Edit those specifications, not this page.*

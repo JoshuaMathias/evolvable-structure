@@ -10,6 +10,6 @@ intent template in the author's `SKILL.md`; the questions are his words. To chan
 | [solution-folder.md](solution-folder.md) | Keep a solution's records in the folder that holds its code (the standard is [records beside the code](../specs-beside-code.md)) |
 | [overall-solution-network.md](overall-solution-network.md) | Legacy two-level layout only: write a repository's overall solution network |
 | [repository-standard.md](repository-standard.md) | Start the standard for how your repository applies ESOI |
-| [review-sheet.md](review-sheet.md) | Lay the records out as a spreadsheet for review |
+| [review-sheet.md](review-sheet.md) | Lay the specifications out as a spreadsheet for review |
 | [metric-run-policy.md](metric-run-policy.md) | Record when your metrics are run, who approves the spend, and when a result is stale |
-| [spec-headers/](spec-headers/) | Start each record file with the right header row |
+| [spec-headers/](spec-headers/) | Start each specification file with the right header row |
