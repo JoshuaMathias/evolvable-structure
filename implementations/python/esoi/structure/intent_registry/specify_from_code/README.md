@@ -1,6 +1,6 @@
 # Specify from the Code
 
-**Purpose:** Keep the records of a solution and its alternatives in step with the code that declares them, and create a new solution in one command.
+**Purpose:** Spare those who specify an intent from restating what is already stated by what is built.
 
 Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's structure tools](../../README.md) > [Intent Registry](../README.md) > Specify from the Code
 
@@ -8,9 +8,9 @@ Part of [Intent Registry](../README.md)
 
 ## Specify from the Code (`specify-from-code`)
 
-- Out of scope: Writing the intent itself, and importing the code it reads.
+- Out of scope: The meaning of a specification: its problems, ideals, purposes and metrics are written, never derived. It's also not running or changing what it reads.
 - Entry call: `esoi.run("specify-from-code", '.')`
-- Selected implementation: Declarations read from the code, rows synced (`declarations-and-sync`)
+- Selected implementation: Declarations derived into specifications (`declarations-and-sync`)
 - Metric: Declaration sync
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../../__main__.py), [`implementations/python/esoi/command_table.py`](../../../command_table.py), [`implementations/python/esoi/structure/intent_registry/admit.py`](../admit.py), [`implementations/python/esoi/structure/intent_registry/specify_from_code/declarations.py`](declarations.py), [`implementations/python/esoi/structure/intent_registry/specify_from_code/interface.py`](interface.py), [`implementations/python/esoi/structure/intent_registry/specify_from_code/newsolution.py`](newsolution.py), [`implementations/python/esoi/structure/structure_check/rules/declarations.py`](../../structure_check/rules/declarations.py), [`implementations/python/evaluation/components/per_case.csv`](../../../../evaluation/components/per_case.csv) and 27 more
 
@@ -22,23 +22,23 @@ Part of [Intent Registry](../README.md)
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** Declaration sync. Measures whether what the code declares reaches the records, and whether a person's text survives.
+**How it is scored:** Declaration sync. Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Declarations read from the code, rows synced | `specify-from-code:declarations-and-sync` | The code declares a solution and its alternatives with decorators. The declarations are read without importing the code, what the records lack is reported (rule S30), and the missing rows are written with only what the code knows. One command writes the records, a code skeleton and an evaluation folder together for a new solution. | [`interface.py`](interface.py) | selected |
-| Records kept by hand | `specify-from-code:hand-kept-records` | A person adds the alternative to the code and writes its records separately; a check, if there is one, only reports the drift. | no code yet |  |
+| Declarations derived into specifications | `specify-from-code:declarations-and-sync` | What is built declares, in the place where it is defined, which solution it belongs to and which implementation it is. The declarations are read as text, without running what is built; whatever is declared and not yet specified is reported, and one command writes the missing specifications with only what the declarations state. A new solution begins the same way: one command writes its specification, the skeleton of its code with the declarations in place, and a place for its evaluation. | [`interface.py`](interface.py) | selected |
+| Specifications kept by hand | `specify-from-code:hand-kept-records` | Whoever adds or changes an implementation also writes the same facts into its specification, and a comparison of the two, where one exists, reports the difference for a person to resolve. | no code yet |  |
 
 ## Metrics
 
-- Declaration sync (`metric-declaration-sync`): Measures whether what the code declares reaches the records, and whether a person's text survives. (leader `live_declarations`, 14 of 14 cases)
+- Declaration sync (`metric-declaration-sync`): Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed. (leader `live_declarations`, 14 of 14 cases)
 
 ## Problems
 
-- Records copy the code (`prob-records-copy-the-code`): The records repeat what the code already says: which alternatives of a solution exist, the file each lives in, and an interface's signature. Each repeated fact is kept in step by hand, or by a check that only reports the drift, so adding an alternative means editing the code and several records, and the two drift apart.
+- Specification restates what is built (`prob-records-copy-the-code`): A specification repeats facts that what is built already states, such as which implementations exist and where each one is, and the two statements of one fact fall out of step.
 
 ## Where to go next
 

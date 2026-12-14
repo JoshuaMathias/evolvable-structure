@@ -1,6 +1,6 @@
 # Intent Registry
 
-**Purpose:** Record every problem, ideal, solution, implementation and metric of a project as linked records that people and checks both read, and that a person can change one field at a time.
+**Purpose:** Hold an intent's specifications as one source of truth for all who work on it.
 
 Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Intent Registry
 
@@ -8,12 +8,12 @@ Part of [ESOI library's structure tools](../README.md)
 
 ## Intent Registry (`intent-registry`)
 
-- Out of scope: Measured results; pages for readers.
+- Out of scope: What a specification says, and how well it says it; this solution holds specifications and their connections. It's also not the measured results of metrics, nor how specifications are displayed to a reader.
 - Delegates to: measurement-harness, readable-records
 - Entry call: `esoi.run("intent-registry", '.')`
-- Selected implementation: Records beside the code (`beside_code`)
-- Metric: Navigable records, Record completeness, Record editability
-- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/standards/naming.md`](../../../../../esoi/standards/naming.md), [`esoi/standards/no-em-dash.md`](../../../../../esoi/standards/no-em-dash.md), [`esoi/standards/restructure-by-structure-quality.md`](../../../../../esoi/standards/restructure-by-structure-quality.md) and 80 more
+- Selected implementation: Specifications beside the code (`beside_code`)
+- Metric: Specification navigability, Specification completeness, Specification editability
+- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/standards/naming.md`](../../../../../esoi/standards/naming.md), [`esoi/standards/no-em-dash.md`](../../../../../esoi/standards/no-em-dash.md), [`esoi/standards/restructure-by-structure-quality.md`](../../../../../esoi/standards/restructure-by-structure-quality.md) and 81 more
 
 ### Top implementations of Intent Registry
 
@@ -23,13 +23,13 @@ Part of [ESOI library's structure tools](../README.md)
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** Record completeness. Share of records with every template field filled and every link resolving both ways.
+**How it is scored:** Specification completeness. Ensures a gap in an intent's network of specifications (an unanswered field, a connection held from one end only, a specification that connects to nothing) is found, so the network stays whole.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
 
-- [Specify from the Code](specify_from_code/README.md) (solution with implementations): Keep the records of a solution and its alternatives in step with the code that declares them, and create a new solution in one command.
-- [Template Sync](template_sync/README.md) (solution with implementations): Derive the registry's fields from the intent template in the skill so the author's wording stays the single definition.
+- [Specify from the Code](specify_from_code/README.md) (solution with implementations): Spare those who specify an intent from restating what is already stated by what is built.
+- [Template Sync](template_sync/README.md) (solution with implementations): Keep every specification true to its author's templates as they evolve.
 
 ## Diagram
 
@@ -40,35 +40,35 @@ flowchart LR
     s0["Intent Registry<br/><i>intent-registry</i>"]
     s1["Specify from the Code<br/><i>specify-from-code</i>"]
     s2["Template Sync<br/><i>template-sync</i>"]
-    s1 -->|"Findings (rule S30), the rows written, and for a new solution the records, a code skeleton and an evaluation folder"| s0
-    s2 -->|"A committed field list per type"| s0
+    s1 -->|"What is declared and not yet specified, the specifications written, and for a new solution its specification, a skeleton of its code and a place for its evaluation"| s0
+    s2 -->|"The list of fields for each type of specification, as every tool reads it"| s0
 ```
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Records in the esoi folder | `intent-registry:esoi_folder` | Every record of the top intent in one CSV per type under the project's `esoi/` folder, edited by hand and read by the check, the tracker and the selection; a sub-intent is a folder of its own inside it. Any record file may carry a `reviewed_by` mark (who reviewed and when; empty is a person's, read by `records.review_marks`) and an intent may name its `overall_solution_id`. | [`interface.py`](interface.py) |  |
-| Records beside the code | `intent-registry:beside_code` | Each solution's records live once, in the folder that holds its code (the lowest folder that holds all of its implementations), next to that code; the folders are named in `[records] beside_code` in esoi.toml, the library reads them as part of the same tree, and each folder gets a generated README. The top intent stays in `esoi/` with its intent.csv; a sub-intent is a folder with its own intent.csv beside its code. `esoi records place` moves the records there. | [`interface.py`](interface.py) | selected |
-| Sheet as source | `intent-registry:sheet-as-source` | The Google Sheet holds the records and the repository pulls a copy. The general form of this arm is `remote-copy-sync:adapter_sync`, which keeps a remote copy in step through an adapter, so a sheet is one adapter of it. | no code yet |  |
-| One record found and changed by id | `intent-registry:edit_by_id` | `esoi records where ID` names the file, row and page section that hold any record of the intent tree (an intent id too); `show` writes it as a document; `set ID FIELD VALUE` changes one field and `edit ID` changes a record in an editor or from the document `show --out` wrote. One public row locator and one row writer (`rowedit.py`) serve these commands, `esoi select --promote` and `esoi admit`, so only the asked cell of a file changes, an unknown field is refused with the valid ones, the file's `reviewed_by` mark says who made the change, and the cheap record checks on the touched record are printed after the write. | no code yet |  |
+| Specifications in one central folder | `intent-registry:esoi_folder` | Every specification of an intent is kept in one folder set apart for the purpose, one table for each type of specification, with a sub-intent as a folder of its own inside it. What is built lives elsewhere and is referred to by its path. | [`interface.py`](interface.py) |  |
+| Specifications beside the code | `intent-registry:beside_code` | Each solution's specifications are kept once, in the folder that holds what is built from them: the lowest folder that contains all of the solution's implementations. The intent names which folders may hold specifications, and all of them are read as one network. A sub-intent is a folder that carries its own intent beside what it builds, so folders within folders show the hierarchy of intents as the work itself is organized. Each such folder gets a generated page that says what it is for. | [`interface.py`](interface.py) | selected |
+| Sheet as source | `intent-registry:sheet-as-source` | The specifications are kept where people already write together, such as a shared spreadsheet, and that copy is the source: the intent takes its specifications from there, and nothing is authored beside what is built. Keeping the two in step is the work of synchronizing a remote copy. | no code yet |  |
+| One specification found and changed by id | `intent-registry:edit_by_id` | Any specification of an intent, the intent itself included, is found by its id alone: one command says where it is kept, another shows it as a document, and another changes one field of it, or several from an edited document. One locator and one writer serve every tool that changes a specification, so only the field asked for changes, an unknown field is refused with the valid ones named, who made the change is marked, and the specification is verified at once after the change. | [`rowedit.py`](rowedit.py) |  |
 
 ## Metrics
 
-- Record completeness (`metric-record-completeness`): Share of records with every template field filled and every link resolving both ways. (leader `live_checker`, 11 of 14 cases)
-- Navigable records (`metric-navigable-records`): Measures whether a solution's specification and its code can be found from each other: in the same folder or one link apart, reachable from the top README, linked in one hop to the files or registry that implement it, kept once, and described by a README wherever an implementation lives. (leader `beside_code`, 23 of 50 cases)
-- Record editability (`metric-record-editability`): Measures whether a person can change a field of a record, or add a record, where they already work and have the change reach the records alone.
+- Specification completeness (`metric-record-completeness`): Ensures a gap in an intent's network of specifications (an unanswered field, a connection held from one end only, a specification that connects to nothing) is found, so the network stays whole. (leader `live_checker`, 11 of 14 cases)
+- Specification navigability (`metric-navigable-records`): Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. (leader `beside_code`, 23 of 50 cases)
+- Specification editability (`metric-record-editability`): Ensures a person can correct a specification where they already work, with the correction changing only what they changed and nothing lost.
 
 ## Problems
 
-- Specification far from the code (`prob-spec-far-from-code`): A person reading the code of a solution cannot find its specification without leaving the code tree: the records sit in a separate folder, a code folder carries no page that says what it is for, and a change to the code and to its spec happen in two places.
-- Who reviewed a record is not recorded (`prob-review-not-recorded`): A record does not say whether a person reviewed it or the AI kept it, so a program that changes structure is told by its caller which records a person owns, and a record nobody told it about may be changed as if it were the AI's.
-- Editing one record by hand is hard (`prob-record-hand-editing-is-hard`): A person who wants to change one record cannot easily find which file and row hold it, must edit long one-paragraph cells in wide CSV files, and cannot edit where their team already works, so changes to records are slow, error-prone or put off.
+- Specification far from what it describes (`prob-spec-far-from-code`): The specification of a part is kept apart from the part itself, so whoever works on one does not meet the other.
+- Authorship unknown (`prob-review-not-recorded`): A specification does not say whether its words are its intent owner's or were written on the owner's behalf and not yet confirmed, so words the owner chose are changed as freely as a draft, and a draft is trusted as the owner's.
+- Correction out of reach (`prob-record-hand-editing-is-hard`): An intent owner who notices that a specification doesn't say what they mean can't correct it at the moment and place they notice, because the specification is kept in a form and a place made for tools.
 
 ## Ideals
 
-- Navigable records (`ideal-navigable-records`): A person opening a code folder finds the specification of what it holds beside it, and a person opening a specification finds its code one folder away.
-- Records edited where people work (`ideal-records-edited-where-people-work`): A person can correct any record in seconds, where they already work, and the correction reaches the records alone, without overwriting anyone's other change.
+- Navigable specification (`ideal-navigable-records`): A specification serves where it is met. The reason for a part is known at the part, and what fulfills a specification is known at the specification.
+- Effortless correction (`ideal-records-edited-where-people-work`): An intent owner's correction is among their most valuable contributions, since it improves both the specification and how future specifications are written. A correction is made when it costs no more than noticing the fault, and it holds its value when it changes only what was meant and reaches everywhere the intent is read.
 
 ## Where to go next
 

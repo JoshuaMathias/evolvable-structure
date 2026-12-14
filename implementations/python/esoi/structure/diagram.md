@@ -16,11 +16,11 @@ flowchart LR
     s5["Structure Quality<br/><i>structure-quality</i>"]
     s6["Specify from the Code<br/><i>specify-from-code</i>"]
     s7["Template Sync<br/><i>template-sync</i>"]
-    s0 -->|"A linked intent network that the check, the tracker and the selection read"| s1
-    s2 -->|"File-to-solution links and the generated component index"| s4
-    s4 -->|"A list of violations, each led by its rule id, and an exit code"| s3
-    s5 -->|"One balanced number from 0 to 1, each dimension's score, the dimensions flagged and each one's worst offenders"| s4
-    s6 -->|"Findings (rule S30), the rows written, and for a new solution the records, a code skeleton and an evaluation folder"| s0
-    s7 -->|"A committed field list per type"| s0
-    s7 -->|"A committed field list per type"| s4
+    s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s1
+    s2 -->|"For each file, the component that owns it and the solutions it serves; the generated index of components"| s4
+    s4 -->|"A list of findings, each led by its rule and place with the next action, and an exit code"| s3
+    s5 -->|"One balanced number from 0 to 1, the score of each quality, the qualities flagged and the worst places of each"| s4
+    s6 -->|"What is declared and not yet specified, the specifications written, and for a new solution its specification, a skeleton of its code and a place for its evaluation"| s0
+    s7 -->|"The list of fields for each type of specification, as every tool reads it"| s0
+    s7 -->|"The list of fields for each type of specification, as every tool reads it"| s4
 ```
