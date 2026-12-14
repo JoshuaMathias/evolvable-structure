@@ -1,3 +1,4 @@
 knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
-k-review-tracker-1,Spreadsheets as the team's review medium.,best guess,"the solution's knowledge field of review-tracker, migrated 2026-11-08",review-tracker,active,,2026-11-08,
-k-review-tracker-2,two-way sync keyed by record id.,best guess,"the solution's knowledge field of review-tracker, migrated 2026-11-08",review-tracker,active,,2026-11-08,
+k-review-tracker-1,"A reviewer needs the whole before its parts, so the view shows the entire network of an intent at once and details on demand.",perspective,"Overview first, zoom and filter, then details on demand: Shneiderman, The Eyes Have It, 1996",review-tracker,active,,2026-12-13,
+k-review-tracker-2,"Matching rows by a lasting identifier lets a view that is generated again keep what a person added to it, so a reviewer's notes are kept by the id of the specification they concern.",best guess,Chosen in this library's design; not drawn from a published source,review-tracker,active,,2026-12-13,
+k-review-tracker-3,"People review most readily in a medium they already use and can sort and annotate, so the view is tables that open in a spreadsheet.",assumption,"Chosen by the author, from reviewing with a team; not drawn from a published source",review-tracker,active,,2026-12-13,
