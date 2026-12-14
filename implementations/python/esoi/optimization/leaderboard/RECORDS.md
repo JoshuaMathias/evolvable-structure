@@ -95,7 +95,7 @@
 
 ### leaderboard:margin-leaderboard
 
-<!-- esoi-base: solution_id=6a86dd61 name=9943a19a description=b742e923 advantages=6cc05b1a disadvantages=835e929b artifacts=f157b307 uses_solution_ids=841740c4 -->
+<!-- esoi-base: solution_id=6a86dd61 name=9943a19a description=b742e923 advantages=7695b24b disadvantages=835e929b artifacts=f157b307 uses_solution_ids=841740c4 -->
 
 **Solution id**: [leaderboard](#leaderboard) (Cascading comparison)
 
@@ -103,7 +103,7 @@
 
 **Description**: The implementation with the highest result at the latest tier run is determined best; the implementation in use, unless archived, is kept where it scored higher at an earlier tier and is not yet measured at that latest tier, until it is measured there, and any other implementation that leads only at an earlier tier is named as the next worth measuring. A caller, or the metric by default, may state the tier that is sufficient for switching. The certainty of a lead is stated through exact statistical tests on the cases two implementations share: a paired test where the outcome of each case is kept, a test on totals where it is not, and a labelled best guess where no test is possible. Repeated measurements of one implementation on the same cases are pooled, results on unlike cases are never compared, and a metric may require a significant lead, on all of its cases or on a named part of them, before the selected implementation is replaced. Ideas are compared before they are built, through the intent owner's ratings on a scale whose every value is defined.
 
-**Advantages**: Because the highest result is used whether or not its lead is certain, a solution always runs the best it has, and no arbitrary margin delays an improvement. Because each test is exact and small enough to verify by hand, a stated certainty can be trusted at the small samples that early tiers afford. Because certainty is stated and not imposed, each solution decides how much it requires.
+**Advantages**: Because each test is exact and small enough to verify by hand, a stated certainty can be trusted at the small samples that early tiers afford. Because certainty is stated and not imposed, each solution decides how much it requires.
 
 **Disadvantages**: A test of whether a lead is significant says less than how likely each implementation is to be best, so close alternatives remain a best guess until more cases are measured. Its tests need cases that pass or fail, or paired scores, and say nothing for a result kept as a single figure. An implementation measured on other cases stays uncompared.
 
@@ -138,7 +138,7 @@
 
 ### metric-ranking-correctness
 
-<!-- esoi-base: name=757f036a purpose=6f6b5607 record=4360e368 limitations=0de59d59 cascading_conditionals=06b783e7 expiration=bd451f12 solution_ids=6a86dd61 command=7cf24453 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=61ecfce1 cascading_conditionals_pass=9f960f8a cascading_conditionals_when=f21dc04b -->
+<!-- esoi-base: name=757f036a purpose=6f6b5607 record=4360e368 limitations=0de59d59 cascading_conditionals=06b783e7 expiration=bd451f12 solution_ids=6a86dd61 command=7cf24453 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=0743245e cascading_conditionals_pass=9f960f8a cascading_conditionals_when=f21dc04b -->
 
 **Name**: Determination accuracy
 
@@ -162,7 +162,7 @@
   - **Pass**: The determination matches the intent owner's choice, and its stated certainty agrees with how sure they are.
   - **When**: After the cases pass.
 - thirty-comparisons [sample=sample:30 | real=yes | gate=all-pass | tier=4]
-  - **Instruction**: Thirty comparisons across five or more diverse real solutions are judged in the same way, an AI acting as intent owner from each intent's specification where no person is available, and the same comparisons are decided by the best available baseline way of choosing; stopping at the first mismatch of the implementation.
+  - **Instruction**: Thirty comparisons across five or more diverse real solutions are judged in the same way, an AI acting as intent owner from each intent's specification where no person is available, and the same comparisons are decided by the best of the workarounds named in Best alternative unknown; stopping at the first mismatch of the implementation.
   - **Pass**: All match, and the value is above the baseline's.
   - **When**: After one solution passes.
 - owners [sample=sample:30 | real=yes | tier=final | by=human]

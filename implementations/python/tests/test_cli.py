@@ -37,7 +37,7 @@ def test_check_fails_with_exit_code_one(repo, capsys):
 
 
 def test_a_missing_config_is_reported(tmp_path, capsys):
-    assert run(tmp_path, "check") == 2 and "no esoi.toml" in capsys.readouterr().err
+    assert run(tmp_path, "check") == 2 and "No esoi.toml" in capsys.readouterr().err
 
 
 def test_template_sync_needs_a_source(repo, capsys):

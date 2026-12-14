@@ -91,7 +91,7 @@
 
 ### intent-registry
 
-<!-- esoi-base: name=a427f43c description=a6b7cb01 purpose=0a35a751 approach=ef1b680e application_question=f7031d2f out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=eab17e22 knowledge=3d278c66 tags=2cb0e73a parameters=a442510a inputs=477e3b90 outputs=aa62ecf2 effects=a07c559b usage_notes=c00d6536 problem_ids=3e2c385b ideal_ids=95c673aa metric_ids=c20e2053 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=47cc0184 change_driver=f0371d4d ideal_ids_limitations=10647df9 metric_ids_limitations=f9eb3d31 milestones_sentence=2d569589 -->
+<!-- esoi-base: name=a427f43c description=a6b7cb01 purpose=0a35a751 approach=ef1b680e application_question=f7031d2f out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=3d278c66 tags=2cb0e73a parameters=a442510a inputs=477e3b90 outputs=aa62ecf2 effects=a7de967b usage_notes=c00d6536 problem_ids=3e2c385b ideal_ids=95c673aa metric_ids=c20e2053 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=47cc0184 change_driver=f0371d4d ideal_ids_limitations=10647df9 metric_ids_limitations=f9eb3d31 milestones_sentence=0582a4fc -->
 
 > Chosen now: [Specifications beside what is built](#intent-registrybeside_code) (it is the one selected and it leads the metric, 23 of 50 cases).
 
@@ -109,17 +109,17 @@
 
 **Measures of success**: The share of an intent's solutions whose specification is reached from what is built and back, kept once, whole in its fields and connections, and marked with who chose its words.
 
-**Milestones**:
+**Milestones [human]**:
 - tier-specification-navigabilit [metric=metric-navigable-records@tier-2 | met=2026-11-06]
   - **Sentence**: Tier 2 of Specification navigability passes: over every solution of the intents available, no alternative arrangement of the same specifications has more solutions passing every check of reach.
-- tier-passes-person [metric=metric-navigable-records@tier-3]
-  - **Sentence**: Tier 3 passes: a person, starting from what is built, finds the specification of each of 3 solutions within the steps allowed, and no alternative arrangement has more found.
+- network-wholeness-passes [met=2026-12-14]
+  - **Sentence**: Network wholeness passes its cases tier: every sample network that is whole passes unreported, and each gap present is reported.
 - tier-passes-simulated [metric=metric-navigable-records@tier-4]
   - **Sentence**: Tier 4 passes: all of 30 simulated AI readers across 7 or more diverse intents find more specifications, and tell whose words they hold, than with the best available baseline arrangement.
+- tier-passes-person [metric=metric-navigable-records@tier-3]
+  - **Sentence**: Tier 3 passes: a person, starting from what is built, finds the specification of each of 3 solutions within the steps allowed, and no alternative arrangement has more found.
 - final-tier-humans [metric=metric-navigable-records@tier-final]
   - **Sentence**: The final tier: all of 5 humans find the same in intents they work on, and any place where one of them was lost has been addressed and re-evaluated on the same person if available.
-- network-wholeness-passes [met=2026-12-14]
-  - **Sentence**: Network wholeness passes its cases tier: every sample network that is whole passes unreported.
 - solution-three-real
   - **Sentence**: For every solution of three real intents, the next unmet milestone and the next act toward it are shown from the network alone, and a delegate acts on it without asking.
 
@@ -137,7 +137,7 @@
 
 **Outputs**: One connected network of the intent's specifications, read the same way by people and tools.
 
-**Effects**: None on reading. A change writes only the field asked for, with who made it.
+**Effects**: Holds an intent's specifications as one network; a change alters only the field addressed and keeps who made it.
 
 **Usage notes**: Keep each specification beside what it specifies, and change it through the registry so its connections stay whole.
 
@@ -252,11 +252,11 @@
 
 ### metric-record-completeness
 
-<!-- esoi-base: name=fd58f2ef purpose=c9e5fd78 record=a609fdf8 limitations=71234f1d cascading_conditionals=44430ddd solution_ids=841740c4 command=fd09896f parent_metric_ids=6d4135ee run_policy_ids=a8083038 cascading_conditionals_instruction=3978598f cascading_conditionals_pass=35c7e7ba cascading_conditionals_when=9e9e930a expiration=09776922 -->
+<!-- esoi-base: name=fd58f2ef purpose=131f8aa3 record=a609fdf8 limitations=71234f1d cascading_conditionals=44430ddd solution_ids=841740c4 command=fd09896f parent_metric_ids=6d4135ee run_policy_ids=a8083038 cascading_conditionals_instruction=3978598f cascading_conditionals_pass=35c7e7ba cascading_conditionals_when=9e9e930a expiration=09776922 -->
 
 **Name**: Network wholeness
 
-**Purpose**: Ensures the network an intent registry holds is whole: every required field answered, every connection held from both ends, and no specification left unconnected.
+**Purpose**: Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole.
 
 **Record**: The share of sample networks, each whole or with one known gap, in which exactly the gap present is reported.
 

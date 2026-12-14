@@ -64,7 +64,7 @@
 
 ### esoi-behaviour-judge
 
-<!-- esoi-base: name=ba0d9868 description=8dd79dc2 purpose=a2fe4556 approach=b2531b21 application_question=df0d0c11 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=1e0516c0 inputs=0e6d8a76 outputs=5b41273a effects=e4bff258 usage_notes=2dc89ed0 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=76602ef3 milestones_sentence=878469a5 -->
+<!-- esoi-base: name=ba0d9868 description=8dd79dc2 purpose=a2fe4556 approach=b2531b21 application_question=df0d0c11 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=9bc097d9 inputs=0e6d8a76 outputs=5b41273a effects=e4bff258 usage_notes=ca0021a7 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=76602ef3 milestones_sentence=e80037d5 -->
 
 > Chosen now: [AI judge by stated criteria](#esoi-behaviour-judgemodel-judge-on-the-rubric) (it is the one selected). The metric's leader is [Fixed patterns only](#esoi-behaviour-judgeregex-checks-only).
 
@@ -84,9 +84,9 @@
 
 **Milestones**:
 - examples-tier-judge [metric=metric-esoi-judge-agreement@tier-2 | met=2026-12-14]
-  - **Sentence**: The examples tier of Judge agreement passes on every one of 104 examples of known verdict: a judge built to pass everything is caught, and no other judge that needs no AI scores higher.
+  - **Sentence**: The examples tier of Judge agreement passes on every one of 104 examples of author's verdict: a judge built to pass everything is caught, and no other judge that needs no AI scores higher.
 - tier-passes-selected [metric=metric-esoi-judge-agreement@tier-4]
-  - **Sentence**: Tier 4 passes: the selected judge gives the known verdict on at least 27 of 30 examples, with no more than one passed that should fail.
+  - **Sentence**: Tier 4 passes: the selected judge gives the author's verdict on at least 27 of 30 examples, with no more than one passed that should fail.
 - final-tier-examples [metric=metric-esoi-judge-agreement@tier-final]
   - **Sentence**: The final tier: on 30 examples given the author's own verdicts, the selected judge agrees with at least 27, where a judge of fixed patterns agrees with fewer.
 
@@ -97,7 +97,7 @@
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters**: The judge, the criteria of each situation, and the examples of known verdict.
+**Parameters**: The judge, the criteria of each situation, and the examples of author's verdict.
 
 **Inputs**: A situation, and a piece of work produced for it
 
@@ -105,7 +105,7 @@
 
 **Effects**: A judge that is an AI makes one call for each piece of work judged, which has a cost.
 
-**Usage notes**: A judge is used for a metric only with its agreement shown beside the result. Every way of giving an AI the principles that is compared has its work judged by the same judge. A metric judged by a judge whose agreement with the author has not been measured is reported as such.
+**Usage notes**: A judge's agreement with the author is shown beside every result it judges. Every way of giving an AI the principles that is compared has its work judged by the same judge. A metric judged by a judge whose agreement with the author has not been measured is reported as such.
 
 **Problem ids**:
 - [prob-behaviour-verdicts-uncalibrated](#prob-behaviour-verdicts-uncalibrated) (Uncalibrated judgement)
@@ -156,11 +156,13 @@
 **Artifacts**:
 - [implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge/interface.py::ModelJudgeOnTheRubric](interface.py)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids, Baseline.
+
+## Baselines
 
 ### esoi-behaviour-judge:regex-checks-only
 
-<!-- esoi-base: solution_id=2048ae6f name=6547de14 description=321b7ebe advantages=68f29bd5 disadvantages=74857f8f artifacts=8bece46b -->
+<!-- esoi-base: solution_id=2048ae6f name=6547de14 description=321b7ebe advantages=68f29bd5 disadvantages=74857f8f artifacts=8bece46b baseline=d824a183 -->
 
 **Solution id**: [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
 
@@ -176,11 +178,13 @@
 - [implementations/python/evaluation/components/judge_esoi_behaviour/impls/regex_only.py](../../../../evaluation/components/judge_esoi_behaviour/impls/regex_only.py)
 - $ esoi run judge_esoi_behaviour --impl regex_only | measures this implementation on its solution's metric
 
+**Baseline**: 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
+
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### esoi-behaviour-judge:human-review-of-every-reply
 
-<!-- esoi-base: solution_id=2048ae6f name=13255783 description=ef9a3d25 advantages=d65c20fe disadvantages=b09635a0 -->
+<!-- esoi-base: solution_id=2048ae6f name=13255783 description=ef9a3d25 advantages=d65c20fe disadvantages=b09635a0 baseline=d824a183 -->
 
 **Solution id**: [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
 
@@ -191,6 +195,8 @@
 **Advantages**: Because the author is the standard, the verdicts need no calibration.
 
 **Disadvantages**: It spends the scarcest attention on every piece of work, so it can't keep pace with what AI produces. A person's verdicts also vary with time and fatigue, and with no second judge that variation goes unseen.
+
+**Baseline**: 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 

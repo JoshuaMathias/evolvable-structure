@@ -92,7 +92,7 @@
 
 ### specification-writing
 
-<!-- esoi-base: name=34db89e6 description=8001a78d purpose=84e06a5f approach=d6baace2 application_question=ff3623b4 out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7dc79f13 knowledge=36d55ccf tags=ec591713 parameters=8935da39 inputs=674d34f6 outputs=35feedfd effects=e07d3159 usage_notes=ce27e1a7 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=09cd18b3 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=60d570a9 change_driver=59e094f3 milestones_sentence=4d44bce1 -->
+<!-- esoi-base: name=34db89e6 description=8001a78d purpose=84e06a5f approach=d6baace2 application_question=ff3623b4 out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7dc79f13 knowledge=36d55ccf tags=ec591713 parameters=0eae91cd inputs=674d34f6 outputs=4202faeb effects=e07d3159 usage_notes=e58530ad problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=09cd18b3 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=60d570a9 change_driver=59e094f3 milestones_sentence=b058ca2b -->
 
 > Chosen now: [Rated writing taught by corrections](#specification-writingrate-and-rewrite) (it is the one selected).
 
@@ -112,7 +112,7 @@
 
 **Milestones**:
 - self-rating-passes
-  - **Sentence**: Self-rating passes for every specification of an intent: Sound or Full in all three areas.
+  - **Sentence**: Self-rating passes for every specification of this library's top intent: Sound or Full in all three areas.
 - review-passes-specification
   - **Sentence**: Review passes for every specification of that intent that other work builds on, and for the intent as a whole.
 - trial-trials-delegate
@@ -128,15 +128,15 @@
 
 **Tags**: [{"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Parameters**: The specification rated, the intent owner's own words where there are any, and who rates in which role.
+**Parameters**: The specification rated, the intent owner's own words where there are any, and who rates, and whether as writer, blind reviewer or intent owner.
 
 **Inputs**: One specification of any type, with the specifications it connects to
 
-**Outputs**: For whoever writes a field, its prompt with the intent owner's confirmed example, the nearest correction and the lesson drawn from it; for each specification rated, a level and a reason in each area, and whether it passes
+**Outputs**: For each specification rated, a level and a reason in each area, and whether it passes; for whoever writes next, what the intent owner's corrections teach
 
 **Effects**: Each rating is recorded; a person's change over earlier text is retained as a correction.
 
-**Usage notes**: Rate when a specification is written or changed, and rewrite before building on one that does not pass. The metric and the lessons drawn from the owner's corrections are read as part of the guidance.
+**Usage notes**: Rate when a specification is written or changed, and rewrite before building on one that does not pass.
 
 **Problem ids**:
 - [prob-intent-lost-in-specification](#prob-intent-lost-in-specification) (Intent lost in its specification)

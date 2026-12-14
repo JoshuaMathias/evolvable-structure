@@ -62,9 +62,9 @@
 
 ### skill-distribution
 
-<!-- esoi-base: name=d3f55922 description=d37a0800 purpose=b3af8ac7 approach=d38f6574 application_question=58055d30 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=5d4eebd8 inputs=9a955cec outputs=ca6172df effects=5036784d usage_notes=bec97e74 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 -->
+<!-- esoi-base: name=d3f55922 description=d37a0800 purpose=b3af8ac7 approach=d38f6574 application_question=58055d30 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=b84619e5 inputs=9a955cec outputs=ca6172df effects=5036784d usage_notes=bec97e74 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 -->
 
-> Chosen now: [Generated public copy](#skill-distributiongenerated-public-copy) (it is the one selected and it leads the metric, 26 of 26 cases).
+> Chosen now: [Generated public copy](#skill-distributiongenerated-public-copy) (it is the one selected and the metric determines it best, 26 of 26 cases).
 
 **Name**: Guidance distribution
 
@@ -91,7 +91,7 @@
 - What is published can't reliably be taken back, so private content is caught before publication and not after. *(assumption; Chosen for this solution; it is why verification precedes every publication)* <!-- k-skill-distribution-2 -->
 - An AI treats every file of its guidance as instruction, so a private fragment in a shared copy is acted on and not merely seen. *(assumption; Chosen for this solution, from how AI reads the guidance it is given)* <!-- k-skill-distribution-3 -->
 
-**Parameters**: The source, which of its files are meant for others, the private passages within them with what stands in their place in a copy, and the private terms, which are kept outside what is published.
+**Parameters**: The source, which of its files are meant for others, and what in them is private.
 
 **Inputs**: An author's guidance, where the author maintains it
 
@@ -153,11 +153,13 @@
 - $ esoi skill install | gives the guidance to a person or a project in one step
 - $ esoi run sync_the_skill --impl live_skill | measures this implementation on its solution's metric
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids, Baseline.
+
+## Baselines
 
 ### skill-distribution:hand-copied-folder
 
-<!-- esoi-base: solution_id=d1dcadf0 name=b4044660 description=f7ee118e advantages=ebc56efc disadvantages=99eae028 -->
+<!-- esoi-base: solution_id=d1dcadf0 name=b4044660 description=f7ee118e advantages=ebc56efc disadvantages=99eae028 baseline=d824a183 -->
 
 **Solution id**: [skill-distribution](#skill-distribution) (Guidance distribution)
 
@@ -169,19 +171,21 @@
 
 **Disadvantages**: The copy falls behind at the author's next edit, and whether it is current and free of private content rests on the author's attention each time.
 
+**Baseline**: 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
+
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
 ### metric-skill-copy-agreement
 
-<!-- esoi-base: name=f7a714bf purpose=b705443c record=84ec8ef7 limitations=9dd97934 cascading_conditionals=ea2a24f4 solution_ids=d1dcadf0 command=6e8856f8 parent_metric_ids=51b8749b run_policy_ids=a8083038 cascading_conditionals_instruction=17bb0e7d cascading_conditionals_pass=f076262a cascading_conditionals_when=e6e38bc8 expiration=b85d8404 -->
+<!-- esoi-base: name=f7a714bf purpose=b705443c record=cefa8f54 limitations=9dd97934 cascading_conditionals=ea2a24f4 solution_ids=d1dcadf0 command=6e8856f8 parent_metric_ids=51b8749b run_policy_ids=a8083038 cascading_conditionals_instruction=17bb0e7d cascading_conditionals_pass=f076262a cascading_conditionals_when=e6e38bc8 expiration=b85d8404 -->
 
 **Name**: Shared copy fidelity
 
 **Purpose**: Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it.
 
-**Record**: The share of cases in which the verification answers correctly: a sound copy passes, and a copy that is stale, differs from another copy, or holds planted private content is caught.
+**Record**: The share of cases in which the verification answers correctly: a sound copy passes, and a copy that is stale, differs from another copy, or holds planted private content is caught, and a fresh installation equals the published copy.
 
 **Limitations**: It sees only the kinds of difference and of private content its cases plant, so private content of a kind the author did not name is not seen. A copy already in someone's hands that has since fallen behind is not seen.
 

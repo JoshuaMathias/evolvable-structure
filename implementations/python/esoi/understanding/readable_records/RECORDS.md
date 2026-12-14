@@ -64,7 +64,7 @@
 
 <!-- esoi-base: name=78bf1786 description=7f090174 purpose=9c54bf6b approach=988d0dcd application_question=5ce121c3 out_of_scope=7655b95d measures_of_success=8019a33d milestones=36ce09ed knowledge=d4fdeac3 parameters=903ea500 inputs=c2ed4051 outputs=653d6b34 effects=84400a4e usage_notes=ed760ffd problem_ids=705835ca ideal_ids=a138da57 metric_ids=4b757344 interface_name=6675f667 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=15f488ad change_driver=59e094f3 milestones_sentence=24a8342d -->
 
-> Chosen now: [At a glance, full specification below](#readable-recordsat_a_glance) (it is the one selected and it leads the metric, 2 of 4 cases).
+> Chosen now: [At a glance, full specification below](#readable-recordsat_a_glance) (it is the one selected and the metric determines it best, 2 of 4 cases).
 
 **Name**: Readable specifications
 

@@ -41,7 +41,7 @@
 
 <!-- esoi-base: name=56997757 description=5c1a7900 purpose=01a1af5b approach=80d4cb4e application_question=b7da00ac out_of_scope=0f0978bc measures_of_success=13eda415 milestones=46a0584a knowledge=0f6e4a2e tags=5c7bc81a parameters=47cc8736 inputs=4220702f outputs=648e1ae4 effects=2da00977 usage_notes=12d417c7 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 delegates_to=af8b6932 change_driver=fdf9ba08 ideal_ids_limitations=77793832 milestones_sentence=b5013546 -->
 
-> Chosen now: [Cases kept beside the implementation](#measurement-harnesscomponent-harness) (it is the one selected and it leads the metric, 29 of 29 cases).
+> Chosen now: [Cases kept beside the implementation](#measurement-harnesscomponent-harness) (it is the one selected and the metric determines it best, 29 of 29 cases).
 
 **Name**: Real measurement
 
@@ -168,7 +168,7 @@
 
 ### metric-provenance-completeness
 
-<!-- esoi-base: name=ca97272b purpose=540bc802 record=e7dac70f limitations=84a66e35 cascading_conditionals=9f040e3b expiration=3d1dc4cb solution_ids=554efb0d command=a9ab6b5b parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=8cb0b809 cascading_conditionals_pass=e897629d cascading_conditionals_when=021646d5 -->
+<!-- esoi-base: name=ca97272b purpose=540bc802 record=e7dac70f limitations=84a66e35 cascading_conditionals=9f040e3b expiration=3d1dc4cb solution_ids=554efb0d command=a9ab6b5b parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=47e1c753 cascading_conditionals_pass=e897629d cascading_conditionals_when=021646d5 -->
 
 **Name**: Measurement fidelity
 
@@ -192,7 +192,7 @@
   - **Pass**: The result is produced again and agrees with the outcome observed.
   - **When**: After the cases pass.
 - thirty-results [sample=sample:30 | real=yes | gate=all-pass | tier=4]
-  - **Instruction**: Thirty results across five or more diverse real solutions are followed in the same way, and so are results of the same solutions produced by the best available baseline way of measuring, stopping at the first result of the implementation that is not confirmed.
+  - **Instruction**: Thirty results across five or more diverse real solutions are followed in the same way, and so are results of the same solutions produced by the best of the workarounds named in Results untrusted, stopping at the first result of the implementation that is not confirmed.
   - **Pass**: All are confirmed, and the value is above the baseline's.
   - **When**: After one solution passes.
 - owners [sample=sample:30 | real=yes | tier=final | by=human]

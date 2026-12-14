@@ -184,7 +184,7 @@
 - [leaderboard](../../optimization/leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 - [implementation-selection](../../runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Baseline.
 
 ### structure-check:linter-plugins
 
@@ -200,11 +200,13 @@
 
 **Disadvantages**: Such tools read one file at a time, so a rule that compares a specification with what is built, or one part with another, cannot be expressed. Each tool reaches only the kind of file it was made for.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids, Baseline.
+
+## Baselines
 
 ### structure-check:prose-rules
 
-<!-- esoi-base: solution_id=a5ee610b name=3d08c9f0 description=402199ef advantages=487eb7c4 disadvantages=cd218f54 -->
+<!-- esoi-base: solution_id=a5ee610b name=3d08c9f0 description=402199ef advantages=487eb7c4 disadvantages=cd218f54 baseline=d824a183 -->
 
 **Solution id**: [structure-check](#structure-check) (Structure check)
 
@@ -215,6 +217,8 @@
 **Advantages**: Because nothing is built, a rule costs nothing to state or change, and it can express what no tool can verify. It applies to any intent, technical or not.
 
 **Disadvantages**: A rule is followed only by whoever read and remembered it, which an AI that begins without memory has not. A departure is found only when a reviewer notices it, by which time it may have been copied.
+
+**Baseline**: 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 

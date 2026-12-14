@@ -9,6 +9,7 @@ Part of [ESOI library's understanding tools](../README.md)
 ## Specification search (`spec-search`)
 
 - Out of scope: Understanding what is found, or judging whether work satisfies it; this solution finds and the reader understands. It's also not a judge of meaning: where one is used, the intent that uses the search supplies it.
+- Delegates to: word-ranking
 - Entry call: `esoi.run("spec-search", ...)`
 - Selected implementation: Staged search with a confidence gate (`lexical-vector-gated`)
 - Metric: Search relevance
@@ -28,7 +29,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## One level below
 
-- [Word ranking](word_ranking/README.md) (solution with implementations): Narrow an intent's specifications to the few a task's words point to, at no cost to whoever judges their relevance.
+- [Word ranking](word_ranking/README.md) (solution with implementations): Narrow an intent's specifications to the few a task's words point to, at no cost, and let all of them be scanned in brief.
 
 ## Diagram
 

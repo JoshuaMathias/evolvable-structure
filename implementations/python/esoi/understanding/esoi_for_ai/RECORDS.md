@@ -62,13 +62,13 @@
 
 ### esoi-for-ai
 
-<!-- esoi-base: name=547ac049 description=cee740ac purpose=414333ba approach=fd52577e application_question=d3eac4ec out_of_scope=21353b99 measures_of_success=f18baf0e milestones=ea0d9fad knowledge=c1ffb0e0 tags=ec591713 parameters=123b150b inputs=faa738a6 outputs=c1f9740e effects=92306903 usage_notes=a5dfe7aa problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 delegates_to=2048ae6f change_driver=59e094f3 ideal_ids_limitations=2a05bb67 milestones_sentence=6d629554 -->
+<!-- esoi-base: name=547ac049 description=c0869e8f purpose=414333ba approach=fd52577e application_question=d3eac4ec out_of_scope=21353b99 measures_of_success=f18baf0e milestones=ea0d9fad knowledge=c1ffb0e0 tags=ec591713 parameters=123b150b inputs=faa738a6 outputs=c1f9740e effects=92306903 usage_notes=a5dfe7aa problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 delegates_to=2048ae6f change_driver=59e094f3 ideal_ids_limitations=2a05bb67 milestones_sentence=e7add099 -->
 
 > Chosen now: [Standing instructions](#esoi-for-aiskill-as-standing-instructions) (it is the one selected).
 
 **Name**: ESOI applied to AI behaviour
 
-**Description**: ESOI's principles improve an AI's work only where its behaviour changes, and that is known only by measurement. Each way of giving an AI the principles is an alternative, compared with the others and with the same AI given none, so how to instruct it is decided by metric and not by impression. Behaviour is judged in what the AI does, in situations that each state the behaviour a principle calls for and the failure it guards against, and by one judge for every way compared. Restraint counts as much as action, since an AI eager to apply structure fails a principle as surely as one that ignores it. Each correction a person makes becomes a situation measured from then on, so a correction is made once. The intent owner then reviews how well the principles are followed, not each thing the AI wrote.
+**Description**: ESOI's principles improve an AI's work only where its behaviour changes, and that is known only by measurement. Each way of giving an AI the principles is an alternative, compared with the others and with the same AI given none. Behaviour is judged in what the AI does, in situations that each state the behaviour a principle calls for and the failure it guards against, and by one judge for every way compared. Restraint counts as much as action, since an AI eager to apply structure fails a principle as surely as one that ignores it. Each correction a person makes becomes a situation measured from then on, so a correction is made once.
 
 **Purpose**: Ensure AI acts by ESOI's principles in its own work.
 
@@ -84,7 +84,7 @@
 - references-tier-behaviour [metric=metric-esoi-behaviour-adherence@tier-2 | met=2026-10-18]
   - **Sentence**: The references tier of Behaviour adherence passes: a reference of good behaviour passes every one of 52 situations and a reference of poor behaviour passes none.
 - tier-passes-situations [metric=metric-esoi-behaviour-adherence@tier-4]
-  - **Sentence**: Tier 4 passes: on 30 situations, run as staged samples of 3, then 10, then the rest, the selected way of giving an AI the principles passes a greater share than the same AI without them, with situations of restraint passing as often as those of action.
+  - **Sentence**: Tier 4 passes: on 30 situations, run as staged samples of 3, then 10, then the rest, the selected way of giving an AI the principles passes a greater share than the same AI without them, and no lower a share than any other way measured, with situations of restraint passing as often as those of action.
 - final-tier-people [metric=metric-esoi-behaviour-adherence@tier-final]
   - **Sentence**: The final tier: all of 5 people who direct AI indicate that their corrections of its work for departing from the principles declined, and each correction they made has become a situation and been re-evaluated.
 

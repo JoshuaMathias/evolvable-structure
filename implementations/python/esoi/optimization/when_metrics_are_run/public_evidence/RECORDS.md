@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=9a142ae4 description=573bb449 purpose=cdf66901 approach=a9afe31d application_question=0a3f79ef out_of_scope=7bec5b92 measures_of_success=adbff35a milestones=c1eda4e0 knowledge=cd30c80d tags=5c7bc81a parameters=3cfca31a inputs=b1ce1fa0 outputs=919b67de effects=f96b4283 usage_notes=fb24101b problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=c9c50b9d selected=a20f6f94 authoritative_metric_id=06a0ddb1 delegates_to=6a86dd61 change_driver=fdf9ba08 ideal_ids_limitations=e4c305d0 milestones_sentence=3548227a -->
 
-> Chosen now: [Grades by visible weights](#public-evidencegraded) (it is the one selected and it leads the metric, 11 of 11 cases).
+> Chosen now: [Grades by visible weights](#public-evidencegraded) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
 **Name**: Public evidence
 
@@ -89,7 +89,7 @@
 
 ### public-evidence:graded
 
-<!-- esoi-base: solution_id=19f78287 name=4fa84a44 description=6f152838 advantages=693ff41c disadvantages=eadc6b5a artifacts=52d34ac7 uses_solution_ids=6a86dd61 -->
+<!-- esoi-base: solution_id=19f78287 name=4fa84a44 description=6f152838 advantages=ab491af1 disadvantages=eadc6b5a artifacts=52d34ac7 uses_solution_ids=6a86dd61 -->
 
 **Solution id**: [public-evidence](#public-evidence) (Public evidence)
 
@@ -97,7 +97,7 @@
 
 **Description**: Each reported result is scored on its source, its independence, whether its method was disclosed, its sample, whether its benchmark can still separate alternatives, its age and its known differences of conditions, by a table in which every weight is visible with its reason. Results are grouped by what they measure and against what, a grade from A to D is capped by the kind of sources behind it, and agreement or contradiction between sources moves it. Each grade names the concerns raised and the one measurement of one's own that would settle the question. No model is called.
 
-**Advantages**: Because every weight is visible and the same evidence always receives the same grade, a grade can be examined, disputed and improved. Because no model is called, grading costs nothing and can come before every costly measurement. Because a disagreement with one's own results is reported, outside evidence never silently overrides them.
+**Advantages**: Because every weight is visible and the same evidence always receives the same grade, a grade can be examined, disputed and improved. Because no model is called, grading costs nothing and can come before every costly measurement.
 
 **Disadvantages**: It grades only evidence already entered in its form, so gathering and entering what others published remains the costly part. Its weights are judgements made beforehand, and it cannot weigh a consideration its table has no place for.
 

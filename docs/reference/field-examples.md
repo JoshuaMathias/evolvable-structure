@@ -298,7 +298,7 @@ _Prompt: What would indicate the solution is successful? Measure every aspect of
 
 _Prompt: What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value or tier of one or more metrics; this doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed._
 
-> simulated-ai-intent [metric=metric-intent-owner-value-efficiency@tier-4] > humans-indicate-same [metric=metric-intent-owner-value-efficiency@tier-5] > formal-research-study [metric=metric-intent-owner-value-efficiency@final]
+> simulated-ai-intent [metric=metric-intent-owner-value-efficiency@tier-4] > humans-indicate-same [metric=metric-intent-owner-value-efficiency@tier-5] > formal-research-study [metric=metric-intent-owner-value-efficiency@tier-final]
 
 <details><summary>What it replaced</summary>
 

@@ -286,7 +286,8 @@ def load(path: Optional[Path] = None, start: Optional[Path] = None) -> Config:
     """Load the configuration at ``path`` (a file, or a folder holding one), else the nearest from ``start``."""
     path = config_file(path, start)
     if path is None or not Path(path).is_file():
-        raise ConfigMissing("no esoi.toml (or [tool.esoi] in pyproject.toml) found; run `esoi init` to create one")
+        searched = Path(path) if path is not None else Path(start or Path.cwd()).resolve()
+        raise ConfigMissing(f"No esoi.toml or [tool.esoi] table found\nSearched from: {searched}")
     try:
         data = tomllib.loads(Path(path).read_text(encoding="utf-8"))
     except tomllib.TOMLDecodeError as exc:

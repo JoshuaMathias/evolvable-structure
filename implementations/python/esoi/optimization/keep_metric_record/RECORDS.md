@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=8e56e1ac description=3d930e8e purpose=92f8f35f approach=88d3e854 application_question=57f2f8b6 out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=ae8a4e84 tags=5c7bc81a parameters=92ce1c4c inputs=dd33bfac outputs=2ffc97f7 effects=235b7bba usage_notes=92bd7184 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f -->
 
-> Chosen now: [Readings taken by a program](#keep-metric-recordlibrary-modules) (it is the one selected and it leads the metric, 67 of 67 cases).
+> Chosen now: [Readings taken by a program](#keep-metric-recordlibrary-modules) (it is the one selected and the metric determines it best, 67 of 67 cases).
 
 **Name**: Measured improvement
 

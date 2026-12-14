@@ -49,7 +49,7 @@ flowchart LR
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
 | When a decision depends on it | `when-metrics-are-run:on-a-decision` | A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason. | [`interface.py`](interface.py) | selected |
-| When a sign of change appears | `when-metrics-are-run:on-drift` | A cheap and frequent observation watches for a sign that results may no longer hold, such as an announced change to something relied on or a shift in a quick sample, and the metric is run when the sign appears. | no code yet |  |
+| When a sign of change appears | `when-metrics-are-run:on-drift` | A cheap and frequent observation watches for a sign that results may no longer hold, such as an announced change to something relied on or a shift in a quick sample, and the metric is run when the sign appears. Known improvements are made before the run, and the run stays within the limits and approvals set beforehand. | no code yet |  |
 
 ## Metrics
 

@@ -112,13 +112,13 @@
 
 ### structure-budget
 
-<!-- esoi-base: name=c592e751 description=aeb373da purpose=e37f5baf approach=f5d8ef84 application_question=12a3ea41 out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=1487d08e knowledge=38aa1982 parameters=903ea500 inputs=0c4b1a00 outputs=0a0a8b0c effects=903ea500 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba delegates_to=a5ee610b change_driver=f0371d4d milestones_sentence=90bb4056 -->
+<!-- esoi-base: name=c592e751 description=61ced4ab purpose=e37f5baf approach=f5d8ef84 application_question=12a3ea41 out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=0955471e knowledge=38aa1982 parameters=903ea500 inputs=0c4b1a00 outputs=0a0a8b0c effects=903ea500 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba delegates_to=a5ee610b change_driver=f0371d4d milestones_sentence=936e34fa -->
 
 > Chosen now: [Written weighing rule](#structure-budgetwritten-weighing-rule) (it is the one selected).
 
 **Name**: Structure weighing
 
-**Description**: Structure is an implementation of a solution, with advantages and disadvantages like any other, and it is applied only where its advantages outweigh its disadvantages for the purpose at hand. Each element of structure (a rule, a specification, a sub-intent) is admitted with the mistake it prevents, weighed against what it costs every change within the timeframe currently prioritized. What it prevents is kept as evidence, so an element that has stopped returning its cost is seen and removed. A structure therefore grows where it pays and shrinks where it does not, and those who contribute experience it as help and not as a toll.
+**Description**: Structure is an implementation of a solution, with advantages and disadvantages like any other, and it is applied only where its advantages outweigh its disadvantages for the purpose at hand. Each element of structure (a rule, a specification, a sub-intent) is admitted with the mistake it prevents or the opportunity it opens, weighed against what it costs every change within the timeframe currently prioritized. What it prevents or opens is kept as evidence, so an element that has stopped returning its cost is seen and removed. A structure therefore grows where it pays and shrinks where it does not, and those who contribute experience it as help and not as a toll.
 
 **Purpose**: Keep a structure worth more than it costs those who contribute to it.
 
@@ -130,17 +130,17 @@
 
 **Measures of success**: The value a structure returns to an intent for the resources it adds to each change.
 
-**Milestones**:
+**Milestones [human]**:
 - tier-structure-return [metric=metric-structure-cost-against-catches@tier-2]
   - **Sentence**: Tier 2 of Structure return for cost passes: every rule of 1 intent's structure states the mistake that justifies it, and the rules and exceptions the structure carries are counted.
+- element-structure-reported
+  - **Sentence**: Each element of a structure is reported with whether it returns its cost, in place of a count of rules and exceptions alone.
 - tier-passes-over [metric=metric-structure-cost-against-catches@tier-3]
   - **Sentence**: Tier 3 passes: over 30 consecutive changes to 1 intent, what the structure prevented is worth more than what it added, as the intent's owner estimates.
 - tier-passes-same [metric=metric-structure-cost-against-catches@tier-4]
   - **Sentence**: Tier 4 passes: the same holds in each of 3 diverse intents.
 - final-tier-humans [metric=metric-structure-cost-against-catches@tier-final]
   - **Sentence**: The final tier: all of 7 humans who contribute to an intent indicate that its structure returns more than it costs them, and any element one of them found not worth its cost has been addressed and re-evaluated on the same person if available.
-- element-structure-reported
-  - **Sentence**: Each element of a structure is reported with whether it returns its cost, in place of a count of rules and exceptions alone.
 
 **Knowledge**:
 - Rules and process beyond what a project's risk warrants cost more than they return, so the amount of structure is balanced against the risk at hand. *(theory; Boehm and Turner, Balancing Agility and Discipline, 2003)* <!-- k-structure-budget-1 -->
@@ -232,13 +232,13 @@
 
 ### metric-structure-cost-against-catches
 
-<!-- esoi-base: name=78af7e29 purpose=dd6210ab record=9c999bf8 limitations=f3048974 cascading_conditionals=2f788a5b expiration=e30ca70f solution_ids=4df95d9c parent_metric_ids=3845908f cascading_conditionals_instruction=da0b4a5f cascading_conditionals_pass=07a95f78 cascading_conditionals_when=cf21df2a -->
+<!-- esoi-base: name=78af7e29 purpose=dd6210ab record=c99b9d20 limitations=f3048974 cascading_conditionals=2f788a5b expiration=e30ca70f solution_ids=4df95d9c parent_metric_ids=3845908f cascading_conditionals_instruction=da0b4a5f cascading_conditionals_pass=07a95f78 cascading_conditionals_when=cf21df2a -->
 
 **Name**: Structure return for cost
 
 **Purpose**: Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 
-**Record**: The intent owner's estimate of what the mistakes a structure prevented would have cost, divided by what the structure added to the changes made over the same period, both in the same unit of resources, averaged over all intents evaluated.
+**Record**: The intent owner's estimate of what the mistakes a structure prevented would have cost and what the opportunities it opened were worth, divided by what the structure added to the changes made over the same period, both in the same unit of resources, averaged over all intents evaluated.
 
 **Limitations**: What a prevented mistake would have cost is an estimate, so the metric inherits the judgement of whoever estimates it. A mistake that a rule deterred from being attempted is not seen. Returns of structure other than prevented mistakes, such as understanding, are not counted.
 

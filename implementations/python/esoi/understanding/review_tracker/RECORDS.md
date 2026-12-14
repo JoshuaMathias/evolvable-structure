@@ -132,11 +132,13 @@
 - $ esoi sheet-sync | mirrors the tables to the spreadsheet and brings the reviewer's columns back
 - $ esoi run review_tracker --impl live_tracker | measures this implementation on its solution's metric
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids, Baseline.
+
+## Baselines
 
 ### review-tracker:pull-request-review
 
-<!-- esoi-base: solution_id=c6305e42 name=23be93c7 description=e54a9577 advantages=608aa7ec disadvantages=ac83394f -->
+<!-- esoi-base: solution_id=c6305e42 name=23be93c7 description=e54a9577 advantages=608aa7ec disadvantages=ac83394f baseline=d824a183 -->
 
 **Solution id**: [review-tracker](#review-tracker) (Review tracker)
 
@@ -148,13 +150,15 @@
 
 **Disadvantages**: The reviewer sees only what changed and never the whole network at once, so what has gone unreviewed stays unseen. It requires the reviewer to hold an account where the code is kept.
 
+**Baseline**: 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
+
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
 ### metric-review-coverage
 
-<!-- esoi-base: name=b7e8dee8 purpose=71085f2b record=86132f8a limitations=ab9d9ff1 cascading_conditionals=18d09a4d solution_ids=c6305e42 command=c86e0960 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=52be0e83 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=3d0ec76a cascading_conditionals_when=828adb61 expiration=c1cd49b7 -->
+<!-- esoi-base: name=b7e8dee8 purpose=71085f2b record=86132f8a limitations=bec092c9 cascading_conditionals=18d09a4d solution_ids=c6305e42 command=c86e0960 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=52be0e83 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=3d0ec76a cascading_conditionals_when=828adb61 expiration=c1cd49b7 -->
 
 **Name**: Review coverage
 
@@ -162,7 +166,7 @@
 
 **Record**: The share of review decisions made from what is shown alone, with the note on each kept, over all decisions evaluated. Where no one reviews (tier 2), a decision is a case: a specification found beside its latest result, or a note found again after what is shown is refreshed.
 
-**Limitations**: It sees whether a decision could be made and a note was kept, not whether the decision was a good one, nor whether the owner's contributions move toward the parts of the structure where they yield the most value.
+**Limitations**: It sees whether a decision could be made and a note was kept, not whether the decision was a good one, nor whether the owner's contributions move toward the parts of the structure where they yield the most value. Attention is counted as what is read before the first relevant specification is reached, which is coarser than the effort a reader feels.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]

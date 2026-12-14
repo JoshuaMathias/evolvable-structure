@@ -38,7 +38,7 @@
 
 <!-- esoi-base: name=c206ae29 description=853d1fec purpose=93bd9a69 approach=a1d9761a application_question=043ce179 out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=576cfd87 knowledge=d562a1b3 tags=51a91ab8 parameters=c3856e56 inputs=088942ea outputs=7fcf888b effects=88c123fa usage_notes=ae0a011f problem_ids=02919e31 ideal_ids=610210ab metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 delegates_to=d5f90c94 change_driver=82edf9a2 ideal_ids_limitations=0cc8048c milestones_sentence=1e879837 -->
 
-> Chosen now: [Declarations in code](#implementation-selectiondeclarations) (it is the one selected and it leads the metric, 32 of 32 cases).
+> Chosen now: [Declarations in code](#implementation-selectiondeclarations) (it is the one selected and the metric determines it best, 32 of 32 cases).
 
 **Name**: Contextual selection
 

@@ -66,7 +66,7 @@
 
 <!-- esoi-base: name=a84a5bd7 description=fc01a3c1 purpose=7c8e34ed approach=ca35ddc2 application_question=f4b4a6a6 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=44aba969 knowledge=5aaf0473 tags=5c7bc81a parameters=11e0d410 inputs=063bcb03 outputs=cadd2456 effects=59095d96 usage_notes=9bce9457 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=bdcfe0e5 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 milestones_sentence=deb81fdf -->
 
-> Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
+> Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and the metric determines it best, 27 of 27 cases).
 
 **Name**: Measurement policy
 
@@ -204,13 +204,13 @@
 
 ### when-metrics-are-run:on-drift
 
-<!-- esoi-base: solution_id=a8083038 name=a47a7cfb description=68b1e755 advantages=9e3d5f0f disadvantages=2b4eaac7 -->
+<!-- esoi-base: solution_id=a8083038 name=a47a7cfb description=224149ff advantages=9e3d5f0f disadvantages=2b4eaac7 -->
 
 **Solution id**: [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)
 
 **Name**: When a sign of change appears
 
-**Description**: A cheap and frequent observation watches for a sign that results may no longer hold, such as an announced change to something relied on or a shift in a quick sample, and the metric is run when the sign appears.
+**Description**: A cheap and frequent observation watches for a sign that results may no longer hold, such as an announced change to something relied on or a shift in a quick sample, and the metric is run when the sign appears. Known improvements are made before the run, and the run stays within the limits and approvals set beforehand.
 
 **Advantages**: Because the costly measurement waits for a sign, it runs close to the moment it matters, and seldom otherwise.
 

@@ -89,7 +89,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         try:
             config = config_module.load(args.config)
         except config_module.ConfigError as exc:
-            print(f"esoi: {exc}", file=sys.stderr)
+            print(f"Error: {exc}", file=sys.stderr)
             return 2
     return args.handler(config, args)
 

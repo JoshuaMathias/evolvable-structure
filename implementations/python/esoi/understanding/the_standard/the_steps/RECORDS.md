@@ -62,7 +62,7 @@
 
 ### the-steps
 
-<!-- esoi-base: name=b3ad61ea description=bb772742 purpose=c342a2b5 approach=5148a6a4 application_question=26ecff43 out_of_scope=22f2d60d measures_of_success=4f3abd91 milestones=13bcffd4 knowledge=c5a65c7d parameters=1805c804 inputs=bb3092c5 outputs=91ab4d96 effects=bcb3568c usage_notes=1fc8347a problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e6120f8a selected=bdc9407c authoritative_metric_id=847a20fa delegates_to=bab5b2e1 change_driver=59e094f3 milestones_sentence=efdfd360 -->
+<!-- esoi-base: name=b3ad61ea description=bb772742 purpose=c342a2b5 approach=c98bc988 application_question=26ecff43 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=c5a65c7d parameters=1805c804 inputs=bb3092c5 outputs=91ab4d96 effects=bcb3568c usage_notes=1fc8347a problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e6120f8a selected=bdc9407c authoritative_metric_id=847a20fa delegates_to=bab5b2e1 change_driver=59e094f3 milestones_sentence=81ddfc06 -->
 
 > Chosen now: [Complete ordered steps](#the-stepsesoi-steps) (it is the one selected).
 
@@ -72,17 +72,17 @@
 
 **Purpose**: Guide anyone applying ESOI to their next step.
 
-**Approach**: State one order of application that makes the next step evident at every point, from the first step to the return after a change.
+**Approach**: State one order of application, sized to the work, that makes the next step evident at every point and marks where a person is needed, from the first step to the return after a change.
 
 **Application question**: In what order will you apply ESOI to your work?
 
 **Out of scope**: What each specification asks for; this solution is only the order in which specifications are written and applied. It's also not a schedule: it says what comes next, not when.
 
-**Measures of success**: The share of an order's steps, the return after a change among them, that those applying ESOI complete without help, where a correct application results.
+**Measures of success**: The share of an order's steps, including the return after a change, that those applying ESOI complete without help, in applications that are correct.
 
 **Milestones**:
 - first-simulated-ais
-  - **Sentence**: The first 5 of the 30 simulated AIs of tier 4 of Steps followed, applying ESOI to work of differing size, complete a greater share of the steps without help, with a correct application resulting, than with the best available baseline order.
+  - **Sentence**: 5 simulated AIs of Steps followed, applying ESOI to work of differing size, complete a greater share of the steps without help, with a correct application resulting, than with the best available baseline order.
 - tier-passes-do [metric=metric-steps-followed@tier-4]
   - **Sentence**: Tier 4 passes: all 30 do the same.
 - final-tier-people [metric=metric-steps-followed@tier-final]
@@ -155,11 +155,13 @@
 **Uses solution ids**:
 - [skill-distribution](../skill_distribution/RECORDS.md#skill-distribution) (Guidance distribution)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Baseline.
+
+## Baselines
 
 ### the-steps:board-checklist
 
-<!-- esoi-base: solution_id=3def7e2c name=72e7dbba description=94d94f2a advantages=0a0d75d0 disadvantages=b167df36 -->
+<!-- esoi-base: solution_id=3def7e2c name=72e7dbba description=94d94f2a advantages=0a0d75d0 disadvantages=b167df36 baseline=d824a183 -->
 
 **Solution id**: [the-steps](#the-steps) (Application steps)
 
@@ -171,13 +173,15 @@
 
 **Disadvantages**: It has no item for verifying that a metric tells good from bad before trusting it, for other perspectives, for a baseline, for a recorded selection, or for retiring what no longer serves. Its items weigh the same, so it doesn't say which may be brief for a small task.
 
+**Baseline**: 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
+
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
 ### metric-steps-followed
 
-<!-- esoi-base: name=05b06ef4 purpose=6d2e1104 record=eb4a4c12 limitations=9df92c54 cascading_conditionals=d798e2e6 solution_ids=3def7e2c parent_metric_ids=51b8749b cascading_conditionals_instruction=e84b9e72 cascading_conditionals_rating=a8799cf2 cascading_conditionals_pass=225f40f9 cascading_conditionals_when=9b4b6df6 expiration=f3dd7954 -->
+<!-- esoi-base: name=05b06ef4 purpose=6d2e1104 record=eb4a4c12 limitations=6d8a4f8f cascading_conditionals=d798e2e6 solution_ids=3def7e2c parent_metric_ids=51b8749b cascading_conditionals_instruction=e84b9e72 cascading_conditionals_rating=a8799cf2 cascading_conditionals_pass=225f40f9 cascading_conditionals_when=9b4b6df6 expiration=f3dd7954 -->
 
 **Name**: Steps followed
 
@@ -185,7 +189,7 @@
 
 **Record**: The average share of an order's steps that those applying ESOI complete without asking what comes next and without omitting one silently, over all trials evaluated. Each trial includes one change made partway, and the step to return to counts among the steps; a trial whose application is not correct counts as zero.
 
-**Limitations**: A step completed is not a step done well: the quality of what each step produced is seen only in whether the whole application is correct. A simulated trial hesitates and omits differently from a person. An order with fewer steps has less to omit, which the metric could reward wrongly on work where a correct application comes easily.
+**Limitations**: A step completed is not a step done well: the quality of what each step produced is seen only in whether the whole application is correct. A simulated trial hesitates and omits differently from a person. An order with fewer steps has less to omit, which the metric could reward wrongly on work where a correct application comes easily. A correct application is judged by the form of what was specified and by one check of its metric, which is less than the intent owner judging it.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]

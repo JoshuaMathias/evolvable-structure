@@ -497,7 +497,7 @@
 
 ### apply-esoi
 
-<!-- esoi-base: name=21b011bb description=0609a400 purpose=4b57f2a7 approach=2640facb application_question=f659902f out_of_scope=d2257d00 measures_of_success=dc9a13f7 milestones=b518d035 knowledge=ce493065 tags=7f0bd032 parameters=3dc2b9e9 inputs=8d58588d outputs=77c6e107 usage_notes=e8d71766 problem_ids=db1e4c34 ideal_ids=82e33341 metric_ids=954550da interface_name=77bca628 implementations=7dff7d0e selected=fb41eb6d authoritative_metric_id=954550da delegates_to=38ca7b3f metric_ids_limitations=6539bfd6 ideal_ids_limitations=ee6231cd milestones_sentence=c38c8917 -->
+<!-- esoi-base: name=21b011bb description=0609a400 purpose=4b57f2a7 approach=2640facb application_question=f659902f out_of_scope=d2257d00 measures_of_success=dc9a13f7 milestones=d8506fee knowledge=ce493065 tags=7f0bd032 parameters=3dc2b9e9 inputs=8d58588d outputs=77c6e107 usage_notes=e8d71766 problem_ids=db1e4c34 ideal_ids=82e33341 metric_ids=954550da interface_name=77bca628 implementations=7dff7d0e selected=fb41eb6d authoritative_metric_id=954550da delegates_to=38ca7b3f metric_ids_limitations=6539bfd6 ideal_ids_limitations=ee6231cd milestones_sentence=c38c8917 -->
 
 > Chosen now: [ESOI library applied to every part](#apply-esoithrough-the-four-containers) (it is the one selected).
 
@@ -520,7 +520,7 @@
   - **Sentence**: All of 30 diverse simulated AI intent owners establish ESOI as the root structure of an intent, and carry one later change of that intent through, with less of their time and attention than the best available baseline framework takes them.
 - humans-do-same [metric=metric-adoption-effort@tier-5]
   - **Sentence**: All of 7 humans do the same with an intent of their own, and any obstacle one of them met has been addressed and re-evaluated on the same person if available.
-- formal-research-study [metric=metric-adoption-effort@final]
+- formal-research-study [metric=metric-adoption-effort@tier-final]
   - **Sentence**: A formal research study of 30 or more participants finds that ESOI takes less time and attention to establish as the root structure of an intent, and to carry through a later change, than top alternative frameworks.
 
 **Knowledge**:
@@ -572,7 +572,7 @@
 
 ### esoi-understanding
 
-<!-- esoi-base: name=e3a8c8c5 description=609f5d7a purpose=2acd05aa approach=c7ef9d15 application_question=5320dcc3 out_of_scope=f476f09b measures_of_success=e3bbd09f milestones=0868712a knowledge=daba01fd tags=d60c1c2c inputs=50a6c91f outputs=381b1390 effects=4deab790 usage_notes=0cd03546 problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 delegates_to=2da691a4 change_driver=59e094f3 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 milestones_sentence=b70b1bef -->
+<!-- esoi-base: name=e3a8c8c5 description=609f5d7a purpose=2acd05aa approach=c7ef9d15 application_question=5320dcc3 out_of_scope=f476f09b measures_of_success=e3bbd09f milestones=6c24dd2a knowledge=daba01fd tags=d60c1c2c inputs=50a6c91f outputs=381b1390 effects=4deab790 usage_notes=0cd03546 problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 delegates_to=2da691a4 change_driver=59e094f3 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 milestones_sentence=b70b1bef -->
 
 > Chosen now: [ESOI library's understanding tools](understanding/RECORDS.md#understanding) (it is the one selected).
 
@@ -595,7 +595,7 @@
   - **Sentence**: For all of 30 diverse simulated AI intent owners, delegates given only an ESOI intent specification act closer to how the owner would, for the attention spent, than delegates given the best available baseline documentation of the same intent.
 - humans-find-same [metric=metric-intent-fidelity@tier-5]
   - **Sentence**: All of 7 humans find the same for delegates of their own intents, and any mismatch found has improved the specification that allowed it and been re-evaluated on the same person if available.
-- formal-research-study [metric=metric-intent-fidelity@final]
+- formal-research-study [metric=metric-intent-fidelity@tier-final]
   - **Sentence**: A formal research study of 30 or more intent owners finds that delegates act with greater fidelity, for the attention spent, from ESOI specifications than from top alternative forms of specification.
 
 **Knowledge**:
@@ -656,7 +656,7 @@
 
 ### esoi-structure
 
-<!-- esoi-base: name=d6d9fe75 description=df8f2828 purpose=5912cbbd approach=73b5ba66 application_question=a7b9074b out_of_scope=3b68124e measures_of_success=888cb215 milestones=e06aef9c knowledge=7458cb20 tags=7f0bd032 inputs=06e4c3d0 outputs=327dfb22 effects=3a2cbd5a usage_notes=389143ad problem_ids=5ceff020 ideal_ids=0220da27 metric_ids=3845908f interface_name=624b82ed implementations=520cdb56 selected=520cdb56 authoritative_metric_id=3845908f delegates_to=b9697668 change_driver=f0371d4d metric_ids_limitations=c3982bc4 ideal_ids_limitations=48547ae2 milestones_sentence=b48cdff4 -->
+<!-- esoi-base: name=d6d9fe75 description=df8f2828 purpose=5912cbbd approach=73b5ba66 application_question=a7b9074b out_of_scope=3b68124e measures_of_success=888cb215 milestones=100a047c knowledge=7458cb20 tags=7f0bd032 inputs=06e4c3d0 outputs=327dfb22 effects=3a2cbd5a usage_notes=389143ad problem_ids=5ceff020 ideal_ids=0220da27 metric_ids=3845908f interface_name=624b82ed implementations=520cdb56 selected=520cdb56 authoritative_metric_id=3845908f delegates_to=b9697668 change_driver=f0371d4d metric_ids_limitations=c3982bc4 ideal_ids_limitations=48547ae2 milestones_sentence=b48cdff4 -->
 
 > Chosen now: [ESOI library's structure tools](structure/RECORDS.md#structure) (it is the one selected).
 
@@ -679,7 +679,7 @@
   - **Sentence**: Across 30 diverse simulated changes of intent, structures built on ESOI's evolvable structure retain more of their prior benefit, for the human input required, than the same intents built on the best available baseline structures, and a delegate names the owner's next highest priority improvement from the structure alone.
 - humans-find-same [metric=metric-evolvability@tier-5]
   - **Sentence**: All of 7 humans find the same through real changes to intents of their own, and any previous feedback to the contrary has been addressed and re-evaluated on the same person if available.
-- formal-research-study [metric=metric-evolvability@final]
+- formal-research-study [metric=metric-evolvability@tier-final]
   - **Sentence**: A formal research study that follows 30 or more intents through real changes finds that more benefit is retained, for the human input required, with ESOI than with top alternative frameworks.
 
 **Knowledge**:
@@ -736,7 +736,7 @@
 
 ### esoi-optimization
 
-<!-- esoi-base: name=b37f3bf2 description=b864fe91 purpose=9b4a516c approach=0701cd95 application_question=28d7bf1e out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=df9d667d knowledge=079c4b11 tags=5bcba984 parameters=90c10a53 inputs=50a6c91f outputs=8c37a741 effects=3f4702b7 problem_ids=8db30cca ideal_ids=c43ff6c8 metric_ids=31632b05 interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 delegates_to=dabe0dce change_driver=fdf9ba08 milestones_sentence=11e424b3 -->
+<!-- esoi-base: name=b37f3bf2 description=b864fe91 purpose=9b4a516c approach=0701cd95 application_question=28d7bf1e out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=a7fde76b knowledge=079c4b11 tags=5bcba984 parameters=90c10a53 inputs=50a6c91f outputs=8c37a741 effects=3f4702b7 problem_ids=8db30cca ideal_ids=c43ff6c8 metric_ids=31632b05 interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 delegates_to=dabe0dce change_driver=fdf9ba08 milestones_sentence=11e424b3 -->
 
 > Chosen now: [ESOI library's optimization tools](optimization/RECORDS.md#optimization) (it is the one selected).
 
@@ -759,7 +759,7 @@
   - **Sentence**: All of 7 simulated AI intent owners have measurable improvements to the combined efficiency and value of their contributions as a result of ESOI's pragmatic optimization, compared to the best available baselines.
 - humans-indicate-same [metric=metric-intent-owner-value-efficiency@tier-5]
   - **Sentence**: All of 7 humans indicate the same, and any previous feedback to the contrary has been addressed and re-evaluated on the same person if available.
-- formal-research-study [metric=metric-intent-owner-value-efficiency@final]
+- formal-research-study [metric=metric-intent-owner-value-efficiency@tier-final]
   - **Sentence**: A formal research study of 30 or more participants finds that the efficiency of human value improves as a result of ESOI compared to top alternative frameworks.
 
 **Knowledge**:
@@ -815,7 +815,7 @@
 
 ### esoi-runtime
 
-<!-- esoi-base: name=8196f02f description=adc11776 purpose=7b308d9c approach=0adda28e application_question=34eda14f out_of_scope=da3d0786 measures_of_success=2dd5cede milestones=c7fa1ce3 knowledge=d6ce57df tags=c48320b0 inputs=d59b1642 outputs=ba6c1441 effects=10e0a86d usage_notes=2e68e37f problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=01cac221 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 delegates_to=d265272f change_driver=82edf9a2 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d milestones_sentence=274098e4 -->
+<!-- esoi-base: name=8196f02f description=adc11776 purpose=7b308d9c approach=0adda28e application_question=34eda14f out_of_scope=da3d0786 measures_of_success=2dd5cede milestones=4ddf3a48 knowledge=d6ce57df tags=c48320b0 inputs=d59b1642 outputs=ba6c1441 effects=10e0a86d usage_notes=2e68e37f problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=01cac221 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 delegates_to=d265272f change_driver=82edf9a2 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d milestones_sentence=274098e4 -->
 
 > Chosen now: [ESOI library's operation tools](runtime/RECORDS.md#runtime) (it is the one selected).
 
@@ -838,7 +838,7 @@
   - **Sentence**: Across 30 diverse simulated improvements, a greater share of dependents benefit without changing, each served what is best for its context, and fewer fail, with ESOI's adaptable operation than with the best available baseline way of connecting dependents.
 - systems-humans-operate [metric=metric-contribution-reach@tier-5]
   - **Sentence**: In all of 7 systems that humans operate for real purposes, improvements reach a greater share of dependents by default than before, and any failure a change caused among dependents has been addressed and re-evaluated in the same system.
-- formal-research-study [metric=metric-contribution-reach@final]
+- formal-research-study [metric=metric-contribution-reach@tier-final]
   - **Sentence**: A formal research study of 30 or more systems in operation finds that improvements reach a greater share of dependents, with fewer failures, with ESOI than with top alternative frameworks.
 
 **Knowledge**:

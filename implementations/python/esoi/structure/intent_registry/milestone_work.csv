@@ -1,0 +1,2 @@
+milestone_id,latest_work,latest_artifacts,by,at
+intent-registry#solution-three-real,"Built the next view (esoi next) with names first and descent through sub-intents, and the table that keeps each milestone's latest work and artifacts beside its specifications.",implementations/python/esoi/optimization/keep_metric_record/next_milestone.py | the next view; implementations/python/esoi/structure/intent_registry/milestone_work.py | reads and writes latest work; docs/reference/milestones-and-tasks.md | the terms and format,ai,2026-12-14T10:51

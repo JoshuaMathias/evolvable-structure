@@ -64,9 +64,9 @@
 
 ### spec-search
 
-<!-- esoi-base: name=0876747c description=b4a396bc purpose=32b4bdc0 approach=be1b6bca application_question=76908253 out_of_scope=a6f30068 measures_of_success=35afffcb milestones=f2cf8ef5 knowledge=e6d222e1 parameters=32cd6c9d inputs=7a8e6499 outputs=4a681e34 effects=903ea500 usage_notes=f5f1da72 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=990bacb9 selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=140bedbf change_driver=59e094f3 milestones_sentence=e4c71760 -->
+<!-- esoi-base: name=0876747c description=b4a396bc purpose=32b4bdc0 approach=b80a9a60 application_question=76908253 out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=32cd6c9d inputs=7252fa77 outputs=4a681e34 effects=903ea500 usage_notes=f5f1da72 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=990bacb9 selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=0a1344c5 change_driver=59e094f3 milestones_sentence=e4c71760 -->
 
-> Chosen now: [Staged search with a confidence gate](#spec-searchlexical-vector-gated) (it is the one selected and it leads the metric, 6 of 6 cases).
+> Chosen now: [Staged search with a confidence gate](#spec-searchlexical-vector-gated) (it is the one selected and the metric determines it best, 6 of 6 cases).
 
 **Name**: Specification search
 
@@ -74,13 +74,13 @@
 
 **Purpose**: Bring each reader the specifications that bear on their task.
 
-**Approach**: Rank an intent's specifications by their bearing on a task, and return the few that rank highest, each with what it connects to.
+**Approach**: Rank an intent's specifications by their bearing on a task, and return the few that rank highest, each with what it connects to, or nothing where none bears.
 
 **Application question**: How are the specifications relevant to a task found?
 
 **Out of scope**: Understanding what is found, or judging whether work satisfies it; this solution finds and the reader understands. It's also not a judge of meaning: where one is used, the intent that uses the search supplies it.
 
-**Measures of success**: The rate at which the specifications bearing on a task are among the few that reach its reader.
+**Measures of success**: The rate at which the specifications bearing on a task are among the few that reach its reader, with nothing returned for a task that nothing bears on.
 
 **Milestones**:
 - tier-search-relevance [metric=metric-spec-search@tier-2 | met=2026-11-06]
@@ -98,7 +98,7 @@
 
 **Parameters**: How many specifications are returned, whether what they connect to is brought along and of which kinds, and tags to narrow by.
 
-**Inputs**: A task in its own words and the intent's specifications; optionally, further items of the intent's own to search, and the intent's own ranking by meaning and judge.
+**Inputs**: A task in its own words and the intent's specifications; optionally, the intent's own ranking by meaning and judge.
 
 **Outputs**: The specifications that bear on the task, best first, each with what it connects to, and an indication when nothing bears on the task.
 
@@ -128,7 +128,7 @@
 **Authoritative metric id**: [metric-spec-search](#metric-spec-search) (Search relevance)
 
 **Delegates to**:
-- none
+- [word-ranking](word_ranking/RECORDS.md#word-ranking) (Word ranking)
 
 **Change driver**: alignment with humans or policies
 

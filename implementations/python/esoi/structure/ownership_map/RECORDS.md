@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=af922140 description=2165d197 purpose=a5be1ece approach=73d94c6d application_question=e75d60b9 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=9a6a25a1 knowledge=20a2ccd1 tags=7f0bd032 parameters=27b528ca inputs=0a864f53 outputs=ce806928 effects=903ea500 usage_notes=738526a4 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 delegates_to=841740c4 change_driver=f0371d4d ideal_ids_limitations=77a57f11 milestones_sentence=e0a81534 -->
 
-> Chosen now: [Written list of groups](#ownership-mapcomponent-rows) (it is the one selected and it leads the metric, 16 of 16 cases).
+> Chosen now: [Written list of groups](#ownership-mapcomponent-rows) (it is the one selected and the metric determines it best, 16 of 16 cases).
 
 **Name**: Purpose map
 

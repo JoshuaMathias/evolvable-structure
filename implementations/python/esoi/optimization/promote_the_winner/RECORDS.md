@@ -43,7 +43,7 @@
 
 <!-- esoi-base: name=372f3c68 description=3a007725 purpose=ae927d59 approach=9c8bb915 application_question=a44e3701 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=ee916ef7 inputs=4ef7c784 outputs=3dabbee7 effects=fc4292db usage_notes=e9864157 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 delegates_to=fa28d557 change_driver=fdf9ba08 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 -->
 
-> Chosen now: [Promotion written into the specification](#promote-the-winnermargin-promotion) (it is the one selected and it leads the metric, 17 of 17 cases).
+> Chosen now: [Promotion written into the specification](#promote-the-winnermargin-promotion) (it is the one selected and the metric determines it best, 17 of 17 cases).
 
 **Name**: Automatic promotion
 
@@ -121,7 +121,7 @@
 
 ### promote-the-winner:margin-promotion
 
-<!-- esoi-base: solution_id=541c80e4 name=e3b814ed description=4289b997 advantages=eb6d89e2 disadvantages=4ec8d60e artifacts=0f7a1080 uses_solution_ids=7c8f8546 -->
+<!-- esoi-base: solution_id=541c80e4 name=e3b814ed description=4289b997 advantages=759892bc disadvantages=4ec8d60e artifacts=0f7a1080 uses_solution_ids=7c8f8546 -->
 
 **Solution id**: [promote-the-winner](#promote-the-winner) (Automatic promotion)
 
@@ -129,7 +129,7 @@
 
 **Description**: The determination made for each solution is read, and where another implementation is determined better than the selected one, on the same cases and with current results, the solution's selection, its stated reason and the command that runs its metric are changed together in the specification, with the evidence kept beside them. Each solution states whether its metric may decide alone; where it may not, the identical change is shown for a person to apply with one command. Results that are outdated, unverified or on unlike cases are refused.
 
-**Advantages**: Because it acts on the same determination that everyone reads, every change it makes agrees with the comparison. Because the change and its evidence are written together into the specification, the reason for every selection can be reviewed later, and reversed. Because each solution chooses between an automatic and a prepared change, it serves both a new solution and one whose dependents require caution.
+**Advantages**: Because it acts on the same determination that everyone reads, every change it makes agrees with the comparison. Because the change and its evidence are written together into the specification, the reason for every selection can be reviewed later, and reversed.
 
 **Disadvantages**: It knows only what the metric weighs, so an implementation unacceptable for a reason outside the metric is promoted all the same. It changes the specification where it is kept, so a system that reads its selection elsewhere must still take up the change. A change left for a person waits for as long as no one looks.
 
@@ -150,7 +150,7 @@
 
 ### metric-promotion-correctness
 
-<!-- esoi-base: name=f747e31b purpose=a9544abe record=b3152198 limitations=79d53a26 cascading_conditionals=aeb07f84 expiration=4a09166a solution_ids=541c80e4 command=2c6beaf0 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=e8683b17 cascading_conditionals_pass=c26efde6 cascading_conditionals_when=6b6f39ab -->
+<!-- esoi-base: name=f747e31b purpose=a9544abe record=b3152198 limitations=79d53a26 cascading_conditionals=aeb07f84 expiration=4a09166a solution_ids=541c80e4 command=2c6beaf0 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=71186292 cascading_conditionals_pass=c26efde6 cascading_conditionals_when=6b6f39ab -->
 
 **Name**: Promotion soundness
 
@@ -170,7 +170,7 @@
   - **Pass**: All pass.
   - **When**: After the idea tier passes, and each time the implementation changes.
 - one-solution [sample=sample:1 | real=yes | gate=all-pass | tier=3]
-  - **Instruction**: In one real solution whose metric determines an implementation better than the one selected, the occasion is left to the implementation.
+  - **Instruction**: In one real solution whose metric determines an implementation better than the one selected, the implementation is left to act on its own, and what it selects, prepares or refuses is observed.
   - **Pass**: The selection changes as it should, and its evidence is kept.
   - **When**: After the cases pass, when such an occasion arises.
 - thirty-occasions [sample=sample:30 | real=yes | gate=all-pass | tier=4]

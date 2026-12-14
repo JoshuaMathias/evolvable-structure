@@ -65,7 +65,7 @@
 
 ### specification-correction
 
-<!-- esoi-base: name=c854aa61 description=aeb23aad purpose=367ec39e approach=4e2fb464 application_question=e3dea7b5 out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=2a684fd6 knowledge=6bd431d4 parameters=dcc14563 inputs=53f07abe outputs=67c7346e effects=79dd8b82 usage_notes=e7cb02eb problem_ids=11296a63 ideal_ids=6f96074a metric_ids=365222e8 interface_name=8403cb56 implementations=deabe1fc selected=deabe1fc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=365222e8 delegates_to=a5801e14 change_driver=59e094f3 milestones_sentence=6205425d -->
+<!-- esoi-base: name=c854aa61 description=aeb23aad purpose=367ec39e approach=4e2fb464 application_question=e3dea7b5 out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=2a684fd6 knowledge=6bd431d4 parameters=f1ce64b9 inputs=53f07abe outputs=67c7346e effects=79dd8b82 usage_notes=e7cb02eb problem_ids=11296a63 ideal_ids=6f96074a metric_ids=365222e8 interface_name=8403cb56 implementations=deabe1fc selected=deabe1fc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=365222e8 delegates_to=a5801e14 change_driver=59e094f3 milestones_sentence=6205425d -->
 
 > Chosen now: [Field-by-field correction](#specification-correctionrecords_page) (it is the one selected).
 
@@ -95,7 +95,7 @@
 - Comparing each side with what both last held tells a person's edit from a change made elsewhere, so neither overwrites the other. *(theory; Three-way merge: Khanna, Kunal and Pierce, A Formal Investigation of Diff3, 2007)* <!-- k-specification-correction-1 -->
 - Human corrections are recorded separately from AI's words and learned from, so every correction is marked with who made it and kept with what it replaced. *(assumption; Chosen by the author; principle 10 in the skill)* <!-- k-specification-correction-2 -->
 
-**Parameters**: Who is making the change. Where two changes meet in one field, both are shown for a person to decide, unless the person has said beforehand which side to keep.
+**Parameters**: Who is making the change, and which side to keep where two changes meet in one field.
 
 **Inputs**: A person's correction to a specification, made where they read it.
 

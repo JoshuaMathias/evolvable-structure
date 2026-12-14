@@ -112,13 +112,13 @@
 
 ### remote-copy-sync:adapter_sync
 
-<!-- esoi-base: solution_id=c1105401 name=0f669a5b description=0d31d387 advantages=cbf9a535 disadvantages=f093e7af artifacts=a90f687c uses_solution_ids=841740c4 -->
+<!-- esoi-base: solution_id=c1105401 name=0f669a5b description=cdb6d767 advantages=cbf9a535 disadvantages=f093e7af artifacts=a90f687c uses_solution_ids=841740c4 -->
 
 **Solution id**: [remote-copy-sync](#remote-copy-sync) (Remote copy sync)
 
 **Name**: Two-way sync through an adapter
 
-**Description**: Changes travel both ways between the specifications of one intent and a copy that people edit in another system. Each specification is paired with its copy through a kept map between the two systems' identifiers, which also translates the connections between specifications. Each field is merged against what both sides held at the last sync, by the same merge that keeps a reviewer's notes when what they review is generated again, so changes to different fields both stay. When both sides changed the same field, one side's text takes effect (the other system's, unless stated otherwise) and the text that yields is kept in a report of conflicts. A specification added on either side is created on the other, and a removal is only reported unless it is asked for. Everything particular to the other system sits behind an adapter that whoever uses that system supplies.
+**Description**: Changes travel both ways between the specifications of one intent and a copy that people edit in another system. Each specification is paired with its copy through a kept map between the two systems' identifiers, which also translates the connections between specifications. Each field is merged against what both sides held at the last sync, by a merge that keeps what either side wrote, so changes to different fields both stay. When both sides changed the same field, one side's text takes effect (the other system's, unless stated otherwise) and the text that yields is kept in a report of conflicts. A specification added on either side is created on the other, and a removal is only reported unless it is asked for. Everything particular to the other system sits behind an adapter that whoever uses that system supplies.
 
 **Advantages**: Because fields are merged one by one against the last agreed state, a field corrected in the other system and another changed at the source both stay. Because the other system is reached only through an adapter, any system can be served and nothing particular to it enters the library. Because a field the copy doesn't hold is left as it is, the copy may hold fewer fields than the specification.
 
@@ -134,11 +134,13 @@
 **Uses solution ids**:
 - [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Baseline.
+
+## Baselines
 
 ### remote-copy-sync:export_only
 
-<!-- esoi-base: solution_id=c1105401 name=d84104b4 description=1a07cbb5 advantages=cc69a520 disadvantages=38e21a4a -->
+<!-- esoi-base: solution_id=c1105401 name=d84104b4 description=1a07cbb5 advantages=cc69a520 disadvantages=38e21a4a baseline=d824a183 -->
 
 **Solution id**: [remote-copy-sync](#remote-copy-sync) (Remote copy sync)
 
@@ -149,6 +151,8 @@
 **Advantages**: There is no matching, merging or conflict, so it's simple to build and can't overwrite anything at the source.
 
 **Disadvantages**: A correction made in the other system reaches the specification only through a person's hand, so corrections are delayed or lost. The copy is out of date between exports.
+
+**Baseline**: 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 

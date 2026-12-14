@@ -63,9 +63,9 @@
 
 ### local-application-index
 
-<!-- esoi-base: name=7342720a description=e1e4b97d purpose=b1614836 approach=8aab98ef application_question=6fe0e029 out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=be849b54 knowledge=9a561310 parameters=903ea500 inputs=c8a5f7a0 outputs=3e008306 effects=89d1b170 usage_notes=d194a6dc problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=8e7c8d5d selected=e902e47e authoritative_metric_id=ba94b040 delegates_to=140bedbf change_driver=59e094f3 milestones_sentence=e7c6457b -->
+<!-- esoi-base: name=7342720a description=e1e4b97d purpose=b1614836 approach=e4840fa9 application_question=6fe0e029 out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=be849b54 knowledge=9a561310 parameters=903ea500 inputs=c8a5f7a0 outputs=3e008306 effects=89d1b170 usage_notes=d194a6dc problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=8e7c8d5d selected=e902e47e authoritative_metric_id=ba94b040 delegates_to=140bedbf change_driver=59e094f3 milestones_sentence=e7c6457b -->
 
-> Chosen now: [Index kept by the person](#local-application-indexlive_index) (it is the one selected and it leads the metric, 10 of 10 cases).
+> Chosen now: [Index kept by the person](#local-application-indexlive_index) (it is the one selected and the metric determines it best, 10 of 10 cases).
 
 **Name**: Intent orientation
 
@@ -73,7 +73,7 @@
 
 **Purpose**: Orient those who carry out intents to where each intent is specified.
 
-**Approach**: Point whoever begins work, from wherever they begin, to the intent that work belongs to, what to read first in its specification, and the intents it relates to.
+**Approach**: Point whoever begins work, from the place where they begin (a folder, a file or a request), to the intent that work belongs to, what to read first in its specification, and the intents it relates to.
 
 **Application question**: How does someone beginning work learn where your intents are specified?
 
@@ -157,7 +157,7 @@
 - $ esoi projects where | answers which intent a path belongs to
 - $ esoi projects check | reports entries that no longer hold
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids, Baseline.
 
 ### local-application-index:skill_rows
 
@@ -176,11 +176,13 @@
 **Artifacts**:
 - [implementations/python/evaluation/components/index_projects/impls/skill_rows.py](../../../evaluation/components/index_projects/impls/skill_rows.py)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids, Baseline.
+
+## Baselines
 
 ### local-application-index:records_only
 
-<!-- esoi-base: solution_id=d1112797 name=60252cf7 description=6d811ba5 advantages=af48b12f disadvantages=5567aa86 artifacts=87487c40 -->
+<!-- esoi-base: solution_id=d1112797 name=60252cf7 description=6d811ba5 advantages=af48b12f disadvantages=5567aa86 artifacts=87487c40 baseline=d824a183 -->
 
 **Solution id**: [local-application-index](#local-application-index) (Intent orientation)
 
@@ -195,13 +197,15 @@
 **Artifacts**:
 - [implementations/python/evaluation/components/index_projects/impls/records_only.py](../../../evaluation/components/index_projects/impls/records_only.py)
 
+**Baseline**: 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
+
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 
 ### metric-local-index-lookup
 
-<!-- esoi-base: name=b96f2036 purpose=fdc6effa record=16a9373d limitations=aff7a99e cascading_conditionals=c3e6a8de solution_ids=d1112797 command=3e7b87de parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=bda1388c cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=9a40a394 cascading_conditionals_when=80f13f91 expiration=43b9367b -->
+<!-- esoi-base: name=b96f2036 purpose=fdc6effa record=16a9373d limitations=e50385da cascading_conditionals=c3e6a8de solution_ids=d1112797 command=3e7b87de parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=bda1388c cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=9a40a394 cascading_conditionals_when=80f13f91 expiration=43b9367b -->
 
 **Name**: Orientation accuracy
 
@@ -209,7 +213,7 @@
 
 **Record**: The share of starts of work in which whoever begins is pointed correctly to every intent the work concerns, with less attention spent before the first relevant specification is read than with the best available baseline, over all starts evaluated. Where no one begins work (tier 2), a start is a question of where to begin, and only its answer is judged.
 
-**Limitations**: The questions and the simulated starts are constructed, so the metric doesn't see how current a person keeps whatever the implementation asks them to keep, on which its value in use depends. It doesn't see whether being pointed correctly led to the specification being read.
+**Limitations**: The questions and the simulated starts are constructed, so the metric doesn't see how current a person keeps whatever the implementation asks them to keep, on which its value in use depends. It doesn't see whether being pointed correctly led to the specification being read. Attention is counted as what is read before the first relevant specification is reached, which is coarser than the effort a reader feels.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]

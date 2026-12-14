@@ -65,7 +65,7 @@
 
 <!-- esoi-base: name=e7820e85 description=b5d3ffe7 purpose=7f95bd4a approach=7453aa42 application_question=8deaa2cc out_of_scope=ec2e2462 measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=66602b59 inputs=f0827901 outputs=8f9ac877 effects=6b393ae8 usage_notes=9807d2cf problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 delegates_to=6b704032 change_driver=59e094f3 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
 
-> Chosen now: [Network by closeness](#solution-considerationnetwork_tiered) (it is the one selected and it leads the metric, 22 of 22 cases).
+> Chosen now: [Network by closeness](#solution-considerationnetwork_tiered) (it is the one selected and the metric determines it best, 22 of 22 cases).
 
 **Name**: Solution consideration
 
@@ -165,11 +165,51 @@
 **Uses solution ids**:
 - [solution-relevance](../solution_relevance/RECORDS.md#solution-relevance) (Solution relevance)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Baseline.
+
+### solution-consideration:all_knowledge
+
+<!-- esoi-base: solution_id=f0784809 name=351d1c1c description=1e0f1afd advantages=5b54ad2c disadvantages=d73221f5 artifacts=72ca1541 -->
+
+**Solution id**: [solution-consideration](#solution-consideration) (Solution consideration)
+
+**Name**: All knowledge included
+
+**Description**: A briefing drawn from the solution's network of specifications, with every knowledge item of the solution written into it, those contradicted or expired labelled as such.
+
+**Advantages**: Because nothing is chosen, no knowledge item the solution holds can be missed by a mistaken choice.
+
+**Disadvantages**: Items with no bearing on the matter compete for attention with those that decide it, and contradicted or expired items sit beside current ones. It grows with everything the solution learns.
+
+**Artifacts**:
+- [implementations/python/evaluation/components/solution_consideration/impls/all_knowledge.py](../../../evaluation/components/solution_consideration/impls/all_knowledge.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids, Baseline.
+
+### solution-consideration:no_knowledge
+
+<!-- esoi-base: solution_id=f0784809 name=c106af2e description=53524cc5 advantages=cc8c164b disadvantages=a4cc96de artifacts=40ef3f94 -->
+
+**Solution id**: [solution-consideration](#solution-consideration) (Solution consideration)
+
+**Name**: No knowledge included
+
+**Description**: A briefing drawn from the solution's network of specifications, with no knowledge item of the solution.
+
+**Advantages**: Because knowledge is left out, the briefing is the same for every matter and the smallest of those formed from the network.
+
+**Disadvantages**: A knowledge item that the judgement depends on is absent.
+
+**Artifacts**:
+- [implementations/python/evaluation/components/solution_consideration/impls/no_knowledge.py](../../../evaluation/components/solution_consideration/impls/no_knowledge.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids, Baseline.
+
+## Baselines
 
 ### solution-consideration:definition_only
 
-<!-- esoi-base: solution_id=f0784809 name=6c6a40a5 description=ccbd8594 advantages=7734a665 disadvantages=fc683d12 artifacts=b135430d -->
+<!-- esoi-base: solution_id=f0784809 name=6c6a40a5 description=ccbd8594 advantages=7734a665 disadvantages=fc683d12 artifacts=b135430d baseline=d824a183 -->
 
 **Solution id**: [solution-consideration](#solution-consideration) (Solution consideration)
 
@@ -184,43 +224,7 @@
 **Artifacts**:
 - [implementations/python/evaluation/components/solution_consideration/impls/definition_only.py](../../../evaluation/components/solution_consideration/impls/definition_only.py)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
-
-### solution-consideration:all_knowledge
-
-<!-- esoi-base: solution_id=f0784809 name=351d1c1c description=82c2e0d3 advantages=5b54ad2c disadvantages=d73221f5 artifacts=72ca1541 -->
-
-**Solution id**: [solution-consideration](#solution-consideration) (Solution consideration)
-
-**Name**: All knowledge included
-
-**Description**: The briefing formed from the network, with every knowledge item of the solution written into it, those contradicted or expired labelled as such.
-
-**Advantages**: Because nothing is chosen, no knowledge item the solution holds can be missed by a mistaken choice.
-
-**Disadvantages**: Items with no bearing on the matter compete for attention with those that decide it, and contradicted or expired items sit beside current ones. It grows with everything the solution learns.
-
-**Artifacts**:
-- [implementations/python/evaluation/components/solution_consideration/impls/all_knowledge.py](../../../evaluation/components/solution_consideration/impls/all_knowledge.py)
-
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
-
-### solution-consideration:no_knowledge
-
-<!-- esoi-base: solution_id=f0784809 name=c106af2e description=99676be0 advantages=cc8c164b disadvantages=a4cc96de artifacts=40ef3f94 -->
-
-**Solution id**: [solution-consideration](#solution-consideration) (Solution consideration)
-
-**Name**: No knowledge included
-
-**Description**: The briefing formed from the network, with no knowledge item of the solution.
-
-**Advantages**: Because knowledge is left out, the briefing is the same for every matter and the smallest of those formed from the network.
-
-**Disadvantages**: A knowledge item that the judgement depends on is absent.
-
-**Artifacts**:
-- [implementations/python/evaluation/components/solution_consideration/impls/no_knowledge.py](../../../evaluation/components/solution_consideration/impls/no_knowledge.py)
+**Baseline**: 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 

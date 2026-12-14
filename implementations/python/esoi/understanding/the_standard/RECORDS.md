@@ -39,13 +39,13 @@
 
 ### the-standard
 
-<!-- esoi-base: name=0e706d88 description=0c3090a9 purpose=25b10d76 approach=77bf960c application_question=c05a094a out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=3a15878d inputs=7d209e24 outputs=5d4037ba effects=4c5804bb usage_notes=e5bad964 problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b delegates_to=b3b286ae change_driver=59e094f3 ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=62e2826a -->
+<!-- esoi-base: name=0e706d88 description=9a99cd99 purpose=25b10d76 approach=77bf960c application_question=c05a094a out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=3a15878d inputs=7d209e24 outputs=5d4037ba effects=4c5804bb usage_notes=e5bad964 problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b delegates_to=b3b286ae change_driver=59e094f3 ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=d3a7055f -->
 
 > Chosen now: [Documentation by reader need](#the-standarddocumentation-folder) (it is the one selected).
 
 **Name**: Framework guidance
 
-**Description**: ESOI spreads only as far as it can be applied without its author. The author's own words are the one source of what ESOI says, so guidance stays true to them as the author refines them. A person and an AI learn from the same guidance, and either can begin with nothing but the guidance. Wherever a newcomer had to ask, the guidance improves, so a question is asked once.
+**Description**: ESOI spreads only as far as it can be applied without its author. The author's own words are the one source of what ESOI says, so guidance stays true to them as the author refines them. A person and an AI learn from the same guidance. Wherever a newcomer had to ask, the guidance improves, so a question is asked once.
 
 **Purpose**: Enable anyone to apply ESOI without its author.
 
@@ -59,7 +59,7 @@
 
 **Milestones**:
 - first-simulated-ai
-  - **Sentence**: The first 5 of the 30 simulated AI newcomers of tier 4 of Guidance sufficiency, each given only the guidance, apply ESOI to an intent closer to how its author would, for the attention spent, than newcomers given the best available baseline guidance.
+  - **Sentence**: 5 simulated AI newcomers of Guidance sufficiency, each given only the guidance, apply ESOI to an intent closer to how its author would, for the attention spent, than newcomers given the best available baseline guidance.
 - tier-passes-do [metric=metric-docs-and-templates@tier-4]
   - **Sentence**: Tier 4 passes: all 30 do the same.
 - final-tier-people [metric=metric-docs-and-templates@tier-final]
@@ -138,23 +138,7 @@
 - [implementations/python/esoi/understanding/the_standard/interface.py::StandardDocument](interface.py)
 - [docs/reference/templates/repository-standard.md](../../../../../docs/reference/templates/repository-standard.md) | the document
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
-
-### the-standard:worked-example-repository
-
-<!-- esoi-base: solution_id=bab5b2e1 name=fa3677e6 description=149fa3d3 advantages=b18ad36d disadvantages=bc6e5c42 -->
-
-**Solution id**: [the-standard](#the-standard) (Framework guidance)
-
-**Name**: Worked example alone
-
-**Description**: Guidance is a small, complete application of ESOI to a simple intent, read and copied in place of explanation: every type of specification filled in, connected and measured.
-
-**Advantages**: Because every part of the framework is seen applied, a newcomer imitates instead of interpreting, and can begin from a copy.
-
-**Disadvantages**: Readers copy the example's particulars along with its form, and one example teaches little about intents unlike it. It has to be kept true as the framework changes.
-
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids, Baseline.
 
 ### the-standard:documentation-folder
 
@@ -182,7 +166,7 @@
 - [the-steps](the_steps/RECORDS.md#the-steps) (Application steps)
 - [skill-distribution](skill_distribution/RECORDS.md#skill-distribution) (Guidance distribution)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Baseline.
 
 ### the-standard:guided-questionnaire
 
@@ -197,6 +181,26 @@
 **Advantages**: Because nothing has to be read first, a newcomer begins at once, and no required field is passed over.
 
 **Disadvantages**: Answers are given without the understanding that comes from reading why each field exists, so they risk being shallow. It needs something to ask the questions, a tool or an AI, before anything else is in place.
+
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids, Baseline.
+
+## Baselines
+
+### the-standard:worked-example-repository
+
+<!-- esoi-base: solution_id=bab5b2e1 name=fa3677e6 description=149fa3d3 advantages=b18ad36d disadvantages=bc6e5c42 baseline=d824a183 -->
+
+**Solution id**: [the-standard](#the-standard) (Framework guidance)
+
+**Name**: Worked example alone
+
+**Description**: Guidance is a small, complete application of ESOI to a simple intent, read and copied in place of explanation: every type of specification filled in, connected and measured.
+
+**Advantages**: Because every part of the framework is seen applied, a newcomer imitates instead of interpreting, and can begin from a copy.
+
+**Disadvantages**: Readers copy the example's particulars along with its form, and one example teaches little about intents unlike it. It has to be kept true as the framework changes.
+
+**Baseline**: 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 

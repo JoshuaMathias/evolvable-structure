@@ -1,6 +1,6 @@
 # Word ranking
 
-**Purpose:** Narrow an intent's specifications to the few a task's words point to, at no cost to whoever judges their relevance.
+**Purpose:** Narrow an intent's specifications to the few a task's words point to, at no cost, and let all of them be scanned in brief.
 
 Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understanding tools](../../README.md) > [Specification search](../README.md) > Word ranking
 
@@ -9,7 +9,6 @@ Part of [Specification search](../README.md)
 ## Word ranking (`word-ranking`)
 
 - Out of scope: Meaning beyond the words: a specification that bears on a task worded differently is not found here. It's also not the decision of what reaches the reader, only of what is proposed.
-- Delegates to: spec-search
 - Entry call: `esoi.run("word-ranking", ...)`
 - Selected implementation: Weighted words (`weighted-tfidf`)
 - Metric: Candidate recall

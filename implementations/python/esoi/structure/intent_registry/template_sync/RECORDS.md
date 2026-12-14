@@ -92,9 +92,9 @@
 
 ### template-sync
 
-<!-- esoi-base: name=f95b3e7a description=d223f165 purpose=88b0691a approach=141d8767 application_question=cf9f8920 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=bc6406b0 knowledge=35cc7c71 tags=7f0bd032 parameters=41aad042 inputs=11a73950 outputs=378d5f3a effects=c061c68e usage_notes=fe93db4d problem_ids=f96a4606 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 delegates_to=140bedbf change_driver=f0371d4d milestones_sentence=a5d89969 -->
+<!-- esoi-base: name=f95b3e7a description=d223f165 purpose=88b0691a approach=141d8767 application_question=cf9f8920 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=bc6406b0 knowledge=35cc7c71 tags=7f0bd032 parameters=41aad042 inputs=11a73950 outputs=311b94c5 effects=a94731df usage_notes=fe93db4d problem_ids=f96a4606 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 delegates_to=140bedbf change_driver=f0371d4d milestones_sentence=a5d89969 -->
 
-> Chosen now: [Template parser](#template-synctemplate-parser) (it is the one selected and it leads the metric, 17 of 17 cases).
+> Chosen now: [Template parser](#template-synctemplate-parser) (it is the one selected and the metric determines it best, 17 of 17 cases).
 
 **Name**: Template following
 
@@ -134,9 +134,9 @@
 
 **Inputs**: The author's specification templates.
 
-**Outputs**: The list of fields for each type of specification, as every tool reads it.
+**Outputs**: The list of fields for each type of specification, and a report where that list no longer matches the author's templates.
 
-**Effects**: Reports the list of fields as stale when it no longer matches the author's templates.
+**Effects**: Specifications written to an earlier form of the templates are carried to the current form, with every word kept.
 
 **Usage notes**: Follow the author's templates after each refinement, before specifications are written or verified against them.
 
@@ -198,7 +198,7 @@
 
 ### metric-template-agreement
 
-<!-- esoi-base: name=18f4a37e purpose=719e4b21 record=4ee262a5 limitations=30064ab1 cascading_conditionals=ded6c160 expiration=f0261d15 solution_ids=289155a5 command=39f3e0d9 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=f351c594 cascading_conditionals_pass=b4dd3374 cascading_conditionals_when=275b2a3a -->
+<!-- esoi-base: name=18f4a37e purpose=719e4b21 record=4ee262a5 limitations=c1025f3c cascading_conditionals=ded6c160 expiration=f0261d15 solution_ids=289155a5 command=39f3e0d9 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=826077fc cascading_conditionals_pass=b4dd3374 cascading_conditionals_when=275b2a3a -->
 
 **Name**: Template agreement
 
@@ -206,7 +206,7 @@
 
 **Record**: The share of refinements to the templates after which the fields in use equal the author's and every existing word is kept, over all refinements evaluated.
 
-**Limitations**: The refinements evaluated first are those foreseen, so a change of a kind no one imagined is not seen until it happens. The cases tier reads sample templates only, so words kept in existing specifications are first observed at the one-refinement tier. It sees that a field follows the templates, not that what is written in it answers the field's prompt.
+**Limitations**: The refinements evaluated first are those foreseen, so a change of a kind no one imagined is not seen until it happens. The cases tier reads sample templates only, so words kept in existing specifications are observed in constructed specifications from the cases tier on, and in real ones first at the one-refinement tier. It sees that a field follows the templates, not that what is written in it answers the field's prompt.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -226,7 +226,7 @@
   - **Pass**: All pass, each with less effort from the intent than following by hand.
   - **When**: After one refinement passes.
 - five-people [sample=sample:5 | real=yes | tier=final | by=human]
-  - **Instruction**: Five people who maintain an intent indicate whether a year of the author's refinements reached their specifications without loss or effort; any loss found is addressed and re-evaluated with the same person where available.
+  - **Instruction**: Five people who maintain an intent indicate whether a year of the author's refinements reached their specifications without loss and with less effort than by hand; any loss found is addressed and re-evaluated with the same person where available.
   - **When**: After five refinements pass.
 
 **Expiration**: Results expire when the shape in which the author writes the templates changes; a tier's result otherwise stands.

@@ -13,7 +13,7 @@ Part of [ESOI library's structure tools](../README.md)
 - Entry call: `esoi.run("intent-registry", '.')`
 - Selected implementation: Specifications beside what is built (`beside_code`)
 - Metric: Specification navigability, Network wholeness
-- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/standards/naming.md`](../../../../../esoi/standards/naming.md), [`esoi/standards/no-em-dash.md`](../../../../../esoi/standards/no-em-dash.md), [`esoi/standards/restructure-by-structure-quality.md`](../../../../../esoi/standards/restructure-by-structure-quality.md) and 88 more
+- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/standards/naming.md`](../../../../../esoi/standards/naming.md), [`esoi/standards/no-em-dash.md`](../../../../../esoi/standards/no-em-dash.md), [`esoi/standards/restructure-by-structure-quality.md`](../../../../../esoi/standards/restructure-by-structure-quality.md) and 91 more
 
 ### Top implementations of Intent registry
 
@@ -23,7 +23,7 @@ Part of [ESOI library's structure tools](../README.md)
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** Network wholeness. Ensures the network an intent registry holds is whole: every required field answered, every connection held from both ends, and no specification left unconnected.
+**How it is scored:** Network wholeness. Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -41,7 +41,7 @@ flowchart LR
     s1["Fact derivation<br/><i>specify-from-code</i>"]
     s2["Template following<br/><i>template-sync</i>"]
     s1 -->|"The facts stated by what is built and not yet specified, and the specifications written from them"| s0
-    s2 -->|"The list of fields for each type of specification, as every tool reads it"| s0
+    s2 -->|"The list of fields for each type of specification, and a report where that list no longer matches the author's templates"| s0
 ```
 
 ## Implementations
@@ -54,7 +54,7 @@ flowchart LR
 
 ## Metrics
 
-- Network wholeness (`metric-record-completeness`): Ensures the network an intent registry holds is whole: every required field answered, every connection held from both ends, and no specification left unconnected. (leader `live_checker`, 14 of 14 cases)
+- Network wholeness (`metric-record-completeness`): Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole. (leader `live_checker`, 14 of 14 cases)
 - Specification navigability (`metric-navigable-records`): Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. (leader `beside_code`, 23 of 50 cases)
 
 ## Problems

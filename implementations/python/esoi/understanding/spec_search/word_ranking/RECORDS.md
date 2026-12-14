@@ -8,7 +8,7 @@
 
 ### word-ranking
 
-<!-- esoi-base: name=66f0e465 description=8251dbb5 purpose=78747f1e approach=3de317e9 application_question=c497dac7 out_of_scope=2720aa1b measures_of_success=484fcbef milestones=c5419914 knowledge=60139df7 parameters=b07b53fa inputs=c2aa71db outputs=d43a975c effects=903ea500 usage_notes=a0223b09 problem_ids=5ad31ec5 ideal_ids=66e0fcc4 metric_ids=47b1aee9 interface_name=24801d7c implementations=e4035d44 selected=56b5f859 authoritative_metric_id=47b1aee9 delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=2a1449d7 milestones_sentence=f29cdbc3 -->
+<!-- esoi-base: name=66f0e465 description=8251dbb5 purpose=54569005 approach=a33327ce application_question=c497dac7 out_of_scope=2720aa1b measures_of_success=484fcbef milestones=c5419914 knowledge=60139df7 parameters=b07b53fa inputs=c2aa71db outputs=d43a975c effects=903ea500 usage_notes=a0223b09 problem_ids=5ad31ec5 ideal_ids=66e0fcc4 metric_ids=47b1aee9 interface_name=24801d7c implementations=e4035d44 selected=56b5f859 authoritative_metric_id=47b1aee9 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=2a1449d7 milestones_sentence=f29cdbc3 -->
 
 > Chosen now: [Weighted words](#word-rankingweighted-tfidf) (it is the one selected and it leads the metric, 31 of 35 cases).
 
@@ -16,9 +16,9 @@
 
 **Description**: Where a task shares words with the specifications that bear on it, comparing words finds them at no cost. Every specification is ranked by the words it shares with a task, so the few most likely to bear on it are proposed at once, identically each time and with no judgement spent. Judgement of meaning, where an intent can afford it, then goes to those few instead of to everything specified, and where none is available the ranking is itself the answer. Reading one line of each specification stays a small fraction of reading them all, so a reader can also scan what was not proposed.
 
-**Purpose**: Narrow an intent's specifications to the few a task's words point to, at no cost to whoever judges their relevance.
+**Purpose**: Narrow an intent's specifications to the few a task's words point to, at no cost, and let all of them be scanned in brief.
 
-**Approach**: Rank every specification by the words it shares with the task, and propose the few that rank highest.
+**Approach**: Rank every specification by the words it shares with the task, propose the few that rank highest, and keep one line of each for scanning.
 
 **Application question**: How are shared words weighed when ranking by words?
 
@@ -68,7 +68,7 @@
 **Authoritative metric id**: [metric-spec-index-recall](#metric-spec-index-recall) (Candidate recall)
 
 **Delegates to**:
-- [spec-search](../RECORDS.md#spec-search) (Specification search)
+- none
 
 **Change driver**: ML task accuracy
 

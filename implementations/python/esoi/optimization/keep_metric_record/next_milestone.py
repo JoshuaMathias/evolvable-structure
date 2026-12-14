@@ -96,7 +96,7 @@ def act_for_tier(config, loaded, solution: Dict[str, str], metric: Dict[str, str
             return {"kind": "describe", "metric_id": mid, "metric_name": name, "text": f"{name} has no tiers to run"}
         stage, label = stages[first_index], tiers.label(cascade.tiers[first_index])
         listed = [i for c, i in harness_arms(config, metric.get("command", "")) if c == component] if component else []
-        detail = f"{cascade_report.run_command(component, listed[0], stage)}" if listed and not stage.unrun else "no command runs it yet"
+        detail = f"{cascade_report.run_command(component, listed[0], stage)}" if listed and not stage.unrun else "No command runs it yet"
         return {"kind": "describe", "metric_id": mid, "metric_name": name, "tier": label.lower(), "stage": stage.name,
                 "text": f"{name}, tier {label} ({stage.name}): {detail}"}
     return {"kind": "mark-met", "metric_id": mid, "metric_name": name, "tier": ref.at,
@@ -319,7 +319,7 @@ def block(loaded, e: Dict[str, Any], heading: str, depth: int = 0) -> List[str]:
     out = [f"{pad}Intent: {e.get('intent_name') or '(its intent)'}", "", f"{pad}{heading}",
            put(fpad, "Milestone", e["sentence"] or "(no words yet)"),
            put(fpad, "Measured by", metric_text(loaded, e)),
-           put(fpad, "Target time", e["target"] or "none set")]
+           put(fpad, "Target time", e["target"] or "None set")]
     if e.get("latest_work"):
         out.append(put(fpad, "Latest work", e["latest_work"]))
     entries = artifact_lines(e.get("latest_artifacts", ""))
