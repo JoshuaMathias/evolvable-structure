@@ -25,7 +25,7 @@
 **Workarounds**: Keeping conventions light, making structure optional, and granting exceptions case by case.
 
 **Solution ids**:
-- [structure-budget](#structure-budget) (Structure Budget)
+- [structure-budget](#structure-budget) (Structure budget)
 
 **Ideal ids**:
 - [ideal-proportionate-structure](#ideal-proportionate-structure) (Proportionate structure)
@@ -54,7 +54,7 @@
 **Workarounds**: Comments beside a rule, asking its author, and periodic review of all rules.
 
 **Solution ids**:
-- [structure-budget](#structure-budget) (Structure Budget)
+- [structure-budget](#structure-budget) (Structure budget)
 
 **Ideal ids**:
 - [ideal-rules-earn-their-place](#ideal-rules-earn-their-place) (Justified rules)
@@ -82,7 +82,7 @@
 - [prob-structure-costs-more-than-it-returns](#prob-structure-costs-more-than-it-returns) (Structure costs more than it returns)
 
 **Solution ids**:
-- [structure-budget](#structure-budget) (Structure Budget)
+- [structure-budget](#structure-budget) (Structure budget)
 
 **Parent ideal ids**:
 - [ideal-adoptable-structure](../../RECORDS.md#ideal-adoptable-structure) (Ready foundation)
@@ -103,7 +103,7 @@
 - [prob-rules-unjustified](#prob-rules-unjustified) (Rules unjustified)
 
 **Solution ids**:
-- [structure-budget](#structure-budget) (Structure Budget)
+- [structure-budget](#structure-budget) (Structure budget)
 
 **Parent ideal ids**:
 - [ideal-proportionate-structure](#ideal-proportionate-structure) (Proportionate structure)
@@ -112,11 +112,11 @@
 
 ### structure-budget
 
-<!-- esoi-base: name=f9762d60 description=d16521bc purpose=e37f5baf approach=4e121617 application_question=12a3ea41 out_of_scope=3d99354f measures_of_success=9362e9a1 milestones=1126d68b knowledge=38aa1982 parameters=903ea500 inputs=8e1c7807 outputs=922a195b effects=903ea500 usage_notes=f1082bd1 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba delegates_to=a5ee610b change_driver=f0371d4d -->
+<!-- esoi-base: name=4e45c509 description=d16521bc purpose=e37f5baf approach=4e121617 application_question=12a3ea41 out_of_scope=3d99354f measures_of_success=9362e9a1 milestones=1126d68b knowledge=38aa1982 parameters=903ea500 inputs=8e1c7807 outputs=922a195b effects=903ea500 usage_notes=f1082bd1 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba delegates_to=a5ee610b change_driver=f0371d4d -->
 
 > Chosen now: [Written weighing rule](#structure-budgetwritten-weighing-rule) (it is the one selected).
 
-**Name**: Structure Budget
+**Name**: Structure budget
 
 **Description**: Structure is an implementation of a solution, with advantages and disadvantages like any other, and it is applied only where its advantages outweigh its disadvantages for the purpose at hand. Each element of structure (a rule, a specification, a sub-intent) is admitted with the reason it exists: the mistake it prevents or the opportunity it opens, weighed against what it costs every change within the timeframe currently prioritized. What it prevents is kept as evidence, so an element that has stopped returning its cost is evident and is removed as a routine decision. A structure therefore grows where it pays and shrinks where it does not, and those who contribute experience it as help and not as a toll.
 
@@ -173,7 +173,7 @@
 **Authoritative metric id**: [metric-structure-cost-against-catches](#metric-structure-cost-against-catches) (Structure return for cost)
 
 **Delegates to**:
-- [structure-check](../structure_check/RECORDS.md#structure-check) (Structure Check)
+- [structure-check](../structure_check/RECORDS.md#structure-check) (Structure check)
 
 **Change driver**: the system's own data model or code
 
@@ -187,7 +187,7 @@
 
 <!-- esoi-base: solution_id=4df95d9c name=ee2a5862 description=6681191c advantages=fd663111 disadvantages=061dbd34 artifacts=6aebb3bf uses_solution_ids=a5ee610b -->
 
-**Solution id**: [structure-budget](#structure-budget) (Structure Budget)
+**Solution id**: [structure-budget](#structure-budget) (Structure budget)
 
 **Name**: Written weighing rule
 
@@ -203,7 +203,7 @@
 - The explanation page extend-before-adding-a-solution | the test a new solution must pass
 
 **Uses solution ids**:
-- [structure-check](../structure_check/RECORDS.md#structure-check) (Structure Check)
+- [structure-check](../structure_check/RECORDS.md#structure-check) (Structure check)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
@@ -211,7 +211,7 @@
 
 <!-- esoi-base: solution_id=4df95d9c name=3d0c5984 description=2b6d6797 advantages=0f34fd7c disadvantages=1cc778c5 -->
 
-**Solution id**: [structure-budget](#structure-budget) (Structure Budget)
+**Solution id**: [structure-budget](#structure-budget) (Structure budget)
 
 **Name**: Measured cost and catches
 
@@ -261,7 +261,7 @@
 **Expiration**: Results expire when elements are added to or removed from the structure measured; a tier's result otherwise stands.
 
 **Solution ids**:
-- [structure-budget](#structure-budget) (Structure Budget)
+- [structure-budget](#structure-budget) (Structure budget)
 
 **Parent metric ids**:
 - [metric-violation-detection](../structure_check/RECORDS.md#metric-violation-detection) (Violation detection)

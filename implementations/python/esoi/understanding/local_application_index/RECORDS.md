@@ -25,7 +25,7 @@
 **Workarounds**: Memory, personal notes of where things are, asking those who know, and searching anew.
 
 **Solution ids**:
-- [local-application-index](#local-application-index) (Local ESOI Index)
+- [local-application-index](#local-application-index) (Local ESOI index)
 
 **Ideal ids**:
 - [ideal-found-structure](#ideal-found-structure) (Found structure)
@@ -54,7 +54,7 @@
 - [prob-duplicate-solution](../../RECORDS.md#prob-duplicate-solution) (Duplicate solution)
 
 **Solution ids**:
-- [local-application-index](#local-application-index) (Local ESOI Index)
+- [local-application-index](#local-application-index) (Local ESOI index)
 
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
@@ -63,11 +63,11 @@
 
 ### local-application-index
 
-<!-- esoi-base: name=d77bf0b5 description=33016228 purpose=b1614836 approach=69f1533f application_question=e533d319 out_of_scope=8760362d measures_of_success=204773c4 milestones=2d0dbbd3 knowledge=5abb2806 parameters=3038a3fb inputs=e0371967 outputs=0b01f25f effects=e7fd6b77 usage_notes=02a12b14 problem_ids=38477a62 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=8e7c8d5d selected=e902e47e authoritative_metric_id=ba94b040 delegates_to=d96dea04 change_driver=59e094f3 -->
+<!-- esoi-base: name=72a0b5b8 description=33016228 purpose=b1614836 approach=69f1533f application_question=e533d319 out_of_scope=8760362d measures_of_success=204773c4 milestones=2d0dbbd3 knowledge=5abb2806 parameters=3038a3fb inputs=e0371967 outputs=0b01f25f effects=e7fd6b77 usage_notes=02a12b14 problem_ids=38477a62 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=8e7c8d5d selected=e902e47e authoritative_metric_id=ba94b040 delegates_to=d96dea04 change_driver=59e094f3 -->
 
 > Chosen now: [Index folder in the user's home](#local-application-indexlive_index) (it leads the metric, 10 of 10 cases).
 
-**Name**: Local ESOI Index
+**Name**: Local ESOI index
 
 **Description**: Understanding of an intent begins with knowing that its specification exists and where to start reading. Which systems a person works with is particular to that person, so it is kept by them, apart from guidance that is general to everyone, and it therefore serves systems that no guidance ever named. For each system it holds only a pointer to where understanding begins and how that system relates to others, so each system's specification remains its own source of truth and nothing is specified twice. A place that belongs to no known system is answered as such, which indicates where structure is yet to be applied.
 
@@ -122,7 +122,7 @@
 **Authoritative metric id**: [metric-local-index-lookup](#metric-local-index-lookup) (Orientation accuracy)
 
 **Delegates to**:
-- [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
+- [spec-search](../spec_search/RECORDS.md#spec-search) (Specification search)
 
 **Change driver**: alignment with humans or policies
 
@@ -136,7 +136,7 @@
 
 <!-- esoi-base: solution_id=d1112797 name=9e3f43bd description=3e14d711 advantages=d7c7bf70 disadvantages=68e0db81 artifacts=7738f708 -->
 
-**Solution id**: [local-application-index](#local-application-index) (Local ESOI Index)
+**Solution id**: [local-application-index](#local-application-index) (Local ESOI index)
 
 **Name**: Index folder in the user's home
 
@@ -155,7 +155,7 @@
 
 <!-- esoi-base: solution_id=d1112797 name=8612c962 description=f2ae6056 advantages=ac7b24c0 disadvantages=982f3e6d artifacts=02cf5712 -->
 
-**Solution id**: [local-application-index](#local-application-index) (Local ESOI Index)
+**Solution id**: [local-application-index](#local-application-index) (Local ESOI index)
 
 **Name**: Routing written into the guidance
 
@@ -174,7 +174,7 @@
 
 <!-- esoi-base: solution_id=d1112797 name=5ae65a65 description=5ffc1c78 advantages=af48b12f disadvantages=a74675ab artifacts=87487c40 -->
 
-**Solution id**: [local-application-index](#local-application-index) (Local ESOI Index)
+**Solution id**: [local-application-index](#local-application-index) (Local ESOI index)
 
 **Name**: Each system's own specifications only
 
@@ -225,7 +225,7 @@
   - **When**: After five starts pass.
 
 **Solution ids**:
-- [local-application-index](#local-application-index) (Local ESOI Index)
+- [local-application-index](#local-application-index) (Local ESOI index)
 
 **Command**: esoi run index_projects --impl live_index; esoi run index_projects --impl skill_rows; esoi run index_projects --impl records_only
 

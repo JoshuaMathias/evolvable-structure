@@ -25,42 +25,13 @@
 **Workarounds**: Reading everything, searching by keyword, asking those who know the intent, and relying on memory.
 
 **Solution ids**:
-- [spec-search](#spec-search) (Spec Search)
+- [spec-search](#spec-search) (Specification search)
 
 **Ideal ids**:
 - [ideal-right-spec-at-the-right-time](#ideal-right-spec-at-the-right-time) (Focused attention)
 
 **Parent problem ids**:
 - [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
-
-> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
-
-### prob-spec-search
-
-<!-- esoi-base: name=4cd700e6 description=fbb5e5e3 who_has_it=969c42f3 significance=04dce62a impediment=5c0b213d constraints=36135f2f workarounds=5013323e solution_ids=d96dea04 ideal_ids=4b330879 parent_problem_ids=db1e4c34 -->
-
-**Name**: Finding rebuilt by each system
-
-**Description**: Each system that brings relevant specifications to its readers builds its own way of finding them, so what one learns about finding does not improve the others.
-
-**Who has it**: Those who build systems that carry out intents, and the readers each system serves.
-
-**Significance**: On one extreme, a system finds crudely and its readers miss what bears on their task; on the other extreme, the effort to find well is spent again in every system, and an improvement made in one doesn't reach the rest.
-
-**Impediment**: Finding is entangled with what is particular to each system: its own content, its own means of judging meaning and its own limits of cost, so what is general is hard to see apart from them.
-
-**Constraints**: Hold only what is general to finding, and leave each system's content and judgement of meaning to that system. Work at no cost when no such judgement is supplied. Deliver an improvement in finding to every system that relies on it, without them changing.
-
-**Workarounds**: Building search anew, copying another system's search, and general search tools that are unaware of how specifications connect.
-
-**Solution ids**:
-- [spec-search](#spec-search) (Spec Search)
-
-**Ideal ids**:
-- [ideal-spec-search](#ideal-spec-search) (Shared discovery)
-
-**Parent problem ids**:
-- [prob-structure-reinvented](../../RECORDS.md#prob-structure-reinvented) (Structure reinvented)
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
@@ -82,41 +53,20 @@
 - [prob-intent-specs-not-found-for-new-input](#prob-intent-specs-not-found-for-new-input) (Relevant specifications not found)
 
 **Solution ids**:
-- [spec-search](#spec-search) (Spec Search)
+- [spec-search](#spec-search) (Specification search)
 
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
-
-### ideal-spec-search
-
-<!-- esoi-base: name=43085816 principle=4d1de5fe state_description=bcf1ecf9 hints_of_measurement=c5174580 problem_ids=2ed8f2cf solution_ids=d96dea04 parent_ideal_ids=6170bc12 -->
-
-**Name**: Shared discovery
-
-**Principle**: How to find what is relevant among connected specifications is general to any system; only a system's own content and judgement of meaning are particular to it. What is general serves best when held once, where each improvement benefits every system that relies on it.
-
-**State description**: I open a small shop in a town I've only just arrived in, and I don't draw my own map of its streets. I hang the town's map on my wall and mark on it only where my shop stands and what I sell. One morning a new road has appeared on the map, though I did nothing. That afternoon a visitor asks the way to a street I've never walked, and I trace the route for them with my finger. They thank me as if I had lived here all my life.
-
-**Hints of measurement**: The share of a system's means of finding that is particular to that system declines toward only its own content and judgement of meaning, while the number of systems that benefit from one improvement in finding rises.
-
-**Problem ids**:
-- [prob-spec-search](#prob-spec-search) (Finding rebuilt by each system)
-
-**Solution ids**:
-- [spec-search](#spec-search) (Spec Search)
-
-**Parent ideal ids**:
-- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
 
 ## Solutions
 
 ### spec-search
 
-<!-- esoi-base: name=9310f74d description=f8afe2e6 purpose=32b4bdc0 approach=34c8672a application_question=76908253 out_of_scope=686866f4 measures_of_success=35afffcb milestones=86e8fc21 knowledge=2611245b parameters=9cf2a881 inputs=ee7d3d79 outputs=7f60aa29 effects=9eb76d8a usage_notes=8c9b1e49 problem_ids=fbcdaeaf ideal_ids=e2accc63 metric_ids=51e1ad24 interface_name=24193290 implementations=ebdfb22c selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=140bedbf change_driver=59e094f3 -->
+<!-- esoi-base: name=0876747c description=f8afe2e6 purpose=32b4bdc0 approach=34c8672a application_question=76908253 out_of_scope=686866f4 measures_of_success=35afffcb milestones=86e8fc21 knowledge=2611245b parameters=9cf2a881 inputs=ee7d3d79 outputs=7f60aa29 effects=9eb76d8a usage_notes=8c9b1e49 problem_ids=d3fa5c70 ideal_ids=bb10f9da metric_ids=51e1ad24 interface_name=24193290 implementations=ebdfb22c selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=140bedbf change_driver=59e094f3 -->
 
 > Chosen now: [Staged search with a confidence gate](#spec-searchlexical-vector-gated) (it is the one selected). The metric's leader is `gated`.
 
-**Name**: Spec Search
+**Name**: Specification search
 
 **Description**: Understanding stays pragmatic as an intent specification grows only if each reader receives the few specifications that bear on their task. Relevance is found in stages of rising cost: what is cheap and certain is settled first, and judgement of meaning is spent only where the cheaper stages leave doubt. A specification arrives with the specifications it connects to, since its meaning depends on them. When nothing bears on a task, that is itself an answer, and it indicates where the intent is yet to be specified. What is general to finding is held apart from any system's own content and judgement, so every system that carries out intents finds in the same way and benefits from each improvement.
 
@@ -153,13 +103,13 @@
 **Usage notes**: `esoi spec find TEXT` finds by words alone and `esoi spec show ID --tier N` reads one specification at the depth asked. A system binds its own search by meaning and judge as docs/how-to/search-specs-and-items.md shows.
 
 **Problem ids**:
-- [prob-spec-search](#prob-spec-search) (Finding rebuilt by each system)
 - [prob-intent-specs-not-found-for-new-input](#prob-intent-specs-not-found-for-new-input) (Relevant specifications not found)
 - [prob-duplicate-solution](../../RECORDS.md#prob-duplicate-solution) (Duplicate solution)
+- [prob-structure-reinvented](../../RECORDS.md#prob-structure-reinvented) (Structure reinvented)
 
 **Ideal ids**:
-- [ideal-spec-search](#ideal-spec-search) (Shared discovery)
 - [ideal-right-spec-at-the-right-time](#ideal-right-spec-at-the-right-time) (Focused attention)
+- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
 
 **Metric ids**:
 - [metric-spec-search](#metric-spec-search) (Search relevance)
@@ -192,7 +142,7 @@
 
 <!-- esoi-base: solution_id=d96dea04 name=fb56d1dc description=f5721214 advantages=d7853bbe disadvantages=718a2295 artifacts=aa87f0d0 -->
 
-**Solution id**: [spec-search](#spec-search) (Spec Search)
+**Solution id**: [spec-search](#spec-search) (Specification search)
 
 **Name**: Words only
 
@@ -211,7 +161,7 @@
 
 <!-- esoi-base: solution_id=d96dea04 name=6d727924 description=6f6cc3ad advantages=24d7c49b disadvantages=093e9528 artifacts=aa87f0d0 -->
 
-**Solution id**: [spec-search](#spec-search) (Spec Search)
+**Solution id**: [spec-search](#spec-search) (Specification search)
 
 **Name**: Staged search with a confidence gate
 
@@ -230,7 +180,7 @@
 
 <!-- esoi-base: solution_id=d96dea04 name=ab152d06 description=fc4e9234 advantages=6c3aeff7 disadvantages=e45f25f2 artifacts=673bb7cd -->
 
-**Solution id**: [spec-search](#spec-search) (Spec Search)
+**Solution id**: [spec-search](#spec-search) (Specification search)
 
 **Name**: Weighted words
 
@@ -250,7 +200,7 @@
 
 <!-- esoi-base: solution_id=d96dea04 name=aa376435 description=2daa015b advantages=9fd92712 disadvantages=e80981ee artifacts=72c7a12c -->
 
-**Solution id**: [spec-search](#spec-search) (Spec Search)
+**Solution id**: [spec-search](#spec-search) (Specification search)
 
 **Name**: Plain overlap of words
 
@@ -280,7 +230,7 @@
 **Limitations**: A task that shares no words with the specification it concerns is expected to be missed. The tasks are labelled over this library's own specifications, so the result may not hold for specifications written in another vocabulary.
 
 **Solution ids**:
-- [spec-search](#spec-search) (Spec Search)
+- [spec-search](#spec-search) (Specification search)
 
 **Command**: esoi run spec_index --impl weighted_tfidf; esoi run spec_index --impl term_overlap
 
@@ -330,7 +280,7 @@
   - **When**: After thirty tasks pass.
 
 **Solution ids**:
-- [spec-search](#spec-search) (Spec Search)
+- [spec-search](#spec-search) (Specification search)
 
 **Command**: esoi run spec_search --impl gated; esoi run spec_search --impl lexical_only
 

@@ -9,7 +9,7 @@
 
 ### runtime
 
-<!-- esoi-base: name=5e57ea83 vision_statement=582ff6f8 implements=677e08c5 opportunities=376c7cbc description=41d07be6 advantages=767069f0 disadvantages=469d9bb7 artifacts=6d31225c solution_coherence=6c5f97cf -->
+<!-- esoi-base: name=5e57ea83 vision_statement=582ff6f8 implements=677e08c5 opportunities=376c7cbc description=41d07be6 advantages=767069f0 disadvantages=469d9bb7 artifacts=6d31225c uses_solution_ids=8a4cf1df solution_coherence=884e8a5e solution_diagram=990b244f -->
 
 **Name**: ESOI library's runtime tools
 
@@ -33,15 +33,20 @@
 - $ esoi consumer check | verifies a system built on the library
 - [docs/how-to/](../../../../docs/how-to) | how each tool is applied
 
-**Solution coherence**: Runtime carries ESOI into other people's running programs. Implementation Selection serves each call with the declared implementation chosen by a per-call name, an override, the environment, the lock or the recorded default, and refuses an unknown name by listing the valid choices. Assemble Parts by Name builds whole programs from named parts in dependency order, choosing each part through Implementation Selection and checking what each part needs from its environment before it runs. Consumer Check lets a system built on the library show which library solution each of its parts serves and scores those parts with the library's cases, and it reads the pins that Implementation Selection keeps to show how far they trail the library.
+**Uses solution ids**:
+- [intent-registry](../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
+- [measurement-harness](../optimization/measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
+- [leaderboard](../optimization/leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 
-> Not filled in (add a line such as `**Solution diagram**: text` to fill one): Solution diagram.
+**Solution coherence**: Everything that depends on a solution uses its best implementation without changing when each use is resolved at the moment of use, whole systems are composed the same way, and a system built on another's solutions can tell that it is still sound. Contextual selection serves every use of a solution with the implementation selected as best for its context, and refuses a choice that names no known implementation. Assembly by interface composes a system from parts that depend only on each other's interfaces, and it obtains the part for each interface from Contextual selection, so a newly selected implementation enters the whole system at once. Dependent verification keeps a system built on another's solutions sound and current with them. It compares what the system holds with what Contextual selection now serves at the source, and it reads the selections the system inherits from the way Assembly by interface composed it. It judges each newly selected implementation by the dependent system's own metric, through Real measurement and Cascading comparison. A contribution made once to a solution thereby reaches every use, every assembled system and every dependent system, and each can see that it did.
+
+**Solution diagram**: flowchart LR; CS["Contextual selection"]; AB["Assembly by interface"]; DV["Dependent verification"]; CS -->|"The implementation that serves each use"| AB; CS -->|"What is now selected at the source"| DV; AB -->|"The selections a system inherits"| DV
 
 ## Problems
 
 ### prob-swappable-needs-ceremony
 
-<!-- esoi-base: name=e1524d73 description=f08471ca who_has_it=da1ab261 significance=a6576697 impediment=7a4ef5e3 constraints=46e876a6 workarounds=16eb75f2 solution_ids=e5780f1a ideal_ids=7d396f80 -->
+<!-- esoi-base: name=e1524d73 description=f08471ca who_has_it=da1ab261 significance=a6576697 impediment=7a4ef5e3 constraints=46e876a6 workarounds=16eb75f2 solution_ids=e5780f1a ideal_ids=31cf60cb -->
 
 **Name**: Replaceability deferred
 
@@ -63,6 +68,5 @@
 
 **Ideal ids**:
 - [ideal-effortless-substitution](../RECORDS.md#ideal-effortless-substitution) (Scaled impact)
-- [ideal-declared-once](../RECORDS.md#ideal-declared-once) (Leveraged structure)
 
 > Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.

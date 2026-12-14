@@ -25,7 +25,7 @@
 **Workarounds**: Summaries written by hand, diagrams drawn apart from the specification, walkthroughs by those who know the intent, and reading everything.
 
 **Solution ids**:
-- [readable-records](#readable-records) (Readable Specifications)
+- [readable-records](#readable-records) (Readable specifications)
 
 **Ideal ids**:
 - [ideal-glanceable-intent](#ideal-glanceable-intent) (Glanceable intent)
@@ -53,7 +53,7 @@
 - [prob-records-unreadable-at-a-glance](#prob-records-unreadable-at-a-glance) (Specifications unreadable at a glance)
 
 **Solution ids**:
-- [readable-records](#readable-records) (Readable Specifications)
+- [readable-records](#readable-records) (Readable specifications)
 
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
@@ -62,11 +62,11 @@
 
 ### readable-records
 
-<!-- esoi-base: name=ce91f6b2 description=7f090174 purpose=9c54bf6b approach=de5db0de application_question=5ce121c3 out_of_scope=f4dd2d7a measures_of_success=8019a33d milestones=f10c61fe knowledge=d4fdeac3 parameters=903ea500 inputs=c2ed4051 outputs=fd70343d effects=84400a4e usage_notes=a95fb452 problem_ids=705835ca ideal_ids=a138da57 metric_ids=4b757344 interface_name=6675f667 implementations=346b0862 selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=15f488ad change_driver=59e094f3 -->
+<!-- esoi-base: name=78bf1786 description=7f090174 purpose=9c54bf6b approach=de5db0de application_question=5ce121c3 out_of_scope=f4dd2d7a measures_of_success=8019a33d milestones=f10c61fe knowledge=d4fdeac3 parameters=903ea500 inputs=c2ed4051 outputs=fd70343d effects=84400a4e usage_notes=a95fb452 problem_ids=705835ca ideal_ids=a138da57 metric_ids=4b757344 interface_name=6675f667 implementations=346b0862 selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=15f488ad change_driver=59e094f3 -->
 
 > Chosen now: [At a glance, full specification below](#readable-recordsat_a_glance) (it leads the metric, 2 of 4 cases).
 
-**Name**: Readable Specifications
+**Name**: Readable specifications
 
 **Description**: A specification serves understanding only when people read it. Every intent is displayed as pages generated from its specifications, so a page can't say anything the specifications don't. A reader sees first what an intent is, how its solutions fit together and where to go next, and each connection between specifications is a link, so understanding proceeds from a glance to whatever depth the task needs. A page that no longer matches its specifications is reported.
 
@@ -124,8 +124,8 @@
 **Authoritative metric id**: [metric-readme-glanceability](#metric-readme-glanceability) (Understanding at a glance)
 
 **Delegates to**:
-- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
-- [review-tracker](../review_tracker/RECORDS.md#review-tracker) (Review Tracker)
+- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
+- [review-tracker](../review_tracker/RECORDS.md#review-tracker) (Review tracker)
 - [specification-correction](../specification_correction/RECORDS.md#specification-correction) (Specification correction)
 
 **Change driver**: alignment with humans or policies
@@ -140,7 +140,7 @@
 
 <!-- esoi-base: solution_id=2b26ad7d name=07d3b3d9 description=aee878b5 advantages=2d9d9e9a disadvantages=113c1154 artifacts=eac854ad -->
 
-**Solution id**: [readable-records](#readable-records) (Readable Specifications)
+**Solution id**: [readable-records](#readable-records) (Readable specifications)
 
 **Name**: Specification tables only
 
@@ -159,7 +159,7 @@
 
 <!-- esoi-base: solution_id=2b26ad7d name=7153f4b2 description=89685fd8 advantages=8217c3a0 disadvantages=2529e12c artifacts=44b73fa1 -->
 
-**Solution id**: [readable-records](#readable-records) (Readable Specifications)
+**Solution id**: [readable-records](#readable-records) (Readable specifications)
 
 **Name**: At a glance, full specification below
 
@@ -178,7 +178,7 @@
 
 <!-- esoi-base: solution_id=2b26ad7d name=9f9dc4f0 description=b1ff293b advantages=a32e9723 disadvantages=da2ad99e artifacts=18226200 -->
 
-**Solution id**: [readable-records](#readable-records) (Readable Specifications)
+**Solution id**: [readable-records](#readable-records) (Readable specifications)
 
 **Name**: Compact page of links
 
@@ -197,7 +197,7 @@
 
 <!-- esoi-base: solution_id=2b26ad7d name=61b8432c description=ebc69807 advantages=1b1255cb disadvantages=3cb7d74b -->
 
-**Solution id**: [readable-records](#readable-records) (Readable Specifications)
+**Solution id**: [readable-records](#readable-records) (Readable specifications)
 
 **Name**: Page written by hand
 
@@ -224,7 +224,7 @@
 **Limitations**: It sees that a page matches its specifications, not that either is right or readable.
 
 **Solution ids**:
-- [readable-records](#readable-records) (Readable Specifications)
+- [readable-records](#readable-records) (Readable specifications)
 
 **Command**: esoi run readable_records --impl live_readme
 
@@ -274,7 +274,7 @@
   - **When**: After five readers pass.
 
 **Solution ids**:
-- [readable-records](#readable-records) (Readable Specifications)
+- [readable-records](#readable-records) (Readable specifications)
 
 **Command**: esoi run readme_at_a_glance --impl at_a_glance; esoi run readme_at_a_glance --impl full_page; esoi run readme_at_a_glance --impl links_page
 

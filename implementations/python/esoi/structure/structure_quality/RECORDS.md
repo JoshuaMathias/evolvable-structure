@@ -25,7 +25,7 @@
 **Workarounds**: Limits on size, review by someone who knows the whole, periodic restructuring, and written accounts of why the division is as it is.
 
 **Solution ids**:
-- [structure-quality](#structure-quality) (Structure Quality)
+- [structure-quality](#structure-quality) (Structure quality)
 
 **Ideal ids**:
 - [ideal-well-divided-work](#ideal-well-divided-work) (Well-divided work)
@@ -53,7 +53,7 @@
 - [prob-scope-and-modularity-drift](#prob-scope-and-modularity-drift) (Scope and modularity drift)
 
 **Solution ids**:
-- [structure-quality](#structure-quality) (Structure Quality)
+- [structure-quality](#structure-quality) (Structure quality)
 
 **Parent ideal ids**:
 - [ideal-lasting-progress](../../RECORDS.md#ideal-lasting-progress) (Lasting progress)
@@ -62,11 +62,11 @@
 
 ### structure-quality
 
-<!-- esoi-base: name=260db6b8 description=9af8f767 purpose=9f5d6ccb approach=704befee application_question=b27ffb6f out_of_scope=af7d8653 measures_of_success=78967d9b milestones=8a22ea7d knowledge=6803be25 tags=f1cb5154 parameters=6870fb3f inputs=26f9cbe9 outputs=b65f9b33 effects=4c76cd79 usage_notes=a8f9b2aa problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=624bf955 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 parent_problem_ids=0b42a250 parent_ideal_ids=357834a0 authoritative_metric_id=624bf955 delegates_to=bcfb36e4 -->
+<!-- esoi-base: name=8591c752 description=9af8f767 purpose=9f5d6ccb approach=704befee application_question=b27ffb6f out_of_scope=af7d8653 measures_of_success=78967d9b milestones=8a22ea7d knowledge=6803be25 tags=f1cb5154 parameters=6870fb3f inputs=26f9cbe9 outputs=b65f9b33 effects=4c76cd79 usage_notes=a8f9b2aa problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=624bf955 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 parent_problem_ids=0b42a250 parent_ideal_ids=357834a0 authoritative_metric_id=624bf955 delegates_to=bcfb36e4 -->
 
 > Chosen now: [Balanced static scorer](#structure-qualitybalanced_static) (it leads the metric, 49 of 49 cases).
 
-**Name**: Structure Quality
+**Name**: Structure quality
 
 **Description**: How well a structure divides its work decides how easily it can change, and that quality is rarely seen, since it lies between parts where no single change shows it. The division of a structure is measured as one balanced number across the qualities that make it changeable: each solution has one purpose, each part can be understood whole, parts connect only through what they declare, nothing is repeated, what is offered to others is used, and what the structure did is kept. No single quality can win the number, so improving one at the expense of another, such as cutting everything small, is seen for what it is. With the number come the places where the division is worst, so the next improvement is clear without instruction. A change to the division is then an alternative structure like any other, compared before and after and kept only if the number holds or rises.
 
@@ -135,8 +135,8 @@
 **Authoritative metric id**: [metric-structure-quality-agreement](#metric-structure-quality-agreement) (Structure quality agreement)
 
 **Delegates to**:
-- [structure-check](../structure_check/RECORDS.md#structure-check) (Structure Check)
-- [structure-budget](../structure_budget/RECORDS.md#structure-budget) (Structure Budget)
+- [structure-check](../structure_check/RECORDS.md#structure-check) (Structure check)
+- [structure-budget](../structure_budget/RECORDS.md#structure-budget) (Structure budget)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
@@ -148,7 +148,7 @@
 
 <!-- esoi-base: solution_id=528efada name=862626cd description=47a901e3 advantages=1d267047 disadvantages=7e258fb7 artifacts=0aa32f35 -->
 
-**Solution id**: [structure-quality](#structure-quality) (Structure Quality)
+**Solution id**: [structure-quality](#structure-quality) (Structure quality)
 
 **Name**: Balanced static scorer
 
@@ -170,7 +170,7 @@
 
 <!-- esoi-base: solution_id=528efada name=18588b4d description=a144933a advantages=8a9fd290 disadvantages=858bad48 artifacts=a756ff54 -->
 
-**Solution id**: [structure-quality](#structure-quality) (Structure Quality)
+**Solution id**: [structure-quality](#structure-quality) (Structure quality)
 
 **Name**: File size only
 
@@ -189,7 +189,7 @@
 
 <!-- esoi-base: solution_id=528efada name=fb372b33 description=a78078fe advantages=ae8bd799 disadvantages=e9d41dfc artifacts=284e0c9c -->
 
-**Solution id**: [structure-quality](#structure-quality) (Structure Quality)
+**Solution id**: [structure-quality](#structure-quality) (Structure quality)
 
 **Name**: Expert scoping review
 
@@ -247,7 +247,7 @@
 **Expiration**: Results expire when a quality, a weight or a budget of the measure changes; a tier's result otherwise stands.
 
 **Solution ids**:
-- [structure-quality](#structure-quality) (Structure Quality)
+- [structure-quality](#structure-quality) (Structure quality)
 
 **Command**: esoi run score_structure_quality --impl balanced_static; esoi run score_structure_quality --impl file_size_only; esoi run score_structure_quality --impl expert_review
 
@@ -278,7 +278,7 @@
 **Expiration**: Results expire when the specification of the metric it rates changes.
 
 **Solution ids**:
-- [structure-quality](#structure-quality) (Structure Quality)
+- [structure-quality](#structure-quality) (Structure quality)
 
 **Parent metric ids**:
 - [metric-specification-quality](../../understanding/specification_writing/RECORDS.md#metric-specification-quality) (Specification quality)

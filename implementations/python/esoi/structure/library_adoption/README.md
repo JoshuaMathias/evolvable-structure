@@ -1,12 +1,12 @@
-# Library Adoption
+# Library adoption
 
 **Purpose:** Let an intent build on solutions defined elsewhere while specifying only what is its own.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Library Adoption
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Library adoption
 
 Part of [ESOI library's structure tools](../README.md)
 
-## Library Adoption (`library-adoption`)
+## Library adoption (`library-adoption`)
 
 - Out of scope: The judgement that two solutions are the same; a person makes it. It's also not the reuse of measured results or of what is built, only of what is specified.
 - Delegates to: intent-registry, structure-check, readable-records, consumer-check
@@ -15,7 +15,7 @@ Part of [ESOI library's structure tools](../README.md)
 - Metric: Adoption clarity
 - Implemented by: [`implementations/python/esoi/structure/library_adoption/interface.py`](interface.py), [`implementations/python/esoi/structure/library_adoption/resolve.py`](resolve.py), [`implementations/python/esoi/structure/structure_check/rules/adoption_rules.py`](../structure_check/rules/adoption_rules.py), [`implementations/python/esoi/understanding/readable_records/readme_adopted.py`](../../understanding/readable_records/readme_adopted.py)
 
-### Top implementations of Library Adoption
+### Top implementations of Library adoption
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 

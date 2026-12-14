@@ -8,7 +8,7 @@
 
 ### prob-selection-default-kept-twice
 
-<!-- esoi-base: name=f7c96bb1 description=56eeb8db who_has_it=9b9ba71c significance=427f8f0b impediment=8ca6a7d8 constraints=82009261 workarounds=c39c9add solution_ids=88d8e555 ideal_ids=ec0650c8 -->
+<!-- esoi-base: name=f7c96bb1 description=56eeb8db who_has_it=9b9ba71c significance=427f8f0b impediment=8ca6a7d8 constraints=82009261 workarounds=c39c9add solution_ids=88d8e555 ideal_ids=161e6357 -->
 
 **Name**: Decision and use diverge
 
@@ -28,7 +28,6 @@
 - [implementation-selection](#implementation-selection) (Contextual selection)
 
 **Ideal ids**:
-- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
 - [ideal-metric-chosen-defaults](../../optimization/RECORDS.md#ideal-metric-chosen-defaults) (Humble selection)
 
 > Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
@@ -37,7 +36,7 @@
 
 ### implementation-selection
 
-<!-- esoi-base: name=c206ae29 description=88a286b3 purpose=954dd8da approach=a1d9761a application_question=88d26b9a out_of_scope=bf8d7b54 measures_of_success=d1ba3bd2 milestones=5ae6b9f6 knowledge=6ce27cd0 tags=51a91ab8 parameters=9b68003a inputs=088942ea outputs=7fcf888b effects=4ca9fd29 usage_notes=30254837 problem_ids=e1ca6200 ideal_ids=6fb90e6b metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=d06d6d2c selected=35e2c3de parent_problem_ids=8a205962 parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 delegates_to=d5f90c94 change_driver=82edf9a2 ideal_ids_limitations=9241f529 -->
+<!-- esoi-base: name=c206ae29 description=88a286b3 purpose=954dd8da approach=a1d9761a application_question=88d26b9a out_of_scope=bf8d7b54 measures_of_success=d1ba3bd2 milestones=78b6350b knowledge=6ce27cd0 tags=51a91ab8 parameters=9b68003a inputs=088942ea outputs=7fcf888b effects=4ca9fd29 usage_notes=30254837 problem_ids=02919e31 ideal_ids=610210ab metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=7683dbe6 selected=35e2c3de parent_problem_ids=8a205962 parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 delegates_to=d5f90c94 change_driver=82edf9a2 ideal_ids_limitations=9241f529 -->
 
 > Chosen now: [Declarations in code](#implementation-selectiondeclarations) (it is the one selected). The metric's leader is `live_selector`.
 
@@ -60,6 +59,7 @@
 2. In one system in real operation, a newly selected implementation serves every use with no dependent changed, and a context that names its own choice is served that choice, where the best available baseline way of choosing requires dependents to change.
 3. Across three diverse systems in real operation, one of them built on another, every kind of choice is changed at least once and every use is served as decided or fails evidently.
 4. Through thirty consecutive changes of selection in real operation, across every system known to use it, no use is found to have been served an implementation other than the one decided for its context.
+5. For every context of one system in real operation that has results enough to tell implementations apart, the implementation served is the one the solution's metric shows best for that context, with no choice named by a person.
 
 **Knowledge**:
 - What reaches a part only through a port can have the adapter behind that port replaced without the part changing, so a use names the solution and never an implementation. *(perspective; Ports and adapters: Cockburn, Hexagonal Architecture, 2005)* <!-- k-implementation-selection-1 -->
@@ -82,7 +82,6 @@
 
 **Problem ids**:
 - [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Contributions stay local)
-- [prob-best-alternative-unknown](../../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
 - [prob-selection-default-kept-twice](#prob-selection-default-kept-twice) (Decision and use diverge)
 - [prob-swappable-needs-ceremony](../RECORDS.md#prob-swappable-needs-ceremony) (Replaceability deferred)
 
@@ -91,7 +90,6 @@
   - **Limitations**: How many depend on a solution, and how much each gains, are outside the measurement, which observes whether each use is served as decided.
 - [ideal-metric-chosen-defaults](../../optimization/RECORDS.md#ideal-metric-chosen-defaults) (Humble selection)
   - **Limitations**: Whether the default was in fact chosen by a metric is outside the measurement, which begins once a default is decided.
-- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
 - [ideal-best-available-implementation](../../optimization/RECORDS.md#ideal-best-available-implementation) (Realized improvement)
   - **Limitations**: Whether the implementation decided for a context is the best available is outside the measurement.
 
@@ -104,6 +102,7 @@
 - [declarations](#implementation-selectiondeclarations) (Declarations in code)
 - [select](#implementation-selectionselect) (Selection table)
 - [entry-point-plugins](#implementation-selectionentry-point-plugins) (Installed plugins)
+- [metric-per-context](#implementation-selectionmetric-per-context) (Selection by each context's results)
 
 **Selected**: [declarations](#implementation-selectiondeclarations) (Declarations in code)
 
@@ -185,6 +184,22 @@
 - [implementations/python/esoi/runtime/implementation_selection/select.py](select.py)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+
+### implementation-selection:metric-per-context
+
+<!-- esoi-base: solution_id=88d8e555 name=7500f06d description=958c3de7 advantages=0ee18099 disadvantages=3f2a5bd6 -->
+
+**Solution id**: [implementation-selection](#implementation-selection) (Contextual selection)
+
+**Name**: Selection by each context's results
+
+**Description**: Each result of a solution's metric is kept with the context of the case that produced it, and a use is served the implementation whose results are best among cases of its own context. Where a context has too few results to tell implementations apart, the use is served the implementation that is best overall. No one names a choice for a context; the choice follows the evidence of that context.
+
+**Advantages**: Because the choice for each context follows the metric, what is best for a situation is used there without anyone having to know it or state it.
+
+**Disadvantages**: It needs results enough within each context to tell implementations apart, so a rare context is served the overall choice. Each use has to state its context, and two contexts can be served differently with only the results to explain why.
+
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 

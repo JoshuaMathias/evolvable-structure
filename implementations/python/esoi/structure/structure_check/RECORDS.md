@@ -25,7 +25,7 @@
 **Workarounds**: Writing the rules down, review by someone who knows them, and periodic audits.
 
 **Solution ids**:
-- [structure-check](#structure-check) (Structure Check)
+- [structure-check](#structure-check) (Structure check)
 
 **Ideal ids**:
 - [ideal-self-evolving-structure](../../RECORDS.md#ideal-self-evolving-structure) (Self-sustaining progress)
@@ -39,11 +39,11 @@
 
 ### structure-check
 
-<!-- esoi-base: name=c86fc69a description=d0e609fc purpose=2cc91701 approach=7605f7ce application_question=44399a5a out_of_scope=820ca0a8 measures_of_success=41029b2e milestones=bd1f0b51 knowledge=b483e02c tags=28426f6a parameters=f6a66951 inputs=6e5ae616 outputs=796cd446 effects=bb6ce4bc usage_notes=4a7c7f2d problem_ids=ece9f64b ideal_ids=adaf6a29 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e delegates_to=bd0c89f3 change_driver=f0371d4d ideal_ids_limitations=cf3c41de metric_ids_limitations=b5a34da1 -->
+<!-- esoi-base: name=081a8322 description=d0e609fc purpose=2cc91701 approach=7605f7ce application_question=44399a5a out_of_scope=820ca0a8 measures_of_success=41029b2e milestones=bd1f0b51 knowledge=b483e02c tags=28426f6a parameters=f6a66951 inputs=6e5ae616 outputs=796cd446 effects=bb6ce4bc usage_notes=4a7c7f2d problem_ids=ece9f64b ideal_ids=adaf6a29 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e delegates_to=bd0c89f3 change_driver=f0371d4d ideal_ids_limitations=cf3c41de metric_ids_limitations=b5a34da1 -->
 
 > Chosen now: [Rule script](#structure-checkrule-script) (it is the one selected). The metric's leader is `live_checker`.
 
-**Name**: Structure Check
+**Name**: Structure check
 
 **Description**: A structure gives its benefits only while it holds, and it holds only if a departure from it is noticed when it is made. Every rule of a structure is verified on each change, cheaply enough that verification is never skipped, and each departure is reported with where it is and the next action to take, so whoever made the change, human or AI, can mend it at once without further instruction. What is sound is never reported, so a report is always worth reading. An exception is granted in the open with its reason, and is reported once it no longer applies. Each rule is verified independently of the others, so an intent chooses which rules apply to it and adds its own.
 
@@ -110,8 +110,8 @@
 **Authoritative metric id**: [metric-violation-detection](#metric-violation-detection) (Violation detection)
 
 **Delegates to**:
-- [structure-budget](../structure_budget/RECORDS.md#structure-budget) (Structure Budget)
-- [ownership-map](../ownership_map/RECORDS.md#ownership-map) (Ownership Map)
+- [structure-budget](../structure_budget/RECORDS.md#structure-budget) (Structure budget)
+- [ownership-map](../ownership_map/RECORDS.md#ownership-map) (Ownership map)
 
 **Change driver**: the system's own data model or code
 
@@ -123,9 +123,9 @@
 
 ### structure-check:rule-script
 
-<!-- esoi-base: solution_id=a5ee610b name=e60c4633 description=8f6406d4 advantages=9e33cd63 disadvantages=77b0dde9 artifacts=168f3feb uses_solution_ids=2cab3ffc -->
+<!-- esoi-base: solution_id=a5ee610b name=e60c4633 description=8f6406d4 advantages=9e33cd63 disadvantages=77b0dde9 artifacts=168f3feb uses_solution_ids=229c77ff -->
 
-**Solution id**: [structure-check](#structure-check) (Structure Check)
+**Solution id**: [structure-check](#structure-check) (Structure check)
 
 **Name**: Rule script
 
@@ -143,9 +143,12 @@
 - The how-to page run-the-check-in-ci | how to run it on every change
 
 **Uses solution ids**:
-- [ownership-map](../ownership_map/RECORDS.md#ownership-map) (Ownership Map)
-- [template-sync](../intent_registry/template_sync/RECORDS.md#template-sync) (Template Sync)
-- [structure-quality](../structure_quality/RECORDS.md#structure-quality) (Structure Quality)
+- [ownership-map](../ownership_map/RECORDS.md#ownership-map) (Ownership map)
+- [template-sync](../intent_registry/template_sync/RECORDS.md#template-sync) (Template sync)
+- [structure-quality](../structure_quality/RECORDS.md#structure-quality) (Structure quality)
+- [readable-records](../../understanding/readable_records/RECORDS.md#readable-records) (Readable specifications)
+- [specification-correction](../../understanding/specification_correction/RECORDS.md#specification-correction) (Specification correction)
+- [review-tracker](../../understanding/review_tracker/RECORDS.md#review-tracker) (Review tracker)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
@@ -153,7 +156,7 @@
 
 <!-- esoi-base: solution_id=a5ee610b name=ddb47053 description=71da8306 advantages=7deea122 disadvantages=f7208cb8 -->
 
-**Solution id**: [structure-check](#structure-check) (Structure Check)
+**Solution id**: [structure-check](#structure-check) (Structure check)
 
 **Name**: Rules as linter plugins
 
@@ -169,7 +172,7 @@
 
 <!-- esoi-base: solution_id=a5ee610b name=3d08c9f0 description=edb694dd advantages=487eb7c4 disadvantages=cd218f54 -->
 
-**Solution id**: [structure-check](#structure-check) (Structure Check)
+**Solution id**: [structure-check](#structure-check) (Structure check)
 
 **Name**: Rules in prose
 
@@ -219,7 +222,7 @@
 **Expiration**: Results expire when a rule is added, removed or changed; a tier's result otherwise stands.
 
 **Solution ids**:
-- [structure-check](#structure-check) (Structure Check)
+- [structure-check](#structure-check) (Structure check)
 
 **Command**: esoi run check_the_structure --impl live_checker
 
@@ -256,7 +259,7 @@
 **Expiration**: Results expire when a rule is added, removed or changed; a tier's result otherwise stands.
 
 **Solution ids**:
-- [structure-check](#structure-check) (Structure Check)
+- [structure-check](#structure-check) (Structure check)
 
 **Command**: esoi run check_the_structure --impl live_checker
 

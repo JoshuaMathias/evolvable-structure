@@ -8,11 +8,11 @@
 
 ### ownership-map
 
-<!-- esoi-base: name=3905d755 description=da160848 purpose=a5be1ece approach=df15839f application_question=e75d60b9 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=1daeb032 knowledge=4f242052 tags=7f0bd032 parameters=24d5e097 inputs=d45de118 outputs=79c8cddd effects=903ea500 usage_notes=475fa6bc problem_ids=fabf7b9e ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 delegates_to=dd5b36fd change_driver=f0371d4d ideal_ids_limitations=77a57f11 -->
+<!-- esoi-base: name=e44ac9a6 description=da160848 purpose=a5be1ece approach=df15839f application_question=e75d60b9 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=1daeb032 knowledge=4f242052 tags=7f0bd032 parameters=24d5e097 inputs=d45de118 outputs=79c8cddd effects=903ea500 usage_notes=475fa6bc problem_ids=fabf7b9e ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 delegates_to=dd5b36fd change_driver=f0371d4d ideal_ids_limitations=77a57f11 -->
 
 > Chosen now: [Component rows](#ownership-mapcomponent-rows) (it is the one selected). The metric's leader is `live_checker`.
 
-**Name**: Ownership Map
+**Name**: Ownership map
 
 **Description**: Everything that exists under an intent serves a solution, and says which. Each part of what is built is assigned to one owner, and each owner to the solutions it serves, so any part leads to the problems and ideals that justify it. A part that leads nowhere is evident at once and can be removed as a routine decision, without fear of what it might have been for. The same trace runs the other way: from a solution to everything that exists for it, which is what must be understood, and what may be affected, when that solution changes.
 
@@ -72,8 +72,8 @@
 **Authoritative metric id**: [metric-trace-completeness](#metric-trace-completeness) (Trace completeness)
 
 **Delegates to**:
-- [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent Registry)
-- [structure-budget](../structure_budget/RECORDS.md#structure-budget) (Structure Budget)
+- [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent registry)
+- [structure-budget](../structure_budget/RECORDS.md#structure-budget) (Structure budget)
 
 **Change driver**: the system's own data model or code
 
@@ -87,7 +87,7 @@
 
 <!-- esoi-base: solution_id=d453eae8 name=a1de3048 description=ea0660b3 advantages=77d48c7e disadvantages=f355523d artifacts=5216ce2e -->
 
-**Solution id**: [ownership-map](#ownership-map) (Ownership Map)
+**Solution id**: [ownership-map](#ownership-map) (Ownership map)
 
 **Name**: Component rows
 
@@ -108,7 +108,7 @@
 
 <!-- esoi-base: solution_id=d453eae8 name=8a38af89 description=f5b4feb3 advantages=0392cb30 disadvantages=9b4ba8fe -->
 
-**Solution id**: [ownership-map](#ownership-map) (Ownership Map)
+**Solution id**: [ownership-map](#ownership-map) (Ownership map)
 
 **Name**: Ownership inferred from imports and declarations
 
@@ -158,7 +158,7 @@
 **Expiration**: Results expire when the way a part is assigned to its owner changes; a tier's result otherwise stands.
 
 **Solution ids**:
-- [ownership-map](#ownership-map) (Ownership Map)
+- [ownership-map](#ownership-map) (Ownership map)
 
 **Command**: esoi run own_every_file --impl live_checker
 

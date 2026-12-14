@@ -1,12 +1,12 @@
-# Structure Quality
+# Structure quality
 
 **Purpose:** Show those who shape a structure how well it divides its work, and where to improve it next.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Structure Quality
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Structure quality
 
 Part of [ESOI library's structure tools](../README.md)
 
-## Structure Quality (`structure-quality`)
+## Structure quality (`structure-quality`)
 
 - Out of scope: Whether any one part does its work correctly, and whether a solution's purpose is worth having. It's also not a gate: what it finds informs, and never blocks a change.
 - Delegates to: structure-check, structure-budget
@@ -15,7 +15,7 @@ Part of [ESOI library's structure tools](../README.md)
 - Metric: Structure quality agreement
 - Implemented by: [`implementations/python/esoi/structure/structure_check/rules/structure_quality_rules.py`](../structure_check/rules/structure_quality_rules.py), [`implementations/python/esoi/structure/structure_quality/adopted.py`](adopted.py), [`implementations/python/esoi/structure/structure_quality/assess.py`](assess.py), [`implementations/python/esoi/structure/structure_quality/balance.py`](balance.py), [`implementations/python/esoi/structure/structure_quality/behavior.py`](behavior.py), [`implementations/python/esoi/structure/structure_quality/cochange.py`](cochange.py), [`implementations/python/esoi/structure/structure_quality/compare.py`](compare.py), [`implementations/python/esoi/structure/structure_quality/complexity.py`](complexity.py) and 24 more
 
-### Top implementations of Structure Quality
+### Top implementations of Structure quality
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|

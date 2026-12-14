@@ -1,12 +1,12 @@
-# Spec Search
+# Specification search
 
 **Purpose:** Bring each reader the specifications that bear on their task.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Spec Search
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Specification search
 
 Part of [ESOI library's understanding tools](../README.md)
 
-## Spec Search (`spec-search`)
+## Specification search (`spec-search`)
 
 - Out of scope: Understanding what is found, or judging whether work satisfies it; this solution finds and the reader understands. It's also not a system's own means of judging meaning, which each system supplies.
 - Entry call: `esoi.run("spec-search", ...)`
@@ -14,7 +14,7 @@ Part of [ESOI library's understanding tools](../README.md)
 - Metric: Search relevance, Recall by words alone
 - Implemented by: [`implementations/python/esoi/understanding/spec_search/spec_index.py`](spec_index.py), [`implementations/python/esoi/understanding/spec_search/spec_search.py`](spec_search.py), [`implementations/python/evaluation/components/spec_index/__init__.py`](../../../evaluation/components/spec_index/__init__.py), [`implementations/python/evaluation/components/spec_index/cases.json`](../../../evaluation/components/spec_index/cases.json), [`implementations/python/evaluation/components/spec_index/impls/__init__.py`](../../../evaluation/components/spec_index/impls/__init__.py), [`implementations/python/evaluation/components/spec_index/impls/live.py`](../../../evaluation/components/spec_index/impls/live.py), [`implementations/python/evaluation/components/spec_index/impls/term_overlap.py`](../../../evaluation/components/spec_index/impls/term_overlap.py), [`implementations/python/evaluation/components/spec_index/impls/weighted_tfidf.py`](../../../evaluation/components/spec_index/impls/weighted_tfidf.py) and 12 more
 
-### Top implementations of Spec Search
+### Top implementations of Specification search
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
@@ -43,12 +43,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Problems
 
 - Relevant specifications not found (`prob-intent-specs-not-found-for-new-input`): Among all that an intent specifies, the few specifications that bear on the task at hand are not found, or are found only by reading most of the rest.
-- Finding rebuilt by each system (`prob-spec-search`): Each system that brings relevant specifications to its readers builds its own way of finding them, so what one learns about finding does not improve the others.
 
 ## Ideals
 
 - Focused attention (`ideal-right-spec-at-the-right-time`): Attention is the scarcest resource of those who carry out an intent. Understanding is greatest when attention goes only to what bears on the task at hand, and nothing that bears on it is missing.
-- Shared discovery (`ideal-spec-search`): How to find what is relevant among connected specifications is general to any system; only a system's own content and judgement of meaning are particular to it. What is general serves best when held once, where each improvement benefits every system that relies on it.
 
 ## Where to go next
 

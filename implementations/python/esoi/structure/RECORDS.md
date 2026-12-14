@@ -9,7 +9,7 @@
 
 ### structure
 
-<!-- esoi-base: name=79d079cc vision_statement=1117486a implements=acaf75fc opportunities=3a813a67 description=9b3e0620 advantages=28f9eb41 disadvantages=fa0f657a artifacts=45e8fe41 solution_coherence=857b2b0c -->
+<!-- esoi-base: name=79d079cc vision_statement=1117486a implements=acaf75fc opportunities=f37bfe35 description=9b3e0620 advantages=28f9eb41 disadvantages=fa0f657a artifacts=45e8fe41 uses_solution_ids=a6c4d83e solution_coherence=45e916c4 solution_diagram=d31afad1 -->
 
 **Name**: ESOI library's structure tools
 
@@ -17,7 +17,7 @@
 
 **Implements**: [esoi-structure](../RECORDS.md#esoi-structure) (Evolvable structure)
 
-**Opportunities**: A structure that verifies and measures itself could be kept almost entirely by AI.
+**Opportunities**: A structure that verifies and measures itself could be kept almost entirely by AI. A library of reusable problems, ideals, solutions and metrics, each adaptable to the intent that takes it up, could let an intent begin from what other intents have specified. This is the intent owner's idea, and in his words "the justification is not that clear yet": solutions are already reused through the application question, ideals could be reusable values and truths, problems are generally tied closely to their containing intent, and metrics are perhaps the most important to have their own library, with metrics from industry eventually matched to solutions by meaning, and metric solutions whose implementations get better and better.
 
 **Description**: An open-source library of automation tools and documentation, applicable to any system and intent. It holds an intent's specifications as a network kept beside what they describe, with sub-intents arising as implementations of solutions. The specification templates and the ways specifications connect are what stays stable, and every implementation is changeable. It traces everything implemented to the solution it serves, verifies on each change that the network is whole and consistent against a set of rules, and reports what falls short with the next action to take. It measures the quality of the structure itself, and lets an intent build on solutions defined elsewhere instead of defining them again.
 
@@ -33,15 +33,22 @@
 - $ esoi template sync | follows the specification templates as they change
 - [esoi/standards/](../../../../esoi/standards) | the rules, each with the risk it mitigates
 
-**Solution coherence**: Structure keeps a project's records and code one true and lean whole. The Intent Registry holds every problem, ideal, solution, implementation and metric as linked records beside the code they describe. It takes its fields from the author's template through Template Sync and fills the rows the code already declares through Specify from the Code, leaving a person's words untouched. The Ownership Map ties every file to the solution it serves, so code that serves nothing has nowhere to hide. Structure Check runs every rule on each change, reading the files the Ownership Map assigns and the fields Template Sync reads from the template, and reports each finding by rule and path with the next action. Structure Check also hands the code and records to Structure Quality, which scores how well the work is divided into solutions (one job each, small and simple parts, connections only through declared entry points or the project's shared kernel, no copied code, a used public surface, behavior kept) as one balanced number with the worst offenders named, and Structure Check reports each part that scores low as an advisory finding. Library Adoption lets a repository refer to a solution another library's records define instead of copying them, resolving each reference through the Intent Registry's records so no job is described twice. Structure Budget weighs what the rules that Structure Check runs cost each change against the real mistakes they catch, admits a new rule only with the mistake that justifies it, and prunes what stops paying.
+**Uses solution ids**:
+- [readable-records](../understanding/readable_records/RECORDS.md#readable-records) (Readable specifications)
+- [specification-correction](../understanding/specification_correction/RECORDS.md#specification-correction) (Specification correction)
+- [review-tracker](../understanding/review_tracker/RECORDS.md#review-tracker) (Review tracker)
+- [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
+- [leaderboard](../optimization/leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 
-> Not filled in (add a line such as `**Solution diagram**: text` to fill one): Solution diagram.
+**Solution coherence**: An intent's structure keeps the benefit of everything built on it when what stays is kept apart from what changes, and when the whole is known to be sound after each change. Intent registry holds the intent's specifications as one connected source of truth, which is what stays. It takes the form of every specification from the author's templates through Template sync, so a refinement of the form reaches everything written in it. It leaves what is built to state its own facts through Specification from code, so no one specifies them a second time. Library adoption lets an intent build on solutions defined elsewhere, and it resolves each reference against the specifications that Intent registry holds. Ownership map gives every part of what is built a solution it serves. Structure check verifies on every change that the network is still whole. It reads from Ownership map which solution each part serves, and it reads from Template sync which fields a specification must have. It also asks Structure quality how well the work is divided, and reports the places that score low. Structure budget keeps all of this worth its cost, and it weighs each rule that Structure check runs against the mistakes the rule has caught. What stays is thereby small, sound and worth keeping, and every implementation around it is free to change.
+
+**Solution diagram**: flowchart LR; IR["Intent registry"]; TS["Template sync"]; SF["Specification from code"]; LA["Library adoption"]; OM["Ownership map"]; CK["Structure check"]; SQ["Structure quality"]; SB["Structure budget"]; TS -->|"The fields of each type of specification"| IR; SF -->|"Specifications of what is built and declared"| IR; IR -->|"The specifications a reference resolves to"| LA; OM -->|"The solution each part serves"| CK; TS -->|"The fields a specification must have"| CK; SQ -->|"How well the work is divided, and where it is worst"| CK; CK -->|"The rules run and the exceptions granted"| SB
 
 ## Problems
 
 ### prob-purposeless-oversized-code
 
-<!-- esoi-base: name=fd98e69a description=b56dea8e who_has_it=8f6db646 significance=f7379bcd impediment=0c5278c8 constraints=d857bd9e workarounds=c7df57a3 solution_ids=12f585bc ideal_ids=35f225b7 parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=fd98e69a description=b56dea8e who_has_it=8f6db646 significance=f7379bcd impediment=0c5278c8 constraints=d857bd9e workarounds=c7df57a3 solution_ids=5cd4ed89 ideal_ids=35f225b7 parent_problem_ids=4013cee1 -->
 
 **Name**: Purpose untraceable
 
@@ -58,9 +65,8 @@
 **Workarounds**: Asking whoever made a part, periodic clean-up, assigning each part an owner, and leaving in place whatever is not understood.
 
 **Solution ids**:
-- [ownership-map](ownership_map/RECORDS.md#ownership-map) (Ownership Map)
-- [structure-check](structure_check/RECORDS.md#structure-check) (Structure Check)
-- [esoi-structure](../RECORDS.md#esoi-structure) (Evolvable structure)
+- [ownership-map](ownership_map/RECORDS.md#ownership-map) (Ownership map)
+- [structure-check](structure_check/RECORDS.md#structure-check) (Structure check)
 
 **Ideal ids**:
 - [ideal-explicit-intent](../RECORDS.md#ideal-explicit-intent) (Understood intent)
@@ -75,7 +81,7 @@
 
 ### ideal-purposeful-code
 
-<!-- esoi-base: name=87e8d4e8 principle=e47ef25f state_description=8194f109 hints_of_measurement=057a3d7f problem_ids=e9c04d89 solution_ids=d69c2f85 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=87e8d4e8 principle=e47ef25f state_description=8194f109 hints_of_measurement=057a3d7f problem_ids=e9c04d89 solution_ids=d453eae8 parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Evident purpose
 
@@ -89,8 +95,7 @@
 - [prob-purposeless-oversized-code](#prob-purposeless-oversized-code) (Purpose untraceable)
 
 **Solution ids**:
-- [esoi-structure](../RECORDS.md#esoi-structure) (Evolvable structure)
-- [ownership-map](ownership_map/RECORDS.md#ownership-map) (Ownership Map)
+- [ownership-map](ownership_map/RECORDS.md#ownership-map) (Ownership map)
 
 **Parent ideal ids**:
 - [ideal-explicit-intent](../RECORDS.md#ideal-explicit-intent) (Understood intent)

@@ -128,7 +128,7 @@
 **Authoritative metric id**: [metric-solution-relevance](#metric-solution-relevance) (Relevance completeness)
 
 **Delegates to**:
-- [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
+- [spec-search](../spec_search/RECORDS.md#spec-search) (Specification search)
 
 **Change driver**: ML task accuracy
 
@@ -156,7 +156,7 @@
 - [implementations/python/esoi/understanding/solution_relevance/relevance.py](relevance.py)
 
 **Uses solution ids**:
-- [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
+- [spec-search](../spec_search/RECORDS.md#spec-search) (Specification search)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
@@ -178,7 +178,7 @@
 - [implementations/python/esoi/understanding/solution_relevance/relevance.py](relevance.py)
 
 **Uses solution ids**:
-- [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
+- [spec-search](../spec_search/RECORDS.md#spec-search) (Specification search)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
@@ -200,7 +200,7 @@
 - [implementations/python/evaluation/components/solution_relevance/impls/model_classifier.py](../../../evaluation/components/solution_relevance/impls/model_classifier.py)
 
 **Uses solution ids**:
-- [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
+- [spec-search](../spec_search/RECORDS.md#spec-search) (Specification search)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
@@ -222,7 +222,7 @@
 - [implementations/python/evaluation/components/solution_relevance/impls/lexical_then_model.py](../../../evaluation/components/solution_relevance/impls/lexical_then_model.py)
 
 **Uses solution ids**:
-- [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
+- [spec-search](../spec_search/RECORDS.md#spec-search) (Specification search)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 

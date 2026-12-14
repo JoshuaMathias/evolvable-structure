@@ -193,7 +193,7 @@
 **Authoritative metric id**: [metric-specification-quality](#metric-specification-quality) (Specification quality)
 
 **Delegates to**:
-- [structure-check](../../structure/structure_check/RECORDS.md#structure-check) (Structure Check)
+- [structure-check](../../structure/structure_check/RECORDS.md#structure-check) (Structure check)
 - [the-steps](../the_standard/the_steps/RECORDS.md#the-steps) (Application steps)
 - [the-standard](../the_standard/RECORDS.md#the-standard) (Framework guidance)
 - [leaderboard](../../optimization/leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
@@ -208,7 +208,7 @@
 
 ### specification-writing:rate-and-rewrite
 
-<!-- esoi-base: solution_id=78c76024 name=c4452de2 description=7bd5fb23 advantages=3f227b02 disadvantages=22909239 artifacts=f918083c uses_solution_ids=6a86dd61 -->
+<!-- esoi-base: solution_id=78c76024 name=c4452de2 description=7bd5fb23 advantages=3f227b02 disadvantages=22909239 artifacts=f918083c uses_solution_ids=33efde59 -->
 
 **Solution id**: [specification-writing](#specification-writing) (Specification writing)
 
@@ -225,6 +225,7 @@
 
 **Uses solution ids**:
 - [leaderboard](../../optimization/leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
+- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 

@@ -63,7 +63,7 @@
 
 ### consumer-check
 
-<!-- esoi-base: name=e8807bb0 description=2a440fed purpose=475e17f0 approach=d4b088ba application_question=5ab8ccfe out_of_scope=7a1f83fe measures_of_success=9aa19454 milestones=8b4a04c0 knowledge=83f9236a tags=8755071f parameters=b55fe453 inputs=264f0e21 outputs=6c21e04b effects=d11d06b1 usage_notes=22629cca problem_ids=727d2e2b ideal_ids=9baa4450 metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 delegates_to=51cfee52 change_driver=82edf9a2 ideal_ids_limitations=26f154ac -->
+<!-- esoi-base: name=e8807bb0 description=2a440fed purpose=475e17f0 approach=d4b088ba application_question=5ab8ccfe out_of_scope=7a1f83fe measures_of_success=9aa19454 milestones=8b4a04c0 knowledge=83f9236a tags=9ea6c7ab parameters=b55fe453 inputs=264f0e21 outputs=6c21e04b effects=d11d06b1 usage_notes=22629cca problem_ids=d0e41aff ideal_ids=9baa4450 metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 delegates_to=51cfee52 change_driver=82edf9a2 ideal_ids_limitations=26f154ac -->
 
 > Chosen now: [Declared list, verified by command](#consumer-checkconsumer-command) (it is the one selected). The metric's leader is `live_consumer_check`.
 
@@ -94,7 +94,7 @@
 - An improvement offered by what a system builds on is judged by the dependent system's own metric before it is taken, since what is best differs with each who depends. *(perspective; docs/explanation/follow-the-parent-check-with-your-own-metric.md)* <!-- k-consumer-check-4 -->
 - A dependent system follows the latest selections of what it builds on by default, and holding still is the explicit choice. *(assumption; Chosen by the author; docs/how-to/pin-selections-for-production.md)* <!-- k-consumer-check-5 -->
 
-**Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}, {"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
+**Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "dependency", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
 **Parameters**: The dependent system's list of its points of dependence, its root, its requirements, and its solutions and results; whether being behind fails the verification or only informs.
 
@@ -108,6 +108,7 @@
 
 **Problem ids**:
 - [prob-embedding-soundness-unknown](#prob-embedding-soundness-unknown) (Dependence unverified)
+- [prob-dependents-unaware-of-change](../../RECORDS.md#prob-dependents-unaware-of-change) (Dependents unaware of change)
 
 **Ideal ids**:
 - [ideal-sound-integration](#ideal-sound-integration) (Sound dependence)
@@ -147,7 +148,7 @@
 
 ### consumer-check:consumer-command
 
-<!-- esoi-base: solution_id=fa09114c name=e09eda61 description=ef9b0f9c advantages=fddc3cf0 disadvantages=4b374ea8 artifacts=c99ec9b1 uses_solution_ids=88d8e555 -->
+<!-- esoi-base: solution_id=fa09114c name=e09eda61 description=ef9b0f9c advantages=fddc3cf0 disadvantages=4b374ea8 artifacts=c99ec9b1 uses_solution_ids=ed2c6df7 -->
 
 **Solution id**: [consumer-check](#consumer-check) (Dependent verification)
 
@@ -167,6 +168,9 @@
 
 **Uses solution ids**:
 - [implementation-selection](../implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
+- [assemble-by-name](../assemble_by_name/RECORDS.md#assemble-by-name) (Assembly by interface)
+- [leaderboard](../../optimization/leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
+- [measurement-harness](../../optimization/measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 

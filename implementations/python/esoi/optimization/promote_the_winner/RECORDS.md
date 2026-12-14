@@ -106,7 +106,7 @@
 
 **Delegates to**:
 - [leaderboard](../leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
-- [review-tracker](../../understanding/review_tracker/RECORDS.md#review-tracker) (Review Tracker)
+- [review-tracker](../../understanding/review_tracker/RECORDS.md#review-tracker) (Review tracker)
 
 **Change driver**: ML task accuracy
 
@@ -118,7 +118,7 @@
 
 ### promote-the-winner:margin-promotion
 
-<!-- esoi-base: solution_id=541c80e4 name=e3b814ed description=0ead2811 advantages=d1baaecc disadvantages=4ec8d60e artifacts=9684f410 uses_solution_ids=77f645af -->
+<!-- esoi-base: solution_id=541c80e4 name=e3b814ed description=0ead2811 advantages=d1baaecc disadvantages=4ec8d60e artifacts=9684f410 uses_solution_ids=7c8f8546 -->
 
 **Solution id**: [promote-the-winner](#promote-the-winner) (Automatic promotion)
 
@@ -137,6 +137,8 @@
 **Uses solution ids**:
 - [leaderboard](../leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 - [measurement-harness](../measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
+- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
+- [implementation-selection](../../runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 

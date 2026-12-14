@@ -71,7 +71,7 @@
 **Authoritative metric id**: [metric-keep-metric-record](#metric-keep-metric-record) (Improvement accounting)
 
 **Delegates to**:
-- [spec-search](../../understanding/spec_search/RECORDS.md#spec-search) (Spec Search)
+- [spec-search](../../understanding/spec_search/RECORDS.md#spec-search) (Specification search)
 
 **Change driver**: ML task accuracy
 
@@ -83,7 +83,7 @@
 
 ### keep-metric-record:library-modules
 
-<!-- esoi-base: solution_id=afdb9271 name=91afa695 description=de5c8716 advantages=5d3b35b7 disadvantages=26bc490e artifacts=723c03a8 -->
+<!-- esoi-base: solution_id=afdb9271 name=91afa695 description=de5c8716 advantages=5d3b35b7 disadvantages=26bc490e artifacts=723c03a8 uses_solution_ids=d96dea04 -->
 
 **Solution id**: [keep-metric-record](#keep-metric-record) (Measured improvement)
 
@@ -98,7 +98,10 @@
 **Artifacts**:
 - [implementations/python/esoi/optimization/keep_metric_record/interface.py::LibraryModules](interface.py)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids**:
+- [spec-search](../../understanding/spec_search/RECORDS.md#spec-search) (Specification search)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### keep-metric-record:worker-reported
 

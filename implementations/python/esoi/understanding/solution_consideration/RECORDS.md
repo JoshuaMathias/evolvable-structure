@@ -129,7 +129,7 @@
 
 **Delegates to**:
 - [solution-relevance](../solution_relevance/RECORDS.md#solution-relevance) (Solution relevance)
-- [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
+- [spec-search](../spec_search/RECORDS.md#spec-search) (Specification search)
 
 **Change driver**: alignment with humans or policies
 

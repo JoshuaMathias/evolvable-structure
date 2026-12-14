@@ -106,7 +106,7 @@
 **Authoritative metric id**: [metric-docs-and-templates](#metric-docs-and-templates) (Guidance sufficiency)
 
 **Delegates to**:
-- [structure-check](../../structure/structure_check/RECORDS.md#structure-check) (Structure Check)
+- [structure-check](../../structure/structure_check/RECORDS.md#structure-check) (Structure check)
 - [esoi-for-ai](../esoi_for_ai/RECORDS.md#esoi-for-ai) (ESOI applied to AI behaviour)
 
 **Change driver**: alignment with humans or policies

@@ -25,7 +25,7 @@
 **Workarounds**: Copying the template by hand, a separate definition kept in step with it, and announcing each change.
 
 **Solution ids**:
-- [template-sync](#template-sync) (Template Sync)
+- [template-sync](#template-sync) (Template sync)
 
 **Ideal ids**:
 - [ideal-living-template](#ideal-living-template) (Living template)
@@ -54,7 +54,7 @@
 **Workarounds**: Finding and replacing in each intent, a conversion written once for each change, and leaving old specifications as they are.
 
 **Solution ids**:
-- [template-sync](#template-sync) (Template Sync)
+- [template-sync](#template-sync) (Template sync)
 
 **Ideal ids**:
 - [ideal-living-template](#ideal-living-template) (Living template)
@@ -83,7 +83,7 @@
 - [prob-records-lag-template-renames](#prob-records-lag-template-renames) (Specifications stranded by a change of form)
 
 **Solution ids**:
-- [template-sync](#template-sync) (Template Sync)
+- [template-sync](#template-sync) (Template sync)
 
 **Parent ideal ids**:
 - [ideal-lasting-progress](../../../RECORDS.md#ideal-lasting-progress) (Lasting progress)
@@ -92,11 +92,11 @@
 
 ### template-sync
 
-<!-- esoi-base: name=29775e1a description=27fd91f5 purpose=83043923 approach=80125bd2 application_question=47d81ddd out_of_scope=b49702eb measures_of_success=e8989319 milestones=1fcdc658 knowledge=35cc7c71 tags=7f0bd032 parameters=41aad042 inputs=11a73950 outputs=378d5f3a effects=b3ca6b7b usage_notes=7737be6f problem_ids=f96a4606 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=b23311d4 selected=6d1f6316 authoritative_metric_id=287cc078 delegates_to=140bedbf change_driver=f0371d4d -->
+<!-- esoi-base: name=a89c7e80 description=27fd91f5 purpose=83043923 approach=80125bd2 application_question=47d81ddd out_of_scope=b49702eb measures_of_success=e8989319 milestones=1fcdc658 knowledge=35cc7c71 tags=7f0bd032 parameters=41aad042 inputs=11a73950 outputs=378d5f3a effects=b3ca6b7b usage_notes=7737be6f problem_ids=f96a4606 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=b23311d4 selected=6d1f6316 authoritative_metric_id=287cc078 delegates_to=140bedbf change_driver=f0371d4d -->
 
 > Chosen now: [Template parser](#template-synctemplate-parser) (it is the one selected). The metric's leader is `live_parser`.
 
-**Name**: Template Sync
+**Name**: Template sync
 
 **Description**: A framework's form of specification has one author and one definition. Each field of each specification template is defined once, in its author's own words, and everything that reads, writes or verifies specifications takes its fields from that definition without restating them. When the author refines the templates, the refinement is seen at once, what existing specifications now lack is named, and specifications already written are brought to the new form with every word kept. The form can therefore keep evolving with its author's understanding without any intent that follows it being left behind.
 
@@ -168,7 +168,7 @@
 
 <!-- esoi-base: solution_id=289155a5 name=ae2b902f description=4a521dba advantages=19e5e85d disadvantages=c176ee77 artifacts=2029dbdd -->
 
-**Solution id**: [template-sync](#template-sync) (Template Sync)
+**Solution id**: [template-sync](#template-sync) (Template sync)
 
 **Name**: Template parser
 
@@ -191,7 +191,7 @@
 
 <!-- esoi-base: solution_id=289155a5 name=b419e339 description=0df2a264 advantages=24c65146 disadvantages=33743d5c -->
 
-**Solution id**: [template-sync](#template-sync) (Template Sync)
+**Solution id**: [template-sync](#template-sync) (Template sync)
 
 **Name**: Hand-kept field list
 
@@ -241,7 +241,7 @@
 **Expiration**: Results expire when the shape in which the author writes the templates changes; a tier's result otherwise stands.
 
 **Solution ids**:
-- [template-sync](#template-sync) (Template Sync)
+- [template-sync](#template-sync) (Template sync)
 
 **Command**: esoi run sync_the_template --impl live_parser
 

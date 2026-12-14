@@ -73,7 +73,7 @@
   "area": "top 5 holds prob-purposeless-oversized-code",
   "description": "a plain-words request finds prob-purposeless-oversized-code in the top 5",
   "args": {
-   "query": "a giant file nobody dares delete",
+   "query": "which parts of the code can we remove without knowing what they are for",
    "k": 5
   },
   "expect": {
@@ -306,7 +306,7 @@
   "kind": "find",
   "description": "a longer, noisier request in a person's words reaches the record it concerns in the first 3",
   "args": {
-   "query": "contributors say the checks and records take longer than writing the feature",
+   "query": "is all this structure worth the work it adds to each change",
    "k": 3
   },
   "expect": {

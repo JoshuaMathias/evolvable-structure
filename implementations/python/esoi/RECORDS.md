@@ -8,7 +8,7 @@
 
 ### prob-intent-lost-between-person-and-code
 
-<!-- esoi-base: name=cf17a5bc description=8050e7b1 who_has_it=3c219c11 significance=d4cdd5cc impediment=71f0fbf9 constraints=e9f4e687 workarounds=58c83013 solution_ids=3572bc01 ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=cf17a5bc description=8050e7b1 who_has_it=3c219c11 significance=d4cdd5cc impediment=71f0fbf9 constraints=e9f4e687 workarounds=58c83013 solution_ids=3572bc01 ideal_ids=ade3d4a6 parent_problem_ids=db1e4c34 -->
 
 **Name**: Intent lost in translation
 
@@ -26,17 +26,20 @@
 
 **Solution ids**:
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
-- [intent-registry](structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
-- [ownership-map](structure/ownership_map/RECORDS.md#ownership-map) (Ownership Map)
+- [intent-registry](structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
+- [ownership-map](structure/ownership_map/RECORDS.md#ownership-map) (Ownership map)
 
 **Ideal ids**:
 - [ideal-explicit-intent](#ideal-explicit-intent) (Understood intent)
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
+**Parent problem ids**:
+- [prob-structure-reinvented](#prob-structure-reinvented) (Structure reinvented)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-structure-reinvented
 
-<!-- esoi-base: name=7d81696e description=2a22271c who_has_it=c28a17cf significance=c0a8697b impediment=794a75b9 constraints=f8926519 workarounds=3b212f1f solution_ids=c87117c2 ideal_ids=82e33341 -->
+<!-- esoi-base: name=7d81696e description=2a22271c who_has_it=c28a17cf significance=c0a8697b impediment=794a75b9 constraints=f8926519 workarounds=3b212f1f solution_ids=2049b5e4 ideal_ids=82e33341 -->
 
 **Name**: Structure reinvented
 
@@ -54,6 +57,7 @@
 
 **Solution ids**:
 - [apply-esoi](#apply-esoi) (Framework application)
+- [spec-search](understanding/spec_search/RECORDS.md#spec-search) (Specification search)
 
 **Ideal ids**:
 - [ideal-adoptable-structure](#ideal-adoptable-structure) (Ready foundation)
@@ -62,7 +66,7 @@
 
 ### prob-work-does-not-last
 
-<!-- esoi-base: name=82307a7b description=0e5152a8 who_has_it=8f5b8db9 significance=f88d6838 impediment=b062b67c constraints=15854f9e workarounds=90f10485 solution_ids=acaf75fc ideal_ids=357834a0 -->
+<!-- esoi-base: name=82307a7b description=0e5152a8 who_has_it=8f5b8db9 significance=f88d6838 impediment=b062b67c constraints=15854f9e workarounds=90f10485 solution_ids=acaf75fc ideal_ids=357834a0 parent_problem_ids=db1e4c34 -->
 
 **Name**: Short-lived work
 
@@ -84,11 +88,14 @@
 **Ideal ids**:
 - [ideal-lasting-progress](#ideal-lasting-progress) (Lasting progress)
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
+**Parent problem ids**:
+- [prob-structure-reinvented](#prob-structure-reinvented) (Structure reinvented)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-best-alternative-unknown
 
-<!-- esoi-base: name=e3c750dc description=e7695439 who_has_it=f230220f significance=b31dba77 impediment=cb9c15b6 constraints=0bd06ea9 workarounds=d6cdc396 solution_ids=e7da8ac0 ideal_ids=f08313ee parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=e3c750dc description=e7695439 who_has_it=f230220f significance=b31dba77 impediment=cb9c15b6 constraints=0bd06ea9 workarounds=d6cdc396 solution_ids=adb17ba2 ideal_ids=f08313ee parent_problem_ids=4013cee1 -->
 
 **Name**: Best alternative unknown
 
@@ -105,7 +112,6 @@
 **Workarounds**: Brainstorming, debate, seeking alternative perspectives, and comparison on metrics.
 
 **Solution ids**:
-- [implementation-selection](runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
 - [measurement-harness](optimization/measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
 - [leaderboard](optimization/leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
@@ -122,7 +128,7 @@
 
 ### prob-switching-means-editing-code
 
-<!-- esoi-base: name=fa78f6a7 description=99623bc0 who_has_it=9ca94f7d significance=58708d40 impediment=deec4075 constraints=902bdc04 workarounds=815eb332 solution_ids=00fa1f52 ideal_ids=31cf60cb -->
+<!-- esoi-base: name=fa78f6a7 description=99623bc0 who_has_it=9ca94f7d significance=58708d40 impediment=deec4075 constraints=902bdc04 workarounds=815eb332 solution_ids=00fa1f52 ideal_ids=31cf60cb parent_problem_ids=db1e4c34 -->
 
 **Name**: Contributions stay local
 
@@ -146,11 +152,14 @@
 **Ideal ids**:
 - [ideal-effortless-substitution](#ideal-effortless-substitution) (Scaled impact)
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
+**Parent problem ids**:
+- [prob-structure-reinvented](#prob-structure-reinvented) (Structure reinvented)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-progress-waits-on-people
 
-<!-- esoi-base: name=efb8c9ee description=4e189f9b who_has_it=1da02591 significance=2b342451 impediment=770797d1 constraints=e8394823 workarounds=4c6a0b72 solution_ids=1142fd5e ideal_ids=c43ff6c8 -->
+<!-- esoi-base: name=efb8c9ee description=4e189f9b who_has_it=1da02591 significance=2b342451 impediment=770797d1 constraints=e8394823 workarounds=4c6a0b72 solution_ids=1142fd5e ideal_ids=c43ff6c8 parent_problem_ids=db1e4c34 -->
 
 **Name**: Progress waits on people
 
@@ -174,11 +183,14 @@
 - [ideal-review-by-metric](#ideal-review-by-metric) (Optimized human value)
 - [ideal-self-evolving-structure](#ideal-self-evolving-structure) (Self-sustaining progress)
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
+**Parent problem ids**:
+- [prob-structure-reinvented](#prob-structure-reinvented) (Structure reinvented)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-duplicate-solution
 
-<!-- esoi-base: name=6578cc69 description=21ec6121 who_has_it=25d4e86e significance=531d5406 impediment=557fce2a constraints=59aae44f workarounds=3ef0b058 solution_ids=c1ef9a76 ideal_ids=fd2221b5 -->
+<!-- esoi-base: name=6578cc69 description=21ec6121 who_has_it=25d4e86e significance=531d5406 impediment=557fce2a constraints=59aae44f workarounds=3ef0b058 solution_ids=e1af614c ideal_ids=fd2221b5 parent_problem_ids=db1e4c34 -->
 
 **Name**: Duplicate solution
 
@@ -196,17 +208,21 @@
 
 **Solution ids**:
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
-- [spec-search](understanding/spec_search/RECORDS.md#spec-search) (Spec Search)
+- [spec-search](understanding/spec_search/RECORDS.md#spec-search) (Specification search)
+- [library-adoption](structure/library_adoption/RECORDS.md#library-adoption) (Library adoption)
 
 **Ideal ids**:
 - [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
 - [ideal-found-structure](understanding/local_application_index/RECORDS.md#ideal-found-structure) (Found structure)
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
+**Parent problem ids**:
+- [prob-structure-reinvented](#prob-structure-reinvented) (Structure reinvented)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-existing-solution-unused
 
-<!-- esoi-base: name=8e0686d4 description=6b7c0bbe who_has_it=0ea1840a significance=70da835d impediment=1817107d constraints=30c8959b workarounds=64e87d80 solution_ids=96584d49 ideal_ids=16fbfd07 -->
+<!-- esoi-base: name=8e0686d4 description=6b7c0bbe who_has_it=0ea1840a significance=70da835d impediment=1817107d constraints=30c8959b workarounds=64e87d80 solution_ids=48679bd1 ideal_ids=16fbfd07 parent_problem_ids=db1e4c34 -->
 
 **Name**: Existing solution unused
 
@@ -225,16 +241,20 @@
 **Solution ids**:
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
 - [solution-relevance](understanding/solution_relevance/RECORDS.md#solution-relevance) (Solution relevance)
+- [library-adoption](structure/library_adoption/RECORDS.md#library-adoption) (Library adoption)
 
 **Ideal ids**:
 - [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
 - [ideal-no-solution-skipped](understanding/solution_relevance/RECORDS.md#ideal-no-solution-skipped) (Relevant awareness)
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
+**Parent problem ids**:
+- [prob-structure-reinvented](#prob-structure-reinvented) (Structure reinvented)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-dependents-unaware-of-change
 
-<!-- esoi-base: name=59d08028 description=c993eccf who_has_it=c0cb9660 significance=e38bd4be impediment=85a5f4ef constraints=03f3fc65 workarounds=f72962d6 solution_ids=fe0c46d7 ideal_ids=31cf60cb -->
+<!-- esoi-base: name=59d08028 description=c993eccf who_has_it=c0cb9660 significance=e38bd4be impediment=85a5f4ef constraints=03f3fc65 workarounds=f72962d6 solution_ids=eae00c4f ideal_ids=31cf60cb parent_problem_ids=db1e4c34 -->
 
 **Name**: Dependents unaware of change
 
@@ -253,15 +273,19 @@
 **Solution ids**:
 - [esoi-runtime](#esoi-runtime) (Adaptable operation)
 - [assemble-by-name](runtime/assemble_by_name/RECORDS.md#assemble-by-name) (Assembly by interface)
+- [consumer-check](runtime/consumer_check/RECORDS.md#consumer-check) (Dependent verification)
 
 **Ideal ids**:
 - [ideal-effortless-substitution](#ideal-effortless-substitution) (Scaled impact)
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
+**Parent problem ids**:
+- [prob-structure-reinvented](#prob-structure-reinvented) (Structure reinvented)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-solution-misused
 
-<!-- esoi-base: name=ce8f9d74 description=6f07aca0 who_has_it=73a6ba57 significance=26dfdc59 impediment=1b710005 constraints=dd4bd152 workarounds=f9d709b5 solution_ids=db3f644c ideal_ids=157d1866 -->
+<!-- esoi-base: name=ce8f9d74 description=6f07aca0 who_has_it=73a6ba57 significance=26dfdc59 impediment=1b710005 constraints=dd4bd152 workarounds=f9d709b5 solution_ids=db3f644c ideal_ids=157d1866 parent_problem_ids=db1e4c34 -->
 
 **Name**: Solution misused
 
@@ -285,13 +309,16 @@
 - [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
 - [ideal-each-solution-considered](understanding/solution_consideration/RECORDS.md#ideal-each-solution-considered) (Informed judgement)
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
+**Parent problem ids**:
+- [prob-structure-reinvented](#prob-structure-reinvented) (Structure reinvented)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Ideals
 
 ### ideal-explicit-intent
 
-<!-- esoi-base: name=3fc939ee principle=11b211a3 state_description=89833fdd hints_of_measurement=03b1a4da problem_ids=d0d500e3 solution_ids=3f08492f -->
+<!-- esoi-base: name=3fc939ee principle=11b211a3 state_description=89833fdd hints_of_measurement=03b1a4da problem_ids=d0d500e3 solution_ids=3f08492f parent_ideal_ids=82e33341 -->
 
 **Name**: Understood intent
 
@@ -308,11 +335,12 @@
 
 **Solution ids**:
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
-- [intent-registry](structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
-- [ownership-map](structure/ownership_map/RECORDS.md#ownership-map) (Ownership Map)
+- [intent-registry](structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
+- [ownership-map](structure/ownership_map/RECORDS.md#ownership-map) (Ownership map)
 - [the-standard](understanding/the_standard/RECORDS.md#the-standard) (Framework guidance)
 
-> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
+**Parent ideal ids**:
+- [ideal-adoptable-structure](#ideal-adoptable-structure) (Ready foundation)
 
 ### ideal-adoptable-structure
 
@@ -338,7 +366,7 @@
 
 ### ideal-lasting-progress
 
-<!-- esoi-base: name=6fe17863 principle=11aa1400 state_description=4bc2f31f hints_of_measurement=3634f30e problem_ids=0b42a250 solution_ids=acaf75fc -->
+<!-- esoi-base: name=6fe17863 principle=11aa1400 state_description=4bc2f31f hints_of_measurement=3634f30e problem_ids=0b42a250 solution_ids=acaf75fc parent_ideal_ids=82e33341 -->
 
 **Name**: Lasting progress
 
@@ -354,7 +382,8 @@
 **Solution ids**:
 - [esoi-structure](#esoi-structure) (Evolvable structure)
 
-> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
+**Parent ideal ids**:
+- [ideal-adoptable-structure](#ideal-adoptable-structure) (Ready foundation)
 
 ### ideal-review-by-metric
 
@@ -377,14 +406,14 @@
 **Solution ids**:
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
 - [promote-the-winner](optimization/promote_the_winner/RECORDS.md#promote-the-winner) (Automatic promotion)
-- [review-tracker](understanding/review_tracker/RECORDS.md#review-tracker) (Review Tracker)
+- [review-tracker](understanding/review_tracker/RECORDS.md#review-tracker) (Review tracker)
 
 **Parent ideal ids**:
 - [ideal-explicit-intent](#ideal-explicit-intent) (Understood intent)
 
 ### ideal-effortless-substitution
 
-<!-- esoi-base: name=5b150719 principle=35603d00 state_description=cdc0834d hints_of_measurement=8e1289a4 problem_ids=62b20636 solution_ids=47df29cb -->
+<!-- esoi-base: name=5b150719 principle=35603d00 state_description=cdc0834d hints_of_measurement=8e1289a4 problem_ids=62b20636 solution_ids=47df29cb parent_ideal_ids=82e33341 -->
 
 **Name**: Scaled impact
 
@@ -404,11 +433,12 @@
 - [assemble-by-name](runtime/assemble_by_name/RECORDS.md#assemble-by-name) (Assembly by interface)
 - [implementation-selection](runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
 
-> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
+**Parent ideal ids**:
+- [ideal-adoptable-structure](#ideal-adoptable-structure) (Ready foundation)
 
 ### ideal-self-evolving-structure
 
-<!-- esoi-base: name=18fa4c82 principle=419247af state_description=9d809ea3 hints_of_measurement=48367bb5 problem_ids=a493e47e solution_ids=35c70fa7 -->
+<!-- esoi-base: name=18fa4c82 principle=419247af state_description=9d809ea3 hints_of_measurement=48367bb5 problem_ids=a493e47e solution_ids=35c70fa7 parent_ideal_ids=82e33341 -->
 
 **Name**: Self-sustaining progress
 
@@ -424,13 +454,14 @@
 
 **Solution ids**:
 - [esoi-structure](#esoi-structure) (Evolvable structure)
-- [structure-check](structure/structure_check/RECORDS.md#structure-check) (Structure Check)
+- [structure-check](structure/structure_check/RECORDS.md#structure-check) (Structure check)
 
-> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
+**Parent ideal ids**:
+- [ideal-adoptable-structure](#ideal-adoptable-structure) (Ready foundation)
 
 ### ideal-declared-once
 
-<!-- esoi-base: name=f64f3fee principle=ace5e259 state_description=af97a5c1 hints_of_measurement=e82b93d9 problem_ids=90078a11 solution_ids=2c9fd967 -->
+<!-- esoi-base: name=f64f3fee principle=ace5e259 state_description=af97a5c1 hints_of_measurement=e82b93d9 problem_ids=c9f5bd01 solution_ids=a80be544 parent_ideal_ids=82e33341 -->
 
 **Name**: Leveraged structure
 
@@ -445,16 +476,16 @@
 - [prob-existing-solution-unused](#prob-existing-solution-unused) (Existing solution unused)
 - [prob-solution-misused](#prob-solution-misused) (Solution misused)
 - [prob-records-copy-the-code](structure/intent_registry/specify_from_code/RECORDS.md#prob-records-copy-the-code) (Specification restates what is built)
-- [prob-selection-default-kept-twice](runtime/implementation_selection/RECORDS.md#prob-selection-default-kept-twice) (Decision and use diverge)
-- [prob-swappable-needs-ceremony](runtime/RECORDS.md#prob-swappable-needs-ceremony) (Replaceability deferred)
+- [prob-copied-library-solutions](structure/library_adoption/RECORDS.md#prob-copied-library-solutions) (Borrowed solutions restated)
 
 **Solution ids**:
-- [assemble-by-name](runtime/assemble_by_name/RECORDS.md#assemble-by-name) (Assembly by interface)
-- [implementation-selection](runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
-- [specify-from-code](structure/intent_registry/specify_from_code/RECORDS.md#specify-from-code) (Specify from the Code)
+- [specify-from-code](structure/intent_registry/specify_from_code/RECORDS.md#specify-from-code) (Specification from code)
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
+- [library-adoption](structure/library_adoption/RECORDS.md#library-adoption) (Library adoption)
+- [spec-search](understanding/spec_search/RECORDS.md#spec-search) (Specification search)
 
-> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
+**Parent ideal ids**:
+- [ideal-adoptable-structure](#ideal-adoptable-structure) (Ready foundation)
 
 ## Solutions
 
@@ -614,7 +645,7 @@
 
 ### esoi-structure
 
-<!-- esoi-base: name=d6d9fe75 description=df8f2828 purpose=5912cbbd approach=73b5ba66 application_question=a7b9074b out_of_scope=3b68124e measures_of_success=9e943a56 milestones=ae8aa99d knowledge=ae4267b1 tags=7f0bd032 inputs=06e4c3d0 outputs=327dfb22 effects=3a2cbd5a usage_notes=389143ad problem_ids=c6c49e92 ideal_ids=5cd28c43 metric_ids=34c44fcd interface_name=624b82ed implementations=520cdb56 selected=520cdb56 authoritative_metric_id=3845908f delegates_to=b9697668 change_driver=f0371d4d metric_ids_limitations=1c8570e5 ideal_ids_limitations=158d8181 -->
+<!-- esoi-base: name=d6d9fe75 description=df8f2828 purpose=5912cbbd approach=73b5ba66 application_question=a7b9074b out_of_scope=3b68124e measures_of_success=9e943a56 milestones=ae8aa99d knowledge=ae4267b1 tags=7f0bd032 inputs=06e4c3d0 outputs=327dfb22 effects=3a2cbd5a usage_notes=389143ad problem_ids=57bd29fa ideal_ids=0220da27 metric_ids=34c44fcd interface_name=624b82ed implementations=520cdb56 selected=520cdb56 authoritative_metric_id=3845908f delegates_to=b9697668 change_driver=f0371d4d metric_ids_limitations=1c8570e5 ideal_ids_limitations=f8dbd7b4 -->
 
 > Chosen now: [ESOI library's structure tools](structure/RECORDS.md#structure) (it is the one selected).
 
@@ -659,14 +690,11 @@
 **Problem ids**:
 - [prob-work-does-not-last](#prob-work-does-not-last) (Short-lived work)
 - [prob-progress-waits-on-people](#prob-progress-waits-on-people) (Progress waits on people)
-- [prob-purposeless-oversized-code](structure/RECORDS.md#prob-purposeless-oversized-code) (Purpose untraceable)
 
 **Ideal ids**:
 - [ideal-lasting-progress](#ideal-lasting-progress) (Lasting progress)
 - [ideal-self-evolving-structure](#ideal-self-evolving-structure) (Self-sustaining progress)
   - **Limitations**: Evolvability observes a structure through changes of intent, so progress the structure makes while its intent stays the same is outside the measurement.
-- [ideal-purposeful-code](structure/RECORDS.md#ideal-purposeful-code) (Evident purpose)
-  - **Limitations**: It is an ideal of the sub-intent that implements this solution and is measured there, not by Evolvability.
 
 **Metric ids**:
 - [metric-evolvability](#metric-evolvability) (Evolvability)
@@ -695,7 +723,7 @@
 
 ### esoi-optimization
 
-<!-- esoi-base: name=b37f3bf2 description=ab2a492f purpose=9b4a516c approach=122a3b19 application_question=28d7bf1e out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=fa07d03f knowledge=079c4b11 tags=5bcba984 parameters=f88af4b8 inputs=50a6c91f outputs=8c37a741 effects=77b0bd19 usage_notes=20a2d61a problem_ids=7e93d531 ideal_ids=7bbe1706 metric_ids=63a6b56f interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 delegates_to=dabe0dce change_driver=fdf9ba08 -->
+<!-- esoi-base: name=b37f3bf2 description=ab2a492f purpose=9b4a516c approach=122a3b19 application_question=28d7bf1e out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=fa07d03f knowledge=079c4b11 tags=5bcba984 parameters=f88af4b8 inputs=50a6c91f outputs=8c37a741 effects=77b0bd19 usage_notes=20a2d61a problem_ids=8db30cca ideal_ids=a7913531 metric_ids=63a6b56f interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 delegates_to=dabe0dce change_driver=fdf9ba08 -->
 
 > Chosen now: [ESOI library's optimization tools](optimization/RECORDS.md#optimization) (it is the one selected).
 
@@ -742,14 +770,10 @@
 
 **Problem ids**:
 - [prob-best-alternative-unknown](#prob-best-alternative-unknown) (Best alternative unknown)
-- [prob-measurements-untrusted](optimization/RECORDS.md#prob-measurements-untrusted) (Results untrusted)
 - [prob-progress-waits-on-people](#prob-progress-waits-on-people) (Progress waits on people)
 
 **Ideal ids**:
 - [ideal-review-by-metric](#ideal-review-by-metric) (Optimized human value)
-- [ideal-metric-chosen-defaults](optimization/RECORDS.md#ideal-metric-chosen-defaults) (Humble selection)
-- [ideal-trustworthy-evidence](optimization/RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
-- [ideal-best-available-implementation](optimization/RECORDS.md#ideal-best-available-implementation) (Realized improvement)
 
 **Metric ids**:
 - [metric-intent-owner-value-efficiency](#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
@@ -955,7 +979,7 @@
 
 ### metric-intent-fidelity
 
-<!-- esoi-base: name=370e8a11 purpose=0f62621b record=90cde0eb limitations=e06d34a4 cascading_conditionals=73be1e1d expiration=066e22ec solution_ids=34704295 cascading_conditionals_instruction=eb840f27 cascading_conditionals_rating=dab6498d cascading_conditionals_pass=637c230b cascading_conditionals_when=cdf60dee -->
+<!-- esoi-base: name=370e8a11 purpose=0f62621b record=90cde0eb limitations=e06d34a4 cascading_conditionals=73be1e1d expiration=066e22ec solution_ids=34704295 parent_metric_ids=954550da cascading_conditionals_instruction=eb840f27 cascading_conditionals_rating=dab6498d cascading_conditionals_pass=637c230b cascading_conditionals_when=cdf60dee -->
 
 **Name**: Intent fidelity
 
@@ -994,13 +1018,16 @@
 **Solution ids**:
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
 
+**Parent metric ids**:
+- [metric-adoption-effort](#metric-adoption-effort) (Application effort)
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Command**: text` to fill one): Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.
 
 ### metric-evolvability
 
-<!-- esoi-base: name=f0a9cac1 purpose=6740f3b1 record=1b3b1bc6 limitations=25236b94 cascading_conditionals=4de74584 expiration=746bfcf6 solution_ids=acaf75fc cascading_conditionals_instruction=30aefb01 cascading_conditionals_rating=4edb3b21 cascading_conditionals_pass=69230236 cascading_conditionals_when=a41759e6 -->
+<!-- esoi-base: name=f0a9cac1 purpose=6740f3b1 record=1b3b1bc6 limitations=25236b94 cascading_conditionals=4de74584 expiration=746bfcf6 solution_ids=acaf75fc parent_metric_ids=954550da cascading_conditionals_instruction=30aefb01 cascading_conditionals_rating=4edb3b21 cascading_conditionals_pass=69230236 cascading_conditionals_when=a41759e6 -->
 
 **Name**: Evolvability
 
@@ -1039,13 +1066,16 @@
 **Solution ids**:
 - [esoi-structure](#esoi-structure) (Evolvable structure)
 
+**Parent metric ids**:
+- [metric-adoption-effort](#metric-adoption-effort) (Application effort)
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Command**: text` to fill one): Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.
 
 ### metric-intent-owner-value-efficiency
 
-<!-- esoi-base: name=69ceda95 purpose=07d48be6 record=fc993df2 limitations=9d2e39f1 cascading_conditionals=23f25ecd expiration=702e376a solution_ids=2d995142 cascading_conditionals_instruction=bb3b62f5 cascading_conditionals_pass=33eefb0d cascading_conditionals_when=be32b227 -->
+<!-- esoi-base: name=69ceda95 purpose=07d48be6 record=fc993df2 limitations=9d2e39f1 cascading_conditionals=23f25ecd expiration=702e376a solution_ids=2d995142 parent_metric_ids=954550da cascading_conditionals_instruction=bb3b62f5 cascading_conditionals_pass=33eefb0d cascading_conditionals_when=be32b227 -->
 
 **Name**: Intent owner value efficiency
 
@@ -1085,13 +1115,16 @@
 **Solution ids**:
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
 
+**Parent metric ids**:
+- [metric-adoption-effort](#metric-adoption-effort) (Application effort)
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Command**: text` to fill one): Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.
 
 ### metric-contribution-reach
 
-<!-- esoi-base: name=8efa3162 purpose=1c8f657b record=f2c829f2 limitations=71f2e766 cascading_conditionals=7f729d0b expiration=4fc6fcec solution_ids=677e08c5 cascading_conditionals_instruction=1174208c cascading_conditionals_rating=ec08e42c cascading_conditionals_pass=eeedea9b cascading_conditionals_when=77159e4f -->
+<!-- esoi-base: name=8efa3162 purpose=1c8f657b record=f2c829f2 limitations=71f2e766 cascading_conditionals=7f729d0b expiration=4fc6fcec solution_ids=677e08c5 parent_metric_ids=954550da cascading_conditionals_instruction=1174208c cascading_conditionals_rating=ec08e42c cascading_conditionals_pass=eeedea9b cascading_conditionals_when=77159e4f -->
 
 **Name**: Contribution reach
 
@@ -1130,9 +1163,12 @@
 **Solution ids**:
 - [esoi-runtime](#esoi-runtime) (Adaptable operation)
 
+**Parent metric ids**:
+- [metric-adoption-effort](#metric-adoption-effort) (Application effort)
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Command**: text` to fill one): Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.
 
 ### metric-solution-coherence
 

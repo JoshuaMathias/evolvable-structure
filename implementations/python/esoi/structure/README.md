@@ -4,11 +4,11 @@
 
 Breadcrumb: [Top](../../../../esoi/README.md) > ESOI library's structure tools
 
-This sub-intent is an implementation of the solution `esoi-structure` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: A structure that verifies and measures itself could be kept almost entirely by AI.
+This sub-intent is an implementation of the solution `esoi-structure` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: A structure that verifies and measures itself could be kept almost entirely by AI. A library of reusable problems, ideals, solutions and metrics, each adaptable to the intent that takes it up, could let an intent begin from what other intents have specified. This is the intent owner's idea, and in his words "the justification is not that clear yet": solutions are already reused through the application question, ideals could be reusable values and truths, problems are generally tied closely to their containing intent, and metrics are perhaps the most important to have their own library, with metrics from industry eventually matched to solutions by meaning, and metric solutions whose implementations get better and better.
 
 ## How the solutions fit together
 
-Structure keeps a project's records and code one true and lean whole. The Intent Registry holds every problem, ideal, solution, implementation and metric as linked records beside the code they describe. It takes its fields from the author's template through Template Sync and fills the rows the code already declares through Specify from the Code, leaving a person's words untouched. The Ownership Map ties every file to the solution it serves, so code that serves nothing has nowhere to hide. Structure Check runs every rule on each change, reading the files the Ownership Map assigns and the fields Template Sync reads from the template, and reports each finding by rule and path with the next action. Structure Check also hands the code and records to Structure Quality, which scores how well the work is divided into solutions (one job each, small and simple parts, connections only through declared entry points or the project's shared kernel, no copied code, a used public surface, behavior kept) as one balanced number with the worst offenders named, and Structure Check reports each part that scores low as an advisory finding. Library Adoption lets a repository refer to a solution another library's records define instead of copying them, resolving each reference through the Intent Registry's records so no job is described twice. Structure Budget weighs what the rules that Structure Check runs cost each change against the real mistakes they catch, admits a new rule only with the mistake that justifies it, and prunes what stops paying.
+An intent's structure keeps the benefit of everything built on it when what stays is kept apart from what changes, and when the whole is known to be sound after each change. Intent registry holds the intent's specifications as one connected source of truth, which is what stays. It takes the form of every specification from the author's templates through Template sync, so a refinement of the form reaches everything written in it. It leaves what is built to state its own facts through Specification from code, so no one specifies them a second time. Library adoption lets an intent build on solutions defined elsewhere, and it resolves each reference against the specifications that Intent registry holds. Ownership map gives every part of what is built a solution it serves. Structure check verifies on every change that the network is still whole. It reads from Ownership map which solution each part serves, and it reads from Template sync which fields a specification must have. It also asks Structure quality how well the work is divided, and reports the places that score low. Structure budget keeps all of this worth its cost, and it weighs each rule that Structure check runs against the mistakes the rule has caught. What stays is thereby small, sound and worth keeping, and every implementation around it is free to change.
 
 ## Diagram
 
@@ -16,14 +16,14 @@ An arrow runs from the solution that provides to the solution that builds on it;
 
 ```mermaid
 flowchart LR
-    s0["Intent Registry<br/><i>intent-registry</i>"]
-    s1["Library Adoption<br/><i>library-adoption</i>"]
-    s2["Ownership Map<br/><i>ownership-map</i>"]
-    s3["Structure Budget<br/><i>structure-budget</i>"]
-    s4["Structure Check<br/><i>structure-check</i>"]
-    s5["Structure Quality<br/><i>structure-quality</i>"]
-    s6["Specify from the Code<br/><i>specify-from-code</i>"]
-    s7["Template Sync<br/><i>template-sync</i>"]
+    s0["Intent registry<br/><i>intent-registry</i>"]
+    s1["Library adoption<br/><i>library-adoption</i>"]
+    s2["Ownership map<br/><i>ownership-map</i>"]
+    s3["Structure budget<br/><i>structure-budget</i>"]
+    s4["Structure check<br/><i>structure-check</i>"]
+    s5["Structure quality<br/><i>structure-quality</i>"]
+    s6["Specification from code<br/><i>specify-from-code</i>"]
+    s7["Template sync<br/><i>template-sync</i>"]
     s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s1
     s2 -->|"For each file, the component that owns it and the solutions it serves; the generated index of components"| s4
     s4 -->|"A list of findings, each led by its rule and place with the next action, and an exit code"| s3
@@ -37,25 +37,25 @@ flowchart LR
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
-- [Intent Registry](intent_registry/README.md) (solution with implementations and parts below it): Hold an intent's specifications as one source of truth for all who work on it.
-- [Library Adoption](library_adoption/README.md) (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.
-- [Ownership Map](ownership_map/README.md) (solution with implementations): Give every part of what is built a known purpose.
-- [Structure Budget](structure_budget/README.md) (solution with implementations): Keep a structure worth more than it costs those who contribute to it.
-- [Structure Check](structure_check/README.md) (solution with implementations): Keep a structure true to its own rules as it changes.
-- [Structure Quality](structure_quality/README.md) (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
+- [Intent registry](intent_registry/README.md) (solution with implementations and parts below it): Hold an intent's specifications as one source of truth for all who work on it.
+- [Library adoption](library_adoption/README.md) (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.
+- [Ownership map](ownership_map/README.md) (solution with implementations): Give every part of what is built a known purpose.
+- [Structure budget](structure_budget/README.md) (solution with implementations): Keep a structure worth more than it costs those who contribute to it.
+- [Structure check](structure_check/README.md) (solution with implementations): Keep a structure true to its own rules as it changes.
+- [Structure quality](structure_quality/README.md) (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
 
 ## Solutions at a glance
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Intent Registry: Keep each specification once in a consistent form, connected in both directions to those it relates to, placed where its subject is worked on, and marked with who chose its words. | `intent-registry` | `esoi.run("intent-registry", '.')` | Specifications beside the code (`beside_code`) | Specification navigability, Specification completeness |
-| Library Adoption: Refer to a solution at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | `esoi.run("library-adoption", '.')` | Adopted by reference (`reference-column`) | Adoption clarity |
-| Ownership Map: Assign each part of what is built to one owner and each owner to the solutions it serves, so that everything is traced to a problem and an ideal and what serves no solution is evident. | `ownership-map` | `esoi.run("ownership-map", '.')` | Component rows (`component-rows`) | Trace completeness |
-| Structure Budget: Admit each element of structure with the reason that justifies it, weigh what the structure costs each change against what it prevents, and remove what no longer returns its cost. | `structure-budget` | `esoi.run("structure-budget", '.')` | Written weighing rule (`written-weighing-rule`) | Structure return for cost |
-| Structure Check: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies. | `structure-check` | `esoi.run("structure-check", '.')` | Rule script (`rule-script`) | Violation detection, Check dependability |
-| Structure Quality: Measure the division of a structure as one balanced number across the qualities that keep it changeable, with weights fixed beforehand, and name the worst places of each quality. | `structure-quality` | `esoi.run("structure-quality", 'docs')` | Balanced static scorer (`balanced_static`) | Structure quality agreement |
-| Specify from the Code: Read what the built implementations declare about themselves and write into their specifications only what is missing and already known, leaving every written word untouched. | `specify-from-code` | `esoi.run("specify-from-code", '.')` | Declarations derived into specifications (`declarations-and-sync`) | Declaration sync |
-| Template Sync: Derive the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the new form with their words intact. | `template-sync` | `esoi.run("template-sync", '.')` | Template parser (`template-parser`) | Template agreement |
+| Intent registry: Keep each specification once in a consistent form, connected in both directions to those it relates to, placed where its subject is worked on, and marked with who chose its words. | `intent-registry` | `esoi.run("intent-registry", '.')` | Specifications beside the code (`beside_code`) | Specification navigability, Specification completeness |
+| Library adoption: Refer to a solution at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | `esoi.run("library-adoption", '.')` | Adopted by reference (`reference-column`) | Adoption clarity |
+| Ownership map: Assign each part of what is built to one owner and each owner to the solutions it serves, so that everything is traced to a problem and an ideal and what serves no solution is evident. | `ownership-map` | `esoi.run("ownership-map", '.')` | Component rows (`component-rows`) | Trace completeness |
+| Structure budget: Admit each element of structure with the reason that justifies it, weigh what the structure costs each change against what it prevents, and remove what no longer returns its cost. | `structure-budget` | `esoi.run("structure-budget", '.')` | Written weighing rule (`written-weighing-rule`) | Structure return for cost |
+| Structure check: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies. | `structure-check` | `esoi.run("structure-check", '.')` | Rule script (`rule-script`) | Violation detection, Check dependability |
+| Structure quality: Measure the division of a structure as one balanced number across the qualities that keep it changeable, with weights fixed beforehand, and name the worst places of each quality. | `structure-quality` | `esoi.run("structure-quality", 'docs')` | Balanced static scorer (`balanced_static`) | Structure quality agreement |
+| Specification from code: Read what the built implementations declare about themselves and write into their specifications only what is missing and already known, leaving every written word untouched. | `specify-from-code` | `esoi.run("specify-from-code", '.')` | Declarations derived into specifications (`declarations-and-sync`) | Declaration sync |
+| Template sync: Derive the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the new form with their words intact. | `template-sync` | `esoi.run("template-sync", '.')` | Template parser (`template-parser`) | Template agreement |
 
 ## Problems and ideals
 
@@ -139,14 +139,14 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Intent Registry: Keep each specification once in a consistent form, connected in both directions to those it relates to, placed where its subject is worked on, and marked with who chose its words. | `intent-registry` | Specifications beside the code (`beside_code`) | Specification navigability, Specification completeness |
-| Library Adoption: Refer to a solution at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | Adopted by reference (`reference-column`) | Adoption clarity |
-| Ownership Map: Assign each part of what is built to one owner and each owner to the solutions it serves, so that everything is traced to a problem and an ideal and what serves no solution is evident. | `ownership-map` | Component rows (`component-rows`) | Trace completeness |
-| Structure Budget: Admit each element of structure with the reason that justifies it, weigh what the structure costs each change against what it prevents, and remove what no longer returns its cost. | `structure-budget` | Written weighing rule (`written-weighing-rule`) | Structure return for cost |
-| Structure Check: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies. | `structure-check` | Rule script (`rule-script`) | Violation detection, Check dependability |
-| Structure Quality: Measure the division of a structure as one balanced number across the qualities that keep it changeable, with weights fixed beforehand, and name the worst places of each quality. | `structure-quality` | Balanced static scorer (`balanced_static`) | Structure quality agreement |
-| Specify from the Code: Read what the built implementations declare about themselves and write into their specifications only what is missing and already known, leaving every written word untouched. | `specify-from-code` | Declarations derived into specifications (`declarations-and-sync`) | Declaration sync |
-| Template Sync: Derive the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the new form with their words intact. | `template-sync` | Template parser (`template-parser`) | Template agreement |
+| Intent registry: Keep each specification once in a consistent form, connected in both directions to those it relates to, placed where its subject is worked on, and marked with who chose its words. | `intent-registry` | Specifications beside the code (`beside_code`) | Specification navigability, Specification completeness |
+| Library adoption: Refer to a solution at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | Adopted by reference (`reference-column`) | Adoption clarity |
+| Ownership map: Assign each part of what is built to one owner and each owner to the solutions it serves, so that everything is traced to a problem and an ideal and what serves no solution is evident. | `ownership-map` | Component rows (`component-rows`) | Trace completeness |
+| Structure budget: Admit each element of structure with the reason that justifies it, weigh what the structure costs each change against what it prevents, and remove what no longer returns its cost. | `structure-budget` | Written weighing rule (`written-weighing-rule`) | Structure return for cost |
+| Structure check: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies. | `structure-check` | Rule script (`rule-script`) | Violation detection, Check dependability |
+| Structure quality: Measure the division of a structure as one balanced number across the qualities that keep it changeable, with weights fixed beforehand, and name the worst places of each quality. | `structure-quality` | Balanced static scorer (`balanced_static`) | Structure quality agreement |
+| Specification from code: Read what the built implementations declare about themselves and write into their specifications only what is missing and already known, leaving every written word untouched. | `specify-from-code` | Declarations derived into specifications (`declarations-and-sync`) | Declaration sync |
+| Template sync: Derive the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the new form with their words intact. | `template-sync` | Template parser (`template-parser`) | Template agreement |
 
 ### Implementations
 

@@ -26,7 +26,7 @@
 
 **Solution ids**:
 - [specification-correction](#specification-correction) (Specification correction)
-- [remote-copy-sync](../remote_copy_sync/RECORDS.md#remote-copy-sync) (Remote Copy Sync)
+- [remote-copy-sync](../remote_copy_sync/RECORDS.md#remote-copy-sync) (Remote copy sync)
 
 **Ideal ids**:
 - [ideal-records-edited-where-people-work](#ideal-records-edited-where-people-work) (Effortless correction)
@@ -56,7 +56,7 @@
 
 **Solution ids**:
 - [specification-correction](#specification-correction) (Specification correction)
-- [remote-copy-sync](../remote_copy_sync/RECORDS.md#remote-copy-sync) (Remote Copy Sync)
+- [remote-copy-sync](../remote_copy_sync/RECORDS.md#remote-copy-sync) (Remote copy sync)
 
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
@@ -128,8 +128,8 @@
 **Authoritative metric id**: [metric-record-editability](#metric-record-editability) (Specification editability)
 
 **Delegates to**:
-- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
-- [remote-copy-sync](../remote_copy_sync/RECORDS.md#remote-copy-sync) (Remote Copy Sync)
+- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
+- [remote-copy-sync](../remote_copy_sync/RECORDS.md#remote-copy-sync) (Remote copy sync)
 - [specification-writing](../specification_writing/RECORDS.md#specification-writing) (Specification writing)
 
 **Change driver**: alignment with humans or policies
@@ -161,8 +161,8 @@
 - $ esoi records show ID | displays one specification as a document
 
 **Uses solution ids**:
-- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
-- [readable-records](../readable_records/RECORDS.md#readable-records) (Readable Specifications)
+- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
+- [readable-records](../readable_records/RECORDS.md#readable-records) (Readable specifications)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
@@ -189,7 +189,7 @@
 - $ esoi records edit | changes several fields from an edited document
 
 **Uses solution ids**:
-- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
+- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 

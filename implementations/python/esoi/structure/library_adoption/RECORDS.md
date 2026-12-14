@@ -8,7 +8,7 @@
 
 ### prob-copied-library-solutions
 
-<!-- esoi-base: name=084c307a description=4e100d42 who_has_it=d6a84cfd significance=8a23c535 impediment=8a878e5e constraints=e6a6a49d workarounds=b4c75eb4 solution_ids=98c14fb8 ideal_ids=2389dc40 parent_problem_ids=b40de728 -->
+<!-- esoi-base: name=084c307a description=4e100d42 who_has_it=d6a84cfd significance=8a23c535 impediment=8a878e5e constraints=e6a6a49d workarounds=b4c75eb4 solution_ids=98c14fb8 ideal_ids=c2f2c99a parent_problem_ids=b40de728 -->
 
 **Name**: Borrowed solutions restated
 
@@ -25,10 +25,11 @@
 **Workarounds**: Copying the foundation's specifications and editing them, and keeping a note of where each one came from.
 
 **Solution ids**:
-- [library-adoption](#library-adoption) (Library Adoption)
+- [library-adoption](#library-adoption) (Library adoption)
 
 **Ideal ids**:
 - [ideal-own-records-only](#ideal-own-records-only) (Clear provenance)
+- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
 
 **Parent problem ids**:
 - [prob-duplicate-solution](../../RECORDS.md#prob-duplicate-solution) (Duplicate solution)
@@ -53,7 +54,7 @@
 - [prob-copied-library-solutions](#prob-copied-library-solutions) (Borrowed solutions restated)
 
 **Solution ids**:
-- [library-adoption](#library-adoption) (Library Adoption)
+- [library-adoption](#library-adoption) (Library adoption)
 
 **Parent ideal ids**:
 - [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
@@ -62,11 +63,11 @@
 
 ### library-adoption
 
-<!-- esoi-base: name=648437f4 description=d9323536 purpose=867b48e6 approach=6854924a application_question=780da87f out_of_scope=8e327f99 measures_of_success=5df8156d milestones=7580daa2 knowledge=fac47b82 tags=ecd7bf69 parameters=40d47df6 inputs=619acb0d outputs=b3192bca effects=872c6502 usage_notes=df2ecbdf problem_ids=913c27cd ideal_ids=2389dc40 metric_ids=aabbaefd interface_name=56dbb8dd implementations=04295720 selected=d249c750 parent_problem_ids=b40de728 parent_ideal_ids=6170bc12 authoritative_metric_id=aabbaefd delegates_to=2e4ba5fb change_driver=5e2cbcb1 -->
+<!-- esoi-base: name=e7cb4e1b description=d9323536 purpose=867b48e6 approach=6854924a application_question=780da87f out_of_scope=8e327f99 measures_of_success=5df8156d milestones=7580daa2 knowledge=fac47b82 tags=6206ffff parameters=40d47df6 inputs=619acb0d outputs=b3192bca effects=872c6502 usage_notes=df2ecbdf problem_ids=0bc6552b ideal_ids=c2f2c99a metric_ids=aabbaefd interface_name=56dbb8dd implementations=04295720 selected=d249c750 parent_problem_ids=b40de728 parent_ideal_ids=6170bc12 authoritative_metric_id=aabbaefd delegates_to=2e4ba5fb change_driver=5e2cbcb1 -->
 
 > Chosen now: [Adopted by reference](#library-adoptionreference-column) (it is the one selected).
 
-**Name**: Library Adoption
+**Name**: Library adoption
 
 **Description**: An intent rarely stands alone: much of what it needs is already defined under another intent, such as a shared library. A solution defined elsewhere is adopted by reference, so it keeps one definition, at its source, and every intent that builds on it benefits when it improves. Each solution of an intent is evidently one of three kinds: adopted as it is, specialized with what only this intent's situation requires, or the intent's own. A reader therefore sees at once what the intent contributes, and the intent's specification stays as small as its contribution. When one of an intent's own solutions proves general, it moves to the shared foundation and is adopted back.
 
@@ -90,7 +91,7 @@
 - A shared foundation serves many products only when each product states just its own variation on it. *(theory; Clements and Northrop, Software Product Lines: Practices and Patterns, 2001)* <!-- k-library-adoption-2 -->
 - Applications of a structure specify only what is different for the particular application. *(assumption; Chosen by the author; principle 12 in the skill)* <!-- k-library-adoption-3 -->
 
-**Tags**: [{"tag": "adoption", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}]
+**Tags**: [{"tag": "adoption", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "dependency", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
 **Parameters**: The libraries an intent adopts from, and where each is found.
 
@@ -104,9 +105,12 @@
 
 **Problem ids**:
 - [prob-copied-library-solutions](#prob-copied-library-solutions) (Borrowed solutions restated)
+- [prob-duplicate-solution](../../RECORDS.md#prob-duplicate-solution) (Duplicate solution)
+- [prob-existing-solution-unused](../../RECORDS.md#prob-existing-solution-unused) (Existing solution unused)
 
 **Ideal ids**:
 - [ideal-own-records-only](#ideal-own-records-only) (Clear provenance)
+- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
 
 **Metric ids**:
 - [metric-adoption-clarity](#metric-adoption-clarity) (Adoption clarity)
@@ -128,9 +132,9 @@
 **Authoritative metric id**: [metric-adoption-clarity](#metric-adoption-clarity) (Adoption clarity)
 
 **Delegates to**:
-- [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent Registry)
-- [structure-check](../structure_check/RECORDS.md#structure-check) (Structure Check)
-- [readable-records](../../understanding/readable_records/RECORDS.md#readable-records) (Readable Specifications)
+- [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent registry)
+- [structure-check](../structure_check/RECORDS.md#structure-check) (Structure check)
+- [readable-records](../../understanding/readable_records/RECORDS.md#readable-records) (Readable specifications)
 - [consumer-check](../../runtime/consumer_check/RECORDS.md#consumer-check) (Dependent verification)
 
 **Change driver**: the way people write their records
@@ -145,7 +149,7 @@
 
 <!-- esoi-base: solution_id=98c14fb8 name=033d2677 description=336a6052 advantages=c5104751 disadvantages=1bb0f1f3 artifacts=23a86fd7 uses_solution_ids=841740c4 -->
 
-**Solution id**: [library-adoption](#library-adoption) (Library Adoption)
+**Solution id**: [library-adoption](#library-adoption) (Library adoption)
 
 **Name**: Adopted by reference
 
@@ -161,7 +165,7 @@
 - The explanation page adopting-solutions-from-a-library | why a reference takes the place of a copy
 
 **Uses solution ids**:
-- [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent Registry)
+- [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent registry)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
@@ -169,7 +173,7 @@
 
 <!-- esoi-base: solution_id=98c14fb8 name=4d53e7ee description=81230c3b advantages=e0030e6b disadvantages=46e87fe6 -->
 
-**Solution id**: [library-adoption](#library-adoption) (Library Adoption)
+**Solution id**: [library-adoption](#library-adoption) (Library adoption)
 
 **Name**: Copied specifications
 
@@ -219,7 +223,7 @@
 **Expiration**: Results expire when the way an intent refers to a solution defined elsewhere changes; a tier's result otherwise stands.
 
 **Solution ids**:
-- [library-adoption](#library-adoption) (Library Adoption)
+- [library-adoption](#library-adoption) (Library adoption)
 
 **Parent metric ids**:
 - [metric-navigable-records](../intent_registry/RECORDS.md#metric-navigable-records) (Specification navigability)

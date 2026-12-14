@@ -1,12 +1,12 @@
-# Structure Check
+# Structure check
 
 **Purpose:** Keep a structure true to its own rules as it changes.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Structure Check
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Structure check
 
 Part of [ESOI library's structure tools](../README.md)
 
-## Structure Check (`structure-check`)
+## Structure check (`structure-check`)
 
 - Out of scope: Whether a rule deserves to exist, and the quality of what the rules do not cover. It's also not the mending of what it reports; it gives whoever mends direction.
 - Delegates to: structure-budget, ownership-map
@@ -15,7 +15,7 @@ Part of [ESOI library's structure tools](../README.md)
 - Metric: Violation detection, Check dependability
 - Implemented by: [`.github/workflows/publish.yml`](../../../../../.github/workflows/publish.yml), [`implementations/python/LICENSE`](../../../LICENSE), [`implementations/python/NOTICE`](../../../NOTICE), [`implementations/python/conftest.py`](../../../conftest.py), [`implementations/python/docs/configuration.md`](../../../docs/configuration.md), [`implementations/python/docs/evaluation-components.md`](../../../docs/evaluation-components.md), [`implementations/python/docs/rules.md`](../../../docs/rules.md), [`implementations/python/esoi/__main__.py`](../../__main__.py) and 202 more
 
-### Top implementations of Structure Check
+### Top implementations of Structure check
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|

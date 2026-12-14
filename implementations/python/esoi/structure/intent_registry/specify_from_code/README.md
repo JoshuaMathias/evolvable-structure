@@ -1,12 +1,12 @@
-# Specify from the Code
+# Specification from code
 
 **Purpose:** Spare those who specify an intent from restating what is already stated by what is built.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's structure tools](../../README.md) > [Intent Registry](../README.md) > Specify from the Code
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's structure tools](../../README.md) > [Intent registry](../README.md) > Specification from code
 
-Part of [Intent Registry](../README.md)
+Part of [Intent registry](../README.md)
 
-## Specify from the Code (`specify-from-code`)
+## Specification from code (`specify-from-code`)
 
 - Out of scope: The meaning of a specification: its problems, ideals, purposes and metrics are written, never derived. It's also not running or changing what it reads.
 - Entry call: `esoi.run("specify-from-code", '.')`
@@ -14,7 +14,7 @@ Part of [Intent Registry](../README.md)
 - Metric: Declaration sync
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../../__main__.py), [`implementations/python/esoi/command_table.py`](../../../command_table.py), [`implementations/python/esoi/structure/intent_registry/admit.py`](../admit.py), [`implementations/python/esoi/structure/intent_registry/specify_from_code/declarations.py`](declarations.py), [`implementations/python/esoi/structure/intent_registry/specify_from_code/interface.py`](interface.py), [`implementations/python/esoi/structure/intent_registry/specify_from_code/newsolution.py`](newsolution.py), [`implementations/python/esoi/structure/structure_check/rules/declarations.py`](../../structure_check/rules/declarations.py), [`implementations/python/evaluation/components/per_case.csv`](../../../../evaluation/components/per_case.csv) and 27 more
 
-### Top implementations of Specify from the Code
+### Top implementations of Specification from code
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|

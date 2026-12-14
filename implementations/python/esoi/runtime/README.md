@@ -8,7 +8,7 @@ This sub-intent is an implementation of the solution `esoi-runtime` of its paren
 
 ## How the solutions fit together
 
-Runtime carries ESOI into other people's running programs. Implementation Selection serves each call with the declared implementation chosen by a per-call name, an override, the environment, the lock or the recorded default, and refuses an unknown name by listing the valid choices. Assemble Parts by Name builds whole programs from named parts in dependency order, choosing each part through Implementation Selection and checking what each part needs from its environment before it runs. Consumer Check lets a system built on the library show which library solution each of its parts serves and scores those parts with the library's cases, and it reads the pins that Implementation Selection keeps to show how far they trail the library.
+Everything that depends on a solution uses its best implementation without changing when each use is resolved at the moment of use, whole systems are composed the same way, and a system built on another's solutions can tell that it is still sound. Contextual selection serves every use of a solution with the implementation selected as best for its context, and refuses a choice that names no known implementation. Assembly by interface composes a system from parts that depend only on each other's interfaces, and it obtains the part for each interface from Contextual selection, so a newly selected implementation enters the whole system at once. Dependent verification keeps a system built on another's solutions sound and current with them. It compares what the system holds with what Contextual selection now serves at the source, and it reads the selections the system inherits from the way Assembly by interface composed it. It judges each newly selected implementation by the dependent system's own metric, through Real measurement and Cascading comparison. A contribution made once to a solution thereby reaches every use, every assembled system and every dependent system, and each can see that it did.
 
 ## Diagram
 
@@ -19,6 +19,7 @@ flowchart LR
     s0["Assembly by interface<br/><i>assemble-by-name</i>"]
     s1["Dependent verification<br/><i>consumer-check</i>"]
     s2["Contextual selection<br/><i>implementation-selection</i>"]
+    s0 -->|"The assembled system: each solution's part with its needs met, the implementation chosen for it and the reason, unchangeable once built"| s1
     s2 -->|"The implementation that serves the use, and the choice that led to it"| s0
     s2 -->|"The implementation that serves the use, and the choice that led to it"| s1
 ```
@@ -100,6 +101,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Declarations in code | `implementation-selection:declarations` | [implementations/python/esoi/runtime/implementation_selection/interface.py::Declarations](implementation_selection/interface.py) |  |
 | Installed plugins | `implementation-selection:entry-point-plugins` |  |  |
 | Selection table | `implementation-selection:select` | [implementations/python/esoi/runtime/implementation_selection/select.py](implementation_selection/select.py) |  |
+| Selection by each context's results | `implementation-selection:metric-per-context` |  |  |
 
 ### Metrics
 

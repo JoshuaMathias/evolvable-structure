@@ -1,12 +1,12 @@
-# Template Sync
+# Template sync
 
 **Purpose:** Keep every specification true to its author's templates as they evolve.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's structure tools](../../README.md) > [Intent Registry](../README.md) > Template Sync
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's structure tools](../../README.md) > [Intent registry](../README.md) > Template sync
 
-Part of [Intent Registry](../README.md)
+Part of [Intent registry](../README.md)
 
-## Template Sync (`template-sync`)
+## Template sync (`template-sync`)
 
 - Out of scope: Interpreting or extending the templates; their wording is their author's alone. It's also not a judgement of what is written in a field, only that the field is the template's.
 - Entry call: `esoi.run("template-sync", '.')`
@@ -14,7 +14,7 @@ Part of [Intent Registry](../README.md)
 - Metric: Template agreement
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../../__main__.py), [`implementations/python/esoi/command_table.py`](../../../command_table.py), [`implementations/python/esoi/data/column_renames.csv`](../../../data/column_renames.csv), [`implementations/python/esoi/data/esoi_template.csv`](../../../data/esoi_template.csv), [`implementations/python/esoi/data/skill_version.json`](../../../data/skill_version.json), [`implementations/python/esoi/structure/intent_registry/template_sync/interface.py`](interface.py), [`implementations/python/esoi/structure/intent_registry/template_sync/template.py`](template.py), [`implementations/python/esoi/structure/intent_registry/template_sync/templates.py`](templates.py) and 11 more
 
-### Top implementations of Template Sync
+### Top implementations of Template sync
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|

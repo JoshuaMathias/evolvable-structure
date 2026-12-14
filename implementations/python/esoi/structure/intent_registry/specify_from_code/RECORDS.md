@@ -25,7 +25,7 @@
 **Workarounds**: Writing both by hand, a comparison that reports where they differ, and generated documentation kept apart from the specification.
 
 **Solution ids**:
-- [specify-from-code](#specify-from-code) (Specify from the Code)
+- [specify-from-code](#specify-from-code) (Specification from code)
 
 **Ideal ids**:
 - [ideal-declared-once](../../../RECORDS.md#ideal-declared-once) (Leveraged structure)
@@ -39,11 +39,11 @@
 
 ### specify-from-code
 
-<!-- esoi-base: name=cfc68d64 description=0c3824fb purpose=0f3f68eb approach=2dc3d6d9 application_question=46a8ced9 out_of_scope=26c0704b measures_of_success=d1072819 milestones=477a4f65 knowledge=abab9b78 parameters=a11e54f9 inputs=f57229b8 outputs=e152260c effects=dc4599cf usage_notes=34af6b64 problem_ids=abcc3ec4 ideal_ids=6170bc12 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=f2315201 selected=a9bdd71a authoritative_metric_id=c6ddc9be delegates_to=140bedbf change_driver=f0371d4d ideal_ids_limitations=8cdf5041 -->
+<!-- esoi-base: name=d8d0d010 description=0c3824fb purpose=0f3f68eb approach=2dc3d6d9 application_question=46a8ced9 out_of_scope=26c0704b measures_of_success=d1072819 milestones=477a4f65 knowledge=abab9b78 parameters=a11e54f9 inputs=f57229b8 outputs=e152260c effects=dc4599cf usage_notes=34af6b64 problem_ids=abcc3ec4 ideal_ids=6170bc12 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=f2315201 selected=a9bdd71a authoritative_metric_id=c6ddc9be delegates_to=140bedbf change_driver=f0371d4d ideal_ids_limitations=8cdf5041 -->
 
 > Chosen now: [Declarations derived into specifications](#specify-from-codedeclarations-and-sync) (it is the one selected). The metric's leader is `live_declarations`.
 
-**Name**: Specify from the Code
+**Name**: Specification from code
 
 **Description**: Some of what a specification says is already stated by what is built: that a solution exists, which implementations it has and where each one is. Those facts are stated once, where they are first true, and derived into the specification from there, so the two cannot disagree and a new implementation is specified by the act of declaring it. Everything else in a specification is meaning that only the intent owner or their delegate can give, and it is left exactly as they wrote it. The effort of specification is thereby spent only where it carries intent.
 
@@ -112,7 +112,7 @@
 
 <!-- esoi-base: solution_id=65af4ab9 name=d70efc57 description=95647a43 advantages=3dbcad72 disadvantages=fc22fa34 artifacts=232eb41f -->
 
-**Solution id**: [specify-from-code](#specify-from-code) (Specify from the Code)
+**Solution id**: [specify-from-code](#specify-from-code) (Specification from code)
 
 **Name**: Declarations derived into specifications
 
@@ -134,7 +134,7 @@
 
 <!-- esoi-base: solution_id=65af4ab9 name=3c6db321 description=9fa936fa advantages=9d569e57 disadvantages=5d15ea40 -->
 
-**Solution id**: [specify-from-code](#specify-from-code) (Specify from the Code)
+**Solution id**: [specify-from-code](#specify-from-code) (Specification from code)
 
 **Name**: Specifications kept by hand
 
@@ -184,7 +184,7 @@
 **Expiration**: Results expire when the way what is built declares itself changes; a tier's result otherwise stands.
 
 **Solution ids**:
-- [specify-from-code](#specify-from-code) (Specify from the Code)
+- [specify-from-code](#specify-from-code) (Specification from code)
 
 **Command**: esoi run specify_from_code --impl live_declarations
 

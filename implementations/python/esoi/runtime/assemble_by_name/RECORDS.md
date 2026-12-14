@@ -8,7 +8,7 @@
 
 ### assemble-by-name
 
-<!-- esoi-base: name=14d8a463 description=2164ac04 purpose=52e1b46f approach=c14e9fc7 application_question=63410306 out_of_scope=041aa42e measures_of_success=f5551585 milestones=616329ee knowledge=f3478dbe tags=c48320b0 parameters=a2c60738 inputs=1c3a7b2d outputs=41e4c47f effects=f76ac258 usage_notes=fb9639e4 problem_ids=40b1b61d ideal_ids=135d0043 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 delegates_to=88d8e555 change_driver=82edf9a2 ideal_ids_limitations=4ed6d1f0 -->
+<!-- esoi-base: name=14d8a463 description=2164ac04 purpose=52e1b46f approach=c14e9fc7 application_question=63410306 out_of_scope=041aa42e measures_of_success=f5551585 milestones=616329ee knowledge=f3478dbe tags=4999fd2f parameters=a2c60738 inputs=1c3a7b2d outputs=41e4c47f effects=f76ac258 usage_notes=fb9639e4 problem_ids=40b1b61d ideal_ids=31cf60cb metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 delegates_to=88d8e555 change_driver=82edf9a2 ideal_ids_limitations=679de0d7 -->
 
 > Chosen now: [Dependency-ordered assembler](#assemble-by-nameassembler) (it is the one selected). The metric's leader is `live_assembler`.
 
@@ -40,7 +40,7 @@
 - A system built on another stays current with it when it holds only the choices that differ, each with its reason. *(perspective; docs/explanation/override-only-what-differs.md)* <!-- k-assemble-by-name-5 -->
 - Implementations are expected to build through connecting solution interfaces, where such solutions are available. *(assumption; Chosen by the author; principle 2 in the skill)* <!-- k-assemble-by-name-6 -->
 
-**Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}, {"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
+**Tags**: [{"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "dependency", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
 **Parameters**: The package's scope and folder, and optionally a parent system whose choices it inherits (`Assembler`); the solutions to build, the choices for this context, options, a pinned selection and the circumstances of use (`AssemblyConfig`).
 
@@ -58,8 +58,6 @@
 - [prob-dependents-unaware-of-change](../../RECORDS.md#prob-dependents-unaware-of-change) (Dependents unaware of change)
 
 **Ideal ids**:
-- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
-  - **Limitations**: Whether a part was built on an existing solution where one would have served is outside the measurement, which observes the dependencies that exist.
 - [ideal-effortless-substitution](../../RECORDS.md#ideal-effortless-substitution) (Scaled impact)
   - **Limitations**: Whether dependents then benefit from an improvement is outside the measurement, which observes that each dependency is met through an interface.
 

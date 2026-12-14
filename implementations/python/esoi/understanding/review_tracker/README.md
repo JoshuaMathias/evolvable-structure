@@ -1,12 +1,12 @@
-# Review Tracker
+# Review tracker
 
 **Purpose:** Give an intent owner the whole intent and its latest results to review in one place.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Review Tracker
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Review tracker
 
 Part of [ESOI library's understanding tools](../README.md)
 
-## Review Tracker (`review-tracker`)
+## Review tracker (`review-tracker`)
 
 - Out of scope: Deciding a verdict; this solution shows each verdict and keeps the reviewer's response to it. It's also not where a specification is written or corrected: only the reviewer's own notes return from the view.
 - Delegates to: intent-registry, leaderboard
@@ -15,7 +15,7 @@ Part of [ESOI library's understanding tools](../README.md)
 - Metric: Review coverage
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../__main__.py), [`implementations/python/esoi/command_table.py`](../../command_table.py), [`implementations/python/esoi/structure/structure_check/rules/generated.py`](../../structure/structure_check/rules/generated.py), [`implementations/python/esoi/understanding/review_tracker/field_merge.py`](field_merge.py), [`implementations/python/esoi/understanding/review_tracker/interface.py`](interface.py), [`implementations/python/esoi/understanding/review_tracker/sheets.py`](sheets.py), [`implementations/python/esoi/understanding/review_tracker/tracker.py`](tracker.py), [`implementations/python/evaluation/components/review_tracker/__init__.py`](../../../evaluation/components/review_tracker/__init__.py) and 7 more
 
-### Top implementations of Review Tracker
+### Top implementations of Review tracker
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|

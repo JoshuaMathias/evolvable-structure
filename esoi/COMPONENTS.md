@@ -28,7 +28,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Run Guards | `run-guards` | tools | Refusing an esoi run that cannot inform a decision: a perfect arm already caps it, a public result already exists, or the cases that failed last have not been rerun to a pass. | measurement-harness |
 | Run Log | `run-log` | tools | Saving every run case by case, even a stopped one, and reading it back to rerun only the failing cases and to reuse cases an earlier stage already ran. | measurement-harness, leaderboard |
 | Model Call Cassette | `cassette` | tools | Recording model calls in a plain JSONL cassette and replaying a call it already holds without calling the model, with replayed usage kept apart from real spend. | measurement-harness |
-| Parent Selection Follower | `follow` | tools | Comparing a parent repository's current selections with this repository's lock and overrides and judging each change on this repository's own metric, as advice. | measurement-harness, assemble-by-name |
+| Parent Selection Follower | `follow` | tools | Comparing a parent repository's current selections with this repository's lock and overrides and judging each change on this repository's own metric, as advice. | consumer-check |
 | Review Tracker Builder | `tracker` | tools | Building the review tracker tabs and syncing them with a sheet. | review-tracker |
 | Integration Registry Check | `consumer` | tools | Checking a consuming repository's integration registry. | consumer-check |
 | Public Hygiene Scan | `hygiene` | tools | Scanning a public repository for secrets and private data. | structure-check |
@@ -98,39 +98,39 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Hierarchical Defaults | `hierarchy` | core | Hierarchical defaults as plain data: the layers of one solution's cascade, conditional entries and the recorded reasons a child differs from its parent. | assemble-by-name |
 | Assembly Cases | `eval-assemble-by-name` | evaluation | Cases for assembling by name: hostile names and snapshots, shadowing, cycles, unmet needs, concurrent assembles and the examples in the docs. | assemble-by-name |
 | Selection Lock | `lock` | core | Pinning the selected implementations in a lock file, showing what a newer release would change and moving the lock on the consumer's schedule. | assemble-by-name |
-| Interface of The Standard | `interface-the-standard` | tools | The Protocol declared with @solution for The Standard and its selected arm. | the-standard |
-| Interface of The ESOI Steps | `interface-the-steps` | tools | The Protocol declared with @solution for The ESOI Steps and its selected arm. | the-steps |
-| Interface of Skill Distribution | `interface-skill-distribution` | tools | The Protocol declared with @solution for Skill Distribution and its selected arm. | skill-distribution |
-| Interface of Readable Records | `interface-readable-records` | tools | The Protocol declared with @solution for Readable Records and its selected arm. | readable-records |
-| Interface of Review Tracker | `interface-review-tracker` | tools | The Protocol declared with @solution for Review Tracker and its selected arm. | review-tracker |
-| Interface of Local ESOI Index | `interface-local-application-index` | tools | The Protocol declared with @solution for Local ESOI Index and its selected arm. | local-application-index |
-| Interface of Intent Registry | `interface-intent-registry` | tools | The Protocol declared with @solution for Intent Registry and its selected arm. | intent-registry |
-| Interface of Template Sync | `interface-template-sync` | tools | The Protocol declared with @solution for Template Sync and its selected arm. | template-sync |
-| Interface of Specify from the Code | `interface-specify-from-code` | tools | The Protocol declared with @solution for Specify from the Code and its selected arm. | specify-from-code |
-| Interface of Ownership Map | `interface-ownership-map` | tools | The Protocol declared with @solution for Ownership Map and its selected arm. | ownership-map |
-| Interface of Structure Check | `interface-structure-check` | tools | The Protocol declared with @solution for Structure Check and its selected arm. | structure-check |
-| Interface of Structure Budget | `interface-structure-budget` | tools | The Protocol declared with @solution for Structure Budget and its selected arm. | structure-budget |
-| Interface of Measurement Harness | `interface-measurement-harness` | tools | The Protocol declared with @solution for Measurement Harness and its selected arm. | measurement-harness |
-| Interface of Discriminating Cases | `interface-discriminating-cases` | tools | The Protocol declared with @solution for Discriminating Cases and its selected arm. | discriminating-cases |
-| Interface of When Metrics Are Run | `interface-when-metrics-are-run` | tools | The Protocol declared with @solution for When Metrics Are Run and its selected arm. | when-metrics-are-run |
-| Interface of Implementation Leaderboard | `interface-leaderboard` | tools | The Protocol declared with @solution for Implementation Leaderboard and its selected arm. | leaderboard |
-| Interface of Promote the Winner | `interface-promote-the-winner` | tools | The Protocol declared with @solution for Promote the Winner and its selected arm. | promote-the-winner |
-| Interface of Keep a Metric Record | `interface-keep-metric-record` | tools | The Protocol declared with @solution for Keep a Metric Record and its selected arm. | keep-metric-record |
-| Interface of Implementation Selection | `interface-implementation-selection` | tools | The Protocol declared with @solution for Implementation Selection and its selected arm. | implementation-selection |
-| Interface of Assemble Parts by Name | `interface-assemble-by-name` | tools | The Protocol declared with @solution for Assemble Parts by Name and its selected arm. | assemble-by-name |
-| Interface of Consumer Check | `interface-consumer-check` | tools | The Protocol declared with @solution for Consumer Check and its selected arm. | consumer-check |
-| Flow of Understanding | `flow-understanding` | tools | The interface of Understanding and its composition arm: the order in which it calls its parts. | esoi-understanding |
-| Flow of Structure | `flow-structure` | tools | The interface of Structure and its composition arm: the order in which it calls its parts. | esoi-structure |
-| Flow of Optimization | `flow-optimization` | tools | The interface of Optimization and its composition arm: the order in which it calls its parts. | esoi-optimization |
-| Flow of Runtime | `flow-runtime` | tools | The interface of Runtime and its composition arm: the order in which it calls its parts. | esoi-runtime |
-| Flow of Apply ESOI to a Project | `flow-root` | tools | The root's interface and its two arms: through the four containers, or documents only. | apply-esoi |
+| Interface of Framework guidance | `interface-the-standard` | tools | The Protocol declared with @solution for Framework guidance and its selected arm. | the-standard |
+| Interface of Application steps | `interface-the-steps` | tools | The Protocol declared with @solution for Application steps and its selected arm. | the-steps |
+| Interface of Guidance distribution | `interface-skill-distribution` | tools | The Protocol declared with @solution for Guidance distribution and its selected arm. | skill-distribution |
+| Interface of Readable specifications | `interface-readable-records` | tools | The Protocol declared with @solution for Readable specifications and its selected arm. | readable-records |
+| Interface of Review tracker | `interface-review-tracker` | tools | The Protocol declared with @solution for Review tracker and its selected arm. | review-tracker |
+| Interface of Local ESOI index | `interface-local-application-index` | tools | The Protocol declared with @solution for Local ESOI index and its selected arm. | local-application-index |
+| Interface of Intent registry | `interface-intent-registry` | tools | The Protocol declared with @solution for Intent registry and its selected arm. | intent-registry |
+| Interface of Template sync | `interface-template-sync` | tools | The Protocol declared with @solution for Template sync and its selected arm. | template-sync |
+| Interface of Specification from code | `interface-specify-from-code` | tools | The Protocol declared with @solution for Specification from code and its selected arm. | specify-from-code |
+| Interface of Ownership map | `interface-ownership-map` | tools | The Protocol declared with @solution for Ownership map and its selected arm. | ownership-map |
+| Interface of Structure check | `interface-structure-check` | tools | The Protocol declared with @solution for Structure check and its selected arm. | structure-check |
+| Interface of Structure budget | `interface-structure-budget` | tools | The Protocol declared with @solution for Structure budget and its selected arm. | structure-budget |
+| Interface of Real measurement | `interface-measurement-harness` | tools | The Protocol declared with @solution for Real measurement and its selected arm. | measurement-harness |
+| Interface of Discriminating cases | `interface-discriminating-cases` | tools | The Protocol declared with @solution for Discriminating cases and its selected arm. | discriminating-cases |
+| Interface of Measurement policy | `interface-when-metrics-are-run` | tools | The Protocol declared with @solution for Measurement policy and its selected arm. | when-metrics-are-run |
+| Interface of Cascading comparison | `interface-leaderboard` | tools | The Protocol declared with @solution for Cascading comparison and its selected arm. | leaderboard |
+| Interface of Automatic promotion | `interface-promote-the-winner` | tools | The Protocol declared with @solution for Automatic promotion and its selected arm. | promote-the-winner |
+| Interface of Measured improvement | `interface-keep-metric-record` | tools | The Protocol declared with @solution for Measured improvement and its selected arm. | keep-metric-record |
+| Interface of Contextual selection | `interface-implementation-selection` | tools | The Protocol declared with @solution for Contextual selection and its selected arm. | implementation-selection |
+| Interface of Assembly by interface | `interface-assemble-by-name` | tools | The Protocol declared with @solution for Assembly by interface and its selected arm. | assemble-by-name |
+| Interface of Dependent verification | `interface-consumer-check` | tools | The Protocol declared with @solution for Dependent verification and its selected arm. | consumer-check |
+| Flow of Pragmatic understanding | `flow-understanding` | tools | The interface of Pragmatic understanding and its composition arm: the order in which it calls its parts. | esoi-understanding |
+| Flow of Evolvable structure | `flow-structure` | tools | The interface of Evolvable structure and its composition arm: the order in which it calls its parts. | esoi-structure |
+| Flow of Pragmatic optimization | `flow-optimization` | tools | The interface of Pragmatic optimization and its composition arm: the order in which it calls its parts. | esoi-optimization |
+| Flow of Adaptable operation | `flow-runtime` | tools | The interface of Adaptable operation and its composition arm: the order in which it calls its parts. | esoi-runtime |
+| Flow of Framework application | `flow-root` | tools | The root's interface and its two arms: through the four containers, or documents only. | apply-esoi |
 | Package Folders | `package-folders` | core | The empty __init__.py that makes each folder of the four containers a package. | apply-esoi |
 | Library Adoption Reader | `library-adoption` | tools | Reading the adopts and specializes references of a repository and the library records they point at. | library-adoption |
-| Interface of Library Adoption | `interface-library-adoption` | tools | The Protocol declared with @solution for Library Adoption and its selected arm. | library-adoption |
+| Interface of Library adoption | `interface-library-adoption` | tools | The Protocol declared with @solution for Library adoption and its selected arm. | library-adoption |
 | Adoption Rule | `rules-adoption` | tools | The advisory rule S53: references resolve, an adopted row restates nothing, an own solution does not repeat a library solution, an arm declares the library solution id. | structure-check, library-adoption |
 | Adopted Solutions Section | `readme-adopted` | tools | The part of an intent's README that links adopted solutions to the library's page. | readable-records, library-adoption |
 | Structure Quality Scorer | `structure-quality` | tools | Reading a project's code and records, scoring seven dimensions of how well it divides the work, mining co-change from git history, and folding them into one balanced number with the worst offenders named. | structure-quality |
-| Interface of Structure Quality | `interface-structure-quality` | tools | The Protocol declared with @solution for Structure Quality and its three arms. | structure-quality |
+| Interface of Structure quality | `interface-structure-quality` | tools | The Protocol declared with @solution for Structure Quality and its three arms. | structure-quality |
 | Structure Quality Rules | `rules-structure-quality` | tools | The advisory rules S54 to S59, one per dimension of Structure Quality: scope, size, coupling, reuse, public surface and behavior preserved. | structure-check, structure-quality |
 | Structure Quality Cases | `eval-score-structure-quality` | evaluation | Cases for the structure-quality scorer: small projects of generic incident shapes and clean exemplars, scored by what each arm flags and by comparison with the project cut into tiny files. | structure-quality |
 | Solution Consideration | `solution-consideration` | core | The prompt for one solution's own consideration, formed from its network of records by tier within a budget, the fan-out of one prompt per relevant solution and parent, and the finding files a repository declares. | solution-consideration |
@@ -141,12 +141,12 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Consideration Verdict Cases | `eval-consideration-verdicts` | evaluation | The paid stage of Solution Consideration: a cheap model judges a matter given the network prompt or the solution's record alone, on cases whose deciding record is held only in the network. | solution-consideration |
 | Lead Requirement | `lead-requirement` | core | What lead a challenger needs to replace the selected arm, declared by a cascade stage (margin or a Fisher test on pooled counts, for the whole metric or a part, with a tie-break), and the one decision every check and report reads. | leaderboard |
 | Standard Tiers | `standard-tiers` | core | The skill's standard tiers of cascading conditionals (each stage's tier, the quality-gate pass rule, stop-on-failure defaults), tier 1 ratings with the owner's brief and corrections, where metric recursion stops, the archived implementations every reader leaves out, and the read API another program gates work on (passed_tier, tier_allowed, tier_status), and the one standard record of whose judgement it is (AI or human, owner or rater), and rating scales whose construct, object, domain and every level are defined, so no judgement is a bare number. | leaderboard |
-| Interface of Specification Writing | `interface-specification-writing` | tools | The Protocol declared with @solution for Specification Writing, its three entry points and its selected arm, and what the owner's corrections teach a writer (the example, the nearest correction and the lesson for a field, and the offline calibration of the corrections as cases). | specification-writing |
-| Record Editing | `record-editing` | core | Finding one record by id across the intent tree and writing one row: the one row writer promote and admit share,  it also keeps a person's before and after pair when a person changes AI text. | intent-registry, specification-correction |
+| Interface of Specification writing | `interface-specification-writing` | tools | The Protocol declared with @solution for Specification writing and its selected arm. | specification-writing |
+| Record Editing | `record-editing` | core | Finding one record by id across the intent tree and writing one row: the one row writer promote and admit share,  it also keeps a person's before and after pair when a person changes AI text. | intent-registry |
 | Specification Pages | `records-pages` | tools | Each folder's RECORDS.md: every specification as a document with links, edited by a person and written back to the CSV files. | specification-correction |
 | Specification Fields as Text | `specification-fields` | tools | How each field of a specification is written as text on a page (lists, links, knowledge items), and the page of worked field examples. | readable-records |
 | Interface of Specification correction | `interface-specification-correction` | tools | The Protocol declared with @solution for Specification correction and its selected arm. | specification-correction |
 | Field Merge | `field-merge` | tools | The per-value and per-field three-way merge that the sheet sync, the specification pages and the remote sync share. | review-tracker, remote-copy-sync, specification-correction |
 | Remote Sync | `remote-sync` | tools | Keeping one intent's records in step, both ways, with a remote copy people edit elsewhere through an adapter. | remote-copy-sync |
-| Interface of Remote Copy Sync | `interface-remote-copy-sync` | tools | The Protocol declared with @solution for Remote Copy Sync and its selected arm. | remote-copy-sync |
+| Interface of Remote copy sync | `interface-remote-copy-sync` | tools | The Protocol declared with @solution for Remote copy sync and its selected arm. | remote-copy-sync |
 | Artifact Rules | `rules-artifacts` | tools | The advisory rule S64: a selected implementation lists its artifacts. | structure-check |

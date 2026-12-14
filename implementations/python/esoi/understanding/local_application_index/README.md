@@ -1,12 +1,12 @@
-# Local ESOI Index
+# Local ESOI index
 
 **Purpose:** Orient those who carry out intents to where each intent is specified.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Local ESOI Index
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Local ESOI index
 
 Part of [ESOI library's understanding tools](../README.md)
 
-## Local ESOI Index (`local-application-index`)
+## Local ESOI index (`local-application-index`)
 
 - Out of scope: What a system's specification says, or which of its specifications bear on a task; this solution only points to where understanding begins.
 - Delegates to: spec-search
@@ -15,7 +15,7 @@ Part of [ESOI library's understanding tools](../README.md)
 - Metric: Orientation accuracy
 - Implemented by: [`implementations/python/esoi/understanding/local_application_index/interface.py`](interface.py), [`implementations/python/esoi/understanding/local_application_index/projects.py`](projects.py), [`implementations/python/evaluation/components/index_projects/__init__.py`](../../../evaluation/components/index_projects/__init__.py), [`implementations/python/evaluation/components/index_projects/broken/__init__.py`](../../../evaluation/components/index_projects/broken/__init__.py), [`implementations/python/evaluation/components/index_projects/broken/guess_by_folder.py`](../../../evaluation/components/index_projects/broken/guess_by_folder.py), [`implementations/python/evaluation/components/index_projects/cases.json`](../../../evaluation/components/index_projects/cases.json), [`implementations/python/evaluation/components/index_projects/impls/__init__.py`](../../../evaluation/components/index_projects/impls/__init__.py), [`implementations/python/evaluation/components/index_projects/impls/live_index.py`](../../../evaluation/components/index_projects/impls/live_index.py) and 4 more
 
-### Top implementations of Local ESOI Index
+### Top implementations of Local ESOI index
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|

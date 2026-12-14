@@ -127,7 +127,7 @@
 
 **Delegates to**:
 - [the-standard](../the_standard/RECORDS.md#the-standard) (Framework guidance)
-- [spec-search](../spec_search/RECORDS.md#spec-search) (Spec Search)
+- [spec-search](../spec_search/RECORDS.md#spec-search) (Specification search)
 
 **Change driver**: alignment with humans or policies
 

@@ -25,8 +25,8 @@
 **Workarounds**: Dashboards, status reports, meetings, and reviewing a sample of the work itself.
 
 **Solution ids**:
-- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
-- [review-tracker](#review-tracker) (Review Tracker)
+- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
+- [review-tracker](#review-tracker) (Review tracker)
 
 **Ideal ids**:
 - [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Optimized human value)
@@ -40,11 +40,11 @@
 
 ### review-tracker
 
-<!-- esoi-base: name=f4738d01 description=ef09f2e0 purpose=4bc5c83b approach=4d4ea3a3 application_question=e14f04cf out_of_scope=12223ce5 measures_of_success=e715de24 milestones=5b69e413 knowledge=48cc7dbf parameters=4c6a3d06 inputs=63b3b16a outputs=86609a17 effects=6fcf0e7b usage_notes=7360e221 problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc delegates_to=9ef33d0f change_driver=59e094f3 -->
+<!-- esoi-base: name=821f9455 description=ef09f2e0 purpose=4bc5c83b approach=4d4ea3a3 application_question=e14f04cf out_of_scope=12223ce5 measures_of_success=e715de24 milestones=5b69e413 knowledge=48cc7dbf parameters=4c6a3d06 inputs=63b3b16a outputs=86609a17 effects=6fcf0e7b usage_notes=7360e221 problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc delegates_to=9ef33d0f change_driver=59e094f3 -->
 
 > Chosen now: [Review tables and a synced sheet](#review-trackertracker-and-sheet) (it is the one selected). The metric's leader is `live_tracker`.
 
-**Name**: Review Tracker
+**Name**: Review tracker
 
 **Description**: An intent owner's review has the most value at metrics and their results, and it reaches them only when they can be seen together. The whole network of an intent (its problems, ideals, solutions, implementations and metrics) is gathered into one view, with the latest result and verdict beside each, in a medium where the reviewer already works. The reviewer's notes are kept with the view, survive every time it is gathered again, and return to the source. The view holds nothing of its own beyond the review, so it can't become a second source of truth.
 
@@ -98,7 +98,7 @@
 **Authoritative metric id**: [metric-review-coverage](#metric-review-coverage) (Review coverage)
 
 **Delegates to**:
-- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
+- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
 - [leaderboard](../../optimization/leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 
 **Change driver**: alignment with humans or policies
@@ -113,7 +113,7 @@
 
 <!-- esoi-base: solution_id=c6305e42 name=be25375d description=ecafe89a advantages=f9e2ba1f disadvantages=8f22c9aa artifacts=a920d2c9 -->
 
-**Solution id**: [review-tracker](#review-tracker) (Review Tracker)
+**Solution id**: [review-tracker](#review-tracker) (Review tracker)
 
 **Name**: Review tables and a synced sheet
 
@@ -134,7 +134,7 @@
 
 <!-- esoi-base: solution_id=c6305e42 name=23be93c7 description=e54a9577 advantages=608aa7ec disadvantages=ac83394f -->
 
-**Solution id**: [review-tracker](#review-tracker) (Review Tracker)
+**Solution id**: [review-tracker](#review-tracker) (Review tracker)
 
 **Name**: Review where changes are proposed
 
@@ -182,7 +182,7 @@
   - **When**: After five reviews pass.
 
 **Solution ids**:
-- [review-tracker](#review-tracker) (Review Tracker)
+- [review-tracker](#review-tracker) (Review tracker)
 
 **Command**: esoi run review_tracker --impl live_tracker
 

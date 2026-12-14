@@ -1,21 +1,21 @@
-# Intent Registry
+# Intent registry
 
 **Purpose:** Hold an intent's specifications as one source of truth for all who work on it.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Intent Registry
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Intent registry
 
 Part of [ESOI library's structure tools](../README.md)
 
-## Intent Registry (`intent-registry`)
+## Intent registry (`intent-registry`)
 
 - Out of scope: What a specification says, and how well it says it; this solution holds specifications and their connections. It's also not the measured results of metrics, nor how specifications are displayed to a reader or corrected by one.
 - Delegates to: measurement-harness, readable-records, specification-correction
 - Entry call: `esoi.run("intent-registry", '.')`
 - Selected implementation: Specifications beside the code (`beside_code`)
 - Metric: Specification navigability, Specification completeness
-- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/standards/naming.md`](../../../../../esoi/standards/naming.md), [`esoi/standards/no-em-dash.md`](../../../../../esoi/standards/no-em-dash.md), [`esoi/standards/restructure-by-structure-quality.md`](../../../../../esoi/standards/restructure-by-structure-quality.md) and 82 more
+- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/standards/naming.md`](../../../../../esoi/standards/naming.md), [`esoi/standards/no-em-dash.md`](../../../../../esoi/standards/no-em-dash.md), [`esoi/standards/restructure-by-structure-quality.md`](../../../../../esoi/standards/restructure-by-structure-quality.md) and 83 more
 
-### Top implementations of Intent Registry
+### Top implementations of Intent registry
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
@@ -28,8 +28,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## One level below
 
-- [Specify from the Code](specify_from_code/README.md) (solution with implementations): Spare those who specify an intent from restating what is already stated by what is built.
-- [Template Sync](template_sync/README.md) (solution with implementations): Keep every specification true to its author's templates as they evolve.
+- [Specification from code](specify_from_code/README.md) (solution with implementations): Spare those who specify an intent from restating what is already stated by what is built.
+- [Template sync](template_sync/README.md) (solution with implementations): Keep every specification true to its author's templates as they evolve.
 
 ## Diagram
 
@@ -37,9 +37,9 @@ An arrow runs from the solution that provides to the solution that builds on it;
 
 ```mermaid
 flowchart LR
-    s0["Intent Registry<br/><i>intent-registry</i>"]
-    s1["Specify from the Code<br/><i>specify-from-code</i>"]
-    s2["Template Sync<br/><i>template-sync</i>"]
+    s0["Intent registry<br/><i>intent-registry</i>"]
+    s1["Specification from code<br/><i>specify-from-code</i>"]
+    s2["Template sync<br/><i>template-sync</i>"]
     s1 -->|"What is declared and not yet specified, the specifications written, and for a new solution its specification, a skeleton of its code and a place for its evaluation"| s0
     s2 -->|"The list of fields for each type of specification, as every tool reads it"| s0
 ```

@@ -96,10 +96,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## One level below
 
-- [ESOI library's optimization tools](optimization/README.md) (sub-intent): Solution implementations continuously improve through a pragmatic balance of measurement and efficient iteration.
+- [ESOI library's optimization tools](optimization/README.md) (sub-intent): The best known implementation of every solution is determined by a metric that represents its intent owner, and implementations improve continuously through a pragmatic balance of measurement and immediate improvement.
 - [ESOI library's runtime tools](runtime/README.md) (sub-intent): Everything that depends on a solution uses its best implementation without changing.
 - [ESOI library's structure tools](structure/README.md) (sub-intent): An intent's structure keeps the benefit of everything built on it as the intent changes.
 - [ESOI library's understanding tools](understanding/README.md) (sub-intent): An intent is understood as its owner means it by everyone who carries it out.
+- [Alternative exploration](optimization/alternative_exploration/README.md) (solution with implementations): Widen the alternatives compared for a solution beyond what its contributors already know.
 - [Measured improvement](optimization/keep_metric_record/README.md) (solution with implementations): Direct each piece of work to its solution's next priority, and show what it changed.
 - [Cascading comparison](optimization/leaderboard/README.md) (solution with implementations): Determine the best implementation of each solution by its metric.
 - [Real measurement](optimization/measurement_harness/README.md) (solution with implementations and parts below it): Measure every implementation as it is truly used.
@@ -108,20 +109,20 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - [Assembly by interface](runtime/assemble_by_name/README.md) (solution with implementations): Compose any system from parts that depend only on each other's interfaces.
 - [Dependent verification](runtime/consumer_check/README.md) (solution with implementations): Keep every system built on another's solutions sound and current with them.
 - [Contextual selection](runtime/implementation_selection/README.md) (solution with implementations): Serve every use of a solution with the implementation that is best for its context.
-- [Intent Registry](structure/intent_registry/README.md) (solution with implementations and parts below it): Hold an intent's specifications as one source of truth for all who work on it.
-- [Library Adoption](structure/library_adoption/README.md) (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.
-- [Ownership Map](structure/ownership_map/README.md) (solution with implementations): Give every part of what is built a known purpose.
-- [Structure Budget](structure/structure_budget/README.md) (solution with implementations): Keep a structure worth more than it costs those who contribute to it.
-- [Structure Check](structure/structure_check/README.md) (solution with implementations): Keep a structure true to its own rules as it changes.
-- [Structure Quality](structure/structure_quality/README.md) (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
+- [Intent registry](structure/intent_registry/README.md) (solution with implementations and parts below it): Hold an intent's specifications as one source of truth for all who work on it.
+- [Library adoption](structure/library_adoption/README.md) (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.
+- [Ownership map](structure/ownership_map/README.md) (solution with implementations): Give every part of what is built a known purpose.
+- [Structure budget](structure/structure_budget/README.md) (solution with implementations): Keep a structure worth more than it costs those who contribute to it.
+- [Structure check](structure/structure_check/README.md) (solution with implementations): Keep a structure true to its own rules as it changes.
+- [Structure quality](structure/structure_quality/README.md) (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
 - [ESOI applied to AI behaviour](understanding/esoi_for_ai/README.md) (solution with implementations and parts below it): Ensure AI acts by ESOI's principles in its own work.
-- [Local ESOI Index](understanding/local_application_index/README.md) (solution with implementations): Orient those who carry out intents to where each intent is specified.
-- [Readable Specifications](understanding/readable_records/README.md) (solution with implementations): Display an intent specification for people to understand at a glance.
-- [Remote Copy Sync](understanding/remote_copy_sync/README.md) (solution with implementations): Let people correct an intent specification in the system where they already work.
-- [Review Tracker](understanding/review_tracker/README.md) (solution with implementations): Give an intent owner the whole intent and its latest results to review in one place.
+- [Local ESOI index](understanding/local_application_index/README.md) (solution with implementations): Orient those who carry out intents to where each intent is specified.
+- [Readable specifications](understanding/readable_records/README.md) (solution with implementations): Display an intent specification for people to understand at a glance.
+- [Remote copy sync](understanding/remote_copy_sync/README.md) (solution with implementations): Let people correct an intent specification in the system where they already work.
+- [Review tracker](understanding/review_tracker/README.md) (solution with implementations): Give an intent owner the whole intent and its latest results to review in one place.
 - [Solution consideration](understanding/solution_consideration/README.md) (solution with implementations): Inform every judgement about a solution with what that solution has already learned.
 - [Solution relevance](understanding/solution_relevance/README.md) (solution with implementations): Identify every solution a change, proposal or request concerns.
-- [Spec Search](understanding/spec_search/README.md) (solution with implementations): Bring each reader the specifications that bear on their task.
+- [Specification search](understanding/spec_search/README.md) (solution with implementations): Bring each reader the specifications that bear on their task.
 - [Specification correction](understanding/specification_correction/README.md) (solution with implementations): Let an intent owner correct a specification at the moment and place they notice a fault.
 - [Specification writing](understanding/specification_writing/README.md) (solution with implementations): Represent the intent owner's meaning exactly in every specification.
 - [Framework guidance](understanding/the_standard/README.md) (solution with implementations and parts below it): Enable anyone to apply ESOI without its author.
@@ -185,6 +186,7 @@ flowchart LR
 ## Where to go next
 
 - Intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../esoi/README.md)
+- Down: [implementations/python/esoi/optimization/alternative_exploration](optimization/alternative_exploration/README.md)
 - Down: [implementations/python/esoi/optimization/keep_metric_record](optimization/keep_metric_record/README.md)
 - Down: [implementations/python/esoi/optimization/leaderboard](optimization/leaderboard/README.md)
 - Down: [implementations/python/esoi/optimization/measurement_harness](optimization/measurement_harness/README.md)

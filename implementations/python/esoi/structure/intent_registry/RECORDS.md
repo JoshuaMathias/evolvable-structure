@@ -25,7 +25,7 @@
 **Workarounds**: One central place for all specifications, a note written by hand beside each part, and links kept current from memory.
 
 **Solution ids**:
-- [intent-registry](#intent-registry) (Intent Registry)
+- [intent-registry](#intent-registry) (Intent registry)
 
 **Ideal ids**:
 - [ideal-navigable-records](#ideal-navigable-records) (Navigable specification)
@@ -54,7 +54,7 @@
 **Workarounds**: Remembering who wrote what, telling each delegate which specifications to leave alone, and reviewing every change.
 
 **Solution ids**:
-- [intent-registry](#intent-registry) (Intent Registry)
+- [intent-registry](#intent-registry) (Intent registry)
 
 **Ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
@@ -82,7 +82,7 @@
 - [prob-spec-far-from-code](#prob-spec-far-from-code) (Specification far from what it describes)
 
 **Solution ids**:
-- [intent-registry](#intent-registry) (Intent Registry)
+- [intent-registry](#intent-registry) (Intent registry)
 
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
@@ -91,11 +91,11 @@
 
 ### intent-registry
 
-<!-- esoi-base: name=38602627 description=8088032d purpose=0a35a751 approach=6422421f application_question=f7031d2f out_of_scope=8b91a958 measures_of_success=cab2fc0c milestones=0c021fe7 knowledge=facaccda tags=2cb0e73a parameters=a442510a inputs=477e3b90 outputs=aa62ecf2 effects=a07c559b usage_notes=ae8605e1 problem_ids=41ff40a0 ideal_ids=95c673aa metric_ids=c20e2053 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=47cc0184 change_driver=f0371d4d ideal_ids_limitations=303a6b79 metric_ids_limitations=6be18864 -->
+<!-- esoi-base: name=a427f43c description=8088032d purpose=0a35a751 approach=6422421f application_question=f7031d2f out_of_scope=8b91a958 measures_of_success=cab2fc0c milestones=0c021fe7 knowledge=facaccda tags=2cb0e73a parameters=a442510a inputs=477e3b90 outputs=aa62ecf2 effects=a07c559b usage_notes=ae8605e1 problem_ids=41ff40a0 ideal_ids=95c673aa metric_ids=c20e2053 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=47cc0184 change_driver=f0371d4d ideal_ids_limitations=303a6b79 metric_ids_limitations=6be18864 -->
 
 > Chosen now: [Specifications beside the code](#intent-registrybeside_code) (it leads the metric, 23 of 50 cases).
 
-**Name**: Intent Registry
+**Name**: Intent registry
 
 **Description**: An intent is held as one network of specifications that is the source of truth for all who work on it, human and AI. Every problem, ideal, solution, implementation and metric is specified once, in a consistent form, and connected to the others in both directions, so any one of them leads to its reasons and to what fulfills it. Each specification is kept where those who work on what it describes will meet it, and the whole is still read as one. An intent owner's words are told apart from words written on their behalf, so the owner's meaning is never changed without them, and a correction reaches exactly what it was meant to change. Because the network has one form for any system and intent, everything else in a structure reads it the same way.
 
@@ -163,7 +163,7 @@
 
 **Delegates to**:
 - [measurement-harness](../../optimization/measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
-- [readable-records](../../understanding/readable_records/RECORDS.md#readable-records) (Readable Specifications)
+- [readable-records](../../understanding/readable_records/RECORDS.md#readable-records) (Readable specifications)
 - [specification-correction](../../understanding/specification_correction/RECORDS.md#specification-correction) (Specification correction)
 
 **Change driver**: the system's own data model or code
@@ -178,7 +178,7 @@
 
 <!-- esoi-base: solution_id=841740c4 name=4b34020f description=09c58f67 advantages=5ca516e1 disadvantages=31d12276 artifacts=bfd30364 -->
 
-**Solution id**: [intent-registry](#intent-registry) (Intent Registry)
+**Solution id**: [intent-registry](#intent-registry) (Intent registry)
 
 **Name**: Specifications in one central folder
 
@@ -197,7 +197,7 @@
 
 <!-- esoi-base: solution_id=841740c4 name=32c82e2e description=89cc4c99 advantages=78254483 disadvantages=4888edd1 artifacts=5c1fbcf8 uses_solution_ids=3de3f0b5 -->
 
-**Solution id**: [intent-registry](#intent-registry) (Intent Registry)
+**Solution id**: [intent-registry](#intent-registry) (Intent registry)
 
 **Name**: Specifications beside the code
 
@@ -214,8 +214,8 @@
 - The how-to page keep-records-beside-the-code | how to adopt it
 
 **Uses solution ids**:
-- [template-sync](template_sync/RECORDS.md#template-sync) (Template Sync)
-- [specify-from-code](specify_from_code/RECORDS.md#specify-from-code) (Specify from the Code)
+- [template-sync](template_sync/RECORDS.md#template-sync) (Template sync)
+- [specify-from-code](specify_from_code/RECORDS.md#specify-from-code) (Specification from code)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
@@ -223,7 +223,7 @@
 
 <!-- esoi-base: solution_id=841740c4 name=0633e7f0 description=1aaa3d4c advantages=a4edea08 disadvantages=d2353b48 uses_solution_ids=c1105401 -->
 
-**Solution id**: [intent-registry](#intent-registry) (Intent Registry)
+**Solution id**: [intent-registry](#intent-registry) (Intent registry)
 
 **Name**: Sheet as source
 
@@ -234,7 +234,7 @@
 **Disadvantages**: The source lives apart from what is built, so the two are not changed in the same act and their histories are separate. Reading the intent depends on access to the remote place, which an openly shared project cannot require of everyone.
 
 **Uses solution ids**:
-- [remote-copy-sync](../../understanding/remote_copy_sync/RECORDS.md#remote-copy-sync) (Remote Copy Sync)
+- [remote-copy-sync](../../understanding/remote_copy_sync/RECORDS.md#remote-copy-sync) (Remote copy sync)
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
@@ -263,7 +263,7 @@
   - **When**: After the idea tier passes.
 
 **Solution ids**:
-- [intent-registry](#intent-registry) (Intent Registry)
+- [intent-registry](#intent-registry) (Intent registry)
 
 **Command**: esoi run record_intent --impl live_checker
 
@@ -313,7 +313,7 @@
   - **When**: After thirty readers pass.
 
 **Solution ids**:
-- [intent-registry](#intent-registry) (Intent Registry)
+- [intent-registry](#intent-registry) (Intent registry)
 
 **Command**: esoi run navigable_records --impl beside_code; esoi run navigable_records --impl esoi_folder
 

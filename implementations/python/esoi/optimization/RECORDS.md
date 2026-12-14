@@ -9,15 +9,15 @@
 
 ### optimization
 
-<!-- esoi-base: name=eaac6d8c vision_statement=d9b97a65 implements=2d995142 opportunities=c9498ea8 description=33365f2d advantages=a40f638c disadvantages=031f552b artifacts=fd257160 solution_coherence=07572b0f -->
+<!-- esoi-base: name=eaac6d8c vision_statement=80987a04 implements=2d995142 opportunities=29ee1a9e description=33365f2d advantages=a40f638c disadvantages=031f552b artifacts=fd257160 uses_solution_ids=8bda1017 solution_coherence=5d8f8b42 solution_diagram=88a05fb5 -->
 
 **Name**: ESOI library's optimization tools
 
-**Vision statement**: Solution implementations continuously improve through a pragmatic balance of measurement and efficient iteration.
+**Vision statement**: The best known implementation of every solution is determined by a metric that represents its intent owner, and implementations improve continuously through a pragmatic balance of measurement and immediate improvement.
 
 **Implements**: [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
 
-**Opportunities**: An evidence engine for any project's evaluations: public evidence before paying, selection per circumstance, replayed model calls, ranking by probability. This creative space goes beyond picking one arm in one repository.
+**Opportunities**: Automation makes measurement cheap enough to compare alternatives no one would have compared by hand, so AI can iterate on a human intent continuously while its owner contributes at the metric. Rating ideas before they are built, and drawing on what others have already measured, could extend optimization to choices made before anything exists.
 
 **Description**: An open-source library of automation tools and documentation, applicable to any system and intent. For each solution it keeps one authoritative metric, runs the metric's cascading tiers from least to most costly, and automatically selects the implementation with the best value, so all who depend on the solution benefit by default. Metrics are themselves solutions in their own intent hierarchy, reused through parameters and improved to better represent the intent owner. Exploration draws on systematic diversity of consideration and perspective and is weighed against the intention at hand, with immediate improvement placed before further measurement. ESOI specifications are displayed for people, and their corrections are tracked.
 
@@ -34,15 +34,20 @@
 - $ esoi select | shows or switches the implementation in use
 - [docs/how-to/](../../../../docs/how-to) | how each tool is applied
 
-**Solution coherence**: Optimization is how a project comes to run its best implementation on evidence. The Measurement Harness runs each implementation through the shipped code on its solution's cases and records every result with its commit, cases and cost, and it shows through Discriminating Cases that those cases can fail a naive implementation. The Measurement Harness leaves the decision to run to When Metrics Are Run, which says whether a run is worth what it costs. When Metrics Are Run relies on the answer of Know What a Result Measures to tell whether the code a result measured has changed, and it consults Grade Public Evidence before paying to measure what others already have. Grade Public Evidence reads the standings of the Implementation Leaderboard to weigh what others measured. The Measurement Harness hands its rows to the Implementation Leaderboard, which turns them into an honest verdict, calling a winner only beyond the noise. Promote the Winner switches a selection when the Implementation Leaderboard shows a clear winner among the rows the Measurement Harness recorded, or proposes the switch when a person must approve it. Keep a Metric Record reads the relevant metric before and after each piece of work and keeps both readings, so progress is judged from a ledger rather than a closing message.
+**Uses solution ids**:
+- [intent-registry](../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
+- [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
+- [spec-search](../understanding/spec_search/RECORDS.md#spec-search) (Specification search)
 
-> Not filled in (add a line such as `**Solution diagram**: text` to fill one): Solution diagram.
+**Solution coherence**: Each solution here supplies one thing that continuous improvement by metric needs: alternatives worth comparing, results that can be trusted, measuring only where it is worth its cost, a sound determination of the best, its use by everyone, and an account of what each piece of work changed. Alternative exploration widens what is compared beyond what a solution's contributors already know. Real measurement measures every implementation as it is truly used and keeps each result with what produced it. It shows through Discriminating cases that the metric can tell a better implementation from a worse one. It first asks Measurement policy whether a run is worth its cost, and it keeps each result in the log that Cascading comparison reads. Measurement policy spends effort on measuring only where what is learned is worth more than it costs. It learns from Result currency which results still describe what they measured, and it turns to Public evidence for what others have already measured. Public evidence grades what others report, and it sets each grade beside the standings that Cascading comparison holds. Cascading comparison determines the best implementation of each solution, tier by tier from least to most costly, and says how certain its lead is. Automatic promotion puts that implementation into use for all who depend on the solution. It acts only on a lead that Cascading comparison has determined, and only on results that Real measurement produced on the same cases. Measured improvement directs each piece of work to its solution's next priority and shows what the work changed in the metric. It finds the solution a request serves through Specification search. The metric thereby carries the intent owner's judgement through every step, so implementations keep improving where the owner is not attending.
+
+**Solution diagram**: flowchart LR; AE["Alternative exploration"]; RM["Real measurement"]; DC["Discriminating cases"]; MP["Measurement policy"]; RC["Result currency"]; PE["Public evidence"]; CC["Cascading comparison"]; AP["Automatic promotion"]; MI["Measured improvement"]; DC -->|"Whether the metric rated each worse implementation lower"| RM; MP -->|"Whether a run may proceed"| RM; CC -->|"The log of results and how they are compared"| RM; RC -->|"Which results still describe what they measured"| MP; PE -->|"Graded evidence that others measured"| MP; CC -->|"The standings of one's own results"| PE; CC -->|"The implementation determined best and how certain its lead is"| AP; RM -->|"Results kept with what produced them"| AP
 
 ## Problems
 
 ### prob-measurements-untrusted
 
-<!-- esoi-base: name=53f6819a description=a3b2d8d1 who_has_it=404c4feb significance=a2f9de06 impediment=ea8bec9f constraints=080a265f workarounds=d8275942 solution_ids=d2d12c10 ideal_ids=bb0687e8 parent_problem_ids=aae851f8 -->
+<!-- esoi-base: name=53f6819a description=a3b2d8d1 who_has_it=404c4feb significance=a2f9de06 impediment=ea8bec9f constraints=080a265f workarounds=d8275942 solution_ids=f1a216db ideal_ids=bb0687e8 parent_problem_ids=aae851f8 -->
 
 **Name**: Results untrusted
 
@@ -61,9 +66,8 @@
 **Solution ids**:
 - [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
 - [leaderboard](leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
-- [structure-check](../structure/structure_check/RECORDS.md#structure-check) (Structure Check)
+- [structure-check](../structure/structure_check/RECORDS.md#structure-check) (Structure check)
 - [public-evidence](when_metrics_are_run/public_evidence/RECORDS.md#public-evidence) (Public evidence)
-- [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
 
 **Ideal ids**:
 - [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
@@ -184,7 +188,7 @@
 **Solution ids**:
 - [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
 - [discriminating-cases](measurement_harness/discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating cases)
-- [structure-check](../structure/structure_check/RECORDS.md#structure-check) (Structure Check)
+- [structure-check](../structure/structure_check/RECORDS.md#structure-check) (Structure check)
 
 **Ideal ids**:
 - [ideal-faithful-measurement](#ideal-faithful-measurement) (Faithful measurement)
@@ -228,7 +232,7 @@
 
 ### ideal-best-available-implementation
 
-<!-- esoi-base: name=562057f0 principle=ce3f59bf state_description=e46ba3fd hints_of_measurement=c48dbfbe problem_ids=31dfbc30 solution_ids=35a6a506 parent_ideal_ids=a7913531 -->
+<!-- esoi-base: name=562057f0 principle=ce3f59bf state_description=e46ba3fd hints_of_measurement=c48dbfbe problem_ids=3bd7b3b5 solution_ids=fe753326 parent_ideal_ids=a7913531 -->
 
 **Name**: Realized improvement
 
@@ -242,20 +246,21 @@
 - [prob-best-alternative-unknown](../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
 - [prob-winner-not-adopted](promote_the_winner/RECORDS.md#prob-winner-not-adopted) (Best implementation not in use)
 - [prob-improvement-unaccounted](#prob-improvement-unaccounted) (Unaccounted improvement)
+- [prob-alternatives-unconsidered](alternative_exploration/RECORDS.md#prob-alternatives-unconsidered) (Narrow exploration)
 
 **Solution ids**:
-- [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
 - [leaderboard](leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 - [promote-the-winner](promote_the_winner/RECORDS.md#promote-the-winner) (Automatic promotion)
 - [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
 - [keep-metric-record](keep_metric_record/RECORDS.md#keep-metric-record) (Measured improvement)
+- [alternative-exploration](alternative_exploration/RECORDS.md#alternative-exploration) (Alternative exploration)
 
 **Parent ideal ids**:
 - [ideal-review-by-metric](../RECORDS.md#ideal-review-by-metric) (Optimized human value)
 
 ### ideal-metric-chosen-defaults
 
-<!-- esoi-base: name=00d0d8c0 principle=d77ba88d state_description=fa76d31f hints_of_measurement=26a2ea8b problem_ids=7dc6d688 solution_ids=5406cb5c parent_ideal_ids=a7913531 -->
+<!-- esoi-base: name=00d0d8c0 principle=d77ba88d state_description=fa76d31f hints_of_measurement=26a2ea8b problem_ids=7dc6d688 solution_ids=34c2e74f parent_ideal_ids=a7913531 -->
 
 **Name**: Humble selection
 
@@ -272,7 +277,6 @@
 - [prob-any-lead-replaces-the-selected-arm](#prob-any-lead-replaces-the-selected-arm) (Selection follows any lead)
 
 **Solution ids**:
-- [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
 - [leaderboard](leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 - [promote-the-winner](promote_the_winner/RECORDS.md#promote-the-winner) (Automatic promotion)
 - [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
@@ -282,7 +286,7 @@
 
 ### ideal-trustworthy-evidence
 
-<!-- esoi-base: name=b60bfbae principle=86a21fca state_description=2b863401 hints_of_measurement=30a36c69 problem_ids=58fba27d solution_ids=a4d7a605 parent_ideal_ids=161e6357 -->
+<!-- esoi-base: name=b60bfbae principle=86a21fca state_description=2b863401 hints_of_measurement=30a36c69 problem_ids=58fba27d solution_ids=1b32ac93 parent_ideal_ids=161e6357 -->
 
 **Name**: Trustworthy evidence
 
@@ -300,11 +304,10 @@
 - [prob-improvement-unaccounted](#prob-improvement-unaccounted) (Unaccounted improvement)
 
 **Solution ids**:
-- [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
 - [keep-metric-record](keep_metric_record/RECORDS.md#keep-metric-record) (Measured improvement)
 - [leaderboard](leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 - [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
-- [structure-check](../structure/structure_check/RECORDS.md#structure-check) (Structure Check)
+- [structure-check](../structure/structure_check/RECORDS.md#structure-check) (Structure check)
 - [public-evidence](when_metrics_are_run/public_evidence/RECORDS.md#public-evidence) (Public evidence)
 
 **Parent ideal ids**:

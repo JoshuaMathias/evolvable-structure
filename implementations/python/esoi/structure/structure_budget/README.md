@@ -1,12 +1,12 @@
-# Structure Budget
+# Structure budget
 
 **Purpose:** Keep a structure worth more than it costs those who contribute to it.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Structure Budget
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Structure budget
 
 Part of [ESOI library's structure tools](../README.md)
 
-## Structure Budget (`structure-budget`)
+## Structure budget (`structure-budget`)
 
 - Out of scope: Applying the structure's rules, or measuring the quality of what the structure holds. It's also not a limit on structure: where more structure returns its cost, more is admitted.
 - Delegates to: structure-check
@@ -15,7 +15,7 @@ Part of [ESOI library's structure tools](../README.md)
 - Metric: Structure return for cost
 - Implemented by: [`implementations/python/esoi/structure/structure_budget/interface.py`](interface.py)
 
-### Top implementations of Structure Budget
+### Top implementations of Structure budget
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 

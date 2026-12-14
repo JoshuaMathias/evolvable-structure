@@ -2,20 +2,20 @@ These are ESOI records rendered as a diagram (evolvable structure that optimizes
 
 # Solution diagram: ESOI library's structure tools
 
-Structure keeps a project's records and code one true and lean whole. The Intent Registry holds every problem, ideal, solution, implementation and metric as linked records beside the code they describe. It takes its fields from the author's template through Template Sync and fills the rows the code already declares through Specify from the Code, leaving a person's words untouched. The Ownership Map ties every file to the solution it serves, so code that serves nothing has nowhere to hide. Structure Check runs every rule on each change, reading the files the Ownership Map assigns and the fields Template Sync reads from the template, and reports each finding by rule and path with the next action. Structure Check also hands the code and records to Structure Quality, which scores how well the work is divided into solutions (one job each, small and simple parts, connections only through declared entry points or the project's shared kernel, no copied code, a used public surface, behavior kept) as one balanced number with the worst offenders named, and Structure Check reports each part that scores low as an advisory finding. Library Adoption lets a repository refer to a solution another library's records define instead of copying them, resolving each reference through the Intent Registry's records so no job is described twice. Structure Budget weighs what the rules that Structure Check runs cost each change against the real mistakes they catch, admits a new rule only with the mistake that justifies it, and prunes what stops paying.
+An intent's structure keeps the benefit of everything built on it when what stays is kept apart from what changes, and when the whole is known to be sound after each change. Intent registry holds the intent's specifications as one connected source of truth, which is what stays. It takes the form of every specification from the author's templates through Template sync, so a refinement of the form reaches everything written in it. It leaves what is built to state its own facts through Specification from code, so no one specifies them a second time. Library adoption lets an intent build on solutions defined elsewhere, and it resolves each reference against the specifications that Intent registry holds. Ownership map gives every part of what is built a solution it serves. Structure check verifies on every change that the network is still whole. It reads from Ownership map which solution each part serves, and it reads from Template sync which fields a specification must have. It also asks Structure quality how well the work is divided, and reports the places that score low. Structure budget keeps all of this worth its cost, and it weighs each rule that Structure check runs against the mistakes the rule has caught. What stays is thereby small, sound and worth keeping, and every implementation around it is free to change.
 
 An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.
 
 ```mermaid
 flowchart LR
-    s0["Intent Registry<br/><i>intent-registry</i>"]
-    s1["Library Adoption<br/><i>library-adoption</i>"]
-    s2["Ownership Map<br/><i>ownership-map</i>"]
-    s3["Structure Budget<br/><i>structure-budget</i>"]
-    s4["Structure Check<br/><i>structure-check</i>"]
-    s5["Structure Quality<br/><i>structure-quality</i>"]
-    s6["Specify from the Code<br/><i>specify-from-code</i>"]
-    s7["Template Sync<br/><i>template-sync</i>"]
+    s0["Intent registry<br/><i>intent-registry</i>"]
+    s1["Library adoption<br/><i>library-adoption</i>"]
+    s2["Ownership map<br/><i>ownership-map</i>"]
+    s3["Structure budget<br/><i>structure-budget</i>"]
+    s4["Structure check<br/><i>structure-check</i>"]
+    s5["Structure quality<br/><i>structure-quality</i>"]
+    s6["Specification from code<br/><i>specify-from-code</i>"]
+    s7["Template sync<br/><i>template-sync</i>"]
     s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s1
     s2 -->|"For each file, the component that owns it and the solutions it serves; the generated index of components"| s4
     s4 -->|"A list of findings, each led by its rule and place with the next action, and an exit code"| s3

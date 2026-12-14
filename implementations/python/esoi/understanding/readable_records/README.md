@@ -1,12 +1,12 @@
-# Readable Specifications
+# Readable specifications
 
 **Purpose:** Display an intent specification for people to understand at a glance.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Readable Specifications
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Readable specifications
 
 Part of [ESOI library's understanding tools](../README.md)
 
-## Readable Specifications (`readable-records`)
+## Readable specifications (`readable-records`)
 
 - Out of scope: Holding the specifications; a page is a view, and the source of truth stays where tools read it. It's also not where a specification is corrected, nor what a person writes about the intent in their own words, which stays theirs.
 - Delegates to: intent-registry, review-tracker, specification-correction
@@ -15,7 +15,7 @@ Part of [ESOI library's understanding tools](../README.md)
 - Metric: Understanding at a glance, Page fidelity
 - Implemented by: [`implementations/python/esoi/structure/structure_check/check.py`](../../structure/structure_check/check.py), [`implementations/python/esoi/structure/structure_check/coherence.py`](../../structure/structure_check/coherence.py), [`implementations/python/esoi/structure/structure_check/coherence_code_evidence.py`](../../structure/structure_check/coherence_code_evidence.py), [`implementations/python/esoi/structure/structure_check/coherence_paragraph.py`](../../structure/structure_check/coherence_paragraph.py), [`implementations/python/esoi/structure/structure_check/coherence_records.py`](../../structure/structure_check/coherence_records.py), [`implementations/python/esoi/structure/structure_check/ratchet.py`](../../structure/structure_check/ratchet.py), [`implementations/python/esoi/structure/structure_check/rules/entry_rules.py`](../../structure/structure_check/rules/entry_rules.py), [`implementations/python/esoi/structure/structure_check/rules/generated.py`](../../structure/structure_check/rules/generated.py) and 50 more
 
-### Top implementations of Readable Specifications
+### Top implementations of Readable specifications
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|

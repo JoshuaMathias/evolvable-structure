@@ -1,12 +1,12 @@
-# Remote Copy Sync
+# Remote copy sync
 
 **Purpose:** Let people correct an intent specification in the system where they already work.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Remote Copy Sync
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Remote copy sync
 
 Part of [ESOI library's understanding tools](../README.md)
 
-## Remote Copy Sync (`remote-copy-sync`)
+## Remote copy sync (`remote-copy-sync`)
 
 - Out of scope: Deciding between two people's conflicting corrections; both are shown and a person decides. It's also not the connection to any particular system, which belongs to whoever uses that system.
 - Delegates to: intent-registry, review-tracker
@@ -15,7 +15,7 @@ Part of [ESOI library's understanding tools](../README.md)
 - Metric: Sync fidelity
 - Implemented by: [`implementations/python/esoi/understanding/remote_copy_sync/interface.py`](interface.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_adapter.py`](remote_adapter.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_commands.py`](remote_commands.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_sync.py`](remote_sync.py), [`implementations/python/esoi/understanding/remote_copy_sync/remote_values.py`](remote_values.py), [`implementations/python/esoi/understanding/review_tracker/field_merge.py`](../review_tracker/field_merge.py)
 
-### Top implementations of Remote Copy Sync
+### Top implementations of Remote copy sync
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 

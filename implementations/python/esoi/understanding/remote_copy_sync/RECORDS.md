@@ -25,7 +25,7 @@
 **Workarounds**: Copying text between systems by hand, a copy that people are asked not to edit, and comments carried back by whoever remembers.
 
 **Solution ids**:
-- [remote-copy-sync](#remote-copy-sync) (Remote Copy Sync)
+- [remote-copy-sync](#remote-copy-sync) (Remote copy sync)
 
 **Ideal ids**:
 - [ideal-records-edited-where-people-work](../specification_correction/RECORDS.md#ideal-records-edited-where-people-work) (Effortless correction)
@@ -39,11 +39,11 @@
 
 ### remote-copy-sync
 
-<!-- esoi-base: name=78bee428 description=49b65ed8 purpose=77070e14 approach=abbbbe77 application_question=824dc68a out_of_scope=67d6610f measures_of_success=5fc50f5c milestones=1eb35e6c knowledge=ae852a42 parameters=a2e061e5 inputs=6a729be0 outputs=44d19324 effects=88772735 usage_notes=fbf591e3 problem_ids=afba5eff ideal_ids=6f96074a metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e delegates_to=ea8b5c0f change_driver=bf22eee9 -->
+<!-- esoi-base: name=a81e8ead description=49b65ed8 purpose=77070e14 approach=abbbbe77 application_question=824dc68a out_of_scope=67d6610f measures_of_success=5fc50f5c milestones=1eb35e6c knowledge=ae852a42 parameters=a2e061e5 inputs=6a729be0 outputs=44d19324 effects=88772735 usage_notes=fbf591e3 problem_ids=afba5eff ideal_ids=6f96074a metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e delegates_to=ea8b5c0f change_driver=bf22eee9 -->
 
 > Chosen now: [Two-way sync through an adapter](#remote-copy-syncadapter_sync) (it is the one selected).
 
-**Name**: Remote Copy Sync
+**Name**: Remote copy sync
 
 **Description**: People correct an intent where they already work, which is often not where its specification is kept. A copy of the specification lives in the system people use, and the two are kept in step in both directions, so a correction made there reaches the source of truth and a change made at the source reaches them. Each field is compared with what both sides held when they last agreed, so changes to different fields both stay, and a field changed on both sides is shown with both texts and neither is lost. What is particular to the other system stays with that system, so the same synchronization serves any system people work in.
 
@@ -97,8 +97,8 @@
 **Authoritative metric id**: [metric-remote-sync-fidelity](#metric-remote-sync-fidelity) (Sync fidelity)
 
 **Delegates to**:
-- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
-- [review-tracker](../review_tracker/RECORDS.md#review-tracker) (Review Tracker)
+- [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
+- [review-tracker](../review_tracker/RECORDS.md#review-tracker) (Review tracker)
 
 **Change driver**: the other system's data model or interface
 
@@ -112,7 +112,7 @@
 
 <!-- esoi-base: solution_id=c1105401 name=0f669a5b description=94261867 advantages=f214d709 disadvantages=d23324d2 artifacts=6ff471fc -->
 
-**Solution id**: [remote-copy-sync](#remote-copy-sync) (Remote Copy Sync)
+**Solution id**: [remote-copy-sync](#remote-copy-sync) (Remote copy sync)
 
 **Name**: Two-way sync through an adapter
 
@@ -132,7 +132,7 @@
 
 <!-- esoi-base: solution_id=c1105401 name=d84104b4 description=1a07cbb5 advantages=cc69a520 disadvantages=fed5fd53 -->
 
-**Solution id**: [remote-copy-sync](#remote-copy-sync) (Remote Copy Sync)
+**Solution id**: [remote-copy-sync](#remote-copy-sync) (Remote copy sync)
 
 **Name**: One-way export
 
@@ -176,7 +176,7 @@
   - **When**: After the one edit passes.
 
 **Solution ids**:
-- [remote-copy-sync](#remote-copy-sync) (Remote Copy Sync)
+- [remote-copy-sync](#remote-copy-sync) (Remote copy sync)
 
 **Command**: python -m pytest implementations/python/tests/test_remote_sync.py -q
 
