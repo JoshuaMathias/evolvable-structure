@@ -69,6 +69,7 @@ from esoi.structure.intent_registry import intents as esoi_intents
 from esoi.structure.intent_registry import sub_intents as esoi_sub_intents
 from esoi.structure.intent_registry.template_sync.template import load_for
 from esoi.structure.structure_check.coherence_code_evidence import Code
+from esoi.structure.structure_check.coherence_diagram import diagram_agreement
 from esoi.structure.structure_check.coherence_paragraph import SOLUTION_NAMES, check_paragraph
 from esoi.structure.structure_check.coherence_records import ids, selected_record
 from esoi.structure.intent_registry.tables import read_csv
@@ -150,6 +151,23 @@ def host_of(h: Hierarchy, intent) -> Tuple[str, Set[str]]:
     implements = intent.row.get("implements", "").strip()
     host = h.impl_by_id.get(implements) or h.impl_by_id.get(f"{implements}:{intent.intent_id}", {})
     return host.get("solution_id", ""), set(ids(host.get("uses_solution_ids", "")))
+
+
+def through_sub_intents(h: Hierarchy, found: list) -> Dict[str, Dict[Tuple[str, str], str]]:
+    """``{intent id: {(solution, sibling): sub-intent id}}``: the connections between two solutions of one intent that run through a
+    sub-intent, where a solution of the sub-intent (or of one below it) uses a sibling of the solution the sub-intent implements."""
+    host = {intent.intent_id: host_of(h, intent)[0] for intent in found}
+    out: Dict[str, Dict[Tuple[str, str], str]] = defaultdict(dict)
+    for sid, used in h.uses.items():
+        level = h.home.get(sid, "")
+        while host.get(level):
+            parent_solution = host[level]
+            parent_intent = h.home.get(parent_solution, "")
+            for target in used:
+                if target != parent_solution and h.home.get(target) == parent_intent:
+                    out[parent_intent].setdefault((parent_solution, target), level)
+            level = parent_intent
+    return out
 
 
 def depth_below(h: Hierarchy, roots: List[str], mine: List[str]) -> Dict[str, int]:
@@ -281,8 +299,10 @@ class Measures:
     lim: Dict[str, float]
 
 
-def intent_report(h: Hierarchy, intent, base_rate: Optional[float]) -> Dict[str, object]:
-    """The coherence report of one intent: paragraph, roots, diagram, code evidence and balance."""
+def intent_report(h: Hierarchy, intent, base_rate: Optional[float], through: Optional[Dict[Tuple[str, str], str]] = None) -> Dict[str, object]:
+    """The coherence report of one intent: paragraph, roots, diagram, code evidence and balance. ``through`` holds the connections between
+    its solutions that run through a sub-intent (``through_sub_intents``)."""
+    through = through or {}
     lim = limits(h.cfg, intent.intent_id)   # the floors of this intent
     mine = sorted(s for s, home in h.home.items() if home == intent.intent_id)
     inner = {(a, b) for a in mine for b in h.uses[a] if b in mine}
@@ -290,13 +310,16 @@ def intent_report(h: Hierarchy, intent, base_rate: Optional[float]) -> Dict[str,
     problems: Dict[str, List[str]] = defaultdict(list)
     roots, depth = root_problems(h, intent, mine, inner, host_uses, problems)
     para = (intent.row.get("solution_coherence") or "").strip()
-    check_paragraph(para, problems, mine, h.every_solution, h.uses, host_sid, host_uses, inner, lim["max_names_per_sentence"])
+    check_paragraph(para, problems, mine, h.every_solution, h.uses, host_sid, host_uses, inner, lim["max_names_per_sentence"], set(through))
     diagram_problems(h, intent, mine, problems)
+    problems["diagram"] += diagram_agreement(intent.row.get("solution_diagram", ""), para, mine, h.every_solution, set(through))
     checked = set(inner) | ({(host_sid, r) for r in roots if r in host_uses} if host_sid else set())
     scores = code_scores(h, checked, base_rate, lim, problems)
     recall = code_recall(h, mine)
     fan = balance_problems(h, mine, depth, lim, problems)
-    return report_row(intent, Measures(mine, inner, roots, depth, fan, para, problems, scores, recall, lim))
+    out = report_row(intent, Measures(mine, inner, roots, depth, fan, para, problems, scores, recall, lim))
+    out["through_sub_intents"] = {f"{a}->{b}": via for (a, b), via in sorted(through.items())}
+    return out
 
 
 def report_row(intent, m: Measures) -> Dict[str, object]:
@@ -342,7 +365,8 @@ def check(root: Path, pairs: bool = True) -> Dict[str, object]:
     base = base_evidence(h) if pairs else Counter()
     base_n = sum(base.values())
     base_rate = round(sum(base[k] for k in STRONG) / base_n, 3) if base_n else None
-    report = [intent_report(h, intent, base_rate) for intent in found]
+    through = through_sub_intents(h, found)
+    report = [intent_report(h, intent, base_rate, through.get(intent.intent_id)) for intent in found]
     return dict(summary=summarize(report, overall, base, base_rate), intents=report)
 
 

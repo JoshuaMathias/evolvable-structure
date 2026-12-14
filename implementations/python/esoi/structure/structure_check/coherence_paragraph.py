@@ -167,39 +167,52 @@ def templated_problem(stated: Dict[str, str], every_solution) -> List[str]:
     return []
 
 
-def clause_claims(c: str, first: str, start: int, named_at: List[Tuple[int, str]], every_solution, walk) -> List[str]:
-    """The relations one clause states from ``first`` (named at ``start``) to a later solution that no uses path joins."""
-    claimed = []
+def clause_relations(c: str, first: str, start: int, named_at: List[Tuple[int, str]], every_solution) -> List[str]:
+    """The solutions one clause relates to ``first`` (named at ``start``): each later name with words of their own between them."""
+    related = []
     present = {other for _, other in named_at}
     named_here = [x for other in every_solution if other in present for x in (other, every_solution[other].get("name", "")) if x]
     for at, sid in named_at:
         if sid == first or at <= start:
             continue
         names = [x for x in (first, sid, every_solution[first].get("name", ""), every_solution[sid].get("name", "")) if x]
-        if other_words(c[max(start, 0):at], names + named_here) >= MIN_CLAUSE_WORDS and not reaches(walk, first, sid):
-            claimed.append(f"{first}->{sid} in \"{c[:80]}\"")
-    return claimed
+        if other_words(c[max(start, 0):at], names + named_here) >= MIN_CLAUSE_WORDS:
+            related.append(sid)
+    return related
 
 
-def claimed_problem(parts: List[str], every_solution, uses, host_sid: str, host_uses) -> List[str]:
-    """A problem for each relation the paragraph states between two solutions that no uses path of the records joins."""
+def relations(parts: List[str], every_solution) -> List[Tuple[str, str, str]]:
+    """``(first, later, clause)`` for each relation the clauses state: the solution a clause speaks of (its first name, or the subject of the
+    clause before when it opens with "It") and a later solution, with words of their own between them."""
     subject_any = clause_subjects(parts, every_solution, every_solution)
-    walk = {s: list(t) for s, t in uses.items()}
-    if host_sid:
-        walk.setdefault(host_sid, []).extend(host_uses)
-    claimed = []
+    found: List[Tuple[str, str, str]] = []
     for i, c in enumerate(parts):
         named_at = named_in(c, every_solution, every_solution)
         if re.match(r"^\s*It\b", c) and i and subject_any[i - 1]:
-            claimed += clause_claims(c, subject_any[i - 1], 0, named_at, every_solution, walk)
+            first, start = subject_any[i - 1], 0
         elif named_at:
-            claimed += clause_claims(c, named_at[0][1], named_at[0][0], named_at, every_solution, walk)
+            first, start = named_at[0][1], named_at[0][0]
+        else:
+            continue
+        found += [(first, later, c) for later in clause_relations(c, first, start, named_at, every_solution)]
+    return found
+
+
+def claimed_problem(parts: List[str], every_solution, uses, host_sid: str, host_uses, through=()) -> List[str]:
+    """A problem for each relation the paragraph states between two solutions that no uses path of the records joins (a uses path
+    includes the connections that run through a sub-intent, ``through`` as ``(user, used)`` pairs)."""
+    walk = {s: list(t) for s, t in uses.items()}
+    if host_sid:
+        walk.setdefault(host_sid, []).extend(host_uses)
+    for a, b in through:
+        walk.setdefault(a, []).append(b)
+    claimed = [f"{first}->{later} in \"{c[:80]}\"" for first, later, c in relations(parts, every_solution) if not reaches(walk, first, later)]
     if not claimed:
         return []
     return ["states a relation the records do not hold (no uses path from the first to the second): " + "; ".join(dict.fromkeys(claimed))]
 
 
-def check_paragraph(para: str, problems, mine, every_solution, uses, host_sid, host_uses, inner, max_names) -> None:
+def check_paragraph(para: str, problems, mine, every_solution, uses, host_sid, host_uses, inner, max_names, through=()) -> None:
     """Append to ``problems["paragraph"]`` every way ``para`` fails to state the intent's solutions and uses edges."""
     found = problems["paragraph"]
     if not para:   # the field is optional in the template: an intent may leave it empty
@@ -209,7 +222,7 @@ def check_paragraph(para: str, problems, mine, every_solution, uses, host_sid, h
     parts = clauses(para)
     stated = stated_edges(parts, inner, mine, every_solution)
     found += templated_problem(stated, every_solution)
-    found += claimed_problem(parts, every_solution, uses, host_sid, host_uses)
+    found += claimed_problem(parts, every_solution, uses, host_sid, host_uses, through)
     unstated = sorted(f"{a}->{b}" for a, b in inner if f"{a}->{b}" not in stated)
     if unstated:
         found.append("uses edges not stated user first in one clause with words of its own: " + ", ".join(unstated))

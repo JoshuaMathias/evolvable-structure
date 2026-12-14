@@ -448,3 +448,75 @@ def test_a_lazy_import_inside_a_function_is_an_import_so_e1(tmp_path):
 def test_a_lazy_import_that_only_a_comment_or_string_shows_is_not_evidence(tmp_path):
     code = code_for(tmp_path, 'def go():\n    # from . import used\n    text = "from . import used"\n    return text\n')
     assert code.evidence("user", "used") != "E1"
+
+
+# ---- the hand-written diagram against the paragraph, and connections through a sub-intent ------------------------------------
+
+PARAGRAPH = ("project-purpose greets each person through greet-a-person and keeps its intent checked in one place through "
+             "project-structure.")
+
+
+def diagram_problems(root: Path, diagram: str, paragraph: str = PARAGRAPH):
+    path = root / "esoi" / "intent.csv"
+    rows = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
+    rows[0]["solution_coherence"], rows[0]["solution_diagram"] = paragraph, diagram
+    with open(path, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    return [line for line in coherence.check(root, pairs=False)["intents"][0]["problems"].get("diagram", [])
+            if "solution_diagram" in line or "solution_coherence" in line]
+
+
+DRAWN = ('flowchart LR; G["Greeting function"]; S["Project structure"]; P["project-purpose"]; '
+         'G -->|"A greeting as text"| P; S -->|"The checked records"| P')
+
+
+def test_a_diagram_that_draws_the_paragraphs_edges_reports_nothing(project):
+    assert diagram_problems(project, DRAWN) == []
+
+
+def test_an_edge_the_paragraph_states_and_the_diagram_lacks_is_reported(project):
+    found = diagram_problems(project, 'flowchart LR; G["Greeting function"]; P["project-purpose"]; G -->|"A greeting"| P; S["Project structure"]')
+    assert any("states edges the solution_diagram does not draw: project-purpose->project-structure" in line for line in found)
+
+
+def test_an_edge_the_diagram_draws_and_the_paragraph_lacks_is_reported(project):
+    found = diagram_problems(project, DRAWN + '; G -->|"Greetings"| S')
+    assert any("draws edges the solution_coherence does not state: project-structure->greet-a-person" in line for line in found)
+
+
+def test_an_arrow_the_wrong_way_round_is_reported_as_the_opposite_direction(project):
+    found = diagram_problems(project, 'flowchart LR; G["Greeting function"]; S["Project structure"]; P["project-purpose"]; '
+                                      'P -->|"A greeting"| G; S -->|"Records"| P')
+    assert any("opposite direction" in line and "project-purpose->greet-a-person" in line for line in found)
+
+
+def test_a_node_that_stands_for_no_solution_is_reported(project):
+    assert any("Nothing here" in line for line in diagram_problems(project, DRAWN + '; N["Nothing here"]; N --> P'))
+
+
+def test_an_empty_diagram_or_paragraph_is_not_compared(project):
+    assert diagram_problems(project, "") == []
+
+
+def test_a_connection_through_a_sub_intent_is_seen():
+    from types import SimpleNamespace
+    solutions = {k: {"solution_id": k} for k in ("host", "sibling", "inner")}
+    h = coherence.Hierarchy(None, solutions, [{"implementation_id": "host:sub", "solution_id": "host", "uses_solution_ids": "inner"}],
+                            {"host": "top", "sibling": "top", "inner": "sub"}, {"host": ["inner"], "sibling": [], "inner": ["sibling"]}, None)
+    found = [SimpleNamespace(intent_id="top", is_top=True, row={}), SimpleNamespace(intent_id="sub", is_top=False, row={"implements": "host"})]
+    assert coherence.through_sub_intents(h, found) == {"top": {("host", "sibling"): "sub"}}
+
+
+def test_a_paragraph_may_state_a_connection_that_runs_through_a_sub_intent():
+    from esoi.structure.structure_check import coherence_paragraph
+    solutions = {"host": {"solution_id": "host", "name": "Host"}, "sibling": {"solution_id": "sibling", "name": "Sibling"}}
+    problems = {"paragraph": []}
+    para = "host depends on the answers sibling gives through its inner part."
+    uses = {"host": [], "sibling": []}
+    coherence_paragraph.check_paragraph(para, problems, ["host", "sibling"], solutions, uses, "", set(), set(), 9)
+    assert any("states a relation the records do not hold" in line for line in problems["paragraph"])
+    problems = {"paragraph": []}
+    coherence_paragraph.check_paragraph(para, problems, ["host", "sibling"], solutions, uses, "", set(), set(), 9, {("host", "sibling")})
+    assert not any("states a relation the records do not hold" in line for line in problems["paragraph"])
