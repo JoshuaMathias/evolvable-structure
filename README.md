@@ -105,14 +105,14 @@ greet("Ada", using="plain")                  # or by name for one call; `with ov
 Sync the specifications, measure the implementation and promote the winner:
 
 ```bash
-esoi records sync                                # the specifications follow your declaration
+esoi specs sync                                # the specifications follow your declaration
 esoi run greet_a_person --impl plain --record    # measure it beside the others
 esoi select --promote                            # promote the winner of its own metric (or print the proposal)
 ```
 
 Every folder that holds specifications also has a generated `SPECS.md`: each specification as a page with links to the specifications it connects to. Edit a field there
-(on GitHub or locally), run `esoi records apply`, and the change is written into the CSV file; `esoi check` reports an edit not yet applied. Find any
-specification with `esoi records where ID`. See [Edit the specifications where you work](docs/explanation/edit-the-specs-where-you-work.md).
+(on GitHub or locally), run `esoi specs apply`, and the change is written into the CSV file; `esoi check` reports an edit not yet applied. Find any
+specification with `esoi specs where ID`. See [Edit the specifications where you work](docs/explanation/edit-the-specs-where-you-work.md).
 
 The selection table is the advanced layer underneath, for a project that wants every choice as data.
 
@@ -129,7 +129,7 @@ its core; Google Sheets sync is an optional extra (`esoi[sheets]`).
 | [`implementations/python/`](implementations/python/) | The `esoi` package and command (`pip install esoi`): checks, measuring, a leaderboard, a review tracker |
 | [`examples/`](examples/) | Repositories that adopted ESOI, as short testimonials |
 | [`esoi/`](esoi/) | ESOI applied to this repository: its top intent and its specifications |
-| [Edit the specifications where you work](docs/explanation/edit-the-specs-where-you-work.md) | Where the specifications are, how to edit them on GitHub (`SPECS.md`, then `esoi records apply`), and how to keep a copy in another system in step |
+| [Edit the specifications where you work](docs/explanation/edit-the-specs-where-you-work.md) | Where the specifications are, how to edit them on GitHub (`SPECS.md`, then `esoi specs apply`), and how to keep a copy in another system in step |
 | [Specifications beside the code](docs/reference/specs-beside-code.md) | The standard for keeping each solution's specifications in the folder that holds its code, with a generated README in each |
 
 ## Contributing and licence

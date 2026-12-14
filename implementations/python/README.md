@@ -51,7 +51,7 @@ greet("Ada", using="plain")                  # or by name for one call
 ```bash
 esoi init                   # scaffold a small example repository that already passes
 esoi check                  # every rule; --strict also rejects results recorded on uncommitted code
-esoi records sync           # the specifications follow what the code declares
+esoi specs sync           # the specifications follow what the code declares
 esoi run greet_a_person --impl plain --record   # measure
 esoi leaderboard
 esoi select --promote       # promote the winner of the solution's own metric

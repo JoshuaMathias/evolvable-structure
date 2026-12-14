@@ -74,7 +74,7 @@ Why it is built this way. Start with the idea, then the pieces.
   solutions, implementations and metrics.
 - [How the specifications connect](explanation/how-they-connect.md)
 - [ESOI in Quest](explanation/esoi-in-quest.md): how a quest maps to an intent, why tasks stay in Quest, and how the two are kept in step.
-- [Edit the specifications where you work](explanation/edit-the-specs-where-you-work.md): where the specifications are, editing `SPECS.md` on GitHub, what `esoi records apply` and `esoi check` then do, and keeping a copy in another system in step.
+- [Edit the specifications where you work](explanation/edit-the-specs-where-you-work.md): where the specifications are, editing `SPECS.md` on GitHub, what `esoi specs apply` and `esoi check` then do, and keeping a copy in another system in step.
 - [A problem says what is true; an ideal says the state you want](explanation/a-problem-says-what-is-true.md): no overstated absolutes or strawmen in problems; absolutes belong in ideals, which describe a state, never a means.
 - [Intents and sub-intents](explanation/intents-and-sub-intents.md): the hierarchy, and the legacy two-level layout.
 - [When to create a sub-intent](explanation/when-to-create-a-sub-intent.md)
@@ -125,7 +125,7 @@ Facts to look up.
 - [Experiments in ESOI](reference/experiments-in-esoi.md): an experiment as a specification of an intent's current focused exploration: it directs attention, fixes choices for a trial period, ends in a reevaluation; the fields, how several coexist, how an AI uses it, what to check in a consumer application's own experiment feature.
 - [A cascading conditional's fields](reference/cascading-conditional-fields.md): the template's three parts (the metric's parameters, the value required to move on, other conditions), which field is a setting and which is text, where each is stored, and how it is shown and edited on a SPECS.md page.
 - [Specifications beside the code](reference/specs-beside-code.md): the layout, the folder kinds, where each specification lives, what is generated and what is measured.
-- [The specifications page](reference/specs-page.md): `SPECS.md`, the format of a field, link and new specification, the hidden comment, the commands `esoi records where|show|set|edit|pages|apply` and what `esoi check` reports.
+- [The specifications page](reference/specs-page.md): `SPECS.md`, the format of a field, link and new specification, the hidden comment, the commands `esoi specs where|show|set|edit|pages|apply` and what `esoi check` reports.
 - [Artifacts](reference/artifacts.md): the one field that says where an implementation exists: code, folder, URL, command or words, with an optional note, and what reads each.
 - [Field examples](reference/field-examples.md): for each field of a problem, an ideal and a solution, the template's prompt and the author's confirmed example, quoted from the specifications.
 - [Milestones and tasks](reference/milestones-and-tasks.md): the structured milestones of a solution, `esoi next`, `esoi milestones migrate`, the milestone id a task in another system carries, the check S66.
