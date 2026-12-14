@@ -8,108 +8,117 @@
 
 ### prob-skill-cannot-be-reached-safely
 
-<!-- esoi-base: name=8cae498c description=44c26a44 who_has_it=5b2e06f5 significance=86610a60 impediment=51d06522 workarounds=c966c031 solution_ids=d1dcadf0 ideal_ids=1ec47c26 parent_problem_ids=1749fd6d -->
+<!-- esoi-base: name=bd66f8d6 description=52980a3e who_has_it=e58b58e1 significance=ab24142a impediment=10d22582 constraints=c97158bd workarounds=68cb5797 solution_ids=d1dcadf0 ideal_ids=1ec47c26 parent_problem_ids=1749fd6d -->
 
-**Name**: Skill cannot be reached safely
+**Name**: Guidance unsafe to share
 
-**Description**: A person who wants to use the author's skill cannot get it in a form that is both complete and safe to publish. The skill lives in a private folder next to material that is not public, so it cannot simply be shared; a copy made by hand starts to drift on the first edit; and a leaked name, path or internal process cannot be taken back once published.
+**Description**: Guidance is maintained where its author works, among what is private, so the copy others receive is incomplete, out of date, or carries what was not meant to be shared.
 
-**Who has it**: Anyone outside the author's organization who wants to give their own agent the skill, and the author, who wants to publish it without maintaining two versions.
+**Who has it**: Authors of guidance, and the people and AI who would apply it.
 
-**Significance**: Without a complete, current copy the skill is not used, or a stale partial one is used and teaches something the author no longer says. A leak costs trust and is permanent in a public history.
+**Significance**: On one extreme, guidance stays with its author and is not applied, or an old copy teaches what the author no longer says; on the other extreme, something private is published and can't be taken back.
 
-**Impediment**: The private folder mixes public and private material in the same files, the skill is refined often, an agent reads the files as plain text so any private fragment is read as instruction, and installing must work for people with no repository, no Python and no context.
+**Impediment**: Guidance is refined most where its author works, and that place holds more than what is meant for others. Each act of sharing is a moment at which a copy can fall behind or carry too much, and an AI reads everything it is given as instruction.
 
-**Workarounds**: Copying files by hand, publishing the whole private folder, and skill registries or plugin marketplaces that distribute a folder but do not decide what may be in it.
+**Constraints**: Keep one source, where the author already works. Share all that is meant for others and nothing else. Keep every copy equal to what the source says now, and make any difference evident. Require of those who receive it nothing but the guidance itself.
+
+**Workarounds**: Copying by hand, sharing everything, maintaining a separate public version, and asking the author for the latest.
 
 **Solution ids**:
-- [skill-distribution](#skill-distribution) (Skill Distribution)
+- [skill-distribution](#skill-distribution) (Guidance distribution)
 
 **Ideal ids**:
-- [ideal-installable-skill](#ideal-installable-skill) (Installable skill)
+- [ideal-installable-skill](#ideal-installable-skill) (Faithful distribution)
 
 **Parent problem ids**:
-- [prob-others-cannot-adopt](../RECORDS.md#prob-others-cannot-adopt) (Others cannot adopt)
+- [prob-others-cannot-adopt](../RECORDS.md#prob-others-cannot-adopt) (Framework bound to its author)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Ideals
 
 ### ideal-installable-skill
 
-<!-- esoi-base: name=4b4215cf principle=28efa0cf state_description=7a389069 hints_of_measurement=430f3405 problem_ids=c6cfb0e8 solution_ids=d1dcadf0 parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=8ae6b685 principle=3fa06ab7 state_description=132140c0 hints_of_measurement=3be4586d problem_ids=c6cfb0e8 solution_ids=d1dcadf0 parent_ideal_ids=ade3d4a6 -->
 
-**Name**: Installable skill
+**Name**: Faithful distribution
 
-**Principle**: A stranger gets the author's current skill, complete and public-safe, in one step, while the author keeps one source of truth.
+**Principle**: Guidance serves when those who apply it hold what its author means now, whole. One source makes that possible: every copy derives from it, and nothing private travels with it.
 
-**State description**: Someone adds the skill to their agent with one command or one download, reads it with no other context, and later gets the author's refinements. The author edits one folder and the public copy follows, with nothing private in it.
+**State description**: I keep a lamp in the front window of my house, and behind it, with the door closed, the room where I live. Each evening I trim the wick a little differently, as I learn what burns best. Down the road, every traveler's lantern was lit from this flame, and as I trim, I watch their lights steady in the same instant, as far as the bend and beyond it. A stranger passes whom I have never met, and her lantern burns as mine does tonight, not as it burned last winter. She nods at the window and walks on. She has seen the flame, and nothing of the room behind it.
 
-**Hints of measurement**: The public copy equals what the source would generate, no check finds a private term or path in it, and installing it takes one command and no checkout.
+**Hints of measurement**: The share of copies in use that equal what the source would produce now approaches one, occurrences of private content in any copy stay at none, and the effort to receive the guidance declines toward a single step.
 
 **Problem ids**:
-- [prob-skill-cannot-be-reached-safely](#prob-skill-cannot-be-reached-safely) (Skill cannot be reached safely)
+- [prob-skill-cannot-be-reached-safely](#prob-skill-cannot-be-reached-safely) (Guidance unsafe to share)
 
 **Solution ids**:
-- [skill-distribution](#skill-distribution) (Skill Distribution)
+- [skill-distribution](#skill-distribution) (Guidance distribution)
 
 **Parent ideal ids**:
-- [ideal-adoptable-structure](../../../RECORDS.md#ideal-adoptable-structure) (Consistent structure)
+- [ideal-explicit-intent](../../../RECORDS.md#ideal-explicit-intent) (Understood intent)
 
 ## Solutions
 
 ### skill-distribution
 
-<!-- esoi-base: name=560c6124 description=c4da744a purpose=dbc52ae7 approach=b65d0e1a out_of_scope=4f14892b measures_of_success=9e0e98b6 milestones=d93bc8a4 knowledge=edd5f77b parameters=f9267f44 inputs=8ec8dd5d outputs=808f6278 effects=612111f1 usage_notes=73f3f688 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=9ea22263 selected=e6254072 delegates_to=140bedbf change_driver=59e094f3 -->
+<!-- esoi-base: name=d3f55922 description=d37a0800 purpose=b3af8ac7 approach=d38f6574 application_question=58055d30 out_of_scope=40d99e63 measures_of_success=98ed5413 milestones=93e32ba8 knowledge=29e9f93f parameters=e44c8acc inputs=9a955cec outputs=ca6172df effects=e855c73c usage_notes=c0076a6b problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=9ea22263 selected=e6254072 authoritative_metric_id=5a3d4d4c delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=5b01a54b -->
 
 > Chosen now: [Generated public copy](#skill-distributiongenerated-public-copy) (it is the one selected). The metric's leader is `live_skill`.
 
-**Name**: Skill Distribution
+**Name**: Guidance distribution
 
-**Description**: Lets an author keep a skill in a private place and publish a complete, clean public copy that cannot go stale or leak.
+**Description**: Guidance is worth sharing only when what others receive is complete, current and free of what was private. An author keeps writing in the one place where they already work, among whatever else is there, and each shared copy is derived from that source and never edited itself. Because a copy is derived, any difference from the source is evident, so guidance that fell behind is caught before it teaches. What is private is named once, and its presence in a copy is caught before publication, while it can still be taken back. Those who receive the guidance need nothing else: no access to the author, and no knowledge of how the copy was made.
 
-**Purpose**: Publish an author's skill from the private folder where it is maintained as a complete public folder that people install without anything else.
+**Purpose**: Deliver an author's current guidance, whole and safe, to all who would apply it.
 
-**Approach**: Generate the public copy from the source, check it against the source, and scan it for private terms, paths and addresses; let a program read the packaged copy through esoi.skill_text and esoi.skill_dir.
+**Approach**: Derive every shared copy from the author's one source, verify that each copy equals what the source produces now and holds nothing private, and offer it in a form that needs nothing else to receive.
 
-**Out of scope**: Deciding what the skill says, and hosting the published copy.
+**Application question**: How will your guidance reach those who apply it, complete, current and without what is private?
 
-**Measures of success**: After any edit of the source, a check names exactly what is stale; a planted private term, path or email is always caught; a fresh install equals the published copy. Standing conditions: The public copy always equals what the source generates, nothing private is in it, and installing it is one step in each of three ways.
+**Out of scope**: What the guidance says; its author decides that. It's also not where a shared copy is hosted, nor who may receive it.
 
-**Milestones**: 1. Skill copy agreement: each public copy equals what the source generates and every planted leak is caught, and all skill cases pass. [met: 2026-10-26]
+**Measures of success**: The share of situations in which a copy that is stale, incomplete or carries private content is caught before it is shared.
+
+**Milestones**:
+1. Every case of a stale copy, of copies that differ from each other and of planted private content is caught, a sound copy passes, and a fresh installation equals the published copy. [met: 2026-10-26]
+2. All of 3 authors who maintain guidance among private material publish it this way, and no reader of their shared copies finds stale or private content.
 
 **Knowledge**:
-- The skill's own layout (one authoritative file and supporting notes). *(best guess; the solution's knowledge field of skill-distribution, migrated 2026-11-08)* <!-- k-skill-distribution-1 -->
-- plugin and skill folder conventions of the agents that read them. *(best guess; the solution's knowledge field of skill-distribution, migrated 2026-11-08)* <!-- k-skill-distribution-2 -->
-- derived-copy practice used for the intent template. *(best guess; the solution's knowledge field of skill-distribution, migrated 2026-11-08)* <!-- k-skill-distribution-3 -->
+- Every piece of knowledge is best kept in one authoritative place from which all other copies derive, so shared copies of guidance are generated and never edited. *(perspective; Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-skill-distribution-1 -->
+- What is published can't reliably be taken back, so private content is caught before publication and not after. *(assumption; Chosen for this solution; it is why verification precedes every publication)* <!-- k-skill-distribution-2 -->
+- An AI treats every file of its guidance as instruction, so a private fragment in a shared copy is acted on and not merely seen. *(assumption; Chosen for this solution, from how AI reads the guidance it is given)* <!-- k-skill-distribution-3 -->
 
-**Parameters**: The source folder, the include list, the substitutions, the list of private terms.
+**Parameters**: The source folder, the files meant for others, the passages replaced on the way, and the private terms, which are kept outside what is published.
 
-**Inputs**: The author's skill folder and a list of private terms that is never published.
+**Inputs**: An author's guidance, where the author maintains it
 
-**Outputs**: A public skill folder, a plugin manifest and marketplace file, and an installed copy.
+**Outputs**: Shared copies equal to what the source produces, and an installed copy for whoever receives one
 
-**Effects**: Writes the public folders; fails the check on a stale copy or a leak; an install writes into a skills folder.
+**Effects**: Writes the shared copies; fails its check on a copy that is stale, differs from another copy, or holds something private; an installation writes the guidance into a skills folder.
 
-**Usage notes**: Run the sync after the source changes and commit the result; run the check in a place that can see the source and the private terms; people install with the plugin, a download or the command.
+**Usage notes**: `esoi skill sync` writes the copies after the source changes, `esoi skill check` verifies them where the source and the private terms can be read, and `esoi skill install` gives the guidance to a person or a project.
 
 **Problem ids**:
-- [prob-skill-cannot-be-reached-safely](#prob-skill-cannot-be-reached-safely) (Skill cannot be reached safely)
+- [prob-skill-cannot-be-reached-safely](#prob-skill-cannot-be-reached-safely) (Guidance unsafe to share)
 
 **Ideal ids**:
-- [ideal-installable-skill](#ideal-installable-skill) (Installable skill)
+- [ideal-installable-skill](#ideal-installable-skill) (Faithful distribution)
+  - **Limitations**: Copies already in someone's hands are outside the measurement, which verifies a copy at the moment it is shared.
 
 **Metric ids**:
-- [metric-skill-copy-agreement](#metric-skill-copy-agreement) (Skill copy agreement and leaks)
+- [metric-skill-copy-agreement](#metric-skill-copy-agreement) (Shared copy fidelity)
 
 **Interface name**: SkillDistributing
 
 **Implementations**:
 - [generated-public-copy](#skill-distributiongenerated-public-copy) (Generated public copy)
-- [hand-copied-folder](#skill-distributionhand-copied-folder) (Hand-copied folder)
-- [publish-the-private-folder](#skill-distributionpublish-the-private-folder) (Publish the private folder)
+- [hand-copied-folder](#skill-distributionhand-copied-folder) (Copy made by hand)
+- [publish-the-private-folder](#skill-distributionpublish-the-private-folder) (Source shared as it is)
 
 **Selected**: [generated-public-copy](#skill-distributiongenerated-public-copy) (Generated public copy)
+
+**Authoritative metric id**: [metric-skill-copy-agreement](#metric-skill-copy-agreement) (Shared copy fidelity)
 
 **Delegates to**:
 - none
@@ -118,58 +127,61 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### skill-distribution:generated-public-copy
 
-<!-- esoi-base: solution_id=d1dcadf0 name=ec58db50 description=79e4be28 advantages=d9ef7795 disadvantages=82cbe5ef artifacts=4d612ccd -->
+<!-- esoi-base: solution_id=d1dcadf0 name=ec58db50 description=5e7ab036 advantages=e838952f disadvantages=7c54c022 artifacts=8394157f -->
 
-**Solution id**: [skill-distribution](#skill-distribution) (Skill Distribution)
+**Solution id**: [skill-distribution](#skill-distribution) (Guidance distribution)
 
 **Name**: Generated public copy
 
-**Description**: A command copies the listed files from the private folder, removes marked private passages, applies the few listed substitutions, and a second command checks freshness and leaks.
+**Description**: The author lists which files of the source are meant for others and marks any private passage within them. The shared copies are generated from that list, and a verification compares each copy with what the source would generate now and searches it for private terms, paths and addresses before anything is published. The copy is packaged so that receiving it takes one step.
 
-**Advantages**: One source of truth; drift and leaks are found by a check, not by memory. Selected because: the only implementation built; its cases pin the behaviour any rival must keep
+**Advantages**: Because copies are generated, the author maintains one source, and a copy can't be edited apart from it. Because verification precedes publication, drift and private content are caught by a check and not by memory.
 
-**Disadvantages**: The source must mark its private passages, and the private term list lives outside the repository so only the author can run the full check.
+**Disadvantages**: The author has to mark what is private and keep the list of private terms, and the verification sees only what that list anticipates. The list is itself private, so only the author can run the full verification.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/the_standard/skill_distribution/interface.py::GeneratedPublicCopy](interface.py)
+- $ esoi skill sync | generates the shared copies from the source
+- $ esoi skill check | verifies that each copy is current and holds nothing private
+- $ esoi skill install | gives the guidance to a person or a project in one step
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ### skill-distribution:hand-copied-folder
 
-<!-- esoi-base: solution_id=d1dcadf0 name=73496964 description=fd5cf5a4 advantages=0f55607f disadvantages=194efc33 -->
+<!-- esoi-base: solution_id=d1dcadf0 name=b4044660 description=82646b37 advantages=ebc56efc disadvantages=99eae028 -->
 
-**Solution id**: [skill-distribution](#skill-distribution) (Skill Distribution)
+**Solution id**: [skill-distribution](#skill-distribution) (Guidance distribution)
 
-**Name**: Hand-copied folder
+**Name**: Copy made by hand
 
-**Description**: Someone copies the public files by hand and edits out what is private.
+**Description**: The author copies what is meant for others into a public place and removes by hand what is private, each time the guidance changes.
 
-**Advantages**: No tooling.
+**Advantages**: Because nothing is prepared in advance, it can begin today, and the author's judgement decides each passage as it is copied.
 
-**Disadvantages**: Drifts at the first edit and nothing catches a missed private fragment.
+**Disadvantages**: The copy falls behind at the author's next edit, and whether it is current and free of private content rests on the author's attention each time.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### skill-distribution:publish-the-private-folder
 
-<!-- esoi-base: solution_id=d1dcadf0 name=44e5a8c0 description=7d1d451e advantages=e4a5bf55 disadvantages=34eb99e3 -->
+<!-- esoi-base: solution_id=d1dcadf0 name=545dc747 description=ffe9b39d advantages=ead437bd disadvantages=8a2eaf71 -->
 
-**Solution id**: [skill-distribution](#skill-distribution) (Skill Distribution)
+**Solution id**: [skill-distribution](#skill-distribution) (Guidance distribution)
 
-**Name**: Publish the private folder
+**Name**: Source shared as it is
 
-**Description**: Publish the whole folder as it is.
+**Description**: The place where the author works is itself what others receive, with no copy made.
 
-**Advantages**: No copy to maintain.
+**Advantages**: Because there is no copy, what others hold is what the author says now.
 
-**Disadvantages**: Publishes people, paths and internal process; not acceptable.
+**Disadvantages**: Everything beside the guidance is shared with it, so it serves only an author who keeps nothing private where they write. Readers receive what was not written for them and can't tell it from guidance.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -177,25 +189,40 @@
 
 ### metric-skill-copy-agreement
 
-<!-- esoi-base: name=c43e06a5 purpose=144b44cc record=398adf17 solution_ids=d1dcadf0 command=6e8856f8 parent_metric_ids=954550da run_policy_ids=a8083038 -->
+<!-- esoi-base: name=f7a714bf purpose=df24f6d7 record=84ec8ef7 limitations=9dd97934 cascading_conditionals=ea2a24f4 solution_ids=d1dcadf0 command=6e8856f8 parent_metric_ids=51b8749b run_policy_ids=a8083038 cascading_conditionals_instruction=e616bbfe cascading_conditionals_pass=35ba7e70 cascading_conditionals_when=e6e38bc8 expiration=b85d8404 -->
 
-**Name**: Skill copy agreement and leaks
+**Name**: Shared copy fidelity
 
-**Purpose**: Whether the public copy equals what the source generates, and how many private terms, paths or emails it holds.
+**Purpose**: Ensures those who receive an author's guidance hold what the author says now, whole, with nothing private in it.
 
-**Record**: Per run of the skill check: whether each copy equals the generated one, and the count of leaks found, with the cases that plant each kind of leak.
+**Record**: The share of cases in which the verification answers correctly: a sound copy passes, and a copy that is stale, differs from another copy, or holds planted private content is caught.
+
+**Limitations**: It sees only the kinds of difference and of private content its cases plant, so private content of a kind the author did not name is not seen. A copy already in someone's hands that has since fallen behind is not seen.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- cases [sample=full | real=no | gate=all-pass | tier=4]
+  - **Instruction**: Every case is run with no cost: copies that are sound, stale, different from each other or planted with each kind of private content, and installations into a fresh place. The solution is deterministic, so these cases are its coverage of edge cases.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes, and whenever the way copies are generated or verified changes.
+- authors [sample=sample:3 | real=yes | tier=final | by=human]
+  - **Instruction**: Three authors who maintain guidance among private material publish it through the implementation, and readers of their shared copies report anything stale or private they find.
+  - **When**: After every case passes, when an author other than the framework's own has guidance to share.
 
 **Solution ids**:
-- [skill-distribution](#skill-distribution) (Skill Distribution)
+- [skill-distribution](#skill-distribution) (Guidance distribution)
 
 **Command**: esoi run sync_the_skill --impl live_skill
 
 **Parent metric ids**:
-- [metric-adoption-effort](../../../RECORDS.md#metric-adoption-effort) (Application effort)
+- [metric-docs-and-templates](../RECORDS.md#metric-docs-and-templates) (Guidance sufficiency)
 
 **Run policy ids**:
-- [when-metrics-are-run](../../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
+
+**Expiration**: Results expire when the way copies are generated or verified changes; a tier's result otherwise stands.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
-
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals.

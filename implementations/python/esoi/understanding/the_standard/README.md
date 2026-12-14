@@ -1,21 +1,21 @@
-# The Standard
+# Framework guidance
 
-**Purpose:** Teach anyone, person or AI, how a solution is shaped and how a project adopts it, with explanation and fill-in templates that need no code.
+**Purpose:** Enable anyone to apply ESOI without its author.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > The Standard
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Framework guidance
 
 Part of [ESOI library's understanding tools](../README.md)
 
-## The Standard (`the-standard`)
+## Framework guidance (`the-standard`)
 
-- Out of scope: What the automated checks already enforce; making an agent act by the principles.
+- Out of scope: What the framework says; its author decides that, and this solution is how it is conveyed. It's also not verification that an application is correct, only the understanding needed to make one.
 - Delegates to: structure-check, esoi-for-ai
 - Entry call: `esoi.run("the-standard", '.')`
-- Selected implementation: Standard document (`standard-document`)
-- Metric: Application effort, Newcomer effort
+- Selected implementation: Single reference document (`standard-document`)
+- Metric: Guidance sufficiency, Application effort
 - Implemented by: [`.gitignore`](../../../../../.gitignore), [`CHANGELOG.md`](../../../../../CHANGELOG.md), [`CLAUDE.md`](../../../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../../../CONTRIBUTING.md), [`LICENSE`](../../../../../LICENSE), [`NOTICE`](../../../../../NOTICE), [`SECURITY.md`](../../../../../SECURITY.md), [`docs/assets/esoi-structure.svg`](../../../../../docs/assets/esoi-structure.svg) and 118 more
 
-### Top implementations of The Standard
+### Top implementations of Framework guidance
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
@@ -24,8 +24,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## One level below
 
-- [Skill Distribution](skill_distribution/README.md) (solution with implementations): Publish an author's skill from the private folder where it is maintained as a complete public folder that people install without anything else.
-- [The ESOI Steps](the_steps/README.md) (solution with implementations): Give the order in which to define and apply ESOI to anything new or changed, and say where to loop back when something changes.
+- [Guidance distribution](skill_distribution/README.md) (solution with implementations): Deliver an author's current guidance, whole and safe, to all who would apply it.
+- [Application steps](the_steps/README.md) (solution with implementations): Guide anyone applying ESOI to their next step.
 
 ## Diagram
 
@@ -33,29 +33,29 @@ An arrow runs from the solution that provides to the solution that builds on it;
 
 ```mermaid
 flowchart LR
-    s0["The Standard<br/><i>the-standard</i>"]
-    s1["Skill Distribution<br/><i>skill-distribution</i>"]
-    s2["The ESOI Steps<br/><i>the-steps</i>"]
-    s1 -->|"A public skill folder, a plugin manifest and marketplace file, and an installed copy"| s0
-    s2 -->|"Linked records, a checked metric, measured implementations and a recorded selection; a short summary of how the steps were applied"| s0
+    s0["Framework guidance<br/><i>the-standard</i>"]
+    s1["Guidance distribution<br/><i>skill-distribution</i>"]
+    s2["Application steps<br/><i>the-steps</i>"]
+    s1 -->|"Shared copies equal to what the source produces, and an installed copy for whoever receives one"| s0
+    s2 -->|"The next step, until the intent is specified, built, measured and its best implementation selected"| s0
 ```
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Standard document | `the-standard:standard-document` | `docs/explanation/intent-types.md` gives the shape of a solution and the other four record types, and `docs/how-to/apply-with-tools.md` the steps to adopt them; `esoi rules` lists what is checked. | [`interface.py`](interface.py) | selected |
-| Worked example repository | `the-standard:worked-example-repository` | A small repository that applies the standard end to end, read and copied instead of a document. | no code yet |  |
-| Documentation folder | `the-standard:documentation-folder` | Hand-written explanation and guides beside templates generated from the skill. | [`interface.py`](interface.py) |  |
-| Guided questionnaire | `the-standard:guided-questionnaire` | Asks the template's questions one at a time and writes the records from the answers. | no code yet |  |
+| Single reference document | `the-standard:standard-document` | Guidance is one document that carries what a newcomer needs: the definition and the specification template of each type, quoted from the author's words and regenerated whenever they change, read from start to end before beginning. | [`interface.py`](interface.py) | selected |
+| Worked example | `the-standard:worked-example-repository` | Guidance is a small, complete application of ESOI to a simple intent, which a newcomer reads and copies in place of explanation: every type of specification filled in, connected and measured. | no code yet |  |
+| Documentation by reader need | `the-standard:documentation-folder` | Guidance is kept as many short pages in four categories by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up, with the specification templates generated from the author's words among the reference. | [`interface.py`](interface.py) |  |
+| Guided questions | `the-standard:guided-questionnaire` | Guidance is given as questions: the prompt of each field of the specification templates is asked of a newcomer one at a time, in order, and the specifications are written from the answers. | no code yet |  |
 
 ## Metrics
 
-- Newcomer effort (`metric-docs-and-templates`): Measures how many steps and files a newcomer needs to reach a passing check from the documentation alone.
+- Guidance sufficiency (`metric-docs-and-templates`): Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
 
 ## Problems
 
-- Others cannot adopt (`prob-others-cannot-adopt`): There is no worked, checked example of evolvable structure in code, so each team that wants it designs its own from prose.
+- Framework bound to its author (`prob-others-cannot-adopt`): A framework is applied as intended only by those its author has taught, because what is written about it does not suffice alone.
 
 ## Where to go next
 

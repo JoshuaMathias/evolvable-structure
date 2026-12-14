@@ -1,47 +1,47 @@
-# The ESOI Steps
+# Application steps
 
-**Purpose:** Give the order in which to define and apply ESOI to anything new or changed, and say where to loop back when something changes.
+**Purpose:** Guide anyone applying ESOI to their next step.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understanding tools](../../README.md) > [The Standard](../README.md) > The ESOI Steps
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understanding tools](../../README.md) > [Framework guidance](../README.md) > Application steps
 
-Part of [The Standard](../README.md)
+Part of [Framework guidance](../README.md)
 
-## The ESOI Steps (`the-steps`)
+## Application steps (`the-steps`)
 
-- Out of scope: Restating what each record type asks, prescribing tools, and shipping the steps with the skill.
+- Out of scope: What each specification asks for; this solution is only the order in which specifications are written and applied. It's also not a schedule: it says what comes next, not when.
 - Delegates to: the-standard, skill-distribution
 - Entry call: `esoi.run("the-steps", '.')`
-- Selected implementation: The ESOI steps (`esoi-steps`)
+- Selected implementation: Complete ordered steps (`esoi-steps`)
 - Metric: Steps followed
 - Implemented by: [`.claude-plugin/marketplace.json`](../../../../../../.claude-plugin/marketplace.json), [`docs/assets/esoi-structure.svg`](../../../../../../docs/assets/esoi-structure.svg), [`docs/explanation/a-cascade-runs-one-criterion.md`](../../../../../../docs/explanation/a-cascade-runs-one-criterion.md), [`docs/explanation/a-metric-builds-on-its-foundation.md`](../../../../../../docs/explanation/a-metric-builds-on-its-foundation.md), [`docs/explanation/a-problem-says-what-is-true.md`](../../../../../../docs/explanation/a-problem-says-what-is-true.md), [`docs/explanation/a-solution-holds-alternatives-of-one-job.md`](../../../../../../docs/explanation/a-solution-holds-alternatives-of-one-job.md), [`docs/explanation/admitting-a-technology.md`](../../../../../../docs/explanation/admitting-a-technology.md), [`docs/explanation/adopting-solutions-from-a-library.md`](../../../../../../docs/explanation/adopting-solutions-from-a-library.md) and 177 more
 
-### Top implementations of The ESOI Steps
+### Top implementations of Application steps
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Steps followed. Measures how well a stated order lets a person or an agent apply ESOI to real work without help.
+**How it is scored:** Steps followed. Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| The ESOI steps | `the-steps:esoi-steps` | Twenty-three ordered steps in five parts, from purpose to selection by metric, with human steps marked, a map of where to loop back, and a section applying the steps to themselves. | [`interface.py`](interface.py) | selected |
-| Project Documentation board checklist | `the-steps:board-checklist` | The eighteen-item 2020 Trello checklist the steps grew from: purpose, brainstorm, audience, problems, knowledge, ideals, coverage, difficulties, definitions, implementations, carrying out, better alternatives, keep improving. | no code yet |  |
-| One-hour first pass | `the-steps:one-hour-pass` | The guide for applying ESOI by hand in about an hour (docs/how-to/apply-by-hand.md): an overall network, one detailed solution, a small metric, a recorded choice, then habits. | no code yet |  |
-| No stated order | `the-steps:no-stated-order` | The record types and principles alone, applied in whatever order the person chooses. | no code yet |  |
+| Complete ordered steps | `the-steps:esoi-steps` | Every principle of the framework is carried out by at least one step, in one order from purpose to selection by metric and on to continued improvement. The steps where a person is needed are marked, each step says how to size it to the work, a map names the step to return to for each kind of change, and the steps are applied to themselves. | [`interface.py`](interface.py) | selected |
+| Project documentation checklist | `the-steps:board-checklist` | A checklist of eighteen short items kept beside the work it documents, from purpose, audience and problems through knowledge and ideals to implementations, better alternatives and continued improvement. | no code yet |  |
+| One-hour first pass | `the-steps:one-hour-pass` | A first pass through the framework in about an hour: the overall network of an intent, one solution specified in detail, a small metric, one recorded choice, then the habits that continue from there. | no code yet |  |
+| No stated order | `the-steps:no-stated-order` | The framework's definitions and principles are given, and each person or AI applies them in the order their own judgement suggests. | no code yet |  |
 
 ## Metrics
 
-- Steps followed (`metric-steps-followed`): Measures how well a stated order lets a person or an agent apply ESOI to real work without help.
+- Steps followed (`metric-steps-followed`): Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 
 ## Problems
 
-- No order to follow (`prob-no-order-to-follow`): People who want to apply ESOI have the five record types and the principles but no order to follow. They do not know what to do first, write implementations before deciding what best means, trust a metric before checking that it tells good from bad, skip the perspectives that would find gaps, and stop after the first build instead of looping back.
+- No order to follow (`prob-no-order-to-follow`): Those who apply a framework know its parts and not the order in which to apply them, so they begin with what is most familiar and omit what addresses the greatest risks.
 
 ## Ideals
 
-- Followable process (`ideal-followable-process`): Anyone applying ESOI can follow one stated order from purpose to selection by metric, sized to the work, and knows where to return when something changes.
+- Evident next step (`ideal-followable-process`): The order in which work is done shapes what it can become: what is best is defined before anything is built, and measurement continues after. An order serves when the next step is evident at every point, including the point to return to when something changes.
 
 ## Where to go next
 

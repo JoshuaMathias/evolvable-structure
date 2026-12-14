@@ -1,4 +1,4 @@
 knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
-k-skill-distribution-1,The skill's own layout (one authoritative file and supporting notes).,best guess,"the solution's knowledge field of skill-distribution, migrated 2026-11-08",skill-distribution,active,,2026-11-08,
-k-skill-distribution-2,plugin and skill folder conventions of the agents that read them.,best guess,"the solution's knowledge field of skill-distribution, migrated 2026-11-08",skill-distribution,active,,2026-11-08,
-k-skill-distribution-3,derived-copy practice used for the intent template.,best guess,"the solution's knowledge field of skill-distribution, migrated 2026-11-08",skill-distribution,active,,2026-11-08,
+k-skill-distribution-1,"Every piece of knowledge is best kept in one authoritative place from which all other copies derive, so shared copies of guidance are generated and never edited.",perspective,"Hunt and Thomas, The Pragmatic Programmer, 1999",skill-distribution,active,,2026-12-13,
+k-skill-distribution-2,"What is published can't reliably be taken back, so private content is caught before publication and not after.",assumption,Chosen for this solution; it is why verification precedes every publication,skill-distribution,active,,2026-12-13,
+k-skill-distribution-3,"An AI treats every file of its guidance as instruction, so a private fragment in a shared copy is acted on and not merely seen.",assumption,"Chosen for this solution, from how AI reads the guidance it is given",skill-distribution,active,,2026-12-13,
