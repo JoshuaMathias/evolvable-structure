@@ -8,9 +8,10 @@ Part of [Evolvable Structure that Optimizes Intent (ESOI)](../../../esoi/README.
 
 Establish ESOI as the root structure of any intent.
 
-- Out of scope: What the intent is for; the intent owner decides that, and this solution begins once there is an intent to specify. It's also not a one-time setup: application continues as the intent and its structure evolve together.
+- Out of scope: What the intent is for; the intent owner decides that, and this solution begins once there is an intent to specify. It's also not the continued evolution of an intent once ESOI is established, which the solutions it applies carry on.
+- Delegates to: esoi-understanding, esoi-structure, esoi-optimization, esoi-runtime
 - Entry call: `esoi.run("apply-esoi", '.')`
-- Selected implementation: ESOI library applied throughout (`through-the-four-containers`)
+- Selected implementation: ESOI library applied to every part (`through-the-four-containers`)
 - Metric: Application effort, Solution coherence
 - Implemented by: [`implementations/python/esoi/apply_esoi.py`](apply_esoi.py), [`implementations/python/esoi/esoi_selection.json`](esoi_selection.json), [`implementations/python/esoi/optimization/__init__.py`](optimization/__init__.py), [`implementations/python/esoi/optimization/keep_metric_record/__init__.py`](optimization/keep_metric_record/__init__.py), [`implementations/python/esoi/optimization/leaderboard/__init__.py`](optimization/leaderboard/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/__init__.py`](optimization/measurement_harness/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/__init__.py`](optimization/measurement_harness/discriminating_cases/__init__.py), [`implementations/python/esoi/optimization/promote_the_winner/__init__.py`](optimization/promote_the_winner/__init__.py) and 79 more
 
@@ -36,10 +37,10 @@ Convey the intent owner's meaning to all who carry out the intent.
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Intent fidelity. Ensures those who carry out an intent act as its owner would, from the intent specification alone.
+**How it is scored:** Intent fidelity. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## Root structure (`esoi-structure`)
+## Evolvable structure (`esoi-structure`)
 
 Provide every intent a stable foundation that evolves with it.
 
@@ -50,7 +51,7 @@ Provide every intent a stable foundation that evolves with it.
 - Metric: Evolvability, Solution coherence
 - Implemented by: [`implementations/python/esoi/structure/flow.py`](structure/flow.py), [`implementations/python/esoi/structure/interface.py`](structure/interface.py)
 
-### Top implementations of Root structure
+### Top implementations of Evolvable structure
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
@@ -96,33 +97,33 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## One level below
 
 - [ESOI library's optimization tools](optimization/README.md) (sub-intent): Solution implementations continuously improve through a pragmatic balance of measurement and efficient iteration.
-- [ESOI library's runtime tools](runtime/README.md) (sub-intent): Projects continuously use the best implementations without having to change what depends on them.
-- [ESOI library's structure tools](structure/README.md) (sub-intent): A project's structure enables the continuous evolution of interdependent parts to optimize its intent.
-- [ESOI library's understanding tools](understanding/README.md) (sub-intent): Documentation ensures that an intent is optimally carried out.
-- [Keep a Metric Record](optimization/keep_metric_record/README.md) (solution with implementations): Keep the relevant metric's value before and after each piece of work, so the change can be judged later.
-- [Implementation Leaderboard](optimization/leaderboard/README.md) (solution with implementations): Decide from recorded results which implementation is best, or whether they tie.
-- [Measurement Harness](optimization/measurement_harness/README.md) (solution with implementations and parts below it): Run each implementation against its solution's cases through the shipped code, and record each result with its provenance.
-- [Promote the Winner](optimization/promote_the_winner/README.md) (solution with implementations): Switch the selection to the rival that clearly wins on the solution's own metric, with the evidence recorded, or propose it when a person must approve.
-- [When Metrics Are Run](optimization/when_metrics_are_run/README.md) (solution with implementations and parts below it): Decide when each metric is run, in what stages, with what limit, who approves the spend, and when its result stops counting.
-- [Assemble Parts by Name](runtime/assemble_by_name/README.md) (solution with implementations): Build a program's parts from validated names in dependency order, so each part depends on a solution and never on one implementation, and check what each needs from its environment.
-- [Consumer Check](runtime/consumer_check/README.md) (solution with implementations): Let a system built on the library show which library solution each part serves, score its parts on the library's cases by building on the library's metric, and see how far its pins trail.
-- [Implementation Selection](runtime/implementation_selection/README.md) (solution with implementations): Choose which implementation serves a call, by a per-call name, an override, the environment, the lock or the recorded default, and refuse an unknown name by listing the valid choices.
-- [Intent Registry](structure/intent_registry/README.md) (solution with implementations and parts below it): Record every problem, ideal, solution, implementation and metric of a project as linked records that people and checks both read, and that a person can change one field at a time.
-- [Library Adoption](structure/library_adoption/README.md) (solution with implementations): Let a repository refer to a solution that another library's records define, and tell the adopted, the specialized and its own solutions apart, so no job is described twice.
-- [Ownership Map](structure/ownership_map/README.md) (solution with implementations): Assign every file to exactly one component and every component to the solutions it serves, so code with no purpose cannot hide.
-- [Structure Budget](structure/structure_budget/README.md) (solution with implementations): Keep the structure's own cost in view: admit a rule, record or sub-intent only with what it prevents, and prune what stops paying.
-- [Structure Check](structure/structure_check/README.md) (solution with implementations): Run every structural rule on each change and report each finding by rule and path with its next action, quickly enough that nobody skips it.
-- [Structure Quality](structure/structure_quality/README.md) (solution with implementations): Measure how well a project divides its work into solutions and parts, as one balanced number with the worst offenders named, before and after code exists.
-- [ESOI Applied to AI Behaviour](understanding/esoi_for_ai/README.md) (solution with implementations and parts below it): Make an AI agent act by the evolvable-structure principles when designing, building, writing and advising.
-- [Local ESOI Index](understanding/local_application_index/README.md) (solution with implementations): Find which projects ESOI is applied to, how they relate and where to look first in each.
-- [Readable Records](understanding/readable_records/README.md) (solution with implementations): Give every intent folder a page, made from its records, that says at a glance what the intent is and how its parts fit, and a page of the whole records that a person reads, follows links through and edits.
-- [Remote Copy Sync](understanding/remote_copy_sync/README.md) (solution with implementations): Keep the records of one intent in step, both ways, with a copy that people edit in another system.
-- [Review Tracker](understanding/review_tracker/README.md) (solution with implementations): Put the whole intent network and its current results in front of a reviewer, and carry their edits back to the records.
-- [Solution Consideration](understanding/solution_consideration/README.md) (solution with implementations): Give each relevant solution its own consideration, with a prompt formed from the records it connects to, for any pass of AI that judges work against it.
-- [Solution Relevance](understanding/solution_relevance/README.md) (solution with implementations): Name, for any change, candidate or request, the solutions that need their own consideration, so none is skipped.
-- [Spec Search](understanding/spec_search/README.md) (solution with implementations): Find the records, standards and product items that a request concerns, cheapest first, each with the records it links to.
-- [Specification Writing](understanding/specification_writing/README.md) (solution with implementations): Help any writer of specifications, an AI above all, say exactly what the owner means, briefly, so a reader can act on it alone.
-- [The Standard](understanding/the_standard/README.md) (solution with implementations and parts below it): Teach anyone, person or AI, how a solution is shaped and how a project adopts it, with explanation and fill-in templates that need no code.
+- [ESOI library's runtime tools](runtime/README.md) (sub-intent): Everything that depends on a solution uses its best implementation without changing.
+- [ESOI library's structure tools](structure/README.md) (sub-intent): An intent's structure keeps the benefit of everything built on it as the intent changes.
+- [ESOI library's understanding tools](understanding/README.md) (sub-intent): An intent is understood as its owner means it by everyone who carries it out.
+- [Measured improvement](optimization/keep_metric_record/README.md) (solution with implementations): Direct each piece of work to its solution's next priority, and show what it changed.
+- [Cascading comparison](optimization/leaderboard/README.md) (solution with implementations): Determine the best implementation of each solution by its metric.
+- [Real measurement](optimization/measurement_harness/README.md) (solution with implementations and parts below it): Measure every implementation as it is truly used.
+- [Automatic promotion](optimization/promote_the_winner/README.md) (solution with implementations): Put the best implementation of each solution into use for all who depend on it.
+- [Measurement policy](optimization/when_metrics_are_run/README.md) (solution with implementations and parts below it): Spend measurement only where what it teaches is worth its cost.
+- [Assembly by interface](runtime/assemble_by_name/README.md) (solution with implementations): Compose any system from parts that depend only on each other's interfaces.
+- [Dependent verification](runtime/consumer_check/README.md) (solution with implementations): Keep every system built on another's solutions sound and current with them.
+- [Contextual selection](runtime/implementation_selection/README.md) (solution with implementations): Serve every use of a solution with the implementation that is best for its context.
+- [Intent Registry](structure/intent_registry/README.md) (solution with implementations and parts below it): Hold an intent's specifications as one source of truth for all who work on it.
+- [Library Adoption](structure/library_adoption/README.md) (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.
+- [Ownership Map](structure/ownership_map/README.md) (solution with implementations): Give every part of what is built a known purpose.
+- [Structure Budget](structure/structure_budget/README.md) (solution with implementations): Keep a structure worth more than it costs those who contribute to it.
+- [Structure Check](structure/structure_check/README.md) (solution with implementations): Keep a structure true to its own rules as it changes.
+- [Structure Quality](structure/structure_quality/README.md) (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
+- [ESOI applied to AI behaviour](understanding/esoi_for_ai/README.md) (solution with implementations and parts below it): Ensure AI acts by ESOI's principles in its own work.
+- [Local ESOI Index](understanding/local_application_index/README.md) (solution with implementations): Orient those who carry out intents to where each intent is specified.
+- [Readable Specifications](understanding/readable_records/README.md) (solution with implementations): Display an intent specification for people to understand at a glance and correct in place.
+- [Remote Copy Sync](understanding/remote_copy_sync/README.md) (solution with implementations): Let people correct an intent specification in the system where they already work.
+- [Review Tracker](understanding/review_tracker/README.md) (solution with implementations): Give an intent owner the whole intent and its latest results to review in one place.
+- [Solution consideration](understanding/solution_consideration/README.md) (solution with implementations): Inform every judgement about a solution with what that solution has already learned.
+- [Solution relevance](understanding/solution_relevance/README.md) (solution with implementations): Identify every solution a change, proposal or request concerns.
+- [Spec Search](understanding/spec_search/README.md) (solution with implementations): Bring each reader the specifications that bear on their task.
+- [Specification writing](understanding/specification_writing/README.md) (solution with implementations): Represent the intent owner's meaning exactly in every specification.
+- [Framework guidance](understanding/the_standard/README.md) (solution with implementations and parts below it): Enable anyone to apply ESOI without its author.
 
 ## Diagram
 
@@ -132,51 +133,53 @@ An arrow runs from the solution that provides to the solution that builds on it;
 flowchart LR
     s0["Framework application<br/><i>apply-esoi</i>"]
     s1["Pragmatic understanding<br/><i>esoi-understanding</i>"]
-    s2["Root structure<br/><i>esoi-structure</i>"]
+    s2["Evolvable structure<br/><i>esoi-structure</i>"]
     s3["Pragmatic optimization<br/><i>esoi-optimization</i>"]
     s4["Adaptable operation<br/><i>esoi-runtime</i>"]
-    s1 -->|"The intent as its owner means it, understood by all who carry it out"| s0
-    s2 -->|"A consistent structure in which the intent and what is built from it evolve"| s0
+    s1 -->|"The intent specification, understood as its owner means it"| s0
+    s2 -->|"A network in which every specification and everything implemented has its place"| s0
     s3 -->|"The optimal fulfilling of the intent"| s0
-    s4 -->|"Each improvement in use by all who depend on the solution"| s0
+    s4 -->|"The selected implementation in use by all who depend on the solution"| s0
 ```
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Documentation applied by hand | `apply-esoi:documents-only` | The intent owner, or an AI on their behalf, specifies the intent by filling in ESOI's specification templates as its documentation guides, and applies understanding, structure, optimization and operation as practices. Specifications are kept wherever the intent already keeps its writing, and metrics are judged and recorded by whoever does the work. Nothing is installed. | [`apply_esoi.py`](apply_esoi.py) |  |
-| ESOI library applied throughout | `apply-esoi:through-the-four-containers` | The intent is specified from the same documentation and specification templates, and the open-source ESOI library carries out what can be automated in each part of the framework. It displays and searches specifications, verifies that they stay connected to each other and to what is built, runs metrics by their cascading tiers, selects the best implementation, and serves that selection wherever the solution is used. The documentation carries what a person decides; the library carries what can be verified and repeated. | [`apply_esoi.py`](apply_esoi.py) | selected |
+| Documentation applied by hand | `apply-esoi:documents-only` | The intent owner, or an AI on their behalf, specifies the intent by filling in ESOI's specification templates as its documentation guides. The same documentation guides how to structure the intent, compare alternatives and put the best into use, each done by hand. Specifications are kept wherever the intent already keeps its writing, and metrics are judged and recorded by whoever does the work. Nothing is installed. | [`apply_esoi.py`](apply_esoi.py) |  |
+| ESOI library applied to every part | `apply-esoi:through-the-four-containers` | The intent is specified from the same documentation and specification templates, and the open-source ESOI library carries out what can be automated in each part of the framework. It displays and searches specifications, verifies that they stay connected to each other and to what is built, runs metrics by their cascading tiers, selects the best implementation, and serves that selection wherever the solution is used. The documentation carries what a person decides; the library carries what can be verified and repeated. | [`apply_esoi.py`](apply_esoi.py) | selected |
 
 ## Metrics
 
 - Application effort (`metric-adoption-effort`): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own effort as possible.
-- Intent fidelity (`metric-intent-fidelity`): Ensures those who carry out an intent act as its owner would, from the intent specification alone.
+- Intent fidelity (`metric-intent-fidelity`): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 - Evolvability (`metric-evolvability`): Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
 - Intent owner value efficiency (`metric-intent-owner-value-efficiency`): Ensures an intent owner's contributions fulfill as much of their intent as possible through ESOI's structure.
 - Contribution reach (`metric-contribution-reach`): Ensures an improvement to a solution benefits all who depend on it, without them changing.
-- Solution coherence (`metric-solution-coherence`): Ensures the solutions of every intent are explained as one coherent whole that matches how they truly connect.
+- Solution coherence (`metric-solution-coherence`): Ensures a reader of an intent understands how its solutions fit together, as they truly connect.
 
 ## Problems
 
 - Intent lost in translation (`prob-intent-lost-between-person-and-code`): An intention loses useful context each time it is translated: from consciousness into words, from words into the understanding of those who carry it out, and from their understanding into what is built.
-- Structure reinvented (`prob-structure-reinvented`): Each system and intent designs its own way to hold its purpose and judge its work, so what is learned in one does not carry to another.
+- Structure reinvented (`prob-structure-reinvented`): Those who pursue an intent design a structure for it anew or go without one, because establishing structure appears to cost more than the task at hand justifies.
+- Short-lived work (`prob-work-does-not-last`): What is built to finish the task at hand serves only that task, so when the purpose changes it is rebuilt, and effort does not accumulate into progress over time.
 - Best alternative unknown (`prob-best-alternative-unknown`): There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives.
-- Contributions stay local (`prob-switching-means-editing-code`): A contribution benefits only the place where it was made, while others who could benefit must each discover it and change what they do.
+- Contributions stay local (`prob-switching-means-editing-code`): An improvement to a solution benefits only those who notice it and change what they do, so most who depend on the solution go without it.
 - Progress waits on people (`prob-progress-waits-on-people`): Progress stops when no person is attending to it, because knowing what to improve next and whether a change is better depends on a person's instruction and review.
 - Duplicate solution (`prob-duplicate-solution`): A new solution is added that duplicates an existing one.
-- Existing solution unused (`prob-existing-solution-unused`): The benefits of an existing solution are not leveraged where it could serve, such as where its purpose partially overlaps a need.
-- Dependents unaware of change (`prob-dependents-unaware-of-change`): A solution's definition or implementation changes, and the solutions that need to change as a result are not known.
-- Solution misused (`prob-solution-misused`): A solution is used for a use case it should not be used for.
+- Existing solution unused (`prob-existing-solution-unused`): The benefits of an existing solution are not leveraged, such as when its purpose partially overlaps a need.
+- Dependents unaware of change (`prob-dependents-unaware-of-change`): Something changes, and the solutions that need to change their definition or implementation as a result are not known.
+- Solution misused (`prob-solution-misused`): A solution is applied to a case it was not meant for.
 
 ## Ideals
 
 - Understood intent (`ideal-explicit-intent`): An intention is fulfilled only to the degree that it is understood by those who carry it out. Understanding is pragmatic when it is precise, efficient and clear together.
-- Consistent structure (`ideal-adoptable-structure`): A consistent structure, applied across systems and contexts, is a source of truth through which what is learned in one place benefits every other. A structure serves longest when it balances what is stable with what is changeable for its purpose.
+- Ready foundation (`ideal-adoptable-structure`): A structure that is already there when an intention forms lets effort go to the intention itself. Because it is the same structure under every intent, it brings what was learned under the others.
+- Lasting progress (`ideal-lasting-progress`): Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
 - Optimized human value (`ideal-review-by-metric`): An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
-- Scaled impact (`ideal-effortless-substitution`): The impact of a contribution is the sum of all that benefits from it. Where solutions depend on each other's interfaces and not on how each is carried out, one contribution benefits all who depend on it.
-- Self-evolving structure (`ideal-self-evolving-structure`): A structure that makes clear how it can improve, and what its next highest priority improvement is, continues to progress without waiting for instruction. Progress over time comes from iterating on the same things.
-- Leveraged structure (`ideal-declared-once`): What already exists is the most valuable material for what comes next, when it is known where it is useful and where it is not. Effort that builds on existing structure compounds, effort that duplicates it divides, and what is built upon stays sound while those who depend on it are aware of its changes.
+- Scaled impact (`ideal-effortless-substitution`): The impact of a contribution is the sum of all that benefits from it. A contribution made once, where many depend on it, can benefit them all.
+- Self-sustaining progress (`ideal-self-evolving-structure`): Progress that knows its own next step does not wait. Where it is clear how to improve and what the next highest priority improvement is, progress continues without further instruction.
+- Leveraged structure (`ideal-declared-once`): What already exists is often worth more than what could be built anew, wherever its advantages outweigh its disadvantages for the purpose. Effort that builds on existing structure compounds, and effort that duplicates it divides.
 
 ## Where to go next
 

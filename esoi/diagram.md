@@ -2,7 +2,7 @@ These are ESOI records rendered as a diagram (evolvable structure that optimizes
 
 # Solution diagram: Evolvable Structure that Optimizes Intent (ESOI)
 
-Framework application is how a design framework becomes the root of a particular intent, and it accomplishes the vision by applying four solutions as one. Framework application first gives all who carry out the intent the meaning its owner holds, through Pragmatic understanding, so that human intentions are operationalized as they were meant. It then gives what is understood a consistent and lasting form through Root structure, in which everything built has a purpose and the next improvement is clear without instruction. It scales the value of each contribution through Pragmatic optimization, where one authoritative metric per solution determines the best implementation. It scales the impact of each contribution through Adaptable operation, which delivers that best implementation to all who depend on a solution without them changing. Each of the four returns what it provides to the application of the framework, where an intent owner experiences them as one design that continues to progress with little of their input.
+Framework application establishes the framework as the root of an intent by applying the other four solutions, and it is the one place where they meet. Framework application begins by handing the intent, in its owner's words, to Pragmatic understanding, which returns an intent specification that others can act on as the owner would. It places that specification in Evolvable structure, which returns a network where everything implemented has a purpose and the next priority is clear. It then learns from Pragmatic optimization which implementation of each solution is best by that solution's authoritative metric, which raises the value of each contribution. It gives that selection to Adaptable operation, which puts it to use for all who depend on the solution and so extends the reach of each contribution. Value and reach together are the impact that the vision scales, and because the next priority and the measure of better are both specified, an intent owner sees the whole continue to progress with little of their input.
 
 An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.
 
@@ -10,11 +10,11 @@ An arrow runs from the solution that provides to the solution that builds on it;
 flowchart LR
     s0["Framework application<br/><i>apply-esoi</i>"]
     s1["Pragmatic understanding<br/><i>esoi-understanding</i>"]
-    s2["Root structure<br/><i>esoi-structure</i>"]
+    s2["Evolvable structure<br/><i>esoi-structure</i>"]
     s3["Pragmatic optimization<br/><i>esoi-optimization</i>"]
     s4["Adaptable operation<br/><i>esoi-runtime</i>"]
-    s1 -->|"The intent as its owner means it, understood by all who carry it out"| s0
-    s2 -->|"A consistent structure in which the intent and what is built from it evolve"| s0
+    s1 -->|"The intent specification, understood as its owner means it"| s0
+    s2 -->|"A network in which every specification and everything implemented has its place"| s0
     s3 -->|"The optimal fulfilling of the intent"| s0
-    s4 -->|"Each improvement in use by all who depend on the solution"| s0
+    s4 -->|"The selected implementation in use by all who depend on the solution"| s0
 ```
