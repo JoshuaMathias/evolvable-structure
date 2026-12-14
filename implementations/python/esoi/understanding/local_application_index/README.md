@@ -1,6 +1,6 @@
 # Local ESOI Index
 
-**Purpose:** Find which projects ESOI is applied to, how they relate and where to look first in each.
+**Purpose:** Orient those who carry out intents to where each intent is specified.
 
 Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Local ESOI Index
 
@@ -8,11 +8,11 @@ Part of [ESOI library's understanding tools](../README.md)
 
 ## Local ESOI Index (`local-application-index`)
 
-- Out of scope: Anything about a project beyond a pointer and its relations; which records inside a project bear on a request.
+- Out of scope: What a system's specification says, or which of its specifications bear on a task; this solution only points to where understanding begins.
 - Delegates to: spec-search
 - Entry call: `esoi.run("local-application-index", '.')`
 - Selected implementation: Index folder in the user's home (`live_index`)
-- Metric: Local index lookup cases
+- Metric: Orientation accuracy
 - Implemented by: [`implementations/python/esoi/understanding/local_application_index/interface.py`](interface.py), [`implementations/python/esoi/understanding/local_application_index/projects.py`](projects.py), [`implementations/python/evaluation/components/index_projects/__init__.py`](../../../evaluation/components/index_projects/__init__.py), [`implementations/python/evaluation/components/index_projects/broken/__init__.py`](../../../evaluation/components/index_projects/broken/__init__.py), [`implementations/python/evaluation/components/index_projects/broken/guess_by_folder.py`](../../../evaluation/components/index_projects/broken/guess_by_folder.py), [`implementations/python/evaluation/components/index_projects/cases.json`](../../../evaluation/components/index_projects/cases.json), [`implementations/python/evaluation/components/index_projects/impls/__init__.py`](../../../evaluation/components/index_projects/impls/__init__.py), [`implementations/python/evaluation/components/index_projects/impls/live_index.py`](../../../evaluation/components/index_projects/impls/live_index.py) and 4 more
 
 ### Top implementations of Local ESOI Index
@@ -20,31 +20,31 @@ Part of [ESOI library's understanding tools](../README.md)
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
 | 1 | Index folder in the user's home (`live_index`) | 100% (10 of 10 cases) | free | selected |
-| 2 | Routing rows in the skill's index (`skill_rows`) | 60% (6 of 10 cases) | free |  |
-| 3 | Each project's own records only (`records_only`) | 30% (3 of 10 cases) | free |  |
+| 2 | Routing written into the guidance (`skill_rows`) | 60% (6 of 10 cases) | free |  |
+| 3 | Each system's own specifications only (`records_only`) | 30% (3 of 10 cases) | free |  |
 
-**How it is scored:** Local index lookup cases. Measures whether a lookup finds the project, its first file and its relations for a world of projects the guidance never named.
+**How it is scored:** Orientation accuracy. Ensures those beginning work are pointed to where an intent is specified and how its system relates to others, including for systems that general guidance never named.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Index folder in the user's home | `local-application-index:live_index` | A folder named by an environment variable, else a hidden folder in the home directory, holding one row per project and an index page generated from the rows between markers. | [`interface.py`](interface.py) | selected |
-| Routing rows in the skill's index | `local-application-index:skill_rows` | Rows written into the skill's own index that say, for named projects, where to start and what they use. | [`skill_rows.py`](../../../evaluation/components/index_projects/impls/skill_rows.py) |  |
-| Each project's own records only | `local-application-index:records_only` | From a path, climb to the nearest configuration and read that project's own records. | [`records_only.py`](../../../evaluation/components/index_projects/impls/records_only.py) |  |
+| Index folder in the user's home | `local-application-index:live_index` | A folder found by convention in the user's home, or where an environment variable says, holds one row for each system: where it is, the first file to read, where its specifications are and how it relates to others. A page for reading is generated from the rows, and the person's own notes on that page are kept apart from the generated part. A system kept online is listed like any other. | [`interface.py`](interface.py) | selected |
+| Routing written into the guidance | `local-application-index:skill_rows` | The guidance that teaches the framework names particular systems itself: where each starts and what each uses. | [`skill_rows.py`](../../../evaluation/components/index_projects/impls/skill_rows.py) |  |
+| Each system's own specifications only | `local-application-index:records_only` | From any place, the nearest configuration above it is found and that system's own specifications are read. Nothing is kept beyond what each system already holds. | [`records_only.py`](../../../evaluation/components/index_projects/impls/records_only.py) |  |
 
 ## Metrics
 
-- Local index lookup cases (`metric-local-index-lookup`): Measures whether a lookup finds the project, its first file and its relations for a world of projects the guidance never named. (leader `live_index`, 10 of 10 cases)
+- Orientation accuracy (`metric-local-index-lookup`): Ensures those beginning work are pointed to where an intent is specified and how its system relates to others, including for systems that general guidance never named. (leader `live_index`, 10 of 10 cases)
 
 ## Problems
 
-- Applied structure is rediscovered (`prob-applied-structure-is-rediscovered`): Where ESOI is already applied, how those projects relate and where to look in each is rediscovered in every session.
+- Applied structure rediscovered (`prob-applied-structure-is-rediscovered`): Which systems already hold an intent specification, where each begins and how they relate is rediscovered each time work starts, because it is known only to those who were there before.
 
 ## Ideals
 
-- Found structure (`ideal-found-structure`): Structure that already exists is found and reused instead of rediscovered.
+- Found structure (`ideal-found-structure`): Structure that already exists can serve only where it is known to exist. Awareness of where each intent is specified, and of how intents relate, is particular to each person's work, and it turns what exists into the place where work begins.
 
 ## Where to go next
 
