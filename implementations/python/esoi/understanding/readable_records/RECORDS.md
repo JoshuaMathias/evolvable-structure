@@ -8,50 +8,52 @@
 
 ### prob-records-unreadable-at-a-glance
 
-<!-- esoi-base: name=34f6bd5d description=b7846c6c who_has_it=2e7bb239 significance=269fe628 impediment=16af68b9 workarounds=826be188 solution_ids=2b26ad7d ideal_ids=a138da57 parent_problem_ids=1e2748a9 -->
+<!-- esoi-base: name=e8052eb8 description=887819f8 who_has_it=45253abb significance=3e431e10 impediment=7b33d415 constraints=602fd3f6 workarounds=95796be1 solution_ids=2b26ad7d ideal_ids=a138da57 parent_problem_ids=4013cee1 -->
 
-**Name**: Records unreadable at a glance
+**Name**: Specifications unreadable at a glance
 
-**Description**: An intent's folder of CSV files states it completely, but a person clicking into it cannot tell at a glance what the intent is for, how its solutions fit or where to go next: that takes opening several files and following ids between them.
+**Description**: An intent specification complete enough to be a source of truth isn't readable at a glance: what the intent is, how its solutions fit together and where to go next are spread across many specifications and the connections between them.
 
-**Who has it**: Newcomers, reviewers and AI agents who open an intent's folder or click through the folders of a repository that applies ESOI.
+**Who has it**: Intent owners, and those who come to an intent for the first time or review it.
 
-**Significance**: Records that take several files and many ids to read are reviewed less often, so mistakes in them last longer, and hand-written summaries beside them repeat the records and drift from them.
+**Significance**: On one extreme, the specification goes unread, so its faults last and work proceeds without it; on the other extreme, a summary written beside it reads easily and drifts from what is specified, and its readers are confidently misled.
 
-**Impediment**: A readable page has to agree with the records at all times, so it cannot be kept by hand; the records can be long (one repository holds hundreds of rows in one intent) and in an order that differs from what a reader needs first; a page that summarizes must not hide a record; and a person's own prose about the network is theirs and has to stay.
+**Impediment**: The form that keeps a specification exact, complete and connected differs from the order in which a reader comes to understand, and any second account kept for readers must change whenever the specification does.
 
-**Workarounds**: A README per folder written by hand; a page that lists the record tables in file order; a separate diagram page; spreadsheets for review; generated indexes of components.
+**Constraints**: Say only what the specifications say, at all times. Give first what a reader needs first, and keep the whole available to one who reads on. Keep a person's own words as theirs. Stay current without a person's effort.
+
+**Workarounds**: Summaries written by hand, diagrams drawn apart from the specification, walkthroughs by those who know the intent, and reading everything.
 
 **Solution ids**:
-- [readable-records](#readable-records) (Readable Records)
+- [readable-records](#readable-records) (Readable Specifications)
 
 **Ideal ids**:
 - [ideal-glanceable-intent](#ideal-glanceable-intent) (Glanceable intent)
 
 **Parent problem ids**:
-- [prob-review-needs-implementations](../review_tracker/RECORDS.md#prob-review-needs-implementations) (Review needs implementations)
+- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Ideals
 
 ### ideal-glanceable-intent
 
-<!-- esoi-base: name=64a929d7 principle=cac04887 state_description=f231afc3 hints_of_measurement=0bcb2810 problem_ids=705835ca solution_ids=2b26ad7d parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=64a929d7 principle=46cd7811 state_description=638402d8 hints_of_measurement=70e9fd6b problem_ids=705835ca solution_ids=2b26ad7d parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Glanceable intent
 
-**Principle**: Anyone clicking into an intent folder sees on the first screen what the intent is, how its solutions fit together and where to go next.
+**Principle**: Understanding begins at a glance: a reader who sees at once what an intent is, how its solutions fit together and where to go next reads on with purpose. What is seen at a glance is trusted only when it can't differ from what is specified.
 
-**State description**: A person who clicks into any intent folder knows within the first screen what the intent is for, how its solutions fit together and which folder or file to open next, without opening a record file. Everything they read agrees with the records, and nothing in the records is hidden from someone who reads on.
+**State description**: I step into the entrance hall of a large building I've never visited. On the wall facing the door is a single plan: the name of the place, one line saying what it is for, and a drawing of its wings with the passages between them. Within a breath I know where I am and which wing I want. Each wing on the plan is a door I can walk through, and inside I find the same kind of plan for that wing. Once, doubting the plan, I walk a corridor to check it, and the room is where the plan said. Returning, I notice the plan was never painted on the wall. It is a window, and I have been looking at the building itself.
 
-**Hints of measurement**: Every intent folder's page passes the first-screen, solution-row, link, finished-text, determinism and size checks; a person comparing the layouts side by side opens the selected one first.
+**Hints of measurement**: The share of first-time readers who can say what an intent is, how its solutions fit together and where to go next after one screen approaches one, while differences between what a page says and what is specified stay at none.
 
 **Problem ids**:
-- [prob-records-unreadable-at-a-glance](#prob-records-unreadable-at-a-glance) (Records unreadable at a glance)
+- [prob-records-unreadable-at-a-glance](#prob-records-unreadable-at-a-glance) (Specifications unreadable at a glance)
 
 **Solution ids**:
-- [readable-records](#readable-records) (Readable Records)
+- [readable-records](#readable-records) (Readable Specifications)
 
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
@@ -60,66 +62,73 @@
 
 ### readable-records
 
-<!-- esoi-base: name=f6a4336d description=ecdc697b purpose=d331cf4e approach=d3f7fa5d out_of_scope=f5858be8 measures_of_success=270c7438 milestones=f7ce68d5 knowledge=2ec6c1ed parameters=903ea500 inputs=a7763eee outputs=1c8350e6 effects=88908c0a usage_notes=556c1ad0 problem_ids=7ccd33af ideal_ids=68593d88 metric_ids=6cfe277e interface_name=6675f667 implementations=c71faa5c selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=ea8b5c0f change_driver=59e094f3 -->
+<!-- esoi-base: name=ce91f6b2 description=ed1bf2ec purpose=5a17adf9 approach=7a88d05d application_question=71a0931d out_of_scope=4f68cd59 measures_of_success=8019a33d milestones=b40fd5ab knowledge=57549888 parameters=903ea500 inputs=76015d34 outputs=24446efa effects=4bf9f074 usage_notes=cf412845 problem_ids=7ccd33af ideal_ids=68593d88 metric_ids=6cfe277e interface_name=6675f667 implementations=c71faa5c selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=ea8b5c0f change_driver=59e094f3 ideal_ids_limitations=9979815b -->
 
-> Chosen now: [At a glance, full record below](#readable-recordsat_a_glance) (it leads the metric, 2 of 4 cases).
+> Chosen now: [At a glance, full specification below](#readable-recordsat_a_glance) (it leads the metric, 2 of 4 cases).
 
-**Name**: Readable Records
+**Name**: Readable Specifications
 
-**Description**: Gives every intent folder a page that cannot disagree with its records, because the page is made from them.
+**Description**: A specification serves understanding only when people read it, and it stays true only when its owner can correct it. Every intent is displayed as pages generated from its specifications, so a page can't say anything the specifications don't. A reader sees first what an intent is, how its solutions fit together and where to go next, and each connection between specifications is a link, so understanding proceeds from a glance to whatever depth the task needs. The same pages are where a person corrects a field: the correction is written back to the specification, changes only that field, and is kept beside any change made elsewhere in the meantime. A page that no longer matches its specifications, or holds a correction not yet applied, is reported.
 
-**Purpose**: Give every intent folder a page, made from its records, that says at a glance what the intent is and how its parts fit, and a page of the whole records that a person reads, follows links through and edits.
+**Purpose**: Display an intent specification for people to understand at a glance and correct in place.
 
-**Approach**: Generate the pages from the records, report any page that no longer matches them, and write a person's edits on a page back to the records.
+**Approach**: Generate pages from the specifications that give a reader first what they need first, write a person's corrections on a page back to the specifications, and report any page that differs from them.
 
-**Out of scope**: Holding records.
+**Application question**: How is your intent specification displayed for people to read and correct?
 
-**Measures of success**: The page states the intent and lists every record by id, and the check reports a page that no longer matches its records. Standing conditions: Opening a folder tells a reader what the intent is for, and the page cannot disagree with the records.
+**Out of scope**: Holding the specifications; a page is a view, and the source of truth stays where tools read it. It's also not what a person writes about the intent in their own words, which stays theirs.
+
+**Measures of success**: The rate at which first-time readers understand an intent from its page at a glance, with every page saying only what is specified.
 
 **Milestones**:
-1. README fidelity: the generated page equals what the records say, and a page that no longer matches is reported. [met: 2026-10-26]
-2. Record editability: a person edits a field on a records page and it reaches the records alone, a change to the records never overwrites an unapplied edit, and the focused page tests pass.
+1. Every generated page says what its specifications say, and a page made to differ is reported, in every case tested. [met: 2026-10-26]
+2. The selected page gives what a reader needs within the first screen for every intent measured, where the best available baselines do so for none.
+3. A correction made on a page reaches its specification alone for every kind of change tested, and a change made elsewhere in the meantime is never overwritten.
+4. For all of 5 simulated first-time readers, each shown one screen of a different intent, what the intent is, how its solutions fit together and where to go next are answered correctly more often from the selected page than from the best available baseline.
+5. All of 3 people reading intents that are not their own indicate the same, and each corrects a field on a page at the first attempt.
 
 **Knowledge**:
-- Generated indexes of components. *(best guess; the solution's knowledge field of readable-records, migrated 2026-11-08)* <!-- k-readable-records-1 -->
-- README conventions. *(best guess; the solution's knowledge field of readable-records, migrated 2026-11-08)* <!-- k-readable-records-2 -->
-- the intent specification in the author's skill. *(best guess; the solution's knowledge field of readable-records, migrated 2026-11-08)* <!-- k-readable-records-3 -->
+- A view generated from its source can't drift from it, where one kept by hand does, so pages are generated and only their fields are edited. *(perspective; One authoritative representation of every piece of knowledge: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-readable-records-1 -->
+- Readers scan and decide within the first screen whether to read on, so a page gives first what matters most. *(evidence; Nielsen, How Users Read on the Web, 1997)* <!-- k-readable-records-2 -->
+- An intent's vision statement, solution coherence and solution diagram say what it is and how its solutions fit together, so a page opens with them. *(assumption; Chosen by the author; the Intent template in the skill)* <!-- k-readable-records-3 -->
+- Comparing each side with what both last held tells a person's edit from a change made elsewhere, so neither overwrites the other. *(theory; Three-way merge: Khanna, Kunal and Pierce, A Formal Investigation of Diff3, 2007)* <!-- k-readable-records-4 -->
 
 **Parameters**: None.
 
-**Inputs**: The records of one intent.
+**Inputs**: The specifications of one intent, and a person's edits on its pages.
 
-**Outputs**: A README.md in the intent's folder.
+**Outputs**: An overview page and a page of every specification, in each folder that holds specifications.
 
-**Effects**: Writes README.md in each intent folder when the docs are regenerated.
+**Effects**: Writes the pages when they are generated, and writes a person's edits on a page into the specifications when they are applied.
 
-**Usage notes**: Run `esoi check --write-docs` after editing records; edit the CSV files, never a README; edit the fields on a RECORDS.md page and run `esoi records apply`.
+**Usage notes**: Run `esoi check --write-docs` after specifications change. To correct a field, edit it on a RECORDS.md page and run `esoi records apply`; a README.md is generated and never edited.
 
 **Problem ids**:
-- [prob-records-unreadable-at-a-glance](#prob-records-unreadable-at-a-glance) (Records unreadable at a glance)
-- [prob-record-hand-editing-is-hard](../../structure/intent_registry/RECORDS.md#prob-record-hand-editing-is-hard) (Editing one record by hand is hard)
+- [prob-records-unreadable-at-a-glance](#prob-records-unreadable-at-a-glance) (Specifications unreadable at a glance)
+- [prob-record-hand-editing-is-hard](../../structure/intent_registry/RECORDS.md#prob-record-hand-editing-is-hard) (Correction out of reach)
 
 **Ideal ids**:
 - [ideal-glanceable-intent](#ideal-glanceable-intent) (Glanceable intent)
-- [ideal-records-edited-where-people-work](../../structure/intent_registry/RECORDS.md#ideal-records-edited-where-people-work) (Records edited where people work)
+- [ideal-records-edited-where-people-work](../../structure/intent_registry/RECORDS.md#ideal-records-edited-where-people-work) (Effortless correction)
+  - **Limitations**: The authoritative metric measures reading at a glance; correcting on a page is measured by Specification editability.
 
 **Metric ids**:
-- [metric-readme-glanceability](#metric-readme-glanceability) (README glanceability)
-- [metric-readme-fidelity](#metric-readme-fidelity) (README fidelity)
-- [metric-record-editability](../../structure/intent_registry/RECORDS.md#metric-record-editability) (Record editability)
+- [metric-readme-glanceability](#metric-readme-glanceability) (Understanding at a glance)
+- [metric-readme-fidelity](#metric-readme-fidelity) (Page fidelity)
+- [metric-record-editability](../../structure/intent_registry/RECORDS.md#metric-record-editability) (Specification editability)
 
 **Interface name**: ReadableRecording
 
 **Implementations**:
-- [full_page](#readable-recordsfull_page) (Record tables only)
-- [at_a_glance](#readable-recordsat_a_glance) (At a glance, full record below)
+- [full_page](#readable-recordsfull_page) (Specification tables only)
+- [at_a_glance](#readable-recordsat_a_glance) (At a glance, full specification below)
 - [links_page](#readable-recordslinks_page) (Compact page of links)
-- [hand-written-readme](#readable-recordshand-written-readme) (README written by hand)
-- [records_page](#readable-recordsrecords_page) (Editable records page per folder)
+- [hand-written-readme](#readable-recordshand-written-readme) (Page written by hand)
+- [records_page](#readable-recordsrecords_page) (Editable specification page per folder)
 
-**Selected**: [at_a_glance](#readable-recordsat_a_glance) (At a glance, full record below)
+**Selected**: [at_a_glance](#readable-recordsat_a_glance) (At a glance, full specification below)
 
-**Authoritative metric id**: [metric-readme-glanceability](#metric-readme-glanceability) (README glanceability)
+**Authoritative metric id**: [metric-readme-glanceability](#metric-readme-glanceability) (Understanding at a glance)
 
 **Delegates to**:
 - [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
@@ -129,23 +138,23 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### readable-records:full_page
 
-<!-- esoi-base: solution_id=2b26ad7d name=d6bfcd40 description=f7673b16 advantages=674286ee disadvantages=2814567c artifacts=eac854ad -->
+<!-- esoi-base: solution_id=2b26ad7d name=07d3b3d9 description=aee878b5 advantages=2d9d9e9a disadvantages=113c1154 artifacts=eac854ad -->
 
-**Solution id**: [readable-records](#readable-records) (Readable Records)
+**Solution id**: [readable-records](#readable-records) (Readable Specifications)
 
-**Name**: Record tables only
+**Name**: Specification tables only
 
-**Description**: A page is written into every intent folder from its records: what the intent is, how its solutions fit together in one paragraph, then its problems, ideals, solutions, implementations and metrics by id, in file order. The check reports a page that differs from what the records generate.
+**Description**: A page in every intent folder holds what the intent is, one paragraph on how its solutions fit together, and then every problem, ideal, solution, implementation and metric by id, in the order they are kept.
 
-**Advantages**: Complete and cannot disagree with the records; one command regenerates it. Not selected: it passes none of the 4 intent folders on the glance checks, because the record comes before anything that says what the intent is.
+**Advantages**: Nothing is left out and nothing is summarized, so the page can't mislead by omission, and it is the simplest to generate.
 
-**Disadvantages**: A reader meets the whole record before learning what the intent is; it shows no diagram, no entry calls and no links to sub-intents, the parent or the repository.
+**Disadvantages**: A reader meets the whole specification before learning what the intent is. There's no diagram, and nothing shows where to go next.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/readable_records/interface.py::FullPageReadme](interface.py)
@@ -154,17 +163,17 @@
 
 ### readable-records:at_a_glance
 
-<!-- esoi-base: solution_id=2b26ad7d name=859422e6 description=32bfd38c advantages=8c604b15 disadvantages=78cbc81c artifacts=44b73fa1 -->
+<!-- esoi-base: solution_id=2b26ad7d name=7153f4b2 description=89685fd8 advantages=8217c3a0 disadvantages=2529e12c artifacts=44b73fa1 -->
 
-**Solution id**: [readable-records](#readable-records) (Readable Records)
+**Solution id**: [readable-records](#readable-records) (Readable Specifications)
 
-**Name**: At a glance, full record below
+**Name**: At a glance, full specification below
 
-**Description**: The page opens with the name, vision statement and opportunities, the paragraph on how the solutions fit, the solution diagram inline, a table of each solution's one-line entry call and selected implementation, problems and ideals in a line each, metrics with their current leader and links to the sub-intents, the parent intent and the repository's top README. A divider follows, and below it the full record tables.
+**Description**: The page opens with the intent's name, vision statement and opportunities, the paragraph on how its solutions fit together, and their diagram. Then come each solution with how it is called and its selected implementation, the problems and ideals in a line each, the metrics with their current leader, and links to the sub-intents, the parent intent and the top of the repository. Below a divider, every specification follows in full.
 
-**Advantages**: A reader learns what the intent is, how it fits and where to go next on the first screen; the diagram and the entry calls come from the records and the code, so nothing is hand-kept. Selected because: it passes all 4 intent folders on the glance checks where the record tables alone and the compact page pass none (a best guess on 4 folders, not yet significant).
+**Advantages**: A reader learns what the intent is, how it fits together and where to go next within the first screen, and loses nothing by reading on. Everything shown comes from the specifications and the code, so nothing is kept by hand.
 
-**Disadvantages**: Longer than the record tables alone, because the summary repeats ids; a long coherence paragraph pushes the diagram down the page.
+**Disadvantages**: The page is longer, since its summary repeats what is below it, and a long paragraph of solution coherence pushes the diagram past the first screen.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/readable_records/interface.py::AtAGlanceReadme](interface.py)
@@ -173,17 +182,17 @@
 
 ### readable-records:links_page
 
-<!-- esoi-base: solution_id=2b26ad7d name=9f9dc4f0 description=ba0529c2 advantages=54cb0867 disadvantages=d8afacc8 artifacts=18226200 -->
+<!-- esoi-base: solution_id=2b26ad7d name=9f9dc4f0 description=b1ff293b advantages=a32e9723 disadvantages=da2ad99e artifacts=18226200 -->
 
-**Solution id**: [readable-records](#readable-records) (Readable Records)
+**Solution id**: [readable-records](#readable-records) (Readable Specifications)
 
 **Name**: Compact page of links
 
-**Description**: The page holds the name, the vision statement and links: to each sub-intent, the parent intent, the repository's top README and each record file with its row count.
+**Description**: The page holds the intent's name, its vision statement and links: to each sub-intent, the parent intent, the top of the repository and each file of specifications with its count.
 
-**Advantages**: Short to read and to review; nothing in it can go stale except the links. Not selected: it passes none of the 4 intent folders, because it shows no coherence paragraph, diagram or solution rows.
+**Advantages**: It's short to read and to review, and little in it can go out of date.
 
-**Disadvantages**: The reader must open other files to learn how the solutions fit or what to call.
+**Disadvantages**: A reader must open other files to learn how the solutions fit together or which to use.
 
 **Artifacts**:
 - [implementations/python/esoi/understanding/readable_records/interface.py::LinksPageReadme](interface.py)
@@ -192,50 +201,57 @@
 
 ### readable-records:hand-written-readme
 
-<!-- esoi-base: solution_id=2b26ad7d name=d2cc5b4a description=10983d8f advantages=ccc52949 disadvantages=23d5586f -->
+<!-- esoi-base: solution_id=2b26ad7d name=61b8432c description=ebc69807 advantages=1b1255cb disadvantages=3cb7d74b -->
 
-**Solution id**: [readable-records](#readable-records) (Readable Records)
+**Solution id**: [readable-records](#readable-records) (Readable Specifications)
 
-**Name**: README written by hand
+**Name**: Page written by hand
 
-**Description**: A person writes a summary of the intent beside the records.
+**Description**: A person writes an account of the intent beside its specifications, in their own words and order.
 
-**Advantages**: Can explain what the records do not.
+**Advantages**: It can say what the specifications don't, in the voice and order that suit its readers.
 
-**Disadvantages**: Repeats the records, so it drifts from them, and nothing notices.
+**Disadvantages**: It repeats the specifications, so it drifts from them as they change, and nothing reports that it did. It costs a person's attention at every change.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### readable-records:records_page
 
-<!-- esoi-base: solution_id=2b26ad7d name=f277dfc8 description=dc5faa86 advantages=3af845c3 disadvantages=ee2d53b5 -->
+<!-- esoi-base: solution_id=2b26ad7d name=07d106c2 description=4b821c8c advantages=2664a326 disadvantages=287b61c0 artifacts=f494c587 -->
 
-**Solution id**: [readable-records](#readable-records) (Readable Records)
+**Solution id**: [readable-records](#readable-records) (Readable Specifications)
 
-**Name**: Editable records page per folder
+**Name**: Editable specification page per folder
 
-**Description**: Each folder that holds records gets `RECORDS.md`: every record a section named by its id, its fields as `**Name**: text` in template order (empty required fields visible, empty optional ones listed in one line), lists as bullets, and every id that names another record a relative link to its section, so a person navigates the tree on GitHub. An intent page links its parent and sub-intents and shows each solution's approach with the implementation chosen now. A person edits fields on GitHub or locally and `esoi records apply` writes them into the CSV files: each field is compared with the hash the page's hidden comment holds, so a person's edit, a change to the records and a conflict are told apart and neither side is overwritten; a `### new` section becomes a record with an id. `esoi check` reports a page with unapplied edits and a page out of date as two findings.
+**Description**: Each folder that holds specifications gets one page on which every specification is a section named by its id, with its fields in the order of the specification template, lists as bullets, and every connection a link to the section it names. Fields left empty are visible, so what is missing can be seen and filled. A person edits a field on the page where they read it, and applying the page writes the edit into the specification: each field is compared with what the page held when it was generated, so a person's edit, a change made elsewhere and a conflict between the two are told apart, and neither overwrites the other. A new section becomes a new specification. A page with edits not yet applied, and a page out of date, are each reported.
 
-**Advantages**: Records are read and edited as a document with working links, where a team already reviews work; one format and one parser serve the page, `show` and `edit`; a per-field three-way merge keeps both a person's edit and a change to another field of the record; a change by a person is marked as the person's.
+**Advantages**: Specifications are read and corrected as one linked document in the place where a team already reviews work, so a correction takes no knowledge of how specifications are kept. Because fields merge one by one, a person's edit and a change made elsewhere to the same specification both stay. A change by a person is marked as the person's.
 
-**Disadvantages**: A second generated view of the records beside the README; an editor that reformats a page in an unusual way can give text the parser reports instead of applying; a page changes the records only after `apply`, so an edit not applied is a finding and not a change; the list of links in a field is longer than the cell it comes from.
+**Disadvantages**: An edit takes effect only once the page is applied, so a correction can wait unnoticed until then. An editor that reformats the page unusually can produce text that is reported instead of applied. The page shows everything, so it doesn't serve a reader who wants the intent at a glance.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Artifacts**:
+- $ esoi records pages | writes the page of each folder
+- $ esoi records apply | writes a person's edits on a page into the specifications
+- $ esoi records show ID | displays one specification as a document
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 
 ### metric-readme-fidelity
 
-<!-- esoi-base: name=ab69c77c purpose=f383eee3 record=9c3817fb solution_ids=2b26ad7d command=d1f4a54f parent_metric_ids=087b8f57 run_policy_ids=a8083038 -->
+<!-- esoi-base: name=d05da26d purpose=8c09e826 record=f1684551 limitations=a4099e10 solution_ids=2b26ad7d command=d1f4a54f parent_metric_ids=087b8f57 run_policy_ids=a8083038 -->
 
-**Name**: README fidelity
+**Name**: Page fidelity
 
-**Purpose**: Measures whether the generated page equals what the records say and is reported when it does not.
+**Purpose**: Ensures a generated page says exactly what its specifications say, and that a page which differs is reported.
 
-**Record**: Cases passed out of cases run for each implementation on the same cases, one row per run in the results log pinned to the commit and the case hash.
+**Record**: The share of cases passed: a case passes when a page equals what its specifications generate, or when a page made to differ is reported.
+
+**Limitations**: It sees that a page matches its specifications, not that either is right or readable.
 
 **Solution ids**:
-- [readable-records](#readable-records) (Readable Records)
+- [readable-records](#readable-records) (Readable Specifications)
 
 **Command**: esoi run readable_records --impl live_readme
 
@@ -247,29 +263,45 @@
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals.
+> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration.
 
 ### metric-readme-glanceability
 
-<!-- esoi-base: name=ebbba4bd purpose=8984859a record=b2d23011 limitations=945f0288 cascading_conditionals=342cc190 solution_ids=2b26ad7d command=088e264f parent_metric_ids=087b8f57 run_policy_ids=a8083038 cascading_conditionals_when=38cddb4e -->
+<!-- esoi-base: name=f7d07850 purpose=e5c49997 record=74cccb8f limitations=ef924009 cascading_conditionals=9b0e1a89 solution_ids=2b26ad7d command=088e264f parent_metric_ids=087b8f57 run_policy_ids=a8083038 cascading_conditionals_instruction=1a518262 cascading_conditionals_rating=7468e123 cascading_conditionals_pass=eec469c3 cascading_conditionals_when=064524ee expiration=7c69d389 -->
 
-**Name**: README glanceability
+**Name**: Understanding at a glance
 
-**Purpose**: Measures whether an intent folder's README tells a person on the first screen what the intent is, how its solutions fit and where to go next.
+**Purpose**: Ensures a person who opens an intent understands at a glance what it is, how its solutions fit together and where to go next, from a page that says only what is specified.
 
-**Record**: Cases passed out of cases run for each layout on the same cases (one case per intent folder of this repository and of the adopting repositories measured), one row per run in the results log pinned to the commit and the case hash. A case passes when the vision statement, the solution coherence and the diagram end inside the first screen budget, every solution row has its entry call and selected implementation, every link resolves and the page links the sub-intents, the parent and the repository README, the text is finished (no em dash, placeholder marker or machine path), the page is identical when generated again from a fresh read, and the summary above the divider stays within its size budget.
+**Record**: The share of intents whose page gives a first-time reader what the intent is, how its solutions fit together and where to go next within the first screen, over all intents evaluated.
 
-**Limitations**: The first stage cannot say whether a person finds the page clearer; it checks properties a clear page has. The adopting repositories are read from ESOI_GLANCE_ADOPTERS, so a machine without them runs only this repository's cases.
+**Limitations**: Without a reader, it checks properties that a clear page has, which can't say whether a person finds the page clear. A simulated reader reads differently from a person. The intents of other repositories are evaluated only on a machine that has them.
 
 **Cascading conditionals**:
-- idea [kind=idea | scale=construct: how many of the folders a proposed page layout's first screen would pass, for one check this metric runs; object: the cases of one kind of this metric, for one proposed page layout, before it is built; domain: the layout's description and the folders it would cover, and not a built page's results; levels because: five levels separate what changes which proposal is worth building: none, some, about half, most and every folder, and a finer split is a precision a reading of a proposal does not support; direction: higher is better; 0 means it would pass on no folder, the first screen as a whole failing the check; 1 means it would pass on some folders, more than none and up to about a third; 2 means it would pass on about half of the folders, from about a third to about two thirds; 3 means it would pass on most folders, more than about two thirds but not all; 4 means it would pass on every folder; questions: case kinds; weights because: each kind of case weighs by its share of the cases, as the metric's own runs count them, and the levels already describe how many of a kind's cases pass, so one question per kind asks what the levels define; pass: 3; floor: 1 ]
-- offline [sample=full | real=no | gate=competitive]
-  - **When**: the checks pass the selected layout on every folder and fail the page-less baseline
-- human [sample=sample:3 | real=yes | gate=competitive]
-  - **When**: a person has opened three intent folders in each layout, side by side, and named the layout they would rather open first
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- offline [sample=full | real=no | gate=competitive | tier=2]
+  - **Instruction**: For each intent folder, the generated page is checked: the vision statement, the solution coherence and the diagram end within the first screen; every solution shows how it is called and its selected implementation; every link resolves, and the page links its sub-intents and its parent; the text is finished; the page is identical when generated again; and the summary stays within its size.
+  - **Rating**: An intent passes when every check passes; the value is the share of intents passed.
+  - **Pass**: No other layout passes more intents.
+  - **When**: After the idea tier passes, and when a layout changes.
+- one-reader [sample=sample:1 | real=yes | gate=competitive | tier=3]
+  - **Instruction**: One simulated first-time reader is shown the first screen of one intent's page in each layout and asked what the intent is, how its solutions fit together and where to go next; the intent owner rates each answer.
+  - **Rating**: The intent owner rates each answer as what they would have said (1), partly so (0.5) or not so (0); a layout's value is the average over its answers.
+  - **Pass**: The value is above every other layout's.
+  - **When**: After the offline tier passes.
+- five-readers [sample=sample:5 | real=yes | gate=competitive | tier=4]
+  - **Instruction**: Five simulated first-time readers of differing background do the same, each on a different intent.
+  - **Pass**: The value is above every other layout's.
+  - **When**: After one reader passes.
+- human [sample=sample:9 | real=yes | tier=final | by=human]
+  - **Instruction**: Three people each open three intents that are not their own in each layout, side by side, answer the same questions and name the layout they would open first.
+  - **When**: After five readers pass.
 
 **Solution ids**:
-- [readable-records](#readable-records) (Readable Records)
+- [readable-records](#readable-records) (Readable Specifications)
 
 **Command**: esoi run readme_at_a_glance --impl at_a_glance; esoi run readme_at_a_glance --impl full_page; esoi run readme_at_a_glance --impl links_page
 
@@ -278,5 +310,7 @@
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+
+**Expiration**: Results expire when a page's layout or the specification templates change; a tier's result otherwise stands.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
