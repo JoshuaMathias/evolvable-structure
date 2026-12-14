@@ -174,6 +174,7 @@ def test_expiration_is_never_by_default_and_the_stage_then_the_metric_then_the_p
     assert ages(Config(root=tmp_path, package="nopkg"), {}) == [None, 7]   # neither set: never expires by age
     assert cascade_stages.parse_expiration("") == (None, "") and cascade_stages.parse_expiration("unconfirmed: guess to confirm. 14 days") == (14, "")
     assert cascade_stages.load_stages(cfg, dict(cascading_conditionals=cells, expiration="sometimes"))[1]
+    assert cascade_stages.parse_expiration("Results expire when the standard changes how an owner contributes.") == (None, "")   # a condition in words
     bad = Config(root=tmp_path, package="nopkg", expiration={"default": "soon"})
     assert "[expiration] default" in cascade_stages.load_stages(bad, dict(cascading_conditionals=cells))[1][0]
 

@@ -65,7 +65,7 @@ Scale the value of the intent owner's contributions.
 - Delegates to: esoi-structure, esoi-runtime, esoi-understanding
 - Entry call: `esoi.run("esoi-optimization", '.')`
 - Selected implementation: ESOI library's optimization tools (`optimization`)
-- Metric: Solution coherence
+- Metric: Intent owner value efficiency, Solution coherence
 - Implemented by: [`implementations/python/esoi/optimization/flow.py`](optimization/flow.py), [`implementations/python/esoi/optimization/interface.py`](optimization/interface.py)
 
 ### Top implementations of Pragmatic optimization
@@ -152,6 +152,7 @@ flowchart LR
 
 - Adoption effort (`metric-adoption-effort`): Steps and files needed for a newcomer, following only the standard, to add a passing solution or a passing new repository. It cannot yet separate the two ways of applying ESOI, from the documents only or with the tools, because no trial of either is recorded.
 - Solution coherence (`metric-solution-coherence`): Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
+- Intent owner value efficiency (`metric-intent-owner-value-efficiency`): Ensures an intent owner's contributions fulfill as much of their intent as possible through ESOI's structure.
 
 ## Problems
 

@@ -625,7 +625,7 @@
 
 ### esoi-optimization
 
-<!-- esoi-base: name=b37f3bf2 description=ab2a492f purpose=9b4a516c approach=122a3b19 application_question=28d7bf1e out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=fa07d03f knowledge=079c4b11 tags=5bcba984 parameters=f88af4b8 inputs=50a6c91f outputs=8c37a741 effects=77b0bd19 usage_notes=20a2d61a problem_ids=ecdc89ab ideal_ids=7bbe1706 metric_ids=e40a6d7a interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=e40a6d7a delegates_to=dabe0dce change_driver=fdf9ba08 -->
+<!-- esoi-base: name=b37f3bf2 description=ab2a492f purpose=9b4a516c approach=122a3b19 application_question=28d7bf1e out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=fa07d03f knowledge=079c4b11 tags=5bcba984 parameters=f88af4b8 inputs=50a6c91f outputs=8c37a741 effects=77b0bd19 usage_notes=20a2d61a problem_ids=ecdc89ab ideal_ids=7bbe1706 metric_ids=63a6b56f interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 delegates_to=dabe0dce change_driver=fdf9ba08 -->
 
 > Chosen now: [ESOI library's optimization tools](optimization/RECORDS.md#optimization) (it is the one selected).
 
@@ -681,6 +681,7 @@
 - [ideal-best-available-implementation](optimization/RECORDS.md#ideal-best-available-implementation) (Best available implementation)
 
 **Metric ids**:
+- [metric-intent-owner-value-efficiency](#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
 - [metric-solution-coherence](#metric-solution-coherence) (Solution coherence)
 
 **Interface name**: Optimizing
@@ -690,7 +691,7 @@
 
 **Selected**: [optimization](optimization/RECORDS.md#optimization) (ESOI library's optimization tools)
 
-**Authoritative metric id**: [metric-solution-coherence](#metric-solution-coherence) (Solution coherence)
+**Authoritative metric id**: [metric-intent-owner-value-efficiency](#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
 
 **Delegates to**:
 - [esoi-structure](#esoi-structure) (Structure)
@@ -832,7 +833,7 @@
 - [apply-esoi](#apply-esoi) (Apply ESOI to a Project)
 - [the-standard](understanding/the_standard/RECORDS.md#the-standard) (The Standard)
 
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals, Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals, Expiration, Command, Parent metric ids, Run policy ids.
 
 ### metric-solution-coherence
 
@@ -858,4 +859,31 @@
 **Parent metric ids**:
 - [metric-adoption-effort](#metric-adoption-effort) (Adoption effort)
 
-> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Run policy ids.
+> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration, Run policy ids.
+
+### metric-intent-owner-value-efficiency
+
+<!-- esoi-base: name=69ceda95 purpose=07d48be6 record=fc993df2 limitations=9d2e39f1 cascading_conditionals=d7fcbb92 expiration=702e376a solution_ids=2d995142 -->
+
+**Name**: Intent owner value efficiency
+
+**Purpose**: Ensures an intent owner's contributions fulfill as much of their intent as possible through ESOI's structure.
+
+**Record**: The average normalized increase in intent fulfilment divided by the normalized resources spent by the intent owner, over all intent owners evaluated (each intent owner represented as average of multiple intents where applicable).
+
+**Limitations**: Value and contribution are estimates, so the metric inherits the judgement of whoever estimates them. A simulated owner contributes differently from a person. Value that arrives after the measured period is not seen.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1 | when=before an implementation is built: its specification is rated on the default first-tier questions from the intent owner's perspective; go on at Sound or above]
+- form [sample=full | real=no | gate=all-pass | tier=2 | when=after the idea stage passes: a check with no cost that each solution has one authoritative metric and that its best-scoring implementation is the one selected]
+- one-owner [sample=sample:1 | real=yes | gate=all-pass | tier=3 | when=after the form stage: one simulated AI intent owner pursues one intent with ESOI's structure and with the best available baseline; go on when the value is above 1]
+- thirty-owners [sample=sample:30 | real=yes | gate=all-pass | tier=4 | when=after one owner passes: thirty diverse simulated AI intent owners, stopping at the first failure, so the first seven passing is reached on the way; extended beyond thirty where that is worth its cost before people are asked]
+- seven-people [sample=sample:7 | real=yes | gate=all-pass | tier=5 | by=human | when=after thirty owners pass: seven people indicate improvement, and any earlier feedback to the contrary has been addressed and re-evaluated with the same person where available]
+- study [sample=sample:30 | real=yes | tier=6 | by=human | when=after seven people pass: a formal research study of thirty or more participants against top alternative frameworks]
+
+**Expiration**: Results expire when the structure's standard changes how an intent owner contributes or how solutions are optimized; a tier's result otherwise stands.
+
+**Solution ids**:
+- [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
+
+> Not filled in (add a line such as `**Command**: text` to fill one): Command, Parent metric ids, Run policy ids.

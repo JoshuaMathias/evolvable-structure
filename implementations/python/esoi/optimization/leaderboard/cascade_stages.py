@@ -270,14 +270,16 @@ def build(name: str, values: Dict[str, str]) -> Tuple[Stage, List[str]]:
 
 
 def parse_expiration(text: str) -> Tuple[Optional[int], str]:
-    """``(days, problem)`` for an ``expiration`` cell: ``never`` or blank is ``None`` days, ``N days`` is N. Anything else is a problem
-    (the cell is read by a program, so it is ``never`` or a number of days). The unconfirmed marker is ignored, as in a cascade."""
+    """``(days, problem)`` for an ``expiration`` cell: ``never`` or blank is ``None`` days, ``N days`` is N. A condition stated in words (four words or more) is
+    ``None`` days too: a person or an AI judges it. Anything shorter is a problem. The unconfirmed marker is ignored, as in a cascade."""
     text = UNCONFIRMED.sub("", text or "")
     if not text.strip():
         return None, ""
     found = EXPIRATION.match(text)
+    if not found and len(text.split()) >= 4:
+        return None, ""   # a condition stated in words (the template asks "when do metrics need to be rerun?"): a person or an AI judges it, no day count applies
     if not found:
-        return None, f"expiration {text.strip()[:40]!r} is not `never` or a number of days such as `90 days`"
+        return None, f"expiration {text.strip()[:40]!r} is not `never`, a number of days such as `90 days`, or a condition stated as a sentence"
     return (int(found.group(2)) if found.group(2) else None), ("expiration of 0 days would expire every result at once" if found.group(2) == "0" else "")
 
 
