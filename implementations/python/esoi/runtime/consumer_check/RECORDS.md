@@ -8,154 +8,181 @@
 
 ### prob-embedding-soundness-unknown
 
-<!-- esoi-base: name=8f18deb7 description=ebd99a32 who_has_it=977223a2 significance=6aebf157 impediment=6d1685c4 workarounds=84c1a976 solution_ids=fa09114c ideal_ids=9baa4450 parent_problem_ids=1749fd6d -->
+<!-- esoi-base: name=fa877d48 description=355dc53f who_has_it=4f6d64d7 significance=ccee0130 impediment=39993cbb constraints=d4ba306b workarounds=8a6f1df4 solution_ids=fa09114c ideal_ids=9baa4450 parent_problem_ids=c96d5a96 -->
 
-**Name**: Embedding soundness unknown
+**Name**: Dependence unverified
 
-**Description**: A system builds on a library's solutions with its own stores and prompts, but cannot see which library solution each of its parts serves, whether its parts meet the library's own cases, or how far its pinned version lags.
+**Description**: A system built on another's solutions cannot tell whether its use of them is still sound, or how far it has fallen behind their improvements.
 
-**Who has it**: Developers of any system built on a library that uses this structure.
+**Who has it**: Those who own a system built on solutions they don't own, and those who rely on that system.
 
-**Significance**: The embedding is where users meet the library, so an unsound integration undoes the library's quality.
+**Significance**: On one extreme, the dependent system stays on what it first adopted, and the improvements made since don't reach those who rely on it; on the other extreme, it follows every change and is broken by one that didn't fit it. In both, the quality of the solutions it builds on is lost at the point where people meet them.
 
-**Impediment**: Two repositories, one public and one private, change at different rates under different rules.
+**Impediment**: The two systems have different owners and change at different rates, and much of the dependent system is private to it, so neither owner sees the whole connection.
 
-**Workarounds**: Version pins, changelogs, contract tests, integration test suites.
+**Constraints**: Verify the dependence from the dependent system's side, without exposing what is private to it. Hold what the dependent system builds to the standard of the solutions it builds on, without copying that standard. Let the dependent system take improvements on its own schedule, judged by its own metric.
+
+**Workarounds**: Pinned versions, announcements of changes, tests of the agreed interface, and periodic upgrades.
 
 **Solution ids**:
-- [consumer-check](#consumer-check) (Consumer Check)
+- [consumer-check](#consumer-check) (Dependent verification)
 
 **Ideal ids**:
-- [ideal-sound-integration](#ideal-sound-integration) (Sound integration)
+- [ideal-sound-integration](#ideal-sound-integration) (Sound dependence)
 
 **Parent problem ids**:
-- [prob-others-cannot-adopt](../../understanding/the_standard/RECORDS.md#prob-others-cannot-adopt) (Others cannot adopt)
+- [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Contributions stay local)
+- [prob-dependents-unaware-of-change](../../RECORDS.md#prob-dependents-unaware-of-change) (Dependents unaware of change)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Ideals
 
 ### ideal-sound-integration
 
-<!-- esoi-base: name=88327749 principle=c0da825d state_description=3ade7aa5 hints_of_measurement=228442c5 problem_ids=727d2e2b solution_ids=fa09114c parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=3b613196 principle=d9671a0f state_description=09581ad7 hints_of_measurement=99c74520 problem_ids=727d2e2b solution_ids=fa09114c parent_ideal_ids=31cf60cb -->
 
-**Name**: Sound integration
+**Name**: Sound dependence
 
-**Principle**: A system built on a library meets the same standard as the library, through the library's own checks and cases.
+**Principle**: A system is only as sound as its dependence on what it builds on. Dependence is sound when every point of it is known, held to the standard of what is depended on, and current by choice.
 
-**State description**: The embedding system knows which library solution each of its parts serves, its own stores pass the library's cases, and it sees at once when its pin falls behind.
+**State description**: I am partway up a long wall, climbing on anchors that a party above me set. At each one a small tag tells me who placed it, what it was tested to hold and when, and before I trust it I load it with the same test they used. It holds. Looking up, I count three new anchors on a cleaner line they have found since I left the ground, and a mark on my rope tells me exactly how far below them I am. I finish the stretch I am on. Then I test their line against the weight I actually carry, find it better, and move across at a ledge of my choosing. For the last hour I have been looking at the view, not at my hands.
 
-**Hints of measurement**: The embedding's check passes with no unmapped part, no unscored store and no unexplained lag.
+**Hints of measurement**: The share of a dependent system's points of dependence that are known and verified approaches one, and the time from an improvement to the dependent system's informed decision to take it or decline it shortens, while failures that follow from taking one decline toward none.
 
 **Problem ids**:
-- [prob-embedding-soundness-unknown](#prob-embedding-soundness-unknown) (Embedding soundness unknown)
+- [prob-embedding-soundness-unknown](#prob-embedding-soundness-unknown) (Dependence unverified)
 
 **Solution ids**:
-- [consumer-check](#consumer-check) (Consumer Check)
+- [consumer-check](#consumer-check) (Dependent verification)
 
 **Parent ideal ids**:
-- [ideal-adoptable-structure](../../RECORDS.md#ideal-adoptable-structure) (Consistent structure)
+- [ideal-effortless-substitution](../../RECORDS.md#ideal-effortless-substitution) (Scaled impact)
 
 ## Solutions
 
 ### consumer-check
 
-<!-- esoi-base: name=bf85fbbe description=a75b08e4 purpose=0333dc82 approach=10e16333 out_of_scope=66aecef9 measures_of_success=d4d75fc5 milestones=830d94e3 knowledge=bdbf2131 parameters=6182d5d2 inputs=b64e1bbc outputs=1bbbc46e effects=903ea500 usage_notes=8a7c2fa5 problem_ids=727d2e2b ideal_ids=9baa4450 metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 delegates_to=51cfee52 change_driver=82edf9a2 -->
+<!-- esoi-base: name=e8807bb0 description=2a440fed purpose=475e17f0 approach=d4b088ba application_question=5ab8ccfe out_of_scope=7a1f83fe measures_of_success=9aa19454 milestones=8b4a04c0 knowledge=83f9236a tags=8755071f parameters=b55fe453 inputs=264f0e21 outputs=6c21e04b effects=d11d06b1 usage_notes=22629cca problem_ids=727d2e2b ideal_ids=9baa4450 metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 delegates_to=51cfee52 change_driver=82edf9a2 ideal_ids_limitations=26f154ac -->
 
-> Chosen now: [Consumer command](#consumer-checkconsumer-command) (it is the one selected). The metric's leader is `live_consumer_check`.
+> Chosen now: [Declared list, verified by command](#consumer-checkconsumer-command) (it is the one selected). The metric's leader is `live_consumer_check`.
 
-**Name**: Consumer Check
+**Name**: Dependent verification
 
-**Description**: Lets a system built on the library prove it uses the library's solutions correctly, without copying the library's checks or exposing its own data.
+**Description**: An improvement that crosses from one system to another reaches people only when the system that receives it is still soundly connected to its source. A system built on another's solutions verifies that connection from its own side: every point where it touches those solutions is known and tied to the solution it serves, what it builds in a solution's place is held to the same cases as the original, and the distance between what it uses and what is now selected is visible. When the solutions it builds on select something better, the dependent system judges that selection by its own metric, and takes it or keeps its difference with the reason stated. The standard it is verified against stays with the owner of those solutions and is built on, never copied, and what is private to the dependent system stays private. A system that depends on what changes is thereby neither left silently behind nor broken by a change that didn't fit it.
 
-**Purpose**: Let a system built on the library show which library solution each part serves, score its parts on the library's cases by building on the library's metric, and see how far its pins trail.
+**Purpose**: Keep every system built on another's solutions sound and current with them.
 
-**Approach**: Map each integration point to a library solution, score the consumer's stores with the library's cases, and report how far its pinned version trails.
+**Approach**: Verify from the dependent system's side that each point of dependence is known, meets the standard of the solution it serves and is current, and judge each improvement offered by the dependent system's own metric.
 
-**Out of scope**: Copying the library's checks; putting the consumer's private data in the library; switching the consumer's selection for it.
+**Application question**: How does a system built on your solutions know that it still uses them soundly, and how far behind it is?
 
-**Measures of success**: The consumer passes with nothing unmapped, unscored or unexplained. Standing conditions: Every integration point maps to a library solution; every consumer store is scored by the library's cases; the pin's lag is visible.
+**Out of scope**: Changing the dependent system; this solution makes its state evident and advises, and the dependent system's owner decides when to move. It's also not a copy of the standard it verifies against, which stays with the owner of the solutions depended on.
 
-**Milestones**: 1. Consumer soundness: no unmapped integration point, no consumer store unscored by the library's cases, and the pin lag visible, and all consumer cases pass. [met: 2026-10-26]
+**Measures of success**: The share of a dependent system's points of dependence that are known, verified against the standard of the solution they serve, and current or knowingly held back.
+
+**Milestones**:
+1. Every constructed dependent system is judged correctly: the sound ones pass, and each kind of unsound dependence is detected. [met: 2026-10-26]
+2. One real system built on another's solutions has every point of dependence known, verified and current or knowingly held back, as its owner confirms, where the best available baseline way of staying current leaves some unknown.
+3. Across three diverse real dependent systems, one of them built on another dependent system, each kind of change at the source is made evident to every dependent system it affects before that system fails, and to no other.
+4. Through thirty consecutive changes at the source, across every known dependent system in real operation, no failure in a dependent system is traced to a dependence that was unknown, unverified or unknowingly behind.
 
 **Knowledge**:
-- Consumer-driven contract testing. *(best guess; the solution's knowledge field of consumer-check, migrated 2026-11-08)* <!-- k-consumer-check-1 -->
-- the library's own structure check and cases. *(best guess; the solution's knowledge field of consumer-check, migrated 2026-11-08)* <!-- k-consumer-check-2 -->
+- What those who depend on a provider expect of it, stated as tests, reveals which changes would break them before the changes are made. *(perspective; Robinson, Consumer-Driven Contracts: A Service Evolution Pattern, 2006)* <!-- k-consumer-check-1 -->
+- How far a deployed system is behind what it builds on can be measured, and the cost of catching up grows with that distance. *(evidence; Gonzalez-Barahona et al., Technical Lag in Software Compilations, 2017)* <!-- k-consumer-check-2 -->
+- A dependent system's metric that reuses the results of the metric it builds on, and adds only its own cases, stays in step with that standard without copying it. *(perspective; docs/explanation/a-metric-builds-on-its-foundation.md)* <!-- k-consumer-check-3 -->
+- An improvement offered by what a system builds on is judged by the dependent system's own metric before it is taken, since what is best differs with each who depends. *(perspective; docs/explanation/follow-the-parent-check-with-your-own-metric.md)* <!-- k-consumer-check-4 -->
+- A dependent system follows the latest selections of what it builds on by default, and holding still is the explicit choice. *(assumption; Chosen by the author; docs/how-to/pin-selections-for-production.md)* <!-- k-consumer-check-5 -->
 
-**Parameters**: The consumer's registry, root, requirements, solutions and results files; whether lag fails.
+**Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}, {"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Inputs**: The consumer repository.
+**Parameters**: The dependent system's list of its points of dependence, its root, its requirements, and its solutions and results; whether being behind fails the verification or only informs.
 
-**Outputs**: Violations and notes.
+**Inputs**: A dependent system, and the solutions it builds on as they now are
 
-**Effects**: None.
+**Outputs**: What is unsound, each with the point of dependence it concerns, and how far the dependent system is behind
 
-**Usage notes**: Run in the consumer's tests; bump the pin after the library's changes land.
+**Effects**: Reads both systems; writes nothing.
+
+**Usage notes**: Run `esoi consumer check --registry CSV` within the dependent system's own tests. `esoi follow` compares the selections of the system depended on with those the dependent system holds, judged by the dependent system's metric. See docs/how-to/keep-a-consumer-current-with-an-ai-agent.md and docs/how-to/follow-a-parent-repositorys-selections.md.
 
 **Problem ids**:
-- [prob-embedding-soundness-unknown](#prob-embedding-soundness-unknown) (Embedding soundness unknown)
+- [prob-embedding-soundness-unknown](#prob-embedding-soundness-unknown) (Dependence unverified)
 
 **Ideal ids**:
-- [ideal-sound-integration](#ideal-sound-integration) (Sound integration)
+- [ideal-sound-integration](#ideal-sound-integration) (Sound dependence)
+  - **Limitations**: The time from an improvement to the dependent system's decision about it is not measured, only whether each point of dependence is current or knowingly held back when verified.
 
 **Metric ids**:
-- [metric-consumer-soundness](#metric-consumer-soundness) (Consumer soundness)
+- [metric-consumer-soundness](#metric-consumer-soundness) (Dependence soundness)
 
 **Interface name**: ConsumerChecking
 
 **Implementations**:
-- [consumer-command](#consumer-checkconsumer-command) (Consumer command)
-- [contract-test-plugin](#consumer-checkcontract-test-plugin) (Contract tests the consumer installs)
+- [consumer-command](#consumer-checkconsumer-command) (Declared list, verified by command)
+- [contract-test-plugin](#consumer-checkcontract-test-plugin) (Installed contract tests)
 
-**Selected**: [consumer-command](#consumer-checkconsumer-command) (Consumer command)
+**Selected**: [consumer-command](#consumer-checkconsumer-command) (Declared list, verified by command)
+
+**Parent problem ids**:
+- [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Contributions stay local)
+- [prob-dependents-unaware-of-change](../../RECORDS.md#prob-dependents-unaware-of-change) (Dependents unaware of change)
+
+**Parent ideal ids**:
+- [ideal-effortless-substitution](../../RECORDS.md#ideal-effortless-substitution) (Scaled impact)
+
+**Authoritative metric id**: [metric-consumer-soundness](#metric-consumer-soundness) (Dependence soundness)
 
 **Delegates to**:
-- [implementation-selection](../implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
-- [measurement-harness](../../optimization/measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
+- [implementation-selection](../implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
+- [measurement-harness](../../optimization/measurement_harness/RECORDS.md#measurement-harness) (Real measurement)
 
 **Change driver**: outside systems
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Governs metric ids.
 
 ## Implementations
 
 ### consumer-check:consumer-command
 
-<!-- esoi-base: solution_id=fa09114c name=374347b9 description=864ba8f8 advantages=704c3041 disadvantages=609570a7 artifacts=7e5663ef uses_solution_ids=88d8e555 -->
+<!-- esoi-base: solution_id=fa09114c name=e09eda61 description=ef9b0f9c advantages=fddc3cf0 disadvantages=4b374ea8 artifacts=c99ec9b1 uses_solution_ids=88d8e555 -->
 
-**Solution id**: [consumer-check](#consumer-check) (Consumer Check)
+**Solution id**: [consumer-check](#consumer-check) (Dependent verification)
 
-**Name**: Consumer command
+**Name**: Declared list, verified by command
 
-**Description**: `esoi consumer check` reads the consumer's own registry, requirements and results, and the library's cases score the consumer's stores through `--impl module:build`.
+**Description**: The dependent system keeps one list of every point where it touches the solutions it builds on: which solution each serves, how it is chosen, which tests and metric cover it, and what is still missing. One command, run within the dependent system, verifies that list against the solutions as installed: each point names a solution that exists, each part built in a solution's place offers everything the solution's interface requires and has a current result on that solution's own cases, and the distance of the pinned version from its source is reported. A second command compares what the system depended on now selects with what the dependent system holds, judges each difference by the dependent system's metric, and advises taking it or keeping the difference. Nothing of the dependent system is sent anywhere.
 
-**Advantages**: One implementation of the checks for every consumer; private cases stay private. Selected because: the only implementation built; its cases pin the behaviour any rival must keep
+**Advantages**: Because the verification lives with the solutions and reads the dependent system where it is, every dependent system is held to one standard that improves in one place, and nothing private leaves it. Because the list is plain data, a person, a test run or an AI can read what is missing and act on it. Because each improvement offered is judged by the dependent system's own metric, it is taken only where it is better there.
 
-**Disadvantages**: The consumer must keep its registry in the library's shape.
+**Disadvantages**: The list is kept by hand, so a point of dependence nobody listed is never verified. The dependent system has to keep its list and results in the form the command reads. Being behind is measured in changes to the source, which says how far and not how much it matters.
 
 **Artifacts**:
 - [implementations/python/esoi/runtime/consumer_check/interface.py::ConsumerCommand](interface.py)
+- $ esoi consumer check --registry CSV | verifies a dependent system's list of its points of dependence
+- $ esoi follow | compares the selections of the system depended on with those held, judged by the dependent system's metric
+- [docs/how-to/](../../../../../docs/how-to) | how a dependent system is kept current (keep-a-consumer-current-with-an-ai-agent), and how improvements offered are judged and taken (follow-a-parent-repositorys-selections)
 
 **Uses solution ids**:
-- [implementation-selection](../implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
+- [implementation-selection](../implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### consumer-check:contract-test-plugin
 
-<!-- esoi-base: solution_id=fa09114c name=b536bffa description=1c269a88 advantages=2b39d597 disadvantages=18341d0b -->
+<!-- esoi-base: solution_id=fa09114c name=555c30c0 description=974a64ec advantages=fb2e0d45 disadvantages=95341dd9 -->
 
-**Solution id**: [consumer-check](#consumer-check) (Consumer Check)
+**Solution id**: [consumer-check](#consumer-check) (Dependent verification)
 
-**Name**: Contract tests the consumer installs
+**Name**: Installed contract tests
 
-**Description**: Ships the library's cases as a test plugin that the consumer's own test suite runs against its stores.
+**Description**: The cases of each solution are shipped as tests that a dependent system installs and runs within its own tests, against the parts it built in that solution's place. Verification happens wherever the dependent system already runs its tests, and a failing case appears among its own failures.
 
-**Advantages**: Runs inside the consumer's usual tests, with no separate command.
+**Advantages**: Because the cases run inside the tests a dependent system already runs, verification needs no separate step and is hard to forget.
 
-**Disadvantages**: Only works for consumers in the same language, and the version lag still needs a report of its own.
+**Disadvantages**: It verifies only the parts the cases can exercise, so which points of dependence exist, and how far the dependent system is behind, stay unknown without something more. The cases have to run in the dependent system's own language and test tools.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -163,25 +190,48 @@
 
 ### metric-consumer-soundness
 
-<!-- esoi-base: name=3124a4de purpose=5db7d4a1 record=282be34f solution_ids=fa09114c command=70fa7d9d parent_metric_ids=954550da run_policy_ids=a8083038 -->
+<!-- esoi-base: name=3d8401ff purpose=ea7e367c record=b3a1e994 limitations=b7192c79 cascading_conditionals=3fb7318f solution_ids=fa09114c command=70fa7d9d parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=fd5898e7 cascading_conditionals_pass=4365fb9a cascading_conditionals_when=4153a703 expiration=b0bd820a -->
 
-**Name**: Consumer soundness
+**Name**: Dependence soundness
 
-**Purpose**: Unmapped integration points, consumer stores not scored by the library's cases, and commits of pin lag.
+**Purpose**: Ensures a system built on another's solutions depends on them soundly: nothing unknown, nothing unverified, and nothing behind unknowingly.
 
-**Record**: The unmapped integration points, the consumer stores not scored by the library's cases, and the commits of pin lag, per consumer check.
+**Record**: The share of a dependent system's points of dependence that are tied to the solution they serve, verified against that solution's standard, and current or knowingly held back; over all dependent systems evaluated.
+
+**Limitations**: A point of dependence that the dependent system never listed cannot be counted. Verification says a part meets the cases of the solution it serves, not that those cases represent what the dependent system's own users need. A constructed dependent system is simpler than a real one.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- cases [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: Constructed dependent systems are verified by the implementation at no cost: sound ones must pass, and each kind of unsound dependence must be detected (a point tied to no solution, a part that lacks what the interface requires, a missing or outdated result, a version behind its source). An implementation that reads only the form of the list must fail them.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes, and again when the implementation changes before a decision or a release depends on it.
+- one-system [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction**: One real system built on another's solutions is verified end to end against those solutions as they now are, and its owner inspects it independently; the same system is kept current in the best available baseline way.
+  - **Pass**: What is reported matches what the owner finds, and nothing the baseline finds is missed.
+  - **When**: After the cases pass.
+- three-systems [sample=sample:3 | real=yes | gate=all-pass | tier=4]
+  - **Instruction**: Three diverse real dependent systems, one of them built on another dependent system, are verified through each kind of change at the source: a newly selected implementation, a changed case, a removed solution.
+  - **Pass**: Every change is made evident to each dependent system it affects before that system fails, and to no other.
+  - **When**: After one system passes.
+- operation [sample=sample:30 | real=yes | tier=final | by=either]
+  - **Instruction**: The next thirty changes at the source are followed into every system known to build on the solutions, without stopping at a failure; each failure in a dependent system is traced to whether the verification made its cause evident beforehand.
+  - **When**: After three systems pass.
 
 **Solution ids**:
-- [consumer-check](#consumer-check) (Consumer Check)
+- [consumer-check](#consumer-check) (Dependent verification)
 
 **Command**: esoi run check_a_consumer --impl live_consumer_check
 
 **Parent metric ids**:
-- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Application effort)
+- [metric-contribution-reach](../../RECORDS.md#metric-contribution-reach) (Contribution reach)
 
 **Run policy ids**:
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
+
+**Expiration**: Results expire when what is verified at a point of dependence changes; a tier's result otherwise stands.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
-
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals.
