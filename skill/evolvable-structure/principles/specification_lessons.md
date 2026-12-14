@@ -1,0 +1,76 @@
+# Specification lessons
+
+Read this before you write or rewrite any field of a specification record, and before you propose wording to its owner. Each lesson was drawn from corrections its owner made to AI-written fields; each is followed by a before -> after pair quoted from the repository's `corrections.csv` (`esoi records corrections`). The pairs show the level of care to match, not words to copy. The lessons are also knowledge items of kind `lesson` on the `specification-writing` solution, and the writing brief shows the ones that bear on the field being written.
+
+A new correction goes in the corrections data automatically when a person changes a field over earlier text (`esoi records set --by person`, `edit`, `apply`); when a pattern shows across several, add or sharpen a lesson here.
+
+1. Write at the level of the intent, in the intent owner's terms. A record says what is meant, not how the current code does it. Mechanics, tools and product names belong in an implementation's artifacts.
+   - `prob-best-alternative-unknown` description: "Most parts of a system can be done several ways (a model tier, a router, a retrieval method), and the one in use was chosen by whoever wrote it" -> "There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives."
+
+2. Who has it names people by their relation to the intent (its owners, those who rely on what it produces), not by job role.
+   - `prob-best-alternative-unknown` who_has_it: "Maintainers and AI agents choosing or changing an implementation; Joshua, who wants the best implementation used automatically." -> "Intent owners and those who rely on the product of their intention."
+
+3. Significance states the degree of harm, across its range where there are two ways to fail, not an anecdote.
+   - `prob-best-alternative-unknown` significance: "Real examples found once measured: a model priced at the wrong rate, a router kept although a cheaper one scored as well." -> "On one extreme, progress is blocked on analysis paralysis; on the other extreme, there is huge opportunity cost due to not applying a better alternative."
+
+4. Impediment gives the reason inherent to the problem, the one that would remain if today's tools changed.
+   - `prob-best-alternative-unknown` impediment: "Model output is noisy, costs swing with caching, good test cases are expensive to write, live runs cost money" -> "It's hard to know what you don't know, the best alternative may not be fully known until costly implementation and measurement"
+
+5. Constraints say what any solution must satisfy, each as a command, tied to the owner's ideals, the scope it must fit, and pragmatic balance.
+   - No pair: the field was empty before the owner wrote it. His text: "Ensure the selection of the best alternative applies the relevant ideals of the intent owner and how they would choose if they were omniscient. Fit the scope and specification of the solution and its containing intent."
+
+6. Workarounds are what people already do about the problem in general, not a list of products.
+   - `prob-best-alternative-unknown` workarounds: "Ad hoc evaluation scripts, public benchmarks, eval tools (promptfoo, OpenAI Evals, LangSmith)" -> "Brainstorming, debate, seeking alternative perspectives, and comparison on metrics."
+
+7. An ideal's name is the value itself as a noun with an adjective, never the mechanism that serves it.
+   - `ideal-review-by-metric` name: "Review by metric" -> "Optimized human value"
+
+8. An ideal's principle states a foundational truth or value descriptively. It is not a command and carries no hedge.
+   - `ideal-review-by-metric` principle: "People can steer by reviewing problems, ideals, metrics and results alone, without needing to read implementations" -> "An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes."
+
+9. An ideal's state description is an experience the owner notices, told so the reader can step inside it. Imagery and first person are welcome; feelings are implied by word choice.
+   - `ideal-review-by-metric` state_description: "Joshua opens one sheet, sees each solution's ideal, metric, current result and verdict, corrects any of them there" -> "I see a complex system of moving gears in front of me, segmented into connected components of smaller gear systems."
+
+10. Hints of measurement say how one would know, and may be a formal, measurable trend.
+   - `ideal-review-by-metric` hints_of_measurement: "Every review decision can be made and recorded from the sheet." -> "Posterior probabilities of the likelihood of a normalized unit of value of the intent owner's contribution across all specifications and implementations' artifacts, move towards a higher ranking of metrics"
+
+11. A solution's description is its unique value proposition: the claims that make it worth having, as one coherent account. It is not a list of what the code does.
+   - `esoi-optimization` description: "It runs the shipped code on fixed cases, proves the cases can fail, decides when a run is worth its cost" -> "Scaling value is achieved through optimizing solutions based on one holistic, authoritative metric per solution."
+
+12. A solution's purpose is short: a verb, and who or what is served.
+   - `esoi-optimization` purpose: "Make each solution run the implementation the evidence shows is best, with evidence that is trustworthy, current and worth what it cost." -> "Scale the value of the intent owner's contributions."
+
+13. A solution's approach is one sentence, starting with a verb and naming no actor, with careful structure so the strategy reads in one flow.
+   - `esoi-optimization` approach: "Compose the harness that measures, the decision of when to measure, the leaderboard that judges, the promotion that switches and the record of each piece of work." -> "Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs intention."
+
+14. Out of scope says what the solution is not, where that is not obvious. It does not list what its siblings do.
+   - `esoi-optimization` out_of_scope: "Keeping records true; serving the selected implementation inside a program; teaching." -> "The instance of the metric and implementation itself; this solution is structure and adaptable standard."
+
+15. Milestones are evidence of rising rigor toward the measure of success, each a value or tier of a metric, compared with the best available baseline.
+   - `esoi-optimization` milestones: "1. The coherence of this container's intent: one paragraph and one diagram that explain its parts as the code builds them" -> "1. All of 7 simulated AIs have measureable improvements to the combined efficiency and value of their contributions as a result of ESOI's pragmatic optimization, compared to the best available baselines."
+
+16. Inputs and outputs are stated at the level of the intent when the solution is structure and not a single call.
+   - `esoi-optimization` outputs: "One read-only report from each part: components measured, what a run costs" -> "The optimal fulfilling of the intent"
+
+17. An implementation's description covers what its solution's specification expects of it, built or not, in that specification's language.
+   - `optimization` description: "The flow calls the one-line entry of each part of Optimization in turn and gathers what each reports" -> "An open-source library of automation tools and documentation, applicable to any system and intent."
+
+18. Advantages and disadvantages are about the implementation as a whole and what distinguishes it from alternatives. They are read when choosing which implementation to build, so they never describe current status, restate the approach, or describe the metric. What brings each advantage must be clear.
+   - `optimization` advantages: "One call shows what is measured, what it costs, who leads and what would be promoted, and each part can be measured and replaced on its own." -> "The library tools enable use of the same tools by any system and intent. Because it's an open-source repository, many people can contribute and benefit."
+
+19. A one-liner is not a sentence count. Like a mission statement it is sometimes more than one sentence; the specification quality metric decides. Only the approach is best held to one sentence.
+   - `ideal-review-by-metric` principle: "People can steer by reviewing problems, ideals, metrics and results alone, without needing to read implementations; anyone may still review or improve an implementation, and that still adds value." -> "An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric."
+
+20. Records are written as a connected set: a problem, the ideal that opposes it and the solution that addresses it name each other.
+   - No text pair: the owner's change here is to the link columns (the ideal now names its solutions), which are ids, not words.
+
+21. Knowledge is a short list for people: one claim saying what it implies for the solution, its kind, its source.
+   - No text pair: knowledge is kept as a list of items (`knowledge.csv`), not as one field's text.
+
+22. Before proposing wording to the owner, improve it as far as the specification quality metric allows, and say what still holds it below Full.
+   - No text pair: this is how to propose, not what the owner changed.
+
+23. Where the owner writes or picks his own words, they are used verbatim; only clear typos are corrected.
+   - `optimization` name: "Implementations Chosen on Evidence" -> "ESOI library's optimization tools"
+24. The final wording of a specification, and every rating of one, comes from the strongest model the owner has available; cheaper models gather, build and prepare drafts.
+   - No text pair: this is how the work is divided, not what the owner changed in a field.
