@@ -2,9 +2,9 @@
 
 **Purpose:** Measure how well a project divides its work into solutions and parts, as one balanced number with the worst offenders named, before and after code exists.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [A Project's Records and Code as One Structure](../README.md) > Structure Quality
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Structure Quality
 
-Part of [A Project's Records and Code as One Structure](../README.md)
+Part of [ESOI library's structure tools](../README.md)
 
 ## Structure Quality (`structure-quality`)
 
@@ -49,7 +49,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [A Project's Records and Code as One Structure](../README.md)
+- Intent: [ESOI library's structure tools](../README.md)
 - Repository: [top README](../../../../../README.md)
 - Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
 

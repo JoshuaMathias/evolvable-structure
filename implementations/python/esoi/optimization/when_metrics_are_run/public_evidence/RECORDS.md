@@ -44,7 +44,7 @@
 - [prob-measurements-untrusted](../../RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
 
 **Ideal ids**:
-- [ideal-trustworthy-evidence](../../../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-trustworthy-evidence](../../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 **Metric ids**:
 - [metric-public-evidence](#metric-public-evidence) (Public evidence graded)

@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [A Project's Records and Code as One Structure](../RECORDS.md#structure)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's structure tools](../RECORDS.md#structure)
 
 ## Problems
 
@@ -29,7 +29,7 @@
 - [ideal-navigable-records](#ideal-navigable-records) (Navigable records)
 
 **Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
 
@@ -53,7 +53,7 @@
 - [intent-registry](#intent-registry) (Intent Registry)
 
 **Ideal ids**:
-- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Explicit intent)
+- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
 
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent problem ids, Parent ideal ids.
 
@@ -84,7 +84,7 @@
 - [ideal-records-edited-where-people-work](#ideal-records-edited-where-people-work) (Records edited where people work)
 
 **Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
@@ -109,7 +109,7 @@
 - [intent-registry](#intent-registry) (Intent Registry)
 
 **Parent ideal ids**:
-- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Explicit intent)
+- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
 
 ### ideal-records-edited-where-people-work
 
@@ -133,7 +133,7 @@
 - [remote-copy-sync](../../understanding/remote_copy_sync/RECORDS.md#remote-copy-sync) (Remote Copy Sync)
 
 **Parent ideal ids**:
-- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Explicit intent)
+- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
 
 ## Solutions
 
@@ -176,7 +176,7 @@
 **Usage notes**: Add or edit a record before building a new capability; the check names anything missing. Find a record with `esoi records where ID`, change one field with `esoi records set ID FIELD VALUE` or a record with `esoi records edit ID`.
 
 **Problem ids**:
-- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 - [prob-purposeless-oversized-code](../RECORDS.md#prob-purposeless-oversized-code) (Purposeless, oversized code)
 - [prob-review-needs-implementations](../../understanding/review_tracker/RECORDS.md#prob-review-needs-implementations) (Review needs implementations)
 - [prob-review-not-recorded](#prob-review-not-recorded) (Who reviewed a record is not recorded)
@@ -184,7 +184,7 @@
 - [prob-record-hand-editing-is-hard](#prob-record-hand-editing-is-hard) (Editing one record by hand is hard)
 
 **Ideal ids**:
-- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Explicit intent)
+- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
 - [ideal-purposeful-code](../RECORDS.md#ideal-purposeful-code) (Purposeful code)
 - [ideal-navigable-records](#ideal-navigable-records) (Navigable records)
 - [ideal-records-edited-where-people-work](#ideal-records-edited-where-people-work) (Records edited where people work)

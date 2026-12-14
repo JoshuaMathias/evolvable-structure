@@ -1,6 +1,6 @@
 # Records of structure
 
-**A Project's Records and Code as One Structure**
+**ESOI library's structure tools**
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
 **Go to**: [Overview of this folder](README.md) · Parent intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../../esoi/RECORDS.md#esoi)
@@ -9,24 +9,29 @@
 
 ### structure
 
-<!-- esoi-base: name=ea0fdb13 vision_statement=e85d41db implements=acaf75fc opportunities=46b4ba2b description=7ebb5b29 advantages=955a5fea disadvantages=ae1732ad artifacts=79deae12 solution_coherence=857b2b0c -->
+<!-- esoi-base: name=79d079cc vision_statement=e85d41db implements=acaf75fc opportunities=539c78cc description=70d53d29 advantages=912d8403 disadvantages=fa0f657a artifacts=54386d1c solution_coherence=857b2b0c -->
 
-**Name**: A Project's Records and Code as One Structure
+**Name**: ESOI library's structure tools
 
 **Vision statement**: A project's structure enables the continuous evolution of interdependent parts to optimize its intent.
 
-**Implements**: [esoi-structure](../RECORDS.md#esoi-structure) (Structure)
+**Implements**: [esoi-structure](../RECORDS.md#esoi-structure) (Root structure)
 
-**Opportunities**: The structure can keep itself in any language (records beside the code, rules that prune themselves, a template refinement that reaches every record), so adopting ESOI costs a repository less each year it is used. This creative space goes beyond one repository's layout and is what the ideal Self-evolving structure names.
+**Opportunities**: A structure that verifies and measures itself could be kept almost entirely by AI, and one that is the same across intents could let an improvement to its form benefit all of them at once.
 
-**Description**: The flow calls the one-line entry of each part of Structure in turn and gathers what each reports; the parts are typed needs, so each one can be replaced without changing the flow.
+**Description**: An open-source library of automation tools and documentation, applicable to any system and intent. It holds an intent's specifications as a network kept beside what they describe, with sub-intents arising as implementations of solutions, and follows the author's specification templates as they change. It traces everything that exists to the solution it serves, verifies on each change that the network is whole and consistent, and reports what falls short with the next action to take. It measures the quality of the structure itself, weighs what each of its rules costs against what the rule catches, and lets an intent build on solutions defined elsewhere instead of defining them again.
 
-**Advantages**: One call shows the state of a project's records, files, findings and budget, and each part can be measured and replaced on its own.
+**Advantages**: Because verification is automatic and names the next action, AI can keep a structure consistent and improving with little human input. The same tools serve any repository that keeps its specifications in the library's layout, so what one use teaches improves the tools for all. Each rule is weighed by what it costs against what it catches, which keeps the structure from growing for its own sake.
 
-**Disadvantages**: A specification of the order only: it adds no behaviour of its own, so its value is the clarity of the hierarchy.
+**Disadvantages**: It verifies form and connection, not meaning: a structure can pass every check and still specify the wrong thing. Its tracing of what exists to solutions works on the files of a repository; what an intent holds elsewhere is structured by hand. Its conventions and layout must be adopted, and the rules it enforces can constrain a structure that would be better shaped differently.
 
 **Artifacts**:
-- [implementations/python/esoi/structure/flow.py::StructureFlow](flow.py)
+- [implementations/python/esoi/structure/flow.py::StructureFlow](flow.py) | the entry that calls each tool in turn
+- [implementations/python/esoi/structure/](.) | the tools themselves, one folder per solution
+- $ esoi check | verifies an intent's specifications and what is built from them
+- $ esoi structure-quality | measures how well the work is divided into solutions
+- $ esoi template sync | follows the author's specification templates
+- [esoi/standards/](../../../../esoi/standards) | the rules, each with the risk it mitigates
 
 **Solution coherence**: Structure keeps a project's records and code one true and lean whole. The Intent Registry holds every problem, ideal, solution, implementation and metric as linked records beside the code they describe. It takes its fields from the author's template through Template Sync and fills the rows the code already declares through Specify from the Code, leaving a person's words untouched. The Ownership Map ties every file to the solution it serves, so code that serves nothing has nowhere to hide. Structure Check runs every rule on each change, reading the files the Ownership Map assigns and the fields Template Sync reads from the template, and reports each finding by rule and path with the next action. Structure Check also hands the code and records to Structure Quality, which scores how well the work is divided into solutions (one job each, small and simple parts, connections only through declared entry points or the project's shared kernel, no copied code, a used public surface, behavior kept) as one balanced number with the worst offenders named, and Structure Check reports each part that scores low as an advisory finding. Library Adoption lets a repository refer to a solution another library's records define instead of copying them, resolving each reference through the Intent Registry's records so no job is described twice. Structure Budget weighs what the rules that Structure Check runs cost each change against the real mistakes they catch, admits a new rule only with the mistake that justifies it, and prunes what stops paying.
 
@@ -54,14 +59,14 @@
 - [intent-registry](intent_registry/RECORDS.md#intent-registry) (Intent Registry)
 - [ownership-map](ownership_map/RECORDS.md#ownership-map) (Ownership Map)
 - [structure-check](structure_check/RECORDS.md#structure-check) (Structure Check)
-- [esoi-structure](../RECORDS.md#esoi-structure) (Structure)
+- [esoi-structure](../RECORDS.md#esoi-structure) (Root structure)
 
 **Ideal ids**:
-- [ideal-explicit-intent](../RECORDS.md#ideal-explicit-intent) (Explicit intent)
+- [ideal-explicit-intent](../RECORDS.md#ideal-explicit-intent) (Understood intent)
 - [ideal-purposeful-code](#ideal-purposeful-code) (Purposeful code)
 
 **Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-intent-lost-between-person-and-code](../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
 
@@ -83,9 +88,9 @@
 - [prob-purposeless-oversized-code](#prob-purposeless-oversized-code) (Purposeless, oversized code)
 
 **Solution ids**:
-- [esoi-structure](../RECORDS.md#esoi-structure) (Structure)
+- [esoi-structure](../RECORDS.md#esoi-structure) (Root structure)
 - [intent-registry](intent_registry/RECORDS.md#intent-registry) (Intent Registry)
 - [ownership-map](ownership_map/RECORDS.md#ownership-map) (Ownership Map)
 
 **Parent ideal ids**:
-- [ideal-explicit-intent](../RECORDS.md#ideal-explicit-intent) (Explicit intent)
+- [ideal-explicit-intent](../RECORDS.md#ideal-explicit-intent) (Understood intent)

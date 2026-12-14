@@ -1,10 +1,10 @@
-# How People and Agents Come to Apply ESOI
+# ESOI library's understanding tools
 
 **Vision statement:** Documentation ensures that an intent is optimally carried out.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > How People and Agents Come to Apply ESOI
+Breadcrumb: [Top](../../../../esoi/README.md) > ESOI library's understanding tools
 
-This sub-intent is an implementation of the solution `esoi-understanding` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: ESOI can be taught and guided in many media (documents, an installable skill, a questionnaire, standing instructions for agents, generated pages, a course) for people who never install the tools. This creative space goes beyond any one tool, and it is where every adopter first meets ESOI.
+This sub-intent is an implementation of the solution `esoi-understanding` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: Understanding of an intent could reach people and AI in whatever medium each learns best, and every correction an intent owner makes could improve how all future specifications are written.
 
 ## How the solutions fit together
 
@@ -63,7 +63,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Solution Relevance: Rank the records a text matches, carry each match to the solution it belongs to or links to, keep the solutions that score near the best, and add the parent level after them. | `solution-relevance` | `esoi.run("solution-relevance", ...)` | Index with links (`index_with_links`) | Relevant solutions named, recall first |
 | Spec Search: Score the records lexically with the index's own formula, fuse that ranking with an optional semantic search the caller supplies, let only confident results through a gate with named thresholds, and let a judge the caller supplies choose at most once, keeping the candidates when it fails. | `spec-search` | `esoi.run("spec-search", ...)` | Lexical vector gated (`lexical-vector-gated`) | Spec search correctness, Specification recall at k |
 | Specification Writing: Judge each specification against the intent it stands for before work proceeds from it. | `specification-writing` | `esoi.run("specification-writing", '.')` | Rate and rewrite (`rate-and-rewrite`) | Specification quality |
-| The Standard: Lay out the shape of a solution and the steps to adopt it in documents that can be followed alone: explain each idea in plain words and provide templates that can be filled in without code. | `the-standard` | `esoi.run("the-standard", '.')` | Standard document (`standard-document`) | Adoption effort, Newcomer effort |
+| The Standard: Lay out the shape of a solution and the steps to adopt it in documents that can be followed alone: explain each idea in plain words and provide templates that can be filled in without code. | `the-standard` | `esoi.run("the-standard", '.')` | Standard document (`standard-document`) | Application effort, Newcomer effort |
 | ESOI Behaviour Judge: Grade each reply against a rubric and score the grader against labelled replies, counting false passes and false fails apart. | `esoi-behaviour-judge` | `esoi.run("esoi-behaviour-judge", '.')` | Model judge on the rubric (`model-judge-on-the-rubric`) | Judge agreement |
 | Skill Distribution: Generate the public copy from the source, check it against the source, and scan it for private terms, paths and addresses; let a program read the packaged copy through esoi.skill_text and esoi.skill_dir. | `skill-distribution` | `esoi.run("skill-distribution", '.')` | Generated public copy (`generated-public-copy`) | Skill copy agreement and leaks |
 | The ESOI Steps: State the steps in order from why to what to how, mark the human steps, and name where to return when something changes. | `the-steps` | `esoi.run("the-steps", '.')` | The ESOI steps (`esoi-steps`) | Steps followed |
@@ -94,9 +94,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Right specification at the right time (`ideal-right-spec-at-the-right-time`): For any new use case or input, whoever applies a project's specifications works from the few that bear on it, at a small fraction of the cost of reading them all.
 - Shared specification search (`ideal-spec-search`): An application that finds specifications for a request writes only what is its own, and every improvement to finding them reaches it without a change on its side.
 - Exact specification (`ideal-exact-specification`): Every specification says exactly what its owner means: enough for a reader to act alone, and no more.
-- Adoptable structure (`ideal-adoptable-structure`): Another team can apply the same structure to its own code by following one standard and reusing this library's tools.
 - Calibrated judging (`ideal-calibrated-judging`): A judge's verdicts agree with the human verdicts they stand in for, and where they disagree is known.
-- and 2 more: all 12 are in [ideals](#ideals) of the full record below
+- Installable skill (`ideal-installable-skill`): A stranger gets the author's current skill, complete and public-safe, in one step, while the author keeps one source of truth.
+- and 1 more: all 11 are in [ideals](#ideals) of the full record below
 
 ## Metrics and their leaders
 
@@ -154,7 +154,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Right specification at the right time (`ideal-right-spec-at-the-right-time`): For any new use case or input, whoever applies a project's specifications works from the few that bear on it, at a small fraction of the cost of reading them all.
 - Shared specification search (`ideal-spec-search`): An application that finds specifications for a request writes only what is its own, and every improvement to finding them reaches it without a change on its side.
 - Exact specification (`ideal-exact-specification`): Every specification says exactly what its owner means: enough for a reader to act alone, and no more.
-- Adoptable structure (`ideal-adoptable-structure`): Another team can apply the same structure to its own code by following one standard and reusing this library's tools.
 - Calibrated judging (`ideal-calibrated-judging`): A judge's verdicts agree with the human verdicts they stand in for, and where they disagree is known.
 - Installable skill (`ideal-installable-skill`): A stranger gets the author's current skill, complete and public-safe, in one step, while the author keeps one source of truth.
 - Followable process (`ideal-followable-process`): Anyone applying ESOI can follow one stated order from purpose to selection by metric, sized to the work, and knows where to return when something changes.
@@ -172,7 +171,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Solution Relevance: Rank the records a text matches, carry each match to the solution it belongs to or links to, keep the solutions that score near the best, and add the parent level after them. | `solution-relevance` | Index with links (`index_with_links`) | Relevant solutions named, recall first |
 | Spec Search: Score the records lexically with the index's own formula, fuse that ranking with an optional semantic search the caller supplies, let only confident results through a gate with named thresholds, and let a judge the caller supplies choose at most once, keeping the candidates when it fails. | `spec-search` | Lexical vector gated (`lexical-vector-gated`) | Spec search correctness, Specification recall at k |
 | Specification Writing: Judge each specification against the intent it stands for before work proceeds from it. | `specification-writing` | Rate and rewrite (`rate-and-rewrite`) | Specification quality |
-| The Standard: Lay out the shape of a solution and the steps to adopt it in documents that can be followed alone: explain each idea in plain words and provide templates that can be filled in without code. | `the-standard` | Standard document (`standard-document`) | Adoption effort, Newcomer effort |
+| The Standard: Lay out the shape of a solution and the steps to adopt it in documents that can be followed alone: explain each idea in plain words and provide templates that can be filled in without code. | `the-standard` | Standard document (`standard-document`) | Application effort, Newcomer effort |
 | ESOI Behaviour Judge: Grade each reply against a rubric and score the grader against labelled replies, counting false passes and false fails apart. | `esoi-behaviour-judge` | Model judge on the rubric (`model-judge-on-the-rubric`) | Judge agreement |
 | Skill Distribution: Generate the public copy from the source, check it against the source, and scan it for private terms, paths and addresses; let a program read the packaged copy through esoi.skill_text and esoi.skill_dir. | `skill-distribution` | Generated public copy (`generated-public-copy`) | Skill copy agreement and leaks |
 | The ESOI Steps: State the steps in order from why to what to how, mark the human steps, and name where to return when something changes. | `the-steps` | The ESOI steps (`esoi-steps`) | Steps followed |

@@ -27,7 +27,7 @@
 - [discriminating-cases](discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating Cases)
 
 **Ideal ids**:
-- [ideal-faithful-measurement](../../RECORDS.md#ideal-faithful-measurement) (Faithful measurement)
+- [ideal-faithful-measurement](../RECORDS.md#ideal-faithful-measurement) (Faithful measurement)
 
 **Parent problem ids**:
 - [prob-measurements-untrusted](../RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
@@ -76,11 +76,11 @@
 - [prob-measurements-untrusted](../RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
 - [prob-evaluation-detached-from-shipped-code](#prob-evaluation-detached-from-shipped-code) (Evaluation detached from shipped code)
 - [prob-simulated-arm-false-loss](../RECORDS.md#prob-simulated-arm-false-loss) (Simulated arm shows a false loss)
-- [prob-metric-measures-a-stand-in](../../RECORDS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-metric-measures-a-stand-in](../RECORDS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 **Ideal ids**:
-- [ideal-trustworthy-evidence](../../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
-- [ideal-faithful-measurement](../../RECORDS.md#ideal-faithful-measurement) (Faithful measurement)
+- [ideal-trustworthy-evidence](../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-faithful-measurement](../RECORDS.md#ideal-faithful-measurement) (Faithful measurement)
 
 **Metric ids**:
 - [metric-provenance-completeness](#metric-provenance-completeness) (Provenance completeness)

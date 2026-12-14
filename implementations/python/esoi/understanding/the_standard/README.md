@@ -2,9 +2,9 @@
 
 **Purpose:** Teach anyone, person or AI, how a solution is shaped and how a project adopts it, with explanation and fill-in templates that need no code.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [How People and Agents Come to Apply ESOI](../README.md) > The Standard
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > The Standard
 
-Part of [How People and Agents Come to Apply ESOI](../README.md)
+Part of [ESOI library's understanding tools](../README.md)
 
 ## The Standard (`the-standard`)
 
@@ -12,14 +12,14 @@ Part of [How People and Agents Come to Apply ESOI](../README.md)
 - Delegates to: structure-check, esoi-for-ai
 - Entry call: `esoi.run("the-standard", '.')`
 - Selected implementation: Standard document (`standard-document`)
-- Metric: Adoption effort, Newcomer effort
+- Metric: Application effort, Newcomer effort
 - Implemented by: [`.gitignore`](../../../../../.gitignore), [`CHANGELOG.md`](../../../../../CHANGELOG.md), [`CLAUDE.md`](../../../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../../../CONTRIBUTING.md), [`LICENSE`](../../../../../LICENSE), [`NOTICE`](../../../../../NOTICE), [`SECURITY.md`](../../../../../SECURITY.md), [`docs/assets/esoi-structure.svg`](../../../../../docs/assets/esoi-structure.svg) and 118 more
 
 ### Top implementations of The Standard
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Adoption effort. Steps and files needed for a newcomer, following only the standard, to add a passing solution or a passing new repository.
+**How it is scored:** Application effort. Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own effort as possible.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -57,14 +57,10 @@ flowchart LR
 
 - Others cannot adopt (`prob-others-cannot-adopt`): There is no worked, checked example of evolvable structure in code, so each team that wants it designs its own from prose.
 
-## Ideals
-
-- Adoptable structure (`ideal-adoptable-structure`): Another team can apply the same structure to its own code by following one standard and reusing this library's tools.
-
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [How People and Agents Come to Apply ESOI](../README.md)
+- Intent: [ESOI library's understanding tools](../README.md)
 - Down: [implementations/python/esoi/understanding/the_standard/skill_distribution](skill_distribution/README.md)
 - Down: [implementations/python/esoi/understanding/the_standard/the_steps](the_steps/README.md)
 - Repository: [top README](../../../../../README.md)

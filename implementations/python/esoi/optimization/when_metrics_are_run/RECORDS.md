@@ -54,7 +54,7 @@
 - [when-metrics-are-run](#when-metrics-are-run) (When Metrics Are Run)
 
 **Parent ideal ids**:
-- [ideal-metric-chosen-defaults](../../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+- [ideal-metric-chosen-defaults](../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
 
 ## Solutions
 

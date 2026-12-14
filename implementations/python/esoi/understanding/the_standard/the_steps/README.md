@@ -2,7 +2,7 @@
 
 **Purpose:** Give the order in which to define and apply ESOI to anything new or changed, and say where to loop back when something changes.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [How People and Agents Come to Apply ESOI](../../README.md) > [The Standard](../README.md) > The ESOI Steps
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understanding tools](../../README.md) > [The Standard](../README.md) > The ESOI Steps
 
 Part of [The Standard](../README.md)
 
@@ -46,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi/understanding/the_standard](../README.md)
-- Intent: [How People and Agents Come to Apply ESOI](../../README.md)
+- Intent: [ESOI library's understanding tools](../../README.md)
 - Repository: [top README](../../../../../../README.md)
 - Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
 

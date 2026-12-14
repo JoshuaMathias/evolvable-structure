@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [How People and Agents Come to Apply ESOI](../RECORDS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../RECORDS.md#understanding)
 
 ## Problems
 
@@ -29,7 +29,7 @@
 - [ideal-each-solution-considered](#ideal-each-solution-considered) (Each solution considered on its own records)
 
 **Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
 
@@ -49,7 +49,7 @@
 
 **Problem ids**:
 - [prob-solution-skipped-in-a-broad-pass](#prob-solution-skipped-in-a-broad-pass) (A solution's own records skipped in a broad pass)
-- [prob-solution-misused](../../RECORDS.md#prob-solution-misused) (Solution used where it does not fit)
+- [prob-solution-misused](../../RECORDS.md#prob-solution-misused) (Solution misused)
 
 **Solution ids**:
 - [solution-consideration](#solution-consideration) (Solution Consideration)
@@ -99,7 +99,7 @@
 
 **Problem ids**:
 - [prob-solution-skipped-in-a-broad-pass](#prob-solution-skipped-in-a-broad-pass) (A solution's own records skipped in a broad pass)
-- [prob-solution-misused](../../RECORDS.md#prob-solution-misused) (Solution used where it does not fit)
+- [prob-solution-misused](../../RECORDS.md#prob-solution-misused) (Solution misused)
 
 **Ideal ids**:
 - [ideal-each-solution-considered](#ideal-each-solution-considered) (Each solution considered on its own records)

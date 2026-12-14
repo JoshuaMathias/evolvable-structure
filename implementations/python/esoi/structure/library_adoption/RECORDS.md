@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [A Project's Records and Code as One Structure](../RECORDS.md#structure)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's structure tools](../RECORDS.md#structure)
 
 ## Problems
 
@@ -29,7 +29,7 @@
 - [ideal-own-records-only](#ideal-own-records-only) (An application's records say only what is its own)
 
 **Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
 
@@ -54,7 +54,7 @@
 - [library-adoption](#library-adoption) (Library Adoption)
 
 **Parent ideal ids**:
-- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Explicit intent)
+- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
 
 ## Solutions
 
@@ -112,10 +112,10 @@
 **Selected**: [reference-column](#library-adoptionreference-column) (Reference column)
 
 **Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
 **Parent ideal ids**:
-- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Explicit intent)
+- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
 
 **Delegates to**:
 - [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent Registry)

@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI Inside Other People's Running Code](../RECORDS.md#runtime)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's runtime tools](../RECORDS.md#runtime)
 
 ## Problems
 
@@ -26,8 +26,8 @@
 - [implementation-selection](#implementation-selection) (Implementation Selection)
 
 **Ideal ids**:
-- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Declared once)
-- [ideal-metric-chosen-defaults](../../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
+- [ideal-metric-chosen-defaults](../../optimization/RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
 
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent problem ids, Parent ideal ids.
 
@@ -72,15 +72,15 @@
 **Usage notes**: Every swappable solution has declared implementations and a selected cell whose value equals the measured winner or a declared tie. The records' selected cell is the project default; let the metric decide it and leave it out of any selection table.
 
 **Problem ids**:
-- [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Switching means editing code)
+- [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Contributions stay local)
 - [prob-best-alternative-unknown](../../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
 - [prob-selection-default-kept-twice](#prob-selection-default-kept-twice) (Selection default kept twice)
 - [prob-swappable-needs-ceremony](../RECORDS.md#prob-swappable-needs-ceremony) (Swappable needs ceremony)
 
 **Ideal ids**:
-- [ideal-effortless-substitution](../../RECORDS.md#ideal-effortless-substitution) (Effortless substitution)
-- [ideal-metric-chosen-defaults](../../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
-- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Declared once)
+- [ideal-effortless-substitution](../../RECORDS.md#ideal-effortless-substitution) (Scaled impact)
+- [ideal-metric-chosen-defaults](../../optimization/RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
 - [ideal-best-available-implementation](../../optimization/RECORDS.md#ideal-best-available-implementation) (Best available implementation)
 
 **Metric ids**:
@@ -96,7 +96,7 @@
 **Selected**: [declarations](#implementation-selectiondeclarations) (Declarations in code)
 
 **Parent problem ids**:
-- [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Switching means editing code)
+- [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Contributions stay local)
 - [prob-best-alternative-unknown](../../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
 **Authoritative metric id**: [metric-resolution-correctness](#metric-resolution-correctness) (Resolution correctness)
@@ -185,7 +185,7 @@
 **Command**: esoi run select_an_implementation --impl live_selector
 
 **Parent metric ids**:
-- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Adoption effort)
+- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Application effort)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)

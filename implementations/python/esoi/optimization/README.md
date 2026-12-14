@@ -64,6 +64,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Simulated arm shows a false loss (`prob-simulated-arm-false-loss`): An arm that meters a deterministic stand-in for a model counts the calls a real model would make at no cost. It is recorded with an unknown model and cost, so the harness skips it as paid and the ranking rates a free rival cheaper than a cost that is merely unknown, reporting a loss that is not real.
 - One run decides a ranking (`prob-one-run-decides-a-ranking`): An arm that is run again and again has several results on the same cases and the same code, and the ranking reads only the newest, so a lucky or unlucky last run decides which arm leads and a record of the repeats changes nothing.
 - Any lead replaces the selected arm (`prob-any-lead-replaces-the-selected-arm`): The cascade ranks arms by the pooled score alone, so an arm one case ahead of the selected one replaces it even when that lead is within noise and the selected arm is cheaper, and a metric cannot say what lead is enough, for the whole metric or for a part of its cases.
+- Metric measures a stand-in (`prob-metric-measures-a-stand-in`): A metric scores a scripted judge, a mocked model or a canned answer instead of the real thing, so its number measures the plumbing around the thing and not the thing. A scripted judge that passes everything scores perfectly, and a decision built on the number has no evidence about the real thing behind it.
 - Evaluation detached from shipped code (`prob-evaluation-detached-from-shipped-code`): Evaluations built beside production code test copies, stubs or scripts of their own, so their results describe something that does not run.
 - Winner not adopted (`prob-winner-not-adopted`): A rival that clearly beats the selected implementation on the solution's own metric stays unadopted until someone notices and edits the selection, the metric's command and the record of why, by hand.
 - Metrics run at the wrong time (`prob-metrics-run-at-the-wrong-time`): Results are stale when a choice depends on them, or paid runs happen with no decision behind them, so people either decide on numbers that no longer describe the code or stop running the metrics at all.
@@ -72,6 +73,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 **Ideals**
 
 - Best available implementation (`ideal-best-available-implementation`): A solution is served by the best implementation anyone can offer for its job, not by the one that was built first or is most familiar.
+- Metric-chosen defaults (`ideal-metric-chosen-defaults`): The implementation that runs is the one the solution's authoritative metric ranks best.
+- Trustworthy evidence (`ideal-trustworthy-evidence`): Every number can be reproduced from the code and the cases that produced it, and only like is compared with like.
+- Faithful measurement (`ideal-faithful-measurement`): What is measured is what ships.
 - Timely affordable evidence (`ideal-timely-affordable-evidence`): Every choice between alternatives is backed by a current result, and what it cost to get was proportionate to the choice and approved.
 - Stale only when what it measures changed (`ideal-stale-only-when-measured-changed`): A recorded result goes stale if and only if the code, cases or circumstances it measures changed.
 
@@ -106,6 +110,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Simulated arm shows a false loss (`prob-simulated-arm-false-loss`): An arm that meters a deterministic stand-in for a model counts the calls a real model would make at no cost. It is recorded with an unknown model and cost, so the harness skips it as paid and the ranking rates a free rival cheaper than a cost that is merely unknown, reporting a loss that is not real.
 - One run decides a ranking (`prob-one-run-decides-a-ranking`): An arm that is run again and again has several results on the same cases and the same code, and the ranking reads only the newest, so a lucky or unlucky last run decides which arm leads and a record of the repeats changes nothing.
 - Any lead replaces the selected arm (`prob-any-lead-replaces-the-selected-arm`): The cascade ranks arms by the pooled score alone, so an arm one case ahead of the selected one replaces it even when that lead is within noise and the selected arm is cheaper, and a metric cannot say what lead is enough, for the whole metric or for a part of its cases.
+- Metric measures a stand-in (`prob-metric-measures-a-stand-in`): A metric scores a scripted judge, a mocked model or a canned answer instead of the real thing, so its number measures the plumbing around the thing and not the thing. A scripted judge that passes everything scores perfectly, and a decision built on the number has no evidence about the real thing behind it.
 - Evaluation detached from shipped code (`prob-evaluation-detached-from-shipped-code`): Evaluations built beside production code test copies, stubs or scripts of their own, so their results describe something that does not run.
 - Winner not adopted (`prob-winner-not-adopted`): A rival that clearly beats the selected implementation on the solution's own metric stays unadopted until someone notices and edits the selection, the metric's command and the record of why, by hand.
 - Metrics run at the wrong time (`prob-metrics-run-at-the-wrong-time`): Results are stale when a choice depends on them, or paid runs happen with no decision behind them, so people either decide on numbers that no longer describe the code or stop running the metrics at all.
@@ -114,6 +119,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 ### Ideals
 
 - Best available implementation (`ideal-best-available-implementation`): A solution is served by the best implementation anyone can offer for its job, not by the one that was built first or is most familiar.
+- Metric-chosen defaults (`ideal-metric-chosen-defaults`): The implementation that runs is the one the solution's authoritative metric ranks best.
+- Trustworthy evidence (`ideal-trustworthy-evidence`): Every number can be reproduced from the code and the cases that produced it, and only like is compared with like.
+- Faithful measurement (`ideal-faithful-measurement`): What is measured is what ships.
 - Timely affordable evidence (`ideal-timely-affordable-evidence`): Every choice between alternatives is backed by a current result, and what it cost to get was proportionate to the choice and approved.
 - Stale only when what it measures changed (`ideal-stale-only-when-measured-changed`): A recorded result goes stale if and only if the code, cases or circumstances it measures changed.
 

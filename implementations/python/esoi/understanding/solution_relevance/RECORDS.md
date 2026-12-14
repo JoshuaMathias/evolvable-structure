@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [How People and Agents Come to Apply ESOI](../RECORDS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../RECORDS.md#understanding)
 
 ## Problems
 
@@ -49,7 +49,7 @@
 
 **Problem ids**:
 - [prob-relevant-solutions-not-named](#prob-relevant-solutions-not-named) (The solutions a matter concerns are not named)
-- [prob-existing-solution-unused](../../RECORDS.md#prob-existing-solution-unused) (Existing solution left unused)
+- [prob-existing-solution-unused](../../RECORDS.md#prob-existing-solution-unused) (Existing solution unused)
 
 **Solution ids**:
 - [solution-relevance](#solution-relevance) (Solution Relevance)
@@ -98,7 +98,7 @@
 
 **Problem ids**:
 - [prob-relevant-solutions-not-named](#prob-relevant-solutions-not-named) (The solutions a matter concerns are not named)
-- [prob-existing-solution-unused](../../RECORDS.md#prob-existing-solution-unused) (Existing solution left unused)
+- [prob-existing-solution-unused](../../RECORDS.md#prob-existing-solution-unused) (Existing solution unused)
 
 **Ideal ids**:
 - [ideal-no-solution-skipped](#ideal-no-solution-skipped) (No relevant solution skipped)

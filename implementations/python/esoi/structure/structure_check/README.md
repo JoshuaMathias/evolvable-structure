@@ -2,9 +2,9 @@
 
 **Purpose:** Run every structural rule on each change and report each finding by rule and path with its next action, quickly enough that nobody skips it.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [A Project's Records and Code as One Structure](../README.md) > Structure Check
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Structure Check
 
-Part of [A Project's Records and Code as One Structure](../README.md)
+Part of [ESOI library's structure tools](../README.md)
 
 ## Structure Check (`structure-check`)
 
@@ -43,14 +43,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 - Structure rules decay (`prob-structure-rules-decay`): Rules written in prose (where files go, which way imports point, what must be documented) are followed by whoever read them and broken by the next agent, and generated documents drift from what they describe.
 
-## Ideals
-
-- Self-evolving structure (`ideal-self-evolving-structure`): The structure notices where it falls short and improves itself at the moment a change makes it worse.
-
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [A Project's Records and Code as One Structure](../README.md)
+- Intent: [ESOI library's structure tools](../README.md)
 - Repository: [top README](../../../../../README.md)
 - Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
 

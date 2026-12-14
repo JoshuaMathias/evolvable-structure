@@ -2,9 +2,9 @@
 
 **Purpose:** Make an AI agent act by the evolvable-structure principles when designing, building, writing and advising.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [How People and Agents Come to Apply ESOI](../README.md) > ESOI Applied to AI Behaviour
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > ESOI Applied to AI Behaviour
 
-Part of [How People and Agents Come to Apply ESOI](../README.md)
+Part of [ESOI library's understanding tools](../README.md)
 
 ## ESOI Applied to AI Behaviour (`esoi-for-ai`)
 
@@ -66,7 +66,7 @@ flowchart LR
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [How People and Agents Come to Apply ESOI](../README.md)
+- Intent: [ESOI library's understanding tools](../README.md)
 - Down: [implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge](esoi_behaviour_judge/README.md)
 - Repository: [top README](../../../../../README.md)
 - Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)

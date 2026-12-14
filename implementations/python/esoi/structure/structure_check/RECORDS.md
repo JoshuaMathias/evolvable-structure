@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [A Project's Records and Code as One Structure](../RECORDS.md#structure)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's structure tools](../RECORDS.md#structure)
 
 ## Problems
 
@@ -27,36 +27,12 @@
 - [the-standard](../../understanding/the_standard/RECORDS.md#the-standard) (The Standard)
 
 **Ideal ids**:
-- [ideal-self-evolving-structure](#ideal-self-evolving-structure) (Self-evolving structure)
+- [ideal-self-evolving-structure](../../RECORDS.md#ideal-self-evolving-structure) (Self-evolving structure)
 
 **Parent problem ids**:
 - [prob-others-cannot-adopt](../../understanding/the_standard/RECORDS.md#prob-others-cannot-adopt) (Others cannot adopt)
 
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
-
-## Ideals
-
-### ideal-self-evolving-structure
-
-<!-- esoi-base: name=970b13fc principle=83cd9aad state_description=548a4327 hints_of_measurement=82a101f3 problem_ids=ddb44d9a solution_ids=35c70fa7 parent_ideal_ids=82e33341 -->
-
-**Name**: Self-evolving structure
-
-**Principle**: The structure notices where it falls short and improves itself at the moment a change makes it worse.
-
-**State description**: An agent who has never read the rules sees each finding as it happens, with the rule, the path and the next step, and rules that stop catching anything fall away.
-
-**Hints of measurement**: The share of injected violations reported by the right rule and path, the share of clean trees never flagged, and how many rules caught nothing over a month.
-
-**Problem ids**:
-- [prob-structure-rules-decay](#prob-structure-rules-decay) (Structure rules decay)
-
-**Solution ids**:
-- [esoi-structure](../../RECORDS.md#esoi-structure) (Structure)
-- [structure-check](#structure-check) (Structure Check)
-
-**Parent ideal ids**:
-- [ideal-adoptable-structure](../../understanding/the_standard/RECORDS.md#ideal-adoptable-structure) (Adoptable structure)
 
 ## Solutions
 
@@ -102,11 +78,11 @@
 - [prob-structure-rules-decay](#prob-structure-rules-decay) (Structure rules decay)
 - [prob-purposeless-oversized-code](../RECORDS.md#prob-purposeless-oversized-code) (Purposeless, oversized code)
 - [prob-measurements-untrusted](../../optimization/RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
-- [prob-metric-measures-a-stand-in](../../RECORDS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-metric-measures-a-stand-in](../../optimization/RECORDS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 **Ideal ids**:
-- [ideal-self-evolving-structure](#ideal-self-evolving-structure) (Self-evolving structure)
-- [ideal-trustworthy-evidence](../../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-self-evolving-structure](../../RECORDS.md#ideal-self-evolving-structure) (Self-evolving structure)
+- [ideal-trustworthy-evidence](../../optimization/RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 **Metric ids**:
 - [metric-violation-detection](#metric-violation-detection) (Violation detection)
@@ -234,7 +210,7 @@
 **Command**: esoi run check_the_structure --impl live_checker
 
 **Parent metric ids**:
-- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Adoption effort)
+- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Application effort)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)

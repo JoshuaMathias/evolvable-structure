@@ -2,9 +2,9 @@
 
 **Purpose:** Record every problem, ideal, solution, implementation and metric of a project as linked records that people and checks both read, and that a person can change one field at a time.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [A Project's Records and Code as One Structure](../README.md) > Intent Registry
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Intent Registry
 
-Part of [A Project's Records and Code as One Structure](../README.md)
+Part of [ESOI library's structure tools](../README.md)
 
 ## Intent Registry (`intent-registry`)
 
@@ -73,7 +73,7 @@ flowchart LR
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [A Project's Records and Code as One Structure](../README.md)
+- Intent: [ESOI library's structure tools](../README.md)
 - Down: [implementations/python/esoi/structure/intent_registry/specify_from_code](specify_from_code/README.md)
 - Down: [implementations/python/esoi/structure/intent_registry/template_sync](template_sync/README.md)
 - Repository: [top README](../../../../../README.md)

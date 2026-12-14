@@ -45,8 +45,8 @@
 - [prob-measurements-untrusted](../RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
 
 **Ideal ids**:
-- [ideal-trustworthy-evidence](../../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
-- [ideal-faithful-measurement](../../RECORDS.md#ideal-faithful-measurement) (Faithful measurement)
+- [ideal-trustworthy-evidence](../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-faithful-measurement](../RECORDS.md#ideal-faithful-measurement) (Faithful measurement)
 
 **Metric ids**:
 - [metric-keep-metric-record](#metric-keep-metric-record) (Metric record kept)
@@ -125,7 +125,7 @@
 **Command**: esoi run keep_metric_record --impl live_record
 
 **Parent metric ids**:
-- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Adoption effort)
+- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Application effort)
 
 **Run policy ids**:
 - [when-metrics-are-run](../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)

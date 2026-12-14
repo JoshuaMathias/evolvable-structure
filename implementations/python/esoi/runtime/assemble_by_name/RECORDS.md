@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI Inside Other People's Running Code](../RECORDS.md#runtime)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's runtime tools](../RECORDS.md#runtime)
 
 ## Solutions
 
@@ -41,13 +41,13 @@
 **Usage notes**: Declare each solution once as a Protocol with @solution, type a constructor parameter with it to need it, build one Assembler(scope, folder, modules=...) in the package and call assemble(AssemblyConfig(...)) at startup. See docs/how-to/assemble-by-name.md.
 
 **Problem ids**:
-- [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Switching means editing code)
+- [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Contributions stay local)
 - [prob-swappable-needs-ceremony](../RECORDS.md#prob-swappable-needs-ceremony) (Swappable needs ceremony)
-- [prob-dependents-unaware-of-change](../../RECORDS.md#prob-dependents-unaware-of-change) (Dependents unaware of a change)
+- [prob-dependents-unaware-of-change](../../RECORDS.md#prob-dependents-unaware-of-change) (Dependents unaware of change)
 
 **Ideal ids**:
-- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Declared once)
-- [ideal-effortless-substitution](../../RECORDS.md#ideal-effortless-substitution) (Effortless substitution)
+- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
+- [ideal-effortless-substitution](../../RECORDS.md#ideal-effortless-substitution) (Scaled impact)
 
 **Metric ids**:
 - [metric-assemble-by-name](#metric-assemble-by-name) (Assembly by name cases)
@@ -61,10 +61,10 @@
 **Selected**: [assembler](#assemble-by-nameassembler) (Dependency-ordered assembler)
 
 **Parent problem ids**:
-- [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Switching means editing code)
+- [prob-switching-means-editing-code](../../RECORDS.md#prob-switching-means-editing-code) (Contributions stay local)
 
 **Parent ideal ids**:
-- [ideal-effortless-substitution](../../RECORDS.md#ideal-effortless-substitution) (Effortless substitution)
+- [ideal-effortless-substitution](../../RECORDS.md#ideal-effortless-substitution) (Scaled impact)
 
 **Delegates to**:
 - [implementation-selection](../implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)

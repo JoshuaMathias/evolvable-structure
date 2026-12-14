@@ -45,7 +45,7 @@
 - [prob-measurements-untrusted](../../RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
 
 **Ideal ids**:
-- [ideal-faithful-measurement](../../../RECORDS.md#ideal-faithful-measurement) (Faithful measurement)
+- [ideal-faithful-measurement](../../RECORDS.md#ideal-faithful-measurement) (Faithful measurement)
 
 **Metric ids**:
 - [metric-case-discrimination](#metric-case-discrimination) (Case discrimination)

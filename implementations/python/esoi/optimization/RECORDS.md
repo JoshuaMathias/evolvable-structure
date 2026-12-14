@@ -66,8 +66,8 @@
 - [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
 
 **Ideal ids**:
-- [ideal-trustworthy-evidence](../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
-- [ideal-faithful-measurement](../RECORDS.md#ideal-faithful-measurement) (Faithful measurement)
+- [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-faithful-measurement](#ideal-faithful-measurement) (Faithful measurement)
 
 **Parent problem ids**:
 - [prob-best-alternative-unknown](../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
@@ -95,8 +95,8 @@
 - [leaderboard](leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
 
 **Ideal ids**:
-- [ideal-faithful-measurement](../RECORDS.md#ideal-faithful-measurement) (Faithful measurement)
-- [ideal-trustworthy-evidence](../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-faithful-measurement](#ideal-faithful-measurement) (Faithful measurement)
+- [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 **Parent problem ids**:
 - [prob-measurements-untrusted](#prob-measurements-untrusted) (Measurements untrusted)
@@ -123,7 +123,7 @@
 - [leaderboard](leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
 
 **Ideal ids**:
-- [ideal-trustworthy-evidence](../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 **Parent problem ids**:
 - [prob-measurements-untrusted](#prob-measurements-untrusted) (Measurements untrusted)
@@ -150,10 +150,39 @@
 - [leaderboard](leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
 
 **Ideal ids**:
-- [ideal-trustworthy-evidence](../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 **Parent problem ids**:
 - [prob-measurements-untrusted](#prob-measurements-untrusted) (Measurements untrusted)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+
+### prob-metric-measures-a-stand-in
+
+<!-- esoi-base: name=4bc5ce1f description=0f8a3ce5 who_has_it=b914153d significance=cd0e1f71 impediment=e6877d69 workarounds=52dcf1f1 solution_ids=05f1eae6 ideal_ids=f7567552 parent_problem_ids=aae851f8 -->
+
+**Name**: Metric measures a stand-in
+
+**Description**: A metric scores a scripted judge, a mocked model or a canned answer instead of the real thing, so its number measures the plumbing around the thing and not the thing. A scripted judge that passes everything scores perfectly, and a decision built on the number has no evidence about the real thing behind it.
+
+**Who has it**: Anyone choosing between alternatives by a metric, and the people who review the metric instead of the implementations.
+
+**Significance**: Review by metric only works if the metric is real; a stand-in number looks like evidence and sends a person to adopt, or keep, the wrong implementation.
+
+**Impediment**: A stand-in is the easy way to make a model-backed metric cheap, fast and repeatable, and a scripted run does test something real (the plumbing), so the number looks respectable.
+
+**Workarounds**: Declaring the arm SIMULATED so the harness does not rank it as paid; unit tests of the plumbing. Neither stops a stand-in from being a solution's only metric.
+
+**Solution ids**:
+- [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
+- [structure-check](../structure/structure_check/RECORDS.md#structure-check) (Structure Check)
+
+**Ideal ids**:
+- [ideal-faithful-measurement](#ideal-faithful-measurement) (Faithful measurement)
+- [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
+
+**Parent problem ids**:
+- [prob-best-alternative-unknown](../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
 
@@ -182,4 +211,86 @@
 - [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
 
 **Parent ideal ids**:
-- [ideal-metric-chosen-defaults](../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+- [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+
+### ideal-metric-chosen-defaults
+
+<!-- esoi-base: name=4554c16e principle=543a7fa9 state_description=41fd8c67 hints_of_measurement=049f9392 problem_ids=fe211049 solution_ids=5406cb5c parent_ideal_ids=a7913531 -->
+
+**Name**: Metric-chosen defaults
+
+**Principle**: The implementation that runs is the one the solution's authoritative metric ranks best.
+
+**State description**: When an alternative measures better it becomes the default without debate; when results tie, the record says so and why the default was kept.
+
+**Hints of measurement**: Every selected implementation is the measured winner or a declared tie.
+
+**Problem ids**:
+- [prob-best-alternative-unknown](../RECORDS.md#prob-best-alternative-unknown) (Best alternative unknown)
+- [prob-winner-not-adopted](promote_the_winner/RECORDS.md#prob-winner-not-adopted) (Winner not adopted)
+- [prob-selection-default-kept-twice](../runtime/implementation_selection/RECORDS.md#prob-selection-default-kept-twice) (Selection default kept twice)
+
+**Solution ids**:
+- [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
+- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
+- [promote-the-winner](promote_the_winner/RECORDS.md#promote-the-winner) (Promote the Winner)
+- [implementation-selection](../runtime/implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
+
+**Parent ideal ids**:
+- [ideal-review-by-metric](../RECORDS.md#ideal-review-by-metric) (Optimized human value)
+
+### ideal-trustworthy-evidence
+
+<!-- esoi-base: name=b60bfbae principle=3a3a362e state_description=c7b87ef9 hints_of_measurement=e3395bbf problem_ids=33177c7d solution_ids=a4d7a605 parent_ideal_ids=161e6357 -->
+
+**Name**: Trustworthy evidence
+
+**Principle**: Every number can be reproduced from the code and the cases that produced it, and only like is compared with like.
+
+**State description**: Seeing a result, you know exactly what code and cases produced it and can rerun it; numbers live in one place and are never retyped.
+
+**Hints of measurement**: Every result carries its commit and case hash on clean code, and no number appears outside the results.
+
+**Problem ids**:
+- [prob-measurements-untrusted](#prob-measurements-untrusted) (Measurements untrusted)
+- [prob-one-run-decides-a-ranking](#prob-one-run-decides-a-ranking) (One run decides a ranking)
+- [prob-simulated-arm-false-loss](#prob-simulated-arm-false-loss) (Simulated arm shows a false loss)
+- [prob-metric-measures-a-stand-in](#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-any-lead-replaces-the-selected-arm](#prob-any-lead-replaces-the-selected-arm) (Any lead replaces the selected arm)
+
+**Solution ids**:
+- [esoi-optimization](../RECORDS.md#esoi-optimization) (Pragmatic optimization)
+- [keep-metric-record](keep_metric_record/RECORDS.md#keep-metric-record) (Keep a Metric Record)
+- [leaderboard](leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
+- [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
+- [structure-check](../structure/structure_check/RECORDS.md#structure-check) (Structure Check)
+- [public-evidence](when_metrics_are_run/public_evidence/RECORDS.md#public-evidence) (Grade Public Evidence)
+
+**Parent ideal ids**:
+- [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+
+### ideal-faithful-measurement
+
+<!-- esoi-base: name=30baa0d1 principle=05ef544d state_description=e22b067d hints_of_measurement=e2077dd1 problem_ids=cf415b61 solution_ids=f801c930 parent_ideal_ids=bb0687e8 -->
+
+**Name**: Faithful measurement
+
+**Principle**: What is measured is what ships.
+
+**State description**: Every evaluation drives the live code path, so a better score means better behaviour for users.
+
+**Hints of measurement**: Every measured implementation calls shipped code, and every case set can tell a broken implementation from a sound one.
+
+**Problem ids**:
+- [prob-evaluation-detached-from-shipped-code](measurement_harness/RECORDS.md#prob-evaluation-detached-from-shipped-code) (Evaluation detached from shipped code)
+- [prob-measurements-untrusted](#prob-measurements-untrusted) (Measurements untrusted)
+- [prob-simulated-arm-false-loss](#prob-simulated-arm-false-loss) (Simulated arm shows a false loss)
+- [prob-metric-measures-a-stand-in](#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+
+**Solution ids**:
+- [keep-metric-record](keep_metric_record/RECORDS.md#keep-metric-record) (Keep a Metric Record)
+- [measurement-harness](measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
+- [discriminating-cases](measurement_harness/discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating Cases)
+
+**Parent ideal ids**:
+- [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)

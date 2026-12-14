@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [A Project's Records and Code as One Structure](../../RECORDS.md#structure)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's structure tools](../../RECORDS.md#structure)
 
 ## Problems
 
@@ -84,7 +84,7 @@
 - [template-sync](#template-sync) (Template Sync)
 
 **Parent ideal ids**:
-- [ideal-self-evolving-structure](../../structure_check/RECORDS.md#ideal-self-evolving-structure) (Self-evolving structure)
+- [ideal-self-evolving-structure](../../../RECORDS.md#ideal-self-evolving-structure) (Self-evolving structure)
 
 ## Solutions
 

@@ -1,10 +1,10 @@
-# ESOI Inside Other People's Running Code
+# ESOI library's runtime tools
 
 **Vision statement:** Projects continuously use the best implementations without having to change what depends on them.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > ESOI Inside Other People's Running Code
+Breadcrumb: [Top](../../../../esoi/README.md) > ESOI library's runtime tools
 
-This sub-intent is an implementation of the solution `esoi-runtime` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: The Python package can become a runtime dependency inside other people's production code, not only a tool run on a repository: selection at run time, graceful declarations of alternatives (decorators, for example) and embedding without forking. That is a creative space beyond selecting an implementation from a table in one repository.
+This sub-intent is an implementation of the solution `esoi-runtime` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: Operation that adapts to each context could let one solution serve needs its contributors never anticipated, and a web of dependencies that refines itself could extend across systems that were built independently.
 
 ## How the solutions fit together
 

@@ -1,10 +1,10 @@
-# A Project's Records and Code as One Structure
+# ESOI library's structure tools
 
 **Vision statement:** A project's structure enables the continuous evolution of interdependent parts to optimize its intent.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > A Project's Records and Code as One Structure
+Breadcrumb: [Top](../../../../esoi/README.md) > ESOI library's structure tools
 
-This sub-intent is an implementation of the solution `esoi-structure` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: The structure can keep itself in any language (records beside the code, rules that prune themselves, a template refinement that reaches every record), so adopting ESOI costs a repository less each year it is used. This creative space goes beyond one repository's layout and is what the ideal Self-evolving structure names.
+This sub-intent is an implementation of the solution `esoi-structure` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: A structure that verifies and measures itself could be kept almost entirely by AI, and one that is the same across intents could let an improvement to its form benefit all of them at once.
 
 ## How the solutions fit together
 
@@ -81,7 +81,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - An application's records say only what is its own (`ideal-own-records-only`): An application's records describe what only the application has, and a reader sees at once which jobs it borrows from a library and which it defines.
 - Proportionate structure (`ideal-proportionate-structure`): The structure costs less than it returns, and a small change carries a small cost.
 - Rules earn their place (`ideal-rules-earn-their-place`): Every rule can say which mistake it prevents, and is removed when it stops catching any.
-- Self-evolving structure (`ideal-self-evolving-structure`): The structure notices where it falls short and improves itself at the moment a change makes it worse.
 - Well-divided work (`ideal-well-divided-work`): Each solution has one job, each part is small enough to read whole, and parts connect only through what they declare.
 - Living template (`ideal-living-template`): When the template's author refines it, every record and every tool that reads records follows.
 
@@ -136,7 +135,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - An application's records say only what is its own (`ideal-own-records-only`): An application's records describe what only the application has, and a reader sees at once which jobs it borrows from a library and which it defines.
 - Proportionate structure (`ideal-proportionate-structure`): The structure costs less than it returns, and a small change carries a small cost.
 - Rules earn their place (`ideal-rules-earn-their-place`): Every rule can say which mistake it prevents, and is removed when it stops catching any.
-- Self-evolving structure (`ideal-self-evolving-structure`): The structure notices where it falls short and improves itself at the moment a change makes it worse.
 - Well-divided work (`ideal-well-divided-work`): Each solution has one job, each part is small enough to read whole, and parts connect only through what they declare.
 - Living template (`ideal-living-template`): When the template's author refines it, every record and every tool that reads records follows.
 

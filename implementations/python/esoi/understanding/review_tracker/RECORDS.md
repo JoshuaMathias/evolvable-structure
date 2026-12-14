@@ -2,13 +2,13 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [How People and Agents Come to Apply ESOI](../RECORDS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../RECORDS.md#understanding)
 
 ## Problems
 
 ### prob-review-needs-implementations
 
-<!-- esoi-base: name=43311251 description=9d5e0ff6 who_has_it=d7a370ad significance=eed517c5 impediment=016bd1f4 workarounds=2c0f658b solution_ids=ea8b5c0f ideal_ids=a7913531 parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=43311251 description=9d5e0ff6 who_has_it=d7a370ad significance=eed517c5 impediment=016bd1f4 workarounds=2c0f658b solution_ids=ea8b5c0f ideal_ids=a7913531 parent_problem_ids=38c8dced -->
 
 **Name**: Review needs implementations
 
@@ -30,7 +30,7 @@
 - [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Optimized human value)
 
 **Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-progress-waits-on-people](../../RECORDS.md#prob-progress-waits-on-people) (Progress waits on people)
 
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
 

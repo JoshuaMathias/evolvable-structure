@@ -2,7 +2,7 @@
 
 **Purpose:** Keep the records of a solution and its alternatives in step with the code that declares them, and create a new solution in one command.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [A Project's Records and Code as One Structure](../../README.md) > [Intent Registry](../README.md) > Specify from the Code
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's structure tools](../../README.md) > [Intent Registry](../README.md) > Specify from the Code
 
 Part of [Intent Registry](../README.md)
 
@@ -43,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi/structure/intent_registry](../README.md)
-- Intent: [A Project's Records and Code as One Structure](../../README.md)
+- Intent: [ESOI library's structure tools](../../README.md)
 - Repository: [top README](../../../../../../README.md)
 - Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
 

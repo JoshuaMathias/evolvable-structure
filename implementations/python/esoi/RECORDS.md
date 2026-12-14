@@ -8,31 +8,60 @@
 
 ### prob-intent-lost-between-person-and-code
 
-<!-- esoi-base: name=a6b800c9 description=48e64119 who_has_it=a6de0441 significance=fc96abb9 impediment=dced0048 workarounds=878da8c7 solution_ids=000c1e8f ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=cf17a5bc description=8050e7b1 who_has_it=3c219c11 significance=d4cdd5cc impediment=71f0fbf9 constraints=e9f4e687 workarounds=58c83013 solution_ids=e163979f ideal_ids=ade3d4a6 -->
 
-**Name**: Intent lost between person and code
+**Name**: Intent lost in translation
 
-**Description**: What someone meant when they asked for a capability lives in their head, a chat or a task, and the code that answers it carries little of that meaning. Months later it is hard for anyone, human or AI, to tell what a module was for, which use cases it must serve, or what "better" would mean for it.
+**Description**: An intention loses useful context each time it is translated: from consciousness into words, from words into the understanding of those who carry it out, and from their understanding into what is built.
 
-**Who has it**: The person who set the direction (Joshua, a Director), the developers and AI agents who change the code later, and anyone deciding whether a part is still needed.
+**Who has it**: Intent owners, and the people and AI who carry out their intentions.
 
-**Significance**: Code drifts from its purpose, work is redone, and judging a change usually means reading the implementation, which does not scale with AI writing most of the code.
+**Significance**: On one extreme, the intent owner must explain, review and correct at every step, so their attention limits what can be done; on the other extreme, work proceeds confidently toward what the owner did not mean, and the cost grows with everything built on it.
 
-**Impediment**: Words only approximate intent, intent changes over time, and many agents with no memory between sessions change the code faster than any document is kept current.
+**Impediment**: Words have a limited ability to express an intent, the intent itself evolves, and whoever carries it out fills what is unsaid with their own assumptions without knowing they did.
 
-**Workarounds**: Product requirement documents, architecture decision records, issue trackers, CLAUDE.md files and playbooks, code comments. They hold intent as prose that is rarely checked against the code.
+**Constraints**: Represent the intent as its owner means it, so that a delegate would act as the owner. Require only the understanding relevant to the task at hand. Remain true as the intent changes. Leverage a pragmatic balance of the effort to specify and the cost of being misunderstood.
+
+**Workarounds**: Conversation, written requirements and instructions, examples, and review and correction after the fact.
 
 **Solution ids**:
-- [apply-esoi](#apply-esoi) (Apply ESOI to a Project)
+- [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
+- [apply-esoi](#apply-esoi) (Framework application)
+- [esoi-structure](#esoi-structure) (Root structure)
 - [intent-registry](structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
 - [ownership-map](structure/ownership_map/RECORDS.md#ownership-map) (Ownership Map)
-- [esoi-understanding](#esoi-understanding) (Understanding)
-- [esoi-structure](#esoi-structure) (Structure)
 
 **Ideal ids**:
-- [ideal-explicit-intent](#ideal-explicit-intent) (Explicit intent)
+- [ideal-explicit-intent](#ideal-explicit-intent) (Understood intent)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent problem ids, Parent ideal ids.
+> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
+
+### prob-structure-reinvented
+
+<!-- esoi-base: name=7d81696e description=399fe95b who_has_it=7db8ce87 significance=76f739aa impediment=039054af constraints=b1fade81 workarounds=3b212f1f solution_ids=ad5ce247 ideal_ids=82e33341 -->
+
+**Name**: Structure reinvented
+
+**Description**: Each system and intent designs its own way to hold its purpose and judge its work, so what is learned in one does not carry to another.
+
+**Who has it**: Intent owners, and those who contribute to more than one intent.
+
+**Significance**: On one extreme, an intent has no stable structure and each contribution starts over; on the other extreme, a structure built for one purpose hardens and resists the next. In both, progress made in one place is rebuilt in every other.
+
+**Impediment**: A structure general enough for any intent seems too abstract to apply to a particular one, and designing structure up front has cost more effort than the task at hand appeared to justify.
+
+**Constraints**: Apply to any system and intent. Find the balance of what is stable and what is changeable for the purpose at hand. Retain the benefits of the past when the purpose changes. Cost less to apply than it returns within the timeframe prioritized.
+
+**Workarounds**: Conventions, templates, methodologies and frameworks particular to a field, and copying the structure of an earlier project.
+
+**Solution ids**:
+- [esoi-structure](#esoi-structure) (Root structure)
+- [apply-esoi](#apply-esoi) (Framework application)
+
+**Ideal ids**:
+- [ideal-adoptable-structure](#ideal-adoptable-structure) (Consistent structure)
+
+> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
 
 ### prob-best-alternative-unknown
 
@@ -60,185 +89,196 @@
 
 **Ideal ids**:
 - [ideal-review-by-metric](#ideal-review-by-metric) (Optimized human value)
-- [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+- [ideal-metric-chosen-defaults](optimization/RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
 - [ideal-best-available-implementation](optimization/RECORDS.md#ideal-best-available-implementation) (Best available implementation)
 
 **Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-switching-means-editing-code
 
-<!-- esoi-base: name=8b54085e description=cd0293b5 who_has_it=992ae377 significance=de7492de impediment=bc3a48b3 workarounds=09dcd7c3 solution_ids=681e5a2f ideal_ids=31cf60cb parent_problem_ids=aae851f8 -->
+<!-- esoi-base: name=fa78f6a7 description=810177e9 who_has_it=9ca94f7d significance=58708d40 impediment=deec4075 constraints=902bdc04 workarounds=815eb332 solution_ids=00fa1f52 ideal_ids=31cf60cb parent_problem_ids=4013cee1 -->
 
-**Name**: Switching means editing code
+**Name**: Contributions stay local
 
-**Description**: Switching a provider, runner or backend means finding and editing the call sites, often an `if` chain, and an embedding system cannot switch without forking.
+**Description**: A contribution benefits only the place where it was made, while others who could benefit must each discover it and change what they do.
 
-**Who has it**: Developers, operators configuring a deployment, and systems that embed a library built on this structure.
+**Who has it**: Those who contribute improvements, and those who depend on what was improved.
 
-**Significance**: Measuring an alternative is pointless if adopting it is risky and slow, so a measured winner often does not ship.
+**Significance**: On one extreme, a better way exists and few who depend on the old way benefit from it; on the other extreme, a change is pushed to all who depend on it and breaks those it did not fit. The impact of a contribution stays at a fraction of its potential.
 
-**Impediment**: Implementations need different configuration and optional dependencies, and a typo in a name must fail loudly rather than fall back silently.
+**Impediment**: Whatever depends on a solution comes to depend on the particular way it was carried out, and what is best differs with the situation of each who depends on it.
 
-**Workarounds**: Dependency-injection containers, plugin entry points, feature-flag services, factory functions.
+**Constraints**: Deliver an improvement to all who depend on a solution by default, without them changing. Serve each context with what is best for it. Keep what depends on a solution working while its implementation changes, and make any failure evident at once.
+
+**Workarounds**: Announcements, migrations, shared libraries and services, standards, and training.
 
 **Solution ids**:
+- [esoi-runtime](#esoi-runtime) (Adaptable operation)
 - [implementation-selection](runtime/implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
 - [assemble-by-name](runtime/assemble_by_name/RECORDS.md#assemble-by-name) (Assemble Parts by Name)
-- [esoi-runtime](#esoi-runtime) (Runtime)
 
 **Ideal ids**:
-- [ideal-effortless-substitution](#ideal-effortless-substitution) (Effortless substitution)
+- [ideal-effortless-substitution](#ideal-effortless-substitution) (Scaled impact)
 
 **Parent problem ids**:
-- [prob-best-alternative-unknown](#prob-best-alternative-unknown) (Best alternative unknown)
+- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
-### prob-metric-measures-a-stand-in
+### prob-progress-waits-on-people
 
-<!-- esoi-base: name=4bc5ce1f description=0f8a3ce5 who_has_it=b914153d significance=cd0e1f71 impediment=e6877d69 workarounds=52dcf1f1 solution_ids=05f1eae6 ideal_ids=f7567552 parent_problem_ids=aae851f8 -->
+<!-- esoi-base: name=efb8c9ee description=4e189f9b who_has_it=1da02591 significance=1cb2b885 impediment=770797d1 constraints=e8394823 workarounds=4c6a0b72 solution_ids=acaf75fc ideal_ids=c43ff6c8 parent_problem_ids=4013cee1 -->
 
-**Name**: Metric measures a stand-in
+**Name**: Progress waits on people
 
-**Description**: A metric scores a scripted judge, a mocked model or a canned answer instead of the real thing, so its number measures the plumbing around the thing and not the thing. A scripted judge that passes everything scores perfectly, and a decision built on the number has no evidence about the real thing behind it.
+**Description**: Progress stops when no person is attending to it, because knowing what to improve next and whether a change is better depends on a person's instruction and review.
 
-**Who has it**: Anyone choosing between alternatives by a metric, and the people who review the metric instead of the implementations.
+**Who has it**: Intent owners, and the people and AI who wait on their attention.
 
-**Significance**: Review by metric only works if the metric is real; a stand-in number looks like evidence and sends a person to adopt, or keep, the wrong implementation.
+**Significance**: On one extreme, a person reviews everything and their time limits all progress; on the other extreme, work proceeds unreviewed and drifts from the intent. AI widens both, as more is produced than a person can review.
 
-**Impediment**: A stand-in is the easy way to make a model-backed metric cheap, fast and repeatable, and a scripted run does test something real (the plumbing), so the number looks respectable.
+**Impediment**: The judgement of what is better lives in the person, and trust that anything else represents that judgement must be earned through evidence.
 
-**Workarounds**: Declaring the arm SIMULATED so the harness does not rank it as paid; unit tests of the plumbing. Neither stops a stand-in from being a solution's only metric.
+**Constraints**: Make the next highest priority improvement clear without further instruction. Place a person's input where it has the most value, and welcome it anywhere. Keep progress made without a person accountable to the intent owner's ideals.
+
+**Workarounds**: Delegation, checklists, status meetings, review of samples, and dashboards.
 
 **Solution ids**:
-- [measurement-harness](optimization/measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
-- [structure-check](structure/structure_check/RECORDS.md#structure-check) (Structure Check)
+- [esoi-structure](#esoi-structure) (Root structure)
 
 **Ideal ids**:
-- [ideal-faithful-measurement](#ideal-faithful-measurement) (Faithful measurement)
-- [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-review-by-metric](#ideal-review-by-metric) (Optimized human value)
+- [ideal-self-evolving-structure](#ideal-self-evolving-structure) (Self-evolving structure)
 
 **Parent problem ids**:
-- [prob-best-alternative-unknown](#prob-best-alternative-unknown) (Best alternative unknown)
+- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-duplicate-solution
 
-<!-- esoi-base: name=6578cc69 description=aba6c0d2 who_has_it=0e30c809 significance=1deded8a impediment=e9c3de07 constraints=554587d9 workarounds=50eff0d3 solution_ids=d96dea04 ideal_ids=62a48992 parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=6578cc69 description=21ec6121 who_has_it=25d4e86e significance=531d5406 impediment=557fce2a constraints=66771edd workarounds=3ef0b058 solution_ids=47726c54 ideal_ids=fd2221b5 parent_problem_ids=4013cee1 -->
 
 **Name**: Duplicate solution
 
-**Description**: A new solution can duplicate an existing one, so two solutions do the same job and their alternatives do not compete on one metric.
+**Description**: A new solution is added that duplicates an existing one.
 
-**Who has it**: Anyone adding a solution to an intent, and the owner who keeps each job in one place.
+**Who has it**: Intent owners, and those who contribute to or depend on either solution.
 
-**Significance**: Two solutions for one job split its measurements and double its upkeep, and neither shows which implementation is best.
+**Significance**: Effort and measurement divide between two solutions of one purpose, so neither improves as fast as one would, and those who depend on them choose between the two without a metric that compares them.
 
-**Impediment**: A solution is added for the task in front of its author, who rarely knows every solution already in the tree.
+**Impediment**: Whoever adds a solution is focused on the need in front of them, and the existing solution may be described in other words or kept where they did not look.
 
-**Constraints**: A solution is new only when no sibling holds its purpose.
+**Constraints**: Bring existing solutions of similar purpose to awareness at the moment a solution is defined, and only then. Allow a new solution where its definition of best is different.
 
-**Workarounds**: Reading the folders before adding one; asking the owner.
+**Workarounds**: Searching before building, asking those who know the system, and consolidating duplicates when they are noticed.
 
 **Solution ids**:
+- [esoi-structure](#esoi-structure) (Root structure)
 - [spec-search](understanding/spec_search/RECORDS.md#spec-search) (Spec Search)
 
 **Ideal ids**:
+- [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
 - [ideal-found-structure](understanding/local_application_index/RECORDS.md#ideal-found-structure) (Found structure)
 
 **Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-existing-solution-unused
 
-<!-- esoi-base: name=831812b0 description=71ebc4b3 who_has_it=b1cd19ca significance=a6af2440 impediment=f87239b3 constraints=e5bcd5f9 workarounds=c86252eb solution_ids=6b704032 ideal_ids=b05b800b parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=8e0686d4 description=976b5765 who_has_it=0ea1840a significance=60b3551c impediment=1817107d constraints=30c8959b workarounds=64e87d80 solution_ids=826033b3 ideal_ids=16fbfd07 parent_problem_ids=4013cee1 -->
 
-**Name**: Existing solution left unused
+**Name**: Existing solution unused
 
-**Description**: An existing solution that serves part of a need can go unused because its purpose only partly overlaps the need, so work is rebuilt that the solution would have improved.
+**Description**: The benefits of an existing solution are not leveraged where it could serve, such as where its purpose partially overlaps a need.
 
-**Who has it**: Anyone building something that an existing solution partly serves, and the owner of that solution.
+**Who has it**: Those who build without the existing solution, and those who contribute to it.
 
-**Significance**: The solution misses the cases it was not shown, and a second way of doing the same thing grows beside it.
+**Significance**: What was already learned is paid for again, and the existing solution misses the use that would have improved it.
 
-**Impediment**: A partial overlap of purpose is easy to miss when the need is described in other words than the solution's.
+**Impediment**: A partial overlap is harder to recognize than a duplicate, and adapting what exists can appear more costly than starting anew.
 
-**Constraints**: The need and the solution's purpose are compared in the words of each record.
+**Constraints**: Bring a relevant solution to awareness when and only when such awareness is useful. Leverage a solution only where its disadvantages don't outweigh its advantages for the purpose.
 
-**Workarounds**: Asking a colleague; searching file names.
+**Workarounds**: Searching, recommendations from colleagues, and catalogs of what exists.
 
 **Solution ids**:
+- [esoi-structure](#esoi-structure) (Root structure)
 - [solution-relevance](understanding/solution_relevance/RECORDS.md#solution-relevance) (Solution Relevance)
 
 **Ideal ids**:
+- [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
 - [ideal-no-solution-skipped](understanding/solution_relevance/RECORDS.md#ideal-no-solution-skipped) (No relevant solution skipped)
 
 **Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-dependents-unaware-of-change
 
-<!-- esoi-base: name=ca2b02e8 description=3d7dd545 who_has_it=9ec35c38 significance=355ff5b8 impediment=79094e5e constraints=df787329 workarounds=9fbdc568 solution_ids=ebae0942 ideal_ids=31cf60cb parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=59d08028 description=e0389602 who_has_it=b967c8ba significance=e38bd4be impediment=85a5f4ef constraints=03f3fc65 workarounds=f72962d6 solution_ids=ca9049d5 ideal_ids=6170bc12 parent_problem_ids=4013cee1 -->
 
-**Name**: Dependents unaware of a change
+**Name**: Dependents unaware of change
 
-**Description**: A solution can change its definition or implementation without the solutions that depend on it being aware, so they keep assumptions that no longer hold.
+**Description**: A solution's definition or implementation changes, and the solutions that need to change as a result are not known.
 
-**Who has it**: Owners of solutions that build on another, and the people who rely on them.
+**Who has it**: Those who change a solution, and those who rely on the solutions that depend on it.
 
-**Significance**: A dependent breaks or gives a wrong result at the moment of use, far from the change that caused it.
+**Significance**: On one extreme, a dependent fails or quietly produces worse results far from the change that caused it; on the other extreme, fear of such failure prevents improving what many depend on.
 
-**Impediment**: A dependency is written in code or prose where little reads it back to the solution it names.
+**Impediment**: Dependencies form implicitly as solutions build on each other, and whoever makes a change sees only what is in front of them.
 
-**Constraints**: A dependency is stated once, where it can be read in both directions.
+**Constraints**: Make dependencies known in both directions as they form, automatically where possible. Bring a change to the awareness of only those it affects.
 
-**Workarounds**: Remembering who uses a solution; searching the code for its name.
+**Workarounds**: Memory of who uses what, announcements of changes, and testing everything after every change.
 
 **Solution ids**:
+- [esoi-structure](#esoi-structure) (Root structure)
+- [esoi-runtime](#esoi-runtime) (Adaptable operation)
 - [assemble-by-name](runtime/assemble_by_name/RECORDS.md#assemble-by-name) (Assemble Parts by Name)
 
 **Ideal ids**:
-- [ideal-effortless-substitution](#ideal-effortless-substitution) (Effortless substitution)
+- [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
 
 **Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-solution-misused
 
-<!-- esoi-base: name=85c09862 description=43232bd8 who_has_it=343cc357 significance=00eb96d4 impediment=1241375c constraints=d25322fd workarounds=e44e8ce7 solution_ids=f0784809 ideal_ids=a874d6ad parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=ce8f9d74 description=c1514f3a who_has_it=c8721236 significance=26dfdc59 impediment=1b710005 constraints=dd4bd152 workarounds=f9d709b5 solution_ids=87b5234e ideal_ids=157d1866 parent_problem_ids=4013cee1 -->
 
-**Name**: Solution used where it does not fit
+**Name**: Solution misused
 
-**Description**: A solution can be used for a case it was not defined for, so its result looks sound and is wrong for that case.
+**Description**: A solution is used for a use case it should not be used for.
 
-**Who has it**: People and agents who pick a solution for a use case, and those who rely on the result.
+**Who has it**: Those who choose a solution for a use case, and those who rely on the result.
 
-**Significance**: A mistaken use is found late, after its output has been built on.
+**Significance**: The result appears sound while being wrong for the case, so the mistake is found late, after other work is built on it.
 
-**Impediment**: A solution is chosen by its name, and its exclusions are in records that were not read at the moment of choosing.
+**Impediment**: A solution's name and familiarity invite its use, while what it intentionally avoids is not apparent at the moment of choosing.
 
-**Constraints**: A solution's exclusions are read against the use case before it is used.
+**Constraints**: Make what a solution is for, and what it intentionally avoids, evident at the moment it is chosen. Avoid discouraging the uses that fit.
 
-**Workarounds**: Reading the solution's description; asking its owner.
+**Workarounds**: Documentation of exclusions, asking the solution's owner, and review of how a solution is used.
 
 **Solution ids**:
+- [esoi-structure](#esoi-structure) (Root structure)
 - [solution-consideration](understanding/solution_consideration/RECORDS.md#solution-consideration) (Solution Consideration)
 
 **Ideal ids**:
+- [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
 - [ideal-each-solution-considered](understanding/solution_consideration/RECORDS.md#ideal-each-solution-considered) (Each solution considered on its own records)
 
 **Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
@@ -246,114 +286,56 @@
 
 ### ideal-explicit-intent
 
-<!-- esoi-base: name=a76e23d1 principle=5cc8fc7e state_description=1cf66af8 hints_of_measurement=2ad575ca problem_ids=d0d500e3 solution_ids=bd03d1bc -->
+<!-- esoi-base: name=3fc939ee principle=11b211a3 state_description=f6004cf8 hints_of_measurement=03b1a4da problem_ids=d0d500e3 solution_ids=e163979f -->
 
-**Name**: Explicit intent
+**Name**: Understood intent
 
-**Principle**: Every built part traces to the problems it addresses and the ideals it pursues.
+**Principle**: An intention is fulfilled only to the degree that it is understood by those who carry it out. Understanding is pragmatic when it is precise, efficient and clear together.
 
-**State description**: Opening any file, you can see which solution it serves, why that solution exists and what better would mean for it, without asking anyone.
+**State description**: I hum a few bars of a melody to a room of musicians I have never met, and then I leave. Walking away, I hear the music continue through the open door. It is not a copy of what I hummed: there are harmonies I did not write and instruments I did not choose, yet every phrase is one I recognize as mine. When a player hesitates over a passage, they glance at a single page on their stand, nod, and play on without anyone calling me back. Days later I return with the melody changed, and I only need to hum the part that is different. I listen from the doorway, and realize I can no longer tell which notes were mine.
 
-**Hints of measurement**: Every file reaches a solution and every solution reaches a problem and an ideal.
+**Hints of measurement**: The probability that a delegate's decision matches the intent owner's, given only the intent specification, approaches one across delegates of differing background, while the attention spent by the owner and by each delegate to reach understanding declines.
 
 **Problem ids**:
-- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 - [prob-purposeless-oversized-code](structure/RECORDS.md#prob-purposeless-oversized-code) (Purposeless, oversized code)
 - [prob-review-not-recorded](structure/intent_registry/RECORDS.md#prob-review-not-recorded) (Who reviewed a record is not recorded)
 
 **Solution ids**:
-- [apply-esoi](#apply-esoi) (Apply ESOI to a Project)
-- [esoi-understanding](#esoi-understanding) (Understanding)
-- [esoi-structure](#esoi-structure) (Structure)
+- [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
+- [apply-esoi](#apply-esoi) (Framework application)
+- [esoi-structure](#esoi-structure) (Root structure)
 - [intent-registry](structure/intent_registry/RECORDS.md#intent-registry) (Intent Registry)
 - [ownership-map](structure/ownership_map/RECORDS.md#ownership-map) (Ownership Map)
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
-### ideal-metric-chosen-defaults
+### ideal-adoptable-structure
 
-<!-- esoi-base: name=4554c16e principle=543a7fa9 state_description=41fd8c67 hints_of_measurement=049f9392 problem_ids=fe211049 solution_ids=5406cb5c parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=3f39477e principle=5e41af94 state_description=02d16188 hints_of_measurement=c903ed5d problem_ids=9c12ed96 solution_ids=6e07db98 -->
 
-**Name**: Metric-chosen defaults
+**Name**: Consistent structure
 
-**Principle**: The implementation that runs is the one the solution's authoritative metric ranks best.
+**Principle**: A consistent structure, applied across systems and contexts, is a source of truth through which what is learned in one place benefits every other. A structure serves longest when it balances what is stable with what is changeable for its purpose.
 
-**State description**: When an alternative measures better it becomes the default without debate; when results tie, the record says so and why the default was kept.
+**State description**: I walk into a workshop in a city I have never visited, to help build something I have never built. My hand reaches for a drawer and finds the tool I wanted. On the wall, the plans are drawn in the notation I use at home, so I see at once what is being made, why, and which part is waiting for me. I work for an hour, and what I learned last year in a different workshop, on a different craft, serves me here without translation. Before I leave, I see a better way to arrange a shelf. Back in my own workshop, I arrange mine the same way, and everything on it still fits.
 
-**Hints of measurement**: Every selected implementation is the measured winner or a declared tie.
-
-**Problem ids**:
-- [prob-best-alternative-unknown](#prob-best-alternative-unknown) (Best alternative unknown)
-- [prob-winner-not-adopted](optimization/promote_the_winner/RECORDS.md#prob-winner-not-adopted) (Winner not adopted)
-- [prob-selection-default-kept-twice](runtime/implementation_selection/RECORDS.md#prob-selection-default-kept-twice) (Selection default kept twice)
-
-**Solution ids**:
-- [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
-- [leaderboard](optimization/leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
-- [promote-the-winner](optimization/promote_the_winner/RECORDS.md#promote-the-winner) (Promote the Winner)
-- [implementation-selection](runtime/implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
-
-**Parent ideal ids**:
-- [ideal-explicit-intent](#ideal-explicit-intent) (Explicit intent)
-
-### ideal-trustworthy-evidence
-
-<!-- esoi-base: name=b60bfbae principle=3a3a362e state_description=c7b87ef9 hints_of_measurement=e3395bbf problem_ids=33177c7d solution_ids=a4d7a605 parent_ideal_ids=161e6357 -->
-
-**Name**: Trustworthy evidence
-
-**Principle**: Every number can be reproduced from the code and the cases that produced it, and only like is compared with like.
-
-**State description**: Seeing a result, you know exactly what code and cases produced it and can rerun it; numbers live in one place and are never retyped.
-
-**Hints of measurement**: Every result carries its commit and case hash on clean code, and no number appears outside the results.
+**Hints of measurement**: The resources required to contribute effectively to an unfamiliar intent decline toward those required for a familiar one, and the share of what was learned under one intent that is applied under another rises.
 
 **Problem ids**:
-- [prob-measurements-untrusted](optimization/RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
-- [prob-one-run-decides-a-ranking](optimization/RECORDS.md#prob-one-run-decides-a-ranking) (One run decides a ranking)
-- [prob-simulated-arm-false-loss](optimization/RECORDS.md#prob-simulated-arm-false-loss) (Simulated arm shows a false loss)
-- [prob-metric-measures-a-stand-in](#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
-- [prob-any-lead-replaces-the-selected-arm](optimization/RECORDS.md#prob-any-lead-replaces-the-selected-arm) (Any lead replaces the selected arm)
+- [prob-structure-reinvented](#prob-structure-reinvented) (Structure reinvented)
+- [prob-others-cannot-adopt](understanding/the_standard/RECORDS.md#prob-others-cannot-adopt) (Others cannot adopt)
 
 **Solution ids**:
-- [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
-- [keep-metric-record](optimization/keep_metric_record/RECORDS.md#keep-metric-record) (Keep a Metric Record)
-- [leaderboard](optimization/leaderboard/RECORDS.md#leaderboard) (Implementation Leaderboard)
-- [measurement-harness](optimization/measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
-- [structure-check](structure/structure_check/RECORDS.md#structure-check) (Structure Check)
-- [public-evidence](optimization/when_metrics_are_run/public_evidence/RECORDS.md#public-evidence) (Grade Public Evidence)
+- [esoi-structure](#esoi-structure) (Root structure)
+- [apply-esoi](#apply-esoi) (Framework application)
+- [the-standard](understanding/the_standard/RECORDS.md#the-standard) (The Standard)
 
-**Parent ideal ids**:
-- [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Metric-chosen defaults)
-
-### ideal-effortless-substitution
-
-<!-- esoi-base: name=cde52bd3 principle=c86052c7 state_description=38675dd7 hints_of_measurement=579c9eea problem_ids=40b1b61d solution_ids=47df29cb parent_ideal_ids=161e6357 -->
-
-**Name**: Effortless substitution
-
-**Principle**: Switching the implementation of a solution changes no code that depends on it.
-
-**State description**: An operator or an embedding system picks a different implementation by name, and a mistyped name stops with the valid choices.
-
-**Hints of measurement**: Switching needs no call-site edit and an unknown name always fails loudly.
-
-**Problem ids**:
-- [prob-switching-means-editing-code](#prob-switching-means-editing-code) (Switching means editing code)
-- [prob-swappable-needs-ceremony](runtime/RECORDS.md#prob-swappable-needs-ceremony) (Swappable needs ceremony)
-- [prob-dependents-unaware-of-change](#prob-dependents-unaware-of-change) (Dependents unaware of a change)
-
-**Solution ids**:
-- [esoi-runtime](#esoi-runtime) (Runtime)
-- [assemble-by-name](runtime/assemble_by_name/RECORDS.md#assemble-by-name) (Assemble Parts by Name)
-- [implementation-selection](runtime/implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
-
-**Parent ideal ids**:
-- [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### ideal-review-by-metric
 
-<!-- esoi-base: name=4769c47a principle=c06161c7 state_description=1cfdb7bf hints_of_measurement=779ebb28 problem_ids=264c116c solution_ids=953af4f0 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=4769c47a principle=c06161c7 state_description=1cfdb7bf hints_of_measurement=779ebb28 problem_ids=73da4d88 solution_ids=953af4f0 parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Optimized human value
 
@@ -367,6 +349,7 @@
 - [prob-best-alternative-unknown](#prob-best-alternative-unknown) (Best alternative unknown)
 - [prob-review-needs-implementations](understanding/review_tracker/RECORDS.md#prob-review-needs-implementations) (Review needs implementations)
 - [prob-winner-not-adopted](optimization/promote_the_winner/RECORDS.md#prob-winner-not-adopted) (Winner not adopted)
+- [prob-progress-waits-on-people](#prob-progress-waits-on-people) (Progress waits on people)
 
 **Solution ids**:
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
@@ -374,254 +357,327 @@
 - [review-tracker](understanding/review_tracker/RECORDS.md#review-tracker) (Review Tracker)
 
 **Parent ideal ids**:
-- [ideal-explicit-intent](#ideal-explicit-intent) (Explicit intent)
+- [ideal-explicit-intent](#ideal-explicit-intent) (Understood intent)
 
-### ideal-faithful-measurement
+### ideal-effortless-substitution
 
-<!-- esoi-base: name=30baa0d1 principle=05ef544d state_description=e22b067d hints_of_measurement=e2077dd1 problem_ids=cf415b61 solution_ids=f801c930 parent_ideal_ids=bb0687e8 -->
+<!-- esoi-base: name=5b150719 principle=c6c730b2 state_description=cdc0834d hints_of_measurement=8e1289a4 problem_ids=77df0149 solution_ids=47df29cb parent_ideal_ids=ade3d4a6 -->
 
-**Name**: Faithful measurement
+**Name**: Scaled impact
 
-**Principle**: What is measured is what ships.
+**Principle**: The impact of a contribution is the sum of all that benefits from it. Where solutions depend on each other's interfaces and not on how each is carried out, one contribution benefits all who depend on it.
 
-**State description**: Every evaluation drives the live code path, so a better score means better behaviour for users.
+**State description**: I kneel at a spring high on a mountainside and lift out one stone that was holding back the water. I do nothing else. As I walk down, I pass a mill whose wheel is turning faster, then terraces where the channels run full, then a village where someone fills a jar without looking up. None of them changed anything, and none of them know my name. Farther down, where the stream divides, each branch takes the amount its own field can hold, and no field is flooded. At the bottom of the valley I turn around and see green reaching to the edges, and I think of the stone.
 
-**Hints of measurement**: Every measured implementation calls shipped code, and every case set can tell a broken implementation from a sound one.
+**Hints of measurement**: The ratio of those who benefit from a contribution to those who had to act for it to reach them rises, toward every dependent benefiting by default, while failures that a change causes among dependents decline toward none.
 
 **Problem ids**:
-- [prob-evaluation-detached-from-shipped-code](optimization/measurement_harness/RECORDS.md#prob-evaluation-detached-from-shipped-code) (Evaluation detached from shipped code)
-- [prob-measurements-untrusted](optimization/RECORDS.md#prob-measurements-untrusted) (Measurements untrusted)
-- [prob-simulated-arm-false-loss](optimization/RECORDS.md#prob-simulated-arm-false-loss) (Simulated arm shows a false loss)
-- [prob-metric-measures-a-stand-in](#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-switching-means-editing-code](#prob-switching-means-editing-code) (Contributions stay local)
+- [prob-swappable-needs-ceremony](runtime/RECORDS.md#prob-swappable-needs-ceremony) (Swappable needs ceremony)
 
 **Solution ids**:
-- [keep-metric-record](optimization/keep_metric_record/RECORDS.md#keep-metric-record) (Keep a Metric Record)
-- [measurement-harness](optimization/measurement_harness/RECORDS.md#measurement-harness) (Measurement Harness)
-- [discriminating-cases](optimization/measurement_harness/discriminating_cases/RECORDS.md#discriminating-cases) (Discriminating Cases)
+- [esoi-runtime](#esoi-runtime) (Adaptable operation)
+- [assemble-by-name](runtime/assemble_by_name/RECORDS.md#assemble-by-name) (Assemble Parts by Name)
+- [implementation-selection](runtime/implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
 
 **Parent ideal ids**:
-- [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-explicit-intent](#ideal-explicit-intent) (Understood intent)
+
+### ideal-self-evolving-structure
+
+<!-- esoi-base: name=970b13fc principle=34f6749f state_description=9d809ea3 hints_of_measurement=48367bb5 problem_ids=a493e47e solution_ids=35c70fa7 parent_ideal_ids=ade3d4a6 -->
+
+**Name**: Self-evolving structure
+
+**Principle**: A structure that makes clear how it can improve, and what its next highest priority improvement is, continues to progress without waiting for instruction. Progress over time comes from iterating on the same things.
+
+**State description**: I return to a garden I planted and left a season ago. The paths are where I laid them, yet the beds have changed: a vine I had trained along the fence now climbs a trellis that wasn't there, and it carries more fruit. Beside the gate hangs a slate. On it, in several hands, is written what was tried while I was gone, what grew better for it, and one line at the bottom naming what will be tended next. I agree with the line. I take the chalk and add a single wish for the far corner, then sit down in the shade. While I rest, I hear someone already working there.
+
+**Hints of measurement**: The share of improvements to a structure that are identified, made and verified without human instruction rises, while the intent owner's agreement with those improvements holds or rises.
+
+**Problem ids**:
+- [prob-progress-waits-on-people](#prob-progress-waits-on-people) (Progress waits on people)
+- [prob-structure-rules-decay](structure/structure_check/RECORDS.md#prob-structure-rules-decay) (Structure rules decay)
+
+**Solution ids**:
+- [esoi-structure](#esoi-structure) (Root structure)
+- [structure-check](structure/structure_check/RECORDS.md#structure-check) (Structure Check)
+
+**Parent ideal ids**:
+- [ideal-explicit-intent](#ideal-explicit-intent) (Understood intent)
 
 ### ideal-declared-once
 
-<!-- esoi-base: name=184f7b88 principle=b38b4e66 state_description=bc0317a8 hints_of_measurement=98a7720d problem_ids=f8d14142 solution_ids=baafc5d5 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=f64f3fee principle=fb5d4df4 state_description=35cb4c13 hints_of_measurement=7b6f3826 problem_ids=2a185cbb solution_ids=b54c7c95 parent_ideal_ids=ade3d4a6 -->
 
-**Name**: Declared once
+**Name**: Leveraged structure
 
-**Principle**: Each fact is stated once, where it belongs, and every place that shows it agrees with it without anyone keeping a copy in step.
+**Principle**: What already exists is the most valuable material for what comes next, when it is known where it is useful and where it is not. Effort that builds on existing structure compounds, effort that duplicates it divides, and what is built upon stays sound while those who depend on it are aware of its changes.
 
-**State description**: Adding an alternative is writing it: the records, the measurement and the default know of it without retyping, and a person writes only what the code cannot say.
+**State description**: I arrive at a river with a plan to build a bridge, and timber on my back. Before I set it down, a path I hadn't noticed turns me a few steps upstream, where a bridge already stands. It ends one span short of the far bank, at the place I need to reach. A mark on its last post tells me what load it was made for and what it was never meant to carry, and a cord tied there runs back to those who cross it daily, so they will know when I begin to change it. I build one span. Walking across, I can't find the seam between their work and mine, and I notice I am still carrying most of my timber.
 
-**Hints of measurement**: No decision is written in two files by hand, and what the code declares is in the records without being retyped.
+**Hints of measurement**: The share of new effort that extends existing solutions rises relative to effort that rebuilds what exists, while occurrences of the four structural risks (duplication, missed opportunity, unaware dependents, mistaken use) decline and the attention spent on awareness that proved irrelevant stays low.
 
 **Problem ids**:
+- [prob-duplicate-solution](#prob-duplicate-solution) (Duplicate solution)
+- [prob-existing-solution-unused](#prob-existing-solution-unused) (Existing solution unused)
+- [prob-dependents-unaware-of-change](#prob-dependents-unaware-of-change) (Dependents unaware of change)
+- [prob-solution-misused](#prob-solution-misused) (Solution misused)
 - [prob-records-copy-the-code](structure/intent_registry/specify_from_code/RECORDS.md#prob-records-copy-the-code) (Records copy the code)
 - [prob-selection-default-kept-twice](runtime/implementation_selection/RECORDS.md#prob-selection-default-kept-twice) (Selection default kept twice)
 - [prob-swappable-needs-ceremony](runtime/RECORDS.md#prob-swappable-needs-ceremony) (Swappable needs ceremony)
 
 **Solution ids**:
+- [esoi-structure](#esoi-structure) (Root structure)
 - [assemble-by-name](runtime/assemble_by_name/RECORDS.md#assemble-by-name) (Assemble Parts by Name)
 - [implementation-selection](runtime/implementation_selection/RECORDS.md#implementation-selection) (Implementation Selection)
 - [specify-from-code](structure/intent_registry/specify_from_code/RECORDS.md#specify-from-code) (Specify from the Code)
 
 **Parent ideal ids**:
-- [ideal-explicit-intent](#ideal-explicit-intent) (Explicit intent)
+- [ideal-explicit-intent](#ideal-explicit-intent) (Understood intent)
 
 ## Solutions
 
 ### apply-esoi
 
-<!-- esoi-base: name=8335cf4a description=9bc9893c purpose=28626db9 approach=1ca846e2 out_of_scope=0b68d4b2 measures_of_success=5fe030a4 milestones=b7ea5988 knowledge=55d8b8f1 parameters=7c1163b4 inputs=2ae96916 outputs=e6a50b22 effects=740a28d4 usage_notes=cb3ff700 problem_ids=9658c47c ideal_ids=afdfa7e4 metric_ids=ef266b58 interface_name=77bca628 implementations=7dff7d0e selected=fb41eb6d authoritative_metric_id=954550da delegates_to=140bedbf -->
+<!-- esoi-base: name=21b011bb description=05aca173 purpose=4b57f2a7 approach=adc044e2 application_question=f659902f out_of_scope=a8f6e55c measures_of_success=d3991de2 milestones=adbfbc2b knowledge=ce493065 tags=2cb0e73a parameters=efe858a6 inputs=c4b62036 outputs=77c6e107 effects=d4af9422 usage_notes=99f29529 problem_ids=2ee985ce ideal_ids=afdfa7e4 metric_ids=ef266b58 interface_name=77bca628 implementations=7dff7d0e selected=fb41eb6d authoritative_metric_id=954550da delegates_to=140bedbf metric_ids_limitations=4f7642fc ideal_ids_limitations=eb7f2112 -->
 
-> Chosen now: [Through the four containers](#apply-esoithrough-the-four-containers) (it is the one selected).
+> Chosen now: [ESOI library applied throughout](#apply-esoithrough-the-four-containers) (it is the one selected).
 
-**Name**: Apply ESOI to a Project
+**Name**: Framework application
 
-**Description**: ESOI is a way to turn what someone means into a structure that keeps serving that meaning while both change. People and agents learn it and find their way around it; a project's records and code stay true and lean; evidence decides which way of doing each job is best; and that choice reaches the programs that run, without anyone rewriting them. A project can apply it with documents alone or add the tools, which check the records and move each selection to the measured winner.
+**Description**: A framework has value only where it is applied, and it is applied only where beginning costs less than it returns. ESOI becomes the root structure of a given intent through one path, which begins with the intent owner's own words and needs nothing else to start. Each part of the framework is taken up in proportion to what the intent's next priority requires, as there is something to understand, to hold, to compare and to run. The same path serves an intent applied by hand and one applied with full automation, so starting simply never requires starting over. Because the parts are applied as one framework, each strengthens the others, and the intent and its structure evolve together.
 
-**Purpose**: Turn a project's intent into specifications that are checked, measured and selected by metric, so the structure keeps evolving with the intent.
+**Purpose**: Establish ESOI as the root structure of any intent.
 
-**Approach**: Start from plain documents and templates that anyone can fill in by hand (Understanding), then add checks (Structure), measurement and selection (Optimization) and the carrying of the choice into running programs (Runtime), so the records stay true to the intent.
+**Approach**: Specify the intent in its owner's words, then apply understanding, structure, optimization and operation in the proportion its next priority requires.
 
-**Out of scope**: Deciding what a project is for: that is the project's own top intent.
+**Application question**: How will ESOI be applied to your intent?
 
-**Measures of success**: A newcomer applies ESOI from the documents alone with few questions, and a project's records pass the structure check. Standing conditions: A person or an agent can specify an intent, compare the alternatives of each solution by metric and let the best one be used, with every part reachable from the specifications.
+**Out of scope**: What the intent is for; the intent owner decides that, and this solution begins once there is an intent to specify. It's also not a one-time setup: application continues as the intent and its structure evolve together.
 
-**Milestones**: 1. Adoption effort: one recorded newcomer trial applying ESOI from the documents only, and one with the tools.
+**Measures of success**: The effort an intent owner spends to establish ESOI as the root structure of their intent.
+
+**Milestones**:
+1. All of 7 simulated AI intent owners establish ESOI as the root structure of an intent of their own with less effort than establishing the best available baseline framework.
+2. All of 7 humans do the same with an intent of their own, and any obstacle one of them met has been addressed and re-evaluated on the same person if available.
+3. A formal research study of 30 or more participants finds that ESOI takes less effort to establish as the root structure of an intent than top alternative frameworks.
 
 **Knowledge**:
-- The author's skill: its definitions, the intent specification, the five specification templates and the principles. *(best guess; the solution's knowledge field of apply-esoi, migrated 2026-11-08)* <!-- k-apply-esoi-1 -->
-- the adopters' experience. *(best guess; the solution's knowledge field of apply-esoi, migrated 2026-11-08)* <!-- k-apply-esoi-2 -->
+- A complex system that works is found to have evolved from a simple system that worked, so application begins with the simplest form that serves the intent. *(perspective; Gall's Law: Gall, Systemantics, 1975)* <!-- k-apply-esoi-1 -->
+- An innovation is adopted sooner when it can be tried in part, is simple to grasp and shows its advantage early. *(evidence; Rogers, Diffusion of Innovations, 1962)* <!-- k-apply-esoi-2 -->
+- A handful of people trying a thing reveals most of the obstacles everyone will meet, so evidence from a few people is worth gathering before a formal study. *(evidence; Nielsen and Landauer, A Mathematical Model of the Finding of Usability Problems, 1993)* <!-- k-apply-esoi-3 -->
+- Applying practical, evolvable structure first improves the likelihood of an intent being optimally fulfilled in the optimal timeframe. *(assumption; Chosen by the author; principle 1 in the skill)* <!-- k-apply-esoi-4 -->
 
-**Parameters**: The project's own top intent, and which implementations of the building blocks to use.
+**Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}, {"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Inputs**: A project's intent, in its owner's words.
+**Parameters**: The intent, and which implementation of each solution to use.
 
-**Outputs**: Specifications for the project (an intent folder with its five record types), checks and metric results.
+**Inputs**: An intent, in its owner's words
 
-**Effects**: None beyond the files the project keeps.
+**Outputs**: ESOI as the root structure of the intent
 
-**Usage notes**: Start from the documents and templates; add the Python tools where checks, measurement and selection should run by themselves.
+**Effects**: None beyond the specifications the intent keeps.
+
+**Usage notes**: Begin by hand from the documentation; add automation where verification, measurement and selection are worth running on their own.
 
 **Problem ids**:
-- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
-- [prob-others-cannot-adopt](understanding/the_standard/RECORDS.md#prob-others-cannot-adopt) (Others cannot adopt)
+- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
+- [prob-structure-reinvented](#prob-structure-reinvented) (Structure reinvented)
 
 **Ideal ids**:
-- [ideal-explicit-intent](#ideal-explicit-intent) (Explicit intent)
-- [ideal-adoptable-structure](understanding/the_standard/RECORDS.md#ideal-adoptable-structure) (Adoptable structure)
+- [ideal-explicit-intent](#ideal-explicit-intent) (Understood intent)
+  - **Limitations**: Whether delegates then act as the intent owner would is outside the measurement, which ends once the intent is established.
+- [ideal-adoptable-structure](#ideal-adoptable-structure) (Consistent structure)
 
 **Metric ids**:
-- [metric-adoption-effort](#metric-adoption-effort) (Adoption effort)
+- [metric-adoption-effort](#metric-adoption-effort) (Application effort)
 - [metric-solution-coherence](#metric-solution-coherence) (Solution coherence)
+  - **Limitations**: It measures how the intent's solutions are explained as one whole, not the effort of applying them.
 
 **Interface name**: ApplyingEsoi
 
 **Implementations**:
-- [through-the-four-containers](#apply-esoithrough-the-four-containers) (Through the four containers)
-- [documents-only](#apply-esoidocuments-only) (Documents only, applied by hand)
+- [through-the-four-containers](#apply-esoithrough-the-four-containers) (ESOI library applied throughout)
+- [documents-only](#apply-esoidocuments-only) (Documentation applied by hand)
 
-**Selected**: [through-the-four-containers](#apply-esoithrough-the-four-containers) (Through the four containers)
+**Selected**: [through-the-four-containers](#apply-esoithrough-the-four-containers) (ESOI library applied throughout)
 
-**Authoritative metric id**: [metric-adoption-effort](#metric-adoption-effort) (Adoption effort)
+**Authoritative metric id**: [metric-adoption-effort](#metric-adoption-effort) (Application effort)
 
 **Delegates to**:
 - none
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
 
 ### esoi-understanding
 
-<!-- esoi-base: name=6bec5244 description=6e5d8920 purpose=c481b0a7 approach=bbd321db out_of_scope=fcca9969 measures_of_success=862a2fd7 milestones=5b841e0c knowledge=18879ac3 parameters=f88af4b8 inputs=0286872d outputs=7ec1c255 effects=f9150805 usage_notes=40ebcd73 problem_ids=4013cee1 ideal_ids=afdfa7e4 metric_ids=e40a6d7a interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=e40a6d7a delegates_to=2da691a4 change_driver=59e094f3 -->
+<!-- esoi-base: name=e3a8c8c5 description=3f27ed4d purpose=2acd05aa approach=c7ef9d15 application_question=b04ef432 out_of_scope=f476f09b measures_of_success=39bbf25f milestones=4f839b8c knowledge=067857a1 tags=d60c1c2c parameters=f88af4b8 inputs=50a6c91f outputs=c03add2f effects=b6c73bfa usage_notes=40ebcd73 problem_ids=4013cee1 ideal_ids=ade3d4a6 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 delegates_to=2da691a4 change_driver=59e094f3 metric_ids_limitations=50318ab3 -->
 
-> Chosen now: [How People and Agents Come to Apply ESOI](understanding/RECORDS.md#understanding) (it is the one selected).
+> Chosen now: [ESOI library's understanding tools](understanding/RECORDS.md#understanding) (it is the one selected).
 
-**Name**: Understanding
+**Name**: Pragmatic understanding
 
-**Description**: This is where ESOI meets people and agents. It holds the explanation and templates someone needs to start by hand, the order to work in, the published skill, the standing instructions that make an agent act by the principles, and the pages and searches that put the right records in front of a reader. It improves when the author refines what ESOI says or when readers need something different, even if no code changes.
+**Description**: An intention is carried out as its owner means only when it is understood, and understanding is pragmatic when specification is precise, efficient and clear together. An intent is specified through a consistent set of specification templates in which each field serves a distinct role, so that useful context survives translation from consciousness into words. The quality of a specification is itself measured, by how well a delegate with only the specification would act as the intent owner. Humans and AI are given only the specifications relevant to the task at hand, so the attention required stays small as what is specified grows. An intent owner's corrections are learned from, so each correction improves how future specifications are written. Guidance on applying ESOI is itself specification, held to the same standard for both humans and AI.
 
-**Purpose**: Bring ESOI to the people and agents who apply it, in the author's own words, and let each of them find, read and steer the part of a structure in front of them.
+**Purpose**: Convey the intent owner's meaning to all who carry out the intent.
 
-**Approach**: Compose the standard, the standing instructions for agents, the readable pages, the review tracker, the search and the local index, each measured and replaceable on its own. It stands apart from its siblings because its scores (adoption effort, steps followed, behaviour adherence, judge agreement, glanceability, review coverage, search correctness, index lookup) move when the author changes the skill or when readers need something different, even if no line of code changes; it is the only container whose metric is agreement with a person.
+**Approach**: Establish specification that represents an intent with precision, efficiency and clarity, provides each reader only what is relevant to them, and improves through the intent owner's corrections.
 
-**Out of scope**: Keeping records true to the code; measuring alternatives and choosing between them; serving an implementation inside a running program.
+**Application question**: What would enable those who carry out the intent to understand it as the intent owner does?
 
-**Measures of success**: A newcomer applies ESOI from what Understanding gives alone, an agent acts by the principles, and a reader finds the part of a project that bears on their work. Standing conditions: each part reports on a project in one read-only call.
+**Out of scope**: The content of any particular intent; this solution is how an intent is specified and understood, not what is intended. It's also not agreement with the intent: an intent that is understood may or may not be worthwhile.
 
-**Milestones**: 1. The coherence of this container's intent: one paragraph and one diagram that explain its parts as the code builds them (metric-solution-coherence).
+**Measures of success**: The fidelity with which delegates act as the intent owner would, from the intent specification alone.
+
+**Milestones**:
+1. For all of 7 simulated AI intent owners, delegates given only an ESOI intent specification act closer to how the owner would, for the attention spent, than delegates given the best available baseline documentation of the same intent.
+2. All of 7 humans find the same for delegates of their own intents, and any mismatch found has improved the specification that allowed it and been re-evaluated on the same person if available.
+3. A formal research study of 30 or more intent owners finds that delegates act with greater fidelity, for the attention spent, from ESOI specifications than from top alternative forms of specification.
 
 **Knowledge**:
-- The author's skill and its principles. *(best guess; the solution's knowledge field of esoi-understanding, migrated 2026-11-08)* <!-- k-esoi-understanding-1 -->
-- the documentation standard that `esoi docs check` enforces. *(best guess; the solution's knowledge field of esoi-understanding, migrated 2026-11-08)* <!-- k-esoi-understanding-2 -->
+- People coordinate without constant communication when they hold the same model of the task, so the job of a specification is to build that shared model. *(theory; Shared mental models: Cannon-Bowers, Salas and Converse, Shared Mental Models in Expert Team Decision Making, 1993)* <!-- k-esoi-understanding-1 -->
+- Stating the purpose behind an instruction lets those who carry it out act well in situations the instruction did not foresee, so a specification says why before how. *(perspective; Commander's intent: Klein, Sources of Power, 1998)* <!-- k-esoi-understanding-2 -->
+- Someone who knows a thing underestimates what others need to be told, so the clarity of a specification is judged by a reader who has only the specification. *(evidence; The curse of knowledge: Camerer, Loewenstein and Weber, 1989)* <!-- k-esoi-understanding-3 -->
+- A reader can attend to only a few things at once, so understanding improves when each reader is given only what is relevant to their task. *(theory; Cognitive load theory: Sweller, Cognitive Load During Problem Solving, 1988)* <!-- k-esoi-understanding-4 -->
+- Cooperative communication says as much as is needed and no more, truthfully, relevantly and clearly, so precision, efficiency and clarity are sought together and not traded for each other. *(theory; Grice, Logic and Conversation, 1975)* <!-- k-esoi-understanding-5 -->
+- A delegate's choices diverge from the principal's wherever the principal's meaning is unknown to them, so fidelity is measured in what delegates do and not in what was written. *(theory; Principal and agent: Jensen and Meckling, Theory of the Firm, 1976)* <!-- k-esoi-understanding-6 -->
+- Pragmatic understanding is achieved only through the precision of a scientist, the efficiency of a poet and the clarity of a teacher together. *(assumption; Chosen by the author; principle 13 in the skill)* <!-- k-esoi-understanding-7 -->
+
+**Tags**: [{"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}, {"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
 **Parameters**: The project folder.
 
-**Inputs**: A project folder.
+**Inputs**: An intent owner, an intent
 
-**Outputs**: One read-only report from each part: what each says about the project.
+**Outputs**: The intent as its owner means it, understood by all who carry it out
 
-**Effects**: Reads the project's records and documents; writes nothing.
+**Effects**: Reads the project's specifications and documentation; writes nothing.
 
 **Usage notes**: `esoi.run("esoi-understanding", ".")` returns the report of each part.
 
 **Problem ids**:
-- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 
 **Ideal ids**:
-- [ideal-explicit-intent](#ideal-explicit-intent) (Explicit intent)
-- [ideal-adoptable-structure](understanding/the_standard/RECORDS.md#ideal-adoptable-structure) (Adoptable structure)
+- [ideal-explicit-intent](#ideal-explicit-intent) (Understood intent)
 
 **Metric ids**:
+- [metric-intent-fidelity](#metric-intent-fidelity) (Intent fidelity)
 - [metric-solution-coherence](#metric-solution-coherence) (Solution coherence)
+  - **Limitations**: It measures how the solution's sub-intent is specified, not whether the solution reaches its ideals.
 
 **Interface name**: Understanding
 
 **Implementations**:
-- [understanding](understanding/RECORDS.md#understanding) (How People and Agents Come to Apply ESOI)
+- [understanding](understanding/RECORDS.md#understanding) (ESOI library's understanding tools)
 
-**Selected**: [understanding](understanding/RECORDS.md#understanding) (How People and Agents Come to Apply ESOI)
+**Selected**: [understanding](understanding/RECORDS.md#understanding) (ESOI library's understanding tools)
 
-**Authoritative metric id**: [metric-solution-coherence](#metric-solution-coherence) (Solution coherence)
+**Authoritative metric id**: [metric-intent-fidelity](#metric-intent-fidelity) (Intent fidelity)
 
 **Delegates to**:
-- [esoi-structure](#esoi-structure) (Structure)
+- [esoi-structure](#esoi-structure) (Root structure)
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
-- [esoi-runtime](#esoi-runtime) (Runtime)
+- [esoi-runtime](#esoi-runtime) (Adaptable operation)
 
 **Change driver**: alignment with humans or policies
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-structure
 
-<!-- esoi-base: name=7203c2b3 description=81ed7607 purpose=9ac844d1 approach=da1b47e4 out_of_scope=3126252c measures_of_success=a513d103 milestones=5b841e0c knowledge=3b89e714 parameters=f88af4b8 inputs=0286872d outputs=624478d0 effects=e5f60373 usage_notes=4d032a90 problem_ids=5d94d254 ideal_ids=6c85cff0 metric_ids=e40a6d7a interface_name=624b82ed implementations=520cdb56 selected=520cdb56 authoritative_metric_id=e40a6d7a delegates_to=b9697668 change_driver=f0371d4d -->
+<!-- esoi-base: name=3edda9de description=dbb30d15 purpose=5912cbbd approach=f75e772d application_question=e743b481 out_of_scope=3b68124e measures_of_success=9e943a56 milestones=6e429d9e knowledge=ae4267b1 tags=7f0bd032 parameters=f88af4b8 inputs=06e4c3d0 outputs=718f11fb effects=c28a5f29 usage_notes=4d032a90 problem_ids=8e4c73c6 ideal_ids=2ca5cfcb metric_ids=34c44fcd interface_name=624b82ed implementations=520cdb56 selected=520cdb56 authoritative_metric_id=3845908f delegates_to=b9697668 change_driver=f0371d4d metric_ids_limitations=50318ab3 ideal_ids_limitations=253982de -->
 
-> Chosen now: [A Project's Records and Code as One Structure](structure/RECORDS.md#structure) (it is the one selected).
+> Chosen now: [ESOI library's structure tools](structure/RECORDS.md#structure) (it is the one selected).
 
-**Name**: Structure
+**Name**: Root structure
 
-**Description**: This is the project's own form: the linked records, the template they follow, the map from every file to its purpose, the rules that keep it all in shape, and the budget that keeps the structure from costing more than it returns. It changes when the project's records, template or code change.
+**Description**: Progress over time comes from structure that is stable where stability is useful and changeable where change is likely. One consistent structure serves any system and intent: a network of problems, ideals, solutions, implementations and metrics within intents, where sub-intents arise as implementations of solutions. Because the structure is the same everywhere, what is learned under one intent applies under another, and a contribution to the structure itself benefits every intent built on it. Everything that exists falls under a solution, so the purpose of each part and the next highest priority improvement are clear without further instruction, and iteration can be automated. The structure maintains awareness of what already exists and what depends on it, when and only when such awareness is useful, which mitigates duplication, missed opportunity, unaware dependents and mistaken use. The structure is held to its own standard. It is an implementation of a solution, measured and improved like any other, and applied only where its advantages outweigh its disadvantages.
 
-**Purpose**: Keep a project's records and code one true and lean structure that says why every part exists and improves itself where it falls short.
+**Purpose**: Provide every intent a stable foundation that evolves with it.
 
-**Approach**: Compose the registry of records, the map from files to solutions, the structural check and the budget that keeps the structure proportionate. It stands apart from its siblings because its scores (record completeness, navigable records, template agreement, trace completeness, violation detection, cost against catches) move when a project's records, its template or its code change: a new file, a drifted row, a refined field.
+**Approach**: Establish a consistent network of intent specifications that defines what is stable and what is changeable, places everything that exists under a solution, maintains awareness of what exists and what depends on it, and improves by its own metrics.
 
-**Out of scope**: Teaching ESOI and showing records to readers; measuring and selecting implementations; choosing at run time.
+**Application question**: What consistent structure would hold everything your intent specifies and builds?
 
-**Measures of success**: Every file reaches a solution, every record is complete and every link resolves both ways, and the structural check passes. Standing conditions: each part reports on a project in one read-only call.
+**Out of scope**: What fills the structure; this solution is the form that specifications and their connections take, not what any of them say. It's also not structure for its own sake: where the disadvantages of a structure outweigh its advantages for a purpose, less is applied.
 
-**Milestones**: 1. The coherence of this container's intent: one paragraph and one diagram that explain its parts as the code builds them (metric-solution-coherence).
+**Measures of success**: The benefit a structure retains through changes of intent, for the human input those changes require.
+
+**Milestones**:
+1. Across 30 simulated changes of intent in 7 diverse intents, structures built on ESOI's root structure retain more of their prior benefit, for the human input required, than the same intents built on the best available baseline structures.
+2. All of 7 humans find the same through real changes to intents of their own, and any previous feedback to the contrary has been addressed and re-evaluated on the same person if available.
+3. A formal research study that follows 30 or more intents through real changes finds that more benefit is retained, for the human input required, with ESOI than with top alternative frameworks.
 
 **Knowledge**:
-- The intent template in the author's skill. *(best guess; the solution's knowledge field of esoi-structure, migrated 2026-11-08)* <!-- k-esoi-structure-1 -->
-- requirements traceability practice. *(best guess; the solution's knowledge field of esoi-structure, migrated 2026-11-08)* <!-- k-esoi-structure-2 -->
-- architecture tests and linters. *(best guess; the solution's knowledge field of esoi-structure, migrated 2026-11-08)* <!-- k-esoi-structure-3 -->
+- Complex systems evolve far faster when built from stable intermediate forms, so a structure that stays stable is what lets everything built on it change. *(theory; Simon, The Architecture of Complexity, 1962)* <!-- k-esoi-structure-1 -->
+- The parts of a lasting structure change at different rates, and it endures when the slow parts don't obstruct the fast ones, so choosing what is stable and what is changeable is the design. *(perspective; Shearing layers: Brand, How Buildings Learn, 1994)* <!-- k-esoi-structure-2 -->
+- Dividing a design by stable rules creates the option to improve each part independently, and those options hold much of a design's value. *(theory; Baldwin and Clark, Design Rules: The Power of Modularity, 2000)* <!-- k-esoi-structure-3 -->
+- A system in use must keep changing or it becomes less useful, and its complexity rises unless work is done to reduce it, so a structure has to improve itself continually. *(evidence; Lehman, Programs, Life Cycles, and Laws of Software Evolution, 1980)* <!-- k-esoi-structure-4 -->
+- Why each part exists stays known only when the link from a need to what fulfills it is kept as the work is done, since it is rarely recovered afterwards. *(evidence; Gotel and Finkelstein, An Analysis of the Requirements Traceability Problem, 1994)* <!-- k-esoi-structure-5 -->
+- What an organization builds mirrors how its people communicate, so one consistent structure across intents also shapes how their contributors work together. *(perspective; Conway, How Do Committees Invent?, 1968)* <!-- k-esoi-structure-6 -->
+- AI makes structure practical to establish first: the effort of initial design that once outweighed its benefit is now small, unless it is human effort. *(assumption; Chosen by the author; principle 1 in the skill)* <!-- k-esoi-structure-7 -->
+
+**Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
 **Parameters**: The project folder.
 
-**Inputs**: A project folder.
+**Inputs**: An intent, its specifications, and what is built from them
 
-**Outputs**: One read-only report from each part: records counted, files unowned, findings by rule and the budget.
+**Outputs**: A consistent structure in which the intent and what is built from it evolve
 
-**Effects**: Reads the project's records and code; writes nothing.
+**Effects**: Reads the project's specifications and code; writes nothing.
 
 **Usage notes**: `esoi.run("esoi-structure", ".")` returns the report of each part and whether the coherence gate passes.
 
 **Problem ids**:
-- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost between person and code)
+- [prob-structure-reinvented](#prob-structure-reinvented) (Structure reinvented)
+- [prob-progress-waits-on-people](#prob-progress-waits-on-people) (Progress waits on people)
+- [prob-duplicate-solution](#prob-duplicate-solution) (Duplicate solution)
+- [prob-existing-solution-unused](#prob-existing-solution-unused) (Existing solution unused)
+- [prob-dependents-unaware-of-change](#prob-dependents-unaware-of-change) (Dependents unaware of change)
+- [prob-solution-misused](#prob-solution-misused) (Solution misused)
+- [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
 - [prob-purposeless-oversized-code](structure/RECORDS.md#prob-purposeless-oversized-code) (Purposeless, oversized code)
 
 **Ideal ids**:
-- [ideal-explicit-intent](#ideal-explicit-intent) (Explicit intent)
+- [ideal-adoptable-structure](#ideal-adoptable-structure) (Consistent structure)
+- [ideal-self-evolving-structure](#ideal-self-evolving-structure) (Self-evolving structure)
+  - **Limitations**: Improvements a structure makes while its intent stays the same are outside the measurement, which observes a structure through changes of intent.
+- [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
+  - **Limitations**: The four structural risks are not counted directly; one is seen only when a change of intent exposes it.
+- [ideal-explicit-intent](#ideal-explicit-intent) (Understood intent)
 - [ideal-purposeful-code](structure/RECORDS.md#ideal-purposeful-code) (Purposeful code)
-- [ideal-self-evolving-structure](structure/structure_check/RECORDS.md#ideal-self-evolving-structure) (Self-evolving structure)
 
 **Metric ids**:
+- [metric-evolvability](#metric-evolvability) (Evolvability)
 - [metric-solution-coherence](#metric-solution-coherence) (Solution coherence)
+  - **Limitations**: It measures how the solution's sub-intent is specified, not whether the solution reaches its ideals.
 
 **Interface name**: Structuring
 
 **Implementations**:
-- [structure](structure/RECORDS.md#structure) (A Project's Records and Code as One Structure)
+- [structure](structure/RECORDS.md#structure) (ESOI library's structure tools)
 
-**Selected**: [structure](structure/RECORDS.md#structure) (A Project's Records and Code as One Structure)
+**Selected**: [structure](structure/RECORDS.md#structure) (ESOI library's structure tools)
 
-**Authoritative metric id**: [metric-solution-coherence](#metric-solution-coherence) (Solution coherence)
+**Authoritative metric id**: [metric-evolvability](#metric-evolvability) (Evolvability)
 
 **Delegates to**:
-- [esoi-understanding](#esoi-understanding) (Understanding)
+- [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
-- [esoi-runtime](#esoi-runtime) (Runtime)
+- [esoi-runtime](#esoi-runtime) (Adaptable operation)
 
 **Change driver**: the system's own data model or code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-optimization
 
@@ -676,8 +732,8 @@
 
 **Ideal ids**:
 - [ideal-review-by-metric](#ideal-review-by-metric) (Optimized human value)
-- [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Metric-chosen defaults)
-- [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-metric-chosen-defaults](optimization/RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+- [ideal-trustworthy-evidence](optimization/RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
 - [ideal-best-available-implementation](optimization/RECORDS.md#ideal-best-available-implementation) (Best available implementation)
 
 **Metric ids**:
@@ -694,9 +750,9 @@
 **Authoritative metric id**: [metric-intent-owner-value-efficiency](#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
 
 **Delegates to**:
-- [esoi-structure](#esoi-structure) (Structure)
-- [esoi-runtime](#esoi-runtime) (Runtime)
-- [esoi-understanding](#esoi-understanding) (Understanding)
+- [esoi-structure](#esoi-structure) (Root structure)
+- [esoi-runtime](#esoi-runtime) (Adaptable operation)
+- [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
 
 **Change driver**: ML task accuracy
 
@@ -706,114 +762,133 @@
 
 ### esoi-runtime
 
-<!-- esoi-base: name=10931158 description=a01541a5 purpose=1d8e7689 approach=81fda9de out_of_scope=6785f775 measures_of_success=c14e559a milestones=5b841e0c knowledge=4009562e parameters=51fd5509 inputs=f431498b outputs=3f739db2 effects=10a3ee72 usage_notes=a3b6989c problem_ids=6b2c3d7d ideal_ids=31cf60cb metric_ids=e40a6d7a interface_name=01cac221 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=e40a6d7a delegates_to=d265272f change_driver=82edf9a2 -->
+<!-- esoi-base: name=8196f02f description=8417a6ce purpose=7b308d9c approach=0adda28e application_question=b7767753 out_of_scope=0550e01c measures_of_success=69bb2c49 milestones=55ed7c3d knowledge=d6ce57df tags=c48320b0 parameters=51fd5509 inputs=d59b1642 outputs=f68c14cd effects=10a3ee72 usage_notes=a3b6989c problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=3fc77eb1 interface_name=01cac221 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 delegates_to=d265272f change_driver=82edf9a2 metric_ids_limitations=50318ab3 ideal_ids_limitations=cfc3682d -->
 
-> Chosen now: [ESOI Inside Other People's Running Code](runtime/RECORDS.md#runtime) (it is the one selected).
+> Chosen now: [ESOI library's runtime tools](runtime/RECORDS.md#runtime) (it is the one selected).
 
-**Name**: Runtime
+**Name**: Adaptable operation
 
-**Description**: This is ESOI inside programs that are running for someone. A program declares its alternatives where its code defines them; each call is served by the selected one; whole programs are assembled from named parts with their environment needs checked; and a system built on the library can show that it meets the library's standard and see how far behind it is.
+**Description**: The impact of a contribution scales when all who depend on a solution benefit from its improvement without changing what they do. Those who depend on a solution interact with its interface, and are served the implementation currently selected as best, so a better implementation takes effect everywhere at once. What is best can differ by situation: the implementation served adapts to the context of each use, in the moment, while the interface stays stable. Implementations build through connecting solution interfaces, forming a web of dependencies that refines itself as each part improves. The risk of depending on what changes is mitigated through stable interfaces, alternative implementations, and failures that are evident at once. This applies to anything in operation, whether software, how AI behaves, or a business offering.
 
-**Purpose**: Carry ESOI into other people's running programs, so a better measurement changes what runs without anyone editing a call site.
+**Purpose**: Deliver every improvement to all who depend on a solution.
 
-**Approach**: Compose the selection of an implementation per call, the assembly of whole programs from named parts and the check of a consumer's system against the library. It stands apart from its siblings because its scores (resolution correctness, assembly cases, consumer soundness) move when the embedding programs, their environments or their pinned versions change, all outside this repository.
+**Approach**: Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change.
 
-**Out of scope**: Deciding which implementation is best; keeping the records; teaching.
+**Application question**: How would everything that depends on your solutions use their best implementations without changing?
 
-**Measures of success**: Every switch of an implementation works from configuration alone, a program is assembled from names, and a consumer sees how far its pins trail. Standing conditions: each part reports in one read-only call.
+**Out of scope**: The interfaces and implementations themselves; this solution is how they connect in operation. It's also not assurance that a selected implementation is good, only that what is selected is what is used.
 
-**Milestones**: 1. The coherence of this container's intent: one paragraph and one diagram that explain its parts as the code builds them (metric-solution-coherence).
+**Measures of success**: The share of dependents that benefit from an improvement without changing themselves.
+
+**Milestones**:
+1. Across 30 simulated improvements to solutions in 7 diverse systems, a greater share of dependents benefit without changing, and fewer fail, with ESOI's adaptable operation than with the best available baseline way of connecting dependents.
+2. In all of 7 systems that humans operate for real purposes, improvements reach every known dependent by default, and any failure a change caused among dependents has been addressed and re-evaluated in the same system.
+3. A formal research study of 30 or more systems in operation finds that improvements reach a greater share of dependents, with fewer failures, with ESOI than with top alternative frameworks.
 
 **Knowledge**:
-- Ports and adapters. *(best guess; the solution's knowledge field of esoi-runtime, migrated 2026-11-08)* <!-- k-esoi-runtime-1 -->
-- plugin registries. *(best guess; the solution's knowledge field of esoi-runtime, migrated 2026-11-08)* <!-- k-esoi-runtime-2 -->
-- dependency injection containers. *(best guess; the solution's knowledge field of esoi-runtime, migrated 2026-11-08)* <!-- k-esoi-runtime-3 -->
-- lazy loading of optional dependencies. *(best guess; the solution's knowledge field of esoi-runtime, migrated 2026-11-08)* <!-- k-esoi-runtime-4 -->
+- What depends on an abstraction, and not on a particular implementation, is unaffected when the implementation changes. *(theory; Martin, The Dependency Inversion Principle, 1996)* <!-- k-esoi-runtime-1 -->
+- One implementation can replace another only when it honors everything dependents rely on in the interface, so substitution is defined by behavior and not by name. *(theory; Liskov and Wing, A Behavioral Notion of Subtyping, 1994)* <!-- k-esoi-runtime-2 -->
+- With enough dependents, every observable behavior of an implementation is relied on by someone, so a failure after a change must be made evident at once and never assumed absent. *(perspective; Hyrum's Law: Winters, Manshreck and Wright, Software Engineering at Google, 2020)* <!-- k-esoi-runtime-3 -->
+- Most people keep what they are given by default, so an improvement reaches all who depend on a solution only when it arrives as the default. *(evidence; Johnson and Goldstein, Do Defaults Save Lives?, 2003)* <!-- k-esoi-runtime-4 -->
+- Left to each person's own adoption, an improvement spreads slowly and unevenly among those who could benefit. *(evidence; Rogers, Diffusion of Innovations, 1962)* <!-- k-esoi-runtime-5 -->
+- Changes that are small, frequent and reversible reach those who depend on them with less risk than large, rare ones. *(evidence; Humble and Farley, Continuous Delivery, 2010)* <!-- k-esoi-runtime-6 -->
+- A web of solutions that depend on each other through interfaces refines itself over time as each part improves. *(assumption; Chosen by the author; principle 2 in the skill)* <!-- k-esoi-runtime-7 -->
+
+**Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}, {"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
 **Parameters**: A solution id to show the parts on.
 
-**Inputs**: A solution id.
+**Inputs**: A solution, its selected implementation, and all who depend on it
 
-**Outputs**: One read-only report from each part: the choice for the solution, the names it assembles and the ids a consumer knows.
+**Outputs**: Each improvement in use by all who depend on the solution
 
 **Effects**: Imports the chosen implementation lazily; writes nothing.
 
 **Usage notes**: `esoi.run("esoi-runtime", "structure-check")` returns the report of each part.
 
 **Problem ids**:
-- [prob-switching-means-editing-code](#prob-switching-means-editing-code) (Switching means editing code)
+- [prob-switching-means-editing-code](#prob-switching-means-editing-code) (Contributions stay local)
+- [prob-dependents-unaware-of-change](#prob-dependents-unaware-of-change) (Dependents unaware of change)
 
 **Ideal ids**:
-- [ideal-effortless-substitution](#ideal-effortless-substitution) (Effortless substitution)
+- [ideal-effortless-substitution](#ideal-effortless-substitution) (Scaled impact)
+  - **Limitations**: How much each dependent gains is outside the measurement, which counts whom an improvement reaches.
 
 **Metric ids**:
+- [metric-contribution-reach](#metric-contribution-reach) (Contribution reach)
 - [metric-solution-coherence](#metric-solution-coherence) (Solution coherence)
+  - **Limitations**: It measures how the solution's sub-intent is specified, not whether the solution reaches its ideals.
 
 **Interface name**: RuntimeServing
 
 **Implementations**:
-- [runtime](runtime/RECORDS.md#runtime) (ESOI Inside Other People's Running Code)
+- [runtime](runtime/RECORDS.md#runtime) (ESOI library's runtime tools)
 
-**Selected**: [runtime](runtime/RECORDS.md#runtime) (ESOI Inside Other People's Running Code)
+**Selected**: [runtime](runtime/RECORDS.md#runtime) (ESOI library's runtime tools)
 
-**Authoritative metric id**: [metric-solution-coherence](#metric-solution-coherence) (Solution coherence)
+**Authoritative metric id**: [metric-contribution-reach](#metric-contribution-reach) (Contribution reach)
 
 **Delegates to**:
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
-- [esoi-structure](#esoi-structure) (Structure)
+- [esoi-structure](#esoi-structure) (Root structure)
 
 **Change driver**: outside systems
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### apply-esoi:documents-only
 
-<!-- esoi-base: solution_id=c87117c2 name=ef4cd88d description=a5eb3b08 advantages=c6f3a4a5 disadvantages=9ca15c97 artifacts=3fdc84f4 uses_solution_ids=34704295 -->
+<!-- esoi-base: solution_id=c87117c2 name=8583ab8a description=32dc3ef9 advantages=54fe1ff0 disadvantages=ba12752c artifacts=d1f42f89 uses_solution_ids=34704295 -->
 
-**Solution id**: [apply-esoi](#apply-esoi) (Apply ESOI to a Project)
+**Solution id**: [apply-esoi](#apply-esoi) (Framework application)
 
-**Name**: Documents only, applied by hand
+**Name**: Documentation applied by hand
 
-**Description**: Understanding alone: the same explanation, templates and steps, with records kept as documents, a sheet or a board by a person or an agent, and metrics read from whatever notes someone keeps. Nothing is installed.
+**Description**: The intent owner, or an AI on their behalf, specifies the intent by filling in ESOI's specification templates as its documentation guides, and applies understanding, structure, optimization and operation as practices. Specifications are kept wherever the intent already keeps its writing, and metrics are judged and recorded by whoever does the work. Nothing is installed.
 
-**Advantages**: Needs no code or install, works in any place records can be written, and is the quickest start (the one-hour guide).
+**Advantages**: Because nothing is installed, it applies to any intent, technical or not, and can begin within the hour. Because a person or an AI applies each practice with judgement, it bends to situations no tool anticipated.
 
-**Disadvantages**: Nothing checks the records, links drift unnoticed, and nothing selects the best implementation, so reviewers fall back to reading implementations.
+**Disadvantages**: Consistency depends on the diligence of whoever applies it: nothing verifies that specifications stay connected and current as the intent changes. Selection of the best implementation and awareness of what exists are carried by attention alone, which costs more as the intent grows.
 
 **Artifacts**:
-- [implementations/python/esoi/apply_esoi.py::DocumentsOnly](apply_esoi.py)
+- [implementations/python/esoi/apply_esoi.py::DocumentsOnly](apply_esoi.py) | what applying by hand draws on
+- [docs/how-to/](../../../docs/how-to) | the steps a person or an AI follows, beginning with apply-by-hand
+- [docs/reference/templates/](../../../docs/reference/templates) | the specification templates to fill in
 
 **Uses solution ids**:
-- [esoi-understanding](#esoi-understanding) (Understanding)
+- [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### apply-esoi:through-the-four-containers
 
-<!-- esoi-base: solution_id=c87117c2 name=995e5441 description=10984f43 advantages=039e1866 disadvantages=d01a4635 artifacts=104a911d uses_solution_ids=38ca7b3f -->
+<!-- esoi-base: solution_id=c87117c2 name=e6dc7c59 description=6c957788 advantages=50d72714 disadvantages=cd6c946e artifacts=43ecb246 uses_solution_ids=38ca7b3f -->
 
-**Solution id**: [apply-esoi](#apply-esoi) (Apply ESOI to a Project)
+**Solution id**: [apply-esoi](#apply-esoi) (Framework application)
 
-**Name**: Through the four containers
+**Name**: ESOI library applied throughout
 
-**Description**: The root calls Understanding, Structure, Optimization and Runtime, each through its one-line entry, in the order the work happens: explanation and templates, steps and the author's skill, read by people and agents, with the esoi tools beside them. The records are checked on every change, alternatives are measured, and the implementation the metric ranks best is the one selected. The documents carry what a person must decide; the tools carry what can be checked.
+**Description**: The intent is specified from the same documentation and specification templates, and the open-source ESOI library carries out what can be automated in each part of the framework. It displays and searches specifications, verifies that they stay connected to each other and to what is built, runs metrics by their cascading tiers, selects the best implementation, and serves that selection wherever the solution is used. The documentation carries what a person decides; the library carries what can be verified and repeated.
 
-**Advantages**: Records are checked rather than trusted, so humans need only review metrics (and can still add value to implementations); the documents still work for anyone who never installs the tools. Selected because: a declared decision pending measurement: with the tools the records are checked and the best implementation is selected by metric (principle 4), where documents only leave both to the reader
+**Advantages**: Because verification and selection are automated, specifications stay consistent as the intent grows and the best implementation is used without anyone attending to it. Because AI can run the same tools continually, progress continues with little human input. Nothing of the application by hand is lost, so an intent can begin by hand and add the library later.
 
-**Disadvantages**: The tools are Python and cost upkeep; a reader who skips the documents still builds records the tools cannot judge.
+**Disadvantages**: Its automation reaches only what a program can run, which favors intents built as software. The library's conventions must be adopted and kept before it returns their cost. What is automated can be trusted more than it deserves: a passing check says specifications are consistent, not that they say what the intent owner means.
 
 **Artifacts**:
-- [implementations/python/esoi/apply_esoi.py::ThroughTheFourContainers](apply_esoi.py)
+- [implementations/python/esoi/apply_esoi.py::ThroughTheFourContainers](apply_esoi.py) | the entry that calls each part of the framework in turn
+- [implementations/python/esoi/](.) | the library, one folder per solution
+- $ esoi check | verifies an intent's specifications and what is built from them
+- [docs/how-to/](../../../docs/how-to) | how each tool is applied
 
 **Uses solution ids**:
-- [esoi-understanding](#esoi-understanding) (Understanding)
-- [esoi-structure](#esoi-structure) (Structure)
+- [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
+- [esoi-structure](#esoi-structure) (Root structure)
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
-- [esoi-runtime](#esoi-runtime) (Runtime)
+- [esoi-runtime](#esoi-runtime) (Adaptable operation)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
@@ -821,49 +896,150 @@
 
 ### metric-adoption-effort
 
-<!-- esoi-base: name=a43d780f purpose=cf98273e record=e46d8dc5 solution_ids=f368998a -->
+<!-- esoi-base: name=1877c210 purpose=3da521d7 record=cf61dfd3 limitations=dc848d80 cascading_conditionals=23f25ecd expiration=210fa0e4 solution_ids=f368998a cascading_conditionals_instruction=ab2f5159 cascading_conditionals_pass=6793e395 cascading_conditionals_when=be32b227 -->
 
-**Name**: Adoption effort
+**Name**: Application effort
 
-**Purpose**: Steps and files needed for a newcomer, following only the standard, to add a passing solution or a passing new repository. It cannot yet separate the two ways of applying ESOI, from the documents only or with the tools, because no trial of either is recorded.
+**Purpose**: Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own effort as possible.
 
-**Record**: The steps and files a newcomer needs, following only the standard, to add a passing solution or a passing new repository, noted per trial.
+**Record**: The average normalized resources an intent owner spends until their intent specification passes specification quality and each of its solutions has an authoritative metric, over all intent owners evaluated (lower is better).
+
+**Limitations**: An intent that is established is not yet an intent that benefits; value that arrives after the measured period is not seen. A simulated owner meets different obstacles than a person. Effort is an estimate wherever it is not observed directly.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- form [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: A check with no cost that an intent specification made by following the implementation's own guidance is complete and connected.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes.
+- one-owner [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction**: One simulated AI intent owner establishes ESOI as the root structure of one intent through the implementation, and establishes the best available baseline framework for the same intent.
+  - **Pass**: The effort is below the baseline's.
+  - **When**: After the form tier passes.
+- thirty-owners [sample=sample:30 | real=yes | gate=all-pass | tier=4]
+  - **Instruction**: Thirty diverse simulated AI intent owners do the same, stopping at the first failure, so the first seven passing is reached on the way.
+  - **Pass**: All are below their baseline.
+  - **When**: After one owner passes; extended beyond thirty where that is worth its cost before people are asked.
+- seven-people [sample=sample:7 | real=yes | gate=all-pass | tier=5 | by=human]
+  - **Instruction**: Seven people establish ESOI as the root structure of an intent of their own and indicate whether it took less effort than what they would otherwise have done; any obstacle one of them met is addressed and re-evaluated with the same person where available.
+  - **Pass**: All seven indicate less effort.
+  - **When**: After thirty owners pass.
+- study [sample=sample:30 | real=yes | tier=final | by=human]
+  - **Instruction**: A formal research study of thirty or more participants compares the effort of establishing ESOI with top alternative frameworks.
+  - **When**: After seven people pass.
+
+**Expiration**: Results expire when the path of application changes what an intent owner does to begin; a tier's result otherwise stands.
 
 **Solution ids**:
-- [apply-esoi](#apply-esoi) (Apply ESOI to a Project)
+- [apply-esoi](#apply-esoi) (Framework application)
 - [the-standard](understanding/the_standard/RECORDS.md#the-standard) (The Standard)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Cascading conditionals, Expiration, Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Command**: text` to fill one): Command, Parent metric ids, Run policy ids.
 
-### metric-solution-coherence
+### metric-intent-fidelity
 
-<!-- esoi-base: name=f09adaf9 purpose=0e1a8ed7 record=d1a6fa5b limitations=1b4d1387 solution_ids=83c8631e command=3c4131ac parent_metric_ids=954550da -->
+<!-- esoi-base: name=370e8a11 purpose=0fce18bd record=90cde0eb limitations=7d329a6a cascading_conditionals=73be1e1d expiration=066e22ec solution_ids=34704295 parent_metric_ids=954550da cascading_conditionals_instruction=38a294f6 cascading_conditionals_rating=dab6498d cascading_conditionals_pass=1d0982b2 cascading_conditionals_when=725a1433 -->
 
-**Name**: Solution coherence
+**Name**: Intent fidelity
 
-**Purpose**: Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
+**Purpose**: Ensures those who carry out an intent act as its owner would, from the intent specification alone.
 
-**Record**: Per intent, from `python3 -m esoi.structure.structure_check.coherence --json`: whether solution_coherence names every solution and states every uses edge in one sentence, the roots and the solutions no edge reaches, whether solution_diagram draws exactly the uses edges with what each passes, the share of uses edges with both ends in code that the code shows, the share of import edges between the intent's solutions that a uses path covers, the largest fan-out and the depth.
+**Record**: The average rate at which delegates' decisions match the intent owner's, divided by the normalized attention the owner and delegates spent to reach understanding, over all intents evaluated.
 
-**Limitations**: Reads the selected implementation's uses only; the code evidence is an import, a named id or interface, or an Assembler over declared seats, not a proof that one part calls the other; whether the paragraph reads as one line of thought is left to a later model-judged stage, run only when a reader finds a passing paragraph unclear.
+**Limitations**: Fidelity is seen only in the decisions sampled, so a misunderstanding that would show in another situation is not seen. A simulated owner or delegate understands differently from a person. The owner judges each match, so the metric inherits what the owner notices.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- form [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: A check with no cost that every specification answers each required field of its template and that every connection between specifications resolves.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes.
+- one-delegate [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction**: One AI delegate, given only the intent specification of one simulated AI intent owner, makes the decisions of a representative task, and the owner rates each decision; the same is done from the best available baseline documentation of that intent.
+  - **Rating**: The intent owner rates each decision as how they would have decided (1), partly so (0.5) or not so (0); a delegate's rate is the average over its decisions.
+  - **Pass**: The value is above the baseline's.
+  - **When**: After the form tier passes.
+- thirty-delegates [sample=sample:30 | real=yes | gate=all-pass | tier=4]
+  - **Instruction**: Thirty diverse pairs of simulated AI intent owner and delegate do the same, stopping at the first failure, so the first seven passing is reached on the way.
+  - **Pass**: All are above their baseline.
+  - **When**: After one delegate passes; extended beyond thirty where that is worth its cost before people are asked.
+- seven-owners [sample=sample:7 | real=yes | gate=all-pass | tier=5 | by=human]
+  - **Instruction**: Seven people rate delegates of their own intents in the same way; each mismatch improves the specification that allowed it and is re-evaluated with the same person where available.
+  - **Pass**: All seven rate their delegates above the baseline.
+  - **When**: After thirty delegates pass.
+- study [sample=sample:30 | real=yes | tier=final | by=human]
+  - **Instruction**: A formal research study of thirty or more intent owners compares ESOI specifications with top alternative forms of specification.
+  - **When**: After seven owners pass.
+
+**Expiration**: Results expire when the specification templates or the guidance for writing specifications change; a tier's result otherwise stands.
 
 **Solution ids**:
-- [apply-esoi](#apply-esoi) (Apply ESOI to a Project)
-- [esoi-understanding](#esoi-understanding) (Understanding)
-- [esoi-structure](#esoi-structure) (Structure)
-- [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
-- [esoi-runtime](#esoi-runtime) (Runtime)
-
-**Command**: python3 -m esoi.structure.structure_check.coherence --gate
+- [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
 
 **Parent metric ids**:
-- [metric-adoption-effort](#metric-adoption-effort) (Adoption effort)
+- [metric-adoption-effort](#metric-adoption-effort) (Application effort)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration, Run policy ids.
+> Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.
+
+### metric-evolvability
+
+<!-- esoi-base: name=f0a9cac1 purpose=6740f3b1 record=1b3b1bc6 limitations=25236b94 cascading_conditionals=4de74584 expiration=14ebbc2e solution_ids=acaf75fc parent_metric_ids=954550da cascading_conditionals_instruction=2427f8bf cascading_conditionals_rating=af4e67c1 cascading_conditionals_pass=ac7b8571 cascading_conditionals_when=e31daeae -->
+
+**Name**: Evolvability
+
+**Purpose**: Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+
+**Record**: The average share of prior benefit retained through a change of intent, divided by the normalized human input the change required, over all changes evaluated.
+
+**Limitations**: A change that was simulated or chosen for evaluation may be easier or harder than those an intent truly meets. Benefit retained is an estimate, so the metric inherits the judgement of whoever estimates it. A change that should have happened and did not is not seen.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- form [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: A check with no cost that everything that exists falls under a solution and that every solution connects to a problem, an ideal and a metric.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes.
+- one-change [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction**: One simulated change of intent is carried through one structure built with the implementation, and through the best available baseline structure for the same intent.
+  - **Rating**: The benefit retained is the share of what the structure fulfilled before the change that it still fulfills after, as the intent owner estimates it.
+  - **Pass**: The value is above the baseline's.
+  - **When**: After the form tier passes.
+- thirty-changes [sample=sample:30 | real=yes | gate=all-pass | tier=4]
+  - **Instruction**: Thirty diverse simulated changes across seven or more diverse intents are carried through in the same way, stopping at the first failure.
+  - **Pass**: All are above their baseline.
+  - **When**: After one change passes; extended beyond thirty where that is worth its cost before people are asked.
+- seven-owners [sample=sample:7 | real=yes | gate=all-pass | tier=5 | by=human]
+  - **Instruction**: Seven people carry real changes to intents of their own through structures built with the implementation and indicate whether more benefit was retained for less of their input than before; any earlier feedback to the contrary is addressed and re-evaluated with the same person where available.
+  - **Pass**: All seven indicate improvement.
+  - **When**: After thirty changes pass.
+- study [sample=sample:30 | real=yes | tier=final | by=human]
+  - **Instruction**: A formal research study follows thirty or more intents through real changes and compares ESOI with top alternative frameworks.
+  - **When**: After seven owners pass.
+
+**Expiration**: Results expire when the structure's standard changes what is stable or what is changeable; a tier's result otherwise stands.
+
+**Solution ids**:
+- [esoi-structure](#esoi-structure) (Root structure)
+
+**Parent metric ids**:
+- [metric-adoption-effort](#metric-adoption-effort) (Application effort)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.
 
 ### metric-intent-owner-value-efficiency
 
@@ -910,3 +1086,80 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
 > Not filled in (add a line such as `**Command**: text` to fill one): Command, Parent metric ids, Run policy ids.
+
+### metric-contribution-reach
+
+<!-- esoi-base: name=8efa3162 purpose=1c8f657b record=51f7fef1 limitations=aad0e598 cascading_conditionals=7f729d0b expiration=4fc6fcec solution_ids=677e08c5 parent_metric_ids=954550da cascading_conditionals_instruction=74191557 cascading_conditionals_pass=ca8ad37c cascading_conditionals_when=76d92bfe -->
+
+**Name**: Contribution reach
+
+**Purpose**: Ensures an improvement to a solution benefits all who depend on it, without them changing.
+
+**Record**: The average share of a solution's dependents that benefit from an improvement to it without changing themselves, over all improvements evaluated; a dependent that fails as a result counts against the share.
+
+**Limitations**: It counts whom an improvement reaches, not how much each gains. A dependent that is not known cannot be counted. A simulated system has fewer and simpler dependents than one in real operation.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- form [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: A check with no cost that every dependent reaches each solution through its interface and that a choice naming no known implementation fails at once.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes.
+- one-improvement [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction**: One improved implementation is selected for one solution in a simulated system, with the implementation and with the best available baseline way of connecting dependents, and each dependent is observed.
+  - **Pass**: The value is above the baseline's.
+  - **When**: After the form tier passes.
+- thirty-improvements [sample=sample:30 | real=yes | gate=all-pass | tier=4]
+  - **Instruction**: Thirty diverse improvements across seven or more diverse simulated systems are observed in the same way, stopping at the first failure.
+  - **Pass**: All are above their baseline.
+  - **When**: After one improvement passes; extended beyond thirty where that is worth its cost before real systems are observed.
+- seven-systems [sample=sample:7 | real=yes | gate=all-pass | tier=5 | by=human]
+  - **Instruction**: In seven systems that people operate for real purposes, improvements are observed as they reach dependents; any failure a change caused among dependents is addressed and re-evaluated in the same system.
+  - **Pass**: In all seven, every known dependent benefits without changing and none fails.
+  - **When**: After thirty improvements pass.
+- study [sample=sample:30 | real=yes | tier=final | by=human]
+  - **Instruction**: A formal research study of thirty or more systems in operation compares ESOI with top alternative frameworks.
+  - **When**: After seven systems pass.
+
+**Expiration**: Results expire when the way dependents connect to solutions changes; a tier's result otherwise stands.
+
+**Solution ids**:
+- [esoi-runtime](#esoi-runtime) (Adaptable operation)
+
+**Parent metric ids**:
+- [metric-adoption-effort](#metric-adoption-effort) (Application effort)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.
+
+### metric-solution-coherence
+
+<!-- esoi-base: name=f09adaf9 purpose=8c64306b record=58404bd8 limitations=a4f25e7a solution_ids=83c8631e command=3c4131ac parent_metric_ids=954550da -->
+
+**Name**: Solution coherence
+
+**Purpose**: Ensures the solutions of every intent are explained as one coherent whole that matches how they truly connect.
+
+**Record**: The share of intents that pass every coherence check: the solution coherence names every solution and states each connection between them, the solution diagram draws exactly those connections, each connection can be found in what is built, and every solution is reachable without any being overloaded with connections.
+
+**Limitations**: It sees whether each solution and each connection is stated, not whether the explanation reads as one line of thought. A connection exists for it only when the selected implementation declares it, so one that exists undeclared is not seen. Its evidence that a declared connection exists in what is built is an indication, not proof.
+
+**Solution ids**:
+- [apply-esoi](#apply-esoi) (Framework application)
+- [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
+- [esoi-structure](#esoi-structure) (Root structure)
+- [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
+- [esoi-runtime](#esoi-runtime) (Adaptable operation)
+
+**Command**: python3 -m esoi.structure.structure_check.coherence --gate
+
+**Parent metric ids**:
+- [metric-adoption-effort](#metric-adoption-effort) (Application effort)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration, Run policy ids.

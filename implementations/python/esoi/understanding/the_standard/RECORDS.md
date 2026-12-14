@@ -2,13 +2,13 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the kind it belongs to. Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [How People and Agents Come to Apply ESOI](../RECORDS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../RECORDS.md#understanding)
 
 ## Problems
 
 ### prob-others-cannot-adopt
 
-<!-- esoi-base: name=11ea53e3 description=1e058182 who_has_it=13901c3f significance=6a808025 impediment=121e89d8 workarounds=0ec9d6f0 solution_ids=f368998a ideal_ids=82e33341 -->
+<!-- esoi-base: name=11ea53e3 description=1e058182 who_has_it=13901c3f significance=6a808025 impediment=121e89d8 workarounds=0ec9d6f0 solution_ids=bab5b2e1 ideal_ids=82e33341 parent_problem_ids=db1e4c34 -->
 
 **Name**: Others cannot adopt
 
@@ -23,37 +23,15 @@
 **Workarounds**: Articles, framework conventions, project templates (cookiecutter).
 
 **Solution ids**:
-- [apply-esoi](../../RECORDS.md#apply-esoi) (Apply ESOI to a Project)
 - [the-standard](#the-standard) (The Standard)
 
 **Ideal ids**:
-- [ideal-adoptable-structure](#ideal-adoptable-structure) (Adoptable structure)
+- [ideal-adoptable-structure](../../RECORDS.md#ideal-adoptable-structure) (Consistent structure)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent problem ids, Parent ideal ids.
+**Parent problem ids**:
+- [prob-structure-reinvented](../../RECORDS.md#prob-structure-reinvented) (Structure reinvented)
 
-## Ideals
-
-### ideal-adoptable-structure
-
-<!-- esoi-base: name=9f30cf83 principle=57787987 state_description=cd0a1cff hints_of_measurement=0f507df3 problem_ids=1749fd6d solution_ids=48fbb72c -->
-
-**Name**: Adoptable structure
-
-**Principle**: Another team can apply the same structure to its own code by following one standard and reusing this library's tools.
-
-**State description**: A developer reads the standard, adds records and an evaluation folder, runs the same checks, and has measured selection in their own repository.
-
-**Hints of measurement**: A new solution or a new repository reaches a passing check by following the standard alone.
-
-**Problem ids**:
-- [prob-others-cannot-adopt](#prob-others-cannot-adopt) (Others cannot adopt)
-
-**Solution ids**:
-- [apply-esoi](../../RECORDS.md#apply-esoi) (Apply ESOI to a Project)
-- [esoi-understanding](../../RECORDS.md#esoi-understanding) (Understanding)
-- [the-standard](#the-standard) (The Standard)
-
-> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
 
 ## Solutions
 
@@ -98,10 +76,10 @@
 - [prob-structure-rules-decay](../../structure/structure_check/RECORDS.md#prob-structure-rules-decay) (Structure rules decay)
 
 **Ideal ids**:
-- [ideal-adoptable-structure](#ideal-adoptable-structure) (Adoptable structure)
+- [ideal-adoptable-structure](../../RECORDS.md#ideal-adoptable-structure) (Consistent structure)
 
 **Metric ids**:
-- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Adoption effort)
+- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Application effort)
 - [metric-docs-and-templates](#metric-docs-and-templates) (Newcomer effort)
 
 **Interface name**: TheStandard
@@ -114,7 +92,7 @@
 
 **Selected**: [standard-document](#the-standardstandard-document) (Standard document)
 
-**Authoritative metric id**: [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Adoption effort)
+**Authoritative metric id**: [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Application effort)
 
 **Delegates to**:
 - [structure-check](../../structure/structure_check/RECORDS.md#structure-check) (Structure Check)
@@ -220,7 +198,7 @@
 **Command**: none
 
 **Parent metric ids**:
-- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Adoption effort)
+- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Application effort)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

@@ -2,9 +2,9 @@
 
 **Purpose:** Choose which implementation serves a call, by a per-call name, an override, the environment, the lock or the recorded default, and refuse an unknown name by listing the valid choices.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Inside Other People's Running Code](../README.md) > Implementation Selection
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's runtime tools](../README.md) > Implementation Selection
 
-Part of [ESOI Inside Other People's Running Code](../README.md)
+Part of [ESOI library's runtime tools](../README.md)
 
 ## Implementation Selection (`implementation-selection`)
 
@@ -45,7 +45,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [ESOI Inside Other People's Running Code](../README.md)
+- Intent: [ESOI library's runtime tools](../README.md)
 - Repository: [top README](../../../../../README.md)
 - Records as a document you can read, follow links through and edit: [RECORDS.md](RECORDS.md) (change a field there, then run `esoi records apply`; find any record by its id with `esoi records where ID`)
 

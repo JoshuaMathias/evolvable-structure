@@ -50,8 +50,8 @@
 - [prob-simulated-arm-false-loss](../RECORDS.md#prob-simulated-arm-false-loss) (Simulated arm shows a false loss)
 
 **Ideal ids**:
-- [ideal-metric-chosen-defaults](../../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
-- [ideal-trustworthy-evidence](../../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-metric-chosen-defaults](../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+- [ideal-trustworthy-evidence](../RECORDS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
 - [ideal-best-available-implementation](../RECORDS.md#ideal-best-available-implementation) (Best available implementation)
 
 **Metric ids**:

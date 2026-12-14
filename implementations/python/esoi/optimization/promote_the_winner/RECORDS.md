@@ -26,7 +26,7 @@
 - [promote-the-winner](#promote-the-winner) (Promote the Winner)
 
 **Ideal ids**:
-- [ideal-metric-chosen-defaults](../../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+- [ideal-metric-chosen-defaults](../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
 - [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Optimized human value)
 - [ideal-best-available-implementation](../RECORDS.md#ideal-best-available-implementation) (Best available implementation)
 
@@ -75,7 +75,7 @@
 - [prob-winner-not-adopted](#prob-winner-not-adopted) (Winner not adopted)
 
 **Ideal ids**:
-- [ideal-metric-chosen-defaults](../../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
+- [ideal-metric-chosen-defaults](../RECORDS.md#ideal-metric-chosen-defaults) (Metric-chosen defaults)
 - [ideal-review-by-metric](../../RECORDS.md#ideal-review-by-metric) (Optimized human value)
 - [ideal-best-available-implementation](../RECORDS.md#ideal-best-available-implementation) (Best available implementation)
 
@@ -159,7 +159,7 @@
 **Command**: esoi run promote_the_winner --impl live_promote
 
 **Parent metric ids**:
-- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Adoption effort)
+- [metric-adoption-effort](../../RECORDS.md#metric-adoption-effort) (Application effort)
 
 **Run policy ids**:
 - [when-metrics-are-run](../when_metrics_are_run/RECORDS.md#when-metrics-are-run) (When Metrics Are Run)

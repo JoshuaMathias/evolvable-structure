@@ -7,15 +7,15 @@
 
 **Sub-intents**:
 - [optimization](../implementations/python/esoi/optimization/RECORDS.md#optimization) (ESOI library's optimization tools)
-- [runtime](../implementations/python/esoi/runtime/RECORDS.md#runtime) (ESOI Inside Other People's Running Code)
-- [structure](../implementations/python/esoi/structure/RECORDS.md#structure) (A Project's Records and Code as One Structure)
-- [understanding](../implementations/python/esoi/understanding/RECORDS.md#understanding) (How People and Agents Come to Apply ESOI)
+- [runtime](../implementations/python/esoi/runtime/RECORDS.md#runtime) (ESOI library's runtime tools)
+- [structure](../implementations/python/esoi/structure/RECORDS.md#structure) (ESOI library's structure tools)
+- [understanding](../implementations/python/esoi/understanding/RECORDS.md#understanding) (ESOI library's understanding tools)
 
 ## Intent
 
 ### esoi
 
-<!-- esoi-base: name=d93ef9d7 vision_statement=81bb0ca0 opportunities=e04ae04d owner=e6545957 background=c87e1526 solution_coherence=9b72b690 -->
+<!-- esoi-base: name=d93ef9d7 vision_statement=81bb0ca0 opportunities=e04ae04d owner=e6545957 background=c87e1526 solution_coherence=f94b292a solution_diagram=37800990 -->
 
 **Name**: Evolvable Structure that Optimizes Intent (ESOI)
 
@@ -27,6 +27,8 @@
 
 **Background**: Joshua's exceptional expertise is framed here as evolvable structure. He's had a naturally strong desire for this and focus on it throughout his career, demonstrated by his work as an entrepreneur such as Reusability Collaboratory, Writealyze, Cantr, Spiritual Data, his approach to science and personalization, and many other things. This skill is a central point where his other skills such as recommendation systems, personalization systems, project management, translation systems, and even hypnosis and coaching come together. Consequently, his perspective is a (limited) source of truth which is informing AI how to behave. This perspective provides the intention for which the ESOI is an implementation.
 
-**Solution coherence**: Apply ESOI to a Project is how a project takes up ESOI, in the order the work happens. Apply ESOI to a Project reaches people and agents through Understanding, which teaches the record types, the steps and the principles in the author's words and helps each reader find the part in front of them. It keeps the project's records and code one honest and lean whole through Structure, which ties every file to a purpose and lets the whole improve itself where it falls short. It learns which implementation is best through Optimization, which measures alternatives on the same cases, judges the evidence and moves each selection to the winner. It carries that choice into running programs through Runtime, so a better measurement changes what runs without anyone editing a call site.
+**Solution coherence**: Framework application is how a design framework becomes the root of a particular intent, and it accomplishes the vision by applying four solutions as one. Framework application first gives all who carry out the intent the meaning its owner holds, through Pragmatic understanding, so that human intentions are operationalized as they were meant. It then gives what is understood a consistent and lasting form through Root structure, in which everything built has a purpose and the next improvement is clear without instruction. It scales the value of each contribution through Pragmatic optimization, where one authoritative metric per solution determines the best implementation. It scales the impact of each contribution through Adaptable operation, which delivers that best implementation to all who depend on a solution without them changing. Each of the four returns what it provides to the application of the framework, where an intent owner experiences them as one design that continues to progress with little of their input.
 
-> Not filled in (add a line such as `**Implements**: text` to fill one): Implements, Solution diagram.
+**Solution diagram**: flowchart LR; A["Framework application"]; U["Pragmatic understanding"]; S["Root structure"]; O["Pragmatic optimization"]; R["Adaptable operation"]; U -->|"The intent as its owner means it, understood by all who carry it out"| A; S -->|"A consistent structure in which the intent and what is built from it evolve"| A; O -->|"The optimal fulfilling of the intent"| A; R -->|"Each improvement in use by all who depend on the solution"| A
+
+> Not filled in (add a line such as `**Implements**: text` to fill one): Implements.
