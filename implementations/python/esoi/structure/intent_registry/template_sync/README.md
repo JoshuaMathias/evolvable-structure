@@ -18,7 +18,7 @@ Part of [Intent registry](../README.md)
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | `live_parser` | 100% (11 of 11 cases) | free |  |
+| 1 | `live_parser` | 100% (17 of 17 cases) | free |  |
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
@@ -33,7 +33,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Template agreement (`metric-template-agreement`): Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change. (leader `live_parser`, 11 of 11 cases)
+- Template agreement (`metric-template-agreement`): Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change. (leader `live_parser`, 17 of 17 cases)
 
 ## Problems
 

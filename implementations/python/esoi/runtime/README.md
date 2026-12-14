@@ -54,7 +54,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Assembly soundness (`metric-assemble-by-name`): Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet.: leader `live_assembler`, 41 of 41 cases
+- Assembly soundness (`metric-assemble-by-name`): Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet.: leader `live_assembler`, 43 of 43 cases
 - Verification fidelity (`metric-consumer-soundness`): Ensures what a system built on another's solutions is told about its dependence is true: nothing unsound passes unseen, and nothing sound is called unsound.: leader `live_consumer_check`, 22 of 22 cases
 - Selection fidelity (`metric-resolution-correctness`): Ensures every use of a solution is served by the implementation decided for its context, and never silently by another.: leader `live_selector`, 32 of 32 cases
 

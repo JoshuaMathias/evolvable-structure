@@ -91,7 +91,7 @@
 
 ### intent-registry
 
-<!-- esoi-base: name=a427f43c description=a6b7cb01 purpose=0a35a751 approach=ef1b680e application_question=f7031d2f out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=1ff7e43b knowledge=d7beeb4b tags=2cb0e73a parameters=a442510a inputs=477e3b90 outputs=aa62ecf2 effects=a07c559b usage_notes=ae8605e1 problem_ids=3e2c385b ideal_ids=95c673aa metric_ids=c20e2053 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=47cc0184 change_driver=f0371d4d ideal_ids_limitations=10647df9 metric_ids_limitations=f9eb3d31 -->
+<!-- esoi-base: name=a427f43c description=a6b7cb01 purpose=0a35a751 approach=ef1b680e application_question=f7031d2f out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=36c16f27 knowledge=d7beeb4b tags=2cb0e73a parameters=a442510a inputs=477e3b90 outputs=aa62ecf2 effects=a07c559b usage_notes=ae8605e1 problem_ids=3e2c385b ideal_ids=95c673aa metric_ids=c20e2053 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=47cc0184 change_driver=f0371d4d ideal_ids_limitations=10647df9 metric_ids_limitations=f9eb3d31 -->
 
 > Chosen now: [Specifications beside what is built](#intent-registrybeside_code) (it is the one selected and it leads the metric, 23 of 50 cases).
 
@@ -114,7 +114,7 @@
 2. Tier 3 passes: a person, starting from what is built, finds the specification of each of 3 solutions within the steps allowed, and no alternative arrangement has more found.
 3. Tier 4 passes: all of 30 simulated AI readers across 7 or more diverse intents find more specifications, and tell whose words they hold, than with the best available baseline arrangement.
 4. The final tier: all of 5 humans find the same in intents they work on, and any place where one of them was lost has been addressed and re-evaluated on the same person if available.
-5. Network wholeness passes its cases tier: every sample network that is whole passes unreported.
+5. Network wholeness passes its cases tier: every sample network that is whole passes unreported. [met: 2026-12-14]
 
 **Knowledge**:
 - Each piece of knowledge has one authoritative representation, and whatever repeats it comes to contradict it, so each specification is kept once and everything else reads that one. *(theory; Don't Repeat Yourself: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-intent-registry-1 -->

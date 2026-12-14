@@ -64,9 +64,9 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=a84a5bd7 description=fc01a3c1 purpose=7c8e34ed approach=ca35ddc2 application_question=f4b4a6a6 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=bf44eae8 knowledge=5aaf0473 tags=5c7bc81a parameters=11e0d410 inputs=063bcb03 outputs=cadd2456 effects=3b8ff621 usage_notes=9bce9457 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=c69deb85 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 -->
+<!-- esoi-base: name=a84a5bd7 description=fc01a3c1 purpose=7c8e34ed approach=ca35ddc2 application_question=f4b4a6a6 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=7f6c294a knowledge=5aaf0473 tags=5c7bc81a parameters=11e0d410 inputs=063bcb03 outputs=cadd2456 effects=3b8ff621 usage_notes=9bce9457 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=c69deb85 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 -->
 
-> Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 16 of 16 cases).
+> Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
 
 **Name**: Measurement policy
 
@@ -83,7 +83,7 @@
 **Measures of success**: The share of occasions on which measurement is run where it is worth its cost, declined where it is not, and no decision rests on a result that no longer holds.
 
 **Milestones**:
-1. Every case made for the metric, each an occasion with a known right outcome, is decided rightly at no cost.
+1. Every case made for the metric, each an occasion with a known right outcome, is decided rightly at no cost. [met: 2026-12-14]
 2. On one real occasion, the decision to run or decline a costly measurement matches what running it shows was worthwhile.
 3. Across 30 real occasions in 5 diverse solutions, all are decided rightly, a greater share than with the best available baseline of measuring after every change.
 4. Human intent owners of 5 intents would have decided the same on 30 measurements run and declined for them.

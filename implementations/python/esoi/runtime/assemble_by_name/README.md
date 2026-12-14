@@ -19,7 +19,7 @@ Part of [ESOI library's runtime tools](../README.md)
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | `live_assembler` | 100% (41 of 41 cases) | free |  |
+| 1 | `live_assembler` | 100% (43 of 43 cases) | free |  |
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
@@ -35,7 +35,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Assembly soundness (`metric-assemble-by-name`): Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet. (leader `live_assembler`, 41 of 41 cases)
+- Assembly soundness (`metric-assemble-by-name`): Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet. (leader `live_assembler`, 43 of 43 cases)
 
 ## Where to go next
 

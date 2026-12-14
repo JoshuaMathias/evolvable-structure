@@ -98,7 +98,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Verification time (`metric-check-dependability`): Ensures verifying a structure stays quick enough that it is run on every change.: leader `live_checker`, 76 of 76 cases
 - Division quality agreement (`metric-structure-quality-agreement`): Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another.: leader `balanced_static`, 49 of 49 cases
 - Declaration agreement (`metric-declaration-sync`): Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed.: leader `live_declarations`, 14 of 14 cases
-- Template agreement (`metric-template-agreement`): Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change.: leader `live_parser`, 11 of 11 cases
+- Template agreement (`metric-template-agreement`): Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change.: leader `live_parser`, 17 of 17 cases
 
 ## Where to go next
 

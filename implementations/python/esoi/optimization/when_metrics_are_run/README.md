@@ -19,7 +19,7 @@ Part of [ESOI library's optimization tools](../README.md)
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | `live_checker` | 100% (16 of 16 cases) | free |  |
+| 1 | `live_checker` | 100% (27 of 27 cases) | free |  |
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
@@ -53,7 +53,7 @@ flowchart LR
 
 ## Metrics
 
-- Measurement worth (`metric-decisions-backed-by-current-results`): Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between. (leader `live_checker`, 16 of 16 cases)
+- Measurement worth (`metric-decisions-backed-by-current-results`): Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between. (leader `live_checker`, 27 of 27 cases)
 
 ## Problems
 

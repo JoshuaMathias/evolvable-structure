@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=14d8a463 description=4fdbc343 purpose=52e1b46f approach=c14e9fc7 application_question=63410306 out_of_scope=149c33d2 measures_of_success=f5551585 milestones=a61d4d57 knowledge=f3478dbe tags=4999fd2f parameters=e3e23b7c inputs=1c3a7b2d outputs=41e4c47f effects=6ca6e23a usage_notes=816e8a45 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 delegates_to=88d8e555 change_driver=82edf9a2 ideal_ids_limitations=6d1f171f -->
 
-> Chosen now: [Dependency-ordered assembler](#assemble-by-nameassembler) (it is the one selected and it leads the metric, 41 of 41 cases).
+> Chosen now: [Dependency-ordered assembler](#assemble-by-nameassembler) (it is the one selected and it leads the metric, 43 of 43 cases).
 
 **Name**: Assembly by interface
 
