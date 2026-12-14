@@ -1,6 +1,6 @@
 # Library Adoption
 
-**Purpose:** Let a repository refer to a solution that another library's records define, and tell the adopted, the specialized and its own solutions apart, so no job is described twice.
+**Purpose:** Let an intent build on solutions defined elsewhere while specifying only what is its own.
 
 Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Library Adoption
 
@@ -8,10 +8,10 @@ Part of [ESOI library's structure tools](../README.md)
 
 ## Library Adoption (`library-adoption`)
 
-- Out of scope: Reading and writing the records themselves (Intent Registry); running the rules (Structure Check); drawing the pages (Readable Records); reusing the library's measured results, which is a metric building on its foundation (Consumer Check); deciding that two jobs are the same, which a person does.
+- Out of scope: The judgement that two solutions are the same; a person makes it. It's also not the reuse of measured results or of what is built, only of what is specified.
 - Delegates to: intent-registry, structure-check, readable-records, consumer-check
 - Entry call: `esoi.run("library-adoption", '.')`
-- Selected implementation: Reference column (`reference-column`)
+- Selected implementation: Adopted by reference (`reference-column`)
 - Metric: Adoption clarity
 - Implemented by: [`implementations/python/esoi/structure/library_adoption/interface.py`](interface.py), [`implementations/python/esoi/structure/library_adoption/resolve.py`](resolve.py), [`implementations/python/esoi/structure/structure_check/rules/adoption_rules.py`](../structure_check/rules/adoption_rules.py), [`implementations/python/esoi/understanding/readable_records/readme_adopted.py`](../../understanding/readable_records/readme_adopted.py)
 
@@ -19,27 +19,27 @@ Part of [ESOI library's structure tools](../README.md)
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Adoption clarity. Whether a reader can tell, for each solution of an adopting repository, if it is adopted, specialized or its own, and whether no adopted solution restates its library.
+**How it is scored:** Adoption clarity. Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Reference column | `library-adoption:reference-column` | Two technical columns of solutions.csv, adopts and specializes, hold @library/solution_id, and the configuration's [adopts.<library>] names the library's repository; the registry keeps adopted rows apart, and the rule S53 resolves them. | [`interface.py`](interface.py) | selected |
-| Copied records | `library-adoption:copied-records` | The application copies the library's solution records and edits them, with a note of where each came from. | no code yet |  |
+| Adopted by reference | `library-adoption:reference-column` | Each solution an intent adopts or specializes names the solution it refers to and the library that defines it, in the same form used for any dependency across projects. The intent states once where each library is found. Adopted solutions are kept apart from the intent's own wherever its solutions are listed, each reference is resolved against the library's specifications, and an adopted solution that restates its source is reported. Where specifications are displayed, an adopted solution links to its page at the source. | [`interface.py`](interface.py) | selected |
+| Copied specifications | `library-adoption:copied-records` | The intent copies the specifications of the solutions it needs from the library into its own, edits them to fit, and notes where each one came from. | no code yet |  |
 
 ## Metrics
 
-- Adoption clarity (`metric-adoption-clarity`): Whether a reader can tell, for each solution of an adopting repository, if it is adopted, specialized or its own, and whether no adopted solution restates its library.
+- Adoption clarity (`metric-adoption-clarity`): Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.
 
 ## Problems
 
-- Copies of a library's solutions in an application (`prob-copied-library-solutions`): An application that needs jobs a shared library already defines tends to copy the library's solution records into its own. The copies carry their own vision, problems and ideals, so one job is described in two places in different words, the application's structure grows by every copy (one application of this kind held about seventy-four solution records, many restating its hub's), and a change in the library does not reach the copies.
+- Borrowed solutions restated (`prob-copied-library-solutions`): An intent that builds on solutions defined under another intent restates them as its own, so one solution is specified in two places and the two drift apart.
 
 ## Ideals
 
-- An application's records say only what is its own (`ideal-own-records-only`): An application's records describe what only the application has, and a reader sees at once which jobs it borrows from a library and which it defines.
+- Clear provenance (`ideal-own-records-only`): An intent's specification is most valuable when it says what only that intent contributes, and names the source of everything it builds on. What is defined once at its source improves for all who build on it.
 
 ## Where to go next
 

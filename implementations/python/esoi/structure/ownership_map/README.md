@@ -1,6 +1,6 @@
 # Ownership Map
 
-**Purpose:** Assign every file to exactly one component and every component to the solutions it serves, so code with no purpose cannot hide.
+**Purpose:** Give every part of what is built a known purpose.
 
 Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Ownership Map
 
@@ -8,7 +8,7 @@ Part of [ESOI library's structure tools](../README.md)
 
 ## Ownership Map (`ownership-map`)
 
-- Out of scope: Describing what code does; deciding whether a part is worth its cost.
+- Out of scope: What a part does, or how well; this solution says only what the part is for. It's also not the decision to remove a part that serves no solution, which stays with the intent owner.
 - Delegates to: intent-registry, structure-budget
 - Entry call: `esoi.run("ownership-map", '.')`
 - Selected implementation: Component rows (`component-rows`)
@@ -23,19 +23,19 @@ Part of [ESOI library's structure tools](../README.md)
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** Trace completeness. Share of files that reach a problem and an ideal through a component and a solution.
+**How it is scored:** Trace completeness. Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Component rows | `ownership-map:component-rows` | `components.csv` lists each component's layer, path globs, role and solutions; the check matches every file to exactly one row. | [`interface.py`](interface.py) | selected |
-| Ownership inferred from imports and declarations | `ownership-map:inferred-from-imports` | Infers each file's solution from the declarations in the code and the import graph, with hand-written rows only for files nothing declares or imports. | no code yet |  |
+| Component rows | `ownership-map:component-rows` | One list names every component of what is built: the files it owns by pattern, its role, its layer and the solutions it serves. On each change every file is matched to exactly one component, and a file matched by none or by two, a component that serves no solution, and a pattern that matches nothing are each reported. An index of components is generated from the list for readers. | [`interface.py`](interface.py) | selected |
+| Ownership inferred from imports and declarations | `ownership-map:inferred-from-imports` | The solution each part serves is inferred from what the part declares about itself and from what depends on it, and only the parts that nothing declares or depends on are assigned by hand. | no code yet |  |
 
 ## Metrics
 
-- Trace completeness (`metric-trace-completeness`): Share of files that reach a problem and an ideal through a component and a solution. (leader `live_checker`, 16 of 16 cases)
+- Trace completeness (`metric-trace-completeness`): Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident. (leader `live_checker`, 16 of 16 cases)
 
 ## Where to go next
 

@@ -8,97 +8,105 @@
 
 ### prob-copied-library-solutions
 
-<!-- esoi-base: name=f3db7ceb description=0caf54db who_has_it=a351188a significance=d0450c4e impediment=f8063a4b workarounds=14a07294 solution_ids=98c14fb8 ideal_ids=2389dc40 parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=084c307a description=4e100d42 who_has_it=d6a84cfd significance=8a23c535 impediment=8a878e5e constraints=e6a6a49d workarounds=b4c75eb4 solution_ids=98c14fb8 ideal_ids=2389dc40 parent_problem_ids=b40de728 -->
 
-**Name**: Copies of a library's solutions in an application
+**Name**: Borrowed solutions restated
 
-**Description**: An application that needs jobs a shared library already defines tends to copy the library's solution records into its own. The copies carry their own vision, problems and ideals, so one job is described in two places in different words, the application's structure grows by every copy (one application of this kind held about seventy-four solution records, many restating its hub's), and a change in the library does not reach the copies.
+**Description**: An intent that builds on solutions defined under another intent restates them as its own, so one solution is specified in two places and the two drift apart.
 
-**Who has it**: Teams that build an application on a shared library of solutions, and the people and agents who read the application's records to learn what is its own.
+**Who has it**: Intent owners who build on a shared foundation, those who maintain the foundation, and readers who need to know what is an intent's own.
 
-**Significance**: A reader cannot tell which solutions the application defined and which it borrowed, the application's own metrics, customization and code are buried among the copies, and the copies drift from the library until the two disagree.
+**Significance**: On one extreme, the intent's own contribution is buried among restatements, and improvements to the foundation do not reach the copies; on the other extreme, an intent avoids building on a foundation at all and solves again what was already solved.
 
-**Impediment**: Whether two records describe the same job is a judgment about meaning, an application's own need can look like a library solution at first, and a solution that proves general belongs back in the library.
+**Impediment**: Whether two specifications describe the same solution is a judgement of meaning, an intent's own need can resemble a shared solution at first, and a solution that proves general belongs back in the foundation.
 
-**Workarounds**: Copying the library's records and editing them; keeping a note of which solutions came from the library.
+**Constraints**: Specify each solution once, under the intent where it is defined. Make evident which solutions an intent adopts as they are, which it specializes, and which are its own. Keep what an intent adds to an adopted solution with that intent. Leave the judgement that two solutions are the same to a person.
+
+**Workarounds**: Copying the foundation's specifications and editing them, and keeping a note of where each one came from.
 
 **Solution ids**:
 - [library-adoption](#library-adoption) (Library Adoption)
 
 **Ideal ids**:
-- [ideal-own-records-only](#ideal-own-records-only) (An application's records say only what is its own)
+- [ideal-own-records-only](#ideal-own-records-only) (Clear provenance)
 
 **Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
+- [prob-duplicate-solution](../../RECORDS.md#prob-duplicate-solution) (Duplicate solution)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Ideals
 
 ### ideal-own-records-only
 
-<!-- esoi-base: name=6097e983 principle=02826ce3 state_description=72a00cee hints_of_measurement=ada77ed6 problem_ids=913c27cd solution_ids=98c14fb8 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=4de0046c principle=9c46b4c5 state_description=ed82a34b hints_of_measurement=107f8670 problem_ids=913c27cd solution_ids=98c14fb8 parent_ideal_ids=6170bc12 -->
 
-**Name**: An application's records say only what is its own
+**Name**: Clear provenance
 
-**Principle**: An application's records describe what only the application has, and a reader sees at once which jobs it borrows from a library and which it defines.
+**Principle**: An intent's specification is most valuable when it says what only that intent contributes, and names the source of everything it builds on. What is defined once at its source improves for all who build on it.
 
-**State description**: A job a library defines has one definition, the library's, and the application's records point to it. The application's own records hold its own needs in full, with their metrics, customization and code. A solution that proves general lives in the library from then on, and the application points to it.
+**State description**: I open the notebook of a cook whose food I admire, expecting a hundred pages. There are twelve. Each dish begins with a short line: the bread is the baker's on the corner, the stock is my grandmother's, unchanged. Below that line is only what this cook does differently: a spice, a timing, a way of plating I have seen nowhere else. I can tell at a glance what is theirs. Months later the baker improves the bread, and the dish is better without a word in the notebook changing. I close it and realize I could cook from it tonight.
 
-**Hints of measurement**: Share of an application's solution records that restate a library solution; share of references that resolve; whether a reader can name, for each solution, whether it is adopted, specialized or the application's own.
+**Hints of measurement**: The share of an intent's specifications that restate a solution defined elsewhere declines toward none, every reference to a solution defined elsewhere resolves, and a reader names correctly, for each solution, whether it is adopted, specialized or the intent's own.
 
 **Problem ids**:
-- [prob-copied-library-solutions](#prob-copied-library-solutions) (Copies of a library's solutions in an application)
+- [prob-copied-library-solutions](#prob-copied-library-solutions) (Borrowed solutions restated)
 
 **Solution ids**:
 - [library-adoption](#library-adoption) (Library Adoption)
 
 **Parent ideal ids**:
-- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
+- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
 
 ## Solutions
 
 ### library-adoption
 
-<!-- esoi-base: name=648437f4 description=4559c914 purpose=4a1457dd approach=97e71fed out_of_scope=9886c876 measures_of_success=59c8d59f milestones=435134b8 knowledge=9e9d93b5 tags=36d4cf09 parameters=ae19006b inputs=4070582d outputs=5f497f65 effects=95c6b076 usage_notes=df2ecbdf problem_ids=913c27cd ideal_ids=2389dc40 metric_ids=aabbaefd interface_name=56dbb8dd implementations=04295720 selected=d249c750 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 delegates_to=2e4ba5fb change_driver=5e2cbcb1 -->
+<!-- esoi-base: name=648437f4 description=d9323536 purpose=867b48e6 approach=6854924a application_question=780da87f out_of_scope=8e327f99 measures_of_success=5df8156d milestones=7580daa2 knowledge=fac47b82 tags=ecd7bf69 parameters=40d47df6 inputs=619acb0d outputs=b3192bca effects=872c6502 usage_notes=df2ecbdf problem_ids=913c27cd ideal_ids=2389dc40 metric_ids=aabbaefd interface_name=56dbb8dd implementations=04295720 selected=d249c750 parent_problem_ids=b40de728 parent_ideal_ids=6170bc12 authoritative_metric_id=aabbaefd delegates_to=2e4ba5fb change_driver=5e2cbcb1 -->
 
-> Chosen now: [Reference column](#library-adoptionreference-column) (it is the one selected).
+> Chosen now: [Adopted by reference](#library-adoptionreference-column) (it is the one selected).
 
 **Name**: Library Adoption
 
-**Description**: An application that needs a job a library already defines refers to the library's solution instead of copying its records, so each job is defined once. The application's records hold three kinds of solution: adopted ones that are only a reference, specialized ones that add what needs the application's data, and its own, which carry its own metrics, customization and code.
+**Description**: An intent rarely stands alone: much of what it needs is already defined under another intent, such as a shared library. A solution defined elsewhere is adopted by reference, so it keeps one definition, at its source, and every intent that builds on it benefits when it improves. Each solution of an intent is evidently one of three kinds: adopted as it is, specialized with what only this intent's situation requires, or the intent's own. A reader therefore sees at once what the intent contributes, and the intent's specification stays as small as its contribution. When one of an intent's own solutions proves general, it moves to the shared foundation and is adopted back.
 
-**Purpose**: Let a repository refer to a solution that another library's records define, and tell the adopted, the specialized and its own solutions apart, so no job is described twice.
+**Purpose**: Let an intent build on solutions defined elsewhere while specifying only what is its own.
 
-**Approach**: A row of solutions.csv names the library solution it adopts or specializes as @library/solution_id; the library's repository is named in the configuration; the checks resolve each reference and inform of restated jobs; the generated page links an adopted solution to the library's page.
+**Approach**: Refer to a solution at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated.
 
-**Out of scope**: Reading and writing the records themselves (Intent Registry); running the rules (Structure Check); drawing the pages (Readable Records); reusing the library's measured results, which is a metric building on its foundation (Consumer Check); deciding that two jobs are the same, which a person does.
+**Application question**: Which of your solutions are already defined under another intent?
 
-**Measures of success**: A reader can name, for each solution of an adopting repository, whether it is adopted, specialized or its own, and no adopted solution restates the library. Standing conditions: every reference resolves to a solution of a readable library.
+**Out of scope**: The judgement that two solutions are the same; a person makes it. It's also not the reuse of measured results or of what is built, only of what is specified.
 
-**Milestones**: 1. Resolution: every reference in the fixtures resolves or is reported with its next action, and all adoption cases pass.
+**Measures of success**: The share of an intent's solutions whose kind (adopted, specialized or its own) a reader names correctly, with no adopted solution restated.
+
+**Milestones**:
+1. In sample intents covering every kind of reference foreseen, every reference resolves or is reported with its next action, and every restated solution is reported.
+2. All of 7 simulated AI readers, given an intent that builds on a shared library, name the kind of each of its solutions correctly, where readers of the same intent with the library's solutions copied do not.
+3. In 3 real intents that build on a shared library, no adopted solution is restated after 30 changes to the library, and each improvement to the library reaches them with no change to their specifications.
 
 **Knowledge**:
-- The records standard and its cross-project reference form @project/solution. *(best guess; the solution's knowledge field of library-adoption, migrated 2026-11-08)* <!-- k-library-adoption-1 -->
-- the practice of depending on a published interface instead of vendoring its source. *(best guess; the solution's knowledge field of library-adoption, migrated 2026-11-08)* <!-- k-library-adoption-2 -->
+- A copy of what is defined elsewhere is kept in step by hand and drifts from its source, where a reference stays current with it. *(perspective; Winters, Manshreck and Wright, Software Engineering at Google, 2020 (the chapter on dependency management))* <!-- k-library-adoption-1 -->
+- A shared foundation serves many products only when each product states just its own variation on it. *(theory; Clements and Northrop, Software Product Lines: Practices and Patterns, 2001)* <!-- k-library-adoption-2 -->
+- Applications of a structure specify only what is different for the particular application. *(assumption; Chosen by the author; principle 12 in the skill)* <!-- k-library-adoption-3 -->
 
-**Tags**: [{"tag": "adoption", "risk_ids": ["prob-copied-library-solutions"]}]
+**Tags**: [{"tag": "adoption", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
-**Parameters**: The library names and repositories under [adopts] in the configuration.
+**Parameters**: The libraries an intent adopts from, and where each is found.
 
-**Inputs**: The solutions.csv rows with an adopts or specializes cell, and the library's records.
+**Inputs**: The intent's solutions that adopt or specialize another's, and the specifications of the library they refer to.
 
-**Outputs**: The references that do not resolve, and for each adopted solution the library's own description and page.
+**Outputs**: The references that do not resolve, and for each adopted solution its description and page at the source.
 
-**Effects**: None beyond reading the library's records.
+**Effects**: None beyond reading the library's specifications.
 
 **Usage notes**: `esoi.run("library-adoption", ".")` lists the references that do not resolve; the steps are in docs/how-to/adopt-a-solution-from-a-library.md.
 
 **Problem ids**:
-- [prob-copied-library-solutions](#prob-copied-library-solutions) (Copies of a library's solutions in an application)
+- [prob-copied-library-solutions](#prob-copied-library-solutions) (Borrowed solutions restated)
 
 **Ideal ids**:
-- [ideal-own-records-only](#ideal-own-records-only) (An application's records say only what is its own)
+- [ideal-own-records-only](#ideal-own-records-only) (Clear provenance)
 
 **Metric ids**:
 - [metric-adoption-clarity](#metric-adoption-clarity) (Adoption clarity)
@@ -106,47 +114,51 @@
 **Interface name**: LibraryAdopting
 
 **Implementations**:
-- [reference-column](#library-adoptionreference-column) (Reference column)
-- [copied-records](#library-adoptioncopied-records) (Copied records)
+- [reference-column](#library-adoptionreference-column) (Adopted by reference)
+- [copied-records](#library-adoptioncopied-records) (Copied specifications)
 
-**Selected**: [reference-column](#library-adoptionreference-column) (Reference column)
+**Selected**: [reference-column](#library-adoptionreference-column) (Adopted by reference)
 
 **Parent problem ids**:
-- [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
+- [prob-duplicate-solution](../../RECORDS.md#prob-duplicate-solution) (Duplicate solution)
 
 **Parent ideal ids**:
-- [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
+- [ideal-declared-once](../../RECORDS.md#ideal-declared-once) (Leveraged structure)
+
+**Authoritative metric id**: [metric-adoption-clarity](#metric-adoption-clarity) (Adoption clarity)
 
 **Delegates to**:
 - [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent Registry)
 - [structure-check](../structure_check/RECORDS.md#structure-check) (Structure Check)
-- [readable-records](../../understanding/readable_records/RECORDS.md#readable-records) (Readable Records)
-- [consumer-check](../../runtime/consumer_check/RECORDS.md#consumer-check) (Consumer Check)
+- [readable-records](../../understanding/readable_records/RECORDS.md#readable-records) (Readable Specifications)
+- [consumer-check](../../runtime/consumer_check/RECORDS.md#consumer-check) (Dependent verification)
 
 **Change driver**: the way people write their records
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Governs metric ids, Authoritative metric id.
+> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Governs metric ids.
 
 ## Implementations
 
 ### library-adoption:reference-column
 
-<!-- esoi-base: solution_id=98c14fb8 name=9d608268 description=8ab21e6c advantages=748971e0 disadvantages=a28deb81 artifacts=add5dd05 uses_solution_ids=841740c4 -->
+<!-- esoi-base: solution_id=98c14fb8 name=033d2677 description=336a6052 advantages=c5104751 disadvantages=1bb0f1f3 artifacts=23a86fd7 uses_solution_ids=841740c4 -->
 
 **Solution id**: [library-adoption](#library-adoption) (Library Adoption)
 
-**Name**: Reference column
+**Name**: Adopted by reference
 
-**Description**: Two technical columns of solutions.csv, adopts and specializes, hold @library/solution_id, and the configuration's [adopts.<library>] names the library's repository; the registry keeps adopted rows apart, and the rule S53 resolves them.
+**Description**: Each solution an intent adopts or specializes names the solution it refers to and the library that defines it, in the same form used for any dependency across projects. The intent states once where each library is found. Adopted solutions are kept apart from the intent's own wherever its solutions are listed, each reference is resolved against the library's specifications, and an adopted solution that restates its source is reported. Where specifications are displayed, an adopted solution links to its page at the source.
 
-**Advantages**: One column on the records every repository already has, the same reference form as uses_solution_ids, and every reader of the registry sees only the repository's own solutions. Selected because: the only implementation built; its cases pin the behaviour any rival must keep
+**Advantages**: Because a reference is one short value on a specification the intent already keeps, adopting costs almost nothing to write. Because the reference is resolved against the source, a solution that moved or vanished there is noticed here. Because adopted solutions are kept apart, everything that reads the intent sees only what is its own.
 
-**Disadvantages**: The library's repository must be reachable where the check runs.
+**Disadvantages**: The library's specifications must be reachable wherever references are verified, so an intent cannot be fully read without its sources. It can report a restatement only where a reference was declared; a copy made without one is not seen.
 
 **Artifacts**:
-- [implementations/python/esoi/structure/library_adoption/interface.py::ReferenceColumn](interface.py)
+- [implementations/python/esoi/structure/library_adoption/interface.py::ReferenceColumn](interface.py) | the entry that lists the references that do not resolve
+- The how-to page adopt-a-solution-from-a-library | the steps to adopt or specialize a solution
+- The explanation page adopting-solutions-from-a-library | why a reference takes the place of a copy
 
 **Uses solution ids**:
 - [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent Registry)
@@ -155,17 +167,17 @@
 
 ### library-adoption:copied-records
 
-<!-- esoi-base: solution_id=98c14fb8 name=3967fcd9 description=bc63f222 advantages=a3e6c295 disadvantages=d066dd5f -->
+<!-- esoi-base: solution_id=98c14fb8 name=4d53e7ee description=81230c3b advantages=e0030e6b disadvantages=46e87fe6 -->
 
 **Solution id**: [library-adoption](#library-adoption) (Library Adoption)
 
-**Name**: Copied records
+**Name**: Copied specifications
 
-**Description**: The application copies the library's solution records and edits them, with a note of where each came from.
+**Description**: The intent copies the specifications of the solutions it needs from the library into its own, edits them to fit, and notes where each one came from.
 
-**Advantages**: Nothing to resolve and the application reads without the library.
+**Advantages**: Because everything is copied, the intent reads whole without access to any library, and a copy can be changed freely without waiting on its source.
 
-**Disadvantages**: The copies restate the library's job and drift from it.
+**Disadvantages**: Each copy is a second definition that drifts from its source, so improvements to the library do not arrive and the two come to disagree. The intent's own contribution is buried among what it borrowed.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -173,22 +185,45 @@
 
 ### metric-adoption-clarity
 
-<!-- esoi-base: name=cdeae860 purpose=a8475bce record=fd024368 limitations=806d133d solution_ids=98c14fb8 parent_metric_ids=6d4135ee -->
+<!-- esoi-base: name=cdeae860 purpose=60bfc45d record=e7f2f3a9 limitations=ff725eb0 cascading_conditionals=a5cd9898 expiration=67d1a85c solution_ids=98c14fb8 parent_metric_ids=6d4135ee cascading_conditionals_instruction=023fdde8 cascading_conditionals_pass=07381e0c cascading_conditionals_when=abd0da4c -->
 
 **Name**: Adoption clarity
 
-**Purpose**: Whether a reader can tell, for each solution of an adopting repository, if it is adopted, specialized or its own, and whether no adopted solution restates its library.
+**Purpose**: Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.
 
-**Record**: Cases passed out of cases run on small fixture repositories: one per kind of record and one per finding of rule S53.
+**Record**: The share of an intent's solutions whose kind a reader names correctly and that are not restated, averaged over all intents evaluated.
 
-**Limitations**: Fixtures cover the cases foreseen, not an application's real judgment of what is the same job.
+**Limitations**: Whether two solutions are truly the same is a person's judgement, so a restatement in different words, made without a reference, is not seen. The sample intents cover the kinds of reference foreseen, not what real intents will invent. It does not see whether the library's solution suits the intent that adopts it.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass**: Sound or above.
+  - **When**: Before an implementation is built.
+- cases [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction**: A check with no cost that, in small sample intents holding one solution of each kind and one of each kind of faulty reference, every reference resolves or is reported, and every restated solution is reported.
+  - **Pass**: All pass.
+  - **When**: After the idea tier passes.
+- one-reader [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction**: One simulated AI reader is given one intent that builds on a shared library and names the kind of each solution, with the implementation and with the library's solutions copied.
+  - **Pass**: Every kind is named correctly, where with copies it is not.
+  - **When**: After the cases tier passes.
+- thirty-readers [sample=sample:30 | real=yes | gate=all-pass | tier=4]
+  - **Instruction**: Thirty diverse simulated AI readers across seven or more intents do the same, stopping at the first failure, so the first seven passing is reached on the way.
+  - **Pass**: All name every kind correctly.
+  - **When**: After one reader passes.
+- three-intents [sample=sample:3 | real=yes | tier=final | by=human]
+  - **Instruction**: Three real intents that build on a shared library are followed through thirty changes to the library, and their owners confirm that no adopted solution is restated and that each improvement arrived without a change to their specifications.
+  - **When**: After thirty readers pass.
+
+**Expiration**: Results expire when the way an intent refers to a solution defined elsewhere changes; a tier's result otherwise stands.
 
 **Solution ids**:
 - [library-adoption](#library-adoption) (Library Adoption)
 
 **Parent metric ids**:
-- [metric-navigable-records](../intent_registry/RECORDS.md#metric-navigable-records) (Navigable records)
+- [metric-navigable-records](../intent_registry/RECORDS.md#metric-navigable-records) (Specification navigability)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Command, Run policy ids.
+> Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.

@@ -1,3 +1,4 @@
 knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
-k-library-adoption-1,The records standard and its cross-project reference form @project/solution.,best guess,"the solution's knowledge field of library-adoption, migrated 2026-11-08",library-adoption,active,,2026-11-08,
-k-library-adoption-2,the practice of depending on a published interface instead of vendoring its source.,best guess,"the solution's knowledge field of library-adoption, migrated 2026-11-08",library-adoption,active,,2026-11-08,
+k-library-adoption-1,"A copy of what is defined elsewhere is kept in step by hand and drifts from its source, where a reference stays current with it.",perspective,"Winters, Manshreck and Wright, Software Engineering at Google, 2020 (the chapter on dependency management)",library-adoption,active,,2026-11-08,
+k-library-adoption-2,A shared foundation serves many products only when each product states just its own variation on it.,theory,"Clements and Northrop, Software Product Lines: Practices and Patterns, 2001",library-adoption,active,,2026-11-08,
+k-library-adoption-3,Applications of a structure specify only what is different for the particular application.,assumption,Chosen by the author; principle 12 in the skill,library-adoption,active,,2026-12-13,

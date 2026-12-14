@@ -1,4 +1,5 @@
 knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
-k-ownership-map-1,Layered and hexagonal architecture.,best guess,"the solution's knowledge field of ownership-map, migrated 2026-11-08",ownership-map,active,,2026-11-08,
-k-ownership-map-2,code owners practice.,best guess,"the solution's knowledge field of ownership-map, migrated 2026-11-08",ownership-map,active,,2026-11-08,
-k-ownership-map-3,the repository's split rule.,best guess,"the solution's knowledge field of ownership-map, migrated 2026-11-08",ownership-map,active,,2026-11-08,
+k-ownership-map-1,"Why each part exists stays known only when the link from a need to what fulfills it is kept as the work is done, since it is rarely recovered afterwards.",evidence,"Gotel and Finkelstein, An Analysis of the Requirements Traceability Problem, 1994",ownership-map,active,,2026-11-08,
+k-ownership-map-2,Parts with one clear owner have fewer defects than parts that many touch and none owns.,evidence,"Bird, Nagappan, Murphy, Gall and Devanbu, Don't Touch My Code! Examining the Effects of Ownership on Software Quality, 2011",ownership-map,active,,2026-11-08,
+k-ownership-map-3,Dependencies that point from what is particular toward what is stable keep a change to one part from spreading to the rest.,theory,"The dependency rule: Martin, Clean Architecture, 2017",ownership-map,active,,2026-11-08,
+k-ownership-map-4,Everything implemented falls under a solution.,assumption,Chosen by the author; principle 2 in the skill (comprehensiveness),ownership-map,active,,2026-12-13,
