@@ -90,6 +90,22 @@ selected arm stays. A value looser than the library default is read as the defau
 selected arm, for example "it is significant at alpha 0.05 but the solution requires alpha 0.01". `best_guess_switch = false` from
 earlier versions is still read, as an alias of `require_significance = true`; it is deprecated.
 
+### Switch at a tier that is sufficient for you, optional
+
+Higher tiers can be expensive or slow. An end user of a solution may state which tier is sufficient for switching to the best implementation, in
+the `esoi.toml` of the project that uses it (`[switching]` for every solution, `[switching.<solution id>]` for one, which overrides the project):
+
+```
+[switching.my-solution]
+sufficient_tier = "staged"    # a stage name, a tier number ("2") or "final"
+```
+
+Without it, the latest tier ever run decides, as before. With it, the best implementation is decided at that tier among the implementations that
+have a result there, even when a later tier has only been run on the selected one. A later tier's results still supersede when they exist for the same
+versions of the code (the same commit, `stage_standings.same_code`) of two or more of those implementations; results at a later tier on older code do not. A tier the cascade
+does not have is an error where the setting is read. `esoi cascade` says "decided at <tier>, the tier stated as sufficient for switching", and the
+page line reads "The metric's leader at <tier>, the tier stated as sufficient for switching, is ...".
+
 A slice verdict for one circumstance (see [measure per circumstance](../how-to/measure-per-circumstance.md)) always requires
 significance, because an add-on must show its marginal value over the baseline.
 

@@ -98,9 +98,14 @@ def rows_per_stage(stages: List[Stage], rows: List[Row]) -> Dict[int, List[Row]]
 def same_version(row: Row, other: Row) -> bool:
     """Whether two rows are repeats of one arm: scored on the same cases and sample, on the same commit, and not on uncommitted code
     (a dirty tree names no one version of the code, so its rows are never pooled)."""
+    return row is other or (same_code(row, other) and case_identity.comparable(row, other))
+
+
+def same_code(row: Row, other: Row) -> bool:
+    """Whether two rows describe one version of the code: the same commit, and not uncommitted code (the part of ``same_version`` that does not look at the cases,
+    for rows of different stages)."""
     sha = (row.get("git_sha") or "").strip()
-    return row is other or (bool(sha) and not sha.endswith("-dirty") and sha == (other.get("git_sha") or "").strip()
-                            and case_identity.comparable(row, other))
+    return bool(sha) and not sha.endswith("-dirty") and sha == (other.get("git_sha") or "").strip()
 
 
 POOLED_MEANS = ("model_calls", "tokens_in", "tokens_out", "cost_usd", "seconds")
@@ -158,6 +163,7 @@ class Decision:
     why: str = ""                    # the short phrase saying why the winner stands, when the deciding stage declares a lead requirement
     required: bool = False           # the deciding stage declares a lead requirement, so a winner below the leader on the point estimate is meant
     contenders: List[str] = field(default_factory=list)   # arms whose lead the leader did not show, best first
+    sufficient: str = ""             # the name of the stage the end user stated as sufficient for switching, when it decided (results at a later stage existed but did not decide)
 
 
 def held_in_place(counting: Dict[str, "Standing"], latest: int, leader: str) -> Dict[str, Row]:
@@ -173,6 +179,47 @@ def held_in_place(counting: Dict[str, "Standing"], latest: int, leader: str) -> 
     return held
 
 
+def sufficient_stage(stages: List[Stage], wanted: str) -> Optional[int]:
+    """The index of the stage a ``sufficient_tier`` setting names: a stage name, a tier number or ``final`` (the first stage of that tier). ``None`` when nothing
+    is stated; an unknown stage or tier raises ``ValueError`` listing the choices, so a typo fails where it is read."""
+    from esoi.optimization.leaderboard import tiers
+    text = str(wanted if wanted is not None else "").strip()
+    if not text:
+        return None
+    if (index := next((i for i, s in enumerate(stages) if s.name == text and not s.unrun), None)) is not None:
+        return index
+    try:
+        number = tiers.number(text)
+    except ValueError:
+        number = None
+    found = tiers.stage_tiers(stages)
+    index = next((i for i, t in enumerate(found) if number is not None and t == number and not stages[i].unrun), None)
+    if index is None:
+        raise ValueError(f"sufficient_tier {text!r} is neither a stage nor a tier of this cascade; stages: "
+                         + ", ".join(f"{s.name} (tier {tiers.label(t)})" for s, t in zip(stages, found) if t is not None and not s.unrun))
+    return index
+
+
+def superseded_by_higher(stages: List[Stage], counting: Dict[str, "Standing"], candidates: List[str], sufficient: int, latest: int) -> Tuple[List[str], List[str]]:
+    """``(remaining candidates, notes)``: where a stage above the sufficient one holds a result of the same version of the code as the sufficient stage's result for two
+    or more candidates (``same_code``), that stage's results supersede, the higher ranked of them keeping its place and the others dropping out. The highest stage decides first."""
+    remaining, notes = list(candidates), []
+    for index in range(latest, sufficient, -1):
+        shared = {impl: counting[impl].rows[index] for impl in remaining if index in counting[impl].rows and sufficient in counting[impl].rows
+                  and same_code(counting[impl].rows[index], counting[impl].rows[sufficient])}
+        if len(shared) < 2:
+            continue
+        comparable = case_identity.comparable_with(shared, case_identity.largest_run(shared))
+        if len(comparable) < 2:
+            continue
+        top = ranking.rank(comparable)[0]["impl"]
+        lost = sorted(set(comparable) - {top})
+        remaining = [impl for impl in remaining if impl not in lost]
+        notes.append(f"{stages[index].name} has results for the same versions of {', '.join(sorted(comparable))}, so they supersede "
+                     f"{stages[sufficient].name}: {top} ranks above {', '.join(lost)}")
+    return remaining, notes
+
+
 def part_rows(parts: Optional[Dict[str, Dict[str, "Standing"]]], names: List[str], stage: int) -> Dict[str, Dict[str, Row]]:
     """``{part: {impl: its pooled row at the stage}}`` for the named parts of the cases, from each part's standings."""
     return {name: {impl: s.rows[stage] for impl, s in (parts or {}).get(name, {}).items() if stage in s.rows} for name in names}
@@ -180,11 +227,13 @@ def part_rows(parts: Optional[Dict[str, Dict[str, "Standing"]]], names: List[str
 
 def decision_for(config, component: str, stages: List[Stage], history: Dict[str, List[Row]], stale: Callable[[Row], str],
                  today: Optional[datetime.date] = None, incumbent: str = "",
-                 others_stale: Optional[Callable[[str], Callable[[Row], str]]] = None) -> Tuple[Dict[str, "Standing"], Decision]:
+                 others_stale: Optional[Callable[[str], Callable[[Row], str]]] = None, sufficient: str = "") -> Tuple[Dict[str, "Standing"], Decision]:
     """``(standings, decision)`` of a metric's cascade over a component's results history: the one entry the check (S10, S33), ``esoi cascade``,
     the leaderboard and ``esoi select`` all use. When a stage names parts in ``lead-on``, each part's rows are the derived slice rows of the
     circumstance of that name, read as whole runs and pooled the same way. A stage that ``requires`` other components reads their results from the
-    same log, their rows judged by ``others_stale(component)`` (default: the staleness test of that component). ``incumbent`` is the selected arm."""
+    same log, their rows judged by ``others_stale(component)`` (default: the staleness test of that component). ``incumbent`` is the selected arm.
+    ``sufficient`` is the end user's ``sufficient_tier`` (a stage name or tier, see ``sufficient_stage``); an unknown one raises ``ValueError`` at once."""
+    sufficient_index = sufficient_stage(stages, sufficient)
     from esoi.optimization.leaderboard.archived import without_archived
     history = without_archived(config, history, component=component)   # an archived implementation is no longer under consideration
     standing = standings(stages, history, today, stale, config.evaluation)
@@ -206,23 +255,29 @@ def decision_for(config, component: str, stages: List[Stage], history: Dict[str,
         for name in names:
             parts[name] = standings(stages, {impl: [results_log.as_whole(r) for r in rows] for impl, rows in found.get(name, {}).items()},
                                     today, stale, config.evaluation)
-    return standing, decide(stages, standing, config.evaluation, incumbent, parts, others)
+    return standing, decide(stages, standing, config.evaluation, incumbent, parts, others, sufficient_index)
 
 
 def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optional[Path] = None, incumbent: str = "",
-           parts: Optional[Dict[str, Dict[str, "Standing"]]] = None, others: Optional[Dict[str, Dict[str, "Standing"]]] = None) -> Decision:
+           parts: Optional[Dict[str, Dict[str, "Standing"]]] = None, others: Optional[Dict[str, Dict[str, "Standing"]]] = None,
+           sufficient: Optional[int] = None) -> Decision:
     """The implementation downstream users take (see the module docstring). When the stage the choice rests on declares a lead requirement
     (``lead_requirement``), the leader replaces the others only with the lead it asks for; arms it has no shown lead over are contenders, which the
     stage's tie-break orders, and with no tie-break the ``incumbent`` (the selected arm) stays when it is one. ``parts`` holds the standings of each
     named part of the cases and ``others`` those of the other components a stage ``requires`` (an arm lacking them is not selectable). A stage with no
-    requirement decides as before."""
+    requirement decides as before. ``sufficient`` is the index of the stage the end user stated as sufficient for switching: when a later stage has results
+    but at least one arm has a counting result at the sufficient stage, the choice is decided there (arms with a result there compete, later stages having been run on
+    the selected arm alone does not stop a switch), except that a later stage's results for the same versions of two or more of those arms supersede
+    (``superseded_by_higher``). Without it, or when no later stage has results, the latest stage decides as always."""
     counting = {impl: s for impl, s in standing.items() if s.rows}
     if not counting:
         return Decision(notes=["no stage has a counting result, so nothing is chosen by the metric"])
     latest = max(s.reached for s in counting.values())
+    highest, notes, used = latest, [], False
+    if sufficient is not None and sufficient < latest and any(sufficient in s.rows for s in counting.values()):
+        latest, used = sufficient, True
     at_latest = {impl: s.rows[latest] for impl, s in counting.items() if latest in s.rows}
     requirement = stages[latest].requirement
-    notes: List[str] = []
     if requirement.requires:   # an arm without the results another component asks for is not selectable (``lead_requirement.unmet``)
         found = {c: {impl: s.rows[latest] for impl, s in (others or {}).get(c, {}).items() if latest in s.rows} for c in requirement.required_components}
         blocked = {impl: why for impl in sorted(at_latest) if (why := lead_requirement.unmet(requirement, impl, found))}
@@ -242,10 +297,23 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
                                          part_rows(parts, requirement.part_names, latest))
     held = held_in_place(counting, latest, leader)
     winner = ranking.rank(held)[0]["impl"] if held else choice.winner
+    if used:
+        notes.append(f"decided at {stages[latest].name}, the tier stated as sufficient for switching, though {stages[highest].name} has results too")
+        names = [impl for impl in ranking_order(at_latest, reference) if impl != winner]
+        kept, extra = superseded_by_higher(stages, counting, [winner] + names, latest, highest)
+        notes += extra
+        if kept and kept[0] != winner and not held:
+            winner = kept[0]
     if held:
         notes.append(f"{', '.join(sorted(held))} scored higher than {leader} at an earlier stage and has not been run at "
                      f"{stages[latest].name}; run it there to settle which is better")
-    return Decision(winner, latest, leader, sorted(held), notes, "" if held else choice.why, requirement.declared, choice.contenders)
+    return Decision(winner, latest, leader, sorted(held), notes, "" if held else choice.why, requirement.declared, choice.contenders,
+                    stages[latest].name if used else "")
+
+
+def ranking_order(at_latest: Dict[str, Row], reference: Row) -> List[str]:
+    """The arms scored on the same cases as ``reference``, best first."""
+    return [r["impl"] for r in ranking.rank(case_identity.comparable_with(at_latest, reference))]
 
 
 def gate_met(stage: Stage, row: Row, selected_row: Optional[Row], eval_dir: Optional[Path] = None) -> Tuple[bool, str]:
@@ -311,7 +379,9 @@ def solution_choice(config, registry, solution: Row, component: str, current: st
             break
     if not stages:
         return None
-    standing, decision = decision_for(config, component, stages, history, lambda row: stale(config, component, row, True), today, current)
+    from esoi.optimization.leaderboard import switching_policy
+    standing, decision = decision_for(config, component, stages, history, lambda row: stale(config, component, row, True), today, current,
+                                      sufficient=switching_policy.sufficient_tier_for(config, solution.get("solution_id", "")))
     if not decision.winner:
         return None
     if decision.winner == current:

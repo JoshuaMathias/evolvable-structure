@@ -5,7 +5,7 @@ import datetime
 from dataclasses import dataclass
 from typing import Callable, List, Optional, Tuple
 
-from esoi.optimization.leaderboard import arm_selection, inherited_gate, results_log
+from esoi.optimization.leaderboard import arm_selection, inherited_gate, results_log, switching_policy
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
 from esoi.optimization.leaderboard.results_log import Row
 from esoi.optimization.leaderboard.cascade_stages import Stage, expectation_notes, load_stages
@@ -59,8 +59,10 @@ def report_standings(config, stages, standing, decision, chosen: str, say: Calla
         say(f"  note: {note}")
     if not decision.winner:
         return 0
-    say(f"  chosen by the cascade: {decision.winner} (latest stage run: {stages[decision.stage].name}; "
-        f"selected in the records: {chosen or 'none'})")
+    latest = stages[max(st.reached for st in standing.values())].name
+    deciding = f"decided at {decision.sufficient}, the tier stated as sufficient for switching; latest stage run: {latest}" if decision.sufficient \
+        else f"latest stage run: {stages[decision.stage].name}"
+    say(f"  chosen by the cascade: {decision.winner} ({deciding}; selected in the records: {chosen or 'none'})")
     if decision.why:
         say(f"  why it stands: {decision.why}")
     return int(bool(chosen and chosen != decision.winner))
@@ -120,7 +122,8 @@ def report_metric(run: CascadeRun, metric: dict, stages, errors, owners: List[st
     if not stages or not component or component not in history:
         say("  no results yet: every stage is not run" if stages else "  fix the list to read it")
         return 0
-    standing, decision = decision_for(config, component, stages, history[component], lambda row: stale_reason(config, component, row, True), run.today, chosen)
+    standing, decision = decision_for(config, component, stages, history[component], lambda row: stale_reason(config, component, row, True), run.today, chosen,
+                                      sufficient=switching_policy.sufficient_tier_for(config, owners))
     behind = report_standings(config, stages, standing, decision, chosen, say)
     report_next_stages(config, stages, standing, component, chosen, say)
     return behind

@@ -26,12 +26,14 @@ class Policy:
     require_stage: str = ""
     require_significance: bool = False
     origin: Tuple[Tuple[str, str], ...] = ()
+    sufficient_tier: str = ""   # the tier (a stage name, a number or "final") an end user states as sufficient for switching to the best implementation
     holdout: float = 0.0   # [selection] holdout: the share of each case set kept out of the choice; claims are computed on it alone
 
     def source(self, key: str) -> str:
         return dict(self.origin).get(key, "configuration")
 
 
+SETTING_KEYS = ("sufficient_tier",)   # a setting that changes which result decides, not how strictly the decision is judged
 STRICTER_KEYS = ("alpha", "min_cases", "require_stage", "require_significance", "best_guess_switch")
 
 
@@ -41,20 +43,29 @@ def policy_for(config: Config, solution_id: str, component: str = "", per_case: 
     ``min_cases`` as none. ``best_guess_switch = false`` is a deprecated alias of ``require_significance = true``; ``true`` changes
     nothing. ``component`` and ``per_case`` are accepted for older callers and unused."""
     table = getattr(config, "switching", {}) or {}
-    project = {k: v for k, v in table.items() if k in STRICTER_KEYS}
+    project = {k: v for k, v in table.items() if k in STRICTER_KEYS + SETTING_KEYS}
     solution = table.get(solution_id, {}) if isinstance(table.get(solution_id), dict) else {}
     chosen, origin = {}, []
     for level, found in (("project", project), ("solution", solution)):
         for key, value in found.items():
             if key == "best_guess_switch":
                 key, value = "require_significance", not bool(value)
-            if key in STRICTER_KEYS:
+            if key in STRICTER_KEYS + SETTING_KEYS:
                 chosen[key] = value
                 origin.append((key, level))
     return Policy(alpha=min(float(chosen.get("alpha", ALPHA)), ALPHA), min_cases=max(int(chosen.get("min_cases", 0)), 0),
-                  require_stage=str(chosen.get("require_stage", "")),
+                  require_stage=str(chosen.get("require_stage", "")), sufficient_tier=str(chosen.get("sufficient_tier", "")),
                   require_significance=bool(chosen.get("require_significance", False)), origin=tuple(origin),
                   holdout=holdout_fraction(config))
+
+
+def sufficient_tier_for(config: Config, solution_ids) -> str:
+    """The ``sufficient_tier`` stated for a solution (``[switching.<solution id>]``, else the project's ``[switching]``), the first of ``solution_ids`` that has one;
+    empty when none states it (the latest tier ever run then decides, as always). A consumer repository states its own in its own ``esoi.toml``."""
+    for solution_id in ([solution_ids] if isinstance(solution_ids, str) else solution_ids):
+        if found := policy_for(config, solution_id).sufficient_tier:
+            return found
+    return policy_for(config, "").sufficient_tier
 
 
 def holdout_fraction(config: Config) -> float:

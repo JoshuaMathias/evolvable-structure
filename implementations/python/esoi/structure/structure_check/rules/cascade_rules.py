@@ -173,10 +173,14 @@ def run(ctx: Context) -> list:
         owner = next(iter(ids(metric.get("solution_ids", ""))), "")
         incumbent = recorded_selection(ctx, owner, component, selected) if owner else selected   # the selected arm of the metric's solution
         today = datetime.date.today()
+        from esoi.optimization.leaderboard.switching_policy import sufficient_tier_for
+        sufficient = sufficient_tier_for(ctx.config, ids(metric.get("solution_ids", "")))
         current = decision_for(ctx.config, component, stages, ctx.history[component], lambda row, c=component: stale_reason(ctx.config, c, row, False),
-                               today, incumbent, lambda c: (lambda row: stale_reason(ctx.config, c, row, False)))[1]   # rows on the current cases only
+                               today, incumbent, lambda c: (lambda row: stale_reason(ctx.config, c, row, False)),
+                               sufficient=sufficient)[1]   # rows on the current cases only
         recorded = decision_for(ctx.config, component, stages, ctx.history[component], lambda row, c=component: defect_reason(ctx.config, c, row),
-                                today, incumbent, lambda c: (lambda row: defect_reason(ctx.config, c, row)))[1]   # every well-formed row, whatever changed since
+                                today, incumbent, lambda c: (lambda row: defect_reason(ctx.config, c, row)),
+                                sufficient=sufficient)[1]   # every well-formed row, whatever changed since
         found, advice = disagreement_lines(ctx, metric, component, selected, Cascade(stages, current, recorded))
         bad += found
         ctx.advisory.extend(advice)

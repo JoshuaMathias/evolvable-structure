@@ -301,6 +301,7 @@ def metric_cascade_lines(network: Network, sid: str, selected: str) -> List[str]
     from esoi.optimization.leaderboard.cascade_report import metric_arm
     from esoi.optimization.leaderboard.cascade_stages import load_stages
     from esoi.optimization.leaderboard.stage_standings import decision_for
+    from esoi.optimization.leaderboard import switching_policy
     lines: List[str] = []
     for metric in (m for m in network.registry.metrics if sid in ids(m.get("solution_ids", ""))):
         stages, errors = load_stages(network.config, metric)
@@ -312,7 +313,8 @@ def metric_cascade_lines(network: Network, sid: str, selected: str) -> List[str]
             lines.append("  no results yet at any stage")
             continue
         stale = cascade_staleness(network, component)
-        decision = decision_for(network.config, component, stages, network.history[component], stale, network.today, selected or "")[1]
+        decision = decision_for(network.config, component, stages, network.history[component], stale, network.today, selected or "",
+                                sufficient=switching_policy.sufficient_tier_for(network.config, sid))[1]
         if decision.winner:
             lines.append(f"  chosen by the cascade: {decision.winner} at stage {stages[decision.stage].name}"
                          + (f"; the records select {selected}" if selected and selected != decision.winner else "")

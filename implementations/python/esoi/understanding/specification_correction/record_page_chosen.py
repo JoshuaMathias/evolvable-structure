@@ -37,6 +37,7 @@ class Chosen:
     chosen: str = ""              # the implementation key
     why: str = ""
     leader: str = ""              # the implementation key of the metric's leader when it is not the chosen one
+    tier: str = ""                # the stage the leader was decided at, when the end user stated a sufficient tier and it decided
 
     def shown(self, index: rp.Index, folder: Path, key: str) -> str:
         """An implementation as a link to its section by its name, or its key in code marks when the page index does not hold it."""
@@ -47,7 +48,8 @@ class Chosen:
     def line(self, index: rp.Index, page_folder: Optional[Path] = None) -> str:
         """The blockquote line, its links written for a page in ``page_folder`` (default: the folder that holds the solution)."""
         folder = page_folder or self.source
-        note = f" The metric's leader is {self.shown(index, folder, self.leader)}." if self.leader else ""
+        at = f" at {self.tier}, the tier stated as sufficient for switching," if self.tier else ""
+        note = f" The metric's leader{at} is {self.shown(index, folder, self.leader)}." if self.leader else ""
         if not self.chosen:
             return "> No implementation is selected yet." + note
         return f"> Chosen now: {self.shown(index, folder, self.chosen)} ({self.why})." + note
@@ -66,6 +68,25 @@ def implementation_of_arm(implementations: List[dict], sid: str, component: str,
     return next((key for key, row in own if command.search(row.get("artifacts", ""))), "")
 
 
+def sufficient_leader(config: Config, registry: Registry, row: dict, component: str) -> tuple:
+    """``(arm, stage name)`` of the cascade's winner when the solution states a sufficient tier and it decided (results at a later stage did not), else ``("", "")``."""
+    from esoi.optimization.leaderboard import cascade_stages, stage_standings, switching_policy
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
+    from esoi.structure.intent_registry.tables import ids
+    sufficient = switching_policy.sufficient_tier_for(config, row.get("solution_id", ""))
+    history = results_log.all_results(config.results_path).get(component, {}) if sufficient else {}
+    for metric in registry.metrics if history else []:
+        if row.get("solution_id", "") not in ids(metric.get("solution_ids", "")) or ids(metric.get("measures_metric_ids", "")):
+            continue
+        stages, errors = cascade_stages.load_stages(config, metric)
+        if errors or not stages:
+            continue
+        decision = stage_standings.decision_for(config, component, stages, history, lambda r: stale_reason(config, component, r, False),
+                                                None, (row.get("selected") or "").strip().partition(":")[2], sufficient=sufficient)[1]
+        return (decision.winner, decision.sufficient) if decision.winner and decision.sufficient else ("", "")
+    return "", ""
+
+
 def chosen_lines(config: Config, registry: Registry, index: rp.Index, pages: List[rp.PageData], results=None) -> Dict[str, Chosen]:
     """``{solution id: Chosen}`` for every solution a page holds."""
     results = results_log.latest_results(config.results_path) if results is None else results
@@ -79,10 +100,13 @@ def chosen_lines(config: Config, registry: Registry, index: rp.Index, pages: Lis
         component = first_arm(config, row.get("metric_command", ""))[0]
         selected = (row.get("selected") or "").strip().partition(":")[2] or (row.get("selected") or "").strip()
         by_metric = implementation_of_arm(registry.implementations, sid, component, top["impl"]) if top else ""
+        arm, stage = sufficient_leader(config, registry, row, component) if component else ("", "")
+        if arm:   # the stated sufficient tier decided: its winner is the metric's leader, as the cascade reads it
+            by_metric, top = implementation_of_arm(registry.implementations, sid, component, arm), (results.get(component, {}).get(arm) or top)
         leads = f"it leads the metric, {top.get('passed', '?')} of {top.get('cases', '?')} cases" if top else ""
         if selected:
             out[sid] = Chosen(folder_of[sid], sid, selected, f"it is the one selected and {leads}" if by_metric == selected else "it is the one selected",
-                              by_metric if by_metric != selected else "")
+                              by_metric if by_metric != selected else "", stage if by_metric != selected else "")
         else:
             out[sid] = Chosen(folder_of[sid], sid, by_metric, leads)
     return out
