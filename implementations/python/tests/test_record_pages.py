@@ -151,6 +151,73 @@ def test_a_generated_line_is_never_read_as_an_edit_and_the_chosen_line_names_the
     assert "No implementation is selected yet." in page_of(after, folder).read_text()
 
 
+def mark_baseline(folder, implementation_id, reason="2026-12-14 kept only to measure against"):
+    from esoi.structure.intent_registry.tables import read_header, write_csv
+    path = folder / "implementations.csv"
+    rows, cols = read_csv(path), read_header(path)
+    for r in rows:
+        if r["implementation_id"] == implementation_id:
+            r["baseline"] = reason
+    write_csv(path, cols + (["baseline"] if "baseline" not in cols else []), rows)
+
+
+def set_cascade(cfg, metric_id, text):
+    from esoi.structure.intent_registry.tables import read_header, write_csv
+    path = cfg.structure / "metrics.csv"
+    rows, cols = read_csv(path), read_header(path)
+    for r in rows:
+        if r["metric_id"] == metric_id:
+            r["cascading_conditionals"] = text
+    write_csv(path, cols, rows)
+
+
+def set_results(cfg, rates):
+    from esoi.structure.intent_registry.tables import read_header, write_csv
+    rows, header = read_csv(cfg.results_path), read_header(cfg.results_path)
+    for r in rows:
+        passed = int(int(r["cases"]) * rates.get(r["impl"], 0))
+        r.update(passed=str(passed), dev=f"{passed}/{r['cases']}")
+    write_csv(cfg.results_path, header, rows)
+
+
+def test_the_chosen_line_names_a_kept_incumbent_and_never_a_baseline_as_leader(cfg):
+    from esoi.understanding.specification_correction import record_page_chosen as chosen_module
+    index = record_page.Index(cfg, record_page.collect(cfg))
+    kept = chosen_module.Chosen(cfg.structure, "greet-a-person", "live", "it is the one selected and kept until measured at staged",
+                                "shout", "staged", "kept")
+    line = kept.line(index)
+    assert "kept until measured at staged" in line and "shout" in line and "the metric's leader" not in line.lower()
+    challenger = chosen_module.Chosen(cfg.structure, "greet-a-person", "live", "it is the one selected", "shout", "whole", "challenger")
+    line = challenger.line(index)
+    assert "shout" in line and "is a challenger at whole" in line and "the metric's leader" not in line.lower()
+
+
+def test_the_chosen_line_names_a_rival_that_beats_the_selected_one_as_a_challenger_not_the_leader(cfg):
+    set_cascade(cfg, "greeting-pass-rate", "whole [sample=full | real=no]")
+    set_results(cfg, {"shout": 1, "live": 0})     # shout clearly beats the selected live
+    written(cfg)
+    text = page_of(cfg).read_text()
+    chosen = re.search(r"^> Chosen now: .*$", text, re.M)
+    assert chosen and "is a challenger" in chosen.group(0) and "the metric's leader is" not in chosen.group(0).lower()
+    assert "whole" in chosen.group(0)
+
+
+def test_a_baseline_implementation_is_listed_under_baselines_not_implementations(cfg):
+    folder, after = beside(cfg)
+    mark_baseline(folder, "speak-a-greeting:by-voice")
+    written(after)
+    text = page_of(after, folder).read_text()
+    assert re.search(r"^## Baselines\s*$", text, re.M)
+    base_at = re.search(r"^## Baselines\s*$", text, re.M).start()
+    impl_at = re.search(r"^## Implementations\s*$", text, re.M)
+    assert impl_at is None or impl_at.start() < base_at   # Baselines is a separate list, not merged into Implementations
+    assert "### speak-a-greeting:by-voice" in text[base_at:]
+    assert "### speak-a-greeting:by-voice" not in (text[impl_at.start():base_at] if impl_at else "")
+    index = record_page.Index(after, record_page.collect(after))
+    assert index.target(folder, "speak-a-greeting:by-voice") is not None   # still linkable
+    assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []   # the page round-trips cleanly
+
+
 def test_the_parser_takes_reflowed_text_other_bullets_and_a_blank_field(cfg):
     folder, after = beside(cfg)
     written(after)

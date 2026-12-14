@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from esoi.structure.intent_registry import authorship, edges, intents
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.records import HUMAN_COLUMN
+from esoi.structure.intent_registry.records import HUMAN_COLUMN, is_baseline
 from esoi.structure.intent_registry.rowedit import KINDS
 from esoi.structure.intent_registry.tables import read_csv, read_header
 from esoi.understanding.review_tracker import field_merge
@@ -31,7 +31,8 @@ from esoi.understanding.readable_records import record_knowledge
 
 PAGE = "RECORDS.md"
 BASE_MARK = "esoi-base"
-TITLES = {"intent": "Intent", "problem": "Problems", "ideal": "Ideals", "solution": "Solutions", "implementation": "Implementations", "metric": "Metrics"}
+TITLES = {"intent": "Intent", "problem": "Problems", "ideal": "Ideals", "solution": "Solutions", "implementation": "Implementations",
+          "baseline": "Baselines", "metric": "Metrics"}
 INTRO = ("*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi records pages`). You may edit the fields below, here on "
          "GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new record as a `### new` heading with its fields under the "
          "kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi records apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes "
@@ -84,14 +85,23 @@ def slug(text: str) -> str:
     return kept.replace(" ", "-")
 
 
+def in_group(section: Section, kind: str) -> bool:
+    """Whether a section belongs under the page group ``kind``: an implementation record splits into ``implementation`` (it carries out the
+    solution's approach) and ``baseline`` (``records.is_baseline``: a workaround kept to measure against), shown in separate lists; every
+    other kind groups by its own ``section.kind``."""
+    if kind in ("implementation", "baseline"):
+        return section.kind == "implementation" and is_baseline(section.row) == (kind == "baseline")
+    return section.kind == kind
+
+
 def headings(page: PageData) -> List[Tuple[str, str]]:
     """``(kind, heading text)`` of every ``##`` and ``###`` heading of a page, in order."""
     out: List[Tuple[str, str]] = [("title", f"Records of {page.folder.name}")]
     for kind in TITLES:
-        mine = [s for s in page.sections if s.kind == kind]
+        mine = [s for s in page.sections if in_group(s, kind)]
         if mine:
             out.append(("type", TITLES[kind]))
-            out += [(kind, s.ident) for s in mine]
+            out += [(kind if kind != "baseline" else "implementation", s.ident) for s in mine]
     return out
 
 
@@ -253,7 +263,7 @@ def render(page: PageData, index: Index, template, chosen: Dict[str, Any], tree:
     lines = [f"# Records of {page.folder.name}", "", f"**{title}**" if here else "", INTRO, ""]
     lines += navigation(page, index, tree)
     for kind in TITLES:
-        mine = [s for s in page.sections if s.kind == kind]
+        mine = [s for s in page.sections if in_group(s, kind)]
         if not mine:
             continue
         lines += [f"## {TITLES[kind]}", ""]

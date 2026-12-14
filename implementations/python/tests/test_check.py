@@ -168,6 +168,17 @@ def test_results_rules_s10_s16_s20(cfg):
     assert not any(line.startswith("S20") for line in advice)
 
 
+def test_s20_does_not_count_a_baseline_as_the_solutions_implementation(cfg):
+    path = cfg.structure / "implementations.csv"
+    rows, cols = tables.read_csv(path), tables.read_header(path)
+    for r in rows:
+        if r.get("solution_id") == "greet-a-person":
+            r["baseline"] = "2026-12-14 kept only to measure against"
+    tables.write_csv(path, cols + (["baseline"] if "baseline" not in cols else []), rows)
+    lines = check.check(cfg)
+    assert any(line.startswith("S20 greet-a-person") and "lists no implementation" in line for line in lines), lines
+
+
 def test_strict_mode_rejects_a_result_recorded_on_dirty_code(cfg):
     results = cfg.results_path
     rows, cols = tables.read_csv(results), tables.read_header(results)
@@ -197,6 +208,21 @@ def test_s12_an_implementation_must_be_live_or_say_it_is_an_alternative(cfg):
     assert any(line.startswith("S12") and "odd.py" in line for line in check.check(cfg))
     odd.write_text('"""ALTERNATIVE: a rival."""\n')
     assert not any(line.startswith("S12") for line in check.check(cfg))
+
+
+def test_s12_exempts_the_measured_arm_when_its_record_is_a_baseline(cfg):
+    live = cfg.evaluation / "greet_a_person" / "impls" / "live.py"
+    original = live.read_text()
+    live.write_text('"""ALTERNATIVE: a workaround, not the approach."""\n')
+    assert any(line.startswith("S12") and "live" in line for line in check.check(cfg))
+    path = cfg.structure / "implementations.csv"
+    rows, cols = tables.read_csv(path), tables.read_header(path)
+    for r in rows:
+        if r["implementation_id"].rsplit(":", 1)[-1] == "live":
+            r["baseline"] = "2026-12-14 kept only to measure against"
+    tables.write_csv(path, cols + (["baseline"] if "baseline" not in cols else []), rows)
+    assert not any(line.startswith("S12") for line in check.check(cfg))
+    live.write_text(original)
 
 
 def test_generated_docs_must_be_current(cfg):

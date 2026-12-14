@@ -22,6 +22,7 @@ H3 = re.compile(r"^###\s+(.+?)\s*#*\s*$")
 BASE = re.compile(r"<!--\s*" + BASE_MARK + r":(.*?)-->", re.S)
 NEW = re.compile(r"^new\b[\s:.-]*(.*)$", re.I)
 KIND_OF_TITLE = {title.lower(): kind for kind, title in TITLES.items()}
+KIND_OF_TITLE["baselines"] = "implementation"   # a baseline is an implementation record shown under a separate heading (record_page.in_group)
 
 
 @dataclass

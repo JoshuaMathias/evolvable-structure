@@ -117,7 +117,8 @@ TECHNICAL_COLUMNS = {
                       "adopts", "specializes",   # @library/solution: the library solution this row adopts (a reference only) or specializes
                       "delegates_to", "change_driver"},   # the role statement: who owns what the solution is not responsible for; what kind of change moves its metric
     "implementations.csv": {"sub_intent", "selected",   # selected: the legacy overall network flags its chosen way
-                            "archived"},   # ARCHIVED_COLUMN: a date and reason; the implementation is no longer under consideration
+                            "archived",   # ARCHIVED_COLUMN: a date and reason; the implementation is no longer under consideration
+                            "baseline"},   # BASELINE_COLUMN: a reason; a workaround kept to measure against, never the solution's approach
     "metrics.csv": {"command",   # measures_metric_ids (a metric's metric, the skill's principle 4) is a link, so it needs no listing
                     "rescore_ignores",   # file globs whose changes never require rescoring the metric's results (code_changed.RESCORE_COLUMN)
                     "cascading_conditionals_instruction", "cascading_conditionals_rating", "cascading_conditionals_pass",
@@ -138,6 +139,19 @@ ARCHIVED_COLUMN = "archived"
 def is_archived(row: Optional[Dict[str, str]]) -> bool:
     """Whether an implementation record is archived (its ``archived`` cell is filled)."""
     return bool(((row or {}).get(ARCHIVED_COLUMN) or "").strip())
+
+
+BASELINE_COLUMN = "baseline"
+#: An implementation that is a workaround kept to measure against (the Problem template's `workarounds` field), not an implementation of the
+#: solution's approach: the reason it is measured in this column of `implementations.csv`, empty for a true implementation. A baseline is still
+#: measurable as an arm (`esoi run`) and comparable in the cascade and leaderboard reports, labelled baseline; it is never chosen or `selected`
+#: (S33), never counted as an alternative implementation of the solution (S20, S36), and exempt from the checks that hold an implementation to
+#: the solution's approach (S12).
+
+
+def is_baseline(row: Optional[Dict[str, str]]) -> bool:
+    """Whether an implementation record is a baseline (its ``baseline`` cell is filled)."""
+    return bool(((row or {}).get(BASELINE_COLUMN) or "").strip())
 
 
 def review_of(cell: Optional[str]) -> str:

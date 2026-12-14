@@ -4,7 +4,7 @@ from __future__ import annotations
 import datetime
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Callable, Dict, FrozenSet, List, Optional, Tuple
 
 from esoi.optimization.leaderboard import arm_kinds, case_identity, lead_requirement, ranking
 from esoi.optimization.leaderboard import results_log
@@ -255,8 +255,9 @@ def decision_for(config, component: str, stages: List[Stage], history: Dict[str,
     same log, their rows judged by ``others_stale(component)`` (default: the staleness test of that component). ``incumbent`` is the selected arm.
     ``sufficient`` is the end user's ``sufficient_tier`` (a stage name or tier, see ``sufficient_stage``); an unknown one raises ``ValueError`` at once."""
     sufficient_index = effective_sufficient(stages, sufficient)
-    from esoi.optimization.leaderboard.archived import without_archived
+    from esoi.optimization.leaderboard.archived import component_baseline, without_archived
     history = without_archived(config, history, component=component)   # an archived implementation is no longer under consideration
+    baseline = component_baseline(config, component)   # a baseline stays in the standing (comparable) but never decides the winner
     standing = standings(stages, history, today, stale, config.evaluation)
     others: Dict[str, Dict[str, Standing]] = {}
     for name in sorted({n for s in stages for n in s.requirement.required_components}):
@@ -276,12 +277,12 @@ def decision_for(config, component: str, stages: List[Stage], history: Dict[str,
         for name in names:
             parts[name] = standings(stages, {impl: [results_log.as_whole(r) for r in rows] for impl, rows in found.get(name, {}).items()},
                                     today, stale, config.evaluation)
-    return standing, decide(stages, standing, config.evaluation, incumbent, parts, others, sufficient_index)
+    return standing, decide(stages, standing, config.evaluation, incumbent, parts, others, sufficient_index, baseline)
 
 
 def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optional[Path] = None, incumbent: str = "",
            parts: Optional[Dict[str, Dict[str, "Standing"]]] = None, others: Optional[Dict[str, Dict[str, "Standing"]]] = None,
-           sufficient: Optional[int] = None) -> Decision:
+           sufficient: Optional[int] = None, baseline: FrozenSet[str] = frozenset()) -> Decision:
     """The implementation downstream users take (see the module docstring). When the stage the choice rests on declares a lead requirement
     (``lead_requirement``), the leader replaces the others only with the lead it asks for; arms it has no shown lead over are contenders, which the
     stage's tie-break orders, and with no tie-break the ``incumbent`` (the selected arm) stays when it is one. ``parts`` holds the standings of each
@@ -289,10 +290,13 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
     requirement decides as before. ``sufficient`` is the index of the stage the end user stated as sufficient for switching: when a later stage has results
     but at least one arm has a counting result at the sufficient stage, the choice is decided there (arms with a result there compete, later stages having been run on
     the selected arm alone does not stop a switch), except that a later stage's results for the same versions of two or more of those arms supersede
-    (``superseded_by_higher``). Without it, or when no later stage has results, the latest stage decides as always."""
+    (``superseded_by_higher``). Without it, or when no later stage has results, the latest stage decides as always. ``baseline`` names the arms
+    (``archived.component_baseline``) that stay in the standings (so they are still shown and compared) but never become the ``leader`` or the
+    ``winner``: a workaround is never chosen or kept as a challenger to run further, so it never appears as a reason to run anything more."""
     counting = {impl: s for impl, s in standing.items() if s.rows}
     if not counting:
         return Decision(notes=["no stage has a counting result, so nothing is chosen by the metric"])
+    selectable = {impl: s for impl, s in counting.items() if impl not in baseline} or counting
     latest = max(s.reached for s in counting.values())
     highest, notes, used = latest, [], False
     if sufficient is not None and sufficient < latest and any(sufficient in s.rows for s in counting.values()):
@@ -304,31 +308,33 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
         blocked = {impl: why for impl in sorted(at_latest) if (why := lead_requirement.unmet(requirement, impl, found))}
         notes += [f"{impl} is not selectable at {stages[latest].name}: {why}" for impl, why in blocked.items()]
         counting = {impl: s for impl, s in counting.items() if impl not in blocked}
+        selectable = {impl: s for impl, s in selectable.items() if impl not in blocked}
         at_latest = {impl: row for impl, row in at_latest.items() if impl not in blocked}
         if not at_latest:
             return Decision(stage=latest, notes=notes + [f"no arm meets what the {stages[latest].name} stage requires"], required=True)
     reference = case_identity.largest_run(at_latest)
     notes += [f"{impl} was scored at {stages[latest].name} on other cases or a different sample than {reference['impl']}, "
               "so it is not compared" for impl, r in sorted(at_latest.items()) if not case_identity.comparable(r, reference)]
-    ranked = ranking.rank(case_identity.comparable_with(at_latest, reference))
+    selectable_latest = {impl: row for impl, row in at_latest.items() if impl in selectable} or at_latest   # a baseline never decides, even alone
+    comparable_selectable = case_identity.comparable_with(selectable_latest, reference)
+    ranked = ranking.rank(comparable_selectable)
     leader = ranked[0]["impl"]
     choice = lead_requirement.Choice(leader)
     if requirement.declared:
-        choice = lead_requirement.choose(requirement, case_identity.comparable_with(at_latest, reference), leader, incumbent,
-                                         part_rows(parts, requirement.part_names, latest))
-    held = kept_until_measured(counting, latest, leader, incumbent)
+        choice = lead_requirement.choose(requirement, comparable_selectable, leader, incumbent, part_rows(parts, requirement.part_names, latest))
+    held = kept_until_measured(selectable, latest, leader, incumbent)
     winner = next(iter(held), choice.winner)
     if used:
         notes.append(f"decided at {stages[latest].name}, the tier stated as sufficient for switching, though {stages[highest].name} has results too")
-        names = [impl for impl in ranking_order(at_latest, reference) if impl != winner]
-        kept, extra = superseded_by_higher(stages, counting, [winner] + names, latest, highest)
+        names = [impl for impl in ranking_order(at_latest, reference) if impl != winner and impl in selectable]
+        kept, extra = superseded_by_higher(stages, selectable, [winner] + names, latest, highest)
         notes += extra
         if kept and kept[0] != winner and not held:
             winner = kept[0]
     if held:
         notes.append(f"{winner} stays chosen, kept until measured at {stages[latest].name}: it scored higher than {leader} at an earlier stage and has not been run "
                      f"at {stages[latest].name} (the tier worth running on it next)")
-    challengers = challengers_to_measure(counting, latest, leader, winner)
+    challengers = challengers_to_measure(selectable, latest, leader, winner)
     notes += [f"{impl} leads {leader} at {stages[at].name} and is not yet measured at {stages[latest].name}, so {winner} stays until it is; "
               f"run it at {stages[latest].name} to settle which is better" for impl, at in challengers.items()]
     return Decision(winner, latest, leader, sorted(held), notes, "" if held else choice.why, requirement.declared, choice.contenders,

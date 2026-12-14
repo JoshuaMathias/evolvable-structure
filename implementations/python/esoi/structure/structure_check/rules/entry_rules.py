@@ -178,8 +178,11 @@ def many_roots_line(top, roots: List[str]) -> str:
 
 
 def root_lacks(ctx: Context, sid: str, problems: List[str], ideals: List[str], metric) -> List[str]:
-    """What the root solution still lacks: a problem, an ideal, an authoritative metric, a second implementation."""
-    arms = [r for r in ctx.registry.implementations if r.get("solution_id") == sid]
+    """What the root solution still lacks: a problem, an ideal, an authoritative metric, a second implementation. A baseline
+    (``records.is_baseline``) is a workaround kept to measure against, not an alternative implementation of the solution's approach, so it
+    never counts toward the second one."""
+    from esoi.structure.intent_registry.records import is_baseline
+    arms = [r for r in ctx.registry.implementations if r.get("solution_id") == sid and not is_baseline(r)]
     return [what for what, ok in (("a problem", problems), ("an ideal", ideals), ("an authoritative metric", metric),
                                   ("an alternative implementation beside the selected one", len(arms) >= 2)) if not ok]
 

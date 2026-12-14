@@ -140,25 +140,6 @@
 
 ## Implementations
 
-### know-what-a-result-measures:repo_wide
-
-<!-- esoi-base: solution_id=46599b51 name=7dc3e1dd description=ba6e2382 advantages=b6bdd5e8 disadvantages=7d207f6a artifacts=6b142b3c -->
-
-**Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Result freshness)
-
-**Name**: Any change overtakes every result
-
-**Description**: Every result is taken to have measured the whole project, the coarsest account of what a result measured. A result is therefore overtaken when anything in the project's measured code or cases changed since it was produced, and the change is named.
-
-**Advantages**: Because it never asks what a result measured, it can never keep a result it should not, and it needs no knowledge of how a project is organized.
-
-**Disadvantages**: Every change overtakes every result, so nearly all of what is measured again repeats what was known, and that cost grows with the size of the project and the pace of change.
-
-**Artifacts**:
-- [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py](staleness.py)
-
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
-
 ### know-what-a-result-measures:component_paths
 
 <!-- esoi-base: solution_id=46599b51 name=8b655d6f description=72e24e4c advantages=5863c133 disadvantages=2268d566 artifacts=6b142b3c -->
@@ -176,7 +157,7 @@
 **Artifacts**:
 - [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py](staleness.py)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids, Baseline.
 
 ### know-what-a-result-measures:import_closure
 
@@ -194,6 +175,29 @@
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py](staleness.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids, Baseline.
+
+## Baselines
+
+### know-what-a-result-measures:repo_wide
+
+<!-- esoi-base: solution_id=46599b51 name=7dc3e1dd description=ba6e2382 advantages=b6bdd5e8 disadvantages=7d207f6a artifacts=6b142b3c baseline=d824a183 -->
+
+**Solution id**: [know-what-a-result-measures](#know-what-a-result-measures) (Result freshness)
+
+**Name**: Any change overtakes every result
+
+**Description**: Every result is taken to have measured the whole project, the coarsest account of what a result measured. A result is therefore overtaken when anything in the project's measured code or cases changed since it was produced, and the change is named.
+
+**Advantages**: Because it never asks what a result measured, it can never keep a result it should not, and it needs no knowledge of how a project is organized.
+
+**Disadvantages**: Every change overtakes every result, so nearly all of what is measured again repeats what was known, and that cost grows with the size of the project and the pace of change.
+
+**Artifacts**:
+- [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py](staleness.py)
+
+**Baseline**: 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 

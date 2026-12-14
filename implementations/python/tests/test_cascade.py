@@ -175,6 +175,26 @@ def test_an_archived_selected_arm_is_not_kept_and_a_non_selected_early_lead_neve
     assert unselected.winner == "b" and unselected.challengers == ["c"]
 
 
+def test_a_baseline_is_shown_and_comparable_but_never_the_leader_or_the_winner():
+    s = stages()
+    history = {"a": [offline("a", 10), row("a", 6, 10, "sample:10", 3)], "base": [offline("base", 10), row("base", 9, 10, "sample:10", 3)]}
+    standing = stage_standings.standings(s, history, TODAY, fresh)
+    plain = stage_standings.decide(s, standing)
+    assert plain.winner == "base"                                               # without marking it, the higher score wins as always
+    decision = stage_standings.decide(s, standing, None, "a", baseline=frozenset({"base"}))
+    assert decision.winner == "a" and decision.leader == "a"                    # the baseline is never the leader or the winner
+    assert decision.challengers == []                                          # and never reported as a challenger worth running further
+    assert "base" in standing                                                  # it still stands in the standings: shown and comparable
+
+
+def test_a_solution_with_only_a_baseline_at_the_latest_stage_falls_back_to_it():
+    s = stages()
+    history = {"base": [offline("base", 10), row("base", 9, 10, "sample:10", 3)]}
+    standing = stage_standings.standings(s, history, TODAY, fresh)
+    decision = stage_standings.decide(s, standing, baseline=frozenset({"base"}))
+    assert decision.winner == "base"                                          # the only arm at all: falls back rather than choosing nothing
+
+
 def test_results_on_other_cases_are_not_compared():
     s = stages()
     history = {"a": [row("a", 10)], "b": [row("b", 10, 20, sha="other")]}

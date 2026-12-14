@@ -28,7 +28,8 @@ SUMMARIES = {
            "chooses (the highest result at the latest stage run, or the arm the stage's `lead`, `lead-on` and `tie-break` requirement lets stand, unless another scored higher at an earlier shared stage "
            "and has not been run there yet), or a waiver names the pending decision (waive as `<solution>`). A metric whose "
            "parent is another metric of the same solution ranks one kind of its work and is not compared with `selected`. "
-           "An archived implementation (`archived` on `implementations.csv`) is never chosen and never `selected`.",
+           "An archived implementation (`archived` on `implementations.csv`) is never chosen and never `selected`. Neither is a baseline "
+           "(`baseline` on `implementations.csv`): it is a workaround kept to measure against, not an implementation of the approach.",
     "S63": "Advisory: a rating scale makes the distinctions selection needs. Implementations of one solution whose tier 1 ratings answer every "
            "question at the same level are not told apart by the scale; how many levels a scale has is chosen by the distinctions between the "
            "implementations it must choose between, the fewest that separate them, not by a fixed count. Its anchors also hold raters "
@@ -126,8 +127,23 @@ def archived_selected(ctx: Context) -> List[str]:
     return found
 
 
+def baseline_selected(ctx: Context) -> List[str]:
+    """S33 lines for each solution whose ``selected`` names a baseline implementation: a workaround kept to measure against is never the
+    solution's best, so it may never be ``selected``."""
+    from esoi.structure.intent_registry.records import is_baseline
+    found = []
+    for s in ctx.registry.solutions:
+        arm = arm_selection.selected_arm(ctx.config, s, "", ctx.registry)[1] if s.get("selected") else ""
+        mine = [r for r in ctx.registry.implementations if r.get("solution_id") == s["solution_id"]
+                and (r.get("implementation_id") or "").rsplit(":", 1)[-1].strip() == arm]
+        if arm and mine and all(is_baseline(r) for r in mine) and not ctx.waived("S33", s["solution_id"]):
+            found.append(f"S33 {s['solution_id']}: selected is {arm}, which is a baseline (a workaround kept to measure against); "
+                        "select an implementation of the solution's approach")
+    return found
+
+
 def run(ctx: Context) -> list:
-    bad: list = archived_selected(ctx)
+    bad: list = archived_selected(ctx) + baseline_selected(ctx)
     if not ctx.config.is_disabled("S63"):
         from esoi.optimization.leaderboard import tier_one
         ctx.advisory.extend(f"S63 {mid}: {', '.join(arms)} are answered at the same level on every question, so its scale cannot choose "

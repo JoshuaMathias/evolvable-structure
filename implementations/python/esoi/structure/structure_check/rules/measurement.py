@@ -131,7 +131,9 @@ def check_live_code(ctx: Context) -> List[str]:
 
 
 def alternative_problems(ctx: Context, r: Dict[str, str], kinds: Dict[str, str]) -> List[str]:
-    """S12 for one solution whose selected or measured implementation is an alternative, not live code."""
+    """S12 for one solution whose selected or measured implementation is an alternative, not live code. A baseline
+    (``records.is_baseline``) is a workaround, not the solution's approach, so it is exempt: it is expected not to be live."""
+    from esoi.structure.intent_registry.records import is_baseline
     bad: List[str] = []
     sel = r["selected"].split("::")[0]
     if kinds.get(sel) == "alternative" and not ctx.waived("S12", f"{r['solution_id']}:{Path(sel).stem}"):
@@ -140,7 +142,10 @@ def alternative_problems(ctx: Context, r: Dict[str, str], kinds: Dict[str, str])
     arms = ctx.harness_arms(r.get("metric_command", ""))
     if arms:
         measured = f"{ctx.config.evaluation_dir}/{arms[0][0]}/impls/{arms[0][1]}.py"
-        if kinds.get(measured) == "alternative" and not ctx.waived("S12", f"{r['solution_id']}:{arms[0][1]}"):
+        baseline = any(row.get("solution_id") == r["solution_id"]
+                       and (row.get("implementation_id") or "").rsplit(":", 1)[-1].strip() == arms[0][1] and is_baseline(row)
+                       for row in ctx.registry.implementations)
+        if kinds.get(measured) == "alternative" and not baseline and not ctx.waived("S12", f"{r['solution_id']}:{arms[0][1]}"):
             bad.append(f"S12 {r['solution_id']}: the measured implementation {measured} is an alternative, not "
                        "live code, so the recorded number would not be the selected one's")
     return bad
@@ -174,8 +179,10 @@ def rival_problems(ctx: Context, r: Dict[str, str], per_case, chosen) -> List[st
         if not ctx.waived("S10", f"{r['solution_id']}:unmeasured"):   # advice: a measurement is made when it is worth its cost
             ctx.advisory.append(f"S10 {r['solution_id']}: selected {sel} has no row in the results log (run with --record when a decision needs it)")
         return []
-    from esoi.optimization.leaderboard.archived import without_archived
-    pooled = stage_standings.pooled_history(without_archived(config, ctx.history.get(comp, {}), sel, comp), lambda row: stale_reason(config, comp, row, False))   # repeats of one arm are one result; S10 reads every row, so only a defective row or other cases keep one out
+    from esoi.optimization.leaderboard.archived import component_baseline, without_archived
+    baseline = component_baseline(config, comp)   # a baseline is a workaround kept to measure against, never a rival to adopt (S10, like S33)
+    history = {impl: rs for impl, rs in without_archived(config, ctx.history.get(comp, {}), sel, comp).items() if impl not in baseline or impl == sel}
+    pooled = stage_standings.pooled_history(history, lambda row: stale_reason(config, comp, row, False))   # repeats of one arm are one result; S10 reads every row, so only a defective row or other cases keep one out
     declared = declared_choice.declared_decision(config, ctx.registry, comp, ctx.history.get(comp, {}), sel, lambda row: stale_reason(config, comp, row, False))
     if declared is not None:   # the metric's stage declares what lead a challenger needs (lead=, tie-break=): that decision, not the plain comparison, says who beats the selected arm
         beaten = [declared.winner] if declared.winner != sel else []
@@ -279,7 +286,9 @@ def check_numbers_in_prose(ctx: Context) -> List[str]:
 
 
 def empty_solution_fields(ctx: Context, r: Dict[str, str]) -> List[str]:
-    """S20 lines for each field a solution needs and leaves empty, and for a solution that lists no implementation."""
+    """S20 lines for each field a solution needs and leaves empty, and for a solution that lists no implementation (a baseline, kept only to
+    measure against, does not count: ``records.is_baseline``)."""
+    from esoi.structure.intent_registry.records import is_baseline
     sid = r["solution_id"]
     needed = ("selected",) if ctx.waived("S26", sid) else ("metric_ids", "selected") if adopts(r) \
         else ("problem_ids", "ideal_ids", "metric_ids", "selected")   # an adopted solution's problems and ideals are the library's
@@ -290,7 +299,8 @@ def empty_solution_fields(ctx: Context, r: Dict[str, str]) -> List[str]:
             continue   # the problem or ideal is named in the overall network
         if col in r and not r[col].strip():
             bad.append(f"S20 {sid}: `{col}` is empty (a solution needs a problem, an ideal, a metric and a selected implementation)")
-    if not ids(r["implementations"]):
+    mine = [row for row in ctx.registry.implementations if row.get("solution_id") == sid]
+    if not ids(r["implementations"]) or (mine and all(is_baseline(row) for row in mine)):
         bad.append(f"S20 {sid}: lists no implementation")
     return bad
 

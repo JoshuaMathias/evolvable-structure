@@ -64,7 +64,7 @@
 
 <!-- esoi-base: name=90bd693f description=a04ed0bd purpose=9f5d6ccb approach=903f3e5d application_question=b27ffb6f out_of_scope=d1234aeb measures_of_success=78967d9b milestones=e67d14b0 knowledge=4c1c5660 tags=f1cb5154 parameters=a6be9b2f inputs=d9146690 outputs=5d7e867f effects=4c76cd79 usage_notes=4097fd92 problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=72b3ed85 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 delegates_to=a5ee610b milestones_sentence=1abf0c9c -->
 
-> Chosen now: [Balanced read-only scorer](#structure-qualitybalanced_static) (it is the one selected and it leads the metric, 49 of 49 cases).
+> Chosen now: [Balanced read-only scorer](#structure-qualitybalanced_static) (it is the one selected and the metric determines it best, 49 of 49 cases).
 
 **Name**: Division quality
 
@@ -161,26 +161,7 @@
 - $ esoi structure-quality --compare | compares two structures
 - The how-to page measure-structure-quality | how to measure before and after a restructuring
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
-
-### structure-quality:file_size_only
-
-<!-- esoi-base: solution_id=528efada name=e8ee9bb6 description=65aa1712 advantages=b8bbeae8 disadvantages=858bad48 artifacts=a756ff54 -->
-
-**Solution id**: [structure-quality](#structure-quality) (Division quality)
-
-**Name**: Size only
-
-**Description**: The structure is read as it stands and scored on one quality, size, which is given the whole weight beforehand: whether each part, and each group of parts, stays within a budget fixed beforehand.
-
-**Advantages**: Because size is the one quality nearly every tool already measures, it needs nothing new and is understood by everyone at once.
-
-**Disadvantages**: Because only size counts, cutting a structure into smaller pieces always raises the score, whatever that does to the connections between them. It does not see parts with several purposes, repetition, hidden dependence or lost behavior.
-
-**Artifacts**:
-- [implementations/python/esoi/structure/structure_quality/interface.py::FileSizeOnly](interface.py) | the entry that scores a project on size alone
-
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids, Baseline.
 
 ### structure-quality:expert_review
 
@@ -198,6 +179,29 @@
 
 **Artifacts**:
 - [implementations/python/esoi/structure/structure_quality/interface.py::ExpertScopingReview](interface.py) | the entry that reviews a project's outline
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids, Baseline.
+
+## Baselines
+
+### structure-quality:file_size_only
+
+<!-- esoi-base: solution_id=528efada name=e8ee9bb6 description=65aa1712 advantages=b8bbeae8 disadvantages=858bad48 artifacts=a756ff54 baseline=d824a183 -->
+
+**Solution id**: [structure-quality](#structure-quality) (Division quality)
+
+**Name**: Size only
+
+**Description**: The structure is read as it stands and scored on one quality, size, which is given the whole weight beforehand: whether each part, and each group of parts, stays within a budget fixed beforehand.
+
+**Advantages**: Because size is the one quality nearly every tool already measures, it needs nothing new and is understood by everyone at once.
+
+**Disadvantages**: Because only size counts, cutting a structure into smaller pieces always raises the score, whatever that does to the connections between them. It does not see parts with several purposes, repetition, hidden dependence or lost behavior.
+
+**Artifacts**:
+- [implementations/python/esoi/structure/structure_quality/interface.py::FileSizeOnly](interface.py) | the entry that scores a project on size alone
+
+**Baseline**: 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 

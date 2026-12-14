@@ -8,7 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, FrozenSet, Optional, Tuple
 
-from esoi.structure.intent_registry.records import is_archived
+from esoi.structure.intent_registry.records import is_archived, is_baseline
 
 KNOWN: Dict[Tuple, FrozenSet[str]] = {}   # (project root, component, records signature) -> archived arm names
 
@@ -17,11 +17,16 @@ def arm_of(implementation_id: str) -> str:
     return (implementation_id or "").rsplit(":", 1)[-1].strip()
 
 
+def from_rows_by(rows, predicate) -> FrozenSet[str]:
+    """The arm names every one of whose implementation records satisfies ``predicate``."""
+    matched = {arm_of(r.get("implementation_id", "")) for r in rows if predicate(r)}
+    other = {arm_of(r.get("implementation_id", "")) for r in rows if not predicate(r)}
+    return frozenset(matched - other - {""})
+
+
 def from_rows(rows) -> FrozenSet[str]:
     """The arm names every one of whose implementation records is archived."""
-    archived = {arm_of(r.get("implementation_id", "")) for r in rows if is_archived(r)}
-    active = {arm_of(r.get("implementation_id", "")) for r in rows if not is_archived(r)}
-    return frozenset(archived - active - {""})
+    return from_rows_by(rows, is_archived)
 
 
 def signature(config, name: str = "implementations.csv") -> Tuple:
@@ -51,6 +56,15 @@ def component_archived(config, component: str, loaded=None) -> FrozenSet[str]:
             return found
         KNOWN[key] = found
     return KNOWN[key]
+
+
+def component_baseline(config, component: str, loaded=None) -> FrozenSet[str]:
+    """The baseline arm names of a component (``records.is_baseline``), from the records of the solutions whose metrics run it: never
+    computed a decision's winner or leader, though still comparable in the standings a decision is read from."""
+    from esoi.structure.intent_registry import registry as registry_module
+    records = loaded or registry_module.load(config)
+    owners = owners_of(config, records, component)
+    return from_rows_by([r for r in records.implementations if r.get("solution_id") in owners], is_baseline)
 
 
 def archived_arms(config, loaded=None) -> FrozenSet[str]:

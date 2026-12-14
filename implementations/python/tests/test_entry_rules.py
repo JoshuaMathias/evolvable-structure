@@ -114,6 +114,16 @@ def test_s36_names_a_top_solution_without_an_alternative(project):
     assert any("alternative implementation" in line for line in findings(project, "S36")[1])
 
 
+def test_s36_does_not_count_a_baseline_as_the_alternative(project):
+    path = project / "esoi" / "implementations.csv"
+    rows, cols = tables.read_csv(path), tables.read_header(path)
+    for r in rows:
+        if r["implementation_id"] == "project-purpose:by-hand":
+            r["baseline"] = "2026-12-14 kept only to measure against"
+    tables.write_csv(path, cols + (["baseline"] if "baseline" not in cols else []), rows)
+    assert any("alternative implementation" in line for line in findings(project, "S36")[1])
+
+
 def test_s37_names_a_solution_whose_interface_is_not_declared(project):
     path = project / "demo" / "greet.py"
     path.write_text(path.read_text().replace('@solution("greet-a-person", kind="event", example="Ada")', "@solution(\"greet-a-person\", example=\"Ada\")"))
