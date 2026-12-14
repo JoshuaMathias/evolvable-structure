@@ -49,7 +49,7 @@ SUMMARIES = {
     "S25": "A solution whose evaluation folder has a single implementation, so nothing to compare it with, has a broken/ "
            "naive module besides __init__.py: the naive implementation a first draft would write, which the cases must fail.",
     "S31": "A metric is meaningfully real: no implementation in a metric's evaluation folder declares SIMULATED = True, and "
-           "no metric record describes its judge or model as scripted, simulated, mocked or a stand-in (or a waiver "
+           "no metric specification describes its judge or model as scripted, simulated, mocked or a stand-in (or a waiver "
            "names why that metric cannot be real).",
 }
 # A metric record that admits its judge or model is not the real one (S31).
@@ -243,7 +243,7 @@ def simulated_problems(ctx: Context, r: Dict[str, str]) -> List[str]:
 
 
 def check_real_metrics(ctx: Context) -> List[str]:
-    """S31: no implementation declares SIMULATED = True and no metric record admits a scripted stand-in."""
+    """S31: no implementation declares SIMULATED = True and no metric specification admits a scripted stand-in."""
     bad: List[str] = []
     for r in ctx.solutions:
         bad += simulated_problems(ctx, r)

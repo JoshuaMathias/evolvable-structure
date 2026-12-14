@@ -362,7 +362,7 @@ def test_a_component_may_serve_a_specification_solution(cfg):
 
 
 def test_s31_a_metric_must_be_meaningfully_real(cfg):
-    """A scripted stand-in (SIMULATED = True) or a record that admits a scripted judge does not measure the real thing."""
+    """A scripted stand-in (SIMULATED = True) or a specification that admits a scripted judge does not measure the real thing."""
     stand_in = cfg.evaluation / "greet_a_person" / "impls" / "stand_in.py"
     stand_in.write_text('"""ALTERNATIVE: a scripted judge."""\nSIMULATED = True\n')
     assert any(line.startswith("S31") and "stand_in.py" in line for line in check.check(cfg))

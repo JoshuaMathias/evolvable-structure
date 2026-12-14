@@ -153,7 +153,7 @@ def note_lines(config: Config) -> List[str]:
 
 
 def investigation_notes(config: Config) -> List[str]:
-    """Advice on investigation and experiment records (``esoi.understanding.solution_consideration.investigations``): gaps, revisits due, findings not yet applied."""
+    """Advice on investigation and experiment specifications (``esoi.understanding.solution_consideration.investigations``): gaps, revisits due, findings not yet applied."""
     from esoi.understanding.solution_consideration import experiments, investigations
     try:
         return investigations.notes(config) + experiments.notes(config)

@@ -27,7 +27,7 @@ Part of `../principles.md`. Patterns 1, 2, 4, 6 and 7: one core, names, settings
    by forks. Parameters cascade: set a value once on the outer part and the inner parts inherit it
    unless set differently ("Update or pass a parameter in only one location"). Every tuned constant
    becomes a keyword parameter with a default. A data model grows one optional field at a time, each
-   defaulting to empty so an existing record is unaffected.
+   defaulting to empty so an existing specification is unaffected.
 
 6. **Generic capability, with the specific connected from outside.** When a need is one party's,
    the general feature every party could use is built, and the specific party attaches through a

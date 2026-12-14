@@ -16,7 +16,7 @@ from esoi.structure.structure_check.rules.base import Context, RuleGroup
 SUMMARIES = {
     "S34": "The template version recorded under `[records] template_version` in `esoi.toml` is the version this library "
            "carries (`esoi version`). When the library's is newer, the finding names the fields that changed since and the "
-           "migration command if one applies; when the record is ahead of the library, the library needs upgrading. "
+           "migration command if one applies; when the recorded version is ahead of the library, the library needs upgrading. "
            "Nothing recorded is not a finding.",
 }
 
