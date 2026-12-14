@@ -58,7 +58,7 @@ esoi spec show prob-winner-not-adopted --tier 2                   # one record, 
 esoi spec index --out spec_index.json                             # the JSON a consuming system reads
 ```
 
-In code, `esoi.understanding.spec_search.spec_index.build(config)` returns the index and `find_specs(index, text, k, expand)` is the lexical first stage of the solution `spec-search`, whose arms
+In code, `esoi.understanding.spec_search.spec_index.build(config)` returns the index and `find_specs(index, text, k, expand)` is the ranking by words that the solution `spec-search` begins from. That ranking is the solution `word-ranking`, whose arms
 `weighted-tfidf` and `term-overlap` the metric `metric-spec-index-recall` compares: field-weighted TF-IDF (the better) and plain
 term overlap (the baseline).
 

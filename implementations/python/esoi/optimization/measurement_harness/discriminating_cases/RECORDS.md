@@ -8,7 +8,7 @@
 
 ### discriminating-cases
 
-<!-- esoi-base: name=628029a2 description=bf13481e purpose=6d63973f approach=4f8a5766 application_question=4bb48d27 out_of_scope=e2d4349d measures_of_success=c69433fe milestones=d639cf7b knowledge=d14a647c tags=5c7bc81a parameters=903ea500 inputs=cda40e37 outputs=02162421 effects=903ea500 usage_notes=5f575aec problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=d3a87e4d -->
+<!-- esoi-base: name=628029a2 description=bf13481e purpose=6d63973f approach=4f8a5766 application_question=4bb48d27 out_of_scope=e2d4349d measures_of_success=c69433fe milestones=e466626a knowledge=d14a647c tags=5c7bc81a parameters=903ea500 inputs=cda40e37 outputs=02162421 effects=903ea500 usage_notes=5f575aec problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=d3a87e4d -->
 
 > Chosen now: [Naive implementations kept beside the cases](#discriminating-casesbroken-baselines) (it is the one selected).
 
@@ -27,7 +27,7 @@
 **Measures of success**: The share of implementations known to be worse that a metric rates lower than the implementation in use.
 
 **Milestones**:
-1. Every deliberately worse implementation kept beside a metric's cases is rated lower by that metric, at no cost. [met: 2026-10-17]
+1. Tier 2 of Metric discrimination passes with a recorded result: one command, which is yet to be built, measures every deliberately worse implementation kept beside a metric's cases by that metric at no cost, and each is rated lower.
 2. For one real metric, every implementation made worse in a way that truly occurred in its solution's history is rated lower.
 3. Across 30 metrics in 5 diverse projects, every such implementation is rated lower, a greater share than for metrics relied on through the best available baseline of reviewing their cases by reading, and each one a metric missed on the way has improved that metric.
 4. Thirty mistakes that reached real use are traced to the metric in force at the time, and each one that metric had rated no lower has improved it.

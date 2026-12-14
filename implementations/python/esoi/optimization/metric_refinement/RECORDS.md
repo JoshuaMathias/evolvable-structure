@@ -8,7 +8,7 @@
 
 ### metric-refinement
 
-<!-- esoi-base: name=014da1b1 description=2ef85595 purpose=e2ff2caf approach=33ba8eee application_question=f0ae1643 out_of_scope=2e52a72f measures_of_success=ca067e7a milestones=0341bb18 knowledge=c5d3de6d tags=5c7bc81a parameters=cd7c1572 inputs=6c72f4c9 outputs=dcdf5934 effects=d077dc9c usage_notes=4b7703cb problem_ids=afa12281 ideal_ids=c9de3556 metric_ids=2d3a7ac8 implementations=3aba9753 selected=414b1b60 parent_problem_ids=aae851f8 authoritative_metric_id=2d3a7ac8 delegates_to=6a86dd61 ideal_ids_limitations=49536f2a -->
+<!-- esoi-base: name=014da1b1 description=2ef85595 purpose=e2ff2caf approach=33ba8eee application_question=f0ae1643 out_of_scope=2e52a72f measures_of_success=ca067e7a milestones=9112ea99 knowledge=c5d3de6d tags=5c7bc81a parameters=cd7c1572 inputs=6c72f4c9 outputs=dcdf5934 effects=d077dc9c usage_notes=4b7703cb problem_ids=afa12281 ideal_ids=c9de3556 metric_ids=2d3a7ac8 implementations=3aba9753 selected=414b1b60 parent_problem_ids=aae851f8 authoritative_metric_id=2d3a7ac8 delegates_to=6a86dd61 ideal_ids_limitations=49536f2a -->
 
 > Chosen now: [Fit rated by the intent owner](#metric-refinementowner-rated-fit) (it is the one selected).
 
@@ -27,9 +27,10 @@
 **Measures of success**: The agreement between how a metric orders implementations and how its intent owner orders the same implementations when judging them directly.
 
 **Milestones**:
-1. For all of 7 simulated AI intent owners, each with a metric of a different solution, the metric agrees with the owner's direct judgement more often once refined than under the best available baseline of a metric written once and left as it is.
-2. The same holds for all of 30.
-3. Human intent owners of 5 intents find the same for 30 pairs of implementations of their own solutions, and each disagreement found has refined its metric and been judged again.
+1. Tier 2 of Owner representation passes: a check with no cost, which is yet to be built, finds that every metric refined has its intent owner's rating, with a reason for each level, given since the metric's specification last changed.
+2. For all of 7 simulated AI intent owners, each with a metric of a different solution, the metric agrees with the owner's direct judgement more often once refined than under the best available baseline of a metric written once and left as it is.
+3. The same holds for all of 30.
+4. Human intent owners of 5 intents find the same for 30 pairs of implementations of their own solutions, and each disagreement found has refined its metric and been judged again.
 
 **Knowledge**:
 - A measure used as a target drifts from what it stood for, so a metric is held to its intent owner's judgement again after implementations have been optimized on it. *(theory; Goodhart 1975; Campbell 1979)* <!-- k-metric-refinement-1 -->

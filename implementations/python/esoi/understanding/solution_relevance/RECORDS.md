@@ -65,7 +65,7 @@
 
 <!-- esoi-base: name=f438db13 description=8d4a6018 purpose=d67e8734 approach=e5218609 application_question=6cd9081c out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=5d1ff85d knowledge=f1d9fbbc parameters=e73afc13 inputs=388a7d45 outputs=05eec952 effects=903ea500 usage_notes=b966bbc0 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6d9028b3 -->
 
-> Chosen now: [Word matches weighted by connections](#solution-relevanceindex_with_links) (it leads the metric, 53 of 86 cases).
+> Chosen now: [Word matches weighted by connections](#solution-relevanceindex_with_links) (it is the one selected and it leads the metric, 53 of 86 cases).
 
 **Name**: Solution relevance
 

@@ -67,8 +67,8 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Glanceable README Cases | `eval-readme-at-a-glance` | evaluation | Cases for the layouts of the README of an intent folder: one case per intent folder, scored by model-free glance checks. | readable-records |
 | Navigable Records Cases | `eval-navigable-records` | evaluation | Cases for the layouts of a repository's records: one case per solution, scored by model-free navigation checks. | intent-registry |
 | Promotion Cases | `eval-promote-the-winner` | evaluation | Cases for promoting the winner of a solution's metric. | promote-the-winner |
-| Specification Index | `spec_index` | core | The spec index solution's interface and implementations. | spec-search |
-| Specification Index Cases | `eval-spec_index` | evaluation | Cases and scorer for spec-index. | spec-search |
+| Word Ranking and Specification Index | `spec_index` | core | The specification index, and the Word ranking solution's interface and implementations that rank it. | word-ranking |
+| Word Ranking Cases | `eval-spec_index` | evaluation | Cases and scorer for Word ranking. | word-ranking |
 | Cascade Rules | `rules-cascade` | tools | The rules about cascading conditionals: the list can be read (S32) and the selection follows the cascade (S33). | structure-check, leaderboard |
 | Hierarchy Rule | `rules-hierarchy` | tools | Rule S35: a child that overrides its parent's default cites a record of its own as the reason. | structure-check, assemble-by-name |
 | Version Stamp | `versioning` | tools | The stamp of the skill and template the library follows, the template version, and recording it in a repository. | template-sync |
@@ -76,8 +76,8 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Metric Record Keeper | `metric-record` | tools | Finding the slice of the specification a piece of work serves, reading its metric before and after with bounded meters, and keeping the rows in a ledger. | keep-metric-record |
 | Metric Record Cases | `eval-keep-metric-record` | evaluation | Cases for the slice, milestone, meter reading, result, reconcile and iteration of a piece of work's metric record. | keep-metric-record |
 | Circumstance Slicing | `circumstances` | core | Reading the circumstances that slice a run's results by a condition on cases or runs, and the variant names (base@key=value) that arms carry. | leaderboard, implementation-selection |
-| Spec Search | `spec_search` | core | The spec search solution's interface and implementations. | spec-search |
-| Spec Search Cases | `eval-spec_search` | evaluation | Cases and scorer for spec-search. | spec-search |
+| Specification Search | `spec_search` | core | The Specification search solution's interface and implementations. | spec-search |
+| Specification Search Cases | `eval-spec_search` | evaluation | Cases and scorer for Specification search. | spec-search |
 | Public Evidence Cases | `eval-public_evidence` | evaluation | Cases for grading evidence and for ranking candidates on one shared basis. | public-evidence |
 | Choice Statistics | `stats` | core | Wilson interval, exact paired McNemar test and Holm correction for choosing by metric. | leaderboard |
 | Evidence Table | `evidence-table` | tools | Markdown table of every evaluated solution's arms with intervals, verdicts and public evidence, written between markers. | leaderboard |
@@ -103,13 +103,13 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Interface of Guidance distribution | `interface-skill-distribution` | tools | The Protocol declared with @solution for Guidance distribution and its selected arm. | skill-distribution |
 | Interface of Readable specifications | `interface-readable-records` | tools | The Protocol declared with @solution for Readable specifications and its selected arm. | readable-records |
 | Interface of Review tracker | `interface-review-tracker` | tools | The Protocol declared with @solution for Review tracker and its selected arm. | review-tracker |
-| Interface of Local ESOI index | `interface-local-application-index` | tools | The Protocol declared with @solution for Local ESOI index and its selected arm. | local-application-index |
+| Interface of Intent orientation | `interface-local-application-index` | tools | The Protocol declared with @solution for Intent orientation and its selected arm. | local-application-index |
 | Interface of Intent registry | `interface-intent-registry` | tools | The Protocol declared with @solution for Intent registry and its selected arm. | intent-registry |
-| Interface of Template sync | `interface-template-sync` | tools | The Protocol declared with @solution for Template sync and its selected arm. | template-sync |
-| Interface of Specification from code | `interface-specify-from-code` | tools | The Protocol declared with @solution for Specification from code and its selected arm. | specify-from-code |
-| Interface of Ownership map | `interface-ownership-map` | tools | The Protocol declared with @solution for Ownership map and its selected arm. | ownership-map |
+| Interface of Template following | `interface-template-sync` | tools | The Protocol declared with @solution for Template following and its selected arm. | template-sync |
+| Interface of Fact derivation | `interface-specify-from-code` | tools | The Protocol declared with @solution for Fact derivation and its selected arm. | specify-from-code |
+| Interface of Purpose map | `interface-ownership-map` | tools | The Protocol declared with @solution for Purpose map and its selected arm. | ownership-map |
 | Interface of Structure check | `interface-structure-check` | tools | The Protocol declared with @solution for Structure check and its selected arm. | structure-check |
-| Interface of Structure budget | `interface-structure-budget` | tools | The Protocol declared with @solution for Structure budget and its selected arm. | structure-budget |
+| Interface of Structure weighing | `interface-structure-budget` | tools | The Protocol declared with @solution for Structure weighing and its selected arm. | structure-budget |
 | Interface of Real measurement | `interface-measurement-harness` | tools | The Protocol declared with @solution for Real measurement and its selected arm. | measurement-harness |
 | Interface of Discriminating cases | `interface-discriminating-cases` | tools | The Protocol declared with @solution for Discriminating cases and its selected arm. | discriminating-cases |
 | Interface of Measurement policy | `interface-when-metrics-are-run` | tools | The Protocol declared with @solution for Measurement policy and its selected arm. | when-metrics-are-run |
@@ -126,11 +126,11 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Flow of Framework application | `flow-root` | tools | The root's interface and its two arms: through the four containers, or documents only. | apply-esoi |
 | Package Folders | `package-folders` | core | The empty __init__.py that makes each folder of the four containers a package. | apply-esoi |
 | Library Adoption Reader | `library-adoption` | tools | Reading the adopts and specializes references of a repository and the library records they point at. | library-adoption |
-| Interface of Library adoption | `interface-library-adoption` | tools | The Protocol declared with @solution for Library adoption and its selected arm. | library-adoption |
+| Interface of Solution adoption | `interface-library-adoption` | tools | The Protocol declared with @solution for Solution adoption and its selected arm. | library-adoption |
 | Adoption Rule | `rules-adoption` | tools | The advisory rule S53: references resolve, an adopted row restates nothing, an own solution does not repeat a library solution, an arm declares the library solution id. | structure-check, library-adoption |
 | Adopted Solutions Section | `readme-adopted` | tools | The part of an intent's README that links adopted solutions to the library's page. | readable-records, library-adoption |
 | Structure Quality Scorer | `structure-quality` | tools | Reading a project's code and records, scoring seven dimensions of how well it divides the work, mining co-change from git history, and folding them into one balanced number with the worst offenders named. | structure-quality |
-| Interface of Structure quality | `interface-structure-quality` | tools | The Protocol declared with @solution for Structure Quality and its three arms. | structure-quality |
+| Interface of Division quality | `interface-structure-quality` | tools | The Protocol declared with @solution for Division quality and its three arms. | structure-quality |
 | Structure Quality Rules | `rules-structure-quality` | tools | The advisory rules S54 to S59, one per dimension of Structure Quality: scope, size, coupling, reuse, public surface and behavior preserved. | structure-check, structure-quality |
 | Structure Quality Cases | `eval-score-structure-quality` | evaluation | Cases for the structure-quality scorer: small projects of generic incident shapes and clean exemplars, scored by what each arm flags and by comparison with the project cut into tiny files. | structure-quality |
 | Solution Consideration | `solution-consideration` | core | The prompt for one solution's own consideration, formed from its network of records by tier within a budget, the fan-out of one prompt per relevant solution and parent, and the finding files a repository declares. | solution-consideration |

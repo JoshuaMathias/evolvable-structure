@@ -92,11 +92,11 @@
  {
   "id": "NAV-010",
   "kind": "layout",
-  "area": "the solution structure-rules of this can be navigated from its spec to its code",
-  "description": "the solution structure-rules of this repository: its spec and code are near, it is reachable from the top README, its records are kept once, its code folders have a README",
+  "area": "the solution structure-quality of this can be navigated from its spec to its code",
+  "description": "the solution structure-quality of this repository: its spec and code are near, it is reachable from the top README, its records are kept once, its code folders have a README",
   "args": {
    "repo": "this",
-   "solution": "structure-rules"
+   "solution": "structure-quality"
   }
  },
  {
@@ -242,11 +242,11 @@
  {
   "id": "NAV-028",
   "kind": "layout",
-  "area": "the solution spec-index of this can be navigated from its spec to its code",
-  "description": "the solution spec-index of this repository: its spec and code are near, it is reachable from the top README, its records are kept once, its code folders have a README",
+  "area": "the solution word-ranking of this can be navigated from its spec to its code",
+  "description": "the solution word-ranking of this repository: its spec and code are near, it is reachable from the top README, its records are kept once, its code folders have a README",
   "args": {
    "repo": "this",
-   "solution": "spec-index"
+   "solution": "word-ranking"
   }
  },
  {

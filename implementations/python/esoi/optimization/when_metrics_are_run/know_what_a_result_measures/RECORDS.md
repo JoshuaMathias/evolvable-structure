@@ -64,7 +64,7 @@
 
 <!-- esoi-base: name=3275f88b description=29a42f9f purpose=d87981da approach=f95b584a application_question=c5d8ab84 out_of_scope=0e812c68 measures_of_success=f26df842 milestones=bf3442b0 knowledge=df498a2c tags=5c7bc81a parameters=b4527c91 inputs=8d1f01b1 outputs=9409b6f5 effects=e4eac102 usage_notes=2c40ddb2 problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 delegates_to=a8083038 change_driver=fdf9ba08 -->
 
-> Chosen now: [Changes within what is truly used](#know-what-a-result-measuresimport_closure) (it leads the metric, 46 of 55 cases).
+> Chosen now: [Changes within what is truly used](#know-what-a-result-measuresimport_closure) (it is the one selected and it leads the metric, 46 of 55 cases).
 
 **Name**: Result currency
 

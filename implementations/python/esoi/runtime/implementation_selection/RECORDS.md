@@ -38,7 +38,7 @@
 
 <!-- esoi-base: name=c206ae29 description=1bc40c59 purpose=93bd9a69 approach=a1d9761a application_question=94b82988 out_of_scope=bf8d7b54 measures_of_success=d1ba3bd2 milestones=5ae6b9f6 knowledge=d562a1b3 tags=51a91ab8 parameters=e88ace44 inputs=088942ea outputs=7fcf888b effects=88c123fa usage_notes=ae0a011f problem_ids=02919e31 ideal_ids=610210ab metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 delegates_to=d5f90c94 change_driver=82edf9a2 ideal_ids_limitations=953e6661 -->
 
-> Chosen now: [Declarations in code](#implementation-selectiondeclarations) (it is the one selected). The metric's leader is `live_selector`.
+> Chosen now: [Declarations in code](#implementation-selectiondeclarations) (it is the one selected and it leads the metric, 32 of 32 cases).
 
 **Name**: Contextual selection
 
@@ -126,7 +126,7 @@
 
 ### implementation-selection:declarations
 
-<!-- esoi-base: solution_id=88d8e555 name=52aa6b2d description=2fd03e09 advantages=70b3514f disadvantages=fe22b9c2 artifacts=22bae60d uses_solution_ids=841740c4 -->
+<!-- esoi-base: solution_id=88d8e555 name=52aa6b2d description=2fd03e09 advantages=70b3514f disadvantages=fe22b9c2 artifacts=285455be uses_solution_ids=9ef33d0f -->
 
 **Solution id**: [implementation-selection](#implementation-selection) (Contextual selection)
 
@@ -145,9 +145,11 @@
 - $ esoi select SOLUTION | shows which implementation serves now and which layer chose it
 - $ esoi lock | pins the selections in use and lists what has been selected since
 - [docs/how-to/](../../../../../docs/how-to) | how an interface and its alternatives are declared (declare-a-solutions-interface), and how a system holds still and moves on its own schedule (pin-selections-for-production)
+- $ esoi run select_an_implementation --impl live_selector | measures this implementation on its solution's metric
 
 **Uses solution ids**:
 - [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)
+- [leaderboard](../../optimization/leaderboard/RECORDS.md#leaderboard) (Cascading comparison)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 

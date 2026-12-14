@@ -33,7 +33,7 @@ A solution's folder holds its records, the generated `README.md`, its `interface
 `@solution`, and the arm it ships) and the code of its arms, beside the records that name them in `artifacts`. A solution that a
 second-level solution's selected implementation names in `uses_solution_ids` is a third-level solution and has its own folder
 inside it: `the_standard/the_steps`, `the_standard/skill_distribution`, `esoi_for_ai/esoi_behaviour_judge`,
-`intent_registry/template_sync`, `intent_registry/specify_from_code`, `measurement_harness/discriminating_cases`,
+`spec_search/word_ranking`, `intent_registry/template_sync`, `intent_registry/specify_from_code`, `measurement_harness/discriminating_cases`,
 `when_metrics_are_run/know_what_a_result_measures` and `when_metrics_are_run/public_evidence`.
 
 - A container's id carries the prefix `esoi-` (`esoi-understanding`, `esoi-structure`, `esoi-optimization`, `esoi-runtime`),
@@ -53,7 +53,7 @@ inside it: `the_standard/the_steps`, `the_standard/skill_distribution`, `esoi_fo
 |---|---|
 | `docs-and-templates` (Documentation and Templates) | an arm of `the-standard`, with its metric |
 | `structure-rules` (Structure Rules) | `structure-check` holds the rule set, `structure-budget` holds rule admission and pruning; `structure-check` is again named Structure Check |
-| `spec-index` (Specification Index) | the lexical first stage of `spec-search`, its two arms and its metric are Spec Search's |
+| `spec-index` (Specification Index) | `word-ranking` (Word ranking), a solution of its own that the staged search of `spec-search` begins from, with its two arms and its metric; the index it ranks stays in `spec_search/spec_index.py` |
 | `runtime-selection` (Selection at Run Time) | `implementation-selection`, with its selector as an arm and its metric merged into resolution correctness |
 
 ## Where things went

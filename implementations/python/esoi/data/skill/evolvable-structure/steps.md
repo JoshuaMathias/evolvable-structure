@@ -10,6 +10,12 @@ The order goes from why to what to how: purpose, problems, ideals, solutions, me
 come before implementations so that "best" is decided before anything is built to win it, and the metric is itself
 checked before anyone trusts it.
 
+The steps have made ESOI the root structure of an intent when four statements hold: the intent is specified so that
+others can begin to carry it out (each solution's milestones, in order, tell its owner or a delegate what to do next;
+in the author's words, "Milestones are how an intent owner or delegate knows what to do next (to carry it out)"),
+everything built toward it falls under one of its solutions, each solution has an
+authoritative metric and a selected implementation, and those who depend on a solution use that selection.
+
 Steps marked **(human)** are where a conscious intent has to be stated or confirmed. An AI drafts them and asks; it
 doesn't settle them alone. An AI can carry out every other step and report it.
 

@@ -75,7 +75,7 @@ enabled = true
 # and rises when a composition is typed in code; it is never set above a measurement. The root and Understanding reach 1.0 because
 # each edge is named in the code that uses it. In Structure, Optimization and Runtime the edges below a second-level solution (a
 # registry that composes its template sync, a harness that composes its decision of when to run) are recorded in the selected
-# implementation's `uses_solution_ids` while the interface modules do not yet import or type the used solution, so only a third
+# implementation's `uses_solution_ids` while the interface modules do not yet import or type the used solution, so about half
 # of the evidence is strong there (docs/explanation/why-prose-is-not-code-evidence.md lists the kinds of evidence).
 [rules.S38]
 enabled = true
@@ -90,7 +90,7 @@ precision = 1.0
 coverage = 1.0
 
 [rules.S38.floors.structure]
-precision = 0.429
+precision = 0.545
 coverage = 1.0
 
 # Coverage is below 1.0 because Alternative exploration and Metric refinement are specified with no code of their own yet
@@ -98,7 +98,7 @@ coverage = 1.0
 # from the container to them, and from Metric refinement to Cascading comparison, cannot be checked in code; it returns to
 # 1.0 when each has a module of its own.
 [rules.S38.floors.optimization]
-precision = 0.4
+precision = 0.571
 coverage = 0.824
 
 [rules.S38.floors.runtime]

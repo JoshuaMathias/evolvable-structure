@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=8e56e1ac description=3d930e8e purpose=92f8f35f approach=88d3e854 application_question=57f2f8b6 out_of_scope=d254737d measures_of_success=4f02f581 milestones=c15095f3 knowledge=ae8a4e84 tags=5c7bc81a parameters=0a6051e3 inputs=dd33bfac outputs=2ffc97f7 effects=0430897d usage_notes=92bd7184 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6ae5467c -->
 
-> Chosen now: [Readings taken by a program](#keep-metric-recordlibrary-modules) (it is the one selected). The metric's leader is `live_record`.
+> Chosen now: [Readings taken by a program](#keep-metric-recordlibrary-modules) (it is the one selected and it leads the metric, 67 of 67 cases).
 
 **Name**: Measured improvement
 
@@ -82,7 +82,7 @@
 
 ### keep-metric-record:library-modules
 
-<!-- esoi-base: solution_id=afdb9271 name=91afa695 description=276b5062 advantages=91959ab5 disadvantages=26bc490e artifacts=723c03a8 uses_solution_ids=6db5c83e -->
+<!-- esoi-base: solution_id=afdb9271 name=91afa695 description=276b5062 advantages=91959ab5 disadvantages=26bc490e artifacts=c1d3d192 uses_solution_ids=6db5c83e -->
 
 **Solution id**: [keep-metric-record](#keep-metric-record) (Measured improvement)
 
@@ -96,6 +96,7 @@
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/keep_metric_record/interface.py::LibraryModules](interface.py)
+- $ esoi run keep_metric_record --impl live_record | measures this implementation on its solution's metric
 
 **Uses solution ids**:
 - [spec-search](../../understanding/spec_search/RECORDS.md#spec-search) (Specification search)

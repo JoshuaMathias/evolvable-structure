@@ -64,7 +64,7 @@
 
 <!-- esoi-base: name=547ac049 description=cee740ac purpose=414333ba approach=fb888203 application_question=d3eac4ec out_of_scope=21353b99 measures_of_success=f18baf0e milestones=3f063795 knowledge=c1ffb0e0 tags=ec591713 parameters=8aa8d001 inputs=faa738a6 outputs=c1f9740e effects=92306903 usage_notes=a5dfe7aa problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 delegates_to=2048ae6f change_driver=59e094f3 ideal_ids_limitations=2a05bb67 -->
 
-> Chosen now: [Standing instructions](#esoi-for-aiskill-as-standing-instructions) (it is the one selected). The metric's leader is `reference_good`.
+> Chosen now: [Standing instructions](#esoi-for-aiskill-as-standing-instructions) (it is the one selected).
 
 **Name**: ESOI applied to AI behaviour
 

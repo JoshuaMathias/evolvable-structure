@@ -65,7 +65,7 @@
 
 <!-- esoi-base: name=e7820e85 description=b5d3ffe7 purpose=7f95bd4a approach=7453aa42 application_question=8deaa2cc out_of_scope=ec2e2462 measures_of_success=384c1f25 milestones=e5dbb1f3 knowledge=e08b332a parameters=66602b59 inputs=f0827901 outputs=8f9ac877 effects=6b393ae8 usage_notes=9807d2cf problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 delegates_to=6b704032 change_driver=59e094f3 ideal_ids_limitations=5f6a6478 -->
 
-> Chosen now: [Network by closeness](#solution-considerationnetwork_tiered) (it leads the metric, 22 of 22 cases).
+> Chosen now: [Network by closeness](#solution-considerationnetwork_tiered) (it is the one selected and it leads the metric, 22 of 22 cases).
 
 **Name**: Solution consideration
 
@@ -274,7 +274,7 @@
 
 ### metric-solution-consideration-fit
 
-<!-- esoi-base: name=209297e5 purpose=caa9ed41 record=ff259f30 limitations=32f927af cascading_conditionals=2f544929 solution_ids=b350f73a parent_metric_ids=d7e91467 measures_metric_ids=ea903df1 cascading_conditionals_instruction=132df637 cascading_conditionals_rating=901ce246 cascading_conditionals_pass=5e8bdae7 cascading_conditionals_when=71cb5a39 expiration=dc7d225a -->
+<!-- esoi-base: name=209297e5 purpose=caa9ed41 record=ff259f30 limitations=32f927af cascading_conditionals=2f544929 solution_ids=05e2b5f9 parent_metric_ids=d7e91467 measures_metric_ids=4a72db84 cascading_conditionals_instruction=132df637 cascading_conditionals_rating=901ce246 cascading_conditionals_pass=5e8bdae7 cascading_conditionals_when=71cb5a39 expiration=dc7d225a -->
 
 **Name**: Metric fit
 
@@ -294,6 +294,7 @@
 **Solution ids**:
 - [solution-consideration](#solution-consideration) (Solution consideration)
 - [solution-relevance](../solution_relevance/RECORDS.md#solution-relevance) (Solution relevance)
+- [structure-quality](../../structure/structure_quality/RECORDS.md#structure-quality) (Division quality)
 
 **Parent metric ids**:
 - [metric-specification-quality](../specification_writing/RECORDS.md#metric-specification-quality) (Specification quality)
@@ -301,6 +302,7 @@
 **Measures metric ids**:
 - [metric-solution-consideration](#metric-solution-consideration) (Consideration soundness)
 - [metric-solution-relevance](../solution_relevance/RECORDS.md#metric-solution-relevance) (Relevance completeness)
+- [metric-structure-quality-agreement](../../structure/structure_quality/RECORDS.md#metric-structure-quality-agreement) (Division quality agreement)
 
 **Expiration**: A rating expires when the language of the metric it rates is changed.
 

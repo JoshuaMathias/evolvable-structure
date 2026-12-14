@@ -520,3 +520,19 @@ def test_a_paragraph_may_state_a_connection_that_runs_through_a_sub_intent():
     problems = {"paragraph": []}
     coherence_paragraph.check_paragraph(para, problems, ["host", "sibling"], solutions, uses, "", set(), set(), 9, {("host", "sibling")})
     assert not any("states a relation the records do not hold" in line for line in problems["paragraph"])
+
+
+def test_a_connection_between_two_sub_intents_is_seen_between_the_solutions_they_implement():
+    """A part of one container that uses a part of another connects the two container solutions of their parent intent."""
+    from types import SimpleNamespace
+    from esoi.structure.structure_check.coherence import through_sub_intents
+    found = [SimpleNamespace(intent_id="top", is_top=True, row={}),
+             SimpleNamespace(intent_id="writing", is_top=False, row={"implements": "top-writing"}),
+             SimpleNamespace(intent_id="keeping", is_top=False, row={"implements": "top-keeping"})]
+    h = SimpleNamespace(
+        impl_by_id={"top-writing:writing": {"solution_id": "top-writing"}, "top-keeping:keeping": {"solution_id": "top-keeping"}},
+        home={"top-writing": "top", "top-keeping": "top", "top-other": "top", "draft": "writing", "shelf": "keeping"},
+        uses={"draft": ["shelf", "top-other"], "shelf": [], "top-other": ["shelf"]})
+    through = through_sub_intents(h, found)
+    assert through["top"] == {("top-writing", "top-keeping"): "writing", ("top-writing", "top-other"): "writing", ("top-other", "top-keeping"): "keeping"}
+    assert "writing" not in through and "keeping" not in through

@@ -94,7 +94,7 @@
 
 <!-- esoi-base: name=f95b3e7a description=d223f165 purpose=88b0691a approach=141d8767 application_question=cf9f8920 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=dcd6f15e knowledge=35cc7c71 tags=7f0bd032 parameters=41aad042 inputs=11a73950 outputs=378d5f3a effects=c061c68e usage_notes=7737be6f problem_ids=f96a4606 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 delegates_to=140bedbf change_driver=f0371d4d -->
 
-> Chosen now: [Template parser](#template-synctemplate-parser) (it is the one selected). The metric's leader is `live_parser`.
+> Chosen now: [Template parser](#template-synctemplate-parser) (it is the one selected and it leads the metric, 11 of 11 cases).
 
 **Name**: Template following
 
@@ -167,7 +167,7 @@
 
 ### template-sync:template-parser
 
-<!-- esoi-base: solution_id=289155a5 name=ae2b902f description=05ad3ef8 advantages=183d3230 disadvantages=c176ee77 artifacts=4d6f5127 -->
+<!-- esoi-base: solution_id=289155a5 name=ae2b902f description=05ad3ef8 advantages=183d3230 disadvantages=c176ee77 artifacts=18aa4766 -->
 
 **Solution id**: [template-sync](#template-sync) (Template following)
 
@@ -185,6 +185,7 @@
 - $ esoi template check | reports a list of fields that no longer matches them
 - $ esoi fields rename | carries existing specifications across a renamed or added field
 - [docs/reference/templates/](../../../../../../docs/reference/templates) | the templates as read from the author's text
+- $ esoi run sync_the_template --impl live_parser | measures this implementation on its solution's metric
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 

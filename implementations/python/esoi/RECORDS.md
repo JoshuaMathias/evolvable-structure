@@ -493,7 +493,7 @@
 
 ### apply-esoi
 
-<!-- esoi-base: name=21b011bb description=371164f1 purpose=4b57f2a7 approach=2640facb application_question=f659902f out_of_scope=d2257d00 measures_of_success=c9133c6f milestones=51b28425 knowledge=ce493065 tags=7f0bd032 parameters=3dc2b9e9 inputs=8d58588d outputs=77c6e107 usage_notes=e8d71766 problem_ids=db1e4c34 ideal_ids=82e33341 metric_ids=954550da interface_name=77bca628 implementations=7dff7d0e selected=fb41eb6d authoritative_metric_id=954550da delegates_to=38ca7b3f metric_ids_limitations=0e479838 ideal_ids_limitations=ee6231cd -->
+<!-- esoi-base: name=21b011bb description=371164f1 purpose=4b57f2a7 approach=2640facb application_question=f659902f out_of_scope=d2257d00 measures_of_success=c9133c6f milestones=8de01271 knowledge=ce493065 tags=7f0bd032 parameters=3dc2b9e9 inputs=8d58588d outputs=77c6e107 usage_notes=e8d71766 problem_ids=db1e4c34 ideal_ids=82e33341 metric_ids=954550da interface_name=77bca628 implementations=7dff7d0e selected=fb41eb6d authoritative_metric_id=954550da delegates_to=38ca7b3f metric_ids_limitations=0e479838 ideal_ids_limitations=ee6231cd -->
 
 > Chosen now: [ESOI library applied to every part](#apply-esoithrough-the-four-containers) (it is the one selected).
 
@@ -512,7 +512,7 @@
 **Measures of success**: The time and attention an intent owner spends, from first stating an intent until every part of the framework is in place for it, relative to the best available alternative, with nothing established having to be started over later.
 
 **Milestones**:
-1. Tier 2 of Application effort passes: a check with no cost finds that the guidance covers every field of every specification template and each of the four statements of the root structure. Met: Not yet; the check is not built.
+1. Tier 2 of Application effort passes: a check with no cost finds that the guidance covers every field of every specification template and each of the four statements of the root structure. Met: Not yet; the check is built and passes, and no result of it is recorded yet.
 2. Tier 4 passes: all of 30 diverse simulated AI intent owners establish ESOI as the root structure of an intent with less of their time and attention than the best available baseline framework takes them. Met: Not yet.
 3. Tier 5 passes: all of 7 humans do the same with an intent of their own, and any obstacle one of them met has been addressed and re-evaluated on the same person if available. Met: Not yet.
 4. The final tier: a formal research study of 30 or more participants finds that ESOI takes less time and attention to establish as the root structure of an intent than top alternative frameworks. Met: Not yet.

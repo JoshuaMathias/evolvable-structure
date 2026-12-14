@@ -13,13 +13,13 @@ Part of [ESOI library's structure tools](../README.md)
 - Entry call: `esoi.run("intent-registry", '.')`
 - Selected implementation: Specifications beside what is built (`beside_code`)
 - Metric: Specification navigability, Network wholeness
-- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/standards/naming.md`](../../../../../esoi/standards/naming.md), [`esoi/standards/no-em-dash.md`](../../../../../esoi/standards/no-em-dash.md), [`esoi/standards/restructure-by-structure-quality.md`](../../../../../esoi/standards/restructure-by-structure-quality.md) and 84 more
+- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/standards/naming.md`](../../../../../esoi/standards/naming.md), [`esoi/standards/no-em-dash.md`](../../../../../esoi/standards/no-em-dash.md), [`esoi/standards/restructure-by-structure-quality.md`](../../../../../esoi/standards/restructure-by-structure-quality.md) and 85 more
 
 ### Top implementations of Intent registry
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | `live_checker` | 79% (11 of 14 cases) | free |  |
+| 1 | `live_checker` | 100% (14 of 14 cases) | free |  |
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
@@ -54,7 +54,7 @@ flowchart LR
 
 ## Metrics
 
-- Network wholeness (`metric-record-completeness`): Ensures the network an intent registry holds is whole: every required field answered, every connection held from both ends, and no specification left unconnected. (leader `live_checker`, 11 of 14 cases)
+- Network wholeness (`metric-record-completeness`): Ensures the network an intent registry holds is whole: every required field answered, every connection held from both ends, and no specification left unconnected. (leader `live_checker`, 14 of 14 cases)
 - Specification navigability (`metric-navigable-records`): Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. (leader `beside_code`, 23 of 50 cases)
 
 ## Problems

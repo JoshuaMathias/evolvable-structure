@@ -94,7 +94,7 @@
 
 <!-- esoi-base: name=34db89e6 description=8001a78d purpose=84e06a5f approach=d6baace2 application_question=ff3623b4 out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7af88830 knowledge=36d55ccf tags=ec591713 parameters=8935da39 inputs=674d34f6 outputs=35feedfd effects=e07d3159 usage_notes=ce27e1a7 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=09cd18b3 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=60d570a9 change_driver=59e094f3 -->
 
-> Chosen now: [Rate, rewrite and learn from corrections](#specification-writingrate-and-rewrite) (it is the one selected).
+> Chosen now: [Rated writing taught by corrections](#specification-writingrate-and-rewrite) (it is the one selected).
 
 **Name**: Specification writing
 
@@ -147,10 +147,10 @@
 **Interface name**: SpecificationWriting
 
 **Implementations**:
-- [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rate, rewrite and learn from corrections)
+- [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rated writing taught by corrections)
 - [owner-reads-every-record](#specification-writingowner-reads-every-record) (Owner reads and teaches)
 
-**Selected**: [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rate, rewrite and learn from corrections)
+**Selected**: [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rated writing taught by corrections)
 
 **Parent problem ids**:
 - [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -174,13 +174,13 @@
 
 ### specification-writing:rate-and-rewrite
 
-<!-- esoi-base: solution_id=78c76024 name=374280d0 description=7a61303e advantages=6e2feceb disadvantages=9c782693 artifacts=9d1f5aca uses_solution_ids=b3865ca5 -->
+<!-- esoi-base: solution_id=78c76024 name=a18b237a description=b7861ed3 advantages=6e2feceb disadvantages=9c782693 artifacts=9d1f5aca uses_solution_ids=b3865ca5 -->
 
 **Solution id**: [specification-writing](#specification-writing) (Specification writing)
 
-**Name**: Rate, rewrite and learn from corrections
+**Name**: Rated writing taught by corrections
 
-**Description**: For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated.
+**Description**: One practice whose three parts run together and are never chosen between: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated.
 
 **Advantages**: Because the writer rates as they write, every specification is judged at almost no cost, by hand as well as with tools. Because each reason quotes the words at fault, a rating says what to rewrite. Because corrections are retained as they are made, the intent owner corrects a fault once, and their standard accumulates.
 

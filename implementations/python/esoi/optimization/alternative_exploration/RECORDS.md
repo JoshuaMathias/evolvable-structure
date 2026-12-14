@@ -39,7 +39,7 @@
 
 ### alternative-exploration
 
-<!-- esoi-base: name=883439c9 description=a2f57682 purpose=aa0dfffc approach=c61ffd3b application_question=75b41e76 out_of_scope=e056fcd2 measures_of_success=8a960405 milestones=8489b32e knowledge=1880c82d parameters=f3817021 inputs=6b4b5ac9 outputs=43a080a1 effects=54b89046 usage_notes=914c74ab problem_ids=15ff88ec ideal_ids=161e6357 metric_ids=50d2e734 implementations=eba57543 selected=fad6827e parent_problem_ids=aae851f8 authoritative_metric_id=50d2e734 delegates_to=6cb60697 -->
+<!-- esoi-base: name=883439c9 description=a2f57682 purpose=aa0dfffc approach=c61ffd3b application_question=75b41e76 out_of_scope=e056fcd2 measures_of_success=8a960405 milestones=17b6e0b2 knowledge=1880c82d parameters=f3817021 inputs=6b4b5ac9 outputs=43a080a1 effects=54b89046 usage_notes=914c74ab problem_ids=15ff88ec ideal_ids=161e6357 metric_ids=50d2e734 implementations=eba57543 selected=fad6827e parent_problem_ids=aae851f8 authoritative_metric_id=50d2e734 delegates_to=6cb60697 -->
 
 > Chosen now: [Perspectives taken in turn](#alternative-explorationperspectives-in-turn) (it is the one selected).
 
@@ -58,9 +58,10 @@
 **Measures of success**: The alternatives that exploration yields beyond those a solution's contributors had considered, and that pass the first tier of the solution's metric, for the effort spent exploring.
 
 **Milestones**:
-1. For all of 7 simulated AI contributors, each exploring a different solution, the yield is above that of the best available baseline, the same contributors proposing what comes to mind.
-2. The same holds for all of 30.
-3. For all of 3 human intent owners exploring a solution of their own, the yield is above the baseline's, counting only alternatives that were built, measured and determined best.
+1. Tier 2 of Exploration yield passes: a check with no cost, which is yet to be built, finds that each alternative proposed is specified as an idea of its solution, with the perspective or source it came from, and was not already among the solution's implementations.
+2. For all of 7 simulated AI contributors, each exploring a different solution, the yield is above that of the best available baseline, the same contributors proposing what comes to mind.
+3. The same holds for all of 30.
+4. For all of 3 human intent owners exploring a solution of their own, the yield is above the baseline's, counting only alternatives that were built, measured and determined best.
 
 **Knowledge**:
 - We don't know which perspective is best for a particular purpose, and perspectives are implementations, so alternatives are sought from many perspectives and compared by metric. *(assumption; Chosen by the author; principle 7 in the skill)* <!-- k-alternative-exploration-1 -->

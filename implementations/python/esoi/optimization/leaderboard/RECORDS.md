@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=742d2e72 description=969da6ca purpose=2c36fc25 approach=499fda80 application_question=09f1f063 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=127c427a knowledge=652c8dd5 tags=883c14b3 parameters=ee5103b6 inputs=7f857fb3 outputs=f3883738 effects=844bf4ec usage_notes=1099d32a problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e delegates_to=cbb371be change_driver=fdf9ba08 ideal_ids_limitations=8dca809f -->
 
-> Chosen now: [Highest result, with exact tests of its lead](#leaderboardmargin-leaderboard) (it is the one selected). The metric's leader is `live_leaderboard`.
+> Chosen now: [Highest result, with exact tests of its lead](#leaderboardmargin-leaderboard) (it is the one selected and it leads the metric, 57 of 57 cases).
 
 **Name**: Cascading comparison
 
@@ -91,7 +91,7 @@
 
 ### leaderboard:margin-leaderboard
 
-<!-- esoi-base: solution_id=6a86dd61 name=9943a19a description=237a6ee4 advantages=6cc05b1a disadvantages=835e929b artifacts=64a2538d uses_solution_ids=841740c4 -->
+<!-- esoi-base: solution_id=6a86dd61 name=9943a19a description=237a6ee4 advantages=6cc05b1a disadvantages=835e929b artifacts=f157b307 uses_solution_ids=841740c4 -->
 
 **Solution id**: [leaderboard](#leaderboard) (Cascading comparison)
 
@@ -107,6 +107,7 @@
 - [implementations/python/esoi/optimization/leaderboard/interface.py::MarginLeaderboard](interface.py)
 - $ esoi leaderboard | shows the determination for each solution
 - $ esoi cascade | shows a metric's tiers and the next one worth running
+- $ esoi run rank_implementations --impl live_leaderboard | measures this implementation on its solution's metric
 
 **Uses solution ids**:
 - [intent-registry](../../structure/intent_registry/RECORDS.md#intent-registry) (Intent registry)

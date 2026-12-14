@@ -67,7 +67,7 @@
 
 <!-- esoi-base: name=c854aa61 description=aeb23aad purpose=367ec39e approach=4e2fb464 application_question=e3dea7b5 out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=0864bf30 knowledge=6bd431d4 parameters=dcc14563 inputs=53f07abe outputs=67c7346e effects=79dd8b82 usage_notes=9bba861c problem_ids=11296a63 ideal_ids=6f96074a metric_ids=365222e8 interface_name=8403cb56 implementations=deabe1fc selected=deabe1fc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=365222e8 delegates_to=a5801e14 change_driver=59e094f3 -->
 
-> Chosen now: [Editable page, and change by id](#specification-correctionrecords_page) (it is the one selected).
+> Chosen now: [Field-by-field correction](#specification-correctionrecords_page) (it is the one selected).
 
 **Name**: Specification correction
 
@@ -114,9 +114,9 @@
 **Interface name**: SpecificationCorrecting
 
 **Implementations**:
-- [records_page](#specification-correctionrecords_page) (Editable page, and change by id)
+- [records_page](#specification-correctionrecords_page) (Field-by-field correction)
 
-**Selected**: [records_page](#specification-correctionrecords_page) (Editable page, and change by id)
+**Selected**: [records_page](#specification-correctionrecords_page) (Field-by-field correction)
 
 **Parent problem ids**:
 - [prob-intent-lost-between-person-and-code](../../RECORDS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -140,11 +140,11 @@
 
 ### specification-correction:records_page
 
-<!-- esoi-base: solution_id=ada43266 name=e47a573a description=56ed74fc advantages=2a4b32a7 disadvantages=1467e112 artifacts=903ff0bc uses_solution_ids=8a7e5b59 -->
+<!-- esoi-base: solution_id=ada43266 name=5336cdcf description=56ed74fc advantages=2a4b32a7 disadvantages=1467e112 artifacts=903ff0bc uses_solution_ids=8a7e5b59 -->
 
 **Solution id**: [specification-correction](#specification-correction) (Specification correction)
 
-**Name**: Editable page, and change by id
+**Name**: Field-by-field correction
 
 **Description**: Each folder that holds specifications gets one page on which every specification is a section named by its id, with its fields in the order of the specification template and every connection a link to the section it names. Fields left empty are visible, so what is missing can be seen and filled. A person edits a field on the page where they read it, and applying the page writes the edit into the specification. Each field is compared with the text the page was generated from, which tells a person's edit, a change made elsewhere and a conflict between the two apart, so neither overwrites the other. A new section becomes a new specification. Where no page is open, one field of a specification is changed by naming its id alone, and an unknown field is refused with the valid ones named. Both ways mark who made the change and verify the specification at once after it.
 

@@ -93,7 +93,7 @@
 
 <!-- esoi-base: name=a427f43c description=a6b7cb01 purpose=0a35a751 approach=ef1b680e application_question=f7031d2f out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=1ff7e43b knowledge=d7beeb4b tags=2cb0e73a parameters=a442510a inputs=477e3b90 outputs=aa62ecf2 effects=a07c559b usage_notes=ae8605e1 problem_ids=3e2c385b ideal_ids=95c673aa metric_ids=c20e2053 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=47cc0184 change_driver=f0371d4d ideal_ids_limitations=10647df9 metric_ids_limitations=f9eb3d31 -->
 
-> Chosen now: [Specifications beside what is built](#intent-registrybeside_code) (it leads the metric, 23 of 50 cases).
+> Chosen now: [Specifications beside what is built](#intent-registrybeside_code) (it is the one selected and it leads the metric, 23 of 50 cases).
 
 **Name**: Intent registry
 

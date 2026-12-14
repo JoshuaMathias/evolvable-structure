@@ -10,8 +10,8 @@
     "root": "esoi-optimization"
    },
    "runtime": {
-    "arm": "runtime",
-    "root": "esoi-runtime"
+    "arm": "",
+    "root": "consumer-check"
    },
    "structure": {
     "arm": "structure",
@@ -23,6 +23,7 @@
    }
   },
   "scopes": {
+   "alternative-exploration": "esoi",
    "apply-esoi": "esoi",
    "assemble-by-name": "esoi",
    "consumer-check": "esoi",
@@ -41,15 +42,19 @@
    "library-adoption": "esoi",
    "local-application-index": "esoi",
    "measurement-harness": "esoi",
+   "metric-refinement": "esoi",
    "ownership-map": "esoi",
    "promote-the-winner": "esoi",
    "public-evidence": "esoi",
    "readable-records": "esoi",
+   "remote-copy-sync": "esoi",
    "review-tracker": "esoi",
    "skill-distribution": "esoi",
    "solution-consideration": "esoi",
    "solution-relevance": "esoi",
    "spec-search": "esoi",
+   "specification-correction": "esoi",
+   "specification-writing": "esoi",
    "specify-from-code": "esoi",
    "structure-budget": "esoi",
    "structure-check": "esoi",
@@ -57,7 +62,8 @@
    "template-sync": "esoi",
    "the-standard": "esoi",
    "the-steps": "esoi",
-   "when-metrics-are-run": "esoi"
+   "when-metrics-are-run": "esoi",
+   "word-ranking": "esoi"
   }
  },
  "apply-esoi": {
@@ -149,8 +155,7 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "declarations": "esoi.runtime.implementation_selection.interface",
-   "select": "esoi.runtime.implementation_selection.select"
+   "declarations": "esoi.runtime.implementation_selection.interface"
   }
  },
  "intent-registry": {
@@ -274,6 +279,12 @@
    "links_page": "esoi.understanding.readable_records.interface"
   }
  },
+ "remote-copy-sync": {
+  "default": "adapter_sync",
+  "modules": {
+   "adapter_sync": "esoi.understanding.remote_copy_sync.interface"
+  }
+ },
  "review-tracker": {
   "default": "tracker-and-sheet",
   "evidence": {
@@ -328,8 +339,19 @@
   },
   "modules": {
    "lexical-vector-gated": "esoi.understanding.spec_search.spec_search",
-   "term-overlap": "esoi.understanding.spec_search.spec_index",
-   "weighted-tfidf": "esoi.understanding.spec_search.spec_index"
+   "weighted-tfidf": "esoi.understanding.spec_search.spec_search"
+  }
+ },
+ "specification-correction": {
+  "default": "records_page",
+  "modules": {
+   "records_page": "esoi.understanding.specification_correction.interface"
+  }
+ },
+ "specification-writing": {
+  "default": "rate-and-rewrite",
+  "modules": {
+   "rate-and-rewrite": "esoi.understanding.specification_writing.interface"
   }
  },
  "specify-from-code": {
@@ -406,6 +428,18 @@
   },
   "modules": {
    "on-a-decision": "esoi.optimization.when_metrics_are_run.interface"
+  }
+ },
+ "word-ranking": {
+  "default": "weighted-tfidf",
+  "evidence": {
+   "detail": "weighted_tfidf leads term_overlap (term_overlap 0.743 against weighted_tfidf 0.886; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.0625, 5 of 35 cases disagree)",
+   "p": 0.0625,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "term-overlap": "esoi.understanding.spec_search.spec_index",
+   "weighted-tfidf": "esoi.understanding.spec_search.spec_index"
   }
  }
 }

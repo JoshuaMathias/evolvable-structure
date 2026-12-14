@@ -198,8 +198,16 @@ def find_specs(index: Dict[str, Any], text: str, k: int = 8, expand: int = 0) ->
     """The ``k`` entries of ``index`` that best match the words of a new use case or input, best first, each as
     ``{id, kind, score, matched, via}`` (``via`` is the hit a linked entry came in through, empty for a direct match).
     ``expand`` adds up to that many linked entries per hit after the direct matches. No model is called. This is the field-weighted
-    ranking (``weighted_tfidf``); ``term_overlap`` is the baseline arm kept beside it so the metric can show what the weighting buys."""
-    return weighted_tfidf(index, text, k, expand)
+    ranking Word ranking has selected (``weighted_tfidf`` today); ``term_overlap`` is the baseline arm kept beside it so the metric can show
+    what the weighting buys."""
+    return rank_by_words(index, text, k, expand)
+
+
+@solution("word-ranking", kind="event", example={"index": {"n": 0, "df": {}, "entries": []}, "text": "which solution ranks implementations"})
+def rank_by_words(index: Dict[str, Any], text: str, k: int = 8, expand: int = 0) -> List[Dict[str, Any]]:
+    """The entries of ``index`` that share words with ``text``, best first, each as ``{id, kind, score, matched, via}``. The implementation
+    that Word ranking has selected answers; ``index`` needs ``n``, ``df`` and ``entries`` (each with ``id``, ``kind``, ``terms``, and ``refs``
+    when ``expand`` is above zero)."""
 
 
 def ranked(index: Dict[str, Any], text: str, idf_of) -> List[Dict[str, Any]]:
@@ -229,7 +237,7 @@ def with_links(index: Dict[str, Any], hits: List[Dict[str, Any]], k: int, expand
     return out
 
 
-@implementation("spec-search", "weighted-tfidf")
+@implementation("word-ranking", "weighted-tfidf")
 def weighted_tfidf(index: Dict[str, Any], text: str, k: int = 8, expand: int = 0) -> List[Dict[str, Any]]:
     """Field-weighted TF-IDF over the index's own document frequencies: a rare term is worth more than a common one, and
     a word in a record's id or name is worth more than one in its body."""
@@ -237,7 +245,7 @@ def weighted_tfidf(index: Dict[str, Any], text: str, k: int = 8, expand: int = 0
     return with_links(index, ranked(index, text, lambda t: math.log((n + 1) / (df.get(t, 0) + 1)) + 1.0), k, expand)
 
 
-@implementation("spec-search", "term-overlap")
+@implementation("word-ranking", "term-overlap")
 def term_overlap(index: Dict[str, Any], text: str, k: int = 8, expand: int = 0) -> List[Dict[str, Any]]:
     """The baseline: count shared terms, every term and field worth the same. Kept so the metric can show what the
     weighting buys."""

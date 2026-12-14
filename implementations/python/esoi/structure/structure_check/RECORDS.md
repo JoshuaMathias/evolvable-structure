@@ -64,7 +64,7 @@
 
 <!-- esoi-base: name=081a8322 description=85200474 purpose=2cc91701 approach=7605f7ce application_question=44399a5a out_of_scope=67c41789 measures_of_success=cd64c24b milestones=c70f5989 knowledge=b483e02c tags=7f0bd032 parameters=f6a66951 inputs=6e5ae616 outputs=796cd446 effects=f1a3b7fd usage_notes=4a7c7f2d problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e delegates_to=bd0c89f3 change_driver=f0371d4d ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f -->
 
-> Chosen now: [Whole-intent rule runner](#structure-checkrule-script) (it is the one selected). The metric's leader is `live_checker`.
+> Chosen now: [Whole-intent rule runner](#structure-checkrule-script) (it is the one selected and it leads the metric, 76 of 76 cases).
 
 **Name**: Structure check
 
@@ -149,7 +149,7 @@
 
 ### structure-check:rule-script
 
-<!-- esoi-base: solution_id=a5ee610b name=6892a6d9 description=8f6406d4 advantages=c27dd4cc disadvantages=77b0dde9 artifacts=168f3feb uses_solution_ids=93877b73 -->
+<!-- esoi-base: solution_id=a5ee610b name=6892a6d9 description=8f6406d4 advantages=c27dd4cc disadvantages=77b0dde9 artifacts=7647bc60 uses_solution_ids=93877b73 -->
 
 **Solution id**: [structure-check](#structure-check) (Structure check)
 
@@ -167,6 +167,7 @@
 - $ esoi check | runs every rule on the project
 - $ esoi rules | lists the rules and what each verifies
 - The how-to page run-the-check-in-ci | how to run it on every change
+- $ esoi run check_the_structure --impl live_checker | measures this implementation on its solution's metric
 
 **Uses solution ids**:
 - [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent registry)

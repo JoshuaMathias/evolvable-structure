@@ -64,7 +64,7 @@
 
 <!-- esoi-base: name=93afb09a description=0c3824fb purpose=0f3f68eb approach=1b03bc89 application_question=46a8ced9 out_of_scope=26c0704b measures_of_success=d1072819 milestones=26dd250d knowledge=abab9b78 parameters=401ee613 inputs=acc56804 outputs=a1c60b6a effects=bb70d43c usage_notes=8b8bad53 problem_ids=abcc3ec4 ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be delegates_to=140bedbf change_driver=f0371d4d -->
 
-> Chosen now: [Declarations derived into specifications](#specify-from-codedeclarations-and-sync) (it is the one selected). The metric's leader is `live_declarations`.
+> Chosen now: [Declarations derived into specifications](#specify-from-codedeclarations-and-sync) (it is the one selected and it leads the metric, 14 of 14 cases).
 
 **Name**: Fact derivation
 
@@ -132,7 +132,7 @@
 
 ### specify-from-code:declarations-and-sync
 
-<!-- esoi-base: solution_id=65af4ab9 name=d70efc57 description=7b451691 advantages=3dbcad72 disadvantages=991d2bec artifacts=232eb41f -->
+<!-- esoi-base: solution_id=65af4ab9 name=d70efc57 description=7b451691 advantages=3dbcad72 disadvantages=991d2bec artifacts=b4a27c9b -->
 
 **Solution id**: [specify-from-code](#specify-from-code) (Fact derivation)
 
@@ -149,6 +149,7 @@
 - $ esoi records sync | writes the specifications that declarations lack
 - $ esoi new solution | begins a solution with its specification, code and evaluation together
 - The how-to page declare-a-solutions-interface | how what is built declares itself
+- $ esoi run specify_from_code --impl live_declarations | measures this implementation on its solution's metric
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 

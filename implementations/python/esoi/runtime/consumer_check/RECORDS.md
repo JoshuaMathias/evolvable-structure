@@ -67,7 +67,7 @@
 
 <!-- esoi-base: name=e8807bb0 description=69486119 purpose=a348228d approach=44259ccb application_question=a556dd39 out_of_scope=6ca97301 measures_of_success=9f5573e1 milestones=44aa366b knowledge=3889b6c7 tags=6206ffff parameters=12f8790f inputs=a7691089 outputs=6c21e04b effects=d11d06b1 usage_notes=c6cf8133 problem_ids=d0e41aff ideal_ids=9baa4450 metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 delegates_to=dec5ed98 change_driver=82edf9a2 ideal_ids_limitations=73c291a0 -->
 
-> Chosen now: [Declared list, verified by command](#consumer-checkconsumer-command) (it is the one selected). The metric's leader is `live_consumer_check`.
+> Chosen now: [Declared list, verified by command](#consumer-checkconsumer-command) (it is the one selected and it leads the metric, 22 of 22 cases).
 
 **Name**: Dependent verification
 
@@ -152,7 +152,7 @@
 
 ### consumer-check:consumer-command
 
-<!-- esoi-base: solution_id=fa09114c name=e09eda61 description=a08e580c advantages=fddc3cf0 disadvantages=4b374ea8 artifacts=6ec9269f uses_solution_ids=ed2c6df7 -->
+<!-- esoi-base: solution_id=fa09114c name=e09eda61 description=a08e580c advantages=fddc3cf0 disadvantages=4b374ea8 artifacts=eaef648b uses_solution_ids=ed2c6df7 -->
 
 **Solution id**: [consumer-check](#consumer-check) (Dependent verification)
 
@@ -169,6 +169,7 @@
 - $ esoi consumer check --registry CSV | verifies a dependent system's list of its points of dependence
 - $ esoi follow | compares the selections of the system it builds on with those the dependent system holds, judged by the dependent system's metric
 - [docs/how-to/](../../../../../docs/how-to) | how a dependent system is kept current (keep-a-consumer-current-with-an-ai-agent), and how improvements offered are judged and taken (follow-a-parent-repositorys-selections)
+- $ esoi run check_a_consumer --impl live_consumer_check | measures this implementation on its solution's metric
 
 **Uses solution ids**:
 - [implementation-selection](../implementation_selection/RECORDS.md#implementation-selection) (Contextual selection)

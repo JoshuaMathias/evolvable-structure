@@ -66,7 +66,7 @@
 
 <!-- esoi-base: name=ba0d9868 description=8dd79dc2 purpose=a2fe4556 approach=b2531b21 application_question=df0d0c11 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=63c1d05d knowledge=551cd016 tags=5c7bc81a parameters=1e0516c0 inputs=0e6d8a76 outputs=5b41273a effects=e4bff258 usage_notes=2dc89ed0 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=76602ef3 -->
 
-> Chosen now: [AI judge by stated criteria](#esoi-behaviour-judgemodel-judge-on-the-rubric) (it is the one selected). The metric's leader is `regex_only`.
+> Chosen now: [AI judge by stated criteria](#esoi-behaviour-judgemodel-judge-on-the-rubric) (it is the one selected). The metric's leader is [Fixed patterns only](#esoi-behaviour-judgeregex-checks-only).
 
 **Name**: ESOI behaviour judge
 
@@ -157,7 +157,7 @@
 
 ### esoi-behaviour-judge:regex-checks-only
 
-<!-- esoi-base: solution_id=2048ae6f name=6547de14 description=321b7ebe advantages=68f29bd5 disadvantages=74857f8f artifacts=b96e400a -->
+<!-- esoi-base: solution_id=2048ae6f name=6547de14 description=321b7ebe advantages=68f29bd5 disadvantages=74857f8f artifacts=8bece46b -->
 
 **Solution id**: [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
 
@@ -171,6 +171,7 @@
 
 **Artifacts**:
 - [implementations/python/evaluation/components/judge_esoi_behaviour/impls/regex_only.py](../../../../evaluation/components/judge_esoi_behaviour/impls/regex_only.py)
+- $ esoi run judge_esoi_behaviour --impl regex_only | measures this implementation on its solution's metric
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 

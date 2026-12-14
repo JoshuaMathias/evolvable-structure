@@ -65,7 +65,7 @@
 
 <!-- esoi-base: name=7342720a description=e1e4b97d purpose=b1614836 approach=8aab98ef application_question=6fe0e029 out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=d1c241fc knowledge=9a561310 parameters=903ea500 inputs=c8a5f7a0 outputs=3e008306 effects=89d1b170 usage_notes=d194a6dc problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=8e7c8d5d selected=e902e47e authoritative_metric_id=ba94b040 delegates_to=140bedbf change_driver=59e094f3 -->
 
-> Chosen now: [Index kept by the person](#local-application-indexlive_index) (it leads the metric, 10 of 10 cases).
+> Chosen now: [Index kept by the person](#local-application-indexlive_index) (it is the one selected and it leads the metric, 10 of 10 cases).
 
 **Name**: Intent orientation
 

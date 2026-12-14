@@ -41,7 +41,7 @@
 
 <!-- esoi-base: name=56997757 description=5c1a7900 purpose=01a1af5b approach=80d4cb4e application_question=b7da00ac out_of_scope=0f0978bc measures_of_success=96cb9c7d milestones=26e6f0e3 knowledge=0f6e4a2e tags=5c7bc81a parameters=47cc8736 inputs=4220702f outputs=648e1ae4 effects=2da00977 usage_notes=12d417c7 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 delegates_to=af8b6932 change_driver=fdf9ba08 ideal_ids_limitations=77793832 -->
 
-> Chosen now: [Cases kept beside the implementation](#measurement-harnesscomponent-harness) (it is the one selected). The metric's leader is `live_harness`.
+> Chosen now: [Cases kept beside the implementation](#measurement-harnesscomponent-harness) (it is the one selected and it leads the metric, 29 of 29 cases).
 
 **Name**: Real measurement
 
@@ -120,7 +120,7 @@
 
 ### measurement-harness:component-harness
 
-<!-- esoi-base: solution_id=554efb0d name=1d0e6bc1 description=a9501745 advantages=c1356bb6 disadvantages=100b56ed artifacts=7cd552ad uses_solution_ids=c6cc2bd4 -->
+<!-- esoi-base: solution_id=554efb0d name=1d0e6bc1 description=a9501745 advantages=c1356bb6 disadvantages=100b56ed artifacts=1671e382 uses_solution_ids=c6cc2bd4 -->
 
 **Solution id**: [measurement-harness](#measurement-harness) (Real measurement)
 
@@ -135,6 +135,7 @@
 **Artifacts**:
 - [implementations/python/esoi/optimization/measurement_harness/interface.py::ComponentHarness](interface.py)
 - $ esoi run | measures one implementation on a solution's cases
+- $ esoi run measure_implementations --impl live_harness | measures this implementation on its solution's metric
 
 **Uses solution ids**:
 - [leaderboard](../leaderboard/RECORDS.md#leaderboard) (Cascading comparison)

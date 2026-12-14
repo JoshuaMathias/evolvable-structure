@@ -41,7 +41,7 @@
 
 <!-- esoi-base: name=821f9455 description=f4968360 purpose=8d65c1c5 approach=eebb3ed1 application_question=e14f04cf out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=73baaefc knowledge=3bb3daae parameters=9c311e53 inputs=be092d96 outputs=2fc74cab effects=b7c9d98b usage_notes=05cb41dd problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc delegates_to=9ef33d0f change_driver=59e094f3 ideal_ids_limitations=2a93fe08 -->
 
-> Chosen now: [Spreadsheet of the whole network](#review-trackertracker-and-sheet) (it is the one selected). The metric's leader is `live_tracker`.
+> Chosen now: [Spreadsheet of the whole network](#review-trackertracker-and-sheet) (it is the one selected and it leads the metric, 10 of 10 cases).
 
 **Name**: Review tracker
 
@@ -111,7 +111,7 @@
 
 ### review-tracker:tracker-and-sheet
 
-<!-- esoi-base: solution_id=c6305e42 name=4b3fb7fb description=2c2f110f advantages=213e6d62 disadvantages=9970910c artifacts=9d524439 -->
+<!-- esoi-base: solution_id=c6305e42 name=4b3fb7fb description=2c2f110f advantages=213e6d62 disadvantages=9970910c artifacts=61edb613 -->
 
 **Solution id**: [review-tracker](#review-tracker) (Review tracker)
 
@@ -127,6 +127,7 @@
 - [implementations/python/esoi/understanding/review_tracker/interface.py::TrackerAndSheet](interface.py)
 - $ esoi tracker build | generates the review tables
 - $ esoi sheet-sync | mirrors the tables to the spreadsheet and brings the reviewer's columns back
+- $ esoi run review_tracker --impl live_tracker | measures this implementation on its solution's metric
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 

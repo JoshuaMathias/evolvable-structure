@@ -8,7 +8,7 @@
 
 ### prob-intent-specs-not-found-for-new-input
 
-<!-- esoi-base: name=c4eca9b8 description=9e85d690 who_has_it=56c78987 significance=4fbe7d05 impediment=99b27987 constraints=02d89d14 workarounds=73019434 solution_ids=d96dea04 ideal_ids=66e0fcc4 parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=c4eca9b8 description=9e85d690 who_has_it=56c78987 significance=4fbe7d05 impediment=99b27987 constraints=02d89d14 workarounds=73019434 solution_ids=538a1b4d ideal_ids=66e0fcc4 parent_problem_ids=4013cee1 -->
 
 **Name**: Relevant specifications not found
 
@@ -26,6 +26,7 @@
 
 **Solution ids**:
 - [spec-search](#spec-search) (Specification search)
+- [word-ranking](word_ranking/RECORDS.md#word-ranking) (Word ranking)
 
 **Ideal ids**:
 - [ideal-right-spec-at-the-right-time](#ideal-right-spec-at-the-right-time) (Focused attention)
@@ -39,7 +40,7 @@
 
 ### ideal-right-spec-at-the-right-time
 
-<!-- esoi-base: name=2fc68ec1 principle=b81de378 state_description=9b12d412 hints_of_measurement=6e80b0f1 problem_ids=5ad31ec5 solution_ids=d96dea04 parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=2fc68ec1 principle=b81de378 state_description=9b12d412 hints_of_measurement=6e80b0f1 problem_ids=5ad31ec5 solution_ids=538a1b4d parent_ideal_ids=ade3d4a6 -->
 
 **Name**: Focused attention
 
@@ -54,6 +55,7 @@
 
 **Solution ids**:
 - [spec-search](#spec-search) (Specification search)
+- [word-ranking](word_ranking/RECORDS.md#word-ranking) (Word ranking)
 
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../RECORDS.md#ideal-explicit-intent) (Understood intent)
@@ -62,9 +64,9 @@
 
 ### spec-search
 
-<!-- esoi-base: name=0876747c description=b4a396bc purpose=32b4bdc0 approach=be1b6bca application_question=76908253 out_of_scope=a6f30068 measures_of_success=35afffcb milestones=afc2a554 knowledge=8b6d59cc parameters=32cd6c9d inputs=7a8e6499 outputs=4a681e34 effects=903ea500 usage_notes=f5f1da72 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=51e1ad24 interface_name=24193290 implementations=bec26247 selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=140bedbf change_driver=59e094f3 metric_ids_limitations=70f2cf6b -->
+<!-- esoi-base: name=0876747c description=b4a396bc purpose=32b4bdc0 approach=be1b6bca application_question=76908253 out_of_scope=a6f30068 measures_of_success=35afffcb milestones=15625164 knowledge=e6d222e1 parameters=32cd6c9d inputs=7a8e6499 outputs=4a681e34 effects=903ea500 usage_notes=f5f1da72 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=990bacb9 selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=140bedbf change_driver=59e094f3 -->
 
-> Chosen now: [Staged search with a confidence gate](#spec-searchlexical-vector-gated) (it is the one selected). The metric's leader is `gated`.
+> Chosen now: [Staged search with a confidence gate](#spec-searchlexical-vector-gated) (it is the one selected and it leads the metric, 6 of 6 cases).
 
 **Name**: Specification search
 
@@ -82,13 +84,11 @@
 
 **Milestones**:
 1. Tier 2 of Search relevance passes: every labelled task over this library's own specifications returns what it concerns, and nothing where it concerns nothing, with no judgement of meaning supplied. [met: 2026-11-06]
-2. Tier 4 passes: for all of 30 real tasks worded by those who don't know the specifications, with an intent's own judgement of meaning supplied, more of the specifications bearing on each task are returned than by weighted words alone, the best available baseline.
+2. Tier 4 passes: for all of 30 real tasks worded by those who don't know the specifications, with an intent's own judgement of meaning supplied, more of the specifications bearing on each task are returned than by words alone, the best available baseline.
 3. The final tier: all of 7 people, each searching for five tasks from their own work on their own intents, indicate that what bears on each task reached them, and any miss has improved the search and been re-evaluated on the same person if available.
-4. The ranking by words that the staged search begins from is specified as a solution of its own within that implementation, which becomes a sub-intent, with Candidate recall as its authoritative metric choosing between weighted words and the plain overlap of words.
 
 **Knowledge**:
 - Fusing rankings by the rank each gives outperforms each ranking alone and needs no tuning, so the rankings of different stages are combined by rank. *(evidence; Reciprocal rank fusion: Cormack, Clarke and Buettcher, SIGIR 2009)* <!-- k-spec-search-1 -->
-- A word that is rare across documents identifies a document better than a common one, and a word in a title better than one in the body, so words are weighted by rarity and by the field they appear in. *(theory; Sparck Jones, A Statistical Interpretation of Term Specificity, 1972; Robertson, Zaragoza and Taylor, Simple BM25 Extension to Multiple Weighted Fields, 2004)* <!-- k-spec-search-2 -->
 - Showing a little first and more on request keeps attention on what matters, so a specification can be read in brief before it is read in full. *(perspective; Progressive disclosure: Nielsen, Nielsen Norman Group, 2006)* <!-- k-spec-search-3 -->
 - Calling a costly judge only when a cheap one is unsure keeps most of the quality at a fraction of the cost, so judgement of meaning is spent only on tasks the cheaper stages leave in doubt. *(evidence; Model cascades: Chen, Zaharia and Zou, FrugalGPT, 2023)* <!-- k-spec-search-4 -->
 - A specification's meaning depends on the specifications it connects to, so whatever is found brings its connections. *(assumption; Chosen by the author; the specification templates in the skill, each of which names what it connects to)* <!-- k-spec-search-5 -->
@@ -113,15 +113,12 @@
 
 **Metric ids**:
 - [metric-spec-search](#metric-spec-search) (Search relevance)
-- [metric-spec-index-recall](#metric-spec-index-recall) (Candidate recall)
-  - **Limitations**: It judges only the ranking by words from which a search proposes its candidates, so it informs the choice of that ranking and never selects the implementation of the whole search.
 
 **Interface name**: search
 
 **Implementations**:
 - [lexical-vector-gated](#spec-searchlexical-vector-gated) (Staged search with a confidence gate)
-- [weighted-tfidf](#spec-searchweighted-tfidf) (Weighted words)
-- [term-overlap](#spec-searchterm-overlap) (Plain overlap of words)
+- [weighted-tfidf](#spec-searchweighted-tfidf) (Words alone)
 
 **Selected**: [lexical-vector-gated](#spec-searchlexical-vector-gated) (Staged search with a confidence gate)
 
@@ -140,13 +137,13 @@
 
 ### spec-search:lexical-vector-gated
 
-<!-- esoi-base: solution_id=d96dea04 name=6d727924 description=cd44e281 advantages=ef21b9c2 disadvantages=9f91e77d artifacts=fbe98df7 -->
+<!-- esoi-base: solution_id=d96dea04 name=6d727924 description=54f3857d advantages=ef21b9c2 disadvantages=9f91e77d artifacts=dbc47b12 uses_solution_ids=0a1344c5 -->
 
 **Solution id**: [spec-search](#spec-search) (Specification search)
 
 **Name**: Staged search with a confidence gate
 
-**Description**: Relevance is found in stages of rising cost. Specifications are first ranked by the words they share with the task, a word counting more the rarer it is and more in a name than in the body, and that ranking is fused with a ranking by meaning when the intent supplies one. A gate then reads how strongly, and how alike, the two rankings point: a clear result or an empty one is returned at once, and any other is put once to a judge the intent supplies, over the best few candidates. Each specification returned brings the specifications it connects to. When no ranking by meaning or judge is supplied, or either fails, the ranking by words is the answer.
+**Description**: Relevance is found in stages of rising cost. Specifications are first ranked by the words they share with the task, as Word ranking proposes them, and that ranking is fused with a ranking by meaning when the intent supplies one. A gate then reads how strongly, and how alike, the two rankings point: a clear result or an empty one is returned at once, and any other is put once to a judge the intent supplies, over the best few candidates. Each specification returned brings the specifications it connects to. When no ranking by meaning or judge is supplied, or either fails, the ranking by words is the answer.
 
 **Advantages**: Most tasks are answered at no cost, since judgement is spent only where the cheaper stages leave doubt and never more than once for a task. Because the ranking by meaning and the judge are supplied by the intent that uses it, the same search serves any intent and holds no model of its own. It can answer that nothing bears on a task.
 
@@ -155,78 +152,37 @@
 **Artifacts**:
 - [implementations/python/esoi/understanding/spec_search/spec_search.py](spec_search.py)
 - [docs/how-to/search-specs-and-items.md](../../../../../docs/how-to/search-specs-and-items.md) | how an intent supplies its own ranking by meaning and judge
+- $ esoi run spec_search --impl gated | measures this implementation on its solution's metric
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids**:
+- [word-ranking](word_ranking/RECORDS.md#word-ranking) (Word ranking)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### spec-search:weighted-tfidf
 
-<!-- esoi-base: solution_id=d96dea04 name=ab152d06 description=64b6add0 advantages=1b1f78f1 disadvantages=3256a3df artifacts=f49cde84 -->
+<!-- esoi-base: solution_id=d96dea04 name=ddf08278 description=a6be48ab advantages=aeeae0fb disadvantages=718a2295 artifacts=7c35181f uses_solution_ids=0a1344c5 -->
 
 **Solution id**: [spec-search](#spec-search) (Specification search)
 
-**Name**: Weighted words
+**Name**: Words alone
 
-**Description**: The ranking by words is the whole search: a word counts more the rarer it is across all specifications, and more in a name than in a summary, and in a summary than in the body. The first few specifications are returned, and each can bring those it connects to.
+**Description**: The ranking by words is the whole search: the first few specifications that Word ranking proposes are returned, each with those it connects to, and no judgement of meaning is made.
 
-**Advantages**: The rare word that identifies a specification outweighs the common words of a long one. Because it calls no AI, it costs nothing, answers at once and gives the same answer every time.
+**Advantages**: Because it calls no AI, it costs nothing, answers at once and gives the same answer every time.
 
-**Disadvantages**: A task worded differently from the specifications it concerns finds nothing, and a weak match can't be told from a task that nothing bears on. The weight of each field is chosen, not learned from use.
-
-**Artifacts**:
-- [implementations/python/esoi/understanding/spec_search/spec_index.py](spec_index.py)
-- $ esoi spec find TEXT | finds by weighted words alone
-- $ esoi spec show ID --tier N | reads one specification at the depth asked
-- [implementations/python/esoi/understanding/spec_search/spec_search.py::lexical_only](spec_search.py) | the same ranking through the entry the staged search uses, measured as the baseline of Search relevance
-
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
-
-### spec-search:term-overlap
-
-<!-- esoi-base: solution_id=d96dea04 name=aa376435 description=2daa015b advantages=43a355f2 disadvantages=e80981ee artifacts=72c7a12c -->
-
-**Solution id**: [spec-search](#spec-search) (Specification search)
-
-**Name**: Plain overlap of words
-
-**Description**: Specifications are ranked by the count of words they share with a task, every word and every field counting the same.
-
-**Advantages**: Nothing is simpler to build or to explain.
-
-**Disadvantages**: The common words of a long specification outweigh the rare word that identifies a short one.
+**Disadvantages**: A task worded differently from the specifications it concerns finds nothing, and a weak match can't be told from a task that nothing bears on.
 
 **Artifacts**:
-- [implementations/python/esoi/understanding/spec_search/spec_index.py](spec_index.py)
+- [implementations/python/esoi/understanding/spec_search/spec_search.py::lexical_only](spec_search.py) | measured as the baseline of Search relevance
+- $ esoi run spec_search --impl lexical_only | measures this implementation on its solution's metric
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+**Uses solution ids**:
+- [word-ranking](word_ranking/RECORDS.md#word-ranking) (Word ranking)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ## Metrics
-
-### metric-spec-index-recall
-
-<!-- esoi-base: name=e1b098ca purpose=7e5227e3 record=1532b010 limitations=b8e41bb7 solution_ids=d96dea04 command=7c4b6a52 parent_metric_ids=19500e18 run_policy_ids=a8083038 -->
-
-**Name**: Candidate recall
-
-**Purpose**: Ensures the specifications a task concerns are among the first few a search proposes before any judgement of meaning, and that scanning every specification in brief stays a small fraction of reading them all in full.
-
-**Record**: The share of cases passed: a labelled task passes when every specification it concerns is among the first few ranked, and the scan passes when one line for each specification, all taken together, is under a set fraction of the size of every specification in full.
-
-**Limitations**: A task that shares no words with the specification it concerns is expected to be missed. The tasks are labelled over this library's own specifications, so the result may not hold for specifications written in another vocabulary.
-
-**Solution ids**:
-- [spec-search](#spec-search) (Specification search)
-
-**Command**: esoi run spec_index --impl weighted_tfidf; esoi run spec_index --impl term_overlap
-
-**Parent metric ids**:
-- [metric-spec-search](#metric-spec-search) (Search relevance)
-
-**Run policy ids**:
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/RECORDS.md#when-metrics-are-run) (Measurement policy)
-
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
-
-> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration.
 
 ### metric-spec-search
 

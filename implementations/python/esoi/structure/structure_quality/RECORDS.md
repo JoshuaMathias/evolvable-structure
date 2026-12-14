@@ -62,9 +62,9 @@
 
 ### structure-quality
 
-<!-- esoi-base: name=90bd693f description=aee0a280 purpose=9f5d6ccb approach=903f3e5d application_question=b27ffb6f out_of_scope=d1234aeb measures_of_success=78967d9b milestones=fb56ceaa knowledge=77d209aa tags=f1cb5154 parameters=a6be9b2f inputs=d9146690 outputs=5d7e867f effects=4c76cd79 usage_notes=0c929e85 problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=624bf955 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 delegates_to=a5ee610b -->
+<!-- esoi-base: name=90bd693f description=aee0a280 purpose=9f5d6ccb approach=903f3e5d application_question=b27ffb6f out_of_scope=d1234aeb measures_of_success=78967d9b milestones=fb56ceaa knowledge=77d209aa tags=f1cb5154 parameters=a6be9b2f inputs=d9146690 outputs=5d7e867f effects=4c76cd79 usage_notes=0c929e85 problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=72b3ed85 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 delegates_to=a5ee610b -->
 
-> Chosen now: [Balanced read-only scorer](#structure-qualitybalanced_static) (it leads the metric, 49 of 49 cases).
+> Chosen now: [Balanced read-only scorer](#structure-qualitybalanced_static) (it is the one selected and it leads the metric, 49 of 49 cases).
 
 **Name**: Division quality
 
@@ -117,6 +117,7 @@
 
 **Metric ids**:
 - [metric-structure-quality-agreement](#metric-structure-quality-agreement) (Division quality agreement)
+- [metric-solution-consideration-fit](../../understanding/solution_consideration/RECORDS.md#metric-solution-consideration-fit) (Metric fit)
 
 **Interface name**: StructureQualityAssessing
 
@@ -254,36 +255,3 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
 > Not filled in (add a line such as `**Measures metric ids**: text` to fill one): Measures metric ids.
-
-### metric-structure-quality-agreement-fit
-
-<!-- esoi-base: name=ddf11a99 purpose=b04f63af record=2566132e limitations=30191e14 cascading_conditionals=2f544929 expiration=dc7d225a solution_ids=528efada parent_metric_ids=d7e91467 measures_metric_ids=624bf955 cascading_conditionals_instruction=2dd468e1 cascading_conditionals_pass=adf7a1b5 cascading_conditionals_when=a2ad6df4 -->
-
-**Name**: Fit of division quality agreement
-
-**Purpose**: Ensures the metric Division quality agreement measures what its solution exists to achieve, as the intent owner judges it.
-
-**Record**: The level the intent owner gives the metric on one question of validity: whether it covers the whole of what its solution is for, resists being satisfied without the solution improving, and has been run on cases like those the solution meets.
-
-**Limitations**: It is one judgement at one time, and judges the metric's design without running it on cases.
-
-**Cascading conditionals**:
-- idea [kind=idea | scale=metric-fit | tier=1]
-  - **Instruction**: The intent owner, or an AI acting as them whom a person can override, reads the metric's specification, its tiers and the status of its runs, and gives one of four levels with a reason: it measures something other than what its solution needs, or can be satisfied without the job done; it measures part of what the solution needs; it measures the whole by design, with no run yet on cases like those the solution meets; or it measures the whole, and runs on such cases show it.
-  - **Pass**: The third level or the fourth.
-  - **When**: When the metric is defined, and again when its specification changes.
-
-**Expiration**: A rating expires when the language of the metric it rates is changed.
-
-**Solution ids**:
-- [structure-quality](#structure-quality) (Division quality)
-
-**Parent metric ids**:
-- [metric-specification-quality](../../understanding/specification_writing/RECORDS.md#metric-specification-quality) (Specification quality)
-
-**Measures metric ids**:
-- [metric-structure-quality-agreement](#metric-structure-quality-agreement) (Division quality agreement)
-
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
-
-> Not filled in (add a line such as `**Command**: text` to fill one): Command, Run policy ids.

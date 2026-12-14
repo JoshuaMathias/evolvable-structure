@@ -64,7 +64,7 @@
 
 <!-- esoi-base: name=d3f55922 description=d37a0800 purpose=b3af8ac7 approach=d38f6574 application_question=58055d30 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=1aef5373 knowledge=29e9f93f parameters=5d4eebd8 inputs=9a955cec outputs=ca6172df effects=5036784d usage_notes=bec97e74 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=5b01a54b -->
 
-> Chosen now: [Generated public copy](#skill-distributiongenerated-public-copy) (it is the one selected). The metric's leader is `live_skill`.
+> Chosen now: [Generated public copy](#skill-distributiongenerated-public-copy) (it is the one selected and it leads the metric, 26 of 26 cases).
 
 **Name**: Guidance distribution
 
@@ -132,7 +132,7 @@
 
 ### skill-distribution:generated-public-copy
 
-<!-- esoi-base: solution_id=d1dcadf0 name=ec58db50 description=5e7ab036 advantages=e838952f disadvantages=7c54c022 artifacts=8394157f -->
+<!-- esoi-base: solution_id=d1dcadf0 name=ec58db50 description=5e7ab036 advantages=e838952f disadvantages=7c54c022 artifacts=8281c718 -->
 
 **Solution id**: [skill-distribution](#skill-distribution) (Guidance distribution)
 
@@ -149,6 +149,7 @@
 - $ esoi skill sync | generates the shared copies from the source
 - $ esoi skill check | verifies that each copy is current and holds nothing private
 - $ esoi skill install | gives the guidance to a person or a project in one step
+- $ esoi run sync_the_skill --impl live_skill | measures this implementation on its solution's metric
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 

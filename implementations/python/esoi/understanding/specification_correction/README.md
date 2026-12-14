@@ -11,7 +11,7 @@ Part of [ESOI library's understanding tools](../README.md)
 - Out of scope: Deciding what a specification should say, or whether a correction improves it.
 - Delegates to: intent-registry, specification-writing
 - Entry call: `esoi.run("specification-correction", '.')`
-- Selected implementation: Editable page, and change by id (`records_page`)
+- Selected implementation: Field-by-field correction (`records_page`)
 - Metric: Specification editability
 - Implemented by: [`implementations/python/esoi/understanding/review_tracker/field_merge.py`](../review_tracker/field_merge.py), [`implementations/python/esoi/understanding/specification_correction/interface.py`](interface.py), [`implementations/python/esoi/understanding/specification_correction/record_page.py`](record_page.py), [`implementations/python/esoi/understanding/specification_correction/record_page_chosen.py`](record_page_chosen.py), [`implementations/python/esoi/understanding/specification_correction/record_page_commands.py`](record_page_commands.py), [`implementations/python/esoi/understanding/specification_correction/record_page_parse.py`](record_page_parse.py), [`implementations/python/esoi/understanding/specification_correction/record_page_sync.py`](record_page_sync.py)
 
@@ -26,7 +26,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Editable page, and change by id | `specification-correction:records_page` | Each folder that holds specifications gets one page on which every specification is a section named by its id, with its fields in the order of the specification template and every connection a link to the section it names. Fields left empty are visible, so what is missing can be seen and filled. A person edits a field on the page where they read it, and applying the page writes the edit into the specification. Each field is compared with the text the page was generated from, which tells a person's edit, a change made elsewhere and a conflict between the two apart, so neither overwrites the other. A new section becomes a new specification. Where no page is open, one field of a specification is changed by naming its id alone, and an unknown field is refused with the valid ones named. Both ways mark who made the change and verify the specification at once after it. | [`interface.py`](interface.py) | selected |
+| Field-by-field correction | `specification-correction:records_page` | Each folder that holds specifications gets one page on which every specification is a section named by its id, with its fields in the order of the specification template and every connection a link to the section it names. Fields left empty are visible, so what is missing can be seen and filled. A person edits a field on the page where they read it, and applying the page writes the edit into the specification. Each field is compared with the text the page was generated from, which tells a person's edit, a change made elsewhere and a conflict between the two apart, so neither overwrites the other. A new section becomes a new specification. Where no page is open, one field of a specification is changed by naming its id alone, and an unknown field is refused with the valid ones named. Both ways mark who made the change and verify the specification at once after it. | [`interface.py`](interface.py) | selected |
 
 ## Metrics
 

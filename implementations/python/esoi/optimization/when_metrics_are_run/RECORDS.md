@@ -66,7 +66,7 @@
 
 <!-- esoi-base: name=a84a5bd7 description=fc01a3c1 purpose=7c8e34ed approach=ca35ddc2 application_question=f4b4a6a6 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=bf44eae8 knowledge=5aaf0473 tags=5c7bc81a parameters=11e0d410 inputs=063bcb03 outputs=cadd2456 effects=3b8ff621 usage_notes=9bce9457 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=c69deb85 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 -->
 
-> Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected). The metric's leader is `live_checker`.
+> Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 16 of 16 cases).
 
 **Name**: Measurement policy
 
@@ -142,7 +142,7 @@
 - [metric-readme-fidelity](../../understanding/readable_records/RECORDS.md#metric-readme-fidelity) (Page fidelity)
 - [metric-promotion-correctness](../promote_the_winner/RECORDS.md#metric-promotion-correctness) (Promotion soundness)
 - [metric-check-dependability](../../structure/structure_check/RECORDS.md#metric-check-dependability) (Verification time)
-- [metric-spec-index-recall](../../understanding/spec_search/RECORDS.md#metric-spec-index-recall) (Candidate recall)
+- [metric-spec-index-recall](../../understanding/spec_search/word_ranking/RECORDS.md#metric-spec-index-recall) (Candidate recall)
 - [metric-assemble-by-name](../../runtime/assemble_by_name/RECORDS.md#metric-assemble-by-name) (Assembly soundness)
 - [metric-keep-metric-record](../keep_metric_record/RECORDS.md#metric-keep-metric-record) (Improvement accounting)
 - [metric-spec-search](../../understanding/spec_search/RECORDS.md#metric-spec-search) (Search relevance)
@@ -172,7 +172,7 @@
 
 ### when-metrics-are-run:on-a-decision
 
-<!-- esoi-base: solution_id=a8083038 name=f5b5d185 description=9fef98bf advantages=08608bf8 disadvantages=e6b1b2c1 artifacts=04711c6f uses_solution_ids=40b1c9e1 -->
+<!-- esoi-base: solution_id=a8083038 name=f5b5d185 description=9fef98bf advantages=08608bf8 disadvantages=e6b1b2c1 artifacts=a4ffa314 uses_solution_ids=40b1c9e1 -->
 
 **Solution id**: [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)
 
@@ -187,6 +187,7 @@
 **Artifacts**:
 - [implementations/python/esoi/optimization/when_metrics_are_run/interface.py::OnADecision](interface.py)
 - $ esoi run --stale --plan | lists the results that no longer describe their implementation
+- $ esoi run know_stale_results --impl live_checker | measures this implementation on its solution's metric
 
 **Uses solution ids**:
 - [know-what-a-result-measures](know_what_a_result_measures/RECORDS.md#know-what-a-result-measures) (Result currency)

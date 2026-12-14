@@ -1,19 +1,23 @@
 """The generated line of a solution on a records page: the implementation chosen now, as a link to that implementation's record.
 
-The implementation chosen now is the one the solution's metric ranks first in the results log when that name is one of the solution's own
-implementation records, else the one its ``selected`` cell names. When that implementation is a sub-intent the link goes to the sub-intent's
+The implementation chosen now is the one the solution's ``selected`` cell names (the one that runs); a solution with none selected shows
+the one its metric ranks first in the results log. The line also says when the chosen one leads the metric, and names the leader when
+another implementation does. A measured arm is an implementation when its name is an implementation's key (dashes and underscores alike) or
+when an implementation lists the arm's run command (``$ esoi run COMPONENT --impl ARM``) in its artifacts; an arm that is neither (a
+reference arm kept to test the metric) is no implementation and is not named. When that implementation is a sub-intent the link goes to the sub-intent's
 section. A solution with neither says so plainly. The line starts with ``>``, so reading a page back never takes it for an edit, and it is
 regenerated with the page, so the staleness check covers it. Standard library only.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 from pathlib import Path
 from typing import Dict, List, Optional
 
 from esoi.optimization.leaderboard import ranking, results_log
 from esoi.structure.intent_registry.config import Config
-from esoi.structure.intent_registry.registry import Registry, harness_arms
+from esoi.structure.intent_registry.registry import Registry, first_arm, harness_arms
 from esoi.understanding.specification_correction import record_page as rp
 
 
@@ -32,18 +36,34 @@ class Chosen:
     solution: str
     chosen: str = ""              # the implementation key
     why: str = ""
-    leader: str = ""              # the metric's leader when it is not one of the solution's implementations
+    leader: str = ""              # the implementation key of the metric's leader when it is not the chosen one
+
+    def shown(self, index: rp.Index, folder: Path, key: str) -> str:
+        """An implementation as a link to its section by its name, or its key in code marks when the page index does not hold it."""
+        target = index.target(folder, f"{self.solution}:{key}") or index.target(folder, key)
+        name = index.names.get(f"{self.solution}:{key}") or index.names.get(key) or key
+        return f"[{name}]({target})" if target else f"`{key}`"
 
     def line(self, index: rp.Index, page_folder: Optional[Path] = None) -> str:
         """The blockquote line, its links written for a page in ``page_folder`` (default: the folder that holds the solution)."""
         folder = page_folder or self.source
-        note = f" The metric's leader is `{self.leader}`." if self.leader else ""
+        note = f" The metric's leader is {self.shown(index, folder, self.leader)}." if self.leader else ""
         if not self.chosen:
             return "> No implementation is selected yet." + note
-        target = index.target(folder, f"{self.solution}:{self.chosen}") or index.target(folder, self.chosen)
-        name = index.names.get(f"{self.solution}:{self.chosen}") or index.names.get(self.chosen) or self.chosen
-        shown = f"[{name}]({target})" if target else f"`{self.chosen}`"
-        return f"> Chosen now: {shown} ({self.why})." + note
+        return f"> Chosen now: {self.shown(index, folder, self.chosen)} ({self.why})." + note
+
+
+def implementation_of_arm(implementations: List[dict], sid: str, component: str, arm: str) -> str:
+    """The key of the implementation of ``sid`` that the measured arm ``arm`` of ``component`` is, or empty when it is none: the key equals
+    the arm's name (dashes and underscores alike), or the implementation lists the arm's run command in its artifacts."""
+    def same(text: str) -> str:
+        return text.strip().lower().replace("-", "_")
+    command = re.compile(rf"esoi run {re.escape(component)} --impl {re.escape(arm)}(?![\w-])")
+    own = [(i.get("implementation_id", "").partition(":")[2], i) for i in implementations if i.get("solution_id") == sid]
+    for key, row in own:
+        if same(key) == same(arm):
+            return key
+    return next((key for key, row in own if command.search(row.get("artifacts", ""))), "")
 
 
 def chosen_lines(config: Config, registry: Registry, index: rp.Index, pages: List[rp.PageData], results=None) -> Dict[str, Chosen]:
@@ -55,12 +75,14 @@ def chosen_lines(config: Config, registry: Registry, index: rp.Index, pages: Lis
         sid = row.get("solution_id", "")
         if sid not in folder_of:
             continue
-        keys = [i.get("implementation_id", "").partition(":")[2] for i in registry.implementations if i.get("solution_id") == sid]
         top = leader_of(config, results, row.get("metric_command", ""))
-        selected = (row.get("selected") or "").strip()
-        by_metric = top["impl"] if top and top.get("impl") in keys else ""
-        if by_metric:
-            out[sid] = Chosen(folder_of[sid], sid, by_metric, f"it leads the metric, {top.get('passed', '?')} of {top.get('cases', '?')} cases")
+        component = first_arm(config, row.get("metric_command", ""))[0]
+        selected = (row.get("selected") or "").strip().partition(":")[2] or (row.get("selected") or "").strip()
+        by_metric = implementation_of_arm(registry.implementations, sid, component, top["impl"]) if top else ""
+        leads = f"it leads the metric, {top.get('passed', '?')} of {top.get('cases', '?')} cases" if top else ""
+        if selected:
+            out[sid] = Chosen(folder_of[sid], sid, selected, f"it is the one selected and {leads}" if by_metric == selected else "it is the one selected",
+                              by_metric if by_metric != selected else "")
         else:
-            out[sid] = Chosen(folder_of[sid], sid, selected, "it is the one selected", top["impl"] if top else "")
+            out[sid] = Chosen(folder_of[sid], sid, by_metric, leads)
     return out

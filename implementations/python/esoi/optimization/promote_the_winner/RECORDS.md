@@ -43,7 +43,7 @@
 
 <!-- esoi-base: name=372f3c68 description=3a007725 purpose=ae927d59 approach=9c8bb915 application_question=a44e3701 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=386480c6 knowledge=3c1b7d97 tags=51a91ab8 parameters=ee916ef7 inputs=4ef7c784 outputs=3dabbee7 effects=98412c01 usage_notes=e9864157 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 delegates_to=fa28d557 change_driver=fdf9ba08 ideal_ids_limitations=c5cc3798 -->
 
-> Chosen now: [Promotion written into the specification](#promote-the-winnermargin-promotion) (it is the one selected). The metric's leader is `live_promote`.
+> Chosen now: [Promotion written into the specification](#promote-the-winnermargin-promotion) (it is the one selected and it leads the metric, 17 of 17 cases).
 
 **Name**: Automatic promotion
 
@@ -117,7 +117,7 @@
 
 ### promote-the-winner:margin-promotion
 
-<!-- esoi-base: solution_id=541c80e4 name=e3b814ed description=4289b997 advantages=eb6d89e2 disadvantages=4ec8d60e artifacts=9684f410 uses_solution_ids=7c8f8546 -->
+<!-- esoi-base: solution_id=541c80e4 name=e3b814ed description=4289b997 advantages=eb6d89e2 disadvantages=4ec8d60e artifacts=0f7a1080 uses_solution_ids=7c8f8546 -->
 
 **Solution id**: [promote-the-winner](#promote-the-winner) (Automatic promotion)
 
@@ -132,6 +132,7 @@
 **Artifacts**:
 - [implementations/python/esoi/optimization/promote_the_winner/interface.py::MarginPromotion](interface.py)
 - $ esoi select --promote | shows or applies the change for each solution
+- $ esoi run promote_the_winner --impl live_promote | measures this implementation on its solution's metric
 
 **Uses solution ids**:
 - [leaderboard](../leaderboard/RECORDS.md#leaderboard) (Cascading comparison)

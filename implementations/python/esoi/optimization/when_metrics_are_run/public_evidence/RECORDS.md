@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=9a142ae4 description=573bb449 purpose=cdf66901 approach=a9afe31d application_question=0a3f79ef out_of_scope=7bec5b92 measures_of_success=adbff35a milestones=83c11180 knowledge=cd30c80d tags=5c7bc81a parameters=3cfca31a inputs=b1ce1fa0 outputs=919b67de effects=e0da2910 usage_notes=fb24101b problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=c9c50b9d selected=a20f6f94 authoritative_metric_id=06a0ddb1 delegates_to=6a86dd61 change_driver=fdf9ba08 ideal_ids_limitations=e4c305d0 -->
 
-> Chosen now: [Grades by visible weights](#public-evidencegraded) (it leads the metric, 11 of 11 cases).
+> Chosen now: [Grades by visible weights](#public-evidencegraded) (it is the one selected and it leads the metric, 11 of 11 cases).
 
 **Name**: Public evidence
 

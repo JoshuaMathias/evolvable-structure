@@ -12,7 +12,7 @@ Part of [ESOI library's structure tools](../README.md)
 - Delegates to: structure-check
 - Entry call: `esoi.run("structure-quality", 'docs')`
 - Selected implementation: Balanced read-only scorer (`balanced_static`)
-- Metric: Division quality agreement
+- Metric: Division quality agreement, Metric fit
 - Implemented by: [`implementations/python/esoi/structure/structure_check/rules/structure_quality_rules.py`](../structure_check/rules/structure_quality_rules.py), [`implementations/python/esoi/structure/structure_quality/adopted.py`](adopted.py), [`implementations/python/esoi/structure/structure_quality/assess.py`](assess.py), [`implementations/python/esoi/structure/structure_quality/balance.py`](balance.py), [`implementations/python/esoi/structure/structure_quality/behavior.py`](behavior.py), [`implementations/python/esoi/structure/structure_quality/cochange.py`](cochange.py), [`implementations/python/esoi/structure/structure_quality/compare.py`](compare.py), [`implementations/python/esoi/structure/structure_quality/complexity.py`](complexity.py) and 24 more
 
 ### Top implementations of Division quality
@@ -36,7 +36,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Metrics
 
 - Division quality agreement (`metric-structure-quality-agreement`): Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another. (leader `balanced_static`, 49 of 49 cases)
-- Fit of division quality agreement (`metric-structure-quality-agreement-fit`): Ensures the metric Division quality agreement measures what its solution exists to achieve, as the intent owner judges it.
 
 ## Problems
 

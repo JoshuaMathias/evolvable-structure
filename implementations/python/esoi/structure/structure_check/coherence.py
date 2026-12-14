@@ -155,17 +155,33 @@ def host_of(h: Hierarchy, intent) -> Tuple[str, Set[str]]:
 
 def through_sub_intents(h: Hierarchy, found: list) -> Dict[str, Dict[Tuple[str, str], str]]:
     """``{intent id: {(solution, sibling): sub-intent id}}``: the connections between two solutions of one intent that run through a
-    sub-intent, where a solution of the sub-intent (or of one below it) uses a sibling of the solution the sub-intent implements."""
+    sub-intent, where a solution of the sub-intent (or of one below it) uses a sibling of the solution the sub-intent implements, or a
+    solution that lies in the sub-intent of such a sibling (the connection between two containers that their parts make)."""
     host = {intent.intent_id: host_of(h, intent)[0] for intent in found}
+
+    def solution_in(intent_id: str, target: str) -> str:
+        """The solution of ``intent_id`` that ``target`` is or lies under (through the sub-intents that implement it), or empty."""
+        level, seen = h.home.get(target, ""), set()
+        while level != intent_id and host.get(level) and level not in seen:
+            seen.add(level)
+            target = host[level]
+            level = h.home.get(target, "")
+        return target if level == intent_id else ""
+
     out: Dict[str, Dict[Tuple[str, str], str]] = defaultdict(dict)
     for sid, used in h.uses.items():
         level = h.home.get(sid, "")
+        for target in used:   # a solution that itself uses a part lying in the sub-intent of a sibling
+            sibling = solution_in(level, target) if h.home.get(target, "") != level else ""
+            if sibling and sibling != sid:
+                out[level].setdefault((sid, sibling), h.home.get(target, ""))
         while host.get(level):
             parent_solution = host[level]
             parent_intent = h.home.get(parent_solution, "")
             for target in used:
-                if target != parent_solution and h.home.get(target) == parent_intent:
-                    out[parent_intent].setdefault((parent_solution, target), level)
+                sibling = solution_in(parent_intent, target)
+                if sibling and sibling != parent_solution:
+                    out[parent_intent].setdefault((parent_solution, sibling), level)
             level = parent_intent
     return out
 

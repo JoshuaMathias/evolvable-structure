@@ -200,15 +200,14 @@ def views_from_index(index: Mapping[str, Any], tag_table: Optional[TagTable] = N
 
 def lexical_scored(views: Sequence[View], text: str, k: int, kinds: Optional[Sequence[str]] = None) -> List[Tuple[str, float]]:
     """``(key, score)`` of the ``k`` views of the wanted kinds that best match the request: field-weighted TF-IDF with the
-    document frequencies taken from ``views`` themselves, the formula of ``spec_index.weighted_tfidf``."""
+    document frequencies taken from ``views`` themselves, ranked by the implementation Word ranking has selected
+    (``spec_index.rank_by_words``)."""
     df: Counter = Counter()
     for v in views:
         df.update(v.terms.keys())
-    n = len(views)
-    index = {"entries": [{"id": v.key, "kind": v.kind, "terms": v.terms} for v in views
-                         if kinds is None or v.kind in kinds]}
-    hits = spec_index.ranked(index, text, lambda t: math.log((n + 1) / (df.get(t, 0) + 1)) + 1.0)
-    return [(h["id"], h["score"]) for h in hits[:k]]
+    index = {"n": len(views), "df": df, "entries": [{"id": v.key, "kind": v.kind, "terms": v.terms} for v in views
+                                                    if kinds is None or v.kind in kinds]}
+    return [(h["id"], h["score"]) for h in spec_index.rank_by_words(index, text, k)]
 
 
 def semantic_scored(vector_search: Optional[VectorSearch], text: str, k: int, kind_of: Mapping[str, str],
@@ -496,6 +495,7 @@ def gated(task: str, views: Sequence[View], *, judge: Optional[Judge] = None, ve
     return judge_gated(result, stage, cap or unjudged_top, gate_decision(lexical, semantic, gate), gate, (lexical, semantic))
 
 
+@implementation("spec-search", "weighted-tfidf")
 def lexical_only(task: str, views: Sequence[View], *, judge: Optional[Judge] = None, vector_search: Optional[VectorSearch] = None,
                  strategy: str = "lexical", k_lexical: int = 15, k_vector: int = 15, max_ranked: Optional[int] = None,
                  expand: int = 1, ranked_kinds: Optional[Sequence[str]] = None, link_kinds: Optional[Sequence[str]] = None,
@@ -503,7 +503,7 @@ def lexical_only(task: str, views: Sequence[View], *, judge: Optional[Judge] = N
                  gate: Gate = Gate(), batch_size: int = 10, max_workers: int = 4, unjudged_top: int = 3,
                  lexical_top: int = 3, line_text: Optional[int] = LINE_TEXT) -> Selection:
     """The baseline: the lexical top three, no vector search and no judge. Free and instant; shows what the rest adds. It is ``gated``
-    with ``strategy="lexical"``, a setting and not an implementation of its own: its design is the ``weighted-tfidf`` implementation."""
+    with ``strategy="lexical"``: the whole search is then the ranking by words (the ``weighted-tfidf`` implementation of Specification search)."""
     return gated(task, views, strategy="lexical", k_lexical=k_lexical, max_ranked=max_ranked, expand=expand,
                  ranked_kinds=ranked_kinds, link_kinds=link_kinds, lexical_top=lexical_top)
 

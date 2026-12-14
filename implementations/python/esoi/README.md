@@ -123,7 +123,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - [Review tracker](understanding/review_tracker/README.md) (solution with implementations): Bring the whole of an intent and its latest results before its owner for review.
 - [Solution consideration](understanding/solution_consideration/README.md) (solution with implementations): Inform every judgement about a solution with what that solution has already learned.
 - [Solution relevance](understanding/solution_relevance/README.md) (solution with implementations): Identify every solution a matter concerns.
-- [Specification search](understanding/spec_search/README.md) (solution with implementations): Bring each reader the specifications that bear on their task.
+- [Specification search](understanding/spec_search/README.md) (solution with implementations and parts below it): Bring each reader the specifications that bear on their task.
 - [Specification correction](understanding/specification_correction/README.md) (solution with implementations): Let an intent owner correct a specification at the moment and place they notice a fault.
 - [Specification writing](understanding/specification_writing/README.md) (solution with implementations): Represent the intent owner's meaning exactly in every specification.
 - [Framework guidance](understanding/the_standard/README.md) (solution with implementations and parts below it): Enable anyone to apply ESOI without its author.

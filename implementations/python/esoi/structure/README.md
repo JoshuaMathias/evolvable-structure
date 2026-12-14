@@ -55,7 +55,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Purpose map: Place each part of what is built in one group that states the solutions it serves, so that every part is traced to a problem and an ideal. | `ownership-map` | `esoi.run("ownership-map", '.')` | Written list of groups (`component-rows`) | Trace completeness |
 | Structure weighing: Admit each element of structure with the mistake that justifies it, weigh what the structure costs each change against what it prevents, and remove what no longer returns its cost. | `structure-budget` | `esoi.run("structure-budget", '.')` | Written weighing rule (`written-weighing-rule`) | Structure return for cost |
 | Structure check: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies. | `structure-check` | `esoi.run("structure-check", '.')` | Whole-intent rule runner (`rule-script`) | Departure detection, Verification time |
-| Division quality: Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst. | `structure-quality` | `esoi.run("structure-quality", 'docs')` | Balanced read-only scorer (`balanced_static`) | Division quality agreement |
+| Division quality: Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst. | `structure-quality` | `esoi.run("structure-quality", 'docs')` | Balanced read-only scorer (`balanced_static`) | Division quality agreement, Metric fit |
 | Fact derivation: Derive into each specification the facts that what is built already states of itself, and leave every written word untouched. | `specify-from-code` | `esoi.run("specify-from-code", '.')` | Declarations derived into specifications (`declarations-and-sync`) | Declaration agreement |
 | Template following: Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact. | `template-sync` | `esoi.run("template-sync", '.')` | Template parser (`template-parser`) | Template agreement |
 
@@ -89,7 +89,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Network wholeness (`metric-record-completeness`): Ensures the network an intent registry holds is whole: every required field answered, every connection held from both ends, and no specification left unconnected.: leader `live_checker`, 11 of 14 cases
+- Network wholeness (`metric-record-completeness`): Ensures the network an intent registry holds is whole: every required field answered, every connection held from both ends, and no specification left unconnected.: leader `live_checker`, 14 of 14 cases
 - Specification navigability (`metric-navigable-records`): Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it.: leader `beside_code`, 23 of 50 cases
 - Adoption clarity (`metric-adoption-clarity`): Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.
 - Trace completeness (`metric-trace-completeness`): Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident.: leader `live_checker`, 16 of 16 cases
@@ -97,9 +97,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Departure detection (`metric-violation-detection`): Ensures a departure from a structure's rules is noticed when it is made, nothing sound is reported, and verification stays affordable on every change.: leader `live_checker`, 76 of 76 cases
 - Verification time (`metric-check-dependability`): Ensures verifying a structure stays quick enough that it is run on every change.: leader `live_checker`, 76 of 76 cases
 - Division quality agreement (`metric-structure-quality-agreement`): Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another.: leader `balanced_static`, 49 of 49 cases
-- Fit of division quality agreement (`metric-structure-quality-agreement-fit`): Ensures the metric Division quality agreement measures what its solution exists to achieve, as the intent owner judges it.
 - Declaration agreement (`metric-declaration-sync`): Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed.: leader `live_declarations`, 14 of 14 cases
-- and 1 more: all 11 are in [metrics](#metrics) of the full record below
+- Template agreement (`metric-template-agreement`): Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change.: leader `live_parser`, 11 of 11 cases
 
 ## Where to go next
 
@@ -151,7 +150,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Purpose map: Place each part of what is built in one group that states the solutions it serves, so that every part is traced to a problem and an ideal. | `ownership-map` | Written list of groups (`component-rows`) | Trace completeness |
 | Structure weighing: Admit each element of structure with the mistake that justifies it, weigh what the structure costs each change against what it prevents, and remove what no longer returns its cost. | `structure-budget` | Written weighing rule (`written-weighing-rule`) | Structure return for cost |
 | Structure check: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies. | `structure-check` | Whole-intent rule runner (`rule-script`) | Departure detection, Verification time |
-| Division quality: Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst. | `structure-quality` | Balanced read-only scorer (`balanced_static`) | Division quality agreement |
+| Division quality: Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst. | `structure-quality` | Balanced read-only scorer (`balanced_static`) | Division quality agreement, Metric fit |
 | Fact derivation: Derive into each specification the facts that what is built already states of itself, and leave every written word untouched. | `specify-from-code` | Declarations derived into specifications (`declarations-and-sync`) | Declaration agreement |
 | Template following: Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact. | `template-sync` | Template parser (`template-parser`) | Template agreement |
 
@@ -186,7 +185,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Departure detection (`metric-violation-detection`): Ensures a departure from a structure's rules is noticed when it is made, nothing sound is reported, and verification stays affordable on every change.; `esoi run check_the_structure --impl live_checker`
 - Verification time (`metric-check-dependability`): Ensures verifying a structure stays quick enough that it is run on every change.; `esoi run check_the_structure --impl live_checker`
 - Division quality agreement (`metric-structure-quality-agreement`): Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another.; `esoi run score_structure_quality --impl balanced_static; esoi run score_structure_quality --impl file_size_only; esoi run score_structure_quality --impl expert_review`
-- Fit of division quality agreement (`metric-structure-quality-agreement-fit`): Ensures the metric Division quality agreement measures what its solution exists to achieve, as the intent owner judges it.; `none`
 - Declaration agreement (`metric-declaration-sync`): Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed.; `esoi run specify_from_code --impl live_declarations`
 - Template agreement (`metric-template-agreement`): Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change.; `esoi run sync_the_template --impl live_parser`
 

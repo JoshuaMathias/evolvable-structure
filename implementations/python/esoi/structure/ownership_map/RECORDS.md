@@ -10,7 +10,7 @@
 
 <!-- esoi-base: name=af922140 description=b737f994 purpose=a5be1ece approach=a64589eb application_question=e75d60b9 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=b613885e knowledge=abe4aeba tags=7f0bd032 parameters=817c9d79 inputs=0a864f53 outputs=ce806928 effects=903ea500 usage_notes=738526a4 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 delegates_to=841740c4 change_driver=f0371d4d ideal_ids_limitations=77a57f11 -->
 
-> Chosen now: [Written list of groups](#ownership-mapcomponent-rows) (it is the one selected). The metric's leader is `live_checker`.
+> Chosen now: [Written list of groups](#ownership-mapcomponent-rows) (it is the one selected and it leads the metric, 16 of 16 cases).
 
 **Name**: Purpose map
 
@@ -86,7 +86,7 @@
 
 ### ownership-map:component-rows
 
-<!-- esoi-base: solution_id=d453eae8 name=b746f6f4 description=9332f81c advantages=f419670c disadvantages=f355523d artifacts=b3814075 uses_solution_ids=841740c4 -->
+<!-- esoi-base: solution_id=d453eae8 name=b746f6f4 description=9332f81c advantages=f419670c disadvantages=f355523d artifacts=b60769ce uses_solution_ids=841740c4 -->
 
 **Solution id**: [ownership-map](#ownership-map) (Purpose map)
 
@@ -102,6 +102,7 @@
 - [implementations/python/esoi/structure/ownership_map/interface.py::ComponentRows](interface.py) | the entry that reports each file's component and the solutions it serves
 - $ esoi check | matches every file to its component on each change
 - The reference page component-documents | the list of components and the index generated from it
+- $ esoi run own_every_file --impl live_checker | measures this implementation on its solution's metric
 
 **Uses solution ids**:
 - [intent-registry](../intent_registry/RECORDS.md#intent-registry) (Intent registry)

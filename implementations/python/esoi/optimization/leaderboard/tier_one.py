@@ -149,6 +149,25 @@ def arm_of(config, metric: Dict[str, str], arm: str) -> str:
     return (arm or "").strip() if rates_any_record(config, metric) else (arm or "").rsplit(":", 1)[-1].strip()
 
 
+def drop_ratings_of_removed_records(config, loaded=None) -> List[Dict[str, str]]:
+    """Remove from the ratings file the AI's ratings of a record that no longer exists, under a metric that rates any record by its id, and
+    return the rows removed. A person's rating is never removed, and a rating of an existing record stays whatever its age (its
+    ``record_sha`` already says whether it describes the record as it is now). Run after records are removed or merged."""
+    from esoi.structure.intent_registry import registry as registry_module
+    loaded = loaded or registry_module.load(config)
+    keys = dict(ENTITY_KEYS)
+    known = {(row.get(keys[entity]) or "").strip() for entity, row in every_record(config, loaded)}
+    by_any = {m.get("metric_id") for m in loaded.metrics if rates_any_record(config, m)}
+    rows = read_ratings(config)
+    gone = [r for r in rows if r.get("metric_id") in by_any and (r.get("impl") or "").strip() not in known and provenance.judge_of(r) != "human"]
+    if gone:
+        with open(ratings_path(config), "w", newline="", encoding="utf-8") as fh:
+            writer = csv.DictWriter(fh, fieldnames=RATING_FIELDS, extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(r for r in rows if r not in gone)
+    return gone
+
+
 def every_record(config, loaded) -> List[Tuple[str, Dict[str, str]]]:
     """``(entity, record)`` for every record of the registry, in the order of ``ENTITY_KEYS``."""
     from esoi.structure.intent_registry import intents
