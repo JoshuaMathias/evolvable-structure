@@ -138,7 +138,6 @@ Intent specification:
 - **Solution**: A definition of how a problem is addressed.
     - Specify:
         - Name: What is it called?
-        - Research Question (optional): What question would invite an ideal implementation?
         - Tags (optional): What classifications are needed?
             - Note: guidance under the field.
         - Interface (optional):
@@ -158,10 +157,10 @@ Intent specification:
 def test_an_interface_group_inside_the_field_list_keeps_its_place_and_stays_optional():
     rows, _ = template.parse(NEW_INTERFACE)
     solution = [r for r in rows if r["entity"] == "solution" and r["group"] in ("specify", "interface")]
-    assert [r["field_key"] for r in solution] == ["name", "research_question", "tags", "parameters", "inputs", "outputs", "effects",
+    assert [r["field_key"] for r in solution] == ["name", "tags", "parameters", "inputs", "outputs", "effects",
                                                    "usage_notes", "application_question"]
-    assert [r["group"] for r in solution] == ["specify"] * 3 + ["interface"] * 5 + ["specify"]
-    assert [r["required"] for r in solution] == ["yes"] + ["no"] * 8
+    assert [r["group"] for r in solution] == ["specify"] * 2 + ["interface"] * 5 + ["specify"]
+    assert [r["required"] for r in solution] == ["yes"] + ["no"] * 7
     by_key = {r["field_key"]: r["question"] for r in solution}
     assert by_key["effects"] == "Effects (other than outputs)"
     assert by_key["usage_notes"] == "Other information on when and how to use the solution"

@@ -264,12 +264,6 @@ Lesson: Out of scope says what the solution is not, where that is not obvious. I
 
 </details>
 
-### Research question (optional)
-
-_Prompt: What question would invite an ideal implementation to the solution?_
-
-_(this example leaves it empty)_
-
 ### Measures of success
 
 _Prompt: What would indicate the solution is successful? Measure every aspect of the approach, and move towards all ideals this solution's scope can address. Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. It also represents the ideal measurement for this solution, which may or may not match exactly to metric solutions._

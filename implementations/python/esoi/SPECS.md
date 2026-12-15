@@ -570,7 +570,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
 
 ### esoi-understanding
 
@@ -654,7 +654,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Parameters, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Parameters**: text` to fill one): Parameters, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-structure
 
@@ -736,7 +736,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-optimization
 
@@ -815,7 +815,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Usage notes**: text` to fill one): Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-runtime
 
@@ -895,7 +895,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

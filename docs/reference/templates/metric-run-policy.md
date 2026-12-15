@@ -48,12 +48,6 @@ _What type of use cases is the solution intentionally avoiding, which exclusions
 
 <!-- your answer -->
 
-### Research question
-
-_What question would invite an ideal implementation to the solution?_
-
-<!-- your answer -->
-
 ### Measures of success
 
 _What would indicate the solution is successful? Measure every aspect of the approach, and move towards all ideals this solution's scope can address. Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. It also represents the ideal measurement for this solution, which may or may not match exactly to metric solutions._

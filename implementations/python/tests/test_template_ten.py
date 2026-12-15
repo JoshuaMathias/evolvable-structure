@@ -64,7 +64,7 @@ def test_renaming_adds_the_template_ten_columns_orders_them_and_fills_the_ideals
               [{"implementation_id": "s1:x", "filepath": "a/b.py::X", "name": "X", "disadvantages": "d"}])
     done = fields.rename_tree([folder], load_template(), True)
     solutions = read_header(folder / "solutions.csv")
-    assert solutions[:4] == ["solution_id", "name", "approach", "research_question"] and solutions.index("milestones") > solutions.index("measures_of_success")
+    assert solutions[:3] == ["solution_id", "name", "approach"] and "research_question" not in solutions and solutions.index("milestones") > solutions.index("measures_of_success")
     assert "application_answer" not in solutions and "certainty" not in solutions
     assert read_header(folder / "implementations.csv") == ["implementation_id", "name", "disadvantages", "artifacts"]
     assert read_csv(folder / "implementations.csv")[0]["artifacts"] == "a/b.py::X"   # the code reference moved with its column

@@ -77,7 +77,6 @@ The five specification templates within an intent (each intent can have multiple
         - Purpose: An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant.
         - Approach (one-liner): An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility).
         - Out of Scope (optional): What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope)
-        - Research Question (optional): What question would invite an ideal implementation to the solution?
         - Measures of Success: What would indicate the solution is successful? Measure every aspect of the approach, and move towards all ideals this solution's scope can address.
             - Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. It also represents the ideal measurement for this solution, which may or may not match exactly to metric solutions.
         - Milestones: What are the solution's priorities in order? Every solution specifies at least one.

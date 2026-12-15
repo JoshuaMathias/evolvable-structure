@@ -109,50 +109,26 @@
    "skill_committed": false,
    "skill_md_sha256": "fdeab26212abaabf0d09b3efc4b2fdd475d5851ccc9cc0c0d32684385ecc3a5a",
    "version": 9
-  },
-  {
-   "changes": [
-    "problem.connects_to: question reworded",
-    "ideal.principle: question reworded",
-    "ideal.state_description: question reworded",
-    "ideal.hints_of_measurement: question reworded",
-    "ideal.connects_to: question reworded",
-    "solution.approach: question reworded",
-    "solution.application_question: question reworded",
-    "solution.application_answer: added (optional)",
-    "solution.certainty: added (optional)",
-    "solution.measures_of_success: question reworded",
-    "solution.milestones: question reworded",
-    "solution.connects_to: question reworded",
-    "implementation.artifacts: added (optional)"
-   ],
-   "date": "2026-12-14",
-   "sha256": "858648528af0",
-   "skill_commit": "e7529a37745446bcbd6ebf97ecba3662fb7ab42a",
-   "skill_committed": false,
-   "skill_md_sha256": "0e7a3863656f8791e56989b53d2c7388c82246fbfcb87783d170936b29e15e62",
-   "version": 10
   }
  ],
  "skill": {
   "commit": "9f6650b7e83bfd69afc84cb810965c8b03addc38",
-  "committed": true,
-  "copy_sha256": "3d4b42b11a41c4d1aa06b66c9c3281b6e06963f5f751e7d33b330c937500cb1a",
+  "committed": false,
+  "copy_sha256": "170c100516531af0d3eb023a6b648f7a3d27eb819a5de135d88d2d3cbcaf5b69",
   "date": "2026-12-14",
-  "skill_md_sha256": "11634b7a30757f0377b8eaee85bef29533c053a4be5663391a8a9fce7c804cc3"
+  "skill_md_sha256": "3cdf764a867b5c1eb412254a7b72012ad80ef98b546b0cd457dabebf2cf8f1a1"
  },
  "template": {
   "changes": [
-   "solution.research_question: added (optional)",
    "solution.application_question: question reworded",
    "solution.application_answer: moved from the specify fields to the use fields",
    "solution.certainty: moved from the specify fields to the use fields"
   ],
   "date": "2026-12-14",
-  "sha256": "7e6a2099bc4b",
+  "sha256": "225054b9d607",
   "skill_commit": "5b9c59210d6669777bb66fd270467a52d116aa4c",
-  "skill_committed": true,
-  "skill_md_sha256": "11634b7a30757f0377b8eaee85bef29533c053a4be5663391a8a9fce7c804cc3",
-  "version": 11
+  "skill_committed": false,
+  "skill_md_sha256": "3cdf764a867b5c1eb412254a7b72012ad80ef98b546b0cd457dabebf2cf8f1a1",
+  "version": 10
  }
 }
