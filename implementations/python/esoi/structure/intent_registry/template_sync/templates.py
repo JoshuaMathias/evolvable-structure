@@ -59,11 +59,12 @@ def label(key: str) -> str:
 def by_entity(rows: List[Dict[str, str]]) -> Dict[str, Dict[str, object]]:
     out: Dict[str, Dict[str, object]] = {}
     for row in rows:
-        entry = out.setdefault(row["entity"], {"meta": {}, "specify": [], "interface": []})
+        entry = out.setdefault(row["entity"], {"meta": {}, "specify": [], "interface": [], "order": []})
         if row["group"] == "meta":
             entry["meta"][row["field_key"]] = row["question"]
         else:
             entry[row["group"]].append(row)
+            entry["order"].append(row)
     return out
 
 
@@ -73,7 +74,14 @@ def entity_template(entity: str, info: Dict[str, object]) -> str:
            f"> {meta.get('definition', '')}", "", "Copy this file once per specification. Answer every question; leave none empty. "
            "Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.", "",
            "## Id", "", "<!-- the specification's id -->", ""]
-    for row in info["specify"]:
+    opened = False
+    for row in info["order"]:
+        if row["group"] == "interface":
+            if not opened:
+                out += ["## Interface (optional)", ""]
+                opened = True
+            out += [f"### {label(row['field_key'])}", "", f"_{one_liner.guidance(row)}_", "", "<!-- your answer -->", ""]
+            continue
         shared = row.get("same_as", "")
         out += [f"## {label(row['field_key'])}", "", f"_{one_liner.guidance(row)}_", ""]
         if shared:
@@ -81,10 +89,6 @@ def entity_template(entity: str, info: Dict[str, object]) -> str:
             out += [f"The same field as the {owner}'s `{field}` ([{owner} template]({owner}.md)): when this {entity} is also a {owner}, "
                     f"one value serves both specifications.", ""]
         out += ["<!-- your answer -->", ""]
-    if info["interface"]:
-        out += ["## If the solution is technology: interface (optional)", ""]
-        for row in info["interface"]:
-            out += [f"### {label(row['field_key'])}", "", f"_{one_liner.guidance(row)}_", "", "<!-- your answer -->", ""]
     if "what_it_is_not" in meta:
         out += ["## What it is not", "", str(meta["what_it_is_not"]), ""]
     if "connects_to" in meta:
@@ -93,7 +97,7 @@ def entity_template(entity: str, info: Dict[str, object]) -> str:
 
 
 def intent_layout_template(entities: Dict[str, Dict[str, object]]) -> str:
-    intent = entities.get("intent", {"specify": [], "interface": [], "meta": {}})
+    intent = entities.get("intent", {"specify": [], "interface": [], "order": [], "meta": {}})
     meta = intent["meta"]
     out = [f"<!-- {ATTRIBUTION} The folder layout and the two structural columns are this template's own. -->", "",
            "# The intent folder (template)", "",
@@ -111,7 +115,7 @@ def intent_layout_template(entities: Dict[str, Dict[str, object]]) -> str:
            "implementations.csv  metrics.csv", "  <sub-intent-id>/          a sub-intent, in a folder named by its intent_id (its own intent.csv and five files)", "```", "",
            "## intent.csv", "", "| Column | Filled by | Question or meaning |", "|---|---|---|", "| `intent_id` | you | "
            "A short stable id, unique across the tree. |"]
-    for row in intent["specify"] + intent["interface"]:
+    for row in intent["order"]:
         out.append(f"| `{row['field_key']}` | you | {one_liner.guidance(row).replace('|', '/')} |")
     out += ["| `implements` | you | Sub-intent only: the id of the parent intent's solution it implements "
             "(the sub-intent is that solution's implementation). Empty for the top intent. |",
@@ -195,7 +199,7 @@ def overall_template(entities: Dict[str, Dict[str, object]]) -> str:
         if not info:
             continue
         out += [f"## {title}", "", f"### {prefix}1 Short title"]
-        for row in info["specify"] + info["interface"]:
+        for row in info["order"]:
             out.append(f"- **{one_liner.guidance(row)}** <!-- {label(row['field_key'])} -->")
         if entity == "problem":
             out.append("- **Addressed by:** <!-- solution ids -->  **Opposed by:** <!-- ideal ids -->")
@@ -233,7 +237,7 @@ RUN_TABLE_COLUMNS = ["metric_id", "arm", "trigger", "stages", "call_budget", "co
 
 
 def metric_run_policy_template(entities: Dict[str, Dict[str, object]]) -> str:
-    solution = entities.get("solution", {"specify": [], "interface": [], "meta": {}})
+    solution = entities.get("solution", {"specify": [], "interface": [], "order": [], "meta": {}})
     out = [f"<!-- {ATTRIBUTION} The hints and the table are this template's own. -->", "",
            "# When metrics are run (policy template)", "",
            "A Metric is what gets run, and when to run it is itself a solution: it has a problem, ideals, alternative "
@@ -248,7 +252,7 @@ def metric_run_policy_template(entities: Dict[str, Dict[str, object]]) -> str:
            "## 2. The solution: when metrics are run", "",
            "Copy [solution.md](solution.md). Answer each question for the policy. Where an answer is a table (budgets, "
            "approvers), put it in section 4 and refer to it.", ""]
-    for row in solution["specify"] + solution["interface"]:
+    for row in solution["order"]:
         hint = SOLUTION_HINTS.get(row["field_key"])
         out += [f"### {label(row['field_key'])}", "", f"_{one_liner.guidance(row)}_", ""]
         if hint:

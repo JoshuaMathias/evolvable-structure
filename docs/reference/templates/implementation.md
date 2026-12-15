@@ -4,11 +4,11 @@
 
 > The built structure which carries out its associated solution; also known as an alternative. Exists to answer: What are alternative implementations of the solution?
 
-Copy this file once per spec. Answer every question; leave none empty. Give the spec a short stable id (a few lowercase words joined by hyphens) so other specs can link to it.
+Copy this file once per specification. Answer every question; leave none empty. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
 
 ## Id
 
-<!-- the spec's id -->
+<!-- the specification's id -->
 
 ## Name
 

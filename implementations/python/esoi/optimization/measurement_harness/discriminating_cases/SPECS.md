@@ -8,7 +8,7 @@
 
 ### discriminating-cases
 
-<!-- esoi-base: name=0e079355 description=bf13481e purpose=6d63973f approach=4f8a5766 application_question=4bb48d27 out_of_scope=e2d4349d measures_of_success=c69433fe milestones=1f0affaf knowledge=d14a647c tags=5c7bc81a parameters=903ea500 inputs=cda40e37 outputs=02162421 effects=903ea500 usage_notes=5f575aec problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=d3a87e4d milestones_sentence=ac72f19e -->
+<!-- esoi-base: name=0e079355 description=bf13481e purpose=6d63973f approach=4f8a5766 out_of_scope=e2d4349d measures_of_success=c69433fe milestones=1f0affaf knowledge=d14a647c tags=5c7bc81a parameters=903ea500 inputs=cda40e37 outputs=02162421 effects=903ea500 usage_notes=5f575aec application_question=90a6f383 problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=d3a87e4d milestones_sentence=ac72f19e -->
 
 > Chosen now: [Naive implementations kept beside the cases](#discriminating-casesbroken-baselines) (it is the one selected).
 
@@ -19,8 +19,6 @@
 **Purpose**: Show that a metric can tell a better implementation from a worse one.
 
 **Approach**: Present each metric with implementations made deliberately worse in ways that matter, and rely on it only where it rates each of them lower.
-
-**Application question**: What would show that your metric can fail?
 
 **Out of scope**: Whether a metric values what the intent owner values; a metric can tell worse from better and still reward the wrong thing. It's also not a source of alternatives: an implementation made worse on purpose is never considered for use.
 
@@ -53,6 +51,8 @@
 
 **Usage notes**: Write the implementation a hurried first attempt would produce, not an absurd one: a metric shown only absurd faults has been shown little.
 
+**Application question**: What would a hurried first attempt at your solution get wrong?
+
 **Problem ids**:
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
@@ -80,7 +80,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

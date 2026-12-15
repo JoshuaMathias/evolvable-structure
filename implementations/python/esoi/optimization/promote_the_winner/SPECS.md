@@ -41,7 +41,7 @@
 
 ### promote-the-winner
 
-<!-- esoi-base: name=372f3c68 description=3a007725 purpose=ae927d59 approach=9c8bb915 application_question=a44e3701 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=ee916ef7 inputs=4ef7c784 outputs=3dabbee7 effects=fc4292db usage_notes=e9864157 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 delegates_to=fa28d557 change_driver=fdf9ba08 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 -->
+<!-- esoi-base: name=372f3c68 description=3a007725 purpose=ae927d59 approach=9c8bb915 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=ee916ef7 inputs=4ef7c784 outputs=3dabbee7 effects=fc4292db usage_notes=e9864157 application_question=1042af26 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 delegates_to=fa28d557 change_driver=fdf9ba08 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 -->
 
 > Chosen now: [Promotion written into the specification](#promote-the-winnermargin-promotion) (it is the one selected and it leads the metric, 17 of 17 cases).
 
@@ -52,8 +52,6 @@
 **Purpose**: Make the best implementation of each solution its selection, for all who depend on it.
 
 **Approach**: Select whichever implementation the solution's metric determines best, on current and comparable evidence kept with the change, and prepare the change for a person wherever approval is required.
-
-**Application question**: When your metric determines a better implementation, what puts it into use?
 
 **Out of scope**: Determining which implementation is best; this solution acts on a determination and makes none. It's also not the delivery of the selected implementation to each place the solution is used, only the change of which one is selected, which those places follow by default.
 
@@ -86,6 +84,8 @@
 
 **Usage notes**: `esoi select --promote` shows what would change, and `--apply` applies it. Set a solution's `promotion` to `automatic` where its metric may decide alone.
 
+**Application question**: When your metric finds a better implementation, should it be put into use automatically or wait for your approval?
+
 **Problem ids**:
 - [prob-winner-not-adopted](#prob-winner-not-adopted) (Best implementation not in use)
 
@@ -115,7 +115,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

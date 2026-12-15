@@ -4,11 +4,11 @@
 
 > A current state, challenge, difficulty, or description of how an ideal is not reached. Exists to answer: What problems motivated the intent to change from the current state, or what problems emerge from the intent's design choices? (Challenges inherent to the intent which motivate solutions, avoiding problems that depend on how a solution is implemented)
 
-Copy this file once per spec. Answer every question; leave none empty. Give the spec a short stable id (a few lowercase words joined by hyphens) so other specs can link to it.
+Copy this file once per specification. Answer every question; leave none empty. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
 
 ## Id
 
-<!-- the spec's id -->
+<!-- the specification's id -->
 
 ## Name
 
@@ -18,7 +18,7 @@ _What's a phrase that would remind you of this problem?_
 
 ## Description
 
-_What is the problem? (One-liner: it is shown next to the name wherever specs are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
+_What is the problem? (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
 <!-- your answer -->
 

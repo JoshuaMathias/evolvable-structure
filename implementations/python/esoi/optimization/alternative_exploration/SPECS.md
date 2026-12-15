@@ -39,7 +39,7 @@
 
 ### alternative-exploration
 
-<!-- esoi-base: name=883439c9 description=a2f57682 purpose=aa0dfffc approach=c61ffd3b application_question=75b41e76 out_of_scope=e056fcd2 measures_of_success=8a960405 milestones=6616269a knowledge=1880c82d parameters=f3817021 inputs=6b4b5ac9 outputs=43a080a1 effects=54b89046 usage_notes=914c74ab problem_ids=15ff88ec ideal_ids=161e6357 metric_ids=50d2e734 implementations=eba57543 selected=fad6827e parent_problem_ids=aae851f8 authoritative_metric_id=50d2e734 delegates_to=6cb60697 milestones_sentence=8d96f6b5 -->
+<!-- esoi-base: name=883439c9 description=a2f57682 purpose=aa0dfffc approach=c61ffd3b out_of_scope=e056fcd2 measures_of_success=8a960405 milestones=6616269a knowledge=1880c82d parameters=f3817021 inputs=6b4b5ac9 outputs=43a080a1 effects=54b89046 usage_notes=914c74ab application_question=daf50465 problem_ids=15ff88ec ideal_ids=161e6357 metric_ids=50d2e734 implementations=eba57543 selected=fad6827e parent_problem_ids=aae851f8 authoritative_metric_id=50d2e734 delegates_to=6cb60697 milestones_sentence=8d96f6b5 -->
 
 > Chosen now: [Perspectives taken in turn](#alternative-explorationperspectives-in-turn) (it is the one selected).
 
@@ -50,8 +50,6 @@
 **Purpose**: Widen the alternatives compared for a solution beyond what its contributors already know.
 
 **Approach**: Seek alternatives systematically across diverse perspectives, specify each as an idea to be rated before it is built, and continue only while another alternative is likely to gain more than delaying the decision costs.
-
-**Application question**: Where do the alternatives you compare come from?
 
 **Out of scope**: Exploration for its own sake: an alternative that could not serve the solution's purpose is not sought, however novel, and neither is a further alternative once deciding is worth more than seeking.
 
@@ -80,6 +78,8 @@
 
 **Usage notes**: `esoi admit SOLUTION NAME --why TEXT` registers an alternative as an idea of its solution, whichever way it was found.
 
+**Application question**: What do you want more alternatives for, and whose points of view should they come from?
+
 **Problem ids**:
 - [prob-alternatives-unconsidered](#prob-alternatives-unconsidered) (Narrow exploration)
 
@@ -106,7 +106,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Interface name, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Interface name, Parent ideal ids, Governs metric ids, Change driver.
 
 ## Implementations
 

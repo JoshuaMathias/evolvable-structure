@@ -65,7 +65,7 @@
 
 ### specification-correction
 
-<!-- esoi-base: name=c854aa61 description=aeb23aad purpose=367ec39e approach=4e2fb464 application_question=e3dea7b5 out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=8afbb588 knowledge=6bd431d4 parameters=f1ce64b9 inputs=53f07abe outputs=67c7346e effects=79dd8b82 usage_notes=e7cb02eb problem_ids=f646955c ideal_ids=af071723 metric_ids=f8b4b66b interface_name=8403cb56 implementations=1573c289 selected=1573c289 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=f8b4b66b delegates_to=a5801e14 change_driver=59e094f3 milestones_sentence=6205425d -->
+<!-- esoi-base: name=c854aa61 description=aeb23aad purpose=367ec39e approach=4e2fb464 out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=8afbb588 knowledge=6bd431d4 parameters=f1ce64b9 inputs=53f07abe outputs=67c7346e effects=79dd8b82 usage_notes=e7cb02eb application_question=4922ed9e problem_ids=f646955c ideal_ids=af071723 metric_ids=f8b4b66b interface_name=8403cb56 implementations=1573c289 selected=1573c289 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=f8b4b66b delegates_to=a5801e14 change_driver=59e094f3 milestones_sentence=6205425d -->
 
 > Chosen now: [Field-by-field correction](#specification-correctionspecs_page) (it is the one selected).
 
@@ -76,8 +76,6 @@
 **Purpose**: Let an intent owner correct a specification at the moment and place they notice a fault.
 
 **Approach**: Write each correction into the one field it changes, wherever the specification is read, marked with who made it and merged with any change made elsewhere in the meantime.
-
-**Application question**: Where do you correct a specification?
 
 **Out of scope**: Deciding what a specification should say, or whether a correction improves it.
 
@@ -104,6 +102,8 @@
 **Effects**: Writes the corrected field into the specification with who made it, and keeps what it replaced when the earlier words were written on the owner's behalf.
 
 **Usage notes**: Correct where the fault is noticed, at the moment it is noticed.
+
+**Application question**: What do you want to correct in a specification, and whose words should stand if the same field was changed elsewhere meanwhile?
 
 **Problem ids**:
 - [prob-spec-hand-editing-is-hard](#prob-spec-hand-editing-is-hard) (Correction out of reach)
@@ -137,7 +137,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Governs metric ids.
 
 ## Implementations
 

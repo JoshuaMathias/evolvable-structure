@@ -63,7 +63,7 @@
 
 ### solution-relevance
 
-<!-- esoi-base: name=f438db13 description=8d4a6018 purpose=d67e8734 approach=e5218609 application_question=6cd9081c out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=04407aa6 knowledge=f1d9fbbc parameters=e73afc13 inputs=388a7d45 outputs=05eec952 effects=903ea500 usage_notes=b966bbc0 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6d9028b3 milestones_sentence=b3c37dc1 -->
+<!-- esoi-base: name=f438db13 description=8d4a6018 purpose=d67e8734 approach=e5218609 out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=04407aa6 knowledge=f1d9fbbc parameters=e73afc13 inputs=388a7d45 outputs=05eec952 effects=903ea500 usage_notes=b966bbc0 application_question=dbbbaa78 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6d9028b3 milestones_sentence=b3c37dc1 -->
 
 > Chosen now: [Word matches weighted by connections](#solution-relevanceindex_with_links) (it is the one selected and it leads the metric, 53 of 86 cases).
 
@@ -74,8 +74,6 @@
 **Purpose**: Identify every solution a matter concerns.
 
 **Approach**: Compare a matter, in its own words, with what an intent's specifications say, and return the solutions it most concerns, best first, with the level above each.
-
-**Application question**: How is it decided which of your solutions a matter concerns?
 
 **Out of scope**: What each solution then makes of the matter. It's also not a search for a specification to read.
 
@@ -105,6 +103,8 @@
 **Effects**: None.
 
 **Usage notes**: Use when a matter arrives, before any solution is judged on it.
+
+**Application question**: What matter do you want matched to your solutions, and to how many of them?
 
 **Problem ids**:
 - [prob-relevant-solutions-not-named](#prob-relevant-solutions-not-named) (Relevant solutions unknown)
@@ -139,7 +139,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

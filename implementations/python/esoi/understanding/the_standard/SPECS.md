@@ -39,7 +39,7 @@
 
 ### the-standard
 
-<!-- esoi-base: name=0e706d88 description=9a99cd99 purpose=25b10d76 approach=77bf960c application_question=c05a094a out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=3a15878d inputs=7d209e24 outputs=5d4037ba effects=4c5804bb usage_notes=e5bad964 problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b delegates_to=b3b286ae change_driver=59e094f3 ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=d3a7055f -->
+<!-- esoi-base: name=0e706d88 description=9a99cd99 purpose=25b10d76 approach=77bf960c out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=3a15878d inputs=7d209e24 outputs=375f51ab effects=4c5804bb usage_notes=e5bad964 application_question=6cb80fac problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b delegates_to=b3b286ae change_driver=59e094f3 ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=d3a7055f -->
 
 > Chosen now: [Documentation by reader need](#the-standarddocumentation-folder) (it is the one selected).
 
@@ -50,8 +50,6 @@
 **Purpose**: Enable anyone to apply ESOI without its author.
 
 **Approach**: Convey ESOI as its author states it in a form a newcomer can act on alone, and improve that form wherever a newcomer had to ask.
-
-**Application question**: What would a newcomer read to apply ESOI to their intent alone?
 
 **Out of scope**: What ESOI says; its author decides that, and this solution is how it is conveyed. It's also not verification that an application is correct, only the understanding needed to make one.
 
@@ -77,11 +75,13 @@
 
 **Inputs**: The author's words on ESOI, and a newcomer with an intent
 
-**Outputs**: A newcomer able to apply ESOI alone
+**Outputs**: The steps and explanations the newcomer reads to apply ESOI to their intent alone.
 
 **Effects**: The guidance itself changes wherever a newcomer had to ask.
 
 **Usage notes**: Use when beginning to apply ESOI, and return whenever a step is unclear. A question the guidance did not answer is worth reporting, since it improves the guidance.
+
+**Application question**: What intent do you want to apply ESOI to, and will a person or an AI do it?
 
 **Problem ids**:
 - [prob-others-cannot-adopt](#prob-others-cannot-adopt) (Framework bound to its author)
@@ -116,7 +116,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

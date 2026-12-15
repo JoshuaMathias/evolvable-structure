@@ -8,7 +8,7 @@
 
 ### ownership-map
 
-<!-- esoi-base: name=af922140 description=2165d197 purpose=a5be1ece approach=73d94c6d application_question=e75d60b9 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=9a6a25a1 knowledge=20a2ccd1 tags=7f0bd032 parameters=27b528ca inputs=0a864f53 outputs=ce806928 effects=903ea500 usage_notes=738526a4 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 delegates_to=841740c4 change_driver=f0371d4d ideal_ids_limitations=77a57f11 milestones_sentence=e0a81534 -->
+<!-- esoi-base: name=af922140 description=2165d197 purpose=a5be1ece approach=73d94c6d out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=9a6a25a1 knowledge=20a2ccd1 tags=7f0bd032 parameters=27b528ca inputs=0a864f53 outputs=ce806928 effects=903ea500 usage_notes=738526a4 application_question=9ba8c572 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 delegates_to=841740c4 change_driver=f0371d4d ideal_ids_limitations=77a57f11 milestones_sentence=e0a81534 -->
 
 > Chosen now: [Written list of groups](#ownership-mapcomponent-rows) (it is the one selected and the metric determines it best, 16 of 16 cases).
 
@@ -19,8 +19,6 @@
 **Purpose**: Give every part of what is built a known purpose.
 
 **Approach**: Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal.
-
-**Application question**: How will each part of what you build be traced to the solution it serves?
 
 **Out of scope**: What a part does, or how well; this solution says only what the part is for. It's also not the decision to remove a part that serves no solution, which stays with the intent owner.
 
@@ -52,6 +50,8 @@
 
 **Usage notes**: A new part joins a group in the same change; a part that fits no solution is a sign that it should go.
 
+**Application question**: What counts as built in your work, and what solutions does each part of it serve?
+
 **Problem ids**:
 - [prob-purposeless-oversized-code](../SPECS.md#prob-purposeless-oversized-code) (Purpose untraceable)
 - [prob-intent-lost-between-person-and-code](../../SPECS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -82,7 +82,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

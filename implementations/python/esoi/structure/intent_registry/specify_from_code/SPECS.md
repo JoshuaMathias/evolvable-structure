@@ -62,7 +62,7 @@
 
 ### specify-from-code
 
-<!-- esoi-base: name=93afb09a description=0c3824fb purpose=0f3f68eb approach=1b03bc89 application_question=46a8ced9 out_of_scope=26c0704b measures_of_success=d1072819 milestones=78bfe03f knowledge=abab9b78 parameters=401ee613 inputs=acc56804 outputs=a1c60b6a effects=bb70d43c usage_notes=02db12f0 problem_ids=ac6f39ab ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be delegates_to=140bedbf change_driver=f0371d4d milestones_sentence=036c60cf -->
+<!-- esoi-base: name=93afb09a description=0c3824fb purpose=0f3f68eb approach=1b03bc89 out_of_scope=26c0704b measures_of_success=d1072819 milestones=78bfe03f knowledge=abab9b78 parameters=401ee613 inputs=acc56804 outputs=a1c60b6a effects=bb70d43c usage_notes=02db12f0 application_question=4cf832af problem_ids=ac6f39ab ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be delegates_to=140bedbf change_driver=f0371d4d milestones_sentence=036c60cf -->
 
 > Chosen now: [Declarations derived into specifications](#specify-from-codedeclarations-and-sync) (it is the one selected and it leads the metric, 14 of 14 cases).
 
@@ -73,8 +73,6 @@
 **Purpose**: Spare those who specify an intent from restating what is already stated by what is built.
 
 **Approach**: Derive into each specification the facts that what is built already states of itself, and leave every written word untouched.
-
-**Application question**: Which facts in your specifications are already stated by what you have built?
 
 **Out of scope**: The meaning of a specification: its problems, ideals, purposes and metrics are written, never derived. It's also not running or changing what it reads.
 
@@ -105,6 +103,8 @@
 
 **Usage notes**: Derive after each change to what is built, and write by hand only what cannot be derived.
 
+**Application question**: Where are your intent's specifications written, and what have you built that they should describe?
+
 **Problem ids**:
 - [prob-specs-copy-the-code](#prob-specs-copy-the-code) (Specification restates what is built)
 
@@ -130,7 +130,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

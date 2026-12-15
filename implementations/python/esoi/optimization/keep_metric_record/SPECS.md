@@ -8,7 +8,7 @@
 
 ### keep-metric-record
 
-<!-- esoi-base: name=8e56e1ac description=3d930e8e purpose=92f8f35f approach=88d3e854 application_question=57f2f8b6 out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=ae8a4e84 tags=5c7bc81a parameters=92ce1c4c inputs=dd33bfac outputs=2ffc97f7 effects=235b7bba usage_notes=92bd7184 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f -->
+<!-- esoi-base: name=8e56e1ac description=3d930e8e purpose=92f8f35f approach=88d3e854 out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=ae8a4e84 tags=5c7bc81a parameters=92ce1c4c inputs=dd33bfac outputs=2ffc97f7 effects=235b7bba usage_notes=92bd7184 application_question=8bbd7f82 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba delegates_to=d96dea04 change_driver=fdf9ba08 ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f -->
 
 > Chosen now: [Readings taken by a program](#keep-metric-recordlibrary-modules) (it is the one selected and it leads the metric, 67 of 67 cases).
 
@@ -19,8 +19,6 @@
 **Purpose**: Direct each piece of work to its solution's next priority, and show what it changed.
 
 **Approach**: Give each piece of work the next milestone of the solution it serves, read that solution's metric independently before and after the work, and keep both readings beside what the worker reports.
-
-**Application question**: How will you know what each piece of work changed in the metric it serves?
 
 **Out of scope**: The work itself, and the judgement of whether it was good; this solution gives direction and keeps what the metric showed. It's also not a new measurement of the implementation: a reading takes what can be known at once, and a metric that is costly to run stays unread until running it is worthwhile.
 
@@ -53,6 +51,8 @@
 
 **Usage notes**: Create one `MetricIteration` for each piece of work; call `begin` before the first attempt and `finish` after the last. A request that fits no single solution is given no direction, and a metric that cannot be read at once is given no reading. See docs/how-to/measure-before-and-after.md.
 
+**Application question**: What piece of work do you want done, and what result should it improve?
+
 **Problem ids**:
 - [prob-improvement-unaccounted](../SPECS.md#prob-improvement-unaccounted) (Unaccounted improvement)
 
@@ -80,7 +80,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

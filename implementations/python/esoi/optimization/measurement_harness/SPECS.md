@@ -39,7 +39,7 @@
 
 ### measurement-harness
 
-<!-- esoi-base: name=56997757 description=5c1a7900 purpose=01a1af5b approach=80d4cb4e application_question=b7da00ac out_of_scope=0f0978bc measures_of_success=13eda415 milestones=46a0584a knowledge=0f6e4a2e tags=5c7bc81a parameters=47cc8736 inputs=4220702f outputs=648e1ae4 effects=2da00977 usage_notes=12d417c7 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 delegates_to=af8b6932 change_driver=fdf9ba08 ideal_ids_limitations=77793832 milestones_sentence=b5013546 -->
+<!-- esoi-base: name=56997757 description=5c1a7900 purpose=01a1af5b approach=80d4cb4e out_of_scope=0f0978bc measures_of_success=13eda415 milestones=46a0584a knowledge=0f6e4a2e tags=5c7bc81a parameters=47cc8736 inputs=4220702f outputs=648e1ae4 effects=2da00977 usage_notes=12d417c7 application_question=3159b526 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 delegates_to=af8b6932 change_driver=fdf9ba08 ideal_ids_limitations=77793832 milestones_sentence=b5013546 -->
 
 > Chosen now: [Cases kept beside the implementation](#measurement-harnesscomponent-harness) (it is the one selected and the metric determines it best, 29 of 29 cases).
 
@@ -50,8 +50,6 @@
 **Purpose**: Measure every implementation as it is truly used.
 
 **Approach**: Run each implementation on the same cases through the path its dependents use, combine all that is valued into one number by weights fixed beforehand, and keep each result with what produced it.
-
-**Application question**: How will each implementation be measured as it is truly used?
 
 **Out of scope**: What a metric should value; the intent owner decides that through the metric's specification. It's also not a verdict: a result says how an implementation performed, and nothing about what should follow from it.
 
@@ -84,6 +82,8 @@
 **Effects**: A run that calls a model spends within its limit; a run declared offline is refused any call to a model or connection to a network. Keeping a result adds it to the project's results.
 
 **Usage notes**: `esoi run COMPONENT --impl NAME` measures and stops at the first failure; `--failed` measures only the cases that last failed; `--sample N` measures a small part first; `--record`, on committed code, keeps the result.
+
+**Application question**: What cases should your solution be measured on, and how much may a run spend on calling a model?
 
 **Problem ids**:
 - [prob-best-alternative-unknown](../../SPECS.md#prob-best-alternative-unknown) (Best alternative unknown)
@@ -118,7 +118,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

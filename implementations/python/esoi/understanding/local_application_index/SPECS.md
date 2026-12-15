@@ -63,7 +63,7 @@
 
 ### local-application-index
 
-<!-- esoi-base: name=7342720a description=e1e4b97d purpose=b1614836 approach=e4840fa9 application_question=6fe0e029 out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=be849b54 knowledge=9a561310 parameters=903ea500 inputs=c8a5f7a0 outputs=3e008306 effects=89d1b170 usage_notes=d194a6dc problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=e8d9d677 selected=e902e47e authoritative_metric_id=ba94b040 delegates_to=140bedbf change_driver=59e094f3 milestones_sentence=e7c6457b -->
+<!-- esoi-base: name=7342720a description=e1e4b97d purpose=b1614836 approach=e4840fa9 out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=be849b54 knowledge=9a561310 parameters=903ea500 inputs=c8a5f7a0 outputs=3e008306 effects=89d1b170 usage_notes=d194a6dc application_question=01baf72a problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=e8d9d677 selected=e902e47e authoritative_metric_id=ba94b040 delegates_to=140bedbf change_driver=59e094f3 milestones_sentence=e7c6457b -->
 
 > Chosen now: [Index kept by the person](#local-application-indexlive_index) (it is the one selected and the metric determines it best, 10 of 10 cases).
 
@@ -74,8 +74,6 @@
 **Purpose**: Orient those who carry out intents to where each intent is specified.
 
 **Approach**: Point whoever begins work, from the place where they begin (a folder, a file or a request), to the intent that work belongs to, what to read first in its specification, and the intents it relates to.
-
-**Application question**: How does someone beginning work learn where your intents are specified?
 
 **Out of scope**: What an intent's specification says, and which of its specifications bear on a task; this solution only points to where understanding begins.
 
@@ -103,6 +101,8 @@
 **Effects**: None; answering changes nothing.
 
 **Usage notes**: Use at the start of work, before anything is searched for.
+
+**Application question**: Where are you beginning work, or what intent are you looking for?
 
 **Problem ids**:
 - [prob-applied-structure-is-rediscovered](#prob-applied-structure-is-rediscovered) (Applied structure rediscovered)
@@ -132,7 +132,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

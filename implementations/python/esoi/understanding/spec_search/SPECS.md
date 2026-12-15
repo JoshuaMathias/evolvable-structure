@@ -64,7 +64,7 @@
 
 ### spec-search
 
-<!-- esoi-base: name=0876747c description=b4a396bc purpose=32b4bdc0 approach=b80a9a60 application_question=76908253 out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=32cd6c9d inputs=7252fa77 outputs=4a681e34 effects=903ea500 usage_notes=f5f1da72 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=990bacb9 selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=0a1344c5 change_driver=59e094f3 milestones_sentence=e4c71760 -->
+<!-- esoi-base: name=0876747c description=b4a396bc purpose=32b4bdc0 approach=b80a9a60 out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=32cd6c9d inputs=7252fa77 outputs=4a681e34 effects=903ea500 usage_notes=f5f1da72 application_question=54cf16a2 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=990bacb9 selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=0a1344c5 change_driver=59e094f3 milestones_sentence=e4c71760 -->
 
 > Chosen now: [Staged search with a confidence gate](#spec-searchlexical-vector-gated) (it is the one selected and it leads the metric, 6 of 6 cases).
 
@@ -75,8 +75,6 @@
 **Purpose**: Bring each reader the specifications that bear on their task.
 
 **Approach**: Rank an intent's specifications by their bearing on a task, and return the few that rank highest, each with what it connects to, or nothing where none bears.
-
-**Application question**: How are the specifications relevant to a task found?
 
 **Out of scope**: Understanding what is found, or judging whether work satisfies it; this solution finds and the reader understands. It's also not a judge of meaning: where one is used, the intent that uses the search supplies it.
 
@@ -106,6 +104,8 @@
 
 **Usage notes**: Use at the start of a task, and again when the task changes.
 
+**Application question**: What task are you beginning, and how many of the specifications that bear on it do you want to read?
+
 **Problem ids**:
 - [prob-intent-specs-not-found-for-new-input](#prob-intent-specs-not-found-for-new-input) (Relevant specifications not found)
 - [prob-duplicate-solution](../../SPECS.md#prob-duplicate-solution) (Duplicate solution)
@@ -134,7 +134,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

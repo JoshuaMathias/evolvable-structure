@@ -2,7 +2,7 @@
 
 # Review sheet layout
 
-One spreadsheet tab per intent type, so a person can review problems, ideals, solutions, implementations and metrics, with the latest verdict, without reading code. Structural columns are generated from the specs and never edited in the sheet; the four `tracking_*` columns are the reviewers' own and are kept when the sheet is rebuilt. A blank `tracking_status` means "use `auto_status`".
+One spreadsheet tab per intent type, so a person can review problems, ideals, solutions, implementations and metrics, with the latest verdict, without reading code. Structural columns are generated from the specifications and never edited in the sheet; the four `tracking_*` columns are the reviewers' own and are kept when the sheet is rebuilt. A blank `tracking_status` means "use `auto_status`".
 
 ## problems
 
@@ -34,10 +34,8 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `description` | generated |
 | `purpose` | generated |
 | `approach` | generated |
-| `application_question` | generated |
-| `application_answer` | generated |
-| `certainty` | generated |
 | `out_of_scope` | generated |
+| `research_question` | generated |
 | `measures_of_success` | generated |
 | `milestones` | generated |
 | `knowledge` | generated |
@@ -47,6 +45,9 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `outputs` | generated |
 | `effects` | generated |
 | `usage_notes` | generated |
+| `application_question` | generated |
+| `application_answer` | generated |
+| `certainty` | generated |
 | `problem_ids` | generated |
 | `ideal_ids` | generated |
 | `metric_ids` | generated |

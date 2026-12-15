@@ -11,6 +11,7 @@ metrics.csv,disadvantages,limitations
 solutions.csv,,application_question
 solutions.csv,,application_answer
 solutions.csv,,certainty
+solutions.csv,,research_question
 ideals.csv,,solution_ids
 implementations.csv,filepath,artifacts
 intent.csv,filepath,artifacts

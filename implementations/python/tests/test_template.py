@@ -130,3 +130,71 @@ def test_the_implementation_fields_line_is_only_a_note():
     without_line, _ = template.parse(base % "")
     assert with_line == without_line
     assert [r["field_key"] for r in without_line if r["entity"] == "intent" and r["group"] == "specify"] == ["name"]
+
+
+NEW_INTERFACE = """# A skill
+
+Intent specification:
+- **Solution**: A definition of how a problem is addressed.
+    - Specify:
+        - Name: What is it called?
+        - Research Question (optional): What question would invite an ideal implementation?
+        - Tags (optional): What classifications are needed?
+            - Note: guidance under the field.
+        - Interface (optional):
+            - Parameters
+            - Inputs
+            - Outputs
+            - Effects (other than outputs)
+            - Other information on when and how to use the solution
+        - Application Question (optional): What question would prompt the end user to choose values?
+            - Application Answer (optional)
+            - Certainty (optional)
+    - What it's not: A function.
+    - Connects to: **Problems**
+"""
+
+
+def test_an_interface_group_inside_the_field_list_keeps_its_place_and_stays_optional():
+    rows, _ = template.parse(NEW_INTERFACE)
+    solution = [r for r in rows if r["entity"] == "solution" and r["group"] != "meta"]
+    assert [r["field_key"] for r in solution] == ["name", "research_question", "tags", "parameters", "inputs", "outputs", "effects",
+                                                   "usage_notes", "application_question", "application_answer", "certainty"]
+    assert [r["group"] for r in solution] == ["specify"] * 3 + ["interface"] * 5 + ["specify"] * 3
+    assert [r["required"] for r in solution] == ["yes"] + ["no"] * 10
+    by_key = {r["field_key"]: r["question"] for r in solution}
+    assert by_key["effects"] == "Effects (other than outputs)"
+    assert by_key["usage_notes"] == "Other information on when and how to use the solution"
+    assert "interface" not in by_key
+    assert [r["field_key"] for r in rows if r["entity"] == "solution" and r["group"] == "meta"] == ["definition", "what_it_is_not", "connects_to"]
+
+
+SIBLING_INTERFACE = """# A skill
+
+Intent specification:
+- **Solution**: A definition of how a problem is addressed.
+    - Specify:
+        - Name: What is it called?
+        - Tags (optional): What classifications are needed?
+    - Interface (optional):
+        - Parameters
+        - Inputs
+        - Outputs
+        - Effects (other than outputs)
+        - Other information on when and how to use the solution
+    - Application Question (optional): What question would prompt the end user to choose values?
+        - Application Answer (optional)
+        - Certainty (optional)
+    - What it's not: A function.
+    - Connects to: **Problems**
+"""
+
+
+def test_the_interface_and_application_question_as_siblings_of_specify_parse_as_in_the_skill():
+    rows, _ = template.parse(SIBLING_INTERFACE)
+    solution = [r for r in rows if r["entity"] == "solution" and r["group"] != "meta"]
+    keys_in_order = [r["field_key"] for r in solution]
+    assert keys_in_order == ["name", "tags", "parameters", "inputs", "outputs", "effects", "usage_notes",
+                              "application_question", "application_answer", "certainty"]
+    assert [r["group"] for r in solution] == ["specify"] * 2 + ["interface"] * 5 + ["specify"] * 3
+    assert "interface" not in keys_in_order

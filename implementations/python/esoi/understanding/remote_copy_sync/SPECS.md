@@ -39,7 +39,7 @@
 
 ### remote-copy-sync
 
-<!-- esoi-base: name=a81e8ead description=7af0495d purpose=77070e14 approach=e84c1824 application_question=a959d6bf out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=e7a51fbd inputs=0833e3b1 outputs=ea528d6a effects=587d489d usage_notes=d82c1b28 problem_ids=73ea429b ideal_ids=af071723 metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e delegates_to=841740c4 change_driver=bf22eee9 milestones_sentence=8044610a -->
+<!-- esoi-base: name=a81e8ead description=7af0495d purpose=77070e14 approach=e84c1824 out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=e7a51fbd inputs=0833e3b1 outputs=ea528d6a effects=587d489d usage_notes=d82c1b28 application_question=27b9764f problem_ids=73ea429b ideal_ids=af071723 metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e delegates_to=841740c4 change_driver=bf22eee9 milestones_sentence=8044610a -->
 
 > Chosen now: [Two-way sync through an adapter](#remote-copy-syncadapter_sync) (it is the one selected).
 
@@ -50,8 +50,6 @@
 **Purpose**: Let people correct an intent specification in the system where they already work.
 
 **Approach**: Keep a copy of an intent's specification in the system where people already work, and bring each correction made there to the source of truth, and each change at the source to the copy, with no text lost.
-
-**Application question**: How do corrections made where people work reach your intent specification?
 
 **Out of scope**: Judging which of two conflicting corrections is right; a stated preference takes effect, and the other text is kept and shown for a person to judge. It's also not the connection to any particular system, which belongs to whoever uses that system.
 
@@ -78,6 +76,8 @@
 **Effects**: Changes the specification at the source of truth and the copy in the other system.
 
 **Usage notes**: Use where people read or correct an intent in a system other than the one that keeps its specification.
+
+**Application question**: Where do people correct your intent's specification, and whose words should stand when both sides changed the same field?
 
 **Problem ids**:
 - [prob-remote-copy-drifts](#prob-remote-copy-drifts) (Copies of a specification drift apart)
@@ -106,7 +106,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

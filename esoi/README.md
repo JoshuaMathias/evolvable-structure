@@ -23,8 +23,8 @@ flowchart LR
     s4["Adaptable operation<br/><i>esoi-runtime</i>"]
     s1 -->|"The intent specification, understood as its owner means it"| s0
     s2 -->|"A network in which every specification and everything implemented has its place"| s0
-    s3 -->|"The optimal fulfilling of the intent"| s0
-    s4 -->|"The selected implementation in use by all who depend on the solution"| s0
+    s3 -->|"The current best implementations of intent solutions"| s0
+    s4 -->|"The implementation selected as best, in use by all who depend on the solution"| s0
 ```
 
 ## Running experiments

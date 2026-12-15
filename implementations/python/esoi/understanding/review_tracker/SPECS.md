@@ -39,7 +39,7 @@
 
 ### review-tracker
 
-<!-- esoi-base: name=821f9455 description=60f83785 purpose=8d65c1c5 approach=eebb3ed1 application_question=e14f04cf out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=0d9b149d knowledge=3bb3daae parameters=9c311e53 inputs=be092d96 outputs=2fc74cab effects=b7c9d98b usage_notes=05cb41dd problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc delegates_to=9ef33d0f change_driver=59e094f3 ideal_ids_limitations=2a93fe08 milestones_sentence=7837a11e -->
+<!-- esoi-base: name=821f9455 description=60f83785 purpose=8d65c1c5 approach=eebb3ed1 out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=0d9b149d knowledge=3bb3daae parameters=9c311e53 inputs=be092d96 outputs=2fc74cab effects=b7c9d98b usage_notes=05cb41dd application_question=8d3a2a5f problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc delegates_to=9ef33d0f change_driver=59e094f3 ideal_ids_limitations=2a93fe08 milestones_sentence=7837a11e -->
 
 > Chosen now: [Spreadsheet of the whole network](#review-trackertracker-and-sheet) (it is the one selected and it leads the metric, 10 of 10 cases).
 
@@ -50,8 +50,6 @@
 **Purpose**: Bring the whole of an intent and its latest results before its owner for review.
 
 **Approach**: Bring each specification of an intent before its owner beside its latest result, where they already review, and keep what they note with the specification it concerns.
-
-**Application question**: Where do you review your intent and its latest results?
 
 **Out of scope**: Judging whether a result passes; this solution shows that judgement and keeps the reviewer's response to it. It's also not where a specification is written or corrected.
 
@@ -79,6 +77,8 @@
 **Effects**: Keeps the reviewer's notes; changes no specification.
 
 **Usage notes**: Use when an intent owner reviews an intent or its results.
+
+**Application question**: What intent do you want to review, and what kinds of its specifications do you want to see?
 
 **Problem ids**:
 - [prob-review-needs-implementations](#prob-review-needs-implementations) (Review requires reading implementations)
@@ -108,7 +108,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

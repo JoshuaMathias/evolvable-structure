@@ -63,7 +63,7 @@
 
 ### library-adoption
 
-<!-- esoi-base: name=ca9d4648 description=c09a4d1d purpose=867b48e6 approach=16cb4933 application_question=780da87f out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=792aa928 tags=6206ffff parameters=40d47df6 inputs=619acb0d outputs=b3192bca effects=872c6502 problem_ids=0bc6552b ideal_ids=b86f12a5 metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd delegates_to=f960ca1b change_driver=7b9ae9d4 milestones_sentence=784ad0a0 -->
+<!-- esoi-base: name=ca9d4648 description=c09a4d1d purpose=867b48e6 approach=16cb4933 out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=792aa928 tags=6206ffff parameters=40d47df6 inputs=619acb0d outputs=b3192bca effects=872c6502 application_question=fe9eb228 problem_ids=0bc6552b ideal_ids=b86f12a5 metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd delegates_to=f960ca1b change_driver=7b9ae9d4 milestones_sentence=784ad0a0 -->
 
 > Chosen now: [Reference kept on the specification](#library-adoptionreference-column) (it is the one selected).
 
@@ -74,8 +74,6 @@
 **Purpose**: Let an intent build on solutions defined elsewhere while specifying only what is its own.
 
 **Approach**: Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated.
-
-**Application question**: Which of your solutions are already defined under another intent?
 
 **Out of scope**: The judgement that two solutions are the same; the intent owner makes it. It's also not the reuse of what is built or of its measured results, nor the verifying that what an intent built still works with a solution it depends on.
 
@@ -105,6 +103,8 @@
 **Outputs**: The references that do not resolve, and for each adopted solution its description and page at the source.
 
 **Effects**: None beyond reading the library's specifications.
+
+**Application question**: What libraries does your intent build on, and where is each found?
 
 **Problem ids**:
 - [prob-copied-library-solutions](#prob-copied-library-solutions) (Borrowed solutions restated)
@@ -137,7 +137,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Usage notes, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

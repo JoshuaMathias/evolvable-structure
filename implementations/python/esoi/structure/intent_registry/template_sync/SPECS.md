@@ -92,7 +92,7 @@
 
 ### template-sync
 
-<!-- esoi-base: name=f95b3e7a description=d223f165 purpose=88b0691a approach=141d8767 application_question=cf9f8920 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=bc6406b0 knowledge=35cc7c71 tags=7f0bd032 parameters=41aad042 inputs=11a73950 outputs=311b94c5 effects=a94731df usage_notes=fe93db4d problem_ids=4a24bb52 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 delegates_to=140bedbf change_driver=f0371d4d milestones_sentence=a5d89969 -->
+<!-- esoi-base: name=f95b3e7a description=d223f165 purpose=88b0691a approach=141d8767 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=bc6406b0 knowledge=35cc7c71 tags=7f0bd032 parameters=41aad042 inputs=11a73950 outputs=311b94c5 effects=a94731df usage_notes=fe93db4d application_question=4c3ab741 problem_ids=4a24bb52 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 delegates_to=140bedbf change_driver=f0371d4d milestones_sentence=a5d89969 -->
 
 > Chosen now: [Template parser](#template-synctemplate-parser) (it is the one selected and it leads the metric, 17 of 17 cases).
 
@@ -103,8 +103,6 @@
 **Purpose**: Keep every specification true to the specification templates as their author refines them.
 
 **Approach**: Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact.
-
-**Application question**: How will your specifications follow the specification templates when their author refines them?
 
 **Out of scope**: Interpreting or extending the templates; their wording is their author's alone. It's also not a judgement of what is written in a field, only that the field is the template's.
 
@@ -140,6 +138,8 @@
 
 **Usage notes**: Follow the author's templates after each refinement, before specifications are written or verified against them.
 
+**Application question**: Where are the specification templates you follow?
+
 **Problem ids**:
 - [prob-template-copies-drift](#prob-template-copies-drift) (Template copies drift)
 - [prob-specs-lag-template-renames](#prob-specs-lag-template-renames) (Specifications stranded by a changed template)
@@ -166,7 +166,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

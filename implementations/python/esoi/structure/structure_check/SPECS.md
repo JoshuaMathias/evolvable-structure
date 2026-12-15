@@ -62,7 +62,7 @@
 
 ### structure-check
 
-<!-- esoi-base: name=081a8322 description=85200474 purpose=2cc91701 approach=7605f7ce application_question=44399a5a out_of_scope=67c41789 measures_of_success=cd64c24b milestones=86100164 knowledge=b483e02c tags=7f0bd032 parameters=2f924404 inputs=1e2d8585 outputs=f7680a9f effects=5f077fb8 usage_notes=2e1423bb problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e delegates_to=bd0c89f3 change_driver=f0371d4d ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f milestones_sentence=12593aae -->
+<!-- esoi-base: name=081a8322 description=85200474 purpose=2cc91701 approach=7605f7ce out_of_scope=67c41789 measures_of_success=cd64c24b milestones=86100164 knowledge=b483e02c tags=7f0bd032 parameters=2f924404 inputs=619985ba outputs=f7680a9f effects=5f077fb8 usage_notes=2e1423bb application_question=9fb14689 problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e delegates_to=bd0c89f3 change_driver=f0371d4d ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f milestones_sentence=12593aae -->
 
 > Chosen now: [Whole-intent rule runner](#structure-checkrule-script) (it is the one selected and it leads the metric, 76 of 76 cases).
 
@@ -73,8 +73,6 @@
 **Purpose**: Keep a structure true to its own rules as it changes.
 
 **Approach**: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies.
-
-**Application question**: How will a departure from your structure's rules be noticed when it is made?
 
 **Out of scope**: Whether a rule deserves to exist. It's also not the mending of what it reports; it gives whoever mends direction.
 
@@ -101,13 +99,15 @@
 
 **Parameters**: Which rules apply, and the settings of each.
 
-**Inputs**: An intent's specifications and what is built from them
+**Inputs**: An intent, whose specifications and built work are checked.
 
 **Outputs**: Each departure from a rule, with the rule, where it is and what would resolve it
 
 **Effects**: Holds back a change that breaks a rule, where it is set to.
 
 **Usage notes**: Verify on every change, before it is kept, and resolve or justify each departure where it is reported.
+
+**Application question**: What intent should be checked, and what rules should its structure keep?
 
 **Problem ids**:
 - [prob-structure-rules-decay](#prob-structure-rules-decay) (Structure rules decay)
@@ -147,7 +147,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

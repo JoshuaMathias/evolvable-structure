@@ -36,7 +36,7 @@
 
 ### implementation-selection
 
-<!-- esoi-base: name=c206ae29 description=853d1fec purpose=93bd9a69 approach=a1d9761a application_question=043ce179 out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=576cfd87 knowledge=d562a1b3 tags=51a91ab8 parameters=c3856e56 inputs=088942ea outputs=7fcf888b effects=88c123fa usage_notes=ae0a011f problem_ids=02919e31 ideal_ids=610210ab metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 delegates_to=d5f90c94 change_driver=82edf9a2 ideal_ids_limitations=0cc8048c milestones_sentence=1e879837 -->
+<!-- esoi-base: name=c206ae29 description=853d1fec purpose=93bd9a69 approach=a1d9761a out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=576cfd87 knowledge=d562a1b3 tags=51a91ab8 parameters=c3856e56 inputs=088942ea outputs=7fcf888b effects=88c123fa usage_notes=ae0a011f application_question=de8a864b problem_ids=02919e31 ideal_ids=610210ab metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 delegates_to=d5f90c94 change_driver=82edf9a2 ideal_ids_limitations=0cc8048c milestones_sentence=1e879837 -->
 
 > Chosen now: [Declarations in code](#implementation-selectiondeclarations) (it is the one selected and it leads the metric, 32 of 32 cases).
 
@@ -47,8 +47,6 @@
 **Purpose**: Serve every use of a solution with the implementation decided as best for its context.
 
 **Approach**: Resolve each use of a solution to the most specific choice that applies to its context, default to the implementation the solution's metric selected, and refuse a choice that names no known implementation.
-
-**Application question**: What decides which implementation serves each use of your solution?
 
 **Out of scope**: Deciding which implementation is best; this solution serves what was decided, whether by a metric or by an explicit choice for a context. It's also not a place for logic about alternatives: a use never branches on which implementation it receives.
 
@@ -86,6 +84,8 @@
 **Effects**: None beyond serving the use; nothing is written.
 
 **Usage notes**: Let the solution's metric decide the default, and state any other choice in the narrowest context that needs it, with its reason.
+
+**Application question**: In what uses of your solution do you want a particular implementation instead of the default, and why?
 
 **Problem ids**:
 - [prob-switching-means-editing-code](../../SPECS.md#prob-switching-means-editing-code) (Contributions stay local)
@@ -128,7 +128,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Governs metric ids.
 
 ## Implementations
 

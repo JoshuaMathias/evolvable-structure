@@ -62,7 +62,7 @@
 
 ### structure-quality
 
-<!-- esoi-base: name=90bd693f description=a04ed0bd purpose=9f5d6ccb approach=903f3e5d application_question=b27ffb6f out_of_scope=d1234aeb measures_of_success=78967d9b milestones=e67d14b0 knowledge=4c1c5660 tags=f1cb5154 parameters=a6be9b2f inputs=d9146690 outputs=5d7e867f effects=4c76cd79 usage_notes=4097fd92 problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=72b3ed85 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 delegates_to=a5ee610b milestones_sentence=1abf0c9c -->
+<!-- esoi-base: name=90bd693f description=a04ed0bd purpose=9f5d6ccb approach=903f3e5d out_of_scope=d1234aeb measures_of_success=78967d9b milestones=e67d14b0 knowledge=4c1c5660 tags=f1cb5154 parameters=a6be9b2f inputs=d9146690 outputs=5d7e867f effects=4c76cd79 usage_notes=4097fd92 application_question=1d814cee problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=72b3ed85 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 delegates_to=a5ee610b milestones_sentence=1abf0c9c -->
 
 > Chosen now: [Balanced read-only scorer](#structure-qualitybalanced_static) (it is the one selected and it leads the metric, 49 of 49 cases).
 
@@ -73,8 +73,6 @@
 **Purpose**: Show those who shape a structure how well it divides its work, and where to improve it next.
 
 **Approach**: Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst.
-
-**Application question**: How will you know whether a change to how your work is divided made it better?
 
 **Out of scope**: Whether any one part does its work correctly, and whether a solution's purpose is worth having. It's also not a rule that stops a change: the number informs those who decide.
 
@@ -111,6 +109,8 @@
 
 **Usage notes**: Score a structure before and after reshaping it, and compare the two.
 
+**Application question**: What structure should be measured for how well it divides its work, and should its history of changes be read too?
+
 **Problem ids**:
 - [prob-scope-and-modularity-drift](#prob-scope-and-modularity-drift) (Scope and modularity drift)
 
@@ -137,7 +137,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
 
 ## Implementations
 

@@ -2,7 +2,7 @@
 
 # When metrics are run (policy template)
 
-A Metric is what gets run, and when to run it is itself a solution: it has a problem, ideals, alternative implementations and a metric of its own. Record yours as a small ESOI network that the repository's other specs link to. Nothing here adds a field to the intent template: timing is not a field of the Metric template (name, purpose, record, limitations), so it lives in the solution that governs the metrics.
+A Metric is what gets run, and when to run it is itself a solution: it has a problem, ideals, alternative implementations and a metric of its own. Record yours as a small ESOI network that the repository's other specifications link to. Nothing here adds a field to the intent template: timing is not a field of the Metric template (name, purpose, record, limitations), so it lives in the solution that governs the metrics.
 
 Read [when-metrics-are-run.md](../../explanation/when-metrics-are-run.md) first.
 
@@ -32,37 +32,25 @@ _What is the solution's unique value proposition, which justifies its existence?
 
 _An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant._
 
-For this policy: Which Metric records it governs, and which runs it deliberately leaves out (paid runs, say).
+For this policy: Which Metric specifications it governs, and which runs it deliberately leaves out (paid runs, say).
 
 <!-- your answer -->
 
 ### Approach
 
-_An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever specs are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.)_
-
-<!-- your answer -->
-
-### Application question
-
-_What question would prompt the user to choose an implementation of the solution's approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation. Consider the purpose and approach fields._
-
-<!-- your answer -->
-
-### Application answer
-
-_Application Answer_
-
-<!-- your answer -->
-
-### Certainty
-
-_Certainty_
+_An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.)_
 
 <!-- your answer -->
 
 ### Out of scope
 
 _What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope)_
+
+<!-- your answer -->
+
+### Research question
+
+_What question would invite an ideal implementation to the solution?_
 
 <!-- your answer -->
 
@@ -136,6 +124,24 @@ For this policy: When a result is stale and how to re-record it; when to re-meas
 
 <!-- your answer -->
 
+### Application question
+
+_What question would prompt the end user to choose values for the parameters and inputs of the solution's interface? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution:_
+
+<!-- your answer -->
+
+### Application answer
+
+_Application Answer_
+
+<!-- your answer -->
+
+### Certainty
+
+_Certainty_
+
+<!-- your answer -->
+
 ## 3. The alternatives
 
 Copy [implementation.md](implementation.md) once per way of deciding when to run. Keep at least two alive long enough to compare. Common ones:
@@ -151,7 +157,7 @@ Most repositories combine them: cheap offline runs of the part you changed while
 
 ## 4. The metric runs this policy governs
 
-One row per Metric spec the policy governs, in the repository's own specs (the header is in [spec-headers/metric_runs.csv](spec-headers/metric_runs.csv)).
+One row per Metric specification the policy governs, in the repository's own specifications (the header is in[spec-headers/metric_runs.csv](spec-headers/metric_runs.csv)).
 
 | metric_id | arm | trigger | stages | call_budget | cost_estimate | approver | stale_when |
 |---|---|---|---|---|---|---|---|
@@ -165,7 +171,7 @@ One row per Metric spec the policy governs, in the repository's own specs (the h
 
 ## 5. Link it up
 
-- On the policy's solution spec, list the governed metrics in `governs_metric_ids`.
-- On each governed Metric spec, name the policy in `run_policy_ids`. The two must agree.
+- On the policy's solution specification, list the governed metrics in `governs_metric_ids`.
+- On each governed Metric specification, name the policy in `run_policy_ids`. The two must agree.
 - Give the policy's own solution a Metric (copy [metric.md](metric.md)): for example the share of decisions that were backed by a current result, and the spend per decision.
 - Link the policy's problems and ideals to the intent's own with `parent_problem_ids` and `parent_ideal_ids` where they elaborate one.

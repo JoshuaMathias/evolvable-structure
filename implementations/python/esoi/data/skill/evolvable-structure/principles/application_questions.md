@@ -6,18 +6,20 @@ examples last.
 
 ## The question and its answer
 
-- **The question belongs to the solution; the answer belongs to the person applying it.** The answer names the
-  implementation they choose, or describes it, in words they understand: "What is your unifying technique?" is answered with
-  the technique the person chose The answer is the human-readable form of which
-  implementation is selected.
+- **The question belongs to the solution; the answer belongs to the person applying it.** The question asks for the values
+  of the solution's interface Parameters and Inputs, and the answer gives those values in words the person understands
+  (SKILL.md, 2026-12-14; it supersedes the earlier reading that the answer names the chosen implementation). Which
+  implementation then runs is decided by the solution's metrics, not by the answer. "What is your unifying technique?"
+  is answered with the technique the person uses, a value the unifying solution takes as input. Translating an answer into
+  a call is the applying AI's work, not ESOI's.
 - **The answer keeps evolving.** Keep its history: the history is how the person's clarity grew.
 - **An answer records uncertainty too.** How sure the person is decides what to test: decided (test that one),
   choosing between a few (compare them on the solution's metric), not sure yet (explore to find the options).
 - **Every question is asked.** When a person applies a specification, they are prompted for every Application Question
   of every solution and sub-solution they keep, each ending with an answer and how sure they are; a draft counts once
   they have seen it and moved on. Leaving one out is their explicit choice, never an accident of the flow.
-- **AI drafts, the person decides.** AI drafts each answer from the implementation it currently proposes; the person
-  edits or replaces it. A restructuring or experiment result proposes changes to answers first, and the changes to
+- **AI drafts, the person decides.** AI drafts each answer from what the person has already given and what the specification shows about the
+  Parameters and Inputs; the person edits or replaces it. A restructuring or experiment result proposes changes to answers first, and the changes to
   implementations, habits and experiments that follow from an answer are shown with it.
 - **The question asks about the subject, never about choosing.** Ask openly about the thing the solution decides, in
   the person's terms: "What is your unifying technique?". The person never sees implementations as a list, and a

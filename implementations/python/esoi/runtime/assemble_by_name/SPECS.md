@@ -8,7 +8,7 @@
 
 ### assemble-by-name
 
-<!-- esoi-base: name=14d8a463 description=69e9d8bc purpose=52e1b46f approach=c14e9fc7 application_question=63410306 out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=f3478dbe tags=4999fd2f parameters=e3e23b7c inputs=1c3a7b2d outputs=41e4c47f effects=7bcee313 usage_notes=816e8a45 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 delegates_to=88d8e555 change_driver=82edf9a2 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 -->
+<!-- esoi-base: name=14d8a463 description=69e9d8bc purpose=52e1b46f approach=c14e9fc7 out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=f3478dbe tags=4999fd2f parameters=e3e23b7c inputs=1c3a7b2d outputs=41e4c47f effects=7bcee313 usage_notes=816e8a45 application_question=c22b26f6 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 delegates_to=88d8e555 change_driver=82edf9a2 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 -->
 
 > Chosen now: [Dependency-ordered assembler](#assemble-by-nameassembler) (it is the one selected and the metric determines it best, 43 of 43 cases).
 
@@ -19,8 +19,6 @@
 **Purpose**: Compose any system from parts that depend only on each other's interfaces.
 
 **Approach**: Declare each need as a solution's interface, fill every need with the implementation chosen for the context in the order the needs require, and refuse to start when a need or a requirement of the environment cannot be met.
-
-**Application question**: How are the parts of your system connected to the solutions they need?
 
 **Out of scope**: Choosing which implementation fills a need; this solution builds from choices made elsewhere. It's also not assurance that a part behaves as its interface promises, only that every need is met by a part chosen for it.
 
@@ -57,6 +55,8 @@
 **Effects**: Refuses the start, with the chain that led to it, on a circle of needs, a need nothing meets, or a requirement of the environment that isn't met. Otherwise changes nothing.
 
 **Usage notes**: Assemble once, at start, and reach every solution through its interface from then on. Verify what the parts in use require of the environment before the system is deployed.
+
+**Application question**: What should your system do, and what existing system, if any, does it build on?
 
 **Problem ids**:
 - [prob-switching-means-editing-code](../../SPECS.md#prob-switching-means-editing-code) (Contributions stay local)
@@ -95,7 +95,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Governs metric ids.
 
 ## Implementations
 

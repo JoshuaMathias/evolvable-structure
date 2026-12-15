@@ -497,7 +497,7 @@
 
 ### apply-esoi
 
-<!-- esoi-base: name=21b011bb description=0609a400 purpose=4b57f2a7 approach=2640facb application_question=f659902f out_of_scope=d2257d00 measures_of_success=dc9a13f7 milestones=d8506fee knowledge=ce493065 tags=7f0bd032 parameters=3dc2b9e9 inputs=8d58588d outputs=77c6e107 usage_notes=e8d71766 problem_ids=db1e4c34 ideal_ids=82e33341 metric_ids=954550da interface_name=77bca628 implementations=7dff7d0e selected=fb41eb6d authoritative_metric_id=954550da delegates_to=38ca7b3f metric_ids_limitations=6539bfd6 ideal_ids_limitations=ee6231cd milestones_sentence=c38c8917 -->
+<!-- esoi-base: name=21b011bb description=0609a400 purpose=4b57f2a7 approach=2640facb out_of_scope=d2257d00 measures_of_success=dc9a13f7 milestones=d8506fee knowledge=ce493065 tags=7f0bd032 parameters=3dc2b9e9 inputs=8d58588d outputs=77c6e107 effects=0688fa2e usage_notes=e8d71766 application_question=e6c7baec problem_ids=db1e4c34 ideal_ids=82e33341 metric_ids=954550da interface_name=77bca628 implementations=7dff7d0e selected=fb41eb6d authoritative_metric_id=954550da delegates_to=38ca7b3f metric_ids_limitations=6539bfd6 ideal_ids_limitations=ee6231cd milestones_sentence=c38c8917 -->
 
 > Chosen now: [ESOI library applied to every part](#apply-esoithrough-the-four-containers) (it is the one selected).
 
@@ -508,8 +508,6 @@
 **Purpose**: Establish ESOI as the root structure of any intent.
 
 **Approach**: Begin from the intent owner's own words and put each part of the framework in place in the simplest form that serves the intent, so that everything added later builds on what is already specified.
-
-**Application question**: How will ESOI be applied to your intent?
 
 **Out of scope**: What the intent is for: its owner decides that, and this solution begins once there is an intention to specify. It's also not what the framework does for an intent once it is established; this solution ends where ESOI is the intent's root structure.
 
@@ -537,7 +535,11 @@
 
 **Outputs**: ESOI as the root structure of the intent
 
+**Effects**: What is put in place first is kept, and everything added later builds on it.
+
 **Usage notes**: Use when an intention forms, or when what already exists is first brought under ESOI.
+
+**Application question**: What intent do you want to start from, in your own words, and who owns it?
 
 **Problem ids**:
 - [prob-structure-reinvented](#prob-structure-reinvented) (Missing root structure)
@@ -568,11 +570,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Effects, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
 
 ### esoi-understanding
 
-<!-- esoi-base: name=e3a8c8c5 description=609f5d7a purpose=2acd05aa approach=c7ef9d15 application_question=5320dcc3 out_of_scope=f476f09b measures_of_success=e3bbd09f milestones=6c24dd2a knowledge=daba01fd tags=d60c1c2c inputs=50a6c91f outputs=381b1390 effects=4deab790 usage_notes=0cd03546 problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 delegates_to=2da691a4 change_driver=59e094f3 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 milestones_sentence=b70b1bef -->
+<!-- esoi-base: name=e3a8c8c5 description=609f5d7a purpose=2acd05aa approach=c7ef9d15 out_of_scope=f476f09b measures_of_success=e3bbd09f milestones=6c24dd2a knowledge=daba01fd tags=d60c1c2c inputs=50a6c91f outputs=381b1390 effects=4deab790 usage_notes=0cd03546 application_question=a7888b5e problem_ids=64813caa ideal_ids=b3d4a189 metric_ids=3e7ef42c interface_name=6bec5244 implementations=04214cad selected=04214cad authoritative_metric_id=14f44a54 delegates_to=2da691a4 change_driver=59e094f3 metric_ids_limitations=43a45c9f ideal_ids_limitations=45192cc7 milestones_sentence=b70b1bef -->
 
 > Chosen now: [ESOI library's understanding tools](understanding/SPECS.md#understanding) (it is the one selected).
 
@@ -583,8 +585,6 @@
 **Purpose**: Convey the intent owner's meaning to all who carry out the intent.
 
 **Approach**: Establish specification that represents an intent with precision, efficiency and clarity, provides each reader only what is relevant to them, and improves through the intent owner's corrections.
-
-**Application question**: How will those who carry out your intent learn what you mean?
 
 **Out of scope**: The content of any particular intent; this solution is how an intent is specified and understood, not what is intended. It's also not agreement with the intent: an intent that is understood may or may not be worthwhile.
 
@@ -616,6 +616,8 @@
 **Effects**: The intent owner's corrections improve later specifications.
 
 **Usage notes**: Use whenever an intent is specified, changed, or handed to others to carry out.
+
+**Application question**: What intent do you want understood as you mean it, and who owns it?
 
 **Problem ids**:
 - [prob-intent-lost-between-person-and-code](#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -652,11 +654,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parameters, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Parameters, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-structure
 
-<!-- esoi-base: name=d6d9fe75 description=df8f2828 purpose=5912cbbd approach=73b5ba66 application_question=a7b9074b out_of_scope=3b68124e measures_of_success=888cb215 milestones=100a047c knowledge=7458cb20 tags=7f0bd032 inputs=06e4c3d0 outputs=327dfb22 effects=3a2cbd5a usage_notes=389143ad problem_ids=5ceff020 ideal_ids=0220da27 metric_ids=3845908f interface_name=624b82ed implementations=520cdb56 selected=520cdb56 authoritative_metric_id=3845908f delegates_to=b9697668 change_driver=f0371d4d metric_ids_limitations=c3982bc4 ideal_ids_limitations=48547ae2 milestones_sentence=b48cdff4 -->
+<!-- esoi-base: name=d6d9fe75 description=df8f2828 purpose=5912cbbd approach=73b5ba66 out_of_scope=3b68124e measures_of_success=888cb215 milestones=100a047c knowledge=7458cb20 tags=7f0bd032 parameters=19edf981 inputs=0f576fd1 outputs=327dfb22 effects=3a2cbd5a usage_notes=389143ad application_question=b04e7bbb problem_ids=5ceff020 ideal_ids=0220da27 metric_ids=3845908f interface_name=624b82ed implementations=520cdb56 selected=520cdb56 authoritative_metric_id=3845908f delegates_to=b9697668 change_driver=f0371d4d metric_ids_limitations=c3982bc4 ideal_ids_limitations=48547ae2 milestones_sentence=b48cdff4 -->
 
 > Chosen now: [ESOI library's structure tools](structure/SPECS.md#structure) (it is the one selected).
 
@@ -667,8 +669,6 @@
 **Purpose**: Provide every intent a stable foundation that evolves with it.
 
 **Approach**: Establish a network of intent specifications that defines what is stable and what is changeable, places everything implemented under a solution, and makes the next highest priority improvement clear.
-
-**Application question**: What structure will hold everything your intent specifies and builds, as it changes?
 
 **Out of scope**: What fills the structure; this solution is the form that specifications and their connections take, not what any of them say. It's also not structure for its own sake: where the disadvantages of a structure outweigh its advantages for a purpose, less is applied.
 
@@ -692,13 +692,17 @@
 
 **Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
-**Inputs**: An intent, its specifications, and what is built from them
+**Parameters**: Which parts of the intent are held stable and which are left open to change.
+
+**Inputs**: An intent, and what it already specifies or builds.
 
 **Outputs**: A network in which every specification and everything implemented has its place
 
 **Effects**: The next highest priority improvement is known at any time.
 
 **Usage notes**: Apply before building, and return to it whenever the intent changes.
+
+**Application question**: What intent do you want a lasting structure for, and what in it is likely to change?
 
 **Problem ids**:
 - [prob-work-does-not-last](#prob-work-does-not-last) (Short-lived work)
@@ -732,11 +736,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parameters, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-optimization
 
-<!-- esoi-base: name=b37f3bf2 description=b864fe91 purpose=9b4a516c approach=0701cd95 application_question=28d7bf1e out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=a7fde76b knowledge=079c4b11 tags=5bcba984 parameters=90c10a53 inputs=50a6c91f outputs=8c37a741 effects=3f4702b7 problem_ids=8db30cca ideal_ids=c43ff6c8 metric_ids=31632b05 interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 delegates_to=dabe0dce change_driver=fdf9ba08 milestones_sentence=11e424b3 -->
+<!-- esoi-base: name=b37f3bf2 description=b864fe91 purpose=9b4a516c approach=0701cd95 out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=a7fde76b knowledge=079c4b11 tags=5bcba984 parameters=400e3e15 inputs=233fb0a9 outputs=f64215e2 effects=16820d4f application_question=ac7393a8 problem_ids=8db30cca ideal_ids=c43ff6c8 metric_ids=31632b05 interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 delegates_to=dabe0dce change_driver=fdf9ba08 milestones_sentence=11e424b3 -->
 
 > Chosen now: [ESOI library's optimization tools](optimization/SPECS.md#optimization) (it is the one selected).
 
@@ -747,8 +751,6 @@
 **Purpose [human]**: Scale the value of the intent owner's contributions.
 
 **Approach [human]**: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision.
-
-**Application question [human]**: What structure would pragmatically scale the value of the intent owner's contribution?
 
 **Out of scope [human]**: The instance of the metric and implementation itself; this solution is structure and adaptable standard. It's also not the actor who makes improvements the metrics inform, but it does give them direction and awareness of when to work.
 
@@ -774,13 +776,15 @@
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}, {"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Parameters [human]**: The metric and its tiers for each solution.
+**Parameters [human]**: The lowest tiers of solution metrics that determine switching to the best implementations.
 
-**Inputs [human]**: An intent owner, an intent
+**Inputs [human]**: An intent, an intent owner.
 
-**Outputs [human]**: The optimal fulfilling of the intent
+**Outputs [human]**: The current best implementations of intent solutions.
 
-**Effects [human]**: The implementation in use changes to the one its metric ranks best.
+**Effects [human]**: Solution owners are informed of implementation gaps. Intent owners are informed where their contribution would be most valuable.
+
+**Application question [human]**: What intent do you want to make progress on, and who will own its progress?
 
 **Problem ids**:
 - [prob-best-alternative-unknown](#prob-best-alternative-unknown) (Best alternative unknown)
@@ -811,11 +815,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Usage notes, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-runtime
 
-<!-- esoi-base: name=8196f02f description=adc11776 purpose=7b308d9c approach=0adda28e application_question=34eda14f out_of_scope=da3d0786 measures_of_success=2dd5cede milestones=4ddf3a48 knowledge=d6ce57df tags=c48320b0 inputs=d59b1642 outputs=ba6c1441 effects=10e0a86d usage_notes=2e68e37f problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=01cac221 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 delegates_to=d265272f change_driver=82edf9a2 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d milestones_sentence=274098e4 -->
+<!-- esoi-base: name=8196f02f description=adc11776 purpose=7b308d9c approach=0adda28e out_of_scope=da3d0786 measures_of_success=2dd5cede milestones=4ddf3a48 knowledge=d6ce57df tags=c48320b0 parameters=e3a7f474 inputs=b6200c41 outputs=d85cb607 effects=10e0a86d usage_notes=2e68e37f application_question=eb99bea4 problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=01cac221 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 delegates_to=d265272f change_driver=82edf9a2 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d milestones_sentence=274098e4 -->
 
 > Chosen now: [ESOI library's operation tools](runtime/SPECS.md#runtime) (it is the one selected).
 
@@ -826,8 +830,6 @@
 **Purpose**: Deliver every improvement to all who depend on a solution.
 
 **Approach**: Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change.
-
-**Application question**: How will those who depend on your solutions receive each improvement?
 
 **Out of scope**: The interfaces and implementations themselves; this solution is how they connect in operation. It's also not the decision of which implementation is best, in general or for a context: each solution's metric decides that, and this solution ensures that what is decided is what is used.
 
@@ -852,13 +854,17 @@
 
 **Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}, {"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Inputs**: A solution, its selected implementation, and all who depend on it
+**Parameters**: The situations in which a different implementation is best.
 
-**Outputs**: The selected implementation in use by all who depend on the solution
+**Inputs**: A solution, those who depend on it.
+
+**Outputs**: The implementation selected as best, in use by all who depend on the solution.
 
 **Effects**: A failure that a change causes among dependents is evident at once.
 
 **Usage notes**: Use wherever one solution depends on another.
+
+**Application question**: What solution do others depend on, and in what situations do their needs from it differ?
 
 **Problem ids**:
 - [prob-switching-means-editing-code](#prob-switching-means-editing-code) (Contributions stay local)
@@ -889,7 +895,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parameters, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

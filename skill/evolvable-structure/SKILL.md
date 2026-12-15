@@ -76,10 +76,8 @@ The five specification templates within an intent (each intent can have multiple
         - Description: What is the solution's unique value proposition, which justifies its existence? (Consider how it differs from other solutions, without explicitly stating anything about other solutions)
         - Purpose: An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant.
         - Approach (one-liner): An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility).
-        - Application Question (optional): What question would prompt the user to choose an implementation of the solution's approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation. Consider the purpose and approach fields.
-            - Application Answer (optional)
-            - Certainty (optional)
         - Out of Scope (optional): What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope)
+        - Research Question (optional): What question would invite an ideal implementation to the solution?
         - Measures of Success: What would indicate the solution is successful? Measure every aspect of the approach, and move towards all ideals this solution's scope can address.
             - Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. It also represents the ideal measurement for this solution, which may or may not match exactly to metric solutions.
         - Milestones: What are the solution's priorities in order? Every solution specifies at least one.
@@ -95,12 +93,15 @@ The five specification templates within an intent (each intent can have multiple
                 - R2 (opportunity): Not leveraging the benefits of an existing solution, such as partial overlap of purpose.
                 - R3 (dependency): Not being aware of solutions that need to change definition or implementation due to something else changing.
                 - R4 (mistake): Using a solution when it should not be for the particular use case.
-    - If technology, specify interface details where applicable:
+    - Interface (optional):
         - Parameters
         - Inputs
         - Outputs
         - Effects (other than outputs)
         - Other information on when and how to use the solution
+    - Application Question (optional): What question would prompt the end user to choose values for the parameters and inputs of the solution's interface? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution:
+        - Application Answer (optional)
+        - Certainty (optional)
     - What it's not: Fully functional code or solution, but it can be an abstract class, template, or routing which a separate structure solution network defines.
     - Connects to:
         - **Implementations** that build what the solution defines

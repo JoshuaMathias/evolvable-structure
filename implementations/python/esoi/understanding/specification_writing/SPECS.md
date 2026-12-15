@@ -92,7 +92,7 @@
 
 ### specification-writing
 
-<!-- esoi-base: name=34db89e6 description=8001a78d purpose=84e06a5f approach=d6baace2 application_question=ff3623b4 out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7dc79f13 knowledge=36d55ccf tags=ec591713 parameters=0eae91cd inputs=674d34f6 outputs=4202faeb effects=e07d3159 usage_notes=e58530ad problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=00dabe44 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=60d570a9 change_driver=59e094f3 milestones_sentence=b058ca2b -->
+<!-- esoi-base: name=34db89e6 description=8001a78d purpose=84e06a5f approach=d6baace2 out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7dc79f13 knowledge=36d55ccf tags=ec591713 parameters=0eae91cd inputs=674d34f6 outputs=4202faeb effects=e07d3159 usage_notes=e58530ad application_question=d0245ac4 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=00dabe44 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=60d570a9 change_driver=59e094f3 milestones_sentence=b058ca2b -->
 
 > Chosen now: [Rated writing taught by corrections](#specification-writingrate-and-rewrite) (it is the one selected).
 
@@ -103,8 +103,6 @@
 **Purpose**: Represent the intent owner's meaning exactly in every specification.
 
 **Approach**: Judge each specification against its intent owner's meaning for precision, efficiency and clarity, rewrite until all three hold, and bring the owner's earlier corrections to each new writing.
-
-**Application question**: How will you know a specification says what its intent owner means?
 
 **Out of scope**: Whether the intent is worthwhile; a mistaken intent stated exactly is well written. It's also not whether a specification is complete in form, and not a means of choosing between implementations.
 
@@ -137,6 +135,8 @@
 **Effects**: Each rating is recorded; a person's change over earlier text is retained as a correction.
 
 **Usage notes**: Rate when a specification is written or changed, and rewrite before building on one that does not pass.
+
+**Application question**: What specification do you want rated against what you mean, and who should rate it?
 
 **Problem ids**:
 - [prob-intent-lost-in-specification](#prob-intent-lost-in-specification) (Intent lost in its specification)
@@ -172,7 +172,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Governs metric ids.
 
 ## Implementations
 

@@ -112,7 +112,7 @@
 
 ### structure-budget
 
-<!-- esoi-base: name=c592e751 description=61ced4ab purpose=e37f5baf approach=f5d8ef84 application_question=12a3ea41 out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=0955471e knowledge=38aa1982 parameters=903ea500 inputs=0c4b1a00 outputs=0a0a8b0c effects=903ea500 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba delegates_to=a5ee610b change_driver=f0371d4d milestones_sentence=936e34fa -->
+<!-- esoi-base: name=c592e751 description=61ced4ab purpose=e37f5baf approach=f5d8ef84 out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=0955471e knowledge=38aa1982 parameters=903ea500 inputs=0c4b1a00 outputs=0a0a8b0c effects=903ea500 application_question=dc7451b9 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba delegates_to=a5ee610b change_driver=f0371d4d milestones_sentence=936e34fa -->
 
 > Chosen now: [Written weighing rule](#structure-budgetwritten-weighing-rule) (it is the one selected).
 
@@ -123,8 +123,6 @@
 **Purpose**: Keep a structure worth more than it costs those who contribute to it.
 
 **Approach**: Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost.
-
-**Application question**: How will you know that each element of your structure returns more than it costs?
 
 **Out of scope**: The worth of what a structure holds; only the structure's own cost and return are weighed. It's also not a ceiling: where more structure returns its cost, more is admitted.
 
@@ -156,6 +154,8 @@
 
 **Effects**: None.
 
+**Application question**: What elements of your structure do you want weighed, and what has each cost and prevented?
+
 **Problem ids**:
 - [prob-structure-costs-more-than-it-returns](#prob-structure-costs-more-than-it-returns) (Structure costs more than it returns)
 - [prob-rules-unjustified](#prob-rules-unjustified) (Rules unjustified)
@@ -184,7 +184,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Usage notes, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

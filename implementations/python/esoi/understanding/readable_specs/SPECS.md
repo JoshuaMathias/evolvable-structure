@@ -62,7 +62,7 @@
 
 ### readable-specs
 
-<!-- esoi-base: name=78bf1786 description=7f090174 purpose=9c54bf6b approach=988d0dcd application_question=5ce121c3 out_of_scope=7655b95d measures_of_success=8019a33d milestones=36ce09ed knowledge=2c0c675f parameters=903ea500 inputs=c2ed4051 outputs=653d6b34 effects=84400a4e usage_notes=ed760ffd problem_ids=cf013b23 ideal_ids=a138da57 metric_ids=4b757344 interface_name=47582fe0 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=15f488ad change_driver=59e094f3 milestones_sentence=24a8342d -->
+<!-- esoi-base: name=78bf1786 description=7f090174 purpose=9c54bf6b approach=988d0dcd out_of_scope=7655b95d measures_of_success=8019a33d milestones=36ce09ed knowledge=2c0c675f parameters=903ea500 inputs=c2ed4051 outputs=653d6b34 effects=84400a4e usage_notes=ed760ffd application_question=8530b0dc problem_ids=cf013b23 ideal_ids=a138da57 metric_ids=4b757344 interface_name=47582fe0 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=15f488ad change_driver=59e094f3 milestones_sentence=24a8342d -->
 
 > Chosen now: [At a glance, full specification below](#readable-specsat_a_glance) (it is the one selected and the metric determines it best, 2 of 4 cases).
 
@@ -73,8 +73,6 @@
 **Purpose**: Display an intent specification for people to understand at a glance.
 
 **Approach**: Generate, from the specifications, pages that give a reader first what they need first, and report any page that differs from its specifications.
-
-**Application question**: How is your intent specification displayed for people to read?
 
 **Out of scope**: Holding the specifications; a page is a view, and the source of truth stays where tools read it. It's also not where a specification is corrected, nor a person's own account of the intent, which is kept apart from the generated pages and left as written.
 
@@ -104,6 +102,8 @@
 **Effects**: Writes the pages when they are generated.
 
 **Usage notes**: Generate the pages again after specifications change. A generated page is never edited by hand.
+
+**Application question**: What intent do you want to read as a page?
 
 **Problem ids**:
 - [prob-specs-unreadable-at-a-glance](#prob-specs-unreadable-at-a-glance) (Specifications unreadable at a glance)
@@ -135,7 +135,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

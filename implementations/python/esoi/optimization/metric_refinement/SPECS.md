@@ -8,7 +8,7 @@
 
 ### metric-refinement
 
-<!-- esoi-base: name=014da1b1 description=2ef85595 purpose=e2ff2caf approach=1b2eaa2f application_question=f0ae1643 out_of_scope=2e52a72f measures_of_success=ca067e7a milestones=347c94a9 knowledge=c5d3de6d tags=5c7bc81a parameters=cd7c1572 inputs=6c72f4c9 outputs=dcdf5934 effects=d077dc9c usage_notes=4b7703cb problem_ids=afa12281 ideal_ids=c9de3556 metric_ids=2d3a7ac8 implementations=3aba9753 selected=414b1b60 parent_problem_ids=aae851f8 authoritative_metric_id=2d3a7ac8 delegates_to=6a86dd61 ideal_ids_limitations=49536f2a milestones_sentence=1004f7e7 -->
+<!-- esoi-base: name=014da1b1 description=2ef85595 purpose=e2ff2caf approach=1b2eaa2f out_of_scope=2e52a72f measures_of_success=ca067e7a milestones=347c94a9 knowledge=c5d3de6d tags=5c7bc81a parameters=cd7c1572 inputs=6c72f4c9 outputs=dcdf5934 effects=d077dc9c usage_notes=4b7703cb application_question=fc868f2e problem_ids=afa12281 ideal_ids=c9de3556 metric_ids=2d3a7ac8 implementations=3aba9753 selected=414b1b60 parent_problem_ids=aae851f8 authoritative_metric_id=2d3a7ac8 delegates_to=6a86dd61 ideal_ids_limitations=49536f2a milestones_sentence=1004f7e7 -->
 
 > Chosen now: [Fit rated by the intent owner](#metric-refinementowner-rated-fit) (it is the one selected).
 
@@ -19,8 +19,6 @@
 **Purpose**: Refine each metric toward what its intent owner values.
 
 **Approach**: Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ.
-
-**Application question**: How will you know your metric still represents what you value?
 
 **Out of scope**: What the intent owner should value; this solution represents their judgement and does not form it. It's also not a metric of a metric without end: the owner's own rating is where it stops.
 
@@ -55,6 +53,8 @@
 
 **Usage notes**: `esoi.record_tier_one` keeps an intent owner's rating of a metric. A metric that rates other metrics names them in its `measures_metric_ids`. See docs/explanation/choosing-by-metric.md.
 
+**Application question**: What metric should better reflect what you value, and on what scale will you rate how well it does?
+
 **Problem ids**:
 - [prob-metric-measures-a-stand-in](../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
@@ -82,7 +82,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Interface name, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Interface name, Parent ideal ids, Governs metric ids, Change driver.
 
 ## Implementations
 

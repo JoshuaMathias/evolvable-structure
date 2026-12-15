@@ -8,7 +8,7 @@
 
 ### word-ranking
 
-<!-- esoi-base: name=66f0e465 description=8251dbb5 purpose=54569005 approach=a33327ce application_question=c497dac7 out_of_scope=2720aa1b measures_of_success=484fcbef milestones=c5419914 knowledge=60139df7 parameters=b07b53fa inputs=c2aa71db outputs=d43a975c effects=903ea500 usage_notes=a0223b09 problem_ids=5ad31ec5 ideal_ids=66e0fcc4 metric_ids=47b1aee9 interface_name=24801d7c implementations=e4035d44 selected=56b5f859 authoritative_metric_id=47b1aee9 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=2a1449d7 milestones_sentence=f29cdbc3 -->
+<!-- esoi-base: name=66f0e465 description=8251dbb5 purpose=54569005 approach=a33327ce out_of_scope=2720aa1b measures_of_success=484fcbef milestones=c5419914 knowledge=60139df7 parameters=b07b53fa inputs=c2aa71db outputs=d43a975c effects=903ea500 usage_notes=a0223b09 application_question=c218c2d9 problem_ids=5ad31ec5 ideal_ids=66e0fcc4 metric_ids=47b1aee9 interface_name=24801d7c implementations=e4035d44 selected=56b5f859 authoritative_metric_id=47b1aee9 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=2a1449d7 milestones_sentence=f29cdbc3 -->
 
 > Chosen now: [Weighted words](#word-rankingweighted-tfidf) (it is the one selected and it leads the metric, 31 of 35 cases).
 
@@ -19,8 +19,6 @@
 **Purpose**: Narrow an intent's specifications to the few a task's words point to, at no cost, and let all of them be scanned in brief.
 
 **Approach**: Rank every specification by the words it shares with the task, propose the few that rank highest, and keep one line of each for scanning.
-
-**Application question**: How are shared words weighed when ranking by words?
 
 **Out of scope**: Meaning beyond the words: a specification that bears on a task worded differently is not found here. It's also not the decision of what reaches the reader, only of what is proposed.
 
@@ -46,6 +44,8 @@
 **Effects**: None.
 
 **Usage notes**: Use for a first narrowing before any judgement of meaning, or alone where none is available.
+
+**Application question**: What task's words should be matched against your specifications, and how many specifications should be proposed?
 
 **Problem ids**:
 - [prob-intent-specs-not-found-for-new-input](../SPECS.md#prob-intent-specs-not-found-for-new-input) (Relevant specifications not found)
@@ -74,7 +74,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

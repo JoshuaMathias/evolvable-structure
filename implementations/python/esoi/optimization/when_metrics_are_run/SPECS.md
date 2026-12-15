@@ -64,7 +64,7 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=a84a5bd7 description=fc01a3c1 purpose=7c8e34ed approach=ca35ddc2 application_question=f4b4a6a6 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=44aba969 knowledge=5aaf0473 tags=5c7bc81a parameters=11e0d410 inputs=063bcb03 outputs=cadd2456 effects=59095d96 usage_notes=9bce9457 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=40ebdb01 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 milestones_sentence=deb81fdf -->
+<!-- esoi-base: name=a84a5bd7 description=fc01a3c1 purpose=7c8e34ed approach=ca35ddc2 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=44aba969 knowledge=5aaf0473 tags=5c7bc81a parameters=11e0d410 inputs=063bcb03 outputs=cadd2456 effects=59095d96 usage_notes=9bce9457 application_question=aea26e43 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=40ebdb01 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 milestones_sentence=deb81fdf -->
 
 > Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and the metric determines it best, 27 of 27 cases).
 
@@ -75,8 +75,6 @@
 **Purpose**: Spend measurement only where what it teaches is worth its cost.
 
 **Approach**: Place known improvements before measurement, and run a metric only while what may be learned is worth more than its cost, within limits and approvals set beforehand.
-
-**Application question**: When is running your metric worth what it costs?
 
 **Out of scope**: What a metric measures, and how; this solution decides only whether and when measuring is worthwhile. It's also not a duty to keep results fresh: a result that no longer describes its implementation informs, and is renewed only when something depends on it.
 
@@ -109,6 +107,8 @@
 **Effects**: Declines a run before anything is spent, and stops a run that exceeds its limit. Keeps a log of every run, finished or not.
 
 **Usage notes**: `esoi run --stale --plan` lists the results that no longer describe their implementation; `esoi run --stale --for-decision` renews those a decision depends on. A run that may spend money needs an estimate of its cost, a small first sample, a limit on calls, and the approval the project's policy names.
+
+**Application question**: How much may one run of your metric spend, and who must approve spending it?
 
 **Problem ids**:
 - [prob-metrics-run-at-the-wrong-time](#prob-metrics-run-at-the-wrong-time) (Measurement at the wrong time)
@@ -173,7 +173,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids.
 
 ## Implementations
 

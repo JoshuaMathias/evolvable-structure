@@ -62,7 +62,7 @@
 
 ### skill-distribution
 
-<!-- esoi-base: name=d3f55922 description=d37a0800 purpose=b3af8ac7 approach=d38f6574 application_question=58055d30 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=b84619e5 inputs=9a955cec outputs=ca6172df effects=5036784d usage_notes=bec97e74 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 -->
+<!-- esoi-base: name=d3f55922 description=d37a0800 purpose=b3af8ac7 approach=d38f6574 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=b84619e5 inputs=9a955cec outputs=ca6172df effects=5036784d usage_notes=bec97e74 application_question=d573b082 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 -->
 
 > Chosen now: [Generated public copy](#skill-distributiongenerated-public-copy) (it is the one selected and the metric determines it best, 26 of 26 cases).
 
@@ -73,8 +73,6 @@
 **Purpose**: Deliver an author's current guidance, whole and safe, to all who would apply it.
 
 **Approach**: Derive every shared copy from the author's one source, verify that each copy equals what the source produces now and holds nothing private, and offer it in a form that needs nothing else to receive.
-
-**Application question**: How will your guidance reach those who apply it, complete, current and without what is private?
 
 **Out of scope**: What the guidance says; its author decides that. It's also not where a shared copy is hosted, nor who may receive it.
 
@@ -100,6 +98,8 @@
 **Effects**: Writes the shared copies; fails its check on a copy that is stale, differs from another copy, or holds something private; an installation writes the guidance where the person or project receiving it keeps theirs.
 
 **Usage notes**: Generate the shared copies again whenever the source changes, and verify them before every publication. The full verification runs only where the source and the private terms can be read.
+
+**Application question**: Where do you keep your guidance, what of it is for others, and what must stay private?
 
 **Problem ids**:
 - [prob-skill-cannot-be-reached-safely](#prob-skill-cannot-be-reached-safely) (Guidance unsafe to share)
@@ -128,7 +128,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

@@ -63,7 +63,7 @@
 
 ### solution-consideration
 
-<!-- esoi-base: name=e7820e85 description=b5d3ffe7 purpose=7f95bd4a approach=7453aa42 application_question=8deaa2cc out_of_scope=ec2e2462 measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=66602b59 inputs=f0827901 outputs=8f9ac877 effects=6b393ae8 usage_notes=9807d2cf problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 delegates_to=6b704032 change_driver=59e094f3 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
+<!-- esoi-base: name=e7820e85 description=b5d3ffe7 purpose=7f95bd4a approach=7453aa42 out_of_scope=ec2e2462 measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=66602b59 inputs=f0827901 outputs=8f9ac877 effects=6b393ae8 usage_notes=9807d2cf application_question=39a80934 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 delegates_to=6b704032 change_driver=59e094f3 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
 
 > Chosen now: [Network by closeness](#solution-considerationnetwork_tiered) (it is the one selected and it leads the metric, 22 of 22 cases).
 
@@ -74,8 +74,6 @@
 **Purpose**: Inform every judgement about a solution with what that solution has already learned.
 
 **Approach**: Prepare, for each solution a matter concerns, a briefing of what that solution has specified, measured and learned, placing what decides the judgement first within the attention available.
-
-**Application question**: What does someone read before judging a matter that concerns one of your solutions?
 
 **Out of scope**: Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns.
 
@@ -107,6 +105,8 @@
 **Effects**: None; it reads, and changes nothing.
 
 **Usage notes**: Use before judging any matter that concerns a solution, one solution at a time.
+
+**Application question**: What matter do you need to judge, what solution does it concern, and how much can the briefing hold?
 
 **Problem ids**:
 - [prob-solution-skipped-in-a-broad-pass](#prob-solution-skipped-in-a-broad-pass) (Uninformed judgement)
@@ -141,7 +141,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

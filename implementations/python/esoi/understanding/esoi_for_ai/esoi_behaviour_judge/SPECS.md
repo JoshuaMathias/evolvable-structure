@@ -64,7 +64,7 @@
 
 ### esoi-behaviour-judge
 
-<!-- esoi-base: name=ba0d9868 description=8dd79dc2 purpose=a2fe4556 approach=b2531b21 application_question=df0d0c11 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=9bc097d9 inputs=0e6d8a76 outputs=5b41273a effects=e4bff258 usage_notes=ca0021a7 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=76602ef3 milestones_sentence=e80037d5 -->
+<!-- esoi-base: name=ba0d9868 description=8dd79dc2 purpose=a2fe4556 approach=b2531b21 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=9bc097d9 inputs=0e6d8a76 outputs=5b41273a effects=e4bff258 usage_notes=ca0021a7 application_question=136301a6 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=76602ef3 milestones_sentence=e80037d5 -->
 
 > Chosen now: [AI judge by stated criteria](#esoi-behaviour-judgemodel-judge-on-the-rubric) (it is the one selected). The metric's leader is [Fixed patterns only](#esoi-behaviour-judgeregex-checks-only).
 
@@ -75,8 +75,6 @@
 **Purpose**: Judge whether AI work acts by ESOI's principles as ESOI's author would.
 
 **Approach**: Judge each piece of work against the behaviour a principle calls for and the failure it guards against, and measure the judge by its agreement with the author's own verdicts.
-
-**Application question**: What judges whether your AI's work acts by ESOI's principles?
 
 **Out of scope**: The quality of work in general; only whether it acts by the principle at stake.
 
@@ -107,6 +105,8 @@
 
 **Usage notes**: A judge's agreement with the author is shown beside every result it judges. Every way of giving an AI the principles that is compared has its work judged by the same judge. A metric judged by a judge whose agreement with the author has not been measured is reported as such.
 
+**Application question**: What should judge your AI's work by ESOI's principles, in what situations, and with what examples of your own verdicts?
+
 **Problem ids**:
 - [prob-behaviour-verdicts-uncalibrated](#prob-behaviour-verdicts-uncalibrated) (Uncalibrated judgement)
 
@@ -135,7 +135,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

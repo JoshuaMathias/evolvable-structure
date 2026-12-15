@@ -8,7 +8,7 @@
 
 ### leaderboard
 
-<!-- esoi-base: name=742d2e72 description=4fcacace purpose=2c36fc25 approach=d22bbec6 application_question=09f1f063 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=d86a2128 knowledge=8cea2c38 tags=883c14b3 parameters=27087f8f inputs=7f857fb3 outputs=f3883738 effects=844bf4ec usage_notes=1099d32a problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e delegates_to=cbb371be change_driver=fdf9ba08 ideal_ids_limitations=8dca809f milestones_sentence=3047b95a -->
+<!-- esoi-base: name=742d2e72 description=4fcacace purpose=2c36fc25 approach=d22bbec6 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=d86a2128 knowledge=8cea2c38 tags=883c14b3 parameters=27087f8f inputs=7f857fb3 outputs=f3883738 effects=844bf4ec usage_notes=1099d32a application_question=53308847 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e delegates_to=cbb371be change_driver=fdf9ba08 ideal_ids_limitations=8dca809f milestones_sentence=3047b95a -->
 
 > Chosen now: [Highest result, with exact tests of its lead](#leaderboardmargin-leaderboard) (it is the one selected and it leads the metric, 57 of 57 cases).
 
@@ -19,8 +19,6 @@
 **Purpose**: Determine the best implementation of each solution by its metric.
 
 **Approach**: Compare the implementations of each solution on its authoritative metric through tiers of rising cost and fidelity, determine as best the one with the highest result at the latest tier run, keep the one in use where it led earlier until it too is measured at that tier, and state how certain the lead is.
-
-**Application question**: How will your metric determine which implementation is best?
 
 **Out of scope**: The results themselves; this solution compares the results it is given and produces none. It's also not a judgement beyond the metric: what the metric does not weigh, the comparison does not see, and a determination puts nothing into use.
 
@@ -54,6 +52,8 @@
 **Effects**: Reads results and changes no selection. An intent owner's rating of an idea is kept with the results, and a table of the evidence is written into a page when asked.
 
 **Usage notes**: `esoi leaderboard` shows the determination for each solution; `esoi cascade SOLUTION` shows its metric's tiers and the next one worth running; `esoi check` reports a selected implementation that is not the one determined best.
+
+**Application question**: How sure do you need to be that an implementation is best before switching to it, and how thoroughly must it have been tested?
 
 **Problem ids**:
 - [prob-any-lead-replaces-the-selected-arm](../SPECS.md#prob-any-lead-replaces-the-selected-arm) (Selection follows any lead)
@@ -89,7 +89,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

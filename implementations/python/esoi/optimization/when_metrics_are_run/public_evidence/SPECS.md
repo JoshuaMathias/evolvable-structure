@@ -8,7 +8,7 @@
 
 ### public-evidence
 
-<!-- esoi-base: name=9a142ae4 description=573bb449 purpose=cdf66901 approach=a9afe31d application_question=0a3f79ef out_of_scope=7bec5b92 measures_of_success=adbff35a milestones=c1eda4e0 knowledge=cd30c80d tags=5c7bc81a parameters=3cfca31a inputs=b1ce1fa0 outputs=919b67de effects=f96b4283 usage_notes=fb24101b problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=c9c50b9d selected=a20f6f94 authoritative_metric_id=06a0ddb1 delegates_to=6a86dd61 change_driver=fdf9ba08 ideal_ids_limitations=e4c305d0 milestones_sentence=3548227a -->
+<!-- esoi-base: name=9a142ae4 description=573bb449 purpose=cdf66901 approach=a9afe31d out_of_scope=7bec5b92 measures_of_success=adbff35a milestones=c1eda4e0 knowledge=cd30c80d tags=5c7bc81a parameters=71a2dece inputs=a0dd1375 outputs=919b67de effects=f96b4283 usage_notes=fb24101b application_question=96202738 problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=c9c50b9d selected=a20f6f94 authoritative_metric_id=06a0ddb1 delegates_to=6a86dd61 change_driver=fdf9ba08 ideal_ids_limitations=e4c305d0 milestones_sentence=3548227a -->
 
 > Chosen now: [Grades by visible weights](#public-evidencegraded) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -19,8 +19,6 @@
 **Purpose**: Leverage what others have measured before paying to measure it again.
 
 **Approach**: Grade each reported result about an alternative by how far its source can be trusted and how nearly its conditions match one's own, state the reason for each grade, and measure oneself only what the graded evidence cannot settle.
-
-**Application question**: What have others already measured about your alternatives, and how far can it be trusted?
 
 **Out of scope**: Finding what others have published; this solution weighs evidence that has been gathered, and seeks none. It's also not a replacement for one's own results: where the two disagree, the disagreement is reported and one's own measurement decides.
 
@@ -44,15 +42,17 @@
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters**: The reported results to grade, and the date from which recency is judged.
+**Parameters**: The date from which the age of reported results is judged (today when none is given).
 
-**Inputs**: For each reported result: the alternative and what was measured, the value, its source, how and when it was produced, and known differences from one's own conditions.
+**Inputs**: The reported results to grade: for each, the alternative and what was measured, the value, its source, how and when it was produced, and known differences from one's own conditions.
 
 **Outputs**: For each alternative and what was measured: a grade, the concerns raised, and the one measurement of one's own that would settle the question.
 
 **Effects**: Refuses a malformed entry, with every problem named. Otherwise none.
 
 **Usage notes**: `esoi evidence list`, `grade` and `rank` read the kept entries (`esoi/evidence.csv` by default); `evidence.estimates(rows)` grades from code. See docs/how-to/use-public-evidence.md.
+
+**Application question**: What results have others reported about your alternatives, and from what date should they count as recent?
 
 **Problem ids**:
 - [prob-metrics-run-at-the-wrong-time](../SPECS.md#prob-metrics-run-at-the-wrong-time) (Measurement at the wrong time)
@@ -83,7 +83,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

@@ -56,7 +56,37 @@ _Prompt: What is a paragraph which describes how all the intent's solutions fit 
 
 _Prompt: How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction?_
 
-> flowchart LR; A["Framework application"]; U["Pragmatic understanding"]; S["Evolvable structure"]; O["Pragmatic optimization"]; R["Adaptable operation"]; U -->|"An intent specification that others can act on as the owner would"| A; S -->|"The network in which everything implemented has a purpose and the next priority is clear"| A; O -->|"The best implementation of each solution, determined by its authoritative metric"| A; R -->|"The selected implementation, put to use for all who depend on its solution"| A; S -->|"The network in which specifications are written, found and corrected"| U; O -->|"The comparison of understanding's own ways of specifying"| U; R -->|"The best implementation of each of understanding's own solutions"| U; U -->|"The readable form of the network, and the corrections people make to it"| S; O -->|"Each metric's tiers and results, to be verified"| S; R -->|"Each selection as it resolves, and the best implementation of each of structure's own solutions"| S; S -->|"Each solution, its implementations and its metric"| O; R -->|"Each alternative, served as it would be used, to be measured"| O; U -->|"The specifications that a piece of work concerns"| O; S -->|"Each solution's selection"| R; O -->|"Verification of a newly selected implementation on a dependent's own metric"| R
+```mermaid
+flowchart LR
+    A["Framework application"];
+    U["Pragmatic understanding"];
+    S["Evolvable structure"];
+    O["Pragmatic optimization"];
+    R["Adaptable operation"];
+    U -->|"An intent specification that others can act on as the owner would"| A;
+    S -->|"The network in which everything implemented has a purpose and the next priority is clear"| A;
+    O -->|"The best implementation of each solution, determined by its authoritative metric"| A;
+    R -->|"The selected implementation, put to use for all who depend on its solution"| A;
+    S -->|"The network in which specifications are written, found and corrected"| U;
+    O -->|"The comparison of understanding's own ways of specifying"| U;
+    R -->|"The best implementation of each of understanding's own solutions"| U;
+    U -->|"The readable form of the network, and the corrections people make to it"| S;
+    O -->|"Each metric's tiers and results, to be verified"| S;
+    R -->|"Each selection as it resolves, and the best implementation of each of structure's own solutions"| S;
+    S -->|"Each solution, its implementations and its metric"| O;
+    R -->|"Each alternative, served as it would be used, to be measured"| O;
+    U -->|"The specifications that a piece of work concerns"| O;
+    S -->|"Each solution's selection"| R;
+    O -->|"Verification of a newly selected implementation on a dependent's own metric"| R
+```
+
+<details><summary>Raw text</summary>
+
+```text
+flowchart LR; A["Framework application"]; U["Pragmatic understanding"]; S["Evolvable structure"]; O["Pragmatic optimization"]; R["Adaptable operation"]; U -->|"An intent specification that others can act on as the owner would"| A; S -->|"The network in which everything implemented has a purpose and the next priority is clear"| A; O -->|"The best implementation of each solution, determined by its authoritative metric"| A; R -->|"The selected implementation, put to use for all who depend on its solution"| A; S -->|"The network in which specifications are written, found and corrected"| U; O -->|"The comparison of understanding's own ways of specifying"| U; R -->|"The best implementation of each of understanding's own solutions"| U; U -->|"The readable form of the network, and the corrections people make to it"| S; O -->|"Each metric's tiers and results, to be verified"| S; R -->|"Each selection as it resolves, and the best implementation of each of structure's own solutions"| S; S -->|"Each solution, its implementations and its metric"| O; R -->|"Each alternative, served as it would be used, to be measured"| O; U -->|"The specifications that a piece of work concerns"| O; S -->|"Each solution's selection"| R; O -->|"Verification of a newly selected implementation on a dependent's own metric"| R
+```
+
+</details>
 
 ## Problem: Best alternative unknown (`prob-best-alternative-unknown`)
 
@@ -250,24 +280,6 @@ _Prompt: An inspiring sentence and normative principle which clarifies how the s
 
 </details>
 
-### Application question (optional)
-
-_Prompt: What question would prompt the user to choose an implementation of the solution's approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation. Consider the purpose and approach fields._
-
-> What structure would pragmatically scale the value of the intent owner's contribution?
-
-### Application answer (optional)
-
-_Prompt: Application Answer_
-
-_(this example leaves it empty)_
-
-### Certainty (optional)
-
-_Prompt: Certainty_
-
-_(this example leaves it empty)_
-
 ### Out of scope (optional)
 
 _Prompt: What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope)_
@@ -332,9 +344,11 @@ _Prompt: What classifications may be necessary to avoid risk? Risk Addressed: Ev
 
 _Prompt: Parameters_
 
-> The metric and its tiers for each solution.
+> The lowest tiers of solution metrics that determine switching to the best implementations.
 
 <details><summary>What it replaced</summary>
+
+> The metric and its tiers for each solution.
 
 > The project folder.
 
@@ -344,9 +358,11 @@ _Prompt: Parameters_
 
 _Prompt: Inputs_
 
-> An intent owner, an intent
+> An intent, an intent owner.
 
 <details><summary>What it replaced</summary>
+
+> An intent owner, an intent
 
 > A project folder.
 
@@ -358,9 +374,11 @@ Lesson: Inputs and outputs are stated at the level of the intent when the soluti
 
 _Prompt: Outputs_
 
-> The optimal fulfilling of the intent
+> The current best implementations of intent solutions.
 
 <details><summary>What it replaced</summary>
+
+> The optimal fulfilling of the intent
 
 > One read-only report from each part: components measured, what a run costs, the standings, the proposals and the metric readings.
 
@@ -372,9 +390,11 @@ Lesson: Inputs and outputs are stated at the level of the intent when the soluti
 
 _Prompt: Effects (other than outputs)_
 
-> The implementation in use changes to the one its metric ranks best.
+> Solution owners are informed of implementation gaps. Intent owners are informed where their contribution would be most valuable.
 
 <details><summary>What it replaced</summary>
+
+> The implementation in use changes to the one its metric ranks best.
 
 > Reads the project's records and results; writes nothing.
 
@@ -391,6 +411,30 @@ _(this example leaves it empty)_
 > `esoi.run("esoi-optimization", ".")` returns the report of each part.
 
 </details>
+
+### Application question (optional)
+
+_Prompt: What question would prompt the end user to choose values for the parameters and inputs of the solution's interface? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields._
+
+> What intent do you want to make progress on, and who will own its progress?
+
+<details><summary>What it replaced</summary>
+
+> What structure would pragmatically scale the value of the intent owner's contribution?
+
+</details>
+
+### Application answer (optional)
+
+_Prompt: Application Answer_
+
+_(this example leaves it empty)_
+
+### Certainty (optional)
+
+_Prompt: Certainty_
+
+_(this example leaves it empty)_
 
 ## Implementation: ESOI library's optimization tools (`optimization`)
 
@@ -430,7 +474,46 @@ _Prompt: What is a paragraph which describes how all the intent's solutions fit 
 
 _Prompt: How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction?_
 
-> flowchart LR; MR["Metric refinement"]; AE["Alternative exploration"]; RM["Real measurement"]; DC["Discriminating cases"]; MP["Measurement policy"]; RC["Result currency"]; PE["Public evidence"]; CC["Cascading comparison"]; AP["Automatic promotion"]; MI["Measured improvement"]; IR["Intent registry"]; CS["Contextual selection"]; SS["Specification search"]; CC -->|"The scale on which an intent owner rates a metric"| MR; MR -->|"The intent owner's ratings of each metric"| CC; IR -->|"Each solution, its implementations and its metric"| CC; DC -->|"Whether the metric rated each worse implementation lower"| RM; MP -->|"Whether a run is worth its cost"| RM; RM -->|"Results kept with what produced them"| CC; RC -->|"Which results still describe what they measured"| MP; PE -->|"Graded evidence that others measured"| MP; CC -->|"The standings of one's own results"| PE; CC -->|"The implementation determined best and how certain its lead is"| AP; RM -->|"The results behind a determination, on the same cases"| AP; SS -->|"The solution a request serves"| MI; CC -->|"The latest result of a solution's metric"| MI; RC -->|"Whether that result is still current"| MI; RM -->|"An offline reading of the metric"| MI; MP -->|"The limits of an offline reading"| MI
+```mermaid
+flowchart LR
+    MR["Metric refinement"];
+    AE["Alternative exploration"];
+    RM["Real measurement"];
+    DC["Discriminating cases"];
+    MP["Measurement policy"];
+    RC["Result currency"];
+    PE["Public evidence"];
+    CC["Cascading comparison"];
+    AP["Automatic promotion"];
+    MI["Measured improvement"];
+    IR["Intent registry"];
+    CS["Contextual selection"];
+    SS["Specification search"];
+    CC -->|"The scale on which an intent owner rates a metric"| MR;
+    MR -->|"The intent owner's ratings of each metric"| CC;
+    IR -->|"Each solution, its implementations and its metric"| CC;
+    DC -->|"Whether the metric rated each worse implementation lower"| RM;
+    MP -->|"Whether a run is worth its cost"| RM;
+    RM -->|"Results kept with what produced them"| CC;
+    RC -->|"Which results still describe what they measured"| MP;
+    PE -->|"Graded evidence that others measured"| MP;
+    CC -->|"The standings of one's own results"| PE;
+    CC -->|"The implementation determined best and how certain its lead is"| AP;
+    RM -->|"The results behind a determination, on the same cases"| AP;
+    SS -->|"The solution a request serves"| MI;
+    CC -->|"The latest result of a solution's metric"| MI;
+    RC -->|"Whether that result is still current"| MI;
+    RM -->|"An offline reading of the metric"| MI;
+    MP -->|"The limits of an offline reading"| MI
+```
+
+<details><summary>Raw text</summary>
+
+```text
+flowchart LR; MR["Metric refinement"]; AE["Alternative exploration"]; RM["Real measurement"]; DC["Discriminating cases"]; MP["Measurement policy"]; RC["Result currency"]; PE["Public evidence"]; CC["Cascading comparison"]; AP["Automatic promotion"]; MI["Measured improvement"]; IR["Intent registry"]; CS["Contextual selection"]; SS["Specification search"]; CC -->|"The scale on which an intent owner rates a metric"| MR; MR -->|"The intent owner's ratings of each metric"| CC; IR -->|"Each solution, its implementations and its metric"| CC; DC -->|"Whether the metric rated each worse implementation lower"| RM; MP -->|"Whether a run is worth its cost"| RM; RM -->|"Results kept with what produced them"| CC; RC -->|"Which results still describe what they measured"| MP; PE -->|"Graded evidence that others measured"| MP; CC -->|"The standings of one's own results"| PE; CC -->|"The implementation determined best and how certain its lead is"| AP; RM -->|"The results behind a determination, on the same cases"| AP; SS -->|"The solution a request serves"| MI; CC -->|"The latest result of a solution's metric"| MI; RC -->|"Whether that result is still current"| MI; RM -->|"An offline reading of the metric"| MI; MP -->|"The limits of an offline reading"| MI
+```
+
+</details>
 
 ### Description
 

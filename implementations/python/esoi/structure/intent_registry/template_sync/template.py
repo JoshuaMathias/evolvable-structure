@@ -2,12 +2,12 @@
 
 The evolvable-structure skill's ``SKILL.md`` holds the "Intent specification" block: for the Intent itself, and
 for each of Problem, Ideal, Solution, Implementation and Metric, a definition, a ``Specify:`` list of fields, for a
-technology solution an interface list, "What it's not" and "Connects to". The five specification templates follow
+solution an ``Interface (optional)`` group, "What it's not" and "Connects to". The five specification templates follow
 the Intent item after an introducing line; both are one block here. An older SKILL.md held the same items under
 "Intent template definitions" without the Intent item; that heading is still read. The author refines that text, so
 it is read here instead of being copied. The parsed form is ``esoi_template.csv`` with the columns
 ``entity, field_key, question, group, required``; groups are ``specify`` (a required column of that entity's
-specifications), ``interface`` (optional, for a solution that is technology) and ``meta`` (the definition, "What it's
+specifications), ``interface`` (optional: the children of the ``Interface (optional):`` line, or of an older ``If technology, specify interface details:`` header; the group sits where the template places it and has no row of its own) and ``meta`` (the definition, "What it's
 not" and "Connects to" text, not a column).
 
 Field keys are snake_case of the label (``Measures of Success`` -> ``measures_of_success``). A bare question has no label,
@@ -64,6 +64,7 @@ BARE_KEYS = [
     ("solution", r"when and how|other information", "usage_notes"),
     ("solution", r"effects", "effects"),
 ]
+INTERFACE = re.compile(r"^interface\s*(?:\(optional\))?\s*:?\s*$", re.I)
 HEADER = re.compile(r"^(specify|if technology[^:]*|what it'?s not|connects to)\s*:\s*(.*)$", re.I)
 ITEM = re.compile(r"^-\s+\*\*(\w[\w ]*)\*\*\s*:\s*(.*)$")
 LABELLED = re.compile(r"^([A-Z][A-Za-z]*(?: [A-Za-z]+){0,3}):\s*(.*)$")
@@ -152,10 +153,24 @@ def section_of(name: str) -> str:
         "not" if name.startswith("what") else "connects"
 
 
+def open_interface(current: dict, state: dict, indent: int) -> None:
+    """Start the interface group at the current place of the field list: the fields indented deeper than its line are its children."""
+    current["interface_at"] = len(current["specify"])
+    state["section"] = "interface"
+    state["group_indent"] = indent
+    state["field_indent"] = state["indent"]
+
+
 def add_to_section(current: dict, state: dict, raw: str, line: str, stripped: str) -> None:
     """Add a field line, or a continuation of the definition, to the item being read."""
     section = state["section"]
     indent = len(raw) - len(raw.lstrip())
+    if section == "interface" and state["group_indent"] >= 0 and indent <= state["group_indent"]:
+        section = state["section"] = "specify"        # a field at the indent of the ``Interface`` line ends the group
+        state["indent"] = state["field_indent"]
+    if section == "specify" and INTERFACE.match(stripped) and current["specify"] and indent <= state["indent"]:
+        open_interface(current, state, indent)
+        return
     if section == "specify" and current[section] and indent > state["indent"] >= 0 and SUBFIELD.match(stripped):
         current[section].append(stripped)             # deeper, a bare label such as ``Application Answer (optional)``: a field of its own
     elif section in ("specify", "interface") and current[section] and indent > state["indent"] >= 0:
@@ -177,7 +192,7 @@ def read_line(items: List[dict], state: dict, raw: str) -> None:
     item = ITEM.match(line) if top_level else None
     if item:
         state["current"] = {"entity": item.group(1).strip().lower(), "definition": item.group(2).strip(),
-                            "specify": [], "interface": [], "not": [], "connects": [], "empty": 0}
+                            "specify": [], "interface": [], "not": [], "connects": [], "empty": 0, "interface_at": None}
         items.append(state["current"])
         state["section"] = "definition"
         return
@@ -188,6 +203,9 @@ def read_line(items: List[dict], state: dict, raw: str) -> None:
     header = HEADER.match(stripped)
     if header:
         state["section"] = section_of(header.group(1).lower())
+        state["group_indent"] = -1
+        if state["section"] == "interface":
+            current["interface_at"] = len(current["specify"])
         if header.group(2).strip() and state["section"] in ("not", "connects"):
             current[state["section"]].append(header.group(2).strip())
     elif line in ("-", ""):
@@ -244,14 +262,16 @@ def item_rows(item: dict, notes: List[str]) -> List[Dict[str, str]]:
     entity = item["entity"]
     rows = [meta_row(entity, "definition", clean(item["definition"]))]
     keys: set = set()
-    for group in ("specify", "interface"):
-        for text in item[group]:
-            if group == "specify" and NOTES.match(text.strip()):
-                notes.append(f"{entity}: line {text.strip()[:40]!r} is a note, not a field: a sub-intent is an implementation by type and carries every implementation field")
-                continue
-            row = question_row(entity, group, text, keys, notes)
-            if row is not None:
-                rows.append(row)
+    at = len(item["specify"]) if item["interface_at"] is None else item["interface_at"]
+    ordered = [("specify", t) for t in item["specify"][:at]] + [("interface", t) for t in item["interface"]] \
+        + [("specify", t) for t in item["specify"][at:]]        # the interface group sits where the template places it
+    for group, text in ordered:
+        if group == "specify" and NOTES.match(text.strip()):
+            notes.append(f"{entity}: line {text.strip()[:40]!r} is a note, not a field: a sub-intent is an implementation by type and carries every implementation field")
+            continue
+        row = question_row(entity, group, text, keys, notes)
+        if row is not None:
+            rows.append(row)
     for name, key in (("not", "what_it_is_not"), ("connects", "connects_to")):
         if item[name]:
             rows.append(meta_row(entity, key, clean(" ".join(item[name]))))
@@ -272,7 +292,7 @@ def parse(skill_text: str) -> Tuple[List[Dict[str, str]], List[str]]:
     if not block:
         return rows, ["no 'Intent specification' block found"]
     items: List[dict] = []
-    state = {"current": None, "section": "", "indent": -1}
+    state = {"current": None, "section": "", "indent": -1, "group_indent": -1, "field_indent": -1}
     for raw in block:
         if raw.strip():
             read_line(items, state, raw)

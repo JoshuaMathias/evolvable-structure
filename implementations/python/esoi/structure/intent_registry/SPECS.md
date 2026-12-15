@@ -91,7 +91,7 @@
 
 ### intent-registry
 
-<!-- esoi-base: name=a427f43c description=a6b7cb01 purpose=0a35a751 approach=ef1b680e application_question=f7031d2f out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=a442510a inputs=477e3b90 outputs=aa62ecf2 effects=a7de967b usage_notes=c00d6536 problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=dbbd6e59 change_driver=f0371d4d ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc -->
+<!-- esoi-base: name=a427f43c description=a6b7cb01 purpose=0a35a751 approach=ef1b680e out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=ac83d4e0 inputs=ea06dab6 outputs=aa62ecf2 effects=a7de967b usage_notes=c00d6536 application_question=2e180c6b problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=dbbd6e59 change_driver=f0371d4d ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc -->
 
 > Chosen now: [Specifications beside what is built](#intent-registrybeside_code) (it is the one selected and it leads the metric, 23 of 50 cases).
 
@@ -102,8 +102,6 @@
 **Purpose**: Hold an intent's specifications as one source of truth for all who work on it.
 
 **Approach**: Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network.
-
-**Application question**: Where will your intent's specifications live as one connected source of truth?
 
 **Out of scope**: What a specification says, and how well it says it; this solution holds specifications and their connections. It's also not a store of measured results.
 
@@ -131,15 +129,17 @@
 
 **Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}, {"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Parameters**: The fields of each specification template, and where the intent keeps its specifications.
+**Parameters**: Where the intent keeps its specifications.
 
-**Inputs**: The specifications of an intent, of every type.
+**Inputs**: An intent, and its specifications of every type.
 
 **Outputs**: One connected network of the intent's specifications, read the same way by people and tools.
 
 **Effects**: Holds an intent's specifications as one network; a change alters only the field addressed and keeps who made it.
 
 **Usage notes**: Keep each specification beside what it specifies, and change it through the registry so its connections stay whole.
+
+**Application question**: What is your intent, and where do you want its specifications kept?
 
 **Problem ids**:
 - [prob-intent-lost-between-person-and-code](../../SPECS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -177,7 +177,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

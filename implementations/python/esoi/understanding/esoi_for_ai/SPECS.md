@@ -62,7 +62,7 @@
 
 ### esoi-for-ai
 
-<!-- esoi-base: name=547ac049 description=c0869e8f purpose=414333ba approach=fd52577e application_question=d3eac4ec out_of_scope=21353b99 measures_of_success=f18baf0e milestones=ea0d9fad knowledge=c1ffb0e0 tags=ec591713 parameters=123b150b inputs=faa738a6 outputs=c1f9740e effects=92306903 usage_notes=a5dfe7aa problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 delegates_to=2048ae6f change_driver=59e094f3 ideal_ids_limitations=2a05bb67 milestones_sentence=e7add099 -->
+<!-- esoi-base: name=547ac049 description=c0869e8f purpose=414333ba approach=fd52577e out_of_scope=21353b99 measures_of_success=f18baf0e milestones=ea0d9fad knowledge=c1ffb0e0 tags=ec591713 parameters=123b150b inputs=faa738a6 outputs=c1f9740e effects=92306903 usage_notes=a5dfe7aa application_question=123e25c0 problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 delegates_to=2048ae6f change_driver=59e094f3 ideal_ids_limitations=2a05bb67 milestones_sentence=e7add099 -->
 
 > Chosen now: [Standing instructions](#esoi-for-aiskill-as-standing-instructions) (it is the one selected).
 
@@ -73,8 +73,6 @@
 **Purpose**: Ensure AI acts by ESOI's principles in its own work.
 
 **Approach**: Give an AI that carries out an intent the framework's principles, and measure by one judge whether it acts by them.
-
-**Application question**: How is your AI given ESOI's principles?
 
 **Out of scope**: The general ability of an AI; only whether it acts by the principles. It's also not the judgement of one piece of work, only of how an AI behaves across situations.
 
@@ -106,6 +104,8 @@
 
 **Usage notes**: Measure a way of giving the principles only when a decision depends on it and its cost is approved. A person who corrects an AI's behaviour adds or changes a situation, so the correction is measured from then on.
 
+**Application question**: What AI should work by ESOI's principles, and in what situations should it show it does?
+
 **Problem ids**:
 - [prob-ai-behaviour-drifts-from-principles](#prob-ai-behaviour-drifts-from-principles) (AI behaviour drifts from principles)
 
@@ -134,7 +134,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

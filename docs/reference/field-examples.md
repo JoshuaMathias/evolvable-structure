@@ -250,24 +250,6 @@ _Prompt: An inspiring sentence and normative principle which clarifies how the s
 
 </details>
 
-### Application question (optional)
-
-_Prompt: What question would prompt the user to choose an implementation of the solution's approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation. Consider the purpose and approach fields._
-
-> What structure would pragmatically scale the value of the intent owner's contribution?
-
-### Application answer (optional)
-
-_Prompt: Application Answer_
-
-_(this example leaves it empty)_
-
-### Certainty (optional)
-
-_Prompt: Certainty_
-
-_(this example leaves it empty)_
-
 ### Out of scope (optional)
 
 _Prompt: What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope)_
@@ -281,6 +263,12 @@ _Prompt: What type of use cases is the solution intentionally avoiding, which ex
 Lesson: Out of scope says what the solution is not, where that is not obvious. It does not list what its siblings do.
 
 </details>
+
+### Research question (optional)
+
+_Prompt: What question would invite an ideal implementation to the solution?_
+
+_(this example leaves it empty)_
 
 ### Measures of success
 
@@ -332,7 +320,7 @@ _Prompt: What classifications may be necessary to avoid risk? Risk Addressed: Ev
 
 _Prompt: Parameters_
 
-> The metric and its tiers for each solution.
+> The lowest tiers of solution metrics that determine switching to the best implementations.
 
 <details><summary>What it replaced</summary>
 
@@ -344,7 +332,7 @@ _Prompt: Parameters_
 
 _Prompt: Inputs_
 
-> An intent owner, an intent
+> An intent, an intent owner.
 
 <details><summary>What it replaced</summary>
 
@@ -358,7 +346,7 @@ Lesson: Inputs and outputs are stated at the level of the intent when the soluti
 
 _Prompt: Outputs_
 
-> The optimal fulfilling of the intent
+> The current best implementations of intent solutions.
 
 <details><summary>What it replaced</summary>
 
@@ -372,7 +360,7 @@ Lesson: Inputs and outputs are stated at the level of the intent when the soluti
 
 _Prompt: Effects (other than outputs)_
 
-> The implementation in use changes to the one its metric ranks best.
+> Solution owners are informed of implementation gaps. Intent owners are informed where their contribution would be most valuable.
 
 <details><summary>What it replaced</summary>
 
@@ -391,6 +379,24 @@ _(this example leaves it empty)_
 > `esoi.run("esoi-optimization", ".")` returns the report of each part.
 
 </details>
+
+### Application question (optional)
+
+_Prompt: What question would prompt the end user to choose values for the parameters and inputs of the solution's interface? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution:_
+
+> What intent do you want to make progress on, and who will own its progress?
+
+### Application answer (optional)
+
+_Prompt: Application Answer_
+
+_(this example leaves it empty)_
+
+### Certainty (optional)
+
+_Prompt: Certainty_
+
+_(this example leaves it empty)_
 
 ## Implementation: ESOI library's optimization tools (`optimization`)
 

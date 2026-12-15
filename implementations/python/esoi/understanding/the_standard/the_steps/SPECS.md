@@ -62,7 +62,7 @@
 
 ### the-steps
 
-<!-- esoi-base: name=b3ad61ea description=bb772742 purpose=c342a2b5 approach=c98bc988 application_question=26ecff43 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=c5a65c7d parameters=1805c804 inputs=bb3092c5 outputs=91ab4d96 effects=bcb3568c usage_notes=1fc8347a problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e6120f8a selected=bdc9407c authoritative_metric_id=847a20fa delegates_to=bab5b2e1 change_driver=59e094f3 milestones_sentence=81ddfc06 -->
+<!-- esoi-base: name=b3ad61ea description=bb772742 purpose=c342a2b5 approach=c98bc988 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=c5a65c7d parameters=1805c804 inputs=bb3092c5 outputs=91ab4d96 effects=bcb3568c usage_notes=1fc8347a application_question=53a3aced problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e6120f8a selected=bdc9407c authoritative_metric_id=847a20fa delegates_to=bab5b2e1 change_driver=59e094f3 milestones_sentence=81ddfc06 -->
 
 > Chosen now: [Complete ordered steps](#the-stepsesoi-steps) (it is the one selected).
 
@@ -73,8 +73,6 @@
 **Purpose**: Guide anyone applying ESOI to their next step.
 
 **Approach**: State one order of application, sized to the work, that makes the next step evident at every point and marks where a person is needed, from the first step to the return after a change.
-
-**Application question**: In what order will you apply ESOI to your work?
 
 **Out of scope**: What each specification asks for; this solution is only the order in which specifications are written and applied. It's also not a schedule: it says what comes next, not when.
 
@@ -103,6 +101,8 @@
 
 **Usage notes**: Follow the order from its first step on new work, and from the step it names on a change. The steps are their author's text: they change at their source and reach others with the rest of the guidance.
 
+**Application question**: What intent or change are you starting, and how large is the work?
+
 **Problem ids**:
 - [prob-no-order-to-follow](#prob-no-order-to-follow) (No order to follow)
 
@@ -129,7 +129,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

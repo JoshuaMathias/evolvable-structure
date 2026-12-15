@@ -62,7 +62,7 @@
 
 ### know-what-a-result-measures
 
-<!-- esoi-base: name=69fac44e description=29a42f9f purpose=d87981da approach=f95b584a application_question=c5d8ab84 out_of_scope=0e812c68 measures_of_success=f26df842 milestones=1c110986 knowledge=df498a2c tags=5c7bc81a parameters=ff8e73a4 inputs=8d1f01b1 outputs=9409b6f5 effects=e4eac102 usage_notes=2c40ddb2 problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 delegates_to=a8083038 change_driver=fdf9ba08 milestones_sentence=486bed72 -->
+<!-- esoi-base: name=69fac44e description=29a42f9f purpose=d87981da approach=f95b584a out_of_scope=0e812c68 measures_of_success=f26df842 milestones=1c110986 knowledge=df498a2c tags=5c7bc81a parameters=fc6d9fa4 inputs=8d1f01b1 outputs=9409b6f5 effects=e4eac102 usage_notes=2c40ddb2 application_question=b0a4a24d problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 delegates_to=a8083038 change_driver=fdf9ba08 milestones_sentence=486bed72 -->
 
 > Chosen now: [Changes within what is truly used](#know-what-a-result-measuresimport_closure) (it is the one selected and it leads the metric, 46 of 55 cases).
 
@@ -73,8 +73,6 @@
 **Purpose**: Tell which results still describe what they measured.
 
 **Approach**: Compare what changed since each result was produced with what that result measured, report as overtaken every result whose implementation, cases or circumstances changed, and name what changed.
-
-**Application question**: How will you know which of your results still hold after a change?
 
 **Out of scope**: Whether an overtaken result is worth renewing; this solution says what is no longer known, not what to do about it. It's also not a judgement of whether a change was an improvement, only of which results can still speak for what is in use.
 
@@ -99,7 +97,7 @@
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters**: Which way of judging is in force, where it differs from the implementation selected for this solution.
+**Parameters**: The way of deciding which changes affect a result, where it differs from the one this solution selects.
 
 **Inputs**: A kept result and the point in the project's history at which it was produced, what changed since, and what the project knows of what each implementation uses.
 
@@ -108,6 +106,8 @@
 **Effects**: Reads the project's history and source; runs nothing of what it judges and calls no model. A person's attestation is kept beside the results with its reason.
 
 **Usage notes**: `esoi stale --explain COMPONENT` lists, for each implementation, the changes that count and those set aside; `esoi stale --count` counts what each way of judging reports now; `esoi attest COMPONENT IMPL --reason "..."` keeps a person's statement that a change cannot have moved a result.
+
+**Application question**: What changes to your solution, its cases or its surroundings should make an earlier result out of date?
 
 **Problem ids**:
 - [prob-results-stale-when-nothing-measured-changed](#prob-results-stale-when-nothing-measured-changed) (Result freshness unknown)
@@ -136,7 +136,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
