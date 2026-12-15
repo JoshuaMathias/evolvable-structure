@@ -13,8 +13,6 @@ examples last.
   is answered with the technique the person uses, a value the unifying solution takes as input. Translating an answer into
   a call is the applying AI's work, not ESOI's.
 - **The answer keeps evolving.** Keep its history: the history is how the person's clarity grew.
-- **An answer records uncertainty too.** How sure the person is decides what to test: decided (test that one),
-  choosing between a few (compare them on the solution's metric), not sure yet (explore to find the options).
 - **Every question is asked.** When a person applies a specification, they are prompted for every Application Question
   of every solution and sub-solution they keep, each ending with an answer and how sure they are; a draft counts once
   they have seen it and moved on. Leaving one out is their explicit choice, never an accident of the flow.
@@ -30,6 +28,27 @@ examples last.
   consolidating: one question may cover several ideals of its solution (a question about developing discernment can
   cover several related ideals at once), and whether each ideal needs
   its own attention depends on the person, so do not split a question just because its solution has several ideals.
+
+## Certainty: how sure the person is
+
+How sure a person is of an answer is a rating on the `certainty` scale (`esoi.named_scale("certainty")`), given by the person for each use
+of the solution, as a phrase or as its number. It decides what to test, and it is not part of the solution's specification.
+
+| Level | In short | The person means | Then |
+|---|---|---|---|
+| 0 | **Open** | I do not know | ask nothing more and explore to find candidates (the solution's Research Question applies) |
+| 0.25 | **Guessing** | I answered because I was asked | treat the answer as a draft and explore options before comparing any |
+| 0.5 | **Between a few** | I can name the options and cannot choose | count no value as settled and compare the named options on the solution's metric |
+| 0.75 | **Leaning** | I prefer this and it is safe to act on, though a better answer is likely | use the value and keep its rivals worth measuring |
+| 1 | **Decided** | I have chosen and would change it only on new evidence | use the value and measure only it |
+| n/a | **Unseen** | an AI drafted this and I have not seen it | it carries no certainty of the person's yet, so show it and ask |
+
+From 0.75 up an answer is safe to act on; below it nothing counts as settled. The value sets priority: the lower the certainty, the higher
+the priority of clarifying the answer with the person or experimenting on it, so open and guessed answers are worked on first, and an n/a
+answer (an AI draft the person has not seen) is shown to them before any of that. `rating_scale.by_priority` gives that order.
+
+Who gave the answer is separate from how sure they are: an AI draft is n/a until the person has seen it, and then they give their own level.
+The earlier three words map onto the scale: decided is 1, choosing between a few is 0.5, not sure yet is 0.
 
 ## Completeness
 

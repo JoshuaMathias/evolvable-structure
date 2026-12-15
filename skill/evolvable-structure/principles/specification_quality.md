@@ -65,6 +65,12 @@ A value means the same in every area. The base says what each value represents; 
 
 **Passes:** Sound (0.75) or Full in all three areas, none Unknown: only all three together achieve pragmatic understanding. Below that, rewrite and rate again.
 
+## Every rating names its scale
+
+Every rating in ESOI names its scale, and the scale defines every value (principle 10). A level may be given as its phrase (`Sound`) or its
+number (`0.75`), in any case, and what is stored is the number. A score computed from several answers is shown as its number with the level it
+reaches (0.6875 reads as `0.5 Partial`), never rounded up. The scale for how sure a person is of an answer is in `application_questions.md`.
+
 ## Cheap and honest
 
 - Rate as you write. Rewrite first when you already see the fault.

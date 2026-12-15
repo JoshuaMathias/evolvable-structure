@@ -36,13 +36,19 @@ values stay comparable and no description written for one rating is applied to a
 
 The same parts can be rows of a CSV (``value,meaning``: ``construct``, ``object``, ... or a number). ``default`` is ESOI's scale for a
 "How likely would ..." question about an implementation's specification (``DEFAULT_SPEC``); ``metric-fit`` is the scale for a metric's metric
-(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification (``SPECIFICATION_QUALITY_SPEC``). A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
+(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification (``SPECIFICATION_QUALITY_SPEC``); ``certainty`` is the scale for how settled a person's own answer to an Application Question is (``CERTAINTY_SPEC``, one rating per answer, no questions of its own; ``by_priority`` orders answers lowest certainty first). ``named_scale(name)`` returns a named scale to an adopter. A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
 
 How many levels: the fewest that separate the implementations selection must choose between (the owner, 2026-12-12). Too few and
 implementations that differ share a level; too many and the levels claim a precision no rater applies reliably. ``ties`` finds the first in the
 ratings. A score is computed, never given: each answer's level is placed by its rank among the scale's levels (0 for the worst, 1 for the best,
 in the stated direction, the levels taken as equally spaced in rank, whatever numbers name them), and the questions' declared weights combine
-them."""
+them.
+
+A level is given as its number or as its phrase, both on every scale (``Scale.value_of``: ``0.75``, ``"0.75"`` and ``"Sound"`` are the same
+level, a phrase in any case, ``n/a`` where the scale defines it), and ``Scale.name_of`` gives a defined value's phrase. What is stored stays
+the number. A computed number that is not itself a level, such as a weighted average of 0.6875, is shown as its number with the level it
+reaches (``Scale.level_at``: the highest defined level the number reaches, in the scale's direction, so 0.6875 reads as 0.5 and never rounds
+up to 0.75); the number is kept, never replaced by the level."""
 from __future__ import annotations
 
 import csv
@@ -55,6 +61,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 DEFAULT_NAME = "default"
 METRIC_FIT_NAME = "metric-fit"
 SPECIFICATION_QUALITY_NAME = "specification-quality"
+CERTAINTY_NAME = "certainty"
 NOT_APPLICABLE = "n/a"
 NUMBER = re.compile(r"^-?\d+(?:\.\d+)?$")
 LEVEL = re.compile(r"^(?:a\s+)?(-?\d+(?:\.\d+)?|n/a)(?:\s*\(([^()]+)\))?\s+means\s+(.+)$", re.I | re.S)
@@ -150,9 +157,24 @@ SPECIFICATION_QUALITY_SPEC = (
     "none is rated twice, and the floor at the pass level because only all three together achieve pragmatic understanding; "
     "pass: 0.75; floor: 0.75")
 
+CERTAINTY_SPEC = (
+    "construct: how settled a person's own answer to an Application Question is; "
+    "object: one answer given for one use of a solution; "
+    "domain: what the person said about their answer, in their words, at that use, and not how good the answer is, nor anything an AI inferred that the person has not seen; "
+    "levels because: five levels separate what is done next with the answer: explore for candidates, explore the options before comparing any, compare the named options, use the value while the rivals stay measured against it, and use the value alone, and no finer distinction changes what is done, while the lower the level the higher the priority of clarifying the answer with the person or experimenting on it; "
+    "direction: higher is better; "
+    "0 (Open) means the person does not know, so nothing more is asked and exploration finds candidates, which is where the solution's Research Question applies; "
+    "0.25 (Guessing) means the person answered because they were asked, so the answer is a draft and options are explored before any are compared; "
+    "0.5 (Between a few) means the person can name the options and cannot choose, so no value counts as settled and the named options are compared on the solution's metric; "
+    "0.75 (Leaning) means the person prefers this and it is safe to act on, while a better answer is likely to exist, so the value is used and its rivals stay worth measuring; "
+    "1 (Decided) means the person has chosen and would change it only on new evidence, so the value is used and only it is measured; "
+    "n/a (Unseen) means an AI drafted the answer and the person has not yet seen it, so it carries no certainty of theirs; "
+    "pass: 0.75; floor: 0.75")
+
 DEFAULT_QUESTIONS_BECAUSE = ("the purpose question carries half the weight because the metric's purpose is what selection serves; the other "
                              "half is shared equally by the solution's problems and ideals, which no specification ranks against each other")
-NAMED = {DEFAULT_NAME: DEFAULT_SPEC, METRIC_FIT_NAME: METRIC_FIT_SPEC, SPECIFICATION_QUALITY_NAME: SPECIFICATION_QUALITY_SPEC}
+NAMED = {DEFAULT_NAME: DEFAULT_SPEC, METRIC_FIT_NAME: METRIC_FIT_SPEC, SPECIFICATION_QUALITY_NAME: SPECIFICATION_QUALITY_SPEC,
+         CERTAINTY_NAME: CERTAINTY_SPEC}
 
 
 class ScaleError(ValueError):
@@ -196,6 +218,55 @@ class Scale:
             return self.not_applicable_phrase
         own = dict(self.area_phrases).get(area, ())
         return next((n for v, n in own if abs(v - float(value)) < 1e-9), "") or next((n for v, n in self.phrases if abs(v - float(value)) < 1e-9), "")
+
+    def name_of(self, value, area: str = "") -> str:
+        """The phrase of a defined value (``0.75`` is ``Sound``), ``""`` when the scale gives none, and ``ScaleError`` for a value it does not define."""
+        self.meaning(value)
+        return self.phrase(value, area)
+
+    def levels_text(self, area: str = "") -> str:
+        """Every defined level with its phrase, as ``0 Absent, 0.25 Slight, ...`` (n/a last when defined)."""
+        shown = [self.label(v, area) for v in self.values] + ([self.label(NOT_APPLICABLE, area)] if self.not_applicable else [])
+        return ", ".join(shown)
+
+    def value_of(self, given, area: str = ""):
+        """The defined value a person or model gave, as a number or as text: a float or int, a numeric string (``"0.75"``), or a level's phrase
+        (``"Sound"``, ``"between a few"``: any case, surrounding space ignored; ``n/a`` or its phrase where the scale defines n/a). Returns the
+        defined value as a float, or ``"n/a"``. Anything else raises ``ScaleError`` naming the defined levels with their phrases."""
+        refusal = ScaleError(f"{given!r} is not a level this scale defines; the levels are {self.levels_text(area)}")
+        if isinstance(given, bool) or given is None:
+            raise refusal
+        if isinstance(given, str):
+            text = " ".join(given.split())
+            if not text:
+                raise refusal
+            if NUMBER.match(text):
+                given = float(text)
+            else:
+                key = text.lower()
+                if self.not_applicable and key in (NOT_APPLICABLE, self.phrase(NOT_APPLICABLE).lower()):
+                    return NOT_APPLICABLE
+                own = dict(self.area_phrases).get(area, ())
+                for value, name in tuple(own) + self.phrases:
+                    if name.lower() == key:
+                        return float(value)
+                raise refusal
+        if not isinstance(given, (int, float)) or math.isnan(given):
+            raise refusal
+        if not any(abs(v - float(given)) < 1e-9 for v in self.values):
+            raise refusal
+        return float(next(v for v in self.values if abs(v - float(given)) < 1e-9))
+
+    def level_at(self, number: float) -> float:
+        """The highest defined level a computed number reaches, in the scale's direction: 0.6875 reads as 0.5 and 0.75 as 0.75 where those are levels
+        (for a scale where lower is better, the best level whose value is at least the number). A computed score is shown as its number with the
+        level it reaches, never rounded up. ``ScaleError`` for a number that reaches no level."""
+        if isinstance(number, bool) or not isinstance(number, (int, float)) or math.isnan(number):
+            raise ScaleError(f"{number!r} is not a number")
+        reached = [v for v in self.values if (v >= number - 1e-9 if self.lower_is_better else v <= number + 1e-9)]
+        if not reached:
+            raise ScaleError(f"{number:g} reaches no level of this scale; the levels are {self.levels_text()}")
+        return float(reached[-1])
 
     def area_at(self, index: int, count: int) -> str:
         """The area of the question at ``index`` of ``count`` questions asked, or ``""`` when the scale declares none for them."""
@@ -249,6 +320,24 @@ class Scale:
                          + (f", with no answer below level {self.defined(self.floor_level)}" if self.floor_level is not None else "")
                          + ", and no answer n/a")
         return "\n".join(lines)
+
+
+def named_scale(name: str) -> Scale:
+    """The scale ESOI names (``default``, ``metric-fit``, ``specification-quality``, ``certainty``), for an adopter to read levels from, give
+    levels by phrase or number and show a computed number's level: ``esoi.named_scale("certainty").value_of("Leaning")``."""
+    if name not in NAMED:
+        raise ScaleError(f"{name!r} is not a named scale; the named scales are {', '.join(sorted(NAMED))}")
+    return parse(name)
+
+
+def by_priority(items: Sequence, key=None) -> List:
+    """``items`` ordered for clarifying or experimenting, most urgent first, for a scale where higher is better, such as ``certainty``: a
+    value or ``"n/a"`` is read from each item (``key`` when given), the lower the value the higher the priority, and n/a first, because an
+    answer the person has not yet seen is shown to them before any of that. Items of equal priority keep their order."""
+    def urgency(item):
+        value = key(item) if key else item
+        return (0, 0.0) if isinstance(value, str) and value.strip().lower() == NOT_APPLICABLE else (1, float(value))
+    return sorted(items, key=urgency)
 
 
 def split_parts(spec: str) -> List[str]:
@@ -471,12 +560,12 @@ def level_of(value):
 
 
 def answer(scale: Scale, question: str, weight: float, level, reason: str, question_id: str = "", area: str = "") -> Answer:
-    """One answer: a level the scale defines (or n/a when it defines one) and the reason for it; ``meaning`` is the level's meaning for ``area``."""
+    """One answer: a level the scale defines, given as its number or its phrase (or n/a when it defines one), and the reason for it; ``meaning`` is the level's meaning for ``area``."""
     if not (reason or "").strip():
         raise ScaleError(f"the answer to {question!r} gives no reason for its level")
     if not (weight > 0 and not math.isnan(weight)):
         raise ScaleError(f"the weight of {question!r} is not a positive number")
-    value = level_of(level)
+    value = scale.value_of(level, area)
     return Answer(question, float(weight), value, scale.meaning(value, area), reason.strip(), scale.scope, question_id or question, area, scale.phrase(value, area))
 
 
