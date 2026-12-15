@@ -70,6 +70,7 @@ Why it is built this way. Start with the idea, then the pieces.
   measurement.
 - [The order of building with structure](explanation/the-order-of-building.md): hierarchy and visions, then interfaces with the paragraph, diagram, metrics, which implementations to build, implementing, running metrics, and the loop of improvement.
 - [Extend before adding a solution](explanation/extend-before-adding-a-solution.md): cases, metric stages, arms and flow steps first; the three-part test for a genuinely missing solution.
+- [Breadth of cases, depth through the hierarchy](explanation/breadth-of-cases-depth-of-solutions.md): every level covers diverse representative cases of its own scope, and depth comes from the hierarchy; the loop for fast, low-cost progress.
 - [Intents and the five specification types](explanation/intent-types.md): an intent as the container; problems, ideals,
   solutions, implementations and metrics.
 - [How the specifications connect](explanation/how-they-connect.md)

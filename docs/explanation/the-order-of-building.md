@@ -38,7 +38,8 @@ offerings, how an AI behaves); code is one case. Each step says what it settles,
    half-built code describes nothing. The result decides the selection.
 8. **Loop.** New technologies, new cases, changed circumstances and what implementation teaches feed back into any earlier step: a
    better alternative is considered (step 5), an interface is refined (step 2), a solution is merged or moved (step 1). Improvement
-   is continual, and the structure is what keeps it cheap.
+   is continual, and the structure is what keeps it cheap. It is fastest when a broad set of diverse representative cases shows the
+   largest failing part and a separate solution goes deep on it ([breadth of cases, depth through the hierarchy](breadth-of-cases-depth-of-solutions.md)).
 
 ## Why this order
 

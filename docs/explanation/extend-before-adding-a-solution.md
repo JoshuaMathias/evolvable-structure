@@ -20,6 +20,8 @@ Create a solution only when all three hold:
 2. Several alternatives could compete on one metric for that purpose.
 3. It would still exist if the task that raised it were forgotten.
 
+A group of failures on representative cases that keeps a definition of best of its own, and that rounds of change to a sibling's
+arm do not fix, often passes it: that is depth a sibling cannot give ([breadth of cases, depth through the hierarchy](breadth-of-cases-depth-of-solutions.md)).
 A one-off behaviour, a guard, a check or a step in a sibling's flow fails the test. It is an arm, a case set, a metric stage or a
 flow step.
 
