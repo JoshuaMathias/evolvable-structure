@@ -15,7 +15,7 @@ def test_the_certainty_scale_parses_prints_and_passes_the_standard():
     assert scale.values == [0, 0.25, 0.5, 0.75, 1] and scale.pass_level == 0.75 and scale.floor_level == 0.75 and scale.questions == ()
     assert [scale.name_of(v) for v in scale.values] == ["Open", "Guessing", "Between a few", "Leaning", "Decided"]
     text = scale.text()
-    assert "1 Decided" in text and "n/a Unseen" in text and "Research Question" in text
+    assert "1 Decided" in text and "n/a Unseen" in text and "exploration finds candidates" in text and "Research Question" not in text
     assert not any(";" in meaning or "(" in meaning or chr(0x2014) in meaning for _, meaning in scale.levels)
 
 
