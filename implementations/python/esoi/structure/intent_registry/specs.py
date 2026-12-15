@@ -196,7 +196,7 @@ def unapproved_column_problems(name: str, header: Iterable[str], template: Templ
     entity = next((e for e, (file_name, _) in FILES.items() if file_name == name), "intent" if name == "intent.csv" else "")
     if not entity:
         return []
-    allowed = {r["field_key"] for r in template.get(entity, []) if r["group"] != "meta"}
+    allowed = {r["field_key"] for r in template.get(entity, []) if r["group"] in ("specify", "interface")}
     if entity == "intent":     # a sub-intent is an implementation by type: it carries the Implementation template's fields
         from esoi.structure.intent_registry.sub_intents import field_keys
         allowed |= set(field_keys(template))

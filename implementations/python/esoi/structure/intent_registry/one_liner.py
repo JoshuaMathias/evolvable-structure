@@ -33,7 +33,7 @@ def fields(template: Optional[Template] = None) -> Dict[str, str]:
         template = shipped()   # a parsed copy written before the one_liner column existed reads the shipped mapping
     out: Dict[str, str] = {}
     for entity, rows in template.items():
-        key = next((r["field_key"] for r in rows if r.get("one_liner") == "yes" and r.get("group") != "meta"), "")
+        key = next((r["field_key"] for r in rows if r.get("one_liner") == "yes" and r.get("group") in ("specify", "interface")), "")
         if key:
             out[entity] = key
     return out

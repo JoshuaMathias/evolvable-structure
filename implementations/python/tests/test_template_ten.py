@@ -6,12 +6,13 @@ from esoi.structure.intent_registry.tables import read_csv, read_header, write_c
 from esoi.structure.intent_registry.template_sync import template as template_module
 from esoi.understanding.readable_specs import field_examples
 
+N_SENTENCE = "The below fields are not part of the solution's spec as there can be many answers; instead, end users may specify them per use:"
 SKILL = """Intent specification:
 - **Solution**: A strategic definition.
     - Specify:
         - Name: What is it called?
         - Approach (one-liner): An inspiring sentence.
-        - Application Question (optional): What question would prompt the user to choose?
+        - Application Question (optional): What question would prompt the user to choose? The below fields are not part of the solution's spec as there can be many answers; instead, end users may specify them per use:
             - Application Answer (optional)
             - Certainty (optional)
         - Out of Scope (optional): What is avoided?
@@ -24,15 +25,26 @@ SKILL = """Intent specification:
 def test_a_bare_label_under_a_field_is_a_field_of_its_own_and_a_deeper_line_with_a_colon_is_guidance():
     rows, _ = template_module.parse(SKILL)
     keys = [r["field_key"] for r in rows if r["entity"] == "solution" and r["group"] == "specify"]
-    assert keys == ["name", "approach", "application_question", "application_answer", "certainty", "out_of_scope", "measures_of_success", "milestones"]
-    answer = next(r for r in rows if r["field_key"] == "certainty")
-    assert answer["required"] == "no" and answer["question"] == "Certainty"
+    assert keys == ["name", "approach", "application_question", "out_of_scope", "measures_of_success", "milestones"]
+    answer = next(r for r in rows if r["field_key"] == "certainty")      # the guidance says they are not part of the spec: recorded per use
+    assert answer["group"] == "use" and answer["required"] == "no" and answer["question"] == "Certainty"
+    plain = SKILL.replace(" " + N_SENTENCE, "")
+    rows, _ = template_module.parse(plain)      # without that sentence the sub-fields stay fields of their own
+    assert [r["group"] for r in rows if r["field_key"] in ("application_answer", "certainty")] == ["specify", "specify"]
+
+
+def test_per_use_fields_are_no_column_and_are_documented_apart():
+    template = load_template()
+    assert [r["group"] for r in template["solution"] if r["field_key"] in ("application_answer", "certainty")] == ["use", "use"]
+    assert "application_answer" not in fields.reordered(["solution_id"], [r["field_key"] for r in template["solution"] if r["group"] in ("specify", "interface")])
+    section = template_module.render_section([r for rows in template.values() for r in rows])
+    assert "Recorded per use, not in the specification" in section and "| `certainty` |" not in section
 
 
 def test_the_shipped_template_has_the_template_ten_fields_in_the_skill_order():
     solution = [r["field_key"] for r in load_template()["solution"] if r["group"] == "specify"]
     assert solution.index("measures_of_success") < solution.index("milestones")
-    assert solution[solution.index("application_question"):solution.index("application_question") + 3] == ["application_question", "application_answer", "certainty"]
+    assert "application_answer" not in solution and "certainty" not in solution
     assert "artifacts" in [r["field_key"] for r in load_template()["implementation"]]
 
 
@@ -53,7 +65,7 @@ def test_renaming_adds_the_template_ten_columns_orders_them_and_fills_the_ideals
     done = fields.rename_tree([folder], load_template(), True)
     solutions = read_header(folder / "solutions.csv")
     assert solutions[:4] == ["solution_id", "name", "approach", "research_question"] and solutions.index("milestones") > solutions.index("measures_of_success")
-    assert solutions[solutions.index("application_question"):][:3] == ["application_question", "application_answer", "certainty"]
+    assert "application_answer" not in solutions and "certainty" not in solutions
     assert read_header(folder / "implementations.csv") == ["implementation_id", "name", "disadvantages", "artifacts"]
     assert read_csv(folder / "implementations.csv")[0]["artifacts"] == "a/b.py::X"   # the code reference moved with its column
     assert read_header(folder / "ideals.csv") == ["ideal_id", "name", "problem_ids", "solution_ids"] and read_csv(folder / "ideals.csv")[0]["solution_ids"] == "s1"

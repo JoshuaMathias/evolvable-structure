@@ -108,17 +108,12 @@ _What question would prompt the end user to choose values for the parameters and
 
 <!-- your answer -->
 
-## Application answer
+## Recorded per use, not in the specification
 
-_Application Answer_
+These are not fields of the specification; whoever uses the solution may record them per use.
 
-<!-- your answer -->
-
-## Certainty
-
-_Certainty_
-
-<!-- your answer -->
+- Application answer: Application Answer
+- Certainty: Certainty
 
 ## What it is not
 

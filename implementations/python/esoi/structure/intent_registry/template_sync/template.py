@@ -7,7 +7,7 @@ the Intent item after an introducing line; both are one block here. An older SKI
 "Intent template definitions" without the Intent item; that heading is still read. The author refines that text, so
 it is read here instead of being copied. The parsed form is ``esoi_template.csv`` with the columns
 ``entity, field_key, question, group, required``; groups are ``specify`` (a required column of that entity's
-specifications), ``interface`` (optional: the children of the ``Interface (optional):`` line, or of an older ``If technology, specify interface details:`` header; the group sits where the template places it and has no row of its own) and ``meta`` (the definition, "What it's
+specifications), ``interface`` (optional: the children of the ``Interface (optional):`` line, or of an older ``If technology, specify interface details:`` header; the group sits where the template places it and has no row of its own) ``use`` (optional, recorded per use of the thing, not a column of its specification) and ``meta`` (the definition, "What it's
 not" and "Connects to" text, not a column).
 
 Field keys are snake_case of the label (``Measures of Success`` -> ``measures_of_success``). A bare question has no label,
@@ -20,7 +20,8 @@ A ``Specify`` line of the Intent item that begins ``Implementation fields:`` (or
 nothing is listed for the intent.
 
 A bare label indented under a field line, with no question (``Application Answer (optional)`` under ``Application Question``), is a field of its
-own: the sub-fields of the application question are the columns ``application_answer`` and ``certainty``. A deeper line with a colon is guidance for the
+own, unless the guidance of the field above says they are not part of its specification (``PER_USE``: "not part of the solution's spec"; the author's words for what an end user specifies per use): then they are group ``use``,
+optional, with no column in the specifications (the application question's ``application_answer`` and ``certainty``), kept in the template csv so the docs can show them. A deeper line with a colon is guidance for the
 field above it (the milestone's end condition, met and target time stay inside the ``milestones`` text).
 
 A field line written ``Name (optional): ...`` is optional: its row has ``required`` = ``no`` (an interface field is always
@@ -64,6 +65,7 @@ BARE_KEYS = [
     ("solution", r"when and how|other information", "usage_notes"),
     ("solution", r"effects", "effects"),
 ]
+PER_USE = re.compile(r"not part of the \w+'s spec", re.I)   # a field's guidance saying its sub-fields are specified per use, not in the specification
 INTERFACE = re.compile(r"^interface\s*(?:\(optional\))?\s*:?\s*$", re.I)
 HEADER = re.compile(r"^(specify|if technology[^:]*|what it'?s not|connects to)\s*:\s*(.*)$", re.I)
 ITEM = re.compile(r"^-\s+\*\*(\w[\w ]*)\*\*\s*:\s*(.*)$")
@@ -171,7 +173,10 @@ def add_to_section(current: dict, state: dict, raw: str, line: str, stripped: st
     if section == "specify" and INTERFACE.match(stripped) and current["specify"] and indent <= state["indent"]:
         open_interface(current, state, indent)
         return
-    if section == "specify" and current[section] and indent > state["indent"] >= 0 and SUBFIELD.match(stripped):
+    if section == "specify" and current[section] and indent > state["indent"] >= 0 and SUBFIELD.match(stripped) \
+            and PER_USE.search(current[section][-1]):
+        current["use"].append(stripped)               # a sub-field of a field whose guidance says these are specified per use: recorded per use, no column
+    elif section == "specify" and current[section] and indent > state["indent"] >= 0 and SUBFIELD.match(stripped):
         current[section].append(stripped)             # deeper, a bare label such as ``Application Answer (optional)``: a field of its own
     elif section in ("specify", "interface") and current[section] and indent > state["indent"] >= 0:
         current[section][-1] += " " + stripped        # deeper than its field line: guidance for that field
@@ -192,7 +197,7 @@ def read_line(items: List[dict], state: dict, raw: str) -> None:
     item = ITEM.match(line) if top_level else None
     if item:
         state["current"] = {"entity": item.group(1).strip().lower(), "definition": item.group(2).strip(),
-                            "specify": [], "interface": [], "not": [], "connects": [], "empty": 0, "interface_at": None}
+                            "specify": [], "interface": [], "not": [], "connects": [], "use": [], "empty": 0, "interface_at": None}
         items.append(state["current"])
         state["section"] = "definition"
         return
@@ -264,7 +269,7 @@ def item_rows(item: dict, notes: List[str]) -> List[Dict[str, str]]:
     keys: set = set()
     at = len(item["specify"]) if item["interface_at"] is None else item["interface_at"]
     ordered = [("specify", t) for t in item["specify"][:at]] + [("interface", t) for t in item["interface"]] \
-        + [("specify", t) for t in item["specify"][at:]]        # the interface group sits where the template places it
+        + [("specify", t) for t in item["specify"][at:]] + [("use", t) for t in item["use"]]   # the interface group sits where the template places it
     for group, text in ordered:
         if group == "specify" and NOTES.match(text.strip()):
             notes.append(f"{entity}: line {text.strip()[:40]!r} is a note, not a field: a sub-intent is an implementation by type and carries every implementation field")
@@ -278,9 +283,12 @@ def item_rows(item: dict, notes: List[str]) -> List[Dict[str, str]]:
     mark_shared(rows, rows[0]["question"])
     if item["empty"]:
         notes.append(f"{entity}: {item['empty']} empty bullet(s) skipped (section unfinished)")
-    required = [r for r in rows if r["group"] == "specify"]
+    required = [r for r in rows if r["group"] == "specify" and r["required"] == "yes"]
+    optional_specify = [r for r in rows if r["group"] == "specify" and r["required"] != "yes"]
     optional = [r for r in rows if r["group"] == "interface"]
-    notes.append(f"{entity}: {len(required)} required field(s), {len(optional)} interface field(s)")
+    per_use = [r for r in rows if r["group"] == "use"]
+    notes.append(f"{entity}: {len(required)} required field(s), {len(optional_specify)} optional specify field(s), {len(optional)} interface field(s)"
+                 + (f", {len(per_use)} per-use field(s)" if per_use else ""))
     return rows
 
 
@@ -323,8 +331,12 @@ def render_section(rows: List[Dict[str, str]]) -> str:
         out.append("| Column | Required | Question |")
         out.append("|---|---|---|")
         for r in mine:
-            if r["group"] != "meta":
+            if r["group"] in ("specify", "interface"):
                 out.append(f"| `{r['field_key']}` | {r['required']} | {one_liner.guidance(r).replace('|', '/')} |")
+        per_use = [r for r in mine if r["group"] == "use"]
+        if per_use:
+            out.append("")
+            out.append("Recorded per use, not in the specification: " + ", ".join(r["question"] for r in per_use) + ".")
         for key, label in (("what_it_is_not", "What it is not"), ("connects_to", "Connects to")):
             if key in meta:
                 out.append("")

@@ -386,18 +386,6 @@ _Prompt: What question would prompt the end user to choose values for the parame
 
 > What intent do you want to make progress on, and who will own its progress?
 
-### Application answer (optional)
-
-_Prompt: Application Answer_
-
-_(this example leaves it empty)_
-
-### Certainty (optional)
-
-_Prompt: Certainty_
-
-_(this example leaves it empty)_
-
 ## Implementation: ESOI library's optimization tools (`optimization`)
 
 ### Name

@@ -130,18 +130,6 @@ _What question would prompt the end user to choose values for the parameters and
 
 <!-- your answer -->
 
-### Application answer
-
-_Application Answer_
-
-<!-- your answer -->
-
-### Certainty
-
-_Certainty_
-
-<!-- your answer -->
-
 ## 3. The alternatives
 
 Copy [implementation.md](implementation.md) once per way of deciding when to run. Keep at least two alive long enough to compare. Common ones:

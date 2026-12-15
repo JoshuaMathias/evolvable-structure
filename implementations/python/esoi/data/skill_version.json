@@ -135,8 +135,8 @@
   }
  ],
  "skill": {
-  "commit": "5b9c59210d6669777bb66fd270467a52d116aa4c",
-  "committed": false,
+  "commit": "9f6650b7e83bfd69afc84cb810965c8b03addc38",
+  "committed": true,
   "copy_sha256": "3d4b42b11a41c4d1aa06b66c9c3281b6e06963f5f751e7d33b330c937500cb1a",
   "date": "2026-12-14",
   "skill_md_sha256": "11634b7a30757f0377b8eaee85bef29533c053a4be5663391a8a9fce7c804cc3"
@@ -144,10 +144,12 @@
  "template": {
   "changes": [
    "solution.research_question: added (optional)",
-   "solution.application_question: question reworded"
+   "solution.application_question: question reworded",
+   "solution.application_answer: moved from the specify fields to the use fields",
+   "solution.certainty: moved from the specify fields to the use fields"
   ],
   "date": "2026-12-14",
-  "sha256": "5306f92b57e4",
+  "sha256": "7e6a2099bc4b",
   "skill_commit": "5b9c59210d6669777bb66fd270467a52d116aa4c",
   "skill_committed": true,
   "skill_md_sha256": "11634b7a30757f0377b8eaee85bef29533c053a4be5663391a8a9fce7c804cc3",

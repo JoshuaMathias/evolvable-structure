@@ -114,7 +114,7 @@ def section(config: Config, ident: str, template, knowledge) -> List[str]:
     out = [f"## {TITLES[kind]}: {rf.norm(found.row.get('name', '')) or ident} (`{ident}`)", ""]
     for entry in entries_of(found, template):
         column = entry["field_key"]
-        if entry["group"] == "meta" or column not in found.header:
+        if entry["group"] not in ("specify", "interface") or column not in found.header:
             continue
         optional = "" if entry["required"] == "yes" else " (optional)"
         prompt = " ".join(one_liner.guidance(entry).split())

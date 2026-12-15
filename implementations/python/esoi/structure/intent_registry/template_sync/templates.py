@@ -59,9 +59,11 @@ def label(key: str) -> str:
 def by_entity(rows: List[Dict[str, str]]) -> Dict[str, Dict[str, object]]:
     out: Dict[str, Dict[str, object]] = {}
     for row in rows:
-        entry = out.setdefault(row["entity"], {"meta": {}, "specify": [], "interface": [], "order": []})
+        entry = out.setdefault(row["entity"], {"meta": {}, "specify": [], "interface": [], "use": [], "order": []})
         if row["group"] == "meta":
             entry["meta"][row["field_key"]] = row["question"]
+        elif row["group"] == "use":
+            entry["use"].append(row)
         else:
             entry[row["group"]].append(row)
             entry["order"].append(row)
@@ -89,6 +91,10 @@ def entity_template(entity: str, info: Dict[str, object]) -> str:
             out += [f"The same field as the {owner}'s `{field}` ([{owner} template]({owner}.md)): when this {entity} is also a {owner}, "
                     f"one value serves both specifications.", ""]
         out += ["<!-- your answer -->", ""]
+    if info.get("use"):
+        out += ["## Recorded per use, not in the specification", "",
+                "These are not fields of the specification; whoever uses the solution may record them per use.", ""]
+        out += [f"- {label(row['field_key'])}: {one_liner.guidance(row)}" for row in info["use"]] + [""]
     if "what_it_is_not" in meta:
         out += ["## What it is not", "", str(meta["what_it_is_not"]), ""]
     if "connects_to" in meta:

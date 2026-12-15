@@ -116,8 +116,8 @@ Connects to: Problems the ideal opposes Solutions that work towards the ideal
 | `effects` | no | Effects (other than outputs) |
 | `usage_notes` | no | Other information on when and how to use the solution |
 | `application_question` | no | What question would prompt the end user to choose values for the parameters and inputs of the solution's interface? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution: |
-| `application_answer` | no | Application Answer |
-| `certainty` | no | Certainty |
+
+Recorded per use, not in the specification: Application Answer, Certainty.
 
 What it is not: Fully functional code or solution, but it can be an abstract class, template, or routing which a separate structure solution network defines.
 

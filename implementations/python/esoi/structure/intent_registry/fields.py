@@ -367,7 +367,7 @@ def rename_folder(folder: Path, renames: Dict[str, List[Tuple[str, str]]], templ
         if not path.is_file():
             continue
         header = read_header(path)
-        order = [r["field_key"] for r in template.get(FILE_ENTITY.get(name, ""), []) if r["group"] != "meta"]
+        order = [r["field_key"] for r in template.get(FILE_ENTITY.get(name, ""), []) if r["group"] in ("specify", "interface")]
         new_header, moved = renamed_header(name, header, renames, order)
         if new_header == header:
             continue

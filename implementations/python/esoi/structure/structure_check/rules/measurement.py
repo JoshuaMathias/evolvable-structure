@@ -105,7 +105,7 @@ def spec_prose(ctx: Context) -> List[tuple]:
                "metrics.csv": ctx.registry.metrics}
     out = []
     for entity, (name, key) in FILES.items():
-        columns = [t["field_key"] for t in ctx.template.get(entity, []) if t["group"] != "meta"]
+        columns = [t["field_key"] for t in ctx.template.get(entity, []) if t["group"] in ("specify", "interface")]
         out += [(name, row.get(key, ""), col, row[col]) for row in sources[name] for col in columns
                 if col in row and (name, col) not in NUMBERS_ALLOWED]
     return out

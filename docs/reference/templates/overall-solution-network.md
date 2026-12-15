@@ -48,8 +48,6 @@ Write each item as a heading with the id and a short title, then one bullet per 
 - **Effects (other than outputs)** <!-- Effects -->
 - **Other information on when and how to use the solution** <!-- Usage notes -->
 - **What question would prompt the end user to choose values for the parameters and inputs of the solution's interface? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution:** <!-- Application question -->
-- **Application Answer** <!-- Application answer -->
-- **Certainty** <!-- Certainty -->
 - **Addresses:** <!-- problem ids -->  **Pursues:** <!-- ideal ids -->
 
 ## Alternatives (implementations of the overall solution)

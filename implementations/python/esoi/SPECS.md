@@ -570,7 +570,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
 
 ### esoi-understanding
 
@@ -654,7 +654,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Parameters, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Parameters, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-structure
 
@@ -736,7 +736,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-optimization
 
@@ -815,11 +815,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Usage notes, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-runtime
 
-<!-- esoi-base: name=8196f02f description=adc11776 purpose=7b308d9c approach=0adda28e out_of_scope=da3d0786 measures_of_success=2dd5cede milestones=4ddf3a48 knowledge=d6ce57df tags=c48320b0 parameters=e3a7f474 inputs=b6200c41 outputs=d85cb607 effects=10e0a86d usage_notes=2e68e37f application_question=eb99bea4 problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=01cac221 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 delegates_to=d265272f change_driver=82edf9a2 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d milestones_sentence=274098e4 -->
+<!-- esoi-base: name=8196f02f description=adc11776 purpose=7b308d9c approach=0adda28e out_of_scope=da3d0786 measures_of_success=2dd5cede milestones=4ddf3a48 knowledge=d6ce57df tags=c48320b0 parameters=1acb60dc inputs=b6200c41 outputs=d85cb607 effects=10e0a86d usage_notes=2e68e37f application_question=99286478 problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=01cac221 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 delegates_to=d265272f change_driver=82edf9a2 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d milestones_sentence=274098e4 -->
 
 > Chosen now: [ESOI library's operation tools](runtime/SPECS.md#runtime) (it is the one selected).
 
@@ -854,7 +854,7 @@
 
 **Tags**: [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}, {"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters**: The situations in which a different implementation is best.
+**Parameters**: The context of a use, when it changes which implementation should serve it (implementation selection decides).
 
 **Inputs**: A solution, those who depend on it.
 
@@ -864,7 +864,7 @@
 
 **Usage notes**: Use wherever one solution depends on another.
 
-**Application question**: What solution do others depend on, and in what situations do their needs from it differ?
+**Application question**: What solution do others depend on, and in what contexts of use do they need something different from it?
 
 **Problem ids**:
 - [prob-switching-means-editing-code](#prob-switching-means-editing-code) (Contributions stay local)
@@ -895,7 +895,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

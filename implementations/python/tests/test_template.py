@@ -147,7 +147,7 @@ Intent specification:
             - Outputs
             - Effects (other than outputs)
             - Other information on when and how to use the solution
-        - Application Question (optional): What question would prompt the end user to choose values?
+        - Application Question (optional): What question would prompt the end user to choose values? The below fields are not part of the solution's spec as there can be many answers; instead, end users may specify them per use:
             - Application Answer (optional)
             - Certainty (optional)
     - What it's not: A function.
@@ -157,15 +157,16 @@ Intent specification:
 
 def test_an_interface_group_inside_the_field_list_keeps_its_place_and_stays_optional():
     rows, _ = template.parse(NEW_INTERFACE)
-    solution = [r for r in rows if r["entity"] == "solution" and r["group"] != "meta"]
+    solution = [r for r in rows if r["entity"] == "solution" and r["group"] in ("specify", "interface")]
     assert [r["field_key"] for r in solution] == ["name", "research_question", "tags", "parameters", "inputs", "outputs", "effects",
-                                                   "usage_notes", "application_question", "application_answer", "certainty"]
-    assert [r["group"] for r in solution] == ["specify"] * 3 + ["interface"] * 5 + ["specify"] * 3
-    assert [r["required"] for r in solution] == ["yes"] + ["no"] * 10
+                                                   "usage_notes", "application_question"]
+    assert [r["group"] for r in solution] == ["specify"] * 3 + ["interface"] * 5 + ["specify"]
+    assert [r["required"] for r in solution] == ["yes"] + ["no"] * 8
     by_key = {r["field_key"]: r["question"] for r in solution}
     assert by_key["effects"] == "Effects (other than outputs)"
     assert by_key["usage_notes"] == "Other information on when and how to use the solution"
     assert "interface" not in by_key
+    assert [r["field_key"] for r in rows if r["entity"] == "solution" and r["group"] == "use"] == ["application_answer", "certainty"]
     assert [r["field_key"] for r in rows if r["entity"] == "solution" and r["group"] == "meta"] == ["definition", "what_it_is_not", "connects_to"]
 
 
@@ -182,7 +183,7 @@ Intent specification:
         - Outputs
         - Effects (other than outputs)
         - Other information on when and how to use the solution
-    - Application Question (optional): What question would prompt the end user to choose values?
+    - Application Question (optional): What question would prompt the end user to choose values? The below fields are not part of the solution's spec as there can be many answers; instead, end users may specify them per use:
         - Application Answer (optional)
         - Certainty (optional)
     - What it's not: A function.
@@ -192,9 +193,9 @@ Intent specification:
 
 def test_the_interface_and_application_question_as_siblings_of_specify_parse_as_in_the_skill():
     rows, _ = template.parse(SIBLING_INTERFACE)
-    solution = [r for r in rows if r["entity"] == "solution" and r["group"] != "meta"]
+    solution = [r for r in rows if r["entity"] == "solution" and r["group"] in ("specify", "interface")]
     keys_in_order = [r["field_key"] for r in solution]
     assert keys_in_order == ["name", "tags", "parameters", "inputs", "outputs", "effects", "usage_notes",
-                              "application_question", "application_answer", "certainty"]
-    assert [r["group"] for r in solution] == ["specify"] * 2 + ["interface"] * 5 + ["specify"] * 3
+                              "application_question"]
+    assert [r["group"] for r in solution] == ["specify"] * 2 + ["interface"] * 5 + ["specify"]
     assert "interface" not in keys_in_order
