@@ -36,7 +36,7 @@ of the solution, as a phrase or as its number. It decides what to test, and it i
 
 | Level | In short | The person means | Then |
 |---|---|---|---|
-| 0 | **Open** | I do not know | ask nothing more and explore to find candidates (the solution's Research Question applies) |
+| 0 | **Open** | I do not know | ask nothing more and explore to find candidates |
 | 0.25 | **Guessing** | I answered because I was asked | treat the answer as a draft and explore options before comparing any |
 | 0.5 | **Between a few** | I can name the options and cannot choose | count no value as settled and compare the named options on the solution's metric |
 | 0.75 | **Leaning** | I prefer this and it is safe to act on, though a better answer is likely | use the value and keep its rivals worth measuring |

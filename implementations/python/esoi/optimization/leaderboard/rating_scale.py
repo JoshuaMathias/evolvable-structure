@@ -163,7 +163,7 @@ CERTAINTY_SPEC = (
     "domain: what the person said about their answer, in their words, at that use, and not how good the answer is, nor anything an AI inferred that the person has not seen; "
     "levels because: five levels separate what is done next with the answer: explore for candidates, explore the options before comparing any, compare the named options, use the value while the rivals stay measured against it, and use the value alone, and no finer distinction changes what is done, while the lower the level the higher the priority of clarifying the answer with the person or experimenting on it; "
     "direction: higher is better; "
-    "0 (Open) means the person does not know, so nothing more is asked and exploration finds candidates, which is where the solution's Research Question applies; "
+    "0 (Open) means the person does not know, so nothing more is asked and exploration finds candidates; "
     "0.25 (Guessing) means the person answered because they were asked, so the answer is a draft and options are explored before any are compared; "
     "0.5 (Between a few) means the person can name the options and cannot choose, so no value counts as settled and the named options are compared on the solution's metric; "
     "0.75 (Leaning) means the person prefers this and it is safe to act on, while a better answer is likely to exist, so the value is used and its rivals stay worth measuring; "
