@@ -9,7 +9,7 @@
 
 ### measurement-quality
 
-<!-- esoi-base: name=4f5ab429 vision_statement=885e25cf implements=a6517f66 opportunities=f67bb484 description=505de1ed solution_coherence=ad097a08 -->
+<!-- esoi-base: name=4f5ab429 vision_statement=885e25cf implements=a6517f66 opportunities=f67bb484 background=db6c9c9c owner=e6545957 description=505de1ed solution_coherence=ad097a08 -->
 
 **Name**: Measurement quality
 
@@ -18,6 +18,10 @@
 **Implements**: [metric-refinement:metric-hierarchy](../SPECS.md#metric-refinementmetric-hierarchy) (Metrics as solutions in a hierarchy of their own)
 
 **Opportunities**: A measure of one role (does this writing convey what its owner means?) could serve every intent where content plays that role, so a refinement made for one reaches the rest; a person could judge their own practice records with the same defined levels an AI uses.
+
+**Background [human]**: From Joshua's dissertation proposal, researcher positionality (2026): "My personal epistemological values directly influenced the study's methods. These values were influenced by my life experience and define how I evaluate objective truth (I consider objectivity to be relative and contextual). My three epistemological values require accounting for as much data as reasonably possible, using a quantitative approach to compare alternatives, and taking into account alternative perspectives. The greatest transformation of my life resulted in these values, when I realized I had dedicated my life towards a mistaken, biased spiritual belief. When this realization hit, I turned to my experience with machine learning experiments, which taught me the value of statistical comparisons to make decisions. I found myself dissatisfied with bias in scientific research and existing methods for evaluating theories and paradigms." The same proposal names his bias and mitigates it through method: experience "enables effective qualitative coding through subjective understanding and comparison, but experience also introduces bias", offset by quantitative ranking across cases and by letting participants propose what is counted.
+
+**Owner [human]**: Joshua Mathias
 
 **Description**: The root intent for metrics: each metric is a solution here, separate from the intent of the solution it serves, refined until its result reflects how likely that solution fulfills its role toward its intent's ideals, and reused through its parameters.
 
