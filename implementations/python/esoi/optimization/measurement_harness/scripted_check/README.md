@@ -13,7 +13,7 @@ Part of [measurement_harness](../README.md)
 - Entry call: `esoi.run("scripted-check", {'out': {'n': 1}, 'expect': {'eq': {'n': 1}}})`
 - Selected implementation: Case expectations in expect.py (`expect-checks`)
 - Metric: none yet
-- Implemented by: [`implementations/python/esoi/optimization/measurement_harness/expect.py`](../expect.py), [`implementations/python/esoi/optimization/measurement_harness/scripted_check/interface.py`](interface.py)
+- Implemented by: [`implementations/python/esoi/optimization/measurement_harness/scripted_check/expect.py`](expect.py), [`implementations/python/esoi/optimization/measurement_harness/scripted_check/interface.py`](interface.py)
 
 ### Top implementations of Scripted check
 

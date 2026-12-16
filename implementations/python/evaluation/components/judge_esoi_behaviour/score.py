@@ -3,7 +3,7 @@
 import csv
 from pathlib import Path
 
-from esoi.optimization.measurement_harness import expect
+from esoi.optimization.measurement_harness.scripted_check import expect
 
 HERE = Path(__file__).resolve().parent
 BEHAVIOR_CASES = HERE.parent / "behave_by_esoi" / "cases.csv"

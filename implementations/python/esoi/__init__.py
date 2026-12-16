@@ -45,7 +45,7 @@ PUBLIC: Dict[str, Tuple[str, str]] = {
     "AssemblyError": ("esoi.structure.intent_registry.assembly_errors", "AssemblyError"),
     "BEFORE": ("esoi.optimization.keep_metric_record.metric_meter", "BEFORE"),
     "BudgetExceeded": ("esoi.optimization.when_metrics_are_run.paid_gating", "BudgetExceeded"),
-    "CallMeter": ("esoi.optimization.measurement_harness.call_meter", "CallMeter"),
+    "CallMeter": ("esoi.optimization.measurement_harness.resource_metering.call_meter", "CallMeter"),
     "Config": ("esoi.structure.intent_registry.config", "Config"),
     "ConsumerOptions": ("esoi.runtime.consumer_check.consumer", "Options"),
     "EVERY_MOMENT": ("esoi.optimization.keep_metric_record.metric_meter", "EVERY_MOMENT"),
@@ -142,7 +142,7 @@ PUBLIC: Dict[str, Tuple[str, str]] = {
 # Public namespaces: ``from esoi import harness`` gives an object with just these attributes of these modules.
 NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
     "access": {
-        "esoi.optimization.measurement_harness.access": ('violation',),
+        "esoi.optimization.measurement_harness.resource_metering.access": ('violation',),
     },
     "cascade": {
         "esoi.optimization.leaderboard.cascade_stages": ('load_stages', 'parse'),
@@ -170,7 +170,7 @@ NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
         "esoi.optimization.leaderboard.evidence_table": ('cell', 'cost_label', 'public_label', 'rate_label', 'seconds_label'),
     },
     "expect": {
-        "esoi.optimization.measurement_harness.expect": ('aggregate_by_kind', 'check', 'score_kind_case'),
+        "esoi.optimization.measurement_harness.scripted_check.expect": ('aggregate_by_kind', 'check', 'score_kind_case'),
     },
     "foundation": {
         "esoi.optimization.when_metrics_are_run.know_what_a_result_measures.builds_on": ('declared', 'declared_arms', 'problems'),
@@ -178,7 +178,7 @@ NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
     "harness": {
         "esoi.optimization.leaderboard.case_identity": ('cases_digest',),
         "esoi.optimization.measurement_harness.arm_loading": ('load_impl',),
-        "esoi.optimization.measurement_harness.call_meter": ('CallMeter',),
+        "esoi.optimization.measurement_harness.resource_metering.call_meter": ('CallMeter',),
         "esoi.optimization.measurement_harness.case_loading": ('load_cases',),
         "esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance": ('current_sha',),
         "esoi.optimization.measurement_harness.component_folder": ('prepare_path',),

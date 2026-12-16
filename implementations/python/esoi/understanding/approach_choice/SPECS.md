@@ -56,7 +56,7 @@
 - [approach-choice](#approach-choice) (Approach choice)
 
 **Parent ideal ids**:
-- [ideal-calibrated-likelihood](../../optimization/metric_refinement/measurement-quality/SPECS.md#ideal-calibrated-likelihood) (Calibrated likelihood)
+- [ideal-calibrated-likelihood](../../optimization/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#ideal-calibrated-likelihood) (Calibrated likelihood)
 - [ideal-whole-evidence](../../optimization/metric_refinement/measurement-quality/SPECS.md#ideal-whole-evidence) (Whole evidence in context)
 
 ## Solutions

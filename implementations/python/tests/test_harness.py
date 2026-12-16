@@ -6,7 +6,7 @@ import sys
 import pytest
 
 from esoi.optimization.measurement_harness import arm_loading
-from esoi.optimization.measurement_harness import call_meter
+from esoi.optimization.measurement_harness.resource_metering import call_meter
 from esoi.optimization.measurement_harness import case_loading
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import code_provenance
 from esoi.optimization.measurement_harness import component_folder
@@ -17,6 +17,7 @@ from esoi.optimization.measurement_harness import rerun_stale
 from esoi.optimization.measurement_harness import run_command
 from esoi.optimization.measurement_harness import run_component
 from esoi.optimization.measurement_harness import run_errors
+from esoi.optimization.measurement_harness.resource_metering.call_meter import OfflineViolation
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import stale_reasons
 from esoi.structure.intent_registry.config import Config
 
@@ -501,9 +502,9 @@ def test_the_offline_guard_refuses_outbound_sockets_but_not_loopback(monkeypatch
     guard = offline_guard.OfflineGuard(meter)
     guard.start()
     try:
-        with pytest.raises(run_errors.OfflineViolation):
+        with pytest.raises(OfflineViolation):
             socket.create_connection(("example.org", 80), timeout=1)
-        with pytest.raises(run_errors.OfflineViolation):
+        with pytest.raises(OfflineViolation):
             socket.socket().connect(("93.184.216.34", 80))
         server = socket.socket()
         server.bind(("127.0.0.1", 0))

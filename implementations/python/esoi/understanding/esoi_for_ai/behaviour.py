@@ -16,7 +16,7 @@ from __future__ import annotations
 import re
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from esoi.optimization.measurement_harness.expect import pass_counts
+from esoi.optimization.measurement_harness.scripted_check.expect import pass_counts
 
 FLAGS = re.I | re.S
 

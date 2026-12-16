@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-from esoi.optimization.measurement_harness import access
+from esoi.optimization.measurement_harness.resource_metering import access
 from esoi.optimization.measurement_harness import case_loading
 from esoi.optimization.measurement_harness import component_folder
 from esoi.optimization.measurement_harness import run_component

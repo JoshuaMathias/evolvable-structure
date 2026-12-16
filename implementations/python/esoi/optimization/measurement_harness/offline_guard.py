@@ -6,7 +6,8 @@ import subprocess
 from typing import Any, Dict, List, Optional, Tuple
 
 from esoi.optimization.measurement_harness.arm_loading import arm_targets
-from esoi.optimization.measurement_harness.run_errors import OfflineViolation, PendingNetwork
+from esoi.optimization.measurement_harness.resource_metering.interface import OfflineViolation
+from esoi.optimization.measurement_harness.run_errors import PendingNetwork
 from esoi.structure.intent_registry.config import Config
 
 

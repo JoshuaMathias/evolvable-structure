@@ -37,10 +37,10 @@ from typing import Any, Callable, Dict, List, NamedTuple, Optional, Tuple
 from esoi.structure.intent_registry.interface import circumstances
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.measurement_harness import balance
-from esoi.optimization.measurement_harness import cassette as cassettes
+from esoi.optimization.measurement_harness.resource_metering.interface import cassette as cassettes
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import builds_on, code_provenance
 from esoi.optimization.measurement_harness.arm_loading import load_impl
-from esoi.optimization.measurement_harness.call_meter import CallMeter
+from esoi.optimization.measurement_harness.resource_metering.interface import CallMeter
 from esoi.optimization.measurement_harness.case_loading import load_cases, sample_label
 from esoi.optimization.measurement_harness.check_guards import check_guards
 from esoi.optimization.measurement_harness.offline_guard import OfflineGuard, refuse_offline_network
@@ -49,7 +49,7 @@ from esoi.optimization.measurement_harness.record_result import record_result
 from esoi.optimization.measurement_harness.record_slices import record_slices
 from esoi.optimization.measurement_harness.run_arguments import Target, build_parser, name_cases_to_run, narrow_cases
 from esoi.optimization.measurement_harness.run_cases import Tools, run_cases
-from esoi.optimization.measurement_harness.run_cost import run_cost
+from esoi.optimization.measurement_harness.resource_metering.interface import run_cost
 from esoi.optimization.measurement_harness.run_errors import RunError
 from esoi.optimization.when_metrics_are_run.interface import SIMULATED_MODEL, declared_live, declares_simulated, impl_path, run_guards, run_log
 from esoi.optimization.measurement_harness import foundation_parts

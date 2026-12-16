@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "evaluation" / "components"))
 from esoi.understanding.esoi_for_ai import behaviour
 from esoi.understanding.esoi_for_ai import command_provider
 from esoi.understanding.esoi_for_ai.esoi_behaviour_judge import behaviour_judge
-from esoi.optimization.measurement_harness import call_meter
+from esoi.optimization.measurement_harness.resource_metering import call_meter
 from esoi.optimization.measurement_harness import case_loading
 from esoi.optimization.when_metrics_are_run import paid_gating
 from esoi.understanding.the_standard.skill_distribution import skill

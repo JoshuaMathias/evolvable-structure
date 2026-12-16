@@ -13,7 +13,7 @@ Part of [measurement_harness](../README.md)
 - Entry call: `esoi.run("resource-metering", ...)`
 - Selected implementation: Call meter and run cost (`call-meter-and-run-cost`)
 - Metric: none yet
-- Implemented by: [`implementations/python/esoi/optimization/measurement_harness/call_meter.py`](../call_meter.py), [`implementations/python/esoi/optimization/measurement_harness/resource_metering/interface.py`](interface.py), [`implementations/python/esoi/optimization/measurement_harness/run_cost.py`](../run_cost.py)
+- Implemented by: [`implementations/python/esoi/optimization/measurement_harness/resource_metering/call_meter.py`](call_meter.py), [`implementations/python/esoi/optimization/measurement_harness/resource_metering/interface.py`](interface.py), [`implementations/python/esoi/optimization/measurement_harness/resource_metering/run_cost.py`](run_cost.py)
 
 ### Top implementations of Resource metering
 

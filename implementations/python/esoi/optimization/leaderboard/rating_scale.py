@@ -950,45 +950,12 @@ def passes(scale: Scale, given: Sequence[Answer]) -> Tuple[bool, str]:
     return False, f"on balance it is below level {scale.pass_level:g} ({scale.meaning(scale.pass_level)})"
 
 
-def bootstrap_interval(pairs: Sequence[Tuple[float, float]], scale: Scale, draws: int = 1000, seed: int = 7) -> Optional[Tuple[float, float]]:
-    """A 90 percent bootstrap interval of the weighted kappa over the compared questions (fixed seed, so it is the same every time), or ``None``."""
-    import random
-    if len(pairs) < 2:
-        return None
-    pick = random.Random(seed)
-    found = sorted(k for k in (weighted_kappa([pairs[pick.randrange(len(pairs))] for _ in pairs], scale) for _ in range(draws)) if k is not None)
-    if not found:
-        return None
-    return found[int(0.05 * (len(found) - 1))], found[int(0.95 * (len(found) - 1))]
-
-
 def ties(rated: Dict[str, Sequence[Answer]]) -> List[Tuple[str, ...]]:
     """Groups of two or more implementations answered at the same level on every question: the scale did not distinguish them."""
     groups: Dict[Tuple, List[str]] = {}
     for arm, given in rated.items():
         groups.setdefault(tuple((a.question_id, str(a.level)) for a in given), []).append(arm)
     return [tuple(sorted(arms)) for arms in groups.values() if len(arms) > 1]
-
-
-def weighted_kappa(pairs: Sequence[Tuple[float, float]], scale: Scale) -> Optional[float]:
-    """Cohen's kappa with quadratic weights between two raters' levels on the same questions: chance-corrected agreement for ordered levels
-    (1 is perfect agreement, 0 is what chance gives). ``None`` when there is nothing to compare or no variation to correct for."""
-    if not pairs:
-        return None
-    k = len(scale.levels)
-    index = {v: i for i, (v, _) in enumerate(scale.levels)}
-    n = len(pairs)
-
-    def weight(i: int, j: int) -> float:
-        return ((i - j) ** 2) / ((k - 1) ** 2)
-
-    observed = sum(weight(index[a], index[b]) for a, b in pairs) / n
-    rows = [sum(1 for a, _ in pairs if index[a] == i) / n for i in range(k)]
-    cols = [sum(1 for _, b in pairs if index[b] == j) / n for j in range(k)]
-    expected = sum(rows[i] * cols[j] * weight(i, j) for i in range(k) for j in range(k))
-    if expected == 0:
-        return None
-    return round(1 - observed / expected, 4)
 
 
 def ranks(values: Sequence[float]) -> List[float]:

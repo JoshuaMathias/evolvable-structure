@@ -81,7 +81,7 @@ The full walk through is [docs/how-to/apply-with-tools.md](https://github.com/Jo
 | `esoi.understanding.readable_specs.readme_view` | Shared facts and text helpers of the generated READMEs |
 | `esoi.understanding.readable_specs.readme_intent_page` | The README of an intent folder in each layout |
 | `esoi.understanding.readable_specs.readme_folder_page` | The README of a folder beside code: implemented-by listing and arm pages |
-| `esoi.optimization.measurement_harness.run_component` (with `case_loading`, `arm_loading`, `call_meter`, `record_result`, `record_slices` and the other one-job modules beside it), `esoi.optimization.measurement_harness.expect`, `esoi.optimization.measurement_harness.hermetic` | Run an implementation over a component's cases and record it with provenance |
+| `esoi.optimization.measurement_harness.run_component` (with `case_loading`, `arm_loading`, `call_meter`, `record_result`, `record_slices` and the other one-job modules beside it), `esoi.optimization.measurement_harness.scripted_check.expect`, `esoi.optimization.measurement_harness.hermetic` | Run an implementation over a component's cases and record it with provenance |
 | `esoi.optimization.leaderboard` (`ranking`, `rival_decisions`, `verdict_labels`, `board_report`, `cascade_stages`, `stage_standings`, `cascade_report`) | Rank, call a verdict, mark baselines and ablations, run the cascade |
 | `esoi.understanding.review_tracker.tracker`, `esoi.understanding.review_tracker.sheets` | The review sheet tabs and their two-way sync |
 | `esoi.runtime.consumer_check.consumer` | Check a repository that builds on a library |

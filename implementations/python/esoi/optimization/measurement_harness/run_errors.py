@@ -1,13 +1,9 @@
-"""The errors a run raises: it cannot start as asked, an offline run tried a model command, or an arm is pending on the network."""
+"""The errors a run raises: it cannot start as asked, or an arm is pending on the network (an offline run's refused model command is ``OfflineViolation``, beside the meter that refuses it)."""
 from __future__ import annotations
 
 
 class RunError(ValueError):
     """The run cannot start as asked (no such implementation, no case selected); the message says what to change."""
-
-
-class OfflineViolation(RuntimeError):
-    """An offline run tried to start a model command."""
 
 
 class PendingNetwork(RunError):

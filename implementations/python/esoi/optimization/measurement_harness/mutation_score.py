@@ -3,7 +3,7 @@ injected violation, or stay clean on the clean fixture. A case may instead expec
 ``advisory``; ``advisory``: noted under its ``notes``), never as a problem, or be a ``scale`` case that checks the time the check takes on a
 large generated repository against a ceiling. ``aggregate`` reports mutations detected and false positives apart. A component's ``score.py``
 imports ``score_case`` and ``aggregate`` from here."""
-from esoi.optimization.measurement_harness import expect
+from esoi.optimization.measurement_harness.scripted_check import expect
 
 
 def scale_row(out, want):

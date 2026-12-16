@@ -17,7 +17,7 @@ model-call budget.
 
 ## Case-driven components
 
-Most components give each case a `kind`, `args` and a declarative `expect` (see `esoi.optimization.measurement_harness.expect`): `eq`, `has`, `contains`,
+Most components give each case a `kind`, `args` and a declarative `expect` (see `esoi.optimization.measurement_harness.scripted_check.expect`): `eq`, `has`, `contains`,
 `not_contains`, `max_len`, `min_len`, `approx`. A new case is then data only.
 
 ## Declared implementations

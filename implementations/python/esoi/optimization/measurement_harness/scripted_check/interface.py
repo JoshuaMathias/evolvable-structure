@@ -1,8 +1,10 @@
 """The interface of ScriptedChecking: a Protocol declared with ``@solution``, and the arm this solution ships beside it. Importing this module runs nothing."""
 from typing import Any, Dict, List, Protocol, runtime_checkable
 
-from esoi.optimization.measurement_harness.expect import check
+from esoi.optimization.measurement_harness.scripted_check.expect import check
 from esoi.runtime.implementation_selection.declare import implementation, solution
+
+__all__ = []   # nothing is taken from here by name: the harness and the evaluation components read ``expect`` directly
 
 
 @solution("scripted-check", kind="event", entry="problems", example={"out": {"n": 1}, "expect": {"eq": {"n": 1}}})

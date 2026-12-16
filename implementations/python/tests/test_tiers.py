@@ -3,6 +3,7 @@ stopped runs, the stop rule a recorded run follows, and where metric recursion s
 import pytest
 
 from esoi.optimization.leaderboard import archived, cascade_stages, metric_recursion, tier_one, tiers
+from esoi.optimization.leaderboard.second_reading import agreement
 from esoi.structure.intent_registry import registry, tables
 
 LIST = ("idea [kind=idea | scale=default | min-pass-rate=0.6] > offline [sample=full | real=no | gate=all-pass] > "
@@ -447,8 +448,8 @@ def test_reliability_is_chance_corrected_agreement_with_blind_ratings(cfg):
     kappa, n = tier_one.agreement(cfg)[METRIC]
     assert n == len(tier_one.asked_for(cfg, registry.load(cfg), tier_one.metric_row(registry.load(cfg), METRIC)))
     scale = rating_scale.parse("default")
-    assert rating_scale.weighted_kappa([(0, 0), (0.5, 0.5), (1, 1), (0.25, 0.25)], scale) == 1.0
-    assert rating_scale.weighted_kappa([(0, 1), (1, 0), (0.25, 0.75), (0.75, 0.25)], scale) < 0
+    assert agreement.weighted_kappa([(0, 0), (0.5, 0.5), (1, 1), (0.25, 0.25)], scale) == 1.0
+    assert agreement.weighted_kappa([(0, 1), (1, 0), (0.25, 0.75), (0.75, 0.25)], scale) < 0
 
 def test_a_rating_with_other_questions_or_weights_than_the_metrics_never_counts(cfg):
     import json as json_module

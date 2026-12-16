@@ -28,6 +28,7 @@ from __future__ import annotations
 import datetime
 import hashlib
 import json
+from importlib import metadata
 import os
 import subprocess
 import sys
@@ -65,11 +66,18 @@ def kind_of(rel: str, config) -> str:
     return "results" if suffix in DATA_SUFFIXES else "docs"
 
 
+def library_version() -> str:
+    """The installed esoi version ('' when it is not installed as a package), read from the package metadata so the check does not import the package front door."""
+    try:
+        return metadata.version("esoi")
+    except metadata.PackageNotFoundError:
+        return ""
+
+
 def library_digest() -> str:
     """The text of the check's own source (the rules and the specification reader): a changed rule never reuses an old result."""
-    import esoi
-    root = Path(esoi.__file__).resolve().parent
-    digest = hashlib.sha1(getattr(esoi, "__version__", "").encode())
+    root = Path(__file__).resolve().parents[3]   # the esoi package folder: this file is structure/structure_check/rules/group_cache.py
+    digest = hashlib.sha1(library_version().encode())
     for folder in LIBRARY_FOLDERS:
         for path in sorted((root / folder).rglob("*.py")):
             digest.update(f"{path.relative_to(root)}:".encode() + path.read_bytes())
@@ -110,8 +118,7 @@ class Inputs:
         if kind == "git":
             return git_digest(self.config.root)
         if kind == "env":
-            import esoi
-            return f"{datetime.date.today().isoformat()} {sys.version} {getattr(esoi, '__version__', '')}"
+            return f"{datetime.date.today().isoformat()} {sys.version} {library_version()}"
         return self.chain() if self.chain else ""
 
     def key(self, name: str, kinds, arguments: Dict[str, Any]) -> str:

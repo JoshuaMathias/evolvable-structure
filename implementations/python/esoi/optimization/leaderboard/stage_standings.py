@@ -6,10 +6,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, FrozenSet, List, Optional, Tuple
 
-from esoi.optimization.leaderboard import arm_kinds, case_identity, lead_requirement, ranking
+from esoi.optimization.leaderboard import arm_kinds, case_identity, lead_requirement, ranking, stats
+from esoi.optimization.leaderboard.parent_confirmation.interface import Reading, peer_floor
 from esoi.optimization.leaderboard import results_log
 from esoi.optimization.leaderboard.results_log import Row
 from esoi.optimization.leaderboard.cascade_stages import Stage, load_stages
+
+PEER_READING = Reading(lead_requirement.target, lead_requirement.counts, lead_requirement.PEER, stats.fisher_exact_two_sided)   # what the ``peer`` floor takes from ``lead_requirement`` and ``stats``
 
 
 def matches(stage: Stage, row: Row) -> bool:
@@ -350,9 +353,9 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
         latest, used = sufficient, True
     at_latest = {impl: s.rows[latest] for impl, s in counting.items() if latest in s.rows}
     requirement = stages[latest].requirement
-    if requirement.requires:   # an arm without the results another component asks for is not selectable (``lead_requirement.unmet``)
+    if requirement.requires:   # an arm without the results another component asks for is not selectable (``peer_floor.unmet``)
         found = {c: {impl: s.rows[latest] for impl, s in (others or {}).get(c, {}).items() if latest in s.rows} for c in requirement.required_components}
-        blocked = {impl: why for impl in sorted(at_latest) if (why := lead_requirement.unmet(requirement, impl, found, requirement.alpha))}
+        blocked = {impl: why for impl in sorted(at_latest) if (why := peer_floor.unmet(requirement.requires, impl, found, requirement.alpha, PEER_READING))}
         notes += [f"{impl} is not selectable at {stages[latest].name}: {why}" for impl, why in blocked.items()]
         counting = {impl: s for impl, s in counting.items() if impl not in blocked}
         selectable = {impl: s for impl, s in selectable.items() if impl not in blocked}

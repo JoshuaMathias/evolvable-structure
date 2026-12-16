@@ -70,7 +70,7 @@
 
 ### resource-metering:call-meter-and-run-cost
 
-<!-- esoi-base: solution_id=525be86f name=62669b08 description=7fe62596 advantages=c963ab43 disadvantages=8c6b1440 artifacts=a340c402 -->
+<!-- esoi-base: solution_id=525be86f name=62669b08 description=7fe62596 advantages=c963ab43 disadvantages=8c6b1440 artifacts=67fe069b -->
 
 **Solution id**: [resource-metering](#resource-metering) (Resource metering)
 
@@ -84,8 +84,8 @@
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/measurement_harness/resource_metering/interface.py::CallMeterAndRunCost](interface.py)
-- [implementations/python/esoi/optimization/measurement_harness/call_meter.py::CallMeter](../call_meter.py)
-- [implementations/python/esoi/optimization/measurement_harness/run_cost.py::run_cost](../run_cost.py)
+- [implementations/python/esoi/optimization/measurement_harness/resource_metering/call_meter.py::CallMeter](call_meter.py)
+- [implementations/python/esoi/optimization/measurement_harness/resource_metering/run_cost.py::run_cost](run_cost.py)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 

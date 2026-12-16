@@ -32,7 +32,7 @@ def {impl}(value: str) -> str:
     """The first and simplest way."""
     return value
 '''
-SCORE = '''"""Score one {sid} case against its declarative ``expect`` (see ``esoi.optimization.measurement_harness.expect``)."""
+SCORE = '''"""Score one {sid} case against its declarative ``expect`` (see ``esoi.optimization.measurement_harness.scripted_check.expect``)."""
 from esoi import expect
 
 

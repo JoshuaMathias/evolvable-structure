@@ -5,14 +5,14 @@ import json
 
 import pytest
 
-from esoi.optimization.measurement_harness import cassette
+from esoi.optimization.measurement_harness.resource_metering import cassette
 from esoi.optimization.measurement_harness import component_folder
 from esoi.optimization.measurement_harness import run_component
 from esoi.optimization.measurement_harness import run_errors
 from esoi import __main__ as cli
-from esoi.optimization.measurement_harness.cassette import Cassette, CassetteMiss
-from esoi.optimization.measurement_harness.call_meter import CallMeter
-from esoi.optimization.measurement_harness.run_errors import OfflineViolation
+from esoi.optimization.measurement_harness.resource_metering.cassette import Cassette, CassetteMiss
+from esoi.optimization.measurement_harness.resource_metering.call_meter import CallMeter
+from esoi.optimization.measurement_harness.resource_metering.call_meter import OfflineViolation
 from test_harness import git, make
 
 

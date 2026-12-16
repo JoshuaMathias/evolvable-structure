@@ -70,7 +70,7 @@
 
 ### parent-confirmation:peer-floor
 
-<!-- esoi-base: solution_id=9b0c4cba name=6dac24d2 description=9da63663 advantages=952375ed disadvantages=f9447b3c artifacts=9969d254 -->
+<!-- esoi-base: solution_id=9b0c4cba name=6dac24d2 description=9da63663 advantages=952375ed disadvantages=f9447b3c artifacts=e6ca77d1 -->
 
 **Solution id**: [parent-confirmation](#parent-confirmation) (Parent confirmation)
 
@@ -84,8 +84,8 @@
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/leaderboard/parent_confirmation/interface.py::PeerFloor](interface.py)
-- [implementations/python/esoi/optimization/leaderboard/lead_requirement.py::unmet](../lead_requirement.py)
-- [implementations/python/esoi/optimization/leaderboard/lead_requirement.py::below_peer](../lead_requirement.py)
+- [implementations/python/esoi/optimization/leaderboard/parent_confirmation/peer_floor.py::unmet](peer_floor.py)
+- [implementations/python/esoi/optimization/leaderboard/parent_confirmation/peer_floor.py::below_peer](peer_floor.py)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 

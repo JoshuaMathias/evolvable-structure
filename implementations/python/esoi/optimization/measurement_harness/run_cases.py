@@ -5,8 +5,8 @@ import time
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Tuple
 
-from esoi.optimization.measurement_harness import access
-from esoi.optimization.measurement_harness.call_meter import CallMeter
+from esoi.optimization.measurement_harness.resource_metering.interface import access
+from esoi.optimization.measurement_harness.resource_metering.interface import CallMeter
 from esoi.optimization.when_metrics_are_run.interface import BudgetExceeded
 
 

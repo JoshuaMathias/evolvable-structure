@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "evaluation" / "components"))
 
 from esoi.optimization.measurement_harness import arm_loading
-from esoi.optimization.measurement_harness import call_meter
+from esoi.optimization.measurement_harness.resource_metering import call_meter
 from esoi.optimization.measurement_harness import case_loading
 from esoi.optimization.measurement_harness import component_folder
 from esoi.structure.intent_registry.config import Config

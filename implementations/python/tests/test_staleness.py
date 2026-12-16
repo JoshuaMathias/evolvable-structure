@@ -16,10 +16,10 @@ sys.path.insert(0, str(ROOT / "evaluation" / "components"))
 from esoi.structure.intent_registry import config as config_module
 from esoi.structure.intent_registry import parsed_source
 from esoi.optimization.leaderboard import case_identity
-from esoi.optimization.measurement_harness import call_meter
+from esoi.optimization.measurement_harness.resource_metering import call_meter
 from esoi.optimization.measurement_harness import case_loading
 from esoi.optimization.measurement_harness import offline_guard
-from esoi.optimization.measurement_harness import run_errors
+from esoi.optimization.measurement_harness.resource_metering.call_meter import OfflineViolation
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import stale_reasons
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import import_scan, import_world, ownership_index, stale_scope, staleness
 from shared_fixtures import staleness_fixture  # noqa: E402
@@ -116,9 +116,9 @@ def test_the_offline_guard_refuses_a_model_command_and_counts_the_attempt():
     guard = offline_guard.OfflineGuard(meter)
     guard.start()
     try:
-        with pytest.raises(run_errors.OfflineViolation):
+        with pytest.raises(OfflineViolation):
             subprocess.run(["claude", "-p", "hello"])
-        with pytest.raises(run_errors.OfflineViolation):
+        with pytest.raises(OfflineViolation):
             subprocess.run("/home/someone/.local/bin/claude -p hi", shell=True)
         assert subprocess.run(["echo", "fine"], capture_output=True).returncode == 0
     finally:

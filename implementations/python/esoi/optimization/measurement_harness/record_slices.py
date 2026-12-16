@@ -9,7 +9,7 @@ from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.measurement_harness import balance
 from esoi.optimization.measurement_harness.per_case_log import write_per_case
 from esoi.optimization.measurement_harness.record_result import record_result
-from esoi.optimization.measurement_harness.run_cost import run_cost
+from esoi.optimization.measurement_harness.resource_metering.interface import run_cost
 from esoi.structure.intent_registry.config import Config
 
 

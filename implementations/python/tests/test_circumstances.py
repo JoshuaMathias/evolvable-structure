@@ -14,7 +14,7 @@ from esoi.structure.structure_check import check
 from esoi.optimization.leaderboard import results_log, verdict_labels
 from esoi.structure.intent_registry import circumstances
 from esoi.optimization.measurement_harness import arm_loading
-from esoi.optimization.measurement_harness import call_meter
+from esoi.optimization.measurement_harness.resource_metering import call_meter
 from esoi.optimization.measurement_harness import component_folder
 from esoi.optimization.measurement_harness import per_case_log
 from esoi.optimization.measurement_harness import record_result

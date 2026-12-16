@@ -6,10 +6,13 @@ import inspect
 import time
 from typing import Any, Callable, Dict, Optional, Tuple
 
-from esoi.optimization.measurement_harness import access
-from esoi.optimization.measurement_harness import cassette as cassettes
-from esoi.optimization.measurement_harness.run_errors import OfflineViolation
+from esoi.optimization.measurement_harness.resource_metering import access
+from esoi.optimization.measurement_harness.resource_metering import cassette as cassettes
 from esoi.optimization.when_metrics_are_run.interface import BudgetExceeded
+
+
+class OfflineViolation(RuntimeError):
+    """An offline run tried to start a model command."""
 
 
 def as_number(value: Any) -> float:
@@ -46,7 +49,7 @@ class CallMeter:
         self.cost_usd = 0.0   # what a provider reports per call (informational on a subscription login)
         self.attempted = 0    # model commands an offline run tried to start and the guard refused (see OfflineGuard)
         self.model: Optional[str] = None   # set by an implementation that pins a model, for the record
-        self.cassette: Optional[cassettes.Cassette] = None   # opt-in record and replay of calls (esoi.optimization.measurement_harness.cassette); None: off
+        self.cassette: Optional[cassettes.Cassette] = None   # opt-in record and replay of calls (esoi.optimization.measurement_harness.resource_metering.cassette); None: off
         self.offline = False   # set by a run that may not call a model: a cassette miss is then refused
         self.calls_replayed = 0   # calls answered from the cassette: not counted in ``calls``, never spent
         self.replayed_tokens_in = self.replayed_tokens_out = 0
@@ -55,7 +58,7 @@ class CallMeter:
         self.access: Optional[Dict[str, Any]] = None   # the component's [balance.<c>] table, set by a run so a read is priced as it is made
 
     def read(self, records: int = 0, bytes: int = 0, calls: int = 1, scope: str = "", full_scan: bool = False) -> None:
-        """Report a read of a source system (``esoi.optimization.measurement_harness.access``): its price, at the constants of ``source_access``, joins the run's cost, and a
+        """Report a read of a source system (``esoi.optimization.measurement_harness.resource_metering.access``): its price, at the constants of ``source_access``, joins the run's cost, and a
         request that breaks a limit (a full scan, a read budget, a scope outside the allowed ones) fails."""
         self.reads.records += records
         self.reads.bytes += bytes

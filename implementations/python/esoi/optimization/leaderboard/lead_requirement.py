@@ -140,20 +140,6 @@ def target(name: str) -> Tuple[str, str]:
     return component, key
 
 
-def variant_row(have: Dict[str, Row], key: str, impl: str) -> Optional[Row]:
-    """The row of the component run with ``key=impl`` in its variant name, whatever its base: the one with the most cases, then the most runs, then the
-    name (rows of different bases are never pooled), or ``None`` when no run carries it."""
-    found = []
-    for name, row in have.items():
-        try:
-            given = variants.split(name)[1]
-        except ValueError:
-            continue
-        if key in given and variants.spell(given[key]) == impl:
-            found.append((-(counts(row) or (0, 0))[1], -int(float(row.get("runs") or 1)), name, row))
-    return min(found, key=lambda f: f[:3])[3] if found else None
-
-
 def parse_requires(text: str) -> Tuple[Tuple[Tuple[str, Union[float, str, None], int], ...], List[str]]:
     """The ``(component, floor, minimum runs)`` entries of a ``requires`` value: ``<component>[:<floor>[:<runs>]]`` joined by commas (the floor is a pass rate between 0 and 1 or ``peer``, see ``unmet``; a blank floor, as in
     ``component::3``, asks only for runs). ``<component>@<key>`` looks the arm up in the component's runs that carry the variant ``<key>=<arm>``."""
@@ -186,60 +172,6 @@ def build_requirement(values: Dict[str, str]) -> Tuple[Requirement, List[str]]:
     if ties and not (whole or parts) and not problems:
         problems.append("tie-break has no effect without a lead or lead-on requirement (it breaks the tie of arms whose lead is not shown)")
     return Requirement(whole, parts, ties, needs), problems
-
-
-def unmet(req: Requirement, impl: str, rows: Dict[str, Dict[str, Row]], alpha: float = PEER_ALPHA) -> str:
-    """Why ``impl`` is not selectable at a stage that ``requires`` other components' results, or an empty string. ``rows`` is ``{component: {impl:
-    its pooled row}}``. A requirement applies once some arm has the runs it asks for (while none has, the requirement is skipped, so a measurement
-    nobody has made yet blocks nobody); then an arm needs that many runs and, when a floor is given, a pooled pass rate at or above it. With ``component@key`` the arm's row is the one whose variant name carries ``key=<arm>`` (``variant_row``).
-    The floor ``peer`` holds the arm to the best arm instead of to a number: it is met unless the arm's pooled pass rate is lower than that of the best
-    arm with a counting result in the component and a two-sided exact Fisher test on the pooled counts calls the difference significant at ``alpha`` (a
-    stage's ``lead=significant:<alpha>`` when it declares one, ``Requirement.alpha``). So no arm is blocked for a target nobody has reached, only for doing
-    measurably worse than the best; with one arm with a result, it meets ``peer``."""
-    for name, floor, runs in req.requires:
-        component, key = target(name)
-        have = rows.get(component, {})
-        if not any(int(float(r.get("runs") or 1)) >= runs for r in have.values()):
-            continue
-        row = variant_row(have, key, impl) if key else have.get(impl)
-        found = counts(row) if row is not None else None
-        if row is None or found is None:
-            return f"no counting {component} run with {key}={impl}" if key else f"no counting {component} result"
-        if int(float(row.get("runs") or 1)) < runs:
-            return f"{int(float(row.get('runs') or 1))} counting {component} run(s), {runs} needed"
-        if floor not in (None, PEER) and found[0] / found[1] < floor:
-            return f"{component} pass rate {found[0] / found[1]:.3g} is below the floor {floor:g}"
-        if floor == PEER and (why := below_peer(component, key, impl, found, have, alpha)):
-            return why
-    return ""
-
-
-def below_peer(component: str, key: str, impl: str, found: Tuple[int, int], have: Dict[str, Row], alpha: float) -> str:
-    """Why the arm's pooled counts ``found`` in ``component`` are significantly lower than the best arm's, or an empty string. With ``key`` the arms are the
-    variant values of that key, else the rows' names; ties for best go to the name that sorts first."""
-    peers = {}
-    for name, row in have.items():
-        arm = name
-        if key:
-            try:
-                given = variants.split(name)[1]
-            except ValueError:
-                continue
-            if key not in given:
-                continue
-            arm = variants.spell(given[key])
-        theirs = counts(row)
-        if theirs is not None and (arm not in peers or theirs[1] > peers[arm][1][1]):
-            peers[arm] = (arm, theirs)
-    if not peers:
-        return ""
-    best, top = min(peers.values(), key=lambda p: (-p[1][0] / p[1][1], p[0]))
-    if best == impl or found[0] * top[1] >= top[0] * found[1]:
-        return ""
-    p = stats.fisher_exact_two_sided(found[0], found[1], top[0], top[1])
-    if p >= alpha:
-        return ""
-    return f"{component} pass rate {found[0] / found[1]:.2f} is significantly below {best}'s {top[0] / top[1]:.2f} (Fisher p={p:.1g})"
 
 
 def counts(row: Row) -> Optional[Tuple[int, int]]:

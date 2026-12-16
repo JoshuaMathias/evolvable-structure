@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import code_shas, current_sha, external_code_paths
-from esoi.optimization.measurement_harness.run_cost import run_cost
+from esoi.optimization.measurement_harness.resource_metering.interface import run_cost
 from esoi.structure.intent_registry.config import Config
 
 

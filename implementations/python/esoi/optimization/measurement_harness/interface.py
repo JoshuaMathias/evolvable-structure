@@ -1,7 +1,7 @@
 """The interface of MeasurementHarnessing: a Protocol declared with ``@solution``, and the arms this solution ships beside it. Importing this module runs nothing."""
 from typing import Dict, List, Protocol, runtime_checkable
 
-from esoi.optimization.measurement_harness.access import loosening
+from esoi.optimization.measurement_harness.resource_metering.interface import cassette_run_cli, loosening
 from esoi.optimization.measurement_harness.arm_loading import load_impl
 from esoi.optimization.measurement_harness.balance import balanced
 from esoi.optimization.measurement_harness.case_loading import load_cases, sample_args
@@ -14,7 +14,6 @@ from esoi.structure.intent_registry.registry import load_project
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import RULES, count_stale
 from esoi.optimization.measurement_harness.record_result import record_result
 from esoi.optimization.measurement_harness.run_component import run_component
-from esoi.optimization.measurement_harness.cassette import run_cli as cassette_run_cli
 from esoi.optimization.measurement_harness.case_loading import sample_label_args
 
 

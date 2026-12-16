@@ -39,6 +39,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from esoi.optimization.leaderboard import provenance, rating_scale   # whose judgement it is; scales whose every value is defined
+from esoi.optimization.leaderboard.second_reading.interface import bootstrap_interval, weighted_kappa
 from esoi.optimization.leaderboard.provenance import PEOPLE, ROLES, verified, verifier
 
 DEFAULT_SCALE = rating_scale.DEFAULT_NAME
@@ -561,7 +562,7 @@ def agreement_detail(config, loaded=None, metric_id: str = "") -> Dict[str, Tupl
     for mid, found in pairs.items():
         try:
             scale = scale_of(config, metric_row(loaded, mid))
-            out[mid] = (rating_scale.weighted_kappa(found, scale), len(found), rating_scale.bootstrap_interval(found, scale))
+            out[mid] = (weighted_kappa(found, scale), len(found), bootstrap_interval(found, scale))
         except (ValueError, rating_scale.ScaleError):
             continue
     return out
@@ -673,8 +674,8 @@ def pooled_agreement(config, loaded) -> Dict[Tuple[str, str], Tuple[Optional[flo
         scales[key[0]] = scale
         first, mine = levels_of(before[-1]), levels_of(second)
         pairs.setdefault(key, []).extend((first[q], mine[q]) for q in mine if q in first and not isinstance(first[q], str) and not isinstance(mine[q], str))
-    return {key: (rating_scale.weighted_kappa(found, scales[key[0]]), len(found),
-                  rating_scale.bootstrap_interval(found, scales[key[0]]) if len(found) >= KAPPA_EVIDENCE else None)
+    return {key: (weighted_kappa(found, scales[key[0]]), len(found),
+                  bootstrap_interval(found, scales[key[0]]) if len(found) >= KAPPA_EVIDENCE else None)
             for key, found in pairs.items()}
 
 

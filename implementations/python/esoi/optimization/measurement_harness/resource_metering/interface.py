@@ -2,8 +2,15 @@
 from types import SimpleNamespace
 from typing import Any, Dict, Protocol, runtime_checkable
 
-from esoi.optimization.measurement_harness.call_meter import read_counters
+from esoi.optimization.measurement_harness.resource_metering import access, cassette
+from esoi.optimization.measurement_harness.resource_metering.access import loosening
+from esoi.optimization.measurement_harness.resource_metering.call_meter import CallMeter, OfflineViolation, read_counters
+from esoi.optimization.measurement_harness.resource_metering.cassette import run_cli as cassette_run_cli
+from esoi.optimization.measurement_harness.resource_metering.run_cost import run_cost
 from esoi.runtime.implementation_selection.declare import implementation, solution
+
+
+__all__ = ["CallMeter", "OfflineViolation", "access", "cassette", "cassette_run_cli", "loosening", "run_cost"]
 
 
 @solution("resource-metering", kind="event", entry="counters", example={"tokens_in": 10, "tokens_out": 5, "cost_usd": 0.01})

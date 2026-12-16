@@ -3,6 +3,8 @@ import datetime
 from math import comb
 
 from esoi.optimization.leaderboard import cascade_stages, lead_requirement, stage_standings, stats
+from esoi.optimization.leaderboard.parent_confirmation.interface import peer_floor
+from esoi.optimization.leaderboard.stage_standings import PEER_READING
 
 TODAY = datetime.date(2026, 11, 12)
 
@@ -172,10 +174,10 @@ def test_an_arm_without_what_a_stage_requires_is_not_selectable_and_a_requiremen
     stages = stage("requires=depth:0.8:3")
     req = stages[0].requirement
     depth = {"a": result("a", 24, 10, runs=3), "b": result("b", 15, 10, runs=3)}
-    assert lead_requirement.unmet(req, "a", {"depth": depth}) == ""
-    assert lead_requirement.unmet(req, "b", {"depth": depth}) == "depth pass rate 0.5 is below the floor 0.8"
-    assert lead_requirement.unmet(req, "c", {"depth": depth}) == "no counting depth result"
-    assert lead_requirement.unmet(req, "c", {"depth": {"a": result("a", 8, 10)}}) == ""     # no arm has three depth runs yet: skipped
+    assert peer_floor.unmet(req.requires, "a", {"depth": depth}, lead_requirement.PEER_ALPHA, PEER_READING) == ""
+    assert peer_floor.unmet(req.requires, "b", {"depth": depth}, lead_requirement.PEER_ALPHA, PEER_READING) == "depth pass rate 0.5 is below the floor 0.8"
+    assert peer_floor.unmet(req.requires, "c", {"depth": depth}, lead_requirement.PEER_ALPHA, PEER_READING) == "no counting depth result"
+    assert peer_floor.unmet(req.requires, "c", {"depth": {"a": result("a", 8, 10)}}, lead_requirement.PEER_ALPHA, PEER_READING) == ""     # no arm has three depth runs yet: skipped
     rows = [result("a", 9, 10, cost="5"), result("b", 9, 10, cost="1")]
     standing = stage_standings.standings(stages, {r["impl"]: [r] for r in rows}, TODAY, fresh)
     other = stage_standings.standings(stages, {"a": [result("a", 24, 10, runs=3)]}, TODAY, fresh)
@@ -195,12 +197,12 @@ def test_a_variant_run_is_found_above_the_floor_and_blocks_below_it_and_the_most
     req = stage("requires=end_to_end@route_arm:0.8")[0].requirement
     run = {"qar_live@route_arm=good": result("qar_live@route_arm=good", 9, 10), "qar_live@route_arm=bad": result("qar_live@route_arm=bad", 5, 10),
            "qar_live": result("qar_live", 10, 10)}
-    assert lead_requirement.unmet(req, "good", {"end_to_end": run}) == ""
-    assert lead_requirement.unmet(req, "bad", {"end_to_end": run}) == "end_to_end pass rate 0.5 is below the floor 0.8"
-    assert lead_requirement.unmet(req, "none", {"end_to_end": run}) == "no counting end_to_end run with route_arm=none"
+    assert peer_floor.unmet(req.requires, "good", {"end_to_end": run}, lead_requirement.PEER_ALPHA, PEER_READING) == ""
+    assert peer_floor.unmet(req.requires, "bad", {"end_to_end": run}, lead_requirement.PEER_ALPHA, PEER_READING) == "end_to_end pass rate 0.5 is below the floor 0.8"
+    assert peer_floor.unmet(req.requires, "none", {"end_to_end": run}, lead_requirement.PEER_ALPHA, PEER_READING) == "no counting end_to_end run with route_arm=none"
     two = {"a@route_arm=x": result("a@route_arm=x", 1, 2), "b@route_arm=x": result("b@route_arm=x", 9, 10)}
-    assert lead_requirement.unmet(req, "x", {"end_to_end": two}) == ""     # b has more cases, so a's 0.5 is not pooled in
-    assert lead_requirement.unmet(req, "x", {"end_to_end": {}}) == ""      # no run yet by any arm: skipped
+    assert peer_floor.unmet(req.requires, "x", {"end_to_end": two}, lead_requirement.PEER_ALPHA, PEER_READING) == ""     # b has more cases, so a's 0.5 is not pooled in
+    assert peer_floor.unmet(req.requires, "x", {"end_to_end": {}}, lead_requirement.PEER_ALPHA, PEER_READING) == ""      # no run yet by any arm: skipped
 
 
 def test_decide_blocks_a_child_arm_whose_parent_run_is_missing_or_below_the_floor():
@@ -224,26 +226,26 @@ def test_peer_is_read_and_a_floor_that_is_neither_a_number_nor_peer_is_wrong():
 def test_an_arm_not_significantly_lower_than_the_best_is_selectable():
     req = stage("requires=end_to_end:peer")[0].requirement
     run = {"a": result("a", 9, 10), "b": result("b", 7, 10), "c": result("c", 10, 10)}   # 7/10 vs 10/10: Fisher p = 0.2105
-    assert lead_requirement.unmet(req, "a", {"end_to_end": run}) == ""
-    assert lead_requirement.unmet(req, "b", {"end_to_end": run}) == ""
-    assert lead_requirement.unmet(req, "c", {"end_to_end": run}) == ""
+    assert peer_floor.unmet(req.requires, "a", {"end_to_end": run}, lead_requirement.PEER_ALPHA, PEER_READING) == ""
+    assert peer_floor.unmet(req.requires, "b", {"end_to_end": run}, lead_requirement.PEER_ALPHA, PEER_READING) == ""
+    assert peer_floor.unmet(req.requires, "c", {"end_to_end": run}, lead_requirement.PEER_ALPHA, PEER_READING) == ""
 
 
 def test_an_arm_significantly_lower_than_the_best_is_blocked_with_both_rates_and_p():
     req = stage("requires=end_to_end:peer")[0].requirement
     run = {"examples_classifier": result("examples_classifier", 90, 100), "weak": result("weak", 62, 100)}
-    why = lead_requirement.unmet(req, "weak", {"end_to_end": run})
+    why = peer_floor.unmet(req.requires, "weak", {"end_to_end": run}, lead_requirement.PEER_ALPHA, PEER_READING)
     assert why.startswith("end_to_end pass rate 0.62 is significantly below examples_classifier's 0.90 (Fisher p=")
-    assert lead_requirement.unmet(req, "examples_classifier", {"end_to_end": run}) == ""
-    assert lead_requirement.unmet(req, "missing", {"end_to_end": run}) == "no counting end_to_end result"
+    assert peer_floor.unmet(req.requires, "examples_classifier", {"end_to_end": run}, lead_requirement.PEER_ALPHA, PEER_READING) == ""
+    assert peer_floor.unmet(req.requires, "missing", {"end_to_end": run}, lead_requirement.PEER_ALPHA, PEER_READING) == "no counting end_to_end result"
 
 
 def test_peer_with_a_variant_key_compares_the_arms_of_that_key():
     req = stage("requires=end_to_end@route_arm:peer")[0].requirement
     run = {"q@route_arm=good": result("q@route_arm=good", 90, 100), "q@route_arm=bad": result("q@route_arm=bad", 50, 100), "q": result("q", 100, 100)}
-    assert lead_requirement.unmet(req, "good", {"end_to_end": run}) == ""
-    assert "end_to_end pass rate 0.50 is significantly below good's 0.90" in lead_requirement.unmet(req, "bad", {"end_to_end": run})
-    assert lead_requirement.unmet(req, "none", {"end_to_end": run}) == "no counting end_to_end run with route_arm=none"
+    assert peer_floor.unmet(req.requires, "good", {"end_to_end": run}, lead_requirement.PEER_ALPHA, PEER_READING) == ""
+    assert "end_to_end pass rate 0.50 is significantly below good's 0.90" in peer_floor.unmet(req.requires, "bad", {"end_to_end": run}, lead_requirement.PEER_ALPHA, PEER_READING)
+    assert peer_floor.unmet(req.requires, "none", {"end_to_end": run}, lead_requirement.PEER_ALPHA, PEER_READING) == "no counting end_to_end run with route_arm=none"
 
 
 def test_the_stage_alpha_is_used_when_declared():
@@ -251,13 +253,13 @@ def test_the_stage_alpha_is_used_when_declared():
     default = stage("requires=end_to_end:peer")[0].requirement
     strict = stage("lead=significant:0.01 | requires=end_to_end:peer")[0].requirement
     assert default.alpha == 0.05 and strict.alpha == 0.01
-    assert "significantly below a's 0.90" in lead_requirement.unmet(default, "b", {"end_to_end": run}, default.alpha)
-    assert lead_requirement.unmet(strict, "b", {"end_to_end": run}, strict.alpha) == ""
+    assert "significantly below a's 0.90" in peer_floor.unmet(default.requires, "b", {"end_to_end": run}, default.alpha, PEER_READING)
+    assert peer_floor.unmet(strict.requires, "b", {"end_to_end": run}, strict.alpha, PEER_READING) == ""
 
 
 def test_a_single_arm_meets_peer():
     req = stage("requires=end_to_end:peer")[0].requirement
-    assert lead_requirement.unmet(req, "a", {"end_to_end": {"a": result("a", 1, 10)}}) == ""
+    assert peer_floor.unmet(req.requires, "a", {"end_to_end": {"a": result("a", 1, 10)}}, lead_requirement.PEER_ALPHA, PEER_READING) == ""
 
 
 def test_decide_keeps_a_child_arm_the_parent_did_not_do_measurably_worse_for_and_blocks_one_it_did():

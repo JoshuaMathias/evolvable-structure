@@ -72,7 +72,7 @@
 
 ### scripted-check:expect-checks
 
-<!-- esoi-base: solution_id=f9af250c name=0d1e7efc description=85accf2b advantages=f46407a9 disadvantages=adf6d535 artifacts=10ab0c88 -->
+<!-- esoi-base: solution_id=f9af250c name=0d1e7efc description=85accf2b advantages=f46407a9 disadvantages=adf6d535 artifacts=3873794f -->
 
 **Solution id**: [scripted-check](#scripted-check) (Scripted check)
 
@@ -86,7 +86,7 @@
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/measurement_harness/scripted_check/interface.py::ExpectChecks](interface.py)
-- [implementations/python/esoi/optimization/measurement_harness/expect.py::check](../expect.py)
+- [implementations/python/esoi/optimization/measurement_harness/scripted_check/expect.py::check](expect.py)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
 

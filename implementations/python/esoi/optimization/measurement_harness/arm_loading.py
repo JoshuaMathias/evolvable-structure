@@ -7,7 +7,7 @@ import inspect
 import pkgutil
 from typing import Any, Callable, Dict, List, Optional
 
-from esoi.optimization.measurement_harness.call_meter import CallMeter
+from esoi.optimization.measurement_harness.resource_metering.interface import CallMeter
 from esoi.optimization.measurement_harness.run_errors import RunError
 from esoi.runtime.implementation_selection import variants
 from esoi.structure.intent_registry.config import Config
