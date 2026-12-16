@@ -31,6 +31,7 @@ PARAMETERS = "parameters"
 MEASURED = "solution_ids"
 APPLICATION_QUESTION = "What do you measure, and what counts as success?"
 KEY = "carries-out-metric"
+OLD_LIMITATIONS = "disadvantages"
 
 
 def measuring_ids(metric: Row) -> List[str]:
@@ -150,6 +151,9 @@ def folder_plan(folder: Path, all_solutions: Set[str], measured_in: Dict[str, st
     if not path.is_file():
         return
     metrics = read_csv(path)
+    for metric in metrics:   # the metric's limitations before the skill renamed the field (fields.OLD_LIMITATIONS) is read as limitations
+        if (metric.get(OLD_LIMITATIONS) or "").strip() and not (metric.get("limitations") or "").strip():
+            metric["limitations"] = metric[OLD_LIMITATIONS]
     todo = [m for m in metrics if holds_text(m) and not measuring_ids(m)]
     solutions_path = Path(folder) / "solutions.csv"
     solutions = read_csv(solutions_path)
@@ -178,8 +182,9 @@ def folder_plan(folder: Path, all_solutions: Set[str], measured_in: Dict[str, st
             plan.created += 1
             plan.lines.append(f"{mid}: name, purpose and limitations move to the new measuring solution {sid}")
         metric[LINK] = sid
-        for key in TEXT:
-            metric[key] = ""
+        for key in TEXT + (OLD_LIMITATIONS,):
+            if key in metric or key in TEXT:
+                metric[key] = ""
         human = [n.strip() for n in (metric.get("human_written_fields") or "").split(";") if n.strip()]
         metric["human_written_fields"] = ";".join(n for n in human if n not in TEXT)
         plan.migrated += 1
@@ -189,7 +194,7 @@ def folder_plan(folder: Path, all_solutions: Set[str], measured_in: Dict[str, st
     if LINK not in out_header:
         out_header.insert(out_header.index(MEASURED) + 1 if MEASURED in out_header else len(out_header), LINK)
     if all(not (m.get(k) or "").strip() for m in metrics for k in TEXT):
-        out_header = [c for c in out_header if c not in TEXT]   # no metric holds the text any more: the columns go
+        out_header = [c for c in out_header if c not in TEXT + (OLD_LIMITATIONS,)]   # no metric holds the text any more: the columns go
     write_csv(path, out_header, metrics)
     write_csv(solutions_path, s_header, solutions)
 
