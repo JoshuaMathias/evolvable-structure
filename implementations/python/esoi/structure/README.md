@@ -12,18 +12,18 @@ An intent keeps the benefit of what is built on it when one network says what st
 
 ## Diagram
 
-An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.
+Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.
 
 ```mermaid
 flowchart LR
-    s0["Intent registry<br/><i>intent-registry</i>"]
-    s1["Solution adoption<br/><i>library-adoption</i>"]
-    s2["Purpose map<br/><i>ownership-map</i>"]
-    s3["Structure weighing<br/><i>structure-budget</i>"]
-    s4["Structure check<br/><i>structure-check</i>"]
-    s5["Division quality<br/><i>structure-quality</i>"]
-    s6["Fact derivation<br/><i>specify-from-code</i>"]
-    s7["Template following<br/><i>template-sync</i>"]
+    s0["Intent registry<br/>(intent-registry)"]
+    s1["Solution adoption<br/>(library-adoption)"]
+    s2["Purpose map<br/>(ownership-map)"]
+    s3["Structure weighing<br/>(structure-budget)"]
+    s4["Structure check<br/>(structure-check)"]
+    s5["Division quality<br/>(structure-quality)"]
+    s6["Fact derivation<br/>(specify-from-code)"]
+    s7["Template following<br/>(template-sync)"]
     s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s1
     s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s2
     s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s4
@@ -35,88 +35,219 @@ flowchart LR
     s7 -->|"The list of fields for each type of specification, and a report where that list no longer matches the author's templates"| s4
 ```
 
-## One level below
-
-This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
-
-- [Intent registry](intent_registry/README.md) (solution with implementations and parts below it): Hold an intent's specifications as one source of truth for all who work on it.
-- [Network wholeness](intent_registry/README.md) (solution with implementations and parts below it): Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole.
-- [Specification navigability](intent_registry/README.md) (solution with implementations and parts below it): Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it.
-- [Solution adoption](library_adoption/README.md) (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.
-- [Adoption clarity](library_adoption/README.md) (solution with implementations): Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.
-- [Purpose map](ownership_map/README.md) (solution with implementations): Give every part of what is built a known purpose.
-- [Trace completeness](ownership_map/README.md) (solution with implementations): Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident.
-- [Structure weighing](structure_budget/README.md) (solution with implementations): Keep a structure worth more than it costs those who contribute to it.
-- [Structure return for cost](structure_budget/README.md) (solution with implementations): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
-- [Structure check](structure_check/README.md) (solution with implementations): Keep a structure true to its own rules as it changes.
-- [Departure detection](structure_check/README.md) (solution with implementations): Ensures a departure from a structure's rules is noticed when it is made, nothing sound is reported, and verification stays affordable on every change.
-- [Verification time](structure_check/README.md) (solution with implementations): Ensures verifying a structure stays quick enough that it is run on every change.
-- [Division quality](structure_quality/README.md) (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
-- [Division quality agreement](structure_quality/README.md) (solution with implementations): Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another.
-
-## Solutions at a glance
-
-| Solution | Handle | Entry call | Selected implementation | Metric |
-|---|---|---|---|---|
-| Intent registry: Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network. | `intent-registry` | `esoi.run("intent-registry", '.')` | Specifications beside what is built (`beside_code`) | none yet |
-| Network wholeness: See the metric's record and cascading conditionals. | `measure-spec-completeness` | no entry declared | none selected | none yet |
-| Specification navigability: See the metric's record and cascading conditionals. | `measure-navigable-records` | no entry declared | none selected | none yet |
-| Solution adoption: Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | `esoi.run("library-adoption", '.')` | Reference kept on the specification (`reference-column`) | none yet |
-| Adoption clarity: See the metric's record and cascading conditionals. | `measure-adoption-clarity` | no entry declared | none selected | none yet |
-| Purpose map: Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal. | `ownership-map` | `esoi.run("ownership-map", '.')` | Written list of groups (`component-rows`) | none yet |
-| Trace completeness: See the metric's record and cascading conditionals. | `measure-trace-completeness` | no entry declared | none selected | none yet |
-| Structure weighing: Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost. | `structure-budget` | `esoi.run("structure-budget", '.')` | Written weighing rule (`written-weighing-rule`) | none yet |
-| Structure return for cost: See the metric's record and cascading conditionals. | `measure-structure-cost-against-catches` | no entry declared | none selected | none yet |
-| Structure check: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies. | `structure-check` | `esoi.run("structure-check", '.')` | Whole-intent rule runner (`rule-script`) | none yet |
-| Departure detection: See the metric's record and cascading conditionals. | `measure-violation-detection` | no entry declared | none selected | none yet |
-| Verification time: See the metric's record and cascading conditionals. | `measure-check-dependability` | no entry declared | none selected | none yet |
-| Division quality: Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst. | `structure-quality` | `esoi.run("structure-quality", 'docs')` | Balanced read-only scorer (`balanced_static`) | none yet |
-| Division quality agreement: See the metric's record and cascading conditionals. | `measure-structure-quality-agreement` | no entry declared | none selected | none yet |
-| Fact derivation: Derive into each specification the facts that what is built already states of itself, and leave every written word untouched. | `specify-from-code` | `esoi.run("specify-from-code", '.')` | Declarations derived into specifications (`declarations-and-sync`) | none yet |
-| Declaration agreement: See the metric's record and cascading conditionals. | `measure-declaration-sync` | no entry declared | none selected | none yet |
-| Template following: Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact. | `template-sync` | `esoi.run("template-sync", '.')` | Template parser (`template-parser`) | none yet |
-| Template agreement: See the metric's record and cascading conditionals. | `measure-template-agreement` | no entry declared | none selected | none yet |
-
 ## Problems and ideals
 
 **Problems**
 
-- Purpose untraceable (`prob-purposeless-oversized-code`): Parts of what is built can no longer be traced to a purpose they serve, and they are kept because what removing them would cost is unknown.
-- Reach of a change unknown (`prob-change-reach-unknown`): When an intent changes, what the change touches among everything specified and built is not known.
-- Reason and result apart (`prob-spec-far-from-code`): Those who work on a part of what is built do not come across the reason for it, and those who specify a reason do not see what fulfills it.
-- Authorship unknown (`prob-review-not-recorded`): A specification does not say whether its words are its intent owner's or were written on the owner's behalf and not yet confirmed, so words the owner chose are changed as freely as a draft, and a draft is trusted as the owner's.
-- Borrowed solutions restated (`prob-copied-library-solutions`): An intent that builds on solutions defined under another intent restates them as its own, so one solution is specified in two places and the two drift apart.
-- Structure costs more than it returns (`prob-structure-costs-more-than-it-returns`): Every rule, specification and check adds work to each change, and past a point contributors spend more on satisfying the structure than the structure returns to them.
-- Rules unjustified (`prob-rules-unjustified`): A rule is kept with no account of the mistake that justified it or of what it has prevented since, so whether it still earns its place cannot be told.
-- Structure rules decay (`prob-structure-rules-decay`): The rules a structure depends on are followed by whoever knows them and broken by whoever comes next, and each departure goes unnoticed until others have built on it.
-- Scope and modularity drift (`prob-scope-and-modularity-drift`): A structure that was divided well when it was made loses its shape as it is added to: parts take on more than one purpose, grow beyond what can be understood whole, repeat each other, and come to depend on one another's insides.
-- Specification restates what is built (`prob-specs-copy-the-code`): A specification repeats facts that what is built already states, such as which implementations exist and where each one is, and the two statements of one fact fall out of step.
-- and 2 more: all 12 are in [problems](#problems) of the full specifications below
+- **[Purpose untraceable](SPECS.md#prob-purposeless-oversized-code):** Parts of what is built can no longer be traced to a purpose they serve, and they are kept because what removing them would cost is unknown.
+- **[Reach of a change unknown](SPECS.md#prob-change-reach-unknown):** When an intent changes, what the change touches among everything specified and built is not known.
+- **[Reason and result apart](intent_registry/SPECS.md#prob-spec-far-from-code):** Those who work on a part of what is built do not come across the reason for it, and those who specify a reason do not see what fulfills it.
+- **[Authorship unknown](intent_registry/SPECS.md#prob-review-not-recorded):** A specification does not say whether its words are its intent owner's or were written on the owner's behalf and not yet confirmed, so words the owner chose are changed as freely as a draft, and a draft is trusted as the owner's.
+- **[Borrowed solutions restated](library_adoption/SPECS.md#prob-copied-library-solutions):** An intent that builds on solutions defined under another intent restates them as its own, so one solution is specified in two places and the two drift apart.
+- **[Structure costs more than it returns](structure_budget/SPECS.md#prob-structure-costs-more-than-it-returns):** Every rule, specification and check adds work to each change, and past a point contributors spend more on satisfying the structure than the structure returns to them.
+- **[Rules unjustified](structure_budget/SPECS.md#prob-rules-unjustified):** A rule is kept with no account of the mistake that justified it or of what it has prevented since, so whether it still earns its place cannot be told.
+- **[Structure rules decay](structure_check/SPECS.md#prob-structure-rules-decay):** The rules a structure depends on are followed by whoever knows them and broken by whoever comes next, and each departure goes unnoticed until others have built on it.
+- **[Scope and modularity drift](structure_quality/SPECS.md#prob-scope-and-modularity-drift):** A structure that was divided well when it was made loses its shape as it is added to: parts take on more than one purpose, grow beyond what can be understood whole, repeat each other, and come to depend on one another's insides.
+- **[Specification restates what is built](intent_registry/specify_from_code/SPECS.md#prob-specs-copy-the-code):** A specification repeats facts that what is built already states, such as which implementations exist and where each one is, and the two statements of one fact fall out of step.
+- and 2 more: all 12 are in [intent_registry/template_sync/SPECS.md](intent_registry/template_sync/SPECS.md#problems)
 
 **Ideals**
 
-- Evident purpose (`ideal-purposeful-code`): Whatever exists in a structure exists to serve a solution, and its purpose stays evident for as long as it exists. What serves no solution takes attention that the rest deserves.
-- Navigable specification (`ideal-navigable-specs`): A specification serves where it is met. The reason for a part is known at the part, and what fulfills a specification is known at the specification.
-- Clear provenance (`ideal-own-specs-only`): An intent's specification is most valuable when it says what only that intent contributes, and names the source of everything it builds on. What is defined once at its source improves for all who build on it.
-- Proportionate structure (`ideal-proportionate-structure`): Structure is worth what it returns beyond what it costs, for the purpose and niche it serves. A small change carries a small cost, and less structure is better wherever more would not return its cost.
-- Justified rules (`ideal-rules-earn-their-place`): A rule is a cost paid on every change, and what justifies it is the mistake it prevents. A rule whose mistake can no longer happen has finished its work.
-- Structural integrity (`ideal-structural-integrity`): A structure gives its benefits only while it holds. A departure is least costly to mend at the moment it is made, and a structure known to be sound after every change can be built on without inspection.
-- Well-divided work (`ideal-well-divided-work`): A structure serves change when each part has one purpose, is small enough to be understood whole, and connects to others only through what it declares. The qualities of a good division hold together: gaining one at the expense of another is not improvement.
-- Consistent facts (`ideal-single-statement`): A fact has one place where it is first true, and every other statement of it is either derived from that place or a chance to disagree with it. Attention spent restating what is already stated is taken from what only a person can say.
-- Living template (`ideal-living-template`): The specification templates evolve with their author's understanding, and a refinement is realized when everything written to the templates follows it. What was already written keeps its meaning through every change.
+- **[Evident purpose](SPECS.md#ideal-purposeful-code):** Whatever exists in a structure exists to serve a solution, and its purpose stays evident for as long as it exists. What serves no solution takes attention that the rest deserves.
+- **[Navigable specification](intent_registry/SPECS.md#ideal-navigable-specs):** A specification serves where it is met. The reason for a part is known at the part, and what fulfills a specification is known at the specification.
+- **[Clear provenance](library_adoption/SPECS.md#ideal-own-specs-only):** An intent's specification is most valuable when it says what only that intent contributes, and names the source of everything it builds on. What is defined once at its source improves for all who build on it.
+- **[Proportionate structure](structure_budget/SPECS.md#ideal-proportionate-structure):** Structure is worth what it returns beyond what it costs, for the purpose and niche it serves. A small change carries a small cost, and less structure is better wherever more would not return its cost.
+- **[Justified rules](structure_budget/SPECS.md#ideal-rules-earn-their-place):** A rule is a cost paid on every change, and what justifies it is the mistake it prevents. A rule whose mistake can no longer happen has finished its work.
+- **[Structural integrity](structure_check/SPECS.md#ideal-structural-integrity):** A structure gives its benefits only while it holds. A departure is least costly to mend at the moment it is made, and a structure known to be sound after every change can be built on without inspection.
+- **[Well-divided work](structure_quality/SPECS.md#ideal-well-divided-work):** A structure serves change when each part has one purpose, is small enough to be understood whole, and connects to others only through what it declares. The qualities of a good division hold together: gaining one at the expense of another is not improvement.
+- **[Consistent facts](intent_registry/specify_from_code/SPECS.md#ideal-single-statement):** A fact has one place where it is first true, and every other statement of it is either derived from that place or a chance to disagree with it. Attention spent restating what is already stated is taken from what only a person can say.
+- **[Living template](intent_registry/template_sync/SPECS.md#ideal-living-template):** The specification templates evolve with their author's understanding, and a refinement is realized when everything written to the templates follows it. What was already written keeps its meaning through every change.
 
-## Metrics and their leaders
+## Solutions
 
-- Network wholeness (`metric-spec-completeness`): Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole.: leader `live_checker`, 14 of 14 cases
-- Specification navigability (`metric-navigable-records`): Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it.: leader `beside_code`, 23 of 50 cases
-- Adoption clarity (`metric-adoption-clarity`): Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.
-- Trace completeness (`metric-trace-completeness`): Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident.: leader `live_checker`, 16 of 16 cases
-- Structure return for cost (`metric-structure-cost-against-catches`): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
-- Departure detection (`metric-violation-detection`): Ensures a departure from a structure's rules is noticed when it is made, nothing sound is reported, and verification stays affordable on every change.: leader `live_checker`, 76 of 76 cases
-- Verification time (`metric-check-dependability`): Ensures verifying a structure stays quick enough that it is run on every change.: leader `live_checker`, 76 of 76 cases
-- Division quality agreement (`metric-structure-quality-agreement`): Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another.: leader `balanced_static`, 49 of 49 cases
-- Declaration agreement (`metric-declaration-sync`): Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed.: leader `live_declarations`, 14 of 14 cases
-- Template agreement (`metric-template-agreement`): Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change.: leader `live_parser`, 17 of 17 cases
+### [Intent registry](intent_registry/README.md) (`intent-registry`)
+
+**Purpose:** Hold an intent's specifications as one source of truth for all who work on it.
+
+**Approach:** Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network.
+
+**Application question:** What is your intent, and where do you want its specifications kept?
+
+**Out of scope:** What a specification says, and how well it says it; this solution holds specifications and their connections. It's also not a store of measured results.
+
+- **Entry call:** `esoi.run("intent-registry", '.')`
+- **Selected implementation:** **[Specifications beside what is built](intent_registry/SPECS.md#intent-registrybeside_code):** Each solution's specifications are kept once, in the folder that holds what is built from them; where a solution's implementations are spread over several folders, in the nearest folder that contains them all. The intent names which folders may hold specifications, and all of them are read as one network. A sub-intent is a folder that carries its own intent beside what it builds, so folders within folders show the hierarchy of intents as the work itself is organized. Each such folder gets a generated page that says what it is for. **Uses:** [Template following](intent_registry/template_sync/README.md), [Fact derivation](intent_registry/specify_from_code/README.md).
+- **Metric:** **[Real measurement](intent_registry/SPECS.md#metric-for-intent-registry-spec-completeness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: sample networks of an intent's specifications, each whole or holding exactly one known gap. Pass rule: a network passes when exactly the gap present is reported, and a whole network is reported as whole. Ensures: Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole. Limits: It sees that a field is answered and a connection held, not that either is right. A connection that should exist and was never made is not seen. The sample networks hold only the gaps foreseen.
+- **Metric:** **[Real measurement](intent_registry/SPECS.md#metric-for-intent-registry-navigable-records):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: an intent's solutions with the two places a person starts from, what is built and the intent's entry, and the number of steps allowed. Pass rule: a solution passes when its specification is found within the steps allowed from both starts and is kept in one place only; arrangements compete on the share passed. Ensures: Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. Limits: At the offline tier it reads only what an arrangement shows, so whether a person finds a specification sooner, and whether they can tell whose words it holds, are seen only in the tiers where readers look. A specification can be reached and still be wrong.
+
+### [Solution adoption](library_adoption/README.md) (`library-adoption`)
+
+**Purpose:** Let an intent build on solutions defined elsewhere while specifying only what is its own.
+
+**Approach:** Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated.
+
+**Application question:** What libraries does your intent build on, and where is each found?
+
+**Out of scope:** The judgement that two solutions are the same; the intent owner makes it. It's also not the reuse of what is built or of its measured results, nor the verifying that what an intent built still works with a solution it depends on.
+
+- **Entry call:** `esoi.run("library-adoption", '.')`
+- **Selected implementation:** **[Reference kept on the specification](library_adoption/SPECS.md#library-adoptionreference-column):** Each solution an intent adopts or specializes names the solution it refers to and the library that defines it. The intent states once where each library is found. Adopted solutions are kept apart from the intent's own wherever its solutions are listed, each reference is resolved against the library's specifications, and an adopted solution that restates its source is reported. A library's solution may itself adopt from another library: the reference is followed hop by hop, each read in the configuration of the library it lives in, to the root row that owns the words, and every reader of an adopted solution's words takes them from that root. A chain that cycles, has a missing link or runs past a documented depth bound is reported with the chain named. Where specifications are displayed, an adopted solution links to its page at the source. **Uses:** [Intent registry](intent_registry/README.md).
+- **Metric:** **[Labelled-answer check](library_adoption/SPECS.md#metric-for-solution-adoption):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Labelled-answer check](../optimization/measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+      - **Parameters:** Each intent's solutions labelled by the intent owner as adopted, specialised or its own, with the names a reader may give for each, and any solution restated from a source marked; fixed before any reader answers, and no implementation learns from them. Ensures: Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source. Limits: Whether two solutions are truly the same is the intent owner's judgement, so a restatement in different words, made without a reference, is not seen. The sample intents cover the kinds of reference foreseen, not what real intents will invent. It does not see whether the library's solution suits the intent that adopts it.
+
+### [Purpose map](ownership_map/README.md) (`ownership-map`)
+
+**Purpose:** Give every part of what is built a known purpose.
+
+**Approach:** Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal.
+
+**Application question:** What counts as built in your work, and what solutions does each part of it serve?
+
+**Out of scope:** What a part does, or how well; this solution says only what the part is for. It's also not the decision to remove a part that serves no solution, which stays with the intent owner.
+
+- **Entry call:** `esoi.run("ownership-map", '.')`
+- **Selected implementation:** **[Written list of groups](ownership_map/SPECS.md#ownership-mapcomponent-rows):** One list names every group of parts as a component: the files it holds, by pattern, and the solutions it serves. On each change every file is matched to exactly one component, and a file matched by none or by two, a component that serves no solution, and a pattern that no file matches are each reported. An index of components is generated from the list for readers. **Uses:** [Intent registry](intent_registry/README.md).
+- **Metric:** **[Real measurement](ownership_map/SPECS.md#metric-for-purpose-map):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: intents with the parts of what is built, some parts traced to a problem and an ideal through a solution they serve and some not. Pass rule: a part passes when it is traced, through a solution it serves, to a problem and an ideal; the value is the share of parts traced, averaged over intents. Ensures: Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident. Limits: It sees that a part is assigned, not that the assignment is true: a part can be traced to a solution it does not serve. A purpose that was never specified cannot be traced to. It weighs every part equally, however much each matters.
+
+### [Structure weighing](structure_budget/README.md) (`structure-budget`)
+
+**Purpose:** Keep a structure worth more than it costs those who contribute to it.
+
+**Approach:** Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost.
+
+**Application question:** What elements of your structure do you want weighed, and what has each cost and prevented?
+
+**Out of scope:** The worth of what a structure holds; only the structure's own cost and return are weighed. It's also not a ceiling: where more structure returns its cost, more is admitted.
+
+- **Entry call:** `esoi.run("structure-budget", '.')`
+- **Selected implementation:** **[Written weighing rule](structure_budget/SPECS.md#structure-budgetwritten-weighing-rule):** A written rule of judgement, applied by whoever proposes an element of structure: before a rule, a specification or a sub-intent is added, its cost to build and to keep is weighed against what it would prevent or open up before the next highest priority milestone, and it is weighed again at each milestone. A count of the rules and exceptions the structure carries, and how that count has moved, informs the judgement. **Uses:** [Structure check](structure_check/README.md).
+- **Metric:** **[Structure return for cost](structure_budget/SPECS.md#metric-for-structure-weighing):** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Structure return for cost](structure_budget/README.md):** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
+
+### [Structure return for cost](structure_budget/README.md) (`measure-structure-cost-against-catches`)
+
+**Purpose:** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
+
+**Approach:** Set the owner's estimate of what prevented mistakes would have cost and what opened opportunities are worth against what the structure added to the changes made over the same period, in one unit of resources.
+
+**Application question:** Which period and which changes are counted, and in which unit of resources are the return and the cost stated?
+
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Structure check](structure_check/README.md) (`structure-check`)
+
+**Purpose:** Keep a structure true to its own rules as it changes.
+
+**Approach:** Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies.
+
+**Application question:** What intent should be checked, and what rules should its structure keep?
+
+**Out of scope:** Whether a rule deserves to exist. It's also not the mending of what it reports; it gives whoever mends direction.
+
+- **Entry call:** `esoi.run("structure-check", '.')`
+- **Selected implementation:** **[Whole-intent rule runner](structure_check/SPECS.md#structure-checkrule-script):** One runner applies every rule, each written as an independent numbered rule to a common interface, to the whole of an intent at once: its files, its specifications, its recorded results and its granted exceptions. Each finding is led by its rule and place and states the next action. Rules whose inputs have not changed since the last run are not run again, so the whole check stays quick enough to run on every change. An intent disables rules, sets their limits and adds rules of its own, and an exception that no longer applies is itself reported. **Uses:** [Intent registry](intent_registry/README.md), [Purpose map](ownership_map/README.md), [Template following](intent_registry/template_sync/README.md), [Division quality](structure_quality/README.md), [Readable specifications](../understanding/readable_specs/README.md), [Specification correction](../understanding/specification_correction/README.md), [Review tracker](../understanding/review_tracker/README.md), [Cascading comparison](../optimization/leaderboard/README.md), [Contextual selection](../runtime/implementation_selection/README.md).
+- **Metric:** **[Real measurement](structure_check/SPECS.md#metric-for-structure-check-violation-detection):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: structures each holding one injected departure from a rule, sound structures, outdated exceptions, and a structure of hundreds of parts timed. Pass rule: a case passes when a departure is reported under the right rule and place, a sound structure is passed unreported, an outdated exception is reported, and verification finishes within the time a change allows. Ensures: Ensures a departure from a structure's rules is noticed when it is made, nothing sound is reported, and verification stays affordable on every change. Limits: At its first tiers it sees only the kinds of departure someone foresaw and injected, so how often real work departs in ways no rule names is not seen. It does not see whether a rule deserves to exist. Whether a report tells its reader what to do next is seen only when people are asked.
+- **Metric:** **[Real measurement](structure_check/SPECS.md#metric-for-structure-check-check-dependability):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: a structure of hundreds of parts, verified on a first run and on a repeated one. Pass rule: the result is the longer of the two times, and the case fails when it exceeds the bound. Ensures: Ensures verifying a structure stays quick enough that it is run on every change. Limits: A sample structure is smaller and simpler than a real one, so verification can take longer in real work. It does not see how often verification is skipped.
+    - **[Resource metering](../optimization/measurement_harness/resource_metering/README.md):** Keep every case within the time and money a person will accept, so readers can trust a measurement's cost was checked.
+      - **Parameters:** The seconds verification takes on a structure of hundreds of parts, first run and repeat, with the bound set at the time beyond which people begin to skip verification on a change; model calls and money are not spent.
+
+### [Division quality](structure_quality/README.md) (`structure-quality`)
+
+**Purpose:** Show those who shape a structure how well it divides its work, and where to improve it next.
+
+**Approach:** Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst.
+
+**Application question:** What structure should be measured for how well it divides its work, and should its history of changes be read too?
+
+**Out of scope:** Whether any one part does its work correctly, and whether a solution's purpose is worth having. It's also not a rule that stops a change: the number informs those who decide.
+
+- **Entry call:** `esoi.run("structure-quality", 'docs')`
+- **Selected implementation:** **[Balanced read-only scorer](structure_quality/SPECS.md#structure-qualitybalanced_static):** The structure is read as it stands, without running it and without AI. Seven measures of its division are taken: scope (one purpose for each part), size, coupling (what parts depend on beyond what is declared), reuse (repetition between parts), flow (whether parts call each other as the specifications say), public surface (whether what a part offers to others is used) and kept behavior. Each is scored against limits fixed beforehand, graded by how far a part exceeds its limit, and folded into one number by weights fixed before any structure was scored, so that no single measure can win it. A second stage adds what the history of changes shows: parts that change together without declaring a connection. Each measure comes with its worst places named, and one that cannot be taken is reported as not measured, never as perfect.
+- **Metric:** **[Real measurement](structure_quality/SPECS.md#metric-for-division-quality):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: structures of known quality, sound and faulty, from samples read statically, from history and from experts' reading. Pass rule: a structure passes when the scorer judges it as its known quality; a scorer's result is the share passed, combined with its cost and time by the weights fixed before any scorer was run (rightness 0.7, cost 0.15, time 0.15). Ensures: Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another. Limits: The sample structures show that a scorer sees each known kind of fault, not how often real structures have it. Reading a structure cannot show behavior that was removed; only running what depends on it can. The samples hold faults of form, so a division that is well formed and wrong for its subject is first met in the restructurings their owners judged.
+    - **[Labelled-answer check](../optimization/measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+      - **Parameters:** The structures and the known quality of each, labelled before any scorer is run, with each restructuring from history labelled by its owner's judgement; a scorer that learns is scored only on structures it did not learn from.
+- **Metric:** **[Metric fit](../understanding/solution_consideration/SPECS.md#metric-for-solution-consideration-fit):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Metric fit](../understanding/solution_consideration/README.md):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+
+### [Fact derivation](intent_registry/specify_from_code/README.md) (`specify-from-code`)
+
+**Purpose:** Spare those who specify an intent from restating what is already stated by what is built.
+
+**Approach:** Derive into each specification the facts that what is built already states of itself, and leave every written word untouched.
+
+**Application question:** Where are your intent's specifications written, and what have you built that they should describe?
+
+**Out of scope:** The meaning of a specification: its problems, ideals, purposes and metrics are written, never derived. It's also not running or changing what it reads.
+
+- **Entry call:** `esoi.run("specify-from-code", '.')`
+- **Selected implementation:** **[Declarations derived into specifications](intent_registry/specify_from_code/SPECS.md#specify-from-codedeclarations-and-sync):** What is built declares, in the place where it is defined, which solution it belongs to and which implementation it is. The declarations are read as text, without running what is built; whatever is declared and not yet specified is reported, and one command writes the missing specifications with only what the declarations state. A new solution can be begun with its declarations already in place: one command writes its specification, the skeleton of its code and a place for its evaluation.
+- **Metric:** **[Real measurement](intent_registry/specify_from_code/SPECS.md#metric-for-fact-derivation):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: facts stated by what is built, each with the specification before and after the facts are carried over. Pass rule: a fact passes when it is present and true in the specification without a person writing it; a fact a person had to write, or a written word that was changed, fails. Ensures: Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed. Limits: It sees only what is declared in a way it can read, so a fact stated otherwise is not seen. It cannot tell whether a declaration is itself true of what is built. The meaning a person must still write is outside it.
+
+### [Template following](intent_registry/template_sync/README.md) (`template-sync`)
+
+**Purpose:** Keep every specification true to the specification templates as their author refines them.
+
+**Approach:** Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact.
+
+**Application question:** Where are the specification templates you follow?
+
+**Out of scope:** Interpreting or extending the templates; their wording is their author's alone. It's also not a judgement of what is written in a field, only that the field is the template's.
+
+- **Entry call:** `esoi.run("template-sync", '.')`
+- **Selected implementation:** **[Template parser](intent_registry/template_sync/SPECS.md#template-synctemplate-parser):** The templates' author writes them once, as prose for people, and a parser reads the types and fields of specification directly from that text. The list it reads is kept with the library, so every tool takes its fields from it, and a list that no longer matches the author's text is reported as stale. A refinement that renames or adds a field is stated once as data, and one command carries every existing specification across with each word kept, new fields empty, and nothing changed when it runs again.
+- **Metric:** **[Real measurement](intent_registry/template_sync/SPECS.md#metric-for-template-following):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: refinements to the specification templates, each applied to specifications that hold written words. Pass rule: a refinement passes when the fields in use equal the author's afterwards and every existing word is kept. Ensures: Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change. Limits: The refinements evaluated first are those foreseen, so a change of a kind no one imagined is not seen until it happens. The cases tier reads sample templates only, so words kept in existing specifications are observed in constructed specifications from the cases tier on, and in real ones first at the one-refinement tier. It sees that a field follows the templates, not that what is written in it answers the field's prompt.
+
+## One level below
+
+This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
+
+- **[Intent registry](intent_registry/README.md)** (solution with implementations and parts below it): Hold an intent's specifications as one source of truth for all who work on it.
+- **[Solution adoption](library_adoption/README.md)** (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.
+- **[Purpose map](ownership_map/README.md)** (solution with implementations): Give every part of what is built a known purpose.
+- **[Structure weighing](structure_budget/README.md)** (solution with implementations): Keep a structure worth more than it costs those who contribute to it.
+- **[Structure return for cost](structure_budget/README.md)** (solution with implementations): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
+- **[Structure check](structure_check/README.md)** (solution with implementations): Keep a structure true to its own rules as it changes.
+- **[Division quality](structure_quality/README.md)** (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
 
 ## Where to go next
 
@@ -127,94 +258,5 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
 - Diagram page: [diagram.md](diagram.md)
-
----
-
-## The full specifications
-
-### Problems
-
-- Purpose untraceable (`prob-purposeless-oversized-code`): Parts of what is built can no longer be traced to a purpose they serve, and they are kept because what removing them would cost is unknown.
-- Reach of a change unknown (`prob-change-reach-unknown`): When an intent changes, what the change touches among everything specified and built is not known.
-- Reason and result apart (`prob-spec-far-from-code`): Those who work on a part of what is built do not come across the reason for it, and those who specify a reason do not see what fulfills it.
-- Authorship unknown (`prob-review-not-recorded`): A specification does not say whether its words are its intent owner's or were written on the owner's behalf and not yet confirmed, so words the owner chose are changed as freely as a draft, and a draft is trusted as the owner's.
-- Borrowed solutions restated (`prob-copied-library-solutions`): An intent that builds on solutions defined under another intent restates them as its own, so one solution is specified in two places and the two drift apart.
-- Structure costs more than it returns (`prob-structure-costs-more-than-it-returns`): Every rule, specification and check adds work to each change, and past a point contributors spend more on satisfying the structure than the structure returns to them.
-- Rules unjustified (`prob-rules-unjustified`): A rule is kept with no account of the mistake that justified it or of what it has prevented since, so whether it still earns its place cannot be told.
-- Structure rules decay (`prob-structure-rules-decay`): The rules a structure depends on are followed by whoever knows them and broken by whoever comes next, and each departure goes unnoticed until others have built on it.
-- Scope and modularity drift (`prob-scope-and-modularity-drift`): A structure that was divided well when it was made loses its shape as it is added to: parts take on more than one purpose, grow beyond what can be understood whole, repeat each other, and come to depend on one another's insides.
-- Specification restates what is built (`prob-specs-copy-the-code`): A specification repeats facts that what is built already states, such as which implementations exist and where each one is, and the two statements of one fact fall out of step.
-- Template copies drift (`prob-template-copies-drift`): The specification templates are refined by their author, while every copy of them held by a tool or a person keeps the wording it was copied with, and each copy drifts from the original.
-- Specifications stranded by a changed template (`prob-specs-lag-template-renames`): When a specification template changes, the specifications already written to the earlier template no longer fit it, and each must be brought across.
-
-### Ideals
-
-- Evident purpose (`ideal-purposeful-code`): Whatever exists in a structure exists to serve a solution, and its purpose stays evident for as long as it exists. What serves no solution takes attention that the rest deserves.
-- Navigable specification (`ideal-navigable-specs`): A specification serves where it is met. The reason for a part is known at the part, and what fulfills a specification is known at the specification.
-- Clear provenance (`ideal-own-specs-only`): An intent's specification is most valuable when it says what only that intent contributes, and names the source of everything it builds on. What is defined once at its source improves for all who build on it.
-- Proportionate structure (`ideal-proportionate-structure`): Structure is worth what it returns beyond what it costs, for the purpose and niche it serves. A small change carries a small cost, and less structure is better wherever more would not return its cost.
-- Justified rules (`ideal-rules-earn-their-place`): A rule is a cost paid on every change, and what justifies it is the mistake it prevents. A rule whose mistake can no longer happen has finished its work.
-- Structural integrity (`ideal-structural-integrity`): A structure gives its benefits only while it holds. A departure is least costly to mend at the moment it is made, and a structure known to be sound after every change can be built on without inspection.
-- Well-divided work (`ideal-well-divided-work`): A structure serves change when each part has one purpose, is small enough to be understood whole, and connects to others only through what it declares. The qualities of a good division hold together: gaining one at the expense of another is not improvement.
-- Consistent facts (`ideal-single-statement`): A fact has one place where it is first true, and every other statement of it is either derived from that place or a chance to disagree with it. Attention spent restating what is already stated is taken from what only a person can say.
-- Living template (`ideal-living-template`): The specification templates evolve with their author's understanding, and a refinement is realized when everything written to the templates follows it. What was already written keeps its meaning through every change.
-
-### Solutions
-
-| Solution | Handle | Selected | Metric |
-|---|---|---|---|
-| Intent registry: Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network. | `intent-registry` | Specifications beside what is built (`beside_code`) | none yet |
-| Network wholeness: See the metric's record and cascading conditionals. | `measure-spec-completeness` | none selected | none yet |
-| Specification navigability: See the metric's record and cascading conditionals. | `measure-navigable-records` | none selected | none yet |
-| Solution adoption: Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | Reference kept on the specification (`reference-column`) | none yet |
-| Adoption clarity: See the metric's record and cascading conditionals. | `measure-adoption-clarity` | none selected | none yet |
-| Purpose map: Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal. | `ownership-map` | Written list of groups (`component-rows`) | none yet |
-| Trace completeness: See the metric's record and cascading conditionals. | `measure-trace-completeness` | none selected | none yet |
-| Structure weighing: Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost. | `structure-budget` | Written weighing rule (`written-weighing-rule`) | none yet |
-| Structure return for cost: See the metric's record and cascading conditionals. | `measure-structure-cost-against-catches` | none selected | none yet |
-| Structure check: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies. | `structure-check` | Whole-intent rule runner (`rule-script`) | none yet |
-| Departure detection: See the metric's record and cascading conditionals. | `measure-violation-detection` | none selected | none yet |
-| Verification time: See the metric's record and cascading conditionals. | `measure-check-dependability` | none selected | none yet |
-| Division quality: Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst. | `structure-quality` | Balanced read-only scorer (`balanced_static`) | none yet |
-| Division quality agreement: See the metric's record and cascading conditionals. | `measure-structure-quality-agreement` | none selected | none yet |
-| Fact derivation: Derive into each specification the facts that what is built already states of itself, and leave every written word untouched. | `specify-from-code` | Declarations derived into specifications (`declarations-and-sync`) | none yet |
-| Declaration agreement: See the metric's record and cascading conditionals. | `measure-declaration-sync` | none selected | none yet |
-| Template following: Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact. | `template-sync` | Template parser (`template-parser`) | none yet |
-| Template agreement: See the metric's record and cascading conditionals. | `measure-template-agreement` | none selected | none yet |
-
-### Implementations
-
-| Implementation | Handle | Where | Sub-intent |
-|---|---|---|---|
-| Specifications in one central folder | `intent-registry:esoi_folder` | [implementations/python/esoi/structure/intent_registry/interface.py::CsvSpecs](intent_registry/interface.py) |  |
-| Specifications beside what is built | `intent-registry:beside_code` | [implementations/python/esoi/structure/intent_registry/interface.py::BesideCodeSpecs](intent_registry/interface.py) |  |
-| Shared sheet as source | `intent-registry:sheet-as-source` |  |  |
-| Reference kept on the specification | `library-adoption:reference-column` | [implementations/python/esoi/structure/library_adoption/interface.py::ReferenceColumn](library_adoption/interface.py) |  |
-| Written list of groups | `ownership-map:component-rows` | [implementations/python/esoi/structure/ownership_map/interface.py::ComponentRows](ownership_map/interface.py) |  |
-| Purpose inferred from dependence and declarations | `ownership-map:inferred-from-imports` |  |  |
-| Written weighing rule | `structure-budget:written-weighing-rule` | [implementations/python/esoi/structure/structure_budget/interface.py::WrittenWeighingRule](structure_budget/interface.py) |  |
-| Measured cost and prevention | `structure-budget:measured-cost-and-catches` |  |  |
-| Whole-intent rule runner | `structure-check:rule-script` | [implementations/python/esoi/structure/structure_check/interface.py::RuleScript](structure_check/interface.py) |  |
-| Rules inside tools already in use | `structure-check:linter-plugins` |  |  |
-| Rules in prose | `structure-check:prose-rules` |  |  |
-| Balanced read-only scorer | `structure-quality:balanced_static` | [implementations/python/esoi/structure/structure_quality/interface.py::BalancedStatic](structure_quality/interface.py) |  |
-| Size only | `structure-quality:file_size_only` | [implementations/python/esoi/structure/structure_quality/interface.py::FileSizeOnly](structure_quality/interface.py) |  |
-| Expert AI review | `structure-quality:expert_review` | [implementations/python/esoi/structure/structure_quality/interface.py::ExpertScopingReview](structure_quality/interface.py) |  |
-| Declarations derived into specifications | `specify-from-code:declarations-and-sync` | [implementations/python/esoi/structure/intent_registry/specify_from_code/interface.py::DeclarationsAndSync](intent_registry/specify_from_code/interface.py) |  |
-| Template parser | `template-sync:template-parser` | [implementations/python/esoi/structure/intent_registry/template_sync/interface.py::TemplateParser](intent_registry/template_sync/interface.py) |  |
-
-### Metrics
-
-- Network wholeness (`metric-spec-completeness`): Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole.; `esoi run record_intent --impl live_checker`
-- Specification navigability (`metric-navigable-records`): Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it.; `esoi run navigable_specs --impl beside_code; esoi run navigable_specs --impl esoi_folder`
-- Adoption clarity (`metric-adoption-clarity`): Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.; `none`
-- Trace completeness (`metric-trace-completeness`): Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident.; `esoi run own_every_file --impl live_checker`
-- Structure return for cost (`metric-structure-cost-against-catches`): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.; `none`
-- Departure detection (`metric-violation-detection`): Ensures a departure from a structure's rules is noticed when it is made, nothing sound is reported, and verification stays affordable on every change.; `esoi run check_the_structure --impl live_checker`
-- Verification time (`metric-check-dependability`): Ensures verifying a structure stays quick enough that it is run on every change.; `esoi run check_the_structure --impl live_checker`
-- Division quality agreement (`metric-structure-quality-agreement`): Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another.; `esoi run score_structure_quality --impl balanced_static; esoi run score_structure_quality --impl file_size_only; esoi run score_structure_quality --impl expert_review`
-- Declaration agreement (`metric-declaration-sync`): Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed.; `esoi run specify_from_code --impl live_declarations`
-- Template agreement (`metric-template-agreement`): Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change.; `esoi run sync_the_template --impl live_parser`
-
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

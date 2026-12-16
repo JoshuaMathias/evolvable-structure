@@ -8,111 +8,133 @@
 
 ### scripted-check
 
-<!-- esoi-base: name=ccd2d2d9 description=daa162a9 purpose=1fdd22e8 approach=005b04a9 out_of_scope=ffb40a3b measures_of_success=efe9cabf milestones=2f988f11 limitations=24d314d4 knowledge=b32781cc parameters=9d778647 inputs=2fdc8254 outputs=cc4d5d49 application_question=cc21e118 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=9e32f2d6 interface_name=954c798e implementations=5e475002 selected=5e475002 authoritative_metric_id=9e32f2d6 delegates_to=554efb0d -->
+<!-- esoi-base: name=ccd2d2d9 approach=252bb520 purpose=02655969 description=8900d337 out_of_scope=7fa6a39b measures_of_success=e156dd9e milestones=aba11cd4 limitations=5880c6e0 knowledge=b32781cc parameters=332d70fb inputs=1c70809a outputs=3e2651f1 application_question=682a54cf problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=9e32f2d6 interface_name=954c798e implementations=5e475002 selected=5e475002 authoritative_metric_id=9e32f2d6 delegates_to=554efb0d -->
 
 > Chosen now: [Case expectations in expect.py](#scripted-checkexpect-checks) (it is the one selected).
 
-**Name**: Scripted check
+**Name:** Scripted check
 
-**Description**: Gives a cheap verdict, the same each time it is run, on whether what is run keeps its promise, with no model's judgement involved.
+**Approach:** Check each promise with its own script, run apart from the implementation and with no model.
 
-**Purpose**: Decides, for each situation, whether what is run (a component, the workspace an agent finished, or the built world after a request has run) keeps its written promise (a contract, or a task's proof).
+**Purpose:** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
 
-**Approach**: Write one script per promise and situation, run it with no model where the implementation can neither read nor change it, and check the outcome against the promise.
+**Description:** Gives a fast, free and repeatable pass or fail on whether a built thing keeps a written promise, with no AI model's judgement involved. Each promise gets its own script for each situation in which it matters. The scripts run where the builder can neither read nor change them, so a pass cannot be gamed, and a script whose repeated runs disagree counts as failed.
 
-**Out of scope**: A promise no script can prove, which a judge reads instead; and what the results are combined into, which Real measurement does.
+**Out of scope:** Promises that no script can prove, such as quality that needs a reader's judgement; and combining script results with other evidence into one score.
 
-**Measures of success**: Share of promises with a script that would catch their breaking, and share of scripts whose repeated runs agree.
+**Measures of success:** Share of promises that have a script able to catch their breaking (shown by a deliberately broken version failing it); share of scripts whose repeated runs agree; share of earlier-passing scripts still passing after a change.
 
-**Milestones**:
-1. Clauses with no script are listed beside the scripts' results.
-2. Scripts that passed before a change are run again after it, and held-out scripts are written by someone other than the implementer.
+**Milestones:**
+1. Clause coverage is 1 (every promise has a script) and unscripted clauses number 0, or each unscripted clause is listed as such.
+2. Regressions number 0 after each change, and the share of scripts written by someone other than the implementer is above 0.
 
-**Limitations**: Only scripted situations are seen; a promise wrong for those who rely on it still passes; a promise no script can prove is read by a judge instead.
+**Limitations:** Only the scripted situations are seen. A promise that is itself wrong for the people relying on it still passes. A script can be too weak to catch a real break.
 
-**Knowledge**:
+**Knowledge:**
 - The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-scripted-check-1 -->
 
-**Parameters**: The promises, where a clause is one promise; one script per clause and situation, with how often that situation is met; regression, so that scripts that passed before the change must still pass; held-out scripts, written after the implementation last changed by someone other than its implementer; and repeats for a script that involves timing, injected failure or concurrency, where a script whose runs disagree fails.
+**Parameters:**
+- Promises: The written promises to check; each clause is one promise.
+- Scripts: One script per promise and situation.
+- Situation shares: How often people meet each situation, so that common situations are scripted first.
+- Regression rerun: Whether scripts that passed before a change are run again after it.
+- Held-out scripts: Scripts written after the implementation last changed, by someone other than its implementer.
+- Repeats: How many times a script that involves timing, injected failure or concurrency is run; a script whose runs disagree fails.
 
-**Inputs**: The component, the workspace an agent finished, or the built world after a request has run.
+**Inputs:** Subject: What is checked, one of a built component, the workspace an agent finished, or the system as it stands after a request has been handled.
 
-**Outputs**: Each script's pass or fail and the clause a failure broke; clauses with no script; regressions.
+**Outputs:**
+- Script results: Each script's pass or fail, and the clause a failure broke.
+- Passed share: The share of scripts that passed, from 0 to 1, higher is better.
+- Clause coverage: The share of clauses that have a script, from 0 to 1, higher is better.
+- Unscripted clauses: The clauses with no script, as a list.
+- Regressions: The scripts that passed before the change and fail now, as a list.
+- Disagreeing scripts: The scripts whose repeated runs gave different results, as a list.
 
-**Application question**: Where are the promises written, and which situations would break whoever relies on them if a promise were not kept?
+**Application question:** Which written promises must be checked by script?
 
-**Problem ids**:
+**Problem ids:**
 - [prob-measurements-untrusted](../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-**Ideal ids**:
+**Ideal ids:**
 - [ideal-trustworthy-evidence](../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
 - [ideal-faithful-measurement](../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
 
-**Metric ids**:
-- [metric-scripted-check](#metric-scripted-check)
+**Metric ids:**
+- [metric-scripted-check](#metric-for-scripted-check)
 
-**Interface name**: ScriptedChecking
+**Interface name:** ScriptedChecking
 
-**Implementations**:
+**Implementations:**
 - [expect-checks](#scripted-checkexpect-checks) (Case expectations in expect.py)
 
-**Selected**: [expect-checks](#scripted-checkexpect-checks) (Case expectations in expect.py)
+**Selected:** [expect-checks](#scripted-checkexpect-checks) (Case expectations in expect.py)
 
-**Authoritative metric id**: [metric-scripted-check](#metric-scripted-check)
+**Authoritative metric id:** [metric-scripted-check](#metric-for-scripted-check)
 
-**Delegates to**:
+**Delegates to:**
 - [measurement-harness](../SPECS.md#measurement-harness) (Real measurement)
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
 
 ## Implementations
 
 ### scripted-check:expect-checks
 
-<!-- esoi-base: solution_id=f9af250c name=0d1e7efc description=85accf2b advantages=f46407a9 disadvantages=adf6d535 artifacts=3873794f -->
+<!-- esoi-base: name=0d1e7efc description=85accf2b advantages=f46407a9 disadvantages=adf6d535 artifacts=3873794f solution_id=f9af250c -->
 
-**Solution id**: [scripted-check](#scripted-check) (Scripted check)
+**Name:** Case expectations in expect.py
 
-**Name**: Case expectations in expect.py
+**Description:** A case names a kind and its arguments and states what it expects as data (equality, contained and forbidden text, lists, tolerances, size and time budgets), and expect.check runs those expectations on the output with no model.
 
-**Description**: A case names a kind and its arguments and states what it expects as data (equality, contained and forbidden text, lists, tolerances, size and time budgets), and expect.check runs those expectations on the output with no model.
+**Advantages:** No model is called, so a check costs nothing and gives the same verdict every time; a new case is data only.
 
-**Advantages**: No model is called, so a check costs nothing and gives the same verdict every time; a new case is data only.
+**Disadvantages:** It checks an output against stated expectations; it does not itself list the clauses that have no script or catch regressions.
 
-**Disadvantages**: It checks an output against stated expectations; it does not itself list the clauses that have no script or catch regressions.
-
-**Artifacts**:
+**Artifacts:**
 - [implementations/python/esoi/optimization/measurement_harness/scripted_check/interface.py::ExpectChecks](interface.py)
 - [implementations/python/esoi/optimization/measurement_harness/scripted_check/expect.py::check](expect.py)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+**Solution id:** [scripted-check](#scripted-check) (Scripted check)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 
-### metric-scripted-check
+### Metric for Scripted check
 
-<!-- esoi-base: record=c418932b cascading_conditionals=275d6f14 solution_ids=f9af250c measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=f9af250c measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
-**Record**: Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
+**Metric id:** metric-scripted-check · **Measures:** [scripted-check](#scripted-check)
 
-**Cascading conditionals**:
+> **Formula:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
+
+**Formula:**
+
+> **Measured by:**
+>
+> - **Measurement quality** ([measure-measurement-quality](../../metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+
+**Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
+
+**Cascading conditionals:**
 - self-rating [kind=idea | scale=measurement-quality | tier=1 | by=either]
-  - **Instruction**: The writer of the method rates it on the measurement-quality scale.
+  - **Instruction:** The writer of the method rates it on the measurement-quality scale.
 - review [kind=idea | scale=measurement-quality | tier=2 | by=either]
-  - **Instruction**: A rater who did not write the method rates it blind on the same scale.
+  - **Instruction:** A rater who did not write the method rates it blind on the same scale.
 
-**Solution ids**:
+**Solution ids:**
 - [scripted-check](#scripted-check) (Scripted check)
 
-**Measuring solution ids**:
-- [measure-measurement-quality](../../metric_refinement/measurement-quality/SPECS.md#measure-measurement-quality) (Measurement quality)
+**Measuring solution ids:**
+- [measure-measurement-quality](../../metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measurement quality)
 
-**Parent metric ids**:
-- [metric-measurement-quality](../../metric_refinement/measurement-quality/SPECS.md#metric-measurement-quality)
+**Parent metric ids:**
+- [metric-measurement-quality](../../metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-measure-rating)
 
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Expiration, Command, Run policy ids.

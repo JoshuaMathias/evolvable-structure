@@ -1,17 +1,26 @@
-# template_sync
+# Template following
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's structure tools](../../README.md) > [intent_registry](../README.md) > template_sync
+**Purpose:** Keep every specification true to the specification templates as their author refines them.
 
-Part of [intent_registry](../README.md)
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's structure tools](../../README.md) > [Intent registry](../README.md) > Template following
 
-## Template following (`template-sync`)
+Part of [Intent registry](../README.md)
 
-Keep every specification true to the specification templates as their author refines them.
+## [Template following](README.md) (`template-sync`)
 
-- Out of scope: Interpreting or extending the templates; their wording is their author's alone. It's also not a judgement of what is written in a field, only that the field is the template's.
-- Entry call: `esoi.run("template-sync", '.')`
-- Selected implementation: Template parser (`template-parser`)
-- Metric: none yet
+**Approach:** Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact.
+
+**Application question:** Where are the specification templates you follow?
+
+**Out of scope:** Interpreting or extending the templates; their wording is their author's alone. It's also not a judgement of what is written in a field, only that the field is the template's.
+
+- **Entry call:** `esoi.run("template-sync", '.')`
+- **Selected implementation:** **[Template parser](SPECS.md#template-synctemplate-parser):** The templates' author writes them once, as prose for people, and a parser reads the types and fields of specification directly from that text. The list it reads is kept with the library, so every tool takes its fields from it, and a list that no longer matches the author's text is reported as stale. A refinement that renames or adds a field is stated once as data, and one command carries every existing specification across with each word kept, new fields empty, and nothing changed when it runs again.
+- **Metric:** **[Real measurement](SPECS.md#metric-for-template-following):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../../../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: refinements to the specification templates, each applied to specifications that hold written words. Pass rule: a refinement passes when the fields in use equal the author's afterwards and every existing word is kept. Ensures: Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change. Limits: The refinements evaluated first are those foreseen, so a change of a kind no one imagined is not seen until it happens. The cases tier reads sample templates only, so words kept in existing specifications are observed in constructed specifications from the cases tier on, and in real ones first at the one-refinement tier. It sees that a field follows the templates, not that what is written in it answers the field's prompt.
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../../__main__.py), [`implementations/python/esoi/command_table.py`](../../../command_table.py), [`implementations/python/esoi/data/column_renames.csv`](../../../data/column_renames.csv), [`implementations/python/esoi/data/esoi_template.csv`](../../../data/esoi_template.csv), [`implementations/python/esoi/data/skill_version.json`](../../../data/skill_version.json), [`implementations/python/esoi/structure/intent_registry/template_sync/interface.py`](interface.py), [`implementations/python/esoi/structure/intent_registry/template_sync/template.py`](template.py), [`implementations/python/esoi/structure/intent_registry/template_sync/templates.py`](templates.py) and 11 more
 
 ### Top implementations of Template following
@@ -22,35 +31,27 @@ Keep every specification true to the specification templates as their author ref
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** Template agreement. Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change.
+**How it is scored:** **[Real measurement](SPECS.md#metric-for-template-following)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
-
-## Template agreement (`measure-template-agreement`)
-
-Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change.
-
-- Entry call: no entry declared
-- Selected implementation: none selected
-- Metric: none yet
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Template parser | `template-sync:template-parser` | The templates' author writes them once, as prose for people, and a parser reads the types and fields of specification directly from that text. The list it reads is kept with the library, so every tool takes its fields from it, and a list that no longer matches the author's text is reported as stale. A refinement that renames or adds a field is stated once as data, and one command carries every existing specification across with each word kept, new fields empty, and nothing changed when it runs again. | [`interface.py`](interface.py) | selected |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Template parser](SPECS.md#template-synctemplate-parser)** | `template-sync:template-parser` | The templates' author writes them once, as prose for people, and a parser reads the types and fields of specification directly from that text. The list it reads is kept with the library, so every tool takes its fields from it, and a list that no longer matches the author's text is reported as stale. A refinement that renames or adds a field is stated once as data, and one command carries every existing specification across with each word kept, new fields empty, and nothing changed when it runs again. | [`interface.py`](interface.py) | selected | none |
 
 ## Metrics
 
-- Template agreement (`metric-template-agreement`): Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change. (leader `live_parser`, 17 of 17 cases)
+- **[Real measurement](SPECS.md#metric-for-template-following):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `live_parser`, 17 of 17 cases)
 
 ## Problems
 
-- Template copies drift (`prob-template-copies-drift`): The specification templates are refined by their author, while every copy of them held by a tool or a person keeps the wording it was copied with, and each copy drifts from the original.
-- Specifications stranded by a changed template (`prob-specs-lag-template-renames`): When a specification template changes, the specifications already written to the earlier template no longer fit it, and each must be brought across.
+- **[Template copies drift](SPECS.md#prob-template-copies-drift):** The specification templates are refined by their author, while every copy of them held by a tool or a person keeps the wording it was copied with, and each copy drifts from the original.
+- **[Specifications stranded by a changed template](SPECS.md#prob-specs-lag-template-renames):** When a specification template changes, the specifications already written to the earlier template no longer fit it, and each must be brought across.
 
 ## Ideals
 
-- Living template (`ideal-living-template`): The specification templates evolve with their author's understanding, and a refinement is realized when everything written to the templates follows it. What was already written keeps its meaning through every change.
+- **[Living template](SPECS.md#ideal-living-template):** The specification templates evolve with their author's understanding, and a refinement is realized when everything written to the templates follows it. What was already written keeps its meaning through every change.
 
 ## Where to go next
 

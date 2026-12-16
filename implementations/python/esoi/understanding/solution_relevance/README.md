@@ -1,55 +1,61 @@
-# solution_relevance
+# Solution relevance
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > solution_relevance
+**Purpose:** Identify every solution a matter concerns.
+
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Solution relevance
 
 Part of [ESOI library's understanding tools](../README.md)
 
-## Solution relevance (`solution-relevance`)
+## [Solution relevance](README.md) (`solution-relevance`)
 
-Identify every solution a matter concerns.
+**Approach:** Compare a matter, in its own words, with what an intent's specifications say, and return the solutions it most concerns, best first, with the level above each.
 
-- Out of scope: What each solution then makes of the matter. It's also not a search for a specification to read.
-- Delegates to: spec-search
-- Entry call: `esoi.run("solution-relevance", ...)`
-- Selected implementation: Word matches weighted by connections (`index_with_links`)
-- Metric: none yet
+**Application question:** What matter do you want matched to your solutions, and to how many of them?
+
+**Out of scope:** What each solution then makes of the matter. It's also not a search for a specification to read.
+
+- **Entry call:** `esoi.run("solution-relevance", ...)`
+- **Selected implementation:** **[Word matches weighted by connections](SPECS.md#solution-relevanceindex_with_links):** A matter is matched by its words against every specification, a word counting more the rarer it is and more in a name than in the body. Each match counts toward the solutions that specification names, and counts again at half weight for each solution or implementation it connects to, so a solution approached through several of its specifications rises. Scores are summed per solution, and a solution scoring under a quarter of the best is left out. **Uses:** [Specification search](../spec_search/README.md).
+- **Metric:** **[Metric fit](../solution_consideration/SPECS.md#metric-for-solution-consideration-fit):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Metric fit](../solution_consideration/README.md):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+- **Metric:** **[Real measurement](SPECS.md#metric-for-solution-relevance):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: matters, drawn from requests and from summaries of changes in history, each with the solutions it concerns. Pass rule: the average over cases of an F-score in which recall weighs four times precision, balanced with cost and time by weights fixed before any implementation was scored (accuracy 0.7, cost 0.15, time 0.15). Ensures: Ensures every solution a matter concerns is identified for its own consideration, with few that it does not concern, at a cost every matter can bear. Limits: A case drawn from history takes the summary of a change as the matter, which is shorter and more technical than a person's request, and a change that altered something for an unrelated reason labels a solution it did not concern. The cases labelled by hand are few. The cost of an implementation that calls an AI is an estimate.
+    - **[Labelled-answer check](../../optimization/measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+      - **Parameters:** The matters and the solutions each concerns, labelled by hand and from history before any implementation is scored; an implementation that learns is scored only on matters it did not learn from.
 - Implemented by: [`implementations/python/esoi/understanding/solution_relevance/relevance.py`](relevance.py), [`implementations/python/esoi/understanding/solution_relevance/relevance_cases.py`](relevance_cases.py), [`implementations/python/evaluation/components/solution_relevance/__init__.py`](../../../evaluation/components/solution_relevance/__init__.py), [`implementations/python/evaluation/components/solution_relevance/build_cases.py`](../../../evaluation/components/solution_relevance/build_cases.py), [`implementations/python/evaluation/components/solution_relevance/cases.json`](../../../evaluation/components/solution_relevance/cases.json), [`implementations/python/evaluation/components/solution_relevance/hand_cases.json`](../../../evaluation/components/solution_relevance/hand_cases.json), [`implementations/python/evaluation/components/solution_relevance/impls/__init__.py`](../../../evaluation/components/solution_relevance/impls/__init__.py), [`implementations/python/evaluation/components/solution_relevance/impls/index_with_links.py`](../../../evaluation/components/solution_relevance/impls/index_with_links.py) and 5 more
 
 ### Top implementations of Solution relevance
 
-No implementation has a recorded result yet, so the choice is not backed by a measurement.
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** Metric fit. Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+**How it is scored:** **[Metric fit](../solution_consideration/SPECS.md#metric-for-solution-consideration-fit)**. Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
-
-## Relevance completeness (`measure-solution-relevance`)
-
-Ensures every solution a matter concerns is identified for its own consideration, with few that it does not concern, at a cost every matter can bear.
-
-- Entry call: no entry declared
-- Selected implementation: none selected
-- Metric: none yet
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Word matches weighted by connections | `solution-relevance:index_with_links` | A matter is matched by its words against every specification, a word counting more the rarer it is and more in a name than in the body. Each match counts toward the solutions that specification names, and counts again at half weight for each solution or implementation it connects to, so a solution approached through several of its specifications rises. Scores are summed per solution, and a solution scoring under a quarter of the best is left out. | [`relevance.py`](relevance.py) | selected |
-| Word matches alone | `solution-relevance:lexical_index` | A matter is matched by its words against every specification, a word counting more the rarer it is and more in a name than in the body. Each match counts once toward the solutions that specification names; scores are summed per solution, and a solution scoring under a quarter of the best is left out. | [`relevance.py`](relevance.py) |  |
-| AI reads every solution | `solution-relevance:model_classifier` | An AI of the fast tier reads the matter beside a one-line summary of every solution, taken from the index of specifications that search keeps, and names the solutions it concerns. | [`model_classifier.py`](../../../evaluation/components/solution_relevance/impls/model_classifier.py) |  |
-| Word matches, then an AI | `solution-relevance:lexical_then_model` | Word matching proposes a wider list of candidate solutions, and an AI of the fast tier chooses among those candidates only. | [`lexical_then_model.py`](../../../evaluation/components/solution_relevance/impls/lexical_then_model.py) |  |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Word matches weighted by connections](SPECS.md#solution-relevanceindex_with_links)** | `solution-relevance:index_with_links` | A matter is matched by its words against every specification, a word counting more the rarer it is and more in a name than in the body. Each match counts toward the solutions that specification names, and counts again at half weight for each solution or implementation it connects to, so a solution approached through several of its specifications rises. Scores are summed per solution, and a solution scoring under a quarter of the best is left out. | [`relevance.py`](relevance.py) | selected | [Specification search](../spec_search/README.md) |
+| **[Word matches alone](SPECS.md#solution-relevancelexical_index)** | `solution-relevance:lexical_index` | A matter is matched by its words against every specification, a word counting more the rarer it is and more in a name than in the body. Each match counts once toward the solutions that specification names; scores are summed per solution, and a solution scoring under a quarter of the best is left out. | [`relevance.py`](relevance.py) |  | [Specification search](../spec_search/README.md) |
+| **[AI reads every solution](SPECS.md#solution-relevancemodel_classifier)** | `solution-relevance:model_classifier` | An AI of the fast tier reads the matter beside a one-line summary of every solution, taken from the index of specifications that search keeps, and names the solutions it concerns. | [`model_classifier.py`](../../../evaluation/components/solution_relevance/impls/model_classifier.py) |  | [Specification search](../spec_search/README.md) |
+| **[Word matches, then an AI](SPECS.md#solution-relevancelexical_then_model)** | `solution-relevance:lexical_then_model` | Word matching proposes a wider list of candidate solutions, and an AI of the fast tier chooses among those candidates only. | [`lexical_then_model.py`](../../../evaluation/components/solution_relevance/impls/lexical_then_model.py) |  | [Specification search](../spec_search/README.md) |
 
 ## Metrics
 
-- Relevance completeness (`metric-solution-relevance`): Ensures every solution a matter concerns is identified for its own consideration, with few that it does not concern, at a cost every matter can bear. (leader `index_with_links`, 53 of 86 cases)
+- **[Real measurement](SPECS.md#metric-for-solution-relevance):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `index_with_links`, 53 of 86 cases)
 
 ## Problems
 
-- Relevant solutions unknown (`prob-relevant-solutions-not-named`): A matter (a change, a proposal or a request) concerns some of an intent's solutions, and which ones is not known when work on it begins.
+- **[Relevant solutions unknown](SPECS.md#prob-relevant-solutions-not-named):** A matter (a change, a proposal or a request) concerns some of an intent's solutions, and which ones is not known when work on it begins.
 
 ## Ideals
 
-- Relevant awareness (`ideal-no-solution-skipped`): Awareness of a solution is useful when a matter concerns it, and only then. Awareness that is absent omits what the solution knows, and awareness that is everywhere costs the attention it was meant to save.
+- **[Relevant awareness](SPECS.md#ideal-no-solution-skipped):** Awareness of a solution is useful when a matter concerns it, and only then. Awareness that is absent omits what the solution knows, and awareness that is everywhere costs the attention it was meant to save.
 
 ## Where to go next
 

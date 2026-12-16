@@ -4,15 +4,27 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding
 
 Part of [ESOI library's understanding tools](../README.md)
 
-## Solution consideration (`solution-consideration`)
+## [Solution consideration](README.md) (`solution-consideration`)
 
-Inform every judgement about a solution with what that solution has already learned.
+**Purpose:** Inform every judgement about a solution with what that solution has already learned.
 
-- Out of scope: Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns.
-- Delegates to: solution-relevance
-- Entry call: `esoi.run("solution-consideration", {'project': '.', 'solution_id': ''})`
-- Selected implementation: Network by closeness (`network_tiered`)
-- Metric: none yet
+**Approach:** Prepare, for each solution a matter concerns, a briefing of what that solution has specified, measured and learned, placing what decides the judgement first within the attention available.
+
+**Application question:** What matter do you need to judge, what solution does it concern, and how much can the briefing hold?
+
+**Out of scope:** Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns.
+
+- **Entry call:** `esoi.run("solution-consideration", {'project': '.', 'solution_id': ''})`
+- **Selected implementation:** **[Network by closeness](SPECS.md#solution-considerationnetwork_tiered):** A briefing is assembled from the network of specifications in rings of closeness to the solution: first its definition, its recorded results and which implementation is selected; then its metric, problems, ideals, implementations and the findings awaiting action on it; then its parent in brief, its children and the solutions it depends on by purpose and interface, and the solutions that depend on it by what they rely on. A solution with children adds how they combine. The rings fill the attention allowed in order, and what is cut is named. The solution's knowledge items are offered with the briefing: those that share rare words with the matter, with what is contradicted or expired left out. **Uses:** [Solution relevance](../solution_relevance/README.md).
+- **Metric:** **[Real measurement](SPECS.md#metric-for-solution-consideration):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: cases, each with the facts a supported verdict depends on and what to leave out, and where an AI judges, the supported verdict. Pass rule: a case passes when the briefing holds the facts the verdict depends on and leaves out what the case says to leave out (where an AI judges, when the supported verdict is reached); the result is balanced with cost and time by weights fixed before any implementation was scored (accuracy 0.7, cost 0.15, time 0.15). Ensures: Ensures a judgement about a solution is informed by what that solution has specified, measured and learned, most of all where the deciding fact is held nowhere else. Limits: Where no one judges (tier 2), it sees whether the deciding fact is present, not whether a reader uses it. Most cases are constructed after one real occasion or drawn from ESOI's own specifications, so other intents may differ. The cases on knowledge are few and were written alongside the selection they test.
+- **Metric:** **[Metric fit](SPECS.md#metric-for-solution-consideration-fit):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Metric fit](README.md):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
 - Implemented by: [`implementations/python/esoi/structure/structure_check/rules/consideration_rules.py`](../../structure/structure_check/rules/consideration_rules.py), [`implementations/python/esoi/understanding/solution_consideration/experiments.py`](experiments.py), [`implementations/python/esoi/understanding/solution_consideration/fan_out.py`](fan_out.py), [`implementations/python/esoi/understanding/solution_consideration/investigations.py`](investigations.py), [`implementations/python/esoi/understanding/solution_consideration/knowledge.py`](knowledge.py), [`implementations/python/esoi/understanding/solution_consideration/knowledge_template.py`](knowledge_template.py), [`implementations/python/esoi/understanding/solution_consideration/network_specs.py`](network_specs.py), [`implementations/python/esoi/understanding/solution_consideration/solution_prompt.py`](solution_prompt.py) and 18 more
 
 ### Top implementations of Solution consideration
@@ -25,46 +37,41 @@ Inform every judgement about a solution with what that solution has already lear
 
 1 more compared; the full list is in the results log.
 
-**How it is scored:** Consideration soundness. Ensures a judgement about a solution is informed by what that solution has specified, measured and learned, most of all where the deciding fact is held nowhere else.
+**How it is scored:** **[Real measurement](SPECS.md#metric-for-solution-consideration)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## Consideration soundness (`measure-solution-consideration`)
+## [Metric fit](README.md) (`measure-solution-consideration-fit`)
 
-Ensures a judgement about a solution is informed by what that solution has specified, measured and learned, most of all where the deciding fact is held nowhere else.
+**Purpose:** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
 
-- Entry call: no entry declared
-- Selected implementation: none selected
-- Metric: none yet
+**Approach:** Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1.
 
-## Metric fit (`measure-solution-consideration-fit`)
+**Application question:** Which metric is rated, and which question of validity is asked of it?
 
-Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
-
-- Entry call: no entry declared
-- Selected implementation: none selected
-- Metric: none yet
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Network by closeness | `solution-consideration:network_tiered` | A briefing is assembled from the network of specifications in rings of closeness to the solution: first its definition, its recorded results and which implementation is selected; then its metric, problems, ideals, implementations and the findings awaiting action on it; then its parent in brief, its children and the solutions it depends on by purpose and interface, and the solutions that depend on it by what they rely on. A solution with children adds how they combine. The rings fill the attention allowed in order, and what is cut is named. The solution's knowledge items are offered with the briefing: those that share rare words with the matter, with what is contradicted or expired left out. | [`fan_out.py`](fan_out.py) | selected |
-| Specification alone | `solution-consideration:definition_only` | The solution's own specification and nothing connected to it, cut to the attention allowed. | [`definition_only.py`](../../../evaluation/components/solution_consideration/impls/definition_only.py) |  |
-| All knowledge included | `solution-consideration:all_knowledge` | A briefing drawn from the solution's network of specifications, with every knowledge item of the solution written into it, those contradicted or expired labelled as such. | [`all_knowledge.py`](../../../evaluation/components/solution_consideration/impls/all_knowledge.py) |  |
-| No knowledge included | `solution-consideration:no_knowledge` | A briefing drawn from the solution's network of specifications, with no knowledge item of the solution. | [`no_knowledge.py`](../../../evaluation/components/solution_consideration/impls/no_knowledge.py) |  |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Network by closeness](SPECS.md#solution-considerationnetwork_tiered)** | `solution-consideration:network_tiered` | A briefing is assembled from the network of specifications in rings of closeness to the solution: first its definition, its recorded results and which implementation is selected; then its metric, problems, ideals, implementations and the findings awaiting action on it; then its parent in brief, its children and the solutions it depends on by purpose and interface, and the solutions that depend on it by what they rely on. A solution with children adds how they combine. The rings fill the attention allowed in order, and what is cut is named. The solution's knowledge items are offered with the briefing: those that share rare words with the matter, with what is contradicted or expired left out. | [`fan_out.py`](fan_out.py) | selected | [Solution relevance](../solution_relevance/README.md) |
+| **[Specification alone](SPECS.md#solution-considerationdefinition_only)** | `solution-consideration:definition_only` | The solution's own specification and nothing connected to it, cut to the attention allowed. | [`definition_only.py`](../../../evaluation/components/solution_consideration/impls/definition_only.py) |  | none |
+| **[All knowledge included](SPECS.md#solution-considerationall_knowledge)** | `solution-consideration:all_knowledge` | A briefing drawn from the solution's network of specifications, with every knowledge item of the solution written into it, those contradicted or expired labelled as such. | [`all_knowledge.py`](../../../evaluation/components/solution_consideration/impls/all_knowledge.py) |  | none |
+| **[No knowledge included](SPECS.md#solution-considerationno_knowledge)** | `solution-consideration:no_knowledge` | A briefing drawn from the solution's network of specifications, with no knowledge item of the solution. | [`no_knowledge.py`](../../../evaluation/components/solution_consideration/impls/no_knowledge.py) |  | none |
 
 ## Metrics
 
-- Consideration soundness (`metric-solution-consideration`): Ensures a judgement about a solution is informed by what that solution has specified, measured and learned, most of all where the deciding fact is held nowhere else. (leader `network_tiered`, 22 of 22 cases)
-- Metric fit (`metric-solution-consideration-fit`): Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+- **[Real measurement](SPECS.md#metric-for-solution-consideration):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `network_tiered`, 22 of 22 cases)
+- **[Metric fit](SPECS.md#metric-for-solution-consideration-fit):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
 
 ## Problems
 
-- Uninformed judgement (`prob-solution-skipped-in-a-broad-pass`): A matter that concerns several solutions is judged in one broad pass, from general knowledge, so what each solution has already specified, measured and learned does not inform the judgement.
+- **[Uninformed judgement](SPECS.md#prob-solution-skipped-in-a-broad-pass):** A matter that concerns several solutions is judged in one broad pass, from general knowledge, so what each solution has already specified, measured and learned does not inform the judgement.
 
 ## Ideals
 
-- Informed judgement (`ideal-each-solution-considered`): A judgement about a solution is only as sound as what informs it, and what a solution has specified, measured and learned is the expertise that judging it requires. Each level of a hierarchy is a scope of its own, with value in how its parts combine.
+- **[Informed judgement](SPECS.md#ideal-each-solution-considered):** A judgement about a solution is only as sound as what informs it, and what a solution has specified, measured and learned is the expertise that judging it requires. Each level of a hierarchy is a scope of its own, with value in how its parts combine.
 
 ## Where to go next
 

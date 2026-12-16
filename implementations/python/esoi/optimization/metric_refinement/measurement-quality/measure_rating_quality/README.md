@@ -1,0 +1,25 @@
+# Rating quality
+
+**Purpose:** Give people who rely on a rating scale levels they can trust to guide their decisions.
+
+Breadcrumb: [Top](../../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../../README.md) > [Measurement quality](../README.md) > Rating quality
+
+Part of [Measurement quality](../README.md)
+
+## [Rating quality](README.md) (`measure-rating-quality`)
+
+**Approach:** Improve a scale by rating its levels with a reason for each and checking them against how two raters rate the same items.
+
+**Application question:** Which rating scale do you want rated?
+
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+## Where to go next
+
+- Up: [implementations/python/esoi/optimization/metric_refinement](../../README.md)
+- Intent: [Measurement quality](../README.md)
+- Repository: [top README](../../../../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
+
+*Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

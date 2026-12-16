@@ -1,46 +1,48 @@
-# weighing
+# Weighing
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [measurement_harness](../README.md) > weighing
+**Purpose:** Give every value between 0 and 1 in a metric a meaning and a source.
+
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [measurement_harness](../README.md) > Weighing
 
 Part of [measurement_harness](../README.md)
 
-## Weighing (`weighing-metric-parts`)
+## [Weighing](README.md) (`weighing-metric-parts`)
 
-Decides how a solution's metric parts (accuracy, cost, time, or any named parts) are weighted into one score, from the solution's own ideals and purpose, and records why.
+**Approach:** Decide each value from the evidence its metric names (the solution's priorities, the owner's pairwise comparisons or recorded outcomes) and from the evidence standard, and keep no weight, step or bar without a recorded reason.
 
-- Out of scope: What each part measures and its budget per case, which Real measurement and the metric's owner set; and whether a score built from the weights picks the better implementation, which the solution's own metric shows.
-- Delegates to: measurement-harness
-- Entry call: `esoi.run("weighing-metric-parts", ...)`
-- Selected implementation: Owner comparisons turned into weights (`stated-priorities`)
-- Metric: none yet
+**Application question:** Does this metric write a level, a weight, a pass bar or a normalization without a recorded reason?
+
+**Out of scope:** Whether a metric built from these values picks the better implementation.
+
+- **Entry call:** `esoi.run("weighing-metric-parts", ...)`
+- **Selected implementation:** **[Priorities to weights](SPECS.md#weighing-metric-partspriorities-to-weights):** Turns the priorities of the solution into weights in proportion to their strength, the positive weights summing to 1 and a cost taking a negative weight, and writes each weight's reason, which is its priority's own, once in the weights record. It takes the level meanings and the pass bar from what the evidence standard supports (the finest difference between results and the certainty a result needs to pass) and normalizes each output by the bounds that output names. Nothing is asked of the owner. **Uses:** [Measurement philosophy](../../metric_refinement/measurement-quality/measurement_philosophy/README.md).
+- **Metric:** **[Real measurement](SPECS.md#metric-for-weighing):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness.Passed share, 1)]
+  - **Measured by:**
+    - **[Real measurement](../README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: comparisons of parts that the owner has stated for imagined solutions (this part is worth more than that one) and cases whose evidence decides nothing, as cases made for the metric; then the owner's recorded corrections of a weight; then decisions judged by intent owners. Each case holds the parts, the evidence for them and the order the owner chose. Pass rule: a comparison passes when the implementation's weights reproduce it, a case whose evidence decides nothing passes only by a refusal that names why, and for stated pairwise priorities the geometric consistency index is within its limit for that number of parts. Ensures: the weights an implementation decides put the parts in the order the solution's owner values them, and that it decides none when its evidence decides nothing. Limits: The cases made for the metric are the order an owner states for imagined solutions, so a result shows that an implementation recovers a stated order and not that an owner's stated order is right for their solution. The owner's recorded corrections of a weight are too few to run the thirty-case tier (fewer than thirty are recorded so far). The built implementations run through `esoi run weigh_metric_parts`, and priorities to weights joins them when it is built.
+    - **[Labelled-answer check](../labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+      - **Parameters:** The labelled cases are the owner's corrections of a weight, each labelled with the order and worth the owner chose, fixed before any implementation is scored. The answers accepted for a case are the owner's weights within the range the owner states, and a refusal where the owner states that the evidence decides nothing. No implementation learns from the cases, so there are no splits.
 - Implemented by: [`implementations/python/esoi/optimization/measurement_harness/weighing/ideal_derived.py`](ideal_derived.py), [`implementations/python/esoi/optimization/measurement_harness/weighing/interface.py`](interface.py), [`implementations/python/esoi/optimization/measurement_harness/weighing/outcome_fitted.py`](outcome_fitted.py), [`implementations/python/esoi/optimization/measurement_harness/weighing/shares.py`](shares.py), [`implementations/python/esoi/optimization/measurement_harness/weighing/stated_priorities.py`](stated_priorities.py), [`implementations/python/evaluation/components/weigh_metric_parts/__init__.py`](../../../../evaluation/components/weigh_metric_parts/__init__.py), [`implementations/python/evaluation/components/weigh_metric_parts/cases.json`](../../../../evaluation/components/weigh_metric_parts/cases.json), [`implementations/python/evaluation/components/weigh_metric_parts/interface.py`](../../../../evaluation/components/weigh_metric_parts/interface.py) and 1 more
 
 ### Top implementations of Weighing
 
-No implementation has a recorded result yet, so the choice is not backed by a measurement.
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** Weighing fidelity. Ensures the weights an implementation decides put the parts in the order the solution's owner values them, and that it decides none when its evidence decides nothing.
+**How it is scored:** **[Real measurement](SPECS.md#metric-for-weighing)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
-
-## Weighing fidelity (`measure-weighing-fidelity`)
-
-Ensures the weights an implementation decides put the parts in the order the solution's owner values them, and that it decides none when its evidence decides nothing.
-
-- Entry call: no entry declared
-- Selected implementation: none selected
-- Metric: none yet
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Owner comparisons turned into weights | `weighing-metric-parts:stated-priorities` | The owner states how many times more one part is worth than another for each pair of parts, or ranks the parts. The weights are the geometric mean of each part's row of those comparisons, normalized to sum to 1 (a rank gives the rank-order centroid). The geometric consistency index says whether the comparisons agree with each other, and comparisons beyond the limit for that number of parts are refused with the pair that disagrees most. | [`interface.py`](interface.py) | selected |
-| Ideals served per part | `weighing-metric-parts:ideal-derived` | Each part is linked to the ideals of the solution that it serves, taken from the ideals recorded for the solution. A part's weight is the number of ideals it serves over the total of those numbers, and the numbers are shown. A part that serves no ideal gets no weight. | [`interface.py`](interface.py) |  |
-| Weights fitted to a real outcome | `weighing-metric-parts:outcome-fitted` | Recorded results, each with the score of every part and the outcome observed for it in real use, are fitted by non-negative least squares, and the weights are the fitted values normalized to sum to 1. Each weight has a 95 percent interval from resampling the rows with a fixed seed. With no more rows than parts, or an outcome that moves with no part, it refuses with that reason. | [`interface.py`](interface.py) |  |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Stated pairwise priorities](SPECS.md#weighing-metric-partsstated-priorities)** | `weighing-metric-parts:stated-priorities` | The owner states how many times more one part is worth than another for each pair of parts, or ranks the parts. The weights are the geometric mean of each part's row of those comparisons, normalized to sum to 1 (a rank gives the rank-order centroid). The geometric consistency index measures whether the comparisons agree with each other. Comparisons beyond its limit (0.31 for three parts, 0.35 for four and 0.37 for more) are refused, naming the pair that disagrees most. The owner's statement replaces any priorities taken from elsewhere. The level meanings, the pass bar and the normalization are then decided from these weights. | [`interface.py`](interface.py) |  | none |
+| **[Outcome-fitted](SPECS.md#weighing-metric-partsoutcome-fitted)** | `weighing-metric-parts:outcome-fitted` | Recorded results, each with the score of every part and the outcome observed for it in real use (a value from 0 to 1), are fitted by non-negative least squares, and the weights are the fitted values normalized to sum to 1. Each weight has a 95 percent interval from resampling the rows with a fixed seed. With no more rows than parts, or an outcome that moves with no part, it refuses with that reason. The level meanings, the pass bar and the normalization are decided from the fitted weights as for every implementation. | [`interface.py`](interface.py) |  | none |
+| **[Priorities to weights](SPECS.md#weighing-metric-partspriorities-to-weights)** | `weighing-metric-parts:priorities-to-weights` | Turns the priorities of the solution into weights in proportion to their strength, the positive weights summing to 1 and a cost taking a negative weight, and writes each weight's reason, which is its priority's own, once in the weights record. It takes the level meanings and the pass bar from what the evidence standard supports (the finest difference between results and the certainty a result needs to pass) and normalizes each output by the bounds that output names. Nothing is asked of the owner. | no code yet | selected | [Measurement philosophy](../../metric_refinement/measurement-quality/measurement_philosophy/README.md) |
 
 ## Metrics
 
-- Weighing fidelity (`metric-weighing`): Ensures the weights an implementation decides put the parts in the order the solution's owner values them, and that it decides none when its evidence decides nothing. (no result recorded)
+- **[Real measurement](SPECS.md#metric-for-weighing):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (no result recorded)
 
 ## Where to go next
 

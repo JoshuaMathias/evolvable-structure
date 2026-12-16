@@ -1,35 +1,42 @@
 # Reference-set check
 
-**Purpose:** Decides whether a returned set holds every item that was needed, nothing that is forbidden, and no more than can be used.
+**Purpose:** Give owners of a step that returns a set of items a trustworthy yes or no on whether each returned set was right.
 
 Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [measurement_harness](../README.md) > Reference-set check
 
 Part of [measurement_harness](../README.md)
 
-## Reference-set check (`reference-set-check`)
+## [Reference-set check](README.md) (`reference-set-check`)
 
-- Out of scope: Whether a returned item is used, which the metric of the step that uses it sees; and the readers' disagreement on the lists, which Second reading measures.
-- Delegates to: second-reading
-- Entry call: no entry declared
-- Selected implementation: none selected
-- Metric: none yet
+**Approach:** Judge each returned set against reader-listed needed items, forbidden items and a size cap, and pass it only when it holds every needed item, no forbidden item and no more than the cap.
+
+**Application question:** Which items must each case's returned set hold, and which must it never hold?
+
+**Out of scope:** Whether a returned item is later used. Any claim about the quality of the step's results beyond the returned set.
+
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Measurement quality](SPECS.md#metric-for-reference-set-check):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Measurement quality](../../metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 ### Top implementations of Reference-set check
 
-No implementation has a recorded result yet, so the choice is not backed by a measurement.
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** Measurement quality. Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
+**How it is scored:** **[Measurement quality](SPECS.md#metric-for-reference-set-check)**. Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Needed and forbidden items listed per case | `reference-set-check:listed-items` | Not yet built. Each case lists its needed and forbidden items, and a returned set passes only when it holds every needed item, no forbidden item and no more than the cap. | no code yet |  |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Needed and forbidden items listed per case](SPECS.md#reference-set-checklisted-items)** | `reference-set-check:listed-items` | Not yet built. Each case lists its needed and forbidden items, and a returned set passes only when it holds every needed item, no forbidden item and no more than the cap. | no code yet |  | none |
 
 ## Metrics
 
-- Measurement quality (`metric-reference-set-check`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
+- **[Measurement quality](SPECS.md#metric-for-reference-set-check):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 ## Where to go next
 

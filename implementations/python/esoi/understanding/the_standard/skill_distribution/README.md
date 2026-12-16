@@ -1,17 +1,26 @@
-# skill_distribution
+# Guidance distribution
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understanding tools](../../README.md) > [the_standard](../README.md) > skill_distribution
+**Purpose:** Deliver an author's current guidance, whole and safe, to all who would apply it.
+
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understanding tools](../../README.md) > [the_standard](../README.md) > Guidance distribution
 
 Part of [the_standard](../README.md)
 
-## Guidance distribution (`skill-distribution`)
+## [Guidance distribution](README.md) (`skill-distribution`)
 
-Deliver an author's current guidance, whole and safe, to all who would apply it.
+**Approach:** Derive every shared copy from the author's one source, verify that each copy equals what the source produces now and holds nothing private, and offer it in a form that needs nothing else to receive.
 
-- Out of scope: What the guidance says; its author decides that. It's also not where a shared copy is hosted, nor who may receive it.
-- Entry call: `esoi.run("skill-distribution", '.')`
-- Selected implementation: Generated public copy (`generated-public-copy`)
-- Metric: none yet
+**Application question:** Where do you keep your guidance, what of it is for others, and what must stay private?
+
+**Out of scope:** What the guidance says; its author decides that. It's also not where a shared copy is hosted, nor who may receive it.
+
+- **Entry call:** `esoi.run("skill-distribution", '.')`
+- **Selected implementation:** **[Generated public copy](SPECS.md#skill-distributiongenerated-public-copy):** The author lists which files of the source are meant for others and marks any private passage within them. The shared copies are generated from that list, and a verification compares each copy with what the source would generate now and searches it for private terms, paths and addresses before anything is published. The copy is packaged so that receiving it takes one step.
+- **Metric:** **[Real measurement](SPECS.md#metric-for-guidance-distribution):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../../../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: copies of an author's guidance: sound, stale, differing from another copy, holding planted private content, and a fresh installation beside the published copy. Pass rule: a case passes when verification answers correctly: a sound copy passes, a copy that is stale, differs or holds private content is caught, and a fresh installation equals the published copy. Ensures: Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it. Limits: It sees only the kinds of difference and of private content its cases plant, so private content of a kind the author did not name is not seen. A copy already in someone's hands that has since fallen behind is not seen.
 - Implemented by: [`.claude-plugin/marketplace.json`](../../../../../../.claude-plugin/marketplace.json), [`implementations/python/esoi/data/skill/evolvable-structure/INDEX.md`](../../../data/skill/evolvable-structure/INDEX.md), [`implementations/python/esoi/data/skill/evolvable-structure/SKILL.md`](../../../data/skill/evolvable-structure/SKILL.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding.md`](../../../data/skill/evolvable-structure/coding.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/components.md`](../../../data/skill/evolvable-structure/coding/components.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/concept_ai_quest_qar.md`](../../../data/skill/evolvable-structure/coding/concept_ai_quest_qar.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/pipelines_and_experiments.md`](../../../data/skill/evolvable-structure/coding/pipelines_and_experiments.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/registry_and_templates.md`](../../../data/skill/evolvable-structure/coding/registry_and_templates.md) and 76 more
 
 ### Top implementations of Guidance distribution
@@ -22,35 +31,27 @@ Deliver an author's current guidance, whole and safe, to all who would apply it.
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** Shared copy fidelity. Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it.
+**How it is scored:** **[Real measurement](SPECS.md#metric-for-guidance-distribution)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
-
-## Shared copy fidelity (`measure-skill-copy-agreement`)
-
-Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it.
-
-- Entry call: no entry declared
-- Selected implementation: none selected
-- Metric: none yet
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Generated public copy | `skill-distribution:generated-public-copy` | The author lists which files of the source are meant for others and marks any private passage within them. The shared copies are generated from that list, and a verification compares each copy with what the source would generate now and searches it for private terms, paths and addresses before anything is published. The copy is packaged so that receiving it takes one step. | [`interface.py`](interface.py) | selected |
-| Copy made by hand | `skill-distribution:hand-copied-folder` | The author copies what is meant for others into a public place, leaves out what is private while copying, so the copy itself is never edited afterwards, and rereads the copy against the source before sharing it, each time the guidance changes. | no code yet |  |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Generated public copy](SPECS.md#skill-distributiongenerated-public-copy)** | `skill-distribution:generated-public-copy` | The author lists which files of the source are meant for others and marks any private passage within them. The shared copies are generated from that list, and a verification compares each copy with what the source would generate now and searches it for private terms, paths and addresses before anything is published. The copy is packaged so that receiving it takes one step. | [`interface.py`](interface.py) | selected | none |
+| **[Copy made by hand](SPECS.md#skill-distributionhand-copied-folder)** | `skill-distribution:hand-copied-folder` | The author copies what is meant for others into a public place, leaves out what is private while copying, so the copy itself is never edited afterwards, and rereads the copy against the source before sharing it, each time the guidance changes. | no code yet |  | none |
 
 ## Metrics
 
-- Shared copy fidelity (`metric-skill-copy-agreement`): Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it. (leader `live_skill`, 26 of 26 cases)
+- **[Real measurement](SPECS.md#metric-for-guidance-distribution):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `live_skill`, 26 of 26 cases)
 
 ## Problems
 
-- Guidance unsafe to share (`prob-skill-cannot-be-reached-safely`): Guidance is maintained where its author works, among what is private, so the copy others receive is incomplete, out of date, or carries what was not meant to be shared.
+- **[Guidance unsafe to share](SPECS.md#prob-skill-cannot-be-reached-safely):** Guidance is maintained where its author works, among what is private, so the copy others receive is incomplete, out of date, or carries what was not meant to be shared.
 
 ## Ideals
 
-- Faithful guidance (`ideal-installable-skill`): Guidance serves when those who apply it hold what its author means now, whole, and nothing the author did not mean for them.
+- **[Faithful guidance](SPECS.md#ideal-installable-skill):** Guidance serves when those who apply it hold what its author means now, whole, and nothing the author did not mean for them.
 
 ## Where to go next
 

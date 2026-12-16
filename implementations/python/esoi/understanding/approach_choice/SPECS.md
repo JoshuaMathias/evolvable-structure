@@ -10,30 +10,30 @@
 
 <!-- esoi-base: name=786020f1 description=2ccfa6ca who_has_it=bc8efa77 significance=9fbcf0e0 impediment=f71e25d2 constraints=9c9401c1 workarounds=9613403c solution_ids=496cfc30 ideal_ids=d91731aa parent_problem_ids=aae851f8 -->
 
-**Name**: Approaches chosen by impression
+**Name:** Approaches chosen by impression
 
-**Description**: When problems and ideals are turned into solutions, which approaches to have is decided by impression: a candidate seems promising, familiar or well presented, and is adopted, compared or dropped without a stated judgement of how likely it is to work for this intent.
+**Description:** When problems and ideals are turned into solutions, which approaches to have is decided by impression: a candidate seems promising, familiar or well presented, and is adopted, compared or dropped without a stated judgement of how likely it is to work for this intent.
 
-**Who has it**: Intent owners, and the people and AI who propose solutions for them.
+**Who has it:** Intent owners, and the people and AI who propose solutions for them.
 
-**Significance**: An intent can run an approach whose evidence was against it from the start and learn so only after its runs, or leave a likely approach untried because it was presented poorly; and since nothing records why a candidate was chosen, a choice that failed teaches nothing about how the next is made.
+**Significance:** An intent can run an approach whose evidence was against it from the start and learn so only after its runs, or leave a likely approach untried because it was presented poorly; and since nothing records why a candidate was chosen, a choice that failed teaches nothing about how the next is made.
 
-**Impediment**: Before an approach has runs of its own, its likelihood can be read only from the general evidence for approaches of its kind, read in this intent's context, from the perspectives on it and from the skill of whatever carries it. These sit in different sources and are weighed in different terms, and no measure turns them into one likelihood that its outcomes can later check.
+**Impediment:** Before an approach has runs of its own, its likelihood can be read only from the general evidence for approaches of its kind, read in this intent's context, from the perspectives on it and from the skill of whatever carries it. These sit in different sources and are weighed in different terms, and no measure turns them into one likelihood that its outcomes can later check.
 
-**Constraints**: Judge an approach before it has runs, from public evidence and the intent's own context. Rate evidence, not people. Never add a forecast to an intent's own score, which only outcomes decide.
+**Constraints:** Judge an approach before it has runs, from public evidence and the intent's own context. Rate evidence, not people. Never add a forecast to an intent's own score, which only outcomes decide.
 
-**Workarounds**: Star ratings and reviews, testimonials, the reputation of whoever offers an approach, a list of pros and cons, or trying whatever is at hand first.
+**Workarounds:** Star ratings and reviews, testimonials, the reputation of whoever offers an approach, a list of pros and cons, or trying whatever is at hand first.
 
-**Solution ids**:
+**Solution ids:**
 - [approach-choice](#approach-choice) (Approach choice)
 
-**Ideal ids**:
+**Ideal ids:**
 - [ideal-reasoned-approach-choice](#ideal-reasoned-approach-choice) (Reasoned approach choice)
 
-**Parent problem ids**:
+**Parent problem ids:**
 - [prob-best-alternative-unknown](../../SPECS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
-> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
 
 ## Ideals
 
@@ -41,21 +41,21 @@
 
 <!-- esoi-base: name=c4ff0c6a principle=6fa038c9 state_description=f9809880 hints_of_measurement=b790d6ba problem_ids=e63712f9 solution_ids=496cfc30 parent_ideal_ids=618e054c -->
 
-**Name**: Reasoned approach choice
+**Name:** Reasoned approach choice
 
-**Principle**: Which solutions an intent has is a judgement, and a judgement is worth what its reasoning is worth. An approach chosen for stated reasons, each a likelihood that outcomes can test, can be trusted as far as those reasons have held before.
+**Principle:** Which solutions an intent has is a judgement, and a judgement is worth what its reasoning is worth. An approach chosen for stated reasons, each a likelihood that outcomes can test, can be trusted as far as those reasons have held before.
 
-**State description**: Every candidate approach for an intent carries a forecast before it runs, from three parts, each with a level and a reason: its effectiveness (the general evidence for approaches of its kind, read in this intent's context), the perspectives weighed, and the demonstrated skill of whatever carries it. They combine into one likelihood with a stated prior, and the approach's reach is shown beside it as a data point. The intent owner sees which candidates are worth creating, among them which versions of a sub-intent, and where one more is most worth trying. Once outcomes are recorded, forecasts and outcomes agree within their stated uncertainty, and where they do not, the gap is traced to the reasoning or to the metric that recorded the outcome.
+**State description:** Every candidate approach for an intent carries a forecast before it runs, from three parts, each with a level and a reason: its effectiveness (the general evidence for approaches of its kind, read in this intent's context), the perspectives weighed, and the demonstrated skill of whatever carries it. They combine into one likelihood with a stated prior, and the approach's reach is shown beside it as a data point. The intent owner sees which candidates are worth creating, among them which versions of a sub-intent, and where one more is most worth trying. Once outcomes are recorded, forecasts and outcomes agree within their stated uncertainty, and where they do not, the gap is traced to the reasoning or to the metric that recorded the outcome.
 
-**Hints of measurement**: Among approaches forecast at a likelihood p, the share later found to fulfill their role approaches p (calibration), and the forecasts rank candidates in the order their outcomes do.
+**Hints of measurement:** Among approaches forecast at a likelihood p, the share later found to fulfill their role approaches p (calibration), and the forecasts rank candidates in the order their outcomes do.
 
-**Problem ids**:
+**Problem ids:**
 - [prob-approaches-chosen-by-impression](#prob-approaches-chosen-by-impression) (Approaches chosen by impression)
 
-**Solution ids**:
+**Solution ids:**
 - [approach-choice](#approach-choice) (Approach choice)
 
-**Parent ideal ids**:
+**Parent ideal ids:**
 - [ideal-calibrated-likelihood](../../optimization/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#ideal-calibrated-likelihood) (Calibrated likelihood)
 - [ideal-whole-evidence](../../optimization/metric_refinement/measurement-quality/SPECS.md#ideal-whole-evidence) (Whole evidence in context)
 
@@ -63,166 +63,182 @@
 
 ### approach-choice
 
-<!-- esoi-base: name=6de0fd96 description=41f52852 purpose=27bf3959 approach=29f4810b out_of_scope=2f23c633 measures_of_success=10cea0ce milestones=aac57d78 limitations=485d2fa7 knowledge=4a8689f2 parameters=e73894b1 inputs=66d62af8 outputs=150ec18f effects=18a062ba usage_notes=85921bd1 application_question=085b63df problem_ids=e63712f9 ideal_ids=d91731aa metric_ids=05544357 implementations=8047af4f selected=8047af4f parent_problem_ids=aae851f8 authoritative_metric_id=05544357 delegates_to=6a86dd61 change_driver=59e094f3 milestones_sentence=0e6fd1b1 -->
+<!-- esoi-base: name=6de0fd96 approach=29f4810b purpose=27bf3959 description=41f52852 out_of_scope=2f23c633 measures_of_success=10cea0ce milestones=aac57d78 limitations=485d2fa7 knowledge=4a8689f2 parameters=e73894b1 inputs=66d62af8 outputs=150ec18f effects=18a062ba usage_notes=85921bd1 application_question=085b63df problem_ids=e63712f9 ideal_ids=d91731aa metric_ids=05544357 implementations=8047af4f selected=8047af4f parent_problem_ids=aae851f8 authoritative_metric_id=05544357 delegates_to=6a86dd61 change_driver=59e094f3 milestones_sentence=0e6fd1b1 -->
 
 > Chosen now: [Foundation scales and forecast](#approach-choicefoundation-scales) (it is the one selected).
 
-**Name**: Approach choice
+**Name:** Approach choice
 
-**Description**: Critical thinking at the step of applying ESOI where problems and ideals become solutions. Its parent, the critical-thinking measure, rates any judgement made in applying ESOI on its evidence, read in the intent's context, and on the perspectives considered. Here each candidate approach (a solution's Approach, or one way of carrying it out, such as one version of a sub-intent) is rated before it has runs on three parts: its effectiveness, the general scientific evidence for approaches of its kind read in the intent's context; the perspectives considered; and the demonstrated skill of whatever carries it. Its reach is shown beside it as a data point, a straightforward heuristic for people and AI, not a part. The weighted levels give one forecast with a stated prior, which recorded outcomes later test by calibration. It is a separate job from any solution's own metric: the forecast never enters an intent's score.
+**Approach:** Rate each candidate on the three parts with a level and a reason, combine them with approach_forecast into a likelihood with a stated prior, and compare candidates by it; record outcomes as they come and update the prior by calibration.
 
-**Purpose**: Choose which solutions an intent has by a stated, comparable likelihood instead of by impression.
+**Purpose:** Choose which solutions an intent has by a stated, comparable likelihood instead of by impression.
 
-**Approach**: Rate each candidate on the three parts with a level and a reason, combine them with approach_forecast into a likelihood with a stated prior, and compare candidates by it; record outcomes as they come and update the prior by calibration.
+**Description:** Critical thinking at the step of applying ESOI where problems and ideals become solutions. Its parent, the critical-thinking measure, rates any judgement made in applying ESOI on its evidence, read in the intent's context, and on the perspectives considered. Here each candidate approach (a solution's Approach, or one way of carrying it out, such as one version of a sub-intent) is rated before it has runs on three parts: its effectiveness, the general scientific evidence for approaches of its kind read in the intent's context; the perspectives considered; and the demonstrated skill of whatever carries it. Its reach is shown beside it as a data point, a straightforward heuristic for people and AI, not a part. The weighted levels give one forecast with a stated prior, which recorded outcomes later test by calibration. It is a separate job from any solution's own metric: the forecast never enters an intent's score.
 
-**Out of scope**: Whether the intent is fulfilled, which its containing solution's metric measures from outcomes; and the people who carry an approach, whose evidence is rated but who are not.
+**Out of scope:** Whether the intent is fulfilled, which its containing solution's metric measures from outcomes; and the people who carry an approach, whose evidence is rated but who are not.
 
-**Measures of success**: Forecasts that match outcomes within their stated uncertainty, and candidate choices whose reasons an intent owner accepts.
+**Measures of success:** Forecasts that match outcomes within their stated uncertainty, and candidate choices whose reasons an intent owner accepts.
 
-**Milestones**:
+**Milestones:**
 - scales-registered
-  - **Sentence**: The critical-thinking and approach-choice foundations are registered and tested.
+  - **Sentence:** The critical-thinking and approach-choice foundations are registered and tested.
 - first-application
-  - **Sentence**: An application rates real candidates and its ratings pass review.
+  - **Sentence:** An application rates real candidates and its ratings pass review.
 - outcomes-calibrate
-  - **Sentence**: Recorded outcomes of rated approaches calibrate the stated priors.
+  - **Sentence:** Recorded outcomes of rated approaches calibrate the stated priors.
 
-**Limitations**: A forecast is only as good as the evidence found and the rater who reads it; public evidence favours approaches that are studied and visible, so a new or private approach can be rated low for lack of evidence rather than against it, which the n/a level and the reasons make visible but do not correct. Its weights and stated priors are drafted judgement until the owner confirms them and outcomes calibrate them.
+**Limitations:** A forecast is only as good as the evidence found and the rater who reads it; public evidence favours approaches that are studied and visible, so a new or private approach can be rated low for lack of evidence rather than against it, which the n/a level and the reasons make visible but do not correct. Its weights and stated priors are drafted judgement until the owner confirms them and outcomes calibrate them.
 
-**Knowledge**:
+**Knowledge:**
 - "This could finally close the gap on how to decide what solutions to have given problems and ideals." *(perspective; Joshua, the intent owner)* <!-- k-approach-choice-1 -->
 - Decided: critical thinking is the parent and this is its child for choosing approaches, a separate job from any solution's metric. In his words: "this is to improve the critical thinking process when creating intent solutions it's not the intent itself or its parent, so separate job from solution metric. Like a critical thinking metric"; "critical thinking would be a parent"; "In other words it's about applying ESOI"; "choosing approaches has to be in esoi library". The forecast is a prior that outcomes test by calibration; it never enters an intent's score. *(perspective; Joshua, the intent owner)* <!-- k-approach-choice-2 -->
 - Versions of a sub-intent are alternatives approach choice helps choose between (the owner). Claude's reading of how: before runs, a forecast decides which versions are worth creating; after runs, the parent solution's metric compares them and calibration updates each forecast; another version is most worth trying where a forecast is uncertain or two are close (Alternative exploration, Choosing by metric). *(theory; Joshua, the intent owner (first sentence); Claude, 2026-12-16 (the rest))* <!-- k-approach-choice-3 -->
 - Effectiveness carries 0.6 and perspectives and skill 0.2 each (in the parent, evidence 0.75 and perspectives 0.25), and the levels stand for 1, 3, 5, 7 and 9 in 10; all are stated priors, recalibrated once twenty outcomes are recorded. *(assumption; Claude, 2026-12-16, drafted for the owner to confirm)* <!-- k-approach-choice-4 -->
 - The parts, in his words: "approach effectiveness is about scientific perspective/likelihood in general (which then needs to be contextuated to the individual they're applied to), demonstrated ability is about their skill in what they're mentoring, and most students is just a data point that's a straightforward heuristic for human and AI to understand"; the third part is perspectives; "show three parts, one calibrated likelihood". Its object is a solution's Approach ("Approach works cleanly to tie to the solution's Approach field"), and the root measure is not about people, so skill is that of whatever carries the approach and reach (how many it has served) is the data point. *(perspective; Joshua, the intent owner)* <!-- k-approach-choice-5 -->
 
-**Parameters**: The scale to rate on (approach-choice, or an application of it in its own words), and the prior strength of the calibration.
+**Parameters:** The scale to rate on (approach-choice, or an application of it in its own words), and the prior strength of the calibration.
 
-**Inputs**: One candidate approach, the intent it is weighed for (ideals, problems and context), and the public evidence found about it.
+**Inputs:** One candidate approach, the intent it is weighed for (ideals, problems and context), and the public evidence found about it.
 
-**Outputs**: A level and a reason for each of the three parts, the forecast likelihood with its interval and basis, and the reach shown beside it.
+**Outputs:** A level and a reason for each of the three parts, the forecast likelihood with its interval and basis, and the reach shown beside it.
 
-**Effects**: Records the ratings and, later, the outcomes that calibrate them.
+**Effects:** Records the ratings and, later, the outcomes that calibrate them.
 
-**Usage notes**: Rate when a solution or implementation is proposed, before it is built or tried; compare candidates whose forecasts are close or uncertain by creating each, which is where another version is most worth trying (Alternative exploration).
+**Usage notes:** Rate when a solution or implementation is proposed, before it is built or tried; compare candidates whose forecasts are close or uncertain by creating each, which is where another version is most worth trying (Alternative exploration).
 
-**Application question**: What approach are you weighing, toward what ideals and problems, and in what context?
+**Application question:** What approach are you weighing, toward what ideals and problems, and in what context?
 
-**Problem ids**:
+**Problem ids:**
 - [prob-approaches-chosen-by-impression](#prob-approaches-chosen-by-impression) (Approaches chosen by impression)
 
-**Ideal ids**:
+**Ideal ids:**
 - [ideal-reasoned-approach-choice](#ideal-reasoned-approach-choice) (Reasoned approach choice)
 
-**Metric ids**:
-- [metric-approach-choice](#metric-approach-choice)
+**Metric ids:**
+- [metric-approach-choice](#metric-for-approach-choice)
 
-**Implementations**:
+**Implementations:**
 - [foundation-scales](#approach-choicefoundation-scales) (Foundation scales and forecast)
 
-**Selected**: [foundation-scales](#approach-choicefoundation-scales) (Foundation scales and forecast)
+**Selected:** [foundation-scales](#approach-choicefoundation-scales) (Foundation scales and forecast)
 
-**Parent problem ids**:
+**Parent problem ids:**
 - [prob-best-alternative-unknown](../../SPECS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
-**Authoritative metric id**: [metric-approach-choice](#metric-approach-choice)
+**Authoritative metric id:** [metric-approach-choice](#metric-for-approach-choice)
 
-**Delegates to**:
+**Delegates to:**
 - [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
 
-**Change driver**: alignment with humans or policies
+**Change driver:** alignment with humans or policies
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Interface name, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Interface name, Parent ideal ids, Governs metric ids.
 
 ### measure-approach-choice
 
-<!-- esoi-base: name=b41e6a7a description=d943e58b purpose=3a31e342 approach=256dd452 measures_of_success=15ac29ba milestones=627dbffa limitations=e9f69450 application_question=679ae84d milestones_sentence=885f52a2 -->
+<!-- esoi-base: name=b41e6a7a approach=efa9b0fe purpose=3a31e342 description=f6f0f66f measures_of_success=a29452da milestones=aa3f4be4 limitations=e9f69450 application_question=27398f1e milestones_sentence=dfb87752 -->
 
 > No implementation is selected yet.
 
-**Name [human]**: Approach choice quality
+**Name [human]:** Approach choice quality
 
-**Description**: Carries out metric-approach-choice for approach-choice.
+**Approach:** Rate the reasons behind each forecast of an approach on its scale, and once outcomes are recorded compare the share fulfilled among approaches forecast at each level with the prior stated for it.
 
-**Purpose [human]**: Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded.
+**Purpose [human]:** Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded.
 
-**Approach**: See the metric's record and cascading conditionals.
+**Description:** A forecast of how likely an approach is to fulfil its role is useful only when its reasons are ones another rater would give and, once outcomes are known, when approaches forecast at each level are fulfilled about as often as forecast. Before outcomes the reasons behind each forecast are rated on the scale, and once outcomes are recorded the share fulfilled at each level is set against its stated prior, so a forecast earns trust first by its reasons and then by its record.
 
-**Measures of success**: metric-approach-choice is recorded for every application of approach-choice.
+**Measures of success:** Before outcomes, the agreement of a second rater with the first on the rating of reasons; after outcomes, how close the share fulfilled at each forecast level is to its stated prior.
 
-**Milestones**:
-- carries-out-metric
-  - **Sentence**: metric-approach-choice is carried out and its result recorded.
+**Milestones:**
+- reasons-self-rated
+  - **Sentence:** Every forecast of an approach has its reasons rated on its scale by the one who made it.
+- reasons-reviewed
+  - **Sentence:** A rater who did not make the forecasts rates their reasons, and the two ratings are kept beside each other.
+- scale-tests-pass
+  - **Sentence:** The tests of the approach-choice scale and of each application's scale all pass.
+- calibration-measured
+  - **Sentence:** Once outcomes are recorded, the share fulfilled at each forecast level is within the interval of its stated prior.
 
-**Limitations [human]**: Until outcomes are recorded it checks the reasoning, not whether the forecast is right.
+**Limitations [human]:** Until outcomes are recorded it checks the reasoning, not whether the forecast is right.
 
-**Application question**: What do you measure, and what counts as success?
+**Application question:** Which approaches are forecast, at which levels, and against which prior?
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
 ### approach-choice:foundation-scales
 
-<!-- esoi-base: solution_id=496cfc30 name=ad941616 description=aff9ff69 advantages=b9390ee3 disadvantages=6db9db3a artifacts=a06ea373 uses_solution_ids=6a86dd61 -->
+<!-- esoi-base: name=ad941616 description=aff9ff69 advantages=b9390ee3 disadvantages=6db9db3a artifacts=a06ea373 solution_id=496cfc30 uses_solution_ids=6a86dd61 -->
 
-**Solution id**: [approach-choice](#approach-choice) (Approach choice)
+**Name:** Foundation scales and forecast
 
-**Name**: Foundation scales and forecast
+**Description:** Two named scales: the critical-thinking foundation (Evidence, read in the intent's context, and Perspectives; each level a stated likelihood that a judgement holds), and approach-choice, which builds on it for one approach for one intent with three parts (Effectiveness, Perspectives, and the Skill of whatever carries the approach). approach_forecast combines the answers, leaves out n/a parts, maps the number onto the stated priors and updates it as a Beta-binomial on recorded outcomes. An application gives its own object and meanings in a scale file that builds on approach-choice, and may rate only the parts it can.
 
-**Description**: Two named scales: the critical-thinking foundation (Evidence, read in the intent's context, and Perspectives; each level a stated likelihood that a judgement holds), and approach-choice, which builds on it for one approach for one intent with three parts (Effectiveness, Perspectives, and the Skill of whatever carries the approach). approach_forecast combines the answers, leaves out n/a parts, maps the number onto the stated priors and updates it as a Beta-binomial on recorded outcomes. An application gives its own object and meanings in a scale file that builds on approach-choice, and may rate only the parts it can.
+**Advantages:** Every application shares one value set and one forecast, so forecasts from different intents are comparable and one calibration serves them all.
 
-**Advantages**: Every application shares one value set and one forecast, so forecasts from different intents are comparable and one calibration serves them all.
+**Disadvantages:** Rating three parts with reasons costs a model call or a person's attention per candidate.
 
-**Disadvantages**: Rating three parts with reasons costs a model call or a person's attention per candidate.
-
-**Artifacts**:
+**Artifacts:**
 - [implementations/python/esoi/optimization/leaderboard/rating_scale.py::approach_forecast](../../optimization/leaderboard/rating_scale.py)
 - [implementations/python/tests/test_approach_scales.py](../../../tests/test_approach_scales.py)
 
-**Uses solution ids**:
+**Solution id:** [approach-choice](#approach-choice) (Approach choice)
+
+**Uses solution ids:**
 - [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 
-### metric-approach-choice
+### Metric for Approach choice
 
-<!-- esoi-base: record=9ec20e7d cascading_conditionals=ae19cc0e expiration=06b6c403 solution_ids=496cfc30 measuring_solution_ids=77e9845c cascading_conditionals_instruction=205e06ca cascading_conditionals_pass=9668256d cascading_conditionals_when=149b14c3 -->
+<!-- esoi-base: purpose=9ec20e7d cascading_conditionals=ae19cc0e expiration=06b6c403 solution_ids=496cfc30 measuring_solution_ids=77e9845c cascading_conditionals_instruction=205e06ca cascading_conditionals_pass=9668256d cascading_conditionals_when=149b14c3 -->
 
-**Record**: Before outcomes, the rating quality of the approach-choice scale and of each application's scale; once outcomes are recorded, calibration: the share fulfilled among approaches forecast at each level, against its stated prior.
+**Metric id:** metric-approach-choice · **Measures:** [approach-choice](#approach-choice)
 
-**Cascading conditionals**:
+> **Formula:** Before outcomes, the rating quality of the approach-choice scale and of each application's scale; once outcomes are recorded, calibration: the share fulfilled among approaches forecast at each leve...
+
+**Formula:**
+
+> **Measured by:**
+>
+> - **Approach choice quality** ([measure-approach-choice](#measure-approach-choice)): Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded.
+
+**Purpose:** Before outcomes, the rating quality of the approach-choice scale and of each application's scale; once outcomes are recorded, calibration: the share fulfilled among approaches forecast at each level, against its stated prior.
+
+**Cascading conditionals:**
 - self-rating [kind=idea | scale=rating-quality | tier=1 | by=either]
-  - **Instruction**: The writer of the scale, or of an application of it, rates that scale on rating quality.
-  - **Pass**: Sound or better.
-  - **When**: On every change to a scale text.
+  - **Instruction:** The writer of the scale, or of an application of it, rates that scale on rating quality.
+  - **Pass:** Sound or better.
+  - **When:** On every change to a scale text.
 - review [kind=idea | scale=rating-quality | tier=2 | by=either]
-  - **Instruction**: A rater who did not write the scale rates it blind on rating quality.
-  - **Pass**: Sound or better.
-  - **When**: When an application is first used, and after each change to a scale text.
+  - **Instruction:** A rater who did not write the scale rates it blind on rating quality.
+  - **Pass:** Sound or better.
+  - **When:** When an application is first used, and after each change to a scale text.
 - tests [real=no | gate=all-pass | tier=3]
-  - **Instruction**: The foundation scales meet the standard, and the forecast combines, leaves out n/a and updates as tested.
-  - **Pass**: All pass.
-  - **When**: On every change to the scales.
+  - **Instruction:** The foundation scales meet the standard, and the forecast combines, leaves out n/a and updates as tested.
+  - **Pass:** All pass.
+  - **When:** On every change to the scales.
 - calibration [sample=full | real=yes | tier=final | by=either]
-  - **Instruction**: Recorded outcomes of rated approaches are compared with their forecasts, level by level.
-  - **Pass**: Each level's observed share lies within the 90% interval of its stated prior.
-  - **When**: Once twenty outcomes of rated approaches are recorded, and on each twenty after.
+  - **Instruction:** Recorded outcomes of rated approaches are compared with their forecasts, level by level.
+  - **Pass:** Each level's observed share lies within the 90% interval of its stated prior.
+  - **When:** Once twenty outcomes of rated approaches are recorded, and on each twenty after.
 
-**Expiration**: Per forecast, when its evidence or the intent's context changes; the calibration, when outcomes are added.
+**Expiration:** Per forecast, when its evidence or the intent's context changes; the calibration, when outcomes are added.
 
-**Solution ids**:
+**Solution ids:**
 - [approach-choice](#approach-choice) (Approach choice)
 
-**Measuring solution ids**:
+**Measuring solution ids:**
 - [measure-approach-choice](#measure-approach-choice) (Approach choice quality)
 
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Command**: text` to fill one): Command, Parent metric ids, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Command, Parent metric ids, Run policy ids.

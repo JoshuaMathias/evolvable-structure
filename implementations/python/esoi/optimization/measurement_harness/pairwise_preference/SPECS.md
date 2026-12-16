@@ -8,101 +8,120 @@
 
 ### pairwise-preference
 
-<!-- esoi-base: name=55f553ba description=2709a4d5 purpose=a2cc0f56 approach=d52fb821 out_of_scope=36fb1d7b measures_of_success=28ec114e milestones=eedd134b limitations=ee305b07 knowledge=543e0c65 parameters=4c42f50d inputs=a2d60cdf outputs=90328890 application_question=090ce9fe problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=06fa84db implementations=9a4f51e4 authoritative_metric_id=06fa84db delegates_to=e3b121c9 -->
+<!-- esoi-base: name=55f553ba approach=6675c37f purpose=13e5f290 description=ad30e376 out_of_scope=681b2444 measures_of_success=80f82362 milestones=ce29fc61 limitations=22dcf575 knowledge=543e0c65 parameters=447a3c44 inputs=688ec99f outputs=f9e55b8e application_question=a7237010 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=06fa84db implementations=9a4f51e4 authoritative_metric_id=06fa84db delegates_to=e3b121c9 -->
 
 > No implementation is selected yet.
 
-**Name**: Pairwise preference
+**Name:** Pairwise preference
 
-**Description**: Decides, for each case, which of two implementations' outputs a reader prefers when the outputs have no pass or fail, so a challenger can be set against the current implementation. Show the reader the two outputs for the same case once in each order, count a win for an implementation only when it is preferred in both orders, and otherwise record a tie.
+**Approach:** Prefer an output only when it wins in both presentation orders, so position cannot decide a case.
 
-**Purpose**: Decides, for each case, which of two implementations' outputs a reader prefers when the outputs have no pass or fail, so a challenger can be set against the current implementation.
+**Purpose:** Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
 
-**Approach**: Show the reader the two outputs for the same case once in each order, count a win for an implementation only when it is preferred in both orders, and otherwise record a tie.
+**Description:** A preference between two outputs is easily swayed by which one is shown first. This solution shows the reader the two outputs for the same case twice, once in each order. An implementation wins a case only if it is preferred both times. If the preference flips with the order or the reader has none, the case is a tie, so a win reflects the outputs and not their position. It works where outputs have no pass or fail and each case yields only a relative judgment, and it reports ties instead of hiding the reader's uncertainty.
 
-**Out of scope**: Whether a reader's preferences repeat, which Second reading measures.
+**Out of scope:** Judging whether either output is good enough on its own.
 
-**Measures of success**: How often the two orders give the same preference, and agreement between the reader and a person on a sample.
+**Measures of success:** How often the two orders give the same preference (Order agreement), how rarely the tie rule is needed, and the share of cases each implementation won (Win share).
 
-**Milestones**: 1. A first implementation runs on one metric's cases. No code exists yet.
+**Milestones:** 1. One metric's cases are run with both orders and the method is rated on the measurement-quality scale (validity, reliability and economy). Gap: no bar is decided by Weighing yet, so none is stated.
 
-**Limitations**: A preference between two outputs says nothing about whether either is good enough; the metric's pass rule says what a tie counts as.
+**Limitations:** A preference between two outputs says nothing about whether either is good enough. Position bias can remain inside one reader, and a tie discards the information in a weak preference.
 
-**Knowledge**:
+**Knowledge:**
 - The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-pairwise-preference-1 -->
 
-**Parameters**: The criterion of preference; the cases; and the reader, a person or a pinned model, with second reading on a sample.
+**Parameters:**
+- Criterion: What the reader is asked to prefer on, such as clarity or fit to the case.
+- Cases: The cases both implementations are run on.
+- Reader: Who prefers, a person or a pinned model (a model fixed to one version).
+- Repeat sample: The share of cases read again by a second reader, the delegate that checks whether preferences repeat.
 
-**Inputs**: Two implementations' outputs per case.
+**Inputs:**
+- Cases: The cases to judge.
+- Outputs: The outputs of the two implementations for each case.
 
-**Outputs**: Per case, a win for one implementation, a loss, or a tie; how often the two orders disagreed.
+**Outputs:**
+- Case preferences: Per case, a win, a loss or a tie for each implementation; a win needs it to be preferred in both orders of showing, otherwise the case is a tie.
+- Win share: The share of all cases, ties included, that the implementation won, from 0 to 1, higher is better; a tie is not a win.
+- Order agreement: 1 minus how often the two orders gave different preferences, from 0 to 1, higher is better.
 
-**Application question**: What should the reader prefer, and on which cases?
+**Application question:** Which criterion, which reader and which sample of cases should decide the preference?
 
-**Problem ids**:
+**Problem ids:**
 - [prob-measurements-untrusted](../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-**Ideal ids**:
+**Ideal ids:**
 - [ideal-trustworthy-evidence](../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
 - [ideal-faithful-measurement](../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
 
-**Metric ids**:
-- [metric-pairwise-preference](#metric-pairwise-preference)
+**Metric ids:**
+- [metric-pairwise-preference](#metric-for-pairwise-preference)
 
-**Implementations**:
+**Implementations:**
 - [both-orders](#pairwise-preferenceboth-orders) (Each pair read in both orders)
 
-**Authoritative metric id**: [metric-pairwise-preference](#metric-pairwise-preference)
+**Authoritative metric id:** [metric-pairwise-preference](#metric-for-pairwise-preference)
 
-**Delegates to**:
-- [second-reading](../../metric_refinement/measurement-quality/SPECS.md#second-reading) (Second reading)
+**Delegates to:**
+- [second-reading](../../metric_refinement/measurement-quality/second_reading/SPECS.md#second-reading) (Second reading)
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
 
 ## Implementations
 
 ### pairwise-preference:both-orders
 
-<!-- esoi-base: solution_id=e08f4705 name=55787d2e description=f9cc2ec4 advantages=67aed9cd disadvantages=744ed7c2 -->
+<!-- esoi-base: name=55787d2e description=f9cc2ec4 advantages=67aed9cd disadvantages=744ed7c2 solution_id=e08f4705 -->
 
-**Solution id**: [pairwise-preference](#pairwise-preference) (Pairwise preference)
+**Name:** Each pair read in both orders
 
-**Name**: Each pair read in both orders
+**Description:** Not yet built. A reader sees the two outputs for a case once in each order; an implementation wins the case only when it is preferred in both orders, and otherwise the case is a tie.
 
-**Description**: Not yet built. A reader sees the two outputs for a case once in each order; an implementation wins the case only when it is preferred in both orders, and otherwise the case is a tie.
+**Advantages:** Because a win needs both orders, the reader's preference for a position does not decide a case.
 
-**Advantages**: Because a win needs both orders, the reader's preference for a position does not decide a case.
+**Disadvantages:** Each case costs two readings, and a preference says nothing about whether either output is good enough.
 
-**Disadvantages**: Each case costs two readings, and a preference says nothing about whether either output is good enough.
+**Solution id:** [pairwise-preference](#pairwise-preference) (Pairwise preference)
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### metric-pairwise-preference
+### Metric for Pairwise preference
 
-<!-- esoi-base: record=c418932b cascading_conditionals=275d6f14 solution_ids=e08f4705 measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+<!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=e08f4705 measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
-**Record**: Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
+**Metric id:** metric-pairwise-preference · **Measures:** [pairwise-preference](#pairwise-preference)
 
-**Cascading conditionals**:
+> **Formula:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
+
+**Formula:**
+
+> **Measured by:**
+>
+> - **Measurement quality** ([measure-measurement-quality](../../metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+
+**Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
+
+**Cascading conditionals:**
 - self-rating [kind=idea | scale=measurement-quality | tier=1 | by=either]
-  - **Instruction**: The writer of the method rates it on the measurement-quality scale.
+  - **Instruction:** The writer of the method rates it on the measurement-quality scale.
 - review [kind=idea | scale=measurement-quality | tier=2 | by=either]
-  - **Instruction**: A rater who did not write the method rates it blind on the same scale.
+  - **Instruction:** A rater who did not write the method rates it blind on the same scale.
 
-**Solution ids**:
+**Solution ids:**
 - [pairwise-preference](#pairwise-preference) (Pairwise preference)
 
-**Measuring solution ids**:
-- [measure-measurement-quality](../../metric_refinement/measurement-quality/SPECS.md#measure-measurement-quality) (Measurement quality)
+**Measuring solution ids:**
+- [measure-measurement-quality](../../metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measurement quality)
 
-**Parent metric ids**:
-- [metric-measurement-quality](../../metric_refinement/measurement-quality/SPECS.md#metric-measurement-quality)
+**Parent metric ids:**
+- [metric-measurement-quality](../../metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-measure-rating)
 
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Expiration, Command, Run policy ids.

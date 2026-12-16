@@ -12,57 +12,93 @@ Three solutions build on one another. Contextual selection serves each use with 
 
 ## Diagram
 
-An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.
+Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.
 
 ```mermaid
 flowchart LR
-    s0["Assembly by interface<br/><i>assemble-by-name</i>"]
-    s1["Dependent verification<br/><i>consumer-check</i>"]
-    s2["Contextual selection<br/><i>implementation-selection</i>"]
-    s0 -->|"The assembled system: each solution's part with its needs met, the implementation chosen for it and the reason, unchangeable once built"| s1
+    s0["Assembly by interface<br/>(assemble-by-name)"]
+    s1["Dependent verification<br/>(consumer-check)"]
+    s2["Contextual selection<br/>(implementation-selection)"]
+    s0 -->|"The assembled system"| s1
     s2 -->|"The implementation that serves the use, and the choice that led to it"| s0
     s2 -->|"The implementation that serves the use, and the choice that led to it"| s1
 ```
-
-## One level below
-
-This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
-
-- [Assembly by interface](assemble_by_name/README.md) (solution with implementations): Compose any system from parts that depend only on each other's interfaces.
-- [Assembly soundness](assemble_by_name/README.md) (solution with implementations): Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet.
-- [Dependent verification](consumer_check/README.md) (solution with implementations): Show every system built on another's solutions whether its dependence on them is sound.
-- [Verification fidelity](consumer_check/README.md) (solution with implementations): Ensures what a system built on another's solutions is told about its dependence is true: nothing unsound passes unseen, and nothing sound is called unsound.
-- [Contextual selection](implementation_selection/README.md) (solution with implementations): Serve every use of a solution with the implementation decided as best for its context.
-- [Selection fidelity](implementation_selection/README.md) (solution with implementations): Ensures every use of a solution is served by the implementation decided for its context, and never silently by another.
-
-## Solutions at a glance
-
-| Solution | Handle | Entry call | Selected implementation | Metric |
-|---|---|---|---|---|
-| Assembly by interface: Declare each need as a solution's interface, fill every need with the implementation chosen for the context in the order the needs require, and refuse to start when a need or a requirement of the environment cannot be met. | `assemble-by-name` | `esoi.run("assemble-by-name", 'structure-check')` | Dependency-ordered assembler (`assembler`) | none yet |
-| Assembly soundness: See the metric's record and cascading conditionals. | `measure-assemble-by-name` | no entry declared | none selected | none yet |
-| Dependent verification: Verify from the dependent system's side that each point of dependence is known, meets the standard of the solution it serves and is current or knowingly held back, and judge each improvement offered by the dependent system's own metric. | `consumer-check` | `esoi.run("consumer-check", 'esoi')` | Declared list, verified by command (`consumer-command`) | none yet |
-| Verification fidelity: See the metric's record and cascading conditionals. | `measure-consumer-soundness` | no entry declared | none selected | none yet |
-| Contextual selection: Resolve each use of a solution to the most specific choice that applies to its context, default to the implementation the solution's metric selected, and refuse a choice that names no known implementation. | `implementation-selection` | `esoi.run("implementation-selection", 'structure-check')` | Declarations in code (`declarations`) | none yet |
-| Selection fidelity: See the metric's record and cascading conditionals. | `measure-resolution-correctness` | no entry declared | none selected | none yet |
 
 ## Problems and ideals
 
 **Problems**
 
-- Replaceability mistimed (`prob-swappable-needs-ceremony`): Making a part of a system replaceable costs effort before any alternative to it exists, so parts tend to be built fixed to the one way they were first carried out, and a later improvement can't reach those who depend on them.
-- Dependence unverified (`prob-embedding-soundness-unknown`): A system built on another's solutions cannot tell whether its use of them is still sound, or how far it has fallen behind their improvements.
-- Decision and use diverge (`prob-selection-default-kept-twice`): The decision of which implementation is best is made in one place and needed in every place the solution is used, so what is used can differ from what was decided.
+- **[Replaceability mistimed](SPECS.md#prob-swappable-needs-ceremony):** Making a part of a system replaceable costs effort before any alternative to it exists, so parts tend to be built fixed to the one way they were first carried out, and a later improvement can't reach those who depend on them.
+- **[Dependence unverified](consumer_check/SPECS.md#prob-embedding-soundness-unknown):** A system built on another's solutions cannot tell whether its use of them is still sound, or how far it has fallen behind their improvements.
+- **[Decision and use diverge](implementation_selection/SPECS.md#prob-selection-default-kept-twice):** The decision of which implementation is best is made in one place and needed in every place the solution is used, so what is used can differ from what was decided.
 
 **Ideals**
 
-- Sound dependence (`ideal-sound-integration`): A system is only as sound as its dependence on what it builds on. What is built on something sound inherits that soundness only where the dependence itself is known and proven.
+- **[Sound dependence](consumer_check/SPECS.md#ideal-sound-integration):** A system is only as sound as its dependence on what it builds on. What is built on something sound inherits that soundness only where the dependence itself is known and proven.
 
-## Metrics and their leaders
+## Solutions
 
-- Assembly soundness (`metric-assemble-by-name`): Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet.: leader `live_assembler`, 43 of 43 cases
-- Verification fidelity (`metric-consumer-soundness`): Ensures what a system built on another's solutions is told about its dependence is true: nothing unsound passes unseen, and nothing sound is called unsound.: leader `live_consumer_check`, 22 of 22 cases
-- Selection fidelity (`metric-resolution-correctness`): Ensures every use of a solution is served by the implementation decided for its context, and never silently by another.: leader `live_selector`, 32 of 32 cases
+### [Assembly by interface](assemble_by_name/README.md) (`assemble-by-name`)
+
+**Purpose:** Compose any system from parts that depend only on each other's interfaces.
+
+**Approach:** Declare each need as a solution's interface, fill every need with the implementation chosen for the context in the order the needs require, and refuse to start when a need or a requirement of the environment cannot be met.
+
+**Application question:** What should your system do, and what existing system, if any, does it build on?
+
+**Out of scope:** Choosing which implementation fills a need; this solution builds from choices made elsewhere. It's also not assurance that a part behaves as its interface promises, only that every need is met by a part chosen for it.
+
+- **Entry call:** `esoi.run("assemble-by-name", 'structure-check')`
+- **Selected implementation:** **[Dependency-ordered assembler](assemble_by_name/SPECS.md#assemble-by-nameassembler):** Each interface is declared once with the solution it stands for, and an implementation states a need by declaring that what it is given is of that interface. One assembler for each system reads the needs from the code and the defaults from the solutions' specifications in Intent registry, obtains the part for each need from Contextual selection, and builds the parts in the order their needs require, handing each its needs. The context it gives Contextual selection is only what the system states at start: its own choices, a pinned selection, and an environment's choice only where the system passes that environment on, so nothing outside what it was given can change what is assembled. It accepts only names the solution's specification lists and loads only code those specifications name from inside the system. A system built on another names it and holds only the choices that differ, each with a reason from its own specifications. What each chosen implementation requires of its environment is declared beside it and, as a step of assembling, is verified or installed on request for exactly the parts in use. A need can be marked to be built when it is first used and not at start. Any solution or intent is reached through its interface. **Uses:** [Contextual selection](implementation_selection/README.md), [Intent registry](../structure/intent_registry/README.md).
+- **Metric:** **[Real measurement](assemble_by_name/SPECS.md#metric-for-assembly-by-interface):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: assemblies of parts, each part declaring the needs it has, some with a need that cannot be met. Pass rule: an assembly passes when it builds every part with its needs met through interfaces, or is refused before anything runs with the unmet need named. Ensures: Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet. Limits: A need that a part uses without declaring is not seen, so a dependency that bypasses an interface is found only by reading the part. Whether a dependency is known to the solution depended on is not yet measured. Whether the implementation that fills a need behaves as its interface promises is outside the measurement. Constructed systems hold the hazards their authors thought of, so one nobody imagined is not seen until a real system meets it.
+
+### [Dependent verification](consumer_check/README.md) (`consumer-check`)
+
+**Purpose:** Show every system built on another's solutions whether its dependence on them is sound.
+
+**Approach:** Verify from the dependent system's side that each point of dependence is known, meets the standard of the solution it serves and is current or knowingly held back, and judge each improvement offered by the dependent system's own metric.
+
+**Application question:** What solutions does your system build on, and should being behind on them fail your checks or only tell you?
+
+**Out of scope:** Changing the dependent system; this solution makes its state evident and advises, and the dependent system's owner decides when to move. It's also not the measurement by which an improvement is judged; results are read where their owner keeps them.
+
+- **Entry call:** `esoi.run("consumer-check", 'esoi')`
+- **Selected implementation:** **[Declared list, verified by command](consumer_check/SPECS.md#consumer-checkconsumer-command):** The dependent system keeps one list of every point where it touches the solutions it builds on: which solution each serves, how it is chosen, which tests and metric cover it, and what is still missing. One command, run within the dependent system, verifies that list against the solutions as installed: each point names a solution that exists, each implementation the dependent system supplies for one of those solutions offers everything the solution's interface requires and has a current result on that solution's own cases, and how far the installed version of those solutions is behind their latest, counted in changes to the source, is reported. A second command compares what the system it builds on now selects with what the dependent system holds, reads the choices it inherits and the reason for each one it makes differently, ranks the newly selected implementation among the dependent system's results on its own metric, and advises taking it or keeping the difference. Nothing of the dependent system is sent anywhere. **Uses:** [Contextual selection](implementation_selection/README.md), [Assembly by interface](assemble_by_name/README.md), [Cascading comparison](../optimization/leaderboard/README.md), [Real measurement](../optimization/measurement_harness/README.md).
+- **Metric:** **[Real measurement](consumer_check/SPECS.md#metric-for-dependent-verification):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: dependent systems, built for the purpose and real ones, each with its points of dependence on another's solutions and the state of each, sound or unsound with what is wrong. Pass rule: a point passes when the implementation reports its state as it truly is; a point it never brings to light fails; the value is the share passed over all systems. Ensures: Ensures what a system built on another's solutions is told about its dependence is true: nothing unsound passes unseen, and nothing sound is called unsound. Limits: A point of dependence that neither the implementation nor an independent inspection brings to light is not counted. A true report that a part meets the cases of the solution it serves doesn't show that those cases represent what the dependent system's own users need. A constructed dependent system is simpler than a real one. Whether each improvement offered was judged rightly by the dependent system's own metric is not seen.
+
+### [Contextual selection](implementation_selection/README.md) (`implementation-selection`)
+
+**Purpose:** Serve every use of a solution with the implementation decided as best for its context.
+
+**Approach:** Resolve each use of a solution to the most specific choice that applies to its context, default to the implementation the solution's metric selected, and refuse a choice that names no known implementation.
+
+**Application question:** In what uses of your solution do you want a particular implementation instead of the default, and why?
+
+**Out of scope:** Deciding which implementation is best; this solution serves what was decided, whether by a metric or by an explicit choice for a context. It's also not a place for logic about alternatives: a use never branches on which implementation it receives.
+
+- **Entry call:** `esoi.run("implementation-selection", 'structure-check')`
+- **Selected implementation:** **[Declarations in code](implementation_selection/SPECS.md#implementation-selectiondeclarations):** Each alternative is declared beside its own code, and the interface is declared once with the solution it stands for; a use is a call to that interface. The implementation is composed of two parts. A table of each solution's implementations by name, kept as plain data that the declarations fill, turns a name into its implementation and reads nothing from its surroundings. An ordered set of layers gives the table the name for each use: a name given for the single use, a choice held for a scope of work, a setting of the environment, a setting of the deployment, and last the implementation selected in the solution's specification, read from Intent registry when the use happens. The chosen implementation is loaded only when first used, so what an unused alternative requires is never needed. A name the solution doesn't list is refused with the valid names. A name may carry settings for its implementation, and the same implementation with other settings is then one more alternative, chosen like any other. A system that must hold still pins the selections it runs with, each pin keeping the result from Cascading comparison that justified it, and a newer selection waits until its owner moves the pin. **Uses:** [Intent registry](../structure/intent_registry/README.md), [Cascading comparison](../optimization/leaderboard/README.md).
+- **Metric:** **[Real measurement](implementation_selection/SPECS.md#metric-for-contextual-selection):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+      - **Parameters:** Cases: uses of a solution in different contexts, each with the implementation decided for its context, and some contexts for which none can be. Pass rule: a use passes when it is served by the implementation decided for its context or, where none can be, is refused with the valid choices. Ensures: Ensures every use of a solution is served by the implementation decided for its context, and never silently by another. Limits: It confirms that what was decided is what served, not that the decision was good. A use that reaches an implementation without going through the solution's interface is not seen. A context that no case or observation covers is not seen. A choice for a context that has no reason, or has outlived its reason, counts as served as decided.
+
+## One level below
+
+This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
+
+- **[Assembly by interface](assemble_by_name/README.md)** (solution with implementations): Compose any system from parts that depend only on each other's interfaces.
+- **[Dependent verification](consumer_check/README.md)** (solution with implementations): Show every system built on another's solutions whether its dependence on them is sound.
+- **[Contextual selection](implementation_selection/README.md)** (solution with implementations): Serve every use of a solution with the implementation decided as best for its context.
 
 ## Where to go next
 
@@ -73,49 +109,5 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
 - Diagram page: [diagram.md](diagram.md)
-
----
-
-## The full specifications
-
-### Problems
-
-- Replaceability mistimed (`prob-swappable-needs-ceremony`): Making a part of a system replaceable costs effort before any alternative to it exists, so parts tend to be built fixed to the one way they were first carried out, and a later improvement can't reach those who depend on them.
-- Dependence unverified (`prob-embedding-soundness-unknown`): A system built on another's solutions cannot tell whether its use of them is still sound, or how far it has fallen behind their improvements.
-- Decision and use diverge (`prob-selection-default-kept-twice`): The decision of which implementation is best is made in one place and needed in every place the solution is used, so what is used can differ from what was decided.
-
-### Ideals
-
-- Sound dependence (`ideal-sound-integration`): A system is only as sound as its dependence on what it builds on. What is built on something sound inherits that soundness only where the dependence itself is known and proven.
-
-### Solutions
-
-| Solution | Handle | Selected | Metric |
-|---|---|---|---|
-| Assembly by interface: Declare each need as a solution's interface, fill every need with the implementation chosen for the context in the order the needs require, and refuse to start when a need or a requirement of the environment cannot be met. | `assemble-by-name` | Dependency-ordered assembler (`assembler`) | none yet |
-| Assembly soundness: See the metric's record and cascading conditionals. | `measure-assemble-by-name` | none selected | none yet |
-| Dependent verification: Verify from the dependent system's side that each point of dependence is known, meets the standard of the solution it serves and is current or knowingly held back, and judge each improvement offered by the dependent system's own metric. | `consumer-check` | Declared list, verified by command (`consumer-command`) | none yet |
-| Verification fidelity: See the metric's record and cascading conditionals. | `measure-consumer-soundness` | none selected | none yet |
-| Contextual selection: Resolve each use of a solution to the most specific choice that applies to its context, default to the implementation the solution's metric selected, and refuse a choice that names no known implementation. | `implementation-selection` | Declarations in code (`declarations`) | none yet |
-| Selection fidelity: See the metric's record and cascading conditionals. | `measure-resolution-correctness` | none selected | none yet |
-
-### Implementations
-
-| Implementation | Handle | Where | Sub-intent |
-|---|---|---|---|
-| Dependency-ordered assembler | `assemble-by-name:assembler` | [implementations/python/esoi/runtime/assemble_by_name/interface.py::AssemblerByName](assemble_by_name/interface.py) |  |
-| Established dependency container | `assemble-by-name:injection-container` |  |  |
-| Declared list, verified by command | `consumer-check:consumer-command` | [implementations/python/esoi/runtime/consumer_check/interface.py::ConsumerCommand](consumer_check/interface.py) |  |
-| Shipped cases run as tests | `consumer-check:contract-test-plugin` |  |  |
-| Declarations in code | `implementation-selection:declarations` | [implementations/python/esoi/runtime/implementation_selection/interface.py::Declarations](implementation_selection/interface.py) |  |
-| Installed plugins | `implementation-selection:entry-point-plugins` |  |  |
-| Defaults per context | `implementation-selection:metric-per-context` |  |  |
-
-### Metrics
-
-- Assembly soundness (`metric-assemble-by-name`): Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet.; `esoi run assemble_by_name --impl live_assembler`
-- Verification fidelity (`metric-consumer-soundness`): Ensures what a system built on another's solutions is told about its dependence is true: nothing unsound passes unseen, and nothing sound is called unsound.; `esoi run check_a_consumer --impl live_consumer_check`
-- Selection fidelity (`metric-resolution-correctness`): Ensures every use of a solution is served by the implementation decided for its context, and never silently by another.; `esoi run select_an_implementation --impl live_selector`
-
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

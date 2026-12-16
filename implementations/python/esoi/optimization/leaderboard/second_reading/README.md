@@ -8,7 +8,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimizati
 
 ## Where to go next
 
-- Owning intent: [Measurement quality](../../metric_refinement/measurement-quality/README.md)
+- Owning intent: [Measurement quality](../../metric_refinement/measurement-quality/second_reading/README.md)
 - Repository: [top README](../../../../../../README.md)
 
 *Generated from the specifications of the intents that own these arms by `esoi readmes`. Edit those specifications, not this page.*

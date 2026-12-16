@@ -2,18 +2,21 @@ These are ESOI specifications rendered as a diagram (evolvable structure that op
 
 # Solution diagram: Measurement quality
 
-Measure rating holds every measure to the vision, and is the intent's authoritative metric; Measure rating makes its result a probability in the statistical sense, with its uncertainty, through the sub-intent Calibrated likelihood. Measure rating rates a measure on levels that Rating scales make a stated degree of that likelihood a rater can check. Rating scales check that two raters reach the same level through Second reading. Measure rating counts how far a rating repeats by asking Second reading whether another reader agrees. Rating scales let one measure serve every intent where a solution plays the same role by calling Metric application, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way. Whether a measure splits is decided only when a role shows a different definition of best.
+Measure rating holds every measure to the vision, and is the intent's authoritative metric; Measure rating makes its result a probability in the statistical sense, with its uncertainty, through the sub-intent Calibrated likelihood. Measure rating rates a measure on levels that Rating scales make a stated degree of that likelihood a rater can check. Rating scales check that two raters reach the same level through the Second reading; Measure rating also puts its own rating to the Second reading, to count how far that rating repeats. Rating scales let one measure serve every intent where a solution plays the same role by calling Metric application, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way. Whether a measure splits is decided only when a role shows a different definition of best. Measurement philosophy decides how strongly each of a solution's measures counts and how certain each stage of its cascade must be, by taking the evidence standard that Epistemology decides from the owner's four values. Weighing takes the priorities that Measurement philosophy decides and turns them into the weights, level meanings and pass bars of metrics. Contextual knowledge stores each knowledge row together with the perspective and context in which it holds.
 
-An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.
+Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.
 
 ```mermaid
 flowchart LR
-    s0["Measure rating<br/><i>measure-rating</i>"]
-    s1["Rating scales<br/><i>rating-scales</i>"]
-    s2["Metric application<br/><i>metric-application</i>"]
-    s3["Second reading<br/><i>second-reading</i>"]
-    s1 -->|"Form problems from the check; a rating-quality rating"| s0
-    s2 -->|"A scale that rates on the measure's values with the application's meanings"| s1
-    s3 -->|"The disagreement rate with its interval, valid at every look when sequential stopping is used; the cases they disagreed on"| s0
-    s3 -->|"The disagreement rate with its interval, valid at every look when sequential stopping is used; the cases they disagreed on"| s1
+    s0["epistemology"]
+    s1["Measure rating<br/>(measure-rating)"]
+    s2["Measurement philosophy<br/>(measurement-philosophy)"]
+    s3["Metric application<br/>(metric-application)"]
+    s4["Rating scales<br/>(rating-scales)"]
+    s5["Second reading<br/>(second-reading)"]
+    s0 -->|"Data bound, Comparison, Confidence, Error spent per look, Switching tier, Finest difference, Pass certainty, Perspectives, Context, Share reasons, Bias offsets"| s2
+    s3 -->|"A scale that rates on the measure's values with the application's meanings"| s4
+    s4 -->|"Form problems, Rating quality"| s1
+    s5 -->|"Agreement, Agreement range, Disagreed cases, Kappa, Kappa range"| s1
+    s5 -->|"Agreement, Agreement range, Disagreed cases, Kappa, Kappa range"| s4
 ```

@@ -8,199 +8,254 @@
 
 ### weighing-metric-parts
 
-<!-- esoi-base: name=8fa8fa5c description=63813705 purpose=b054be04 approach=2cef1d0d out_of_scope=0a4fab89 measures_of_success=016fa754 milestones=cbd775b5 limitations=7bdc81ce knowledge=f62280cf parameters=e73d9f91 inputs=290da76c outputs=53d2e3c3 effects=68f674b0 usage_notes=9eaad5f9 application_question=548a149b problem_ids=afa12281 ideal_ids=f7567552 metric_ids=442ecabc interface_name=8fa8fa5c implementations=70a5954a selected=3419d588 authoritative_metric_id=442ecabc delegates_to=554efb0d milestones_sentence=bc15729d -->
+<!-- esoi-base: name=8fa8fa5c approach=598c85cc purpose=930f803a description=6d08f091 out_of_scope=de15c7b7 measures_of_success=197caf5a milestones=0f1c610d limitations=30757c62 knowledge=1feccd81 parameters=485838a1 inputs=b6ffb504 outputs=c8c6db96 effects=e09d067a usage_notes=ed022f11 application_question=ff6b4f89 problem_ids=62237ad3 ideal_ids=b291b8f0 metric_ids=442ecabc interface_name=8fa8fa5c implementations=b530d4e6 selected=277a283f authoritative_metric_id=442ecabc delegates_to=554efb0d milestones_sentence=184eef03 -->
 
-> Chosen now: [Owner comparisons turned into weights](#weighing-metric-partsstated-priorities) (it is the one selected).
+> Chosen now: [Priorities to weights](#weighing-metric-partspriorities-to-weights) (it is the one selected).
 
-**Name**: Weighing
+**Name:** Weighing
 
-**Description**: Fixes what each part of a solution's metric is worth against the others, so the one number the metric reports expresses what its intent owner values and not a figure chosen without reasons. The parts are accuracy, cost and time, or any parts the metric names. The weights come from the solution's own ideals and purpose, through what its owner states, what its ideals say each part serves, or what recorded results show about a real outcome, and each result says how it was decided.
+**Approach:** Decide each value from the evidence its metric names (the solution's priorities, the owner's pairwise comparisons or recorded outcomes) and from the evidence standard, and keep no weight, step or bar without a recorded reason.
 
-**Purpose**: Decides how a solution's metric parts (accuracy, cost, time, or any named parts) are weighted into one score, from the solution's own ideals and purpose, and records why.
+**Purpose:** Give every value between 0 and 1 in a metric a meaning and a source.
 
-**Approach**: Take the owner's stated priorities, the ideals each part serves, or recorded results against a real outcome; derive weights that sum to 1 by a standard method; keep them with a source that says how they were decided; and refuse, naming the reason, when the evidence is too little to decide.
+**Description:** Decides the values that a metric or rating scale otherwise sets by hand. For a rating scale: how many levels, the step between them and the likelihood each level stands for. For the outputs a metric combines: a weight from -1 to 1 on a tree of named nodes, each group stating what it represents, and a cost counting against the metric. For a result: the pass bar, where it passes. For each output: how it is brought to 0 to 1 with 1 higher (its direction, bounds and budget). Weights come from the solution's priorities, or from the owner's pairwise comparisons or from recorded outcomes, whichever the metric that measures this solution prefers. With no reason to rate one option above another, options get equal shares, split again equally inside each share. Level meanings and the pass bar follow from what the evidence standard supports (how much data is enough, how sure a comparison must be). Normalization follows from the bounds each output names. It is not bound by the few fixed values a scale shows people, which exist so that ratings read alike across scales. The reason for each value is recorded once, in the project's weights record, and no metric or scale restates it. When its evidence decides nothing, it decides nothing and says why. Where the evidence for a value does not exist yet, the value stays a recorded gap.
 
-**Out of scope**: What each part measures and its budget per case, which Real measurement and the metric's owner set; and whether a score built from the weights picks the better implementation, which the solution's own metric shows.
+**Out of scope:** Whether a metric built from these values picks the better implementation.
 
-**Measures of success**: How closely the weights reproduce the order in which the owner values the parts, on cases whose order the owner has stated, and whether the owner's own comparisons agree with each other.
+**Measures of success:** The weights reproduce what the owner values the parts at, tested on the owner's past corrections of a weight (metric-weighing, from the thirty-corrections tier). Every weight, level step and pass bar of every scale and metric has a source in the weights record and none is written elsewhere as a bare number. An owner's own pairwise comparisons agree with each other. It refuses when its evidence decides nothing.
 
-**Milestones**:
+**Milestones:**
 - no-default-weights [met=2026-12-16]
-  - **Sentence**: A metric table with no weights is refused with a message that names weighing-metric-parts, and balance.py holds no default weights.
+  - **Sentence:** A metric table with no weights is refused with a message that names weighing-metric-parts, and balance.py holds no default weights.
+- owner-weight-corrections
+  - **Sentence:** The labelled fixture holds every weight the owner corrected, each as a case: the parts, what was decided, what the owner chose and why. So far there is one stated correction (2026-12-16), which gives a principle and no figure, so no case with a figure. Thirty cases are needed to run the thirty-corrections tier of metric-weighing.
+- area-weights-justified
+  - **Sentence:** The area weights of the specification-quality scale stay 0.5 precision, 0.25 efficiency and 0.25 clarity, with this source: ESOI aims at pragmatic understanding, and for that precision matters most, so precision is set against efficiency and clarity together (0.5 each). Efficiency and clarity split their half equally because nothing favours either (nested indifference). The nodes mean: Precision, what the specification states; the group of Efficiency and Clarity, revising what precision states so it reaches the reader (the owner's word "revising", to confirm); Efficiency and Clarity inside that group. An AI first decided these weights and the owner agreed. Gap: metric-weighing at the hundred-decisions tier should test whether specifications that fail on precision cause more downstream failures than ones that fail on efficiency or clarity. That evidence is not yet recorded. Every other rating scale takes its area weights from the same treatment.
+- pass-bar-justified
+  - **Sentence:** The pass bar of 0.75 (Sound) on the specification-quality scale and on every other rating scale is replaced by what this solution decides from the evidence standard's certainty to pass, which may differ. Today it is the owner's intuition. The evidence that would decide it is how often results passed at each bar are later confirmed by the owner or by observed outcomes. That evidence is not yet recorded.
+- level-steps-justified
+  - **Sentence:** The five levels in steps of 0.25 on the specification-quality scale and on every other rating scale are replaced by what this solution decides from the finest difference between results that the evidence standard supports, which may differ. Today they are the owner's intuition. The evidence that would decide them is agreement between raters on the same real items for each number of levels. That evidence is not yet recorded.
+- priorities-to-weights-built
+  - **Sentence:** Priorities to weights reads the priorities of Measurement philosophy and returns weights with their reason. One metric with several parts carries weights that came from it, not from a number chosen by hand.
 - arms-compared-on-owner-cases
-  - **Sentence**: The three implementations are measured on the owner's labelled comparisons, and the one with the highest result is selected by `esoi select`, not by hand.
+  - **Sentence:** The three implementations (priorities to weights, stated pairwise priorities and outcome-fitted) are measured on the owner's labelled comparisons with metric-weighing, and `esoi select` picks the one with the highest result, not a person.
+- one-weights-record
+  - **Sentence:** Weighing writes one weights record for the project. It holds every weight, level meaning, pass bar and normalization with its reason, and no metric or scale restates one.
+- no-bare-numbers
+  - **Sentence:** No rating scale, metric or specification writes a weight, a step count or a bar as a bare number without a recorded source from this solution, and a check lists every one that does.
 - real-solution-weights
-  - **Sentence**: For one real solution, weights decided by this solution are written into its metric table with their source, and its intent owner confirms they express what the solution is worth.
+  - **Sentence:** For one real solution, weights decided by this solution are written into its weights record with their reason, and its intent owner confirms they express what the solution is worth.
 
-**Limitations**: The weights are only as good as the evidence given: an owner who states priorities carelessly, ideals that are few or uneven, or recorded results that follow another outcome give weights that look exact and are not; the source says which of these produced them.
+**Limitations:** The values are only as good as the evidence given: priorities decided from thin ideals, careless comparisons by an owner, or recorded results that follow another outcome give weights that look exact and are not. A level step or a bar can be no finer or surer than the evidence standard supports, so without that evidence the value stays a recorded gap.
 
-**Knowledge**:
+**Knowledge:**
 - The weights of a metric's parts express the measurement philosophy applied to the particular solution, and ESOI can provide a measurement solution for deciding them; no weights are assumed. *(lesson; person:the owner, 2026-12-16: "Metric balance weights are intended to represent the measurement philosophy applied to the particular solution, esoi can provide a measurement solution for deciding weights of a solution's metrics.")* [perspective: the owner, as ESOI's author] <!-- k-weighing-metric-parts-1 -->
 - Weights can be derived from pairwise comparisons by the geometric mean of each row of the comparison matrix, and the comparisons' agreement with each other is measured by the geometric consistency index, with limits of 0.31 for three parts, 0.35 for four and 0.37 for more. *(theory; Crawford and Williams, A note on the analysis of subjective judgment matrices, Journal of Mathematical Psychology, 1985; Aguaron and Moreno-Jimenez, The geometric consistency index, European Journal of Operational Research, 2003)* <!-- k-weighing-metric-parts-2 -->
 - When only a rank is stated, the average of all weight sets that keep that order is the rank-order centroid; and weights fitted to an outcome with no negative weight come from non-negative least squares. *(theory; Barron and Barrett, Decision quality using ranked attribute weights, Management Science, 1996; Lawson and Hanson, Solving Least Squares Problems, 1974)* <!-- k-weighing-metric-parts-3 -->
+- A metric's Formula is a weighted sum of the outputs of the solutions it uses, always from 0 to 1 with 1 higher, and a weight with a minus sign marks a negative impact, so the weights of a metric are signed and its positive weights sum to 1. *(assumption; person:Joshua, SKILL.md, the metric's Formula field: "Format for a weighted sum ... with '-' directly in front of weight if it's intended to have negative impact.")* [perspective: Joshua, as ESOI's author] <!-- k-weighing-metric-parts-4 -->
+- ESOI provides a weighing measuring solution which standardizes what values within 0 and 1 represent, which the ratings and the formula of a metric are expected to follow, so each weight is kept with its reason in one place. *(assumption; person:Joshua, SKILL.md, the metric's Formula field, note: "ESOI provides a weighing measuring solution which standardizes what values within 0 and 1 represent, which ratings and the formula are expected to follow.")* [perspective: Joshua, as ESOI's author] <!-- k-weighing-metric-parts-5 -->
+- Every value between 0 and 1 in a rating or a metric needs a stated meaning: a level states a degree of likelihood a rater can check, and a weight, a step count and a pass bar are decisions with reasons and not bare numbers. *(assumption; person:Joshua, SKILL.md, tier 1: "the meaning of every rating value must be specified".)* [perspective: Joshua, as ESOI's author] <!-- k-weighing-metric-parts-6 -->
+- The pass bar of 0.75 and the five levels in steps of 0.25 of the specification-quality scale came from the owner's intuition and are awaiting a justification decided by Weighing, so the justified values may differ and then replace these; an AI first decided the area weights of 0.5, 0.25 and 0.25 and the owner agreed. *(assumption; person:the owner, 2026-12-16 (relayed): the bar and steps came from the owner's intuition and need a justification from Weighing, decided by Epistemology, which does not have to match them; the area weights were first decided by an AI and the owner agreed.)* [perspective: the owner's intuition] <!-- k-weighing-metric-parts-7 -->
+- Rating values should be the same across scales and easy to understand, which is why a few fixed values are shown, while Weighing itself is not limited by usability and may decide in more detail than those fixed values. *(assumption; person:the owner, 2026-12-16 (relayed): rating values are ideally the same across scales and easy to understand; that usability need explains the few fixed values; Weighing may go into more detail.)* [perspective: the owner, as ESOI's author] <!-- k-weighing-metric-parts-8 -->
+- The owner prioritizes accuracy when writing, which fits precision standing as a group of its own against efficiency and clarity; this is the owner's perspective and not evidence that precision failures cause more downstream failures. *(perspective; person:the owner, 2026-12-16 (relayed): the owner prioritizes accuracy when writing; for pragmatism precision matters most.)* [perspective: owner] <!-- k-weighing-metric-parts-9 -->
+- Every grouping in a weighting states what the group represents: for specification quality, Precision is what the specification states and the group of Efficiency and Clarity is revising what precision states so it reaches the reader; the word revising is the owner's and is flagged for the owner to confirm. *(perspective; person:the owner, 2026-12-16 (relayed): any grouping must be explicit about what the group represents; Precision is what the specification states; Efficiency and Clarity together are revising what precision states so it reaches the reader.)* [perspective: owner] <!-- k-weighing-metric-parts-10 -->
 
-**Parameters**: The solution's parts and what the evidence for each implementation is: the owner's pairwise comparisons or rank of the parts; which of the solution's ideals each part serves; or recorded results with the real outcome observed for each.
+**Parameters:**
+- Method: How the weights are decided: from the solution's priorities, from the owner's pairwise comparisons, or from recorded outcomes. The metric that measures this solution chooses one.
+- Values: Which values are decided: the level meanings of a scale, the weights of parts, the pass bar, or the normalization of an output; all four by default.
 
-**Inputs**: The named parts of a solution's metric and the evidence for them.
+**Inputs:**
+- Solution: The solution the metric measures.
+- Outputs used: The names of the outputs the metric combines.
+- Scale: The rating scale whose level meanings and pass bar are decided, if any.
+- Areas: The names of the areas of that scale, if any.
+- Priorities: Taken from Measurement philosophy, not asked.
+- Evidence: For stated pairwise priorities, the owner's comparisons of the parts in pairs; for the outcome-fitted weights, recorded results with the real outcome observed for each. Not asked when the weights come from priorities.
 
-**Outputs**: The weights, summing to 1, with a source that says how they were decided; the consistency of the owner's comparisons, the ideals counted for each part, or the interval of each fitted weight; or the named reason no weights were decided.
+**Outputs:**
+- Level meanings: For a rating scale, the number of levels, the step between them and the likelihood each level stands for, so that the scale takes its level meanings from here.
+- Weights: A tree of named nodes, each with a stated meaning and a weight from -1 to 1; the positive weights among siblings sum to 1, and a group with no stated meaning is invalid.
+- Pass bar: The value from 0 to 1 at which a result passes, with the certainty it stands for.
+- Normalization: How an output is brought to 0 to 1 with 1 higher: its direction and the bounds or range it is divided by.
+- Reason: How each value was decided and when, kept once in the project's weights record (for stated pairwise priorities the consistency of the owner's comparisons, for the outcome-fitted weights the 95 percent interval of each).
+- Refusal: The named reason that no value was decided, when the evidence decides nothing.
 
-**Effects**: Changes nothing: the caller writes the weights and their source into the metric's table.
+**Effects:** Writes the weights record. Refuses, naming the reason, when its evidence decides nothing.
 
-**Usage notes**: `esoi.run('weighing-metric-parts', parts=[...], evidence={...}, using='stated-priorities')` returns the weights and their source; write both into the metric's `[balance.<component>]` table (`weights` and `source`). `balance.settings` refuses a table with no weights and names this solution.
+**Usage notes:** Rating scales and metrics call it for their level meanings, weights, pass bar and normalization instead of writing a number.
 
-**Application question**: What do the solution's ideals say the parts are worth relative to each other?
+**Application question:** Does this metric write a level, a weight, a pass bar or a normalization without a recorded reason?
 
-**Problem ids**:
+**Problem ids:**
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-priorities-invented-per-metric](../../metric_refinement/measurement-quality/SPECS.md#prob-priorities-invented-per-metric) (Measure priorities invented)
+- [prob-level-meaning-misfits](../../metric_refinement/measurement-quality/SPECS.md#prob-level-meaning-misfits) (Level meaning misfits)
 
-**Ideal ids**:
+**Ideal ids:**
 - [ideal-faithful-measurement](../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
 - [ideal-trustworthy-evidence](../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-role-reflected](../../metric_refinement/measurement-quality/SPECS.md#ideal-role-reflected) (Role reflected)
+- [ideal-checkable-levels](../../metric_refinement/measurement-quality/SPECS.md#ideal-checkable-levels) (Checkable levels)
 
-**Metric ids**:
-- [metric-weighing](#metric-weighing)
+**Metric ids:**
+- [metric-weighing](#metric-for-weighing)
 
-**Interface name**: Weighing
+**Interface name:** Weighing
 
-**Implementations**:
-- [stated-priorities](#weighing-metric-partsstated-priorities) (Owner comparisons turned into weights)
-- [ideal-derived](#weighing-metric-partsideal-derived) (Ideals served per part)
-- [outcome-fitted](#weighing-metric-partsoutcome-fitted) (Weights fitted to a real outcome)
+**Implementations:**
+- [priorities-to-weights](#weighing-metric-partspriorities-to-weights) (Priorities to weights)
+- [stated-priorities](#weighing-metric-partsstated-priorities) (Stated pairwise priorities)
+- [outcome-fitted](#weighing-metric-partsoutcome-fitted) (Outcome-fitted)
 
-**Selected**: [stated-priorities](#weighing-metric-partsstated-priorities) (Owner comparisons turned into weights)
+**Selected:** [priorities-to-weights](#weighing-metric-partspriorities-to-weights) (Priorities to weights)
 
-**Authoritative metric id**: [metric-weighing](#metric-weighing)
+**Authoritative metric id:** [metric-weighing](#metric-for-weighing)
 
-**Delegates to**:
+**Delegates to:**
 - [measurement-harness](../SPECS.md#measurement-harness) (Real measurement)
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
-
-### measure-weighing-fidelity
-
-<!-- esoi-base: name=5a34a4ac description=e0d6e783 purpose=494a8af1 approach=256dd452 measures_of_success=1880d7ef milestones=627dbffa limitations=0d7be71e application_question=679ae84d milestones_sentence=761ec80a -->
-
-> No implementation is selected yet.
-
-**Name**: Weighing fidelity
-
-**Description**: Carries out metric-weighing for weighing-metric-parts.
-
-**Purpose**: Ensures the weights an implementation decides put the parts in the order the solution's owner values them, and that it decides none when its evidence decides nothing.
-
-**Approach**: See the metric's record and cascading conditionals.
-
-**Measures of success**: metric-weighing is recorded for every implementation of weighing-metric-parts.
-
-**Milestones**:
-- carries-out-metric
-  - **Sentence**: metric-weighing is carried out and its result recorded.
-
-**Limitations**: The cases are the order an owner states for imagined solutions, so a result shows an implementation recovers a stated order and not that an owner's stated order is right for their solution.
-
-**Application question**: What do you measure, and what counts as success?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
-
-> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
 
 ## Implementations
 
 ### weighing-metric-parts:stated-priorities
 
-<!-- esoi-base: solution_id=c5671614 name=d4420f1e description=a88474c4 advantages=813b9bbe disadvantages=9a345a62 artifacts=b37dba00 -->
+<!-- esoi-base: name=f0ae536e description=169e8c99 advantages=3b73cf24 disadvantages=ec745561 artifacts=b37dba00 solution_id=c5671614 -->
 
-**Solution id**: [weighing-metric-parts](#weighing-metric-parts) (Weighing)
+**Name:** Stated pairwise priorities
 
-**Name**: Owner comparisons turned into weights
+**Description:** The owner states how many times more one part is worth than another for each pair of parts, or ranks the parts. The weights are the geometric mean of each part's row of those comparisons, normalized to sum to 1 (a rank gives the rank-order centroid). The geometric consistency index measures whether the comparisons agree with each other. Comparisons beyond its limit (0.31 for three parts, 0.35 for four and 0.37 for more) are refused, naming the pair that disagrees most. The owner's statement replaces any priorities taken from elsewhere. The level meanings, the pass bar and the normalization are then decided from these weights.
 
-**Description**: The owner states how many times more one part is worth than another for each pair of parts, or ranks the parts. The weights are the geometric mean of each part's row of those comparisons, normalized to sum to 1 (a rank gives the rank-order centroid). The geometric consistency index says whether the comparisons agree with each other, and comparisons beyond the limit for that number of parts are refused with the pair that disagrees most.
+**Advantages:** A contradiction in the owner's comparisons is caught before it becomes a weight. No recorded results are needed, because the weights come from the owner's statement alone.
 
-**Advantages**: It states the owner's own philosophy directly and needs no recorded results; a contradiction in what the owner says is found and named before it becomes a weight.
+**Disadvantages:** A person must answer, and the weights are only as considered as the owner's comparisons (a rank alone says less than pairs do).
 
-**Disadvantages**: It is only as considered as what the owner states, and a rank alone says less than comparisons do.
-
-**Artifacts**:
+**Artifacts:**
 - [implementations/python/esoi/optimization/measurement_harness/weighing/interface.py::StatedPriorities](interface.py)
 - [implementations/python/esoi/optimization/measurement_harness/weighing/stated_priorities.py::weigh](stated_priorities.py)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+**Solution id:** [weighing-metric-parts](#weighing-metric-parts) (Weighing)
 
-### weighing-metric-parts:ideal-derived
-
-<!-- esoi-base: solution_id=c5671614 name=19a9d9d9 description=528702c3 advantages=67013add disadvantages=cc5ccf42 artifacts=0242cd2e -->
-
-**Solution id**: [weighing-metric-parts](#weighing-metric-parts) (Weighing)
-
-**Name**: Ideals served per part
-
-**Description**: Each part is linked to the ideals of the solution that it serves, taken from the ideals recorded for the solution. A part's weight is the number of ideals it serves over the total of those numbers, and the numbers are shown. A part that serves no ideal gets no weight.
-
-**Advantages**: It follows from the solution's own recorded ideals, so the weights change when the ideals do, and it needs neither recorded results nor a fresh statement from the owner.
-
-**Disadvantages**: It counts ideals as equally important, and parts serving the same number of ideals get the same weight.
-
-**Artifacts**:
-- [implementations/python/esoi/optimization/measurement_harness/weighing/interface.py::IdealDerived](interface.py)
-- [implementations/python/esoi/optimization/measurement_harness/weighing/ideal_derived.py::weigh](ideal_derived.py)
-
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
 ### weighing-metric-parts:outcome-fitted
 
-<!-- esoi-base: solution_id=c5671614 name=9de6a18e description=a9e296ea advantages=82c38558 disadvantages=3542afa5 artifacts=2fb7b0ec -->
+<!-- esoi-base: name=bea032ca description=f007591c advantages=44ec22a3 disadvantages=338187e8 artifacts=2fb7b0ec solution_id=c5671614 -->
 
-**Solution id**: [weighing-metric-parts](#weighing-metric-parts) (Weighing)
+**Name:** Outcome-fitted
 
-**Name**: Weights fitted to a real outcome
+**Description:** Recorded results, each with the score of every part and the outcome observed for it in real use (a value from 0 to 1), are fitted by non-negative least squares, and the weights are the fitted values normalized to sum to 1. Each weight has a 95 percent interval from resampling the rows with a fixed seed. With no more rows than parts, or an outcome that moves with no part, it refuses with that reason. The level meanings, the pass bar and the normalization are decided from the fitted weights as for every implementation.
 
-**Description**: Recorded results, each with the score of every part and the outcome observed for it in real use, are fitted by non-negative least squares, and the weights are the fitted values normalized to sum to 1. Each weight has a 95 percent interval from resampling the rows with a fixed seed. With no more rows than parts, or an outcome that moves with no part, it refuses with that reason.
+**Advantages:** It lets what happened in real use decide, so the weights follow the outcome people actually produced and each carries its interval.
 
-**Advantages**: It lets what happened in real use decide, so weights express what people proved to value, with the uncertainty shown.
+**Disadvantages:** It needs a real outcome recorded for many results (more rows than parts, and enough for a stable interval), and the outcome may follow something other than what the owner values.
 
-**Disadvantages**: It needs a real outcome recorded for many results, and the outcome may follow something other than what the owner values.
-
-**Artifacts**:
+**Artifacts:**
 - [implementations/python/esoi/optimization/measurement_harness/weighing/interface.py::OutcomeFitted](interface.py)
 - [implementations/python/esoi/optimization/measurement_harness/weighing/outcome_fitted.py::weigh](outcome_fitted.py)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+**Solution id:** [weighing-metric-parts](#weighing-metric-parts) (Weighing)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+
+### weighing-metric-parts:priorities-to-weights
+
+<!-- esoi-base: name=90904c91 description=c557c005 advantages=9095da9d disadvantages=90000b92 solution_id=c5671614 uses_solution_ids=f7a8c37e -->
+
+**Name:** Priorities to weights
+
+**Description:** Turns the priorities of the solution into weights in proportion to their strength, the positive weights summing to 1 and a cost taking a negative weight, and writes each weight's reason, which is its priority's own, once in the weights record. It takes the level meanings and the pass bar from what the evidence standard supports (the finest difference between results and the certainty a result needs to pass) and normalizes each output by the bounds that output names. Nothing is asked of the owner.
+
+**Advantages:** It needs no person and gives the same answer for the same priorities, so every metric's weights are decided the same way, and each carries the reason of its priority.
+
+**Disadvantages:** Its weights are no more accurate than the priorities it reads, and weights in proportion to priorities cannot express a measure that is worth more than its share of the ideals.
+
+**Solution id:** [weighing-metric-parts](#weighing-metric-parts) (Weighing)
+
+**Uses solution ids:**
+- [measurement-philosophy](../../metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#measurement-philosophy) (Measurement philosophy)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ## Metrics
 
-### metric-weighing
+### Metric for Weighing
 
-<!-- esoi-base: record=e2ee0790 cascading_conditionals=44430ddd expiration=d10170d1 solution_ids=c5671614 measuring_solution_ids=22929036 command=6eac4df8 parent_metric_ids=c6bc4732 run_policy_ids=a8083038 cascading_conditionals_instruction=7135babd cascading_conditionals_pass=f076262a cascading_conditionals_when=b9b393e8 -->
+<!-- esoi-base: purpose=ab3d3501 cascading_conditionals=4bb71f71 formula=702936b7 expiration=58ce3a39 solution_ids=c5671614 measuring_solution_ids=cd4c6f6b parameters=7949f760 command=c497803d parent_metric_ids=f738990d run_policy_ids=a8083038 cascading_conditionals_instruction=4ef70de3 cascading_conditionals_pass=836c2752 cascading_conditionals_when=dc578192 -->
 
-**Record**: The share of stated owner comparisons of parts (this part is worth more than that one) that an implementation's weights reproduce, over cases whose order the owner has stated, where every case with evidence that decides nothing is passed only by refusing; and, for stated priorities, whether the owner's own comparisons agree with each other (the geometric consistency index within its limit for that number of parts).
+**Metric id:** metric-weighing · **Measures:** [weighing-metric-parts](#weighing-metric-parts)
 
-**Cascading conditionals**:
+**Formula:** [(measurement-harness.Passed share, 1)]
+
+> **Measured by:**
+>
+> - **Real measurement** ([measurement-harness](../SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Labelled-answer check** ([labelled-answer-check](../labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+
+**Purpose:** The formula uses the Passed share output of measurement-harness (Real measurement), from 0 to 1 with 1 higher: the share of decisions where the implementation's answer is the owner's choice.
+
+**Cascading conditionals:**
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction**: The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
-  - **Pass**: Every answer is Sound or Full.
-  - **When**: Before an implementation is built.
-- cases [sample=full | real=no | gate=all-pass | tier=2]
-  - **Instruction**: Cases made for the metric, each the order in which an owner values the parts with the evidence that order leaves in each form (comparisons, ideals served, recorded results against an outcome), are measured at no cost, with cases whose evidence decides nothing, which are passed only by refusing.
-  - **Pass**: All pass.
-  - **When**: After the idea tier passes, and each time the implementation or the cases change.
+  - **Instruction:** The implementation's specification is rated on the default first-tier questions from the intent owner's perspective.
+  - **Pass:** Every answer is Sound or Full.
+  - **When:** Before an implementation is built.
+- form [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction:** Cases made for the metric, each a metric with parts and the evidence for their worth whose right weights is known by construction, are run at no cost: a repeat of the same case, a case with an owner's override, and a case whose evidence decides nothing.
+  - **Pass:** All pass.
+  - **When:** After the idea tier passes, and each time the implementation or the cases change.
+- one-correction [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction:** One real correction by the owner of a weight is replayed: the weights the implementation decides for that case is compared with what the owner chose.
+  - **Pass:** The weights the implementation decides are the owner's choice.
+  - **When:** After the form tier passes.
+- thirty-corrections [sample=sample:30 | real=yes | gate=all-pass | tier=4]
+  - **Instruction:** Thirty real corrections by the owner are replayed the same way, and the run stops at the first mismatch.
+  - **Pass:** Every correction matches, and more of them than equal weights for every part would match.
+  - **When:** After one correction matches, and only once the labelled fixture holds thirty real corrections of the owner.
+- hundred-decisions [sample=sample:100 | real=yes | tier=5]
+  - **Instruction:** One hundred decisions across the intents of ESOI, the hub and the Quest AI runner are each judged by their intent owner, a person, as the weights they would have chosen. The hundred include at least one for each kind of decision (a selection, a rating, a weight) and each level of stakes (low, medium, high), and more for the common ones.
+  - **Pass:** Gap: no bar for this tier is decided by Weighing yet, so none is stated; the share of matching decisions is recorded.
+  - **When:** After thirty corrections match.
+- three-hundred-decisions [sample=sample:300 | real=yes | tier=6]
+  - **Instruction:** Three hundred decisions are judged the same way, drawn so that each kind of decision occurs as often as in real use.
+  - **Pass:** Gap: no bar for this tier is decided by Weighing yet, so none is stated; the share of matching decisions is recorded.
+  - **When:** After one hundred decisions pass.
+- thousand-decisions [sample=sample:1000 | real=yes | tier=7]
+  - **Instruction:** One thousand decisions are judged the same way.
+  - **Pass:** Gap: no bar for this tier is decided by Weighing yet, so none is stated; the share of matching decisions is recorded.
+  - **When:** Only when the owner directs a thousand-decision run, after three hundred decisions pass.
+- owners [sample=sample:30 | real=yes | tier=final | by=human]
+  - **Instruction:** Human intent owners of five or more intents are shown the weights decided for thirty of their own decisions and say whether each is the one they would have chosen. Each mismatch is traced to the implementation or to the metric and improves the one at fault.
+  - **When:** After the hundred decisions pass.
 
-**Expiration**: Results expire when how weights are decided changes; a tier's result otherwise stands.
+**Expiration:** Results expire when the weighing rule, the evidence it reads for each part, or the cases change, and not otherwise.
 
-**Solution ids**:
+**Solution ids:**
 - [weighing-metric-parts](#weighing-metric-parts) (Weighing)
 
-**Measuring solution ids**:
-- [measure-weighing-fidelity](#measure-weighing-fidelity) (Weighing fidelity)
+**Measuring solution ids:**
+- [measurement-harness](../SPECS.md#measurement-harness) (Real measurement)
+- [labelled-answer-check](../labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
 
-**Command**: esoi run weigh_metric_parts --impl stated-priorities; esoi run weigh_metric_parts --impl ideal-derived; esoi run weigh_metric_parts --impl outcome-fitted
+**Parameters:**
 
-**Parent metric ids**:
-- [metric-provenance-completeness](../SPECS.md#metric-provenance-completeness)
+- **Real measurement** ([measurement-harness](../SPECS.md#measurement-harness))
+  - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
+  - **Answer:** Cases: comparisons of parts that the owner has stated for imagined solutions (this part is worth more than that one) and cases whose evidence decides nothing, as cases made for the metric; then the owner's recorded corrections of a weight; then decisions judged by intent owners. Each case holds the parts, the evidence for them and the order the owner chose. Pass rule: a comparison passes when the implementation's weights reproduce it, a case whose evidence decides nothing passes only by a refusal that names why, and for stated pairwise priorities the geometric consistency index is within its limit for that number of parts. Ensures: the weights an implementation decides put the parts in the order the solution's owner values them, and that it decides none when its evidence decides nothing. Limits: The cases made for the metric are the order an owner states for imagined solutions, so a result shows that an implementation recovers a stated order and not that an owner's stated order is right for their solution. The owner's recorded corrections of a weight are too few to run the thirty-case tier (fewer than thirty are recorded so far). The built implementations run through `esoi run weigh_metric_parts`, and priorities to weights joins them when it is built.
+- **Labelled-answer check** ([labelled-answer-check](../labelled_answer_check/SPECS.md#labelled-answer-check))
+  - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
+  - **Answer:** The labelled cases are the owner's corrections of a weight, each labelled with the order and worth the owner chose, fixed before any implementation is scored. The answers accepted for a case are the owner's weights within the range the owner states, and a refusal where the owner states that the evidence decides nothing. No implementation learns from the cases, so there are no splits.
 
-**Run policy ids**:
+**Command:** esoi run weigh_metric_parts --impl stated-priorities; esoi run weigh_metric_parts --impl outcome-fitted
+
+**Parent metric ids:**
+- [metric-measurement-philosophy](../../metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#metric-for-measurement-philosophy)
+- [metric-provenance-completeness](../SPECS.md#metric-for-real-measurement)
+
+**Run policy ids:**
 - [when-metrics-are-run](../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
 
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations.
