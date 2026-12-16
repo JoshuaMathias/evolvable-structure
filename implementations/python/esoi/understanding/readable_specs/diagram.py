@@ -43,7 +43,7 @@ def output_label(outputs: str) -> str:
     stays short and the descriptions stay in the specification; an ``outputs`` cell in another shape is shown whole."""
     text = " ".join(written(outputs).split())
     names = OUTPUT_NAME.findall(text)
-    return clip("; ".join(n.strip() for n in names)) if names else clip(text)
+    return clip(", ".join(n.strip() for n in names)) if names else clip(text)
 
 
 def edges(registry: Registry, intent_id: str) -> Dict[Tuple[str, str], str]:
