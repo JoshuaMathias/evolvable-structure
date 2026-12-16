@@ -108,3 +108,14 @@ def test_a_metric_without_any_formula_or_legacy_text_says_so_and_still_lists_who
     assert "> **Formula:** No formula is written yet" in body
     assert body.index("**Formula:**") < body.index("**Measured by:**")
     assert "> - **Real measurement** ([real-measurement](#real-measurement)): Purpose of Real measurement." in body
+
+
+def test_a_solution_section_lists_its_fields_in_the_order_of_the_template_with_bold_labels(cfg):
+    folder, after = with_metrics(cfg, [])
+    written(after)
+    body = section(page_of(after, folder).read_text(encoding="utf-8"), "speak-a-greeting")
+    labels = [ln.split(":**")[0][2:] for ln in body.splitlines() if ln.startswith("**") and ":**" in ln]
+    assert labels
+    order = ["Name", "Approach", "Purpose", "Description", "Out of scope", "Application question"]
+    seen = [x for x in labels if x in order]
+    assert seen == sorted(seen, key=order.index)

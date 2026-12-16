@@ -215,7 +215,8 @@ def link_to(page: PageData, index: Index) -> "Callable[[str], str]":
 def spec_lines(page: PageData, index: Index, section: Section, template, chosen: Dict[str, Any]) -> List[str]:
     """The ``###`` section of one specification."""
     key = KINDS[section.kind][1]
-    columns = page.header[section.kind]
+    position = {r["field_key"]: n for n, r in enumerate(template.get(section.kind, []))}
+    columns = sorted(page.header[section.kind], key=lambda c: position.get(c, len(position)))   # fields in the order of the template (SKILL.md), other columns after
     optional = optional_columns(index.config, section.kind, template, columns)
     items = knowledge_items(section, "knowledge", index.knowledge)
     shown = {"knowledge": spec_knowledge.view(items)} if items is not None else None
