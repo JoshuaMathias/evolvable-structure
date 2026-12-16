@@ -87,7 +87,10 @@ def one_level_below(view: View, registry: Registry, intent: Intent) -> List[str]
         lines.append(readme_trail.solution_page_line(view, registry, intent.folder, r, folder))
     if not lines:
         return []
-    return ["## One level below", "", "This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.", ""] + lines + [""]
+    intro = "This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper."
+    if any("](" not in line for line in lines):
+        intro += " A solution without a link has no page of its own; its implementations are in this intent's specifications."
+    return ["## One level below", "", intro, ""] + lines + [""]
 
 
 def solutions_table(view: View, registry: Registry, intent: Intent) -> List[str]:
@@ -228,12 +231,13 @@ def own_comparisons(view: View, registry: Registry, intent: Intent) -> List[str]
     refined = {i.row.get("implements", "").partition(":")[0].strip() for i in view.intents if i.parent == intent.intent_id}
     held = readme_trail.solution_folders(view)
     lines: List[str] = []
+    unmeasured: List[str] = []
     for r in mine(registry.every_solution(), intent.intent_id):
         sid, folder = r.get("solution_id", ""), held.get(r.get("solution_id", ""))
         if sid in refined or (folder is not None and folder.resolve() != intent.folder.resolve()):
             continue
-        lines += readme_top_implementations.section(registry, view, r)
-    return lines
+        lines += readme_top_implementations.section(registry, view, r, unmeasured)
+    return lines + readme_top_implementations.unmeasured_note(unmeasured)
 
 
 def render_glance(registry: Registry, intent: Intent, view: View) -> str:

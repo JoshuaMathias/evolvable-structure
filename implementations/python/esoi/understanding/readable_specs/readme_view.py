@@ -70,8 +70,9 @@ def list_item(row: Dict[str, str], key: str, limit: int = 0) -> str:
 
 def spec_cell(row: Dict[str, str], key: str) -> str:
     """A specification in a table cell: ``Name: one-liner`` (the id when it has no name)."""
-    return one_liner.line(one_line(row.get("name", "")) or row.get(key, ""), {k: one_line(v) for k, v in row.items() if isinstance(v, str)},
-                          key[:-len("_id")])
+    name = one_line(row.get("name", "")) or row.get(key, "")
+    text = one_liner.line(name, {k: one_line(v) for k, v in row.items() if isinstance(v, str)}, key[:-len("_id")])
+    return f"**{name}:**{text[len(name) + 1:]}" if text.startswith(name + ":") else text
 
 
 def without_id_prefix(name: str, ident: str) -> str:

@@ -121,4 +121,4 @@ def solution_page_line(view: View, registry: Registry, base: Path, row: dict, fo
     tail = f": {purpose}" if purpose else ""
     if folder is not None:
         return f"- [{name}]({link(base, folder / FILE)}) ({kind_of(view, registry, folder)})" + tail
-    return f"- {name} (solution with no page of its own, its implementations are in this intent's specifications)" + tail
+    return f"- {name}" + tail

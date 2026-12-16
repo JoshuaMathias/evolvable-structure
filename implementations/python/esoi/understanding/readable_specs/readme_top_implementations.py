@@ -7,7 +7,7 @@ what the metric measures (its ``purpose``). A solution whose metric has no recor
 """
 from __future__ import annotations
 
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 from esoi.optimization.leaderboard import ranking
 from esoi.structure.intent_registry.registry import Registry, harness_arms
@@ -62,8 +62,9 @@ def shown(ranked: List[Dict[str, str]], picked: str) -> List[Dict[str, str]]:
     return ranked[:TOP] + [r for r in ranked[TOP:] if r.get("impl", "").split("@")[0] == picked]
 
 
-def section(registry: Registry, view: View, solution: Dict[str, str]) -> List[str]:
-    """The heading, table and metric note of one solution ([] when it has no metric specification at all)."""
+def section(registry: Registry, view: View, solution: Dict[str, str], unmeasured: Optional[List[str]] = None) -> List[str]:
+    """The heading, table and metric note of one solution ([] when it has no metric specification at all). A solution with no recorded result is
+    named in ``unmeasured`` and given no section when the caller passes that list, so a page states it once for all of them."""
     sid = solution.get("solution_id", "")
     picked = one_line(solution.get("selected", "")).split(":")[-1].split("@")[0]
     lines: List[str] = []
@@ -71,6 +72,9 @@ def section(registry: Registry, view: View, solution: Dict[str, str]) -> List[st
         arms = harness_arms(view.config, metric.get("command", "")) if view.config is not None else []
         rows = view.results.get(arms[0][0], {}) if arms else {}
         ranked = ranking.rank(rows) if rows else []
+        if not ranked and unmeasured is not None:
+            unmeasured.append(one_line(solution.get("name", "")) or sid)
+            continue
         lines += [f"### Top implementations of {one_line(solution.get('name', '')) or sid}", ""]
         if ranked:
             lines += ["| # | Implementation | Result | Cost per pass | In use |", "|---|---|---|---|---|"]
@@ -83,10 +87,17 @@ def section(registry: Registry, view: View, solution: Dict[str, str]) -> List[st
             if more > 0:
                 lines += ["", f"{more} more compared; the full list is in the results log."]
         else:
-            lines.append("No implementation has a recorded result yet, so the choice is not backed by a measurement.")
+            lines.append("*No implementation has a recorded result yet, so the choice is not backed by a measurement.*")
         name = one_line(metric.get("name", "")) or metric.get("metric_id", "")
         what = first_sentence(metric.get("purpose", "")) or first_sentence(metric.get("record", ""))
         lines += ["", f"**How it is scored:** {name}." + (f" {what}" if what and what.rstrip('.') != name.rstrip('.') else ""),
                   "Result is the share of the metric's cases an implementation passes (its balanced score when it has one); "
                   "cost per pass is dollars per passing case.", ""]
     return lines
+
+
+def unmeasured_note(names: List[str]) -> List[str]:
+    """The one line that names every solution of a page with no recorded result, in place of the same sentence under each."""
+    if not names:
+        return []
+    return ["### Not yet measured", "", f"*No implementation of {', '.join(names)} has a recorded result yet, so those choices are not backed by a measurement.*", ""]
