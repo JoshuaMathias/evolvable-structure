@@ -181,3 +181,33 @@ def test_an_arm_without_what_a_stage_requires_is_not_selectable_and_a_requiremen
     other = stage_standings.standings(stages, {"a": [result("a", 24, 10, runs=3)]}, TODAY, fresh)
     found = stage_standings.decide(stages, standing, None, "", None, {"depth": other})
     assert found.winner == "a" and any("b is not selectable" in n and "no counting depth result" in n for n in found.notes)
+
+
+# requires=<component>@<key>: a child arm is held to its parent's whole result run with it
+
+def test_requires_with_a_variant_key_is_read_and_a_bad_key_says_what_is_wrong():
+    found = stage("requires=end_to_end@route_arm:0.8:2")[0].requirement
+    assert found.requires == (("end_to_end@route_arm", 0.8, 2),) and found.required_components == ["end_to_end"]
+    assert any("requires `e@Bad`" in e for e in cascade_stages.parse("whole [sample=full | requires=e@Bad]")[1])
+
+
+def test_a_variant_run_is_found_above_the_floor_and_blocks_below_it_and_the_most_cases_base_is_taken():
+    req = stage("requires=end_to_end@route_arm:0.8")[0].requirement
+    run = {"qar_live@route_arm=good": result("qar_live@route_arm=good", 9, 10), "qar_live@route_arm=bad": result("qar_live@route_arm=bad", 5, 10),
+           "qar_live": result("qar_live", 10, 10)}
+    assert lead_requirement.unmet(req, "good", {"end_to_end": run}) == ""
+    assert lead_requirement.unmet(req, "bad", {"end_to_end": run}) == "end_to_end pass rate 0.5 is below the floor 0.8"
+    assert lead_requirement.unmet(req, "none", {"end_to_end": run}) == "no counting end_to_end run with route_arm=none"
+    two = {"a@route_arm=x": result("a@route_arm=x", 1, 2), "b@route_arm=x": result("b@route_arm=x", 9, 10)}
+    assert lead_requirement.unmet(req, "x", {"end_to_end": two}) == ""     # b has more cases, so a's 0.5 is not pooled in
+    assert lead_requirement.unmet(req, "x", {"end_to_end": {}}) == ""      # no run yet by any arm: skipped
+
+
+def test_decide_blocks_a_child_arm_whose_parent_run_is_missing_or_below_the_floor():
+    stages = stage("requires=end_to_end@route_arm:0.8")
+    rows = [result("good", 9, 10, cost="5"), result("bad", 9, 10, cost="1")]
+    standing = stage_standings.standings(stages, {r["impl"]: [r] for r in rows}, TODAY, fresh)
+    parent = {n: [result(n, p, 10)] for n, p in (("q@route_arm=good", 9), ("q@route_arm=bad", 5))}
+    other = stage_standings.standings(stages, parent, TODAY, fresh)
+    found = stage_standings.decide(stages, standing, None, "", None, {"end_to_end": other})
+    assert found.winner == "good" and any("bad is not selectable" in n and "below the floor" in n for n in found.notes)

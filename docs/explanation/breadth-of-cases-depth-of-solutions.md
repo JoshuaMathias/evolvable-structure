@@ -63,6 +63,7 @@ with a different definition of best its own solution. This page says how they wo
 
 - **A level's cases** are a case source of that solution's metric: its tier 4 stage, and its final stage once it is real use.
 - **A niche** is a child solution, a sub-intent's solution, with its own metric, arms and milestones.
+- **A child's arm is held to its parent** through `requires=<parent component>@<key>` on the child's stage, so a child's switch needs the parent's whole result run with that arm.
 - **The milestones order the work.** A parent's milestone names its broad number, and a child's names the number for its own scope.
 
 See [a solution holds alternatives of one job](a-solution-holds-alternatives-of-one-job.md), [a cascade runs one

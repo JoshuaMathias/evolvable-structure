@@ -12,6 +12,8 @@ When a new behaviour is wanted, look for the existing solution whose purpose it 
 - **Add an implementation** (an arm) when the new behaviour is another way of doing the solution's job.
 - **Add a flow step** in the composition arm when the behaviour is one more step in how siblings connect.
 
+A switch that turns a behaviour on or off is an implementation or a variant of the solution that owns the behaviour, so the metric selects its default; never a flag whose default is decided apart from the metric.
+
 ## The test for a genuinely missing solution
 
 Create a solution only when all three hold:

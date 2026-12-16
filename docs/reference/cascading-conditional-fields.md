@@ -45,7 +45,7 @@ lives in four JSON cells beside it, one per field, each from stage name to text 
 | `by` | Who performs the stage: `ai`, `human`, `both` (the two together) or `either` (an AI or a human, whichever is available). |
 | `stop` | When a run of the stage stops early: `failure`, `failures:N`, `failure-if-one`, or `never`; blank takes the tier's default. |
 | `inherits` | The name of a foundation metric's stage this one takes its gate from (`[builds_on]`, rule S47): the gate may tighten, never loosen, the foundation's. |
-| `requires` | `<component>[:<floor>[:<runs>]]`: a counting result an arm needs before this stage can choose it. |
+| `requires` | `<component>[:<floor>[:<runs>]]` or `<component>@<key>[:<floor>[:<runs>]]`: a counting result an arm needs before this stage can choose it. With `@<key>` the arm's result is the component's run whose variant name carries `<key>=<arm>` (for example `end_to_end@route_arm` finds `qar_live@route_arm=examples_classifier` for the arm `examples_classifier`); of several bases the one with the most cases is taken, then the most runs, then the name. |
 | `lead`, `lead-on`, `tie-break` | What lead a challenger needs over the selected arm, for the whole metric or a named part. |
 
 ## (2) The value required to move on

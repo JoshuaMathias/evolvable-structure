@@ -27,6 +27,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
 from esoi.optimization.leaderboard import ranking, stats
+from esoi.runtime.implementation_selection import variants
 from esoi.optimization.leaderboard.results_log import Row
 
 MARGIN, SIGNIFICANT = "margin", "significant"
@@ -52,7 +53,7 @@ class Requirement:
     whole: Tuple[Lead, ...] = ()
     parts: Tuple[Tuple[str, Tuple[Lead, ...]], ...] = ()
     tie_break: Tuple[Tuple[str, str], ...] = ()
-    requires: Tuple[Tuple[str, Optional[float], int], ...] = ()   # (component, pass-rate floor or None, minimum runs)
+    requires: Tuple[Tuple[str, Optional[float], int], ...] = ()   # (component or component@key, pass-rate floor or None, minimum runs)
 
     @property
     def declared(self) -> bool:
@@ -60,7 +61,7 @@ class Requirement:
 
     @property
     def required_components(self) -> List[str]:
-        return [name for name, _, _ in self.requires]
+        return sorted({target(name)[0] for name, _, _ in self.requires})
 
     @property
     def part_names(self) -> List[str]:
@@ -126,9 +127,29 @@ def parse_tie_break(text: str) -> Tuple[Tuple[Tuple[str, str], ...], List[str]]:
     return tuple(out), problems
 
 
+def target(name: str) -> Tuple[str, str]:
+    """``(component, key)`` of a ``requires`` name: ``component@key`` names the variant key the arm is looked up by, plain ``component`` has no key."""
+    component, _, key = name.partition(variants.MARK)
+    return component, key
+
+
+def variant_row(have: Dict[str, Row], key: str, impl: str) -> Optional[Row]:
+    """The row of the component run with ``key=impl`` in its variant name, whatever its base: the one with the most cases, then the most runs, then the
+    name (rows of different bases are never pooled), or ``None`` when no run carries it."""
+    found = []
+    for name, row in have.items():
+        try:
+            given = variants.split(name)[1]
+        except ValueError:
+            continue
+        if key in given and variants.spell(given[key]) == impl:
+            found.append((-(counts(row) or (0, 0))[1], -int(float(row.get("runs") or 1)), name, row))
+    return min(found, key=lambda f: f[:3])[3] if found else None
+
+
 def parse_requires(text: str) -> Tuple[Tuple[Tuple[str, Optional[float], int], ...], List[str]]:
     """The ``(component, floor, minimum runs)`` entries of a ``requires`` value: ``<component>[:<floor>[:<runs>]]`` joined by commas (a blank floor, as in
-    ``component::3``, asks only for runs)."""
+    ``component::3``, asks only for runs). ``<component>@<key>`` looks the arm up in the component's runs that carry the variant ``<key>=<arm>``."""
     out: List[Tuple[str, Optional[float], int]] = []
     problems: List[str] = []
     for item in (i.strip() for i in text.split(",") if i.strip()):
@@ -137,13 +158,14 @@ def parse_requires(text: str) -> Tuple[Tuple[Tuple[str, Optional[float], int], .
         try:
             floor = float(floor_text) if floor_text else None
             runs = int(runs_text) if runs_text else 1
-            valid = PART_NAME.match(name) and (floor is None or 0 <= floor <= 1) and runs >= 1
+            base, _, key = name.partition(variants.MARK)
+            valid = PART_NAME.match(base) and (not variants.MARK in name or variants.KEY.match(key)) and (floor is None or 0 <= floor <= 1) and runs >= 1
         except ValueError:
             valid = False
         if valid:
             out.append((name, floor, runs))
         else:
-            problems.append(f"requires `{item[:30]}` is not <component>[:<floor between 0 and 1>[:<minimum runs>]]")
+            problems.append(f"requires `{item[:30]}` is not <component>[@<variant key>][:<floor between 0 and 1>[:<minimum runs>]]")
     return tuple(out), problems
 
 
@@ -162,19 +184,20 @@ def build_requirement(values: Dict[str, str]) -> Tuple[Requirement, List[str]]:
 def unmet(req: Requirement, impl: str, rows: Dict[str, Dict[str, Row]]) -> str:
     """Why ``impl`` is not selectable at a stage that ``requires`` other components' results, or an empty string. ``rows`` is ``{component: {impl:
     its pooled row}}``. A requirement applies once some arm has the runs it asks for (while none has, the requirement is skipped, so a measurement
-    nobody has made yet blocks nobody); then an arm needs that many runs and, when a floor is given, a pooled pass rate at or above it."""
+    nobody has made yet blocks nobody); then an arm needs that many runs and, when a floor is given, a pooled pass rate at or above it. With ``component@key`` the arm's row is the one whose variant name carries ``key=<arm>`` (``variant_row``)."""
     for name, floor, runs in req.requires:
-        have = rows.get(name, {})
+        component, key = target(name)
+        have = rows.get(component, {})
         if not any(int(float(r.get("runs") or 1)) >= runs for r in have.values()):
             continue
-        row = have.get(impl)
+        row = variant_row(have, key, impl) if key else have.get(impl)
         found = counts(row) if row is not None else None
         if row is None or found is None:
-            return f"no counting {name} result"
+            return f"no counting {component} run with {key}={impl}" if key else f"no counting {component} result"
         if int(float(row.get("runs") or 1)) < runs:
-            return f"{int(float(row.get('runs') or 1))} counting {name} run(s), {runs} needed"
+            return f"{int(float(row.get('runs') or 1))} counting {component} run(s), {runs} needed"
         if floor is not None and found[0] / found[1] < floor:
-            return f"{name} pass rate {found[0] / found[1]:.3g} is below the floor {floor:g}"
+            return f"{component} pass rate {found[0] / found[1]:.3g} is below the floor {floor:g}"
     return ""
 
 
