@@ -8,7 +8,7 @@
 
 ### leaderboard
 
-<!-- esoi-base: name=742d2e72 description=4fcacace purpose=2c36fc25 approach=d22bbec6 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=d86a2128 knowledge=8cea2c38 tags=883c14b3 parameters=27087f8f inputs=7f857fb3 outputs=f3883738 effects=844bf4ec usage_notes=1099d32a application_question=53308847 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e delegates_to=cbb371be change_driver=fdf9ba08 ideal_ids_limitations=8dca809f milestones_sentence=3047b95a -->
+<!-- esoi-base: name=742d2e72 description=4fcacace purpose=2c36fc25 approach=d22bbec6 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=d86a2128 knowledge=f72140f3 tags=883c14b3 parameters=27087f8f inputs=7f857fb3 outputs=f3883738 effects=844bf4ec usage_notes=1099d32a application_question=53308847 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e delegates_to=cbb371be change_driver=fdf9ba08 ideal_ids_limitations=8dca809f milestones_sentence=3047b95a -->
 
 > Chosen now: [Highest result, with exact tests of its lead](#leaderboardmargin-leaderboard) (it is the one selected and it leads the metric, 57 of 57 cases).
 
@@ -40,6 +40,7 @@
 - Comparing many alternatives produces a significant lead by chance unless the comparison accounts for how many were looked at. *(theory; Holm, A Simple Sequentially Rejective Multiple Test Procedure, 1979)* <!-- k-leaderboard-3 -->
 - Those who depend on a solution use the implementation with the highest result on the latest tier ever run, except that the implementation in use is kept, unless archived, until it too is measured on that tier where it scored higher on an earlier one; a caller may state an earlier tier as sufficient for switching. *(assumption; The author, 2026-12-14: "The point of this sentence was to keep the incumbent (unless archived) until it's been tested too on the same"; the note on evaluation in the skill)* <!-- k-leaderboard-4 -->
 - A rating is a measurement only when the meaning of every rating value is specified, and the first tier represents the preference of the intent owner. *(assumption; Chosen by the author; principles 4 and 10 in the skill)* <!-- k-leaderboard-5 -->
+- The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-leaderboard-7 -->
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
@@ -123,7 +124,7 @@
 
 ### leaderboard:margin-leaderboard
 
-<!-- esoi-base: solution_id=6a86dd61 name=9943a19a description=b742e923 advantages=7695b24b disadvantages=835e929b artifacts=f157b307 uses_solution_ids=841740c4 -->
+<!-- esoi-base: solution_id=6a86dd61 name=9943a19a description=b742e923 advantages=7695b24b disadvantages=835e929b artifacts=3fd6b88d uses_solution_ids=c556679d -->
 
 **Solution id**: [leaderboard](#leaderboard) (Cascading comparison)
 
@@ -137,12 +138,14 @@
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/leaderboard/interface.py::MarginLeaderboard](interface.py)
+- [implementations/python/esoi/optimization/leaderboard/stage_standings.py::decide](stage_standings.py)
 - $ esoi leaderboard | shows the determination for each solution
 - $ esoi cascade | shows a metric's tiers and the next one worth running
 - $ esoi run rank_implementations --impl live_leaderboard | measures this implementation on its solution's metric
 
 **Uses solution ids**:
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
+- [parent-confirmation](parent_confirmation/SPECS.md#parent-confirmation) (Parent confirmation)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 

@@ -8,7 +8,7 @@
 
 ### public-evidence
 
-<!-- esoi-base: name=9a142ae4 description=573bb449 purpose=cdf66901 approach=a9afe31d out_of_scope=7bec5b92 measures_of_success=adbff35a milestones=c1eda4e0 knowledge=cd30c80d tags=5c7bc81a parameters=71a2dece inputs=a0dd1375 outputs=919b67de effects=f96b4283 usage_notes=fb24101b application_question=96202738 problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=c9c50b9d selected=a20f6f94 authoritative_metric_id=06a0ddb1 delegates_to=6a86dd61 change_driver=fdf9ba08 ideal_ids_limitations=e4c305d0 milestones_sentence=3548227a -->
+<!-- esoi-base: name=9a142ae4 description=573bb449 purpose=cdf66901 approach=a9afe31d out_of_scope=7bec5b92 measures_of_success=adbff35a milestones=48b0d9db limitations=57952b30 knowledge=36db4faf tags=5c7bc81a parameters=6afd23a8 inputs=a0dd1375 outputs=919b67de effects=f96b4283 usage_notes=fb24101b application_question=d578108a problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=575a51ef selected=a20f6f94 authoritative_metric_id=06a0ddb1 delegates_to=6a86dd61 change_driver=fdf9ba08 ideal_ids_limitations=e4c305d0 milestones_sentence=9800fa27 -->
 
 > Chosen now: [Grades by visible weights](#public-evidencegraded) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -33,16 +33,21 @@
   - **Sentence**: Across 30 real alternatives of five or more diverse solutions, every graded conclusion holds, a greater share than for the best available baseline of trusting the most prominent reported figure.
 - human-intent-owners
   - **Sentence**: Human intent owners of 5 intents find that 30 decisions which rested on graded evidence were borne out in use.
+- gap-1-weights-from-agreement
+  - **Sentence**: 1. evidence_ranking's default tolerance of 0.02 (agrees_with_results) and grading_table's source weights (Params.kind: independent_benchmark 4, maintainer_reported 2) are set by hand; a source's weight is the lower end of the 95 percent interval of its agreement with our cases.
+
+**Limitations**: Outside results lag new releases and test other work than ours.
 
 **Knowledge**:
 - Evidence is graded on explicit criteria, so that the certainty it deserves is stated and never assumed. *(theory; GRADE: Guyatt et al., GRADE: An Emerging Consensus on Rating Quality of Evidence and Strength of Recommendations, 2008)* <!-- k-public-evidence-1 -->
 - Studies funded by whoever benefits from the outcome report favorable results more often, so evidence from the party that benefits never ranks above independent evidence. *(evidence; Lundh et al., Industry Sponsorship and Research Outcome, Cochrane Database of Systematic Reviews, 2017)* <!-- k-public-evidence-2 -->
 - Results on cases that have guided many choices overstate results on new cases, so a benchmark that everyone tops is weighed for what it can still separate. *(evidence; Recht, Roelofs, Schmidt and Shankar, Do ImageNet Classifiers Generalize to ImageNet?, 2019)* <!-- k-public-evidence-3 -->
 - What already exists in the world, whether science, open-source code, public data or advice, is applied before it is rebuilt. *(assumption; Chosen by the author; principle 8 in the skill)* <!-- k-public-evidence-4 -->
+- The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-public-evidence-5 -->
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters**: The date from which the age of reported results is judged (today when none is given).
+**Parameters**: The date from which the age of reported results is judged (today when none is given), and the outside sources that measure the same work and the cases of ours on which they can be compared.
 
 **Inputs**: The reported results to grade: for each, the alternative and what was measured, the value, its source, how and when it was produced, and known differences from one's own conditions.
 
@@ -52,7 +57,7 @@
 
 **Usage notes**: `esoi evidence list`, `grade` and `rank` read the kept entries (`esoi/evidence.csv` by default); `evidence.estimates(rows)` grades from code. See docs/how-to/use-public-evidence.md.
 
-**Application question**: What results have others reported about your alternatives, and from what date should they count as recent?
+**Application question**: What results have others reported about your alternatives, from what date should they count as recent, and on which of your own cases can they be compared?
 
 **Problem ids**:
 - [prob-metrics-run-at-the-wrong-time](../SPECS.md#prob-metrics-run-at-the-wrong-time) (Measurement at the wrong time)
@@ -71,6 +76,7 @@
 **Implementations**:
 - [graded](#public-evidencegraded) (Grades by visible weights)
 - [model-summary](#public-evidencemodel-summary) (A model's reading of the sources)
+- [pooled](#public-evidencepooled) (Outside results pooled by past agreement)
 
 **Selected**: [graded](#public-evidencegraded) (Grades by visible weights)
 
@@ -83,7 +89,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### measure-public-evidence
 
@@ -151,6 +157,22 @@
 **Advantages**: Because a model reads prose, tables and figures as they were published, nothing has to be entered by hand, and it can weigh considerations no table anticipated.
 
 **Disadvantages**: Each question costs a call, the same sources may be read differently on another day, and the reasons behind a conclusion cannot be examined weight by weight. A fluent summary can give a weak source more standing than it deserves.
+
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+
+### public-evidence:pooled
+
+<!-- esoi-base: solution_id=19f78287 name=f1732e23 description=2e44fc0b advantages=fab7f00e disadvantages=b1c71c09 -->
+
+**Solution id**: [public-evidence](#public-evidence) (Public evidence)
+
+**Name**: Outside results pooled by past agreement
+
+**Description**: Not yet built. An outside result is admitted only when it measures the same kind of work with the same scoring, the test is stated as kept out of what the candidate was built or tuned on, and the candidate's maker did not publish it. Each admitted source is weighted by the lower end of the 95 percent interval of the share of candidate pairs, measured by the source and by us, that it ranked the same way as our cases (zero until there are such pairs), and its results are added at that weight, rescaled to the size of our case set. The output is each candidate's pooled result with its interval, a source's weight, and the order in which to run candidates our cases have not yet measured (highest share of admitted items passed first, candidates with no outside result after them in the order proposed).
+
+**Advantages**: A source counts only as far as it has agreed with our own measurements, so an unreliable source cannot move a selection, and a candidate our cases have not run can be placed in the order to run.
+
+**Disadvantages**: Outside results lag new releases and test other work than ours; a new candidate with only its maker's results has no weight until our cases run it.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 

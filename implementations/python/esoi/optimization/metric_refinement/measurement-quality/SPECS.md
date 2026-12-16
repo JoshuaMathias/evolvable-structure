@@ -9,7 +9,7 @@
 
 ### measurement-quality
 
-<!-- esoi-base: name=4f5ab429 vision_statement=885e25cf implements=a6517f66 opportunities=f67bb484 background=db6c9c9c owner=e6545957 description=505de1ed solution_coherence=ad097a08 -->
+<!-- esoi-base: name=4f5ab429 vision_statement=885e25cf implements=a6517f66 opportunities=f67bb484 background=db6c9c9c owner=e6545957 description=505de1ed solution_coherence=ae9684a4 -->
 
 **Name**: Measurement quality
 
@@ -25,7 +25,7 @@
 
 **Description**: The root intent for metrics: each metric is a solution here, separate from the intent of the solution it serves, refined until its result reflects how likely that solution fulfills its role toward its intent's ideals, and reused through its parameters.
 
-**Solution coherence**: Measure rating holds every measure to the vision: does its result reflect how likely the measured solution fulfills its role toward its intent's ideals, repeatably and at a cost that buys a distinction; it is the intent's authoritative metric. Likelihood calibration makes that result a probability in the statistical sense: calibrated against recorded outcomes, with its uncertainty and base rate, so results mean the same chance across metrics. Rating scales make each rated level a stated degree of that likelihood a rater can check. Metric application lets one measure serve every intent where a solution plays the same role, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way: how likely a piece of content fulfills its role of conveying its owner's meaning to its audience. Whether a measure splits (per medium, per problem) is decided only when a role shows a different definition of best.
+**Solution coherence**: Measure rating holds every measure to the vision: does its result reflect how likely the measured solution fulfills its role toward its intent's ideals, repeatably and at a cost that buys a distinction; it is the intent's authoritative metric. Likelihood calibration makes that result a probability in the statistical sense: calibrated against recorded outcomes, with its uncertainty and base rate, so results mean the same chance across metrics. Rating scales make each rated level a stated degree of that likelihood a rater can check. Metric application lets one measure serve every intent where a solution plays the same role, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way: how likely a piece of content fulfills its role of conveying its owner's meaning to its audience. Whether a measure splits (per medium, per problem) is decided only when a role shows a different definition of best. Measure rating counts how far a rating repeats by asking Second reading whether another reader agrees. Rating scales check that two raters reach the same level through Second reading. Likelihood calibration calibrates results against what people did with them by reading Outcome observation.
 
 > Not filled in (add a line such as `**Advantages**: text` to fill one): Advantages, Disadvantages, Artifacts, Uses solution ids, Solution diagram.
 
@@ -118,7 +118,7 @@
 
 ### prob-measure-quality-unjudged
 
-<!-- esoi-base: name=66797670 description=fa2464a8 who_has_it=c8806e83 significance=6e86c2a0 impediment=d6178903 workarounds=de4e5e12 solution_ids=a023f736 ideal_ids=b7b0a040 parent_problem_ids=afa12281 -->
+<!-- esoi-base: name=66797670 description=fa2464a8 who_has_it=c8806e83 significance=6e86c2a0 impediment=d6178903 workarounds=de4e5e12 solution_ids=817d94b2 ideal_ids=b7b0a040 parent_problem_ids=afa12281 -->
 
 **Name**: Measures not judged as measures
 
@@ -135,6 +135,7 @@
 **Solution ids**:
 - [measure-rating](#measure-rating) (Measure rating)
 - [rating-scales](#rating-scales) (Rating scales)
+- [second-reading](#second-reading) (Second reading)
 
 **Ideal ids**:
 - [ideal-checkable-levels](#ideal-checkable-levels) (Checkable levels)
@@ -147,7 +148,7 @@
 
 ### prob-result-not-a-likelihood
 
-<!-- esoi-base: name=8abb5a46 description=e11af272 who_has_it=316e7d33 significance=1fdab02a impediment=70846cff constraints=a18cecc7 workarounds=41c5355d solution_ids=85355e49 ideal_ids=fe66f66c parent_problem_ids=ddb7fa8e -->
+<!-- esoi-base: name=8abb5a46 description=e11af272 who_has_it=316e7d33 significance=1fdab02a impediment=70846cff constraints=a18cecc7 workarounds=41c5355d solution_ids=4416fc9c ideal_ids=fe66f66c parent_problem_ids=ddb7fa8e -->
 
 **Name**: Results that are not likelihoods
 
@@ -165,6 +166,7 @@
 
 **Solution ids**:
 - [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
+- [outcome-observation](#outcome-observation) (Outcome observation)
 
 **Ideal ids**:
 - [ideal-calibrated-likelihood](#ideal-calibrated-likelihood) (Calibrated likelihood)
@@ -261,7 +263,7 @@
 
 ### ideal-role-reflected
 
-<!-- esoi-base: name=dfe09da1 principle=b3844f1e state_description=d62e1152 hints_of_measurement=3eb6f8a8 problem_ids=b85257e3 solution_ids=a1d6aa8c parent_ideal_ids=a7e324b5 -->
+<!-- esoi-base: name=dfe09da1 principle=b3844f1e state_description=d62e1152 hints_of_measurement=3eb6f8a8 problem_ids=b85257e3 solution_ids=5d7e1bb5 parent_ideal_ids=a7e324b5 -->
 
 **Name**: Role reflected
 
@@ -283,6 +285,7 @@
 - [metric-application](#metric-application) (Metric application)
 - [content-representation](#content-representation) (Content representation)
 - [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
+- [outcome-observation](#outcome-observation) (Outcome observation)
 
 **Parent ideal ids**:
 - [ideal-faithful-measurement](../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
@@ -311,7 +314,7 @@
 
 ### ideal-checkable-levels
 
-<!-- esoi-base: name=557d22be principle=91b93df0 state_description=89b5275e hints_of_measurement=9aec1d2f problem_ids=cab387bb solution_ids=70bb0376 parent_ideal_ids=bb0687e8 -->
+<!-- esoi-base: name=557d22be principle=91b93df0 state_description=89b5275e hints_of_measurement=9aec1d2f problem_ids=cab387bb solution_ids=60f22e06 parent_ideal_ids=bb0687e8 -->
 
 **Name**: Checkable levels
 
@@ -329,13 +332,14 @@
 - [rating-scales](#rating-scales) (Rating scales)
 - [measure-rating](#measure-rating) (Measure rating)
 - [metric-application](#metric-application) (Metric application)
+- [second-reading](#second-reading) (Second reading)
 
 **Parent ideal ids**:
 - [ideal-trustworthy-evidence](../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 ### ideal-calibrated-likelihood
 
-<!-- esoi-base: name=9a079939 principle=a394a46d state_description=5e37b411 hints_of_measurement=142efb09 problem_ids=511123ad solution_ids=85355e49 parent_ideal_ids=bb0687e8 -->
+<!-- esoi-base: name=9a079939 principle=a394a46d state_description=5e37b411 hints_of_measurement=142efb09 problem_ids=511123ad solution_ids=4416fc9c parent_ideal_ids=bb0687e8 -->
 
 **Name**: Calibrated likelihood
 
@@ -350,6 +354,7 @@
 
 **Solution ids**:
 - [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
+- [outcome-observation](#outcome-observation) (Outcome observation)
 
 **Parent ideal ids**:
 - [ideal-trustworthy-evidence](../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
@@ -391,6 +396,8 @@
 > - [measure-measurement-quality](#measure-measurement-quality): See the metric's record and cascading conditionals. No implementation is selected yet.
 > - [measure-rating-quality](#measure-rating-quality): See the metric's record and cascading conditionals. No implementation is selected yet.
 > - [measure-likelihood-calibration](#measure-likelihood-calibration): See the metric's record and cascading conditionals. No implementation is selected yet.
+> - [second-reading](#second-reading): Have a sample read again by a second person, or by a person where the first reader is a model, and report how often the two disagree. Chosen now: [Weighted kappa with a bootstrap interval](#second-readingkappa-bootstrap) (it is the one selected).
+> - [outcome-observation](#outcome-observation): Link each result to the person's next actions on it within a window the metric names, and classify each as kept, edited (the share of the result removed or replaced, and the amount added, in the unit the metric names), undone or asked again. No implementation is selected yet.
 
 ### measure-rating
 
@@ -839,11 +846,126 @@
 
 > Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
+### second-reading
+
+<!-- esoi-base: name=9e5ebb1e description=e5276c96 purpose=465f5619 approach=c7c39083 out_of_scope=6d0981e3 measures_of_success=ced1b437 milestones=e7b9d380 limitations=42ad7fa4 knowledge=ec353d7d parameters=618c96b0 inputs=088cfbf8 outputs=1d20d608 application_question=c108f791 problem_ids=fea6f6de ideal_ids=6f674623 metric_ids=a97becb3 interface_name=5abd6891 implementations=189481a4 selected=189481a4 authoritative_metric_id=a97becb3 delegates_to=a8083038 -->
+
+> Chosen now: [Weighted kappa with a bootstrap interval](#second-readingkappa-bootstrap) (it is the one selected).
+
+**Name**: Second reading
+
+**Description**: Shows how far a reading (a label, a grade, a verdict) repeats, by how often a second, independent reader gives the same one. Have a sample read again by a second person, or by a person where the first reader is a model, and report how often the two disagree.
+
+**Purpose**: Shows how far a reading (a label, a grade, a verdict) repeats, by how often a second, independent reader gives the same one.
+
+**Approach**: Have a sample read again by a second person, or by a person where the first reader is a model, and report how often the two disagree.
+
+**Out of scope**: What the readings mean, which the metric that uses them decides; and sizing the sample, which Measurement policy does by sequential stopping.
+
+**Measures of success**: Disagreement rates reported with an interval valid at every look, for every reading a selection rests on.
+
+**Milestones**: 1. rating_scale.bootstrap_interval is a 90 percent interval; the method uses 95 percent, valid at every look.
+
+**Limitations**: Two readers who share a blind spot agree on it.
+
+**Knowledge**:
+- The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] [context: the ESOI library, 2026-12-16] <!-- k-measurement-quality-12 -->
+
+**Parameters**: The first reader and the second; and the sample, sized by sequential stopping.
+
+**Inputs**: The readings to check.
+
+**Outputs**: The disagreement rate with its interval, valid at every look when sequential stopping is used; the cases they disagreed on.
+
+**Application question**: Who reads first, who reads second, and on what?
+
+**Problem ids**:
+- [prob-measure-quality-unjudged](#prob-measure-quality-unjudged) (Measures not judged as measures)
+- [prob-measurements-untrusted](../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
+
+**Ideal ids**:
+- [ideal-checkable-levels](#ideal-checkable-levels) (Checkable levels)
+- [ideal-trustworthy-evidence](../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+
+**Metric ids**:
+- [metric-second-reading](#metric-second-reading)
+
+**Interface name**: SecondReading
+
+**Implementations**:
+- [kappa-bootstrap](#second-readingkappa-bootstrap) (Weighted kappa with a bootstrap interval)
+
+**Selected**: [kappa-bootstrap](#second-readingkappa-bootstrap) (Weighted kappa with a bootstrap interval)
+
+**Authoritative metric id**: [metric-second-reading](#metric-second-reading)
+
+**Delegates to**:
+- [when-metrics-are-run](../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+
+### outcome-observation
+
+<!-- esoi-base: name=13e82387 description=087fc6b3 purpose=52526727 approach=c4b54f10 out_of_scope=464be17c measures_of_success=a35a6315 milestones=2c5b6c32 limitations=f07431fe knowledge=ec353d7d parameters=6b462366 inputs=b28be835 outputs=eb033416 application_question=e691eaf1 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=3fe819ba implementations=d14c45b5 authoritative_metric_id=3fe819ba delegates_to=85355e49 -->
+
+> No implementation is selected yet.
+
+**Name**: Outcome observation
+
+**Description**: Records what a person actually did with a result (kept it, edited it, undid it, asked again), as the real-use ground truth a measure is tested against. Link each result to the person's next actions on it within a window the metric names, and classify each as kept, edited (the share of the result removed or replaced, and the amount added, in the unit the metric names), undone or asked again.
+
+**Purpose**: Records what a person actually did with a result (kept it, edited it, undid it, asked again), as the real-use ground truth a measure is tested against.
+
+**Approach**: Link each result to the person's next actions on it within a window the metric names, and classify each as kept, edited (the share of the result removed or replaced, and the amount added, in the unit the metric names), undone or asked again.
+
+**Out of scope**: Calibrating results against outcomes, which Likelihood calibration does; and which outcome classes count as the result having served the person, which the metric's pass rule says.
+
+**Measures of success**: The share of results whose later actions are recorded within the metric's window.
+
+**Milestones**: 1. A first implementation records outcomes beside the results of one metric, and likelihood calibration reads them.
+
+**Limitations**: A person who keeps a poor result for lack of time looks like a kept one; an action outside what is recorded is not seen; the metric's pass rule says which outcome classes count as the result having served the person.
+
+**Knowledge**:
+- The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] [context: the ESOI library, 2026-12-16] <!-- k-measurement-quality-12 -->
+
+**Parameters**: The result types and the actions that count for each; the unit in which an edit is counted, for both its share removed or replaced and the amount added (words, lines, items); the window; and the privacy terms under which actions may be linked.
+
+**Inputs**: The results and the later actions of the people who received them.
+
+**Outputs**: Per result, its outcome class and, for an edit, the share of the result removed or replaced and the amount added.
+
+**Application question**: Which of a person's later actions show whether a result served them, and how long after the result do they count?
+
+**Problem ids**:
+- [prob-result-not-a-likelihood](#prob-result-not-a-likelihood) (Results that are not likelihoods)
+
+**Ideal ids**:
+- [ideal-calibrated-likelihood](#ideal-calibrated-likelihood) (Calibrated likelihood)
+- [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
+
+**Metric ids**:
+- [metric-outcome-observation](#metric-outcome-observation)
+
+**Implementations**:
+- [linked-actions](#outcome-observationlinked-actions) (Later actions linked to each result)
+
+**Authoritative metric id**: [metric-outcome-observation](#metric-outcome-observation)
+
+**Delegates to**:
+- [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+
 ## Implementations
 
 ### measure-rating:measurement-quality-scale
 
-<!-- esoi-base: solution_id=4cab97d8 name=e4cf33a8 description=7e051e18 advantages=ce9b6163 disadvantages=b7afcc87 artifacts=d91f4e56 uses_solution_ids=732bf004 -->
+<!-- esoi-base: solution_id=4cab97d8 name=e4cf33a8 description=7e051e18 advantages=ce9b6163 disadvantages=b7afcc87 artifacts=d91f4e56 uses_solution_ids=9b7c4222 -->
 
 **Solution id**: [measure-rating](#measure-rating) (Measure rating)
 
@@ -860,6 +982,7 @@
 
 **Uses solution ids**:
 - [rating-scales](#rating-scales) (Rating scales)
+- [second-reading](#second-reading) (Second reading)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
@@ -881,7 +1004,7 @@
 
 ### rating-scales:defined-levels-and-rating-quality
 
-<!-- esoi-base: solution_id=732bf004 name=c815756f description=c58050ea advantages=c610fe94 disadvantages=44bce998 artifacts=af091c08 uses_solution_ids=18e3400a -->
+<!-- esoi-base: solution_id=732bf004 name=c815756f description=c58050ea advantages=c610fe94 disadvantages=44bce998 artifacts=af091c08 uses_solution_ids=0bbe7c96 -->
 
 **Solution id**: [rating-scales](#rating-scales) (Rating scales)
 
@@ -898,6 +1021,7 @@
 
 **Uses solution ids**:
 - [metric-application](#metric-application) (Metric application)
+- [second-reading](#second-reading) (Second reading)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
@@ -967,7 +1091,7 @@
 
 ### likelihood-calibration:prior-and-update
 
-<!-- esoi-base: solution_id=85355e49 name=38cacfcf description=8224360b advantages=db171f47 disadvantages=49ff537a -->
+<!-- esoi-base: solution_id=85355e49 name=38cacfcf description=8224360b advantages=db171f47 disadvantages=49ff537a uses_solution_ids=60f0b309 -->
 
 **Solution id**: [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
 
@@ -979,11 +1103,14 @@
 
 **Disadvantages**: Early probabilities are only as good as the prior; needs an outcome definition per metric.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Uses solution ids**:
+- [outcome-observation](#outcome-observation) (Outcome observation)
+
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### likelihood-calibration:outcome-calibration
 
-<!-- esoi-base: solution_id=85355e49 name=5dd20099 description=1c5e796e advantages=39db0f6d disadvantages=bef503c6 -->
+<!-- esoi-base: solution_id=85355e49 name=5dd20099 description=1c5e796e advantages=39db0f6d disadvantages=bef503c6 uses_solution_ids=60f0b309 -->
 
 **Solution id**: [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
 
@@ -995,7 +1122,10 @@
 
 **Disadvantages**: Needs many recorded outcomes per metric, which most solutions do not have yet.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Uses solution ids**:
+- [outcome-observation](#outcome-observation) (Outcome observation)
+
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ### measure-rating:coverage-record
 
@@ -1026,6 +1156,43 @@
 **Advantages**: One field, read everywhere knowledge is read.
 
 **Disadvantages**: Adds a field to every knowledge row; old rows start without it.
+
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+
+### second-reading:kappa-bootstrap
+
+<!-- esoi-base: solution_id=e3b121c9 name=0e905750 description=f5ce650d advantages=f12ce284 disadvantages=fef8e087 artifacts=c286996d -->
+
+**Solution id**: [second-reading](#second-reading) (Second reading)
+
+**Name**: Weighted kappa with a bootstrap interval
+
+**Description**: weighted_kappa measures agreement between two raters' levels on a scale, and bootstrap_interval gives a 90 percent bootstrap interval of it with a fixed seed, so it is the same every time.
+
+**Advantages**: The same agreement and interval every time it is computed, with no model called.
+
+**Disadvantages**: The interval is 90 percent and not valid at every look, where the method uses 95 percent valid at every look; it reads agreement between levels of a scale, not the rate at which two readers' verdicts differ.
+
+**Artifacts**:
+- [implementations/python/esoi/optimization/leaderboard/second_reading/interface.py::KappaBootstrap](../../leaderboard/second_reading/interface.py)
+- [implementations/python/esoi/optimization/leaderboard/rating_scale.py::bootstrap_interval](../../leaderboard/rating_scale.py)
+- [implementations/python/esoi/optimization/leaderboard/rating_scale.py::weighted_kappa](../../leaderboard/rating_scale.py)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Uses solution ids.
+
+### outcome-observation:linked-actions
+
+<!-- esoi-base: solution_id=60f0b309 name=e65cb94c description=1f8d7625 advantages=58e82988 disadvantages=d6cbc12a -->
+
+**Solution id**: [outcome-observation](#outcome-observation) (Outcome observation)
+
+**Name**: Later actions linked to each result
+
+**Description**: Not yet built. Each result is linked to the person's next actions on it within the metric's window and classified as kept, edited, undone or asked again; the outcomes feed likelihood calibration.
+
+**Advantages**: Real use is recorded as it happens, so a measure is tested against what people did and not against a judgement.
+
+**Disadvantages**: It needs the privacy terms under which a person's actions may be linked, and an action outside what is recorded is not seen.
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -1169,6 +1336,60 @@
 - [measure-rating-quality](#measure-rating-quality) (Rating quality)
 
 **Parameters**: object: one application of a measure (its scale text or CSV with the meanings it gives each level)
+
+**Parent metric ids**:
+- [metric-measurement-quality](#metric-measurement-quality)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command, Run policy ids.
+
+### metric-second-reading
+
+<!-- esoi-base: record=c418932b cascading_conditionals=275d6f14 solution_ids=e3b121c9 measuring_solution_ids=2b88aaea parameters=b1436dd1 parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+
+**Record**: Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
+
+**Cascading conditionals**:
+- self-rating [kind=idea | scale=measurement-quality | tier=1 | by=either]
+  - **Instruction**: The writer of the method rates it on the measurement-quality scale.
+- review [kind=idea | scale=measurement-quality | tier=2 | by=either]
+  - **Instruction**: A rater who did not write the method rates it blind on the same scale.
+
+**Solution ids**:
+- [second-reading](#second-reading) (Second reading)
+
+**Measuring solution ids**:
+- [measure-measurement-quality](#measure-measurement-quality) (Measurement quality)
+
+**Parameters**: object: the Second reading method as specified
+
+**Parent metric ids**:
+- [metric-measurement-quality](#metric-measurement-quality)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command, Run policy ids.
+
+### metric-outcome-observation
+
+<!-- esoi-base: record=c418932b cascading_conditionals=275d6f14 solution_ids=60f0b309 measuring_solution_ids=2b88aaea parameters=e5552fb7 parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
+
+**Record**: Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
+
+**Cascading conditionals**:
+- self-rating [kind=idea | scale=measurement-quality | tier=1 | by=either]
+  - **Instruction**: The writer of the method rates it on the measurement-quality scale.
+- review [kind=idea | scale=measurement-quality | tier=2 | by=either]
+  - **Instruction**: A rater who did not write the method rates it blind on the same scale.
+
+**Solution ids**:
+- [outcome-observation](#outcome-observation) (Outcome observation)
+
+**Measuring solution ids**:
+- [measure-measurement-quality](#measure-measurement-quality) (Measurement quality)
+
+**Parameters**: object: the Outcome observation method as specified
 
 **Parent metric ids**:
 - [metric-measurement-quality](#metric-measurement-quality)

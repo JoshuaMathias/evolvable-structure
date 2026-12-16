@@ -39,7 +39,7 @@
 
 ### measurement-harness
 
-<!-- esoi-base: name=56997757 description=5c1a7900 purpose=01a1af5b approach=80d4cb4e out_of_scope=0f0978bc measures_of_success=13eda415 milestones=46a0584a knowledge=0f6e4a2e tags=5c7bc81a parameters=47cc8736 inputs=4220702f outputs=648e1ae4 effects=2da00977 usage_notes=12d417c7 application_question=3159b526 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 delegates_to=af8b6932 change_driver=fdf9ba08 ideal_ids_limitations=77793832 milestones_sentence=b5013546 -->
+<!-- esoi-base: name=56997757 description=5c1a7900 purpose=01a1af5b approach=13111b65 out_of_scope=0f0978bc measures_of_success=13eda415 milestones=986327d5 limitations=07d69009 knowledge=5493b786 tags=5c7bc81a parameters=b2ecc386 inputs=a2232676 outputs=0450b613 effects=2da00977 usage_notes=12d417c7 application_question=eb63bf9d problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 delegates_to=af8b6932 change_driver=fdf9ba08 ideal_ids_limitations=77793832 milestones_sentence=4a012f30 -->
 
 > Chosen now: [Cases kept beside the implementation](#measurement-harnesscomponent-harness) (it is the one selected and the metric determines it best, 29 of 29 cases).
 
@@ -49,7 +49,7 @@
 
 **Purpose**: Measure every implementation as it is truly used.
 
-**Approach**: Run each implementation on the same cases through the path its dependents use, combine all that is valued into one number by weights fixed beforehand, and keep each result with what produced it.
+**Approach**: Run each implementation on the same cases, drawn in the shares its dependents meet in real use, through the path they use; pass or fail each case on all that is valued, report the weighted share passed with its interval, and keep each result with what produced it.
 
 **Out of scope**: What a metric should value; the intent owner decides that through the metric's specification. It's also not a verdict: a result says how an implementation performed, and nothing about what should follow from it.
 
@@ -64,26 +64,37 @@
   - **Sentence**: All of 30 results across 5 diverse real solutions are confirmed, a greater share than for the best of the workarounds named in Results untrusted, applied to the same solutions, and each result that was not confirmed on the way has improved how results are produced and been measured again.
 - human-intent-owners
   - **Sentence**: Human intent owners of 5 intents find that 30 measured results of their own solutions matched what they then experienced in use.
+- gap-1-limits-from-owner-bounds
+  - **Sentence**: balance.py's DEFAULT_WEIGHTS (0.7/0.15/0.15) are set by hand; the limits and weights come from the owner's bounds, and no default is invented.
+- gap-2-no-set-margin
+  - **Sentence**: lead_requirement's `margin:<x>` allows a set margin; every limit comes from the metric's own bounds, its cases, a measured disagreement or an interval.
+- gap-3-held-out-interval
+  - **Sentence**: held_out_parts compares the held-out part with no interval; the held-out result is used when it is lower than the rest by more than the interval.
+- gap-4-per-case-gates
+  - **Sentence**: Per-case gates do not exist yet: a breach fails the case and takes the implementation out of selection (cascade stage gates are a different mechanism).
+
+**Limitations**: A kind of case not yet written is not seen; the result is only as good as the pass rule it is given.
 
 **Knowledge**:
 - A measure is valid to the degree that it reflects what it is meant to assess, so a result is judged by its agreement with real use and not by how repeatable it is alone. *(theory; Construct validity: Cronbach and Meehl, Construct Validity in Psychological Tests, 1955)* <!-- k-measurement-harness-1 -->
 - Published findings often cannot be produced again by others because the data and code that produced them were not kept available, so every result is kept with what produced it. *(evidence; Stodden, Seiler and Ma, An Empirical Analysis of Journal Policy Effectiveness for Computational Reproducibility, 2018)* <!-- k-measurement-harness-2 -->
 - A real test of the whole is worth more than tests of its parts: the real thing, the problem solved in the wild, is what matters. *(assumption; Chosen by the author; principle 10 in the skill)* <!-- k-measurement-harness-3 -->
 - People improve a metric through labelling or choosing its cases, and their corrections are kept apart from AI judgements and learned from. *(assumption; Chosen by the author; principles 4 and 10 in the skill)* <!-- k-measurement-harness-4 -->
+- The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-measurement-harness-5 -->
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters**: The solution's cases, the implementation, a sample of the cases or named cases, a limit on calls to a model, and whether the result is kept.
+**Parameters**: The solution's cases, the implementation, a sample of the cases or named cases, a limit on calls to a model, and whether the result is kept; the kinds of case and their real-use shares (a kind that is rare but costly when failed is drawn more often than it occurs and weighted back to its share); the pass rule for one case, given by the methods that run and read it; gates, conditions whose breach fails the case and takes the implementation out of selection (if every implementation is out, the one with the lowest share of breaching cases is used, on a tie the current one if it is among the lowest, else the first proposed, and its breaches are reported as the first work to do); held-out cases, set aside before any implementation is tuned and not shown to whoever tunes it (when the result on them is lower than on the rest by more than the interval, the held-out result is used); and repeats per case for an implementation whose outcome varies.
 
-**Inputs**: The cases and scorer of a solution's metric, the implementation as it is used, and any service the cases need.
+**Inputs**: The cases and scorer of a solution's metric, the implementation as it is used, and any service the cases need, and each case's pass or fail for one implementation, from the methods that run and read it.
 
-**Outputs**: One result for each run, kept with what produced it, and the outcome of each case.
+**Outputs**: One result for each run, kept with what produced it, and the outcome of each case. The result is the weighted share of cases passed, with its 95 percent interval (valid at every look when sequential stopping is used); also the per-kind shares, how often repeats of a case disagree, and gate breaches.
 
 **Effects**: A run that calls a model spends within its limit; a run declared offline is refused any call to a model or connection to a network. Keeping a result adds it to the project's results.
 
 **Usage notes**: `esoi run COMPONENT --impl NAME` measures and stops at the first failure; `--failed` measures only the cases that last failed; `--sample N` measures a small part first; `--record`, on committed code, keeps the result.
 
-**Application question**: What cases should your solution be measured on, and how much may a run spend on calling a model?
+**Application question**: Which kinds of case does your solution meet and how often, what makes one case pass, and how much may a run spend on calling a model?
 
 **Problem ids**:
 - [prob-best-alternative-unknown](../../SPECS.md#prob-best-alternative-unknown) (Best alternative unknown)
@@ -118,7 +129,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### measure-provenance-completeness
 
@@ -152,7 +163,7 @@
 
 ### measurement-harness:component-harness
 
-<!-- esoi-base: solution_id=554efb0d name=1d0e6bc1 description=a9501745 advantages=c1356bb6 disadvantages=100b56ed artifacts=1671e382 uses_solution_ids=c6cc2bd4 -->
+<!-- esoi-base: solution_id=554efb0d name=1d0e6bc1 description=a9501745 advantages=c1356bb6 disadvantages=100b56ed artifacts=c1d90eed uses_solution_ids=8a5c22f8 -->
 
 **Solution id**: [measurement-harness](#measurement-harness) (Real measurement)
 
@@ -166,6 +177,8 @@
 
 **Artifacts**:
 - [implementations/python/esoi/optimization/measurement_harness/interface.py::ComponentHarness](interface.py)
+- [implementations/python/esoi/optimization/measurement_harness/run_component.py::run_component](run_component.py)
+- [implementations/python/esoi/optimization/measurement_harness/mutation_score.py::scale_row](mutation_score.py)
 - $ esoi run | measures one implementation on a solution's cases
 - $ esoi run measure_implementations --impl live_harness | measures this implementation on its solution's metric
 
@@ -173,6 +186,12 @@
 - [leaderboard](../leaderboard/SPECS.md#leaderboard) (Cascading comparison)
 - [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
 - [discriminating-cases](discriminating_cases/SPECS.md#discriminating-cases) (Known-worse implementations)
+- [scripted-check](scripted_check/SPECS.md#scripted-check) (Scripted check)
+- [resource-metering](resource_metering/SPECS.md#resource-metering) (Resource metering)
+- [reference-set-check](reference_set_check/SPECS.md#reference-set-check) (Reference-set check)
+- [labelled-answer-check](labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
+- [pairwise-preference](pairwise_preference/SPECS.md#pairwise-preference) (Pairwise preference)
+- [real-use-replay](real_use_replay/SPECS.md#real-use-replay) (Real-use replay)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 

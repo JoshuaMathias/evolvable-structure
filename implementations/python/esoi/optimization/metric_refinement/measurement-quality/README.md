@@ -8,7 +8,7 @@ This sub-intent arises as the implementation `metric-refinement:metric-hierarchy
 
 ## How the solutions fit together
 
-Measure rating holds every measure to the vision: does its result reflect how likely the measured solution fulfills its role toward its intent's ideals, repeatably and at a cost that buys a distinction; it is the intent's authoritative metric. Likelihood calibration makes that result a probability in the statistical sense: calibrated against recorded outcomes, with its uncertainty and base rate, so results mean the same chance across metrics. Rating scales make each rated level a stated degree of that likelihood a rater can check. Metric application lets one measure serve every intent where a solution plays the same role, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way: how likely a piece of content fulfills its role of conveying its owner's meaning to its audience. Whether a measure splits (per medium, per problem) is decided only when a role shows a different definition of best.
+Measure rating holds every measure to the vision: does its result reflect how likely the measured solution fulfills its role toward its intent's ideals, repeatably and at a cost that buys a distinction; it is the intent's authoritative metric. Likelihood calibration makes that result a probability in the statistical sense: calibrated against recorded outcomes, with its uncertainty and base rate, so results mean the same chance across metrics. Rating scales make each rated level a stated degree of that likelihood a rater can check. Metric application lets one measure serve every intent where a solution plays the same role, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way: how likely a piece of content fulfills its role of conveying its owner's meaning to its audience. Whether a measure splits (per medium, per problem) is decided only when a role shows a different definition of best. Measure rating counts how far a rating repeats by asking Second reading whether another reader agrees. Rating scales check that two raters reach the same level through Second reading. Likelihood calibration calibrates results against what people did with them by reading Outcome observation.
 
 ## Diagram
 
@@ -19,8 +19,14 @@ flowchart LR
     s0["Measure rating<br/><i>measure-rating</i>"]
     s1["Rating scales<br/><i>rating-scales</i>"]
     s2["Metric application<br/><i>metric-application</i>"]
+    s3["Likelihood calibration<br/><i>likelihood-calibration</i>"]
+    s4["Second reading<br/><i>second-reading</i>"]
+    s5["Outcome observation<br/><i>outcome-observation</i>"]
     s1 -->|"Form problems from the check; a rating-quality rating"| s0
     s2 -->|"A scale that rates on the measure's values with the application's meanings"| s1
+    s4 -->|"The disagreement rate with its interval, valid at every look when sequential stopping is used; the cases they disagreed on"| s0
+    s4 -->|"The disagreement rate with its interval, valid at every look when sequential stopping is used; the cases they disagreed on"| s1
+    s5 -->|"Per result, its outcome class and, for an edit, the share of the result removed or replaced and the amount added"| s3
 ```
 
 ## One level below
@@ -36,6 +42,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Measurement quality (solution with no page of its own, its implementations are in this intent's specifications): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
 - Rating quality (solution with no page of its own, its implementations are in this intent's specifications): Ensures a rating scale's levels are degrees of the likelihood that the rated thing fulfills its role, separate the decisions its ratings feed, and lead two raters to the same level.
 - Likelihood calibration (solution with no page of its own, its implementations are in this intent's specifications): Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
+- Second reading (solution with no page of its own, its implementations are in this intent's specifications): Shows how far a reading (a label, a grade, a verdict) repeats, by how often a second, independent reader gives the same one.
+- Outcome observation (solution with no page of its own, its implementations are in this intent's specifications): Records what a person actually did with a result (kept it, edited it, undid it, asked again), as the real-use ground truth a measure is tested against.
 
 ## Solutions at a glance
 
@@ -50,6 +58,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Measurement quality: See the metric's record and cascading conditionals. | `measure-measurement-quality` | no entry declared | none selected | none yet |
 | Rating quality: See the metric's record and cascading conditionals. | `measure-rating-quality` | no entry declared | none selected | none yet |
 | Likelihood calibration: See the metric's record and cascading conditionals. | `measure-likelihood-calibration` | no entry declared | none selected | none yet |
+| Second reading: Have a sample read again by a second person, or by a person where the first reader is a model, and report how often the two disagree. | `second-reading` | `esoi.run("second-reading", ...)` | Weighted kappa with a bootstrap interval (`kappa-bootstrap`) | none yet |
+| Outcome observation: Link each result to the person's next actions on it within a window the metric names, and classify each as kept, edited (the share of the result removed or replaced, and the amount added, in the unit the metric names), undone or asked again. | `outcome-observation` | no entry declared | none selected | none yet |
 
 ### Top implementations of Measure rating
 
@@ -93,6 +103,20 @@ No implementation has a recorded result yet, so the choice is not backed by a me
 **How it is scored:** Measurement quality. Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+### Top implementations of Second reading
+
+No implementation has a recorded result yet, so the choice is not backed by a measurement.
+
+**How it is scored:** Measurement quality. Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+### Top implementations of Outcome observation
+
+No implementation has a recorded result yet, so the choice is not backed by a measurement.
+
+**How it is scored:** Measurement quality. Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Problems and ideals
 
 **Problems**
@@ -122,6 +146,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Measurement quality (`metric-content-representation`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
 - Measurement quality (`metric-contextual-knowledge`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
 - Rating quality (`metric-metric-application`): Ensures a rating scale's levels are degrees of the likelihood that the rated thing fulfills its role, separate the decisions its ratings feed, and lead two raters to the same level.
+- Measurement quality (`metric-second-reading`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
+- Measurement quality (`metric-outcome-observation`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
 
 ## Where to go next
 
@@ -167,6 +193,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Measurement quality: See the metric's record and cascading conditionals. | `measure-measurement-quality` | none selected | none yet |
 | Rating quality: See the metric's record and cascading conditionals. | `measure-rating-quality` | none selected | none yet |
 | Likelihood calibration: See the metric's record and cascading conditionals. | `measure-likelihood-calibration` | none selected | none yet |
+| Second reading: Have a sample read again by a second person, or by a person where the first reader is a model, and report how often the two disagree. | `second-reading` | Weighted kappa with a bootstrap interval (`kappa-bootstrap`) | none yet |
+| Outcome observation: Link each result to the person's next actions on it within a window the metric names, and classify each as kept, edited (the share of the result removed or replaced, and the amount added, in the unit the metric names), undone or asked again. | `outcome-observation` | none selected | none yet |
 
 ### Implementations
 
@@ -183,6 +211,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Calibration against recorded outcomes | `likelihood-calibration:outcome-calibration` |  |  |
 | Coverage record beside each rating | `measure-rating:coverage-record` |  |  |
 | A context column in knowledge.csv | `contextual-knowledge:context-field` |  |  |
+| Weighted kappa with a bootstrap interval | `second-reading:kappa-bootstrap` | [implementations/python/esoi/optimization/leaderboard/second_reading/interface.py::KappaBootstrap](../../leaderboard/second_reading/interface.py) |  |
+| Later actions linked to each result | `outcome-observation:linked-actions` |  |  |
 
 ### Metrics
 
@@ -192,6 +222,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Measurement quality (`metric-content-representation`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.; `none`
 - Measurement quality (`metric-contextual-knowledge`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.; `none`
 - Rating quality (`metric-metric-application`): Ensures a rating scale's levels are degrees of the likelihood that the rated thing fulfills its role, separate the decisions its ratings feed, and lead two raters to the same level.; `none`
+- Measurement quality (`metric-second-reading`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.; `none`
+- Measurement quality (`metric-outcome-observation`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.; `none`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

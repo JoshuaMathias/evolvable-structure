@@ -64,9 +64,9 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=a84a5bd7 description=fc01a3c1 purpose=7c8e34ed approach=ca35ddc2 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=44aba969 knowledge=5aaf0473 tags=5c7bc81a parameters=11e0d410 inputs=063bcb03 outputs=cadd2456 effects=59095d96 usage_notes=9bce9457 application_question=aea26e43 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=40ebdb01 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 milestones_sentence=deb81fdf -->
+<!-- esoi-base: name=a84a5bd7 description=fc01a3c1 purpose=7c8e34ed approach=ca35ddc2 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=14cbcd53 limitations=b29ff999 knowledge=06867d9e tags=5c7bc81a parameters=5c9f4de5 inputs=5430c3dd outputs=b1929668 effects=59095d96 usage_notes=9bce9457 application_question=aea26e43 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=40ebdb01 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 milestones_sentence=f3949083 -->
 
-> Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and the metric determines it best, 27 of 27 cases).
+> Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
 
 **Name**: Measurement policy
 
@@ -89,20 +89,25 @@
   - **Sentence**: Across 30 real occasions in 5 diverse solutions, all are decided rightly, a greater share than with the best available baseline of measuring after every change.
 - human-intent-owners
   - **Sentence**: Human intent owners of 5 intents would have decided the same on 30 measurements run and declined for them.
+- gap-1-intervals-valid-at-every-look
+  - **Sentence**: 1. stats.bonferroni_alpha and switching_policy's division of alpha by the looks at a pair are a fixed-look correction; results carry intervals valid at every look, so cases, repeats and second readings are added until the two highest separate or the spend bound is reached.
+
+**Limitations**: Two implementations that truly tie never separate, so the spend bound ends the run and the tie rule decides.
 
 **Knowledge**:
 - Measuring in samples of rising size and stopping once the answer is clear reaches the same decision with fewer observations than a sample fixed beforehand. *(theory; Wald, Sequential Analysis, 1947)* <!-- k-when-metrics-are-run-1 -->
 - Repeating a measurement until it gives the wished-for answer manufactures a result, so the conditions of a measurement are set before it is run. *(evidence; Simmons, Nelson and Simonsohn, False-Positive Psychology, 2011)* <!-- k-when-metrics-are-run-2 -->
 - An improvement is made at once after a single failure, and the failing case is measured again by itself before the whole is: improving an implementation comes before measuring it. *(assumption; Chosen by the author; principle 10 in the skill, the note on the iterative use of metrics)* <!-- k-when-metrics-are-run-3 -->
 - Running a metric is often not useful long-term when the implementation is about to change, so a metric is run only where what is learned is worth more than its cost. *(assumption; Chosen by the author; principle 11 in the skill)* <!-- k-when-metrics-are-run-4 -->
+- The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-when-metrics-are-run-5 -->
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters**: For each metric: its tiers, what makes its results expire, a limit on what one run may spend, and who approves spending. For the project: a written policy of when metrics are run.
+**Parameters**: For each metric: its tiers, what makes its results expire, a limit on what one run may spend, and who approves spending. For the project: a written policy of when metrics are run; and for sequential stopping, the spend bound for one run.
 
-**Inputs**: The implementation and cases as they are now, the results and runs already kept, and what others have measured.
+**Inputs**: The implementation and cases as they are now, the results and runs already kept, and what others have measured; and, for sequential stopping, the running results and their intervals valid at every look (an interval that keeps its 95 percent however often it is checked), and the running disagreement rate and its interval valid at every look, where anything is read twice.
 
-**Outputs**: For a proposed run: whether it may proceed, and the reason where it is declined. For results already kept: which no longer describe their implementation, and which of those are worth renewing.
+**Outputs**: For a proposed run: whether it may proceed, and the reason where it is declined. For results already kept: which no longer describe their implementation, and which of those are worth renewing. Sequential stopping adds whether to continue, the reason it stopped (separated, or spend bound reached), and whether the selection is significant or a best guess.
 
 **Effects**: Declines a run before anything is spent, and stops a run that exceeds its limit. Keeps a log of every run, finished or not.
 
@@ -173,7 +178,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids.
+> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
 
 ### measure-decisions-backed-by-current-results
 

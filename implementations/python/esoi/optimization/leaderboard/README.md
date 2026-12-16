@@ -13,7 +13,7 @@ Determine the best implementation of each solution by its metric.
 - Entry call: `esoi.run("leaderboard", '.')`
 - Selected implementation: Highest result, with exact tests of its lead (`margin-leaderboard`)
 - Metric: none yet
-- Implemented by: [`implementations/python/esoi/__main__.py`](../../__main__.py), [`implementations/python/esoi/command_table.py`](../../command_table.py), [`implementations/python/esoi/optimization/leaderboard/archived.py`](archived.py), [`implementations/python/esoi/optimization/leaderboard/arm_kinds.py`](arm_kinds.py), [`implementations/python/esoi/optimization/leaderboard/arm_selection.py`](arm_selection.py), [`implementations/python/esoi/optimization/leaderboard/board_report.py`](board_report.py), [`implementations/python/esoi/optimization/leaderboard/cascade_report.py`](cascade_report.py), [`implementations/python/esoi/optimization/leaderboard/cascade_stages.py`](cascade_stages.py) and 42 more
+- Implemented by: [`implementations/python/esoi/__main__.py`](../../__main__.py), [`implementations/python/esoi/command_table.py`](../../command_table.py), [`implementations/python/esoi/optimization/leaderboard/archived.py`](archived.py), [`implementations/python/esoi/optimization/leaderboard/arm_kinds.py`](arm_kinds.py), [`implementations/python/esoi/optimization/leaderboard/arm_selection.py`](arm_selection.py), [`implementations/python/esoi/optimization/leaderboard/board_report.py`](board_report.py), [`implementations/python/esoi/optimization/leaderboard/cascade_report.py`](cascade_report.py), [`implementations/python/esoi/optimization/leaderboard/cascade_stages.py`](cascade_stages.py) and 41 more
 
 ### Top implementations of Cascading comparison
 
@@ -34,6 +34,21 @@ Ensures the implementation determined best is the one the intent owner would cho
 - Selected implementation: none selected
 - Metric: none yet
 
+## One level below
+
+- [Parent confirmation](parent_confirmation/README.md) (solution with implementations): Holds a part to the whole it serves, so a part's gain that costs the whole is never selected.
+
+## Diagram
+
+An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.
+
+```mermaid
+flowchart LR
+    s0["Cascading comparison<br/><i>leaderboard</i>"]
+    s1["Parent confirmation<br/><i>parent-confirmation</i>"]
+    s1 -->|"Each implementation's parent result; how often the part's own measure and the parent rank the leaders differently"| s0
+```
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
@@ -49,6 +64,7 @@ Ensures the implementation determined best is the one the intent owner would cho
 
 - Up: [implementations/python/esoi](../../README.md)
 - Intent: [ESOI library's optimization tools](../README.md)
+- Down: [implementations/python/esoi/optimization/leaderboard/parent_confirmation](parent_confirmation/README.md)
 - Repository: [top README](../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
