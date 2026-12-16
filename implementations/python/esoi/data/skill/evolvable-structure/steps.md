@@ -76,6 +76,9 @@ budgets, which follow or have a default. Offer inventive restructurings as optio
     role against its siblings, and name the `change_driver` for a container. Fill each field as SKILL.md asks, aimed at its core; knowledge carries the person's own principles word for word (Joshua, 2026-10-26). Milestones are ordered priorities, each a value of a metric related to the authoritative one; a condition that
     must keep holding belongs in measures of success, or in its own intent when shared (step 10). Direction is the
     ideals' job (step 8).
+    Choose which solutions to have by critical thinking, not impression: before a candidate has runs, rate it on
+    `approach-choice` (evidence for its kind, fit, perspectives considered, skill of what carries it, with reach as a data
+    point) for a forecast that outcomes later test (the ESOI library's Approach choice, a child of `critical-thinking`).
 12. **Define the interfaces, and what stays stable.** For each solution, write its interface (parameters, inputs,
     outputs, effects) so implementations can change behind it without breaking what depends on it (3). Decide which
     parts are meant to stay stable and which are meant to change, from the purpose and what is likely to change next:
@@ -128,7 +131,8 @@ budgets, which follow or have a default. Offer inventive restructurings as optio
 ## Part 5: Keep improving
 
 20. **Try better alternatives.** Look for implementations that might do better, add them and measure them in the same
-    way. The selection changes when a measurement says so, not when someone prefers another.
+    way. The selection changes when a measurement says so, not when someone prefers another. Another alternative is
+    most worth trying where its `approach-choice` forecast is uncertain or close to the selected one's.
 21. **Check the ideals in the real world.** Is each ideal reached, and how far off is each one, judged by the outcome
     in use rather than by the cases alone (10)? A gap points back to a solution, a metric or a missing ideal.
 22. **Retire what isn't useful.** Park losing alternatives with the reason they lost instead of deleting them, so they

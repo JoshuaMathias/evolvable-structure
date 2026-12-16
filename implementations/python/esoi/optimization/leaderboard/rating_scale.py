@@ -36,7 +36,7 @@ values stay comparable and no description written for one rating is applied to a
 
 The same parts can be rows of a CSV (``value,meaning``: ``construct``, ``object``, ... or a number). ``default`` is ESOI's scale for a
 "How likely would ..." question about an implementation's specification (``DEFAULT_SPEC``); ``metric-fit`` is the scale for a metric's metric
-(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification (``SPECIFICATION_QUALITY_SPEC``); ``content-quality`` is the root foundation for content in any medium (``CONTENT_QUALITY_SPEC``), ``writing-quality`` builds on it (``WRITING_QUALITY_SPEC``) and ``specification-quality`` builds on ``writing-quality``; a second hierarchy is for effective measurement: ``measurement-quality`` (``MEASUREMENT_QUALITY_SPEC``: validity, reliability, economy of a measure) is its root and ``rating-quality`` (``RATING_QUALITY_SPEC``) builds on it to judge a rating scale only (``rate_scale`` rates one); ``metric-fit`` belongs under ``measurement-quality`` and moves there when it is re-rated on five levels (its four levels already have recorded ratings, and values are fixed along a chain); ``certainty`` is the scale for how settled a person's own answer to an Application Question is (``CERTAINTY_SPEC``, one rating per answer, no questions of its own; ``by_priority`` orders answers lowest certainty first). ``named_scale(name)`` returns a named scale to an adopter. A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
+(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification (``SPECIFICATION_QUALITY_SPEC``); ``content-quality`` is the root foundation for content in any medium (``CONTENT_QUALITY_SPEC``), ``writing-quality`` builds on it (``WRITING_QUALITY_SPEC``) and ``specification-quality`` builds on ``writing-quality``; a second hierarchy is for effective measurement: ``measurement-quality`` (``MEASUREMENT_QUALITY_SPEC``: validity, reliability, economy of a measure) is its root and ``rating-quality`` (``RATING_QUALITY_SPEC``) builds on it to judge a rating scale only (``rate_scale`` rates one); ``metric-fit`` belongs under ``measurement-quality`` and moves there when it is re-rated on five levels (its four levels already have recorded ratings, and values are fixed along a chain); a third hierarchy is for applying ESOI: ``critical-thinking`` (``CRITICAL_THINKING_SPEC``: Evidence, Fit, Perspectives, Skill, each base level a stated degree of likelihood that a judgement holds) is its root and ``approach-choice`` (``APPROACH_CHOICE_SPEC``) builds on it for choosing an intent's solutions, its weighted levels combined by ``approach_forecast`` into one forecast that recorded outcomes test; ``certainty`` is the scale for how settled a person's own answer to an Application Question is (``CERTAINTY_SPEC``, one rating per answer, no questions of its own; ``by_priority`` orders answers lowest certainty first). ``named_scale(name)`` returns a named scale to an adopter. A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
 
 Building on a foundation scale (``FOUNDATION_SCALES``, today ``content-quality``, ``writing-quality``, ``measurement-quality`` and ``rating-quality``; the owner, 2026-12-15: a general content-quality metric is the
 reusable base, the chain being content-quality, then writing-quality, then specification-quality, because the three areas (precision, efficiency, clarity) do not depend on words, and "every application of the metric should specify its own version of meaning for each rating value"): a scale text that starts
@@ -76,7 +76,9 @@ CONTENT_QUALITY_NAME = "content-quality"
 WRITING_QUALITY_NAME = "writing-quality"
 MEASUREMENT_QUALITY_NAME = "measurement-quality"
 RATING_QUALITY_NAME = "rating-quality"
-FOUNDATION_SCALES = {CONTENT_QUALITY_NAME, WRITING_QUALITY_NAME, MEASUREMENT_QUALITY_NAME, RATING_QUALITY_NAME}   # reusable bases: a scale that starts with one builds on it, replacing its parts with its own
+CRITICAL_THINKING_NAME = "critical-thinking"
+APPROACH_CHOICE_NAME = "approach-choice"
+FOUNDATION_SCALES = {CONTENT_QUALITY_NAME, WRITING_QUALITY_NAME, MEASUREMENT_QUALITY_NAME, RATING_QUALITY_NAME, CRITICAL_THINKING_NAME}   # reusable bases: a scale that starts with one builds on it, replacing its parts with its own
 NOT_APPLICABLE = "n/a"
 NUMBER = re.compile(r"^-?\d+(?:\.\d+)?$")
 LEVEL = re.compile(r"^(?:a\s+)?(-?\d+(?:\.\d+)?|n/a)(?:\s*\(([^()]+)\))?\s+means\s+(.+)$", re.I | re.S)
@@ -283,11 +285,103 @@ CERTAINTY_SPEC = (
     "n/a (Unseen) means an AI drafted the answer and the person has not yet seen it, so it carries no certainty of theirs; "
     "pass: 0.75; floor: 0.75")
 
+# Critical thinking: how well ESOI is applied, as the likelihood a judgement made in applying it holds (the owner, 2026-12-16: "critical
+# thinking would be a parent"; "In other words it's about applying ESOI."). A third foundation chain beside content-quality and
+# measurement-quality; approach-choice builds on it for the step of choosing an intent's solutions. AHOHS's Critical Thinking solution is the
+# AI that carries it out. Each base level states the likelihood it stands for (APPROACH_PRIORS) until recorded outcomes calibrate it, and
+# outcomes test the reasoning; they never enter an intent's own score.
+CRITICAL_THINKING_SPEC = (
+    "construct: how likely a judgement made in applying ESOI to an intent (a solution or implementation chosen, a metric set, a next step taken) is to hold, as critical thinking weighs it before its outcome is known: from the evidence for judgements of its kind, its fit to the intent's context, the perspectives considered and the demonstrated skill of whatever carries it out; "
+    "object: one judgement made in applying ESOI to an intent, before its outcome is known; "
+    "domain: the evidence, context, perspectives and record of skill the judgement rests on, as its reasons and sources state them, and not its outcome (which later tests the reasoning), the intent's own metrics, or the people themselves. It rates the evidence, not the people; "
+    "levels because: five levels, each a stated degree of likelihood, separate what is done next with a judgement: reverse it, hold it only until a better one is found, compare it with its rivals, act on it, or act on it and check only its outcome, and a finer split claims a precision a judgement before outcomes does not support; "
+    "direction: higher is better; "
+    "0 (Unlikely) means it is unlikely to hold, a stated prior of about 1 in 10; "
+    "0.25 (Doubtful) means it is less likely than not to hold, about 3 in 10; "
+    "0.5 (Even) means it is as likely as not to hold, about 5 in 10; "
+    "0.75 (Probable) means it is more likely than not to hold, about 7 in 10; "
+    "1 (Highly likely) means it is highly likely to hold, about 9 in 10; "
+    "n/a (Unknown) means the reasons and sources say too little to judge, for or against; "
+    "questions: How likely does the evidence for judgements of this kind make it that this one holds? = 0.4, "
+    "How likely is the judgement to fit this intent's context? = 0.2, "
+    "How likely is the judgement to hold across the perspectives considered, including those that would disagree? = 0.2, "
+    "How likely does the record make it that whatever carries the judgement out has the skill to? = 0.2; "
+    "areas: Evidence, Fit, Perspectives, Skill; "
+    "0 for Evidence (Against) means evidence about judgements of this kind points the other way; "
+    "0.25 for Evidence (Accounts only) means only accounts or a stated rationale support it, with nothing a reader can check; "
+    "0.5 for Evidence (Recorded results) means recorded results of like judgements support it, with no comparison; "
+    "0.75 for Evidence (Studied) means studies or measured comparisons support it, mixed or indirect; "
+    "1 for Evidence (Controlled) means controlled comparisons, replicated or not refuted, support it; "
+    "0 for Fit (Conflicts) means it conflicts with the intent's context or what has already failed there; "
+    "0.25 for Fit (Strained) means it fits the context poorly; "
+    "0.5 for Fit (Needs adapting) means it fits part of the context and must be adapted in a way likely to change its effect; "
+    "0.75 for Fit (Fits) means it fits the context, with adaptations unlikely to change its effect; "
+    "1 for Fit (Made for it) means it targets this context, and evidence of fit shows it; "
+    "0 for Perspectives (Contradicted) means perspectives that would disagree give reasons against it that are not answered; "
+    "0.25 for Perspectives (One voice) means only the perspective that proposed it speaks for it; "
+    "0.5 for Perspectives (Some agreement) means one independent perspective agrees, and those that would disagree were not sought; "
+    "0.75 for Perspectives (Converging) means independent perspectives of different kinds agree, and dissent was weighed; "
+    "1 for Perspectives (Robust) means perspectives expected to disagree were sought out, and they agree or their objections are answered; "
+    "0 for Skill (Claim) means nothing goes beyond a claim of the skill; "
+    "0.25 for Skill (Reported) means accounts describe the skill, with nothing checkable; "
+    "0.5 for Skill (Shown) means work anyone can inspect shows the skill, with no independent check; "
+    "0.75 for Skill (Witnessed) means independent observers or checks attest the skill, or checks gave mixed results; "
+    "1 for Skill (Verified) means independent, checkable records verify the skill; "
+    "weights because: evidence carries the most because it is the part most open to quantitative comparison and least bent by what the reasoner hopes, and fit, perspectives and skill share the rest equally as the three ways a well-supported judgement still fails here, and the weights are stated priors, recalibrated once outcomes are recorded")
+
+
+# Approach choice: critical thinking at the step of choosing an intent's solutions (the Approach choice solution, understanding/approach_choice). A candidate
+# approach is judged before it has runs on four parts, and the weighted levels are the forecast: each base level states the likelihood it
+# stands for (APPROACH_PRIORS) until outcomes calibrate the measure. Outcomes test this reasoning; they never enter an intent's own score.
+APPROACH_CHOICE_SPEC = (
+    "critical-thinking; "
+    "construct: how likely, as careful reasoning judges it before the approach has runs of its own, an approach is to fulfill its role for an intent, bringing about the intent's ideals and resolving its problems: the forecast critical thinking makes from the evidence for approaches of its kind, its fit to the intent's context, the perspectives considered and the demonstrated skill of whatever carries it; "
+    "object: one approach (the Approach of a candidate solution, or one way of carrying it out: a method, a program, a practice, or a person's or an organisation's way of working), for one intent; "
+    "domain: scientific and public evidence about approaches of this kind, the intent's context (its ideals, problems, owner, background and constraints), the perspectives that speak for and against the approach, and public evidence of the skill of whatever carries it, where for skill the strongest evidence sets the level and an independent check that found no skill holds it at Reported until later independent evidence is positive, and not its reach (a data point shown beside it), its results in this intent once it has runs (the intent's own metric), or the people themselves. It rates the evidence, not the people; "
+    "levels because: five levels, each a stated degree of likelihood, separate what an intent owner does next with a candidate: drop it, keep it only if nothing better is found, compare it with its rivals, try it first, or adopt it and measure only it, and a finer split claims a precision a judgement before runs does not support; "
+    "direction: higher is better; "
+    "0 (Unlikely) means it is unlikely to fulfill its role for this intent, a stated prior of about 1 in 10; "
+    "0.25 (Doubtful) means it is less likely than not to fulfill its role, about 3 in 10; "
+    "0.5 (Even) means it is as likely as not to fulfill its role, about 5 in 10; "
+    "0.75 (Probable) means it is more likely than not to fulfill its role, about 7 in 10; "
+    "1 (Highly likely) means it is highly likely to fulfill its role, about 9 in 10; "
+    "n/a (Unknown) means the evidence says too little to judge, for or against; "
+    "questions: How likely does the general scientific evidence make it that an approach of this kind brings about these ideals and resolves these problems? = 0.4, "
+    "How likely is the approach to fit this intent's context: its owner, situation, constraints and what has worked or failed there before? = 0.2, "
+    "How likely is the approach to hold across the perspectives considered: do independent perspectives of different kinds, including those that would disagree, point the same way? = 0.2, "
+    "How likely does public evidence make it that whatever carries the approach has demonstrated skill in what the approach is for? = 0.2; "
+    "areas: Evidence, Fit, Perspectives, Skill; "
+    "0 for Evidence (Against) means studies of approaches of this kind found no effect on these ideals or problems, or its own people report no one reaching them; "
+    "0.25 for Evidence (Accounts only) means only the accounts of those who use it, or a stated rationale, support it, with nothing a reader can check; "
+    "0.5 for Evidence (Recorded results) means people other than its originator reached the ideals on record, or it reports outcomes in numbers, with no comparison group; "
+    "0.75 for Evidence (Studied) means published studies of approaches of this kind show effects on the ideals or on steps toward them, mixed or without controls for the ideals themselves; "
+    "1 for Evidence (Controlled) means controlled studies, replicated or not refuted, show approaches of this kind bringing about the ideals; "
+    "0 for Fit (Conflicts) means it conflicts with the intent's context: it needs what the owner lacks or rules out, or the owner has already found it fails for them; "
+    "0.25 for Fit (Strained) means it fits poorly: it asks for time, means, abilities or conditions the context barely has; "
+    "0.5 for Fit (Needs adapting) means it fits part of the context and must be adapted in a way likely to change its effect; "
+    "0.75 for Fit (Fits) means it fits the ideals, situation and constraints, with adaptations unlikely to change its effect; "
+    "1 for Fit (Made for it) means it targets this context specifically, and evidence of fit (studies of people or systems like this one, or the owner's own past results) shows it; "
+    "0 for Perspectives (Contradicted) means perspectives that would disagree give reasons it fails that its evidence does not answer; "
+    "0.25 for Perspectives (One voice) means only its own perspective (its originators and adherents) speaks for it, and no other was sought; "
+    "0.5 for Perspectives (Some agreement) means at least one independent perspective of another kind agrees, and those that would disagree were not sought; "
+    "0.75 for Perspectives (Converging) means independent perspectives of different kinds (research, other traditions or practitioners, the people it serves) point the same way, and dissent was weighed; "
+    "1 for Perspectives (Robust) means perspectives expected to disagree were sought out, and they agree or their objections are answered; "
+    "0 for Skill (Claim) means nothing public goes beyond the carrier's own claim of skill in what the approach is for; "
+    "0.25 for Skill (Reported) means the carrier's own accounts or testimonies of those it served describe the skill, with nothing a reader can inspect or check; "
+    "0.5 for Skill (Shown) means public work, recordings or records that anyone can inspect show the skill, with no independent check; "
+    "0.75 for Skill (Witnessed) means independent people or institutions observed or attested the skill, or independent checks gave mixed results; "
+    "1 for Skill (Verified) means independent, checkable records verify the skill (an assessed credential, a competition or licensing record, a published test), and no later critique explains it away; "
+    "weights because: general evidence carries the most because it is the part most open to quantitative comparison and least bent by what the reasoner hopes, and fit, perspectives and skill share the rest equally as the three ways a generally effective approach still fails here (a context it does not suit, a view of it its evidence did not hear, and a carrier who cannot carry it out), and the weights are stated priors, recalibrated once outcomes are recorded")
+
+APPROACH_PRIORS = {0.0: 0.1, 0.25: 0.3, 0.5: 0.5, 0.75: 0.7, 1.0: 0.9}   # the likelihood each level stands for (the owner's judgement, 2026-12-16), until outcomes calibrate it
+APPROACH_PRIOR_STRENGTH = 4.0   # the stated prior counts as this many recorded outcomes in the Beta update (likelihood-calibration:prior-and-update)
+
 DEFAULT_QUESTIONS_BECAUSE = ("the purpose question carries half the weight because the metric's purpose is what selection serves; the other "
                              "half is shared equally by the solution's problems and ideals, which no specification ranks against each other")
 NAMED = {DEFAULT_NAME: DEFAULT_SPEC, METRIC_FIT_NAME: METRIC_FIT_SPEC, CONTENT_QUALITY_NAME: CONTENT_QUALITY_SPEC,
          WRITING_QUALITY_NAME: WRITING_QUALITY_SPEC, MEASUREMENT_QUALITY_NAME: MEASUREMENT_QUALITY_SPEC, RATING_QUALITY_NAME: RATING_QUALITY_SPEC,
-         SPECIFICATION_QUALITY_NAME: SPECIFICATION_QUALITY_SPEC, CERTAINTY_NAME: CERTAINTY_SPEC}
+         SPECIFICATION_QUALITY_NAME: SPECIFICATION_QUALITY_SPEC, CERTAINTY_NAME: CERTAINTY_SPEC,
+         CRITICAL_THINKING_NAME: CRITICAL_THINKING_SPEC, APPROACH_CHOICE_NAME: APPROACH_CHOICE_SPEC}
 
 
 class ScaleError(ValueError):
@@ -706,6 +800,27 @@ def area_levels_of(areas: Sequence[str], base: Sequence[float], written: Sequenc
         if given:
             phrases.append((area, tuple((v, found[area][v][1]) for v in base)))
     return tuple(levels), tuple(phrases)
+
+
+def approach_forecast(given: Sequence[Answer], successes: int = 0, trials: int = 0, scale: Optional[Scale] = None) -> Dict[str, object]:
+    """The forecast of ``approach-choice`` (or an application of it): the likelihood that an approach fulfills its role for an intent, from
+    the answers on its parts. The weighted number of the scored answers (an n/a part is left out; with none scored there is no forecast) is
+    mapped onto the likelihoods the levels state (``APPROACH_PRIORS``, linear between levels); given recorded outcomes of approaches forecast
+    alike (``successes`` of ``trials``), it is updated as a Beta-binomial with the prior counting as ``APPROACH_PRIOR_STRENGTH`` outcomes, which is
+    how outcomes test the reasoning. Returns the number, the level it reaches, the stated prior, the probability, an approximate 90% interval
+    and its basis."""
+    scale = scale or named_scale(APPROACH_CHOICE_NAME)
+    if trials < 0 or not 0 <= successes <= trials:
+        raise ScaleError(f"{successes} successes of {trials} trials is not a count of outcomes")
+    number = score(scale, given)
+    low, high = APPROACH_PRIORS[0.0], APPROACH_PRIORS[1.0]
+    prior = round(low + (high - low) * number, 4)
+    a, b = prior * APPROACH_PRIOR_STRENGTH + successes, (1 - prior) * APPROACH_PRIOR_STRENGTH + (trials - successes)
+    mean = a / (a + b)
+    spread = 1.645 * math.sqrt(mean * (1 - mean) / (a + b + 1))
+    return {"number": number, "level": scale.level_at(number), "prior": prior, "probability": round(mean, 4),
+            "interval": (round(max(0.0, mean - spread), 4), round(min(1.0, mean + spread), 4)),
+            "basis": "stated prior" if not trials else f"stated prior updated on {trials} recorded outcome(s)"}
 
 
 def problem(spec: str, root: Optional[Path] = None) -> str:

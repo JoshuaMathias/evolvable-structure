@@ -13,7 +13,7 @@ Establish ESOI as the root structure of any intent.
 - Entry call: `esoi.run("apply-esoi", '.')`
 - Selected implementation: ESOI library applied to every part (`through-the-four-containers`)
 - Metric: none yet
-- Implemented by: [`implementations/python/esoi/apply_esoi.py`](apply_esoi.py), [`implementations/python/esoi/esoi_selection.json`](esoi_selection.json), [`implementations/python/esoi/optimization/__init__.py`](optimization/__init__.py), [`implementations/python/esoi/optimization/keep_metric_record/__init__.py`](optimization/keep_metric_record/__init__.py), [`implementations/python/esoi/optimization/leaderboard/__init__.py`](optimization/leaderboard/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/__init__.py`](optimization/measurement_harness/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/__init__.py`](optimization/measurement_harness/discriminating_cases/__init__.py), [`implementations/python/esoi/optimization/promote_the_winner/__init__.py`](optimization/promote_the_winner/__init__.py) and 80 more
+- Implemented by: [`implementations/python/esoi/apply_esoi.py`](apply_esoi.py), [`implementations/python/esoi/esoi_selection.json`](esoi_selection.json), [`implementations/python/esoi/optimization/__init__.py`](optimization/__init__.py), [`implementations/python/esoi/optimization/keep_metric_record/__init__.py`](optimization/keep_metric_record/__init__.py), [`implementations/python/esoi/optimization/leaderboard/__init__.py`](optimization/leaderboard/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/__init__.py`](optimization/measurement_harness/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/__init__.py`](optimization/measurement_harness/discriminating_cases/__init__.py), [`implementations/python/esoi/optimization/promote_the_winner/__init__.py`](optimization/promote_the_winner/__init__.py) and 81 more
 
 ### Top implementations of Framework application
 
@@ -182,6 +182,8 @@ Ensures a reader of an intent is told how its solutions truly connect, with ever
 - [Verification time](structure/structure_check/README.md) (solution with implementations): Ensures verifying a structure stays quick enough that it is run on every change.
 - [Division quality](structure/structure_quality/README.md) (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
 - [Division quality agreement](structure/structure_quality/README.md) (solution with implementations): Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another.
+- [Approach choice](understanding/approach_choice/README.md) (solution with implementations): Choose which solutions an intent has by a stated, comparable likelihood instead of by impression.
+- [Approach choice quality](understanding/approach_choice/README.md) (solution with implementations): Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded.
 - [ESOI applied to AI behaviour](understanding/esoi_for_ai/README.md) (solution with implementations and parts below it): Ensure AI acts by ESOI's principles in its own work.
 - [Behaviour adherence](understanding/esoi_for_ai/README.md) (solution with implementations and parts below it): Ensures an AI's work acts by ESOI's principles, in restraint as much as in action,.
 - [Intent orientation](understanding/local_application_index/README.md) (solution with implementations): Orient those who carry out intents to where each intent is specified.
@@ -282,6 +284,7 @@ flowchart LR
 - Down: [implementations/python/esoi/structure/structure_budget](structure/structure_budget/README.md)
 - Down: [implementations/python/esoi/structure/structure_check](structure/structure_check/README.md)
 - Down: [implementations/python/esoi/structure/structure_quality](structure/structure_quality/README.md)
+- Down: [implementations/python/esoi/understanding/approach_choice](understanding/approach_choice/README.md)
 - Down: [implementations/python/esoi/understanding/esoi_for_ai](understanding/esoi_for_ai/README.md)
 - Down: [implementations/python/esoi/understanding/local_application_index](understanding/local_application_index/README.md)
 - Down: [implementations/python/esoi/understanding/readable_specs](understanding/readable_specs/README.md)
