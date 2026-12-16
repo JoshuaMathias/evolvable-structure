@@ -9,7 +9,7 @@
 
 ### measurement-quality
 
-<!-- esoi-base: name=4f5ab429 vision_statement=885e25cf implements=a6517f66 opportunities=f67bb484 description=505de1ed solution_coherence=45d7f739 -->
+<!-- esoi-base: name=4f5ab429 vision_statement=885e25cf implements=a6517f66 opportunities=f67bb484 description=505de1ed solution_coherence=ad097a08 -->
 
 **Name**: Measurement quality
 
@@ -21,7 +21,7 @@
 
 **Description**: The root intent for metrics: each metric is a solution here, separate from the intent of the solution it serves, refined until its result reflects how likely that solution fulfills its role toward its intent's ideals, and reused through its parameters.
 
-**Solution coherence**: Measure rating holds every measure to the vision: does its result reflect how likely the measured solution fulfills its role toward its intent's ideals, repeatably and at a cost that buys a distinction; it is the intent's authoritative metric. Rating scales make each rated level a stated degree of that likelihood a rater can check. Metric application lets one measure serve every intent where a solution plays the same role, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way: how likely a piece of content fulfills its role of conveying its owner's meaning to its audience. Whether a measure splits (per medium, per problem) is decided only when a role shows a different definition of best.
+**Solution coherence**: Measure rating holds every measure to the vision: does its result reflect how likely the measured solution fulfills its role toward its intent's ideals, repeatably and at a cost that buys a distinction; it is the intent's authoritative metric. Likelihood calibration makes that result a probability in the statistical sense: calibrated against recorded outcomes, with its uncertainty and base rate, so results mean the same chance across metrics. Rating scales make each rated level a stated degree of that likelihood a rater can check. Metric application lets one measure serve every intent where a solution plays the same role, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way: how likely a piece of content fulfills its role of conveying its owner's meaning to its audience. Whether a measure splits (per medium, per problem) is decided only when a role shows a different definition of best.
 
 > Not filled in (add a line such as `**Advantages**: text` to fill one): Advantages, Disadvantages, Artifacts, Uses solution ids, Solution diagram.
 
@@ -141,11 +141,41 @@
 
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
 
+### prob-result-not-a-likelihood
+
+<!-- esoi-base: name=8abb5a46 description=e11af272 who_has_it=316e7d33 significance=1fdab02a impediment=70846cff constraints=a18cecc7 workarounds=41c5355d solution_ids=85355e49 ideal_ids=fe66f66c parent_problem_ids=ddb7fa8e -->
+
+**Name**: Results that are not likelihoods
+
+**Description**: A metric reports a score (weighted levels, a pass rate, a rank) and treats it as a likelihood without the science that would make it one: it is never checked against how often solutions with that result went on to fulfill their role, it carries no stated uncertainty from sample size, chance or correlated cases, and it ignores the base rate of success, so 0.75 on one metric and 0.75 on another do not mean the same chance.
+
+**Who has it**: Intent owners and automatic selection, which compare results across metrics and decide on them as if they were probabilities.
+
+**Significance**: A confident number without calibration or uncertainty selects on noise, hides how little is known, and cannot be compared or combined across metrics.
+
+**Impediment**: Outcomes that show whether a solution fulfilled its role arrive late and rarely; ordinal levels are judgements, not frequencies; and few metrics have enough cases to estimate a probability.
+
+**Constraints**: Use the evidence that exists (recorded outcomes, owner judgements, public results) rather than waiting for large samples; state the uncertainty instead of hiding it.
+
+**Workarounds**: Bootstrap intervals and weighted kappa for agreement between raters (rating_scale); the parent intent's cascading comparison states how certain a lead is; no metric is calibrated against outcomes.
+
+**Solution ids**:
+- [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
+
+**Ideal ids**:
+- [ideal-calibrated-likelihood](#ideal-calibrated-likelihood) (Calibrated likelihood)
+- [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
+
+**Parent problem ids**:
+- [prob-one-run-decides-a-ranking](../../SPECS.md#prob-one-run-decides-a-ranking) (One measurement decides)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
+
 ## Ideals
 
 ### ideal-role-reflected
 
-<!-- esoi-base: name=dfe09da1 principle=b3844f1e state_description=d62e1152 hints_of_measurement=3eb6f8a8 problem_ids=10e11f6d solution_ids=9917f373 parent_ideal_ids=a7e324b5 -->
+<!-- esoi-base: name=dfe09da1 principle=b3844f1e state_description=d62e1152 hints_of_measurement=3eb6f8a8 problem_ids=b85257e3 solution_ids=a1d6aa8c parent_ideal_ids=a7e324b5 -->
 
 **Name**: Role reflected
 
@@ -159,12 +189,14 @@
 - [prob-role-left-out](#prob-role-left-out) (Role left out of the metric)
 - [prob-judgement-defined-per-use](#prob-judgement-defined-per-use) (Judgement defined per use)
 - [prob-measure-quality-unjudged](#prob-measure-quality-unjudged) (Measures not judged as measures)
+- [prob-result-not-a-likelihood](#prob-result-not-a-likelihood) (Results that are not likelihoods)
 
 **Solution ids**:
 - [measure-rating](#measure-rating) (Measure rating)
 - [rating-scales](#rating-scales) (Rating scales)
 - [metric-application](#metric-application) (Metric application)
 - [content-representation](#content-representation) (Content representation)
+- [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
 
 **Parent ideal ids**:
 - [ideal-faithful-measurement](../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
@@ -215,6 +247,27 @@
 **Parent ideal ids**:
 - [ideal-trustworthy-evidence](../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
 
+### ideal-calibrated-likelihood
+
+<!-- esoi-base: name=9a079939 principle=a394a46d state_description=5e37b411 hints_of_measurement=142efb09 problem_ids=511123ad solution_ids=85355e49 parent_ideal_ids=bb0687e8 -->
+
+**Name**: Calibrated likelihood
+
+**Principle**: A metric's result is a probability in the statistical sense: of the solutions given a result of 0.75, about three in four fulfill their role, and every result carries its uncertainty.
+
+**State description**: An owner reads a result with its interval, knows how much evidence stands behind it, and can compare and combine results from different metrics because each means the same chance; results that drift from observed outcomes are recalibrated.
+
+**Hints of measurement**: Calibration error (Brier score, reliability diagram) of results against recorded outcomes; interval coverage; share of results shown with their uncertainty.
+
+**Problem ids**:
+- [prob-result-not-a-likelihood](#prob-result-not-a-likelihood) (Results that are not likelihoods)
+
+**Solution ids**:
+- [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
+
+**Parent ideal ids**:
+- [ideal-trustworthy-evidence](../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+
 ## Solutions
 
 > **Solutions of this intent at a glance** (generated)
@@ -223,6 +276,7 @@
 > - [rating-scales](#rating-scales): Write each scale with its construct, object, domain, the fewest levels that separate decisions, a phrase and meaning per level and per area; check its form in code and rate it on rating quality. Chosen now: [rating_scale.py form check and rating-quality](#rating-scalesdefined-levels-and-rating-quality) (it is the one selected).
 > - [metric-application](#metric-application): An application names the measure it applies and gives only what differs; the library merges them and reports an area left on the measure's own words. Chosen now: [Scale adaptation in rating_scale.py](#metric-applicationscale-adaptation) (it is the one selected).
 > - [content-representation](#content-representation): One measure whose medium and audience are parameters; applications for words (writing) are shared by specifications, sites and posts. Whether a medium needs a measure of its own is the open strategic choice: see the implementations. Chosen now: [One measure, medium as a parameter](#content-representationone-measure-medium-parameter) (it is the one selected).
+> - [likelihood-calibration](#likelihood-calibration): Record outcomes beside results; map levels or scores to probabilities by calibration against those outcomes (falling back to a stated prior when outcomes are few); report each result with an interval; recalibrate when calibration error grows. Chosen now: [Stated prior, updated on evidence](#likelihood-calibrationprior-and-update) (it is the one selected).
 
 ### measure-rating
 
@@ -458,6 +512,67 @@
 
 > Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
 
+### likelihood-calibration
+
+<!-- esoi-base: name=49c580ed description=0b90d69a purpose=19e5f52b approach=53eaea15 out_of_scope=a6b336b8 measures_of_success=951c4cd4 milestones=204f4c43 knowledge=bcdd50fe parameters=0eb516a3 inputs=d7893248 outputs=a0516c89 application_question=d6e8c005 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=60f64720 interface_name=c6f1858c implementations=cd4111f8 selected=9dda9f3b parent_problem_ids=ddb7fa8e authoritative_metric_id=60f64720 -->
+
+> Chosen now: [Stated prior, updated on evidence](#likelihood-calibrationprior-and-update) (it is the one selected).
+
+**Name**: Likelihood calibration
+
+**Description**: Turn each metric's result into a calibrated probability that the solution fulfills its role, with its uncertainty: start from a stated prior (the base rate, or public evidence), update on the metric's own results and on recorded outcomes, and check calibration as outcomes arrive.
+
+**Purpose**: Make every metric's result mean the chance that the solution measured fulfills its role, with how sure that chance is.
+
+**Approach**: Record outcomes beside results; map levels or scores to probabilities by calibration against those outcomes (falling back to a stated prior when outcomes are few); report each result with an interval; recalibrate when calibration error grows.
+
+**Out of scope**: Choosing what a solution's role is (the intent owner's), and the cascade's decision rule for switching implementations (the parent intent's cascading comparison), which reads these probabilities.
+
+**Measures of success**: Calibration error of results against outcomes falling; every result shown with its interval.
+
+**Milestones**:
+1. Every rating scale's levels carry a stated probability with its basis (prior or calibrated).
+2. Outcomes recorded for one solution and its metric's calibration measured (Brier score).
+3. Results across two metrics compared as probabilities.
+
+**Knowledge**:
+- The likelihood a metric reflects must be a likelihood in the scientific and statistical sense: calibrated against outcomes, with uncertainty from sample size and chance, and with base rates, so results mean the same chance across metrics. *(lesson; Joshua, 2026-12-15, reviewing the redone specification: "I see no problem that covers the likelihood itself from a scientific (and statistical) perspective".)* <!-- k-measurement-quality-8 -->
+
+**Parameters**: The metric; its outcome definition (what counts as the role fulfilled); the prior and its source.
+
+**Inputs**: Recorded results, recorded outcomes, owner judgements, public evidence.
+
+**Outputs**: Per result: a probability and its interval; per metric: its calibration error.
+
+**Application question**: How will you know, later, whether the solution actually fulfilled its role?
+
+**Problem ids**:
+- [prob-result-not-a-likelihood](#prob-result-not-a-likelihood) (Results that are not likelihoods)
+
+**Ideal ids**:
+- [ideal-calibrated-likelihood](#ideal-calibrated-likelihood) (Calibrated likelihood)
+- [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
+
+**Metric ids**:
+- [metric-likelihood-calibration](#metric-likelihood-calibration) (Likelihood calibration)
+
+**Interface name**: LikelihoodCalibration
+
+**Implementations**:
+- [outcome-calibration](#likelihood-calibrationoutcome-calibration) (Calibration against recorded outcomes)
+- [prior-and-update](#likelihood-calibrationprior-and-update) (Stated prior, updated on evidence)
+
+**Selected**: [prior-and-update](#likelihood-calibrationprior-and-update) (Stated prior, updated on evidence)
+
+**Parent problem ids**:
+- [prob-one-run-decides-a-ranking](../../SPECS.md#prob-one-run-decides-a-ranking) (One measurement decides)
+
+**Authoritative metric id**: [metric-likelihood-calibration](#metric-likelihood-calibration) (Likelihood calibration)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
+
 ## Implementations
 
 ### measure-rating:measurement-quality-scale
@@ -584,6 +699,38 @@
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
+### likelihood-calibration:prior-and-update
+
+<!-- esoi-base: solution_id=85355e49 name=38cacfcf description=8224360b advantages=db171f47 disadvantages=49ff537a -->
+
+**Solution id**: [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
+
+**Name**: Stated prior, updated on evidence
+
+**Description**: Each level of a scale states the probability it stands for and where that comes from (a base rate, public evidence, or the owner's judgement), and the probability is updated as results and outcomes are recorded (a Beta-binomial update per level), with an interval. Selected because: it works from the first rating, when outcomes are still few.
+
+**Advantages**: Usable now; the uncertainty is explicit and shrinks as evidence comes in.
+
+**Disadvantages**: Early probabilities are only as good as the prior; needs an outcome definition per metric.
+
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+
+### likelihood-calibration:outcome-calibration
+
+<!-- esoi-base: solution_id=85355e49 name=5dd20099 description=1c5e796e advantages=39db0f6d disadvantages=bef503c6 -->
+
+**Solution id**: [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
+
+**Name**: Calibration against recorded outcomes
+
+**Description**: Fit the mapping from results to probabilities on recorded outcomes (isotonic or logistic calibration), measured by Brier score and a reliability diagram.
+
+**Advantages**: The most objective: probabilities match observed frequencies.
+
+**Disadvantages**: Needs many recorded outcomes per metric, which most solutions do not have yet.
+
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+
 ## Metrics
 
 ### metric-measurement-quality
@@ -633,6 +780,32 @@
 **Solution ids**:
 - [rating-scales](#rating-scales) (Rating scales)
 - [metric-application](#metric-application) (Metric application)
+
+**Parent metric ids**:
+- [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command, Run policy ids.
+
+### metric-likelihood-calibration
+
+<!-- esoi-base: name=49c580ed purpose=225d3823 record=3b8c0bcf limitations=e8950b9b cascading_conditionals=a7cc3f8a solution_ids=85355e49 parent_metric_ids=15b06dda -->
+
+**Name**: Likelihood calibration
+
+**Purpose**: Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
+
+**Record**: Per metric: Brier score and calibration error of its results against recorded outcomes, interval coverage, and the share of results reported with an interval; before outcomes exist, whether every level states its probability and basis.
+
+**Limitations**: Depends on an outcome definition that itself reflects the role; outcomes arrive late and few, so early readings rest on priors.
+
+**Cascading conditionals**:
+- self-rating [kind=idea | scale=measurement-quality | tier=1 | by=either]
+- outcomes [real=yes | sample=full | tier=final | by=either]
+
+**Solution ids**:
+- [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
 
 **Parent metric ids**:
 - [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
