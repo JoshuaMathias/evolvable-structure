@@ -12,7 +12,9 @@ When a new behaviour is wanted, look for the existing solution whose purpose it 
 - **Add an implementation** (an arm) when the new behaviour is another way of doing the solution's job.
 - **Add a flow step** in the composition arm when the behaviour is one more step in how siblings connect.
 
-A switch that turns a behaviour on or off is an implementation or a variant of the solution that owns the behaviour, so the metric selects its default; never a flag whose default is decided apart from the metric.
+A switch that turns a behaviour on or off is an implementation or a variant of the solution that owns the behaviour, so the metric selects its default; never a flag whose default is decided apart from the metric. A caller that needs another arm
+chooses it through the same selection cascade ([declare, call, measure, promote](graceful-selection.md)): a harness by `override()` to
+compare arms on a metric, a deployment by `[selection]` to pin one for its users.
 
 ## The test for a genuinely missing solution
 
