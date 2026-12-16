@@ -115,7 +115,7 @@
 - [ideal-declared-once](../../SPECS.md#ideal-declared-once) (Leveraged structure)
 
 **Metric ids**:
-- [metric-spec-search](#metric-spec-search) (Search relevance)
+- [metric-spec-search](#metric-spec-search)
 
 **Interface name**: search
 
@@ -125,7 +125,7 @@
 
 **Selected**: [lexical-vector-gated](#spec-searchlexical-vector-gated) (Staged search with a confidence gate)
 
-**Authoritative metric id**: [metric-spec-search](#metric-spec-search) (Search relevance)
+**Authoritative metric id**: [metric-spec-search](#metric-spec-search)
 
 **Delegates to**:
 - [word-ranking](word_ranking/SPECS.md#word-ranking) (Word ranking)
@@ -134,7 +134,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-spec-search
+
+<!-- esoi-base: name=5fda9e2a description=4fd14575 purpose=52acaeb1 approach=256dd452 measures_of_success=93c9cbb5 milestones=627dbffa limitations=3638ab7d application_question=679ae84d milestones_sentence=f3d1b891 -->
+
+> No implementation is selected yet.
+
+**Name**: Search relevance
+
+**Description**: Carries out metric-spec-search for spec-search.
+
+**Purpose**: Ensures each reader receives the specifications that bear on their task, and an indication when none do.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-spec-search is recorded for every implementation of spec-search.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-spec-search is carried out and its result recorded.
+
+**Limitations**: Which specifications a task concerns is a labeller's judgement, so the metric inherits what the labeller noticed. With no judgement of meaning supplied, a task that shares no words with what it concerns is expected to be missed, and what an intent's own judgement adds is seen only where that intent measures it.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -189,15 +217,9 @@
 
 ### metric-spec-search
 
-<!-- esoi-base: name=5fda9e2a purpose=52acaeb1 record=c95cf572 limitations=3638ab7d cascading_conditionals=0417d86f solution_ids=d96dea04 command=cfb62a1b parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=ea97e5d2 cascading_conditionals_rating=3c3021d1 cascading_conditionals_pass=c06e91f3 cascading_conditionals_when=37691e97 expiration=76f84392 -->
-
-**Name**: Search relevance
-
-**Purpose**: Ensures each reader receives the specifications that bear on their task, and an indication when none do.
+<!-- esoi-base: record=c95cf572 cascading_conditionals=0417d86f solution_ids=d96dea04 measuring_solution_ids=bae61913 command=cfb62a1b parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=ea97e5d2 cascading_conditionals_rating=3c3021d1 cascading_conditionals_pass=c06e91f3 cascading_conditionals_when=37691e97 expiration=76f84392 -->
 
 **Record**: The average rate at which every specification a task concerns is among the few returned, and nothing is returned for a task that concerns nothing, over all tasks evaluated.
-
-**Limitations**: Which specifications a task concerns is a labeller's judgement, so the metric inherits what the labeller noticed. With no judgement of meaning supplied, a task that shares no words with what it concerns is expected to be missed, and what an intent's own judgement adds is seen only where that intent measures it.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -224,10 +246,13 @@
 **Solution ids**:
 - [spec-search](#spec-search) (Specification search)
 
+**Measuring solution ids**:
+- [measure-spec-search](#measure-spec-search) (Search relevance)
+
 **Command**: esoi run spec_search --impl gated; esoi run spec_search --impl lexical_only
 
 **Parent metric ids**:
-- [metric-adoption-effort](../../SPECS.md#metric-adoption-effort) (Application effort)
+- [metric-adoption-effort](../../SPECS.md#metric-adoption-effort)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

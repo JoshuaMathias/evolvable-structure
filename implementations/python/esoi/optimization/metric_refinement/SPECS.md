@@ -64,7 +64,7 @@
 - [ideal-metric-chosen-defaults](../SPECS.md#ideal-metric-chosen-defaults) (Humble selection)
 
 **Metric ids**:
-- [metric-owner-representation](#metric-owner-representation) (Owner representation)
+- [metric-owner-representation](#metric-owner-representation)
 
 **Implementations**:
 - [owner-rated-fit](#metric-refinementowner-rated-fit) (Fit rated by the intent owner)
@@ -75,14 +75,42 @@
 **Parent problem ids**:
 - [prob-best-alternative-unknown](../../SPECS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
-**Authoritative metric id**: [metric-owner-representation](#metric-owner-representation) (Owner representation)
+**Authoritative metric id**: [metric-owner-representation](#metric-owner-representation)
 
 **Delegates to**:
 - [leaderboard](../leaderboard/SPECS.md#leaderboard) (Cascading comparison)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Interface name**: text` to fill one): Interface name, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Interface name, Parent ideal ids, Governs metric ids, Change driver.
+
+### measure-owner-representation
+
+<!-- esoi-base: name=0de6a4fb description=532f4e0b purpose=31f03e00 approach=256dd452 measures_of_success=f6f74fc0 milestones=627dbffa limitations=960b6d82 application_question=679ae84d milestones_sentence=c1c62d44 -->
+
+> No implementation is selected yet.
+
+**Name**: Owner representation
+
+**Description**: Carries out metric-owner-representation for metric-refinement.
+
+**Purpose**: Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-owner-representation is recorded for every implementation of metric-refinement.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-owner-representation is carried out and its result recorded.
+
+**Limitations**: The owner's direct judgement is limited by what they can observe of an implementation, so a metric can be right where the owner is mistaken. Direct judgement costs the owner's attention, so only a sample of pairs is ever judged. A value the owner holds goes unseen where no two compared implementations differ in it.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -130,15 +158,9 @@
 
 ### metric-owner-representation
 
-<!-- esoi-base: name=0de6a4fb purpose=31f03e00 record=73083c49 limitations=960b6d82 cascading_conditionals=e741c2ba expiration=347b981a solution_ids=9b20962d parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=4e5a71b1 cascading_conditionals_pass=84a15c0f cascading_conditionals_when=6d052e4a -->
-
-**Name**: Owner representation
-
-**Purpose**: Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
+<!-- esoi-base: record=73083c49 cascading_conditionals=e741c2ba expiration=347b981a solution_ids=9b20962d measuring_solution_ids=7fc425ef parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=4e5a71b1 cascading_conditionals_pass=84a15c0f cascading_conditionals_when=6d052e4a -->
 
 **Record**: The share of pairs of implementations that a metric orders as its intent owner does when judging the two directly, over all pairs evaluated.
-
-**Limitations**: The owner's direct judgement is limited by what they can observe of an implementation, so a metric can be right where the owner is mistaken. Direct judgement costs the owner's attention, so only a sample of pairs is ever judged. A value the owner holds goes unseen where no two compared implementations differ in it.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -166,8 +188,11 @@
 **Solution ids**:
 - [metric-refinement](#metric-refinement) (Metric refinement)
 
+**Measuring solution ids**:
+- [measure-owner-representation](#measure-owner-representation) (Owner representation)
+
 **Parent metric ids**:
-- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency)
 
 **Run policy ids**:
 - [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

@@ -118,8 +118,8 @@
 - [ideal-well-divided-work](#ideal-well-divided-work) (Well-divided work)
 
 **Metric ids**:
-- [metric-structure-quality-agreement](#metric-structure-quality-agreement) (Division quality agreement)
-- [metric-solution-consideration-fit](../../understanding/solution_consideration/SPECS.md#metric-solution-consideration-fit) (Metric fit)
+- [metric-structure-quality-agreement](#metric-structure-quality-agreement)
+- [metric-solution-consideration-fit](../../understanding/solution_consideration/SPECS.md#metric-solution-consideration-fit)
 
 **Interface name**: StructureQualityAssessing
 
@@ -130,14 +130,42 @@
 
 **Selected**: [balanced_static](#structure-qualitybalanced_static) (Balanced read-only scorer)
 
-**Authoritative metric id**: [metric-structure-quality-agreement](#metric-structure-quality-agreement) (Division quality agreement)
+**Authoritative metric id**: [metric-structure-quality-agreement](#metric-structure-quality-agreement)
 
 **Delegates to**:
 - [structure-check](../structure_check/SPECS.md#structure-check) (Structure check)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+
+### measure-structure-quality-agreement
+
+<!-- esoi-base: name=922945a5 description=be1f2d19 purpose=fb8a7106 approach=256dd452 measures_of_success=3fe0c281 milestones=627dbffa limitations=cb35a525 application_question=679ae84d milestones_sentence=5bbf10db -->
+
+> No implementation is selected yet.
+
+**Name**: Division quality agreement
+
+**Description**: Carries out metric-structure-quality-agreement for structure-quality.
+
+**Purpose**: Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-structure-quality-agreement is recorded for every implementation of structure-quality.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-structure-quality-agreement is carried out and its result recorded.
+
+**Limitations**: The sample structures show that a scorer sees each known kind of fault, not how often real structures have it. Reading a structure cannot show behavior that was removed; only running what depends on it can. The samples hold faults of form, so a division that is well formed and wrong for its subject is first met in the restructurings their owners judged.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -209,15 +237,9 @@
 
 ### metric-structure-quality-agreement
 
-<!-- esoi-base: name=922945a5 purpose=fb8a7106 record=e356d90e limitations=cb35a525 cascading_conditionals=ae6f84c4 expiration=deefce9d solution_ids=528efada command=d2d52acc parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=aeb6d96f cascading_conditionals_rating=44c7934f cascading_conditionals_pass=1c284b18 cascading_conditionals_when=2c1fb1ca -->
-
-**Name**: Division quality agreement
-
-**Purpose**: Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another.
+<!-- esoi-base: record=e356d90e cascading_conditionals=ae6f84c4 expiration=deefce9d solution_ids=528efada measuring_solution_ids=1a40dfa3 command=d2d52acc parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=aeb6d96f cascading_conditionals_rating=44c7934f cascading_conditionals_pass=1c284b18 cascading_conditionals_when=2c1fb1ca -->
 
 **Record**: A scorer's score: the share of structures of known quality it judges rightly, combined with the cost and time of scoring by weights fixed before any scorer was run (rightness 0.7, cost 0.15, time 0.15).
-
-**Limitations**: The sample structures show that a scorer sees each known kind of fault, not how often real structures have it. Reading a structure cannot show behavior that was removed; only running what depends on it can. The samples hold faults of form, so a division that is well formed and wrong for its subject is first met in the restructurings their owners judged.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -250,10 +272,13 @@
 **Solution ids**:
 - [structure-quality](#structure-quality) (Division quality)
 
+**Measuring solution ids**:
+- [measure-structure-quality-agreement](#measure-structure-quality-agreement) (Division quality agreement)
+
 **Command**: esoi run score_structure_quality --impl balanced_static; esoi run score_structure_quality --impl file_size_only; esoi run score_structure_quality --impl expert_review
 
 **Parent metric ids**:
-- [metric-evolvability](../../SPECS.md#metric-evolvability) (Evolvability)
+- [metric-evolvability](../../SPECS.md#metric-evolvability)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

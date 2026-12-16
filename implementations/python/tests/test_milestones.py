@@ -183,7 +183,7 @@ def test_the_migration_is_a_dry_run_unless_applied_and_the_result_validates(cfg)
     migration.migrate_tree(cfg, True, SAY)
     row = rowedit.locate(cfg, "project-purpose").row
     assert milestones.is_structured(row) and milestones.of_row(row)[0][0].sentence == "Share of greetings in the standard form: 100%."
-    assert migration.migrate_tree(cfg, True, SAY).already == report.converted
+    assert migration.migrate_tree(cfg, True, SAY).already == report.converted + 3   # the three measuring solutions of the scaffold are written structured
     assert not any(line.startswith(("S66", "R")) for line in check.check(cfg))
 
 

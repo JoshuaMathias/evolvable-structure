@@ -1,18 +1,18 @@
-# Measurement policy
+# when_metrics_are_run
 
-**Purpose:** Spend measurement only where what it teaches is worth its cost.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > Measurement policy
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > when_metrics_are_run
 
 Part of [ESOI library's optimization tools](../README.md)
 
 ## Measurement policy (`when-metrics-are-run`)
 
+Spend measurement only where what it teaches is worth its cost.
+
 - Out of scope: What a metric measures, and how; this solution decides only whether and when measuring is worthwhile. It's also not a duty to keep results fresh: a result that no longer describes its implementation informs, and is renewed only when something depends on it.
 - Delegates to: measurement-harness, leaderboard
 - Entry call: `esoi.run("when-metrics-are-run", '.')`
 - Selected implementation: When a decision depends on it (`on-a-decision`)
-- Metric: Measurement worth
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/optimization/when_metrics_are_run/interface.py`](interface.py), [`implementations/python/evaluation/components/know_stale_results/__init__.py`](../../../evaluation/components/know_stale_results/__init__.py), [`implementations/python/evaluation/components/know_stale_results/broken/__init__.py`](../../../evaluation/components/know_stale_results/broken/__init__.py), [`implementations/python/evaluation/components/know_stale_results/broken/never_stale.py`](../../../evaluation/components/know_stale_results/broken/never_stale.py), [`implementations/python/evaluation/components/know_stale_results/cases.json`](../../../evaluation/components/know_stale_results/cases.json), [`implementations/python/evaluation/components/know_stale_results/impls/__init__.py`](../../../evaluation/components/know_stale_results/impls/__init__.py), [`implementations/python/evaluation/components/know_stale_results/impls/live_checker.py`](../../../evaluation/components/know_stale_results/impls/live_checker.py), [`implementations/python/evaluation/components/know_stale_results/interface.py`](../../../evaluation/components/know_stale_results/interface.py) and 21 more
 
 ### Top implementations of Measurement policy
@@ -26,10 +26,20 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 **How it is scored:** Measurement worth. Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## Measurement worth (`measure-decisions-backed-by-current-results`)
+
+Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
 ## One level below
 
 - [Result freshness](know_what_a_result_measures/README.md) (solution with implementations): Tell which results still describe what they measured.
+- [Currency accuracy](know_what_a_result_measures/README.md) (solution with implementations): Ensures no result is relied on after what it measured changed, and that as few results as possible are measured again when it did not.
 - [Public evidence](public_evidence/README.md) (solution with implementations): Leverage what others have measured before paying to measure it again.
+- [Evidence grading accuracy](public_evidence/README.md) (solution with implementations): Ensures what others measured is trusted as far as it deserves, so that a measurement of one's own is made only where it would teach something new.
 
 ## Diagram
 

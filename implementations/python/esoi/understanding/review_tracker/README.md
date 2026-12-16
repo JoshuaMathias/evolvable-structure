@@ -1,18 +1,18 @@
-# Review tracker
+# review_tracker
 
-**Purpose:** Bring the whole of an intent and its latest results before its owner for review.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Review tracker
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > review_tracker
 
 Part of [ESOI library's understanding tools](../README.md)
 
 ## Review tracker (`review-tracker`)
 
+Bring the whole of an intent and its latest results before its owner for review.
+
 - Out of scope: Judging whether a result passes; this solution shows that judgement and keeps the reviewer's response to it. It's also not where a specification is written or corrected.
 - Delegates to: intent-registry, leaderboard
 - Entry call: `esoi.run("review-tracker", '.')`
 - Selected implementation: Spreadsheet of the whole network (`tracker-and-sheet`)
-- Metric: Review coverage
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../__main__.py), [`implementations/python/esoi/command_table.py`](../../command_table.py), [`implementations/python/esoi/structure/structure_check/rules/generated.py`](../../structure/structure_check/rules/generated.py), [`implementations/python/esoi/understanding/review_tracker/field_merge.py`](field_merge.py), [`implementations/python/esoi/understanding/review_tracker/interface.py`](interface.py), [`implementations/python/esoi/understanding/review_tracker/sheets.py`](sheets.py), [`implementations/python/esoi/understanding/review_tracker/tracker.py`](tracker.py), [`implementations/python/evaluation/components/review_tracker/__init__.py`](../../../evaluation/components/review_tracker/__init__.py) and 7 more
 
 ### Top implementations of Review tracker
@@ -25,6 +25,14 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 **How it is scored:** Review coverage. Ensures an intent owner can make their review decisions from what is shown, every specification beside its latest result, and that every note they make is kept.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Review coverage (`measure-review-coverage`)
+
+Ensures an intent owner can make their review decisions from what is shown, every specification beside its latest result, and that every note they make is kept.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

@@ -1,17 +1,17 @@
-# Template following
+# template_sync
 
-**Purpose:** Keep every specification true to the specification templates as their author refines them.
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's structure tools](../../README.md) > [intent_registry](../README.md) > template_sync
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's structure tools](../../README.md) > [Intent registry](../README.md) > Template following
-
-Part of [Intent registry](../README.md)
+Part of [intent_registry](../README.md)
 
 ## Template following (`template-sync`)
+
+Keep every specification true to the specification templates as their author refines them.
 
 - Out of scope: Interpreting or extending the templates; their wording is their author's alone. It's also not a judgement of what is written in a field, only that the field is the template's.
 - Entry call: `esoi.run("template-sync", '.')`
 - Selected implementation: Template parser (`template-parser`)
-- Metric: Template agreement
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../../__main__.py), [`implementations/python/esoi/command_table.py`](../../../command_table.py), [`implementations/python/esoi/data/column_renames.csv`](../../../data/column_renames.csv), [`implementations/python/esoi/data/esoi_template.csv`](../../../data/esoi_template.csv), [`implementations/python/esoi/data/skill_version.json`](../../../data/skill_version.json), [`implementations/python/esoi/structure/intent_registry/template_sync/interface.py`](interface.py), [`implementations/python/esoi/structure/intent_registry/template_sync/template.py`](template.py), [`implementations/python/esoi/structure/intent_registry/template_sync/templates.py`](templates.py) and 11 more
 
 ### Top implementations of Template following
@@ -24,6 +24,14 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 **How it is scored:** Template agreement. Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Template agreement (`measure-template-agreement`)
+
+Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

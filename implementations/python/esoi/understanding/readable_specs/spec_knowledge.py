@@ -2,9 +2,10 @@
 
 The data model is one row of ``knowledge.csv`` per item (claim, kind, source, status ...) linked to its solutions; a solution's ``knowledge`` cell lists
 the ids (``knowledge.csv: k-a;k-b``). A person reads and edits a list, so the page shows each item as one bullet, the claim first and a compact tail
-for its kind and source::
+for its kind and source (and, when the row has one, its perspective and context, the optional columns that say from whose perspective, and in what context, the knowledge holds)::
 
     - Whether to keep exploring or act on the best known alternative is a trade-off with a mathematical treatment. *(theory; Multi-armed bandits, Robbins 1952)* <!-- k-example-1 -->
+    - A claim that holds only for one group. *(lesson; person:Joshua, 2026-12-15)* [perspective: Joshua, as ESOI's author] [context: the ESOI library, 2026-12-15] <!-- k-example-2 -->
 
 The hidden id at the end says which row the bullet is. Editing the claim, the kind or the source of a bullet changes that row; a bullet without an id is a new
 item (it gets ``k-<solution>-<n>``, its row, and a place in the solution's cell); a bullet taken away is unlinked from the solution (the row stays for
@@ -22,10 +23,10 @@ from esoi.structure.intent_registry.rowedit import add_row, edit_row
 from esoi.structure.intent_registry.tables import SEP, ids, read_csv, read_header
 
 FILE = "knowledge.csv"
-COLUMNS = ["knowledge_id", "claim", "kind", "source", "solution_ids", "status", "status_by", "recorded", "expiration", "investigation_id"]
+COLUMNS = ["knowledge_id", "claim", "kind", "source", "perspective", "context", "solution_ids", "status", "status_by", "recorded", "expiration", "investigation_id"]
 LINKS = re.compile(r"^\s*knowledge\.csv:\s*(.*)$", re.I)
 KNOWLEDGE_ID = re.compile(r"^k-[\w.-]+$")
-TAIL = re.compile(r"^(?P<claim>.*?)\s*\*\((?P<kind>[^;)]*?)\s*(?:;\s*(?P<source>.*?))?\)\*\s*(?:<!--\s*(?P<id>[\w.:-]+)\s*-->)?\s*$")
+TAIL = re.compile(r"^(?P<claim>.*?)\s*\*\((?P<kind>[^;)]*?)\s*(?:;\s*(?P<source>.*?))?\)\*\s*(?:\[perspective:\s*(?P<perspective>[^\]]*)\]\s*)?(?:\[context:\s*(?P<context>[^\]]*)\]\s*)?(?:<!--\s*(?P<id>[\w.:-]+)\s*-->)?\s*$")
 Items = List[Dict[str, str]]
 
 
@@ -52,12 +53,14 @@ def items_of(cell: str, rows: Dict[str, Dict[str, str]]) -> Optional[Items]:
     found = linked_ids(cell)
     if found is None:
         return None
-    return [{"id": i, "claim": rows.get(i, {}).get("claim", i), "kind": rows.get(i, {}).get("kind", ""), "source": rows.get(i, {}).get("source", "")} for i in found]
+    return [{"id": i, "claim": rows.get(i, {}).get("claim", i), "kind": rows.get(i, {}).get("kind", ""), "source": rows.get(i, {}).get("source", ""),
+             "perspective": rows.get(i, {}).get("perspective", ""), "context": rows.get(i, {}).get("context", "")} for i in found]
 
 
 def view(items: Items) -> str:
     """The text the three-way merge compares for a knowledge field: one line per item with its id, claim, kind and source."""
-    return "\n".join(f"{i['id']}\t{' '.join(i['claim'].split())}\t{i['kind'].strip()}\t{' '.join(i['source'].split())}" for i in items)
+    return "\n".join(f"{i['id']}\t{' '.join(i['claim'].split())}\t{i['kind'].strip()}\t{' '.join(i['source'].split())}"
+                     + "".join(f"\t{' '.join(i[k].split())}" for k in ("perspective", "context") if i.get(k, "").strip()) for i in items)
 
 
 def render(items: Items) -> List[str]:
@@ -65,7 +68,8 @@ def render(items: Items) -> List[str]:
     out = []
     for i in items:
         tail = f"*({i['kind'].strip()}" + (f"; {' '.join(i['source'].split())}" if i["source"].strip() else "") + ")*"
-        out.append(f"- {' '.join(i['claim'].split())} {tail} <!-- {i['id']} -->")
+        extra = "".join(f" [{k}: {' '.join(i[k].split())}]" for k in ("perspective", "context") if i.get(k, "").strip())
+        out.append(f"- {' '.join(i['claim'].split())} {tail}{extra} <!-- {i['id']} -->")
     return out
 
 
@@ -82,14 +86,15 @@ def parse(first: str, rest: List[str]) -> Optional[Items]:
                 continue
             return None
         found.append({"id": matched.group("id") or "", "claim": matched.group("claim").strip(), "kind": (matched.group("kind") or "").strip(),
-                      "source": (matched.group("source") or "").strip()})
+                      "source": (matched.group("source") or "").strip(), "perspective": (matched.group("perspective") or "").strip(), "context": (matched.group("context") or "").strip()})
     for item in found:   # a continuation line is re-read with its item
         extra = item.pop("pending", "")
         if extra:
             again = TAIL.match(f"{item['claim']} *({item['kind']}; {item['source']})* {extra}".strip())
             if again:
                 item.update(claim=again.group("claim").strip(), kind=(again.group("kind") or "").strip(), source=(again.group("source") or "").strip(),
-                            id=again.group("id") or item["id"])
+                            perspective=(again.group("perspective") or item.get("perspective", "")).strip(),
+                            context=(again.group("context") or item.get("context", "")).strip(), id=again.group("id") or item["id"])
     return found or None
 
 
@@ -103,10 +108,12 @@ def change(config, solution_id: str, folder: Path, row: Dict[str, str], wanted: 
         ident = item["id"]
         if not ident or ident not in rows:
             ident = next((i for i, r in rows.items() if " ".join(r.get("claim", "").split()) == " ".join(item["claim"].split())
+                          and " ".join(r.get("perspective", "").split()).lower() == " ".join(item.get("perspective", "").split()).lower()
                           and solution_id in ids(r.get("solution_ids", ""))), "")
         if ident:
             have = rows[ident]
-            changes = {k: item[k] for k in ("claim", "kind", "source") if " ".join(have.get(k, "").split()) != " ".join(item[k].split())}
+            changes = {k: item[k] for k in ("claim", "kind", "source", "perspective", "context")
+                       if " ".join(have.get(k, "").split()) != " ".join(item.get(k, "").split()) and (k not in ("perspective", "context") or k in have or item.get(k, "").strip())}
             if changes:
                 edit_row(Path(have["folder"]), FILE, "knowledge_id", ident, changes)
                 done.append(f"knowledge {ident}: {', '.join(changes)} changed")
@@ -116,7 +123,7 @@ def change(config, solution_id: str, folder: Path, row: Dict[str, str], wanted: 
             n = 1 + max([int(m.group(1)) for i in rows if (m := re.match(rf"k-{re.escape(solution_id)}-(\d+)$", i))] + [0])
             ident = f"k-{solution_id}-{n}"
             header = read_header(folder / FILE) if (folder / FILE).is_file() else COLUMNS
-            add_row(folder, FILE, header, {"knowledge_id": ident, "claim": item["claim"], "kind": item["kind"], "source": item["source"], "solution_ids": solution_id,
+            add_row(folder, FILE, header, {"knowledge_id": ident, "claim": item["claim"], "kind": item["kind"], "source": item["source"], "perspective": item.get("perspective", ""), "context": item.get("context", ""), "solution_ids": solution_id,
                                            "status": "active", "recorded": (by_date or datetime.date.today()).isoformat()})
             rows[ident] = {"knowledge_id": ident, "claim": item["claim"], "folder": str(folder), "solution_ids": solution_id}
             done.append(f"knowledge {ident}: new item")

@@ -1,18 +1,18 @@
-# Cascading comparison
+# leaderboard
 
-**Purpose:** Determine the best implementation of each solution by its metric.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > Cascading comparison
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > leaderboard
 
 Part of [ESOI library's optimization tools](../README.md)
 
 ## Cascading comparison (`leaderboard`)
 
+Determine the best implementation of each solution by its metric.
+
 - Out of scope: The results themselves; this solution compares the results it is given and produces none. It's also not a judgement beyond the metric: what the metric does not weigh, the comparison does not see, and a determination puts nothing into use.
 - Delegates to: measurement-harness, promote-the-winner
 - Entry call: `esoi.run("leaderboard", '.')`
 - Selected implementation: Highest result, with exact tests of its lead (`margin-leaderboard`)
-- Metric: Determination accuracy
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../__main__.py), [`implementations/python/esoi/command_table.py`](../../command_table.py), [`implementations/python/esoi/optimization/leaderboard/archived.py`](archived.py), [`implementations/python/esoi/optimization/leaderboard/arm_kinds.py`](arm_kinds.py), [`implementations/python/esoi/optimization/leaderboard/arm_selection.py`](arm_selection.py), [`implementations/python/esoi/optimization/leaderboard/board_report.py`](board_report.py), [`implementations/python/esoi/optimization/leaderboard/cascade_report.py`](cascade_report.py), [`implementations/python/esoi/optimization/leaderboard/cascade_stages.py`](cascade_stages.py) and 42 more
 
 ### Top implementations of Cascading comparison
@@ -25,6 +25,14 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 **How it is scored:** Determination accuracy. Ensures the implementation determined best is the one the intent owner would choose with full knowledge of the same results.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Determination accuracy (`measure-ranking-correctness`)
+
+Ensures the implementation determined best is the one the intent owner would choose with full knowledge of the same results.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

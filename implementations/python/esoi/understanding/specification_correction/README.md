@@ -1,18 +1,18 @@
-# Specification correction
+# specification_correction
 
-**Purpose:** Let an intent owner correct a specification at the moment and place they notice a fault.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Specification correction
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > specification_correction
 
 Part of [ESOI library's understanding tools](../README.md)
 
 ## Specification correction (`specification-correction`)
 
+Let an intent owner correct a specification at the moment and place they notice a fault.
+
 - Out of scope: Deciding what a specification should say, or whether a correction improves it.
 - Delegates to: intent-registry, specification-writing
 - Entry call: `esoi.run("specification-correction", '.')`
 - Selected implementation: Field-by-field correction (`specs_page`)
-- Metric: Specification editability
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/milestone_migration.py`](../../structure/intent_registry/milestone_migration.py), [`implementations/python/esoi/structure/intent_registry/milestone_work.py`](../../structure/intent_registry/milestone_work.py), [`implementations/python/esoi/structure/intent_registry/milestones.py`](../../structure/intent_registry/milestones.py), [`implementations/python/esoi/understanding/review_tracker/field_merge.py`](../review_tracker/field_merge.py), [`implementations/python/esoi/understanding/specification_correction/interface.py`](interface.py), [`implementations/python/esoi/understanding/specification_correction/spec_page.py`](spec_page.py), [`implementations/python/esoi/understanding/specification_correction/spec_page_chosen.py`](spec_page_chosen.py), [`implementations/python/esoi/understanding/specification_correction/spec_page_commands.py`](spec_page_commands.py) and 2 more
 
 ### Top implementations of Specification correction
@@ -21,6 +21,14 @@ No implementation has a recorded result yet, so the choice is not backed by a me
 
 **How it is scored:** Specification editability. Ensures an intent owner's correction takes effect with as little effort as noticing the fault, changing only what they changed, with nothing lost.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Specification editability (`measure-spec-editability`)
+
+Ensures an intent owner's correction takes effect with as little effort as noticing the fault, changing only what they changed, with nothing lost.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

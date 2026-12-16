@@ -1,17 +1,17 @@
-# Intent orientation
+# local_application_index
 
-**Purpose:** Orient those who carry out intents to where each intent is specified.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Intent orientation
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > local_application_index
 
 Part of [ESOI library's understanding tools](../README.md)
 
 ## Intent orientation (`local-application-index`)
 
+Orient those who carry out intents to where each intent is specified.
+
 - Out of scope: What an intent's specification says, and which of its specifications bear on a task; this solution only points to where understanding begins.
 - Entry call: `esoi.run("local-application-index", '.')`
 - Selected implementation: Index kept by the person (`live_index`)
-- Metric: Orientation accuracy
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/understanding/local_application_index/interface.py`](interface.py), [`implementations/python/esoi/understanding/local_application_index/projects.py`](projects.py), [`implementations/python/evaluation/components/index_projects/__init__.py`](../../../evaluation/components/index_projects/__init__.py), [`implementations/python/evaluation/components/index_projects/broken/__init__.py`](../../../evaluation/components/index_projects/broken/__init__.py), [`implementations/python/evaluation/components/index_projects/broken/guess_by_folder.py`](../../../evaluation/components/index_projects/broken/guess_by_folder.py), [`implementations/python/evaluation/components/index_projects/cases.json`](../../../evaluation/components/index_projects/cases.json), [`implementations/python/evaluation/components/index_projects/impls/__init__.py`](../../../evaluation/components/index_projects/impls/__init__.py), [`implementations/python/evaluation/components/index_projects/impls/live_index.py`](../../../evaluation/components/index_projects/impls/live_index.py) and 4 more
 
 ### Top implementations of Intent orientation
@@ -24,6 +24,14 @@ Part of [ESOI library's understanding tools](../README.md)
 
 **How it is scored:** Orientation accuracy. Ensures those beginning work are pointed to where an intent is specified and to the intents it relates to, with less attention than finding them anew.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Orientation accuracy (`measure-local-index-lookup`)
+
+Ensures those beginning work are pointed to where an intent is specified and to the intents it relates to, with less attention than finding them anew.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

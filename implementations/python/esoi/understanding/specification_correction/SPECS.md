@@ -112,7 +112,7 @@
 - [ideal-specs-edited-where-people-work](#ideal-specs-edited-where-people-work) (Effortless correction)
 
 **Metric ids**:
-- [metric-spec-editability](#metric-spec-editability) (Specification editability)
+- [metric-spec-editability](#metric-spec-editability)
 
 **Interface name**: SpecificationCorrecting
 
@@ -127,7 +127,7 @@
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
 
-**Authoritative metric id**: [metric-spec-editability](#metric-spec-editability) (Specification editability)
+**Authoritative metric id**: [metric-spec-editability](#metric-spec-editability)
 
 **Delegates to**:
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
@@ -137,7 +137,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Governs metric ids.
+
+### measure-spec-editability
+
+<!-- esoi-base: name=3ba1f9d4 description=6fc09f13 purpose=80157eca approach=256dd452 measures_of_success=a5b7d08a milestones=627dbffa limitations=6d8e1879 application_question=679ae84d milestones_sentence=390e0919 -->
+
+> No implementation is selected yet.
+
+**Name**: Specification editability
+
+**Description**: Carries out metric-spec-editability for specification-correction.
+
+**Purpose**: Ensures an intent owner's correction takes effect with as little effort as noticing the fault, changing only what they changed, with nothing lost.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-spec-editability is recorded for every implementation of specification-correction.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-spec-editability is carried out and its result recorded.
+
+**Limitations**: It counts whether a correction took effect and what it cost, not whether the correction improved the specification. A simulated intent owner notices and corrects differently from a person.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -174,15 +202,9 @@
 
 ### metric-spec-editability
 
-<!-- esoi-base: name=3ba1f9d4 purpose=80157eca record=7c0bf17e limitations=6d8e1879 cascading_conditionals=01422fb8 solution_ids=ada43266 command=6b937dc5 parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=3031478d cascading_conditionals_pass=43b23061 cascading_conditionals_when=97151f60 expiration=a289ad77 -->
-
-**Name**: Specification editability
-
-**Purpose**: Ensures an intent owner's correction takes effect with as little effort as noticing the fault, changing only what they changed, with nothing lost.
+<!-- esoi-base: record=7c0bf17e cascading_conditionals=01422fb8 solution_ids=ada43266 measuring_solution_ids=3e7d267d command=6b937dc5 parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=3031478d cascading_conditionals_pass=43b23061 cascading_conditionals_when=97151f60 expiration=a289ad77 -->
 
 **Record**: The share of corrections evaluated that take effect at the first attempt, with only what was changed reaching the specification and no other change lost; the steps each took from noticing the fault are kept beside it.
-
-**Limitations**: It counts whether a correction took effect and what it cost, not whether the correction improved the specification. A simulated intent owner notices and corrects differently from a person.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -208,10 +230,13 @@
 **Solution ids**:
 - [specification-correction](#specification-correction) (Specification correction)
 
+**Measuring solution ids**:
+- [measure-spec-editability](#measure-spec-editability) (Specification editability)
+
 **Command**: python -m pytest implementations/python/tests/test_row_edit.py implementations/python/tests/test_spec_pages.py -q
 
 **Parent metric ids**:
-- [metric-intent-fidelity](../../SPECS.md#metric-intent-fidelity) (Intent fidelity)
+- [metric-intent-fidelity](../../SPECS.md#metric-intent-fidelity)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

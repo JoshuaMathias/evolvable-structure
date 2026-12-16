@@ -799,6 +799,9 @@ def specification_brief(config, loaded, metric: Dict[str, str], arm: str, owner_
               for kind, row in linked_specs(config, loaded, entity, rated)]
     asks = [r for r in specs.load_template().get(entity, []) if r.get("group") == "specify"]
     lines += ["", f"The template's prompt for each field of a {entity}:"] + [f"- {r['field_key']}: {one_liner.guidance(r)}" for r in asks]
+    if entity == "solution":   # a solution's knowledge rows have the library's own prompts (not the template's)
+        from esoi.understanding.solution_consideration import knowledge_template
+        lines += ["", "The library's prompt for each field of a knowledge item the solution lists (library-defined, not the template's):"] + knowledge_template.prompt_lines()
     lines += learning.writing_lines(config, entity, field)
     lines += ["", "The owner's own words", owner_words.strip() or "none given"]
     lines += ["", "The scale:", scale.text(), "", "Questions (weight):"]

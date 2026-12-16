@@ -1,19 +1,19 @@
-# Structure check
+# structure_check
 
-**Purpose:** Keep a structure true to its own rules as it changes.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Structure check
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > structure_check
 
 Part of [ESOI library's structure tools](../README.md)
 
 ## Structure check (`structure-check`)
 
+Keep a structure true to its own rules as it changes.
+
 - Out of scope: Whether a rule deserves to exist. It's also not the mending of what it reports; it gives whoever mends direction.
 - Delegates to: structure-budget, ownership-map
 - Entry call: `esoi.run("structure-check", '.')`
 - Selected implementation: Whole-intent rule runner (`rule-script`)
-- Metric: Departure detection, Verification time
-- Implemented by: [`.github/workflows/publish.yml`](../../../../../.github/workflows/publish.yml), [`implementations/python/LICENSE`](../../../LICENSE), [`implementations/python/NOTICE`](../../../NOTICE), [`implementations/python/conftest.py`](../../../conftest.py), [`implementations/python/docs/configuration.md`](../../../docs/configuration.md), [`implementations/python/docs/evaluation-components.md`](../../../docs/evaluation-components.md), [`implementations/python/docs/rules.md`](../../../docs/rules.md), [`implementations/python/esoi/__main__.py`](../../__main__.py) and 214 more
+- Metric: none yet
+- Implemented by: [`.github/workflows/publish.yml`](../../../../../.github/workflows/publish.yml), [`implementations/python/LICENSE`](../../../LICENSE), [`implementations/python/NOTICE`](../../../NOTICE), [`implementations/python/conftest.py`](../../../conftest.py), [`implementations/python/docs/configuration.md`](../../../docs/configuration.md), [`implementations/python/docs/evaluation-components.md`](../../../docs/evaluation-components.md), [`implementations/python/docs/rules.md`](../../../docs/rules.md), [`implementations/python/esoi/__main__.py`](../../__main__.py) and 215 more
 
 ### Top implementations of Structure check
 
@@ -25,6 +25,22 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 **How it is scored:** Departure detection. Ensures a departure from a structure's rules is noticed when it is made, nothing sound is reported, and verification stays affordable on every change.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Departure detection (`measure-violation-detection`)
+
+Ensures a departure from a structure's rules is noticed when it is made, nothing sound is reported, and verification stays affordable on every change.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
+## Verification time (`measure-check-dependability`)
+
+Ensures verifying a structure stays quick enough that it is run on every change.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

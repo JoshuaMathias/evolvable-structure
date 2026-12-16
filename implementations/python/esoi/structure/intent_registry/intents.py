@@ -219,7 +219,9 @@ def coherence_notes(config: Config, registry) -> List[str]:
     case). Notes, not errors: the paragraph's wording is free, and a name may be put in other words. A blank paragraph is reported as
     an unfilled field by rule S28."""
     out: List[str] = []
-    solutions = registry.every_solution()
+    from esoi.structure.intent_registry.measuring import measuring_set
+    carried = measuring_set(registry.metrics)   # a measuring solution is the metric's, not a part of the intent's coherence
+    solutions = [r for r in registry.every_solution() if r.get("solution_id", "") not in carried]
     for intent in discover(config):
         text = " ".join(intent.row.get("solution_coherence", "").lower().split())
         if not text or not intent.intent_id:

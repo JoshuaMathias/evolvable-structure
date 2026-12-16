@@ -78,6 +78,17 @@ def run_fields(config, args: argparse.Namespace) -> int:
     return 0
 
 
+def run_migrate(config, args: argparse.Namespace) -> int:
+    from esoi.structure.intent_registry import measuring
+    plan = measuring.migrate(config, apply=not args.dry_run)
+    for line in plan.lines:
+        print(line)
+    print(f"esoi migrate metrics: {plan.migrated} metric(s) " + ("would move" if args.dry_run else "moved") + f" their name, purpose and limitations to a measuring solution "
+          f"({plan.created} solution(s) " + ("would be created" if args.dry_run else "created") + f", {plan.reused} reused)" if plan.migrated
+          else "esoi migrate metrics: no metric holds name, purpose or limitations itself")
+    return 0
+
+
 def run_intent(config, args: argparse.Namespace) -> int:
     from esoi.structure.intent_registry.interface import migrate_run_cli
     return migrate_run_cli(config, args.apply)
@@ -311,6 +322,9 @@ intent | | the intent layout
 fields | | change the columns of the specifications: the 2026-10-26 split, and the renames kept in data/column_renames.csv
     action | choices=migrate,rename,sub-intents |
     --apply | action=store_true | migrate, rename, sub-intents: write the files (without it, only report the plan)
+migrate | | move specifications to the template as it is now: `metrics` moves each metric's name, purpose and limitations to the measuring solution that carries it out (a dry run with --dry-run)
+    action | choices=metrics |
+    --dry-run | action=store_true | metrics: print the plan and write nothing
 milestones | | structured milestones: `migrate` converts each prose milestones cell to keyed milestones without changing a word (see docs/reference/milestones-and-tasks.md)
     action | choices=migrate |
     --apply | action=store_true | migrate: write the files (without it, only report the plan and what could not be parsed)

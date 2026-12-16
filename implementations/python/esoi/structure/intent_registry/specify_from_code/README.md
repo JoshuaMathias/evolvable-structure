@@ -1,17 +1,17 @@
-# Fact derivation
+# specify_from_code
 
-**Purpose:** Spare those who specify an intent from restating what is already stated by what is built.
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's structure tools](../../README.md) > [intent_registry](../README.md) > specify_from_code
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's structure tools](../../README.md) > [Intent registry](../README.md) > Fact derivation
-
-Part of [Intent registry](../README.md)
+Part of [intent_registry](../README.md)
 
 ## Fact derivation (`specify-from-code`)
+
+Spare those who specify an intent from restating what is already stated by what is built.
 
 - Out of scope: The meaning of a specification: its problems, ideals, purposes and metrics are written, never derived. It's also not running or changing what it reads.
 - Entry call: `esoi.run("specify-from-code", '.')`
 - Selected implementation: Declarations derived into specifications (`declarations-and-sync`)
-- Metric: Declaration agreement
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../../__main__.py), [`implementations/python/esoi/command_table.py`](../../../command_table.py), [`implementations/python/esoi/structure/intent_registry/admit.py`](../admit.py), [`implementations/python/esoi/structure/intent_registry/specify_from_code/declarations.py`](declarations.py), [`implementations/python/esoi/structure/intent_registry/specify_from_code/interface.py`](interface.py), [`implementations/python/esoi/structure/intent_registry/specify_from_code/newsolution.py`](newsolution.py), [`implementations/python/esoi/structure/structure_check/rules/declarations.py`](../../structure_check/rules/declarations.py), [`implementations/python/evaluation/components/per_case.csv`](../../../../evaluation/components/per_case.csv) and 27 more
 
 ### Top implementations of Fact derivation
@@ -24,6 +24,14 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 **How it is scored:** Declaration agreement. Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Declaration agreement (`measure-declaration-sync`)
+
+Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

@@ -1,18 +1,18 @@
-# Assembly by interface
+# assemble_by_name
 
-**Purpose:** Compose any system from parts that depend only on each other's interfaces.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's operation tools](../README.md) > Assembly by interface
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's operation tools](../README.md) > assemble_by_name
 
 Part of [ESOI library's operation tools](../README.md)
 
 ## Assembly by interface (`assemble-by-name`)
 
+Compose any system from parts that depend only on each other's interfaces.
+
 - Out of scope: Choosing which implementation fills a need; this solution builds from choices made elsewhere. It's also not assurance that a part behaves as its interface promises, only that every need is met by a part chosen for it.
 - Delegates to: implementation-selection
 - Entry call: `esoi.run("assemble-by-name", 'structure-check')`
 - Selected implementation: Dependency-ordered assembler (`assembler`)
-- Metric: Assembly soundness
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/optimization/leaderboard/lock_evidence.py`](../../optimization/leaderboard/lock_evidence.py), [`implementations/python/esoi/runtime/assemble_by_name/assemble.py`](assemble.py), [`implementations/python/esoi/runtime/assemble_by_name/hierarchy.py`](hierarchy.py), [`implementations/python/esoi/runtime/assemble_by_name/interface.py`](interface.py), [`implementations/python/esoi/runtime/assemble_by_name/lock_file.py`](lock_file.py), [`implementations/python/esoi/runtime/implementation_selection/lock.py`](../implementation_selection/lock.py), [`implementations/python/esoi/structure/structure_check/rules/hierarchy_rules.py`](../../structure/structure_check/rules/hierarchy_rules.py), [`implementations/python/evaluation/components/assemble_by_name/__init__.py`](../../../evaluation/components/assemble_by_name/__init__.py) and 7 more
 
 ### Top implementations of Assembly by interface
@@ -25,6 +25,14 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 **How it is scored:** Assembly soundness. Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Assembly soundness (`measure-assemble-by-name`)
+
+Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

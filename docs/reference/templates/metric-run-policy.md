@@ -64,6 +64,12 @@ For this policy: The policy's priorities in order, each a value of a metric, suc
 
 <!-- your answer -->
 
+### Limitations
+
+_What are inherent limitations of the solution's approach to achieve its purpose?_
+
+<!-- your answer -->
+
 ### Knowledge
 
 _What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations._

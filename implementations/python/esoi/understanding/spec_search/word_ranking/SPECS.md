@@ -55,7 +55,7 @@
   - **Limitations**: Only what a task's words can point to is within the measurement; whether nothing that bears on the task is missing depends also on meaning.
 
 **Metric ids**:
-- [metric-spec-index-recall](#metric-spec-index-recall) (Candidate recall)
+- [metric-spec-index-recall](#metric-spec-index-recall)
 
 **Interface name**: rank_by_words
 
@@ -65,7 +65,7 @@
 
 **Selected**: [weighted-tfidf](#word-rankingweighted-tfidf) (Weighted words)
 
-**Authoritative metric id**: [metric-spec-index-recall](#metric-spec-index-recall) (Candidate recall)
+**Authoritative metric id**: [metric-spec-index-recall](#metric-spec-index-recall)
 
 **Delegates to**:
 - none
@@ -74,7 +74,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-spec-index-recall
+
+<!-- esoi-base: name=e1b098ca description=823210ba purpose=bc00f85e approach=256dd452 measures_of_success=cb00af74 milestones=627dbffa limitations=b8e41bb7 application_question=679ae84d milestones_sentence=bc39aa45 -->
+
+> No implementation is selected yet.
+
+**Name**: Candidate recall
+
+**Description**: Carries out metric-spec-index-recall for word-ranking.
+
+**Purpose**: Ensures the specifications a task concerns are among the few proposed before any judgement of meaning, and that scanning every specification in brief stays a small fraction of reading them all in full.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-spec-index-recall is recorded for every implementation of word-ranking.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-spec-index-recall is carried out and its result recorded.
+
+**Limitations**: A task that shares no words with the specification it concerns is expected to be missed. The tasks are labelled over this library's own specifications, so the result may not hold for specifications written in another vocabulary.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -122,15 +150,9 @@
 
 ### metric-spec-index-recall
 
-<!-- esoi-base: name=e1b098ca purpose=bc00f85e record=1532b010 limitations=b8e41bb7 cascading_conditionals=bb1a7637 solution_ids=0a1344c5 command=7c4b6a52 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_instruction=a37c3eb2 cascading_conditionals_rating=1800223e cascading_conditionals_pass=0f9b01de cascading_conditionals_when=2262e654 expiration=5b43acb1 -->
-
-**Name**: Candidate recall
-
-**Purpose**: Ensures the specifications a task concerns are among the few proposed before any judgement of meaning, and that scanning every specification in brief stays a small fraction of reading them all in full.
+<!-- esoi-base: record=1532b010 cascading_conditionals=bb1a7637 solution_ids=0a1344c5 measuring_solution_ids=57f44b4b command=7c4b6a52 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_instruction=a37c3eb2 cascading_conditionals_rating=1800223e cascading_conditionals_pass=0f9b01de cascading_conditionals_when=2262e654 expiration=5b43acb1 -->
 
 **Record**: The share of cases passed: a labelled task passes when every specification it concerns is among the first few ranked, and the scan passes when one line for each specification, all taken together, is under a set fraction of the size of every specification in full.
-
-**Limitations**: A task that shares no words with the specification it concerns is expected to be missed. The tasks are labelled over this library's own specifications, so the result may not hold for specifications written in another vocabulary.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -156,10 +178,13 @@
 **Solution ids**:
 - [word-ranking](#word-ranking) (Word ranking)
 
+**Measuring solution ids**:
+- [measure-spec-index-recall](#measure-spec-index-recall) (Candidate recall)
+
 **Command**: esoi run spec_index --impl weighted_tfidf; esoi run spec_index --impl term_overlap
 
 **Parent metric ids**:
-- [metric-spec-search](../SPECS.md#metric-spec-search) (Search relevance)
+- [metric-spec-search](../SPECS.md#metric-spec-search)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

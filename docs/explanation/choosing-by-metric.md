@@ -17,6 +17,14 @@ the result is recorded with the commit, a hash of the case files and the sample 
 with the same case hash and the same sample are compared: a score on different cases is not evidence, and 458 of 1,137
 cases is not comparable with 12 of a 40-case sample.
 
+## A metric is carried out by a solution
+
+A metric is a specification tied to one particular solution (`solution_ids`, the one it measures), and a solution carries it out: the metric's name,
+purpose and limitations are the fields of that measuring solution, named in the metric's `measuring_solution_ids`. The metric keeps its `record`, its
+cascading conditionals, its `switching_tier` and its `expiration`, and gives the measuring solutions' parameters its answers to their application questions
+(`parameters`, a JSON object from solution id to answer, or plain text for one). A metric that still holds name, purpose and limitations itself keeps working
+(advisory S68); `esoi migrate metrics` moves them. See [the metric template](../reference/templates/metric.md).
+
 ## Every metric outputs a number
 
 Every metric outputs a number, so they are all the same kind. A rule that holds or does not, such as "a write stays inside

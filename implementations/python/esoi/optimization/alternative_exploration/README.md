@@ -1,18 +1,18 @@
-# Alternative exploration
+# alternative_exploration
 
-**Purpose:** Widen the alternatives compared for a solution beyond what its contributors already know.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > Alternative exploration
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > alternative_exploration
 
 Part of [ESOI library's optimization tools](../README.md)
 
 ## Alternative exploration (`alternative-exploration`)
 
+Widen the alternatives compared for a solution beyond what its contributors already know.
+
 - Out of scope: Exploration for its own sake: an alternative that could not serve the solution's purpose is not sought, however novel, and neither is a further alternative once deciding is worth more than seeking.
 - Delegates to: leaderboard, public-evidence
 - Entry call: `esoi admit SOLUTION NAME --why TEXT`
 - Selected implementation: Perspectives taken in turn (`perspectives-in-turn`)
-- Metric: Exploration yield
+- Metric: none yet
 
 ### Top implementations of Alternative exploration
 
@@ -20,6 +20,14 @@ No implementation has a recorded result yet, so the choice is not backed by a me
 
 **How it is scored:** Exploration yield. Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Exploration yield (`measure-exploration-yield`)
+
+Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

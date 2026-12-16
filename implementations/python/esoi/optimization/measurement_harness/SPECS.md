@@ -98,7 +98,7 @@
 - [ideal-faithful-measurement](../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
 
 **Metric ids**:
-- [metric-provenance-completeness](#metric-provenance-completeness) (Measurement fidelity)
+- [metric-provenance-completeness](#metric-provenance-completeness)
 
 **Interface name**: MeasurementHarnessing
 
@@ -108,7 +108,7 @@
 
 **Selected**: [component-harness](#measurement-harnesscomponent-harness) (Cases kept beside the implementation)
 
-**Authoritative metric id**: [metric-provenance-completeness](#metric-provenance-completeness) (Measurement fidelity)
+**Authoritative metric id**: [metric-provenance-completeness](#metric-provenance-completeness)
 
 **Delegates to**:
 - [leaderboard](../leaderboard/SPECS.md#leaderboard) (Cascading comparison)
@@ -118,7 +118,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-provenance-completeness
+
+<!-- esoi-base: name=ca97272b description=6958cb87 purpose=540bc802 approach=256dd452 measures_of_success=cb7068e9 milestones=627dbffa limitations=84a66e35 application_question=679ae84d milestones_sentence=6567ddd0 -->
+
+> No implementation is selected yet.
+
+**Name**: Measurement fidelity
+
+**Description**: Carries out metric-provenance-completeness for measurement-harness.
+
+**Purpose**: Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-provenance-completeness is recorded for every implementation of measurement-harness.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-provenance-completeness is carried out and its result recorded.
+
+**Limitations**: Real use is observed only in the cases sampled, so a disagreement that would show elsewhere is not seen. A case made for the metric confirms that a result is kept with what produced it, not that the cases resemble real use. Agreement with real use is an estimate wherever the real outcome is itself a judgement.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -168,15 +196,9 @@
 
 ### metric-provenance-completeness
 
-<!-- esoi-base: name=ca97272b purpose=540bc802 record=e7dac70f limitations=84a66e35 cascading_conditionals=9f040e3b expiration=3d1dc4cb solution_ids=554efb0d command=a9ab6b5b parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=47e1c753 cascading_conditionals_pass=e897629d cascading_conditionals_when=021646d5 -->
-
-**Name**: Measurement fidelity
-
-**Purpose**: Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+<!-- esoi-base: record=e7dac70f cascading_conditionals=9f040e3b expiration=3d1dc4cb solution_ids=554efb0d measuring_solution_ids=e0b96d9c command=a9ab6b5b parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=47e1c753 cascading_conditionals_pass=e897629d cascading_conditionals_when=021646d5 -->
 
 **Record**: The share of results that are confirmed, over all results evaluated: a result is confirmed when it was produced from the implementation in use, can be produced again from what is kept with it, and agrees with the outcome observed in real use.
-
-**Limitations**: Real use is observed only in the cases sampled, so a disagreement that would show elsewhere is not seen. A case made for the metric confirms that a result is kept with what produced it, not that the cases resemble real use. Agreement with real use is an estimate wherever the real outcome is itself a judgement.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -204,10 +226,13 @@
 **Solution ids**:
 - [measurement-harness](#measurement-harness) (Real measurement)
 
+**Measuring solution ids**:
+- [measure-provenance-completeness](#measure-provenance-completeness) (Measurement fidelity)
+
 **Command**: esoi run measure_implementations --impl live_harness
 
 **Parent metric ids**:
-- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency)
 
 **Run policy ids**:
 - [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

@@ -288,6 +288,12 @@ _Prompt: What are the solution's priorities in order? Every solution specifies a
 
 </details>
 
+### Limitations (optional)
+
+_Prompt: What are inherent limitations of the solution's approach to achieve its purpose?_
+
+_(this example leaves it empty)_
+
 ### Knowledge (optional)
 
 _Prompt: What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations._
@@ -468,37 +474,13 @@ _Prompt: What are references to the implementation's tangible existence in the r
 
 > implementations/python/esoi/optimization/flow.py::OptimizationFlow | the entry that calls each tool in turn;implementations/python/esoi/optimization/ | the tools themselves, one folder per solution;$ esoi run | measures one implementation on a solution's cases;$ esoi leaderboard | ranks the implementations of each solution;$ esoi cascade | shows a metric's tiers and what to run next;$ esoi select | shows or switches the implementation in use;docs/how-to/ | how each tool is applied;`esoi.run("esoi-optimization", ".")` | the call from code that returns the report of each tool
 
-## Metric: Intent owner value efficiency (`metric-intent-owner-value-efficiency`)
-
-### Name
-
-_Prompt: What's a name that clarifies what is being measured?_
-
-> Intent owner value efficiency
-
-### Purpose
-
-_Prompt: A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
-
-> Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
-
-<details><summary>What it replaced</summary>
-
-> Ensures an intent owner's contributions fulfill as much of their intent as possible through ESOI's structure.
-
-</details>
+## Metric: metric-intent-owner-value-efficiency (`metric-intent-owner-value-efficiency`)
 
 ### Record
 
 _Prompt: What is recorded as the metric to compare implementations?_
 
 > The average normalized increase in intent fulfilment divided by the normalized resources spent by the intent owner, over all intent owners evaluated (each intent owner represented as average of multiple intents where applicable).
-
-### Limitations (optional)
-
-_Prompt: What can the metric not see, or what could it reward wrongly?_
-
-> Value and contribution are estimates, so the metric inherits the judgement of whoever estimates them. A simulated owner contributes differently from a person. Value that arrives after the measured period is not seen.
 
 ### Cascading conditionals (optional)
 
@@ -538,31 +520,13 @@ _Prompt: When do metrics need to be rerun? Never by default, and ESOI projects c
 
 > Results expire when the structure's standard changes how an intent owner contributes or how solutions are optimized; a tier's result otherwise stands.
 
-## Metric: Specification quality (`metric-specification-quality`)
-
-### Name
-
-_Prompt: What's a name that clarifies what is being measured?_
-
-> Specification quality
-
-### Purpose
-
-_Prompt: A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
-
-> Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
+## Metric: metric-specification-quality (`metric-specification-quality`)
 
 ### Record
 
 _Prompt: What is recorded as the metric to compare implementations?_
 
 > The weighted average of the three ratings (half precision, half efficiency and clarity).
-
-### Limitations (optional)
-
-_Prompt: What can the metric not see, or what could it reward wrongly?_
-
-> It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
 
 ### Cascading conditionals (optional)
 

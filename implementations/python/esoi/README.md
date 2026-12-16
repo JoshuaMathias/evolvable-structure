@@ -12,7 +12,7 @@ Establish ESOI as the root structure of any intent.
 - Delegates to: esoi-understanding, esoi-structure, esoi-optimization, esoi-runtime
 - Entry call: `esoi.run("apply-esoi", '.')`
 - Selected implementation: ESOI library applied to every part (`through-the-four-containers`)
-- Metric: Application effort
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/apply_esoi.py`](apply_esoi.py), [`implementations/python/esoi/esoi_selection.json`](esoi_selection.json), [`implementations/python/esoi/optimization/__init__.py`](optimization/__init__.py), [`implementations/python/esoi/optimization/keep_metric_record/__init__.py`](optimization/keep_metric_record/__init__.py), [`implementations/python/esoi/optimization/leaderboard/__init__.py`](optimization/leaderboard/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/__init__.py`](optimization/measurement_harness/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/__init__.py`](optimization/measurement_harness/discriminating_cases/__init__.py), [`implementations/python/esoi/optimization/promote_the_winner/__init__.py`](optimization/promote_the_winner/__init__.py) and 80 more
 
 ### Top implementations of Framework application
@@ -30,7 +30,7 @@ Convey the intent owner's meaning to all who carry out the intent.
 - Delegates to: esoi-structure, esoi-optimization, esoi-runtime
 - Entry call: `esoi.run("esoi-understanding", '.')`
 - Selected implementation: ESOI library's understanding tools (`understanding`)
-- Metric: Intent fidelity, Coherence accuracy
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/understanding/flow.py`](understanding/flow.py), [`implementations/python/esoi/understanding/interface.py`](understanding/interface.py)
 
 ### Top implementations of Pragmatic understanding
@@ -48,7 +48,7 @@ Provide every intent a stable foundation that evolves with it.
 - Delegates to: esoi-understanding, esoi-optimization, esoi-runtime
 - Entry call: `esoi.run("esoi-structure", '.')`
 - Selected implementation: ESOI library's structure tools (`structure`)
-- Metric: Evolvability
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/structure/flow.py`](structure/flow.py), [`implementations/python/esoi/structure/interface.py`](structure/interface.py)
 
 ### Top implementations of Evolvable structure
@@ -66,7 +66,7 @@ Scale the value of the intent owner's contributions.
 - Delegates to: esoi-structure, esoi-runtime, esoi-understanding
 - Entry call: `esoi.run("esoi-optimization", '.')`
 - Selected implementation: ESOI library's optimization tools (`optimization`)
-- Metric: Intent owner value efficiency
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/optimization/flow.py`](optimization/flow.py), [`implementations/python/esoi/optimization/interface.py`](optimization/interface.py)
 
 ### Top implementations of Pragmatic optimization
@@ -84,7 +84,7 @@ Deliver every improvement to all who depend on a solution.
 - Delegates to: esoi-optimization, esoi-structure
 - Entry call: `esoi.run("esoi-runtime", 'structure-check')`
 - Selected implementation: ESOI library's operation tools (`runtime`)
-- Metric: Contribution reach
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/runtime/flow.py`](runtime/flow.py), [`implementations/python/esoi/runtime/interface.py`](runtime/interface.py)
 
 ### Top implementations of Adaptable operation
@@ -94,6 +94,54 @@ No implementation has a recorded result yet, so the choice is not backed by a me
 **How it is scored:** Contribution reach. Ensures an improvement to a solution benefits all who depend on it, without them changing.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## Application effort (`measure-adoption-effort`)
+
+Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
+## Intent fidelity (`measure-intent-fidelity`)
+
+Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
+## Evolvability (`measure-evolvability`)
+
+Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
+## Intent owner value efficiency (`measure-intent-owner-value-efficiency`)
+
+Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
+## Contribution reach (`measure-contribution-reach`)
+
+Ensures an improvement to a solution benefits all who depend on it, without them changing.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
+## Coherence accuracy (`measure-solution-coherence`)
+
+Ensures a reader of an intent is told how its solutions truly connect, with every real connection stated and none invented.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
 ## One level below
 
 - [ESOI library's optimization tools](optimization/README.md) (sub-intent): The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and real world value is prioritized through immediate improvement and a pragmatic balance of exploration vs decision.
@@ -101,32 +149,63 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - [ESOI library's structure tools](structure/README.md) (sub-intent): Every intent stands on a network of specifications that keeps the benefit of what is built as the intent changes, shows its next highest priority improvement, and improves by its own metrics.
 - [ESOI library's understanding tools](understanding/README.md) (sub-intent): An intent is understood as its owner means it by everyone who carries it out.
 - [Alternative exploration](optimization/alternative_exploration/README.md) (solution with implementations): Widen the alternatives compared for a solution beyond what its contributors already know.
+- [Exploration yield](optimization/alternative_exploration/README.md) (solution with implementations): Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 - [Measured improvement](optimization/keep_metric_record/README.md) (solution with implementations): Direct each piece of work to its solution's next priority, and show what it changed.
+- [Improvement accounting](optimization/keep_metric_record/README.md) (solution with implementations): Ensures every piece of work is directed to its solution's next priority, and that its effect on the solution's metric is known independently of whoever did the work.
 - [Cascading comparison](optimization/leaderboard/README.md) (solution with implementations): Determine the best implementation of each solution by its metric.
+- [Determination accuracy](optimization/leaderboard/README.md) (solution with implementations): Ensures the implementation determined best is the one the intent owner would choose with full knowledge of the same results.
 - [Real measurement](optimization/measurement_harness/README.md) (solution with implementations and parts below it): Measure every implementation as it is truly used.
+- [Measurement fidelity](optimization/measurement_harness/README.md) (solution with implementations and parts below it): Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
 - [Metric refinement](optimization/metric_refinement/README.md) (solution with implementations and parts below it): Refine each metric toward what its intent owner values.
+- [Owner representation](optimization/metric_refinement/README.md) (solution with implementations and parts below it): Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
 - [Automatic promotion](optimization/promote_the_winner/README.md) (solution with implementations): Make the best implementation of each solution its selection, for all who depend on it.
+- [Promotion soundness](optimization/promote_the_winner/README.md) (solution with implementations): Ensures each solution's selection is the implementation its metric determines best, so those who depend on it benefit by default, and that no selection changes on evidence that does not warrant it.
 - [Measurement policy](optimization/when_metrics_are_run/README.md) (solution with implementations and parts below it): Spend measurement only where what it teaches is worth its cost.
+- [Measurement worth](optimization/when_metrics_are_run/README.md) (solution with implementations and parts below it): Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between.
 - [Assembly by interface](runtime/assemble_by_name/README.md) (solution with implementations): Compose any system from parts that depend only on each other's interfaces.
+- [Assembly soundness](runtime/assemble_by_name/README.md) (solution with implementations): Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet.
 - [Dependent verification](runtime/consumer_check/README.md) (solution with implementations): Show every system built on another's solutions whether its dependence on them is sound.
+- [Verification fidelity](runtime/consumer_check/README.md) (solution with implementations): Ensures what a system built on another's solutions is told about its dependence is true: nothing unsound passes unseen, and nothing sound is called unsound.
 - [Contextual selection](runtime/implementation_selection/README.md) (solution with implementations): Serve every use of a solution with the implementation decided as best for its context.
+- [Selection fidelity](runtime/implementation_selection/README.md) (solution with implementations): Ensures every use of a solution is served by the implementation decided for its context, and never silently by another.
 - [Intent registry](structure/intent_registry/README.md) (solution with implementations and parts below it): Hold an intent's specifications as one source of truth for all who work on it.
+- [Network wholeness](structure/intent_registry/README.md) (solution with implementations and parts below it): Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole.
+- [Specification navigability](structure/intent_registry/README.md) (solution with implementations and parts below it): Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it.
 - [Solution adoption](structure/library_adoption/README.md) (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.
+- [Adoption clarity](structure/library_adoption/README.md) (solution with implementations): Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.
 - [Purpose map](structure/ownership_map/README.md) (solution with implementations): Give every part of what is built a known purpose.
+- [Trace completeness](structure/ownership_map/README.md) (solution with implementations): Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident.
 - [Structure weighing](structure/structure_budget/README.md) (solution with implementations): Keep a structure worth more than it costs those who contribute to it.
+- [Structure return for cost](structure/structure_budget/README.md) (solution with implementations): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 - [Structure check](structure/structure_check/README.md) (solution with implementations): Keep a structure true to its own rules as it changes.
+- [Departure detection](structure/structure_check/README.md) (solution with implementations): Ensures a departure from a structure's rules is noticed when it is made, nothing sound is reported, and verification stays affordable on every change.
+- [Verification time](structure/structure_check/README.md) (solution with implementations): Ensures verifying a structure stays quick enough that it is run on every change.
 - [Division quality](structure/structure_quality/README.md) (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
+- [Division quality agreement](structure/structure_quality/README.md) (solution with implementations): Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another.
 - [ESOI applied to AI behaviour](understanding/esoi_for_ai/README.md) (solution with implementations and parts below it): Ensure AI acts by ESOI's principles in its own work.
+- [Behaviour adherence](understanding/esoi_for_ai/README.md) (solution with implementations and parts below it): Ensures an AI's work acts by ESOI's principles, in restraint as much as in action,.
 - [Intent orientation](understanding/local_application_index/README.md) (solution with implementations): Orient those who carry out intents to where each intent is specified.
+- [Orientation accuracy](understanding/local_application_index/README.md) (solution with implementations): Ensures those beginning work are pointed to where an intent is specified and to the intents it relates to, with less attention than finding them anew.
 - [Readable specifications](understanding/readable_specs/README.md) (solution with implementations): Display an intent specification for people to understand at a glance.
+- [Page fidelity](understanding/readable_specs/README.md) (solution with implementations): Ensures a generated page says exactly what its specifications say, and that a page which differs is reported.
+- [Understanding at a glance](understanding/readable_specs/README.md) (solution with implementations): Ensures a person who opens an intent understands at a glance what it is, how its solutions fit together and where to go next.
 - [Remote copy sync](understanding/remote_copy_sync/README.md) (solution with implementations): Let people correct an intent specification in the system where they already work.
+- [Sync fidelity](understanding/remote_copy_sync/README.md) (solution with implementations): Ensures a correction made in either copy of an intent's specification reaches the other whole, and that no text either side wrote is lost.
 - [Review tracker](understanding/review_tracker/README.md) (solution with implementations): Bring the whole of an intent and its latest results before its owner for review.
+- [Review coverage](understanding/review_tracker/README.md) (solution with implementations): Ensures an intent owner can make their review decisions from what is shown, every specification beside its latest result, and that every note they make is kept.
 - [Solution consideration](understanding/solution_consideration/README.md) (solution with implementations): Inform every judgement about a solution with what that solution has already learned.
+- [Consideration soundness](understanding/solution_consideration/README.md) (solution with implementations): Ensures a judgement about a solution is informed by what that solution has specified, measured and learned, most of all where the deciding fact is held nowhere else.
+- [Metric fit](understanding/solution_consideration/README.md) (solution with implementations): Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
 - [Solution relevance](understanding/solution_relevance/README.md) (solution with implementations): Identify every solution a matter concerns.
+- [Relevance completeness](understanding/solution_relevance/README.md) (solution with implementations): Ensures every solution a matter concerns is identified for its own consideration, with few that it does not concern, at a cost every matter can bear.
 - [Specification search](understanding/spec_search/README.md) (solution with implementations and parts below it): Bring each reader the specifications that bear on their task.
+- [Search relevance](understanding/spec_search/README.md) (solution with implementations and parts below it): Ensures each reader receives the specifications that bear on their task, and an indication when none do.
 - [Specification correction](understanding/specification_correction/README.md) (solution with implementations): Let an intent owner correct a specification at the moment and place they notice a fault.
+- [Specification editability](understanding/specification_correction/README.md) (solution with implementations): Ensures an intent owner's correction takes effect with as little effort as noticing the fault, changing only what they changed, with nothing lost.
 - [Specification writing](understanding/specification_writing/README.md) (solution with implementations): Represent the intent owner's meaning exactly in every specification.
+- [Specification quality](understanding/specification_writing/README.md) (solution with implementations): Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
 - [Framework guidance](understanding/the_standard/README.md) (solution with implementations and parts below it): Enable anyone to apply ESOI without its author.
+- [Guidance sufficiency](understanding/the_standard/README.md) (solution with implementations and parts below it): Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
 
 ## Diagram
 

@@ -219,7 +219,7 @@ def make_legacy(repo):
         path = structure / name
         rows, cols = tables.read_csv(path), tables.read_header(path)
         def is_top(r):
-            return r[key] in TOP or r[key].startswith("project-structure:")
+            return r[key] in TOP or r[key].startswith("project-structure:") or r[key] == "measure-structure-coverage"
         top = [r for r in rows if is_top(r)]
         rest = [r for r in rows if not is_top(r)]
         if name == "solutions.csv":
@@ -307,7 +307,7 @@ def test_a_name_that_is_a_handle_is_informed_as_s46(repo):
     names = {"greet-a-person": "greet-a-person", "project-structure": "project_structure", "project-purpose": ""}
     keep = {r["solution_id"]: r["name"] for r in rows}
     for r in rows:
-        r["name"] = names[r["solution_id"]]
+        r["name"] = names.get(r["solution_id"], r["name"])
     tables.write_csv(path, header, rows)
     try:
         problems, advisory = check.check_all(config.load(repo))

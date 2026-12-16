@@ -109,7 +109,7 @@
   - **Limitations**: Copies already in someone's hands are outside the measurement, which verifies a copy at the moment it is shared.
 
 **Metric ids**:
-- [metric-skill-copy-agreement](#metric-skill-copy-agreement) (Shared copy fidelity)
+- [metric-skill-copy-agreement](#metric-skill-copy-agreement)
 
 **Interface name**: SkillDistributing
 
@@ -119,7 +119,7 @@
 
 **Selected**: [generated-public-copy](#skill-distributiongenerated-public-copy) (Generated public copy)
 
-**Authoritative metric id**: [metric-skill-copy-agreement](#metric-skill-copy-agreement) (Shared copy fidelity)
+**Authoritative metric id**: [metric-skill-copy-agreement](#metric-skill-copy-agreement)
 
 **Delegates to**:
 - none
@@ -128,7 +128,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-skill-copy-agreement
+
+<!-- esoi-base: name=f7a714bf description=0b84f7f4 purpose=b705443c approach=256dd452 measures_of_success=7a857125 milestones=627dbffa limitations=9dd97934 application_question=679ae84d milestones_sentence=c46cb1b8 -->
+
+> No implementation is selected yet.
+
+**Name**: Shared copy fidelity
+
+**Description**: Carries out metric-skill-copy-agreement for skill-distribution.
+
+**Purpose**: Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-skill-copy-agreement is recorded for every implementation of skill-distribution.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-skill-copy-agreement is carried out and its result recorded.
+
+**Limitations**: It sees only the kinds of difference and of private content its cases plant, so private content of a kind the author did not name is not seen. A copy already in someone's hands that has since fallen behind is not seen.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -179,15 +207,9 @@
 
 ### metric-skill-copy-agreement
 
-<!-- esoi-base: name=f7a714bf purpose=b705443c record=cefa8f54 limitations=9dd97934 cascading_conditionals=ea2a24f4 solution_ids=d1dcadf0 command=6e8856f8 parent_metric_ids=51b8749b run_policy_ids=a8083038 cascading_conditionals_instruction=17bb0e7d cascading_conditionals_pass=f076262a cascading_conditionals_when=e6e38bc8 expiration=b85d8404 -->
-
-**Name**: Shared copy fidelity
-
-**Purpose**: Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it.
+<!-- esoi-base: record=cefa8f54 cascading_conditionals=ea2a24f4 solution_ids=d1dcadf0 measuring_solution_ids=3ba42ca9 command=6e8856f8 parent_metric_ids=51b8749b run_policy_ids=a8083038 cascading_conditionals_instruction=17bb0e7d cascading_conditionals_pass=f076262a cascading_conditionals_when=e6e38bc8 expiration=b85d8404 -->
 
 **Record**: The share of cases in which the verification answers correctly: a sound copy passes, and a copy that is stale, differs from another copy, or holds planted private content is caught, and a fresh installation equals the published copy.
-
-**Limitations**: It sees only the kinds of difference and of private content its cases plant, so private content of a kind the author did not name is not seen. A copy already in someone's hands that has since fallen behind is not seen.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -205,10 +227,13 @@
 **Solution ids**:
 - [skill-distribution](#skill-distribution) (Guidance distribution)
 
+**Measuring solution ids**:
+- [measure-skill-copy-agreement](#measure-skill-copy-agreement) (Shared copy fidelity)
+
 **Command**: esoi run sync_the_skill --impl live_skill
 
 **Parent metric ids**:
-- [metric-docs-and-templates](../SPECS.md#metric-docs-and-templates) (Guidance sufficiency)
+- [metric-docs-and-templates](../SPECS.md#metric-docs-and-templates)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

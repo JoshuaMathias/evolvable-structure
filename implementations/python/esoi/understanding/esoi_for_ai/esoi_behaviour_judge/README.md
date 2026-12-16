@@ -1,17 +1,17 @@
-# ESOI behaviour judge
+# esoi_behaviour_judge
 
-**Purpose:** Judge whether AI work acts by ESOI's principles as ESOI's author would.
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understanding tools](../../README.md) > [esoi_for_ai](../README.md) > esoi_behaviour_judge
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understanding tools](../../README.md) > [ESOI applied to AI behaviour](../README.md) > ESOI behaviour judge
-
-Part of [ESOI applied to AI behaviour](../README.md)
+Part of [esoi_for_ai](../README.md)
 
 ## ESOI behaviour judge (`esoi-behaviour-judge`)
+
+Judge whether AI work acts by ESOI's principles as ESOI's author would.
 
 - Out of scope: The quality of work in general; only whether it acts by the principle at stake.
 - Entry call: `esoi.run("esoi-behaviour-judge", '.')`
 - Selected implementation: AI judge by stated criteria (`model-judge-on-the-rubric`)
-- Metric: Judge agreement
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/understanding/esoi_for_ai/behaviour.py`](../behaviour.py), [`implementations/python/esoi/understanding/esoi_for_ai/command_provider.py`](../command_provider.py), [`implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge/behaviour_judge.py`](behaviour_judge.py), [`implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge/interface.py`](interface.py), [`implementations/python/esoi/understanding/esoi_for_ai/interface.py`](../interface.py), [`implementations/python/evaluation/components/judge_esoi_behaviour/__init__.py`](../../../../evaluation/components/judge_esoi_behaviour/__init__.py), [`implementations/python/evaluation/components/judge_esoi_behaviour/broken/__init__.py`](../../../../evaluation/components/judge_esoi_behaviour/broken/__init__.py), [`implementations/python/evaluation/components/judge_esoi_behaviour/broken/always_pass.py`](../../../../evaluation/components/judge_esoi_behaviour/broken/always_pass.py) and 26 more
 
 ### Top implementations of ESOI behaviour judge
@@ -24,6 +24,14 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 **How it is scored:** Judge agreement. Ensures a judge's verdicts on an AI's work agree with those ESOI's author would give.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Judge agreement (`measure-esoi-judge-agreement`)
+
+Ensures a judge's verdicts on an AI's work agree with those ESOI's author would give.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

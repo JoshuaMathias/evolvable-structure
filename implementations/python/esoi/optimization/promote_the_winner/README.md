@@ -1,18 +1,18 @@
-# Automatic promotion
+# promote_the_winner
 
-**Purpose:** Make the best implementation of each solution its selection, for all who depend on it.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > Automatic promotion
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > promote_the_winner
 
 Part of [ESOI library's optimization tools](../README.md)
 
 ## Automatic promotion (`promote-the-winner`)
 
+Make the best implementation of each solution its selection, for all who depend on it.
+
 - Out of scope: Determining which implementation is best; this solution acts on a determination and makes none. It's also not the delivery of the selected implementation to each place the solution is used, only the change of which one is selected, which those places follow by default.
 - Delegates to: leaderboard, review-tracker
 - Entry call: `esoi.run("promote-the-winner", '.')`
 - Selected implementation: Promotion written into the specification (`margin-promotion`)
-- Metric: Promotion soundness
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../__main__.py), [`implementations/python/esoi/command_table.py`](../../command_table.py), [`implementations/python/esoi/optimization/promote_the_winner/interface.py`](interface.py), [`implementations/python/esoi/optimization/promote_the_winner/promote.py`](promote.py), [`implementations/python/evaluation/components/per_case.csv`](../../../evaluation/components/per_case.csv), [`implementations/python/evaluation/components/promote_the_winner/__init__.py`](../../../evaluation/components/promote_the_winner/__init__.py), [`implementations/python/evaluation/components/promote_the_winner/broken/__init__.py`](../../../evaluation/components/promote_the_winner/broken/__init__.py), [`implementations/python/evaluation/components/promote_the_winner/broken/never_promotes.py`](../../../evaluation/components/promote_the_winner/broken/never_promotes.py) and 24 more
 
 ### Top implementations of Automatic promotion
@@ -25,6 +25,14 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 **How it is scored:** Promotion soundness. Ensures each solution's selection is the implementation its metric determines best, so those who depend on it benefit by default, and that no selection changes on evidence that does not warrant it.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Promotion soundness (`measure-promotion-correctness`)
+
+Ensures each solution's selection is the implementation its metric determines best, so those who depend on it benefit by default, and that no selection changes on evidence that does not warrant it.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

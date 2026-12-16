@@ -62,7 +62,7 @@
   - **Limitations**: Whether an improvement comes into use for those who depend on the solution is outside the measurement, which ends at what the work changed in the metric.
 
 **Metric ids**:
-- [metric-keep-metric-record](#metric-keep-metric-record) (Improvement accounting)
+- [metric-keep-metric-record](#metric-keep-metric-record)
 
 **Interface name**: MetricRecordKeeping;MetricMeter;MetricLedger;SliceSource
 
@@ -71,7 +71,7 @@
 
 **Selected**: [library-modules](#keep-metric-recordlibrary-modules) (Readings taken by a program)
 
-**Authoritative metric id**: [metric-keep-metric-record](#metric-keep-metric-record) (Improvement accounting)
+**Authoritative metric id**: [metric-keep-metric-record](#metric-keep-metric-record)
 
 **Delegates to**:
 - [spec-search](../../understanding/spec_search/SPECS.md#spec-search) (Specification search)
@@ -80,7 +80,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-keep-metric-record
+
+<!-- esoi-base: name=1c5eb1e2 description=d6c18fd7 purpose=72c818f8 approach=256dd452 measures_of_success=45f67272 milestones=627dbffa limitations=66933b4e application_question=679ae84d milestones_sentence=c7562801 -->
+
+> No implementation is selected yet.
+
+**Name**: Improvement accounting
+
+**Description**: Carries out metric-keep-metric-record for keep-metric-record.
+
+**Purpose**: Ensures every piece of work is directed to its solution's next priority, and that its effect on the solution's metric is known independently of whoever did the work.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-keep-metric-record is recorded for every implementation of keep-metric-record.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-keep-metric-record is carried out and its result recorded.
+
+**Limitations**: It sees whether the right metric was read rightly, not whether the work was worth doing. A metric too costly to read at once leaves a piece of work with one reading or none, which counts against the share although nothing went wrong. A difference between two readings may have a cause other than the work.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -115,15 +143,9 @@
 
 ### metric-keep-metric-record
 
-<!-- esoi-base: name=1c5eb1e2 purpose=72c818f8 record=b171bfe9 limitations=66933b4e cascading_conditionals=8d6612c3 expiration=28d5b20d solution_ids=afdb9271 command=97037595 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=f58b7e95 cascading_conditionals_pass=56f2b5d6 cascading_conditionals_when=d569a936 -->
-
-**Name**: Improvement accounting
-
-**Purpose**: Ensures every piece of work is directed to its solution's next priority, and that its effect on the solution's metric is known independently of whoever did the work.
+<!-- esoi-base: record=b171bfe9 cascading_conditionals=8d6612c3 expiration=28d5b20d solution_ids=afdb9271 measuring_solution_ids=7bed6929 command=97037595 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=f58b7e95 cascading_conditionals_pass=56f2b5d6 cascading_conditionals_when=d569a936 -->
 
 **Record**: The share of pieces of work that are accounted for, over all work evaluated: a piece of work is accounted for when it was given the right solution and next priority, and the readings kept before and after it are the values the metric truly had.
-
-**Limitations**: It sees whether the right metric was read rightly, not whether the work was worth doing. A metric too costly to read at once leaves a piece of work with one reading or none, which counts against the share although nothing went wrong. A difference between two readings may have a cause other than the work.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -151,10 +173,13 @@
 **Solution ids**:
 - [keep-metric-record](#keep-metric-record) (Measured improvement)
 
+**Measuring solution ids**:
+- [measure-keep-metric-record](#measure-keep-metric-record) (Improvement accounting)
+
 **Command**: esoi run keep_metric_record --impl live_record
 
 **Parent metric ids**:
-- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency)
 
 **Run policy ids**:
 - [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

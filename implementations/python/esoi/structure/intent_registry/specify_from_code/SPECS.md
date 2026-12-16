@@ -112,7 +112,7 @@
 - [ideal-single-statement](#ideal-single-statement) (Consistent facts)
 
 **Metric ids**:
-- [metric-declaration-sync](#metric-declaration-sync) (Declaration agreement)
+- [metric-declaration-sync](#metric-declaration-sync)
 
 **Interface name**: SpecifyingFromCode
 
@@ -121,7 +121,7 @@
 
 **Selected**: [declarations-and-sync](#specify-from-codedeclarations-and-sync) (Declarations derived into specifications)
 
-**Authoritative metric id**: [metric-declaration-sync](#metric-declaration-sync) (Declaration agreement)
+**Authoritative metric id**: [metric-declaration-sync](#metric-declaration-sync)
 
 **Delegates to**:
 - none
@@ -130,7 +130,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-declaration-sync
+
+<!-- esoi-base: name=8402466d description=400016b0 purpose=2c5958e7 approach=256dd452 measures_of_success=4772a699 milestones=627dbffa limitations=d5e07e13 application_question=679ae84d milestones_sentence=da177e5b -->
+
+> No implementation is selected yet.
+
+**Name**: Declaration agreement
+
+**Description**: Carries out metric-declaration-sync for specify-from-code.
+
+**Purpose**: Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-declaration-sync is recorded for every implementation of specify-from-code.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-declaration-sync is carried out and its result recorded.
+
+**Limitations**: It sees only what is declared in a way it can read, so a fact stated otherwise is not seen. It cannot tell whether a declaration is itself true of what is built. The meaning a person must still write is outside it.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -161,15 +189,9 @@
 
 ### metric-declaration-sync
 
-<!-- esoi-base: name=8402466d purpose=2c5958e7 record=6fbd8250 limitations=d5e07e13 cascading_conditionals=01faa2d0 expiration=18a4e226 solution_ids=65af4ab9 command=433227f9 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=4ad3b2e7 cascading_conditionals_pass=3ecdf54c cascading_conditionals_when=ff887d70 -->
-
-**Name**: Declaration agreement
-
-**Purpose**: Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed.
+<!-- esoi-base: record=6fbd8250 cascading_conditionals=01faa2d0 expiration=18a4e226 solution_ids=65af4ab9 measuring_solution_ids=4876e529 command=433227f9 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=4ad3b2e7 cascading_conditionals_pass=3ecdf54c cascading_conditionals_when=ff887d70 -->
 
 **Record**: The share of facts stated by what is built that are present and true in its specification, over all intents evaluated; a fact a person had to write, or a written word that was changed, counts as a failure.
-
-**Limitations**: It sees only what is declared in a way it can read, so a fact stated otherwise is not seen. It cannot tell whether a declaration is itself true of what is built. The meaning a person must still write is outside it.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -197,10 +219,13 @@
 **Solution ids**:
 - [specify-from-code](#specify-from-code) (Fact derivation)
 
+**Measuring solution ids**:
+- [measure-declaration-sync](#measure-declaration-sync) (Declaration agreement)
+
 **Command**: esoi run specify_from_code --impl live_declarations
 
 **Parent metric ids**:
-- [metric-evolvability](../../../SPECS.md#metric-evolvability) (Evolvability)
+- [metric-evolvability](../../../SPECS.md#metric-evolvability)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

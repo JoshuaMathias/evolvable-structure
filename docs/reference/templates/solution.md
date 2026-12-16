@@ -52,6 +52,12 @@ _What are the solution's priorities in order? Every solution specifies at least 
 
 <!-- your answer -->
 
+## Limitations
+
+_What are inherent limitations of the solution's approach to achieve its purpose?_
+
+<!-- your answer -->
+
 ## Knowledge
 
 _What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations._

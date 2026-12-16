@@ -63,7 +63,7 @@
   - **Limitations**: Whether the purpose a part is traced to is understood as its intent owner means it is outside the measurement, which observes that the trace exists.
 
 **Metric ids**:
-- [metric-trace-completeness](#metric-trace-completeness) (Trace completeness)
+- [metric-trace-completeness](#metric-trace-completeness)
 
 **Interface name**: OwnershipMapping
 
@@ -73,7 +73,7 @@
 
 **Selected**: [component-rows](#ownership-mapcomponent-rows) (Written list of groups)
 
-**Authoritative metric id**: [metric-trace-completeness](#metric-trace-completeness) (Trace completeness)
+**Authoritative metric id**: [metric-trace-completeness](#metric-trace-completeness)
 
 **Delegates to**:
 - [intent-registry](../intent_registry/SPECS.md#intent-registry) (Intent registry)
@@ -82,7 +82,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-trace-completeness
+
+<!-- esoi-base: name=e5320a9c description=a37dca8c purpose=dd0a2d63 approach=256dd452 measures_of_success=0caac27d milestones=627dbffa limitations=ed4223d0 application_question=679ae84d milestones_sentence=e5c8106c -->
+
+> No implementation is selected yet.
+
+**Name**: Trace completeness
+
+**Description**: Carries out metric-trace-completeness for ownership-map.
+
+**Purpose**: Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-trace-completeness is recorded for every implementation of ownership-map.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-trace-completeness is carried out and its result recorded.
+
+**Limitations**: It sees that a part is assigned, not that the assignment is true: a part can be traced to a solution it does not serve. A purpose that was never specified cannot be traced to. It weighs every part equally, however much each matters.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -131,15 +159,9 @@
 
 ### metric-trace-completeness
 
-<!-- esoi-base: name=e5320a9c purpose=dd0a2d63 record=299a02a5 limitations=ed4223d0 cascading_conditionals=9cfb2e13 expiration=fdf6e9ea solution_ids=d453eae8 command=a583cd0a parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=193f0e62 cascading_conditionals_pass=8ec5dc8c cascading_conditionals_when=2c3bec19 -->
-
-**Name**: Trace completeness
-
-**Purpose**: Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident.
+<!-- esoi-base: record=299a02a5 cascading_conditionals=9cfb2e13 expiration=fdf6e9ea solution_ids=d453eae8 measuring_solution_ids=58304f64 command=a583cd0a parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=193f0e62 cascading_conditionals_pass=8ec5dc8c cascading_conditionals_when=2c3bec19 -->
 
 **Record**: The share of the parts of what is built that are traced, through a solution they serve, to a problem and an ideal, averaged over all intents evaluated.
-
-**Limitations**: It sees that a part is assigned, not that the assignment is true: a part can be traced to a solution it does not serve. A purpose that was never specified cannot be traced to. It weighs every part equally, however much each matters.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -167,10 +189,13 @@
 **Solution ids**:
 - [ownership-map](#ownership-map) (Purpose map)
 
+**Measuring solution ids**:
+- [measure-trace-completeness](#measure-trace-completeness) (Trace completeness)
+
 **Command**: esoi run own_every_file --impl live_checker
 
 **Parent metric ids**:
-- [metric-evolvability](../../SPECS.md#metric-evolvability) (Evolvability)
+- [metric-evolvability](../../SPECS.md#metric-evolvability)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

@@ -1,18 +1,18 @@
-# Metric refinement
+# metric_refinement
 
-**Purpose:** Refine each metric toward what its intent owner values.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > Metric refinement
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > metric_refinement
 
 Part of [ESOI library's optimization tools](../README.md)
 
 ## Metric refinement (`metric-refinement`)
 
+Refine each metric toward what its intent owner values.
+
 - Out of scope: What the intent owner should value; this solution represents their judgement and does not form it. It's also not a metric of a metric without end: the owner's own rating is where it stops.
 - Delegates to: leaderboard
 - Entry call: `esoi.record_tier_one`
 - Selected implementation: Fit rated by the intent owner (`owner-rated-fit`)
-- Metric: Owner representation
+- Metric: none yet
 
 ### Top implementations of Metric refinement
 
@@ -20,6 +20,14 @@ No implementation has a recorded result yet, so the choice is not backed by a me
 
 **How it is scored:** Owner representation. Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Owner representation (`measure-owner-representation`)
+
+Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## One level below
 

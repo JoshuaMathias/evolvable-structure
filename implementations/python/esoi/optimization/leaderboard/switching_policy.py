@@ -1,6 +1,7 @@
 """How one solution is judged: the project and solution switching requirements (alpha, minimum cases, required stage, required significance) and the holdout fraction."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 
@@ -59,13 +60,26 @@ def policy_for(config: Config, solution_id: str, component: str = "", per_case: 
                   holdout=holdout_fraction(config))
 
 
-def sufficient_tier_for(config: Config, solution_ids) -> str:
+DEFAULT_SWITCHING_TIER = "4"   # the template's "Tier 4 by default" for a metric's `switching_tier` (only relevant once an implementation ran on a higher tier)
+TIER_WORDS = re.compile(r"^\s*tier[\s_-]*(\d+|final)\s*$", re.I)
+
+
+def switching_tier_text(metric) -> str:
+    """The sufficient tier a metric's ``switching_tier`` states, as ``sufficient_stage`` reads it: ``Tier 4`` and ``tier-3`` become ``4`` and ``3``; a bare number,
+    ``final`` or a stage name stays as written; empty when the metric states none."""
+    text = str((metric or {}).get("switching_tier", "") or "").strip()
+    found = TIER_WORDS.match(text)
+    return found.group(1).lower() if found else text
+
+
+def sufficient_tier_for(config: Config, solution_ids, metric=None) -> str:
     """The ``sufficient_tier`` stated for a solution (``[switching.<solution id>]``, else the project's ``[switching]``), the first of ``solution_ids`` that has one;
+    otherwise the ``switching_tier`` of the ``metric`` given (the template's default for the solution; the configuration always overrides it);
     empty when none states it (the latest tier ever run then decides, as always). A consumer repository states its own in its own ``esoi.toml``."""
     for solution_id in ([solution_ids] if isinstance(solution_ids, str) else solution_ids):
         if found := policy_for(config, solution_id).sufficient_tier:
             return found
-    return policy_for(config, "").sufficient_tier
+    return policy_for(config, "").sufficient_tier or switching_tier_text(metric)
 
 
 def holdout_fraction(config: Config) -> float:

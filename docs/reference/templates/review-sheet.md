@@ -37,6 +37,7 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `out_of_scope` | generated |
 | `measures_of_success` | generated |
 | `milestones` | generated |
+| `limitations` | generated |
 | `knowledge` | generated |
 | `tags` | generated |
 | `parameters` | generated |
@@ -108,11 +109,9 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | Column | Kind |
 |---|---|
 | `metric_id` | key |
-| `name` | generated |
-| `purpose` | generated |
 | `record` | generated |
-| `limitations` | generated |
 | `cascading_conditionals` | generated |
+| `switching_tier` | generated |
 | `expiration` | generated |
 | `solution_ids` | generated |
 | `command` | generated |

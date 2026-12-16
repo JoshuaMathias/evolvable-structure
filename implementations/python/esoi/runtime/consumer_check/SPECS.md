@@ -125,7 +125,7 @@
 - [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled impact)
 
 **Metric ids**:
-- [metric-consumer-soundness](#metric-consumer-soundness) (Verification fidelity)
+- [metric-consumer-soundness](#metric-consumer-soundness)
 
 **Interface name**: ConsumerChecking
 
@@ -142,7 +142,7 @@
 **Parent ideal ids**:
 - [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled impact)
 
-**Authoritative metric id**: [metric-consumer-soundness](#metric-consumer-soundness) (Verification fidelity)
+**Authoritative metric id**: [metric-consumer-soundness](#metric-consumer-soundness)
 
 **Delegates to**:
 - [implementation-selection](../implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
@@ -154,7 +154,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Governs metric ids**: text` to fill one): Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Governs metric ids.
+
+### measure-consumer-soundness
+
+<!-- esoi-base: name=d142c317 description=8efddb01 purpose=11df9a10 approach=256dd452 measures_of_success=22670bd8 milestones=627dbffa limitations=eda7cd71 application_question=679ae84d milestones_sentence=c1183d56 -->
+
+> No implementation is selected yet.
+
+**Name**: Verification fidelity
+
+**Description**: Carries out metric-consumer-soundness for consumer-check.
+
+**Purpose**: Ensures what a system built on another's solutions is told about its dependence is true: nothing unsound passes unseen, and nothing sound is called unsound.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-consumer-soundness is recorded for every implementation of consumer-check.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-consumer-soundness is carried out and its result recorded.
+
+**Limitations**: A point of dependence that neither the implementation nor an independent inspection brings to light is not counted. A true report that a part meets the cases of the solution it serves doesn't show that those cases represent what the dependent system's own users need. A constructed dependent system is simpler than a real one. Whether each improvement offered was judged rightly by the dependent system's own metric is not seen.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -207,15 +235,9 @@
 
 ### metric-consumer-soundness
 
-<!-- esoi-base: name=d142c317 purpose=11df9a10 record=2f36230a limitations=eda7cd71 cascading_conditionals=3fb7318f solution_ids=fa09114c command=70fa7d9d parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=4e8ff634 cascading_conditionals_pass=c0a8dc2b cascading_conditionals_when=4153a703 expiration=b0bd820a -->
-
-**Name**: Verification fidelity
-
-**Purpose**: Ensures what a system built on another's solutions is told about its dependence is true: nothing unsound passes unseen, and nothing sound is called unsound.
+<!-- esoi-base: record=2f36230a cascading_conditionals=3fb7318f solution_ids=fa09114c measuring_solution_ids=5259d061 command=70fa7d9d parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=4e8ff634 cascading_conditionals_pass=c0a8dc2b cascading_conditionals_when=4153a703 expiration=b0bd820a -->
 
 **Record**: The share of points of dependence whose state the implementation reports as it truly is, sound or unsound with what is wrong, counted together over all dependent systems evaluated; a point the implementation never brings to light counts as reported wrongly.
-
-**Limitations**: A point of dependence that neither the implementation nor an independent inspection brings to light is not counted. A true report that a part meets the cases of the solution it serves doesn't show that those cases represent what the dependent system's own users need. A constructed dependent system is simpler than a real one. Whether each improvement offered was judged rightly by the dependent system's own metric is not seen.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -241,10 +263,13 @@
 **Solution ids**:
 - [consumer-check](#consumer-check) (Dependent verification)
 
+**Measuring solution ids**:
+- [measure-consumer-soundness](#measure-consumer-soundness) (Verification fidelity)
+
 **Command**: esoi run check_a_consumer --impl live_consumer_check
 
 **Parent metric ids**:
-- [metric-contribution-reach](../../SPECS.md#metric-contribution-reach) (Contribution reach)
+- [metric-contribution-reach](../../SPECS.md#metric-contribution-reach)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

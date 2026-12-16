@@ -1,19 +1,19 @@
-# Framework guidance
+# the_standard
 
-**Purpose:** Enable anyone to apply ESOI without its author.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Framework guidance
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > the_standard
 
 Part of [ESOI library's understanding tools](../README.md)
 
 ## Framework guidance (`the-standard`)
 
+Enable anyone to apply ESOI without its author.
+
 - Out of scope: What ESOI says; its author decides that, and this solution is how it is conveyed. It's also not verification that an application is correct, only the understanding needed to make one.
 - Delegates to: structure-check, esoi-for-ai
 - Entry call: `esoi.run("the-standard", '.')`
 - Selected implementation: Documentation by reader need (`documentation-folder`)
-- Metric: Guidance sufficiency, Application effort
-- Implemented by: [`.gitignore`](../../../../../.gitignore), [`CHANGELOG.md`](../../../../../CHANGELOG.md), [`CLAUDE.md`](../../../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../../../CONTRIBUTING.md), [`LICENSE`](../../../../../LICENSE), [`NOTICE`](../../../../../NOTICE), [`SECURITY.md`](../../../../../SECURITY.md), [`docs/assets/esoi-structure.svg`](../../../../../docs/assets/esoi-structure.svg) and 121 more
+- Metric: none yet
+- Implemented by: [`.gitignore`](../../../../../.gitignore), [`CHANGELOG.md`](../../../../../CHANGELOG.md), [`CLAUDE.md`](../../../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../../../CONTRIBUTING.md), [`LICENSE`](../../../../../LICENSE), [`NOTICE`](../../../../../NOTICE), [`SECURITY.md`](../../../../../SECURITY.md), [`docs/assets/esoi-structure.svg`](../../../../../docs/assets/esoi-structure.svg) and 122 more
 
 ### Top implementations of Framework guidance
 
@@ -22,10 +22,20 @@ No implementation has a recorded result yet, so the choice is not backed by a me
 **How it is scored:** Application effort. Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## Guidance sufficiency (`measure-docs-and-templates`)
+
+Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
 ## One level below
 
 - [Guidance distribution](skill_distribution/README.md) (solution with implementations): Deliver an author's current guidance, whole and safe, to all who would apply it.
+- [Shared copy fidelity](skill_distribution/README.md) (solution with implementations): Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it.
 - [Application steps](the_steps/README.md) (solution with implementations): Guide anyone applying ESOI to their next step.
+- [Steps followed](the_steps/README.md) (solution with implementations): Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 
 ## Diagram
 

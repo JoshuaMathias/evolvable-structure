@@ -35,6 +35,7 @@ class Registry:
     missing: List[Tuple[str, str]] = field(default_factory=list)   # (file, column) the rules read that a file lacks
     specifications: List[Dict[str, str]] = field(default_factory=list)   # solutions with no metric command (derived)
     solution_order: List[str] = field(default_factory=list)   # every solution id in tree order
+    legacy_metric_text: List[str] = field(default_factory=list)   # ids of metrics whose own row still holds name/purpose/limitations (``measuring``)
     adopted: List[Dict[str, str]] = field(default_factory=list)   # rows whose `adopts` cell references a library's solution (the same row objects as in ``solutions`` or ``specifications``)
 
     def every_solution(self) -> List[Dict[str, str]]:
@@ -97,6 +98,8 @@ def load(config: Config) -> Registry:
     rows = join_metrics(fill_columns("solutions.csv", read_rows(config, "solutions.csv"), missing), metrics)
     adopted = [r for r in rows if adopts(r)]
     every = rows
+    from esoi.structure.intent_registry import measuring
+    legacy = measuring.resolve(metrics, every)   # name, purpose and limitations come from the measuring solution when one is named
     measured = [r for r in every if is_command(r.get("metric_command", ""), config.metric_command)]
     return Registry(
         components=fill_columns("components.csv", read_rows(config, "components.csv"), missing),
@@ -104,6 +107,7 @@ def load(config: Config) -> Registry:
         specifications=[r for r in every if not is_command(r.get("metric_command", ""), config.metric_command)],
         solution_order=[r.get("solution_id", "") for r in every],
         adopted=adopted,
+        legacy_metric_text=legacy,
         metrics=metrics,
         problems=read_rows(config, "problems.csv"),
         ideals=read_rows(config, "ideals.csv"),

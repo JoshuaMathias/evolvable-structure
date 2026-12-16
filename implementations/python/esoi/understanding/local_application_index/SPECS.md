@@ -112,7 +112,7 @@
 - [ideal-found-structure](#ideal-found-structure) (Known structure)
 
 **Metric ids**:
-- [metric-local-index-lookup](#metric-local-index-lookup) (Orientation accuracy)
+- [metric-local-index-lookup](#metric-local-index-lookup)
 
 **Interface name**: LocalApplicationIndexing
 
@@ -123,7 +123,7 @@
 
 **Selected**: [live_index](#local-application-indexlive_index) (Index kept by the person)
 
-**Authoritative metric id**: [metric-local-index-lookup](#metric-local-index-lookup) (Orientation accuracy)
+**Authoritative metric id**: [metric-local-index-lookup](#metric-local-index-lookup)
 
 **Delegates to**:
 - none
@@ -132,7 +132,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-local-index-lookup
+
+<!-- esoi-base: name=b96f2036 description=46cebbb1 purpose=fdc6effa approach=256dd452 measures_of_success=a306f438 milestones=627dbffa limitations=e50385da application_question=679ae84d milestones_sentence=48ff065a -->
+
+> No implementation is selected yet.
+
+**Name**: Orientation accuracy
+
+**Description**: Carries out metric-local-index-lookup for local-application-index.
+
+**Purpose**: Ensures those beginning work are pointed to where an intent is specified and to the intents it relates to, with less attention than finding them anew.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-local-index-lookup is recorded for every implementation of local-application-index.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-local-index-lookup is carried out and its result recorded.
+
+**Limitations**: The questions and the simulated starts are constructed, so the metric doesn't see how current a person keeps whatever the implementation asks them to keep, on which its value in use depends. It doesn't see whether being pointed correctly led to the specification being read. Attention is counted as what is read before the first relevant specification is reached, which is coarser than the effort a reader feels.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -205,15 +233,9 @@
 
 ### metric-local-index-lookup
 
-<!-- esoi-base: name=b96f2036 purpose=fdc6effa record=16a9373d limitations=e50385da cascading_conditionals=c3e6a8de solution_ids=d1112797 command=4b8ff71d parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=bda1388c cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=9a40a394 cascading_conditionals_when=80f13f91 expiration=43b9367b -->
-
-**Name**: Orientation accuracy
-
-**Purpose**: Ensures those beginning work are pointed to where an intent is specified and to the intents it relates to, with less attention than finding them anew.
+<!-- esoi-base: record=16a9373d cascading_conditionals=c3e6a8de solution_ids=d1112797 measuring_solution_ids=bb89ef83 command=4b8ff71d parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=bda1388c cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=9a40a394 cascading_conditionals_when=80f13f91 expiration=43b9367b -->
 
 **Record**: The share of starts of work in which whoever begins is pointed correctly to every intent the work concerns, with less attention spent before the first relevant specification is read than with the best available baseline, over all starts evaluated. Where no one begins work (tier 2), a start is a question of where to begin, and only its answer is judged.
-
-**Limitations**: The questions and the simulated starts are constructed, so the metric doesn't see how current a person keeps whatever the implementation asks them to keep, on which its value in use depends. It doesn't see whether being pointed correctly led to the specification being read. Attention is counted as what is read before the first relevant specification is reached, which is coarser than the effort a reader feels.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -239,10 +261,13 @@
 **Solution ids**:
 - [local-application-index](#local-application-index) (Intent orientation)
 
+**Measuring solution ids**:
+- [measure-local-index-lookup](#measure-local-index-lookup) (Orientation accuracy)
+
 **Command**: esoi run index_projects --impl live_index; esoi run index_projects --impl skill_rows; esoi run index_projects --impl specs_only
 
 **Parent metric ids**:
-- [metric-adoption-effort](../../SPECS.md#metric-adoption-effort) (Application effort)
+- [metric-adoption-effort](../../SPECS.md#metric-adoption-effort)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

@@ -109,6 +109,19 @@
    "skill_committed": false,
    "skill_md_sha256": "fdeab26212abaabf0d09b3efc4b2fdd475d5851ccc9cc0c0d32684385ecc3a5a",
    "version": 9
+  },
+  {
+   "changes": [
+    "solution.application_question: question reworded",
+    "solution.application_answer: moved from the specify fields to the use fields",
+    "solution.certainty: moved from the specify fields to the use fields"
+   ],
+   "date": "2026-12-14",
+   "sha256": "225054b9d607",
+   "skill_commit": "5b9c59210d6669777bb66fd270467a52d116aa4c",
+   "skill_committed": false,
+   "skill_md_sha256": "3cdf764a867b5c1eb412254a7b72012ad80ef98b546b0cd457dabebf2cf8f1a1",
+   "version": 10
   }
  ],
  "skill": {
@@ -120,15 +133,23 @@
  },
  "template": {
   "changes": [
-   "solution.application_question: question reworded",
-   "solution.application_answer: moved from the specify fields to the use fields",
-   "solution.certainty: moved from the specify fields to the use fields"
+   "solution.limitations: added (optional)",
+   "implementation.connects_to: added (optional)",
+   "metric.definition: question reworded",
+   "metric.name: made optional",
+   "metric.name: moved from the specify fields to the measuring fields",
+   "metric.purpose: made optional",
+   "metric.purpose: moved from the specify fields to the measuring fields",
+   "metric.limitations: moved from the specify fields to the measuring fields",
+   "metric.limitations: question reworded",
+   "metric.switching_tier: added (optional)",
+   "metric.connects_to: added (optional)"
   ],
-  "date": "2026-12-14",
-  "sha256": "225054b9d607",
-  "skill_commit": "5b9c59210d6669777bb66fd270467a52d116aa4c",
-  "skill_committed": false,
-  "skill_md_sha256": "3cdf764a867b5c1eb412254a7b72012ad80ef98b546b0cd457dabebf2cf8f1a1",
-  "version": 10
+  "date": "2026-12-15",
+  "sha256": "c9ebe376e06e",
+  "skill_commit": "cc0820470f03c77bef926554fd470f8de3577f4a",
+  "skill_committed": true,
+  "skill_md_sha256": "8308ee487bf909e77701763b8e465a2ffbfe9e373b9669159dd1c31bf400b562",
+  "version": 11
  }
 }

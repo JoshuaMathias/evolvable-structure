@@ -387,11 +387,14 @@
 > - [metric-application](#metric-application): An application names the measure it applies and gives only what differs; the library merges them and reports an area left on the measure's own words. Chosen now: [Scale adaptation in rating_scale.py](#metric-applicationscale-adaptation) (it is the one selected).
 > - [content-representation](#content-representation): One measure whose medium and audience are parameters; applications for words (writing) are shared by specifications, sites and posts. Whether a medium needs a measure of its own is the open strategic choice: see the implementations. Chosen now: [One measure, medium as a parameter](#content-representationone-measure-medium-parameter) (it is the one selected).
 > - [likelihood-calibration](#likelihood-calibration): Record outcomes beside results; map levels or scores to probabilities by calibration against those outcomes (falling back to a stated prior when outcomes are few); report each result with an interval; recalibrate when calibration error grows. Chosen now: [Stated prior, updated on evidence](#likelihood-calibrationprior-and-update) (it is the one selected).
-> - [contextual-knowledge](#contextual-knowledge): Add a context to each knowledge row; when two rows conflict, compare their contexts before their sources; carry the context into any metric case or rating that uses the row. Chosen now: [A context column in knowledge.csv](#contextual-knowledgecontext-field) (it is the one selected).
+> - [contextual-knowledge](#contextual-knowledge): Add a perspective and a context to each knowledge row; when two rows conflict, compare their contexts before their sources; carry both into any metric case or rating that uses the row; each knowledge item holds one perspective, a person's or a domain's, and similar claims from distinct perspectives are separate items, each written from its own perspective. Chosen now: [A context column in knowledge.csv](#contextual-knowledgecontext-field) (it is the one selected).
+> - [measure-measurement-quality](#measure-measurement-quality): See the metric's record and cascading conditionals. No implementation is selected yet.
+> - [measure-rating-quality](#measure-rating-quality): See the metric's record and cascading conditionals. No implementation is selected yet.
+> - [measure-likelihood-calibration](#measure-likelihood-calibration): See the metric's record and cascading conditionals. No implementation is selected yet.
 
 ### measure-rating
 
-<!-- esoi-base: name=363f2efc description=24267ce9 purpose=260b2d2b approach=cac26836 out_of_scope=3d5ee508 measures_of_success=0b8e3e14 milestones=2ad96221 knowledge=4249a5ce parameters=70600a5f inputs=146411ec outputs=5f6c5601 application_question=1f36b7eb problem_ids=265c1877 ideal_ids=ae9eb81c metric_ids=15b06dda interface_name=cde9a222 implementations=328e7b98 selected=678d10ef parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
+<!-- esoi-base: name=363f2efc description=24267ce9 purpose=260b2d2b approach=cac26836 out_of_scope=3d5ee508 measures_of_success=0b8e3e14 milestones=2ad96221 knowledge=18ba6ccf parameters=70600a5f inputs=146411ec outputs=5f6c5601 application_question=1f36b7eb problem_ids=265c1877 ideal_ids=ae9eb81c metric_ids=15b06dda interface_name=cde9a222 implementations=328e7b98 selected=678d10ef parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
 
 > Chosen now: [measurement-quality scale](#measure-ratingmeasurement-quality-scale) (it is the one selected).
 
@@ -412,7 +415,7 @@
 2. Metric fit is rated on five levels and becomes an application of this one.
 
 **Knowledge**:
-- ESOI's specification structure carries Joshua's epistemology (objectivity relative and contextual; as much data as reasonably possible; quantitative comparison of alternatives; alternative perspectives) through the intent as context, knowledge and cascades, the solution and implementation split with one metric, and perspectives as implementations; three gaps were found and specified: knowledge context, data coverage, perspectives considered. *(assumption; Joshua, 2026-12-15: "Explain how my epistemology is applied to the ESOI spec structure", then "Specify all three" for the gaps.)* <!-- k-measurement-quality-9 -->
+- ESOI's specification structure carries Joshua's epistemology (objectivity relative and contextual; as much data as reasonably possible; quantitative comparison of alternatives; alternative perspectives) through the intent as context, knowledge and cascades, the solution and implementation split with one metric, and perspectives as implementations; three gaps were found and specified: knowledge context, data coverage, perspectives considered. *(assumption; person:Joshua, 2026-12-15: "Explain how my epistemology is applied to the ESOI spec structure", then "Specify all three" for the gaps.)* [perspective: Joshua, as ESOI's author] [context: the ESOI library, 2026-12-15] <!-- k-measurement-quality-9 -->
 
 **Parameters**: The measure, what it is meant to measure, and who rates.
 
@@ -434,7 +437,7 @@
 - [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
 
 **Metric ids**:
-- [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
+- [metric-measurement-quality](#metric-measurement-quality)
 
 **Interface name**: MeasureRating
 
@@ -448,11 +451,11 @@
 **Parent problem ids**:
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-**Authoritative metric id**: [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
+**Authoritative metric id**: [metric-measurement-quality](#metric-measurement-quality)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
 
 ### rating-scales
 
@@ -492,7 +495,7 @@
 - [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Metric ids**:
-- [metric-rating-quality](#metric-rating-quality) (Rating quality)
+- [metric-rating-quality](#metric-rating-quality)
 
 **Interface name**: rating_scale
 
@@ -504,11 +507,11 @@
 **Parent problem ids**:
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-**Authoritative metric id**: [metric-rating-quality](#metric-rating-quality) (Rating quality)
+**Authoritative metric id**: [metric-rating-quality](#metric-rating-quality)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Knowledge**: text` to fill one): Knowledge, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
 
 ### metric-application
 
@@ -552,7 +555,7 @@
 - [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Metric ids**:
-- [metric-rating-quality](#metric-rating-quality) (Rating quality)
+- [metric-rating-quality](#metric-rating-quality)
 
 **Interface name**: rating_scale
 
@@ -564,11 +567,11 @@
 **Parent problem ids**:
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-**Authoritative metric id**: [metric-rating-quality](#metric-rating-quality) (Rating quality)
+**Authoritative metric id**: [metric-rating-quality](#metric-rating-quality)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
 
 ### content-representation
 
@@ -610,7 +613,7 @@
 - [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Metric ids**:
-- [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
+- [metric-measurement-quality](#metric-measurement-quality)
 
 **Interface name**: rating_scale
 
@@ -624,15 +627,15 @@
 **Parent problem ids**:
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-**Authoritative metric id**: [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
+**Authoritative metric id**: [metric-measurement-quality](#metric-measurement-quality)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
 
 ### likelihood-calibration
 
-<!-- esoi-base: name=49c580ed description=0b90d69a purpose=19e5f52b approach=53eaea15 out_of_scope=a6b336b8 measures_of_success=951c4cd4 milestones=204f4c43 knowledge=bcdd50fe parameters=0eb516a3 inputs=d7893248 outputs=a0516c89 application_question=d6e8c005 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=60f64720 interface_name=c6f1858c implementations=cd4111f8 selected=9dda9f3b parent_problem_ids=ddb7fa8e authoritative_metric_id=60f64720 -->
+<!-- esoi-base: name=49c580ed description=0b90d69a purpose=19e5f52b approach=53eaea15 out_of_scope=a6b336b8 measures_of_success=951c4cd4 milestones=204f4c43 knowledge=a4d9c9d0 parameters=0eb516a3 inputs=d7893248 outputs=a0516c89 application_question=d6e8c005 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=60f64720 interface_name=c6f1858c implementations=cd4111f8 selected=9dda9f3b parent_problem_ids=ddb7fa8e authoritative_metric_id=60f64720 -->
 
 > Chosen now: [Stated prior, updated on evidence](#likelihood-calibrationprior-and-update) (it is the one selected).
 
@@ -654,7 +657,7 @@
 3. Results across two metrics compared as probabilities.
 
 **Knowledge**:
-- The likelihood a metric reflects must be a likelihood in the scientific and statistical sense: calibrated against outcomes, with uncertainty from sample size and chance, and with base rates, so results mean the same chance across metrics. *(lesson; Joshua, 2026-12-15, reviewing the redone specification: "I see no problem that covers the likelihood itself from a scientific (and statistical) perspective".)* <!-- k-measurement-quality-8 -->
+- The likelihood a metric reflects must be a likelihood in the scientific and statistical sense: calibrated against outcomes, with uncertainty from sample size and chance, and with base rates, so results mean the same chance across metrics. *(lesson; person:Joshua, 2026-12-15: "I see no problem that covers the likelihood itself from a scientific (and statistical) perspective".)* [perspective: Joshua, as ESOI's author] [context: the ESOI library, 2026-12-15] <!-- k-measurement-quality-8 -->
 
 **Parameters**: The metric; its outcome definition (what counts as the role fulfilled); the prior and its source.
 
@@ -672,7 +675,7 @@
 - [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Metric ids**:
-- [metric-likelihood-calibration](#metric-likelihood-calibration) (Likelihood calibration)
+- [metric-likelihood-calibration](#metric-likelihood-calibration)
 
 **Interface name**: LikelihoodCalibration
 
@@ -685,36 +688,38 @@
 **Parent problem ids**:
 - [prob-one-run-decides-a-ranking](../../SPECS.md#prob-one-run-decides-a-ranking) (One measurement decides)
 
-**Authoritative metric id**: [metric-likelihood-calibration](#metric-likelihood-calibration) (Likelihood calibration)
+**Authoritative metric id**: [metric-likelihood-calibration](#metric-likelihood-calibration)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
 
 ### contextual-knowledge
 
-<!-- esoi-base: name=d6e7abe0 description=90622aa0 purpose=aa7c195b approach=45c7d62f out_of_scope=1db87ea3 measures_of_success=52b9eb33 milestones=70858ead knowledge=4249a5ce parameters=53c795f9 inputs=d4a2a000 outputs=be2bea32 application_question=1fd9e232 problem_ids=af20471b ideal_ids=7260319a metric_ids=15b06dda interface_name=e0f89587 implementations=da717c0c selected=da717c0c parent_problem_ids=97efeebd authoritative_metric_id=15b06dda -->
+<!-- esoi-base: name=d6e7abe0 description=012d1c50 purpose=aa7c195b approach=e6464fb4 out_of_scope=1db87ea3 measures_of_success=a819c911 milestones=30bc208d knowledge=dfe8c8db parameters=53c795f9 inputs=d4a2a000 outputs=be2bea32 application_question=1fd9e232 problem_ids=af20471b ideal_ids=7260319a metric_ids=15b06dda interface_name=e0f89587 implementations=da717c0c selected=da717c0c parent_problem_ids=97efeebd authoritative_metric_id=15b06dda -->
 
 > Chosen now: [A context column in knowledge.csv](#contextual-knowledgecontext-field) (it is the one selected).
 
 **Name**: Contextual knowledge
 
-**Description**: Every knowledge row states the perspective and context in which its claim holds (whose view, which population, conditions or time), so conflicting rows are weighed by context and a claim is applied only where it holds.
+**Description**: Every knowledge row can state the perspective (whose view) and the context (which population, conditions or time) in which its claim holds, as two separate fields, so conflicting rows are weighed by perspective and context and a claim is applied only where it holds.
 
 **Purpose**: Hold each piece of knowledge in the context it was seen from, so objectivity stays relative and contextual.
 
-**Approach**: Add a context to each knowledge row; when two rows conflict, compare their contexts before their sources; carry the context into any metric case or rating that uses the row.
+**Approach**: Add a perspective and a context to each knowledge row; when two rows conflict, compare their contexts before their sources; carry both into any metric case or rating that uses the row; each knowledge item holds one perspective, a person's or a domain's, and similar claims from distinct perspectives are separate items, each written from its own perspective.
 
 **Out of scope**: Deciding which context is right; contexts are compared by the solution's metric.
 
-**Measures of success**: Share of knowledge rows with a stated context; conflicts resolved by context rather than discarded.
+**Measures of success**: Share of knowledge rows with a stated perspective and context; conflicts resolved by context rather than discarded.
 
 **Milestones**:
-1. The template's Knowledge gains a context prompt (Joshua's wording in SKILL.md).
-2. The knowledge reader carries the field and the check reports rows without it as advisory.
+1. The knowledge reader carries optional perspective and context columns (2026-12-15, met).
+2. Conflicting knowledge rows are compared by context before source.
 
 **Knowledge**:
-- ESOI's specification structure carries Joshua's epistemology (objectivity relative and contextual; as much data as reasonably possible; quantitative comparison of alternatives; alternative perspectives) through the intent as context, knowledge and cascades, the solution and implementation split with one metric, and perspectives as implementations; three gaps were found and specified: knowledge context, data coverage, perspectives considered. *(assumption; Joshua, 2026-12-15: "Explain how my epistemology is applied to the ESOI spec structure", then "Specify all three" for the gaps.)* <!-- k-measurement-quality-9 -->
+- ESOI's specification structure carries Joshua's epistemology (objectivity relative and contextual; as much data as reasonably possible; quantitative comparison of alternatives; alternative perspectives) through the intent as context, knowledge and cascades, the solution and implementation split with one metric, and perspectives as implementations; three gaps were found and specified: knowledge context, data coverage, perspectives considered. *(assumption; person:Joshua, 2026-12-15: "Explain how my epistemology is applied to the ESOI spec structure", then "Specify all three" for the gaps.)* [perspective: Joshua, as ESOI's author] [context: the ESOI library, 2026-12-15] <!-- k-measurement-quality-9 -->
+- Knowledge specification fields are defined by the library, not the template; context is one of them. *(assumption; person:Joshua, 2026-12-15: "Keep it AI-defined")* [perspective: Joshua, as ESOI's author] [context: the ESOI library, 2026-12-15] <!-- k-measurement-quality-10 -->
+- Each knowledge item holds one perspective, a person's or a domain's; similar claims from distinct perspectives are separate items, each written from its own perspective. *(lesson; person:Joshua, 2026-12-15: "each knowledge item represents the perspective, so if there are multiple perspectives saying something similar they can be separate knowledge items written from the distinct perspective. Also in many cases it's a specific person but in other cases it may be a domain as with my dissertation and concept AI")* [perspective: Joshua, as ESOI's author] [context: the ESOI library, 2026-12-15] <!-- k-measurement-quality-11 -->
 
 **Parameters**: The knowledge row and its context.
 
@@ -732,7 +737,7 @@
 - [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
 
 **Metric ids**:
-- [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
+- [metric-measurement-quality](#metric-measurement-quality)
 
 **Interface name**: knowledge
 
@@ -744,11 +749,95 @@
 **Parent problem ids**:
 - [prob-measurements-untrusted](../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
 
-**Authoritative metric id**: [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
+**Authoritative metric id**: [metric-measurement-quality](#metric-measurement-quality)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
+
+### measure-measurement-quality
+
+<!-- esoi-base: name=4f5ab429 description=d98a4bdb purpose=105142d0 approach=256dd452 measures_of_success=8b5f3431 milestones=627dbffa limitations=5a6de4c1 application_question=679ae84d milestones_sentence=7def55cf -->
+
+> No implementation is selected yet.
+
+**Name**: Measurement quality
+
+**Description**: Carries out metric-measurement-quality for measure-rating.
+
+**Purpose**: Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-measurement-quality is recorded for every implementation of measure-rating.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-measurement-quality is carried out and its result recorded.
+
+**Limitations**: A judgement of a specification; how a measure orders real implementations is owner representation's record (metric-owner-representation).
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+
+### measure-rating-quality
+
+<!-- esoi-base: name=330de83a description=4344048e purpose=ed81a918 approach=256dd452 measures_of_success=55323522 milestones=627dbffa limitations=5827c11a application_question=679ae84d milestones_sentence=804a22f6 -->
+
+> No implementation is selected yet.
+
+**Name**: Rating quality
+
+**Description**: Carries out metric-rating-quality for rating-scales.
+
+**Purpose**: Ensures a rating scale's levels are degrees of the likelihood that the rated thing fulfills its role, separate the decisions its ratings feed, and lead two raters to the same level.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-rating-quality is recorded for every implementation of rating-scales.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-rating-quality is carried out and its result recorded.
+
+**Limitations**: Rates the scale's text; rater agreement on real items is the stronger evidence when it exists.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+
+### measure-likelihood-calibration
+
+<!-- esoi-base: name=49c580ed description=871f9bb0 purpose=225d3823 approach=256dd452 measures_of_success=eded7548 milestones=627dbffa limitations=e8950b9b application_question=679ae84d milestones_sentence=9f5d9aca -->
+
+> No implementation is selected yet.
+
+**Name**: Likelihood calibration
+
+**Description**: Carries out metric-likelihood-calibration for likelihood-calibration.
+
+**Purpose**: Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-likelihood-calibration is recorded for every implementation of likelihood-calibration.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-likelihood-calibration is carried out and its result recorded.
+
+**Limitations**: Depends on an outcome definition that itself reflects the role; outcomes arrive late and few, so early readings rest on priors.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -926,13 +1015,13 @@
 
 ### contextual-knowledge:context-field
 
-<!-- esoi-base: solution_id=0e0a0a4e name=97190db0 description=7595a18c advantages=63ff8daf disadvantages=69365624 -->
+<!-- esoi-base: solution_id=0e0a0a4e name=97190db0 description=36eb7eab advantages=63ff8daf disadvantages=69365624 -->
 
 **Solution id**: [contextual-knowledge](#contextual-knowledge) (Contextual knowledge)
 
 **Name**: A context column in knowledge.csv
 
-**Description**: A `context` column read by the knowledge reader and shown in generated pages; advisory finding for rows without it. Waits for the template prompt in SKILL.md. Selected because: the only implementation.
+**Description**: `perspective` and `context` columns read by the knowledge reader and shown in generated pages. Built (2026-12-15): the reader, the SPECS.md bullets, `esoi knowledge add --perspective/--context` and the library's knowledge template carry it; a row without it stays valid, with no finding yet. Selected because: the only implementation.
 
 **Advantages**: One field, read everywhere knowledge is read.
 
@@ -944,15 +1033,9 @@
 
 ### metric-measurement-quality
 
-<!-- esoi-base: name=4f5ab429 purpose=105142d0 record=1cc3cdd7 limitations=5a6de4c1 cascading_conditionals=275d6f14 solution_ids=3480d7af parent_metric_ids=2d3a7ac8 -->
-
-**Name**: Measurement quality
-
-**Purpose**: Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
+<!-- esoi-base: record=1cc3cdd7 cascading_conditionals=275d6f14 solution_ids=3480d7af measuring_solution_ids=2b88aaea parent_metric_ids=2d3a7ac8 -->
 
 **Record**: Per measure: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
-
-**Limitations**: A judgement of a specification; how a measure orders real implementations is owner representation's record (metric-owner-representation).
 
 **Cascading conditionals**:
 - self-rating [kind=idea | scale=measurement-quality | tier=1 | by=either]
@@ -963,8 +1046,11 @@
 - [content-representation](#content-representation) (Content representation)
 - [contextual-knowledge](#contextual-knowledge) (Contextual knowledge)
 
+**Measuring solution ids**:
+- [measure-measurement-quality](#measure-measurement-quality) (Measurement quality)
+
 **Parent metric ids**:
-- [metric-owner-representation](../SPECS.md#metric-owner-representation) (Owner representation)
+- [metric-owner-representation](../SPECS.md#metric-owner-representation)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -972,15 +1058,9 @@
 
 ### metric-rating-quality
 
-<!-- esoi-base: name=330de83a purpose=ed81a918 record=6fb083fa limitations=5827c11a cascading_conditionals=bbb72a52 solution_ids=6042148c parent_metric_ids=15b06dda -->
-
-**Name**: Rating quality
-
-**Purpose**: Ensures a rating scale's levels are degrees of the likelihood that the rated thing fulfills its role, separate the decisions its ratings feed, and lead two raters to the same level.
+<!-- esoi-base: record=6fb083fa cascading_conditionals=bbb72a52 solution_ids=6042148c measuring_solution_ids=2e3a8cb2 parent_metric_ids=15b06dda -->
 
 **Record**: Per scale: a level and reason for validity, reliability and economy on the rating-quality scale (an application of measurement-quality); the number and whether it passes.
-
-**Limitations**: Rates the scale's text; rater agreement on real items is the stronger evidence when it exists.
 
 **Cascading conditionals**:
 - self-rating [kind=idea | scale=rating-quality | tier=1 | by=either]
@@ -991,8 +1071,11 @@
 - [rating-scales](#rating-scales) (Rating scales)
 - [metric-application](#metric-application) (Metric application)
 
+**Measuring solution ids**:
+- [measure-rating-quality](#measure-rating-quality) (Rating quality)
+
 **Parent metric ids**:
-- [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
+- [metric-measurement-quality](#metric-measurement-quality)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -1000,15 +1083,9 @@
 
 ### metric-likelihood-calibration
 
-<!-- esoi-base: name=49c580ed purpose=225d3823 record=3b8c0bcf limitations=e8950b9b cascading_conditionals=a7cc3f8a solution_ids=85355e49 parent_metric_ids=15b06dda -->
-
-**Name**: Likelihood calibration
-
-**Purpose**: Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
+<!-- esoi-base: record=3b8c0bcf cascading_conditionals=a7cc3f8a solution_ids=85355e49 measuring_solution_ids=f918669e parent_metric_ids=15b06dda -->
 
 **Record**: Per metric: Brier score and calibration error of its results against recorded outcomes, interval coverage, and the share of results reported with an interval; before outcomes exist, whether every level states its probability and basis.
-
-**Limitations**: Depends on an outcome definition that itself reflects the role; outcomes arrive late and few, so early readings rest on priors.
 
 **Cascading conditionals**:
 - self-rating [kind=idea | scale=measurement-quality | tier=1 | by=either]
@@ -1017,8 +1094,11 @@
 **Solution ids**:
 - [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
 
+**Measuring solution ids**:
+- [measure-likelihood-calibration](#measure-likelihood-calibration) (Likelihood calibration)
+
 **Parent metric ids**:
-- [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
+- [metric-measurement-quality](#metric-measurement-quality)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

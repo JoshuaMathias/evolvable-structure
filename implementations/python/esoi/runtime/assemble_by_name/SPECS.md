@@ -70,7 +70,7 @@
   - **Limitations**: Only that each dependency is known and met at start is within the measurement; whether what is depended on is proven for the system that depends on it is not.
 
 **Metric ids**:
-- [metric-assemble-by-name](#metric-assemble-by-name) (Assembly soundness)
+- [metric-assemble-by-name](#metric-assemble-by-name)
 
 **Interface name**: AssemblingByName
 
@@ -86,7 +86,7 @@
 **Parent ideal ids**:
 - [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled impact)
 
-**Authoritative metric id**: [metric-assemble-by-name](#metric-assemble-by-name) (Assembly soundness)
+**Authoritative metric id**: [metric-assemble-by-name](#metric-assemble-by-name)
 
 **Delegates to**:
 - [implementation-selection](../implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
@@ -95,7 +95,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Governs metric ids**: text` to fill one): Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Governs metric ids.
+
+### measure-assemble-by-name
+
+<!-- esoi-base: name=34edbe8f description=7adf80cb purpose=16697401 approach=256dd452 measures_of_success=2460d719 milestones=627dbffa limitations=bf37391c application_question=679ae84d milestones_sentence=b88f6a7e -->
+
+> No implementation is selected yet.
+
+**Name**: Assembly soundness
+
+**Description**: Carries out metric-assemble-by-name for assemble-by-name.
+
+**Purpose**: Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-assemble-by-name is recorded for every implementation of assemble-by-name.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-assemble-by-name is carried out and its result recorded.
+
+**Limitations**: A need that a part uses without declaring is not seen, so a dependency that bypasses an interface is found only by reading the part. Whether a dependency is known to the solution depended on is not yet measured. Whether the implementation that fills a need behaves as its interface promises is outside the measurement. Constructed systems hold the hazards their authors thought of, so one nobody imagined is not seen until a real system meets it.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -147,15 +175,9 @@
 
 ### metric-assemble-by-name
 
-<!-- esoi-base: name=34edbe8f purpose=16697401 record=2a57940e limitations=bf37391c cascading_conditionals=3fb7318f solution_ids=ebae0942 command=fbe7e356 parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=40ff947c cascading_conditionals_pass=10863706 cascading_conditionals_when=4153a703 expiration=fc959ce1 -->
-
-**Name**: Assembly soundness
-
-**Purpose**: Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet.
+<!-- esoi-base: record=2a57940e cascading_conditionals=3fb7318f solution_ids=ebae0942 measuring_solution_ids=2bd4443a command=fbe7e356 parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=40ff947c cascading_conditionals_pass=10863706 cascading_conditionals_when=4153a703 expiration=fc959ce1 -->
 
 **Record**: The share of assemblies that either build every part with its needs met through interfaces or are refused before anything runs, naming what cannot be met; over all assemblies evaluated.
-
-**Limitations**: A need that a part uses without declaring is not seen, so a dependency that bypasses an interface is found only by reading the part. Whether a dependency is known to the solution depended on is not yet measured. Whether the implementation that fills a need behaves as its interface promises is outside the measurement. Constructed systems hold the hazards their authors thought of, so one nobody imagined is not seen until a real system meets it.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -181,10 +203,13 @@
 **Solution ids**:
 - [assemble-by-name](#assemble-by-name) (Assembly by interface)
 
+**Measuring solution ids**:
+- [measure-assemble-by-name](#measure-assemble-by-name) (Assembly soundness)
+
 **Command**: esoi run assemble_by_name --impl live_assembler
 
 **Parent metric ids**:
-- [metric-contribution-reach](../../SPECS.md#metric-contribution-reach) (Contribution reach)
+- [metric-contribution-reach](../../SPECS.md#metric-contribution-reach)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

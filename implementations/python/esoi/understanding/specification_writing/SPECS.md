@@ -92,7 +92,7 @@
 
 ### specification-writing
 
-<!-- esoi-base: name=34db89e6 description=8001a78d purpose=84e06a5f approach=d6baace2 out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7dc79f13 knowledge=36d55ccf tags=ec591713 parameters=0eae91cd inputs=674d34f6 outputs=4202faeb effects=e07d3159 usage_notes=e58530ad application_question=d0245ac4 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=00dabe44 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=60d570a9 change_driver=59e094f3 milestones_sentence=b058ca2b -->
+<!-- esoi-base: name=34db89e6 description=8001a78d purpose=84e06a5f approach=d6baace2 out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7dc79f13 knowledge=f509a9ce tags=ec591713 parameters=0eae91cd inputs=674d34f6 outputs=4202faeb effects=e07d3159 usage_notes=e58530ad application_question=d0245ac4 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=00dabe44 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=60d570a9 change_driver=59e094f3 milestones_sentence=b058ca2b -->
 
 > Chosen now: [Rated writing taught by corrections](#specification-writingrate-and-rewrite) (it is the one selected).
 
@@ -123,6 +123,7 @@
 - Writers and speakers overestimate how well their words convey what they meant, so the objective rating of a specification comes from a rater that did not write it. *(evidence; Keysar and Henly, Speakers' Overestimation of Their Effectiveness, 2002)* <!-- k-specification-writing-2 -->
 - A rating can be reviewed and repeated only when every level it can take is defined in observable terms and each rating gives its reason. *(evidence; Behaviourally anchored rating scales: Smith and Kendall, Retranslation of Expectations, 1963)* <!-- k-specification-writing-3 -->
 - Each correction the intent owner made of an AI-written field has been drawn into a general lesson and kept with the correction that taught it, so a writer is shown the lessons that bear on the field at hand and need not rediscover them. *(evidence; The lessons drawn from the author's corrections: principles/specification_lessons.md in the skill)* <!-- k-specification-writing-4 -->
+- A field prompt asks one question; a prompt joined by ', and' or asking two things is two fields. *(lesson; person:Joshua, 2026-12-15: "I'm not sure about context being two questions, the ', and' should have been a hint of this")* <!-- k-specification-writing-5 -->
 
 **Tags**: [{"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
@@ -146,7 +147,7 @@
 - [ideal-exact-specification](#ideal-exact-specification) (Exact specification)
 
 **Metric ids**:
-- [metric-specification-quality](#metric-specification-quality) (Specification quality)
+- [metric-specification-quality](#metric-specification-quality)
 
 **Interface name**: SpecificationWriting
 
@@ -162,7 +163,7 @@
 **Parent ideal ids**:
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
 
-**Authoritative metric id**: [metric-specification-quality](#metric-specification-quality) (Specification quality)
+**Authoritative metric id**: [metric-specification-quality](#metric-specification-quality)
 
 **Delegates to**:
 - [structure-check](../../structure/structure_check/SPECS.md#structure-check) (Structure check)
@@ -172,7 +173,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Governs metric ids**: text` to fill one): Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Governs metric ids.
+
+### measure-specification-quality
+
+<!-- esoi-base: name=d5d4eb8f description=28597953 purpose=b3f0292f approach=256dd452 measures_of_success=1ea7dc1f milestones=627dbffa limitations=606d9043 application_question=679ae84d milestones_sentence=d29cc524 -->
+
+> No implementation is selected yet.
+
+**Name [human]**: Specification quality
+
+**Description**: Carries out metric-specification-quality for specification-writing.
+
+**Purpose [human]**: Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-specification-quality is recorded for every implementation of specification-writing.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-specification-quality is carried out and its result recorded.
+
+**Limitations [human]**: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -226,15 +255,9 @@
 
 ### metric-specification-quality
 
-<!-- esoi-base: name=d5d4eb8f purpose=b3f0292f record=e439558d limitations=606d9043 cascading_conditionals=6a1b5b28 expiration=a42bf60b solution_ids=78c76024 cascading_conditionals_instruction=04487549 cascading_conditionals_rating=a4aeebff cascading_conditionals_pass=b7886a2f cascading_conditionals_when=0953d3a2 -->
-
-**Name [human]**: Specification quality
-
-**Purpose [human]**: Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
+<!-- esoi-base: record=e439558d cascading_conditionals=6a1b5b28 expiration=a42bf60b solution_ids=78c76024 measuring_solution_ids=21b026e4 cascading_conditionals_instruction=04487549 cascading_conditionals_rating=a4aeebff cascading_conditionals_pass=b7886a2f cascading_conditionals_when=0953d3a2 -->
 
 **Record [human]**: The weighted average of the three ratings (half precision, half efficiency and clarity).
-
-**Limitations [human]**: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
 
 **Cascading conditionals [human]**:
 - self-rating [kind=idea | scale=specification-quality | tier=1 | by=either]
@@ -257,6 +280,9 @@
 
 **Solution ids**:
 - [specification-writing](#specification-writing) (Specification writing)
+
+**Measuring solution ids**:
+- [measure-specification-quality](#measure-specification-quality) (Specification quality)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

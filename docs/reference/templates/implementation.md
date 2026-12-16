@@ -49,3 +49,7 @@ _Solutions that the implementation uses. Note: Ideally the ESOI framework used e
 ## What it is not
 
 What end users of the relevant solution directly interact with. The solution provides an interface on top of the implementation. A structure solution defines how solutions will define interfaces.
+
+## Connects to
+
+The one Solution that it implements

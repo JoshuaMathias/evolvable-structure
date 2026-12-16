@@ -117,8 +117,8 @@
   - **Limitations**: Whether a solution identified is then leveraged is outside the measurement, which sees only whether it was identified.
 
 **Metric ids**:
-- [metric-solution-relevance](#metric-solution-relevance) (Relevance completeness)
-- [metric-solution-consideration-fit](../solution_consideration/SPECS.md#metric-solution-consideration-fit) (Metric fit)
+- [metric-solution-relevance](#metric-solution-relevance)
+- [metric-solution-consideration-fit](../solution_consideration/SPECS.md#metric-solution-consideration-fit)
 
 **Interface name**: relevant_solutions
 
@@ -130,7 +130,7 @@
 
 **Selected**: [index_with_links](#solution-relevanceindex_with_links) (Word matches weighted by connections)
 
-**Authoritative metric id**: [metric-solution-relevance](#metric-solution-relevance) (Relevance completeness)
+**Authoritative metric id**: [metric-solution-relevance](#metric-solution-relevance)
 
 **Delegates to**:
 - [spec-search](../spec_search/SPECS.md#spec-search) (Specification search)
@@ -139,7 +139,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-solution-relevance
+
+<!-- esoi-base: name=d4e06627 description=3f431072 purpose=1742630d approach=256dd452 measures_of_success=9b1800dc milestones=627dbffa limitations=d4ae1131 application_question=679ae84d milestones_sentence=05acdb6e -->
+
+> No implementation is selected yet.
+
+**Name**: Relevance completeness
+
+**Description**: Carries out metric-solution-relevance for solution-relevance.
+
+**Purpose**: Ensures every solution a matter concerns is identified for its own consideration, with few that it does not concern, at a cost every matter can bear.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-solution-relevance is recorded for every implementation of solution-relevance.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-solution-relevance is carried out and its result recorded.
+
+**Limitations**: A case drawn from history takes the summary of a change as the matter, which is shorter and more technical than a person's request, and a change that altered something for an unrelated reason labels a solution it did not concern. The cases labelled by hand are few. The cost of an implementation that calls an AI is an estimate.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -235,15 +263,9 @@
 
 ### metric-solution-relevance
 
-<!-- esoi-base: name=d4e06627 purpose=1742630d record=7b305eff limitations=d4ae1131 cascading_conditionals=c102641e solution_ids=6b704032 command=e03daa36 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_instruction=1c3eaa43 cascading_conditionals_pass=9c868d07 cascading_conditionals_when=35c27cb4 expiration=7dabd088 -->
-
-**Name**: Relevance completeness
-
-**Purpose**: Ensures every solution a matter concerns is identified for its own consideration, with few that it does not concern, at a cost every matter can bear.
+<!-- esoi-base: record=7b305eff cascading_conditionals=c102641e solution_ids=6b704032 measuring_solution_ids=723cb015 command=e03daa36 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_instruction=1c3eaa43 cascading_conditionals_pass=9c868d07 cascading_conditionals_when=35c27cb4 expiration=7dabd088 -->
 
 **Record**: The balanced score of an implementation over all cases: the average over cases of an F-score in which recall weighs four times precision, balanced with cost and time by weights fixed before any implementation was scored (accuracy 0.7, cost 0.15, time 0.15).
-
-**Limitations**: A case drawn from history takes the summary of a change as the matter, which is shorter and more technical than a person's request, and a change that altered something for an unrelated reason labels a solution it did not concern. The cases labelled by hand are few. The cost of an implementation that calls an AI is an estimate.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -273,10 +295,13 @@
 **Solution ids**:
 - [solution-relevance](#solution-relevance) (Solution relevance)
 
+**Measuring solution ids**:
+- [measure-solution-relevance](#measure-solution-relevance) (Relevance completeness)
+
 **Command**: esoi run solution_relevance --impl index_with_links; esoi run solution_relevance --impl lexical_index; esoi run solution_relevance --impl model_classifier; esoi run solution_relevance --impl lexical_then_model
 
 **Parent metric ids**:
-- [metric-spec-search](../spec_search/SPECS.md#metric-spec-search) (Search relevance)
+- [metric-spec-search](../spec_search/SPECS.md#metric-spec-search)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

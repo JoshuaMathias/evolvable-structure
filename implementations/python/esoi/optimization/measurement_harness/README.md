@@ -1,18 +1,18 @@
-# Real measurement
+# measurement_harness
 
-**Purpose:** Measure every implementation as it is truly used.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > Real measurement
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > measurement_harness
 
 Part of [ESOI library's optimization tools](../README.md)
 
 ## Real measurement (`measurement-harness`)
 
+Measure every implementation as it is truly used.
+
 - Out of scope: What a metric should value; the intent owner decides that through the metric's specification. It's also not a verdict: a result says how an implementation performed, and nothing about what should follow from it.
 - Delegates to: leaderboard, when-metrics-are-run
 - Entry call: `esoi.run("measurement-harness", '.')`
 - Selected implementation: Cases kept beside the implementation (`component-harness`)
-- Metric: Measurement fidelity
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../__main__.py), [`implementations/python/esoi/command_table.py`](../../command_table.py), [`implementations/python/esoi/optimization/leaderboard/inherited_gate.py`](../leaderboard/inherited_gate.py), [`implementations/python/esoi/optimization/measurement_harness/access.py`](access.py), [`implementations/python/esoi/optimization/measurement_harness/arm_loading.py`](arm_loading.py), [`implementations/python/esoi/optimization/measurement_harness/balance.py`](balance.py), [`implementations/python/esoi/optimization/measurement_harness/call_meter.py`](call_meter.py), [`implementations/python/esoi/optimization/measurement_harness/case_corrections.py`](case_corrections.py) and 57 more
 
 ### Top implementations of Real measurement
@@ -26,9 +26,18 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 **How it is scored:** Measurement fidelity. Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## Measurement fidelity (`measure-provenance-completeness`)
+
+Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
 ## One level below
 
 - [Known-worse implementations](discriminating_cases/README.md) (solution with implementations): Show that a metric can tell a better implementation from a worse one.
+- [Metric discrimination](discriminating_cases/README.md) (solution with implementations): Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 
 ## Diagram
 

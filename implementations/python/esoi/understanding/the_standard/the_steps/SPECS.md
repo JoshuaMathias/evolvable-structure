@@ -110,7 +110,7 @@
 - [ideal-followable-process](#ideal-followable-process) (Evident next step)
 
 **Metric ids**:
-- [metric-steps-followed](#metric-steps-followed) (Steps followed)
+- [metric-steps-followed](#metric-steps-followed)
 
 **Interface name**: TheSteps
 
@@ -120,7 +120,7 @@
 
 **Selected**: [esoi-steps](#the-stepsesoi-steps) (Complete ordered steps)
 
-**Authoritative metric id**: [metric-steps-followed](#metric-steps-followed) (Steps followed)
+**Authoritative metric id**: [metric-steps-followed](#metric-steps-followed)
 
 **Delegates to**:
 - [the-standard](../SPECS.md#the-standard) (Framework guidance)
@@ -129,7 +129,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-steps-followed
+
+<!-- esoi-base: name=05b06ef4 description=ad55dec7 purpose=6d2e1104 approach=256dd452 measures_of_success=e08a089a milestones=627dbffa limitations=6d8a4f8f application_question=679ae84d milestones_sentence=257a0091 -->
+
+> No implementation is selected yet.
+
+**Name**: Steps followed
+
+**Description**: Carries out metric-steps-followed for the-steps.
+
+**Purpose**: Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-steps-followed is recorded for every implementation of the-steps.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-steps-followed is carried out and its result recorded.
+
+**Limitations**: A step completed is not a step done well: the quality of what each step produced is seen only in whether the whole application is correct. A simulated trial hesitates and omits differently from a person. An order with fewer steps has less to omit, which the metric could reward wrongly on work where a correct application comes easily. A correct application is judged by the form of what was specified and by one check of its metric, which is less than the intent owner judging it.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -181,15 +209,9 @@
 
 ### metric-steps-followed
 
-<!-- esoi-base: name=05b06ef4 purpose=6d2e1104 record=eb4a4c12 limitations=6d8a4f8f cascading_conditionals=d798e2e6 solution_ids=3def7e2c parent_metric_ids=51b8749b cascading_conditionals_instruction=e84b9e72 cascading_conditionals_rating=a8799cf2 cascading_conditionals_pass=225f40f9 cascading_conditionals_when=9b4b6df6 expiration=f3dd7954 -->
-
-**Name**: Steps followed
-
-**Purpose**: Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
+<!-- esoi-base: record=eb4a4c12 cascading_conditionals=d798e2e6 solution_ids=3def7e2c measuring_solution_ids=07820649 parent_metric_ids=51b8749b cascading_conditionals_instruction=e84b9e72 cascading_conditionals_rating=a8799cf2 cascading_conditionals_pass=225f40f9 cascading_conditionals_when=9b4b6df6 expiration=f3dd7954 -->
 
 **Record**: The average share of an order's steps that those applying ESOI complete without asking what comes next and without omitting one silently, over all trials evaluated. Each trial includes one change made partway, and the step to return to counts among the steps; a trial whose application is not correct counts as zero.
-
-**Limitations**: A step completed is not a step done well: the quality of what each step produced is seen only in whether the whole application is correct. A simulated trial hesitates and omits differently from a person. An order with fewer steps has less to omit, which the metric could reward wrongly on work where a correct application comes easily. A correct application is judged by the form of what was specified and by one check of its metric, which is less than the intent owner judging it.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -216,8 +238,11 @@
 **Solution ids**:
 - [the-steps](#the-steps) (Application steps)
 
+**Measuring solution ids**:
+- [measure-steps-followed](#measure-steps-followed) (Steps followed)
+
 **Parent metric ids**:
-- [metric-docs-and-templates](../SPECS.md#metric-docs-and-templates) (Guidance sufficiency)
+- [metric-docs-and-templates](../SPECS.md#metric-docs-and-templates)
 
 **Expiration**: Results expire when the steps or their order change; a tier's result otherwise stands.
 

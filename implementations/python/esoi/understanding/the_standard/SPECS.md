@@ -92,8 +92,8 @@
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
 
 **Metric ids**:
-- [metric-docs-and-templates](#metric-docs-and-templates) (Guidance sufficiency)
-- [metric-adoption-effort](../../SPECS.md#metric-adoption-effort) (Application effort)
+- [metric-docs-and-templates](#metric-docs-and-templates)
+- [metric-adoption-effort](../../SPECS.md#metric-adoption-effort)
   - **Limitations**: It measures the whole path of establishing ESOI as the root structure of an intent, of which guidance is one part, so it can't compare forms of guidance alone.
 
 **Interface name**: TheStandard
@@ -106,7 +106,7 @@
 
 **Selected**: [documentation-folder](#the-standarddocumentation-folder) (Documentation by reader need)
 
-**Authoritative metric id**: [metric-docs-and-templates](#metric-docs-and-templates) (Guidance sufficiency)
+**Authoritative metric id**: [metric-docs-and-templates](#metric-docs-and-templates)
 
 **Delegates to**:
 - [structure-check](../../structure/structure_check/SPECS.md#structure-check) (Structure check)
@@ -116,7 +116,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-docs-and-templates
+
+<!-- esoi-base: name=3fb9ae65 description=c485ae9c purpose=a999127f approach=256dd452 measures_of_success=6cff6be7 milestones=627dbffa limitations=619c1e40 application_question=679ae84d milestones_sentence=12730498 -->
+
+> No implementation is selected yet.
+
+**Name**: Guidance sufficiency
+
+**Description**: Carries out metric-docs-and-templates for the-standard.
+
+**Purpose**: Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-docs-and-templates is recorded for every implementation of the-standard.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-docs-and-templates is carried out and its result recorded.
+
+**Limitations**: A simulated newcomer misreads and asks differently from a person. Each rating is the judgement of ESOI's author or of a delegate, so the metric inherits what they notice. Whether an application goes on to benefit its intent is not seen.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -208,15 +236,9 @@
 
 ### metric-docs-and-templates
 
-<!-- esoi-base: name=3fb9ae65 purpose=a999127f record=ed7c5169 limitations=619c1e40 cascading_conditionals=4071ebc4 solution_ids=bab5b2e1 command=140bedbf parent_metric_ids=954550da cascading_conditionals_instruction=79495ede cascading_conditionals_rating=c51d56e7 cascading_conditionals_pass=0f9182f2 cascading_conditionals_when=20c7fe64 expiration=64123734 -->
-
-**Name**: Guidance sufficiency
-
-**Purpose**: Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
+<!-- esoi-base: record=ed7c5169 cascading_conditionals=4071ebc4 solution_ids=bab5b2e1 measuring_solution_ids=16dec712 command=140bedbf parent_metric_ids=954550da cascading_conditionals_instruction=79495ede cascading_conditionals_rating=c51d56e7 cascading_conditionals_pass=0f9182f2 cascading_conditionals_when=20c7fe64 expiration=64123734 -->
 
 **Record**: The average rating of how closely each newcomer's application of ESOI matches how its author would apply it, divided by the normalized attention the newcomer spent, over all newcomers evaluated; a question a newcomer had to ask counts as attention.
-
-**Limitations**: A simulated newcomer misreads and asks differently from a person. Each rating is the judgement of ESOI's author or of a delegate, so the metric inherits what they notice. Whether an application goes on to benefit its intent is not seen.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -243,10 +265,13 @@
 **Solution ids**:
 - [the-standard](#the-standard) (Framework guidance)
 
+**Measuring solution ids**:
+- [measure-docs-and-templates](#measure-docs-and-templates) (Guidance sufficiency)
+
 **Command**: none
 
 **Parent metric ids**:
-- [metric-adoption-effort](../../SPECS.md#metric-adoption-effort) (Application effort)
+- [metric-adoption-effort](../../SPECS.md#metric-adoption-effort)
 
 **Expiration**: Results expire when the guidance changes what a newcomer reads to begin; a tier's result otherwise stands.
 

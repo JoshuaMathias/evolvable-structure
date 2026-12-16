@@ -1,18 +1,18 @@
-# Specification search
+# spec_search
 
-**Purpose:** Bring each reader the specifications that bear on their task.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Specification search
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > spec_search
 
 Part of [ESOI library's understanding tools](../README.md)
 
 ## Specification search (`spec-search`)
 
+Bring each reader the specifications that bear on their task.
+
 - Out of scope: Understanding what is found, or judging whether work satisfies it; this solution finds and the reader understands. It's also not a judge of meaning: where one is used, the intent that uses the search supplies it.
 - Delegates to: word-ranking
 - Entry call: `esoi.run("spec-search", ...)`
 - Selected implementation: Staged search with a confidence gate (`lexical-vector-gated`)
-- Metric: Search relevance
+- Metric: none yet
 - Implemented by: [`docs/explanation/choosing-by-metric.md`](../../../../../docs/explanation/choosing-by-metric.md), [`docs/explanation/first-stage-needs-no-model.md`](../../../../../docs/explanation/first-stage-needs-no-model.md), [`docs/explanation/one-search-for-specs-and-items.md`](../../../../../docs/explanation/one-search-for-specs-and-items.md), [`docs/how-to/search-specs-and-items.md`](../../../../../docs/how-to/search-specs-and-items.md), [`implementations/python/esoi/understanding/spec_search/spec_search.py`](spec_search.py), [`implementations/python/evaluation/components/spec_search/__init__.py`](../../../evaluation/components/spec_search/__init__.py), [`implementations/python/evaluation/components/spec_search/broken/__init__.py`](../../../evaluation/components/spec_search/broken/__init__.py), [`implementations/python/evaluation/components/spec_search/broken/naive_order.py`](../../../evaluation/components/spec_search/broken/naive_order.py) and 7 more
 
 ### Top implementations of Specification search
@@ -27,9 +27,18 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 **How it is scored:** Search relevance. Ensures each reader receives the specifications that bear on their task, and an indication when none do.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## Search relevance (`measure-spec-search`)
+
+Ensures each reader receives the specifications that bear on their task, and an indication when none do.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
 ## One level below
 
 - [Word ranking](word_ranking/README.md) (solution with implementations): Narrow an intent's specifications to the few a task's words point to, at no cost, and let all of them be scanned in brief.
+- [Candidate recall](word_ranking/README.md) (solution with implementations): Ensures the specifications a task concerns are among the few proposed before any judgement of meaning, and that scanning every specification in brief stays a small fraction of reading them all in full.
 
 ## Diagram
 

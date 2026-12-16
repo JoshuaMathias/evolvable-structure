@@ -1,0 +1,208 @@
+"""Measuring solutions: the solution that carries out a metric holds the metric's name, purpose and limitations.
+
+The skill's Metric template (2026-12-15): "Metrics are carried out by solutions ... a metric is a specification that's tied to a particular solution, and the
+metric's solution may be under a different intent hierarchy or the same intent." The metric's own fields are its record, cascading conditionals, switching tier
+and expiration; the prompts for its name, purpose and limitations are customized fields of a SOLUTION used as a metric (the template rows of group
+``measuring``). A metric therefore connects to:
+
+* the one solution it measures (``solution_ids``, read as one id; ``solution_id`` is accepted as the same column), and
+* the measuring solutions it sets parameters on (``measuring_solution_ids``), with its answers to each one's application question in ``parameters``: a JSON
+  object ``{measuring solution id: answer}``, or plain text when there is one.
+
+Every reader that wants a metric's name, purpose or limitations gets them from its measuring solution (``resolve``, applied when the registry loads) and falls
+back to the metric row's own old columns when no measuring solution is set; ``legacy_text`` lists the metrics that still hold the text themselves (advisory S68),
+and ``esoi migrate metrics`` (``migrate``) moves it. Standard library only.
+"""
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional, Set, Tuple
+
+from esoi.structure.intent_registry.tables import ids, read_csv, read_header, write_csv
+
+Row = Dict[str, str]
+TEXT = ("name", "purpose", "limitations")   # the metric's old columns; now the measuring solution's fields
+LINK = "measuring_solution_ids"
+PARAMETERS = "parameters"
+MEASURED = "solution_ids"
+APPLICATION_QUESTION = "What do you measure, and what counts as success?"
+KEY = "carries-out-metric"
+
+
+def measuring_ids(metric: Row) -> List[str]:
+    """The ids of the solutions that carry out the metric (its ``measuring_solution_ids``)."""
+    return ids(metric.get(LINK, ""))
+
+
+def measuring_set(metrics: Iterable[Row]) -> Set[str]:
+    """Every solution id some metric names as carrying it out."""
+    return {sid for m in metrics for sid in measuring_ids(m)}
+
+
+def parameters_of(metric: Row) -> Dict[str, str]:
+    """``{measuring solution id: the metric's answer to its application question}``. A plain-text cell is the answer for the one measuring solution (or for
+    the first, when several); a JSON object names each; an empty cell has none."""
+    text = (metric.get(PARAMETERS) or "").strip()
+    if not text:
+        return {}
+    if text.startswith("{"):
+        try:
+            found = json.loads(text)
+        except json.JSONDecodeError:
+            found = None
+        if isinstance(found, dict):
+            return {str(k): str(v) for k, v in found.items()}
+    mine = measuring_ids(metric)
+    return {mine[0]: text} if mine else {}
+
+
+def holds_text(metric: Row) -> bool:
+    """Whether the metric row still holds name, purpose or limitations itself (the old columns)."""
+    return any((metric.get(k) or "").strip() for k in TEXT)
+
+
+def resolve(metrics: List[Row], solutions: Iterable[Row]) -> List[str]:
+    """Give each metric that names a measuring solution its ``name``, ``purpose`` and ``limitations`` from the first measuring solution that has them, in place, so
+    every reader of ``metric.get("purpose")`` sees one source; a metric with no measuring solution (or whose measuring solution leaves a field empty) keeps its own
+    old text. Returns the ids of the metrics that held the text themselves before this (``legacy_text``)."""
+    by_id = {s.get("solution_id", ""): s for s in solutions}
+    held = [m.get("metric_id", "") for m in metrics if holds_text(m)]
+    for metric in metrics:
+        owners = [by_id[i] for i in measuring_ids(metric) if i in by_id]
+        for key in TEXT:
+            found = next((o[key] for o in owners if (o.get(key) or "").strip()), "")
+            if found:
+                metric[key] = found
+    return held
+
+
+def more_than_one_measured(metrics: Iterable[Row]) -> List[Tuple[str, List[str]]]:
+    """``(metric id, its measured solution ids)`` for each metric that lists more than one: the template says "the one Solution that it measures"."""
+    return [(m.get("metric_id", ""), ids(m.get(MEASURED, ""))) for m in metrics if len(ids(m.get(MEASURED, ""))) > 1]
+
+
+# ---- the migration ------------------------------------------------------------------------------------------------
+
+@dataclass
+class Plan:
+    """What ``migrate`` did or would do, for a report and for tests."""
+    migrated: int = 0
+    created: int = 0
+    reused: int = 0
+    lines: List[str] = field(default_factory=list)
+
+
+def measuring_id(metric_id: str, taken: Set[str]) -> str:
+    """The id of the measuring solution of a metric: its id with a leading ``metric-`` replaced by ``measure-`` (else ``measure-<metric id>``), made unique."""
+    base = "measure-" + (metric_id[len("metric-"):] if metric_id.startswith("metric-") else metric_id)
+    candidate, n = base, 2
+    while candidate in taken:
+        candidate, n = f"{base}-{n}", n + 1
+    return candidate
+
+
+def norm(text: str) -> str:
+    return re.sub(r"\W+", " ", (text or "").lower()).strip()
+
+
+def moved_marks(metric: Row, human: Set[str]) -> Set[str]:
+    """The names of the old text columns the metric's ``human_written_fields`` lists, which move with the field."""
+    return {n for n in human if n in TEXT}
+
+
+def new_solution(metric: Row, measured: str, taken: Set[str], header: List[str], today: str) -> Row:
+    """The measuring solution a metric's text moves to, with the required solution fields filled minimally."""
+    mid = metric.get("metric_id", "")
+    sid = measuring_id(mid, taken)
+    row = {c: "" for c in header}
+    human = {n.strip() for n in (metric.get("human_written_fields") or "").split(";") if n.strip()}
+    row.update({
+        "solution_id": sid, "name": metric.get("name", ""), "purpose": metric.get("purpose", ""), "limitations": metric.get("limitations", ""),
+        "description": f"Carries out {mid} for {measured}." if measured else f"Carries out {mid}.",
+        "approach": "See the metric's record and cascading conditionals.",
+        "measures_of_success": f"{mid} is recorded for every implementation of {measured}." if measured else f"{mid} is recorded for every implementation it measures.",
+        "milestones": KEY, "milestones_sentence": json.dumps({KEY: f"{mid} is carried out and its result recorded."}, ensure_ascii=False),
+        "application_question": APPLICATION_QUESTION,
+        "human_written_fields": ";".join(sorted(moved_marks(metric, human))),
+        "reviewed_by": (metric.get("reviewed_by", "") if moved_marks(metric, human) else f"ai {today}"),
+    })
+    return {c: row.get(c, "") for c in header}
+
+
+def solution_header(header: List[str]) -> List[str]:
+    """The header of ``solutions.csv`` with the columns a measuring solution needs (``limitations`` after ``milestones``, ``milestones_sentence`` last)."""
+    out = list(header)
+    if "limitations" not in out:
+        out.insert(out.index("milestones") + 1 if "milestones" in out else len(out), "limitations")
+    for column in ("milestones_sentence", "application_question"):
+        if column not in out:
+            out.append(column)
+    return out
+
+
+def folder_plan(folder: Path, all_solutions: Set[str], measured_in: Dict[str, str], plan: Plan, apply: bool, today: str) -> None:
+    """Migrate one folder: its ``metrics.csv`` rows that hold name, purpose or limitations and name no measuring solution yet."""
+    path = Path(folder) / "metrics.csv"
+    if not path.is_file():
+        return
+    metrics = read_csv(path)
+    todo = [m for m in metrics if holds_text(m) and not measuring_ids(m)]
+    solutions_path = Path(folder) / "solutions.csv"
+    solutions = read_csv(solutions_path)
+    header = read_header(path)
+    s_header = solution_header(read_header(solutions_path)) if solutions_path.is_file() else []
+    if not todo or not s_header:
+        if todo and not s_header:
+            plan.lines.append(f"{path}: {len(todo)} metric(s) hold name/purpose/limitations but the folder has no solutions.csv; add one or move them by hand")
+        return
+    for metric in todo:
+        mid = metric.get("metric_id", "")
+        measured = (ids(metric.get(MEASURED, "")) or [""])[0]
+        same = next((s for s in solutions if norm(s.get("purpose", "")) and norm(s.get("purpose", "")) == norm(metric.get("purpose", ""))), None)
+        if same is not None:
+            sid = same["solution_id"]
+            for key in ("name", "limitations"):
+                if not (same.get(key) or "").strip():
+                    same[key] = metric.get(key, "")
+            plan.reused += 1
+            plan.lines.append(f"{mid}: reuses {sid} (same purpose) as its measuring solution")
+        else:
+            row = new_solution(metric, measured, all_solutions, s_header, today)
+            sid = row["solution_id"]
+            all_solutions.add(sid)
+            solutions.append(row)
+            plan.created += 1
+            plan.lines.append(f"{mid}: name, purpose and limitations move to the new measuring solution {sid}")
+        metric[LINK] = sid
+        for key in TEXT:
+            metric[key] = ""
+        human = [n.strip() for n in (metric.get("human_written_fields") or "").split(";") if n.strip()]
+        metric["human_written_fields"] = ";".join(n for n in human if n not in TEXT)
+        plan.migrated += 1
+    if not apply:
+        return
+    out_header = list(header)
+    if LINK not in out_header:
+        out_header.insert(out_header.index(MEASURED) + 1 if MEASURED in out_header else len(out_header), LINK)
+    if all(not (m.get(k) or "").strip() for m in metrics for k in TEXT):
+        out_header = [c for c in out_header if c not in TEXT]   # no metric holds the text any more: the columns go
+    write_csv(path, out_header, metrics)
+    write_csv(solutions_path, s_header, solutions)
+
+
+def migrate(config, apply: bool = True, today: Optional[str] = None) -> Plan:
+    """Move every metric's name, purpose and limitations to a measuring solution in the same folder (created, or reused when a solution there already has
+    the same purpose), set the metric's ``measuring_solution_ids`` and drop the old columns. Idempotent: a metric that names a measuring solution is left
+    alone, and a second run changes nothing. ``apply`` False only plans."""
+    from esoi.structure.intent_registry import intents
+    today = today or date.today().isoformat()
+    plan = Plan()
+    places = [folder for _, folder in intents.folders(config)]
+    taken = {r.get("solution_id", "") for folder in places for r in read_csv(Path(folder) / "solutions.csv")} - {""}
+    for folder in places:
+        folder_plan(folder, taken, {}, plan, apply, today)
+    return plan

@@ -106,7 +106,9 @@ def role_scope(ctx: Context) -> List[str]:
     """S48: the role of each solution against its siblings: what it is not responsible for and who owns that, overlap of purposes, and the
     kind of change that moves a container's metric. Informing only: the texts are judged by people, these are the prompts."""
     out: List[str] = []
-    rows = ctx.registry.every_solution()
+    from esoi.structure.intent_registry.measuring import measuring_set
+    carries_out = measuring_set(getattr(ctx.registry, "metrics", []))   # "a metric is a specification that's tied to a particular solution": its measuring solution's role is the metric's, not a sibling's
+    rows = [r for r in ctx.registry.every_solution() if r.get("solution_id", "") not in carries_out]
     facts = role_facts(ctx, rows)
     for intent, group in solutions_by_intent(rows).items():
         if not facts.scoped and len(group) > 1 and intent and not ctx.waived("S48", intent):

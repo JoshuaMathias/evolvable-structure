@@ -1,17 +1,17 @@
-# Word ranking
+# word_ranking
 
-**Purpose:** Narrow an intent's specifications to the few a task's words point to, at no cost, and let all of them be scanned in brief.
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understanding tools](../../README.md) > [spec_search](../README.md) > word_ranking
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understanding tools](../../README.md) > [Specification search](../README.md) > Word ranking
-
-Part of [Specification search](../README.md)
+Part of [spec_search](../README.md)
 
 ## Word ranking (`word-ranking`)
+
+Narrow an intent's specifications to the few a task's words point to, at no cost, and let all of them be scanned in brief.
 
 - Out of scope: Meaning beyond the words: a specification that bears on a task worded differently is not found here. It's also not the decision of what reaches the reader, only of what is proposed.
 - Entry call: `esoi.run("word-ranking", ...)`
 - Selected implementation: Weighted words (`weighted-tfidf`)
-- Metric: Candidate recall
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/understanding/spec_search/spec_index.py`](../spec_index.py), [`implementations/python/evaluation/components/spec_index/__init__.py`](../../../../evaluation/components/spec_index/__init__.py), [`implementations/python/evaluation/components/spec_index/cases.json`](../../../../evaluation/components/spec_index/cases.json), [`implementations/python/evaluation/components/spec_index/impls/__init__.py`](../../../../evaluation/components/spec_index/impls/__init__.py), [`implementations/python/evaluation/components/spec_index/impls/live.py`](../../../../evaluation/components/spec_index/impls/live.py), [`implementations/python/evaluation/components/spec_index/impls/term_overlap.py`](../../../../evaluation/components/spec_index/impls/term_overlap.py), [`implementations/python/evaluation/components/spec_index/impls/weighted_tfidf.py`](../../../../evaluation/components/spec_index/impls/weighted_tfidf.py), [`implementations/python/evaluation/components/spec_index/interface.py`](../../../../evaluation/components/spec_index/interface.py) and 1 more
 
 ### Top implementations of Word ranking
@@ -25,6 +25,14 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 **How it is scored:** Candidate recall. Ensures the specifications a task concerns are among the few proposed before any judgement of meaning, and that scanning every specification in brief stays a small fraction of reading them all in full.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Candidate recall (`measure-spec-index-recall`)
+
+Ensures the specifications a task concerns are among the few proposed before any judgement of meaning, and that scanning every specification in brief stays a small fraction of reading them all in full.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

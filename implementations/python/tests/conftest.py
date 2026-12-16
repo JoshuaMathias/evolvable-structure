@@ -39,11 +39,19 @@ def fill_top_intent(root):
     path = folder / "metrics.csv"
     rows, cols = tables.read_csv(path), tables.read_header(path)
     if not any(r["metric_id"] == "purpose-met" for r in rows):
-        rows.append({**{col: "" for col in cols}, "metric_id": "purpose-met", "name": "Purpose met",
-                     "purpose": "Ensure the greetings the project sends are the ones it meant to send.",
-                     "limitations": "It is reviewed by hand, so it sees only what the reviewer looks at.",
+        rows.append({**{col: "" for col in cols}, "metric_id": "purpose-met", "measuring_solution_ids": "measure-purpose-met",
                      "record": "Reviewed by hand; no run measures it yet.", "solution_ids": "project-purpose"})
     tables.write_csv(path, cols, rows)
+    solutions_path = folder / "solutions.csv"
+    solutions, solution_cols = tables.read_csv(solutions_path), tables.read_header(solutions_path)
+    if not any(r["solution_id"] == "measure-purpose-met" for r in solutions):
+        solutions.append({**{col: "" for col in solution_cols}, "solution_id": "measure-purpose-met", "name": "Purpose met",
+                          "purpose": "Ensure the greetings the project sends are the ones it meant to send.",
+                          "limitations": "It is reviewed by hand, so it sees only what the reviewer looks at.",
+                          "description": "Carries out purpose-met for project-purpose.", "approach": "See the metric's record.",
+                          "measures_of_success": "purpose-met is recorded.", "milestones": "carries-out-metric",
+                          "milestones_sentence": '{"carries-out-metric": "purpose-met is carried out."}'})
+        tables.write_csv(solutions_path, solution_cols, solutions)
     from esoi.structure.structure_check import check
     check.write_docs(config.load(root), say=lambda text: None)
 

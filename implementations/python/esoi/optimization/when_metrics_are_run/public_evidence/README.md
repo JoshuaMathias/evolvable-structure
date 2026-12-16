@@ -1,18 +1,18 @@
-# Public evidence
+# public_evidence
 
-**Purpose:** Leverage what others have measured before paying to measure it again.
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [when_metrics_are_run](../README.md) > public_evidence
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [Measurement policy](../README.md) > Public evidence
-
-Part of [Measurement policy](../README.md)
+Part of [when_metrics_are_run](../README.md)
 
 ## Public evidence (`public-evidence`)
+
+Leverage what others have measured before paying to measure it again.
 
 - Out of scope: Finding what others have published; this solution weighs evidence that has been gathered, and seeks none. It's also not a replacement for one's own results: where the two disagree, the disagreement is reported and one's own measurement decides.
 - Delegates to: leaderboard
 - Entry call: `esoi.run("public-evidence", {'evidence': []})`
 - Selected implementation: Grades by visible weights (`graded`)
-- Metric: Evidence grading accuracy
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/optimization/when_metrics_are_run/public_evidence/evidence_grading.py`](evidence_grading.py), [`implementations/python/evaluation/components/public_evidence/__init__.py`](../../../../evaluation/components/public_evidence/__init__.py), [`implementations/python/evaluation/components/public_evidence/broken/__init__.py`](../../../../evaluation/components/public_evidence/broken/__init__.py), [`implementations/python/evaluation/components/public_evidence/broken/trust_the_number.py`](../../../../evaluation/components/public_evidence/broken/trust_the_number.py), [`implementations/python/evaluation/components/public_evidence/cases.json`](../../../../evaluation/components/public_evidence/cases.json), [`implementations/python/evaluation/components/public_evidence/impls/__init__.py`](../../../../evaluation/components/public_evidence/impls/__init__.py), [`implementations/python/evaluation/components/public_evidence/impls/graded.py`](../../../../evaluation/components/public_evidence/impls/graded.py), [`implementations/python/evaluation/components/public_evidence/impls/live.py`](../../../../evaluation/components/public_evidence/impls/live.py) and 2 more
 
 ### Top implementations of Public evidence
@@ -23,6 +23,14 @@ Part of [Measurement policy](../README.md)
 
 **How it is scored:** Evidence grading accuracy. Ensures what others measured is trusted as far as it deserves, so that a measurement of one's own is made only where it would teach something new.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Evidence grading accuracy (`measure-public-evidence`)
+
+Ensures what others measured is trusted as far as it deserves, so that a measurement of one's own is made only where it would teach something new.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

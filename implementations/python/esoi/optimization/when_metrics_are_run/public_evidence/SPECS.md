@@ -64,7 +64,7 @@
 - [ideal-trustworthy-evidence](../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 **Metric ids**:
-- [metric-public-evidence](#metric-public-evidence) (Evidence grading accuracy)
+- [metric-public-evidence](#metric-public-evidence)
 
 **Interface name**: grade_evidence;Estimate;Ranking;Agreement
 
@@ -74,7 +74,7 @@
 
 **Selected**: [graded](#public-evidencegraded) (Grades by visible weights)
 
-**Authoritative metric id**: [metric-public-evidence](#metric-public-evidence) (Evidence grading accuracy)
+**Authoritative metric id**: [metric-public-evidence](#metric-public-evidence)
 
 **Delegates to**:
 - [leaderboard](../../leaderboard/SPECS.md#leaderboard) (Cascading comparison)
@@ -83,7 +83,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-public-evidence
+
+<!-- esoi-base: name=d050c35d description=5f314bdd purpose=17f9d4cf approach=256dd452 measures_of_success=f9d1214c milestones=627dbffa limitations=8f0f0b4c application_question=679ae84d milestones_sentence=b301dec9 -->
+
+> No implementation is selected yet.
+
+**Name**: Evidence grading accuracy
+
+**Description**: Carries out metric-public-evidence for public-evidence.
+
+**Purpose**: Ensures what others measured is trusted as far as it deserves, so that a measurement of one's own is made only where it would teach something new.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-public-evidence is recorded for every implementation of public-evidence.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-public-evidence is carried out and its result recorded.
+
+**Limitations**: It grades only evidence that someone has gathered, and cannot see what was never found. Evidence rightly judged unsettled can still prove right in what it reported, and that counts against the grading though the caution was sound. A conclusion can be verified only where one's own measurement is eventually made, which happens least where outside evidence was trusted most.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -130,15 +158,9 @@
 
 ### metric-public-evidence
 
-<!-- esoi-base: name=d050c35d purpose=17f9d4cf record=04097fe6 limitations=8f0f0b4c cascading_conditionals=cd963457 expiration=2581c5fc solution_ids=19f78287 command=9409680c parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=57ad1afb cascading_conditionals_pass=7045eb32 cascading_conditionals_when=fdf4674b -->
-
-**Name**: Evidence grading accuracy
-
-**Purpose**: Ensures what others measured is trusted as far as it deserves, so that a measurement of one's own is made only where it would teach something new.
+<!-- esoi-base: record=04097fe6 cascading_conditionals=cd963457 expiration=2581c5fc solution_ids=19f78287 measuring_solution_ids=db87798e command=9409680c parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=57ad1afb cascading_conditionals_pass=7045eb32 cascading_conditionals_when=fdf4674b -->
 
 **Record**: The share of graded conclusions that hold, over all conclusions evaluated: a conclusion that outside evidence settles a question holds when one's own later measurement agrees with that evidence, and a conclusion that it does not holds when one's own measurement differs from what that evidence reported.
-
-**Limitations**: It grades only evidence that someone has gathered, and cannot see what was never found. Evidence rightly judged unsettled can still prove right in what it reported, and that counts against the grading though the caution was sound. A conclusion can be verified only where one's own measurement is eventually made, which happens least where outside evidence was trusted most.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -166,10 +188,13 @@
 **Solution ids**:
 - [public-evidence](#public-evidence) (Public evidence)
 
+**Measuring solution ids**:
+- [measure-public-evidence](#measure-public-evidence) (Evidence grading accuracy)
+
 **Command**: esoi run public_evidence --impl graded
 
 **Parent metric ids**:
-- [metric-intent-owner-value-efficiency](../../../SPECS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [metric-intent-owner-value-efficiency](../../../SPECS.md#metric-intent-owner-value-efficiency)
 
 **Run policy ids**:
 - [when-metrics-are-run](../SPECS.md#when-metrics-are-run) (Measurement policy)

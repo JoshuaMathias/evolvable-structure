@@ -101,7 +101,7 @@
   - **Limitations**: Whether the implementation decided for a context is the best available is seen only where the choice carries a result of the solution's metric for that context.
 
 **Metric ids**:
-- [metric-resolution-correctness](#metric-resolution-correctness) (Selection fidelity)
+- [metric-resolution-correctness](#metric-resolution-correctness)
 
 **Interface name**: ImplementationSelecting
 
@@ -118,7 +118,7 @@
 **Parent ideal ids**:
 - [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled impact)
 
-**Authoritative metric id**: [metric-resolution-correctness](#metric-resolution-correctness) (Selection fidelity)
+**Authoritative metric id**: [metric-resolution-correctness](#metric-resolution-correctness)
 
 **Delegates to**:
 - [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
@@ -128,7 +128,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Governs metric ids**: text` to fill one): Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Governs metric ids.
+
+### measure-resolution-correctness
+
+<!-- esoi-base: name=1a518fc7 description=b57b74be purpose=8effd82d approach=256dd452 measures_of_success=2dc731d5 milestones=627dbffa limitations=3f94a829 application_question=679ae84d milestones_sentence=a2756666 -->
+
+> No implementation is selected yet.
+
+**Name**: Selection fidelity
+
+**Description**: Carries out metric-resolution-correctness for implementation-selection.
+
+**Purpose**: Ensures every use of a solution is served by the implementation decided for its context, and never silently by another.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-resolution-correctness is recorded for every implementation of implementation-selection.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-resolution-correctness is carried out and its result recorded.
+
+**Limitations**: It confirms that what was decided is what served, not that the decision was good. A use that reaches an implementation without going through the solution's interface is not seen. A context that no case or observation covers is not seen. A choice for a context that has no reason, or has outlived its reason, counts as served as decided.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -197,15 +225,9 @@
 
 ### metric-resolution-correctness
 
-<!-- esoi-base: name=1a518fc7 purpose=8effd82d record=296947ff limitations=3f94a829 cascading_conditionals=3fb7318f solution_ids=88d8e555 command=38a0e364 parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=97f60105 cascading_conditionals_pass=a3d0eb5b cascading_conditionals_when=4153a703 expiration=b9d36fbe -->
-
-**Name**: Selection fidelity
-
-**Purpose**: Ensures every use of a solution is served by the implementation decided for its context, and never silently by another.
+<!-- esoi-base: record=296947ff cascading_conditionals=3fb7318f solution_ids=88d8e555 measuring_solution_ids=fe88b50f command=38a0e364 parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=97f60105 cascading_conditionals_pass=a3d0eb5b cascading_conditionals_when=4153a703 expiration=b9d36fbe -->
 
 **Record**: The share of uses that are served by the implementation decided for their context or, where none can be, are refused with the valid choices; over all uses evaluated.
-
-**Limitations**: It confirms that what was decided is what served, not that the decision was good. A use that reaches an implementation without going through the solution's interface is not seen. A context that no case or observation covers is not seen. A choice for a context that has no reason, or has outlived its reason, counts as served as decided.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -231,10 +253,13 @@
 **Solution ids**:
 - [implementation-selection](#implementation-selection) (Contextual selection)
 
+**Measuring solution ids**:
+- [measure-resolution-correctness](#measure-resolution-correctness) (Selection fidelity)
+
 **Command**: esoi run select_an_implementation --impl live_selector
 
 **Parent metric ids**:
-- [metric-contribution-reach](../../SPECS.md#metric-contribution-reach) (Contribution reach)
+- [metric-contribution-reach](../../SPECS.md#metric-contribution-reach)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

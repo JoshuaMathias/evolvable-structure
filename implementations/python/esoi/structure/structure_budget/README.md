@@ -1,18 +1,18 @@
-# Structure weighing
+# structure_budget
 
-**Purpose:** Keep a structure worth more than it costs those who contribute to it.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Structure weighing
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > structure_budget
 
 Part of [ESOI library's structure tools](../README.md)
 
 ## Structure weighing (`structure-budget`)
 
+Keep a structure worth more than it costs those who contribute to it.
+
 - Out of scope: The worth of what a structure holds; only the structure's own cost and return are weighed. It's also not a ceiling: where more structure returns its cost, more is admitted.
 - Delegates to: structure-check
 - Entry call: `esoi.run("structure-budget", '.')`
 - Selected implementation: Written weighing rule (`written-weighing-rule`)
-- Metric: Structure return for cost
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/structure/structure_budget/interface.py`](interface.py)
 
 ### Top implementations of Structure weighing
@@ -21,6 +21,14 @@ No implementation has a recorded result yet, so the choice is not backed by a me
 
 **How it is scored:** Structure return for cost. Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Structure return for cost (`measure-structure-cost-against-catches`)
+
+Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

@@ -133,7 +133,7 @@ def cascade_challengers(config: Config, registry, comp: Component, stale) -> tup
         if errors or len(stages) < 2:
             continue
         standing, decision = decision_for(config, comp.name, stages, comp.history, check, None, comp.sel,
-                                          sufficient=sufficient_tier_for(config, ids(metric.get("solution_ids", ""))))
+                                          sufficient=sufficient_tier_for(config, ids(metric.get("solution_ids", "")), metric))
         return set(decision.challengers), challenger_lines(stages, standing, decision) if decision.challengers else []
     return set(), []
 

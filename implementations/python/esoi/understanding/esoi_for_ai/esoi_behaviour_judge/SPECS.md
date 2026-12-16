@@ -115,7 +115,7 @@
   - **Limitations**: The attention a person spends on judging is outside the measurement, which counts agreement.
 
 **Metric ids**:
-- [metric-esoi-judge-agreement](#metric-esoi-judge-agreement) (Judge agreement)
+- [metric-esoi-judge-agreement](#metric-esoi-judge-agreement)
 
 **Interface name**: EsoiBehaviourJudging
 
@@ -126,7 +126,7 @@
 
 **Selected**: [model-judge-on-the-rubric](#esoi-behaviour-judgemodel-judge-on-the-rubric) (AI judge by stated criteria)
 
-**Authoritative metric id**: [metric-esoi-judge-agreement](#metric-esoi-judge-agreement) (Judge agreement)
+**Authoritative metric id**: [metric-esoi-judge-agreement](#metric-esoi-judge-agreement)
 
 **Delegates to**:
 - none
@@ -135,7 +135,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-esoi-judge-agreement
+
+<!-- esoi-base: name=30a1012f description=5a6a91a1 purpose=b4bd0115 approach=256dd452 measures_of_success=61637f26 milestones=627dbffa limitations=8d9b29d4 application_question=679ae84d milestones_sentence=94037e63 -->
+
+> No implementation is selected yet.
+
+**Name**: Judge agreement
+
+**Description**: Carries out metric-esoi-judge-agreement for esoi-behaviour-judge.
+
+**Purpose**: Ensures a judge's verdicts on an AI's work agree with those ESOI's author would give.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-esoi-judge-agreement is recorded for every implementation of esoi-behaviour-judge.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-esoi-judge-agreement is carried out and its result recorded.
+
+**Limitations**: Agreement is only as good as the source of the known verdicts: where they come from whoever wrote a judge's criteria, it shows consistency with that writer, not calibration against the author. The examples are few and were written for the purpose, so agreement on work as it arises may differ.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -204,15 +232,9 @@
 
 ### metric-esoi-judge-agreement
 
-<!-- esoi-base: name=30a1012f purpose=b4bd0115 record=b37165f9 limitations=8d9b29d4 cascading_conditionals=30c2e11b solution_ids=2048ae6f command=9dbe1011 parent_metric_ids=b07ac045 run_policy_ids=a8083038 cascading_conditionals_instruction=3082cdd4 cascading_conditionals_pass=86b8bfd4 cascading_conditionals_when=ce377a9e expiration=405fbb76 -->
-
-**Name**: Judge agreement
-
-**Purpose**: Ensures a judge's verdicts on an AI's work agree with those ESOI's author would give.
+<!-- esoi-base: record=b37165f9 cascading_conditionals=30c2e11b solution_ids=2048ae6f measuring_solution_ids=7d3ee0e5 command=9dbe1011 parent_metric_ids=b07ac045 run_policy_ids=a8083038 cascading_conditionals_instruction=3082cdd4 cascading_conditionals_pass=86b8bfd4 cascading_conditionals_when=ce377a9e expiration=405fbb76 -->
 
 **Record**: The share of examples of known verdict to which a judge gives that verdict; beside it, the counts of examples it passed that should fail and failed that should pass, and the share of the known verdicts that are the author's own.
-
-**Limitations**: Agreement is only as good as the source of the known verdicts: where they come from whoever wrote a judge's criteria, it shows consistency with that writer, not calibration against the author. The examples are few and were written for the purpose, so agreement on work as it arises may differ.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -238,10 +260,13 @@
 **Solution ids**:
 - [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
 
+**Measuring solution ids**:
+- [measure-esoi-judge-agreement](#measure-esoi-judge-agreement) (Judge agreement)
+
 **Command**: esoi run judge_esoi_behaviour --impl model_judge
 
 **Parent metric ids**:
-- [metric-esoi-behaviour-adherence](../SPECS.md#metric-esoi-behaviour-adherence) (Behaviour adherence)
+- [metric-esoi-behaviour-adherence](../SPECS.md#metric-esoi-behaviour-adherence)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

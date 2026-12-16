@@ -7,7 +7,7 @@ the Intent item after an introducing line; both are one block here. An older SKI
 "Intent template definitions" without the Intent item; that heading is still read. The author refines that text, so
 it is read here instead of being copied. The parsed form is ``esoi_template.csv`` with the columns
 ``entity, field_key, question, group, required``; groups are ``specify`` (a required column of that entity's
-specifications), ``interface`` (optional: the children of the ``Interface (optional):`` line, or of an older ``If technology, specify interface details:`` header; the group sits where the template places it and has no row of its own) ``use`` (optional, recorded per use of the thing, not a column of its specification) and ``meta`` (the definition, "What it's
+specifications), ``interface`` (optional: the children of the ``Interface (optional):`` line, or of an older ``If technology, specify interface details:`` header; the group sits where the template places it and has no row of its own) ``use`` (optional, recorded per use of the thing, not a column of its specification), ``measuring`` (the prompts a SOLUTION uses when it carries out a metric; not columns of the metric) and ``meta`` (the definition, "What it's
 not" and "Connects to" text, not a column).
 
 Field keys are snake_case of the label (``Measures of Success`` -> ``measures_of_success``). A bare question has no label,
@@ -18,6 +18,10 @@ and is reported.
 A ``Specify`` line of the Intent item that begins ``Implementation fields:`` (or ``Implementation fields (linked):``) is only a note: a sub-intent (an intent whose
 ``implements`` names a parent's solution) is an implementation by type and carries every field of the Implementation template, so
 nothing is listed for the intent.
+
+A field line that ends in a colon and asks nothing (``The solution's metric:``) is the header of a group, and the lines indented under it are fields
+(``Record: ...``). A header that names ``prompts for solutions`` (``GROUPS``) makes its fields group ``measuring``; any other group's fields are
+ordinary ``specify`` fields.
 
 A bare label indented under a field line, with no question (``Application Answer (optional)`` under ``Application Question``), is a field of its
 own, unless the guidance of the field above says they are not part of its specification (``PER_USE``: "not part of the solution's spec"; the author's words for what an end user specifies per use): then they are group ``use``,
@@ -70,6 +74,9 @@ INTERFACE = re.compile(r"^interface\s*(?:\(optional\))?\s*:?\s*$", re.I)
 HEADER = re.compile(r"^(specify|if technology[^:]*|what it'?s not|connects to)\s*:\s*(.*)$", re.I)
 ITEM = re.compile(r"^-\s+\*\*(\w[\w ]*)\*\*\s*:\s*(.*)$")
 LABELLED = re.compile(r"^([A-Z][A-Za-z]*(?: [A-Za-z]+){0,3}):\s*(.*)$")
+GROUP_LINE = re.compile(r"^[^:?]{3,120}:$")   # a field line that ends in a colon and asks nothing: the header of a group of fields
+#: Group headers the template writes under a ``Specify`` list: (regex on the lowercased header, row group). A group that is not listed holds ordinary specify fields.
+GROUPS = [(re.compile(r"prompts for solutions"), "measuring")]
 
 
 def snake(text: str) -> str:
@@ -173,6 +180,24 @@ def add_to_section(current: dict, state: dict, raw: str, line: str, stripped: st
     if section == "specify" and INTERFACE.match(stripped) and current["specify"] and indent <= state["indent"]:
         open_interface(current, state, indent)
         return
+    if section == "specify" and state.get("group") is not None and indent <= state["group"][1]:
+        state["group"] = None                          # a line at the indent of the group header ends the group
+    if section == "specify" and state.get("group") is not None:
+        group_indent, child_indent = state["group"][1], state["group"][2]
+        if child_indent is None or indent <= child_indent:
+            if LABELLED.match(split_markers(stripped)[0]):
+                state["group"] = (state["group"][0], group_indent, indent)
+                current["specify"].append(stripped)    # a field of the group
+                current["groups"][len(current["specify"]) - 1] = state["group"][0]
+                return
+        elif current["specify"]:
+            current["specify"][-1] += " " + stripped   # deeper than a field of the group: guidance for it
+            return
+    if section == "specify" and GROUP_LINE.match(stripped) and (indent <= state["indent"] or not current["specify"]) and not stripped.startswith(("Note", "Application")):
+        group = next((name for pattern, name in GROUPS if pattern.search(stripped.lower())), "specify")
+        state["group"] = (group, indent, None)         # a group of fields: the lines indented under it are fields, the line itself is not
+        state["indent"] = indent
+        return
     if section == "specify" and current[section] and indent > state["indent"] >= 0 and SUBFIELD.match(stripped) \
             and PER_USE.search(current[section][-1]):
         current["use"].append(stripped)               # a sub-field of a field whose guidance says these are specified per use: recorded per use, no column
@@ -197,7 +222,7 @@ def read_line(items: List[dict], state: dict, raw: str) -> None:
     item = ITEM.match(line) if top_level else None
     if item:
         state["current"] = {"entity": item.group(1).strip().lower(), "definition": item.group(2).strip(),
-                            "specify": [], "interface": [], "not": [], "connects": [], "use": [], "empty": 0, "interface_at": None}
+                            "specify": [], "interface": [], "not": [], "connects": [], "use": [], "empty": 0, "interface_at": None, "groups": {}}
         items.append(state["current"])
         state["section"] = "definition"
         return
@@ -208,6 +233,7 @@ def read_line(items: List[dict], state: dict, raw: str) -> None:
     header = HEADER.match(stripped)
     if header:
         state["section"] = section_of(header.group(1).lower())
+        state["group"] = None
         state["group_indent"] = -1
         if state["section"] == "interface":
             current["interface_at"] = len(current["specify"])
@@ -233,7 +259,7 @@ def question_row(entity: str, group: str, text: str, keys: set, notes: List[str]
     if not mapped:
         notes.append(f"{entity}: bare question {question!r} has no entry in BARE_KEYS; key {key!r} guessed")
     return {"entity": entity, "field_key": key, "question": question, "group": group,
-            "required": "yes" if group == "specify" and "optional" not in flags else "no",
+            "required": "yes" if group == "specify" and "optional" not in flags else "no",   # a measuring-solution prompt is a solution's field, never required of the metric
             "one_liner": "yes" if "one-liner" in flags else "no", "same_as": ""}
 
 
@@ -268,10 +294,12 @@ def item_rows(item: dict, notes: List[str]) -> List[Dict[str, str]]:
     rows = [meta_row(entity, "definition", clean(item["definition"]))]
     keys: set = set()
     at = len(item["specify"]) if item["interface_at"] is None else item["interface_at"]
-    ordered = [("specify", t) for t in item["specify"][:at]] + [("interface", t) for t in item["interface"]] \
-        + [("specify", t) for t in item["specify"][at:]] + [("use", t) for t in item["use"]]   # the interface group sits where the template places it
+    groups = item.get("groups", {})
+    own = lambda i: groups.get(i, "specify")              # a field of a named group (``measuring``) is a row of that group, never a column of the specification
+    ordered = [(own(i), t) for i, t in enumerate(item["specify"][:at])] + [("interface", t) for t in item["interface"]] \
+        + [(own(i), t) for i, t in enumerate(item["specify"][at:], start=at)] + [("use", t) for t in item["use"]]   # the interface group sits where the template places it
     for group, text in ordered:
-        if group == "specify" and NOTES.match(text.strip()):
+        if group in ("specify", "measuring") and NOTES.match(text.strip()):
             notes.append(f"{entity}: line {text.strip()[:40]!r} is a note, not a field: a sub-intent is an implementation by type and carries every implementation field")
             continue
         row = question_row(entity, group, text, keys, notes)
@@ -287,8 +315,10 @@ def item_rows(item: dict, notes: List[str]) -> List[Dict[str, str]]:
     optional_specify = [r for r in rows if r["group"] == "specify" and r["required"] != "yes"]
     optional = [r for r in rows if r["group"] == "interface"]
     per_use = [r for r in rows if r["group"] == "use"]
+    measuring = [r for r in rows if r["group"] == "measuring"]
     notes.append(f"{entity}: {len(required)} required field(s), {len(optional_specify)} optional specify field(s), {len(optional)} interface field(s)"
-                 + (f", {len(per_use)} per-use field(s)" if per_use else ""))
+                 + (f", {len(per_use)} per-use field(s)" if per_use else "")
+                 + (f", {len(measuring)} measuring-solution prompt(s)" if measuring else ""))
     return rows
 
 
@@ -300,7 +330,7 @@ def parse(skill_text: str) -> Tuple[List[Dict[str, str]], List[str]]:
     if not block:
         return rows, ["no 'Intent specification' block found"]
     items: List[dict] = []
-    state = {"current": None, "section": "", "indent": -1, "group_indent": -1, "field_indent": -1}
+    state = {"current": None, "section": "", "indent": -1, "group_indent": -1, "field_indent": -1, "group": None}
     for raw in block:
         if raw.strip():
             read_line(items, state, raw)
@@ -333,6 +363,11 @@ def render_section(rows: List[Dict[str, str]]) -> str:
         for r in mine:
             if r["group"] in ("specify", "interface"):
                 out.append(f"| `{r['field_key']}` | {r['required']} | {one_liner.guidance(r).replace('|', '/')} |")
+        measuring = [r for r in mine if r["group"] == "measuring"]
+        if measuring:
+            out.append("")
+            out.append("Not columns of the " + entity + ": when a solution carries out the " + entity + ", its fields use these prompts. "
+                       + " ".join(f"**{r['field_key'].replace('_', ' ').capitalize()}**: {one_liner.guidance(r).replace('|', '/')}" for r in measuring))
         per_use = [r for r in mine if r["group"] == "use"]
         if per_use:
             out.append("")

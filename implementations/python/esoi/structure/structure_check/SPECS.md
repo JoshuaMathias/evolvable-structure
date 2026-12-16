@@ -124,8 +124,8 @@
   - **Limitations**: Trust in measured evidence as a whole is outside the measurement, which observes only departures from the rules that guard it.
 
 **Metric ids**:
-- [metric-violation-detection](#metric-violation-detection) (Departure detection)
-- [metric-check-dependability](#metric-check-dependability) (Verification time)
+- [metric-violation-detection](#metric-violation-detection)
+- [metric-check-dependability](#metric-check-dependability)
   - **Limitations**: It measures only the time verification takes from a change; what is found is measured by Departure detection.
 
 **Interface name**: StructureChecking
@@ -137,7 +137,7 @@
 
 **Selected**: [rule-script](#structure-checkrule-script) (Whole-intent rule runner)
 
-**Authoritative metric id**: [metric-violation-detection](#metric-violation-detection) (Departure detection)
+**Authoritative metric id**: [metric-violation-detection](#metric-violation-detection)
 
 **Delegates to**:
 - [structure-budget](../structure_budget/SPECS.md#structure-budget) (Structure weighing)
@@ -147,7 +147,63 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-violation-detection
+
+<!-- esoi-base: name=a2d5e36d description=3ece030b purpose=01f331c1 approach=256dd452 measures_of_success=c961c6e9 milestones=627dbffa limitations=3e3f9c87 application_question=679ae84d milestones_sentence=b5bf0c3f -->
+
+> No implementation is selected yet.
+
+**Name**: Departure detection
+
+**Description**: Carries out metric-violation-detection for structure-check.
+
+**Purpose**: Ensures a departure from a structure's rules is noticed when it is made, nothing sound is reported, and verification stays affordable on every change.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-violation-detection is recorded for every implementation of structure-check.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-violation-detection is carried out and its result recorded.
+
+**Limitations**: At its first tiers it sees only the kinds of departure someone foresaw and injected, so how often real work departs in ways no rule names is not seen. It does not see whether a rule deserves to exist. Whether a report tells its reader what to do next is seen only when people are asked.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+
+### measure-check-dependability
+
+<!-- esoi-base: name=6bc37113 description=233e8347 purpose=d00403a3 approach=256dd452 measures_of_success=4b67133f milestones=627dbffa limitations=7dc37b3f application_question=679ae84d milestones_sentence=5221a649 -->
+
+> No implementation is selected yet.
+
+**Name**: Verification time
+
+**Description**: Carries out metric-check-dependability for structure-check.
+
+**Purpose**: Ensures verifying a structure stays quick enough that it is run on every change.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-check-dependability is recorded for every implementation of structure-check.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-check-dependability is carried out and its result recorded.
+
+**Limitations**: A sample structure is smaller and simpler than a real one, so verification can take longer in real work. It does not see how often verification is skipped.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -226,15 +282,9 @@
 
 ### metric-violation-detection
 
-<!-- esoi-base: name=a2d5e36d purpose=01f331c1 record=801997a9 limitations=3e3f9c87 cascading_conditionals=d6a5905c expiration=79712f6d solution_ids=a5ee610b command=eb9687c0 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=a1b96c15 cascading_conditionals_pass=af365341 cascading_conditionals_when=72c04b0a -->
-
-**Name**: Departure detection
-
-**Purpose**: Ensures a departure from a structure's rules is noticed when it is made, nothing sound is reported, and verification stays affordable on every change.
+<!-- esoi-base: record=801997a9 cascading_conditionals=d6a5905c expiration=79712f6d solution_ids=a5ee610b measuring_solution_ids=117e3349 command=eb9687c0 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=a1b96c15 cascading_conditionals_pass=af365341 cascading_conditionals_when=72c04b0a -->
 
 **Record**: The share of cases judged rightly, over all cases evaluated: a departure reported under the right rule and place, a sound structure passed unreported, an outdated exception reported, and verification finished within the time a change allows.
-
-**Limitations**: At its first tiers it sees only the kinds of departure someone foresaw and injected, so how often real work departs in ways no rule names is not seen. It does not see whether a rule deserves to exist. Whether a report tells its reader what to do next is seen only when people are asked.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -262,10 +312,13 @@
 **Solution ids**:
 - [structure-check](#structure-check) (Structure check)
 
+**Measuring solution ids**:
+- [measure-violation-detection](#measure-violation-detection) (Departure detection)
+
 **Command**: esoi run check_the_structure --impl live_checker
 
 **Parent metric ids**:
-- [metric-evolvability](../../SPECS.md#metric-evolvability) (Evolvability)
+- [metric-evolvability](../../SPECS.md#metric-evolvability)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
@@ -274,15 +327,9 @@
 
 ### metric-check-dependability
 
-<!-- esoi-base: name=6bc37113 purpose=d00403a3 record=4ccfdaf3 limitations=7dc37b3f cascading_conditionals=44430ddd expiration=79712f6d solution_ids=a5ee610b command=eb9687c0 parent_metric_ids=6954269e run_policy_ids=a8083038 cascading_conditionals_instruction=c9583565 cascading_conditionals_pass=eae26a54 cascading_conditionals_when=9e9e930a -->
-
-**Name**: Verification time
-
-**Purpose**: Ensures verifying a structure stays quick enough that it is run on every change.
+<!-- esoi-base: record=4ccfdaf3 cascading_conditionals=44430ddd expiration=79712f6d solution_ids=a5ee610b measuring_solution_ids=6a640b3f command=eb9687c0 parent_metric_ids=6954269e run_policy_ids=a8083038 cascading_conditionals_instruction=c9583565 cascading_conditionals_pass=eae26a54 cascading_conditionals_when=9e9e930a -->
 
 **Record**: The time verification of a structure of hundreds of parts takes, the longer of a first run and a repeated one.
-
-**Limitations**: A sample structure is smaller and simpler than a real one, so verification can take longer in real work. It does not see how often verification is skipped.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -299,10 +346,13 @@
 **Solution ids**:
 - [structure-check](#structure-check) (Structure check)
 
+**Measuring solution ids**:
+- [measure-check-dependability](#measure-check-dependability) (Verification time)
+
 **Command**: esoi run check_the_structure --impl live_checker
 
 **Parent metric ids**:
-- [metric-violation-detection](#metric-violation-detection) (Departure detection)
+- [metric-violation-detection](#metric-violation-detection)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

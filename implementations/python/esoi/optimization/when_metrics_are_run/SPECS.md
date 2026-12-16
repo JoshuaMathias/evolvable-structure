@@ -117,7 +117,7 @@
 - [ideal-timely-affordable-evidence](#ideal-timely-affordable-evidence) (Worthwhile measurement)
 
 **Metric ids**:
-- [metric-decisions-backed-by-current-results](#metric-decisions-backed-by-current-results) (Measurement worth)
+- [metric-decisions-backed-by-current-results](#metric-decisions-backed-by-current-results)
 
 **Interface name**: WhenMetricsAreRun
 
@@ -128,42 +128,42 @@
 **Selected**: [on-a-decision](#when-metrics-are-runon-a-decision) (When a decision depends on it)
 
 **Governs metric ids**:
-- [metric-esoi-behaviour-adherence](../../understanding/esoi_for_ai/SPECS.md#metric-esoi-behaviour-adherence) (Behaviour adherence)
-- [metric-esoi-judge-agreement](../../understanding/esoi_for_ai/esoi_behaviour_judge/SPECS.md#metric-esoi-judge-agreement) (Judge agreement)
-- [metric-local-index-lookup](../../understanding/local_application_index/SPECS.md#metric-local-index-lookup) (Orientation accuracy)
-- [metric-trace-completeness](../../structure/ownership_map/SPECS.md#metric-trace-completeness) (Trace completeness)
-- [metric-template-agreement](../../structure/intent_registry/template_sync/SPECS.md#metric-template-agreement) (Template agreement)
-- [metric-provenance-completeness](../measurement_harness/SPECS.md#metric-provenance-completeness) (Measurement fidelity)
-- [metric-ranking-correctness](../leaderboard/SPECS.md#metric-ranking-correctness) (Determination accuracy)
-- [metric-violation-detection](../../structure/structure_check/SPECS.md#metric-violation-detection) (Departure detection)
-- [metric-review-coverage](../../understanding/review_tracker/SPECS.md#metric-review-coverage) (Review coverage)
-- [metric-consumer-soundness](../../runtime/consumer_check/SPECS.md#metric-consumer-soundness) (Verification fidelity)
-- [metric-decisions-backed-by-current-results](#metric-decisions-backed-by-current-results) (Measurement worth)
-- [metric-skill-copy-agreement](../../understanding/the_standard/skill_distribution/SPECS.md#metric-skill-copy-agreement) (Shared copy fidelity)
-- [metric-spec-completeness](../../structure/intent_registry/SPECS.md#metric-spec-completeness) (Network wholeness)
-- [metric-resolution-correctness](../../runtime/implementation_selection/SPECS.md#metric-resolution-correctness) (Selection fidelity)
-- [metric-declaration-sync](../../structure/intent_registry/specify_from_code/SPECS.md#metric-declaration-sync) (Declaration agreement)
-- [metric-readme-fidelity](../../understanding/readable_specs/SPECS.md#metric-readme-fidelity) (Page fidelity)
-- [metric-promotion-correctness](../promote_the_winner/SPECS.md#metric-promotion-correctness) (Promotion soundness)
-- [metric-check-dependability](../../structure/structure_check/SPECS.md#metric-check-dependability) (Verification time)
-- [metric-spec-index-recall](../../understanding/spec_search/word_ranking/SPECS.md#metric-spec-index-recall) (Candidate recall)
-- [metric-assemble-by-name](../../runtime/assemble_by_name/SPECS.md#metric-assemble-by-name) (Assembly soundness)
-- [metric-keep-metric-record](../keep_metric_record/SPECS.md#metric-keep-metric-record) (Improvement accounting)
-- [metric-spec-search](../../understanding/spec_search/SPECS.md#metric-spec-search) (Search relevance)
-- [metric-public-evidence](public_evidence/SPECS.md#metric-public-evidence) (Evidence grading accuracy)
-- [metric-readme-glanceability](../../understanding/readable_specs/SPECS.md#metric-readme-glanceability) (Understanding at a glance)
-- [metric-navigable-records](../../structure/intent_registry/SPECS.md#metric-navigable-records) (Specification navigability)
-- [metric-staleness-precision](know_what_a_result_measures/SPECS.md#metric-staleness-precision) (Currency accuracy)
-- [metric-structure-quality-agreement](../../structure/structure_quality/SPECS.md#metric-structure-quality-agreement) (Division quality agreement)
-- [metric-solution-consideration](../../understanding/solution_consideration/SPECS.md#metric-solution-consideration) (Consideration soundness)
-- [metric-solution-relevance](../../understanding/solution_relevance/SPECS.md#metric-solution-relevance) (Relevance completeness)
-- [metric-spec-editability](../../understanding/specification_correction/SPECS.md#metric-spec-editability) (Specification editability)
-- [metric-remote-sync-fidelity](../../understanding/remote_copy_sync/SPECS.md#metric-remote-sync-fidelity) (Sync fidelity)
-- [metric-owner-representation](../metric_refinement/SPECS.md#metric-owner-representation) (Owner representation)
-- [metric-exploration-yield](../alternative_exploration/SPECS.md#metric-exploration-yield) (Exploration yield)
-- [metric-case-discrimination](../measurement_harness/discriminating_cases/SPECS.md#metric-case-discrimination) (Metric discrimination)
+- [metric-esoi-behaviour-adherence](../../understanding/esoi_for_ai/SPECS.md#metric-esoi-behaviour-adherence)
+- [metric-esoi-judge-agreement](../../understanding/esoi_for_ai/esoi_behaviour_judge/SPECS.md#metric-esoi-judge-agreement)
+- [metric-local-index-lookup](../../understanding/local_application_index/SPECS.md#metric-local-index-lookup)
+- [metric-trace-completeness](../../structure/ownership_map/SPECS.md#metric-trace-completeness)
+- [metric-template-agreement](../../structure/intent_registry/template_sync/SPECS.md#metric-template-agreement)
+- [metric-provenance-completeness](../measurement_harness/SPECS.md#metric-provenance-completeness)
+- [metric-ranking-correctness](../leaderboard/SPECS.md#metric-ranking-correctness)
+- [metric-violation-detection](../../structure/structure_check/SPECS.md#metric-violation-detection)
+- [metric-review-coverage](../../understanding/review_tracker/SPECS.md#metric-review-coverage)
+- [metric-consumer-soundness](../../runtime/consumer_check/SPECS.md#metric-consumer-soundness)
+- [metric-decisions-backed-by-current-results](#metric-decisions-backed-by-current-results)
+- [metric-skill-copy-agreement](../../understanding/the_standard/skill_distribution/SPECS.md#metric-skill-copy-agreement)
+- [metric-spec-completeness](../../structure/intent_registry/SPECS.md#metric-spec-completeness)
+- [metric-resolution-correctness](../../runtime/implementation_selection/SPECS.md#metric-resolution-correctness)
+- [metric-declaration-sync](../../structure/intent_registry/specify_from_code/SPECS.md#metric-declaration-sync)
+- [metric-readme-fidelity](../../understanding/readable_specs/SPECS.md#metric-readme-fidelity)
+- [metric-promotion-correctness](../promote_the_winner/SPECS.md#metric-promotion-correctness)
+- [metric-check-dependability](../../structure/structure_check/SPECS.md#metric-check-dependability)
+- [metric-spec-index-recall](../../understanding/spec_search/word_ranking/SPECS.md#metric-spec-index-recall)
+- [metric-assemble-by-name](../../runtime/assemble_by_name/SPECS.md#metric-assemble-by-name)
+- [metric-keep-metric-record](../keep_metric_record/SPECS.md#metric-keep-metric-record)
+- [metric-spec-search](../../understanding/spec_search/SPECS.md#metric-spec-search)
+- [metric-public-evidence](public_evidence/SPECS.md#metric-public-evidence)
+- [metric-readme-glanceability](../../understanding/readable_specs/SPECS.md#metric-readme-glanceability)
+- [metric-navigable-records](../../structure/intent_registry/SPECS.md#metric-navigable-records)
+- [metric-staleness-precision](know_what_a_result_measures/SPECS.md#metric-staleness-precision)
+- [metric-structure-quality-agreement](../../structure/structure_quality/SPECS.md#metric-structure-quality-agreement)
+- [metric-solution-consideration](../../understanding/solution_consideration/SPECS.md#metric-solution-consideration)
+- [metric-solution-relevance](../../understanding/solution_relevance/SPECS.md#metric-solution-relevance)
+- [metric-spec-editability](../../understanding/specification_correction/SPECS.md#metric-spec-editability)
+- [metric-remote-sync-fidelity](../../understanding/remote_copy_sync/SPECS.md#metric-remote-sync-fidelity)
+- [metric-owner-representation](../metric_refinement/SPECS.md#metric-owner-representation)
+- [metric-exploration-yield](../alternative_exploration/SPECS.md#metric-exploration-yield)
+- [metric-case-discrimination](../measurement_harness/discriminating_cases/SPECS.md#metric-case-discrimination)
 
-**Authoritative metric id**: [metric-decisions-backed-by-current-results](#metric-decisions-backed-by-current-results) (Measurement worth)
+**Authoritative metric id**: [metric-decisions-backed-by-current-results](#metric-decisions-backed-by-current-results)
 
 **Delegates to**:
 - [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
@@ -173,7 +173,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids.
+
+### measure-decisions-backed-by-current-results
+
+<!-- esoi-base: name=272b8270 description=221db6cf purpose=fb7c4f69 approach=256dd452 measures_of_success=96f85d57 milestones=627dbffa limitations=9c3a580c application_question=679ae84d milestones_sentence=9b7443b7 -->
+
+> No implementation is selected yet.
+
+**Name**: Measurement worth
+
+**Description**: Carries out metric-decisions-backed-by-current-results for when-metrics-are-run.
+
+**Purpose**: Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-decisions-backed-by-current-results is recorded for every implementation of when-metrics-are-run.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-decisions-backed-by-current-results is carried out and its result recorded.
+
+**Limitations**: Whether a measurement was worth its cost is known only afterwards, and only for those that were run; the worth of a declined measurement is an estimate. A case made for the metric has a right outcome by construction. Each occasion weighs the same, though one costly mistake can outweigh many small ones.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -222,15 +250,9 @@
 
 ### metric-decisions-backed-by-current-results
 
-<!-- esoi-base: name=272b8270 purpose=fb7c4f69 record=6bd632df limitations=9c3a580c cascading_conditionals=9ff03423 expiration=dd5909de solution_ids=a8083038 command=cc609541 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=08965205 cascading_conditionals_pass=f726df39 cascading_conditionals_when=6c809deb -->
-
-**Name**: Measurement worth
-
-**Purpose**: Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between.
+<!-- esoi-base: record=6bd632df cascading_conditionals=9ff03423 expiration=dd5909de solution_ids=a8083038 measuring_solution_ids=7a6a4fbe command=cc609541 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=08965205 cascading_conditionals_pass=f726df39 cascading_conditionals_when=6c809deb -->
 
 **Record**: The share of occasions decided rightly, over all occasions evaluated: an occasion is a moment when a metric could be run or a result relied on, and it is decided rightly when a measurement worth its cost is run, one not worth its cost is declined, and a result that no longer describes its implementation is reported before anything rests on it.
-
-**Limitations**: Whether a measurement was worth its cost is known only afterwards, and only for those that were run; the worth of a declined measurement is an estimate. A case made for the metric has a right outcome by construction. Each occasion weighs the same, though one costly mistake can outweigh many small ones.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -258,10 +280,13 @@
 **Solution ids**:
 - [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)
 
+**Measuring solution ids**:
+- [measure-decisions-backed-by-current-results](#measure-decisions-backed-by-current-results) (Measurement worth)
+
 **Command**: esoi run know_stale_results --impl live_checker
 
 **Parent metric ids**:
-- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency)
 
 **Run policy ids**:
 - [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)

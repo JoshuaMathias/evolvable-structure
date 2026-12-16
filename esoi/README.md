@@ -40,16 +40,28 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - [ESOI library's structure tools](../implementations/python/esoi/structure/README.md) (sub-intent): Every intent stands on a network of specifications that keeps the benefit of what is built as the intent changes, shows its next highest priority improvement, and improves by its own metrics.
 - [ESOI library's understanding tools](../implementations/python/esoi/understanding/README.md) (sub-intent): An intent is understood as its owner means it by everyone who carries it out.
 - [Framework application](../implementations/python/esoi/README.md) (solution with implementations and parts below it): Establish ESOI as the root structure of any intent.
+- [Application effort](../implementations/python/esoi/README.md) (solution with implementations and parts below it): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+- [Intent fidelity](../implementations/python/esoi/README.md) (solution with implementations and parts below it): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+- [Evolvability](../implementations/python/esoi/README.md) (solution with implementations and parts below it): Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+- [Intent owner value efficiency](../implementations/python/esoi/README.md) (solution with implementations and parts below it): Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+- [Contribution reach](../implementations/python/esoi/README.md) (solution with implementations and parts below it): Ensures an improvement to a solution benefits all who depend on it, without them changing.
+- [Coherence accuracy](../implementations/python/esoi/README.md) (solution with implementations and parts below it): Ensures a reader of an intent is told how its solutions truly connect, with every real connection stated and none invented.
 
 ## Solutions at a glance
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Framework application: Begin from the intent owner's own words and put each part of the framework in place in the simplest form that serves the intent, so that everything added later builds on what is already specified. | `apply-esoi` | `esoi.run("apply-esoi", '.')` | ESOI library applied to every part (`through-the-four-containers`) | Application effort |
-| Pragmatic understanding: Establish specification that represents an intent with precision, efficiency and clarity, provides each reader only what is relevant to them, and improves through the intent owner's corrections. | `esoi-understanding` | `esoi.run("esoi-understanding", '.')` | ESOI library's understanding tools (`understanding`) | Intent fidelity, Coherence accuracy |
-| Evolvable structure: Establish a network of intent specifications that defines what is stable and what is changeable, places everything implemented under a solution, and makes the next highest priority improvement clear. | `esoi-structure` | `esoi.run("esoi-structure", '.')` | ESOI library's structure tools (`structure`) | Evolvability |
-| Pragmatic optimization: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision. | `esoi-optimization` | `esoi.run("esoi-optimization", '.')` | ESOI library's optimization tools (`optimization`) | Intent owner value efficiency |
-| Adaptable operation: Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change. | `esoi-runtime` | `esoi.run("esoi-runtime", 'structure-check')` | ESOI library's operation tools (`runtime`) | Contribution reach |
+| Framework application: Begin from the intent owner's own words and put each part of the framework in place in the simplest form that serves the intent, so that everything added later builds on what is already specified. | `apply-esoi` | `esoi.run("apply-esoi", '.')` | ESOI library applied to every part (`through-the-four-containers`) | none yet |
+| Pragmatic understanding: Establish specification that represents an intent with precision, efficiency and clarity, provides each reader only what is relevant to them, and improves through the intent owner's corrections. | `esoi-understanding` | `esoi.run("esoi-understanding", '.')` | ESOI library's understanding tools (`understanding`) | none yet |
+| Evolvable structure: Establish a network of intent specifications that defines what is stable and what is changeable, places everything implemented under a solution, and makes the next highest priority improvement clear. | `esoi-structure` | `esoi.run("esoi-structure", '.')` | ESOI library's structure tools (`structure`) | none yet |
+| Pragmatic optimization: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision. | `esoi-optimization` | `esoi.run("esoi-optimization", '.')` | ESOI library's optimization tools (`optimization`) | none yet |
+| Adaptable operation: Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change. | `esoi-runtime` | `esoi.run("esoi-runtime", 'structure-check')` | ESOI library's operation tools (`runtime`) | none yet |
+| Application effort: See the metric's record and cascading conditionals. | `measure-adoption-effort` | no entry declared | none selected | none yet |
+| Intent fidelity: See the metric's record and cascading conditionals. | `measure-intent-fidelity` | no entry declared | none selected | none yet |
+| Evolvability: See the metric's record and cascading conditionals. | `measure-evolvability` | no entry declared | none selected | none yet |
+| Intent owner value efficiency: See the metric's record and cascading conditionals. | `measure-intent-owner-value-efficiency` | no entry declared | none selected | none yet |
+| Contribution reach: See the metric's record and cascading conditionals. | `measure-contribution-reach` | no entry declared | none selected | none yet |
+| Coherence accuracy: See the metric's record and cascading conditionals. | `measure-solution-coherence` | no entry declared | none selected | none yet |
 
 ## Problems and ideals
 
@@ -129,11 +141,17 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Framework application: Begin from the intent owner's own words and put each part of the framework in place in the simplest form that serves the intent, so that everything added later builds on what is already specified. | `apply-esoi` | ESOI library applied to every part (`through-the-four-containers`) | Application effort |
-| Pragmatic understanding: Establish specification that represents an intent with precision, efficiency and clarity, provides each reader only what is relevant to them, and improves through the intent owner's corrections. | `esoi-understanding` | ESOI library's understanding tools (`understanding`) | Intent fidelity, Coherence accuracy |
-| Evolvable structure: Establish a network of intent specifications that defines what is stable and what is changeable, places everything implemented under a solution, and makes the next highest priority improvement clear. | `esoi-structure` | ESOI library's structure tools (`structure`) | Evolvability |
-| Pragmatic optimization: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision. | `esoi-optimization` | ESOI library's optimization tools (`optimization`) | Intent owner value efficiency |
-| Adaptable operation: Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change. | `esoi-runtime` | ESOI library's operation tools (`runtime`) | Contribution reach |
+| Framework application: Begin from the intent owner's own words and put each part of the framework in place in the simplest form that serves the intent, so that everything added later builds on what is already specified. | `apply-esoi` | ESOI library applied to every part (`through-the-four-containers`) | none yet |
+| Pragmatic understanding: Establish specification that represents an intent with precision, efficiency and clarity, provides each reader only what is relevant to them, and improves through the intent owner's corrections. | `esoi-understanding` | ESOI library's understanding tools (`understanding`) | none yet |
+| Evolvable structure: Establish a network of intent specifications that defines what is stable and what is changeable, places everything implemented under a solution, and makes the next highest priority improvement clear. | `esoi-structure` | ESOI library's structure tools (`structure`) | none yet |
+| Pragmatic optimization: Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision. | `esoi-optimization` | ESOI library's optimization tools (`optimization`) | none yet |
+| Adaptable operation: Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change. | `esoi-runtime` | ESOI library's operation tools (`runtime`) | none yet |
+| Application effort: See the metric's record and cascading conditionals. | `measure-adoption-effort` | none selected | none yet |
+| Intent fidelity: See the metric's record and cascading conditionals. | `measure-intent-fidelity` | none selected | none yet |
+| Evolvability: See the metric's record and cascading conditionals. | `measure-evolvability` | none selected | none yet |
+| Intent owner value efficiency: See the metric's record and cascading conditionals. | `measure-intent-owner-value-efficiency` | none selected | none yet |
+| Contribution reach: See the metric's record and cascading conditionals. | `measure-contribution-reach` | none selected | none yet |
+| Coherence accuracy: See the metric's record and cascading conditionals. | `measure-solution-coherence` | none selected | none yet |
 
 ### Implementations
 

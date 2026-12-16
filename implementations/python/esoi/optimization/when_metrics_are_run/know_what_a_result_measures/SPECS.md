@@ -116,7 +116,7 @@
 - [ideal-stale-only-when-measured-changed](#ideal-stale-only-when-measured-changed) (Current evidence)
 
 **Metric ids**:
-- [metric-staleness-precision](#metric-staleness-precision) (Currency accuracy)
+- [metric-staleness-precision](#metric-staleness-precision)
 
 **Interface name**: stale_results
 
@@ -127,7 +127,7 @@
 
 **Selected**: [import_closure](#know-what-a-result-measuresimport_closure) (Changes within what is truly used)
 
-**Authoritative metric id**: [metric-staleness-precision](#metric-staleness-precision) (Currency accuracy)
+**Authoritative metric id**: [metric-staleness-precision](#metric-staleness-precision)
 
 **Delegates to**:
 - [when-metrics-are-run](../SPECS.md#when-metrics-are-run) (Measurement policy)
@@ -136,7 +136,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-staleness-precision
+
+<!-- esoi-base: name=20ab5dc4 description=bb3ec7e2 purpose=46c1069f approach=256dd452 measures_of_success=e7d0c1f5 milestones=627dbffa limitations=2fcf445a application_question=679ae84d milestones_sentence=0e4698d0 -->
+
+> No implementation is selected yet.
+
+**Name**: Currency accuracy
+
+**Description**: Carries out metric-staleness-precision for know-what-a-result-measures.
+
+**Purpose**: Ensures no result is relied on after what it measured changed, and that as few results as possible are measured again when it did not.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-staleness-precision is recorded for every implementation of know-what-a-result-measures.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-staleness-precision is carried out and its result recorded.
+
+**Limitations**: It weighs a result wrongly kept the same as one wrongly given up; the greater harm of the first is carried only by the pass conditions. Cases written by hand show what each way of judging can and cannot notice, not how often real changes fall in each case. What a result truly measured is itself a person's judgement for each such case. A change in circumstances outside the implementation, such as a service it relies on, is seen only where it is declared.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -205,15 +233,9 @@
 
 ### metric-staleness-precision
 
-<!-- esoi-base: name=20ab5dc4 purpose=46c1069f record=79609e6c limitations=2fcf445a cascading_conditionals=d719c095 expiration=bbc00856 solution_ids=46599b51 command=dfa0e5d8 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=3e0d9178 cascading_conditionals_pass=830f03d1 cascading_conditionals_when=ea783c0b -->
-
-**Name**: Currency accuracy
-
-**Purpose**: Ensures no result is relied on after what it measured changed, and that as few results as possible are measured again when it did not.
+<!-- esoi-base: record=79609e6c cascading_conditionals=d719c095 expiration=bbc00856 solution_ids=46599b51 measuring_solution_ids=bdcc6ed3 command=dfa0e5d8 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=3e0d9178 cascading_conditionals_pass=830f03d1 cascading_conditionals_when=ea783c0b -->
 
 **Record**: The share of results judged rightly, over all results evaluated across a set of changes: a result is judged rightly when it is kept as current and nothing it measured changed, or reported as overtaken and something did.
-
-**Limitations**: It weighs a result wrongly kept the same as one wrongly given up; the greater harm of the first is carried only by the pass conditions. Cases written by hand show what each way of judging can and cannot notice, not how often real changes fall in each case. What a result truly measured is itself a person's judgement for each such case. A change in circumstances outside the implementation, such as a service it relies on, is seen only where it is declared.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -241,10 +263,13 @@
 **Solution ids**:
 - [know-what-a-result-measures](#know-what-a-result-measures) (Result freshness)
 
+**Measuring solution ids**:
+- [measure-staleness-precision](#measure-staleness-precision) (Currency accuracy)
+
 **Command**: esoi run staleness_precision --impl repo_wide; esoi run staleness_precision --impl component_paths; esoi run staleness_precision --impl import_closure
 
 **Parent metric ids**:
-- [metric-intent-owner-value-efficiency](../../../SPECS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [metric-intent-owner-value-efficiency](../../../SPECS.md#metric-intent-owner-value-efficiency)
 
 **Run policy ids**:
 - [when-metrics-are-run](../SPECS.md#when-metrics-are-run) (Measurement policy)

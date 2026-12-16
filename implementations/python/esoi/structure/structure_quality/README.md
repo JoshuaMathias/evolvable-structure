@@ -1,18 +1,18 @@
-# Division quality
+# structure_quality
 
-**Purpose:** Show those who shape a structure how well it divides its work, and where to improve it next.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Division quality
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > structure_quality
 
 Part of [ESOI library's structure tools](../README.md)
 
 ## Division quality (`structure-quality`)
 
+Show those who shape a structure how well it divides its work, and where to improve it next.
+
 - Out of scope: Whether any one part does its work correctly, and whether a solution's purpose is worth having. It's also not a rule that stops a change: the number informs those who decide.
 - Delegates to: structure-check
 - Entry call: `esoi.run("structure-quality", 'docs')`
 - Selected implementation: Balanced read-only scorer (`balanced_static`)
-- Metric: Division quality agreement, Metric fit
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/structure/structure_check/rules/structure_quality_rules.py`](../structure_check/rules/structure_quality_rules.py), [`implementations/python/esoi/structure/structure_quality/adopted.py`](adopted.py), [`implementations/python/esoi/structure/structure_quality/assess.py`](assess.py), [`implementations/python/esoi/structure/structure_quality/balance.py`](balance.py), [`implementations/python/esoi/structure/structure_quality/behavior.py`](behavior.py), [`implementations/python/esoi/structure/structure_quality/cochange.py`](cochange.py), [`implementations/python/esoi/structure/structure_quality/compare.py`](compare.py), [`implementations/python/esoi/structure/structure_quality/complexity.py`](complexity.py) and 24 more
 
 ### Top implementations of Division quality
@@ -24,6 +24,14 @@ Part of [ESOI library's structure tools](../README.md)
 
 **How it is scored:** Division quality agreement. Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Division quality agreement (`measure-structure-quality-agreement`)
+
+Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

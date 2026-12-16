@@ -96,7 +96,7 @@
 - [ideal-best-available-implementation](../SPECS.md#ideal-best-available-implementation) (Realized improvement)
 
 **Metric ids**:
-- [metric-promotion-correctness](#metric-promotion-correctness) (Promotion soundness)
+- [metric-promotion-correctness](#metric-promotion-correctness)
 
 **Interface name**: WinnerPromoting
 
@@ -105,7 +105,7 @@
 
 **Selected**: [margin-promotion](#promote-the-winnermargin-promotion) (Promotion written into the specification)
 
-**Authoritative metric id**: [metric-promotion-correctness](#metric-promotion-correctness) (Promotion soundness)
+**Authoritative metric id**: [metric-promotion-correctness](#metric-promotion-correctness)
 
 **Delegates to**:
 - [leaderboard](../leaderboard/SPECS.md#leaderboard) (Cascading comparison)
@@ -115,7 +115,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-promotion-correctness
+
+<!-- esoi-base: name=f747e31b description=84364c3b purpose=a9544abe approach=256dd452 measures_of_success=3aaaec3d milestones=627dbffa limitations=79d53a26 application_question=679ae84d milestones_sentence=9e58af84 -->
+
+> No implementation is selected yet.
+
+**Name**: Promotion soundness
+
+**Description**: Carries out metric-promotion-correctness for promote-the-winner.
+
+**Purpose**: Ensures each solution's selection is the implementation its metric determines best, so those who depend on it benefit by default, and that no selection changes on evidence that does not warrant it.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-promotion-correctness is recorded for every implementation of promote-the-winner.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-promotion-correctness is carried out and its result recorded.
+
+**Limitations**: It sees whether a change followed the evidence, not whether the evidence deserved to be followed: a metric that misrepresents the intent owner is promoted just as soundly. A case made for the metric has a right outcome by construction. How long a change left for a person waits is not seen.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -150,15 +178,9 @@
 
 ### metric-promotion-correctness
 
-<!-- esoi-base: name=f747e31b purpose=a9544abe record=b3152198 limitations=79d53a26 cascading_conditionals=aeb07f84 expiration=4a09166a solution_ids=541c80e4 command=2c6beaf0 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=71186292 cascading_conditionals_pass=c26efde6 cascading_conditionals_when=6b6f39ab -->
-
-**Name**: Promotion soundness
-
-**Purpose**: Ensures each solution's selection is the implementation its metric determines best, so those who depend on it benefit by default, and that no selection changes on evidence that does not warrant it.
+<!-- esoi-base: record=b3152198 cascading_conditionals=aeb07f84 expiration=4a09166a solution_ids=541c80e4 measuring_solution_ids=dbb68f9d command=2c6beaf0 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=71186292 cascading_conditionals_pass=c26efde6 cascading_conditionals_when=6b6f39ab -->
 
 **Record**: The share of occasions on which the selection ends as it should, over all occasions evaluated: an occasion is a moment when a determination could change a solution's selection, and the selection ends as it should when it is changed to the implementation determined best where the evidence is current and comparable and the change is permitted, prepared for a person where approval is required, and left as it was otherwise.
-
-**Limitations**: It sees whether a change followed the evidence, not whether the evidence deserved to be followed: a metric that misrepresents the intent owner is promoted just as soundly. A case made for the metric has a right outcome by construction. How long a change left for a person waits is not seen.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -186,10 +208,13 @@
 **Solution ids**:
 - [promote-the-winner](#promote-the-winner) (Automatic promotion)
 
+**Measuring solution ids**:
+- [measure-promotion-correctness](#measure-promotion-correctness) (Promotion soundness)
+
 **Command**: esoi run promote_the_winner --impl live_promote
 
 **Parent metric ids**:
-- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency)
 
 **Run policy ids**:
 - [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

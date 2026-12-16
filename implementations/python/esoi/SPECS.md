@@ -549,7 +549,7 @@
   - **Limitations**: Whether what was learned under one intent is applied under another, and how far the ideals that rest on the foundation are then reached, are outside the measurement, which observes one establishment at a time.
 
 **Metric ids**:
-- [metric-adoption-effort](#metric-adoption-effort) (Application effort)
+- [metric-adoption-effort](#metric-adoption-effort)
   - **Limitations**: It follows one later change, so starting over that a second or later change would require is not measured.
 
 **Interface name**: ApplyingEsoi
@@ -560,7 +560,7 @@
 
 **Selected**: [through-the-four-containers](#apply-esoithrough-the-four-containers) (ESOI library applied to every part)
 
-**Authoritative metric id**: [metric-adoption-effort](#metric-adoption-effort) (Application effort)
+**Authoritative metric id**: [metric-adoption-effort](#metric-adoption-effort)
 
 **Delegates to**:
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
@@ -570,7 +570,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
 
 ### esoi-understanding
 
@@ -631,9 +631,9 @@
   - **Limitations**: Whether existing solutions are leveraged is seen only in the decisions that turn on it, of which each evaluated task includes at least one.
 
 **Metric ids**:
-- [metric-intent-fidelity](#metric-intent-fidelity) (Intent fidelity)
+- [metric-intent-fidelity](#metric-intent-fidelity)
   - **Limitations**: Whether fidelity rises through the intent owner's corrections is seen only where a mismatch is corrected and re-evaluated in tier 5, and whether each reader is given only what is relevant is seen only through the attention spent.
-- [metric-solution-coherence](#metric-solution-coherence) (Coherence accuracy)
+- [metric-solution-coherence](#metric-solution-coherence)
   - **Limitations**: It measures one field of an intent specification, whether an intent's solutions are explained as they truly connect; whether delegates then act as the owner would is measured by Intent fidelity.
 
 **Interface name**: Understanding
@@ -643,7 +643,7 @@
 
 **Selected**: [understanding](understanding/SPECS.md#understanding) (ESOI library's understanding tools)
 
-**Authoritative metric id**: [metric-intent-fidelity](#metric-intent-fidelity) (Intent fidelity)
+**Authoritative metric id**: [metric-intent-fidelity](#metric-intent-fidelity)
 
 **Delegates to**:
 - [esoi-structure](#esoi-structure) (Evolvable structure)
@@ -654,7 +654,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parameters**: text` to fill one): Parameters, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parameters, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-structure
 
@@ -715,7 +715,7 @@
   - **Limitations**: Evolvability sees that the next improvement is clear without further instruction; whether it is then made without human input is seen only where real changes are followed, in tier 5 and the final tier.
 
 **Metric ids**:
-- [metric-evolvability](#metric-evolvability) (Evolvability)
+- [metric-evolvability](#metric-evolvability)
   - **Limitations**: Whether everything implemented falls under a solution is seen only by the form tier, and whether the next highest priority improvement is clear is seen only from tier 3 on.
 
 **Interface name**: Structuring
@@ -725,7 +725,7 @@
 
 **Selected**: [structure](structure/SPECS.md#structure) (ESOI library's structure tools)
 
-**Authoritative metric id**: [metric-evolvability](#metric-evolvability) (Evolvability)
+**Authoritative metric id**: [metric-evolvability](#metric-evolvability)
 
 **Delegates to**:
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
@@ -736,7 +736,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-optimization
 
@@ -795,7 +795,7 @@
 - [ideal-self-evolving-structure](#ideal-self-evolving-structure) (Self-sustaining progress)
 
 **Metric ids**:
-- [metric-intent-owner-value-efficiency](#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [metric-intent-owner-value-efficiency](#metric-intent-owner-value-efficiency)
 
 **Interface name**: Optimizing
 
@@ -804,7 +804,7 @@
 
 **Selected**: [optimization](optimization/SPECS.md#optimization) (ESOI library's optimization tools)
 
-**Authoritative metric id**: [metric-intent-owner-value-efficiency](#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
+**Authoritative metric id**: [metric-intent-owner-value-efficiency](#metric-intent-owner-value-efficiency)
 
 **Delegates to [human]**:
 - [esoi-structure](#esoi-structure) (Evolvable structure)
@@ -815,7 +815,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Usage notes**: text` to fill one): Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ### esoi-runtime
 
@@ -875,7 +875,7 @@
   - **Limitations**: How much each dependent gains is outside the measurement, which counts whom an improvement reaches.
 
 **Metric ids**:
-- [metric-contribution-reach](#metric-contribution-reach) (Contribution reach)
+- [metric-contribution-reach](#metric-contribution-reach)
   - **Limitations**: Whether each context is served what is best for it is seen only where the systems evaluated have contexts whose best implementations differ.
 
 **Interface name**: RuntimeServing
@@ -885,7 +885,7 @@
 
 **Selected**: [runtime](runtime/SPECS.md#runtime) (ESOI library's operation tools)
 
-**Authoritative metric id**: [metric-contribution-reach](#metric-contribution-reach) (Contribution reach)
+**Authoritative metric id**: [metric-contribution-reach](#metric-contribution-reach)
 
 **Delegates to**:
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
@@ -895,7 +895,175 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-adoption-effort
+
+<!-- esoi-base: name=1877c210 description=2ccaeeac purpose=35274c02 approach=256dd452 measures_of_success=164c485f milestones=627dbffa limitations=abb2246e application_question=679ae84d milestones_sentence=838c5c75 -->
+
+> No implementation is selected yet.
+
+**Name**: Application effort
+
+**Description**: Carries out metric-adoption-effort for apply-esoi.
+
+**Purpose**: Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-adoption-effort is recorded for every implementation of apply-esoi.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-adoption-effort is carried out and its result recorded.
+
+**Limitations**: It follows one later change, so what an intent gains or loses over many changes is not seen. Each of the four statements is judged as holding or not, so an intent that barely satisfies one counts the same as an intent that satisfies it well. A simulated owner meets different obstacles than a person. Time and attention are estimates wherever they are not observed directly, and least certain where a person estimates an alternative they did not attempt.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+
+### measure-intent-fidelity
+
+<!-- esoi-base: name=370e8a11 description=92002ea8 purpose=0f62621b approach=256dd452 measures_of_success=7da6057f milestones=627dbffa limitations=e06d34a4 application_question=679ae84d milestones_sentence=00e2d3e2 -->
+
+> No implementation is selected yet.
+
+**Name**: Intent fidelity
+
+**Description**: Carries out metric-intent-fidelity for esoi-understanding.
+
+**Purpose**: Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-intent-fidelity is recorded for every implementation of esoi-understanding.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-intent-fidelity is carried out and its result recorded.
+
+**Limitations**: Fidelity is seen only in the decisions sampled, so a misunderstanding that would show in another situation is not seen. Dividing by attention can reward a specification too thin to cover what was not sampled. A simulated owner or delegate understands differently from a person. The owner judges each match, so the metric inherits what the owner notices.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+
+### measure-evolvability
+
+<!-- esoi-base: name=f0a9cac1 description=28e9ccb4 purpose=6740f3b1 approach=256dd452 measures_of_success=142af9e4 milestones=627dbffa limitations=25236b94 application_question=679ae84d milestones_sentence=645c1e40 -->
+
+> No implementation is selected yet.
+
+**Name**: Evolvability
+
+**Description**: Carries out metric-evolvability for esoi-structure.
+
+**Purpose**: Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-evolvability is recorded for every implementation of esoi-structure.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-evolvability is carried out and its result recorded.
+
+**Limitations**: A change that was simulated or chosen for evaluation may be easier or harder than those an intent truly meets. Benefit retained is an estimate, so the metric inherits the judgement of whoever estimates it. A change that should have happened and did not is not seen.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+
+### measure-intent-owner-value-efficiency
+
+<!-- esoi-base: name=69ceda95 description=ccca9d5d purpose=61c380c0 approach=256dd452 measures_of_success=e4dc4c2a milestones=627dbffa limitations=9d2e39f1 application_question=679ae84d milestones_sentence=c7cc8a91 -->
+
+> No implementation is selected yet.
+
+**Name [human]**: Intent owner value efficiency
+
+**Description**: Carries out metric-intent-owner-value-efficiency for esoi-optimization.
+
+**Purpose [human]**: Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-intent-owner-value-efficiency is recorded for every implementation of esoi-optimization.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-intent-owner-value-efficiency is carried out and its result recorded.
+
+**Limitations [human]**: Value and contribution are estimates, so the metric inherits the judgement of whoever estimates them. A simulated owner contributes differently from a person. Value that arrives after the measured period is not seen.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+
+### measure-contribution-reach
+
+<!-- esoi-base: name=8efa3162 description=1353a709 purpose=1c8f657b approach=256dd452 measures_of_success=baa57190 milestones=627dbffa limitations=ad6743a4 application_question=679ae84d milestones_sentence=e723c2d5 -->
+
+> No implementation is selected yet.
+
+**Name**: Contribution reach
+
+**Description**: Carries out metric-contribution-reach for esoi-runtime.
+
+**Purpose**: Ensures an improvement to a solution benefits all who depend on it, without them changing.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-contribution-reach is recorded for every implementation of esoi-runtime.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-contribution-reach is carried out and its result recorded.
+
+**Limitations**: It counts whom an improvement reaches, not how much each gains. A dependent the improvement could not have helped counts as not reached, which understates reach. A dependent that is not known cannot be counted. A simulated system has fewer and simpler dependents than one in real operation.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+
+### measure-solution-coherence
+
+<!-- esoi-base: name=03a8c13d description=34052f3a purpose=7227f69e approach=256dd452 measures_of_success=bfdee1be milestones=627dbffa limitations=8dbd2643 application_question=679ae84d milestones_sentence=565d1668 -->
+
+> No implementation is selected yet.
+
+**Name**: Coherence accuracy
+
+**Description**: Carries out metric-solution-coherence for esoi-understanding.
+
+**Purpose**: Ensures a reader of an intent is told how its solutions truly connect, with every real connection stated and none invented.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-solution-coherence is recorded for every implementation of esoi-understanding.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-solution-coherence is carried out and its result recorded.
+
+**Limitations**: A connection exists for it only where a selected implementation declares that it uses another solution, so a flow that is real and undeclared is not seen. A paragraph can state every connection and still not read as one line of thought toward the vision statement; only a rating of that field on Specification quality sees that.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -955,15 +1123,9 @@
 
 ### metric-adoption-effort
 
-<!-- esoi-base: name=1877c210 purpose=35274c02 record=4e65096f limitations=abb2246e cascading_conditionals=23f25ecd expiration=32788479 solution_ids=f368998a cascading_conditionals_instruction=d9cc0fc6 cascading_conditionals_rating=b2a231ec cascading_conditionals_pass=e818a402 cascading_conditionals_when=08262f7f -->
-
-**Name**: Application effort
-
-**Purpose**: Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+<!-- esoi-base: record=4e65096f cascading_conditionals=23f25ecd expiration=32788479 solution_ids=f368998a measuring_solution_ids=8e9649c6 cascading_conditionals_instruction=d9cc0fc6 cascading_conditionals_rating=b2a231ec cascading_conditionals_pass=e818a402 cascading_conditionals_when=08262f7f -->
 
 **Record**: The time and attention an intent owner spends from first stating an intent until ESOI is its root structure and one later change of the intent is carried through, divided by what the same owner spends to bring the same intent to the same state and through the same change with the best available baseline framework, averaged over all intent owners evaluated (below 1 is better). ESOI is the root structure of an intent when four statements hold: The intent is specified so that others can begin to carry it out. Everything built toward it falls under one of its solutions. Each solution has an authoritative metric and a selected implementation. Those who depend on a solution use that selection.
-
-**Limitations**: It follows one later change, so what an intent gains or loses over many changes is not seen. Each of the four statements is judged as holding or not, so an intent that barely satisfies one counts the same as an intent that satisfies it well. A simulated owner meets different obstacles than a person. Time and attention are estimates wherever they are not observed directly, and least certain where a person estimates an alternative they did not attempt.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -1000,21 +1162,18 @@
 - [apply-esoi](#apply-esoi) (Framework application)
 - [the-standard](understanding/the_standard/SPECS.md#the-standard) (Framework guidance)
 
+**Measuring solution ids**:
+- [measure-adoption-effort](#measure-adoption-effort) (Application effort)
+
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
 > Not filled in (add a line such as `**Command**: text` to fill one): Command, Parent metric ids, Run policy ids.
 
 ### metric-intent-fidelity
 
-<!-- esoi-base: name=370e8a11 purpose=0f62621b record=90cde0eb limitations=e06d34a4 cascading_conditionals=73be1e1d expiration=066e22ec solution_ids=34704295 parent_metric_ids=954550da cascading_conditionals_instruction=74c5ca5c cascading_conditionals_rating=9574cbf5 cascading_conditionals_pass=637c230b cascading_conditionals_when=27b37b3a -->
-
-**Name**: Intent fidelity
-
-**Purpose**: Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+<!-- esoi-base: record=90cde0eb cascading_conditionals=73be1e1d expiration=066e22ec solution_ids=34704295 measuring_solution_ids=41a3f478 parent_metric_ids=954550da cascading_conditionals_instruction=74c5ca5c cascading_conditionals_rating=9574cbf5 cascading_conditionals_pass=637c230b cascading_conditionals_when=27b37b3a -->
 
 **Record**: The average rate at which delegates' decisions match the intent owner's, divided by the normalized attention the owner and delegates spent to reach understanding, over all intents evaluated.
-
-**Limitations**: Fidelity is seen only in the decisions sampled, so a misunderstanding that would show in another situation is not seen. Dividing by attention can reward a specification too thin to cover what was not sampled. A simulated owner or delegate understands differently from a person. The owner judges each match, so the metric inherits what the owner notices.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -1047,8 +1206,11 @@
 **Solution ids**:
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
 
+**Measuring solution ids**:
+- [measure-intent-fidelity](#measure-intent-fidelity) (Intent fidelity)
+
 **Parent metric ids**:
-- [metric-adoption-effort](#metric-adoption-effort) (Application effort)
+- [metric-adoption-effort](#metric-adoption-effort)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -1056,15 +1218,9 @@
 
 ### metric-evolvability
 
-<!-- esoi-base: name=f0a9cac1 purpose=6740f3b1 record=1b3b1bc6 limitations=25236b94 cascading_conditionals=4de74584 expiration=746bfcf6 solution_ids=acaf75fc parent_metric_ids=954550da cascading_conditionals_instruction=b62a4373 cascading_conditionals_rating=b30b1fe9 cascading_conditionals_pass=8e92e21c cascading_conditionals_when=1573f1c7 -->
-
-**Name**: Evolvability
-
-**Purpose**: Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+<!-- esoi-base: record=1b3b1bc6 cascading_conditionals=4de74584 expiration=746bfcf6 solution_ids=acaf75fc measuring_solution_ids=276845af parent_metric_ids=954550da cascading_conditionals_instruction=b62a4373 cascading_conditionals_rating=b30b1fe9 cascading_conditionals_pass=8e92e21c cascading_conditionals_when=1573f1c7 -->
 
 **Record**: The average share of prior benefit retained through a change of intent, divided by the normalized human input the change required, over all changes evaluated.
-
-**Limitations**: A change that was simulated or chosen for evaluation may be easier or harder than those an intent truly meets. Benefit retained is an estimate, so the metric inherits the judgement of whoever estimates it. A change that should have happened and did not is not seen.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -1097,8 +1253,11 @@
 **Solution ids**:
 - [esoi-structure](#esoi-structure) (Evolvable structure)
 
+**Measuring solution ids**:
+- [measure-evolvability](#measure-evolvability) (Evolvability)
+
 **Parent metric ids**:
-- [metric-adoption-effort](#metric-adoption-effort) (Application effort)
+- [metric-adoption-effort](#metric-adoption-effort)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -1106,15 +1265,9 @@
 
 ### metric-intent-owner-value-efficiency
 
-<!-- esoi-base: name=69ceda95 purpose=61c380c0 record=fc993df2 limitations=9d2e39f1 cascading_conditionals=23f25ecd expiration=702e376a solution_ids=2d995142 parent_metric_ids=954550da cascading_conditionals_instruction=d6de6e82 cascading_conditionals_rating=0e6b8af6 cascading_conditionals_pass=a9549e45 cascading_conditionals_when=be32b227 -->
-
-**Name [human]**: Intent owner value efficiency
-
-**Purpose [human]**: Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+<!-- esoi-base: record=fc993df2 cascading_conditionals=23f25ecd expiration=702e376a solution_ids=2d995142 measuring_solution_ids=49ce2692 parent_metric_ids=954550da cascading_conditionals_instruction=d6de6e82 cascading_conditionals_rating=0e6b8af6 cascading_conditionals_pass=a9549e45 cascading_conditionals_when=be32b227 -->
 
 **Record [human]**: The average normalized increase in intent fulfilment divided by the normalized resources spent by the intent owner, over all intent owners evaluated (each intent owner represented as average of multiple intents where applicable).
-
-**Limitations [human]**: Value and contribution are estimates, so the metric inherits the judgement of whoever estimates them. A simulated owner contributes differently from a person. Value that arrives after the measured period is not seen.
 
 **Cascading conditionals [human]**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -1150,8 +1303,11 @@
 **Solution ids**:
 - [esoi-optimization](#esoi-optimization) (Pragmatic optimization)
 
+**Measuring solution ids**:
+- [measure-intent-owner-value-efficiency](#measure-intent-owner-value-efficiency) (Intent owner value efficiency)
+
 **Parent metric ids**:
-- [metric-adoption-effort](#metric-adoption-effort) (Application effort)
+- [metric-adoption-effort](#metric-adoption-effort)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -1159,15 +1315,9 @@
 
 ### metric-contribution-reach
 
-<!-- esoi-base: name=8efa3162 purpose=1c8f657b record=f2c829f2 limitations=ad6743a4 cascading_conditionals=7f729d0b expiration=4fc6fcec solution_ids=677e08c5 parent_metric_ids=954550da cascading_conditionals_instruction=1bc9de6c cascading_conditionals_rating=31dc5a7c cascading_conditionals_pass=5f0b8147 cascading_conditionals_when=72922c40 -->
-
-**Name**: Contribution reach
-
-**Purpose**: Ensures an improvement to a solution benefits all who depend on it, without them changing.
+<!-- esoi-base: record=f2c829f2 cascading_conditionals=7f729d0b expiration=4fc6fcec solution_ids=677e08c5 measuring_solution_ids=63f816a1 parent_metric_ids=954550da cascading_conditionals_instruction=1bc9de6c cascading_conditionals_rating=31dc5a7c cascading_conditionals_pass=5f0b8147 cascading_conditionals_when=72922c40 -->
 
 **Record**: The share of a solution's known dependents that benefit from an improvement to it without changing themselves, minus the share that fail because of it, averaged over all improvements evaluated.
-
-**Limitations**: It counts whom an improvement reaches, not how much each gains. A dependent the improvement could not have helped counts as not reached, which understates reach. A dependent that is not known cannot be counted. A simulated system has fewer and simpler dependents than one in real operation.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -1200,8 +1350,11 @@
 **Solution ids**:
 - [esoi-runtime](#esoi-runtime) (Adaptable operation)
 
+**Measuring solution ids**:
+- [measure-contribution-reach](#measure-contribution-reach) (Contribution reach)
+
 **Parent metric ids**:
-- [metric-adoption-effort](#metric-adoption-effort) (Application effort)
+- [metric-adoption-effort](#metric-adoption-effort)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -1209,15 +1362,9 @@
 
 ### metric-solution-coherence
 
-<!-- esoi-base: name=03a8c13d purpose=7227f69e record=a2354019 limitations=8dbd2643 cascading_conditionals=33780c5d expiration=aba6bcd9 solution_ids=34704295 command=3c4131ac parent_metric_ids=14f44a54 cascading_conditionals_instruction=6bd50301 cascading_conditionals_pass=db0094c2 cascading_conditionals_when=6c7a24d3 -->
-
-**Name**: Coherence accuracy
-
-**Purpose**: Ensures a reader of an intent is told how its solutions truly connect, with every real connection stated and none invented.
+<!-- esoi-base: record=a2354019 cascading_conditionals=33780c5d expiration=aba6bcd9 solution_ids=34704295 measuring_solution_ids=2bf955ff command=3c4131ac parent_metric_ids=14f44a54 cascading_conditionals_instruction=6bd50301 cascading_conditionals_pass=db0094c2 cascading_conditionals_when=6c7a24d3 -->
 
 **Record**: The share of intents whose solution coherence and solution diagram state every connection their solutions declare, and no connection they do not.
-
-**Limitations**: A connection exists for it only where a selected implementation declares that it uses another solution, so a flow that is real and undeclared is not seen. A paragraph can state every connection and still not read as one line of thought toward the vision statement; only a rating of that field on Specification quality sees that.
 
 **Cascading conditionals**:
 - stated [sample=full | real=no | gate=all-pass | tier=final]
@@ -1230,10 +1377,13 @@
 **Solution ids**:
 - [esoi-understanding](#esoi-understanding) (Pragmatic understanding)
 
+**Measuring solution ids**:
+- [measure-solution-coherence](#measure-solution-coherence) (Coherence accuracy)
+
 **Command**: python3 -m esoi.structure.structure_check.coherence --gate
 
 **Parent metric ids**:
-- [metric-intent-fidelity](#metric-intent-fidelity) (Intent fidelity)
+- [metric-intent-fidelity](#metric-intent-fidelity)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

@@ -1,18 +1,18 @@
-# Readable specifications
+# readable_specs
 
-**Purpose:** Display an intent specification for people to understand at a glance.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Readable specifications
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > readable_specs
 
 Part of [ESOI library's understanding tools](../README.md)
 
 ## Readable specifications (`readable-specs`)
 
+Display an intent specification for people to understand at a glance.
+
 - Out of scope: Holding the specifications; a page is a view, and the source of truth stays where tools read it. It's also not where a specification is corrected, nor a person's own account of the intent, which is kept apart from the generated pages and left as written.
 - Delegates to: intent-registry, review-tracker, specification-correction
 - Entry call: `esoi.run("readable-specs", '.')`
 - Selected implementation: At a glance, full specification below (`at_a_glance`)
-- Metric: Understanding at a glance, Page fidelity
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/structure/structure_check/check.py`](../../structure/structure_check/check.py), [`implementations/python/esoi/structure/structure_check/coherence.py`](../../structure/structure_check/coherence.py), [`implementations/python/esoi/structure/structure_check/coherence_code_evidence.py`](../../structure/structure_check/coherence_code_evidence.py), [`implementations/python/esoi/structure/structure_check/coherence_diagram.py`](../../structure/structure_check/coherence_diagram.py), [`implementations/python/esoi/structure/structure_check/coherence_paragraph.py`](../../structure/structure_check/coherence_paragraph.py), [`implementations/python/esoi/structure/structure_check/coherence_specs.py`](../../structure/structure_check/coherence_specs.py), [`implementations/python/esoi/structure/structure_check/ratchet.py`](../../structure/structure_check/ratchet.py), [`implementations/python/esoi/structure/structure_check/rules/entry_rules.py`](../../structure/structure_check/rules/entry_rules.py) and 51 more
 
 ### Top implementations of Readable specifications
@@ -25,6 +25,22 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 **How it is scored:** Page fidelity. Ensures a generated page says exactly what its specifications say, and that a page which differs is reported.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Page fidelity (`measure-readme-fidelity`)
+
+Ensures a generated page says exactly what its specifications say, and that a page which differs is reported.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
+## Understanding at a glance (`measure-readme-glanceability`)
+
+Ensures a person who opens an intent understands at a glance what it is, how its solutions fit together and where to go next.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

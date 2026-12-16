@@ -112,8 +112,8 @@
 - [ideal-glanceable-intent](#ideal-glanceable-intent) (Glanceable intent)
 
 **Metric ids**:
-- [metric-readme-glanceability](#metric-readme-glanceability) (Understanding at a glance)
-- [metric-readme-fidelity](#metric-readme-fidelity) (Page fidelity)
+- [metric-readme-glanceability](#metric-readme-glanceability)
+- [metric-readme-fidelity](#metric-readme-fidelity)
 
 **Interface name**: ReadableSpecs
 
@@ -124,7 +124,7 @@
 
 **Selected**: [at_a_glance](#readable-specsat_a_glance) (At a glance, full specification below)
 
-**Authoritative metric id**: [metric-readme-glanceability](#metric-readme-glanceability) (Understanding at a glance)
+**Authoritative metric id**: [metric-readme-glanceability](#metric-readme-glanceability)
 
 **Delegates to**:
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
@@ -135,7 +135,63 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-readme-fidelity
+
+<!-- esoi-base: name=d05da26d description=2d7d0bbe purpose=8c09e826 approach=256dd452 measures_of_success=0d35a6a4 milestones=627dbffa limitations=a4099e10 application_question=679ae84d milestones_sentence=51d80db2 -->
+
+> No implementation is selected yet.
+
+**Name**: Page fidelity
+
+**Description**: Carries out metric-readme-fidelity for readable-specs.
+
+**Purpose**: Ensures a generated page says exactly what its specifications say, and that a page which differs is reported.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-readme-fidelity is recorded for every implementation of readable-specs.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-readme-fidelity is carried out and its result recorded.
+
+**Limitations**: It sees that a page matches its specifications, not that either is right or readable.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+
+### measure-readme-glanceability
+
+<!-- esoi-base: name=f7d07850 description=742e501d purpose=32ac48e3 approach=256dd452 measures_of_success=23d41c35 milestones=627dbffa limitations=59a92e13 application_question=679ae84d milestones_sentence=45eef5f3 -->
+
+> No implementation is selected yet.
+
+**Name**: Understanding at a glance
+
+**Description**: Carries out metric-readme-glanceability for readable-specs.
+
+**Purpose**: Ensures a person who opens an intent understands at a glance what it is, how its solutions fit together and where to go next.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-readme-glanceability is recorded for every implementation of readable-specs.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-readme-glanceability is carried out and its result recorded.
+
+**Limitations**: Without a reader, it checks properties that a clear page has, which can't say whether a person finds the page clear. A simulated reader reads differently from a person. What a reader sees at first sight depends on where and how they read, which a count of lines only approximates.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -200,23 +256,20 @@
 
 ### metric-readme-fidelity
 
-<!-- esoi-base: name=d05da26d purpose=8c09e826 record=f1684551 limitations=a4099e10 solution_ids=67269c86 command=608424bf parent_metric_ids=087b8f57 run_policy_ids=a8083038 -->
-
-**Name**: Page fidelity
-
-**Purpose**: Ensures a generated page says exactly what its specifications say, and that a page which differs is reported.
+<!-- esoi-base: record=f1684551 solution_ids=67269c86 measuring_solution_ids=b1b636de command=608424bf parent_metric_ids=087b8f57 run_policy_ids=a8083038 -->
 
 **Record**: The share of cases passed: a case passes when a page equals what its specifications generate, or when a page made to differ is reported.
-
-**Limitations**: It sees that a page matches its specifications, not that either is right or readable.
 
 **Solution ids**:
 - [readable-specs](#readable-specs) (Readable specifications)
 
+**Measuring solution ids**:
+- [measure-readme-fidelity](#measure-readme-fidelity) (Page fidelity)
+
 **Command**: esoi run readable_specs --impl live_readme
 
 **Parent metric ids**:
-- [metric-check-dependability](../../structure/structure_check/SPECS.md#metric-check-dependability) (Verification time)
+- [metric-check-dependability](../../structure/structure_check/SPECS.md#metric-check-dependability)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
@@ -227,15 +280,9 @@
 
 ### metric-readme-glanceability
 
-<!-- esoi-base: name=f7d07850 purpose=32ac48e3 record=2bfbf87c limitations=59a92e13 cascading_conditionals=9b0e1a89 solution_ids=67269c86 command=088e264f parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=9ff54e42 cascading_conditionals_rating=4003109a cascading_conditionals_pass=dbccbaa4 cascading_conditionals_when=064524ee expiration=7c69d389 -->
-
-**Name**: Understanding at a glance
-
-**Purpose**: Ensures a person who opens an intent understands at a glance what it is, how its solutions fit together and where to go next.
+<!-- esoi-base: record=2bfbf87c cascading_conditionals=9b0e1a89 solution_ids=67269c86 measuring_solution_ids=5d6072b8 command=088e264f parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=9ff54e42 cascading_conditionals_rating=4003109a cascading_conditionals_pass=dbccbaa4 cascading_conditionals_when=064524ee expiration=7c69d389 -->
 
 **Record**: The average, over all intents evaluated, of how much of what an intent is, how its solutions fit together and where to go next a first-time reader gains from its page at first sight.
-
-**Limitations**: Without a reader, it checks properties that a clear page has, which can't say whether a person finds the page clear. A simulated reader reads differently from a person. What a reader sees at first sight depends on where and how they read, which a count of lines only approximates.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -263,10 +310,13 @@
 **Solution ids**:
 - [readable-specs](#readable-specs) (Readable specifications)
 
+**Measuring solution ids**:
+- [measure-readme-glanceability](#measure-readme-glanceability) (Understanding at a glance)
+
 **Command**: esoi run readme_at_a_glance --impl at_a_glance; esoi run readme_at_a_glance --impl full_page; esoi run readme_at_a_glance --impl links_page
 
 **Parent metric ids**:
-- [metric-intent-fidelity](../../SPECS.md#metric-intent-fidelity) (Intent fidelity)
+- [metric-intent-fidelity](../../SPECS.md#metric-intent-fidelity)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

@@ -1,19 +1,19 @@
-# ESOI applied to AI behaviour
+# esoi_for_ai
 
-**Purpose:** Ensure AI acts by ESOI's principles in its own work.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > ESOI applied to AI behaviour
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > esoi_for_ai
 
 Part of [ESOI library's understanding tools](../README.md)
 
 ## ESOI applied to AI behaviour (`esoi-for-ai`)
 
+Ensure AI acts by ESOI's principles in its own work.
+
 - Out of scope: The general ability of an AI; only whether it acts by the principles. It's also not the judgement of one piece of work, only of how an AI behaves across situations.
 - Delegates to: esoi-behaviour-judge
 - Entry call: `esoi.run("esoi-for-ai", '.')`
 - Selected implementation: Standing instructions (`skill-as-standing-instructions`)
-- Metric: Behaviour adherence
-- Implemented by: [`.claude-plugin/marketplace.json`](../../../../../.claude-plugin/marketplace.json), [`implementations/python/esoi/data/skill/evolvable-structure/INDEX.md`](../../data/skill/evolvable-structure/INDEX.md), [`implementations/python/esoi/data/skill/evolvable-structure/SKILL.md`](../../data/skill/evolvable-structure/SKILL.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding.md`](../../data/skill/evolvable-structure/coding.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/components.md`](../../data/skill/evolvable-structure/coding/components.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/concept_ai_quest_qar.md`](../../data/skill/evolvable-structure/coding/concept_ai_quest_qar.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/pipelines_and_experiments.md`](../../data/skill/evolvable-structure/coding/pipelines_and_experiments.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/registry_and_templates.md`](../../data/skill/evolvable-structure/coding/registry_and_templates.md) and 104 more
+- Metric: none yet
+- Implemented by: [`.claude-plugin/marketplace.json`](../../../../../.claude-plugin/marketplace.json), [`implementations/python/esoi/data/skill/evolvable-structure/INDEX.md`](../../data/skill/evolvable-structure/INDEX.md), [`implementations/python/esoi/data/skill/evolvable-structure/SKILL.md`](../../data/skill/evolvable-structure/SKILL.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding.md`](../../data/skill/evolvable-structure/coding.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/components.md`](../../data/skill/evolvable-structure/coding/components.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/concept_ai_quest_qar.md`](../../data/skill/evolvable-structure/coding/concept_ai_quest_qar.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/pipelines_and_experiments.md`](../../data/skill/evolvable-structure/coding/pipelines_and_experiments.md), [`implementations/python/esoi/data/skill/evolvable-structure/coding/registry_and_templates.md`](../../data/skill/evolvable-structure/coding/registry_and_templates.md) and 106 more
 
 ### Top implementations of ESOI applied to AI behaviour
 
@@ -27,9 +27,18 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 **How it is scored:** Behaviour adherence. Ensures an AI's work acts by ESOI's principles, in restraint as much as in action,.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## Behaviour adherence (`measure-esoi-behaviour-adherence`)
+
+Ensures an AI's work acts by ESOI's principles, in restraint as much as in action,.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
 ## One level below
 
 - [ESOI behaviour judge](esoi_behaviour_judge/README.md) (solution with implementations): Judge whether AI work acts by ESOI's principles as ESOI's author would.
+- [Judge agreement](esoi_behaviour_judge/README.md) (solution with implementations): Ensures a judge's verdicts on an AI's work agree with those ESOI's author would give.
 
 ## Diagram
 

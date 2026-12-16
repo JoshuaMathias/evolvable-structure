@@ -116,7 +116,7 @@
 - [ideal-declared-once](../../SPECS.md#ideal-declared-once) (Leveraged structure)
 
 **Metric ids**:
-- [metric-adoption-clarity](#metric-adoption-clarity) (Adoption clarity)
+- [metric-adoption-clarity](#metric-adoption-clarity)
 
 **Interface name**: LibraryAdopting
 
@@ -125,7 +125,7 @@
 
 **Selected**: [reference-column](#library-adoptionreference-column) (Reference kept on the specification)
 
-**Authoritative metric id**: [metric-adoption-clarity](#metric-adoption-clarity) (Adoption clarity)
+**Authoritative metric id**: [metric-adoption-clarity](#metric-adoption-clarity)
 
 **Delegates to**:
 - [intent-registry](../intent_registry/SPECS.md#intent-registry) (Intent registry)
@@ -137,7 +137,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Usage notes**: text` to fill one): Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-adoption-clarity
+
+<!-- esoi-base: name=cdeae860 description=340c19c7 purpose=60bfc45d approach=256dd452 measures_of_success=a1338b23 milestones=627dbffa limitations=05e017df application_question=679ae84d milestones_sentence=eb09e0e9 -->
+
+> No implementation is selected yet.
+
+**Name**: Adoption clarity
+
+**Description**: Carries out metric-adoption-clarity for library-adoption.
+
+**Purpose**: Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-adoption-clarity is recorded for every implementation of library-adoption.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-adoption-clarity is carried out and its result recorded.
+
+**Limitations**: Whether two solutions are truly the same is the intent owner's judgement, so a restatement in different words, made without a reference, is not seen. The sample intents cover the kinds of reference foreseen, not what real intents will invent. It does not see whether the library's solution suits the intent that adopts it.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -169,15 +197,9 @@
 
 ### metric-adoption-clarity
 
-<!-- esoi-base: name=cdeae860 purpose=60bfc45d record=e7f2f3a9 limitations=05e017df cascading_conditionals=a5cd9898 expiration=67d1a85c solution_ids=98c14fb8 parent_metric_ids=3845908f cascading_conditionals_instruction=fc3cd2c9 cascading_conditionals_pass=784e8ef4 cascading_conditionals_when=abd0da4c -->
-
-**Name**: Adoption clarity
-
-**Purpose**: Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.
+<!-- esoi-base: record=e7f2f3a9 cascading_conditionals=a5cd9898 expiration=67d1a85c solution_ids=98c14fb8 measuring_solution_ids=f4a9c6a9 parent_metric_ids=3845908f cascading_conditionals_instruction=fc3cd2c9 cascading_conditionals_pass=784e8ef4 cascading_conditionals_when=abd0da4c -->
 
 **Record**: The share of an intent's solutions whose kind a reader names correctly and that are not restated, averaged over all intents evaluated.
-
-**Limitations**: Whether two solutions are truly the same is the intent owner's judgement, so a restatement in different words, made without a reference, is not seen. The sample intents cover the kinds of reference foreseen, not what real intents will invent. It does not see whether the library's solution suits the intent that adopts it.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -205,8 +227,11 @@
 **Solution ids**:
 - [library-adoption](#library-adoption) (Solution adoption)
 
+**Measuring solution ids**:
+- [measure-adoption-clarity](#measure-adoption-clarity) (Adoption clarity)
+
 **Parent metric ids**:
-- [metric-evolvability](../../SPECS.md#metric-evolvability) (Evolvability)
+- [metric-evolvability](../../SPECS.md#metric-evolvability)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

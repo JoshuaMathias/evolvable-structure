@@ -1,19 +1,19 @@
-# Solution consideration
+# solution_consideration
 
-**Purpose:** Inform every judgement about a solution with what that solution has already learned.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Solution consideration
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > solution_consideration
 
 Part of [ESOI library's understanding tools](../README.md)
 
 ## Solution consideration (`solution-consideration`)
 
+Inform every judgement about a solution with what that solution has already learned.
+
 - Out of scope: Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns.
 - Delegates to: solution-relevance
 - Entry call: `esoi.run("solution-consideration", {'project': '.', 'solution_id': ''})`
 - Selected implementation: Network by closeness (`network_tiered`)
-- Metric: Consideration soundness, Metric fit
-- Implemented by: [`implementations/python/esoi/structure/structure_check/rules/consideration_rules.py`](../../structure/structure_check/rules/consideration_rules.py), [`implementations/python/esoi/understanding/solution_consideration/experiments.py`](experiments.py), [`implementations/python/esoi/understanding/solution_consideration/fan_out.py`](fan_out.py), [`implementations/python/esoi/understanding/solution_consideration/investigations.py`](investigations.py), [`implementations/python/esoi/understanding/solution_consideration/knowledge.py`](knowledge.py), [`implementations/python/esoi/understanding/solution_consideration/network_specs.py`](network_specs.py), [`implementations/python/esoi/understanding/solution_consideration/solution_prompt.py`](solution_prompt.py), [`implementations/python/evaluation/components/consideration_verdicts/__init__.py`](../../../evaluation/components/consideration_verdicts/__init__.py) and 17 more
+- Metric: none yet
+- Implemented by: [`implementations/python/esoi/structure/structure_check/rules/consideration_rules.py`](../../structure/structure_check/rules/consideration_rules.py), [`implementations/python/esoi/understanding/solution_consideration/experiments.py`](experiments.py), [`implementations/python/esoi/understanding/solution_consideration/fan_out.py`](fan_out.py), [`implementations/python/esoi/understanding/solution_consideration/investigations.py`](investigations.py), [`implementations/python/esoi/understanding/solution_consideration/knowledge.py`](knowledge.py), [`implementations/python/esoi/understanding/solution_consideration/knowledge_template.py`](knowledge_template.py), [`implementations/python/esoi/understanding/solution_consideration/network_specs.py`](network_specs.py), [`implementations/python/esoi/understanding/solution_consideration/solution_prompt.py`](solution_prompt.py) and 18 more
 
 ### Top implementations of Solution consideration
 
@@ -27,6 +27,22 @@ Part of [ESOI library's understanding tools](../README.md)
 
 **How it is scored:** Consideration soundness. Ensures a judgement about a solution is informed by what that solution has specified, measured and learned, most of all where the deciding fact is held nowhere else.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Consideration soundness (`measure-solution-consideration`)
+
+Ensures a judgement about a solution is informed by what that solution has specified, measured and learned, most of all where the deciding fact is held nowhere else.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
+## Metric fit (`measure-solution-consideration-fit`)
+
+Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

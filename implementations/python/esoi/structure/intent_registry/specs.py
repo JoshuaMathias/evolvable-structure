@@ -119,7 +119,10 @@ TECHNICAL_COLUMNS = {
     "implementations.csv": {"sub_intent", "selected",   # selected: the legacy overall network flags its chosen way
                             "archived",   # ARCHIVED_COLUMN: a date and reason; the implementation is no longer under consideration
                             "baseline"},   # BASELINE_COLUMN: a reason; a workaround kept to measure against, never the solution's approach
-    "metrics.csv": {"command",   # measures_metric_ids (a metric's metric, the skill's principle 4) is a link, so it needs no listing
+    "metrics.csv": {"command",
+                    "parameters",   # the metric's answers to its measuring solutions' application questions (measuring.py)
+                    "name", "purpose", "limitations",   # legacy: now the measuring solution's fields; still read until `esoi migrate metrics` moves them (advisory S68)
+                    # measures_metric_ids (a metric's metric, the skill's principle 4) is a link, so it needs no listing
                     "rescore_ignores",   # file globs whose changes never require rescoring the metric's results (code_changed.RESCORE_COLUMN)
                     "cascading_conditionals_instruction", "cascading_conditionals_rating", "cascading_conditionals_pass",
                     "cascading_conditionals_when"},   # a stage's text fields, one JSON cell per field keyed by stage name (edges.py, cascade_stages.TEXT_FIELDS)
@@ -354,6 +357,7 @@ class SpecSet:
     adopted: Set[str]
     index: Dict[str, Dict[str, Dict[str, str]]] = field(default_factory=dict)
     specified: Set[str] = field(default_factory=set)
+    measuring: Set[str] = field(default_factory=set)   # solutions that carry out a metric (``measuring_solution_ids``): tied to the metric's solution, so they need no problem, ideal or metric of their own
     bad: List[str] = field(default_factory=list)
 
     def skipped(self, entity: str, row: Dict[str, str]) -> bool:
@@ -484,7 +488,7 @@ def check_own_intent(rs: SpecSet, sid: str, row: Dict[str, str], problem_ids: Li
 
 def check_solution_has(rs: SpecSet, sid: str, row: Dict[str, str]) -> None:
     """R3 for a solution that addresses no problem (or none of its own intent), has no ideal or no metric; an adopted solution inherits these."""
-    if sid in rs.adopted:   # the library says what the solution is for
+    if sid in rs.adopted or sid in rs.measuring:   # the library says what an adopted solution is for; "a metric is a specification that's tied to a particular solution", and so is the solution that carries it out
         return
     problem_ids = ids(row.get("problem_ids", ""))
     if not (problem_ids or ids(row.get("parent_problem_ids", ""))):
@@ -576,6 +580,7 @@ def check_implementations_and_metrics(rs: SpecSet, require_command: bool) -> Non
         evaluates = ids(row.get("measures_metric_ids", ""))   # a metric's metric (principle 4): the owner rates the metrics it names
         rs.unknown(mid, "solution_ids", ids(row.get("solution_ids", "")), solutions)
         rs.unknown(mid, "measures_metric_ids", evaluates, rs.index["metric"])
+        rs.unknown(mid, "measuring_solution_ids", ids(row.get("measuring_solution_ids", "")), solutions)
         if not ids(row.get("solution_ids", "")) and not evaluates:
             rs.bad.append(f"R3 {mid}: measures no solution")
         if require_command and not rs.skipped("metric", row) and not rs.specification_only("metric", row) \
@@ -653,6 +658,8 @@ def check_specs(struct: Path, template: Template, waived: Optional[Set[str]] = N
     index_tables(rs, overall)
     commanded = solutions_with_a_command(rs.index["metric"].values(), metric_command)
     rs.specified = {rid for rid in rs.index["solution"] if rid not in commanded}
+    from esoi.structure.intent_registry.measuring import measuring_set
+    rs.measuring = measuring_set(rs.index["metric"].values())
     check_template_fields(rs, template, interface_required, tables is not None, approved)
     check_problem_links(rs, related_problem_ids)
     check_ideal_links(rs)

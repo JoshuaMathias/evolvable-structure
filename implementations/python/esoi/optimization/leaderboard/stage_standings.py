@@ -431,18 +431,19 @@ def solution_choice(config, registry, solution: Row, component: str, current: st
     from esoi.structure.intent_registry.tables import ids
     by_id = {m.get("metric_id", ""): m for m in registry.metrics}
     stages: List[Stage] = []
+    chosen_metric: dict = {}
     for metric_id in ids(solution.get("metric_ids", "")):
         if ids(by_id.get(metric_id, {}).get("measures_metric_ids", "")):
             continue   # a metric's metric evaluates metrics, not the solution's implementations
         found, errors = load_stages(config, by_id.get(metric_id, {}))
         if found and not errors:
-            stages = found
+            stages, chosen_metric = found, by_id.get(metric_id, {})
             break
     if not stages:
         return None
     from esoi.optimization.leaderboard import switching_policy
     standing, decision = decision_for(config, component, stages, history, lambda row: stale(config, component, row, True), today, current,
-                                      sufficient=switching_policy.sufficient_tier_for(config, solution.get("solution_id", "")))
+                                      sufficient=switching_policy.sufficient_tier_for(config, solution.get("solution_id", ""), chosen_metric))
     if not decision.winner:
         return None
     if decision.winner == current:

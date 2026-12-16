@@ -183,7 +183,8 @@ def run_knowledge(config, args: argparse.Namespace) -> int:
     if args.action == "add":
         try:
             found, created = knowledge.add(config, {"claim": args.claim, "kind": args.kind, "source": args.source,
-                                                    "solution_ids": [args.solution] if args.solution else [], "expiration": args.expiration})
+                                                    "solution_ids": [args.solution] if args.solution else [], "expiration": args.expiration,
+                                                    "perspective": args.perspective, "context": args.context})
         except ValueError as exc:
             print(f"esoi: {exc}", file=sys.stderr)
             return 2
@@ -351,9 +352,11 @@ consider | | one generated prompt per solution a change, candidate or request co
 knowledge | | knowledge specifications: one row per piece of knowledge, linked to solutions (knowledge.csv beside problems.csv)
     action | choices=list,add,migrate,cards |
     --solution | default= | list, add: the solution; cards: the solution whose cards to export
-    --claim | default= | add: one sentence
-    --kind | default= | add: assumption, best guess (the default), evidence, theory, perspective or lesson
-    --source | default= | add: result:<component>/<arm>@<date>, url:<address> grade <A-D>, person:<who>, <date>: "<words>", or mistake:<id>
+    --claim | default= | add: what is known, in one sentence
+    --kind | default= | add: a chosen assumption, a best guess (the default), evidence, a theory, a perspective or a lesson
+    --source | default= | add: where it comes from, written result:<component>/<arm>@<date>, url:<address> grade <A-D>, person:<who>, <date>: "<words>", or mistake:<id>
+    --perspective | default= | add: from whose perspective it holds (optional)
+    --context | default= | add: in what context (population, conditions, time) it holds (optional)
     --expiration | default= | add: the date it must be re-confirmed by (YYYY-MM-DD)
     --apply | action=store_true | migrate: write the rows and replace each Knowledge cell with its ids (a dry run without it)
 docs | needs_config=False | the four-category docs standard, and the wiki generated from it

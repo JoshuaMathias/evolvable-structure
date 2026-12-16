@@ -39,6 +39,8 @@ def link_up(root):
     rewrite(folder / "solutions.csv", lambda r: r["solution_id"] == "project-purpose" and r.update(
         problem_ids="greeting-by-hand;purpose-unrecorded", ideal_ids="consistent-greeting;explicit-purpose",
         metric_ids="purpose-met;structure-coverage", authoritative_metric_id="purpose-met"))
+    tables.write_csv(folder / "waivers.csv", ["rule", "path", "reason"],
+                     tables.read_csv(folder / "waivers.csv") + [dict(rule="S68", path="structure-coverage", reason="the top solution answers the structure's metric too")])
     check.write_docs(config.load(root), say=lambda text: None)
 
 

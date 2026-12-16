@@ -207,6 +207,9 @@ def upgrade_row(entity: str, row: Row) -> Row:
     if entity == "implementation":   # the read-only view ``filepath`` of the code reference in ``artifacts`` (see ``artifacts.derive``)
         from esoi.structure.intent_registry import artifacts
         return artifacts.derive(row)
+    if entity == "metric" and (row.get("solution_id") or "").strip() and not (row.get("solution_ids") or "").strip():
+        row = dict(row)
+        row["solution_ids"] = row["solution_id"].strip()   # the template's "the one solution it measures"; every reader takes the link from ``solution_ids``
     if entity == "metric" and OLD_LIMITATIONS in row:
         row = dict(row)
         old = row.pop(OLD_LIMITATIONS)

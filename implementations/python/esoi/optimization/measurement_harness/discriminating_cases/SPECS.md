@@ -61,7 +61,7 @@
   - **Limitations**: Whether what a metric measures is what is truly used is outside the measurement, which shows only that its result can fall.
 
 **Metric ids**:
-- [metric-case-discrimination](#metric-case-discrimination) (Metric discrimination)
+- [metric-case-discrimination](#metric-case-discrimination)
 
 **Interface name**: DiscriminatingCases
 
@@ -71,7 +71,7 @@
 
 **Selected**: [broken-baselines](#discriminating-casesbroken-baselines) (Naive implementations kept beside the cases)
 
-**Authoritative metric id**: [metric-case-discrimination](#metric-case-discrimination) (Metric discrimination)
+**Authoritative metric id**: [metric-case-discrimination](#metric-case-discrimination)
 
 **Delegates to**:
 - none
@@ -80,7 +80,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-case-discrimination
+
+<!-- esoi-base: name=2bf84e1f description=41a1a73d purpose=3b48ab6f approach=256dd452 measures_of_success=8c82898a milestones=627dbffa limitations=463b168a application_question=679ae84d milestones_sentence=f610d6ae -->
+
+> No implementation is selected yet.
+
+**Name**: Metric discrimination
+
+**Description**: Carries out metric-case-discrimination for discriminating-cases.
+
+**Purpose**: Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-case-discrimination is recorded for every implementation of discriminating-cases.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-case-discrimination is carried out and its result recorded.
+
+**Limitations**: It sees only the kinds of worse that someone thought to make, so a metric can pass and still miss a fault no one imagined. It cannot see whether a metric rewards the right thing, only that it does not reward everything. A deliberately worse implementation may be cruder than the mistakes that truly occur. Crude faults are the easiest to rate lower, so a high value from made-up faults says less than one from mistakes that truly occurred.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -123,15 +151,9 @@
 
 ### metric-case-discrimination
 
-<!-- esoi-base: name=2bf84e1f purpose=3b48ab6f record=45a59a7f limitations=463b168a cascading_conditionals=9ae159ef expiration=4c69ba0d solution_ids=3cfab6e1 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=cffcce8a cascading_conditionals_pass=5ea18262 cascading_conditionals_when=e2beb379 -->
-
-**Name**: Metric discrimination
-
-**Purpose**: Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+<!-- esoi-base: record=45a59a7f cascading_conditionals=9ae159ef expiration=4c69ba0d solution_ids=3cfab6e1 measuring_solution_ids=2a39cbde parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=cffcce8a cascading_conditionals_pass=5ea18262 cascading_conditionals_when=e2beb379 -->
 
 **Record**: The average share of implementations known to be worse that a metric rates below the implementation in use, over all metrics relied on through the implementation being compared.
-
-**Limitations**: It sees only the kinds of worse that someone thought to make, so a metric can pass and still miss a fault no one imagined. It cannot see whether a metric rewards the right thing, only that it does not reward everything. A deliberately worse implementation may be cruder than the mistakes that truly occur. Crude faults are the easiest to rate lower, so a high value from made-up faults says less than one from mistakes that truly occurred.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -159,8 +181,11 @@
 **Solution ids**:
 - [discriminating-cases](#discriminating-cases) (Known-worse implementations)
 
+**Measuring solution ids**:
+- [measure-case-discrimination](#measure-case-discrimination) (Metric discrimination)
+
 **Parent metric ids**:
-- [metric-intent-owner-value-efficiency](../../../SPECS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [metric-intent-owner-value-efficiency](../../../SPECS.md#metric-intent-owner-value-efficiency)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

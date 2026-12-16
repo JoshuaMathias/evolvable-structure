@@ -1,18 +1,18 @@
-# Result freshness
+# know_what_a_result_measures
 
-**Purpose:** Tell which results still describe what they measured.
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [when_metrics_are_run](../README.md) > know_what_a_result_measures
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [Measurement policy](../README.md) > Result freshness
-
-Part of [Measurement policy](../README.md)
+Part of [when_metrics_are_run](../README.md)
 
 ## Result freshness (`know-what-a-result-measures`)
+
+Tell which results still describe what they measured.
 
 - Out of scope: Whether an overtaken result is worth renewing; this solution says what is no longer known, not what to do about it. It's also not a judgement of whether a change was an improvement, only of which results can still speak for what is in use.
 - Delegates to: when-metrics-are-run
 - Entry call: `esoi.run("know-what-a-result-measures", '.')`
 - Selected implementation: Changes within what is truly used (`import_closure`)
-- Metric: Currency accuracy
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/attest.py`](attest.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/import_scan.py`](import_scan.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/import_world.py`](import_world.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/interface.py`](interface.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/ownership_index.py`](ownership_index.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/stale_scope.py`](stale_scope.py), [`implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures/staleness.py`](staleness.py), [`implementations/python/esoi/optimization/when_metrics_are_run/public_evidence/evidence_grading.py`](../public_evidence/evidence_grading.py) and 16 more
 
 ### Top implementations of Result freshness
@@ -25,6 +25,14 @@ Part of [Measurement policy](../README.md)
 
 **How it is scored:** Currency accuracy. Ensures no result is relied on after what it measured changed, and that as few results as possible are measured again when it did not.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Currency accuracy (`measure-staleness-precision`)
+
+Ensures no result is relied on after what it measured changed, and that as few results as possible are measured again when it did not.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

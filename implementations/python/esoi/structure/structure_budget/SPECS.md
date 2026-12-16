@@ -165,7 +165,7 @@
 - [ideal-rules-earn-their-place](#ideal-rules-earn-their-place) (Justified rules)
 
 **Metric ids**:
-- [metric-structure-cost-against-catches](#metric-structure-cost-against-catches) (Structure return for cost)
+- [metric-structure-cost-against-catches](#metric-structure-cost-against-catches)
 
 **Interface name**: StructureBudgeting
 
@@ -175,7 +175,7 @@
 
 **Selected**: [written-weighing-rule](#structure-budgetwritten-weighing-rule) (Written weighing rule)
 
-**Authoritative metric id**: [metric-structure-cost-against-catches](#metric-structure-cost-against-catches) (Structure return for cost)
+**Authoritative metric id**: [metric-structure-cost-against-catches](#metric-structure-cost-against-catches)
 
 **Delegates to**:
 - [structure-check](../structure_check/SPECS.md#structure-check) (Structure check)
@@ -184,7 +184,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-structure-cost-against-catches
+
+<!-- esoi-base: name=78af7e29 description=e00b43f2 purpose=dd6210ab approach=256dd452 measures_of_success=8b626c89 milestones=627dbffa limitations=f3048974 application_question=679ae84d milestones_sentence=b4469ef2 -->
+
+> No implementation is selected yet.
+
+**Name**: Structure return for cost
+
+**Description**: Carries out metric-structure-cost-against-catches for structure-budget.
+
+**Purpose**: Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-structure-cost-against-catches is recorded for every implementation of structure-budget.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-structure-cost-against-catches is carried out and its result recorded.
+
+**Limitations**: What a prevented mistake would have cost is an estimate, so the metric inherits the judgement of whoever estimates it. A mistake that a rule deterred from being attempted is not seen. Returns of structure other than prevented mistakes, such as understanding, are not counted.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -232,15 +260,9 @@
 
 ### metric-structure-cost-against-catches
 
-<!-- esoi-base: name=78af7e29 purpose=dd6210ab record=c99b9d20 limitations=f3048974 cascading_conditionals=2f788a5b expiration=e30ca70f solution_ids=4df95d9c parent_metric_ids=3845908f cascading_conditionals_instruction=da0b4a5f cascading_conditionals_pass=07a95f78 cascading_conditionals_when=cf21df2a -->
-
-**Name**: Structure return for cost
-
-**Purpose**: Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
+<!-- esoi-base: record=c99b9d20 cascading_conditionals=2f788a5b expiration=e30ca70f solution_ids=4df95d9c measuring_solution_ids=aea2e8aa parent_metric_ids=3845908f cascading_conditionals_instruction=da0b4a5f cascading_conditionals_pass=07a95f78 cascading_conditionals_when=cf21df2a -->
 
 **Record**: The intent owner's estimate of what the mistakes a structure prevented would have cost and what the opportunities it opened were worth, divided by what the structure added to the changes made over the same period, both in the same unit of resources, averaged over all intents evaluated.
-
-**Limitations**: What a prevented mistake would have cost is an estimate, so the metric inherits the judgement of whoever estimates it. A mistake that a rule deterred from being attempted is not seen. Returns of structure other than prevented mistakes, such as understanding, are not counted.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -268,8 +290,11 @@
 **Solution ids**:
 - [structure-budget](#structure-budget) (Structure weighing)
 
+**Measuring solution ids**:
+- [measure-structure-cost-against-catches](#measure-structure-cost-against-catches) (Structure return for cost)
+
 **Parent metric ids**:
-- [metric-evolvability](../../SPECS.md#metric-evolvability) (Evolvability)
+- [metric-evolvability](../../SPECS.md#metric-evolvability)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

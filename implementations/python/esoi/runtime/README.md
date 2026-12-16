@@ -29,16 +29,22 @@ flowchart LR
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
 - [Assembly by interface](assemble_by_name/README.md) (solution with implementations): Compose any system from parts that depend only on each other's interfaces.
+- [Assembly soundness](assemble_by_name/README.md) (solution with implementations): Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet.
 - [Dependent verification](consumer_check/README.md) (solution with implementations): Show every system built on another's solutions whether its dependence on them is sound.
+- [Verification fidelity](consumer_check/README.md) (solution with implementations): Ensures what a system built on another's solutions is told about its dependence is true: nothing unsound passes unseen, and nothing sound is called unsound.
 - [Contextual selection](implementation_selection/README.md) (solution with implementations): Serve every use of a solution with the implementation decided as best for its context.
+- [Selection fidelity](implementation_selection/README.md) (solution with implementations): Ensures every use of a solution is served by the implementation decided for its context, and never silently by another.
 
 ## Solutions at a glance
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Assembly by interface: Declare each need as a solution's interface, fill every need with the implementation chosen for the context in the order the needs require, and refuse to start when a need or a requirement of the environment cannot be met. | `assemble-by-name` | `esoi.run("assemble-by-name", 'structure-check')` | Dependency-ordered assembler (`assembler`) | Assembly soundness |
-| Dependent verification: Verify from the dependent system's side that each point of dependence is known, meets the standard of the solution it serves and is current or knowingly held back, and judge each improvement offered by the dependent system's own metric. | `consumer-check` | `esoi.run("consumer-check", 'esoi')` | Declared list, verified by command (`consumer-command`) | Verification fidelity |
-| Contextual selection: Resolve each use of a solution to the most specific choice that applies to its context, default to the implementation the solution's metric selected, and refuse a choice that names no known implementation. | `implementation-selection` | `esoi.run("implementation-selection", 'structure-check')` | Declarations in code (`declarations`) | Selection fidelity |
+| Assembly by interface: Declare each need as a solution's interface, fill every need with the implementation chosen for the context in the order the needs require, and refuse to start when a need or a requirement of the environment cannot be met. | `assemble-by-name` | `esoi.run("assemble-by-name", 'structure-check')` | Dependency-ordered assembler (`assembler`) | none yet |
+| Assembly soundness: See the metric's record and cascading conditionals. | `measure-assemble-by-name` | no entry declared | none selected | none yet |
+| Dependent verification: Verify from the dependent system's side that each point of dependence is known, meets the standard of the solution it serves and is current or knowingly held back, and judge each improvement offered by the dependent system's own metric. | `consumer-check` | `esoi.run("consumer-check", 'esoi')` | Declared list, verified by command (`consumer-command`) | none yet |
+| Verification fidelity: See the metric's record and cascading conditionals. | `measure-consumer-soundness` | no entry declared | none selected | none yet |
+| Contextual selection: Resolve each use of a solution to the most specific choice that applies to its context, default to the implementation the solution's metric selected, and refuse a choice that names no known implementation. | `implementation-selection` | `esoi.run("implementation-selection", 'structure-check')` | Declarations in code (`declarations`) | none yet |
+| Selection fidelity: See the metric's record and cascading conditionals. | `measure-resolution-correctness` | no entry declared | none selected | none yet |
 
 ## Problems and ideals
 
@@ -86,9 +92,12 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Assembly by interface: Declare each need as a solution's interface, fill every need with the implementation chosen for the context in the order the needs require, and refuse to start when a need or a requirement of the environment cannot be met. | `assemble-by-name` | Dependency-ordered assembler (`assembler`) | Assembly soundness |
-| Dependent verification: Verify from the dependent system's side that each point of dependence is known, meets the standard of the solution it serves and is current or knowingly held back, and judge each improvement offered by the dependent system's own metric. | `consumer-check` | Declared list, verified by command (`consumer-command`) | Verification fidelity |
-| Contextual selection: Resolve each use of a solution to the most specific choice that applies to its context, default to the implementation the solution's metric selected, and refuse a choice that names no known implementation. | `implementation-selection` | Declarations in code (`declarations`) | Selection fidelity |
+| Assembly by interface: Declare each need as a solution's interface, fill every need with the implementation chosen for the context in the order the needs require, and refuse to start when a need or a requirement of the environment cannot be met. | `assemble-by-name` | Dependency-ordered assembler (`assembler`) | none yet |
+| Assembly soundness: See the metric's record and cascading conditionals. | `measure-assemble-by-name` | none selected | none yet |
+| Dependent verification: Verify from the dependent system's side that each point of dependence is known, meets the standard of the solution it serves and is current or knowingly held back, and judge each improvement offered by the dependent system's own metric. | `consumer-check` | Declared list, verified by command (`consumer-command`) | none yet |
+| Verification fidelity: See the metric's record and cascading conditionals. | `measure-consumer-soundness` | none selected | none yet |
+| Contextual selection: Resolve each use of a solution to the most specific choice that applies to its context, default to the implementation the solution's metric selected, and refuse a choice that names no known implementation. | `implementation-selection` | Declarations in code (`declarations`) | none yet |
+| Selection fidelity: See the metric's record and cascading conditionals. | `measure-resolution-correctness` | none selected | none yet |
 
 ### Implementations
 

@@ -1,18 +1,18 @@
-# Solution adoption
+# library_adoption
 
-**Purpose:** Let an intent build on solutions defined elsewhere while specifying only what is its own.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Solution adoption
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > library_adoption
 
 Part of [ESOI library's structure tools](../README.md)
 
 ## Solution adoption (`library-adoption`)
 
+Let an intent build on solutions defined elsewhere while specifying only what is its own.
+
 - Out of scope: The judgement that two solutions are the same; the intent owner makes it. It's also not the reuse of what is built or of its measured results, nor the verifying that what an intent built still works with a solution it depends on.
 - Delegates to: intent-registry, structure-check, readable-specs, consumer-check
 - Entry call: `esoi.run("library-adoption", '.')`
 - Selected implementation: Reference kept on the specification (`reference-column`)
-- Metric: Adoption clarity
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/structure/library_adoption/interface.py`](interface.py), [`implementations/python/esoi/structure/library_adoption/resolve.py`](resolve.py), [`implementations/python/esoi/structure/structure_check/rules/adoption_rules.py`](../structure_check/rules/adoption_rules.py), [`implementations/python/esoi/understanding/readable_specs/readme_adopted.py`](../../understanding/readable_specs/readme_adopted.py)
 
 ### Top implementations of Solution adoption
@@ -21,6 +21,14 @@ No implementation has a recorded result yet, so the choice is not backed by a me
 
 **How it is scored:** Adoption clarity. Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Adoption clarity (`measure-adoption-clarity`)
+
+Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

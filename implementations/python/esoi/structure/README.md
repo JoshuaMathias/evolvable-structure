@@ -40,24 +40,42 @@ flowchart LR
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
 - [Intent registry](intent_registry/README.md) (solution with implementations and parts below it): Hold an intent's specifications as one source of truth for all who work on it.
+- [Network wholeness](intent_registry/README.md) (solution with implementations and parts below it): Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole.
+- [Specification navigability](intent_registry/README.md) (solution with implementations and parts below it): Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it.
 - [Solution adoption](library_adoption/README.md) (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.
+- [Adoption clarity](library_adoption/README.md) (solution with implementations): Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source.
 - [Purpose map](ownership_map/README.md) (solution with implementations): Give every part of what is built a known purpose.
+- [Trace completeness](ownership_map/README.md) (solution with implementations): Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident.
 - [Structure weighing](structure_budget/README.md) (solution with implementations): Keep a structure worth more than it costs those who contribute to it.
+- [Structure return for cost](structure_budget/README.md) (solution with implementations): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 - [Structure check](structure_check/README.md) (solution with implementations): Keep a structure true to its own rules as it changes.
+- [Departure detection](structure_check/README.md) (solution with implementations): Ensures a departure from a structure's rules is noticed when it is made, nothing sound is reported, and verification stays affordable on every change.
+- [Verification time](structure_check/README.md) (solution with implementations): Ensures verifying a structure stays quick enough that it is run on every change.
 - [Division quality](structure_quality/README.md) (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
+- [Division quality agreement](structure_quality/README.md) (solution with implementations): Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another.
 
 ## Solutions at a glance
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Intent registry: Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network. | `intent-registry` | `esoi.run("intent-registry", '.')` | Specifications beside what is built (`beside_code`) | Specification navigability, Network wholeness |
-| Solution adoption: Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | `esoi.run("library-adoption", '.')` | Reference kept on the specification (`reference-column`) | Adoption clarity |
-| Purpose map: Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal. | `ownership-map` | `esoi.run("ownership-map", '.')` | Written list of groups (`component-rows`) | Trace completeness |
-| Structure weighing: Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost. | `structure-budget` | `esoi.run("structure-budget", '.')` | Written weighing rule (`written-weighing-rule`) | Structure return for cost |
-| Structure check: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies. | `structure-check` | `esoi.run("structure-check", '.')` | Whole-intent rule runner (`rule-script`) | Departure detection, Verification time |
-| Division quality: Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst. | `structure-quality` | `esoi.run("structure-quality", 'docs')` | Balanced read-only scorer (`balanced_static`) | Division quality agreement, Metric fit |
-| Fact derivation: Derive into each specification the facts that what is built already states of itself, and leave every written word untouched. | `specify-from-code` | `esoi.run("specify-from-code", '.')` | Declarations derived into specifications (`declarations-and-sync`) | Declaration agreement |
-| Template following: Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact. | `template-sync` | `esoi.run("template-sync", '.')` | Template parser (`template-parser`) | Template agreement |
+| Intent registry: Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network. | `intent-registry` | `esoi.run("intent-registry", '.')` | Specifications beside what is built (`beside_code`) | none yet |
+| Network wholeness: See the metric's record and cascading conditionals. | `measure-spec-completeness` | no entry declared | none selected | none yet |
+| Specification navigability: See the metric's record and cascading conditionals. | `measure-navigable-records` | no entry declared | none selected | none yet |
+| Solution adoption: Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | `esoi.run("library-adoption", '.')` | Reference kept on the specification (`reference-column`) | none yet |
+| Adoption clarity: See the metric's record and cascading conditionals. | `measure-adoption-clarity` | no entry declared | none selected | none yet |
+| Purpose map: Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal. | `ownership-map` | `esoi.run("ownership-map", '.')` | Written list of groups (`component-rows`) | none yet |
+| Trace completeness: See the metric's record and cascading conditionals. | `measure-trace-completeness` | no entry declared | none selected | none yet |
+| Structure weighing: Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost. | `structure-budget` | `esoi.run("structure-budget", '.')` | Written weighing rule (`written-weighing-rule`) | none yet |
+| Structure return for cost: See the metric's record and cascading conditionals. | `measure-structure-cost-against-catches` | no entry declared | none selected | none yet |
+| Structure check: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies. | `structure-check` | `esoi.run("structure-check", '.')` | Whole-intent rule runner (`rule-script`) | none yet |
+| Departure detection: See the metric's record and cascading conditionals. | `measure-violation-detection` | no entry declared | none selected | none yet |
+| Verification time: See the metric's record and cascading conditionals. | `measure-check-dependability` | no entry declared | none selected | none yet |
+| Division quality: Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst. | `structure-quality` | `esoi.run("structure-quality", 'docs')` | Balanced read-only scorer (`balanced_static`) | none yet |
+| Division quality agreement: See the metric's record and cascading conditionals. | `measure-structure-quality-agreement` | no entry declared | none selected | none yet |
+| Fact derivation: Derive into each specification the facts that what is built already states of itself, and leave every written word untouched. | `specify-from-code` | `esoi.run("specify-from-code", '.')` | Declarations derived into specifications (`declarations-and-sync`) | none yet |
+| Declaration agreement: See the metric's record and cascading conditionals. | `measure-declaration-sync` | no entry declared | none selected | none yet |
+| Template following: Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact. | `template-sync` | `esoi.run("template-sync", '.')` | Template parser (`template-parser`) | none yet |
+| Template agreement: See the metric's record and cascading conditionals. | `measure-template-agreement` | no entry declared | none selected | none yet |
 
 ## Problems and ideals
 
@@ -145,14 +163,24 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Intent registry: Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network. | `intent-registry` | Specifications beside what is built (`beside_code`) | Specification navigability, Network wholeness |
-| Solution adoption: Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | Reference kept on the specification (`reference-column`) | Adoption clarity |
-| Purpose map: Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal. | `ownership-map` | Written list of groups (`component-rows`) | Trace completeness |
-| Structure weighing: Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost. | `structure-budget` | Written weighing rule (`written-weighing-rule`) | Structure return for cost |
-| Structure check: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies. | `structure-check` | Whole-intent rule runner (`rule-script`) | Departure detection, Verification time |
-| Division quality: Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst. | `structure-quality` | Balanced read-only scorer (`balanced_static`) | Division quality agreement, Metric fit |
-| Fact derivation: Derive into each specification the facts that what is built already states of itself, and leave every written word untouched. | `specify-from-code` | Declarations derived into specifications (`declarations-and-sync`) | Declaration agreement |
-| Template following: Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact. | `template-sync` | Template parser (`template-parser`) | Template agreement |
+| Intent registry: Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network. | `intent-registry` | Specifications beside what is built (`beside_code`) | none yet |
+| Network wholeness: See the metric's record and cascading conditionals. | `measure-spec-completeness` | none selected | none yet |
+| Specification navigability: See the metric's record and cascading conditionals. | `measure-navigable-records` | none selected | none yet |
+| Solution adoption: Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated. | `library-adoption` | Reference kept on the specification (`reference-column`) | none yet |
+| Adoption clarity: See the metric's record and cascading conditionals. | `measure-adoption-clarity` | none selected | none yet |
+| Purpose map: Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal. | `ownership-map` | Written list of groups (`component-rows`) | none yet |
+| Trace completeness: See the metric's record and cascading conditionals. | `measure-trace-completeness` | none selected | none yet |
+| Structure weighing: Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost. | `structure-budget` | Written weighing rule (`written-weighing-rule`) | none yet |
+| Structure return for cost: See the metric's record and cascading conditionals. | `measure-structure-cost-against-catches` | none selected | none yet |
+| Structure check: Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies. | `structure-check` | Whole-intent rule runner (`rule-script`) | none yet |
+| Departure detection: See the metric's record and cascading conditionals. | `measure-violation-detection` | none selected | none yet |
+| Verification time: See the metric's record and cascading conditionals. | `measure-check-dependability` | none selected | none yet |
+| Division quality: Measure how well a structure divides its work as one number, by qualities and weights fixed beforehand, and name where the division is worst. | `structure-quality` | Balanced read-only scorer (`balanced_static`) | none yet |
+| Division quality agreement: See the metric's record and cascading conditionals. | `measure-structure-quality-agreement` | none selected | none yet |
+| Fact derivation: Derive into each specification the facts that what is built already states of itself, and leave every written word untouched. | `specify-from-code` | Declarations derived into specifications (`declarations-and-sync`) | none yet |
+| Declaration agreement: See the metric's record and cascading conditionals. | `measure-declaration-sync` | none selected | none yet |
+| Template following: Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact. | `template-sync` | Template parser (`template-parser`) | none yet |
+| Template agreement: See the metric's record and cascading conditionals. | `measure-template-agreement` | none selected | none yet |
 
 ### Implementations
 

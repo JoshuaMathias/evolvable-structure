@@ -1,18 +1,18 @@
-# Contextual selection
+# implementation_selection
 
-**Purpose:** Serve every use of a solution with the implementation decided as best for its context.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's operation tools](../README.md) > Contextual selection
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's operation tools](../README.md) > implementation_selection
 
 Part of [ESOI library's operation tools](../README.md)
 
 ## Contextual selection (`implementation-selection`)
 
+Serve every use of a solution with the implementation decided as best for its context.
+
 - Out of scope: Deciding which implementation is best; this solution serves what was decided, whether by a metric or by an explicit choice for a context. It's also not a place for logic about alternatives: a use never branches on which implementation it receives.
 - Delegates to: leaderboard, promote-the-winner
 - Entry call: `esoi.run("implementation-selection", 'structure-check')`
 - Selected implementation: Declarations in code (`declarations`)
-- Metric: Selection fidelity
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../__main__.py), [`implementations/python/esoi/command_table.py`](../../command_table.py), [`implementations/python/esoi/esoi_selection.json`](../../esoi_selection.json), [`implementations/python/esoi/optimization/leaderboard/arm_kinds.py`](../../optimization/leaderboard/arm_kinds.py), [`implementations/python/esoi/optimization/leaderboard/arm_selection.py`](../../optimization/leaderboard/arm_selection.py), [`implementations/python/esoi/optimization/leaderboard/board_report.py`](../../optimization/leaderboard/board_report.py), [`implementations/python/esoi/optimization/leaderboard/cascade_report.py`](../../optimization/leaderboard/cascade_report.py), [`implementations/python/esoi/optimization/leaderboard/cascade_stages.py`](../../optimization/leaderboard/cascade_stages.py) and 72 more
 
 ### Top implementations of Contextual selection
@@ -25,6 +25,14 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 **How it is scored:** Selection fidelity. Ensures every use of a solution is served by the implementation decided for its context, and never silently by another.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Selection fidelity (`measure-resolution-correctness`)
+
+Ensures every use of a solution is served by the implementation decided for its context, and never silently by another.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

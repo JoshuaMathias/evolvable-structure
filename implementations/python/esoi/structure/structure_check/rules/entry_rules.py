@@ -195,7 +195,9 @@ def overall_network(ctx: Context) -> List[str]:
 
     def mine(rows):
         return [r for r in rows if r.get("intent_id", top.intent_id) == top.intent_id]
-    solutions = {r["solution_id"]: r for r in mine(ctx.registry.authored())}
+    from esoi.structure.intent_registry.measuring import measuring_set
+    carried = measuring_set(ctx.registry.metrics)   # a measuring solution is tied to its metric's solution, so it is never a root of the intent
+    solutions = {r["solution_id"]: r for r in mine(ctx.registry.authored()) if r["solution_id"] not in carried}
     roots = root_solutions(ctx, solutions)
     if len(roots) != 1:
         return [] if ctx.waived("S36", top.intent_id) else [many_roots_line(top, roots)]

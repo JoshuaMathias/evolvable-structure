@@ -12,6 +12,8 @@ One row per piece of knowledge a solution's definition or implementations rest o
 | `claim` | one sentence |
 | `kind` | assumption, best guess, evidence, theory, perspective or lesson |
 | `source` | `result:<component>/<arm>@<date>`, `url:<address> grade <A-D>` (each letter as [the public evidence grade](../how-to/use-public-evidence.md#the-grade-in-short) defines it), `person:<who>, <date>: "<their words>"`, `mistake:<spec id>`, or free text (the weakest) |
+| `perspective` | from whose perspective it holds, a person's or a domain's (a field of study or tradition, as for a dissertation or a research system) (optional; a row without it stays valid; a library field, defined here and not in the template) |
+| `context` | in what context (population, conditions, time) it holds (optional; a library field, one question apart from the perspective) |
 | `solution_ids` | the solutions it informs, `;`-separated |
 | `status` | active, superseded, contradicted or expired |
 | `status_by` | what superseded or contradicted it |
@@ -24,7 +26,10 @@ does not make a result stale) lists `**/knowledge.csv` the same way.
 
 ## How an item is written (the standard)
 
-Knowledge is a short list for people: what is known that informs the solution, one item at a time. Write each item as:
+Knowledge is a short list for people: what is known that informs the solution, one item at a time. Each item holds one perspective, a person's or a
+domain's (a field of study or tradition): similar claims from distinct perspectives are separate items, each worded from its own perspective, never merged
+into one (a reader may show them together as agreement, and they stay separate rows). The fields have prompts like the template's, defined by the library
+and not by `SKILL.md`: [the knowledge template](templates/knowledge.md). Write each item as:
 
 1. **One claim sentence** that says what the knowledge implies for the solution, not only what it is a fact about ("A measurement is worth running only
    when what it could change in the decision is worth more than it costs", not "Value of information").
@@ -46,7 +51,7 @@ See [the specs page](specs-page.md).
 ## Commands
 
 ```bash
-esoi knowledge add --solution cards-from-files --kind lesson --claim "A card per file is an index, not a card set." --source "mistake:M-12"
+esoi knowledge add --solution cards-from-files --kind lesson --claim "A card per file is an index, not a card set." --source "mistake:M-12" [--perspective "..."] [--context "..."]
 esoi knowledge list --solution cards-from-files
 esoi knowledge migrate            # dry run: the items each free-text Knowledge cell holds
 esoi knowledge migrate --apply    # write the rows and leave each cell as their ids

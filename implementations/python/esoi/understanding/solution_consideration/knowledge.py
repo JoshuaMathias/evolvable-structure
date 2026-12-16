@@ -33,7 +33,7 @@ from esoi.understanding.solution_consideration import investigations
 from esoi.understanding.spec_search.spec_index import tokens
 
 FILE = "knowledge.csv"
-COLUMNS = ["knowledge_id", "claim", "kind", "source", "solution_ids", "status", "status_by", "recorded", "expiration", "investigation_id"]
+COLUMNS = ["knowledge_id", "claim", "kind", "source", "perspective", "context", "solution_ids", "status", "status_by", "recorded", "expiration", "investigation_id"]
 KINDS = ("assumption", "best guess", "evidence", "theory", "perspective", "lesson")
 STATUSES = ("active", "superseded", "contradicted", "expired")
 SOURCE_WEIGHT = {"person": 4.0, "result": 3.5, "mistake": 3.0, "evidence": 2.0, "other": 1.0, "field": 0.5}
@@ -84,7 +84,8 @@ def item_of(row: Mapping[str, str], on: datetime.date) -> Dict[str, Any]:
     age = (on - recorded).days if recorded else 3650
     rank = SOURCE_WEIGHT.get(kind, 1.0) + (GRADE_WEIGHT.get(grade, 0.0) / 3 if kind == "evidence" else 0.0) + max(0.0, 1 - age / 365)
     return {"id": (row.get("knowledge_id") or "").strip(), "claim": " ".join((row.get("claim") or "").split()),
-            "kind": (row.get("kind") or "").strip().lower(), "source": (row.get("source") or "").strip(), "source_kind": kind, "grade": grade,
+            "kind": (row.get("kind") or "").strip().lower(), "source": (row.get("source") or "").strip(), "perspective": " ".join((row.get("perspective") or "").split()),
+            "context": " ".join((row.get("context") or "").split()), "source_kind": kind, "grade": grade,
             "solution_ids": ids(row.get("solution_ids", "")), "status": status, "status_by": (row.get("status_by") or "").strip(),
             "recorded": (row.get("recorded") or "").strip(), "expiration": (row.get("expiration") or "").strip(), "rank": round(rank, 3)}
 
@@ -145,7 +146,8 @@ def line(item: Mapping[str, Any]) -> str:
     """One item as a prompt line; an item that is not active says so and what replaced it."""
     label = "" if item["status"] == "active" else f" [{item['status'].upper()}" + (f" by {item['status_by']}" if item["status_by"] else "") + "]"
     grade = f", grade {item['grade']}" if item["grade"] else ""
-    return f"{item['id']} ({item['kind']}; {item['source_kind']}{grade}){label}: {item['claim']} Source: {item['source']}"
+    where = "".join(f" {name}: {item[key]}" for key, name in (("perspective", "Perspective:"), ("context", "Context:")) if item.get(key))
+    return f"{item['id']} ({item['kind']}; {item['source_kind']}{grade}){label}: {item['claim']} Source: {item['source']}{where}"
 
 
 def select(found: Sequence[Mapping[str, Any]], task: str) -> List[Mapping[str, Any]]:
@@ -179,7 +181,7 @@ def folder_of(config, sid: str) -> Path:
 
 
 def add(config, item: Mapping[str, Any]) -> Tuple[str, bool]:
-    """Write one knowledge item, ensure-one: an item with the same ``knowledge_id``, else the same claim and solutions, is kept as it is.
+    """Write one knowledge item, ensure-one: an item with the same ``knowledge_id``, else the same claim, perspective and solutions, is kept as it is (the same claim from a distinct perspective is a separate item).
     Returns ``(knowledge_id, created)``. The item goes to the specifications folder of its first solution."""
     solutions = list(item.get("solution_ids") or []) if not isinstance(item.get("solution_ids"), str) else ids(item["solution_ids"])
     if not solutions or not (item.get("claim") or "").strip() or not (item.get("source") or "").strip():
@@ -190,16 +192,19 @@ def add(config, item: Mapping[str, Any]) -> Tuple[str, bool]:
     folder = folder_of(config, solutions[0])
     held = [investigations.renamed(r) for r in read_csv(folder / FILE)]
     claim = " ".join(str(item["claim"]).split())
+    perspective = " ".join(str(item.get("perspective", "")).split()).lower()
     for row in held:
         if (item.get("knowledge_id") and row.get("knowledge_id") == item["knowledge_id"]) or (
-                " ".join(row.get("claim", "").split()) == claim and set(ids(row.get("solution_ids", ""))) == set(solutions)):
+                " ".join(row.get("claim", "").split()) == claim and set(ids(row.get("solution_ids", ""))) == set(solutions)
+                and " ".join(row.get("perspective", "").split()).lower() == perspective):
             return row.get("knowledge_id", ""), False
     taken = {r.get("knowledge_id", "") for r in held}
     number = sum(1 for t in taken if t.startswith(f"k-{solutions[0]}-")) + 1
     while f"k-{solutions[0]}-{number}" in taken:
         number += 1
     new_id = item.get("knowledge_id") or f"k-{solutions[0]}-{number}"
-    row = {"knowledge_id": new_id, "claim": claim, "kind": kind, "source": str(item["source"]).strip(), "solution_ids": SEP.join(solutions),
+    row = {"knowledge_id": new_id, "claim": claim, "kind": kind, "source": str(item["source"]).strip(), "perspective": " ".join(str(item.get("perspective", "")).split()),
+           "context": " ".join(str(item.get("context", "")).split()), "solution_ids": SEP.join(solutions),
            "status": (item.get("status") or "active"), "status_by": item.get("status_by", ""),
            "recorded": item.get("recorded") or today().isoformat(), "expiration": item.get("expiration", ""),
            "investigation_id": item.get("investigation_id", "")}

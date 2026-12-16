@@ -1,18 +1,18 @@
-# Solution relevance
+# solution_relevance
 
-**Purpose:** Identify every solution a matter concerns.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Solution relevance
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > solution_relevance
 
 Part of [ESOI library's understanding tools](../README.md)
 
 ## Solution relevance (`solution-relevance`)
 
+Identify every solution a matter concerns.
+
 - Out of scope: What each solution then makes of the matter. It's also not a search for a specification to read.
 - Delegates to: spec-search
 - Entry call: `esoi.run("solution-relevance", ...)`
 - Selected implementation: Word matches weighted by connections (`index_with_links`)
-- Metric: Relevance completeness, Metric fit
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/understanding/solution_relevance/relevance.py`](relevance.py), [`implementations/python/esoi/understanding/solution_relevance/relevance_cases.py`](relevance_cases.py), [`implementations/python/evaluation/components/solution_relevance/__init__.py`](../../../evaluation/components/solution_relevance/__init__.py), [`implementations/python/evaluation/components/solution_relevance/build_cases.py`](../../../evaluation/components/solution_relevance/build_cases.py), [`implementations/python/evaluation/components/solution_relevance/cases.json`](../../../evaluation/components/solution_relevance/cases.json), [`implementations/python/evaluation/components/solution_relevance/hand_cases.json`](../../../evaluation/components/solution_relevance/hand_cases.json), [`implementations/python/evaluation/components/solution_relevance/impls/__init__.py`](../../../evaluation/components/solution_relevance/impls/__init__.py), [`implementations/python/evaluation/components/solution_relevance/impls/index_with_links.py`](../../../evaluation/components/solution_relevance/impls/index_with_links.py) and 5 more
 
 ### Top implementations of Solution relevance
@@ -21,6 +21,14 @@ No implementation has a recorded result yet, so the choice is not backed by a me
 
 **How it is scored:** Metric fit. Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Relevance completeness (`measure-solution-relevance`)
+
+Ensures every solution a matter concerns is identified for its own consideration, with few that it does not concern, at a cost every matter can bear.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

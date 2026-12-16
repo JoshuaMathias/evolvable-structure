@@ -140,7 +140,7 @@ def report_metric(run: CascadeRun, metric: dict, stages, errors, owners: List[st
         say("  no results yet: every stage is not run" if stages else "  fix the list to read it")
         return 0
     standing, decision = decision_for(config, component, stages, history[component], lambda row: stale_reason(config, component, row, True), run.today, chosen,
-                                      sufficient=switching_policy.sufficient_tier_for(config, owners))
+                                      sufficient=switching_policy.sufficient_tier_for(config, owners, metric))
     behind = report_standings(config, stages, standing, decision, chosen, say)
     report_next_stages(config, stages, standing, component, chosen, say)
     return behind

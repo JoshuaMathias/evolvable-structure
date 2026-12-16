@@ -118,8 +118,10 @@ def load_hierarchy(cfg) -> Hierarchy:
     every_solution: Dict[str, Dict[str, str]] = {}
     every_impl: List[Dict[str, str]] = []
     home: Dict[str, str] = {}
+    from esoi.structure.intent_registry.measuring import measuring_set
+    carried = measuring_set(m for _, folder in esoi_intents.folders(cfg) for m in read_csv(folder / "metrics.csv"))   # a measuring solution is tied to its metric's solution, not a part of the intent's coherence
     for intent_id, folder in esoi_intents.folders(cfg):
-        for r in read_csv(folder / "solutions.csv"):
+        for r in (r for r in read_csv(folder / "solutions.csv") if r.get("solution_id", "") not in carried):
             every_solution[r["solution_id"]] = r
             home[r["solution_id"]] = intent_id
         every_impl += read_csv(folder / "implementations.csv")

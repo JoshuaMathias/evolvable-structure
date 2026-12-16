@@ -69,7 +69,7 @@
   - **Limitations**: Whether the implementation determined best comes into use is outside the measurement, which ends at the determination.
 
 **Metric ids**:
-- [metric-ranking-correctness](#metric-ranking-correctness) (Determination accuracy)
+- [metric-ranking-correctness](#metric-ranking-correctness)
 
 **Interface name**: Leaderboarding
 
@@ -79,7 +79,7 @@
 
 **Selected**: [margin-leaderboard](#leaderboardmargin-leaderboard) (Highest result, with exact tests of its lead)
 
-**Authoritative metric id**: [metric-ranking-correctness](#metric-ranking-correctness) (Determination accuracy)
+**Authoritative metric id**: [metric-ranking-correctness](#metric-ranking-correctness)
 
 **Delegates to**:
 - [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
@@ -89,7 +89,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-ranking-correctness
+
+<!-- esoi-base: name=757f036a description=2af3d172 purpose=6f6b5607 approach=256dd452 measures_of_success=eac406a1 milestones=627dbffa limitations=0de59d59 application_question=679ae84d milestones_sentence=234ec112 -->
+
+> No implementation is selected yet.
+
+**Name**: Determination accuracy
+
+**Description**: Carries out metric-ranking-correctness for leaderboard.
+
+**Purpose**: Ensures the implementation determined best is the one the intent owner would choose with full knowledge of the same results.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-ranking-correctness is recorded for every implementation of leaderboard.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-ranking-correctness is carried out and its result recorded.
+
+**Limitations**: The intent owner's choice is itself a judgement, and a mismatch may reveal a metric that lacks a factor more than a fault in the comparison. A case made for the metric has a right answer by construction, which a real comparison lacks. Alternatives that were never measured are not seen.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -138,15 +166,9 @@
 
 ### metric-ranking-correctness
 
-<!-- esoi-base: name=757f036a purpose=6f6b5607 record=4360e368 limitations=0de59d59 cascading_conditionals=06b783e7 expiration=bd451f12 solution_ids=6a86dd61 command=7cf24453 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=0743245e cascading_conditionals_pass=9f960f8a cascading_conditionals_when=f21dc04b -->
-
-**Name**: Determination accuracy
-
-**Purpose**: Ensures the implementation determined best is the one the intent owner would choose with full knowledge of the same results.
+<!-- esoi-base: record=4360e368 cascading_conditionals=06b783e7 expiration=bd451f12 solution_ids=6a86dd61 measuring_solution_ids=b1d6f522 command=7cf24453 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=0743245e cascading_conditionals_pass=9f960f8a cascading_conditionals_when=f21dc04b -->
 
 **Record**: The share of comparisons in which the implementation determined best is the one an intent owner who knows how each result was produced would choose, and the certainty stated for its lead agrees with how sure that owner is, over all comparisons evaluated.
-
-**Limitations**: The intent owner's choice is itself a judgement, and a mismatch may reveal a metric that lacks a factor more than a fault in the comparison. A case made for the metric has a right answer by construction, which a real comparison lacks. Alternatives that were never measured are not seen.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -174,10 +196,13 @@
 **Solution ids**:
 - [leaderboard](#leaderboard) (Cascading comparison)
 
+**Measuring solution ids**:
+- [measure-ranking-correctness](#measure-ranking-correctness) (Determination accuracy)
+
 **Command**: esoi run rank_implementations --impl live_leaderboard
 
 **Parent metric ids**:
-- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency)
 
 **Run policy ids**:
 - [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

@@ -88,7 +88,7 @@
   - **Limitations**: Whether the owner's contributions shift toward the parts of a structure where they yield the most value is outside the measurement, which sees only whether review decisions can be made from what is shown and whether notes are kept.
 
 **Metric ids**:
-- [metric-review-coverage](#metric-review-coverage) (Review coverage)
+- [metric-review-coverage](#metric-review-coverage)
 
 **Interface name**: ReviewTracking
 
@@ -98,7 +98,7 @@
 
 **Selected**: [tracker-and-sheet](#review-trackertracker-and-sheet) (Spreadsheet of the whole network)
 
-**Authoritative metric id**: [metric-review-coverage](#metric-review-coverage) (Review coverage)
+**Authoritative metric id**: [metric-review-coverage](#metric-review-coverage)
 
 **Delegates to**:
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
@@ -108,7 +108,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-review-coverage
+
+<!-- esoi-base: name=b7e8dee8 description=b72e6a10 purpose=71085f2b approach=256dd452 measures_of_success=f805efcd milestones=627dbffa limitations=bec092c9 application_question=679ae84d milestones_sentence=c79d3169 -->
+
+> No implementation is selected yet.
+
+**Name**: Review coverage
+
+**Description**: Carries out metric-review-coverage for review-tracker.
+
+**Purpose**: Ensures an intent owner can make their review decisions from what is shown, every specification beside its latest result, and that every note they make is kept.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-review-coverage is recorded for every implementation of review-tracker.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-review-coverage is carried out and its result recorded.
+
+**Limitations**: It sees whether a decision could be made and a note was kept, not whether the decision was a good one, nor whether the owner's contributions move toward the parts of the structure where they yield the most value. Attention is counted as what is read before the first relevant specification is reached, which is coarser than the effort a reader feels.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -158,15 +186,9 @@
 
 ### metric-review-coverage
 
-<!-- esoi-base: name=b7e8dee8 purpose=71085f2b record=86132f8a limitations=bec092c9 cascading_conditionals=18d09a4d solution_ids=c6305e42 command=c86e0960 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=52be0e83 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=3d0ec76a cascading_conditionals_when=828adb61 expiration=c1cd49b7 -->
-
-**Name**: Review coverage
-
-**Purpose**: Ensures an intent owner can make their review decisions from what is shown, every specification beside its latest result, and that every note they make is kept.
+<!-- esoi-base: record=86132f8a cascading_conditionals=18d09a4d solution_ids=c6305e42 measuring_solution_ids=53d138c8 command=c86e0960 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=52be0e83 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=3d0ec76a cascading_conditionals_when=828adb61 expiration=c1cd49b7 -->
 
 **Record**: The share of review decisions made from what is shown alone, with the note on each kept, over all decisions evaluated. Where no one reviews (tier 2), a decision is a case: a specification found beside its latest result, or a note found again after what is shown is refreshed.
-
-**Limitations**: It sees whether a decision could be made and a note was kept, not whether the decision was a good one, nor whether the owner's contributions move toward the parts of the structure where they yield the most value. Attention is counted as what is read before the first relevant specification is reached, which is coarser than the effort a reader feels.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -192,10 +214,13 @@
 **Solution ids**:
 - [review-tracker](#review-tracker) (Review tracker)
 
+**Measuring solution ids**:
+- [measure-review-coverage](#measure-review-coverage) (Review coverage)
+
 **Command**: esoi run review_tracker --impl live_tracker
 
 **Parent metric ids**:
-- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

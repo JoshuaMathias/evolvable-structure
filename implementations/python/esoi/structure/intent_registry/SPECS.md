@@ -153,8 +153,8 @@
 - [ideal-navigable-specs](#ideal-navigable-specs) (Navigable specification)
 
 **Metric ids**:
-- [metric-navigable-records](#metric-navigable-records) (Specification navigability)
-- [metric-spec-completeness](#metric-spec-completeness) (Network wholeness)
+- [metric-navigable-records](#metric-navigable-records)
+- [metric-spec-completeness](#metric-spec-completeness)
   - **Limitations**: It measures whether the network is whole in its fields and connections, not whether a specification is reached or whose words it holds.
 
 **Interface name**: IntentRegistering
@@ -166,7 +166,7 @@
 
 **Selected**: [beside_code](#intent-registrybeside_code) (Specifications beside what is built)
 
-**Authoritative metric id**: [metric-navigable-records](#metric-navigable-records) (Specification navigability)
+**Authoritative metric id**: [metric-navigable-records](#metric-navigable-records)
 
 **Delegates to**:
 - [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
@@ -177,7 +177,63 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-spec-completeness
+
+<!-- esoi-base: name=fd58f2ef description=fb75350c purpose=131f8aa3 approach=256dd452 measures_of_success=97b1cbe3 milestones=627dbffa limitations=71234f1d application_question=679ae84d milestones_sentence=4adc0757 -->
+
+> No implementation is selected yet.
+
+**Name**: Network wholeness
+
+**Description**: Carries out metric-spec-completeness for intent-registry.
+
+**Purpose**: Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-spec-completeness is recorded for every implementation of intent-registry.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-spec-completeness is carried out and its result recorded.
+
+**Limitations**: It sees that a field is answered and a connection held, not that either is right. A connection that should exist and was never made is not seen. The sample networks hold only the gaps foreseen.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+
+### measure-navigable-records
+
+<!-- esoi-base: name=74d73340 description=8ad0c04b purpose=a84af778 approach=256dd452 measures_of_success=f1417e14 milestones=627dbffa limitations=f19134ae application_question=679ae84d milestones_sentence=d25b7817 -->
+
+> No implementation is selected yet.
+
+**Name**: Specification navigability
+
+**Description**: Carries out metric-navigable-records for intent-registry.
+
+**Purpose**: Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-navigable-records is recorded for every implementation of intent-registry.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-navigable-records is carried out and its result recorded.
+
+**Limitations**: At the offline tier it reads only what an arrangement shows, so whether a person finds a specification sooner, and whether they can tell whose words it holds, are seen only in the tiers where readers look. A specification can be reached and still be wrong.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -252,15 +308,9 @@
 
 ### metric-spec-completeness
 
-<!-- esoi-base: name=fd58f2ef purpose=131f8aa3 record=a609fdf8 limitations=71234f1d cascading_conditionals=44430ddd solution_ids=841740c4 command=fd09896f parent_metric_ids=6d4135ee run_policy_ids=a8083038 cascading_conditionals_instruction=3978598f cascading_conditionals_pass=35c7e7ba cascading_conditionals_when=9e9e930a expiration=09776922 -->
-
-**Name**: Network wholeness
-
-**Purpose**: Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole.
+<!-- esoi-base: record=a609fdf8 cascading_conditionals=44430ddd solution_ids=841740c4 measuring_solution_ids=a4edf088 command=fd09896f parent_metric_ids=6d4135ee run_policy_ids=a8083038 cascading_conditionals_instruction=3978598f cascading_conditionals_pass=35c7e7ba cascading_conditionals_when=9e9e930a expiration=09776922 -->
 
 **Record**: The share of sample networks, each whole or with one known gap, in which exactly the gap present is reported.
-
-**Limitations**: It sees that a field is answered and a connection held, not that either is right. A connection that should exist and was never made is not seen. The sample networks hold only the gaps foreseen.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -275,10 +325,13 @@
 **Solution ids**:
 - [intent-registry](#intent-registry) (Intent registry)
 
+**Measuring solution ids**:
+- [measure-spec-completeness](#measure-spec-completeness) (Network wholeness)
+
 **Command**: esoi run record_intent --impl live_checker
 
 **Parent metric ids**:
-- [metric-navigable-records](#metric-navigable-records) (Specification navigability)
+- [metric-navigable-records](#metric-navigable-records)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
@@ -289,15 +342,9 @@
 
 ### metric-navigable-records
 
-<!-- esoi-base: name=74d73340 purpose=a84af778 record=9ab19384 limitations=f19134ae cascading_conditionals=9eb4db12 solution_ids=841740c4 command=541f4496 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=5108bc10 cascading_conditionals_pass=c91f3911 cascading_conditionals_when=d77da898 expiration=e590c795 -->
-
-**Name**: Specification navigability
-
-**Purpose**: Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it.
+<!-- esoi-base: record=9ab19384 cascading_conditionals=9eb4db12 solution_ids=841740c4 measuring_solution_ids=39afa445 command=541f4496 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=5108bc10 cascading_conditionals_pass=c91f3911 cascading_conditionals_when=d77da898 expiration=e590c795 -->
 
 **Record**: The share of an intent's solutions whose specification is found within the steps allowed, from what is built and from the intent's entry, and is kept in one place only, over all intents evaluated.
-
-**Limitations**: At the offline tier it reads only what an arrangement shows, so whether a person finds a specification sooner, and whether they can tell whose words it holds, are seen only in the tiers where readers look. A specification can be reached and still be wrong.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -323,10 +370,13 @@
 **Solution ids**:
 - [intent-registry](#intent-registry) (Intent registry)
 
+**Measuring solution ids**:
+- [measure-navigable-records](#measure-navigable-records) (Specification navigability)
+
 **Command**: esoi run navigable_specs --impl beside_code; esoi run navigable_specs --impl esoi_folder
 
 **Parent metric ids**:
-- [metric-evolvability](../../SPECS.md#metric-evolvability) (Evolvability)
+- [metric-evolvability](../../SPECS.md#metric-evolvability)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

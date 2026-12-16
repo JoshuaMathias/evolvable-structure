@@ -1,18 +1,18 @@
-# Purpose map
+# ownership_map
 
-**Purpose:** Give every part of what is built a known purpose.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Purpose map
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > ownership_map
 
 Part of [ESOI library's structure tools](../README.md)
 
 ## Purpose map (`ownership-map`)
 
+Give every part of what is built a known purpose.
+
 - Out of scope: What a part does, or how well; this solution says only what the part is for. It's also not the decision to remove a part that serves no solution, which stays with the intent owner.
 - Delegates to: intent-registry
 - Entry call: `esoi.run("ownership-map", '.')`
 - Selected implementation: Written list of groups (`component-rows`)
-- Metric: Trace completeness
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/structure/ownership_map/interface.py`](interface.py), [`implementations/python/esoi/structure/structure_check/rules/layout.py`](../structure_check/rules/layout.py), [`implementations/python/evaluation/components/own_every_file/__init__.py`](../../../evaluation/components/own_every_file/__init__.py), [`implementations/python/evaluation/components/own_every_file/broken/__init__.py`](../../../evaluation/components/own_every_file/broken/__init__.py), [`implementations/python/evaluation/components/own_every_file/broken/coverage_only.py`](../../../evaluation/components/own_every_file/broken/coverage_only.py), [`implementations/python/evaluation/components/own_every_file/cases.json`](../../../evaluation/components/own_every_file/cases.json), [`implementations/python/evaluation/components/own_every_file/impls/__init__.py`](../../../evaluation/components/own_every_file/impls/__init__.py), [`implementations/python/evaluation/components/own_every_file/impls/live_checker.py`](../../../evaluation/components/own_every_file/impls/live_checker.py) and 2 more
 
 ### Top implementations of Purpose map
@@ -25,6 +25,14 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 **How it is scored:** Trace completeness. Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Trace completeness (`measure-trace-completeness`)
+
+Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

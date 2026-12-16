@@ -17,6 +17,7 @@ sample text for is written empty, so ``esoi check`` names it instead of passing 
 """
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 from typing import Dict, List
@@ -241,6 +242,16 @@ def files_for(package: str, template) -> Dict[str, str]:
     structure_solution = record("solution", template, STRUCTURE["solution"], solution_id="project-structure",
                                 problem_ids="purpose-unrecorded", ideal_ids="explicit-purpose", metric_ids="structure-coverage",
                                 implementations="esoi-specs", selected="esoi-specs", delegates_to="none", change_driver="")
+    # A metric is carried out by a solution: its name, purpose and limitations are the measuring solution's (the template's metric note), the metric keeps the rest.
+    def measuring_solution(metric_id: str, measured: str, sample: Dict[str, str]) -> Dict[str, str]:
+        mid = "measure-" + metric_id
+        return record("solution", template, {"name": sample["name"], "purpose": sample["purpose"], "limitations": sample["limitations"],
+                                              "description": f"Carries out {metric_id} for {measured}.", "approach": "See the metric's record and cascading conditionals.",
+                                              "measures_of_success": f"{metric_id} is recorded for every implementation of {measured}.", "milestones": "carries-out-metric",
+                                              "application_question": "What do you measure, and what counts as success?"},
+                      solution_id=mid, milestones_sentence=json.dumps({"carries-out-metric": f"{metric_id} is carried out and its result recorded."}))
+
+    measuring_rows = [measuring_solution("greeting-pass-rate", SOLUTION, SAMPLE["metric"]), measuring_solution("structure-coverage", "project-structure", STRUCTURE["metric"])]
     # The single solution at the top: why the project exists is the project's own, so every cell is left for it to write
     # and `esoi check` reports each one. Its implementation builds on the project's other solutions.
     purpose_solution = record("solution", template, {}, solution_id=PURPOSE, implementations="the-project;by-hand",
@@ -277,15 +288,15 @@ def files_for(package: str, template) -> Dict[str, str]:
          record("ideal", template, STRUCTURE["ideal"], ideal_id="explicit-purpose", problem_ids="purpose-unrecorded")])
     out[f"{structure}/solutions.csv"] = render_csv(
         sol_cols(["problem_ids", "ideal_ids", "metric_ids", "interface_name", "implementations", "selected",
-                  "authoritative_metric_id", "delegates_to", "change_driver", "parent_problem_ids", "parent_ideal_ids"]),
-        [solution, structure_solution, purpose_solution])
+                  "authoritative_metric_id", "delegates_to", "change_driver", "parent_problem_ids", "parent_ideal_ids", "milestones_sentence"]),
+        [solution, structure_solution, purpose_solution] + measuring_rows)
     out[f"{structure}/implementations.csv"] = render_csv(
         ["implementation_id", "solution_id"] + fields(template, "implementation", True)
         + ["sub_intent", "uses_solution_ids"], impl_rows)
     out[f"{structure}/metrics.csv"] = render_csv(
-        ["metric_id"] + fields(template, "metric", True) + ["solution_ids", "command", "parent_metric_ids"],
-        [record("metric", template, SAMPLE["metric"], metric_id="greeting-pass-rate", solution_ids=SOLUTION, command=command),
-         record("metric", template, STRUCTURE["metric"], metric_id="structure-coverage", solution_ids="project-structure")])
+        ["metric_id"] + fields(template, "metric", True) + ["solution_ids", "measuring_solution_ids", "command", "parent_metric_ids"],
+        [record("metric", template, SAMPLE["metric"], metric_id="greeting-pass-rate", solution_ids=SOLUTION, measuring_solution_ids="measure-greeting-pass-rate", command=command),
+         record("metric", template, STRUCTURE["metric"], metric_id="structure-coverage", solution_ids="project-structure", measuring_solution_ids="measure-structure-coverage")])
     COMPONENT_NAMES = {"package": "Package code", "evaluation": "Evaluation arms", "tests": "Test suite",
                        "structure-registry": "Intent specifications", "project-files": "Root files"}
     components = [

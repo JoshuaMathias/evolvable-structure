@@ -57,7 +57,9 @@ def placed_uses(structure: Path, selected_of: Dict[str, str], first_of: Dict[str
     """The detailed solutions each overall implementation builds on, and the overall solutions with no implementation to place them on."""
     uses: Dict[str, List[str]] = {}
     unplaced: Dict[str, List[str]] = {}   # overall solution without any implementation -> detailed solutions that served it
-    for row in read_csv(structure / "solutions.csv"):
+    from esoi.structure.intent_registry.measuring import measuring_set
+    carried = measuring_set(read_csv(structure / "metrics.csv"))   # a measuring solution serves its metric's solution, never an overall one
+    for row in (r for r in read_csv(structure / "solutions.csv") if r.get("solution_id", "") not in carried):
         for target in ids(row.get(RETIRED, "")):
             chosen = selected_of.get(target) or first_of.get(target, "")
             if chosen:

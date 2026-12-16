@@ -1,18 +1,18 @@
-# Specification writing
+# specification_writing
 
-**Purpose:** Represent the intent owner's meaning exactly in every specification.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Specification writing
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > specification_writing
 
 Part of [ESOI library's understanding tools](../README.md)
 
 ## Specification writing (`specification-writing`)
 
+Represent the intent owner's meaning exactly in every specification.
+
 - Out of scope: Whether the intent is worthwhile; a mistaken intent stated exactly is well written. It's also not whether a specification is complete in form, and not a means of choosing between implementations.
 - Delegates to: structure-check, leaderboard
 - Entry call: `esoi.run("specification-writing", '.')`
 - Selected implementation: Rated writing taught by corrections (`rate-and-rewrite`)
-- Metric: Specification quality
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/corrections.py`](../../structure/intent_registry/corrections.py), [`implementations/python/esoi/understanding/specification_writing/interface.py`](interface.py), [`implementations/python/esoi/understanding/specification_writing/learning.py`](learning.py), [`skill/evolvable-structure/principles/specification_lessons.md`](../../../../../skill/evolvable-structure/principles/specification_lessons.md), [`skill/evolvable-structure/principles/specification_quality.md`](../../../../../skill/evolvable-structure/principles/specification_quality.md)
 
 ### Top implementations of Specification writing
@@ -21,6 +21,14 @@ No implementation has a recorded result yet, so the choice is not backed by a me
 
 **How it is scored:** Specification quality. Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Specification quality (`measure-specification-quality`)
+
+Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

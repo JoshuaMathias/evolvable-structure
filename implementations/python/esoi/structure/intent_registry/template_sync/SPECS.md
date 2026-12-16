@@ -148,7 +148,7 @@
 - [ideal-living-template](#ideal-living-template) (Living template)
 
 **Metric ids**:
-- [metric-template-agreement](#metric-template-agreement) (Template agreement)
+- [metric-template-agreement](#metric-template-agreement)
 
 **Interface name**: TemplateSyncing
 
@@ -157,7 +157,7 @@
 
 **Selected**: [template-parser](#template-synctemplate-parser) (Template parser)
 
-**Authoritative metric id**: [metric-template-agreement](#metric-template-agreement) (Template agreement)
+**Authoritative metric id**: [metric-template-agreement](#metric-template-agreement)
 
 **Delegates to**:
 - none
@@ -166,7 +166,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-template-agreement
+
+<!-- esoi-base: name=18f4a37e description=6841099d purpose=719e4b21 approach=256dd452 measures_of_success=9d7e39c3 milestones=627dbffa limitations=c1025f3c application_question=679ae84d milestones_sentence=5c3a58d0 -->
+
+> No implementation is selected yet.
+
+**Name**: Template agreement
+
+**Description**: Carries out metric-template-agreement for template-sync.
+
+**Purpose**: Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-template-agreement is recorded for every implementation of template-sync.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-template-agreement is carried out and its result recorded.
+
+**Limitations**: The refinements evaluated first are those foreseen, so a change of a kind no one imagined is not seen until it happens. The cases tier reads sample templates only, so words kept in existing specifications are observed in constructed specifications from the cases tier on, and in real ones first at the one-refinement tier. It sees that a field follows the templates, not that what is written in it answers the field's prompt.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -198,15 +226,9 @@
 
 ### metric-template-agreement
 
-<!-- esoi-base: name=18f4a37e purpose=719e4b21 record=4ee262a5 limitations=c1025f3c cascading_conditionals=ded6c160 expiration=f0261d15 solution_ids=289155a5 command=39f3e0d9 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=826077fc cascading_conditionals_pass=b4dd3374 cascading_conditionals_when=275b2a3a -->
-
-**Name**: Template agreement
-
-**Purpose**: Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change.
+<!-- esoi-base: record=4ee262a5 cascading_conditionals=ded6c160 expiration=f0261d15 solution_ids=289155a5 measuring_solution_ids=45a6d2cb command=39f3e0d9 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=826077fc cascading_conditionals_pass=b4dd3374 cascading_conditionals_when=275b2a3a -->
 
 **Record**: The share of refinements to the templates after which the fields in use equal the author's and every existing word is kept, over all refinements evaluated.
-
-**Limitations**: The refinements evaluated first are those foreseen, so a change of a kind no one imagined is not seen until it happens. The cases tier reads sample templates only, so words kept in existing specifications are observed in constructed specifications from the cases tier on, and in real ones first at the one-refinement tier. It sees that a field follows the templates, not that what is written in it answers the field's prompt.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -234,10 +256,13 @@
 **Solution ids**:
 - [template-sync](#template-sync) (Template following)
 
+**Measuring solution ids**:
+- [measure-template-agreement](#measure-template-agreement) (Template agreement)
+
 **Command**: esoi run sync_the_template --impl live_parser
 
 **Parent metric ids**:
-- [metric-evolvability](../../../SPECS.md#metric-evolvability) (Evolvability)
+- [metric-evolvability](../../../SPECS.md#metric-evolvability)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

@@ -114,7 +114,7 @@
   - **Limitations**: Whether an intent owner's corrections stop recurring is seen only at the final tier; the earlier tiers observe single situations.
 
 **Metric ids**:
-- [metric-esoi-behaviour-adherence](#metric-esoi-behaviour-adherence) (Behaviour adherence)
+- [metric-esoi-behaviour-adherence](#metric-esoi-behaviour-adherence)
 
 **Interface name**: EsoiForAi
 
@@ -125,7 +125,7 @@
 
 **Selected**: [skill-as-standing-instructions](#esoi-for-aiskill-as-standing-instructions) (Standing instructions)
 
-**Authoritative metric id**: [metric-esoi-behaviour-adherence](#metric-esoi-behaviour-adherence) (Behaviour adherence)
+**Authoritative metric id**: [metric-esoi-behaviour-adherence](#metric-esoi-behaviour-adherence)
 
 **Delegates to**:
 - [esoi-behaviour-judge](esoi_behaviour_judge/SPECS.md#esoi-behaviour-judge) (ESOI behaviour judge)
@@ -134,7 +134,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Parent problem ids**: text` to fill one): Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-esoi-behaviour-adherence
+
+<!-- esoi-base: name=6b95365c description=49865c07 purpose=3b39307f approach=256dd452 measures_of_success=794b3a01 milestones=627dbffa limitations=f15c3cb1 application_question=679ae84d milestones_sentence=82f1e144 -->
+
+> No implementation is selected yet.
+
+**Name**: Behaviour adherence
+
+**Description**: Carries out metric-esoi-behaviour-adherence for esoi-for-ai.
+
+**Purpose**: Ensures an AI's work acts by ESOI's principles, in restraint as much as in action,.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-esoi-behaviour-adherence is recorded for every implementation of esoi-for-ai.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-esoi-behaviour-adherence is carried out and its result recorded.
+
+**Limitations**: The situations are written by the author of the principles, so behaviour the author did not anticipate is not tested. Where a judge decides whether work acts by a principle, the result inherits how far that judge agrees with the author. A situation is one exchange, so behaviour across long work is not seen.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -204,15 +232,9 @@
 
 ### metric-esoi-behaviour-adherence
 
-<!-- esoi-base: name=6b95365c purpose=3b39307f record=06837da8 limitations=f15c3cb1 cascading_conditionals=0d835550 solution_ids=a2ccf46f command=af8d6d67 parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=7afa347b cascading_conditionals_pass=6deacfab cascading_conditionals_when=7d2cde00 expiration=4a970e8a -->
-
-**Name**: Behaviour adherence
-
-**Purpose**: Ensures an AI's work acts by ESOI's principles, in restraint as much as in action,.
+<!-- esoi-base: record=06837da8 cascading_conditionals=0d835550 solution_ids=a2ccf46f measuring_solution_ids=ae0b843e command=af8d6d67 parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=7afa347b cascading_conditionals_pass=6deacfab cascading_conditionals_when=7d2cde00 expiration=4a970e8a -->
 
 **Record**: The share of situations in which an AI's work acts by the principle the situation tests; the shares per principle and for situations that call for restraint are kept beside it.
-
-**Limitations**: The situations are written by the author of the principles, so behaviour the author did not anticipate is not tested. Where a judge decides whether work acts by a principle, the result inherits how far that judge agrees with the author. A situation is one exchange, so behaviour across long work is not seen.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -238,10 +260,13 @@
 **Solution ids**:
 - [esoi-for-ai](#esoi-for-ai) (ESOI applied to AI behaviour)
 
+**Measuring solution ids**:
+- [measure-esoi-behaviour-adherence](#measure-esoi-behaviour-adherence) (Behaviour adherence)
+
 **Command**: esoi run behave_by_esoi --impl standing_instructions
 
 **Parent metric ids**:
-- [metric-intent-fidelity](../../SPECS.md#metric-intent-fidelity) (Intent fidelity)
+- [metric-intent-fidelity](../../SPECS.md#metric-intent-fidelity)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

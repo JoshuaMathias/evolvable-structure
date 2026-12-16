@@ -1,18 +1,18 @@
-# Dependent verification
+# consumer_check
 
-**Purpose:** Show every system built on another's solutions whether its dependence on them is sound.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's operation tools](../README.md) > Dependent verification
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's operation tools](../README.md) > consumer_check
 
 Part of [ESOI library's operation tools](../README.md)
 
 ## Dependent verification (`consumer-check`)
 
+Show every system built on another's solutions whether its dependence on them is sound.
+
 - Out of scope: Changing the dependent system; this solution makes its state evident and advises, and the dependent system's owner decides when to move. It's also not the measurement by which an improvement is judged; results are read where their owner keeps them.
 - Delegates to: implementation-selection, assemble-by-name, measurement-harness, leaderboard
 - Entry call: `esoi.run("consumer-check", 'esoi')`
 - Selected implementation: Declared list, verified by command (`consumer-command`)
-- Metric: Verification fidelity
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../__main__.py), [`implementations/python/esoi/command_table.py`](../../command_table.py), [`implementations/python/esoi/runtime/consumer_check/consumer.py`](consumer.py), [`implementations/python/esoi/runtime/consumer_check/follow.py`](follow.py), [`implementations/python/esoi/runtime/consumer_check/interface.py`](interface.py), [`implementations/python/evaluation/components/check_a_consumer/__init__.py`](../../../evaluation/components/check_a_consumer/__init__.py), [`implementations/python/evaluation/components/check_a_consumer/broken/__init__.py`](../../../evaluation/components/check_a_consumer/broken/__init__.py), [`implementations/python/evaluation/components/check_a_consumer/broken/columns_only.py`](../../../evaluation/components/check_a_consumer/broken/columns_only.py) and 25 more
 
 ### Top implementations of Dependent verification
@@ -25,6 +25,14 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 **How it is scored:** Verification fidelity. Ensures what a system built on another's solutions is told about its dependence is true: nothing unsound passes unseen, and nothing sound is called unsound.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Verification fidelity (`measure-consumer-soundness`)
+
+Ensures what a system built on another's solutions is told about its dependence is true: nothing unsound passes unseen, and nothing sound is called unsound.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 

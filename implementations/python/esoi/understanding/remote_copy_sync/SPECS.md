@@ -87,7 +87,7 @@
 - [ideal-specs-edited-where-people-work](../specification_correction/SPECS.md#ideal-specs-edited-where-people-work) (Effortless correction)
 
 **Metric ids**:
-- [metric-remote-sync-fidelity](#metric-remote-sync-fidelity) (Sync fidelity)
+- [metric-remote-sync-fidelity](#metric-remote-sync-fidelity)
 
 **Interface name**: RemoteCopySyncing
 
@@ -97,7 +97,7 @@
 
 **Selected**: [adapter_sync](#remote-copy-syncadapter_sync) (Two-way sync through an adapter)
 
-**Authoritative metric id**: [metric-remote-sync-fidelity](#metric-remote-sync-fidelity) (Sync fidelity)
+**Authoritative metric id**: [metric-remote-sync-fidelity](#metric-remote-sync-fidelity)
 
 **Delegates to**:
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
@@ -106,7 +106,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-remote-sync-fidelity
+
+<!-- esoi-base: name=0d974236 description=a741c21b purpose=bc0cbcab approach=256dd452 measures_of_success=11e41424 milestones=627dbffa limitations=7766d7ad application_question=679ae84d milestones_sentence=46982539 -->
+
+> No implementation is selected yet.
+
+**Name**: Sync fidelity
+
+**Description**: Carries out metric-remote-sync-fidelity for remote-copy-sync.
+
+**Purpose**: Ensures a correction made in either copy of an intent's specification reaches the other whole, and that no text either side wrote is lost.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-remote-sync-fidelity is recorded for every implementation of remote-copy-sync.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-remote-sync-fidelity is carried out and its result recorded.
+
+**Limitations**: Without a real system the copy is a stand-in, so the limits of a real system (how often it may be called, the types of its fields, removals it makes itself) are not seen. It sees that text arrives, not whether people then correct more where they work.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -160,15 +188,9 @@
 
 ### metric-remote-sync-fidelity
 
-<!-- esoi-base: name=0d974236 purpose=bc0cbcab record=da8dbe2d limitations=7766d7ad cascading_conditionals=7b2d0037 solution_ids=c1105401 command=cd95b00f parent_metric_ids=f8b4b66b run_policy_ids=a8083038 cascading_conditionals_instruction=9adde805 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=01d8f1f9 cascading_conditionals_when=fbbe038c expiration=e25bd58f -->
-
-**Name**: Sync fidelity
-
-**Purpose**: Ensures a correction made in either copy of an intent's specification reaches the other whole, and that no text either side wrote is lost.
+<!-- esoi-base: record=da8dbe2d cascading_conditionals=7b2d0037 solution_ids=c1105401 measuring_solution_ids=0874e806 command=cd95b00f parent_metric_ids=f8b4b66b run_policy_ids=a8083038 cascading_conditionals_instruction=9adde805 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=01d8f1f9 cascading_conditionals_when=fbbe038c expiration=e25bd58f -->
 
 **Record**: The share of situations in which every change reaches the other side whole and no text is lost, over all situations evaluated: a change on one side, changes to different fields on each side, the same field changed on both, a specification added or removed, and the pairing between a specification and its copy lost.
-
-**Limitations**: Without a real system the copy is a stand-in, so the limits of a real system (how often it may be called, the types of its fields, removals it makes itself) are not seen. It sees that text arrives, not whether people then correct more where they work.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -190,10 +212,13 @@
 **Solution ids**:
 - [remote-copy-sync](#remote-copy-sync) (Remote copy sync)
 
+**Measuring solution ids**:
+- [measure-remote-sync-fidelity](#measure-remote-sync-fidelity) (Sync fidelity)
+
 **Command**: python -m pytest implementations/python/tests/test_remote_sync.py -q
 
 **Parent metric ids**:
-- [metric-spec-editability](../specification_correction/SPECS.md#metric-spec-editability) (Specification editability)
+- [metric-spec-editability](../specification_correction/SPECS.md#metric-spec-editability)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

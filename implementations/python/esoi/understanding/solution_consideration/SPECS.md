@@ -119,8 +119,8 @@
   - **Limitations**: Whether a solution is then leveraged, or kept from a use it was not meant for, is outside the measurement, which sees only whether the judgement was informed.
 
 **Metric ids**:
-- [metric-solution-consideration](#metric-solution-consideration) (Consideration soundness)
-- [metric-solution-consideration-fit](#metric-solution-consideration-fit) (Metric fit)
+- [metric-solution-consideration](#metric-solution-consideration)
+- [metric-solution-consideration-fit](#metric-solution-consideration-fit)
 
 **Interface name**: consider_solution
 
@@ -132,7 +132,7 @@
 
 **Selected**: [network_tiered](#solution-considerationnetwork_tiered) (Network by closeness)
 
-**Authoritative metric id**: [metric-solution-consideration](#metric-solution-consideration) (Consideration soundness)
+**Authoritative metric id**: [metric-solution-consideration](#metric-solution-consideration)
 
 **Delegates to**:
 - [solution-relevance](../solution_relevance/SPECS.md#solution-relevance) (Solution relevance)
@@ -141,7 +141,63 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+### measure-solution-consideration
+
+<!-- esoi-base: name=aaadcba1 description=27daddbe purpose=a43b843b approach=256dd452 measures_of_success=7a0d2dcb milestones=627dbffa limitations=1707d5de application_question=679ae84d milestones_sentence=c6403838 -->
+
+> No implementation is selected yet.
+
+**Name**: Consideration soundness
+
+**Description**: Carries out metric-solution-consideration for solution-consideration.
+
+**Purpose**: Ensures a judgement about a solution is informed by what that solution has specified, measured and learned, most of all where the deciding fact is held nowhere else.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-solution-consideration is recorded for every implementation of solution-consideration.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-solution-consideration is carried out and its result recorded.
+
+**Limitations**: Where no one judges (tier 2), it sees whether the deciding fact is present, not whether a reader uses it. Most cases are constructed after one real occasion or drawn from ESOI's own specifications, so other intents may differ. The cases on knowledge are few and were written alongside the selection they test.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+
+### measure-solution-consideration-fit
+
+<!-- esoi-base: name=209297e5 description=7bcf1c40 purpose=caa9ed41 approach=256dd452 measures_of_success=065ff969 milestones=627dbffa limitations=32f927af application_question=679ae84d milestones_sentence=fc5acb90 -->
+
+> No implementation is selected yet.
+
+**Name**: Metric fit
+
+**Description**: Carries out metric-solution-consideration-fit for solution-consideration.
+
+**Purpose**: Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-solution-consideration-fit is recorded for every implementation of solution-consideration.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-solution-consideration-fit is carried out and its result recorded.
+
+**Limitations**: It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -232,15 +288,9 @@
 
 ### metric-solution-consideration
 
-<!-- esoi-base: name=aaadcba1 purpose=a43b843b record=10dbcfc7 limitations=1707d5de cascading_conditionals=a0f15fc3 solution_ids=f0784809 command=c227a198 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_instruction=bc062603 cascading_conditionals_pass=67d6bc41 cascading_conditionals_when=4251a02c expiration=e00eb3c9 -->
-
-**Name**: Consideration soundness
-
-**Purpose**: Ensures a judgement about a solution is informed by what that solution has specified, measured and learned, most of all where the deciding fact is held nowhere else.
+<!-- esoi-base: record=10dbcfc7 cascading_conditionals=a0f15fc3 solution_ids=f0784809 measuring_solution_ids=7b557057 command=c227a198 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_instruction=bc062603 cascading_conditionals_pass=67d6bc41 cascading_conditionals_when=4251a02c expiration=e00eb3c9 -->
 
 **Record**: The balanced score of an implementation over all cases: the share of cases in which the briefing holds the facts the supported verdict depends on and leaves out what the case says to leave out (where an AI judges, the share in which the supported verdict is reached), balanced with cost and time by weights fixed before any implementation was scored (accuracy 0.7, cost 0.15, time 0.15).
-
-**Limitations**: Where no one judges (tier 2), it sees whether the deciding fact is present, not whether a reader uses it. Most cases are constructed after one real occasion or drawn from ESOI's own specifications, so other intents may differ. The cases on knowledge are few and were written alongside the selection they test.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -266,10 +316,13 @@
 **Solution ids**:
 - [solution-consideration](#solution-consideration) (Solution consideration)
 
+**Measuring solution ids**:
+- [measure-solution-consideration](#measure-solution-consideration) (Consideration soundness)
+
 **Command**: esoi run solution_consideration --impl network_tiered; esoi run solution_consideration --impl definition_only; esoi run solution_consideration --impl all_knowledge; esoi run solution_consideration --impl no_knowledge; esoi run consideration_verdicts --impl network_prompt_model; esoi run consideration_verdicts --impl spec_alone_model
 
 **Parent metric ids**:
-- [metric-spec-search](../spec_search/SPECS.md#metric-spec-search) (Search relevance)
+- [metric-spec-search](../spec_search/SPECS.md#metric-spec-search)
 
 **Run policy ids**:
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
@@ -282,15 +335,9 @@
 
 ### metric-solution-consideration-fit
 
-<!-- esoi-base: name=209297e5 purpose=caa9ed41 record=ff259f30 limitations=32f927af cascading_conditionals=2f544929 solution_ids=05e2b5f9 parent_metric_ids=d7e91467 measures_metric_ids=4a72db84 cascading_conditionals_instruction=132df637 cascading_conditionals_rating=901ce246 cascading_conditionals_pass=5e8bdae7 cascading_conditionals_when=71cb5a39 expiration=dc7d225a -->
-
-**Name**: Metric fit
-
-**Purpose**: Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+<!-- esoi-base: record=ff259f30 cascading_conditionals=2f544929 solution_ids=05e2b5f9 measuring_solution_ids=ee6ab9a4 parent_metric_ids=d7e91467 measures_metric_ids=4a72db84 cascading_conditionals_instruction=132df637 cascading_conditionals_rating=901ce246 cascading_conditionals_pass=5e8bdae7 cascading_conditionals_when=71cb5a39 expiration=dc7d225a -->
 
 **Record**: The intent owner's rating of one metric on one question of validity, a level from 0 to 1. Each metric listed under Measures metric ids is rated on its own.
-
-**Limitations**: It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=metric-fit | tier=1]
@@ -304,13 +351,16 @@
 - [solution-relevance](../solution_relevance/SPECS.md#solution-relevance) (Solution relevance)
 - [structure-quality](../../structure/structure_quality/SPECS.md#structure-quality) (Division quality)
 
+**Measuring solution ids**:
+- [measure-solution-consideration-fit](#measure-solution-consideration-fit) (Metric fit)
+
 **Parent metric ids**:
-- [metric-specification-quality](../specification_writing/SPECS.md#metric-specification-quality) (Specification quality)
+- [metric-specification-quality](../specification_writing/SPECS.md#metric-specification-quality)
 
 **Measures metric ids**:
-- [metric-solution-consideration](#metric-solution-consideration) (Consideration soundness)
-- [metric-solution-relevance](../solution_relevance/SPECS.md#metric-solution-relevance) (Relevance completeness)
-- [metric-structure-quality-agreement](../../structure/structure_quality/SPECS.md#metric-structure-quality-agreement) (Division quality agreement)
+- [metric-solution-consideration](#metric-solution-consideration)
+- [metric-solution-relevance](../solution_relevance/SPECS.md#metric-solution-relevance)
+- [metric-structure-quality-agreement](../../structure/structure_quality/SPECS.md#metric-structure-quality-agreement)
 
 **Expiration**: A rating expires when the language of the metric it rates is changed.
 

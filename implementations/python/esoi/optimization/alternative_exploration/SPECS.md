@@ -87,7 +87,7 @@
 - [ideal-metric-chosen-defaults](../SPECS.md#ideal-metric-chosen-defaults) (Humble selection)
 
 **Metric ids**:
-- [metric-exploration-yield](#metric-exploration-yield) (Exploration yield)
+- [metric-exploration-yield](#metric-exploration-yield)
 
 **Implementations**:
 - [perspectives-in-turn](#alternative-explorationperspectives-in-turn) (Perspectives taken in turn)
@@ -98,7 +98,7 @@
 **Parent problem ids**:
 - [prob-best-alternative-unknown](../../SPECS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
-**Authoritative metric id**: [metric-exploration-yield](#metric-exploration-yield) (Exploration yield)
+**Authoritative metric id**: [metric-exploration-yield](#metric-exploration-yield)
 
 **Delegates to**:
 - [leaderboard](../leaderboard/SPECS.md#leaderboard) (Cascading comparison)
@@ -106,7 +106,35 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Interface name, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Tags, Interface name, Parent ideal ids, Governs metric ids, Change driver.
+
+### measure-exploration-yield
+
+<!-- esoi-base: name=5cf5ad3c description=d163e467 purpose=1fee3a04 approach=256dd452 measures_of_success=400295bf milestones=627dbffa limitations=d3b209ca application_question=679ae84d milestones_sentence=1886acfd -->
+
+> No implementation is selected yet.
+
+**Name**: Exploration yield
+
+**Description**: Carries out metric-exploration-yield for alternative-exploration.
+
+**Purpose**: Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
+
+**Approach**: See the metric's record and cascading conditionals.
+
+**Measures of success**: metric-exploration-yield is recorded for every implementation of alternative-exploration.
+
+**Milestones**:
+- carries-out-metric
+  - **Sentence**: metric-exploration-yield is carried out and its result recorded.
+
+**Limitations**: It counts alternatives that pass a first tier, not those that prove best once built, so it can reward many plausible ideas over the one that matters. It can't see an alternative that no source of exploration reached. Effort is the explorer's own estimate, so an explorer who underestimates it raises the value.
+
+**Application question**: What do you measure, and what counts as success?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Out of scope**: text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
 
 ## Implementations
 
@@ -146,15 +174,9 @@
 
 ### metric-exploration-yield
 
-<!-- esoi-base: name=5cf5ad3c purpose=1fee3a04 record=c586c792 limitations=d3b209ca cascading_conditionals=f339bfda expiration=8da02f3d solution_ids=5ac77110 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=b9be6461 cascading_conditionals_rating=50204f85 cascading_conditionals_pass=17f11b29 cascading_conditionals_when=faeca759 -->
-
-**Name**: Exploration yield
-
-**Purpose**: Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
+<!-- esoi-base: record=c586c792 cascading_conditionals=f339bfda expiration=8da02f3d solution_ids=5ac77110 measuring_solution_ids=63ca14df parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=b9be6461 cascading_conditionals_rating=50204f85 cascading_conditionals_pass=17f11b29 cascading_conditionals_when=faeca759 -->
 
 **Record**: The number of alternatives proposed that were not already among the solution's implementations and that pass the first tier of the solution's metric, divided by the effort spent exploring.
-
-**Limitations**: It counts alternatives that pass a first tier, not those that prove best once built, so it can reward many plausible ideas over the one that matters. It can't see an alternative that no source of exploration reached. Effort is the explorer's own estimate, so an explorer who underestimates it raises the value.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -185,8 +207,11 @@
 **Solution ids**:
 - [alternative-exploration](#alternative-exploration) (Alternative exploration)
 
+**Measuring solution ids**:
+- [measure-exploration-yield](#measure-exploration-yield) (Exploration yield)
+
 **Parent metric ids**:
-- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-intent-owner-value-efficiency)
 
 **Run policy ids**:
 - [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

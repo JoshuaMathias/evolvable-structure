@@ -100,12 +100,18 @@ NUMBERS_ALLOWED = {("solutions.csv", "milestones")}
 def spec_prose(ctx: Context) -> List[tuple]:
     """(file, id, column, text) for every free-text field of the intent specifications, per the template, except the
     fields that state target values (``NUMBERS_ALLOWED``)."""
+    from esoi.structure.intent_registry.measuring import measuring_set
+    carried = measuring_set(ctx.registry.metrics)   # a measuring solution's words are the metric's, so they are read for numbers like the metric's own were
     sources = {"problems.csv": ctx.registry.problems, "ideals.csv": ctx.registry.ideals,
-               "solutions.csv": ctx.registry.solutions, "implementations.csv": ctx.registry.implementations,
+               "solutions.csv": ctx.registry.solutions + [r for r in ctx.registry.specifications if r.get("solution_id", "") in carried], "implementations.csv": ctx.registry.implementations,
                "metrics.csv": ctx.registry.metrics}
     out = []
     for entity, (name, key) in FILES.items():
         columns = [t["field_key"] for t in ctx.template.get(entity, []) if t["group"] in ("specify", "interface")]
+        if entity == "metric":   # a metric that still holds name, purpose and limitations itself (S68): its own text is read, the measuring solution's is read as the solution's
+            from esoi.structure.intent_registry.measuring import TEXT
+            held = set(ctx.registry.legacy_metric_text)
+            out += [(name, row.get(key, ""), col, row[col]) for row in sources[name] if row.get(key, "") in held for col in TEXT if row.get(col)]
         out += [(name, row.get(key, ""), col, row[col]) for row in sources[name] for col in columns
                 if col in row and (name, col) not in NUMBERS_ALLOWED]
     return out

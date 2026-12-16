@@ -1,19 +1,19 @@
-# Intent registry
+# intent_registry
 
-**Purpose:** Hold an intent's specifications as one source of truth for all who work on it.
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Intent registry
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > intent_registry
 
 Part of [ESOI library's structure tools](../README.md)
 
 ## Intent registry (`intent-registry`)
 
+Hold an intent's specifications as one source of truth for all who work on it.
+
 - Out of scope: What a specification says, and how well it says it; this solution holds specifications and their connections. It's also not a store of measured results.
 - Delegates to: measurement-harness, readable-specs, specification-correction
 - Entry call: `esoi.run("intent-registry", '.')`
 - Selected implementation: Specifications beside what is built (`beside_code`)
-- Metric: Specification navigability, Network wholeness
-- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/standards/naming.md`](../../../../../esoi/standards/naming.md), [`esoi/standards/no-em-dash.md`](../../../../../esoi/standards/no-em-dash.md), [`esoi/standards/restructure-by-structure-quality.md`](../../../../../esoi/standards/restructure-by-structure-quality.md) and 92 more
+- Metric: none yet
+- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/standards/naming.md`](../../../../../esoi/standards/naming.md), [`esoi/standards/no-em-dash.md`](../../../../../esoi/standards/no-em-dash.md), [`esoi/standards/restructure-by-structure-quality.md`](../../../../../esoi/standards/restructure-by-structure-quality.md) and 94 more
 
 ### Top implementations of Intent registry
 
@@ -26,10 +26,28 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 **How it is scored:** Network wholeness. Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## Network wholeness (`measure-spec-completeness`)
+
+Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
+## Specification navigability (`measure-navigable-records`)
+
+Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
+
 ## One level below
 
 - [Fact derivation](specify_from_code/README.md) (solution with implementations): Spare those who specify an intent from restating what is already stated by what is built.
+- [Declaration agreement](specify_from_code/README.md) (solution with implementations): Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed.
 - [Template following](template_sync/README.md) (solution with implementations): Keep every specification true to the specification templates as their author refines them.
+- [Template agreement](template_sync/README.md) (solution with implementations): Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change.
 
 ## Diagram
 

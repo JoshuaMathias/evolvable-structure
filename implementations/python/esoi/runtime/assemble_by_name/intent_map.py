@@ -35,8 +35,10 @@ def tree(root: Path) -> Tuple[Dict[str, Any], Dict[str, Dict[str, str]], List[Di
     found = {i.intent_id: i for i in intents_module.discover(cfg)}
     solutions: Dict[str, Dict[str, str]] = {}
     implementations: List[Dict[str, str]] = []
+    from esoi.structure.intent_registry.measuring import measuring_set
+    carried = measuring_set(m for _, folder in intents_module.folders(cfg) for m in read_csv(folder / "metrics.csv"))   # a measuring solution is tied to its metric's solution: never an entry or a root
     for intent_id, folder in intents_module.folders(cfg):
-        for row in read_csv(folder / "solutions.csv"):
+        for row in (r for r in read_csv(folder / "solutions.csv") if r.get("solution_id", "") not in carried):
             solutions[row["solution_id"]] = dict(row, intent_id=intent_id)
         implementations += read_csv(folder / "implementations.csv")
     implementations += sub_intents.implementation_rows(list(found.values()), list(solutions.values()), load_for(cfg))

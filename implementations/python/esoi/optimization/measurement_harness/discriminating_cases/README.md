@@ -1,17 +1,17 @@
-# Known-worse implementations
+# discriminating_cases
 
-**Purpose:** Show that a metric can tell a better implementation from a worse one.
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [measurement_harness](../README.md) > discriminating_cases
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [Real measurement](../README.md) > Known-worse implementations
-
-Part of [Real measurement](../README.md)
+Part of [measurement_harness](../README.md)
 
 ## Known-worse implementations (`discriminating-cases`)
+
+Show that a metric can tell a better implementation from a worse one.
 
 - Out of scope: Whether a metric values what the intent owner values; a metric can tell worse from better and still reward the wrong thing. It's also not a source of alternatives: an implementation made worse on purpose is never considered for use.
 - Entry call: `esoi.run("discriminating-cases", '.')`
 - Selected implementation: Naive implementations kept beside the cases (`broken-baselines`)
-- Metric: Metric discrimination
+- Metric: none yet
 - Implemented by: [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/interface.py`](interface.py)
 
 ### Top implementations of Known-worse implementations
@@ -20,6 +20,14 @@ No implementation has a recorded result yet, so the choice is not backed by a me
 
 **How it is scored:** Metric discrimination. Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Metric discrimination (`measure-case-discrimination`)
+
+Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+
+- Entry call: no entry declared
+- Selected implementation: none selected
+- Metric: none yet
 
 ## Implementations
 
