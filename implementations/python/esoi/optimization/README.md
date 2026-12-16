@@ -44,11 +44,11 @@ flowchart LR
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
+- [Measurement quality](metric_refinement/measurement-quality/README.md) (sub-intent): Every metric, in any intent, selects what its owner would select, at the least cost, and a judgement measured well once serves every intent that needs one like it.
 - [Alternative exploration](alternative_exploration/README.md) (solution with implementations): Widen the alternatives compared for a solution beyond what its contributors already know.
 - [Measured improvement](keep_metric_record/README.md) (solution with implementations): Direct each piece of work to its solution's next priority, and show what it changed.
 - [Cascading comparison](leaderboard/README.md) (solution with implementations): Determine the best implementation of each solution by its metric.
 - [Real measurement](measurement_harness/README.md) (solution with implementations and parts below it): Measure every implementation as it is truly used.
-- [Metric refinement](metric_refinement/README.md) (solution with implementations): Refine each metric toward what its intent owner values.
 - [Automatic promotion](promote_the_winner/README.md) (solution with implementations): Make the best implementation of each solution its selection, for all who depend on it.
 - [Measurement policy](when_metrics_are_run/README.md) (solution with implementations and parts below it): Spend measurement only where what it teaches is worth its cost.
 
@@ -107,6 +107,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Where to go next
 
+- Sub-intent: [Measurement quality](metric_refinement/measurement-quality/README.md): Every metric, in any intent, selects what its owner would select, at the least cost, and a judgement measured well once serves every intent that needs one like it.
 - Parent intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../../esoi/README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications beside the code: [implementations/python/esoi/optimization/alternative_exploration](alternative_exploration/README.md), [implementations/python/esoi/optimization/keep_metric_record](keep_metric_record/README.md), [implementations/python/esoi/optimization/leaderboard](leaderboard/README.md), [implementations/python/esoi/optimization/measurement_harness](measurement_harness/README.md), [implementations/python/esoi/optimization/metric_refinement](metric_refinement/README.md), [implementations/python/esoi/optimization/promote_the_winner](promote_the_winner/README.md), [implementations/python/esoi/optimization/when_metrics_are_run](when_metrics_are_run/README.md), [implementations/python/esoi/optimization/measurement_harness/discriminating_cases](measurement_harness/discriminating_cases/README.md), [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures](when_metrics_are_run/know_what_a_result_measures/README.md), [implementations/python/esoi/optimization/when_metrics_are_run/public_evidence](when_metrics_are_run/public_evidence/README.md)
@@ -169,7 +170,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Cases kept beside the implementation | `measurement-harness:component-harness` | [implementations/python/esoi/optimization/measurement_harness/interface.py::ComponentHarness](measurement_harness/interface.py) |  |
 | A service made for evaluation | `measurement-harness:external-eval-platform` |  |  |
 | Fit rated by the intent owner | `metric-refinement:owner-rated-fit` |  |  |
-| Metrics as solutions in a hierarchy of their own | `metric-refinement:metric-hierarchy` |  |  |
+| Metrics as solutions in a hierarchy of their own | `metric-refinement:metric-hierarchy` |  | [measurement-quality](metric_refinement/measurement-quality/README.md) |
 | Promotion written into the specification | `promote-the-winner:margin-promotion` | [implementations/python/esoi/optimization/promote_the_winner/interface.py::MarginPromotion](promote_the_winner/interface.py) |  |
 | When a decision depends on it | `when-metrics-are-run:on-a-decision` | [implementations/python/esoi/optimization/when_metrics_are_run/interface.py::OnADecision](when_metrics_are_run/interface.py) |  |
 | When a sign of change appears | `when-metrics-are-run:on-drift` |  |  |

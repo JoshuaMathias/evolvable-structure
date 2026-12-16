@@ -21,6 +21,10 @@ No implementation has a recorded result yet, so the choice is not backed by a me
 **How it is scored:** Owner representation. Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## One level below
+
+- [Measurement quality](measurement-quality/README.md) (sub-intent): Every metric, in any intent, selects what its owner would select, at the least cost, and a judgement measured well once serves every intent that needs one like it.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |

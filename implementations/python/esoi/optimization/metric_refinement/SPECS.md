@@ -110,7 +110,7 @@
 
 ### metric-refinement:metric-hierarchy
 
-<!-- esoi-base: solution_id=9b20962d name=10217851 description=e69f686c advantages=a393a715 disadvantages=61c29568 -->
+<!-- esoi-base: solution_id=9b20962d name=10217851 description=e69f686c advantages=a393a715 disadvantages=61c29568 sub_intent=c0607685 -->
 
 **Solution id**: [metric-refinement](#metric-refinement) (Metric refinement)
 
@@ -122,7 +122,9 @@
 
 **Disadvantages**: It needs the owner's direct judgement of enough pairs of implementations to compare forms of a metric, which few solutions have at first. A second hierarchy is more structure to understand and keep, and a change to a shared metric moves the selection of every solution it serves.
 
-> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+**Sub intent**: [measurement-quality](measurement-quality/SPECS.md#measurement-quality) (Measurement quality)
+
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Uses solution ids.
 
 ## Metrics
 

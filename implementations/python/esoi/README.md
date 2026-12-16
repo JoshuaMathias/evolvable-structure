@@ -104,7 +104,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - [Measured improvement](optimization/keep_metric_record/README.md) (solution with implementations): Direct each piece of work to its solution's next priority, and show what it changed.
 - [Cascading comparison](optimization/leaderboard/README.md) (solution with implementations): Determine the best implementation of each solution by its metric.
 - [Real measurement](optimization/measurement_harness/README.md) (solution with implementations and parts below it): Measure every implementation as it is truly used.
-- [Metric refinement](optimization/metric_refinement/README.md) (solution with implementations): Refine each metric toward what its intent owner values.
+- [Metric refinement](optimization/metric_refinement/README.md) (solution with implementations and parts below it): Refine each metric toward what its intent owner values.
 - [Automatic promotion](optimization/promote_the_winner/README.md) (solution with implementations): Make the best implementation of each solution its selection, for all who depend on it.
 - [Measurement policy](optimization/when_metrics_are_run/README.md) (solution with implementations and parts below it): Spend measurement only where what it teaches is worth its cost.
 - [Assembly by interface](runtime/assemble_by_name/README.md) (solution with implementations): Compose any system from parts that depend only on each other's interfaces.

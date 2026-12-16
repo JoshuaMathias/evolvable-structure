@@ -5,6 +5,9 @@
 
 **Go to**: [Overview of this folder](README.md) · Parent intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../../esoi/SPECS.md#esoi)
 
+**Sub-intents**:
+- [measurement-quality](metric_refinement/measurement-quality/SPECS.md#measurement-quality) (Measurement quality)
+
 ## Intent
 
 ### optimization
