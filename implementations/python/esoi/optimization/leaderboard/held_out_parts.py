@@ -1,6 +1,7 @@
-"""The selection part and held-out part of a case set: per-case outcomes of a run, and rows restricted to one part so a claim is computed on cases the choice never saw."""
+"""The selection part and held-out part of a case set: per-case outcomes of a run, and rows restricted to one part so a claim is computed on cases the choice never saw, and the held-out part set against the development part with an interval on the difference."""
 from __future__ import annotations
 
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -29,6 +30,61 @@ def part_row(per_case: Optional[List[Row]], row: Row, fraction: float, heldout: 
     out.update({"cases": str(len(mine)), "passed": str(sum(mine.values())), "part": "heldout" if heldout else "selection",
                 "split": f"{fraction:g}", "balanced": "", "balanced_all": row.get("balanced", ""), "cases_all": row.get("cases", ""), "passed_all": row.get("passed", "")})
     return out
+
+
+@dataclass(frozen=True)
+class HeldOutGap:
+    """The held-out part of a run against the rest of its cases (the development part), with the interval of the difference."""
+    held: Tuple[int, int]          # passed, cases
+    development: Tuple[int, int]
+    difference: float              # held-out pass rate minus development pass rate
+    low: float                     # the Newcombe interval of that difference at ``stats.CONFIDENCE``
+    high: float
+
+    @property
+    def lower_than_chance(self) -> bool:
+        """The held-out part passed less than the development part by more than chance: the whole interval is below zero."""
+        return self.high < 0
+
+    @property
+    def higher_than_chance(self) -> bool:
+        return self.low > 0
+
+    def text(self) -> str:
+        """One plain sentence: the two rates, the interval of their difference and whether the gap is larger than chance."""
+        (hp, hn), (dp, dn) = self.held, self.development
+        figures = (f"held-out {hp}/{hn} against development {dp}/{dn}, difference {self.difference:+.3f} "
+                   f"({stats.CONFIDENCE:.0%} interval {self.low:+.3f} to {self.high:+.3f})")
+        if self.lower_than_chance:
+            return f"{figures}: the held-out part is lower than development by more than chance, so the result is not trusted to hold on new cases"
+        if self.higher_than_chance:
+            return f"{figures}: the held-out part is higher than development by more than chance"
+        return f"{figures}: no difference larger than chance"
+
+
+def counts_of(cell: object) -> Optional[Tuple[int, int]]:
+    """``(passed, cases)`` from a ``passed/cases`` cell, or ``None`` when it is blank or not that."""
+    passed, slash, cases = str(cell or "").partition("/")
+    try:
+        found = (int(passed), int(cases)) if slash else None
+    except ValueError:
+        return None
+    return found if found and 0 <= found[0] <= found[1] else None
+
+
+def held_out_gap(row: Row) -> Optional[HeldOutGap]:
+    """The held-out part of a whole-run row against the rest of its cases, with the interval of the difference of the two pass rates
+    (``stats.newcombe_difference``), or ``None`` when the row has no held-out cases, no development cases, or is itself a part."""
+    held = counts_of(row.get("heldout"))
+    try:
+        total, passed = int(float(row.get("cases") or 0)), int(float(row.get("passed") or 0))
+    except ValueError:
+        return None
+    if held is None or part_of(row) or held[1] == 0 or total - held[1] <= 0 or not 0 <= passed - held[0] <= total - held[1]:
+        return None
+    rest = (passed - held[0], total - held[1])
+    low, high = stats.newcombe_difference(held[0], held[1], rest[0], rest[1])
+    return HeldOutGap(held, rest, held[0] / held[1] - rest[0] / rest[1], low, high)
 
 
 def whole_row(row: Row) -> Row:

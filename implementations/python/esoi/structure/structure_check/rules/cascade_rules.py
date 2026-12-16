@@ -9,7 +9,7 @@ import datetime
 from dataclasses import dataclass
 from typing import Dict, List, Tuple
 
-from esoi.optimization.leaderboard import arm_selection, cascade_stages
+from esoi.optimization.leaderboard import arm_selection, cascade_stages, stats
 from esoi.optimization.leaderboard.stage_standings import decision_for
 from esoi.structure.intent_registry import circumstances
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import defect_reason, stale_reason
@@ -150,7 +150,7 @@ def run(ctx: Context) -> list:
                             "between them; if they differ in a way that matters, define a level that separates them"
                             for mid, arms in tier_one.undistinguished(ctx.config, ctx.registry) if not ctx.waived("S63", mid))
         ctx.advisory.extend(f"S63 {mid}: a person's blind ratings agree with the AI's at weighted kappa {kappa:g} over {n} questions "
-                            f"(90 percent interval {interval[0]:g} to {interval[1]:g}), below {tier_one.KAPPA_FLOOR:g}, so its anchors leave raters "
+                            f"({stats.CONFIDENCE:.0%} interval {interval[0]:g} to {interval[1]:g}), below {tier_one.KAPPA_FLOOR:g}, so its anchors leave raters "
                             "choosing differently; rewrite the levels so each describes the whole construct unmistakably"
                             if interval else f"S63 {mid}: blind agreement weighted kappa {kappa:g} over {n} questions, below {tier_one.KAPPA_FLOOR:g}"
                             for mid, (kappa, n, interval) in tier_one.agreement_detail(ctx.config, ctx.registry).items()

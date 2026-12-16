@@ -76,7 +76,7 @@ def stale_rivals(config: Config, component: str, rows: Rows, selected: str,
 
 def looks_between(history: Optional[Dict[str, List[Row]]], first: str, second: str, cases_sha: str) -> int:
     """How many looks two arms had at the same case file: the distinct samples (3, 10, 30 cases, the full set) both have a run of.
-    A claim at one of several looks spends a share of alpha (Bonferroni over looks)."""
+    A claim is the latest look, so its number is this count, and it spends that look's share of alpha (``stats.spending_alpha``), which is valid however many looks follow."""
     if not history:
         return 1
     def samples(impl: str) -> set:

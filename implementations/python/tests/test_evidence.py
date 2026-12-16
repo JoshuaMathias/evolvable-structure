@@ -4,9 +4,13 @@ import datetime
 import pytest
 
 from esoi.optimization.leaderboard import cascade_report, cascade_stages, stage_standings
-from esoi.optimization.when_metrics_are_run.public_evidence import evidence_grading, evidence_ranking, evidence_records
+from esoi.optimization.when_metrics_are_run.public_evidence import evidence_grading, evidence_ranking, evidence_records, grading_table
 
 TODAY = datetime.date(2026, 10, 31)
+# Source weights the cases state themselves (they check the grading table, not a project's record): a kind that always agreed weighs 1,
+# one that agreed half the time 0.5, one a quarter of the time 0.25.
+P = grading_table.Params(kind={"independent_benchmark": 1.0, "replication": 1.0, "peer_reviewed": 1.0, "own_run": 1.0,
+                               "maintainer_reported": 0.5, "community_report": 0.5, "vendor_reported": 0.25})
 
 
 def ev(id_, candidate="alpha", dimension="quality", value=0.7, unit="fraction", kind="independent_benchmark", by="yes",
@@ -26,7 +30,7 @@ def rows(*cells):
 
 
 def grade(*cells, **kw):
-    return evidence_grading.estimates(rows(*cells), TODAY)[("alpha", "quality")]
+    return evidence_grading.estimates(rows(*cells), TODAY, P)[("alpha", "quality")]
 
 
 def test_the_record_is_read_and_every_problem_is_named_not_dropped():
@@ -74,7 +78,7 @@ def test_a_lone_vendor_number_is_grade_d_whatever_it_discloses_and_needs_an_own_
 def test_a_vendor_cannot_rank_above_an_independently_measured_arm():
     data = rows(ev("V1", candidate="vendorco", value=0.95, kind="vendor_reported", by="no"),
                 ev("I1", candidate="steady", value=0.70))
-    ranking = evidence_ranking.rank(data, {"quality": 1}, today=TODAY)
+    ranking = evidence_ranking.rank(data, {"quality": 1}, P, today=TODAY)
     order = [p.candidate for p in ranking.dimensions["quality"].ordered]
     assert order == ["steady", "vendorco"]
     assert "below every candidate with better evidence" in ranking.dimensions["quality"].ordered[1].reason
@@ -106,17 +110,17 @@ def test_a_vendor_outlier_next_to_agreeing_independents_is_ignored_but_said():
 def test_units_convert_only_through_the_table_and_otherwise_are_flagged():
     est = evidence_grading.estimates(rows(ev("T1", dimension="speed", value=1.2, unit="s", measure="latency", better="lower", comparator=""),
                                   ev("T2", dimension="speed", value=1200, unit="ms", measure="latency", better="lower", comparator="")),
-                             TODAY)[("alpha", "speed")]
+                             TODAY, P)[("alpha", "speed")]
     assert est.unit == "s" and est.value == pytest.approx(1.2) and "contradicts" not in est.flags and est.grade == "A"
     mixed = evidence_grading.estimates(rows(ev("T1", dimension="speed", value=1.2, unit="s", measure="latency", better="lower", comparator=""),
                                     ev("T2", dimension="speed", value=900, unit="tokens/s", measure="latency", better="lower",
-                                       comparator="")), TODAY)[("alpha", "speed")]
+                                       comparator="")), TODAY, P)[("alpha", "speed")]
     assert "unit_mismatch" in mixed.flags and mixed.needs_own_run
     assert evidence_grading.convert(80, "percent") == (pytest.approx(0.8), "fraction")
 
 
 def test_different_measures_or_comparators_are_never_merged():
-    found = evidence_grading.all_estimates(rows(ev("E1"), ev("E2", comparator="bench-2", value=0.4)), TODAY)[("alpha", "quality")]
+    found = evidence_grading.all_estimates(rows(ev("E1"), ev("E2", comparator="bench-2", value=0.4)), TODAY, P)[("alpha", "quality")]
     assert len(found) == 2 and found[0].other_bases
 
 
@@ -124,7 +128,7 @@ def test_old_evidence_is_stale_and_prices_go_stale_before_quality():
     quality = grade(ev("I1", published="2026-01-15"))                    # 289 days: past half of 365
     assert "stale" not in quality.flags
     price = evidence_grading.estimates(rows(ev("C1", dimension="cost", measure="price", unit="usd/mtok", better="lower", comparator="",
-                                       published="2026-05-01")), TODAY)[("alpha", "cost")]
+                                       published="2026-05-01")), TODAY, P)[("alpha", "cost")]
     assert "stale" in price.flags
     assert grade(ev("I1", published="2024-01-01")).points < grade(ev("I1")).points
 
@@ -157,33 +161,82 @@ def test_ranking_orders_by_better_direction_notes_ties_and_separates_bases():
                 ev("A3", candidate="same", dimension="speed", value=2.2, unit="s", measure="latency", better="lower", comparator=""),
                 ev("A4", candidate="odd", dimension="speed", value=40, unit="tokens/s", measure="throughput", better="higher",
                    comparator=""))
-    shortlist = evidence_ranking.rank(data, {"speed": 1}, today=TODAY).dimensions["speed"]
+    shortlist = evidence_ranking.rank(data, {"speed": 1}, P, today=TODAY).dimensions["speed"]
     assert [p.candidate for p in shortlist.ordered] == ["fast", "same", "slow"]
     assert shortlist.ordered[1].tied_with == ("fast",)
     assert [name for name, _ in shortlist.not_comparable] == ["odd"]
 
 
 def test_ranking_names_candidates_with_no_evidence_and_rejects_an_unknown_dimension():
-    ranking = evidence_ranking.rank(rows(ev("I1")), {"quality": 1}, candidates=["alpha", "ghost"], today=TODAY)
+    ranking = evidence_ranking.rank(rows(ev("I1")), {"quality": 1}, P, candidates=["alpha", "ghost"], today=TODAY)
     assert ranking.dimensions["quality"].no_evidence == ["ghost"]
     with pytest.raises(ValueError):
-        evidence_ranking.rank(rows(ev("I1")), {"vibes": 1})
+        evidence_ranking.rank(rows(ev("I1")), {"vibes": 1}, P)
 
 
 def test_agrees_with_results_reports_agreement_and_conflict_as_information():
     data = rows(ev("I1", candidate="alpha", value=0.80), ev("I2", candidate="alpha", value=0.81, ),
                 ev("I3", candidate="beta", value=0.60), ev("I4", candidate="beta", value=0.61))
-    ranking = evidence_ranking.rank(data, {"quality": 1}, today=TODAY)
-    assert ranking.agrees_with_results({"alpha": 0.9, "beta": 0.5}).verdict == "agree"
-    conflict = ranking.agrees_with_results({"alpha": 0.4, "beta": 0.9})
+    ranking = evidence_ranking.rank(data, {"quality": 1}, P, today=TODAY)
+    assert ranking.agrees_with_results({"alpha": (90, 100), "beta": (50, 100)}).verdict == "agree"
+    conflict = ranking.agrees_with_results({"alpha": (40, 100), "beta": (90, 100)})
     assert conflict.verdict == "conflict" and "Information, not an error" in conflict.lines[0]
-    assert ranking.agrees_with_results({"alpha": 0.5, "beta": 0.51}).verdict == "insufficient"
-    assert ranking.agrees_with_results({"alpha": 0.9}).verdict == "insufficient"
+    close = ranking.agrees_with_results({"alpha": (50, 100), "beta": (51, 100)})   # one case apart: inside the noise of our own result
+    assert close.verdict == "insufficient" and "holds zero" in close.lines[0]
+    assert ranking.agrees_with_results({"alpha": (90, 100)}).verdict == "insufficient"
+
+
+def test_the_tie_of_our_own_results_comes_from_their_noise_not_from_a_set_margin():
+    data = rows(ev("I1", candidate="alpha", value=0.80), ev("I2", candidate="alpha", value=0.81),
+                ev("I3", candidate="beta", value=0.60), ev("I4", candidate="beta", value=0.61))
+    ranking = evidence_ranking.rank(data, {"quality": 1}, P, today=TODAY)
+    ten_cases = ranking.agrees_with_results({"alpha": (8, 10), "beta": (5, 10)})        # 0.3 apart on ten cases: within the noise
+    thousand = ranking.agrees_with_results({"alpha": (800, 1000), "beta": (790, 1000)})  # 0.01 apart on a thousand cases each: still within it
+    clear = ranking.agrees_with_results({"alpha": (800, 1000), "beta": (700, 1000)})     # 0.1 apart on a thousand: outside it
+    assert ten_cases.verdict == "insufficient" and thousand.verdict == "insufficient" and clear.verdict == "agree"
+    with pytest.raises(ValueError, match="no count"):
+        ranking.agrees_with_results({"alpha": 0.9, "beta": 0.5})   # bare scores have no noise to take: a tolerance must be given, with its source
+    assert ranking.agrees_with_results({"alpha": 0.9, "beta": 0.5}, tolerance=0.02).verdict == "agree"
+    assert ranking.agrees_with_results({"alpha": 0.5, "beta": 0.51}, tolerance=0.02).verdict == "insufficient"
+
+
+def test_a_source_kind_weighs_the_lower_end_of_the_interval_of_its_agreement_and_nothing_when_nothing_is_recorded():
+    weights = grading_table.kind_weights({"independent_benchmark": (45, 50), "vendor_reported": (1, 4)})
+    from esoi.optimization.leaderboard import stats
+    assert weights["independent_benchmark"] == pytest.approx(stats.wilson_interval(45, 50)[0]) and 0.78 < weights["independent_benchmark"] < 0.80
+    assert weights["vendor_reported"] == pytest.approx(stats.wilson_interval(1, 4)[0]) and weights["vendor_reported"] < 0.05
+    assert weights["replication"] == 0.0 and weights["own_run"] == 0.0   # nothing recorded: nothing credited
+    assert weights["independent_benchmark"] > weights["vendor_reported"]
+    with pytest.raises(ValueError, match="not source kinds"):
+        grading_table.kind_weights({"rumour": (1, 1)})
+    more = grading_table.kind_weights({"independent_benchmark": (450, 500)})["independent_benchmark"]
+    assert more > weights["independent_benchmark"]   # the same rate on ten times the evidence weighs more
+
+
+def test_the_weights_come_from_the_projects_recorded_agreement_with_its_source():
+    config = Stub(evidence={"agreement": {"source": "pairs counted by esoi evidence rank against our results, 2026-12", "independent_benchmark": [45, 50]}})
+    p = grading_table.params_for(config)
+    assert p.kind["independent_benchmark"] == pytest.approx(grading_table.kind_weights({"independent_benchmark": (45, 50)})["independent_benchmark"])
+    assert p.kind_span == 4 and p.kind["community_report"] == 0.0
+    with pytest.raises(ValueError, match="no `source`"):
+        grading_table.params_for(Stub(evidence={"agreement": {"independent_benchmark": [45, 50]}}))
+    with pytest.raises(ValueError, match=r"\[agreed, compared\]"):
+        grading_table.params_for(Stub(evidence={"agreement": {"source": "s", "independent_benchmark": [51, 50]}}))
+    assert set(grading_table.params_for(Stub(evidence={})).kind.values()) == {0.0}   # no record at all: every kind weighs nothing
+    with pytest.raises(ValueError, match="every source kind"):
+        grading_table.Params(kind={"independent_benchmark": 1.0})
+
+
+def test_a_kind_that_never_agreed_adds_no_points_and_the_points_are_shown_to_the_hundredth():
+    est = grade(ev("E1", n=40, method="partial", by="unknown"))
+    assert est.points == pytest.approx(4 + 0 + 1 + 1)
+    none = evidence_grading.estimates(rows(ev("E1", n=40, method="partial", by="unknown")), TODAY, grading_table.params_for(Stub(evidence={})))[("alpha", "quality")]
+    assert none.points == pytest.approx(2) and none.grade == "D" and none.needs_own_run
 
 
 def test_a_grade_d_candidate_is_left_out_of_the_comparison_with_our_results():
     data = rows(ev("I1", candidate="alpha"), ev("V1", candidate="vendorco", value=0.99, kind="vendor_reported", by="no"))
-    agreement = evidence_ranking.rank(data, {"quality": 1}, today=TODAY).agrees_with_results({"alpha": 0.5, "vendorco": 0.9})
+    agreement = evidence_ranking.rank(data, {"quality": 1}, P, today=TODAY).agrees_with_results({"alpha": (50, 100), "vendorco": (90, 100)})
     assert agreement.verdict == "insufficient" and any("vendorco" in line for line in agreement.excluded)
 
 
@@ -208,7 +261,7 @@ def test_the_cascade_shows_public_evidence_per_implementation_labelled_and_never
                                      {"solution_id": "t", "implementation_id": "t:alpha", "name": "Alpha"}])
     config = Stub(evidence={"aliases": {"Vendor-Lex": "other"}})
     found = evidence_grading.estimates(rows(ev("I1", candidate="lexical_only"), ev("V1", candidate="vendor-lex", kind="vendor_reported", by="no")),
-                               TODAY)
+                               TODAY, P)
     out = []
     stages, _ = cascade_stages.parse("public [real=no] > offline [sample=full | real=no]")
     cascade_report.public_lines(config, registry, "s", found, stages, out.append)

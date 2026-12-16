@@ -165,6 +165,7 @@ NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
         "esoi.optimization.when_metrics_are_run.public_evidence.evidence_grading": ('estimates', 'lines_for_implementation'),
         "esoi.optimization.when_metrics_are_run.public_evidence.evidence_ranking": ('rank',),
         "esoi.optimization.when_metrics_are_run.public_evidence.evidence_records": ('EvidenceError', 'implementation_candidates', 'load', 'load_for'),
+        "esoi.optimization.when_metrics_are_run.public_evidence.grading_table": ('Params', 'kind_weights', 'params_for'),
     },
     "evidence_table": {
         "esoi.optimization.leaderboard.evidence_table": ('cell', 'cost_label', 'public_label', 'rate_label', 'seconds_label'),

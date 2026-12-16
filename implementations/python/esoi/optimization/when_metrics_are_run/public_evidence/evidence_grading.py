@@ -5,7 +5,7 @@ benchmark page, a forum report) say something about token efficiency, speed, qua
 test cannot. They are also easy to over-read: one number is one number, a vendor measured its own product, a benchmark everyone
 tops no longer separates anything, and a harness difference looks like a model difference. This module reads such evidence from a
 CSV and judges it the way a careful scientist would, with no model call: every grade is computed from the columns below by the
-visible table ``DEFAULTS`` (each weight has its reason in ``REASONS``).
+visible table ``Params`` (each weight has its reason in ``REASONS``; the weight of a source kind is derived from the project's recorded agreement with our own cases, ``grading_table.params_for``).
 
 The record: one CSV row per reported number, columns ``COLUMNS``::
 
@@ -27,7 +27,7 @@ The grade of one (candidate, dimension) pair, an ``Estimate``:
 4. Two or more independent sources that agree within the dimension's tolerance raise it one letter; two rows that disagree
    beyond it (``contradicts``, both rows named) lower it one letter.
 
-``needs_own_run`` is true when the letter is below ``DEFAULTS.needs_grade`` or a flag in ``DEFAULTS.blocking`` is raised, and
+``needs_own_run`` is true when the letter is below ``Params.needs_grade`` or a flag in ``Params.blocking`` is raised, and
 ``settle`` says what one run of ours would settle it. ``rank`` orders candidates per dimension on one shared basis: a candidate
 with only vendor-side evidence is placed below every candidate with independent evidence, whatever its number. ``agrees_with_results``
 compares a ranking with our own recorded scores; a conflict is information about our cases or the public benchmark, not an error.
@@ -43,7 +43,7 @@ from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from esoi.runtime.implementation_selection.declare import implementation, solution
 from esoi.optimization.when_metrics_are_run.public_evidence.evidence_records import Evidence, FLAGS, LETTERS, norm
-from esoi.optimization.when_metrics_are_run.public_evidence.grading_table import DEFAULTS, Params, UNIT_FAMILY
+from esoi.optimization.when_metrics_are_run.public_evidence.grading_table import Params, UNIT_FAMILY, params_for
 
 
 def convert(value: float, unit: str) -> Tuple[float, str]:
@@ -60,9 +60,9 @@ def age_days(e: Evidence, today: datetime.date) -> Optional[int]:
     return (today - published).days if published else None
 
 
-def row_points(e: Evidence, today: datetime.date, p: Params = DEFAULTS) -> Tuple[int, List[str]]:
-    """Points of one row (0 to 10) and the parts, so a grade can be explained."""
-    parts: List[Tuple[str, int]] = [("kind " + e.source_kind, p.kind[e.source_kind]),
+def row_points(e: Evidence, today: datetime.date, p: Params) -> Tuple[float, List[str]]:
+    """Points of one row (0 to ``POINT_SCALE``) and the parts, so a grade can be explained."""
+    parts: List[Tuple[str, float]] = [("kind " + e.source_kind, p.kind[e.source_kind] * p.kind_span),
                                     ("independence " + e.run_by_independent, p.independence[e.run_by_independent]),
                                     ("method " + e.method_disclosed, p.method[e.method_disclosed])]
     parts.append((f"n={e.n}" if e.n else "n unstated", next((pts for floor, pts in p.sample_steps if e.n and e.n >= floor), 0)))
@@ -77,10 +77,10 @@ def row_points(e: Evidence, today: datetime.date, p: Params = DEFAULTS) -> Tuple
         parts.append((f"{days} days old", p.half_age_penalty))
     if e.confounds:
         parts.append(("confound named", max(p.confound_floor, p.confound_penalty * len(e.confounds))))
-    return sum(points for _, points in parts), [f"{label} {points:+d}" for label, points in parts if points]
+    return sum(points for _, points in parts), [f"{label} {points:+.3g}" for label, points in parts if points]
 
 
-def letter_for(points: int, p: Params = DEFAULTS) -> str:
+def letter_for(points: float, p: Params) -> str:
     a, b, c = p.cuts
     return "A" if points >= a else "B" if points >= b else "C" if points >= c else "D"
 
@@ -114,7 +114,7 @@ class Estimate:
     value: float
     values: List[Tuple[str, float]]
     grade: str
-    points: int
+    points: float
     flags: Tuple[str, ...]
     rows: Tuple[str, ...]
     contradictions: List[Tuple[str, str, float]]
@@ -277,7 +277,7 @@ def confound_notes(comparable: List[Evidence], reasons: List[str]) -> Tuple[str,
     return tuple(sorted({c for e in comparable for c in e.confounds}))
 
 
-def grade_basis(rows: Sequence[Evidence], today: datetime.date, p: Params = DEFAULTS,
+def grade_basis(rows: Sequence[Evidence], today: datetime.date, p: Params,
                 other_bases: Tuple[str, ...] = ()) -> Estimate:
     """Grade the rows of one candidate, one dimension and one basis."""
     first = rows[0]
@@ -315,8 +315,7 @@ def basis_label(basis: Tuple[str, str]) -> str:
     return basis[0] + (f" on {basis[1]}" if basis[1] else "")
 
 
-def all_estimates(evidence: Iterable[Evidence], today: Optional[datetime.date] = None,
-                  p: Params = DEFAULTS) -> Dict[Tuple[str, str], List[Estimate]]:
+def all_estimates(evidence: Iterable[Evidence], today: Optional[datetime.date], p: Params) -> Dict[Tuple[str, str], List[Estimate]]:
     """Every graded basis per ``(candidate, dimension)`` (normalised candidate name), best first."""
     today = today or datetime.date.today()
     groups: Dict[Tuple[str, str, Tuple[str, str]], List[Evidence]] = {}
@@ -333,15 +332,13 @@ def all_estimates(evidence: Iterable[Evidence], today: Optional[datetime.date] =
     return out
 
 
-@solution("public-evidence", kind="event", example={"evidence": []})
-def grade_evidence(evidence: Iterable[Evidence], today: Optional[datetime.date] = None,
-                   p: Params = DEFAULTS) -> Dict[Tuple[str, str], Estimate]:
+@solution("public-evidence", kind="event", example={"evidence": [], "today": None, "p": params_for(None)})
+def grade_evidence(evidence: Iterable[Evidence], today: Optional[datetime.date], p: Params) -> Dict[Tuple[str, str], Estimate]:
     """Grade what others measured: one ``Estimate`` per candidate and dimension, with its flags and whether an own run is needed."""
 
 
 @implementation("public-evidence", "graded")
-def estimates(evidence: Iterable[Evidence], today: Optional[datetime.date] = None,
-              p: Params = DEFAULTS) -> Dict[Tuple[str, str], Estimate]:
+def estimates(evidence: Iterable[Evidence], today: Optional[datetime.date], p: Params) -> Dict[Tuple[str, str], Estimate]:
     """One ``Estimate`` per ``(candidate, dimension)``: the best graded basis; the others are named in ``other_bases``."""
     return {key: found[0] for key, found in all_estimates(evidence, today, p).items()}
 
@@ -351,7 +348,7 @@ def lines_for_implementation(estimate_map: Mapping[Tuple[str, str], Estimate], k
     return [est for (cand, _), est in sorted(estimate_map.items()) if cand in wanted]
 
 
-def public_stage_met(found: Sequence[Estimate], p: Params = DEFAULTS) -> Tuple[bool, str]:
+def public_stage_met(found: Sequence[Estimate]) -> Tuple[bool, str]:
     """Whether a ``public`` cascade stage is satisfied for an implementation: evidence rows exist and at least one dimension
     grades C or better. It never stands for a result of ours."""
     if not found:

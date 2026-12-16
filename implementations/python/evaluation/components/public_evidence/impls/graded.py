@@ -4,4 +4,4 @@ from . import live
 
 
 def build(meter):
-    return live.runner(estimates, lambda rows, dims, today: rank(rows, dims, today=today))
+    return live.runner(estimates, lambda rows, dims, p, today: rank(rows, dims, p, today=today))

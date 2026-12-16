@@ -1,4 +1,7 @@
 """Claims on held-out cases, two-sided tests, alpha shared across looks, and promotion that never rewrites a metric command."""
+import math
+import random
+
 import pytest
 
 from esoi.optimization.leaderboard import arm_selection, rival_decisions, switching_policy
@@ -22,14 +25,41 @@ def test_two_sided_fisher_is_twice_the_one_sided_tail_when_symmetric():
     assert stats.fisher_exact_two_sided(5, 10, 5, 10) == 1.0
 
 
-def test_alpha_is_divided_by_the_looks_and_the_split_is_stable():
-    assert stats.bonferroni_alpha(0.05, 3) == pytest.approx(0.05 / 3) and stats.bonferroni_alpha(0.05, 0) == 0.05
+def test_the_split_is_stable():
     ids = [f"k{i}" for i in range(500)]
     selection, held = stats.split_cases(ids, 0.3)
     assert sorted(selection + held) == sorted(ids) and 110 < len(held) < 190
     again = stats.split_cases(ids + ["new"], 0.3)[1]
     assert [c for c in again if c != "new"] == held   # adding cases never moves an old case
     assert stats.split_cases(ids, 0.0)[1] == []
+
+
+def test_the_alpha_spent_over_any_number_of_looks_never_exceeds_alpha():
+    shares = [stats.spending_alpha(0.05, k) for k in range(1, 20001)]
+    assert sum(shares) < 0.05 and sum(shares) == pytest.approx(0.05, rel=1e-3)   # the shares of every look to come sum to alpha
+    assert shares == sorted(shares, reverse=True) and stats.spending_alpha(0.05, 0) == shares[0]
+    assert shares[0] == pytest.approx(0.05 * 6 / math.pi ** 2)
+
+
+def false_stop_rate(alpha_of_look, trials=2000, looks=60, per_look=4, seed=20261216):
+    """Share of runs of a fair coin (two arms that truly tie: each disagreement goes either way with probability one half) that
+    are ever declared different when the pair is tested at every look, 4 more disagreements arriving between looks."""
+    pick = random.Random(seed)
+    stopped = 0
+    for _ in range(trials):
+        ahead = behind = 0
+        for k in range(1, looks + 1):
+            wins = sum(pick.random() < 0.5 for _ in range(per_look))
+            ahead, behind = ahead + wins, behind + per_look - wins
+            if stats.mcnemar_exact(ahead, behind) < alpha_of_look(k):
+                stopped += 1
+                break
+    return stopped / trials
+
+
+def test_under_the_null_the_false_stop_rate_over_many_looks_stays_at_or_below_alpha():
+    assert false_stop_rate(lambda k: stats.spending_alpha(0.05, k)) <= 0.05
+    assert false_stop_rate(lambda k: 0.05) > 0.05   # the same looks at the unshared alpha stop falsely far more often, so the simulation can fail
 
 
 def concentrated(fraction):
@@ -61,16 +91,16 @@ def test_the_claim_is_two_sided_and_holm_adjusted():
     assert found.p == pytest.approx(2 / 32) and not found.significant   # one-sided it would be 1/32 and pass
 
 
-def test_a_claim_at_one_of_several_looks_spends_a_share_of_alpha():
+def test_a_claim_at_a_later_look_spends_that_looks_share_of_alpha():
     a = [False] * 40
-    b = [True] * 6 + [False] * 34                                       # two-sided p = 1/32 = 0.031
+    b = [True] * 7 + [False] * 33                                       # two-sided p = 2/128 = 0.0156
     history = {"a": [row("a", a[:3], "sample:3"), row("a", a[:10], "sample:10"), row("a", a)],
                "b": [row("b", b[:3], "sample:3"), row("b", b[:10], "sample:10"), row("b", b)]}
     every = log("a", a) + log("b", b)
     alone = rival_decisions.decisions({"a": history["a"][-1], "b": history["b"][-1]}, "a", per_case=every)[0]
     assert alone.significant
     looked = rival_decisions.decisions({"a": history["a"][-1], "b": history["b"][-1]}, "a", history=history, per_case=every)[0]
-    assert not looked.significant and "one of 3 looks" in looked.text
+    assert not looked.significant and "look 3, alpha 0.00338" in looked.text
 
 
 def test_holdout_is_read_from_the_selection_table_and_is_not_a_solution_choice(cfg):
@@ -97,3 +127,43 @@ def test_promotion_changes_selected_and_never_the_metric_command(cfg):
     again = registry.load(cfg)
     solution = next(s for s in again.solutions if s["solution_id"] == proposal.solution_id)
     assert arm_selection.selected_arm(cfg, solution, "", again)[1] == "shout"
+
+
+def test_newcombe_difference_matches_the_published_example_and_widens_with_little_data():
+    low, high = stats.newcombe_difference(56, 70, 48, 80)   # Newcombe 1998, table II, method 10: 0.0524 to 0.3339
+    assert (round(low, 4), round(high, 4)) == (0.0524, 0.3339)
+    assert stats.newcombe_difference(5, 10, 5, 10)[0] < 0 < stats.newcombe_difference(5, 10, 5, 10)[1]
+    assert stats.newcombe_difference(0, 0, 3, 4) == (-1.0, 1.0)
+    assert stats.CONFIDENCE == pytest.approx(0.95)
+
+
+def whole_run(held, rest, cases=None):
+    """A results row of a run with ``held`` (passed, cases) held-out and ``rest`` (passed, cases) development cases."""
+    return dict(cases=str(held[1] + rest[1]), passed=str(held[0] + rest[0]), heldout=f"{held[0]}/{held[1]}", dev=f"{rest[0]}/{rest[1]}")
+
+
+def test_the_held_out_part_is_lower_only_when_the_interval_of_the_difference_is_below_zero():
+    from esoi.optimization.leaderboard import board_report, held_out_parts
+    lower = held_out_parts.held_out_gap(whole_run((3, 20), (70, 80)))
+    assert lower.lower_than_chance and lower.high < 0 and lower.difference == pytest.approx(0.15 - 0.875)
+    assert "lower than development by more than chance" in lower.text() and "95% interval" in lower.text()
+    small = held_out_parts.held_out_gap(whole_run((2, 3), (70, 80)))   # two of three is below 70 of 80, but three cases cannot show it
+    assert small.difference < -0.2 and not small.lower_than_chance and "no difference larger than chance" in small.text()
+    higher = held_out_parts.held_out_gap(whole_run((20, 20), (40, 80)))
+    assert higher.higher_than_chance and not higher.lower_than_chance
+    assert held_out_parts.held_out_gap(whole_run((0, 0), (5, 10))) is None and held_out_parts.held_out_gap({"cases": "5", "passed": "5"}) is None
+    lines = board_report.format_rows({"a": dict(whole_run((3, 20), (70, 80)), impl="a", cost_usd="0", date="d")}, "a")
+    assert any(line.strip().startswith("HELD-OUT LOWER") for line in lines)
+
+
+def test_the_kappa_interval_is_a_bootstrap_at_the_one_shared_confidence_with_a_fixed_seed():
+    from types import SimpleNamespace
+    from esoi.optimization.leaderboard.second_reading.agreement import bootstrap_interval, weighted_kappa
+    scale = SimpleNamespace(levels=[(0.0, "none"), (0.5, "some"), (1.0, "all")])
+    given = [0.0] * 5 + [0.5] * 5 + [1.0] * 5 + [0.5, 1.0, 0.0, 0.5, 1.0]
+    pairs = list(zip(given, [0.0] * 5 + [0.5] * 5 + [1.0] * 5 + [0.0, 1.0, 0.5, 0.5, 0.5]))
+    assert bootstrap_interval(pairs, scale) == bootstrap_interval(pairs, scale, confidence=stats.CONFIDENCE)   # one named constant, no number of its own
+    low, high = bootstrap_interval(pairs, scale)
+    narrow = bootstrap_interval(pairs, scale, confidence=0.90)
+    assert low <= narrow[0] and narrow[1] <= high and (low, high) != narrow   # 95 percent is wider than the 90 percent it replaces
+    assert low <= weighted_kappa(pairs, scale) <= high and bootstrap_interval(pairs[:1], scale) is None

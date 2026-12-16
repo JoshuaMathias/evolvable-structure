@@ -3,7 +3,7 @@
 The rule is pragmatic and statistical. The authoritative metric is the pass rate, or the balanced score when the component sets
 ``[balance.<component>]``. By default the arm with the highest result on it at the latest comparable stage wins, significant or
 not; the verdict states whether the lead is significant (McNemar for pass or fail per case, an exact sign test on paired balanced
-scores, Holm-adjusted across the rivals at ``alpha`` 0.05 divided by the number of looks) or "best guess, not yet significant".
+scores, Holm-adjusted across the rivals at ``alpha`` 0.05 spent by the look the claim is, ``stats.spending_alpha``) or "best guess, not yet significant".
 Without per-case rows, aggregate pass counts on the same cases and sample get Fisher's exact two-sided test. With
 ``[selection] holdout = F`` the leader is chosen on the selection part and every claim is computed on the held-out part alone.
 Exactly equal estimates keep the selected arm. A project (``[switching]``) or a solution (``[switching.<solution id>]``) may opt
@@ -132,9 +132,9 @@ def decisions(rows: Rows, selected: str, eval_dir: Optional[Path] = None, histor
             continue
         p, q = next(better), next(worse)
         looks = looks_between(history, selected, rival["impl"], own.get("cases_sha", ""))
-        alpha = stats.bonferroni_alpha(policy.alpha, looks)
+        alpha = stats.spending_alpha(policy.alpha, looks)
         if looks > 1:
-            counted += f"; one of {looks} looks, alpha {alpha:.3g}"
+            counted += f"; look {looks}, alpha {alpha:.3g}"
         decision = tested_decision(own, rival, selected, policy, (p, q, alpha), (differ, shared, test, counted))
         decision.p_incumbent = q
         out.append(decision)

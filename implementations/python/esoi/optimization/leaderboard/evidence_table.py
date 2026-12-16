@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
-from esoi.optimization.when_metrics_are_run.public_evidence import evidence_grading, evidence_records
+from esoi.optimization.when_metrics_are_run.public_evidence import evidence_grading, evidence_records, grading_table
 from esoi.optimization.leaderboard import stats, arm_kinds, arm_selection, held_out_parts, ranking, results_log, rival_decisions, rival_pairing, switching_policy
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry
@@ -167,9 +167,9 @@ def table_rows(config: Config, registry: Registry, today: Optional[datetime.date
     chosen = switching_policy.policies(config, registry, per_case)
     note = ""
     try:
-        graded = evidence_grading.estimates(evidence_records.load_for(config), today)
-    except evidence_records.EvidenceError as exc:
-        graded, note = {}, f" (public evidence file cannot be read: {exc})"
+        graded = evidence_grading.estimates(evidence_records.load_for(config), today, grading_table.params_for(config))
+    except (evidence_records.EvidenceError, ValueError) as exc:   # EvidenceError is a ValueError; a bad [evidence.agreement] record is one too
+        graded, note = {}, f" (public evidence cannot be graded: {exc})"
     out: List[List[str]] = []
     impl_names = {r.get("implementation_id", ""): " ".join((r.get("name") or "").split()) for r in registry.implementations}
     ctx = TableContext(config, registry, history, per_case, chosen, graded, note, impl_names)

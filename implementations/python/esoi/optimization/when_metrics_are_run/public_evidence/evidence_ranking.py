@@ -3,11 +3,11 @@ from __future__ import annotations
 
 import datetime
 from dataclasses import dataclass
-from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
+from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
 from esoi.optimization.when_metrics_are_run.public_evidence.evidence_grading import Estimate, all_estimates, basis_label, spread
 from esoi.optimization.when_metrics_are_run.public_evidence.evidence_records import DIMENSIONS, Evidence, LETTERS, norm
-from esoi.optimization.when_metrics_are_run.public_evidence.grading_table import DEFAULTS, Params
+from esoi.optimization.when_metrics_are_run.public_evidence.grading_table import Params
 
 
 @dataclass
@@ -29,7 +29,7 @@ class DimensionRanking:
     not_comparable: List[Tuple[str, str]]
     no_evidence: List[str]
 
-    def agrees_with_results(self, own_results: Mapping[str, float], better: str = "higher", tolerance: float = 0.02) -> "Agreement":
+    def agrees_with_results(self, own_results: "OwnResults", better: str = "higher", tolerance: Optional[float] = None) -> "Agreement":
         return agrees_with_results(self, own_results, better, tolerance)
 
 
@@ -46,9 +46,9 @@ class Ranking:
     dimensions: Dict[str, DimensionRanking]
     overall: List[Overall]
 
-    def agrees_with_results(self, own_results: Mapping[str, float], dimension: str = "", better: str = "higher",
-                            tolerance: float = 0.02) -> "Agreement":
-        """Compare one dimension (default: the heaviest) with our own recorded scores, ``{candidate: score}``."""
+    def agrees_with_results(self, own_results: "OwnResults", dimension: str = "", better: str = "higher",
+                            tolerance: Optional[float] = None) -> "Agreement":
+        """Compare one dimension (default: the heaviest) with our own recorded results (see ``OwnResults``)."""
         chosen = dimension or max(self.dimensions, key=lambda d: self.dimensions[d].weight)
         return agrees_with_results(self.dimensions[chosen], own_results, better, tolerance)
 
@@ -127,8 +127,8 @@ def candidate_names(rows: List[Evidence], candidates: Optional[Sequence[str]]) -
     return names, asked
 
 
-def rank(evidence: Iterable[Evidence], dimensions: Mapping[str, float], candidates: Optional[Sequence[str]] = None,
-         today: Optional[datetime.date] = None, p: Params = DEFAULTS) -> Ranking:
+def rank(evidence: Iterable[Evidence], dimensions: Mapping[str, float], p: Params, candidates: Optional[Sequence[str]] = None,
+         today: Optional[datetime.date] = None) -> Ranking:
     """Per-dimension ordered shortlists and a weighted overall. ``dimensions`` is ``{dimension: weight}``. Candidates are compared
     only on one shared basis per dimension (the measure and comparator most candidates have); the rest are listed as not comparable.
     A candidate with only vendor-side evidence (grade D) is placed below every candidate with better evidence."""
@@ -158,12 +158,36 @@ class Agreement:
     lines: List[str]
 
 
-def judge_pair(a: Placement, b: Placement, gap: float, better: str, tolerance: float) -> Tuple[str, str]:
-    """Whether our scores agree with the public order of ``a`` over ``b`` (``gap`` is our score of a minus b): ``(kind, line)``."""
+OwnResults = Mapping[str, Union[Tuple[int, int], float]]
+"""Our own results per candidate: ``(passed, cases)``, whose noise is the interval of its pass rate, or a bare score, which carries no count
+and so needs the ``tolerance`` the caller states."""
+
+
+def difference_interval(a: Union[Tuple[int, int], float], b: Union[Tuple[int, int], float], tolerance: Optional[float]) -> Tuple[float, float, float]:
+    """``(gap, low, high)`` of our score of ``a`` minus ``b`` and the interval inside which the two cannot be told apart. For two
+    ``(passed, cases)`` counts it is the Newcombe interval of the difference of the pass rates at ``stats.CONFIDENCE``: the scores are one
+    tie when the interval holds zero, so the noise of our own measurement decides, and nothing is set by hand. Bare scores have no
+    count to take a noise from: the caller's ``tolerance`` (absolute, a named choice with its source) is the interval, and without
+    it the comparison cannot be made. (The interval is the gap plus and minus the tolerance, so it holds zero when the gap is within it.)"""
+    if isinstance(a, tuple) and isinstance(b, tuple):
+        from esoi.optimization.leaderboard import stats
+        low, high = stats.newcombe_difference(a[0], a[1], b[0], b[1])
+        return a[0] / a[1] - b[0] / b[1] if a[1] and b[1] else 0.0, low, high
+    if tolerance is None:
+        raise ValueError("our own results are bare scores, which carry no count to take their noise from: give (passed, cases) per candidate, "
+                         "or the absolute tolerance within which two of our scores are one result, with where it comes from")
+    gap = (a[0] / a[1] if isinstance(a, tuple) else a) - (b[0] / b[1] if isinstance(b, tuple) else b)
+    return gap, gap - tolerance, gap + tolerance
+
+
+def judge_pair(a: Placement, b: Placement, interval: Tuple[float, float, float], better: str) -> Tuple[str, str]:
+    """Whether our scores agree with the public order of ``a`` over ``b`` (``interval`` is ``difference_interval``: our score of a minus b,
+    and the interval holding zero when the two cannot be told apart): ``(kind, line)``."""
+    gap, low, high = interval
     ours = -gap if better == "lower" else gap
-    if abs(gap) <= tolerance:
-        return "tie", (f"{a.candidate} and {b.candidate}: public evidence prefers {a.candidate}; our scores are within {tolerance:g}, "
-                       "so neither confirms nor contradicts it")
+    if low <= 0 <= high:
+        return "tie", (f"{a.candidate} and {b.candidate}: public evidence prefers {a.candidate}; our scores differ by {gap:+.3g} with an interval of "
+                       f"{low:+.3g} to {high:+.3g} that holds zero, so neither confirms nor contradicts it")
     if ours > 0:
         return "agree", f"{a.candidate} over {b.candidate}: public evidence (grades {a.estimate.grade}, {b.estimate.grade}) and our results agree"
     return "conflict", (f"CONFLICT {a.candidate} over {b.candidate}: public evidence (grades {a.estimate.grade}, {b.estimate.grade}) "
@@ -171,12 +195,12 @@ def judge_pair(a: Placement, b: Placement, gap: float, better: str, tolerance: f
                         "from the benchmark's, or the public number may not hold here. Our own result stays the basis for selection")
 
 
-def agrees_with_results(ranking: DimensionRanking, own_results: Mapping[str, float], better: str = "higher",
-                        tolerance: float = 0.02) -> Agreement:
-    """Does the public order of candidates match the order of our own scores? Only candidates graded better than D and present
-    in ``own_results`` are compared. Two own scores within ``tolerance`` (absolute) are a tie, which neither agrees nor
-    conflicts. A conflict is information: our cases differ from the public benchmark, or the public number does not hold for us;
-    it never changes our result and is recorded, not raised."""
+def agrees_with_results(ranking: DimensionRanking, own_results: OwnResults, better: str = "higher",
+                        tolerance: Optional[float] = None) -> Agreement:
+    """Does the public order of candidates match the order of our own results? Only candidates graded better than D and present
+    in ``own_results`` are compared. Two own results whose difference interval holds zero (``difference_interval``) are a tie, which
+    neither agrees nor conflicts. A conflict is information: our cases differ from the public benchmark, or the public number does not
+    hold for us; it never changes our result and is recorded, not raised."""
     own = {norm(k): v for k, v in own_results.items()}
     public = [q for q in ranking.ordered if q.estimate.grade != "D" and norm(q.candidate) in own]
     excluded = [f"{q.candidate}: grade D evidence is not compared" for q in ranking.ordered if q.estimate.grade == "D" and norm(q.candidate) in own]
@@ -187,21 +211,22 @@ def agrees_with_results(ranking: DimensionRanking, own_results: Mapping[str, flo
     return Agreement(ranking.dimension, verdict, pairs, excluded, lines)
 
 
-def compare_public_order(public: List[Placement], own: Mapping[str, float], better: str, tolerance: float) -> Tuple[List[Tuple[str, str, str]], List[str]]:
-    """``(pairs, lines)``: every pair of publicly ordered candidates that is not a tie in the public order, judged against our scores."""
+def compare_public_order(public: List[Placement], own: OwnResults, better: str, tolerance: Optional[float]) -> Tuple[List[Tuple[str, str, str]], List[str]]:
+    """``(pairs, lines)``: every pair of publicly ordered candidates that is not a tie in the public order, judged against our results."""
     pairs: List[Tuple[str, str, str]] = []
     lines: List[str] = []
     for i, a in enumerate(public):
         for b in public[i + 1:]:
             if a.candidate in b.tied_with or b.candidate in a.tied_with:
                 continue
-            kind, line = judge_pair(a, b, own[norm(a.candidate)] - own[norm(b.candidate)], better, tolerance)
+            kind, line = judge_pair(a, b, difference_interval(own[norm(a.candidate)], own[norm(b.candidate)], tolerance), better)
             pairs.append((a.candidate, b.candidate, kind))
             lines.append(line)
     return pairs, lines
 
 
-def own_scores(rows: Mapping[str, Mapping[str, str]]) -> Dict[str, float]:
-    """``{implementation: pass rate}`` from the newest results-log row per implementation (``leaderboard.pass_rate``)."""
-    from esoi.optimization.leaderboard import ranking
-    return {impl: ranking.pass_rate(dict(row)) for impl, row in rows.items()}
+def own_scores(rows: Mapping[str, Mapping[str, str]]) -> Dict[str, Tuple[int, int]]:
+    """``{implementation: (passed, cases)}`` from the newest results-log row per implementation (``rival_decisions.pass_counts``): the
+    counts, not a rate, so the noise of our own result is known."""
+    from esoi.optimization.leaderboard import rival_decisions
+    return {impl: rival_decisions.pass_counts(dict(row)) for impl, row in rows.items()}

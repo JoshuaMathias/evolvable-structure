@@ -273,15 +273,15 @@ def test_equal_arms_are_a_tie_whatever_they_cost():
 
 def test_holm_adjusts_across_the_rivals_of_the_selected_arm():
     a = [False] * 40
-    b = [True] * 6 + [False] * 34     # two-sided p = 1/32 alone
-    c = [True] * 6 + [False] * 34
-    data = rows(row("a", 0, 40), row("b", 6, 40), row("c", 6, 40))
+    b = [True] * 7 + [False] * 33     # two-sided p = 1/64 alone
+    c = [True] * 7 + [False] * 33
+    data = rows(row("a", 0, 40), row("b", 7, 40), row("c", 7, 40))
     log = per_case("a", a) + per_case("b", b) + per_case("c", c)
     found = {d.rival: d for d in rival_decisions.decisions(data, "a", per_case=log)}
-    assert found["b"].p == pytest.approx(2 / 32) and not found["b"].significant   # 0.031 alone, 0.0625 after Holm over two rivals
+    assert found["b"].p == pytest.approx(2 / 64) and not found["b"].significant   # 0.0156 alone, 0.031 after Holm over two rivals, over the 0.0304 the first look may spend
     assert found["b"].outcome == "rival" and found["b"].switch   # still ahead, so it wins as a best guess
     assert rival_decisions.decisions(data, "a", per_case=log, policy=switching_policy.Policy(require_significance=True))[0].outcome == "tie"
-    lone = rows(row("a", 0, 40), row("b", 6, 40))
+    lone = rows(row("a", 0, 40), row("b", 7, 40))
     assert rival_decisions.decisions(lone, "a", per_case=per_case("a", a) + per_case("b", b))[0].significant
 
 

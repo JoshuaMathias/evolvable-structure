@@ -99,7 +99,7 @@ class Config:
     switching: Dict[str, Any] = field(default_factory=dict)   # [switching] and [switching.<solution id>]: stricter requirements for switching (esoi.optimization.leaderboard.switching_policy.policy_for)
     tier_one: Dict[str, Any] = field(default_factory=dict)   # [tier_one] verifier = "module:function": who may vouch for a person's tier 1 rating (esoi.optimization.leaderboard.tier_one)
     expiration: Dict[str, Any] = field(default_factory=dict)   # [expiration] default = "90 days": when results expire unless a metric or stage says otherwise (esoi.optimization.leaderboard.cascade_stages.load_stages)
-    evidence: Dict[str, Any] = field(default_factory=dict)   # [evidence] file = "path.csv" and [evidence.aliases] candidate = "implementation" (esoi.optimization.when_metrics_are_run.public_evidence.evidence_records)
+    evidence: Dict[str, Any] = field(default_factory=dict)   # [evidence] file = "path.csv", [evidence.aliases] candidate = "implementation" and [evidence.agreement] source = "..." with kind = [agreed, compared] (the weight of each source kind) (esoi.optimization.when_metrics_are_run.public_evidence.evidence_records)
     readme: Dict[str, Any] = field(default_factory=dict)   # [readme] layout = "glance" | "full" | "links": the README layout (esoi.understanding.readable_specs.readme)
     harness: Dict[str, Any] = field(default_factory=dict)   # [harness] cassette = "dir": record and replay model calls (esoi.optimization.measurement_harness.resource_metering.cassette); off by default
     builds_on: Dict[str, Any] = field(default_factory=dict)   # [builds_on.<component>.<name>] repo, component, share, on_stale: metrics this one builds on (esoi.optimization.when_metrics_are_run.know_what_a_result_measures.builds_on)

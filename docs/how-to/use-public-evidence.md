@@ -48,21 +48,43 @@ esoi evidence rank --weights quality=2,speed=1,cost=1
 from esoi import evidence
 
 rows = evidence.load(Path("esoi/evidence.csv"))
-got = evidence.estimates(rows)                       # {(candidate, dimension): Estimate}
+params = evidence.params_for(config)                  # source weights from [evidence.agreement], see below
+got = evidence.estimates(rows, None, params)         # {(candidate, dimension): Estimate}
 est = got[("fast-retriever", "quality")]
 print(est.grade, est.flags, est.needs_own_run, est.settle)
 
-ranking = evidence.rank(rows, {"quality": 2, "speed": 1})
+ranking = evidence.rank(rows, {"quality": 2, "speed": 1}, params)
 for place in ranking.dimensions["quality"].ordered:
     print(place.rank, place.candidate, place.estimate.grade, place.reason)
 
-ours = {"fast-retriever": 0.62, "plain-retriever": 0.66}          # our own recorded scores
+ours = {"fast-retriever": (62, 100), "plain-retriever": (66, 100)}   # our own results as (passed, cases)
 check = ranking.agrees_with_results(ours, dimension="quality")
 print(check.verdict, *check.lines, sep="\n")                      # agree, conflict, mixed or insufficient
 ```
 
 A conflict is information, not an error: our cases differ from the benchmark's or the public number does not hold for us. Our
-own result still decides the selection.
+own result still decides the selection. Two of our results are one result (a tie, neither agreeing nor conflicting) when the 95
+percent Newcombe interval of the difference of their pass rates holds zero, so the noise of our own measurement decides, not a
+margin. A bare score has no count to take noise from: `agrees_with_results(ours, tolerance=...)` then needs the absolute tolerance
+you state and where it comes from.
+
+## Where the weight of a source kind comes from
+
+A source kind counts by how often what it reported agreed with our own cases: its weight is the lower end of the 95 percent
+Wilson interval of (pairs of candidates it ordered as our own results did) over (pairs it ordered that we also measured). Record
+the counts and where they were counted, in `esoi.toml`:
+
+```toml
+[evidence.agreement]
+source = "pairs from `esoi evidence rank` against our results, 2026-12-16"
+independent_benchmark = [45, 50]   # agreed, compared
+vendor_reported = [1, 4]
+```
+
+A kind with no counts weighs 0: nothing is known, so nothing is credited, and its rows grade low until counts are recorded. Counts
+with no `source` are refused. `evidence.params_for(config)` reads this record; `evidence.Params(kind=...)` takes weights directly
+(each between 0 and 1, one for every source kind). A source kind of weight 1 earns the points the table leaves to the kind
+(`Params.kind_span`, 4 of the 10).
 
 ## The grade, in short
 
@@ -81,7 +103,7 @@ each weight):
 Each row earns points (source kind, independence, method disclosed, sample size, benchmark status, age, named confounds).
 The best row gives a letter; then the letter is capped (one source: B at most; no independent source: C; vendor-side only: D),
 raised one letter when two independent sources agree and lowered one when sources contradict. `esoi evidence table` prints every
-weight with its reason; pass your own `evidence.Params(...)` to change one. Flags: `single_source`, `vendor_only`, `stale`,
+weight with its reason; pass your own `evidence.Params(...)` to change one (the source kind weights are required, see above). Flags: `single_source`, `vendor_only`, `stale`,
 `saturated`, `confounded`, `contradicts`, `no_method`, `unit_mismatch`, plus `contamination_risk` and, in a ranking,
 `not_comparable`. `needs_own_run` is true below grade C or when `vendor_only`, `contradicts`, `unit_mismatch`, `saturated` or
 `confounded` is raised, and `settle` says the one run that would settle it.

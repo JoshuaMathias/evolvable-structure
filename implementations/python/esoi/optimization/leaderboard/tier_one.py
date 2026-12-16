@@ -541,7 +541,7 @@ def agreement(config, loaded=None, metric_id: str = "") -> Dict[str, Tuple[Optio
 
 
 def agreement_detail(config, loaded=None, metric_id: str = "") -> Dict[str, Tuple[Optional[float], int, Optional[Tuple[float, float]]]]:
-    """``{metric id: (weighted kappa, questions compared, its 90 percent bootstrap interval)}`` (see ``agreement``)."""
+    """``{metric id: (weighted kappa, questions compared, its bootstrap interval at ``stats.CONFIDENCE``)}`` (see ``agreement``)."""
     from esoi.structure.intent_registry import registry as registry_module
     loaded = loaded or registry_module.load(config)
     pairs: Dict[str, List[Tuple[float, float]]] = {}
@@ -653,7 +653,7 @@ def stopped_counting(config, loaded) -> List[Tuple[str, str, str]]:
 
 
 def pooled_agreement(config, loaded) -> Dict[Tuple[str, str], Tuple[Optional[float], int, Optional[Tuple[float, float]]]]:
-    """``{(scale, rater kind): (weighted kappa, comparisons, 90 percent interval)}``, pooled over every metric that rates on the same scale, with
+    """``{(scale, rater kind): (weighted kappa, comparisons, bootstrap interval at ``stats.CONFIDENCE``)}``, pooled over every metric that rates on the same scale, with
     ``human`` (a person's blind rating against the owner's: reliability) apart from ``ai`` (a second AI's: consistency between models)."""
     pairs: Dict[Tuple[str, str], List[Tuple[float, float]]] = {}
     scales: Dict[str, rating_scale.Scale] = {}

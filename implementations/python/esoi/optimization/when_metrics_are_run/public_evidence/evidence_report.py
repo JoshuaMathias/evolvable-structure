@@ -8,7 +8,7 @@ from typing import Any, Callable, Optional
 from esoi.optimization.when_metrics_are_run.public_evidence.evidence_grading import estimates
 from esoi.optimization.when_metrics_are_run.public_evidence.evidence_ranking import rank
 from esoi.optimization.when_metrics_are_run.public_evidence.evidence_records import EvidenceError, evidence_path, header_line, load, norm
-from esoi.optimization.when_metrics_are_run.public_evidence.grading_table import REASONS
+from esoi.optimization.when_metrics_are_run.public_evidence.grading_table import REASONS, Params, params_for
 
 
 def show_list(rows, say: Callable[[str], None]) -> int:
@@ -20,9 +20,9 @@ def show_list(rows, say: Callable[[str], None]) -> int:
     return 0
 
 
-def show_grade(rows, today: Optional[datetime.date], say: Callable[[str], None]) -> int:
+def show_grade(rows, today: Optional[datetime.date], say: Callable[[str], None], p: Params) -> int:
     """Print each (candidate, dimension) estimate with its reasons."""
-    for est in sorted(estimates(rows, today).values(), key=lambda x: (norm(x.candidate), x.dimension)):
+    for est in sorted(estimates(rows, today, p).values(), key=lambda x: (norm(x.candidate), x.dimension)):
         say(f"{est.candidate}: {est.line()}")
         for reason in est.reasons:
             say(f"    {reason}")
@@ -48,10 +48,10 @@ def parse_weights(weights: str, rows) -> Dict[str, float]:
     return wanted
 
 
-def show_rank(rows, weights: str, today: Optional[datetime.date], say: Callable[[str], None]) -> int:
+def show_rank(rows, weights: str, today: Optional[datetime.date], say: Callable[[str], None], p: Params) -> int:
     """Print the per-dimension shortlists and the weighted overall."""
     try:
-        ranking = rank(rows, parse_weights(weights, rows), today=today)
+        ranking = rank(rows, parse_weights(weights, rows), p, today=today)
     except ValueError as error:
         say(f"problem: {error}")
         return 1
@@ -99,8 +99,14 @@ def run_cli(config, action: str = "list", candidate: str = "", dimension: str = 
             say(f"problem: {line}")
         return 1
     rows = [e for e in rows if wanted_row(e, candidate, dimension)]
-    shown = {"list": lambda: show_list(rows, say), "grade": lambda: show_grade(rows, today, say), "rank": lambda: show_rank(rows, weights, today, say)}
-    if action not in shown:
+    if action not in ("list", "grade", "rank"):
         say(f"unknown action {action!r}; use list, grade, rank or table")
         return 1
+    try:
+        params = params_for(config)
+    except ValueError as error:
+        say(f"problem: {error}")
+        return 1
+    shown = {"list": lambda: show_list(rows, say), "grade": lambda: show_grade(rows, today, say, params),
+             "rank": lambda: show_rank(rows, weights, today, say, params)}
     return shown[action]()

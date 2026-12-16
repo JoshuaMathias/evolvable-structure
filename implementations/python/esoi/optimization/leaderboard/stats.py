@@ -11,9 +11,11 @@ Three standard tools, each small enough to check by hand:
   McNemar's test for pass or fail per case and the sign test on paired per-case score differences are the same binomial tail.
 * ``fisher_exact_greater(passed_a, cases_a, passed_b, cases_b)``: the exact one-sided Fisher test on two arms' aggregate pass counts, for
   when only totals exist (unpaired, so weaker than the paired test, but still a test).
-* ``fisher_exact_two_sided``, ``bonferroni_alpha``, ``in_heldout`` and ``split_cases``: the two-sided unpaired test for totals only, the
-  alpha one of several looks at the same pair may spend, and the deterministic selection and held-out parts of a case set (a hash of
-  the case id, so a case never changes part when cases are added).
+* ``fisher_exact_two_sided``, ``spending_alpha``, ``in_heldout`` and ``split_cases``: the two-sided unpaired test for totals only, the
+  alpha the k-th look at the same pair may spend (valid however many looks are ever taken), and the deterministic selection and
+  held-out parts of a case set (a hash of the case id, so a case never changes part when cases are added).
+* ``newcombe_difference(passed_a, cases_a, passed_b, cases_b)``: the Newcombe hybrid-score interval of the difference of two
+  independent pass rates (Newcombe 1998, method 10), built from the two Wilson intervals, at the one shared ``CONFIDENCE``.
 * ``holm(p_values)``: Holm's correction, which keeps the chance of any false lead below the stated level when one arm is
   compared with several rivals.
 
@@ -23,6 +25,7 @@ No model, no network, no third-party package.
 from __future__ import annotations
 
 import hashlib
+import math
 from dataclasses import dataclass
 from fractions import Fraction
 from math import comb
@@ -30,10 +33,11 @@ from statistics import NormalDist
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple, Union
 
 ALPHA = 0.05
+CONFIDENCE = 1 - ALPHA   # the level of every interval in the library (95 percent); an interval at another level takes this one's name, never a number of its own
 
 
-def wilson_interval(passed: int, cases: int, confidence: float = 0.95) -> Tuple[float, float]:
-    """``(low, high)`` Wilson score interval of ``passed`` out of ``cases``. Zero cases gives ``(0.0, 1.0)``: nothing is known."""
+def wilson_interval(passed: int, cases: int, confidence: float = CONFIDENCE) -> Tuple[float, float]:
+    """``(low, high)`` Wilson score interval of ``passed`` out of ``cases`` (at ``CONFIDENCE`` unless asked otherwise). Zero cases gives ``(0.0, 1.0)``: nothing is known."""
     if cases < 0 or passed < 0 or passed > cases:
         raise ValueError(f"{passed} passed of {cases} cases is not a count")
     if not 0 < confidence < 1:
@@ -99,9 +103,28 @@ def fisher_exact_two_sided(passed_a: int, cases_a: int, passed_b: int, cases_b: 
     return float(min(Fraction(1), Fraction(tail, denominator)))
 
 
-def bonferroni_alpha(alpha: float, looks: int) -> float:
-    """The alpha one claim may spend when it is one of ``looks`` looks at the same pair (stages run at 3, 10 and 30 cases are three looks)."""
-    return alpha / max(1, int(looks))
+def spending_alpha(alpha: float, look: int) -> float:
+    """The alpha the ``look``-th look (1, 2, 3 ...) at the same pair may spend: ``alpha * 6 / (pi * look) ** 2``.
+
+    This is alpha spending with a stated spending function and no planned number of looks. The shares ``6 / (pi * k) ** 2`` sum
+    over every ``k`` from 1 upward to exactly 1 (Euler's sum of the inverse squares is ``pi ** 2 / 6``), so by the union bound the
+    chance that any look, however many are ever taken and whenever the next is decided, rejects a true null is at most ``alpha``.
+    Unlike a Bonferroni division by a count of looks, nothing has to be planned: a later look takes the next share. The first
+    look spends about 61 percent of alpha, the second about 15, the third about 7."""
+    return alpha * 6 / (math.pi * max(1, int(look))) ** 2
+
+
+def newcombe_difference(passed_a: int, cases_a: int, passed_b: int, cases_b: int, confidence: float = CONFIDENCE) -> Tuple[float, float]:
+    """``(low, high)`` of the difference ``rate a - rate b`` of two independent pass rates: Newcombe's hybrid score interval
+    (Newcombe 1998, method 10), which combines the two Wilson intervals. It stays inside -1 to 1 and, unlike a Wald interval, behaves
+    for small counts and rates near 0 or 1. With no cases on either side nothing is known: ``(-1.0, 1.0)``."""
+    if cases_a == 0 or cases_b == 0:
+        return -1.0, 1.0
+    rate = passed_a / cases_a - passed_b / cases_b
+    low_a, high_a = wilson_interval(passed_a, cases_a, confidence)
+    low_b, high_b = wilson_interval(passed_b, cases_b, confidence)
+    pa, pb = passed_a / cases_a, passed_b / cases_b
+    return (rate - ((pa - low_a) ** 2 + (high_b - pb) ** 2) ** 0.5, rate + ((high_a - pa) ** 2 + (pb - low_b) ** 2) ** 0.5)
 
 
 def in_heldout(case_id: str, fraction: float) -> bool:

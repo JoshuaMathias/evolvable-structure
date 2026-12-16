@@ -114,7 +114,7 @@ def from_rows(tables: Mapping[str, Sequence[Mapping[str, str]]], config=None, to
     on = today or datetime.date.today()
     items = [knowledge.item_of(r, on) for r in rows["knowledge"]]
     items += [knowledge.item_of(r, on) for solution in loaded.every_solution() for r in knowledge.field_items(solution)]
-    return Network(config, loaded, intents, history_of(rows["results"]), finding_files(rows["findings"]), graded_of(rows["evidence"], today),
+    return Network(config, loaded, intents, history_of(rows["results"]), finding_files(rows["findings"]), graded_of(rows["evidence"], today, config),
                    today, False, items, False)
 
 
@@ -140,12 +140,12 @@ def finding_files(findings: Sequence[Mapping[str, str]]) -> List[network_specs.S
             for kind, found in by_kind.items()]
 
 
-def graded_of(evidence: Sequence[Mapping[str, str]], today: Optional[datetime.date]) -> Dict[Any, Any]:
+def graded_of(evidence: Sequence[Mapping[str, str]], today: Optional[datetime.date], config: Any) -> Dict[Any, Any]:
     if not evidence:
         return {}
-    from esoi.optimization.when_metrics_are_run.public_evidence import evidence_grading, evidence_records
+    from esoi.optimization.when_metrics_are_run.public_evidence import evidence_grading, evidence_records, grading_table
     parsed, problems = evidence_records.parse_rows(evidence)
-    return evidence_grading.estimates(parsed, today) if parsed and not problems else {}
+    return evidence_grading.estimates(parsed, today, grading_table.params_for(config)) if parsed and not problems else {}
 
 
 def clip(text: str, chars: int) -> str:

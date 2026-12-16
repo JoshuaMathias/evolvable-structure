@@ -148,9 +148,9 @@ def report_metric(run: CascadeRun, metric: dict, stages, errors, owners: List[st
 
 def graded_evidence(config, today: Optional[datetime.date]) -> dict:
     """The graded estimates of the public evidence records, or none when there are no records."""
-    from esoi.optimization.when_metrics_are_run.public_evidence import evidence_grading, evidence_records
+    from esoi.optimization.when_metrics_are_run.public_evidence import evidence_grading, evidence_records, grading_table
     rows = evidence_records.load_for(config)
-    return evidence_grading.estimates(rows, today) if rows else {}
+    return evidence_grading.estimates(rows, today, grading_table.params_for(config)) if rows else {}
 
 
 def run_cli(config, solution: str = "", strict: bool = False, say: Callable[[str], None] = print,

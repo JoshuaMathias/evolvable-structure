@@ -17,7 +17,7 @@ ALPHA = stats.ALPHA
 @dataclass(frozen=True)
 class Policy:
     """How one solution is judged. The default: a rival with a higher result on the authoritative metric replaces the selected arm,
-    and the verdict says whether that lead is significant (two-sided paired test, ``alpha`` 0.05 divided by the looks at the pair, Holm across rivals) or a best guess.
+    and the verdict says whether that lead is significant (two-sided paired test, ``alpha`` 0.05 spent by look number at the pair (``stats.spending_alpha``), Holm across rivals) or a best guess.
     A project or a solution may opt into a stricter policy: ``require_significance`` (the selected arm stays until a rival is
     significantly better), a lower ``alpha``, a minimum number of shared cases (``min_cases``) and a cascade stage that must have been
     reached (``require_stage``, applied when promoting). ``origin`` says which level (``project`` or ``solution``) set each

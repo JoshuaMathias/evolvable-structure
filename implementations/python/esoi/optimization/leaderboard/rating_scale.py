@@ -65,8 +65,11 @@ import csv
 import math
 import re
 from dataclasses import dataclass
+from statistics import NormalDist
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
+
+from esoi.optimization.leaderboard.stats import CONFIDENCE
 
 DEFAULT_NAME = "default"
 METRIC_FIT_NAME = "metric-fit"
@@ -792,8 +795,8 @@ def approach_forecast(given: Sequence[Answer], successes: int = 0, trials: int =
     the answers on its parts. The weighted number of the scored answers (an n/a part is left out; with none scored there is no forecast) is
     mapped onto the likelihoods the levels state (``APPROACH_PRIORS``, linear between levels); given recorded outcomes of approaches forecast
     alike (``successes`` of ``trials``), it is updated as a Beta-binomial with the prior counting as ``APPROACH_PRIOR_STRENGTH`` outcomes, which is
-    how outcomes test the reasoning. Returns the number, the level it reaches, the stated prior, the probability, an approximate 90% interval
-    and its basis."""
+    how outcomes test the reasoning. Returns the number, the level it reaches, the stated prior, the probability, an approximate interval
+    (normal approximation at ``stats.CONFIDENCE``) and its basis."""
     scale = scale or named_scale(APPROACH_CHOICE_NAME)
     if trials < 0 or not 0 <= successes <= trials:
         raise ScaleError(f"{successes} successes of {trials} trials is not a count of outcomes")
@@ -802,7 +805,7 @@ def approach_forecast(given: Sequence[Answer], successes: int = 0, trials: int =
     prior = round(low + (high - low) * number, 4)
     a, b = prior * APPROACH_PRIOR_STRENGTH + successes, (1 - prior) * APPROACH_PRIOR_STRENGTH + (trials - successes)
     mean = a / (a + b)
-    spread = 1.645 * math.sqrt(mean * (1 - mean) / (a + b + 1))
+    spread = NormalDist().inv_cdf(1 - (1 - CONFIDENCE) / 2) * math.sqrt(mean * (1 - mean) / (a + b + 1))
     return {"number": number, "level": scale.level_at(number), "prior": prior, "probability": round(mean, 4),
             "interval": (round(max(0.0, mean - spread), 4), round(min(1.0, mean + spread), 4)),
             "basis": "stated prior" if not trials else f"stated prior updated on {trials} recorded outcome(s)"}

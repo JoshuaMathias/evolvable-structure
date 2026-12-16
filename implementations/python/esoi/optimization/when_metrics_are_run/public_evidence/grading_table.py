@@ -1,8 +1,12 @@
-"""The visible table the evidence grader reads: unit conversions, every weight in ``Params`` and the reason for each."""
+"""The visible table the evidence grader reads: unit conversions, every weight in ``Params`` and the reason for each, and how the
+weight of a source kind comes from recorded agreement with our own cases (``kind_weights``, ``params_for``)."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, Mapping, Tuple
+from typing import Any, Dict, Mapping, Tuple
+
+from esoi.optimization.leaderboard import stats
+from esoi.optimization.when_metrics_are_run.public_evidence.evidence_records import SOURCE_KINDS
 
 
 # Explicit unit table: family -> (base unit, {unit: factor to the base}). A unit not listed is its own family and compares only
@@ -19,9 +23,10 @@ UNITS: Dict[str, Tuple[str, Dict[str, float]]] = {
 UNIT_FAMILY = {unit: (family, base, factor) for family, (base, table) in UNITS.items() for unit, factor in table.items()}
 
 REASONS: Dict[str, str] = {
-    "kind": "Who measured and how it can be checked: an independent benchmark, a replication, a peer-reviewed result and our own "
-            "run are checkable by someone with no stake (4); a maintainer or community report is useful but unreviewed (2); "
-            "a vendor reported its own product (1), because it chose the benchmark, the settings and the run.",
+    "kind": "A source kind counts by how often what it reported agreed with our own cases: its weight is the lower end of the 95 percent "
+            "Wilson interval of (pairs of candidates it ordered as our own results did) over (pairs it ordered that we also measured), "
+            "from the counts the project records under [evidence.agreement] with their source. A kind with no counts has weight 0 (nothing "
+            "is known, so nothing is credited); a weight of 1 earns the whole share of the points the table leaves to the kind.",
     "independence": "Whether someone with no stake ran it: yes +2; unknown 0 (not credited, not punished); no -1 (the owner ran it).",
     "method": "Whether the harness, prompts and settings are disclosed: yes +2, partial +1, no 0. A result that cannot be re-run "
               "cannot be checked.",
@@ -45,12 +50,42 @@ REASONS: Dict[str, str] = {
 }
 
 
+POINT_SCALE = 10   # the scale the letter cuts are stated on ("A 8 or more points of 10")
+
+
+def kind_weights(agreement: Mapping[str, Tuple[int, int]]) -> Dict[str, float]:
+    """``{source kind: weight}`` from the recorded agreement ``{kind: (agreed pairs, compared pairs)}``: the lower end of the 95 percent
+    Wilson interval (``stats.wilson_interval``) of the share that agreed. A kind not recorded, or recorded with no compared pairs,
+    has the interval 0 to 1 and so weight 0. A kind this table does not know is an error."""
+    unknown = sorted(set(agreement) - set(SOURCE_KINDS))
+    if unknown:
+        raise ValueError(f"agreement is recorded for {', '.join(unknown)}, which are not source kinds ({', '.join(SOURCE_KINDS)})")
+    return {kind: stats.wilson_interval(*agreement.get(kind, (0, 0)))[0] for kind in SOURCE_KINDS}
+
+
+def params_for(config: Any, **given: Any) -> "Params":
+    """The grader's ``Params`` for a project: the kind weights derived from ``[evidence.agreement]`` in the configuration, which holds a
+    ``source`` (where the counts come from) and one ``kind = [agreed, compared]`` line per source kind. Raises ``ValueError`` when
+    counts are recorded with no source, or are not two whole numbers with agreed within compared; with no ``[evidence.agreement]`` at
+    all every kind weighs 0 (nothing recorded, so nothing is credited). ``given`` replaces other parameters of ``Params``."""
+    table = dict((getattr(config, "evidence", {}) or {}).get("agreement", {}) or {})
+    source = str(table.pop("source", "")).strip()
+    counts: Dict[str, Tuple[int, int]] = {}
+    for kind, pair in table.items():
+        if not (isinstance(pair, (list, tuple)) and len(pair) == 2 and all(isinstance(n, int) and not isinstance(n, bool) for n in pair)
+                and 0 <= pair[0] <= pair[1]):
+            raise ValueError(f"[evidence.agreement] {kind} must be [agreed, compared] with 0 <= agreed <= compared, not {pair!r}")
+        counts[kind] = (pair[0], pair[1])
+    if counts and not source:
+        raise ValueError("[evidence.agreement] records counts with no `source`: say where they were counted, since every grade rests on them")
+    return Params(kind=kind_weights(counts), **given)
+
+
 @dataclass(frozen=True)
 class Params:
-    """Every weight of the grader in one place; ``REASONS`` says why each default is what it is."""
-    kind: Mapping[str, int] = field(default_factory=lambda: {
-        "independent_benchmark": 4, "replication": 4, "peer_reviewed": 4, "own_run": 4, "maintainer_reported": 2,
-        "community_report": 2, "vendor_reported": 1})
+    """Every weight of the grader in one place; ``REASONS`` says why each default is what it is. ``kind`` has no default: it is the
+    weight of each source kind in [0, 1] (see ``kind_weights``) and comes from the project's recorded agreement (``params_for``)."""
+    kind: Mapping[str, float]
     independence: Mapping[str, int] = field(default_factory=lambda: {"yes": 2, "unknown": 0, "no": -1})
     method: Mapping[str, int] = field(default_factory=lambda: {"yes": 2, "partial": 1, "no": 0})
     sample_steps: Tuple[Tuple[int, int], ...] = ((300, 2), (30, 1))
@@ -71,5 +106,12 @@ class Params:
     blocking: frozenset = frozenset({"vendor_only", "contradicts", "unit_mismatch", "saturated", "confounded"})
     confidence: Mapping[str, float] = field(default_factory=lambda: {"A": 1.0, "B": 0.9, "C": 0.75, "D": 0.0})
 
+    def __post_init__(self) -> None:
+        missing = [kind for kind in SOURCE_KINDS if kind not in self.kind]
+        if missing or any(not 0 <= w <= 1 for w in self.kind.values()):
+            raise ValueError(f"kind needs a weight between 0 and 1 for every source kind; missing: {', '.join(missing) or 'none'}")
 
-DEFAULTS = Params()
+    @property
+    def kind_span(self) -> float:
+        """The points a source kind of weight 1 earns: what is left of ``POINT_SCALE`` after the most the independence, method and sample parts can add."""
+        return POINT_SCALE - max(self.independence.values()) - max(self.method.values()) - max(points for _, points in self.sample_steps)

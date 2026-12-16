@@ -1,12 +1,16 @@
-"""How far two readers' levels agree: the quadratic-weighted kappa of their pairs of levels on one scale and its 90 percent bootstrap interval. A ``scale`` is read
+"""How far two readers' levels agree: the quadratic-weighted kappa of their pairs of levels on one scale and its bootstrap interval at the library's one confidence level (``stats.CONFIDENCE``). A ``scale`` is read
 only for its ordered ``levels`` (pairs of value and phrase), so any ``rating_scale.Scale`` serves. Standard library only."""
 from __future__ import annotations
 
 from typing import Any, Optional, Sequence, Tuple
 
+from esoi.optimization.leaderboard.stats import CONFIDENCE
 
-def bootstrap_interval(pairs: Sequence[Tuple[float, float]], scale: Any, draws: int = 1000, seed: int = 7) -> Optional[Tuple[float, float]]:
-    """A 90 percent bootstrap interval of the weighted kappa over the compared questions (fixed seed, so it is the same every time), or ``None``."""
+
+def bootstrap_interval(pairs: Sequence[Tuple[float, float]], scale: Any, draws: int = 1000, seed: int = 7, confidence: float = CONFIDENCE) -> Optional[Tuple[float, float]]:
+    """The percentile bootstrap interval of the weighted kappa over the compared questions, at ``confidence`` (the one level the library's
+    intervals share, ``stats.CONFIDENCE``, 95 percent), with a fixed seed so it is the same every time; ``None`` when there are fewer than two pairs
+    or no resample has a kappa."""
     import random
     if len(pairs) < 2:
         return None
@@ -14,7 +18,8 @@ def bootstrap_interval(pairs: Sequence[Tuple[float, float]], scale: Any, draws: 
     found = sorted(k for k in (weighted_kappa([pairs[pick.randrange(len(pairs))] for _ in pairs], scale) for _ in range(draws)) if k is not None)
     if not found:
         return None
-    return found[int(0.05 * (len(found) - 1))], found[int(0.95 * (len(found) - 1))]
+    tail = (1 - confidence) / 2
+    return found[int(tail * (len(found) - 1))], found[int((1 - tail) * (len(found) - 1))]
 
 
 def weighted_kappa(pairs: Sequence[Tuple[float, float]], scale: Any) -> Optional[float]:
