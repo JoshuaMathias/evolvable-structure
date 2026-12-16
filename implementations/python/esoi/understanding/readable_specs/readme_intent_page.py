@@ -88,8 +88,8 @@ def one_level_below(view: View, registry: Registry, intent: Intent) -> List[str]
     if not lines:
         return []
     intro = "This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper."
-    if any("](" not in line for line in lines):
-        intro += " A solution without a link has no page of its own; its implementations are in this intent's specifications."
+    if any("SPECS.md#" in line for line in lines):
+        intro += " A link to SPECS.md goes to a solution with no page of its own: its full specification, with its implementations, is there."
     return ["## One level below", "", intro, ""] + lines + [""]
 
 
@@ -100,7 +100,7 @@ def solutions_table(view: View, registry: Registry, intent: Intent) -> List[str]
     package = view.config.package if view.config else ""
     lines = ["| Solution | Handle | Entry call | Selected implementation | Metric |", "|---|---|---|---|---|"]
     for r in rows:
-        lines.append(f"| {spec_cell(r, 'solution_id')} | `{r.get('solution_id', '')}` | {entry_call(view, package, r.get('solution_id', ''), r)} | "
+        lines.append(f"| {spec_cell(r, 'solution_id', 'SPECS.md#' + r.get('solution_id', ''))} | `{r.get('solution_id', '')}` | {entry_call(view, package, r.get('solution_id', ''), r)} | "
                      f"{impl_label(registry, r.get('solution_id', ''), r.get('selected', ''))} | "
                      f"{metric_names(r.get('metric', ''))} |")
     return lines

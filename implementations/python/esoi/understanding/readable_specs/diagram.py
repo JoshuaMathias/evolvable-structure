@@ -13,6 +13,8 @@ edge gets no diagram file.
 """
 from __future__ import annotations
 
+import re
+
 from pathlib import Path
 from typing import Callable, Dict, List, Tuple
 
@@ -33,6 +35,17 @@ def clip(text: str, limit: int = 0) -> str:
     return clean.rstrip(".")
 
 
+OUTPUT_NAME = re.compile(r"(?:^|(?<=[.!?] ))([A-Z][A-Za-z0-9 ,'/()-]{0,60}?):(?= )")
+
+
+def output_label(outputs: str) -> str:
+    """What an arrow carries: the names of the provider's outputs (the words before each colon of ``Name: description`` lines) so the picture
+    stays short and the descriptions stay in the specification; an ``outputs`` cell in another shape is shown whole."""
+    text = " ".join(written(outputs).split())
+    names = OUTPUT_NAME.findall(text)
+    return clip("; ".join(n.strip() for n in names)) if names else clip(text)
+
+
 def edges(registry: Registry, intent_id: str) -> Dict[Tuple[str, str], str]:
     """{(provider solution id, user solution id): what is transferred} among the solutions of one intent."""
     own = {r.get("solution_id", ""): r for r in registry.every_solution() if r.get("intent_id", intent_id) == intent_id}
@@ -41,7 +54,7 @@ def edges(registry: Registry, intent_id: str) -> Dict[Tuple[str, str], str]:
         user = impl.get("solution_id", "")
         for provider in ids(impl.get("uses_solution_ids", "")):
             if user in own and provider in own and provider != user:
-                found.setdefault((provider, user), clip(own[provider].get("outputs", "")))
+                found.setdefault((provider, user), output_label(own[provider].get("outputs", "")))
     return found
 
 

@@ -34,7 +34,7 @@ def test_the_parent_lists_each_child_with_a_link_and_its_kind_and_the_vision_or_
     assert "- [Voices](../demo/voices/README.md) (sub-intent): The voices are spoken well." in below
     greet = next(r for r in loaded.every_solution() if r["solution_id"] == "greet-loudly")
     assert f"(solution with implementations): {' '.join(greet['purpose'].split())}" in below
-    assert "A solution without a link has no page of its own; its implementations are in this intent's specifications." in below
+    assert "A link to SPECS.md goes to a solution with no page of its own" in below
     assert "(solution with no page of its own" not in below
     inner = pages[voices / "README.md"].split("## One level below\n", 1)[1]
     assert "inner/README.md) (solution with implementations)" in inner
