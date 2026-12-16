@@ -110,16 +110,9 @@ def folder_heading(registry: Registry, view: View, owner: str, folder: Path, sol
 
 def solution_section(registry: Registry, view: View, folder: Path, r: dict, show_purpose: bool) -> List[str]:
     """One solution of the folder: its block (heading, purpose, entry call, selected implementation, metric with formula and measuring solutions),
-    with what it leaves out and delegates after the purpose."""
+    and the code that carries it out."""
     out = solution_block.block(registry, view, folder, r, "##", show_purpose, False)
-    extra: List[str] = []
-    for label, column in (("Out of scope", "out_of_scope"), ("Delegates to", "delegates_to")):
-        said = one_line(r.get(column, ""))
-        said = ", ".join(part.strip() for part in said.split(";") if part.strip()) if column == "delegates_to" else said
-        if said and said.lower().rstrip(".") != "none":
-            extra.append(f"- {label}: {said}")
-    at = next((n for n, line in enumerate(out) if line.startswith("- Entry call")), len(out))
-    return out[:at] + extra + out[at:-1] + implemented_line(registry, view, folder, r.get("solution_id", "")) + [""]
+    return out[:-1] + implemented_line(registry, view, folder, r.get("solution_id", "")) + [""]
 
 
 def implementations_section(registry: Registry, view: View, folder: Path) -> List[str]:

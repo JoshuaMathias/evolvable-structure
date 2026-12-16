@@ -72,6 +72,10 @@ def block(registry: Registry, view: View, folder: Path, solution: Dict[str, str]
         lines += [f"**Purpose:** {purpose}", ""]
     if approach:
         lines += [f"**Approach:** {approach}", ""]
+    for label, column in (("Application question", "application_question"), ("Out of scope", "out_of_scope")):   # the order of the template in SKILL.md
+        said = one_line(solution.get(column, ""))
+        if said and said.lower().rstrip(".") != "none":
+            lines += [f"**{label}:** {said}", ""]
     lines += [f"- **Entry call:** {entry_call(view, view.config.package if view.config else '', sid, solution)}", implementation_line(registry, view, folder, solution)]
     for metric in readme_top_implementations.metrics_of(registry, solution):
         lines += metric_lines(registry, view, folder, metric)
