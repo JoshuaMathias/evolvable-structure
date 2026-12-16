@@ -197,7 +197,7 @@ A scale is `;`-separated parts, read exactly or not at all: `construct:`, `objec
 metric's component; without either, ESOI's default questions apply: half the weight on the metric's purpose, half shared by the
 solution's problems and ideals), `areas: <Area>, ...` naming each question's rating area with `<value> for <Area> (<Phrase>) means <meaning>` for
 what a value means in that area (below), and `pass: <level>`. `default`, `metric-fit`, `content-quality` (the root foundation for content in any medium), `writing-quality` (built on it) and `specification-quality` (the root scale for any
-specification, built on `writing-quality`; the chain exists because precision, efficiency and clarity do not depend on words) are named scales, and a named scale may add parts
+specification, built on `writing-quality`; the chain exists because precision, efficiency and clarity do not depend on words). A second, separate hierarchy is for effective measurement: `measurement-quality` (validity, reliability, economy of a measure) is its root and `rating-quality` builds on it to judge a rating scale only (`esoi.rate_scale(scale, [(level, reason), ...])` rates one); `metric-fit` follows under `measurement-quality` once it is re-rated on five levels are named scales, and a named scale may add parts
 (`scale=default; pass: 0.75`). A scale that starts with `content-quality` or `writing-quality` replaces the parts it writes instead of repeating them, so each application
 gives its own object and its own meaning for every value in every area; the values stay the base's and `pass:` and `floor:` may only be raised. The `default` levels, for a "How likely would ..." question about an implementation's specification:
 

@@ -36,9 +36,9 @@ values stay comparable and no description written for one rating is applied to a
 
 The same parts can be rows of a CSV (``value,meaning``: ``construct``, ``object``, ... or a number). ``default`` is ESOI's scale for a
 "How likely would ..." question about an implementation's specification (``DEFAULT_SPEC``); ``metric-fit`` is the scale for a metric's metric
-(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification (``SPECIFICATION_QUALITY_SPEC``); ``content-quality`` is the root foundation for content in any medium (``CONTENT_QUALITY_SPEC``), ``writing-quality`` builds on it (``WRITING_QUALITY_SPEC``) and ``specification-quality`` builds on ``writing-quality``; ``certainty`` is the scale for how settled a person's own answer to an Application Question is (``CERTAINTY_SPEC``, one rating per answer, no questions of its own; ``by_priority`` orders answers lowest certainty first). ``named_scale(name)`` returns a named scale to an adopter. A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
+(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification (``SPECIFICATION_QUALITY_SPEC``); ``content-quality`` is the root foundation for content in any medium (``CONTENT_QUALITY_SPEC``), ``writing-quality`` builds on it (``WRITING_QUALITY_SPEC``) and ``specification-quality`` builds on ``writing-quality``; a second hierarchy is for effective measurement: ``measurement-quality`` (``MEASUREMENT_QUALITY_SPEC``: validity, reliability, economy of a measure) is its root and ``rating-quality`` (``RATING_QUALITY_SPEC``) builds on it to judge a rating scale only (``rate_scale`` rates one); ``metric-fit`` belongs under ``measurement-quality`` and moves there when it is re-rated on five levels (its four levels already have recorded ratings, and values are fixed along a chain); ``certainty`` is the scale for how settled a person's own answer to an Application Question is (``CERTAINTY_SPEC``, one rating per answer, no questions of its own; ``by_priority`` orders answers lowest certainty first). ``named_scale(name)`` returns a named scale to an adopter. A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
 
-Building on a foundation scale (``FOUNDATION_SCALES``, today ``content-quality`` and ``writing-quality``; the owner, 2026-12-15: a general content-quality metric is the
+Building on a foundation scale (``FOUNDATION_SCALES``, today ``content-quality``, ``writing-quality``, ``measurement-quality`` and ``rating-quality``; the owner, 2026-12-15: a general content-quality metric is the
 reusable base, the chain being content-quality, then writing-quality, then specification-quality, because the three areas (precision, efficiency, clarity) do not depend on words, and "every application of the metric should specify its own version of meaning for each rating value"): a scale text that starts
 with a foundation (or with a named scale built on one, such as ``specification-quality``) and adds parts does not repeat the base's parts, it
 replaces them: any keyed part (construct, object, domain, levels because, questions, weights because, areas, pass, floor), any base level meaning
@@ -74,7 +74,9 @@ SPECIFICATION_QUALITY_NAME = "specification-quality"
 CERTAINTY_NAME = "certainty"
 CONTENT_QUALITY_NAME = "content-quality"
 WRITING_QUALITY_NAME = "writing-quality"
-FOUNDATION_SCALES = {CONTENT_QUALITY_NAME, WRITING_QUALITY_NAME}   # reusable bases: a scale that starts with one builds on it, replacing its parts with its own
+MEASUREMENT_QUALITY_NAME = "measurement-quality"
+RATING_QUALITY_NAME = "rating-quality"
+FOUNDATION_SCALES = {CONTENT_QUALITY_NAME, WRITING_QUALITY_NAME, MEASUREMENT_QUALITY_NAME, RATING_QUALITY_NAME}   # reusable bases: a scale that starts with one builds on it, replacing its parts with its own
 NOT_APPLICABLE = "n/a"
 NUMBER = re.compile(r"^-?\d+(?:\.\d+)?$")
 LEVEL = re.compile(r"^(?:a\s+)?(-?\d+(?:\.\d+)?|n/a)(?:\s*\(([^()]+)\))?\s+means\s+(.+)$", re.I | re.S)
@@ -187,6 +189,62 @@ WRITING_QUALITY_SPEC = (
     "1 for Clarity (Readily) means such a reader would understand what they came to understand at first read, as its owner would want; "
     "weights because: precision carries half because writing that says what its owner did not mean fails whatever else it does, and efficiency and clarity share the other half as the two ways right words still fail to reach their readers, each question asking for one quality of the skill's principle 13 so none is rated twice, and the floor at the pass level because only all three together achieve pragmatic understanding")
 
+MEASUREMENT_QUALITY_SPEC = (
+    "construct: how fully the measure has the quality the question asks for, so that what it selects is what its owner would select; "
+    "object: one measure (a metric, a rating scale, a set of cases, a check, or a part of one), as its specification and recorded runs describe it; "
+    "domain: the measure's specification, the solution it measures with that solution's purpose, problems and ideals, and its recorded runs and ratings where they exist, and not the implementations it ranks or anything outside the brief; "
+    "levels because: five levels separate what the measure's owner does next: replace it, rework most of it, mend the part that falls short, fix what the reasons name and measure with it, or leave it alone, and a finer split is a precision a judgement of a measure does not support; "
+    "direction: higher is better; "
+    "0 (Absent) means it lacks the quality the question asks for, or works against it; "
+    "0.25 (Slight) means it has the quality only in small part; "
+    "0.5 (Partial) means it has the quality in most of the measure, and the rest falls short in a way likely to change a selection; "
+    "0.75 (Sound) means it has the quality throughout, and what remains to improve is unlikely to change a selection; "
+    "1 (Full) means it has the quality throughout, and nothing remains to improve; "
+    "n/a (Unknown) means the specifications in the domain say too little about the measure to judge it; "
+    "questions: How likely would the measure be valid: does it measure the whole of what it is meant to, and only that, so that it cannot be won without doing the job? = 0.5, How likely would the measure be reliable: would another rater or another run, given the same domain, reach the same result? = 0.25, How likely would the measure be economical: does it use the fewest levels, cases and costs that still separate the choices it must make? = 0.25; "
+    "areas: Validity, Reliability, Economy; "
+    "0 for Validity (Off target) means it measures something other than what it is meant to, or can be won without doing the job; "
+    "0.25 for Validity (Narrow) means it measures a small part of what it is meant to; "
+    "0.5 for Validity (Gapped) means it measures most of what it is meant to, and a part left out, or a way to score well without the job, is likely to change a selection; "
+    "0.75 for Validity (On target) means it measures all of what it is meant to, with gaps unlikely to change a selection; "
+    "1 for Validity (Whole) means it measures all of what it is meant to and only that, with no way to score well without doing the job; "
+    "0 for Reliability (Arbitrary) means another rater or run would reach an unrelated result; "
+    "0.25 for Reliability (Loose) means another rater or run would agree only on the extremes; "
+    "0.5 for Reliability (Wavering) means another rater or run would usually agree, and disagree where it is likely to change a selection; "
+    "0.75 for Reliability (Steady) means another rater or run would agree except at boundaries unlikely to change a selection; "
+    "1 for Reliability (Repeatable) means another rater or run, given the same domain, would reach the same result; "
+    "0 for Economy (Wasteful) means its levels, cases or costs bear no relation to the choices it must make; "
+    "0.25 for Economy (Bloated) means most of its levels, cases or costs separate nothing the choices need, or too few levels merge choices that differ; "
+    "0.5 for Economy (Uneven) means most of it separates the choices it must make, and some of it is spent on distinctions no choice needs or misses one a choice needs; "
+    "0.75 for Economy (Lean) means it separates the choices it must make with little spent on anything else; "
+    "1 for Economy (Minimal) means it uses the fewest levels, cases and costs that still separate every choice it must make; "
+    "weights because: validity carries half because a measure of the wrong thing selects wrongly however steady and cheap it is, and reliability and economy share the other half as the two ways a valid measure still fails its owner (results that do not repeat, and cost that buys no distinction), with the floor at the pass level because a measure weak on any one of them selects wrongly whatever the others hold; "
+    "pass: 0.75; "
+    "floor: 0.75")
+
+RATING_QUALITY_SPEC = (
+    "measurement-quality; "
+    "construct: how fully a rating scale has the quality the question asks for, so that raters using it reach the levels its owner would reach; "
+    "object: one rating scale (its construct, object, domain, levels, the phrase and meaning of each level, its questions, areas and each area's meanings), before or between uses; "
+    "domain: the scale's text, the metric and solution that use it, recorded ratings on it and agreement between raters where they exist, and not the things it rates or anything outside the brief; "
+    "0 for Validity (Off target) means its levels describe something other than the quality its metric needs; "
+    "0.25 for Validity (Narrow) means its levels describe a small part of the quality its metric needs, or most levels cannot be checked against the domain it names; "
+    "0.5 for Validity (Gapped) means its levels describe most of the quality, and a level, an area or the domain leaves out or confuses a part likely to change a rating; "
+    "0.75 for Validity (On target) means every level describes the quality in terms checkable against its domain, and each area describes every value in its own terms, with wording in places unlikely to change a rating; "
+    "1 for Validity (Whole) means every level describes the quality exactly, checkable against its domain, each area in its own terms rising with the value; "
+    "0 for Reliability (Arbitrary) means two raters with the same domain would choose levels at random; "
+    "0.25 for Reliability (Loose) means two raters would agree only on the top or bottom level; "
+    "0.5 for Reliability (Wavering) means two raters would usually agree, and some neighbouring levels overlap or leave a gap likely to split them; "
+    "0.75 for Reliability (Steady) means neighbouring levels are distinct with no gap, and two raters would differ only at boundaries unlikely to matter; "
+    "1 for Reliability (Repeatable) means each level's meaning names what a rater can see, so two raters with the same domain choose the same level; "
+    "0 for Economy (Wasteful) means its levels and areas bear no relation to the decisions its ratings feed; "
+    "0.25 for Economy (Bloated) means most of its levels or areas separate nothing a decision needs, or too few levels merge decisions that differ; "
+    "0.5 for Economy (Uneven) means most levels separate a decision, and a level or area is spent on a distinction no decision needs or misses one a decision needs; "
+    "0.75 for Economy (Lean) means every level separates a decision, with phrases or meanings longer in places than a rater needs; "
+    "1 for Economy (Minimal) means it has the fewest levels that separate the decisions its ratings feed, each phrase readable at a glance; "
+    "questions: How likely would the scale be valid: does each level describe the quality its metric needs, checkable against the domain it names? = 0.5, How likely would the scale be reliable: would two raters with the same domain choose the same level? = 0.25, How likely would the scale be economical: are its levels the fewest that separate the decisions its ratings feed, each readable at a glance? = 0.25; "
+    "weights because: as measurement-quality's, applied to one scale.")
+
 SPECIFICATION_QUALITY_SPEC = (
     "writing-quality; "
     "construct: how fully the specification has the quality the question asks for; "
@@ -228,7 +286,7 @@ CERTAINTY_SPEC = (
 DEFAULT_QUESTIONS_BECAUSE = ("the purpose question carries half the weight because the metric's purpose is what selection serves; the other "
                              "half is shared equally by the solution's problems and ideals, which no specification ranks against each other")
 NAMED = {DEFAULT_NAME: DEFAULT_SPEC, METRIC_FIT_NAME: METRIC_FIT_SPEC, CONTENT_QUALITY_NAME: CONTENT_QUALITY_SPEC,
-         WRITING_QUALITY_NAME: WRITING_QUALITY_SPEC,
+         WRITING_QUALITY_NAME: WRITING_QUALITY_SPEC, MEASUREMENT_QUALITY_NAME: MEASUREMENT_QUALITY_SPEC, RATING_QUALITY_NAME: RATING_QUALITY_SPEC,
          SPECIFICATION_QUALITY_NAME: SPECIFICATION_QUALITY_SPEC, CERTAINTY_NAME: CERTAINTY_SPEC}
 
 
@@ -384,6 +442,28 @@ def named_scale(name: str) -> Scale:
     if name not in NAMED:
         raise ScaleError(f"{name!r} is not a named scale; the named scales are {', '.join(sorted(NAMED))}")
     return parse(name)
+
+
+@dataclass(frozen=True)
+class ScaleRating:
+    """A rating of a rating scale on ``rating-quality``: the answers, the number they come to, the level it reaches and whether it passes (and why not)."""
+    answers: Tuple["Answer", ...]
+    score: float
+    level: float
+    passed: bool
+    why: str
+    scale_problem: str   # what the rated scale's own standard finds wrong with it, or ""
+
+
+def rate_scale(scale_spec: str, given: Sequence[Tuple[object, str]], root: Optional[Path] = None) -> ScaleRating:
+    """Rate the scale ``scale_spec`` (its text, a named scale or a CSV path) on ``rating-quality``: ``given`` is ``(level, reason)`` for validity,
+    reliability and economy in that order, each level by number or phrase and each reason required. ``esoi.rate_scale(text, [(0.75, "..."), ...])``."""
+    rated = parse(scale_spec, root)   # the scale rated must itself be read exactly
+    judge = parse(RATING_QUALITY_NAME)
+    given_answers = answers(judge, judge.questions, given)
+    number = score(judge, given_answers)
+    ok, why = passes(judge, given_answers)
+    return ScaleRating(tuple(given_answers), number, judge.level_at(number), ok, why, problem(scale_spec, root) if rated else "")
 
 
 def by_priority(items: Sequence, key=None) -> List:

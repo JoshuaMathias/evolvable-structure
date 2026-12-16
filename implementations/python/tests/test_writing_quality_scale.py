@@ -171,3 +171,22 @@ def test_adaptation_of_an_adaptation_is_checked_against_the_nearest_base():
     assert rs.problem(f"writing-quality; {OWN_OBJECT}; {AREA_OWN}") == ""
     with pytest.raises(rs.ScaleError, match="tightens, never loosens"):
         rs.parse("writing-quality; pass: 0.5; floor: 0.5")
+
+
+def test_measurement_hierarchy_parses_and_chains():
+    assert rs.problem("measurement-quality") == "" and rs.problem("rating-quality") == ""
+    assert esoi.named_scale("measurement-quality").builds_on == ""
+    assert esoi.named_scale("rating-quality").builds_on == "measurement-quality"
+    assert esoi.named_scale("rating-quality").areas == ("Validity", "Reliability", "Economy")
+    assert esoi.named_scale("metric-fit").builds_on == ""
+
+
+def test_rate_scale_passes_and_fails():
+    good = esoi.rate_scale("certainty", [("Sound", "levels checkable"), (0.75, "distinct"), ("Full", "fewest")])
+    assert good.passed and good.level == 0.75 and len(good.answers) == 3 and good.scale_problem == ""
+    bad = esoi.rate_scale("certainty", [(0.25, "levels vague"), (0.75, "distinct"), (1, "fewest")])
+    assert not bad.passed and "floor" in bad.why
+    with pytest.raises(rs.ScaleError, match="no reason"):
+        esoi.rate_scale("certainty", [(1, ""), (1, "x"), (1, "y")])
+    with pytest.raises(rs.ScaleError, match="answer every question"):
+        esoi.rate_scale("certainty", [(1, "x")])

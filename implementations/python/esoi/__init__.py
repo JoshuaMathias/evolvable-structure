@@ -102,6 +102,7 @@ PUBLIC: Dict[str, Tuple[str, str]] = {
     "meters_from_names": ("esoi.optimization.keep_metric_record.metric_meter", "meters_from_names"),
     "own_code_paths": ("esoi.optimization.when_metrics_are_run.know_what_a_result_measures.code_provenance", "own_code_paths"),
     "named_scale": ("esoi.optimization.leaderboard.rating_scale", "named_scale"),
+    "rate_scale": ("esoi.optimization.leaderboard.rating_scale", "rate_scale"),
     "parse_tags": ("esoi.structure.intent_registry.fields", "parse_tags"),
     "payload_of": ("esoi.optimization.keep_metric_record.metric_results", "payload_of"),
     "read_csv": ("esoi.structure.intent_registry.tables", "read_csv"),
