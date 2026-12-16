@@ -41,7 +41,7 @@
 
 ### promote-the-winner
 
-<!-- esoi-base: name=372f3c68 description=3a007725 purpose=ae927d59 approach=9c8bb915 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=ee916ef7 inputs=4ef7c784 outputs=3dabbee7 effects=fc4292db usage_notes=e9864157 application_question=1042af26 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 delegates_to=fa28d557 change_driver=fdf9ba08 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 -->
+<!-- esoi-base: name=372f3c68 description=3a007725 purpose=ae927d59 approach=9c8bb915 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=2a29c6b9 inputs=4ef7c784 outputs=3dabbee7 effects=fc4292db usage_notes=189e339b application_question=1042af26 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 delegates_to=fa28d557 change_driver=fdf9ba08 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 -->
 
 > Chosen now: [Promotion written into the specification](#promote-the-winnermargin-promotion) (it is the one selected and it leads the metric, 17 of 17 cases).
 
@@ -74,7 +74,7 @@
 
 **Tags**: [{"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters**: A solution, or all solutions when none is named; whether to apply the change or only show it; and each solution's `promotion` setting, `automatic` or empty for a person to apply.
+**Parameters**: A solution, or all solutions when none is named; whether to apply the change or only show it; and each solution's `promotion` setting: empty or `automatic` lets the metric promote alone (the default), `proposal` leaves the change for a person to apply.
 
 **Inputs**: The determination made for each solution, the kept results behind it, and the solution's specification.
 
@@ -82,7 +82,7 @@
 
 **Effects**: Where permitted, changes which implementation the solution selects and the stated reason for the selection, so that what is measured from then on is the implementation now selected.
 
-**Usage notes**: `esoi select --promote` shows what would change, and `--apply` applies it. Set a solution's `promotion` to `automatic` where its metric may decide alone.
+**Usage notes**: `esoi select --promote` promotes each winner by itself, since selection follows the metric. A solution opts out by setting `promotion` to `proposal`: `--promote` then only shows the change, and `--apply` applies it.
 
 **Application question**: When your metric finds a better implementation, should it be put into use automatically or wait for your approval?
 

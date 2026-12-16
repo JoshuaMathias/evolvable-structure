@@ -153,7 +153,7 @@ For a selected implementation, comparing it with its rivals on the same cases gi
 ## Adopting the winner
 
 A LOSS is a decision, and `esoi select --promote` makes it from the evidence: it switches the solution's `selected`, the metric's
-command and the reason, or prints exactly that for a person, by the solution's `promotion` cell. It only acts on rows with a
+command and the reason, or, where the solution's `promotion` cell says `proposal`, prints exactly that for a person (empty means the metric decides). It only acts on rows with a
 `cases_sha`, scored on the same cases and sample, whose results are current. See
 [declare, call, measure, promote](graceful-selection.md).
 

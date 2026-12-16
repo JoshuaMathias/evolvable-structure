@@ -142,19 +142,23 @@ def test_select_explains_the_cascade_and_writes_a_snapshot(repo, capsys, monkeyp
     assert '"default": "greet"' in (repo / "esoi_selection.json").read_text()
 
 
-def test_promote_proposes_or_applies_by_the_solutions_policy(repo, capsys):
+def test_promote_is_automatic_unless_the_solution_opts_out_with_proposal(repo, capsys):
     from esoi.structure.intent_registry import tables
     results = repo / "evaluation" / "components" / "results.csv"
     rows, cols = tables.read_csv(results), tables.read_header(results)
     for row in rows:   # the baseline now passes every case and the live arm one: a clear loss
         row.update(cases="40", passed="40", dev="40/40") if row["impl"] == "shout" else row.update(cases="40", passed="20", dev="20/40")
     tables.write_csv(results, cols, rows)
+    solutions, header = tables.read_csv(repo / "esoi" / "solutions.csv"), tables.read_header(repo / "esoi" / "solutions.csv")
+    for r in solutions:
+        r["promotion"] = "proposal"   # the opt-out
+    tables.write_csv(repo / "esoi" / "solutions.csv", header + ["promotion"], solutions)
     assert run(repo, "select", "--promote") == 1
     out = capsys.readouterr().out
     assert "greet-a-person: shout beats the selected live" in out and "proposal only" in out
-    assert "live.py" in (repo / "esoi" / "solutions.csv").read_text()
-    solutions, header = tables.read_csv(repo / "esoi" / "solutions.csv"), tables.read_header(repo / "esoi" / "solutions.csv")
-    next(r for r in solutions if r["solution_id"] == "greet-a-person")["promotion"] = "automatic"
+    assert "live.py" in (repo / "esoi" / "solutions.csv").read_text()   # the proposal changed nothing
+    for r in solutions:
+        r["promotion"] = ""   # an empty cell is the default: the metric decides, no person
     tables.write_csv(repo / "esoi" / "solutions.csv", header + ["promotion"], solutions)
     assert run(repo, "select", "--promote", "--dry-run") == 1 and "dry run" in capsys.readouterr().out
     assert run(repo, "select", "--promote") == 0

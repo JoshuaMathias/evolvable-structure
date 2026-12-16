@@ -308,7 +308,7 @@ def test_an_empty_selected_gets_its_first_choice_from_the_metric_and_a_tie_names
     tables.write_csv(cfg.results_path, header, results)
     fresh_rows = lambda c, comp, row, strict: ""
     [proposal] = promote.propose(cfg, registry.load(cfg), stale=fresh_rows)
-    assert (proposal.status, proposal.winner, proposal.selected) == ("propose", "shout", "shout")
+    assert (proposal.status, proposal.winner, proposal.selected) == ("promote", "shout", "shout")   # an empty `promotion` is automatic
     assert "selected" in proposal.selected_by and "shout 2/2" in proposal.selected_by
     for r in results:   # every arm passes every case: a tie, which the metric cannot break
         r.update(passed="2", dev="2/2")
@@ -321,7 +321,7 @@ def test_an_empty_selected_gets_its_first_choice_from_the_metric_and_a_tie_names
     only = [r for r in results if r["impl"] == "shout"][:1]
     tables.write_csv(cfg.results_path, header, only)
     [single] = promote.propose(cfg, registry.load(cfg), stale=fresh_rows)
-    assert single.status == "propose" and single.winner == "shout"
+    assert single.status == "promote" and single.winner == "shout"
 
 
 def test_s33_does_not_fail_because_the_cases_changed_after_the_run(cfg):

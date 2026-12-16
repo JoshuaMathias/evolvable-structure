@@ -8,10 +8,11 @@ test where per-case rows exist for both arms, else a best guess where the soluti
   rewritten: the choice lives in ``selected``), and writes the
   evidence into ``selected_by`` where the project has that approved column, else prints it (the date of each results row,
   the commit, the cases hash, the pass counts), when the
-  solution's ``promotion`` cell says ``automatic``; or
+  solution's ``promotion`` cell is empty or says ``automatic`` (selection follows the metric: no person decides); or
 * (a solution with no `selected` yet gets its first choice the same way: the arm with the highest result on the latest stage
   that has one, or a blocked proposal naming the arms when the best are tied)
-* prints the exact proposal (the same edits) for a person to apply, when the cell is empty or says anything else.
+* prints the exact proposal (the same edits) for a person to apply, only when the solution opted out by naming another value
+  in the cell (``proposal`` is the word; ``--apply`` then applies it).
 
 Humans need only review metrics: the proposal and the evidence are the metric's, not an implementation to read. It never
 promotes on a row without a ``cases_sha``, on rows of different cases, on a result that is stale (uncommitted code, or
@@ -40,7 +41,14 @@ from esoi.structure.intent_registry.rowedit import edit_row
 from esoi.structure.intent_registry.tables import ids, read_csv, read_header
 
 AUTOMATIC = "automatic"
+PROPOSAL = "proposal"   # the value a solution names in `promotion` to opt out: its winner is only proposed to a person
 Row = Dict[str, str]
+
+
+def is_automatic(solution: Row) -> bool:
+    """Whether the metric alone may promote the solution's winner: the ``promotion`` cell is empty (the default) or ``automatic``;
+    any other value (``proposal``) is an opt-out that leaves the switch to a person."""
+    return (solution.get("promotion") or "").strip().lower() in ("", AUTOMATIC)
 
 
 @dataclass
@@ -177,9 +185,9 @@ def first_selection(subject: Subject, proposal: Proposal, leader: Row, ranked: L
                             f"{leader.get('passed', '')}/{leader.get('cases', '')} at {where} (cases_sha {leader.get('cases_sha', '')}, "
                             f"run {leader.get('date', '')} at {leader.get('git_sha', '')}); {others}")
     proposal.edits = [f"solutions.csv {sid}: selected '' -> {proposal.selected!r}", f"evidence: {proposal.selected_by}"]
-    automatic = (solution.get("promotion") or "").strip().lower() == AUTOMATIC
-    proposal.reason = ("the solution's `promotion` is automatic" if automatic
-                       else "the solution's `promotion` is not automatic: a person applies this (esoi select --promote --apply)")
+    automatic = is_automatic(solution)
+    proposal.reason = ("selection follows the metric (the solution's `promotion` is automatic or empty)" if automatic
+                       else "the solution's `promotion` is `proposal`: a person applies this (esoi select --promote --apply)")
     if automatic:
         proposal.status = "promote"
     return proposal
@@ -322,9 +330,9 @@ def finish_switch(proposal: Proposal, solution: Row, selected: str) -> Proposal:
     """The edits of a switch and whether the solution lets it be applied without a person."""
     sid = solution["solution_id"]
     proposal.edits = [f"solutions.csv {sid}: selected {solution.get('selected', '')!r} -> {selected!r}", f"evidence: {proposal.selected_by}"]
-    proposal.status = "promote" if (solution.get("promotion") or "").strip().lower() == AUTOMATIC else "propose"
-    proposal.reason = ("the solution's `promotion` is automatic" if proposal.status == "promote"
-                       else "the solution's `promotion` is not automatic: a person applies this")
+    proposal.status = "promote" if is_automatic(solution) else "propose"
+    proposal.reason = ("selection follows the metric (the solution's `promotion` is automatic or empty)" if proposal.status == "promote"
+                       else "the solution's `promotion` is `proposal`: a person applies this")
     return proposal
 
 
