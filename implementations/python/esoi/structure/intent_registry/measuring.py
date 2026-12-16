@@ -68,7 +68,7 @@ def holds_text(metric: Row) -> bool:
 
 def text_of(owner: Row, key: str, adopted: Optional[Callable[[Row], Optional[Row]]]) -> str:
     """A measuring solution's ``name``, ``purpose`` or ``limitations``: its own, else, for a row that adopts a library's solution and leaves the field to
-    the library, the library row's (``adopted`` reads it)."""
+    the library, the ROOT library row's, the row the adoption chain ends at (``adopted`` reads it)."""
     own = (owner.get(key) or "").strip()
     if own or adopted is None or not (owner.get("adopts") or "").strip():
         return own

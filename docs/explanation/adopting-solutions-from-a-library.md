@@ -54,6 +54,16 @@ and the interface name.
 Which repository `<library>` means is configuration, not a specification: `[adopts.<library>] repo = "../hub"` in `esoi.toml`, with an optional
 `url` that the generated pages link to instead of a relative path.
 
+### Chains: a library that itself adopts
+
+A library's row may itself adopt from another library (the application adopts the hub's row, which adopts the framework's). The reference is still
+one `adopts` cell; the words are the **root row's**, the first row down the chain with no `adopts` cell. Each hop's `@library` name is read in the
+configuration of the repository the row lives in, so the hub says where the framework is, not the application. Every reader of an adopted row's
+words (the measuring name, purpose and limitations of a metric, the generated page, rule S53's comparison) follows the chain through one function,
+`follow` in `esoi.structure.library_adoption.resolve`. Adopting from the library that defines the method itself remains the better habit, because
+it makes the application depend on one fewer hop, but a chain is not an error. A chain that does not reach a root row is an S53 finding that names it:
+a cycle, a library or solution missing at some hop, or more than `MAX_CHAIN_DEPTH` hops (8).
+
 ### How the application's own arms register
 
 An arm the application adds to an adopted solution is an ordinary row in `implementations.csv` whose `solution_id` is the adopted
@@ -72,13 +82,13 @@ foundation](a-metric-builds-on-its-foundation.md); adoption adds only the specif
 
 `esoi check` informs (rule S53) and never fails:
 
-- an adoption that does not resolve: the library is not configured, cannot be read, or has no such solution;
+- an adoption that does not resolve: the library is not configured, cannot be read, or has no such solution, at any hop of the chain, and a chain that cycles or is longer than `MAX_CHAIN_DEPTH`;
 - an adopted specification that restates what the library already says (a description, problems or ideals of its own);
 - an own solution whose purpose and description say the same job as a library solution, with the next action: adopt it, specialize it, or
   record why the job differs;
 - an arm under an adopted solution whose code does not declare the library's solution id, so the library's interface does not reach it.
 
-The generated page of an intent shows an adopted solution as a link to the library's page with the library's own description of it, read
+The generated page of an intent shows an adopted solution as a link to the library's page with the root row's description of it, read
 from the library at generation time and never written into the application's specifications. Specialized and own solutions appear as any
 solution does.
 

@@ -64,7 +64,7 @@ route-for-our-customers,Route for our customers,@hub/route-model-request
 
 ## 6. Check and read the page
 
-Run `esoi check --findings`. Rule S53 informs of an adoption that does not resolve, an adopted row that restates the library, an own
+Run `esoi check --findings`. Rule S53 informs of an adoption that does not resolve (at any hop, when the library's row itself adopts, up to 8 hops), an adopted row that restates the library, an own
 solution that says the same job as a library solution, and an arm that does not declare the library's solution id. Each finding says its
 next action; waive one with a reason in `waivers.csv` when the difference is real.
 

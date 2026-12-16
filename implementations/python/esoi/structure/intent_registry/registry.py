@@ -85,18 +85,18 @@ def fill_columns(name: str, rows: List[Dict[str, str]], missing: List[Tuple[str,
 
 
 def adopted_row(config: Config) -> Callable[[Dict[str, str]], Optional[Dict[str, str]]]:
-    """The library row an adopting row references (``@library/solution``), read the first time one is needed, so a project that adopts a library's
-    measuring solution specifies only its own part and its metrics still read the library's name, purpose and limitations."""
+    """The ROOT library row an adopting row's ``adopts`` chain ends at (``@library/solution``, followed through libraries that adopt in turn), read the
+    first time one is needed, so a project that adopts a library's measuring solution specifies only its own part and its metrics still read the root's
+    name, purpose and limitations. None when the row adopts nothing or its chain breaks (rule S53 names why)."""
     libraries: List[object] = []
 
     def library_row(row: Dict[str, str]) -> Optional[Dict[str, str]]:
-        from esoi.structure.library_adoption.resolve import Libraries, parse   # read here: the resolver loads registries with this module
-        parsed = parse(row.get("adopts", ""))
-        if parsed is None:
+        from esoi.structure.library_adoption.resolve import Libraries, follow   # read here: the resolver loads registries with this module
+        if not (row.get("adopts") or "").strip():
             return None
         if not libraries:
             libraries.append(Libraries(config))
-        return libraries[0].get(parsed[0]).solution(parsed[1])
+        return follow(libraries[0], row).row
     return library_row
 
 

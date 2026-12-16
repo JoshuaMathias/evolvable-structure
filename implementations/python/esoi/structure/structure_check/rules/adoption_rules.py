@@ -4,7 +4,8 @@ The specifications and the reasons are in ``docs/explanation/adopting-solutions-
 (``@library/solution_id``) is ADOPTED; one with a ``specializes`` cell is SPECIALIZED; any other is the repository's OWN. The library is the one
 ``[adopts.<library>] repo`` names. S53 informs of
 
-* a reference that does not resolve (no such library configured, the library cannot be read, it has no such solution);
+* a reference that does not resolve (no such library configured, the library cannot be read, it has no such solution), and an adoption chain
+  (the library's row itself adopts from another library) that does not reach a root row: a cycle, a missing link, more than ``MAX_CHAIN_DEPTH`` hops;
 * an adopted row that carries what the library already says (a description, purpose, approach, scope, milestones, problems, ideals, role);
 * an own solution whose purpose and description say the same job as a solution of a configured library (a person decides; the finding asks);
 * an arm under an adopted solution whose code does not declare ``@implementation("<the library's solution id>", ...)``, so the library's
@@ -18,7 +19,7 @@ import ast
 from typing import Dict, List, Optional
 
 from esoi.structure.intent_registry import artifacts
-from esoi.structure.library_adoption.interface import Libraries, Reference, references, unresolved
+from esoi.structure.library_adoption.interface import Libraries, Reference, follow, references, unresolved
 from esoi.structure.intent_registry.parsed_source import decorator_calls, nodes_of, tree_of
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 from esoi.structure.structure_quality.interface import OVERLAP, OVERLAP_WORDS, content
@@ -49,16 +50,26 @@ def restated(ctx: Context) -> List[str]:
 
 
 def overlapping(ctx: Context, libraries: Libraries) -> List[str]:
-    """An own solution whose purpose and description share most of their content words with a library solution."""
+    """An own solution whose purpose and description share most of their content words with a library solution's ROOT text (the words of the row an adoption chain ends at)."""
     out: List[str] = []
     for lib in libraries.every():
         if lib.registry is None:
             continue
-        theirs = [(r, content(" ".join([r.get("purpose", ""), r.get("description", "")]))) for r in lib.registry.every_solution()]
+        theirs = [(r, content(" ".join([root.get("purpose", ""), root.get("description", "")]))) for r, root in roots_of(libraries.of(lib), lib)]
         for own in ctx.registry.every_solution():
             sid = own.get("solution_id", "")
             if not (own.get("specializes") or "").strip() and not ctx.waived("S53", sid):
                 out += overlap_lines(ctx, lib, own, theirs)
+    return out
+
+
+def roots_of(home: Libraries, lib) -> list:
+    """``(library row, the root row that owns its words)`` for each solution of a library; a row whose chain breaks has no words to compare (S53 names the break)."""
+    out = []
+    for row in lib.registry.every_solution():
+        found = follow(home, row)
+        if found.row is not None:
+            out.append((row, found.row))
     return out
 
 

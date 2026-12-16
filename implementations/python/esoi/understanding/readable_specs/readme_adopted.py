@@ -12,7 +12,7 @@ from typing import List
 
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
-from esoi.structure.library_adoption.interface import Libraries, Library, Reference, references
+from esoi.structure.library_adoption.interface import Libraries, Library, Reference, follow, references
 from esoi.understanding.readable_specs.readme_view import View, first_sentence, link, mine, one_line
 
 
@@ -32,10 +32,11 @@ def entry(libraries: Libraries, ref: Reference, folder: Path) -> str:
     row = lib.solution(ref.solution_id) if not lib.error else None
     if row is None:
         return f"- `{ref.local_id}` ({ref.kind} `@{ref.library}/{ref.solution_id}`, not resolved)"
-    name = one_line(row.get("name", "")) or ref.solution_id
+    words = follow(libraries.of(lib), row).row or row   # the words are the root row's when the library row itself adopts
+    name = one_line(words.get("name", "") or row.get("name", "")) or ref.solution_id
     where = target(lib, ref.solution_id, folder)
     shown = f"[{name}]({where})" if where else name
-    said = first_sentence(row.get("description", "") or row.get("purpose", ""))
+    said = first_sentence(words.get("description", "") or words.get("purpose", ""))
     verb = "Specializes" if ref.kind == "specializes" else "Adopted from"
     return f"- {shown} (`{ref.local_id}`): {said + ' ' if said else ''}{verb} the library `{ref.library}`."
 

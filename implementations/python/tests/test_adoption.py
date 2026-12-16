@@ -110,3 +110,122 @@ def test_the_page_links_an_adopted_solution_to_the_library_and_shows_its_words_w
     assert library["description"].split(".")[0] in page
     stored = next(r for r in tables.read_csv(repo / "esoi" / "solutions.csv") if r["solution_id"] == "greet-people")
     assert stored["description"] == "" and stored["purpose"] == ""
+
+
+# ---- adoption chains: a library's row that itself adopts -----------------------------------------------------------------------------------------
+
+def library_copy(repo, name):
+    """A copy of the scaffolded repository as the library ``name`` beside ``repo``, its solutions given their own words."""
+    folder = repo.parent / name
+    shutil.copytree(repo, folder)
+    path = folder / "esoi" / "solutions.csv"
+    rows = tables.read_csv(path)
+    for row in rows:
+        row.update(purpose=f"{name} only {row['solution_id']}.", description=f"{name} only {row['solution_id']}.")
+    tables.write_csv(path, tables.read_header(path), rows)
+    return folder
+
+
+def row_in(folder, solution_id, **cells):
+    """Add or replace the solution row ``solution_id`` of the repository at ``folder`` with ``cells`` (an ``adopts`` column is added when missing)."""
+    path = folder / "esoi" / "solutions.csv"
+    cols, rows = tables.read_header(path), tables.read_csv(path)
+    for col in ("adopts", "specializes"):
+        if col not in cols:
+            cols = cols + [col]
+    blank = {col: "" for col in cols}
+    rows = [{**blank, **r} for r in rows if r["solution_id"] != solution_id]
+    rows.append({**blank, "solution_id": solution_id, "name": solution_id, **cells})
+    tables.write_csv(path, cols, rows)
+
+
+def point(folder, name, target):
+    with (folder / "esoi.toml").open("a") as handle:
+        handle.write(f'\n[adopts.{name}]\nrepo = "../{target}"\n')
+
+
+def chain_of(repo, hops):
+    """``repo`` adopts @lib1/s, lib1's s adopts @lib2/s, and so on for ``hops`` hops; the last library's s holds the words. Returns the repository's config."""
+    names = [f"lib{i}" for i in range(1, hops + 1)]
+    for name in names:
+        library_copy(repo, name)
+    for here, there in zip(names, names[1:]):
+        point(repo.parent / here, there, there)
+        row_in(repo.parent / here, "chained", adopts=f"@{there}/chained")
+    row_in(repo.parent / names[-1], "chained", purpose="Root words: balance the load across every replica.", description="Root words: the one place that owns this job.")
+    point(repo, names[0], names[0])
+    row_in(repo, "uses-chain", adopts=f"@{names[0]}/chained")
+    return config.load(repo)
+
+
+def follow_local(cfg):
+    row = next(r for r in registry.load(cfg).every_solution() if r["solution_id"] == "uses-chain")
+    return resolve.follow(resolve.Libraries(cfg), row)
+
+
+def test_a_chain_of_one_hop_ends_at_the_row_that_adopts_nothing(repo):
+    found = follow_local(chain_of(repo, 1))
+    assert found.error == "" and found.links == ("@lib1/chained",) and found.row["purpose"].startswith("Root words")
+
+
+def test_a_chain_of_two_hops_resolves_to_the_root_row_and_text_reads_see_its_words(repo):
+    cfg = chain_of(repo, 2)
+    found = follow_local(cfg)
+    assert found.error == "" and found.links == ("@lib1/chained", "@lib2/chained") and found.library == "lib2"
+    assert found.row["description"].startswith("Root words")
+    row = next(r for r in registry.load(cfg).every_solution() if r["solution_id"] == "uses-chain")
+    assert registry.adopted_row(cfg)(row)["purpose"].startswith("Root words")   # the measuring text read
+    assert resolve.unresolved(cfg, registry.load(cfg)) == [] and s53(cfg) == []
+
+
+def test_a_chain_of_three_hops_resolves_to_the_root_row(repo):
+    found = follow_local(chain_of(repo, 3))
+    assert found.error == "" and found.links == ("@lib1/chained", "@lib2/chained", "@lib3/chained") and found.row["purpose"].startswith("Root words")
+
+
+def test_a_measuring_solution_adopted_through_a_chain_reads_the_root_words(repo):
+    from esoi.structure.intent_registry import measuring
+    cfg = chain_of(repo, 2)
+    row = next(r for r in registry.load(cfg).every_solution() if r["solution_id"] == "uses-chain")
+    assert measuring.text_of(row, "purpose", registry.adopted_row(cfg)).startswith("Root words")
+
+
+def test_the_page_shows_the_root_words_of_a_chained_adoption(repo):
+    cfg = chain_of(repo, 2)
+    check.write_docs(cfg, say=lambda text: None)
+    page = dict(readme.pages(cfg, registry.load(cfg)))[cfg.structure / "README.md"]
+    assert "Root words" in page
+
+
+def test_a_cycle_is_a_finding_naming_the_chain_and_never_a_crash(repo):
+    cfg = chain_of(repo, 2)
+    row_in(repo.parent / "lib2", "chained", adopts="@lib1/chained")   # lib1 -> lib2 -> lib1
+    point(repo.parent / "lib2", "lib1", "lib1")
+    found = follow_local(cfg)
+    assert found.row is None and "cycle" in found.error and "uses-chain -> @lib1/chained -> @lib2/chained -> @lib1/chained" in found.error
+    assert any("cycle" in line and "@lib2/chained" in line for line in s53(config.load(repo)))
+
+
+def test_a_missing_link_is_a_finding_naming_the_chain(repo):
+    cfg = chain_of(repo, 2)
+    row_in(repo.parent / "lib1", "chained", adopts="@lib2/not-there")
+    found = follow_local(cfg)
+    assert found.row is None and "uses-chain -> @lib1/chained -> @lib2/not-there" in found.error and "has no solution not-there" in found.error
+    row_in(repo.parent / "lib1", "chained", adopts="@nowhere/chained")   # a library the middle repository does not configure
+    found = follow_local(config.load(repo))
+    assert found.row is None and "uses-chain -> @lib1/chained -> @nowhere/chained" in found.error and "[adopts.nowhere]" in found.error
+    assert any("@nowhere/chained" in line for line in s53(config.load(repo)))
+
+
+def test_a_chain_longer_than_the_depth_bound_is_a_finding_and_a_chain_at_the_bound_resolves(repo):
+    assert resolve.MAX_CHAIN_DEPTH >= 3
+    at_bound = chain_of(repo, resolve.MAX_CHAIN_DEPTH)
+    assert follow_local(at_bound).error == ""
+    library_copy(repo, "extra")
+    row_in(repo.parent / "extra", "chained", purpose="Beyond the bound.", description="Beyond the bound.")
+    last = f"lib{resolve.MAX_CHAIN_DEPTH}"
+    point(repo.parent / last, "extra", "extra")
+    row_in(repo.parent / last, "chained", adopts="@extra/chained")
+    found = follow_local(config.load(repo))
+    assert found.row is None and "MAX_CHAIN_DEPTH" in found.error and str(resolve.MAX_CHAIN_DEPTH) in found.error
+    assert any("MAX_CHAIN_DEPTH" in line for line in s53(config.load(repo)))
