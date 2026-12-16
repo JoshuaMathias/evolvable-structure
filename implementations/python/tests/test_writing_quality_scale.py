@@ -6,6 +6,39 @@ import pytest
 import esoi
 from esoi.optimization.leaderboard import rating_scale as rs
 
+FROZEN_WRITING_QUALITY = (
+    "construct: how fully the writing has the quality the question asks for, for its owner and its readers; "
+    "object: one piece of writing (a page, a post, an email, a script, a specification or a part of one), as its readers meet it, before its results are known; "
+    "domain: the writing, its owner's own words and stated purpose, who its readers are and what background they bring, and the application's own meaning for each level, and not its results (reach, replies, sales) or anything outside the brief; "
+    "levels because: five levels separate what the writer does next: start again from the owner's words, rework most of it, mend the part that falls short, fix what the reasons name and publish or build on it, or leave it alone, and a finer split is a precision a reading does not support; "
+    "direction: higher is better; "
+    "0 (Absent) means it lacks the quality the question asks for, or works against it; "
+    "0.25 (Slight) means it has the quality only in small part; "
+    "0.5 (Partial) means it has the quality in most of the writing, and the rest falls short in a way likely to affect readers; "
+    "0.75 (Sound) means it has the quality throughout, and what remains to improve is unlikely to affect readers; "
+    "1 (Full) means it has the quality throughout, and nothing remains to improve; "
+    "n/a (Unknown) means neither the owner's words nor the writing's stated purpose say what is meant for this writing; "
+    "questions: How likely would the writing say, with a scientist's precision, all that its owner means and nothing the owner did not mean, with every claim true to its source? = 0.5, How likely would the writing carry its owner's meaning with a poet's efficiency: do its words together carry as much of the meaning and its connotations as possible, while avoiding unintended meaning and words that could obfuscate or waste the readers' attention from what matters most? = 0.25, How likely would the writing's readers understand it with a teacher's clarity: would a reader who brings only the background its readers share, and what the writing itself gives, understand it as its owner would want? = 0.25; "
+    "areas: Precision, Efficiency, Clarity; "
+    "0 for Precision (Wrong) means hardly any of it says what its owner means, or its claims do not hold; "
+    "0.25 for Precision (Mostly off) means little of it says what its owner means; "
+    "0.5 for Precision (Partly off) means most of it says what its owner means, and the rest adds, omits, overstates or changes something likely to affect readers; "
+    "0.75 for Precision (Loosely right) means all of it says what its owner means, loosely in places, in ways unlikely to affect readers; "
+    "1 for Precision (Exact) means all of it says exactly what its owner means, every claim true to its source, nothing added and nothing missing; "
+    "0 for Efficiency (Hollow) means its words together carry little of the meaning; "
+    "0.25 for Efficiency (Thin) means its words together carry part of the meaning, diluted by many that add nothing; "
+    "0.5 for Efficiency (Uneven) means its words together carry most of the meaning, and some dilute or blur it; "
+    "0.75 for Efficiency (Dense) means its words together carry the whole meaning, and a few still dilute it or imply what was not meant; "
+    "1 for Efficiency (Distilled) means every word carries the best known representation to translate its owner's intuition to the intuition of its readers, without wasting their attention; "
+    "0 for Clarity (Opaque) means such a reader could not tell what is meant; "
+    "0.25 for Clarity (Subject only) means such a reader would grasp the subject and little else; "
+    "0.5 for Clarity (Must ask on some) means such a reader would understand most of it as its owner would want, and have to ask or guess about the rest; "
+    "0.75 for Clarity (With effort) means such a reader would come to understand all of it as its owner would want, with effort in places; "
+    "1 for Clarity (Readily) means such a reader would understand what they came to understand at first read, as its owner would want; "
+    "weights because: precision carries half because writing that says what its owner did not mean fails whatever else it does, and efficiency and clarity share the other half as the two ways right words still fail to reach their readers, each question asking for one quality of the skill's principle 13 so none is rated twice, and the floor at the pass level because only all three together achieve pragmatic understanding; "
+    "pass: 0.75; "
+    "floor: 0.75")
+
 FROZEN_SPECIFICATION_QUALITY = (
     "construct: how fully the specification has the quality the question asks for; "
     "object: one specification of any type (intent, problem, ideal, solution, implementation or metric), before anything is built, chosen or measured from it; "
@@ -47,8 +80,9 @@ OWN_OBJECT = "object: one newsletter issue, as its readers meet it"
 
 
 def test_writing_quality_is_a_named_scale_and_standard():
-    assert rs.problem("writing-quality") == ""
-    scale = esoi.named_scale("writing-quality")
+    assert rs.problem("content-quality") == "" and rs.problem("writing-quality") == ""
+    assert esoi.named_scale("writing-quality").builds_on == "content-quality"
+    scale = esoi.named_scale("content-quality")
     assert scale.builds_on == "" and scale.areas == ("Precision", "Efficiency", "Clarity")
     assert scale.value_of("Sound") == 0.75
 
@@ -118,3 +152,22 @@ def test_csv_adaptation_builds_on_a_foundation(tmp_path):
     scale = rs.parse("scale.csv", tmp_path)
     assert scale.builds_on == "writing-quality" and scale.meaning(0.5) == "most of the issue has the quality"
     assert scale.meaning(0.25, "Efficiency") == "efficiency off in my words"
+
+
+def test_writing_quality_is_unchanged_by_becoming_an_adaptation():
+    old = rs.parse(FROZEN_WRITING_QUALITY)
+    new = esoi.named_scale("writing-quality")
+    assert new.source == rs.WRITING_QUALITY_NAME and new.builds_on == "content-quality"
+    for field in dataclasses.fields(rs.Scale):
+        if field.name not in ("source", "builds_on"):
+            assert getattr(new, field.name) == getattr(old, field.name), field.name
+
+
+def test_adaptation_of_an_adaptation_is_checked_against_the_nearest_base():
+    assert rs.problem(f"content-quality; {OWN_OBJECT}; {AREA_OWN}") == ""
+    # the writing base's own area meanings count as the base: keeping them is found
+    kept = rs.problem(f"writing-quality; {OWN_OBJECT}")
+    assert "still uses the base's meanings" in kept and "builds on writing-quality" in kept
+    assert rs.problem(f"writing-quality; {OWN_OBJECT}; {AREA_OWN}") == ""
+    with pytest.raises(rs.ScaleError, match="tightens, never loosens"):
+        rs.parse("writing-quality; pass: 0.5; floor: 0.5")

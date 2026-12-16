@@ -36,17 +36,17 @@ values stay comparable and no description written for one rating is applied to a
 
 The same parts can be rows of a CSV (``value,meaning``: ``construct``, ``object``, ... or a number). ``default`` is ESOI's scale for a
 "How likely would ..." question about an implementation's specification (``DEFAULT_SPEC``); ``metric-fit`` is the scale for a metric's metric
-(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification (``SPECIFICATION_QUALITY_SPEC``); ``writing-quality`` is the foundation for any writing (``WRITING_QUALITY_SPEC``) and ``specification-quality`` builds on it; ``certainty`` is the scale for how settled a person's own answer to an Application Question is (``CERTAINTY_SPEC``, one rating per answer, no questions of its own; ``by_priority`` orders answers lowest certainty first). ``named_scale(name)`` returns a named scale to an adopter. A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
+(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification (``SPECIFICATION_QUALITY_SPEC``); ``content-quality`` is the root foundation for content in any medium (``CONTENT_QUALITY_SPEC``), ``writing-quality`` builds on it (``WRITING_QUALITY_SPEC``) and ``specification-quality`` builds on ``writing-quality``; ``certainty`` is the scale for how settled a person's own answer to an Application Question is (``CERTAINTY_SPEC``, one rating per answer, no questions of its own; ``by_priority`` orders answers lowest certainty first). ``named_scale(name)`` returns a named scale to an adopter. A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
 
-Building on a foundation scale (``FOUNDATION_SCALES``, today ``writing-quality``; the owner, 2026-12-15: a general writing-quality metric is the
-reusable base, and "every application of the metric should specify its own version of meaning for each rating value"): a scale text that starts
+Building on a foundation scale (``FOUNDATION_SCALES``, today ``content-quality`` and ``writing-quality``; the owner, 2026-12-15: a general content-quality metric is the
+reusable base, the chain being content-quality, then writing-quality, then specification-quality, because the three areas (precision, efficiency, clarity) do not depend on words, and "every application of the metric should specify its own version of meaning for each rating value"): a scale text that starts
 with a foundation (or with a named scale built on one, such as ``specification-quality``) and adds parts does not repeat the base's parts, it
 replaces them: any keyed part (construct, object, domain, levels because, questions, weights because, areas, pass, floor), any base level meaning
 or phrase, and any ``<value> for <Area>`` meaning or phrase. The value set stays the base's (a value cannot be added or removed, so values stay
 comparable across applications), ``pass:`` and ``floor:`` may be kept or raised and never lowered (a building-on scale tightens, never loosens),
 and a replaced ``questions:`` needs a replaced ``areas:`` of the same count. ``Scale.builds_on`` names the base. The standard (``problem``) adds
 that such a scale gives its own ``object:`` and, in every area, its own meaning for the scored values rather than the base's. A plain named
-scale (``default; pass: 0.75``) still refuses a part its base already has.
+scale (``default; pass: 0.75``) still refuses a part its base already has. A scale built on a foundation may itself be built on: the nearest base is the one whose parts it must replace, whose ``pass:`` and ``floor:`` it may not lower, and against which the standard asks for its own meanings.
 
 How many levels: the fewest that separate the implementations selection must choose between (the owner, 2026-12-12). Too few and
 implementations that differ share a level; too many and the levels claim a precision no rater applies reliably. ``ties`` finds the first in the
@@ -72,8 +72,9 @@ DEFAULT_NAME = "default"
 METRIC_FIT_NAME = "metric-fit"
 SPECIFICATION_QUALITY_NAME = "specification-quality"
 CERTAINTY_NAME = "certainty"
+CONTENT_QUALITY_NAME = "content-quality"
 WRITING_QUALITY_NAME = "writing-quality"
-FOUNDATION_SCALES = {WRITING_QUALITY_NAME}   # reusable bases: a scale that starts with one builds on it, replacing its parts with its own
+FOUNDATION_SCALES = {CONTENT_QUALITY_NAME, WRITING_QUALITY_NAME}   # reusable bases: a scale that starts with one builds on it, replacing its parts with its own
 NOT_APPLICABLE = "n/a"
 NUMBER = re.compile(r"^-?\d+(?:\.\d+)?$")
 LEVEL = re.compile(r"^(?:a\s+)?(-?\d+(?:\.\d+)?|n/a)(?:\s*\(([^()]+)\))?\s+means\s+(.+)$", re.I | re.S)
@@ -126,20 +127,49 @@ METRIC_FIT_SPEC = (
     "wrongly whatever the others hold, so the facets are judged together rather than averaged; "
     "pass: 0.67")
 
+CONTENT_QUALITY_SPEC = (
+    "construct: how fully the content has the quality the question asks for, for its owner and its audience; "
+    "object: one piece of content in any medium (writing, a video, an image, a diagram, a slide, audio, or a part of one), as its audience meets it, before its results are known; "
+    "domain: the content, its owner's own words and stated purpose, who its audience is and what background they bring, and the application's own meaning for each level, and not its results (reach, replies, sales) or anything outside the brief; "
+    "levels because: five levels separate what the maker does next: start again from the owner's intent, rework most of it, mend the part that falls short, fix what the reasons name and publish or build on it, or leave it alone, and a finer split is a precision a judgement does not support; "
+    "direction: higher is better; "
+    "0 (Absent) means it lacks the quality the question asks for, or works against it; "
+    "0.25 (Slight) means it has the quality only in small part; "
+    "0.5 (Partial) means it has the quality in most of the content, and the rest falls short in a way likely to affect its audience; "
+    "0.75 (Sound) means it has the quality throughout, and what remains to improve is unlikely to affect its audience; "
+    "1 (Full) means it has the quality throughout, and nothing remains to improve; "
+    "n/a (Unknown) means neither the owner's words nor the content's stated purpose say what is meant for this content; "
+    "questions: How likely would the content convey, with a scientist's precision, all that its owner means and nothing the owner did not mean, with every claim true to its source? = 0.5, How likely would the content carry its owner's meaning with a poet's efficiency: does every part of it (words, images, sounds, time) carry as much of the meaning and its connotations as possible, while avoiding unintended meaning and anything that could obscure or waste the audience's attention from what matters most? = 0.25, How likely would the content's audience understand it with a teacher's clarity: would someone who brings only the background its audience shares, and what the content itself gives, understand it as its owner would want? = 0.25; "
+    "areas: Precision, Efficiency, Clarity; "
+    "0 for Precision (Wrong) means hardly any of it conveys what its owner means, or its claims do not hold; "
+    "0.25 for Precision (Mostly off) means little of it conveys what its owner means; "
+    "0.5 for Precision (Partly off) means most of it conveys what its owner means, and the rest adds, omits, overstates or changes something likely to affect its audience; "
+    "0.75 for Precision (Loosely right) means all of it conveys what its owner means, loosely in places, in ways unlikely to affect its audience; "
+    "1 for Precision (Exact) means all of it conveys exactly what its owner means, every claim true to its source, nothing added and nothing missing; "
+    "0 for Efficiency (Hollow) means its parts together carry little of the meaning; "
+    "0.25 for Efficiency (Thin) means its parts together carry part of the meaning, diluted by many that add nothing; "
+    "0.5 for Efficiency (Uneven) means its parts together carry most of the meaning, and some dilute or blur it; "
+    "0.75 for Efficiency (Dense) means its parts together carry the whole meaning, and a few still dilute it or imply what was not meant; "
+    "1 for Efficiency (Distilled) means every part carries the best known representation to translate its owner's intuition to the intuition of its audience, without wasting their attention; "
+    "0 for Clarity (Opaque) means such a person could not tell what is meant; "
+    "0.25 for Clarity (Subject only) means such a person would grasp the subject and little else; "
+    "0.5 for Clarity (Must ask on some) means such a person would understand most of it as its owner would want, and have to ask or guess about the rest; "
+    "0.75 for Clarity (With effort) means such a person would come to understand all of it as its owner would want, with effort in places; "
+    "1 for Clarity (Readily) means such a person would understand what they came to understand at first encounter, as its owner would want; "
+    "weights because: precision carries half because content that conveys what its owner did not mean fails whatever else it does, and efficiency and clarity share the other half as the two ways right content still fails to reach its audience, each question asking for one quality of the skill's principle 13 so none is rated twice, and the floor at the pass level because only all three together achieve pragmatic understanding; "
+    "pass: 0.75; "
+    "floor: 0.75")
+
 WRITING_QUALITY_SPEC = (
+    "content-quality; "
     "construct: how fully the writing has the quality the question asks for, for its owner and its readers; "
     "object: one piece of writing (a page, a post, an email, a script, a specification or a part of one), as its readers meet it, before its results are known; "
     "domain: the writing, its owner's own words and stated purpose, who its readers are and what background they bring, and the application's own meaning for each level, and not its results (reach, replies, sales) or anything outside the brief; "
     "levels because: five levels separate what the writer does next: start again from the owner's words, rework most of it, mend the part that falls short, fix what the reasons name and publish or build on it, or leave it alone, and a finer split is a precision a reading does not support; "
-    "direction: higher is better; "
-    "0 (Absent) means it lacks the quality the question asks for, or works against it; "
-    "0.25 (Slight) means it has the quality only in small part; "
     "0.5 (Partial) means it has the quality in most of the writing, and the rest falls short in a way likely to affect readers; "
     "0.75 (Sound) means it has the quality throughout, and what remains to improve is unlikely to affect readers; "
-    "1 (Full) means it has the quality throughout, and nothing remains to improve; "
     "n/a (Unknown) means neither the owner's words nor the writing's stated purpose say what is meant for this writing; "
     "questions: How likely would the writing say, with a scientist's precision, all that its owner means and nothing the owner did not mean, with every claim true to its source? = 0.5, How likely would the writing carry its owner's meaning with a poet's efficiency: do its words together carry as much of the meaning and its connotations as possible, while avoiding unintended meaning and words that could obfuscate or waste the readers' attention from what matters most? = 0.25, How likely would the writing's readers understand it with a teacher's clarity: would a reader who brings only the background its readers share, and what the writing itself gives, understand it as its owner would want? = 0.25; "
-    "areas: Precision, Efficiency, Clarity; "
     "0 for Precision (Wrong) means hardly any of it says what its owner means, or its claims do not hold; "
     "0.25 for Precision (Mostly off) means little of it says what its owner means; "
     "0.5 for Precision (Partly off) means most of it says what its owner means, and the rest adds, omits, overstates or changes something likely to affect readers; "
@@ -155,9 +185,7 @@ WRITING_QUALITY_SPEC = (
     "0.5 for Clarity (Must ask on some) means such a reader would understand most of it as its owner would want, and have to ask or guess about the rest; "
     "0.75 for Clarity (With effort) means such a reader would come to understand all of it as its owner would want, with effort in places; "
     "1 for Clarity (Readily) means such a reader would understand what they came to understand at first read, as its owner would want; "
-    "weights because: precision carries half because writing that says what its owner did not mean fails whatever else it does, and efficiency and clarity share the other half as the two ways right words still fail to reach their readers, each question asking for one quality of the skill's principle 13 so none is rated twice, and the floor at the pass level because only all three together achieve pragmatic understanding; "
-    "pass: 0.75; "
-    "floor: 0.75")
+    "weights because: precision carries half because writing that says what its owner did not mean fails whatever else it does, and efficiency and clarity share the other half as the two ways right words still fail to reach their readers, each question asking for one quality of the skill's principle 13 so none is rated twice, and the floor at the pass level because only all three together achieve pragmatic understanding")
 
 SPECIFICATION_QUALITY_SPEC = (
     "writing-quality; "
@@ -199,7 +227,8 @@ CERTAINTY_SPEC = (
 
 DEFAULT_QUESTIONS_BECAUSE = ("the purpose question carries half the weight because the metric's purpose is what selection serves; the other "
                              "half is shared equally by the solution's problems and ideals, which no specification ranks against each other")
-NAMED = {DEFAULT_NAME: DEFAULT_SPEC, METRIC_FIT_NAME: METRIC_FIT_SPEC, WRITING_QUALITY_NAME: WRITING_QUALITY_SPEC,
+NAMED = {DEFAULT_NAME: DEFAULT_SPEC, METRIC_FIT_NAME: METRIC_FIT_SPEC, CONTENT_QUALITY_NAME: CONTENT_QUALITY_SPEC,
+         WRITING_QUALITY_NAME: WRITING_QUALITY_SPEC,
          SPECIFICATION_QUALITY_NAME: SPECIFICATION_QUALITY_SPEC, CERTAINTY_NAME: CERTAINTY_SPEC}
 
 
