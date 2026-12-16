@@ -316,3 +316,14 @@ def test_a_network_check_reads_the_variable_from_environ_too():
     item = declarations.network()
     assert checking.check([item], {"ESOI_OFFLINE": "1"})[0].status == checking.UNMET
     assert checking.check([item], {})[0].status in (checking.MET, checking.UNMET)   # follows the process variable when environ is silent
+
+
+def test_an_intent_whose_solutions_all_adopt_a_library_has_no_one_line_of_its_own(tmp_path):
+    from types import SimpleNamespace
+    from esoi.runtime.assemble_by_name.intent_map import library_only
+    (tmp_path / "solutions.csv").write_text("solution_id,adopts\ncase-set,@lib/case-set\njudge,@lib/judge\n")
+    assert library_only(SimpleNamespace(folder=tmp_path))
+    (tmp_path / "solutions.csv").write_text("solution_id,adopts\ncase-set,@lib/case-set\nmine,\n")
+    assert not library_only(SimpleNamespace(folder=tmp_path))      # a solution of its own still needs its entry
+    (tmp_path / "solutions.csv").write_text("solution_id,adopts\n")
+    assert not library_only(SimpleNamespace(folder=tmp_path))      # an intent with no solutions is not excused

@@ -65,6 +65,14 @@ def root_solutions(intent_id: str, solutions: Dict[str, Any], implementations: A
     return [s for s in mine if s not in used]
 
 
+def library_only(intent: Any) -> bool:
+    """Whether every solution in an intent's folder adopts a library's solution: their code is the library's, so the intent has no one line of its
+    own to load (the library's own entries run them)."""
+    from esoi.structure.intent_registry.tables import read_csv
+    rows = read_csv(intent.folder / "solutions.csv")
+    return bool(rows) and all((r.get("adopts") or "").strip() for r in rows)
+
+
 def intent_target(intent_id: str, root: Path) -> Target:
     """The solution an intent's one line runs: its single root, else the parent solution with the arm the intent is."""
     found, solutions, implementations = tree(root)

@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any, Callable, List, Mapping, Optional, Tuple, Type, TypeVar, overload
 
 from esoi.runtime.assemble_by_name.entry_types import EntryError, Pending
-from esoi.runtime.assemble_by_name.intent_map import intent_target, packaged_map, specs_root, tree
+from esoi.runtime.assemble_by_name.intent_map import intent_target, library_only, packaged_map, specs_root, tree
 from esoi.runtime.assemble_by_name.seat_blockers import blockers
 from esoi.runtime.assemble_by_name.target_lookup import declared, locate, solution_of
 from esoi.runtime.implementation_selection import declare
@@ -177,6 +177,8 @@ def targets(assembler: Any) -> List[Tuple[str, str, str, Any]]:
     found, solutions, _ = tree(root)
     out += [row(sid, "solution", sid) for sid in sorted(solutions)]
     for iid in sorted(found):
+        if library_only(found[iid]):
+            continue
         try:
             out.append(row(iid, "intent", intent_target(iid, root).solution_id))
         except EntryError:
