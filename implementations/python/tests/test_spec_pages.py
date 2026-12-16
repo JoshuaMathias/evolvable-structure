@@ -70,7 +70,7 @@ def test_a_field_a_person_edits_is_applied_alone_and_the_page_is_regenerated(cfg
     written(after)
     before = (folder / "solutions.csv").read_text().splitlines()
     cell = read_csv(folder / "solutions.csv")[0]["purpose"]
-    edit_page(after, folder, f"**Purpose**: {cell}", "**Purpose**: Say hello\n  aloud, in\n  a warm voice.   ")
+    edit_page(after, folder, f"**Purpose:** {cell}", "**Purpose:** Say hello\n  aloud, in\n  a warm voice.   ")
     seen = sync.plans(after, registry.load(after))
     assert sum(p.human for p in seen) == 1
     assert any("not applied" in line for line in sync.problems_of(seen, after))
@@ -98,7 +98,7 @@ def test_a_field_changed_on_both_sides_is_a_conflict_that_neither_side_loses(cfg
     folder, after = beside(cfg)
     written(after)
     cell = read_csv(folder / "solutions.csv")[0]["purpose"]
-    edit_page(after, folder, f"**Purpose**: {cell}", "**Purpose**: The page's text.")
+    edit_page(after, folder, f"**Purpose:** {cell}", "**Purpose:** The page's text.")
     rowedit.set_fields(after, "speak-a-greeting", {"purpose": "The specifications' text."})
     sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
     assert read_csv(folder / "solutions.csv")[0]["purpose"] == "The specifications' text."
@@ -112,7 +112,7 @@ def test_two_edits_to_two_fields_of_one_specification_both_survive(cfg):
     folder, after = beside(cfg)
     written(after)
     row = read_csv(folder / "solutions.csv")[0]
-    edit_page(after, folder, f"**Purpose**: {row['purpose']}", "**Purpose**: Page purpose.")
+    edit_page(after, folder, f"**Purpose:** {row['purpose']}", "**Purpose:** Page purpose.")
     rowedit.set_fields(after, "speak-a-greeting", {"approach": "Specifications approach."})
     sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
     now = read_csv(folder / "solutions.csv")[0]
@@ -123,7 +123,7 @@ def test_a_new_section_becomes_a_record_with_an_id_and_its_solution_lists_a_new_
     folder, after = beside(cfg)
     written(after)
     path = page_of(after, folder)
-    path.write_text(path.read_text().rstrip() + "\n\n### new\n\n**Name**: By sign language\n\n**Solution id**: speak-a-greeting\n\n**Description**: Hands only.\n", encoding="utf-8")
+    path.write_text(path.read_text().rstrip() + "\n\n### new\n\n**Name:** By sign language\n\n**Solution id:** speak-a-greeting\n\n**Description:** Hands only.\n", encoding="utf-8")
     sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
     assert "speak-a-greeting:by-sign-language" in [r["implementation_id"] for r in read_csv(folder / "implementations.csv")]
     assert "by-sign-language" in read_csv(folder / "solutions.csv")[0]["implementations"].split(";")
@@ -133,7 +133,7 @@ def test_a_new_section_becomes_a_record_with_an_id_and_its_solution_lists_a_new_
 def test_a_new_problem_section_gets_an_id_in_the_naming_form(cfg):
     folder, after = beside(cfg)
     written(after)
-    edit_page(after, folder, "## Problems\n\n", "## Problems\n\n### new\n\n**Name**: Greeting is dull\n\n**Description**: Hellos lack warmth.\n\n")
+    edit_page(after, folder, "## Problems\n\n", "## Problems\n\n### new\n\n**Name:** Greeting is dull\n\n**Description:** Hellos lack warmth.\n\n")
     sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
     assert "prob-greeting-is-dull" in {r["problem_id"] for r in read_csv(folder / "problems.csv")}
 
@@ -222,9 +222,9 @@ def test_the_parser_takes_reflowed_text_other_bullets_and_a_blank_field(cfg):
     folder, after = beside(cfg)
     written(after)
     text = page_of(after, folder).read_text()
-    block = re.search(r"\*\*Metric ids\*\*:\n(?:- .*\n)+", text).group(0)
-    edit_page(after, folder, block, "**Metric ids**:\n* structure-coverage  \n")
-    edit_page(after, folder, "**Purpose**:", "**Tags**:\n\n**Purpose**:")
+    block = re.search(r"\*\*Metric ids:\*\*\n(?:- .*\n)+", text).group(0)
+    edit_page(after, folder, block, "**Metric ids:**\n* structure-coverage  \n")
+    edit_page(after, folder, "**Purpose:**", "**Tags:**\n\n**Purpose:**")
     seen = sync.plans(after, registry.load(after))
     assert sum(p.human for p in seen) == 0 and not [c for p in seen for c in p.conflicts]
 
@@ -232,7 +232,7 @@ def test_the_parser_takes_reflowed_text_other_bullets_and_a_blank_field(cfg):
 def test_an_unknown_field_name_is_reported_with_the_valid_ones(cfg):
     folder, after = beside(cfg)
     written(after)
-    edit_page(after, folder, "**Purpose**:", "**Porpoise**:")
+    edit_page(after, folder, "**Purpose:**", "**Porpoise:**")
     seen = sync.plans(after, registry.load(after))
     assert any("Porpoise" in line and "Purpose" in line for p in seen for line in p.problems)
 
@@ -243,7 +243,7 @@ def test_show_and_edit_use_the_page_format(cfg, tmp_path):
     assert commands.show(after, "speak-a-greeting", str(doc), SAY) == 0
     assert doc.read_text().startswith("## Solutions") and "### speak-a-greeting" in doc.read_text()
     cell = read_csv(folder / "solutions.csv")[0]["purpose"]
-    doc.write_text(doc.read_text().replace(f"**Purpose**: {cell}", "**Purpose**: Edited in the document."), encoding="utf-8")
+    doc.write_text(doc.read_text().replace(f"**Purpose:** {cell}", "**Purpose:** Edited in the document."), encoding="utf-8")
     out = []
     assert commands.edit(after, "speak-a-greeting", str(doc), "", "person", lambda: [], out.append) == 0
     assert read_csv(folder / "solutions.csv")[0]["purpose"] == "Edited in the document."
@@ -270,7 +270,7 @@ def test_a_single_conditional_shows_its_instruction_rating_pass_and_condition():
     lines = rf.render_lines("cascading_conditionals", cell, "id", "s", lambda token, solution: None, {}, edges)
     assert lines[:2] == ["", f"- {cell}"]
     for label, field in (("Instruction", "instruction"), ("Rating", "rating"), ("Pass", "pass"), ("When", "when")):
-        assert f"  - **{label}**: {edges[field]['idea']}" in lines
+        assert f"  - **{label}:** {edges[field]['idea']}" in lines
     assert rf.parse_lines("cascading_conditionals", "id", lines[0], lines[1:]) == cell
     assert rf.parse_edges(lines[1:], rf.stage_name) == edges
     assert rf.render_lines("cascading_conditionals", cell, "id", "s", lambda token, solution: None, {}) == [cell]
@@ -328,13 +328,13 @@ def test_an_edge_field_is_shown_under_its_link_edited_on_the_page_and_stored_in_
     rowedit.set_fields(after, "speak-a-greeting", {"metric_ids_limitations": '{"%s": "It cannot see tone."}' % metric})
     written(after)
     text = page_of(after, folder).read_text()
-    assert f"- [{metric}]" in text and "  - **Limitations**: It cannot see tone." in text
+    assert f"- [{metric}]" in text and "  - **Limitations:** It cannot see tone." in text
     assert "Metric ids limitations" not in text   # never a field of its own on the page
     assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []
-    edit_page(after, folder, "  - **Limitations**: It cannot see tone.", "  - **Limitations**: It cannot see\n    tone, nor the room.")
+    edit_page(after, folder, "  - **Limitations:** It cannot see tone.", "  - **Limitations:** It cannot see\n    tone, nor the room.")
     sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
     assert read_csv(folder / "solutions.csv")[0]["metric_ids_limitations"] == '{"%s": "It cannot see tone, nor the room."}' % metric
-    edit_page(after, folder, "  - **Limitations**: It cannot see tone, nor the room.\n", "")
+    edit_page(after, folder, "  - **Limitations:** It cannot see tone, nor the room.\n", "")
     sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
     assert read_csv(folder / "solutions.csv")[0]["metric_ids_limitations"] == ""
 
@@ -348,7 +348,7 @@ def test_an_edge_field_can_be_added_on_a_page_to_a_file_without_the_column(cfg):
     path = page_of(after, folder)
     text = path.read_text()
     line = next(l for l in text.splitlines() if l.startswith(f"- [{metric}]"))
-    path.write_text(text.replace(line, line + "\n  - **Limitations**: Added on the page.", 1))
+    path.write_text(text.replace(line, line + "\n  - **Limitations:** Added on the page.", 1))
     sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
     assert read_csv(folder / "solutions.csv")[0]["metric_ids_limitations"] == '{"%s": "Added on the page."}' % metric
 
@@ -382,7 +382,7 @@ def test_knowledge_is_a_short_list_with_a_compact_tail_and_edits_reach_knowledge
     written(after)
     text = page_of(after, folder).read_text()
     assert "- People answer a spoken greeting faster than a written one. *(evidence; A usability study, 2019 (small))* <!-- k-speak-1 -->" in text
-    assert "knowledge.csv:" not in text.split("**Knowledge**:")[1].split("**")[0]
+    assert "knowledge.csv:" not in text.split("**Knowledge:**")[1].split("**")[0]
     assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []
     path = page_of(after, folder)
     path.write_text(text.replace("A greeting should be warm.", "A greeting should sound warm.")
@@ -412,24 +412,24 @@ def test_a_field_a_person_wrote_carries_the_human_marker_and_the_marker_is_never
     written(after)
     assert f" {rf.HUMAN_MARK}**" not in page_of(after, folder).read_text(encoding="utf-8")
     cell = read_csv(folder / "solutions.csv")[0]["purpose"]
-    edit_page(after, folder, f"**Purpose**: {cell}", "**Purpose**: Say hello.")
+    edit_page(after, folder, f"**Purpose:** {cell}", "**Purpose:** Say hello.")
     sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
     assert read_csv(folder / "solutions.csv")[0]["human_written_fields"] == "purpose"
     text = page_of(after, folder).read_text(encoding="utf-8")
-    assert "**Purpose [human]**: Say hello." in text and text.count(f" {rf.HUMAN_MARK}**") == 1
+    assert "**Purpose [human]:** Say hello." in text and text.count(f" {rf.HUMAN_MARK}:**") == 1
     assert "Human written fields" not in text   # the column is metadata, not a field of the page
     assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []   # reading the marked page back finds no edit
-    edit_page(after, folder, "**Purpose [human]**: Say hello.", "**Purpose**: Say hello.")   # removing the marker by hand is no edit either
+    edit_page(after, folder, "**Purpose [human]:** Say hello.", "**Purpose:** Say hello.")   # removing the marker by hand is no edit either
     assert sum(p.human for p in sync.plans(after, registry.load(after))) == 0
     shown = commands.document(after, "speak-a-greeting")
-    assert "**Purpose [human]**: Say hello." in shown
+    assert "**Purpose [human]:** Say hello." in shown
 
 
 def test_an_ai_apply_over_a_persons_field_is_refused_unless_replace_human(cfg):
     folder, after = beside(cfg)
     rowedit.set_fields(after, "speak-a-greeting", {"purpose": "A person wrote this."}, by="person")
     written(after)
-    edit_page(after, folder, "**Purpose [human]**: A person wrote this.", "**Purpose [human]**: An AI rewrote it.")
+    edit_page(after, folder, "**Purpose [human]:** A person wrote this.", "**Purpose [human]:** An AI rewrote it.")
     sync.sync(after, lambda: registry.load(after), "apply", by="ai", say=SAY)
     assert read_csv(folder / "solutions.csv")[0]["purpose"] == "A person wrote this."
     sync.sync(after, lambda: registry.load(after), "apply", by="ai", say=SAY, replace_human=True)

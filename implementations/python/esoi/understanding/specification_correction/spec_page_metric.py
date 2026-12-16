@@ -23,10 +23,12 @@ HEADING_PREFIX = "Metric for "
 ID_LABEL = "Metric id"
 PARAMETERS = "parameters"
 ONE_LINE_CHARS = 200
-ID_LINE = re.compile(r"^\s*\*\*Metric id\s*:?\*\*\s*:?\s*(\S+)")
+NO_FORMULA = "No formula is written yet"
+FORMULA_COLUMNS = ("formula", "record")
+ID_LINE = re.compile(r"^\s*\*\*Metric id\s*:?\*\*\s*:?\s*(\S+)")   # ``**Metric id:** x`` (written) or ``**Metric id**: x``
 METHOD_ITEM = re.compile(r"^\s{0,1}[-*+]\s+\*\*(.+?)\*\*\s*(?:\(\s*(?:\[([^\]]+)\]\([^)]*\)|([^()\s]+))\s*\))?\s*$")
-ANSWER_ITEM = re.compile(r"^\s+[-*+]\s+Answer\s*:\s*(.*)$", re.I)
-QUESTION_ITEM = re.compile(r"^\s+[-*+]\s+Question\s*:", re.I)
+ANSWER_ITEM = re.compile(r"^\s+[-*+]\s+(?:\*\*Answer\s*:\*\*|Answer\s*:)\s*(.*)$", re.I)
+QUESTION_ITEM = re.compile(r"^\s+[-*+]\s+(?:\*\*Question\s*:\*\*|Question\s*:)", re.I)
 
 
 def measured_by(metric: Dict[str, str]) -> str:
@@ -73,27 +75,34 @@ def one_line(text: str) -> str:
 def id_line(metric: Dict[str, str], link: Callable[[str], str]) -> str:
     """The line after the heading: the metric id and a link to the solution it measures."""
     sid = measured_by(metric)
-    return f"**{ID_LABEL}**: {metric.get('metric_id', '')}" + (f" · **Measures**: {link(sid)}" if sid else "")
+    return f"**{ID_LABEL}:** {metric.get('metric_id', '')}" + (f" · **Measures:** {link(sid)}" if sid else "")
 
 
 def method_label(sid: str, names: Dict[str, str], link: Callable[[str], str]) -> str:
     return f"**{names.get(sid) or sid}** ({link(sid)})"
 
 
-def measured_by_lines(metric: Dict[str, str], names: Dict[str, str], link: Callable[[str], str]) -> List[str]:
-    """The generated "Measured by" list: each measuring solution with its link and this metric's one-line answer (lines start ``>``: never read back)."""
-    answers = measuring.parameters_of(metric)
-    rows = [f"> - **{names.get(sid) or sid}** ({link(sid)})" + (f": {one_line(answers[sid])}" if answers.get(sid) else "") for sid in measuring.measuring_ids(metric)]
-    return ["> **Measured by**", ">"] + rows + [""] if rows else []
+def formula_lines(metric: Dict[str, str]) -> List[str]:
+    """The generated Formula line of a metric whose ``formula`` is empty (lines start ``>``: never read back): the legacy ``purpose`` or ``record`` text,
+    else a plain statement that no formula is written yet."""
+    text = one_line(metric.get("purpose", "")) or one_line(metric.get("record", "")) or NO_FORMULA
+    return [f"> **Formula:** {text}", ""]
+
+
+def measured_by_lines(metric: Dict[str, str], names: Dict[str, str], link: Callable[[str], str], purposes: Optional[Dict[str, str]] = None) -> List[str]:
+    """The generated "Measured by" list: each measuring solution as a bold name, its link to the specification and its purpose (lines start ``>``: never
+    read back). The metric's parameters for each method follow in the Parameters field."""
+    rows = [f"> - **{names.get(sid) or sid}** ({link(sid)})" + (f": {(purposes or {})[sid]}" if (purposes or {}).get(sid) else "") for sid in measuring.measuring_ids(metric)]
+    return ["> **Measured by:**", ">"] + rows + [""] if rows else []
 
 
 def parameters_lines(metric: Dict[str, str], names: Dict[str, str], questions: Dict[str, str], link: Callable[[str], str]) -> List[str]:
-    """The lines after ``**Parameters**:``: a sub-list per measuring solution, its Question (generated) and its Answer (the cell)."""
+    """The lines after ``**Parameters:**``: a sub-list per measuring solution, its Question (generated) and its Answer (the cell)."""
     answers = measuring.parameters_of(metric)
     out = [""]
     for sid in list(dict.fromkeys(measuring.measuring_ids(metric) + list(answers))):
-        out += [f"- {method_label(sid, names, link)}", f"  - Question: {' '.join(questions.get(sid, measuring.APPLICATION_QUESTION).split())}",
-                f"  - Answer: {' '.join(answers.get(sid, '').split())}"]
+        out += [f"- {method_label(sid, names, link)}", f"  - **Question:** {' '.join(questions.get(sid, measuring.APPLICATION_QUESTION).split())}",
+                f"  - **Answer:** {' '.join(answers.get(sid, '').split())}"]
     return out
 
 

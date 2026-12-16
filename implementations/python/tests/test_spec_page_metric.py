@@ -16,7 +16,8 @@ def with_metrics(cfg, metrics):
     """The beside fixture plus two measuring solutions and ``metrics`` (rows of HEADER) of the solution speak-a-greeting."""
     folder, after = beside(cfg)
     for sid, name in (("real-measurement", "Real measurement"), ("resource-metering", "Resource metering")):
-        add_row(folder, "solutions.csv", ["solution_id", "name", "application_question"], {"solution_id": sid, "name": name, "application_question": QUESTION if sid == "real-measurement" else ""})
+        add_row(folder, "solutions.csv", ["solution_id", "name", "purpose", "application_question"],
+                {"solution_id": sid, "name": name, "purpose": f"Purpose of {name}.", "application_question": QUESTION if sid == "real-measurement" else ""})
     for row in metrics:
         add_row(folder, "metrics.csv", HEADER, dict(zip(HEADER, row)))
     return folder, after
@@ -34,10 +35,11 @@ def test_a_metric_is_headed_by_the_solution_it_measures_then_its_id_and_link_the
     written(after)
     body = section(page_of(after, folder).read_text(encoding="utf-8"), "Metric for Project structure")
     lines = [ln for ln in body.splitlines() if ln.strip() and not ln.startswith("<!--")]
-    assert lines[1] == "**Metric id**: metric-speak-a-greeting · **Measures**: [speak-a-greeting](#speak-a-greeting)"
-    assert body.index("**Metric id**") < body.index("**Record**") < body.index("**Measured by**")
-    assert "> - **Real measurement** ([real-measurement](#real-measurement)): The tagged requests, held out." in body
-    assert "> - **Resource metering** ([resource-metering](#resource-metering)): Calls per request." in body
+    assert lines[1] == "**Metric id:** metric-speak-a-greeting · **Measures:** [speak-a-greeting](#speak-a-greeting)"
+    assert body.index("**Metric id:**") < body.index("**Formula:**") < body.index("**Record:**") < body.index("**Measured by:**")
+    assert "> - **Real measurement** ([real-measurement](#real-measurement)): Purpose of Real measurement." in body
+    assert "> - **Resource metering** ([resource-metering](#resource-metering)): Purpose of Resource metering." in body
+    assert "> **Formula:** The share right, from 0 to 1; higher is better." in body   # no formula column: the legacy text stands in
     assert "### metric-speak-a-greeting" not in page_of(after, folder).read_text(encoding="utf-8")
 
 
@@ -55,9 +57,9 @@ def test_parameters_are_a_sub_list_per_method_with_its_question_and_answer_never
     written(after)
     text = page_of(after, folder).read_text(encoding="utf-8")
     assert '{"real-measurement"' not in text
-    assert ("**Parameters**:\n\n- **Real measurement** ([real-measurement](#real-measurement))\n"
-            f"  - Question: {QUESTION}\n  - Answer: The tagged requests.\n") in text.replace("**Parameters**:\n- ", "**Parameters**:\n\n- ")
-    assert "- **Resource metering** ([resource-metering](#resource-metering))\n  - Question: " + QUESTION + "\n  - Answer: Calls per request." in text
+    assert ("**Parameters:**\n\n- **Real measurement** ([real-measurement](#real-measurement))\n"
+            f"  - **Question:** {QUESTION}\n  - **Answer:** The tagged requests.\n") in text.replace("**Parameters:**\n- ", "**Parameters:**\n\n- ")
+    assert "- **Resource metering** ([resource-metering](#resource-metering))\n  - **Question:** " + QUESTION + "\n  - **Answer:** Calls per request." in text
     assert sync.problems_of(sync.plans(after, registry.load(after)), after) == []
 
 
@@ -65,7 +67,7 @@ def test_a_plain_text_parameters_cell_is_the_answer_of_its_one_method_and_reads_
     folder, after = with_metrics(cfg, [["metric-speak-a-greeting", "The share right.", "speak-a-greeting", "real-measurement", "Held out requests."]])
     written(after)
     text = page_of(after, folder).read_text(encoding="utf-8")
-    assert "- **Real measurement** ([real-measurement](#real-measurement))\n  - Question: " + QUESTION + "\n  - Answer: Held out requests." in text
+    assert "- **Real measurement** ([real-measurement](#real-measurement))\n  - **Question:** " + QUESTION + "\n  - **Answer:** Held out requests." in text
     found = sync.plans(after, registry.load(after))
     assert all(not (p.human or p.conflicts or p.problems or p.stale) for p in found)
 
@@ -75,7 +77,7 @@ def test_an_edited_answer_and_a_heading_edit_reach_the_right_metric(cfg):
     folder, after = with_metrics(cfg, [["metric-speak-a-greeting", "The share right.", "speak-a-greeting", "real-measurement;resource-metering", answers]])
     written(after)
     path = page_of(after, folder)
-    path.write_text(path.read_text(encoding="utf-8").replace("  - Answer: Old answer.", "  - Answer: New answer."), encoding="utf-8")
+    path.write_text(path.read_text(encoding="utf-8").replace("  - **Answer:** Old answer.", "  - **Answer:** New answer."), encoding="utf-8")
     sync.sync(after, lambda: registry.load(after), "apply", say=SAY)
     row = next(m for m in registry.load(after).metrics if m["metric_id"] == "metric-speak-a-greeting")
     assert json.loads(row["parameters"]) == {"real-measurement": "New answer.", "resource-metering": "Calls."}
@@ -97,3 +99,12 @@ def test_one_line_is_the_first_sentence_clipped_and_an_id_adds_its_distinguishin
     assert view.one_line("First one. Second one.") == "First one."
     assert len(view.one_line("x" * 500)) == view.ONE_LINE_CHARS
     assert view.distinguishing_part("metric-speak-cost", "speak") == "cost"
+
+
+def test_a_metric_without_any_formula_or_legacy_text_says_so_and_still_lists_who_measures_it(cfg):
+    folder, after = with_metrics(cfg, [["metric-speak-a-greeting", "", "speak-a-greeting", "real-measurement", ""]])
+    written(after)
+    body = section(page_of(after, folder).read_text(encoding="utf-8"), "Metric for Project structure")
+    assert "> **Formula:** No formula is written yet" in body
+    assert body.index("**Formula:**") < body.index("**Measured by:**")
+    assert "> - **Real measurement** ([real-measurement](#real-measurement)): Purpose of Real measurement." in body

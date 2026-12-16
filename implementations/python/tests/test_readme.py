@@ -28,9 +28,9 @@ def test_the_glance_page_is_one_page_in_the_owners_order_with_no_second_copy_of_
 
 def test_a_solution_row_carries_its_entry_call_or_says_none_is_declared_and_its_selected_implementation(cfg):
     text = page(cfg)
-    row = next(ln for ln in text.splitlines() if ln.startswith("- Entry call:"))
+    row = next(ln for ln in text.splitlines() if ln.startswith("- **Entry call:**"))
     assert "No entry declared" in row or "run(\"" in row
-    assert "- Selected implementation:" in text
+    assert "- **Selected implementation:**" in text
 
 
 def test_the_page_links_the_sub_intent_down_the_parent_up_and_the_repository_readme(cfg):

@@ -117,11 +117,14 @@ class Index:
         self.names: Dict[str, str] = {}
         self.knowledge = spec_knowledge.load(config)
         self.questions: Dict[str, str] = {}
+        self.purposes: Dict[str, str] = {}
         for page in pages:
             for s in page.sections:
                 name = s.row.get("name", "").strip() or s.row.get("vision_statement", "").strip()
                 if name:
                     self.names[s.ident] = name if len(name) <= 80 else name[:77].rstrip() + "..."
+                if s.kind == "solution":
+                    self.purposes[s.ident] = metric_view.one_line(s.row.get("purpose", "") or s.row.get("description", ""))
                 if s.kind == "solution" and s.row.get("application_question", "").strip():
                     self.questions[s.ident] = s.row["application_question"].strip()
         self.metric_titles = metric_view.titles([s.row for page in pages for s in page.sections if s.kind == "metric"], self.names)
@@ -195,13 +198,13 @@ def knowledge_items(section: Section, column: str, knowledge) -> Optional[List[D
 def field_block(page: PageData, index: Index, section: Section, column: str, key: str, links: Dict[str, List[str]]) -> List[str]:
     items = knowledge_items(section, column, index.knowledge)
     if section.kind == "metric" and column == metric_view.PARAMETERS and rf.norm(section.row.get(column, "")):
-        return [f"**{rf.label_of(column)}**:"] + metric_view.parameters_lines(section.row, index.names, index.questions, link_to(page, index)) + [""]
+        return [f"**{rf.label_of(column)}:**"] + metric_view.parameters_lines(section.row, index.names, index.questions, link_to(page, index)) + [""]
     label = rf.label_of(column) + (f" {rf.HUMAN_MARK}" if column in authorship.listed(section.row.get(HUMAN_COLUMN)) else "")
     if items is not None:
-        return [f"**{label}**:"] + spec_knowledge.render(items) + [""]
+        return [f"**{label}:**"] + spec_knowledge.render(items) + [""]
     lines = rf.render_lines(column, section.row.get(column, ""), key, section.row.get("solution_id", section.ident), index.resolver(page.folder), index.names,
                             edge_values(section, column, links))
-    return [f"**{label}**:" + (f" {lines[0]}" if lines[0] else "")] + lines[1:] + [""]
+    return [f"**{label}:**" + (f" {lines[0]}" if lines[0] else "")] + lines[1:] + [""]
 
 
 def link_to(page: PageData, index: Index) -> "Callable[[str], str]":
@@ -230,15 +233,17 @@ def spec_lines(page: PageData, index: Index, section: Section, template, chosen:
              **rf.cascade_edge_links(section.kind)}
     by_lines: List[str] = []
     if section.kind == "metric":
-        by_lines = metric_view.measured_by_lines(section.row, index.names, link_to(page, index))
-        columns = sorted(columns, key=lambda c: c != "record")   # what the number is comes first, then who measures it
-        if "record" not in columns:
+        by_lines = metric_view.measured_by_lines(section.row, index.names, link_to(page, index), index.purposes)
+        columns = sorted(columns, key=lambda c: c not in metric_view.FORMULA_COLUMNS)   # the formula comes first, then who measures it
+        if not rf.norm(section.row.get("formula", "")):
+            out += metric_view.formula_lines(section.row)
+        if not any(c in metric_view.FORMULA_COLUMNS for c in columns):
             out += by_lines
             by_lines = []
     for column in columns:
         if column == key or edges.split_column(column):
             continue
-        if by_lines and column != "record":
+        if by_lines and column not in metric_view.FORMULA_COLUMNS:
             out, by_lines = out + by_lines, []
         if not rf.norm(section.row.get(column, "")) and column in optional:
             empty.append(rf.label_of(column))
@@ -247,9 +252,9 @@ def spec_lines(page: PageData, index: Index, section: Section, template, chosen:
     out += by_lines
     if links:
         shown = [f"{rf.label_of(link)} ({', '.join(rf.label_of(n).lower() for n in names)})" for link, names in links.items()]
-        out += [f"> Edge fields (optional): under an item of {' or '.join(shown)} write a nested bullet such as `  - **{rf.label_of(next(iter(links.values()))[0])}**: text`.", ""]
+        out += [f"> Edge fields (optional): under an item of {' or '.join(shown)} write a nested bullet such as `  - **{rf.label_of(next(iter(links.values()))[0])}:** text`.", ""]
     if empty:
-        out += [f"> Not filled in (add a line such as `**{empty[0]}**: text` to fill one): {', '.join(empty)}.", ""]
+        out += [f"> Not filled in (add a line such as `**{empty[0]}:** text` to fill one): {', '.join(empty)}.", ""]
     return out
 
 

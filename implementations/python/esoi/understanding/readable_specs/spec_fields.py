@@ -152,7 +152,7 @@ def link_text(token: str, solution: str, resolve: Resolver, names: Dict[str, str
 
 def edge_lines(ident: str, edges: Dict[str, Dict[str, str]]) -> List[str]:
     """The nested lines of a link item: each edge field that has text for ``ident`` (``edges`` is ``{field: {id: text}}``)."""
-    return [f"  - **{label_of(name)}**: {' '.join(values[ident].split())}" for name, values in edges.items() if values.get(ident, "").strip()]
+    return [f"  - **{label_of(name)}:** {' '.join(values[ident].split())}" for name, values in edges.items() if values.get(ident, "").strip()]
 
 
 def artifact_line(entry: artifacts.Artifact, solution: str, resolve: Resolver) -> str:

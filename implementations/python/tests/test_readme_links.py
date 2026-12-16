@@ -86,27 +86,27 @@ def test_every_name_before_a_one_liner_is_bold_and_a_link_to_its_full_specificat
     assert "- **[Greetings written by hand](SPECS.md#greeting-by-hand):** People are greeted by hand" in text
     assert "- **[Consistent greeting](SPECS.md#consistent-greeting):** Every person is greeted" in text
     block = block_of(text, "### [Greeting function](SPECS.md#greet-a-person) (`greet-a-person`)")
-    assert re.search(r"Selected implementation: \*\*\[Package function\]\(SPECS\.md#[^)]+\):\*\* Formats the name", block)
-    assert re.search(r"- Metric: \*\*\[Greeting pass rate\]\(SPECS\.md#[^)]+\):\*\* Ensure the greeting", block)
+    assert re.search(r"Selected implementation:\*\* \*\*\[Package function\]\(SPECS\.md#[^)]+\):\*\* Formats the name", block)
+    assert re.search(r"- \*\*Metric:\*\* \*\*\[Greeting pass rate\]\(SPECS\.md#[^)]+\):\*\* Ensure the greeting", block)
 
 
 def test_a_solution_block_runs_purpose_then_selected_implementation_then_metric_with_formula_then_measuring_solutions(cfg):
     metric_setup(cfg)
     block = block_of(page(cfg), "### [Greeting function]")
-    order = [block.index(part) for part in ("**Purpose:**", "- Selected implementation:", "- Metric:", "  - Formula:", "  - Measured by:", "#### Top implementations of")]
+    order = [block.index(part) for part in ("**Purpose:**", "- **Selected implementation:**", "- **Metric:**", "  - **Formula:**", "  - **Measured by:**", "#### Top implementations of")]
     assert order == sorted(order)
-    assert "  - Formula: [(Greeting pass rate, 1)]" in block
+    assert "  - **Formula:** [(Greeting pass rate, 1)]" in block
     assert re.search(r"    - \*\*\[Greeting pass rate\]\(SPECS\.md#measure-greeting-pass-rate\):\*\* Ensure the greeting keeps the name", block)
-    assert "      - Parameters: Two cases: Ada and Bo." in block
+    assert "      - **Parameters:** Two cases: Ada and Bo." in block
 
 
 def test_the_formula_falls_back_to_the_legacy_record_and_is_never_blank(cfg):
     metric_setup(cfg)
     text = page(cfg)
-    assert "  - Formula: Share of solutions with a recorded run." in text
+    assert "  - **Formula:** Share of solutions with a recorded run." in text
     rewrite(cfg.structure / "metrics.csv", lambda rows, cols: [r.update(formula="", record="") for r in rows])
-    assert "  - Formula: No formula is written yet" in page(cfg)
-    assert "Formula: \n" not in page(cfg) and "Formula:\n" not in page(cfg)
+    assert "  - **Formula:** No formula is written yet" in page(cfg)
+    assert "Formula:** \n" not in page(cfg) and "Formula:**\n" not in page(cfg)
 
 
 def test_a_metric_that_is_itself_a_solution_still_shows_its_purpose(cfg):
@@ -118,7 +118,7 @@ def test_a_metric_that_is_itself_a_solution_still_shows_its_purpose(cfg):
 
 def test_a_measuring_solution_with_a_purpose_shows_it_beside_its_linked_name(cfg):
     block = block_of(page(cfg), "### [Greeting function]")
-    measured = block.split("  - Measured by:\n", 1)[1].splitlines()[0]
+    measured = block.split("  - **Measured by:**\n", 1)[1].splitlines()[0]
     assert measured.startswith("    - **[") and "](SPECS.md#" in measured and ":** " in measured
 
 
@@ -132,7 +132,7 @@ def test_an_implementations_dependencies_are_links_in_the_readme_list_and_in_the
     loaded = registry.load(cfg)
     view = readme_view.view_of(cfg, loaded)
     block = block_of(page(cfg), "### [Greetings sent]")
-    assert "Uses: [Greeting function](SPECS.md#greet-a-person), [Project structure](SPECS.md#project-structure)." in block
+    assert "**Uses:** [Greeting function](SPECS.md#greet-a-person), [Project structure](SPECS.md#project-structure)." in block
     _, specs = spec_page_sync.expected_pages(cfg, loaded)
     spec = specs[cfg.structure]
     section = spec.split("### project-purpose:the-project", 1)[1].split("\n### ", 1)[0]
