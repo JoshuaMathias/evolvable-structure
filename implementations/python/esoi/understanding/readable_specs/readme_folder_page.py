@@ -43,7 +43,7 @@ def implemented_line(registry: Registry, view: View, folder: Path, solution_id: 
 
 def folder_diagram(registry: Registry, view: View, owner: str, folder: Path) -> List[str]:
     """The Mermaid diagram of the solutions held in this folder and in the folders below it, when one builds on another."""
-    below = [f for _, f in view.beside if f == folder or folder in f.parents]
+    below = [f for _, f in view.beside if f == folder or readme_trail.is_above(folder, f)]
     own = {s for f in below for s in ids_in(f, "solutions.csv", "solution_id")}
     rows = [r for r in registry.every_solution() if r.get("solution_id", "") in own]
     if len(rows) < 2:
@@ -56,7 +56,7 @@ def folder_diagram(registry: Registry, view: View, owner: str, folder: Path) -> 
 def folder_links(view: View, owner: str, folder: Path) -> List[str]:
     config = view.config
     out: List[str] = []
-    parents = [f for _, f in view.beside if f in folder.parents]
+    parents = [f for _, f in view.beside if readme_trail.is_above(f, folder)]
     up = parents[-1] if parents else None
     if up is not None:
         out.append(f"- Up: [{one_line(up.relative_to(config.root).as_posix())}]({link(folder, up / FILE)})")

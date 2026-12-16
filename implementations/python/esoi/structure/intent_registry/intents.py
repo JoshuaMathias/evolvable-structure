@@ -21,6 +21,7 @@ apart. Standard library only.
 """
 from __future__ import annotations
 
+import os
 import re
 from contextlib import contextmanager
 from dataclasses import dataclass, field
@@ -202,8 +203,9 @@ def read_rows(config: Config, name: str) -> List[Row]:
     """The rows of one specification file across every intent folder, in tree order. In the intent layout each row also
     carries ``intent_id``, the intent whose folder holds it."""
     rows: List[Row] = []
+    entity = ENTITY_OF_FILE.get(name, "")
     for intent_id, folder in folders(config):
-        for row in upgrade_rows(ENTITY_OF_FILE.get(name, ""), read_csv(folder / name)):
+        for row in upgrade_rows(entity, read_csv(os.path.join(os.fspath(folder), name))):
             if intent_id:
                 row.setdefault("intent_id", intent_id)
             rows.append(row)

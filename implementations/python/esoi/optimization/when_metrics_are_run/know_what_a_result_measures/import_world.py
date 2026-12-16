@@ -94,7 +94,12 @@ def world_stamp(config: Config, world: World) -> tuple:
 
 
 def world_of(config: Config, index: Index) -> World:
-    """The shared import graph, rebuilt only when the specifications or a file it read changed."""
+    """The shared import graph, rebuilt only when the specifications or a file it read changed; within a snapshot, read once."""
+    from esoi.structure.intent_registry.tables import once_per_snapshot
+    return once_per_snapshot(("import world", str(config.root)), lambda: world_built(config, index))
+
+
+def world_built(config: Config, index: Index) -> World:
     kept = WORLDS.get(str(config.root))
     if kept is not None and kept.stamp == world_stamp(config, kept):
         return kept

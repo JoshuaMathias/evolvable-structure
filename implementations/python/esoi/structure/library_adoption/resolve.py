@@ -14,7 +14,7 @@ a chain longer than ``MAX_CHAIN_DEPTH`` hops end it with an error that names the
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -22,6 +22,7 @@ from esoi.structure.intent_registry import config as config_module
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry, load as load_registry
+from esoi.structure.intent_registry.tables import HOLDING_SNAPSHOT, SNAPSHOT
 
 REFERENCE = re.compile(r"^@([\w.-]+)/([\w.-]+)$")
 KINDS = ("adopts", "specializes")
@@ -50,10 +51,14 @@ class Library:
     registry: Optional[Registry] = None
     url: str = ""
     error: str = ""
+    indexed: Optional[Dict[str, Dict[str, str]]] = field(default=None, repr=False, compare=False)   # the solutions by id, built when first asked
 
     def solution(self, solution_id: str) -> Optional[Dict[str, str]]:
-        rows = self.registry.every_solution() if self.registry is not None else []
-        return next((r for r in rows if r.get("solution_id") == solution_id), None)
+        if self.indexed is None:
+            self.indexed = {}
+            for r in (self.registry.every_solution() if self.registry is not None else []):
+                self.indexed.setdefault(r.get("solution_id"), r)   # the first row of an id, as a scan of the rows would find
+        return self.indexed.get(solution_id)
 
     def page(self, solution_id: str) -> Optional[Path]:
         """The generated README of the intent folder that holds the library's solution, when there is one."""
@@ -106,8 +111,14 @@ class Libraries:
         return self.shared[key]
 
     def get(self, name: str) -> Library:
-        if name not in self.loaded:
-            self.loaded[name] = self.read(name)
+        if name not in self.loaded:   # within a snapshot (``tables.snapshot``) every reader of this repository shares the one read of a library
+            key = ("library", str(self.config.root), name)
+            if key in SNAPSHOT:
+                self.loaded[name] = SNAPSHOT[key]   # type: ignore[assignment]
+            else:
+                self.loaded[name] = self.read(name)
+                if HOLDING_SNAPSHOT[0] and not self.loaded[name].error:   # an error may come of where the walk stood (a cycle), so it is not shared
+                    SNAPSHOT[key] = self.loaded[name]
         return self.loaded[name]
 
     def read(self, name: str) -> Library:

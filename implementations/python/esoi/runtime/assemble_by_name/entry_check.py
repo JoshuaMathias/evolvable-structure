@@ -42,7 +42,8 @@ def check_entries(root: Path, workers: Optional[int] = None, only: Optional[Sequ
     os.environ["ESOI_IN_ENTRY_CHECK"] = "1"   # an entry that runs `esoi check` does not start this check again (rule S37)
     count = worker_count(workers)
     if count > 1 and only is None:
-        return check_in_workers(root, count)
+        with intents.session():   # finding the specification folders globs the tree, and sorting the ids into workers asks for them hundreds of times
+            return check_in_workers(root, count)
     offline_guard()
     SHARED.clear()
     run_one = project_runner(root)

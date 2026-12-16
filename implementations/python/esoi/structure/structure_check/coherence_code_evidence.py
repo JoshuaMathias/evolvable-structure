@@ -14,7 +14,7 @@ from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.import_base import import_base, statement_modules
 from esoi.structure.intent_registry.parsed_source import decorator_calls, first_string, nodes_of, tree_of
 from esoi.structure.intent_registry.tables import glob_re
-from esoi.structure.structure_check.coherence_paragraph import position
+from esoi.structure.structure_check.coherence_paragraph import id_pattern, position
 from esoi.structure.structure_check.coherence_specs import ids
 
 DOCUMENT_SUFFIXES = (".md", ".markdown", ".mdx")
@@ -120,6 +120,7 @@ class Code:
     def __init__(self, cfg, solutions: Dict[str, Dict[str, str]], implementations: List[Dict[str, str]],
                  selected: Dict[str, Dict[str, str]], components: List[Dict[str, str]] = ()):
         self.root = cfg.root
+        self.by_path: Optional[Dict[Path, str]] = None   # module by resolved file path, built when first asked (``module_of``)
         self.read_package(cfg)
         self.imports: Dict[str, Set[str]] = {m: self.imports_of(m) for m in self.files}
         self.index_regions()
@@ -175,6 +176,7 @@ class Code:
     def read_regions(self) -> None:
         """Tokens and imports of each solution's own classes, in the modules several solutions share."""
         self.region_tokens: Dict[Tuple[str, str], List[str]] = {}
+        self.joined: Dict[Tuple[str, Tuple[str, ...]], str] = {}   # one user's executable tokens over a set of modules, newline-joined (see ``names_interface``)
         self.region_imports: Dict[Tuple[str, str], Set[str]] = {}
         for (m, sid), nodes in self.region_nodes.items():
             if m in self.shared:
@@ -253,11 +255,12 @@ class Code:
         filepath = (filepath or "").strip().split("::")[0]
         if not filepath.endswith(".py"):
             return ""
+        if self.by_path is None:   # each file resolved once, the first module of a path winning as a scan in order would
+            self.by_path = {}
+            for m, f in self.files.items():
+                self.by_path.setdefault(f.resolve(), m)
         full = (self.root / filepath).resolve()
-        for m, f in self.files.items():
-            if f.resolve() == full:
-                return m
-        return ""
+        return self.by_path.get(full, "")
 
     def own_tokens(self, solution: str, module: str) -> List[str]:
         """The executable tokens of ``solution`` in ``module``: the whole module, or, in a module several solutions share, only
@@ -310,10 +313,16 @@ class Code:
         return out
 
     def names_interface(self, user: str, used: str, modules: Set[str]) -> bool:
-        """Executable code of a module of the user names the used's id or its interface class."""
-        named = [re.compile(r"\b" + re.escape(name) + r"\b") for name in self.interface.get(used, [])]
-        return any(position(used, {}, token) >= 0 or any(pattern.search(token) for pattern in named)
-                   for m in modules for token in self.own_tokens(user, m))
+        """Executable code of a module of the user names the used's id or its interface class. The user's tokens are searched as one
+        newline-joined text (a name holds no newline, so a match never spans two tokens and the lookarounds see a newline as they see
+        a token's end), once per user and module set instead of once per token."""
+        key = (user, tuple(sorted(modules)))
+        if key not in self.joined:
+            self.joined[key] = "\n".join(token for m in key[1] for token in self.own_tokens(user, m))
+        text = self.joined[key]
+        names = self.interface.get(used, [])
+        return (id_pattern(used).search(text) is not None
+                or (bool(names) and re.search(r"\b(?:" + "|".join(re.escape(name) for name in names) + r")\b", text) is not None))
 
     def weak_evidence(self, user: str, used: str, mu: Set[str], mc: Set[str]) -> str:
         """The weak evidence (W1 to W3) that ``user`` uses ``used``, or ''."""

@@ -64,6 +64,13 @@ def stale_reason(config: Config, component: str, row: Optional[Dict[str, str]], 
     measured code, in this repository or in another one named by ``code_paths``, has changed since its commit."""
     if row is None:
         return "it has no recorded result"
+    from esoi.structure.intent_registry.tables import once_per_snapshot
+    return once_per_snapshot(("stale_reason", str(config.root), component, strict, tuple(sorted(row.items()))),
+                             lambda: worked_out_reason(config, component, row, strict))
+
+
+def worked_out_reason(config: Config, component: str, row: Dict[str, str], strict: bool) -> str:
+    """``stale_reason`` for a row: asked once per snapshot, since every rule that reads a history asks about the same rows."""
     return (defect_reason(config, component, row) or other_cases_reason(config, component, row) or circumstances_stale(config, component, row)
             or (code_reason(config, component, row) if strict else "")
             or builds_on.stale_reason(config, component, row)   # a foundation this row builds on changed (esoi.runtime.consumer_check.foundation)
@@ -100,7 +107,7 @@ def expiration_days(config: Config, metric: Dict[str, str]) -> Optional[int]:
 def expired_reason(config: Config, component: str, row: Optional[Dict[str, str]], today: Optional[datetime.date] = None) -> str:
     """Why a row's age makes it worth re-running: a metric of the solutions this component measures declares an expiration (or the
     project's ``[expiration] default`` does) and the row is older. Empty when none is declared (never by default) or it has not passed."""
-    from esoi.structure.intent_registry.registry import harness_arms, load
+    from esoi.structure.intent_registry.registry import harness_arms, load_shared
     if not row or not row.get("date"):
         return ""
     try:
@@ -108,7 +115,7 @@ def expired_reason(config: Config, component: str, row: Optional[Dict[str, str]]
     except ValueError:
         return ""
     today = today or datetime.date.today()
-    for metric in load(config).metrics:
+    for metric in load_shared(config).metrics:
         days = expiration_days(config, metric) if any(comp == component for comp, _ in harness_arms(config, metric.get("command", ""))) else None
         if days is not None and (today - recorded).days > days:
             return f"its metric {metric.get('metric_id', '')} declares an expiration of {days} days and the row is {(today - recorded).days} days old"

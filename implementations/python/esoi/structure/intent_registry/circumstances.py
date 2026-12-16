@@ -113,7 +113,22 @@ def load(config: Config) -> List[Circumstance]:
 
 
 def for_component(config: Config, component: str) -> List[Circumstance]:
-    """The circumstances of the solutions that a harness command of ``component`` measures (none when there is no table)."""
+    """The circumstances of the solutions that a harness command of ``component`` measures (none when there is no table). Within a
+    snapshot (``tables.snapshot``) a component is worked out once and a failure to read is raised again each time it is asked."""
+    from esoi.structure.intent_registry.tables import once_per_snapshot
+
+    def worked_out():
+        try:
+            return list(compute(config, component)), None
+        except ValueError as exc:
+            return [], exc
+    found, failure = once_per_snapshot(("circumstances", str(config.root), component), worked_out)
+    if failure is not None:
+        raise failure
+    return list(found)
+
+
+def compute(config: Config, component: str) -> List[Circumstance]:
     found = load(config)
     if not found:
         return []

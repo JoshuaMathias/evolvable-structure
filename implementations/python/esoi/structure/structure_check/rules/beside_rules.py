@@ -25,6 +25,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import besidecode, intents
 from esoi.structure.intent_registry.interface import problems
+from esoi.structure.intent_registry.tables import HOLDING_SNAPSHOT, SNAPSHOT
 from esoi.structure.intent_registry.specify_from_code import declarations
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
@@ -108,6 +109,18 @@ def in_shared_layer(config: Config, spec: Path, code_file: str) -> bool:
     return layer in ranks and mine is not None and ranks[layer] < mine
 
 
+def inside(resolved: Dict[str, Path], here: Path) -> set:
+    """The files of ``resolved`` that lie under ``here``: asked for every solution of an intent, so worked out once per map and folder."""
+    key = ("inside", id(resolved), here)
+    held = SNAPSHOT.get(key) if HOLDING_SNAPSHOT[0] else None
+    if held is not None and held[0] is resolved and held[1] == len(resolved):
+        return held[2]
+    found = {rel_file for rel_file, path in resolved.items() if path.is_relative_to(here)}
+    if HOLDING_SNAPSHOT[0]:
+        SNAPSHOT[key] = (resolved, len(resolved), found)
+    return found
+
+
 def shared_in(config, spec: Path, code_file: str, graph: Dict[str, set], intent_code: Dict[Path, set],
               solution_id: str = "", interface: str = "", resolved: Dict[str, Path] = None) -> bool:
     """Whether ``code_file`` sits in a layer of the package that is shared infrastructure of the intent at ``spec`` (a layer ranked
@@ -118,7 +131,7 @@ def shared_in(config, spec: Path, code_file: str, graph: Dict[str, set], intent_
         return False
     resolved = resolved if resolved is not None else {rel_file: (config.root / rel_file).resolve() for rel_file in graph}
     here = spec.resolve()
-    mine = {rel_file for rel_file, path in resolved.items() if path.is_relative_to(here)} | intent_code.get(here, set())
+    mine = inside(resolved, here) | intent_code.get(here, set())
     if not in_shared_layer(config, spec, code_file):   # a layer at or above the area, or one the intent's code never imports, does not reach
         return False
     if any(code_file in graph.get(g, ()) for g in mine):

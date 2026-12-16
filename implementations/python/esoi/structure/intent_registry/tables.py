@@ -12,7 +12,7 @@ import re
 import subprocess
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Dict, List
+from typing import Callable, Dict, List, TypeVar
 
 SEP = ";"
 SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules", ".pytest_cache", "build", "dist", ".esoi_cache"}
@@ -35,6 +35,35 @@ def remembering():
         REMEMBERING[0] -= 1
         if not REMEMBERING[0]:
             READ_CACHE.clear()
+
+
+T = TypeVar("T")
+SNAPSHOT: Dict[tuple, object] = {}   # derived answers held while a ``snapshot`` is open
+HOLDING_SNAPSHOT = [0]
+
+
+@contextmanager
+def snapshot():
+    """Within this block the tree is judged as it was when the block opened: an answer derived from it (why a recorded result is stale, the
+    circumstances, the libraries a repository adopts from) is worked out once and shared by every rule that asks. A check opens one, so the
+    twenty rules that each ask the same question about the same row share one answer; a command that edits specifications does not, and
+    ``write_csv`` ends what is held. Nothing outside the block is remembered."""
+    HOLDING_SNAPSHOT[0] += 1
+    try:
+        yield
+    finally:
+        HOLDING_SNAPSHOT[0] -= 1
+        if not HOLDING_SNAPSHOT[0]:
+            SNAPSHOT.clear()
+
+
+def once_per_snapshot(key: tuple, compute: Callable[[], T]) -> T:
+    """``compute()``, remembered under ``key`` while a snapshot is open (the answer is shared, so a caller must not change it)."""
+    if not HOLDING_SNAPSHOT[0]:
+        return compute()
+    if key not in SNAPSHOT:
+        SNAPSHOT[key] = compute()
+    return SNAPSHOT[key]  # type: ignore[return-value]
 
 
 def parse_csv(path: Path) -> List[Dict[str, str]]:
@@ -95,6 +124,7 @@ def render_csv(columns: List[str], rows: List[Dict[str, str]]) -> str:
 def write_csv(path: Path, columns: List[str], rows: List[Dict[str, str]]) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(render_csv(columns, rows), encoding="utf-8")
+    SNAPSHOT.clear()   # a written specification ends what a snapshot held
 
 
 #: The command a metric records a run through: ``esoi run <component> --impl <name>`` (a configuration may change it). The name

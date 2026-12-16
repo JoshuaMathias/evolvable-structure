@@ -43,9 +43,9 @@ def rescore_ignores(config: Config, component: str) -> List[str]:
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.ownership_index import signature
     key = (str(config.root), component, signature(config))   # the specification files' state (metrics.csv among them), without walking the tree for it
     if key not in KNOWN:
-        from esoi.structure.intent_registry.registry import harness_arms, load
+        from esoi.structure.intent_registry.registry import harness_arms, load_shared
         from esoi.structure.intent_registry.tables import ids
-        lists = [set(ids(m.get(RESCORE_COLUMN, ""))) for m in load(config).metrics
+        lists = [set(ids(m.get(RESCORE_COLUMN, ""))) for m in load_shared(config).metrics
                  if component in [c for c, _ in harness_arms(config, m.get("command", ""))]]
         KNOWN[key] = sorted(set.intersection(*lists)) if lists else []
     return KNOWN[key]
@@ -57,7 +57,7 @@ def measured(config: Config, component: str, impl: str) -> Callable[[str], bool]
     ownership). No metric may declare that such a change needs no rescoring."""
     from esoi.optimization.leaderboard.archived import owners_of
     from esoi.optimization.when_metrics_are_run.know_what_a_result_measures import stale_scope
-    from esoi.structure.intent_registry.registry import load
+    from esoi.structure.intent_registry.registry import load_shared as load
     scope = stale_scope.scope_for(config, component, impl, "import_closure")
     loaded = load(config)
     owners = owners_of(config, loaded, component)

@@ -132,6 +132,14 @@ def load(config: Config) -> Registry:
         missing=missing)
 
 
+def load_shared(config: Config) -> Registry:
+    """``load(config)`` for a reader that only reads: within a snapshot (``tables.snapshot``) the registry is loaded once and every such
+    reader gets the same object, so a rule asked about each of a hundred rows does not load the specifications a hundred times. A caller
+    that changes what it gets uses ``load``."""
+    from esoi.structure.intent_registry.tables import once_per_snapshot
+    return once_per_snapshot(("registry", str(config.root)), lambda: load(config))
+
+
 def harness_arms(config: Config, command: str) -> List[Tuple[str, str]]:
     """Every ``(component, implementation)`` a metric command runs, in order; the first is the primary metric."""
     return [(m.group(1), m.group(2)) for m in re.finditer(config.metric_command, command or "")]

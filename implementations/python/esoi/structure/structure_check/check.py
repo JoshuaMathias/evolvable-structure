@@ -17,7 +17,7 @@ from concurrent.futures import wait
 from pathlib import Path
 from typing import Callable, List, Optional, Tuple
 
-from esoi.structure.intent_registry import intents
+from esoi.structure.intent_registry import intents, tables
 from esoi.optimization.leaderboard import results_log
 from esoi.understanding.readable_specs.interface import readme_write
 from esoi.structure.structure_check import rules
@@ -75,7 +75,7 @@ def check_reusing(config: Config, strict: bool = False, files: Optional[List[str
                   reuse: bool = True, full: bool = False) -> Tuple[List[str], List[str], List[str], Tuple[int, int]]:
     """``check_report`` and ``(groups reused, groups in the check)``. With ``reuse`` a group whose inputs match the last check is
     replayed instead of run; ``full`` runs every group and refreshes what is remembered."""
-    with intents.session():   # the specification folders are found once for the whole check (finding them globs the tree)
+    with intents.session(), tables.snapshot():   # the specification folders are found once for the whole check (finding them globs the tree), and the tree is judged as one snapshot
         return check_in_session(config, strict, files, for_decision, reuse, full)
 
 

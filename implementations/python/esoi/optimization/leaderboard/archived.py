@@ -30,7 +30,12 @@ def from_rows(rows) -> FrozenSet[str]:
 
 
 def signature(config, name: str = "implementations.csv") -> Tuple:
-    """Each specification file of that name in the project and when it changed (found afresh on every call, a few milliseconds)."""
+    """Each specification file of that name in the project and when it changed (found afresh on every call, a few milliseconds; once in a snapshot)."""
+    from esoi.structure.intent_registry.tables import once_per_snapshot
+    return once_per_snapshot(("archived signature", str(config.root), name), lambda: signature_now(config, name))
+
+
+def signature_now(config, name: str) -> Tuple:
     roots = [p for p in (getattr(config, "structure", None), config.root / config.package_dir) if p and p.exists()]
     found = sorted({p for root in roots for p in root.rglob(name)})
     return tuple((str(p), p.stat().st_mtime_ns) for p in found)
@@ -49,7 +54,7 @@ def component_archived(config, component: str, loaded=None) -> FrozenSet[str]:
     key = (str(config.root), component, signature(config))
     if loaded is not None or key not in KNOWN:
         from esoi.structure.intent_registry import registry as registry_module
-        records = loaded or registry_module.load(config)
+        records = loaded or registry_module.load_shared(config)
         owners = owners_of(config, records, component)
         found = from_rows([r for r in records.implementations if r.get("solution_id") in owners])
         if loaded is not None:
@@ -62,7 +67,7 @@ def component_baseline(config, component: str, loaded=None) -> FrozenSet[str]:
     """The baseline arm names of a component (``records.is_baseline``), from the specifications of the solutions whose metrics run it: never
     computed a decision's winner or leader, though still comparable in the standings a decision is read from."""
     from esoi.structure.intent_registry import registry as registry_module
-    records = loaded or registry_module.load(config)
+    records = loaded or registry_module.load_shared(config)
     owners = owners_of(config, records, component)
     return from_rows_by([r for r in records.implementations if r.get("solution_id") in owners], is_baseline)
 

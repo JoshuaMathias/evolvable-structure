@@ -57,7 +57,7 @@ def folder_steps(view: View, registry: Registry, owner: str, folder: Path) -> Li
     """The steps to a solution folder: its owning intent's chain, then each solution folder above it, then the folder itself."""
     parent = view.intent(owner)
     steps: List[Step] = [(label(i), i.folder) for i in intent_chain(view, parent)] if parent is not None else []
-    above = sorted((f for _, f in view.beside if f in folder.parents and (parent is None or parent.folder in f.parents)), key=lambda f: len(f.parts))
+    above = sorted((f for _, f in view.beside if is_above(f, folder) and (parent is None or is_above(parent.folder, f))), key=lambda f: len(f.parts))
     steps += [(folder_title(registry, f), f) for f in above]
     return steps + [(folder_title(registry, folder), None)]
 
@@ -84,15 +84,21 @@ def sub_intents_of(view: View, solution_ids: List[str]) -> List[Intent]:
     return [i for i in view.intents if i.row.get("implements", "").partition(":")[0].strip() in solution_ids]
 
 
+def is_above(upper: Path, lower: Path) -> bool:
+    """Whether ``upper`` is a folder above ``lower`` (``upper in lower.parents``, without making a path for every folder between them)."""
+    above, below = upper.parts, lower.parts
+    return len(above) < len(below) and below[:len(above)] == above
+
+
 def has_page_above(view: View, owner: Intent, folder: Path) -> bool:
     """Whether another solution folder inside the owning intent's folder lies above this one, so its page is listed there and not on the intent's."""
-    return any(f in folder.parents and owner.folder in f.parents for _, f in view.beside)
+    return any(is_above(f, folder) and is_above(owner.folder, f) for _, f in view.beside)
 
 
 def child_folders(view: View, folder: Path) -> List[Path]:
     """The solution folders directly below a folder (no other solution folder between them)."""
-    return [down for _, down in view.beside if folder in down.parents
-            and not any(folder in f.parents and f in down.parents for _, f in view.beside)]
+    below = [down for _, down in view.beside if is_above(folder, down)]
+    return [down for down in below if not any(is_above(f, down) for f in below)]
 
 
 def is_bottom(view: View, registry: Registry, folder: Path) -> bool:

@@ -32,6 +32,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.tables import once_per_snapshot
 from esoi.runtime.implementation_selection.declare import implementation, solution
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.stale_scope import judge, scope_for
 
@@ -45,6 +46,11 @@ def measured_paths(config: Config) -> List[str]:
 def changed_files(config: Config, sha: str, until: str = "") -> Optional[List[str]]:
     """Tracked files of the measured code folders and the evaluation folder that differ from the working tree since ``sha``, a
     rename listed under both names; ``None`` when the commit is not known here."""
+    found = once_per_snapshot(("changed files", str(config.root), sha, until), lambda: changed_files_of(config, sha, until))
+    return None if found is None else list(found)
+
+
+def changed_files_of(config: Config, sha: str, until: str) -> Optional[List[str]]:
     base = sha.removesuffix("-dirty")
     done = subprocess.run(["git", "diff", "--name-only", "--no-renames", base, *([until] if until else []), "--", *measured_paths(config)],
                           cwd=config.root, capture_output=True, text=True)
@@ -70,6 +76,10 @@ def code_changed(config: Config, path: str, base: str, until: str = "") -> bool:
     implementation's own code); a file that does not parse in either version, and any file that is not Python, is compared as text."""
     if not path.endswith(".py"):
         return True
+    return once_per_snapshot(("code changed", str(config.root), path, base, until), lambda: code_differs(config, path, base, until))
+
+
+def code_differs(config: Config, path: str, base: str, until: str) -> bool:
     old = subprocess.run(["git", "show", f"{base}:{path}"], cwd=config.root, capture_output=True, text=True)
     if until:
         new = subprocess.run(["git", "show", f"{until}:{path}"], cwd=config.root, capture_output=True, text=True)

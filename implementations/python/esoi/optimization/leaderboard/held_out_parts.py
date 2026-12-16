@@ -11,6 +11,7 @@ from esoi.optimization.leaderboard.case_identity import comparable, unverified
 from esoi.optimization.leaderboard.ranking import estimate, rank
 from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial
 from esoi.optimization.leaderboard.switching_policy import Policy
+from esoi.structure.intent_registry.tables import HOLDING_SNAPSHOT, SNAPSHOT
 
 
 def part_of(row: Row) -> str:
@@ -124,9 +125,23 @@ def selection_leader(rows: Rows, per_case: Optional[List[Row]], fraction: float,
 def run_rows(per_case: List[Row], row: Row) -> List[Row]:
     """The per-case rows of exactly the run a results row summarises: its component, implementation, cases hash and sample."""
     sample = (row.get("sample") or "").strip()
-    return [r for r in per_case
-            if (r.get("component"), r.get("impl"), r.get("cases_sha"), (r.get("sample") or "").strip())
-            == (row.get("component"), row.get("impl"), row.get("cases_sha"), sample)]
+    wanted = (row.get("component"), row.get("impl"), row.get("cases_sha"), sample)
+    if HOLDING_SNAPSHOT[0]:   # a check asks this for each row of each run against the same log: the log is grouped once per snapshot
+        return list(runs_of(per_case).get(wanted, ()))
+    return [r for r in per_case if (r.get("component"), r.get("impl"), r.get("cases_sha"), (r.get("sample") or "").strip()) == wanted]
+
+
+def runs_of(per_case: List[Row]) -> Dict[tuple, List[Row]]:
+    """The rows of a per-case log grouped by the run they belong to (component, implementation, cases hash, sample), each group in log order;
+    held for the snapshot, and again if the log is a different list or has grown."""
+    held = SNAPSHOT.get(("runs", id(per_case)))
+    if held is not None and held[0] is per_case and held[1] == len(per_case):
+        return held[2]
+    grouped: Dict[tuple, List[Row]] = {}
+    for r in per_case:
+        grouped.setdefault((r.get("component"), r.get("impl"), r.get("cases_sha"), (r.get("sample") or "").strip()), []).append(r)
+    SNAPSHOT[("runs", id(per_case))] = (per_case, len(per_case), grouped)
+    return grouped
 
 
 def holds_exactly(found: Dict[str, bool], row: Row) -> bool:

@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
 
 from esoi.structure.intent_registry.config import Config
+from esoi.structure.intent_registry.tables import once_per_snapshot
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.import_scan import is_test_file
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.import_world import WORLDS, file_stats, start_files, world_of
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.ownership_index import INDEXES, arm_solutions, beside_folders, glob_pattern, implementation_files, index_of, rule_for, signature
@@ -43,6 +44,10 @@ def scope_for(config: Config, component: str, impl: str, rule: Optional[str] = N
     """What the arm measures under the rule (or the one in force), with the fallbacks written down. The scan is kept for the next
     call and reused while the specifications and every file it read are unchanged."""
     rule = rule or rule_for(config)
+    return once_per_snapshot(("scope", str(config.root), component, impl, rule), lambda: scope_kept(config, component, impl, rule))
+
+
+def scope_kept(config: Config, component: str, impl: str, rule: str) -> Scope:
     key = (str(config.root), component, impl, rule)
     kept = SCOPES.get(key)
     specs = signature(config)
@@ -167,7 +172,7 @@ def judge(config: Config, scope: Scope, path: str) -> Tuple[bool, str]:
             return first
     elif path.startswith(scope.evaluation + "/"):
         return judge_evaluation_folder(scope, path)
-    if scope.closure is not None and path.endswith(".py") and (config.root / path).is_file():
+    if scope.closure is not None and path.endswith(".py") and once_per_snapshot(("is file", str(config.root / path)), (config.root / path).is_file):
         if path in scope.closure:
             return True, "imported by the arm"
         if scope.rule == "import_closure":

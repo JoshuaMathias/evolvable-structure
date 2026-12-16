@@ -6,7 +6,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 from esoi.structure.intent_registry.config import Config
 from esoi.optimization.leaderboard.arm_kinds import is_ablation
-from esoi.optimization.leaderboard.case_identity import comparable, describe_cases
+from esoi.optimization.leaderboard.case_identity import cases_key, describe_cases
 from esoi.optimization.leaderboard.results_log import Row, Rows, is_partial
 
 
@@ -17,12 +17,12 @@ def history_of(rows: Rows, history: Optional[Dict[str, List[Row]]] = None) -> Di
 
 def newest_shared(mine: List[Row], theirs: List[Row]) -> Optional[Tuple[int, int]]:
     """``(rival position, selected position)`` of the newest pair of rows scored on the same cases and sample, or None."""
-    best = None
-    for i, rival in enumerate(theirs):
-        for j, own in enumerate(mine):
-            if comparable(own, rival) and (best is None or (i, j) > best):
-                best = (i, j)
-    return best
+    newest_own = {cases_key(own): j for j, own in enumerate(mine)}   # the newest row of the selected arm on each set of cases (comparable rows share a key)
+    for i in range(len(theirs) - 1, -1, -1):
+        j = newest_own.get(cases_key(theirs[i]))
+        if j is not None:
+            return (i, j)
+    return None
 
 
 def why_unmatched(selected: str, mine: List[Row], theirs: List[Row], recorded: List[Row]) -> str:

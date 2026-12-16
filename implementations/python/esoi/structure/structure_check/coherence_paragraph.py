@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 from collections import Counter
 from typing import Dict, List, Tuple
 
@@ -18,10 +19,16 @@ def phrase(name: str) -> "re.Pattern":
     return re.compile(r"(?<![\w-])" + r"\s+".join(re.escape(word) for word in name.split()) + r"(?![\w-])", re.IGNORECASE)
 
 
+@lru_cache(maxsize=None)
+def id_pattern(sid: str) -> "re.Pattern":
+    """A solution id as a whole word: not inside a longer id, path or handle."""
+    return re.compile(r"(?<![\w@/-])" + re.escape(sid) + r"(?![\w-])")
+
+
 def position(sid: str, row: Dict[str, str], text: str) -> int:
     """Where ``text`` first names the solution, by id or by display name (a whole phrase, ignoring case and spacing), or -1. A name that
     only appears inside the longer name of another solution (``Mind`` inside ``Mind and body``) does not name this one."""
-    found = re.search(r"(?<![\w@/-])" + re.escape(sid) + r"(?![\w-])", text)
+    found = id_pattern(sid).search(text)
     best = found.start() if found else -1
     name = " ".join((row.get("name") or "").split())
     if name:

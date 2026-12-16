@@ -16,7 +16,31 @@ from esoi.structure.intent_registry.import_base import statement_modules
 from esoi.runtime.assemble_by_name.environment_needs.source_location import source_path
 
 
+PARSED: Dict[tuple, Tuple[Optional[ast.AST], str]] = {}   # (path, modification time, size) -> (tree or None, the note a failure makes)
+IMPORTS: Dict[tuple, Tuple[List[str], List[str]]] = {}   # (path, modification time, size, module name) -> (names imported, notes the walk made)
+
+
+def stamp_of(path: Path) -> tuple:
+    """The path with its modification time and size: what a remembered parse or walk of the file is valid for."""
+    info = path.stat()
+    return (str(path), info.st_mtime_ns, info.st_size)
+
+
 def imported_names(tree: ast.AST, module: ModuleType, path: Path, notes: List[str]) -> List[str]:
+    """``names_imported`` for a module's source, remembered while the file is unchanged (each arm of a closure walks the same helper modules)."""
+    try:
+        key = (*stamp_of(path), module.__name__)
+    except OSError:
+        return names_imported(tree, module, path, notes)
+    if key not in IMPORTS:
+        found: List[str] = []
+        IMPORTS[key] = (names_imported(tree, module, path, found), found)
+    names, made = IMPORTS[key]
+    notes.extend(made)
+    return list(names)
+
+
+def names_imported(tree: ast.AST, module: ModuleType, path: Path, notes: List[str]) -> List[str]:
     """The dotted module names ``tree`` imports, sorted (a deterministic walk). Relative imports are resolved against
     ``module``; ``importlib.import_module(x)`` and ``__import__(x)`` with a computed argument are noted as not followed."""
     package = module.__name__ if path.name == "__init__.py" else module.__name__.rpartition(".")[0]
@@ -48,10 +72,24 @@ def parse_source(module: ModuleType, path: Optional[Path], is_start: bool, notes
             notes.append(f"{module.__name__}: not Python source, imports not followed")
         return None
     try:
-        return ast.parse(path.read_text(encoding="utf-8"))
-    except (OSError, SyntaxError, UnicodeDecodeError, ValueError) as error:
-        notes.append(f"{module.__name__}: unknown, cannot parse {path.name} ({type(error).__name__}: {error})")
-        return None
+        key = stamp_of(path)
+    except OSError:
+        key = None
+    if key is None or key not in PARSED:
+        try:
+            found = (ast.parse(path.read_text(encoding="utf-8")), "")
+        except (OSError, SyntaxError, UnicodeDecodeError, ValueError) as error:
+            found = (None, f"{module.__name__}: unknown, cannot parse {path.name} ({type(error).__name__}: {error})")
+        if key is None:
+            tree, note = found
+            if note:
+                notes.append(note)
+            return tree
+        PARSED[key] = found
+    tree, note = PARSED[key]
+    if note:   # the note names the module that asked, which is the same module whenever the file is the same
+        notes.append(note)
+    return tree
 
 
 def import_new(name: str, notes: List[str]) -> Optional[ModuleType]:

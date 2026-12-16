@@ -11,6 +11,7 @@ are kept as plain dicts for the module that reads them.
 """
 from __future__ import annotations
 
+import copy
 import os
 import sys
 import tomllib
@@ -282,6 +283,19 @@ def config_file(path: Optional[Path], start: Optional[Path]) -> Optional[Path]:
     return find(path) or path / CONFIG_NAME if path.is_dir() else path
 
 
+TOML: Dict[tuple, dict] = {}   # (path, modification time, size) -> what the file parsed to
+
+
+def parsed_toml(path: Path) -> dict:
+    """The parsed configuration file, parsed again only after it changes (a check loads the same few configurations hundreds of times). Each
+    caller gets a copy of its own, because building a ``Config`` changes the mapping."""
+    info = path.stat()
+    key = (str(path), info.st_mtime_ns, info.st_size)
+    if key not in TOML:
+        TOML[key] = tomllib.loads(path.read_text(encoding="utf-8"))
+    return copy.deepcopy(TOML[key])
+
+
 def load(path: Optional[Path] = None, start: Optional[Path] = None) -> Config:
     """Load the configuration at ``path`` (a file, or a folder holding one), else the nearest from ``start``."""
     path = config_file(path, start)
@@ -289,7 +303,7 @@ def load(path: Optional[Path] = None, start: Optional[Path] = None) -> Config:
         searched = Path(path) if path is not None else Path(start or Path.cwd()).resolve()
         raise ConfigMissing(f"No esoi.toml or [tool.esoi] table found\nSearched from: {searched}")
     try:
-        data = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        data = parsed_toml(Path(path))
     except tomllib.TOMLDecodeError as exc:
         raise ConfigError(f"{path} is not valid TOML ({exc})") from exc
     if Path(path).name == "pyproject.toml":

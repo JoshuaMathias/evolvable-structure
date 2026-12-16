@@ -8,6 +8,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.parsed_source import nodes_of, tree_of
+from esoi.structure.intent_registry.tables import HOLDING_SNAPSHOT, once_per_snapshot
 
 
 DYNAMIC_CALLS = {"import_module", "__import__", "run_module", "spec_from_file_location", "load_source"}
@@ -134,12 +135,28 @@ def relative_in(root: Path, path: Path) -> Optional[str]:
 
 def names_of(here: Path, roots: List[Path]) -> Optional[Tuple[Set[str], bool]]:
     """``(imported names, complete)`` of a file, kept until the file changes; None when it cannot be parsed."""
+    if HOLDING_SNAPSHOT[0]:   # a snapshot judges the files as they were when it opened: no need to stat a file for each of the starts that reach it
+        return once_per_snapshot(("imported names", str(here), tuple(map(str, roots))), lambda: read_names(here, roots))
     info = here.stat()
     key = (str(here), info.st_mtime_ns, info.st_size, tuple(map(str, roots)))
     if key not in NAMES:
         tree = tree_of(here)
         NAMES[key] = import_names(tree, here, roots) if tree is not None else None
     return NAMES[key]
+
+
+def read_names(here: Path, roots: List[Path]) -> Optional[Tuple[Set[str], bool]]:
+    tree = tree_of(here)
+    return import_names(tree, here, roots) if tree is not None else None
+
+
+def reachable(here: Path, roots: List[Path], names: Set[str]) -> List[Path]:
+    """The repository files that importing each of the names runs, worked out once per file in a snapshot (every start that reaches the file asks)."""
+    return once_per_snapshot(("import edges", str(here), tuple(map(str, roots))), lambda: [p for dotted in names for p in module_files(roots, dotted)])
+
+
+def is_file(path: Path) -> bool:
+    return once_per_snapshot(("is file", str(path)), path.is_file)
 
 
 def wanted_file(root: Path, p: Path, seen: Dict[Path, None], skip) -> bool:
@@ -172,7 +189,7 @@ def closure_of(config: Config, starts: List[Path], skip=None) -> Tuple[Set[str],
     complete = True
     while queue:
         here = queue.pop()
-        if here in seen or not here.is_file():
+        if here in seen or not is_file(here):
             continue
         found = scanned_names(here, roots, seen)
         if found is None:
@@ -180,5 +197,5 @@ def closure_of(config: Config, starts: List[Path], skip=None) -> Tuple[Set[str],
             continue
         names, whole = found
         complete = complete and whole
-        queue += [p for dotted in names for p in module_files(roots, dotted) if wanted_file(root, p, seen, skip)]
+        queue += [p for p in reachable(here, roots, names) if wanted_file(root, p, seen, skip)]
     return repo_paths(root, seen), complete
