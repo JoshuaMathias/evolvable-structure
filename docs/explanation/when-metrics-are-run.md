@@ -186,7 +186,7 @@ ownership entry keeps `repo_wide`, so a result is never silently fresh. A file i
 every arm under `repo_wide` and `component_paths`, and for no arm under `import_closure` unless the arm imports it (it is nobody's own code). [Choose when a result is stale](../how-to/choose-when-a-result-is-stale.md) says how to set the rule and read why a row
 is stale.
 
-**A result goes stale only when the arm's own code changes.** Not a test file or shared test fixture (`tests/`, `test_*.py`,
+**A result goes stale only when the arm's own code changes.** A change to only the docstrings or comments of a Python file is not one. Not a test file or shared test fixture (`tests/`, `test_*.py`,
 `conftest.py`, `evaluation/components/test_components.py`), not the scorer, its datasets or anything else in the evaluation folder
 that is not the arm's file, not a package `__init__`, and not code that belongs to any other implementation (another arm of the
 component, or another solution's implementation), even when the arm imports it, and not a helper two or more arms import (code

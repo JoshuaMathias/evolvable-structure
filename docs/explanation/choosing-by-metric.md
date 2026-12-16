@@ -303,7 +303,7 @@ score, which mixes in cost and time) clears an absolute bar, `gate=all-pass` or 
 meets every other condition its gate states: `competitive` (no other implementation has a strictly better comparable result at the
 stage) and `inherits` (the foundation's stage passed). A stage that states no absolute bar is never passed, whatever its result,
 so a cascade that should gate work writes one on every stage, the final one included (`esoi cascade` lists the stages that state
-none). An expired or stale result counts as not run. Stages that share a tier gate each other in order: a stage may run only when
+none). An expired or stale result counts as not run. When an arm's latest result at a stage covers other cases or another sample than the reference run (the one scored on the most cases), the arm is compared on its most recent counting result at that stage that was scored on the same cases and sample, and the decision notes say which row. Stages that share a tier gate each other in order: a stage may run only when
 every stage before it passed. A solution that names an `authoritative_metric_id` is gated by that metric alone.
 
 **Tier 1** is the intent owner's perspective with the full specification in view. In most work an AI acts as the intent owner and

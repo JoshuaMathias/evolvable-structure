@@ -53,6 +53,7 @@ class Standing:
     impl: str
     rows: Dict[int, Row] = field(default_factory=dict)
     expired: Dict[int, Tuple[Row, str]] = field(default_factory=dict)
+    others: Dict[int, List[Row]] = field(default_factory=dict)   # per stage index, the arm's counting results on other cases or samples than ``rows``, newest first (one pooled row per case set)
 
     @property
     def reached(self) -> int:
@@ -77,8 +78,36 @@ def standings(stages: List[Stage], history: Dict[str, List[Row]], today: Optiona
             else:
                 counting = [r for r in group if same_version(r, group[-1]) and not expiry(stages[index], r, today, stale)]
                 standing.rows[index] = pooled_row(counting)
+                standing.others[index] = other_case_rows(stages[index], group, standing.rows[index], today, stale)
         out[impl] = standing
     return out
+
+
+def other_case_rows(stage: Stage, group: List[Row], latest: Row, today: datetime.date, stale: Callable[[Row], str]) -> List[Row]:
+    """The arm's counting results at a stage that were scored on other cases or another sample than its ``latest`` one, newest first: one pooled row
+    per case set (the repeats of the newest commit that still count), so a later run on a smaller sample never hides an earlier comparable run."""
+    found: List[Row] = []
+    for row in reversed(group):
+        if case_identity.comparable(row, latest) or any(case_identity.comparable(row, r) for r in found) or expiry(stage, row, today, stale):
+            continue
+        same = [r for r in group if same_version(r, row) and not expiry(stage, r, today, stale)]
+        found.append(pooled_row(same))
+    return found
+
+
+def comparable_rows(standing: Dict[str, "Standing"], at_latest: Dict[str, Row], latest: int, reference: Row) -> Tuple[Dict[str, Row], List[str]]:
+    """``(rows, notes)``: the stage's rows with each arm whose latest result is not comparable to ``reference`` (``case_identity.largest_run``) taken on its most
+    recent counting result at the stage that is (same cases, same digests, same sample, not expired), when it has one. Every decision reaches it through
+    ``decide``, so ``choose``, ``esoi cascade``, ``esoi leaderboard`` and ``esoi select`` agree."""
+    rows, notes = dict(at_latest), []
+    for impl, found in sorted(at_latest.items()):
+        if case_identity.comparable(found, reference):
+            continue
+        earlier = next((r for r in standing[impl].others.get(latest, []) if case_identity.comparable(r, reference)), None) if impl in standing else None
+        if earlier is not None:
+            rows[impl] = earlier
+            notes.append(f"{impl} compared on its {(earlier.get('date') or '')[:10]} row on the same {int(float(earlier.get('cases') or 0))} cases")
+    return rows, notes
 
 
 def rows_per_stage(stages: List[Stage], rows: List[Row]) -> Dict[int, List[Row]]:
@@ -313,6 +342,8 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
         if not at_latest:
             return Decision(stage=latest, notes=notes + [f"no arm meets what the {stages[latest].name} stage requires"], required=True)
     reference = case_identity.largest_run(at_latest)
+    at_latest, reused = comparable_rows(counting, at_latest, latest, reference)
+    notes += reused
     notes += [f"{impl} was scored at {stages[latest].name} on other cases or a different sample than {reference['impl']}, "
               "so it is not compared" for impl, r in sorted(at_latest.items()) if not case_identity.comparable(r, reference)]
     selectable_latest = {impl: row for impl, row in at_latest.items() if impl in selectable} or at_latest   # a baseline never decides, even alone

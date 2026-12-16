@@ -80,7 +80,8 @@ fixture does not model.
 
 ## When a change cannot move the number
 
-A rename, a comment or a refactor that keeps behaviour still changes the arm's own code, so its result goes stale. If you know it
+A change to a Python file's docstrings or comments is not a change to the arm's own code (the two versions are compared as syntax trees with
+docstrings removed; a file that does not parse in either version, and any file that is not Python, is compared as text). A rename or a refactor that keeps behaviour still changes the arm's own code, so its result goes stale. If you know it
 does not change what the result measures, attest it instead of re-running:
 
 ```

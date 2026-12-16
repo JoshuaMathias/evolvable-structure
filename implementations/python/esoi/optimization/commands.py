@@ -109,7 +109,9 @@ def run_select(config, args: argparse.Namespace) -> int:
     from esoi.runtime.assemble_by_name.interface import snapshot
     if args.promote:
         from esoi.optimization.promote_the_winner.interface import run_cli
-        return run_cli(config, args.solution or "", args.dry_run, args.apply)
+        from esoi.structure.intent_registry import intents
+        with intents.session():   # the specification folders are found once (finding them globs the tree, and every result's staleness asks for them)
+            return run_cli(config, args.solution or "", args.dry_run, args.apply)
     if args.snapshot:
         Path(args.snapshot).write_text(json.dumps(snapshot(config), indent=1, sort_keys=True) + "\n", encoding="utf-8")
         print(f"wrote {args.snapshot}")

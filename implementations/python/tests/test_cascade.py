@@ -202,6 +202,25 @@ def test_results_on_other_cases_are_not_compared():
     assert decision.winner == "b" and any("not compared" in n for n in decision.notes)
 
 
+def test_an_arm_is_compared_on_its_earlier_row_on_the_same_cases_when_its_latest_covers_others():
+    s = stages()
+    history = {"a": [at(row("a", 25, 30, "sample:30", 3, "2026-12-14"), "c1")],
+               "b": [at(row("b", 19, 30, "sample:30", 3, "2026-12-15"), "c1"), at(row("b", 9, 10, "sample:10", 3, "2026-12-16"), "c1")]}
+    standing = stage_standings.standings(s, history, TODAY, fresh)
+    assert standing["b"].rows[1]["cases"] == "10"
+    decision = stage_standings.decide(s, standing)
+    assert decision.winner == "a" and "b compared on its 2026-12-15 row on the same 30 cases" in decision.notes
+    assert not any("not compared" in n for n in decision.notes)
+
+
+def test_an_expired_or_other_case_row_is_not_borrowed():
+    s = stages()
+    history = {"a": [at(row("a", 25, 30, "sample:30", 3, "2026-12-14"), "c1")],
+               "b": [at(row("b", 19, 30, "sample:30", 3, "2026-12-15", sha="old"), "c1"), at(row("b", 9, 10, "sample:10", 3, "2026-12-16"), "c1")]}
+    standing = stage_standings.standings(s, history, TODAY, lambda r: "stale" if r["cases_sha"] == "old" else "")
+    assert any("not compared" in n for n in stage_standings.decide(s, standing).notes)
+
+
 def test_nothing_counting_chooses_nothing():
     decision = stage_standings.decide(stages(), stage_standings.standings(stages(), {}, TODAY, fresh))
     assert decision.winner == "" and decision.stage == -1

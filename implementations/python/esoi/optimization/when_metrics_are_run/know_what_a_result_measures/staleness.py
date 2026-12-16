@@ -26,6 +26,7 @@ solution ``know-what-a-result-measures``, else ``DEFAULT_RULE`` (the arm the sta
 measured code."""
 from __future__ import annotations
 
+import ast
 import subprocess
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -47,7 +48,41 @@ def changed_files(config: Config, sha: str, until: str = "") -> Optional[List[st
     base = sha.removesuffix("-dirty")
     done = subprocess.run(["git", "diff", "--name-only", "--no-renames", base, *([until] if until else []), "--", *measured_paths(config)],
                           cwd=config.root, capture_output=True, text=True)
-    return done.stdout.split("\n") and [p for p in done.stdout.split("\n") if p] if done.returncode == 0 else None
+    return [p for p in done.stdout.split("\n") if p] if done.returncode == 0 else None
+
+
+def code_without_prose(text: str) -> Optional[str]:
+    """The Python source as its syntax tree with docstrings dropped (comments never reach the tree); ``None`` when it does not parse."""
+    try:
+        tree = ast.parse(text)
+    except (SyntaxError, ValueError):
+        return None
+    for node in ast.walk(tree):
+        body = getattr(node, "body", None)
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and body \
+                and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str):
+            node.body = body[1:] or [ast.Pass()]
+    return ast.dump(tree)
+
+
+def code_changed(config: Config, path: str, base: str, until: str = "") -> bool:
+    """Whether a changed file's code changed. A Python file that differs only in docstrings and comments did not change (staleness comes only from an
+    implementation's own code); a file that does not parse in either version, and any file that is not Python, is compared as text."""
+    if not path.endswith(".py"):
+        return True
+    old = subprocess.run(["git", "show", f"{base}:{path}"], cwd=config.root, capture_output=True, text=True)
+    if until:
+        new = subprocess.run(["git", "show", f"{until}:{path}"], cwd=config.root, capture_output=True, text=True)
+        new_text = new.stdout if new.returncode == 0 else None
+    else:
+        try:
+            new_text = (Path(config.root) / path).read_text()
+        except (OSError, UnicodeDecodeError):
+            new_text = None
+    if old.returncode != 0 or new_text is None:
+        return True
+    before, after = code_without_prose(old.stdout), code_without_prose(new_text)
+    return before is None or after is None or before != after
 
 
 def explain(config: Config, component: str, impl: str, sha: str, rule: Optional[str] = None,
@@ -59,8 +94,11 @@ def explain(config: Config, component: str, impl: str, sha: str, rule: Optional[
         return None
     scope = scope_for(config, component, impl, rule)
     out: Dict[str, List[str]] = {"counts": [], "ignored": [], "rule": [scope.rule, scope.note]}
+    base = sha.removesuffix("-dirty")
     for path in changed:
         counts, why = judge(config, scope, path)
+        if counts and not code_changed(config, path, base, until):   # read the file's two versions only for a file that would count
+            counts, why = False, "only its docstrings or comments changed"
         out["counts" if counts else "ignored"].append(f"{path}, {why}")
     return out
 
@@ -73,7 +111,7 @@ def dirty_counts(config: Config, component: str, impl: str) -> bool:
     if not paths:
         return False
     scope = scope_for(config, component, impl)
-    return any(judge(config, scope, path)[0] for path in paths)
+    return any(judge(config, scope, path)[0] and code_changed(config, path, "HEAD") for path in paths)
 
 
 def count_stale(config: Config, rule: str) -> Dict[str, str]:

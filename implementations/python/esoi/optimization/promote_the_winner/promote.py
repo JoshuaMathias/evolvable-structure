@@ -28,6 +28,7 @@ from typing import Callable, Dict, List, Optional
 
 from esoi.structure.intent_registry import artifacts
 from esoi.optimization.leaderboard import arm_selection, case_identity, ranking, results_log, rival_decisions, switching_policy, cascade_stages
+from esoi.optimization.leaderboard import tiers
 from esoi.optimization.leaderboard.interface import held_out_parts, rival_pairing, stage_standings
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.config import Config
@@ -343,7 +344,7 @@ def propose(config: Config, registry: Registry, today: Optional[str] = None,
         component, current = arm_selection.selected_arm(config, solution, "", registry)
         if not component:
             continue
-        arms = stage_standings.pooled_history(history.get(component, {}), lambda row: stale(config, component, row, True))
+        arms = stage_standings.pooled_history(history.get(component, {}), tiers.remembered(lambda row: stale(config, component, row, True), config, component))
         subject = Subject(config, registry, solution, component, current, arms, per_case, stale, today, table)
         if not (solution.get("selected") or "").strip():   # nothing selected yet: the metric makes the first choice, or names a tie
             out.append(first_choice(subject))
