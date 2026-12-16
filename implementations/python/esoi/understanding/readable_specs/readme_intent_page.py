@@ -1,13 +1,16 @@
-"""The README of one intent folder in each layout (glance, full, links): heading, navigation, solutions table, short lists, metrics and the full specification tables."""
+"""The README of one intent folder in each layout (glance, full, links): the glance page is one page (vision, how the solutions fit, diagram, problems and ideals, solutions with their implementation, metric and measuring solutions, links); full is the specification tables."""
 from __future__ import annotations
 
 from pathlib import Path
 from typing import List, Optional
-from esoi.understanding.readable_specs import diagram, readme_adopted, readme_top_implementations, readme_trail
+from esoi.understanding.readable_specs import diagram, readme_adopted, readme_links, readme_solution_block as solution_block, readme_top_implementations, readme_trail
 from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry.intents import Intent
 from esoi.structure.intent_registry.registry import Registry
 from esoi.understanding.readable_specs.readme_view import DIVIDER, FILE, LIST_LIMIT, NOTE, SPEC_FILES, SPECS_LINE, View, entry_call, first_sentence, impl_label, leader, link, list_item, metric_names, mine, named, one_line, spec_cell, vision_lines
+
+SPECS_PAGE = "SPECS.md"
+
 
 def heading(intent: Intent, view: View) -> List[str]:
     """The title, the vision statement under it, and the breadcrumb line to this page."""
@@ -60,7 +63,7 @@ def navigation(view: View, registry: Registry, intent: Intent) -> List[str]:
     for child in [i for i in view.intents if i.parent == intent.intent_id]:
         name = one_line(child.row.get("name", "")) or child.intent_id
         said = one_line(one_liner.text(child.row, "intent"))
-        out.append(f"- Sub-intent: [{name}]({link(intent.folder, child.folder / FILE)})" + (f": {said}" if said else ""))
+        out.append(f"- Sub-intent: **[{name}]({link(intent.folder, child.folder / FILE)})**" + (f": {said}" if said else ""))
     parent = view.intent(intent.parent) if intent.parent else None
     if parent is not None:
         out.append(f"- Parent intent: [{one_line(parent.row.get('name', '')) or parent.intent_id}]({link(intent.folder, parent.folder / FILE)})")
@@ -106,36 +109,35 @@ def solutions_table(view: View, registry: Registry, intent: Intent) -> List[str]
     return lines
 
 
-def more(total: int, name: str) -> List[str]:
-    """The line that points from a capped short list to the full specifications below."""
-    return [f"- and {total - LIST_LIMIT} more: all {total} are in [{name}](#{name}) of the full specifications below"] if total > LIST_LIMIT else []
+def more(view: View, from_folder: Path, rows: List[dict], key: str, name: str) -> List[str]:
+    """The line that points from a capped short list to the rest, which are in the specifications page of the folder that holds the first one left out."""
+    if len(rows) <= LIST_LIMIT:
+        return []
+    target = readme_links.links_of(view).where(from_folder, rows[LIST_LIMIT].get(key, ""))
+    page = target.partition("#")[0] or SPECS_PAGE
+    return [f"- and {len(rows) - LIST_LIMIT} more: all {len(rows)} are in [{page}]({page}#{name})"]
 
 
-def short_lists(registry: Registry, intent: Intent) -> List[str]:
+def short_lists(view: View, registry: Registry, intent: Intent) -> List[str]:
+    """Problems then ideals, each a bold linked name and its one-liner (the link goes to the full specification)."""
     out: List[str] = []
-    problems = mine(registry.problems, intent.intent_id)
-    if problems:
-        out += ["**Problems**", ""]
-        for r in problems[:LIST_LIMIT]:
-            out.append(list_item(r, "problem_id"))
-        out += more(len(problems), "problems") + [""]
-    ideals = mine(registry.ideals, intent.intent_id)
-    if ideals:
-        out += ["**Ideals**", ""]
-        for r in ideals[:LIST_LIMIT]:
-            out.append(list_item(r, "ideal_id"))
-        out += more(len(ideals), "ideals") + [""]
+    for title, rows, key, name in (("Problems", mine(registry.problems, intent.intent_id), "problem_id", "problems"),
+                                   ("Ideals", mine(registry.ideals, intent.intent_id), "ideal_id", "ideals")):
+        if rows:
+            out += [f"**{title}**", ""] + [f"- {readme_links.entry(view, intent.folder, r, key)}" for r in rows[:LIST_LIMIT]]
+            out += more(view, intent.folder, rows, key, name) + [""]
     return out
 
 
-def metric_lines(view: View, registry: Registry, intent: Intent) -> List[str]:
+def unattached_metrics(view: View, registry: Registry, intent: Intent) -> List[str]:
+    """The metrics of the intent that no solution block shows (a solution's own block carries its metrics), each a bold linked name with its one-liner."""
+    shown = {m.get("metric_id", "") for r in mine(registry.every_solution(), intent.intent_id) for m in readme_top_implementations.metrics_of(registry, r)}
+    rows = [r for r in mine(registry.metrics, intent.intent_id) if r.get("metric_id", "") not in shown]
     out = []
-    rows = mine(registry.metrics, intent.intent_id)
     for r in rows[:LIST_LIMIT]:
-        head = f"- {named(r, 'metric_id')}" + (f": {said}" if (said := one_line(one_liner.text(r, 'metric'))) else "")
         tail = leader(view, r)
-        out.append(head + (f": {tail}" if tail else ""))
-    return out + more(len(rows), "metrics")
+        out.append(f"- {readme_links.entry(view, intent.folder, r, 'metric_id')}" + (f" ({tail})" if tail else ""))
+    return out + more(view, intent.folder, rows, "metric_id", "metrics")
 
 
 def where_cell(view: Optional[View], folder: Path, filepath: str) -> str:
@@ -225,19 +227,22 @@ def render_full(registry: Registry, intent: Intent, view: View) -> str:
     return "\n".join(lines + spec_tables(registry, intent, "##", view) + [NOTE]).rstrip() + "\n"
 
 
-def own_comparisons(view: View, registry: Registry, intent: Intent) -> List[str]:
-    """The top-implementations table of each solution that has no page of its own: not refined by a sub-intent and not held by a solution
-    folder below (those pages carry the table), so no solution is left without its comparison."""
+def solutions_section(view: View, registry: Registry, intent: Intent) -> List[str]:
+    """``## Solutions``: the block of each solution of the intent (purpose, selected implementation, metric with formula and measuring solutions) with its
+    top-implementations table when it has no page of its own (one refined by a sub-intent or held by a solution folder below has the table there), and
+    one italic note naming the solutions with no recorded result."""
+    rows = mine(registry.every_solution(), intent.intent_id)
+    if not rows:
+        return []
     refined = {i.row.get("implements", "").partition(":")[0].strip() for i in view.intents if i.parent == intent.intent_id}
     held = readme_trail.solution_folders(view)
-    lines: List[str] = []
+    lines: List[str] = ["## Solutions", ""]
     unmeasured: List[str] = []
-    for r in mine(registry.every_solution(), intent.intent_id):
+    for r in rows:
         sid, folder = r.get("solution_id", ""), held.get(r.get("solution_id", ""))
-        if sid in refined or (folder is not None and folder.resolve() != intent.folder.resolve()):
-            continue
-        lines += readme_top_implementations.section(registry, view, r, unmeasured)
-    return lines + readme_top_implementations.unmeasured_note(unmeasured)
+        own = not (sid in refined or (folder is not None and folder.resolve() != intent.folder.resolve()))
+        lines += solution_block.block(registry, view, intent.folder, r, "###", True, own, unmeasured)
+    return lines + readme_top_implementations.unmeasured_note(unmeasured, "###")
 
 
 def render_glance(registry: Registry, intent: Intent, view: View) -> str:
@@ -255,23 +260,19 @@ def render_glance(registry: Registry, intent: Intent, view: View) -> str:
         lines += ["## Diagram", "", "An arrow runs from the solution that provides to the solution that builds on it; its label is what "
                   "the provider outputs.", ""] + picture + [""]
     lines += running_experiments(view, intent)
-    lines += one_level_below(view, registry, intent)
-    table = solutions_table(view, registry, intent)
-    if table:
-        lines += ["## Solutions at a glance", ""] + table + [""]
-    lines += own_comparisons(view, registry, intent)
-    lines += readme_adopted.lines(view, registry, intent)
-    shorts = short_lists(registry, intent)
+    shorts = short_lists(view, registry, intent)
     if shorts:
         lines += ["## Problems and ideals", ""] + shorts
-    metrics = metric_lines(view, registry, intent)
+    lines += solutions_section(view, registry, intent)
+    lines += one_level_below(view, registry, intent)
+    lines += readme_adopted.lines(view, registry, intent)
+    metrics = unattached_metrics(view, registry, intent)
     if metrics:
-        lines += ["## Metrics and their leaders", ""] + metrics + [""]
+        lines += ["## Metrics", ""] + metrics + [""]
     nav = navigation(view, registry, intent)
     if nav:
         lines += ["## Where to go next", ""] + nav + [""]
-    lines += [DIVIDER, "", "## The full specifications", ""]
-    return "\n".join(lines + spec_tables(registry, intent, "###", view) + ["", NOTE]).rstrip() + "\n"
+    return "\n".join(lines + [NOTE]).rstrip() + "\n"
 
 
 def render_links(registry: Registry, intent: Intent, view: View) -> str:

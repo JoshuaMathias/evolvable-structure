@@ -76,7 +76,7 @@ def sub_intent_line(child: Intent, from_folder: Path) -> str:
     """The list line of a sub-intent: its name linked from ``from_folder``, then its one-liner (the vision statement)."""
     vision = one_line(one_liner.text(child.row, "intent"))
     name = one_line(child.row.get("name", "")) or child.intent_id
-    return f"- [{name}]({link(from_folder, child.folder / FILE)}) (sub-intent)" + (f": {vision}" if vision else "")
+    return f"- **[{name}]({link(from_folder, child.folder / FILE)})** (sub-intent)" + (f": {vision}" if vision else "")
 
 
 def sub_intents_of(view: View, solution_ids: List[str]) -> List[Intent]:
@@ -120,5 +120,6 @@ def solution_page_line(view: View, registry: Registry, base: Path, row: dict, fo
     name = one_line(row.get("name", "")) or sid
     tail = f": {purpose}" if purpose else ""
     if folder is not None:
-        return f"- [{name}]({link(base, folder / FILE)}) ({kind_of(view, registry, folder)})" + tail
-    return f"- [{name}]({link(base, base / 'SPECS.md')}#{sid})" + tail
+        return f"- **[{name}]({link(base, folder / FILE)})** ({kind_of(view, registry, folder)})" + tail
+    from esoi.understanding.readable_specs import readme_links
+    return f"- **[{name}]({readme_links.links_of(view).where(base, sid, 'solution') or link(base, base / 'SPECS.md') + '#' + sid})**" + tail

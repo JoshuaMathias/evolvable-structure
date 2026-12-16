@@ -31,13 +31,13 @@ def test_the_parent_lists_each_child_with_a_link_and_its_kind_and_the_vision_or_
     after, loaded, pages, root_leaf, voices, leaf = hierarchy(cfg)
     root = pages[after.structure / "README.md"]
     below = root.split("## One level below\n", 1)[1].split("\n## ", 1)[0]
-    assert "- [Voices](../demo/voices/README.md) (sub-intent): The voices are spoken well." in below
+    assert "- **[Voices](../demo/voices/README.md)** (sub-intent): The voices are spoken well." in below
     greet = next(r for r in loaded.every_solution() if r["solution_id"] == "greet-loudly")
     assert f"(solution with implementations): {' '.join(greet['purpose'].split())}" in below
     assert "A link to SPECS.md goes to a solution with no page of its own" in below
     assert "(solution with no page of its own" not in below
     inner = pages[voices / "README.md"].split("## One level below\n", 1)[1]
-    assert "inner/README.md) (solution with implementations)" in inner
+    assert "inner/README.md)** (solution with implementations)" in inner
 
 
 def test_a_leaf_solution_page_has_its_implementations_and_no_children_and_does_not_announce_it_is_the_bottom(cfg):

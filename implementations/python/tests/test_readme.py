@@ -16,22 +16,21 @@ def page(cfg, layout=None, which=0):
     return readme.render(loaded, view.intents[which], view, layout)
 
 
-def test_the_glance_page_opens_with_name_vision_coherence_and_the_diagram_and_keeps_the_full_record_below_a_divider(cfg):
+def test_the_glance_page_is_one_page_in_the_owners_order_with_no_second_copy_of_the_specifications(cfg):
     text = page(cfg)
-    top, _, spec = text.partition("\n---\n")
-    assert top.startswith("# Consistent greetings\n\n**Vision statement:** Every person is greeted by their own name.")
-    for part in ("## How the solutions fit together", "## Diagram", "```mermaid", "## Solutions at a glance", "## Problems and ideals",
-                 "## Metrics and their leaders", "## Where to go next"):
-        assert part in top
-    assert top.index("## How the solutions fit together") < top.index("## Diagram") < top.index("## Solutions at a glance")
-    assert "### Problems" in spec and "### Implementations" in spec and "### Solutions" in spec and "| Implementation | Handle | Where |" not in top and "### Top implementations of" in top
+    assert text.startswith("# Consistent greetings\n\n**Vision statement:** Every person is greeted by their own name.")
+    for part in ("## How the solutions fit together", "## Diagram", "```mermaid", "## Problems and ideals", "## Solutions", "## Where to go next"):
+        assert part in text
+    assert text.index("## How the solutions fit together") < text.index("## Diagram") < text.index("## Problems and ideals") < text.index("## Solutions")
+    assert "\n---\n" not in text and "The full specifications" not in text and "### Implementations" not in text
+    assert "## Solutions at a glance" not in text and "### Top implementations of" in text
 
 
 def test_a_solution_row_carries_its_entry_call_or_says_none_is_declared_and_its_selected_implementation(cfg):
     text = page(cfg)
-    row = next(ln for ln in text.splitlines() if ln.startswith("| `greet-a-person`") and "Selected" not in ln and "run(" in ln or "no entry declared" in ln)
-    assert "no entry declared" in row or "run(\"greet-a-person\"" in row
-    assert "none selected" in text or "`" in row
+    row = next(ln for ln in text.splitlines() if ln.startswith("- Entry call:"))
+    assert "no entry declared" in row or "run(\"" in row
+    assert "- Selected implementation:" in text
 
 
 def test_the_page_links_the_sub_intent_down_the_parent_up_and_the_repository_readme(cfg):
@@ -93,8 +92,8 @@ def test_a_long_short_list_is_capped_and_points_at_the_full_record(cfg):
     for n in range(readme_view.LIST_LIMIT + 3):
         rows.append(dict(rows[0], problem_id=f"extra-{n}", description=f"Extra problem {n}. More."))
     tables.write_csv(path, cols, rows)
-    top = page(cfg).partition("\n---\n")[0]
-    assert "more: all" in top and "(#problems)" in top and top.count("- `extra-") <= readme_view.LIST_LIMIT
+    top = page(cfg)
+    assert "more: all" in top and "SPECS.md#problems" in top and top.count("**[extra-") <= readme_view.LIST_LIMIT
 
 
 def test_the_full_and_links_layouts_are_rivals_chosen_by_configuration(cfg):
@@ -171,11 +170,11 @@ def test_the_page_shows_one_level_below_with_each_sub_intent_vision_and_each_sol
     add_sub_intent(cfg)
     text = page(cfg, which=0)
     below = text.split("## One level below\n", 1)[1].split("\n## ", 1)[0]
-    assert "- [Greeting voices](voices/README.md) (sub-intent): Every greeting is spoken warmly." in below
+    assert "- **[Greeting voices](voices/README.md)** (sub-intent): Every greeting is spoken warmly." in below
     purposes = [r["purpose"] for r in registry.load(cfg).every_solution() if r["solution_id"] != "greet-a-person" and r.get("purpose")]
     assert all(" ".join(p.split()) in below for p in purposes)
     assert "- Greet a person" not in below   # the solution that has a sub-intent is shown by that sub-intent
-    assert text.index("```mermaid") < text.index("## One level below") < text.index("## Solutions at a glance")
+    assert text.index("```mermaid") < text.index("## Solutions") < text.index("## One level below")
 
 
 def test_a_generated_page_ends_with_the_generated_note_and_never_opens_with_it(cfg):

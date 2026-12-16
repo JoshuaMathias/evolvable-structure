@@ -41,6 +41,17 @@ def vision_lines(text: str) -> List[str]:
     return [f"**Vision statement:** {clean}", ""] if clean else []
 
 
+def impl_row(registry: Registry, solution_id: str, selected: str) -> Optional[Dict[str, str]]:
+    """The implementation specification a ``selected`` cell names (the arm's name, its full id or its file), or None."""
+    picked = one_line(selected)
+    for row in registry.implementations:
+        ident = row.get("implementation_id", "")
+        if picked and row.get("solution_id") == solution_id and (ident == picked or ident == f"{solution_id}:{picked}"
+                                                                 or (artifacts.code_of(row).partition("::")[0].strip() == picked)):
+            return row
+    return None
+
+
 def impl_label(registry: Registry, solution_id: str, selected: str) -> str:
     """A selected implementation as a person reads it: its human name first and its handle in code font, ``Name (`handle`)``. ``selected``
     may be the arm's name, its full id or its file; with no specification or no name the handle is shown alone."""
@@ -125,6 +136,7 @@ class View:
     files: Optional[List[str]] = None   # the repository's files (git's list), for the ownership map's globs
     declared_all: Any = None   # every declaration the code makes (solutions and implementations), for the files that implement a solution
     beside: List[Tuple[str, Path]] = field(default_factory=list)   # (owning intent id, folder) of each solution folder kept beside the code
+    links: Any = None   # the links to every specification (``readme_links.links_of`` builds it on first use)
 
     def intent(self, intent_id: str) -> Optional[Intent]:
         return next((i for i in self.intents if i.intent_id == intent_id), None)
