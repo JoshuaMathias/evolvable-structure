@@ -101,9 +101,10 @@ def baseline_repo(dest: Path) -> Path:
     srows.append({**{col: "" for col in scols}, "solution_id": "measure-purpose-met", "name": "Purpose met",
                   "purpose": "Ensure the greetings the project sends are the ones it meant to send.",
                   "limitations": "It is reviewed by hand, so it sees only what the reviewer looks at.",
-                  "description": "Carries out purpose-met for project-purpose.", "approach": "See the metric's record.",
-                  "measures_of_success": "purpose-met is recorded.", "milestones": "carries-out-metric",
-                  "milestones_sentence": '{"carries-out-metric": "purpose-met is carried out."}'})
+                  "description": "A reviewer reads the greetings the project sends and says whether each is the one it meant to send.",
+                          "approach": "Read each greeting against the purpose it was sent for and record whether it is the one that was meant.",
+                  "measures_of_success": "Every greeting sampled is marked as the one meant or not.", "milestones": "greetings-reviewed",
+                  "milestones_sentence": '{"greetings-reviewed": "A sample of the greetings sent has been read and marked."}'})
     spath.write_text(csv_text(scols, srows))
     toml = (root / "esoi.toml").read_text().replace('layers = ["core"]', 'layers = ["core", "adapters"]')
     write(root, "esoi.toml", toml + TOML_EXTRA)

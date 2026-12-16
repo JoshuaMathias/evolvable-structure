@@ -30,8 +30,24 @@ LINK = "measuring_solution_ids"
 PARAMETERS = "parameters"
 MEASURED = "solution_ids"
 APPLICATION_QUESTION = "What do you measure, and what counts as success?"
-KEY = "carries-out-metric"
 OLD_LIMITATIONS = "disadvantages"
+# The fixed sentences an earlier migration wrote into every measuring solution it made, instead of words about the metric. They are found wherever they
+# remain (advisory S68), so each measuring solution gets a real description, approach, measures of success and milestones, or names a way of measuring
+# that already has them in ``measuring_solution_ids``.
+PLACEHOLDER_APPROACH = "See the metric's record and cascading conditionals."
+PLACEHOLDER_MILESTONE = "carries-out-metric"
+PLACEHOLDERS = {
+    "approach": re.compile(r"^\s*" + re.escape(PLACEHOLDER_APPROACH) + r"\s*$"),
+    "description": re.compile(r"^\s*Carries out \S+( for \S+)?\.\s*$"),
+    "measures_of_success": re.compile(r"^\s*\S+ is recorded for every implementation (of \S+|it measures)\.\s*$"),
+    "milestones": re.compile(r"^\s*" + re.escape(PLACEHOLDER_MILESTONE) + r"\s*$"),
+    "milestones_sentence": re.compile(r"\bis carried out and its result recorded\.|\"" + re.escape(PLACEHOLDER_MILESTONE) + r"\":"),
+}
+
+
+def placeholder_fields(solution: Row) -> List[str]:
+    """The fields of a solution row that still hold one of the fixed sentences an earlier migration wrote (``PLACEHOLDERS``), in the order of that table."""
+    return [key for key, pattern in PLACEHOLDERS.items() if pattern.search(solution.get(key) or "")]
 
 
 def measuring_ids(metric: Row) -> List[str]:
@@ -105,6 +121,7 @@ class Plan:
     migrated: int = 0
     created: int = 0
     reused: int = 0
+    needs_author: List[str] = field(default_factory=list)   # ids of the new measuring solutions whose approach and milestones only their author can write
     lines: List[str] = field(default_factory=list)
 
 
@@ -126,18 +143,37 @@ def moved_marks(metric: Row, human: Set[str]) -> Set[str]:
     return {n for n in human if n in TEXT}
 
 
+def lower_first(text: str) -> str:
+    return text[:1].lower() + text[1:] if text and not text[:2].isupper() else text
+
+
+def derived_description(metric: Row) -> str:
+    """The description a new measuring solution starts with: the metric's purpose and what it records, in the metric's own words (the template asks for the unique
+    value that justifies the solution, which the author refines)."""
+    purpose, record = (metric.get("purpose") or "").strip(), (metric.get("record") or "").strip().rstrip(".")
+    return " ".join(part for part in (purpose, f"It records {lower_first(record)}." if record else "") if part)
+
+
+def derived_measures_of_success(metric: Row, measured: str) -> str:
+    """What indicates success for a new measuring solution: the metric's record, read for the solution it measures."""
+    record = (metric.get("record") or "").strip().rstrip(".")
+    if not record:
+        return ""
+    return f"A good value of: {lower_first(record)}." + (f" Measured on {measured}." if measured else "")
+
+
 def new_solution(metric: Row, measured: str, taken: Set[str], header: List[str], today: str) -> Row:
-    """The measuring solution a metric's text moves to, with the required solution fields filled minimally."""
+    """The measuring solution a metric's text moves to. Its name, purpose and limitations are the metric's; its description and measures of success come from the
+    metric's own record (and the solution it measures). Its approach and milestones are left empty for the author, because no wording of the metric's record can say
+    how every way of carrying it out measures, or what its priorities are: the migration reports each such solution (``Plan.needs_author``) and the required-field
+    checks keep it open until they are written."""
     mid = metric.get("metric_id", "")
     sid = measuring_id(mid, taken)
     row = {c: "" for c in header}
     human = {n.strip() for n in (metric.get("human_written_fields") or "").split(";") if n.strip()}
     row.update({
         "solution_id": sid, "name": metric.get("name", ""), "purpose": metric.get("purpose", ""), "limitations": metric.get("limitations", ""),
-        "description": f"Carries out {mid} for {measured}." if measured else f"Carries out {mid}.",
-        "approach": "See the metric's record and cascading conditionals.",
-        "measures_of_success": f"{mid} is recorded for every implementation of {measured}." if measured else f"{mid} is recorded for every implementation it measures.",
-        "milestones": KEY, "milestones_sentence": json.dumps({KEY: f"{mid} is carried out and its result recorded."}, ensure_ascii=False),
+        "description": derived_description(metric), "measures_of_success": derived_measures_of_success(metric, measured),
         "application_question": APPLICATION_QUESTION,
         "human_written_fields": ";".join(sorted(moved_marks(metric, human))),
         "reviewed_by": (metric.get("reviewed_by", "") if moved_marks(metric, human) else f"ai {today}"),
@@ -191,6 +227,7 @@ def folder_plan(folder: Path, all_solutions: Set[str], measured_in: Dict[str, st
             all_solutions.add(sid)
             solutions.append(row)
             plan.created += 1
+            plan.needs_author.append(sid)
             plan.lines.append(f"{mid}: name, purpose and limitations move to the new measuring solution {sid}")
         metric[LINK] = sid
         for key in TEXT + (OLD_LIMITATIONS,):

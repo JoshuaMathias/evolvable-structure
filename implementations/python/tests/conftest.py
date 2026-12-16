@@ -48,9 +48,10 @@ def fill_top_intent(root):
         solutions.append({**{col: "" for col in solution_cols}, "solution_id": "measure-purpose-met", "name": "Purpose met",
                           "purpose": "Ensure the greetings the project sends are the ones it meant to send.",
                           "limitations": "It is reviewed by hand, so it sees only what the reviewer looks at.",
-                          "description": "Carries out purpose-met for project-purpose.", "approach": "See the metric's record.",
-                          "measures_of_success": "purpose-met is recorded.", "milestones": "carries-out-metric",
-                          "milestones_sentence": '{"carries-out-metric": "purpose-met is carried out."}'})
+                          "description": "A reviewer reads the greetings the project sends and says whether each is the one it meant to send.",
+                          "approach": "Read each greeting against the purpose it was sent for and record whether it is the one that was meant.",
+                          "measures_of_success": "Every greeting sampled is marked as the one meant or not.", "milestones": "greetings-reviewed",
+                          "milestones_sentence": '{"greetings-reviewed": "A sample of the greetings sent has been read and marked."}'})
         tables.write_csv(solutions_path, solution_cols, solutions)
     from esoi.structure.structure_check import check
     check.write_docs(config.load(root), say=lambda text: None)

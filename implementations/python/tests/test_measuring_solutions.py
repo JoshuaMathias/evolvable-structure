@@ -100,13 +100,15 @@ def test_the_migration_moves_the_text_once_and_a_dry_run_writes_nothing(tmp_path
     config = load(root)
     before = (root / "esoi" / "metrics.csv").read_text(encoding="utf-8")
     plan = measuring.migrate(config, apply=False, today="2026-12-15")
-    assert (plan.migrated, plan.created, plan.reused) == (1, 1, 0) and (root / "esoi" / "metrics.csv").read_text(encoding="utf-8") == before
+    assert (plan.migrated, plan.created, plan.reused, plan.needs_author) == (1, 1, 0, ["measure-speed"]) and (root / "esoi" / "metrics.csv").read_text(encoding="utf-8") == before
     measuring.migrate(config, apply=True, today="2026-12-15")
     metric = read(root / "esoi" / "metrics.csv")[0]
     assert metric["measuring_solution_ids"] == "measure-speed" and "purpose" not in metric and "name" not in metric
     made = next(r for r in read(root / "esoi" / "solutions.csv") if r["solution_id"] == "measure-speed")
     assert (made["name"], made["purpose"], made["limitations"]) == ("Speed", "Ensures it is fast.", "Warm only.")
-    assert made["human_written_fields"] == "purpose" and made["description"] == "Carries out metric-speed for sol."
+    assert made["human_written_fields"] == "purpose"
+    assert made["description"] == "Ensures it is fast. It records ms." and made["measures_of_success"] == "A good value of: ms. Measured on sol."
+    assert (made["approach"], made["milestones"], made["milestones_sentence"]) == ("", "", "") and measuring.placeholder_fields(made) == []
     again = measuring.migrate(config, apply=True, today="2026-12-15")
     assert again.migrated == 0 and len(read(root / "esoi" / "solutions.csv")) == 2
 
@@ -153,3 +155,33 @@ def test_the_same_claim_from_distinct_perspectives_is_two_knowledge_items(tmp_pa
     assert made and not repeated and distinct and len({first, again, other}) == 2
     rows = read(tmp_path / "esoi" / "knowledge.csv")
     assert [r["perspective"] for r in rows] == ["Joshua", "the dissertation's field"] and rows[1]["context"] == "ESOI, 2026"
+
+
+OLD = {"approach": "See the metric's record and cascading conditionals.", "description": "Carries out metric-speed for sol.",
+       "measures_of_success": "metric-speed is recorded for every implementation of sol.", "milestones": "carries-out-metric",
+       "milestones_sentence": json.dumps({"carries-out-metric": "metric-speed is carried out and its result recorded."})}
+
+
+def test_the_fixed_sentences_an_earlier_migration_wrote_are_found_and_real_words_are_not():
+    assert measuring.placeholder_fields(OLD) == ["approach", "description", "measures_of_success", "milestones", "milestones_sentence"]
+    assert measuring.placeholder_fields({**OLD, "measures_of_success": "metric-speed is recorded for every implementation it measures."}) == [
+        "approach", "description", "measures_of_success", "milestones", "milestones_sentence"]
+    real = {"approach": "Run each case through the path its users take.", "description": "Carries out the cases one by one through the path its users take.",
+            "measures_of_success": "The share of cases that pass.", "milestones": "cases-pass",
+            "milestones_sentence": json.dumps({"cases-pass": "Every case passes."})}
+    assert measuring.placeholder_fields(real) == [] and measuring.placeholder_fields({}) == []
+
+
+def test_advisory_s68_names_a_solution_that_still_holds_the_fixed_sentences_and_a_waiver_silences_it(repo):
+    from esoi.structure.intent_registry import config, tables
+    from esoi.structure.structure_check import check
+    path = repo / "esoi" / "solutions.csv"
+    rows, header = tables.read_csv(path), tables.read_header(path)
+    target = next(r for r in rows if r["solution_id"] == "project-structure")
+    target.update(OLD)
+    tables.write_csv(path, header, rows)
+    lines = [line for line in check.check_all(config.load(repo))[1] if line.startswith("S68 project-structure")]
+    assert len(lines) == 1 and "approach, description, measures_of_success, milestones, milestones_sentence" in lines[0]
+    tables.write_csv(repo / "esoi" / "waivers.csv", ["rule", "path", "reason"], tables.read_csv(repo / "esoi" / "waivers.csv") + [
+        {"rule": "S68", "path": "project-structure", "reason": "a test waiver"}])
+    assert [line for line in check.check_all(config.load(repo))[1] if line.startswith("S68 project-structure")] == []

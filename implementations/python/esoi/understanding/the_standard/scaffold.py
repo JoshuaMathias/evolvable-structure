@@ -72,6 +72,24 @@ SAMPLE: Dict[str, Dict[str, str]] = {
         "record": "Cases passed out of cases run, per implementation, on the same cases.",
         "limitations": "It cannot see whether the greeting suits a person's culture or language."},
 }
+# What each example metric's measuring solution says about itself: written for what it measures, never derived from the metric's id (advisory S68 finds the
+# fixed sentences an earlier migration wrote).
+MEASURING = {
+    "greeting-pass-rate": {
+        "description": "A greeting is right only when it keeps the person's name and the standard form, and the same cases decide it for every implementation, so the "
+                       "implementations can be compared on what the project means to send.",
+        "approach": "Run every implementation on the same greeting cases and count the cases whose greeting keeps the name and the standard form.",
+        "measures_of_success": "The share of cases passed, the same for a second run of the same implementation on the same cases.",
+        "milestone": "cases-pass", "sentence": "Every greeting case is run through each implementation and the share that keep the name and the standard form is recorded.",
+        "application_question": "Which greetings must an implementation get right, and what makes one greeting right?"},
+    "structure-coverage": {
+        "description": "A building block of the structure with no recorded run cannot be compared with another, so the structure is only as trustworthy as the share of "
+                       "its blocks that have been run.",
+        "approach": "Count the solutions the structure's implementation builds on that have a recorded run, and divide by all of the solutions it builds on.",
+        "measures_of_success": "Every solution the structure builds on has a recorded run.",
+        "milestone": "every-block-run", "sentence": "Each solution the structure builds on has a run recorded for it.",
+        "application_question": "Which solutions does the structure build on, and which run counts as their recorded run?"},
+}
 IMPLEMENTATIONS = {
     "greet": ("Package function", "Formats the name into the standard greeting.", "Simple and matches the house style.",
               "Only one language."),
@@ -245,11 +263,12 @@ def files_for(package: str, template) -> Dict[str, str]:
     # A metric is carried out by a solution: its name, purpose and limitations are the measuring solution's (the template's metric note), the metric keeps the rest.
     def measuring_solution(metric_id: str, measured: str, sample: Dict[str, str]) -> Dict[str, str]:
         mid = "measure-" + metric_id
+        words = MEASURING[metric_id]
         return record("solution", template, {"name": sample["name"], "purpose": sample["purpose"], "limitations": sample["limitations"],
-                                              "description": f"Carries out {metric_id} for {measured}.", "approach": "See the metric's record and cascading conditionals.",
-                                              "measures_of_success": f"{metric_id} is recorded for every implementation of {measured}.", "milestones": "carries-out-metric",
-                                              "application_question": "What do you measure, and what counts as success?"},
-                      solution_id=mid, milestones_sentence=json.dumps({"carries-out-metric": f"{metric_id} is carried out and its result recorded."}))
+                                              "description": words["description"], "approach": words["approach"],
+                                              "measures_of_success": words["measures_of_success"], "milestones": words["milestone"],
+                                              "application_question": words["application_question"]},
+                      solution_id=mid, milestones_sentence=json.dumps({words["milestone"]: words["sentence"]}))
 
     measuring_rows = [measuring_solution("greeting-pass-rate", SOLUTION, SAMPLE["metric"]), measuring_solution("structure-coverage", "project-structure", STRUCTURE["metric"])]
     # The single solution at the top: why the project exists is the project's own, so every cell is left for it to write

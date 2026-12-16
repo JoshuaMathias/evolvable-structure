@@ -83,6 +83,9 @@ def run_migrate(config, args: argparse.Namespace) -> int:
     plan = measuring.migrate(config, apply=not args.dry_run)
     for line in plan.lines:
         print(line)
+    for sid in plan.needs_author:
+        print(f"NEEDS AUTHOR {sid}: its approach and milestones are empty, because they cannot be derived from the metric; write them (esoi specs set --by ai {sid} approach ...) "
+              "or name a way of measuring that has them in the metric's measuring_solution_ids")
     print(f"esoi migrate metrics: {plan.migrated} metric(s) " + ("would move" if args.dry_run else "moved") + f" their name, purpose and limitations to a measuring solution "
           f"({plan.created} solution(s) " + ("would be created" if args.dry_run else "created") + f", {plan.reused} reused)" if plan.migrated
           else "esoi migrate metrics: no metric holds name, purpose or limitations itself")

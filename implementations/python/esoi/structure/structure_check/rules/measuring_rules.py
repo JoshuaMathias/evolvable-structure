@@ -3,7 +3,10 @@
 The skill's Metric template says metrics are carried out by solutions and a metric is a specification tied to one particular solution: it names the one solution
 it measures and the measuring solutions it sets parameters on (``measuring_solution_ids``), and the prompts for a name, purpose and limitations are those of the
 measuring solution. A metric row that still holds the text itself keeps working (readers fall back to it) and is informed; so is a metric that lists more than one
-measured solution (the template says "the one Solution that it measures"). Neither fails the check; ``esoi migrate metrics`` moves the text.
+measured solution (the template says "the one Solution that it measures"). A solution that still holds a fixed sentence an earlier migration wrote in place of
+words about its metric (``measuring.PLACEHOLDERS``: an approach that points back to the metric's record, a description that only says it carries the metric out, a
+measures of success that only says the metric is recorded, the milestone ``carries-out-metric``) is informed as well. None of these fails the check;
+``esoi migrate metrics`` moves the text, and a measuring solution is written for what it measures or replaced by a way of measuring that already is.
 """
 from __future__ import annotations
 
@@ -14,7 +17,10 @@ from esoi.structure.structure_check.rules.base import Context, RuleGroup
 
 SUMMARIES = {
     "S68": "Advisory: a metric is tied to its solutions as the template says. Its name, purpose and limitations belong to the measuring solution that carries it out "
-           "(`measuring_solution_ids`; run `esoi migrate metrics` to move them), and it measures the one solution it lists in `solution_ids` (waive as the metric id).",
+           "(`measuring_solution_ids`; run `esoi migrate metrics` to move them), and it measures the one solution it lists in `solution_ids` (waive as the metric id). "
+           "A solution still holding the fixed sentences an earlier migration wrote (an approach that points back to the metric's record, a description that only "
+           "says it carries the metric out, the milestone `carries-out-metric`) needs its own description, approach, measures of success and milestones, or its "
+           "metric should name a way of measuring that has them in `measuring_solution_ids` with its own `parameters` (waive as the solution id).",
 }
 
 
@@ -28,6 +34,12 @@ def run(ctx: Context) -> List[str]:
         if not ctx.waived("S68", mid):
             ctx.advisory.append(f"S68 {mid}: lists {len(owners)} solutions in solution_ids ({', '.join(owners)}); the template gives a metric the one solution it measures, "
                                 "so keep one and let the others set parameters through their own metric")
+    for row in ctx.registry.solutions + ctx.registry.specifications:
+        sid = row.get("solution_id", "")
+        fields = measuring.placeholder_fields(row)
+        if fields and not ctx.waived("S68", sid):
+            ctx.advisory.append(f"S68 {sid}: {', '.join(fields)} still hold the fixed sentences a migration wrote; write them for what {sid} measures, "
+                                "or name a way of measuring that has them in the metric's measuring_solution_ids")
     return []
 
 
