@@ -32,16 +32,18 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Metric application (solution with no page of its own, its implementations are in this intent's specifications): Let one measure of a role serve every intent where a solution plays that role, in each one's own terms.
 - Content representation (solution with no page of its own, its implementations are in this intent's specifications): Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
 - Likelihood calibration (solution with no page of its own, its implementations are in this intent's specifications): Make every metric's result mean the chance that the solution measured fulfills its role, with how sure that chance is.
+- Contextual knowledge (solution with no page of its own, its implementations are in this intent's specifications): Hold each piece of knowledge in the context it was seen from, so objectivity stays relative and contextual.
 
 ## Solutions at a glance
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Measure rating: Rate the measure's specification, and its recorded runs where they exist, on the measurement-quality scale; fix what the reasons name before measuring with it. | `measure-rating` | no entry declared | measurement-quality scale (`measurement-quality-scale`) | Measurement quality |
+| Measure rating: Rate the measure's specification, and its recorded runs where they exist, on the measurement-quality scale; fix what the reasons name before measuring with it. Alongside the three areas, record the measure's coverage: the reachable data (cases, sources, outcomes, public results) and the share used, and the perspectives considered and those named as missing that would judge differently. | `measure-rating` | no entry declared | measurement-quality scale (`measurement-quality-scale`) | Measurement quality |
 | Rating scales: Write each scale with its construct, object, domain, the fewest levels that separate decisions, a phrase and meaning per level and per area; check its form in code and rate it on rating quality. | `rating-scales` | no entry declared | rating_scale.py form check and rating-quality (`defined-levels-and-rating-quality`) | Rating quality |
 | Metric application: An application names the measure it applies and gives only what differs; the library merges them and reports an area left on the measure's own words. | `metric-application` | no entry declared | Scale adaptation in rating_scale.py (`scale-adaptation`) | Rating quality |
 | Content representation: One measure whose medium and audience are parameters; applications for words (writing) are shared by specifications, sites and posts. Whether a medium needs a measure of its own is the open strategic choice: see the implementations. | `content-representation` | no entry declared | One measure, medium as a parameter (`one-measure-medium-parameter`) | Measurement quality |
 | Likelihood calibration: Record outcomes beside results; map levels or scores to probabilities by calibration against those outcomes (falling back to a stated prior when outcomes are few); report each result with an interval; recalibrate when calibration error grows. | `likelihood-calibration` | no entry declared | Stated prior, updated on evidence (`prior-and-update`) | Likelihood calibration |
+| Contextual knowledge: Add a context to each knowledge row; when two rows conflict, compare their contexts before their sources; carry the context into any metric case or rating that uses the row. | `contextual-knowledge` | no entry declared | A context column in knowledge.csv (`context-field`) | Measurement quality |
 
 ### Top implementations of Measure rating
 
@@ -78,6 +80,13 @@ No implementation has a recorded result yet, so the choice is not backed by a me
 **How it is scored:** Likelihood calibration. Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+### Top implementations of Contextual knowledge
+
+No implementation has a recorded result yet, so the choice is not backed by a measurement.
+
+**How it is scored:** Measurement quality. Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Problems and ideals
 
 **Problems**
@@ -87,6 +96,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Level meaning misfits (`prob-level-meaning-misfits`): A level does not state a degree of likelihood a rater can check for the role being rated: it was written for another kind of thing, or describes a fault rather than how likely the role is fulfilled, so raters guess what it means.
 - Measures not judged as measures (`prob-measure-quality-unjudged`): A metric or scale is used without anyone judging whether its result reflects how likely the measured solution fulfills its role toward its ideals, whether its results repeat, and whether its cost buys a distinction a decision needs.
 - Results that are not likelihoods (`prob-result-not-a-likelihood`): A metric reports a score (weighted levels, a pass rate, a rank) and treats it as a likelihood without the science that would make it one: it is never checked against how often solutions with that result went on to fulfill their role, it carries no stated uncertainty from sample size, chance or correlated cases, and it ignores the base rate of success, so 0.75 on one metric and 0.75 on another do not mean the same chance.
+- Knowledge without its context (`prob-knowledge-context-unstated`): A knowledge row states a claim, its kind and its source, but not the perspective and context in which it holds, so when two rows conflict nothing says whether they disagree or hold in different contexts, and a claim true in one context is applied in another.
+- Data coverage unchecked (`prob-data-coverage-unchecked`): Nothing records how much of the reachable data a judgement used (cases, sources, recorded outcomes, public results), so a metric or rating can rest on the data at hand while far more was reachable at reasonable cost.
+- Perspectives unrecorded (`prob-perspectives-unrecorded`): Which perspectives were considered in specifying a solution or judging a measure, and which that would judge differently were missing, is not recorded, so a measure can reflect one position while appearing neutral.
 
 **Ideals**
 
@@ -94,6 +106,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Defined once, applied everywhere (`ideal-defined-once-applied-everywhere`): A role is measured once and the measure applied wherever a solution plays that role, through its parameters, each application saying what every level means for its own role and ideals.
 - Checkable levels (`ideal-checkable-levels`): Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
 - Calibrated likelihood (`ideal-calibrated-likelihood`): A metric's result is a probability in the statistical sense: of the solutions given a result of 0.75, about three in four fulfill their role, and every result carries its uncertainty.
+- Whole evidence in context (`ideal-whole-evidence`): A judgement rests on as much of the reachable data as is reasonable, from every perspective that would judge differently, with each claim held in the context it was seen from.
 
 ## Metrics and their leaders
 
@@ -120,6 +133,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Level meaning misfits (`prob-level-meaning-misfits`): A level does not state a degree of likelihood a rater can check for the role being rated: it was written for another kind of thing, or describes a fault rather than how likely the role is fulfilled, so raters guess what it means.
 - Measures not judged as measures (`prob-measure-quality-unjudged`): A metric or scale is used without anyone judging whether its result reflects how likely the measured solution fulfills its role toward its ideals, whether its results repeat, and whether its cost buys a distinction a decision needs.
 - Results that are not likelihoods (`prob-result-not-a-likelihood`): A metric reports a score (weighted levels, a pass rate, a rank) and treats it as a likelihood without the science that would make it one: it is never checked against how often solutions with that result went on to fulfill their role, it carries no stated uncertainty from sample size, chance or correlated cases, and it ignores the base rate of success, so 0.75 on one metric and 0.75 on another do not mean the same chance.
+- Knowledge without its context (`prob-knowledge-context-unstated`): A knowledge row states a claim, its kind and its source, but not the perspective and context in which it holds, so when two rows conflict nothing says whether they disagree or hold in different contexts, and a claim true in one context is applied in another.
+- Data coverage unchecked (`prob-data-coverage-unchecked`): Nothing records how much of the reachable data a judgement used (cases, sources, recorded outcomes, public results), so a metric or rating can rest on the data at hand while far more was reachable at reasonable cost.
+- Perspectives unrecorded (`prob-perspectives-unrecorded`): Which perspectives were considered in specifying a solution or judging a measure, and which that would judge differently were missing, is not recorded, so a measure can reflect one position while appearing neutral.
 
 ### Ideals
 
@@ -127,16 +143,18 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Defined once, applied everywhere (`ideal-defined-once-applied-everywhere`): A role is measured once and the measure applied wherever a solution plays that role, through its parameters, each application saying what every level means for its own role and ideals.
 - Checkable levels (`ideal-checkable-levels`): Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
 - Calibrated likelihood (`ideal-calibrated-likelihood`): A metric's result is a probability in the statistical sense: of the solutions given a result of 0.75, about three in four fulfill their role, and every result carries its uncertainty.
+- Whole evidence in context (`ideal-whole-evidence`): A judgement rests on as much of the reachable data as is reasonable, from every perspective that would judge differently, with each claim held in the context it was seen from.
 
 ### Solutions
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Measure rating: Rate the measure's specification, and its recorded runs where they exist, on the measurement-quality scale; fix what the reasons name before measuring with it. | `measure-rating` | measurement-quality scale (`measurement-quality-scale`) | Measurement quality |
+| Measure rating: Rate the measure's specification, and its recorded runs where they exist, on the measurement-quality scale; fix what the reasons name before measuring with it. Alongside the three areas, record the measure's coverage: the reachable data (cases, sources, outcomes, public results) and the share used, and the perspectives considered and those named as missing that would judge differently. | `measure-rating` | measurement-quality scale (`measurement-quality-scale`) | Measurement quality |
 | Rating scales: Write each scale with its construct, object, domain, the fewest levels that separate decisions, a phrase and meaning per level and per area; check its form in code and rate it on rating quality. | `rating-scales` | rating_scale.py form check and rating-quality (`defined-levels-and-rating-quality`) | Rating quality |
 | Metric application: An application names the measure it applies and gives only what differs; the library merges them and reports an area left on the measure's own words. | `metric-application` | Scale adaptation in rating_scale.py (`scale-adaptation`) | Rating quality |
 | Content representation: One measure whose medium and audience are parameters; applications for words (writing) are shared by specifications, sites and posts. Whether a medium needs a measure of its own is the open strategic choice: see the implementations. | `content-representation` | One measure, medium as a parameter (`one-measure-medium-parameter`) | Measurement quality |
 | Likelihood calibration: Record outcomes beside results; map levels or scores to probabilities by calibration against those outcomes (falling back to a stated prior when outcomes are few); report each result with an interval; recalibrate when calibration error grows. | `likelihood-calibration` | Stated prior, updated on evidence (`prior-and-update`) | Likelihood calibration |
+| Contextual knowledge: Add a context to each knowledge row; when two rows conflict, compare their contexts before their sources; carry the context into any metric case or rating that uses the row. | `contextual-knowledge` | A context column in knowledge.csv (`context-field`) | Measurement quality |
 
 ### Implementations
 
@@ -151,6 +169,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Separate measures per problem | `content-representation:measure-per-problem` |  |  |
 | Stated prior, updated on evidence | `likelihood-calibration:prior-and-update` |  |  |
 | Calibration against recorded outcomes | `likelihood-calibration:outcome-calibration` |  |  |
+| Coverage record beside each rating | `measure-rating:coverage-record` |  |  |
+| A context column in knowledge.csv | `contextual-knowledge:context-field` |  |  |
 
 ### Metrics
 

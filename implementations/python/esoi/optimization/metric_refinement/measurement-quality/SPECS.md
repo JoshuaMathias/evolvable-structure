@@ -175,6 +175,88 @@
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
+### prob-knowledge-context-unstated
+
+<!-- esoi-base: name=1338aa43 description=fa5abfaf who_has_it=cd3cb212 significance=fc694c4e impediment=be034d3d workarounds=7a6f76c8 solution_ids=0e0a0a4e ideal_ids=7260319a parent_problem_ids=97efeebd -->
+
+**Name**: Knowledge without its context
+
+**Description**: A knowledge row states a claim, its kind and its source, but not the perspective and context in which it holds, so when two rows conflict nothing says whether they disagree or hold in different contexts, and a claim true in one context is applied in another.
+
+**Who has it**: Anyone weighing knowledge for a solution, human or AI.
+
+**Significance**: Objectivity is relative and contextual; knowledge stripped of its context is treated as universal and misapplied.
+
+**Impediment**: Context is rarely written down where a claim is first recorded, and stating it for every row costs attention.
+
+**Workarounds**: The source field sometimes implies the context (a person's words, a study's population).
+
+**Solution ids**:
+- [contextual-knowledge](#contextual-knowledge) (Contextual knowledge)
+
+**Ideal ids**:
+- [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
+
+**Parent problem ids**:
+- [prob-measurements-untrusted](../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+
+### prob-data-coverage-unchecked
+
+<!-- esoi-base: name=24e8104e description=223e81dc who_has_it=d13bafcd significance=382a4047 impediment=63f12a4f workarounds=49126bb8 solution_ids=4cab97d8 ideal_ids=7260319a parent_problem_ids=afa12281 -->
+
+**Name**: Data coverage unchecked
+
+**Description**: Nothing records how much of the reachable data a judgement used (cases, sources, recorded outcomes, public results), so a metric or rating can rest on the data at hand while far more was reachable at reasonable cost.
+
+**Who has it**: Intent owners and raters relying on a measure's result.
+
+**Significance**: A judgement on a convenient slice can reverse when the rest of the data is counted, and no one can tell how much was left out.
+
+**Impediment**: What is reachable is open-ended; coverage needs a stated list of reachable sources before it can be a share.
+
+**Workarounds**: The research standard asks for public evidence before own runs; metrics ask for cases that mix the kinds that occur.
+
+**Solution ids**:
+- [measure-rating](#measure-rating) (Measure rating)
+
+**Ideal ids**:
+- [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
+
+**Parent problem ids**:
+- [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+
+### prob-perspectives-unrecorded
+
+<!-- esoi-base: name=f5fa30fc description=cb16a8ac who_has_it=a01a5f25 significance=cf6d6d60 impediment=cef41b0f workarounds=ef561887 solution_ids=d2be70e8 ideal_ids=7260319a parent_problem_ids=afa12281 -->
+
+**Name**: Perspectives unrecorded
+
+**Description**: Which perspectives were considered in specifying a solution or judging a measure, and which that would judge differently were missing, is not recorded, so a measure can reflect one position while appearing neutral.
+
+**Who has it**: Intent owners, and the people whose perspective a solution affects but who were never considered.
+
+**Significance**: An unexamined position becomes the measure's hidden bias; the owner's positionality is stated but never checked against others.
+
+**Impediment**: Perspectives that were never considered are invisible by definition; naming them takes deliberate search.
+
+**Workarounds**: Alternative exploration in the optimization intent; blind raters; principle 7.
+
+**Solution ids**:
+- [measure-rating](#measure-rating) (Measure rating)
+- [contextual-knowledge](#contextual-knowledge) (Contextual knowledge)
+
+**Ideal ids**:
+- [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
+
+**Parent problem ids**:
+- [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+
 ## Ideals
 
 ### ideal-role-reflected
@@ -272,19 +354,44 @@
 **Parent ideal ids**:
 - [ideal-trustworthy-evidence](../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
 
+### ideal-whole-evidence
+
+<!-- esoi-base: name=657216a4 principle=4c3cecf3 state_description=83605c9c hints_of_measurement=c21c29b5 problem_ids=924cff1f solution_ids=d2be70e8 parent_ideal_ids=bb0687e8 -->
+
+**Name**: Whole evidence in context
+
+**Principle**: A judgement rests on as much of the reachable data as is reasonable, from every perspective that would judge differently, with each claim held in the context it was seen from.
+
+**State description**: For any result or knowledge row, a reader sees what share of the reachable data it used, which perspectives were considered and which were missing, and the context each claim holds in.
+
+**Hints of measurement**: Data coverage share per measure; perspectives considered vs. named as missing; share of knowledge rows with a stated context.
+
+**Problem ids**:
+- [prob-knowledge-context-unstated](#prob-knowledge-context-unstated) (Knowledge without its context)
+- [prob-data-coverage-unchecked](#prob-data-coverage-unchecked) (Data coverage unchecked)
+- [prob-perspectives-unrecorded](#prob-perspectives-unrecorded) (Perspectives unrecorded)
+
+**Solution ids**:
+- [measure-rating](#measure-rating) (Measure rating)
+- [contextual-knowledge](#contextual-knowledge) (Contextual knowledge)
+
+**Parent ideal ids**:
+- [ideal-trustworthy-evidence](../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+
 ## Solutions
 
 > **Solutions of this intent at a glance** (generated)
 >
-> - [measure-rating](#measure-rating): Rate the measure's specification, and its recorded runs where they exist, on the measurement-quality scale; fix what the reasons name before measuring with it. Chosen now: [measurement-quality scale](#measure-ratingmeasurement-quality-scale) (it is the one selected).
+> - [measure-rating](#measure-rating): Rate the measure's specification, and its recorded runs where they exist, on the measurement-quality scale; fix what the reasons name before measuring with it. Alongside the three areas, record the measure's coverage: the reachable data (cases, sources, outcomes, public results) and the share used, and the perspectives considered and those named as missing that would judge differently. Chosen now: [measurement-quality scale](#measure-ratingmeasurement-quality-scale) (it is the one selected).
 > - [rating-scales](#rating-scales): Write each scale with its construct, object, domain, the fewest levels that separate decisions, a phrase and meaning per level and per area; check its form in code and rate it on rating quality. Chosen now: [rating_scale.py form check and rating-quality](#rating-scalesdefined-levels-and-rating-quality) (it is the one selected).
 > - [metric-application](#metric-application): An application names the measure it applies and gives only what differs; the library merges them and reports an area left on the measure's own words. Chosen now: [Scale adaptation in rating_scale.py](#metric-applicationscale-adaptation) (it is the one selected).
 > - [content-representation](#content-representation): One measure whose medium and audience are parameters; applications for words (writing) are shared by specifications, sites and posts. Whether a medium needs a measure of its own is the open strategic choice: see the implementations. Chosen now: [One measure, medium as a parameter](#content-representationone-measure-medium-parameter) (it is the one selected).
 > - [likelihood-calibration](#likelihood-calibration): Record outcomes beside results; map levels or scores to probabilities by calibration against those outcomes (falling back to a stated prior when outcomes are few); report each result with an interval; recalibrate when calibration error grows. Chosen now: [Stated prior, updated on evidence](#likelihood-calibrationprior-and-update) (it is the one selected).
+> - [contextual-knowledge](#contextual-knowledge): Add a context to each knowledge row; when two rows conflict, compare their contexts before their sources; carry the context into any metric case or rating that uses the row. Chosen now: [A context column in knowledge.csv](#contextual-knowledgecontext-field) (it is the one selected).
 
 ### measure-rating
 
-<!-- esoi-base: name=363f2efc description=24267ce9 purpose=260b2d2b approach=e8e52c75 out_of_scope=3d5ee508 measures_of_success=0b8e3e14 milestones=2ad96221 parameters=70600a5f inputs=146411ec outputs=5f6c5601 application_question=1f36b7eb problem_ids=1ae7bee7 ideal_ids=b7b0a040 metric_ids=15b06dda interface_name=cde9a222 implementations=f9ee98a9 selected=678d10ef parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
+<!-- esoi-base: name=363f2efc description=24267ce9 purpose=260b2d2b approach=cac26836 out_of_scope=3d5ee508 measures_of_success=0b8e3e14 milestones=2ad96221 knowledge=4249a5ce parameters=70600a5f inputs=146411ec outputs=5f6c5601 application_question=1f36b7eb problem_ids=265c1877 ideal_ids=ae9eb81c metric_ids=15b06dda interface_name=cde9a222 implementations=328e7b98 selected=678d10ef parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
 
 > Chosen now: [measurement-quality scale](#measure-ratingmeasurement-quality-scale) (it is the one selected).
 
@@ -294,7 +401,7 @@
 
 **Purpose**: Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
-**Approach**: Rate the measure's specification, and its recorded runs where they exist, on the measurement-quality scale; fix what the reasons name before measuring with it.
+**Approach**: Rate the measure's specification, and its recorded runs where they exist, on the measurement-quality scale; fix what the reasons name before measuring with it. Alongside the three areas, record the measure's coverage: the reachable data (cases, sources, outcomes, public results) and the share used, and the perspectives considered and those named as missing that would judge differently.
 
 **Out of scope**: Ranking the implementations the measure is for; that is the measure's own job.
 
@@ -303,6 +410,9 @@
 **Milestones**:
 1. Every measure of this intent passes (Sound in all three areas).
 2. Metric fit is rated on five levels and becomes an application of this one.
+
+**Knowledge**:
+- ESOI's specification structure carries Joshua's epistemology (objectivity relative and contextual; as much data as reasonably possible; quantitative comparison of alternatives; alternative perspectives) through the intent as context, knowledge and cascades, the solution and implementation split with one metric, and perspectives as implementations; three gaps were found and specified: knowledge context, data coverage, perspectives considered. *(assumption; Joshua, 2026-12-15: "Explain how my epistemology is applied to the ESOI spec structure", then "Specify all three" for the gaps.)* <!-- k-measurement-quality-9 -->
 
 **Parameters**: The measure, what it is meant to measure, and who rates.
 
@@ -315,10 +425,13 @@
 **Problem ids**:
 - [prob-role-left-out](#prob-role-left-out) (Role left out of the metric)
 - [prob-measure-quality-unjudged](#prob-measure-quality-unjudged) (Measures not judged as measures)
+- [prob-data-coverage-unchecked](#prob-data-coverage-unchecked) (Data coverage unchecked)
+- [prob-perspectives-unrecorded](#prob-perspectives-unrecorded) (Perspectives unrecorded)
 
 **Ideal ids**:
 - [ideal-checkable-levels](#ideal-checkable-levels) (Checkable levels)
 - [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
+- [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
 
 **Metric ids**:
 - [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
@@ -328,6 +441,7 @@
 **Implementations**:
 - [measurement-quality-scale](#measure-ratingmeasurement-quality-scale) (measurement-quality scale)
 - [metric-fit](#measure-ratingmetric-fit) (metric-fit scale)
+- [coverage-record](#measure-ratingcoverage-record) (Coverage record beside each rating)
 
 **Selected**: [measurement-quality-scale](#measure-ratingmeasurement-quality-scale) (measurement-quality scale)
 
@@ -338,7 +452,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Knowledge**: text` to fill one): Knowledge, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
+> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
 
 ### rating-scales
 
@@ -577,6 +691,65 @@
 
 > Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
 
+### contextual-knowledge
+
+<!-- esoi-base: name=d6e7abe0 description=90622aa0 purpose=aa7c195b approach=45c7d62f out_of_scope=1db87ea3 measures_of_success=52b9eb33 milestones=70858ead knowledge=4249a5ce parameters=53c795f9 inputs=d4a2a000 outputs=be2bea32 application_question=1fd9e232 problem_ids=af20471b ideal_ids=7260319a metric_ids=15b06dda interface_name=e0f89587 implementations=da717c0c selected=da717c0c parent_problem_ids=97efeebd authoritative_metric_id=15b06dda -->
+
+> Chosen now: [A context column in knowledge.csv](#contextual-knowledgecontext-field) (it is the one selected).
+
+**Name**: Contextual knowledge
+
+**Description**: Every knowledge row states the perspective and context in which its claim holds (whose view, which population, conditions or time), so conflicting rows are weighed by context and a claim is applied only where it holds.
+
+**Purpose**: Hold each piece of knowledge in the context it was seen from, so objectivity stays relative and contextual.
+
+**Approach**: Add a context to each knowledge row; when two rows conflict, compare their contexts before their sources; carry the context into any metric case or rating that uses the row.
+
+**Out of scope**: Deciding which context is right; contexts are compared by the solution's metric.
+
+**Measures of success**: Share of knowledge rows with a stated context; conflicts resolved by context rather than discarded.
+
+**Milestones**:
+1. The template's Knowledge gains a context prompt (Joshua's wording in SKILL.md).
+2. The knowledge reader carries the field and the check reports rows without it as advisory.
+
+**Knowledge**:
+- ESOI's specification structure carries Joshua's epistemology (objectivity relative and contextual; as much data as reasonably possible; quantitative comparison of alternatives; alternative perspectives) through the intent as context, knowledge and cascades, the solution and implementation split with one metric, and perspectives as implementations; three gaps were found and specified: knowledge context, data coverage, perspectives considered. *(assumption; Joshua, 2026-12-15: "Explain how my epistemology is applied to the ESOI spec structure", then "Specify all three" for the gaps.)* <!-- k-measurement-quality-9 -->
+
+**Parameters**: The knowledge row and its context.
+
+**Inputs**: A claim, its kind, its source.
+
+**Outputs**: The row with its context.
+
+**Application question**: From whose perspective, and in what context, does this hold?
+
+**Problem ids**:
+- [prob-knowledge-context-unstated](#prob-knowledge-context-unstated) (Knowledge without its context)
+- [prob-perspectives-unrecorded](#prob-perspectives-unrecorded) (Perspectives unrecorded)
+
+**Ideal ids**:
+- [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
+
+**Metric ids**:
+- [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
+
+**Interface name**: knowledge
+
+**Implementations**:
+- [context-field](#contextual-knowledgecontext-field) (A context column in knowledge.csv)
+
+**Selected**: [context-field](#contextual-knowledgecontext-field) (A context column in knowledge.csv)
+
+**Parent problem ids**:
+- [prob-measurements-untrusted](../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
+
+**Authoritative metric id**: [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
+
 ## Implementations
 
 ### measure-rating:measurement-quality-scale
@@ -735,11 +908,43 @@
 
 > Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
+### measure-rating:coverage-record
+
+<!-- esoi-base: solution_id=4cab97d8 name=f31fd14f description=fa2b56b1 advantages=3f1acf72 disadvantages=0ab7b5ed -->
+
+**Solution id**: [measure-rating](#measure-rating) (Measure rating)
+
+**Name**: Coverage record beside each rating
+
+**Description**: With each measure rating, a short record: reachable data listed with the share used, and perspectives considered and named as missing. Not yet built.
+
+**Advantages**: Makes the first two epistemological values checkable for any measure.
+
+**Disadvantages**: Listing what is reachable is itself a judgement; the record can be gamed by listing little.
+
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+
+### contextual-knowledge:context-field
+
+<!-- esoi-base: solution_id=0e0a0a4e name=97190db0 description=7595a18c advantages=63ff8daf disadvantages=69365624 -->
+
+**Solution id**: [contextual-knowledge](#contextual-knowledge) (Contextual knowledge)
+
+**Name**: A context column in knowledge.csv
+
+**Description**: A `context` column read by the knowledge reader and shown in generated pages; advisory finding for rows without it. Waits for the template prompt in SKILL.md. Selected because: the only implementation.
+
+**Advantages**: One field, read everywhere knowledge is read.
+
+**Disadvantages**: Adds a field to every knowledge row; old rows start without it.
+
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent, Uses solution ids.
+
 ## Metrics
 
 ### metric-measurement-quality
 
-<!-- esoi-base: name=4f5ab429 purpose=105142d0 record=1cc3cdd7 limitations=5a6de4c1 cascading_conditionals=275d6f14 solution_ids=c5eb3681 parent_metric_ids=2d3a7ac8 -->
+<!-- esoi-base: name=4f5ab429 purpose=105142d0 record=1cc3cdd7 limitations=5a6de4c1 cascading_conditionals=275d6f14 solution_ids=3480d7af parent_metric_ids=2d3a7ac8 -->
 
 **Name**: Measurement quality
 
@@ -756,6 +961,7 @@
 **Solution ids**:
 - [measure-rating](#measure-rating) (Measure rating)
 - [content-representation](#content-representation) (Content representation)
+- [contextual-knowledge](#contextual-knowledge) (Contextual knowledge)
 
 **Parent metric ids**:
 - [metric-owner-representation](../SPECS.md#metric-owner-representation) (Owner representation)
