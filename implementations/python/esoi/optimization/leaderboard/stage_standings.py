@@ -305,7 +305,7 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
     requirement = stages[latest].requirement
     if requirement.requires:   # an arm without the results another component asks for is not selectable (``lead_requirement.unmet``)
         found = {c: {impl: s.rows[latest] for impl, s in (others or {}).get(c, {}).items() if latest in s.rows} for c in requirement.required_components}
-        blocked = {impl: why for impl in sorted(at_latest) if (why := lead_requirement.unmet(requirement, impl, found))}
+        blocked = {impl: why for impl in sorted(at_latest) if (why := lead_requirement.unmet(requirement, impl, found, requirement.alpha))}
         notes += [f"{impl} is not selectable at {stages[latest].name}: {why}" for impl, why in blocked.items()]
         counting = {impl: s for impl, s in counting.items() if impl not in blocked}
         selectable = {impl: s for impl, s in selectable.items() if impl not in blocked}

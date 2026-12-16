@@ -211,3 +211,61 @@ def test_decide_blocks_a_child_arm_whose_parent_run_is_missing_or_below_the_floo
     other = stage_standings.standings(stages, parent, TODAY, fresh)
     found = stage_standings.decide(stages, standing, None, "", None, {"end_to_end": other})
     assert found.winner == "good" and any("bad is not selectable" in n and "below the floor" in n for n in found.notes)
+
+
+# requires=<component>:peer: held to the best arm of the component, never to a target nobody has reached
+
+def test_peer_is_read_and_a_floor_that_is_neither_a_number_nor_peer_is_wrong():
+    assert stage("requires=end_to_end:peer:2")[0].requirement.requires == (("end_to_end", "peer", 2),)
+    assert stage("requires=end_to_end@route_arm:peer")[0].requirement.requires == (("end_to_end@route_arm", "peer", 1),)
+    assert any("requires `e:best`" in e for e in cascade_stages.parse("whole [sample=full | requires=e:best]")[1])
+
+
+def test_an_arm_not_significantly_lower_than_the_best_is_selectable():
+    req = stage("requires=end_to_end:peer")[0].requirement
+    run = {"a": result("a", 9, 10), "b": result("b", 7, 10), "c": result("c", 10, 10)}   # 7/10 vs 10/10: Fisher p = 0.2105
+    assert lead_requirement.unmet(req, "a", {"end_to_end": run}) == ""
+    assert lead_requirement.unmet(req, "b", {"end_to_end": run}) == ""
+    assert lead_requirement.unmet(req, "c", {"end_to_end": run}) == ""
+
+
+def test_an_arm_significantly_lower_than_the_best_is_blocked_with_both_rates_and_p():
+    req = stage("requires=end_to_end:peer")[0].requirement
+    run = {"examples_classifier": result("examples_classifier", 90, 100), "weak": result("weak", 62, 100)}
+    why = lead_requirement.unmet(req, "weak", {"end_to_end": run})
+    assert why.startswith("end_to_end pass rate 0.62 is significantly below examples_classifier's 0.90 (Fisher p=")
+    assert lead_requirement.unmet(req, "examples_classifier", {"end_to_end": run}) == ""
+    assert lead_requirement.unmet(req, "missing", {"end_to_end": run}) == "no counting end_to_end result"
+
+
+def test_peer_with_a_variant_key_compares_the_arms_of_that_key():
+    req = stage("requires=end_to_end@route_arm:peer")[0].requirement
+    run = {"q@route_arm=good": result("q@route_arm=good", 90, 100), "q@route_arm=bad": result("q@route_arm=bad", 50, 100), "q": result("q", 100, 100)}
+    assert lead_requirement.unmet(req, "good", {"end_to_end": run}) == ""
+    assert "end_to_end pass rate 0.50 is significantly below good's 0.90" in lead_requirement.unmet(req, "bad", {"end_to_end": run})
+    assert lead_requirement.unmet(req, "none", {"end_to_end": run}) == "no counting end_to_end run with route_arm=none"
+
+
+def test_the_stage_alpha_is_used_when_declared():
+    run = {"a": result("a", 9, 10), "b": result("b", 3, 10)}   # Fisher p = 0.0198
+    default = stage("requires=end_to_end:peer")[0].requirement
+    strict = stage("lead=significant:0.01 | requires=end_to_end:peer")[0].requirement
+    assert default.alpha == 0.05 and strict.alpha == 0.01
+    assert "significantly below a's 0.90" in lead_requirement.unmet(default, "b", {"end_to_end": run}, default.alpha)
+    assert lead_requirement.unmet(strict, "b", {"end_to_end": run}, strict.alpha) == ""
+
+
+def test_a_single_arm_meets_peer():
+    req = stage("requires=end_to_end:peer")[0].requirement
+    assert lead_requirement.unmet(req, "a", {"end_to_end": {"a": result("a", 1, 10)}}) == ""
+
+
+def test_decide_keeps_a_child_arm_the_parent_did_not_do_measurably_worse_for_and_blocks_one_it_did():
+    stages = stage("requires=end_to_end@route_arm:peer")
+    rows = [result("good", 9, 10, cost="5"), result("near", 8, 10, cost="1"), result("bad", 10, 10, cost="1")]
+    standing = stage_standings.standings(stages, {r["impl"]: [r] for r in rows}, TODAY, fresh)
+    parent = {f"q@route_arm={n}": [result(f"q@route_arm={n}", p, 100)] for n, p in (("good", 90), ("near", 85), ("bad", 50))}
+    other = stage_standings.standings(stages, parent, TODAY, fresh)
+    found = stage_standings.decide(stages, standing, None, "", None, {"end_to_end": other})
+    assert found.winner == "good" and any("bad is not selectable" in n and "significantly below" in n for n in found.notes)
+    assert not any("near is not selectable" in n for n in found.notes)

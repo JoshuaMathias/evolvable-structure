@@ -22,8 +22,8 @@ the condition for moving on, joined by `` | ``::
   (``esoi.optimization.when_metrics_are_run.public_evidence.evidence_grading``). It claims no results row, is never the stage a choice rests on, needs no gate, and is satisfied for an
   implementation when evidence rows exist for it and grade at least C. It never replaces our own first-stage result.
 * ``requires``: ``<component>[:<floor>[:<runs>]]``, several joined by commas: at the stage the choice rests on an arm is selectable only with a
-  counting result of that component (another metric's cases, or this one's) with that many repeated runs and a pooled pass rate at or above the floor.
-  A requirement nobody has the runs for yet is skipped.
+  counting result of that component (another metric's cases, or this one's) with that many repeated runs and a pooled pass rate at or above the floor, or with the floor ``peer`` one not significantly lower than the best arm's (a Fisher test at the stage's
+  ``lead=significant`` alpha, else 0.05). A requirement nobody has the runs for yet is skipped.
 * ``lead``, ``lead-on``, ``tie-break``: what lead a challenger needs over the selected arm at this stage (``any`` by default, ``margin:<x>``,
   ``significant:<alpha>``), for the whole metric or for a named part, and how arms whose lead is not shown are told apart (``esoi.optimization.leaderboard.lead_requirement``).
   The stage the choice rests on (the latest run) decides which requirement applies.
