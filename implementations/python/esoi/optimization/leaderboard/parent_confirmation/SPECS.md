@@ -8,7 +8,7 @@
 
 ### parent-confirmation
 
-<!-- esoi-base: name=187d20b6 description=650d04f1 purpose=d94fedc8 approach=0e550ada out_of_scope=a7933141 measures_of_success=a29844a6 milestones=6511a11c limitations=8fcbb7a3 knowledge=0f1d8c7f parameters=cba75ea8 inputs=f30001db outputs=bf1e62d8 application_question=5d9d8fdc problem_ids=9d6cdbbe ideal_ids=92916a86 metric_ids=d92db3c1 interface_name=b62dfae7 implementations=32560a65 selected=32560a65 authoritative_metric_id=d92db3c1 delegates_to=6a86dd61 -->
+<!-- esoi-base: name=187d20b6 description=650d04f1 purpose=d94fedc8 approach=0e550ada out_of_scope=a7933141 measures_of_success=a29844a6 milestones=c9b3aa65 limitations=8fcbb7a3 knowledge=0f1d8c7f parameters=cba75ea8 inputs=f30001db outputs=bf1e62d8 application_question=5d9d8fdc problem_ids=9d6cdbbe ideal_ids=92916a86 metric_ids=d92db3c1 interface_name=b62dfae7 implementations=32560a65 selected=32560a65 authoritative_metric_id=d92db3c1 delegates_to=6a86dd61 milestones_sentence=4973f38e -->
 
 > Chosen now: [A stage that requires the parent at the peer floor](#parent-confirmationpeer-floor) (it is the one selected).
 
@@ -24,7 +24,11 @@
 
 **Measures of success**: Selections that hold at the parent's metric, and how often the part's own measure and the parent rank the leaders differently.
 
-**Milestones**: 1. The peer floor holds an arm to the best arm by a Fisher test (lead_requirement.below_peer); the parent result is taken as the part's result for the leaders.
+**Milestones**:
+- peer-floor-holds-an-arm [met=2026-12-15]
+  - **Sentence**: The peer floor holds an arm to the best arm by a Fisher test (lead_requirement.below_peer).
+- parent-result-for-leaders
+  - **Sentence**: The parent result is taken as the part's result for the leaders.
 
 **Limitations**: The parent result costs far more than the part's own, so it runs only for the leaders.
 
@@ -70,13 +74,13 @@
 
 ### parent-confirmation:peer-floor
 
-<!-- esoi-base: solution_id=9b0c4cba name=6dac24d2 description=9da63663 advantages=952375ed disadvantages=f9447b3c artifacts=e6ca77d1 -->
+<!-- esoi-base: solution_id=9b0c4cba name=6dac24d2 description=712d425e advantages=952375ed disadvantages=f9447b3c artifacts=e6ca77d1 -->
 
 **Solution id**: [parent-confirmation](#parent-confirmation) (Parent confirmation)
 
 **Name**: A stage that requires the parent at the peer floor
 
-**Description**: A stage of the part's cascade names the parent's component with the key that puts the part's implementation in place, as `requires=<component>@<key>:peer`. An arm meets it unless its pooled pass rate on the parent is lower than that of the best arm and a two-sided exact Fisher test calls the difference significant. It does not yet take the parent result as the part's result for the leaders.
+**Description**: Holds an arm to the best arm on the parent's metric: an arm meets the stage unless its pooled pass rate on the parent is lower than that of the best arm and a two-sided exact Fisher test calls the difference significant. A stage of the part's cascade names the parent's component with the key that puts the part's implementation in place, as `requires=<component>@<key>:peer`. It does not yet take the parent result as the part's result for the leaders.
 
 **Advantages**: Built on the cascade's existing stages, so a part's gain that measurably costs the whole keeps an implementation from being selected, and it needs no new run command.
 

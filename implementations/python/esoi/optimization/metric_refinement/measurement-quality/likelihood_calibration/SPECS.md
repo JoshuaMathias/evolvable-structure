@@ -71,13 +71,13 @@
 
 ### ideal-calibrated-likelihood
 
-<!-- esoi-base: name=9a079939 principle=a394a46d state_description=5e37b411 hints_of_measurement=142efb09 problem_ids=511123ad solution_ids=4416fc9c parent_ideal_ids=bb0687e8 -->
+<!-- esoi-base: name=9a079939 principle=a394a46d state_description=46237781 hints_of_measurement=142efb09 problem_ids=511123ad solution_ids=4416fc9c parent_ideal_ids=bb0687e8 -->
 
 **Name**: Calibrated likelihood
 
 **Principle**: A metric's result is a probability in the statistical sense: of the solutions given a result of 0.75, about three in four fulfill their role, and every result carries its uncertainty.
 
-**State description**: An owner reads a result with its interval, knows how much evidence stands behind it, and can compare and combine results from different metrics because each means the same chance; results that drift from observed outcomes are recalibrated.
+**State description**: An owner reads a result such as 0.75 beside its interval and takes it as a plain chance: about three in four such solutions do their job. The evidence behind each result is visible, results from different metrics sit side by side and combine because each means the same chance, and a result that drifts from what happened is recalibrated before it misleads.
 
 **Hints of measurement**: Calibration error (Brier score, reliability diagram) of results against recorded outcomes; interval coverage; share of results shown with their uncertainty.
 
@@ -96,7 +96,7 @@
 > **Solutions of this intent at a glance** (generated)
 >
 > - [likelihood-calibration](#likelihood-calibration): Record outcomes beside results; map levels or scores to probabilities by calibration against those outcomes (falling back to a stated prior when outcomes are few); report each result with an interval; recalibrate when calibration error grows. Chosen now: [Stated prior, updated on evidence](#likelihood-calibrationprior-and-update) (it is the one selected).
-> - [measure-likelihood-calibration](#measure-likelihood-calibration): See the metric's record and cascading conditionals. No implementation is selected yet.
+> - [measure-likelihood-calibration](#measure-likelihood-calibration): Record outcomes beside results, then report each result's Brier score, calibration error and interval. No implementation is selected yet.
 > - [outcome-observation](#outcome-observation): Link each result to the person's next actions on it within a window the metric names, and classify each as kept, edited (the share of the result removed or replaced, and the amount added, in the unit the metric names), undone or asked again. No implementation is selected yet.
 
 ### likelihood-calibration
@@ -162,17 +162,17 @@
 
 ### measure-likelihood-calibration
 
-<!-- esoi-base: name=49c580ed description=871f9bb0 purpose=225d3823 approach=256dd452 measures_of_success=eded7548 milestones=627dbffa limitations=e8950b9b application_question=679ae84d milestones_sentence=9f5d9aca -->
+<!-- esoi-base: name=49c580ed description=a276e4eb purpose=225d3823 approach=1be7ea91 measures_of_success=eded7548 milestones=627dbffa limitations=e8950b9b application_question=679ae84d milestones_sentence=9f5d9aca -->
 
 > No implementation is selected yet.
 
 **Name**: Likelihood calibration
 
-**Description**: Carries out metric-likelihood-calibration for likelihood-calibration.
+**Description**: Scores a metric's results against what later happened, so an owner can tell whether a result of 0.75 really is a three in four chance.
 
 **Purpose**: Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
 
-**Approach**: See the metric's record and cascading conditionals.
+**Approach**: Record outcomes beside results, then report each result's Brier score, calibration error and interval.
 
 **Measures of success**: metric-likelihood-calibration is recorded for every implementation of likelihood-calibration.
 
@@ -190,13 +190,13 @@
 
 ### outcome-observation
 
-<!-- esoi-base: name=13e82387 description=087fc6b3 purpose=52526727 approach=c4b54f10 out_of_scope=464be17c measures_of_success=a35a6315 milestones=2c5b6c32 limitations=f07431fe knowledge=ec353d7d parameters=6b462366 inputs=b28be835 outputs=eb033416 application_question=e691eaf1 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=3fe819ba implementations=d14c45b5 authoritative_metric_id=3fe819ba delegates_to=85355e49 -->
+<!-- esoi-base: name=13e82387 description=ffd511f2 purpose=52526727 approach=c4b54f10 out_of_scope=464be17c measures_of_success=a35a6315 milestones=2c5b6c32 limitations=81fa7654 knowledge=ec353d7d parameters=6b462366 inputs=b28be835 outputs=eb033416 application_question=e691eaf1 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=3fe819ba implementations=d14c45b5 authoritative_metric_id=3fe819ba delegates_to=85355e49 -->
 
 > No implementation is selected yet.
 
 **Name**: Outcome observation
 
-**Description**: Records what a person actually did with a result (kept it, edited it, undid it, asked again), as the real-use ground truth a measure is tested against. Link each result to the person's next actions on it within a window the metric names, and classify each as kept, edited (the share of the result removed or replaced, and the amount added, in the unit the metric names), undone or asked again.
+**Description**: Gives every measure a ground truth from real use: what people kept, changed or undid of its results.
 
 **Purpose**: Records what a person actually did with a result (kept it, edited it, undid it, asked again), as the real-use ground truth a measure is tested against.
 
@@ -208,7 +208,7 @@
 
 **Milestones**: 1. A first implementation records outcomes beside the results of one metric, and likelihood calibration reads them.
 
-**Limitations**: A person who keeps a poor result for lack of time looks like a kept one; an action outside what is recorded is not seen; the metric's pass rule says which outcome classes count as the result having served the person.
+**Limitations**: A person who keeps a poor result for lack of time looks like a kept one; an action outside what is recorded is not seen.
 
 **Knowledge**:
 - The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] [context: the ESOI library, 2026-12-16] <!-- k-measurement-quality-12 -->
@@ -303,13 +303,14 @@
 
 ### metric-likelihood-calibration
 
-<!-- esoi-base: record=3b8c0bcf cascading_conditionals=a7cc3f8a solution_ids=85355e49 measuring_solution_ids=f918669e parent_metric_ids=15b06dda -->
+<!-- esoi-base: record=3b8c0bcf cascading_conditionals=a7cc3f8a solution_ids=85355e49 measuring_solution_ids=f918669e parent_metric_ids=15b06dda cascading_conditionals_instruction=839a6d17 -->
 
 **Record**: Per metric: Brier score and calibration error of its results against recorded outcomes, interval coverage, and the share of results reported with an interval; before outcomes exist, whether every level states its probability and basis.
 
 **Cascading conditionals**:
 - self-rating [kind=idea | scale=measurement-quality | tier=1 | by=either]
 - outcomes [real=yes | sample=full | tier=final | by=either]
+  - **Instruction**: Once outcomes are recorded beside the results, compute the Brier score and calibration error of the metric's results against them, the coverage of its intervals, and the share of results reported with an interval, and record these with the number of outcomes behind them.
 
 **Solution ids**:
 - [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)

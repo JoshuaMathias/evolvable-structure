@@ -34,7 +34,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
 | Likelihood calibration: Record outcomes beside results; map levels or scores to probabilities by calibration against those outcomes (falling back to a stated prior when outcomes are few); report each result with an interval; recalibrate when calibration error grows. | `likelihood-calibration` | no entry declared | Stated prior, updated on evidence (`prior-and-update`) | none yet |
-| Likelihood calibration: See the metric's record and cascading conditionals. | `measure-likelihood-calibration` | no entry declared | none selected | none yet |
+| Likelihood calibration: Record outcomes beside results, then report each result's Brier score, calibration error and interval. | `measure-likelihood-calibration` | no entry declared | none selected | none yet |
 | Outcome observation: Link each result to the person's next actions on it within a window the metric names, and classify each as kept, edited (the share of the result removed or replaced, and the amount added, in the unit the metric names), undone or asked again. | `outcome-observation` | no entry declared | none selected | none yet |
 
 ### Top implementations of Likelihood calibration
@@ -91,7 +91,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
 | Likelihood calibration: Record outcomes beside results; map levels or scores to probabilities by calibration against those outcomes (falling back to a stated prior when outcomes are few); report each result with an interval; recalibrate when calibration error grows. | `likelihood-calibration` | Stated prior, updated on evidence (`prior-and-update`) | none yet |
-| Likelihood calibration: See the metric's record and cascading conditionals. | `measure-likelihood-calibration` | none selected | none yet |
+| Likelihood calibration: Record outcomes beside results, then report each result's Brier score, calibration error and interval. | `measure-likelihood-calibration` | none selected | none yet |
 | Outcome observation: Link each result to the person's next actions on it within a window the metric names, and classify each as kept, edited (the share of the result removed or replaced, and the amount added, in the unit the metric names), undone or asked again. | `outcome-observation` | none selected | none yet |
 
 ### Implementations

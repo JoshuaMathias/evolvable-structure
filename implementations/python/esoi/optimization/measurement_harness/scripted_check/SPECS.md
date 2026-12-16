@@ -8,13 +8,13 @@
 
 ### scripted-check
 
-<!-- esoi-base: name=ccd2d2d9 description=eb66efd9 purpose=1fdd22e8 approach=005b04a9 out_of_scope=ffb40a3b measures_of_success=c5c45773 milestones=2f988f11 limitations=24d314d4 knowledge=b32781cc parameters=9d778647 inputs=2fdc8254 outputs=cc4d5d49 application_question=cc21e118 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=9e32f2d6 interface_name=954c798e implementations=5e475002 selected=5e475002 authoritative_metric_id=9e32f2d6 delegates_to=554efb0d -->
+<!-- esoi-base: name=ccd2d2d9 description=daa162a9 purpose=1fdd22e8 approach=005b04a9 out_of_scope=ffb40a3b measures_of_success=efe9cabf milestones=2f988f11 limitations=24d314d4 knowledge=b32781cc parameters=9d778647 inputs=2fdc8254 outputs=cc4d5d49 application_question=cc21e118 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=9e32f2d6 interface_name=954c798e implementations=5e475002 selected=5e475002 authoritative_metric_id=9e32f2d6 delegates_to=554efb0d -->
 
 > Chosen now: [Case expectations in expect.py](#scripted-checkexpect-checks) (it is the one selected).
 
 **Name**: Scripted check
 
-**Description**: Decides, for each situation, whether what is run (a component, the workspace an agent finished, or the built world after a request has run) keeps its written promise (a contract, or a task's proof). Write one script per promise and situation, run it with no model where the implementation can neither read nor change it, and check the outcome against the promise.
+**Description**: Gives a cheap verdict, the same each time it is run, on whether what is run keeps its promise, with no model's judgement involved.
 
 **Purpose**: Decides, for each situation, whether what is run (a component, the workspace an agent finished, or the built world after a request has run) keeps its written promise (a contract, or a task's proof).
 
@@ -22,7 +22,7 @@
 
 **Out of scope**: A promise no script can prove, which a judge reads instead; and what the results are combined into, which Real measurement does.
 
-**Measures of success**: The share of the situations that would break whoever relies on a promise that have a script, and scripts whose repeated runs agree.
+**Measures of success**: Share of promises with a script that would catch their breaking, and share of scripts whose repeated runs agree.
 
 **Milestones**:
 1. Clauses with no script are listed beside the scripts' results.

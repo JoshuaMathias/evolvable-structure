@@ -39,7 +39,7 @@
 
 ### measurement-harness
 
-<!-- esoi-base: name=56997757 description=5c1a7900 purpose=01a1af5b approach=13111b65 out_of_scope=0f0978bc measures_of_success=13eda415 milestones=986327d5 limitations=07d69009 knowledge=5493b786 tags=5c7bc81a parameters=b2ecc386 inputs=a2232676 outputs=0450b613 effects=2da00977 usage_notes=12d417c7 application_question=eb63bf9d problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 delegates_to=af8b6932 change_driver=fdf9ba08 ideal_ids_limitations=77793832 milestones_sentence=4a012f30 -->
+<!-- esoi-base: name=56997757 description=5c1a7900 purpose=01a1af5b approach=13111b65 out_of_scope=0f0978bc measures_of_success=13eda415 milestones=986327d5 limitations=07d69009 knowledge=5493b786 tags=5c7bc81a parameters=e6300ce2 inputs=a2232676 outputs=0450b613 effects=2da00977 usage_notes=34c0be76 application_question=eb63bf9d problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 delegates_to=af8b6932 change_driver=fdf9ba08 ideal_ids_limitations=77793832 milestones_sentence=4a012f30 -->
 
 > Chosen now: [Cases kept beside the implementation](#measurement-harnesscomponent-harness) (it is the one selected and the metric determines it best, 29 of 29 cases).
 
@@ -84,7 +84,14 @@
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters**: The solution's cases, the implementation, a sample of the cases or named cases, a limit on calls to a model, and whether the result is kept; the kinds of case and their real-use shares (a kind that is rare but costly when failed is drawn more often than it occurs and weighted back to its share); the pass rule for one case, given by the methods that run and read it; gates, conditions whose breach fails the case and takes the implementation out of selection (if every implementation is out, the one with the lowest share of breaching cases is used, on a tie the current one if it is among the lowest, else the first proposed, and its breaches are reported as the first work to do); held-out cases, set aside before any implementation is tuned and not shown to whoever tunes it (when the result on them is lower than on the rest by more than the interval, the held-out result is used); and repeats per case for an implementation whose outcome varies.
+**Parameters**:
+- Cases: the solution's cases, a sample of them or named cases, and the kinds of case with their real-use shares (a kind that is rare but costly when failed is drawn more often than it occurs and weighted back to its share).
+- Pass rule: what makes one case pass, given by the methods that run and read it.
+- Gates: conditions whose breach fails the case and takes the implementation out of selection.
+- Held-out cases: set aside before any implementation is tuned and not shown to whoever tunes it; when the result on them is lower than on the rest by more than the interval, the held-out result is used.
+- Repeats: per case, for an implementation whose outcome varies.
+- Spend limit: a limit on calls to a model.
+- Also the implementation, and whether the result is kept.
 
 **Inputs**: The cases and scorer of a solution's metric, the implementation as it is used, and any service the cases need, and each case's pass or fail for one implementation, from the methods that run and read it.
 
@@ -92,7 +99,7 @@
 
 **Effects**: A run that calls a model spends within its limit; a run declared offline is refused any call to a model or connection to a network. Keeping a result adds it to the project's results.
 
-**Usage notes**: `esoi run COMPONENT --impl NAME` measures and stops at the first failure; `--failed` measures only the cases that last failed; `--sample N` measures a small part first; `--record`, on committed code, keeps the result.
+**Usage notes**: `esoi run COMPONENT --impl NAME` measures and stops at the first failure; `--failed` measures only the cases that last failed; `--sample N` measures a small part first; `--record`, on committed code, keeps the result. If every implementation is out by a gate, the one with the lowest share of breaching cases is used (on a tie, the current one if it is among the lowest, else the first proposed), and its breaches are reported as the first work to do.
 
 **Application question**: Which kinds of case does your solution meet and how often, what makes one case pass, and how much may a run spend on calling a model?
 

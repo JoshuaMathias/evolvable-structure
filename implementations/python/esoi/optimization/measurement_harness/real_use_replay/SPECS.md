@@ -8,13 +8,13 @@
 
 ### real-use-replay
 
-<!-- esoi-base: name=20652c04 description=e66c18ba purpose=a264d05f approach=314eab41 out_of_scope=11e902c0 measures_of_success=ab02ee3c milestones=eedd134b limitations=95a2a54c knowledge=3c6c9ec4 parameters=60115f2e inputs=5f0984a5 outputs=1ff43a62 application_question=9d77e8bf problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=05fa6094 implementations=26314b00 authoritative_metric_id=05fa6094 delegates_to=e3b121c9 -->
+<!-- esoi-base: name=20652c04 description=f7b34316 purpose=a264d05f approach=314eab41 out_of_scope=11e902c0 measures_of_success=ab02ee3c milestones=eedd134b limitations=95a2a54c knowledge=3c6c9ec4 parameters=60115f2e inputs=5f0984a5 outputs=1ff43a62 application_question=9d77e8bf problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=05fa6094 implementations=26314b00 authoritative_metric_id=05fa6094 delegates_to=e3b121c9 -->
 
 > No implementation is selected yet.
 
 **Name**: Real-use replay
 
-**Description**: Judges a system's handling of what people really asked, request by request, without moving their words outside the deployment that holds them. Replay recorded real requests, tagged by a reader with what each needed, through the implementation inside the deployment, have a reader the deployment's privacy terms allow (a person, or a pinned model with second reading on a sample) read each result against its tag, and keep only ids, tags and verdicts outside the deployment.
+**Description**: Turns real requests into test cases without their words leaving the deployment that holds them.
 
 **Purpose**: Judges a system's handling of what people really asked, request by request, without moving their words outside the deployment that holds them.
 

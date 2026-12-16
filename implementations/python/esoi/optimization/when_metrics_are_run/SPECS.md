@@ -64,13 +64,13 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=a84a5bd7 description=fc01a3c1 purpose=7c8e34ed approach=ca35ddc2 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=14cbcd53 limitations=b29ff999 knowledge=06867d9e tags=5c7bc81a parameters=5c9f4de5 inputs=5430c3dd outputs=b1929668 effects=59095d96 usage_notes=9bce9457 application_question=aea26e43 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=40ebdb01 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 milestones_sentence=f3949083 -->
+<!-- esoi-base: name=a84a5bd7 description=a1da89ba purpose=7c8e34ed approach=ca35ddc2 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=14cbcd53 limitations=b29ff999 knowledge=06867d9e tags=5c7bc81a parameters=86bf02b8 inputs=d11472c1 outputs=b1929668 effects=59095d96 usage_notes=9bce9457 application_question=aea26e43 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=40ebdb01 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 milestones_sentence=f3949083 -->
 
 > Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
 
 **Name**: Measurement policy
 
-**Description**: A measurement is worth making only where what may be learned from it is worth more than it costs, so whether and when each metric is run is itself decided with care. Known improvements are made before a metric is run, and a single failure is improved and measured again by itself before the whole is measured. A measurement that cannot change a decision is declined: one whose outcome is already known, one of an implementation that cannot surpass a result already kept, or one that others have measured well enough. A result that no longer describes what it measured informs whoever decides, and by itself calls for nothing. A measurement that spends money has a limit set beforehand and the approval its cost warrants.
+**Description**: Measurement is made only where what may be learned is worth more than it costs, so a measurement that cannot change a decision is declined: one whose outcome is already known, one of an implementation that cannot surpass a result already kept, or one that others have measured well enough. A single failure is improved and measured again by itself before the whole is measured. A result that no longer describes what it measured informs whoever decides, and by itself calls for nothing. A measurement that spends money needs the approval its cost warrants.
 
 **Purpose**: Spend measurement only where what it teaches is worth its cost.
 
@@ -103,9 +103,9 @@
 
 **Tags**: [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters**: For each metric: its tiers, what makes its results expire, a limit on what one run may spend, and who approves spending. For the project: a written policy of when metrics are run; and for sequential stopping, the spend bound for one run.
+**Parameters**: For each metric: its tiers, what makes its results expire, a limit on what one run may spend, and who approves spending. For the project: a written policy of when metrics are run; and for sequential stopping, the spend bound for one run, with results and the disagreement rate carrying intervals valid at every look (an interval that keeps its 95 percent however often it is checked).
 
-**Inputs**: The implementation and cases as they are now, the results and runs already kept, and what others have measured; and, for sequential stopping, the running results and their intervals valid at every look (an interval that keeps its 95 percent however often it is checked), and the running disagreement rate and its interval valid at every look, where anything is read twice.
+**Inputs**: The implementation and cases as they are now, the results and runs already kept, and what others have measured; for sequential stopping, also the running results and, where anything is read twice, the running disagreement rate.
 
 **Outputs**: For a proposed run: whether it may proceed, and the reason where it is declined. For results already kept: which no longer describe their implementation, and which of those are worth renewing. Sequential stopping adds whether to continue, the reason it stopped (separated, or spend bound reached), and whether the selection is significant or a best guess.
 

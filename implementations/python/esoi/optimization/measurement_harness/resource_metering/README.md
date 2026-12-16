@@ -26,7 +26,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Call meter and run cost | `resource-metering:call-meter-and-run-cost` | CallMeter counts the model calls, tokens and source reads of a run and replays calls from a cassette; run_cost gives the dollar cost to record, from what the provider reported or else tokens times the configured price, and never a zero that reads as free when the cost is unknown. | [`interface.py`](interface.py) | selected |
+| Call meter and run cost | `resource-metering:call-meter-and-run-cost` | CallMeter counts the model calls, tokens and source reads of a run and replays calls from a cassette (recorded model answers replayed, so a run makes no paid call); run_cost gives the dollar cost to record, from what the provider reported or else tokens times the configured price, and never a zero that reads as free when the cost is unknown. | [`interface.py`](interface.py) | selected |
 
 ## Metrics
 

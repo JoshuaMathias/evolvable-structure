@@ -12,7 +12,7 @@
 
 ### measurement-quality
 
-<!-- esoi-base: name=4f5ab429 vision_statement=885e25cf implements=a6517f66 opportunities=f67bb484 background=db6c9c9c owner=e6545957 description=505de1ed solution_coherence=c2582b5d -->
+<!-- esoi-base: name=4f5ab429 vision_statement=885e25cf implements=a6517f66 opportunities=f67bb484 background=db6c9c9c owner=e6545957 description=505de1ed solution_coherence=f43ee4a2 -->
 
 **Name**: Measurement quality
 
@@ -28,7 +28,7 @@
 
 **Description**: The root intent for metrics: each metric is a solution here, separate from the intent of the solution it serves, refined until its result reflects how likely that solution fulfills its role toward its intent's ideals, and reused through its parameters.
 
-**Solution coherence**: Measure rating holds every measure to the vision: does its result reflect how likely the measured solution fulfills its role toward its intent's ideals, repeatably and at a cost that buys a distinction; it is the intent's authoritative metric. Measure rating's result becomes a probability in the statistical sense, with its uncertainty and base rate, so results mean the same chance across metrics; the sub-intent Calibrated likelihood refines how. Rating scales make each rated level a stated degree of that likelihood a rater can check. Metric application lets one measure serve every intent where a solution plays the same role, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way: how likely a piece of content fulfills its role of conveying its owner's meaning to its audience. Whether a measure splits (per medium, per problem) is decided only when a role shows a different definition of best. Measure rating counts how far a rating repeats by asking Second reading whether another reader agrees. Rating scales check that two raters reach the same level through Second reading.
+**Solution coherence**: Measure rating holds every measure to the vision, and is the intent's authoritative metric; Measure rating makes its result a probability in the statistical sense, with its uncertainty, through the sub-intent Calibrated likelihood. Measure rating rates a measure on levels that Rating scales make a stated degree of that likelihood a rater can check. Rating scales check that two raters reach the same level through Second reading. Measure rating counts how far a rating repeats by asking Second reading whether another reader agrees. Rating scales let one measure serve every intent where a solution plays the same role by calling Metric application, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way. Whether a measure splits is decided only when a role shows a different definition of best.
 
 > Not filled in (add a line such as `**Advantages**: text` to fill one): Advantages, Disadvantages, Artifacts, Uses solution ids, Solution diagram.
 
@@ -121,7 +121,7 @@
 
 ### prob-measure-quality-unjudged
 
-<!-- esoi-base: name=66797670 description=fa2464a8 who_has_it=c8806e83 significance=6e86c2a0 impediment=d6178903 workarounds=de4e5e12 solution_ids=817d94b2 ideal_ids=b7b0a040 parent_problem_ids=afa12281 -->
+<!-- esoi-base: name=66797670 description=fa2464a8 who_has_it=c8806e83 significance=6e86c2a0 impediment=d6178903 constraints=f1760947 workarounds=14f60f81 solution_ids=817d94b2 ideal_ids=b7b0a040 parent_problem_ids=afa12281 -->
 
 **Name**: Measures not judged as measures
 
@@ -133,7 +133,9 @@
 
 **Impediment**: Judging a measure needs its own defined levels, and the judgement must stop somewhere.
 
-**Workarounds**: Metric fit rates whole metrics on four levels; scale form is checked in code.
+**Constraints**: Judging a measure needs levels defined for its own role. The judging must end at a check that needs no further rater, such as scale form checked in code.
+
+**Workarounds**: Metric fit rates whole metrics, on four levels where measurement quality has five; scale form is checked in code.
 
 **Solution ids**:
 - [measure-rating](#measure-rating) (Measure rating)
@@ -147,7 +149,7 @@
 **Parent problem ids**:
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### prob-knowledge-context-unstated
 
@@ -235,13 +237,13 @@
 
 ### ideal-role-reflected
 
-<!-- esoi-base: name=dfe09da1 principle=b3844f1e state_description=d62e1152 hints_of_measurement=3eb6f8a8 problem_ids=b85257e3 solution_ids=5d7e1bb5 parent_ideal_ids=a7e324b5 -->
+<!-- esoi-base: name=dfe09da1 principle=a0a89b7a state_description=d263eb05 hints_of_measurement=3eb6f8a8 problem_ids=b85257e3 solution_ids=5d7e1bb5 parent_ideal_ids=a7e324b5 -->
 
 **Name**: Role reflected
 
-**Principle**: Every metric's result is the likelihood that the solution measured fulfills its role to bring about its intent's ideals.
+**Principle**: What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
 
-**State description**: Reading a metric's result tells an owner how likely the solution is to do what the intent needs of it, for every ideal it serves; a higher result never comes without a higher likelihood.
+**State description**: An owner reading a metric's result knows how likely the solution is to do what the intent needs of it, for every ideal it serves, and acts on it without wondering what else it measures. A higher result never hides a lower chance, so no result needs a second look before it is believed.
 
 **Hints of measurement**: Validity on the measurement-quality scale; how often a metric's order matches the owner's direct judgement (owner representation).
 
@@ -286,13 +288,13 @@
 
 ### ideal-checkable-levels
 
-<!-- esoi-base: name=557d22be principle=91b93df0 state_description=89b5275e hints_of_measurement=9aec1d2f problem_ids=cab387bb solution_ids=60f22e06 parent_ideal_ids=bb0687e8 -->
+<!-- esoi-base: name=557d22be principle=91b93df0 state_description=974546d1 hints_of_measurement=9aec1d2f problem_ids=cab387bb solution_ids=60f22e06 parent_ideal_ids=bb0687e8 -->
 
 **Name**: Checkable levels
 
 **Principle**: Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
 
-**State description**: A rating can be disputed against the words of its level, and a disagreement between raters points to a level to rewrite.
+**State description**: An owner who disputes a rating finds the answer in the words of its level and settles it there, without arguing over what the level meant. When two raters differ, the difference points to the one level to rewrite.
 
 **Hints of measurement**: Agreement between raters on the same items; levels a rater asks about.
 
@@ -769,13 +771,13 @@
 
 ### measure-rating:measurement-quality-scale
 
-<!-- esoi-base: solution_id=4cab97d8 name=e4cf33a8 description=7e051e18 advantages=ce9b6163 disadvantages=b7afcc87 artifacts=d91f4e56 uses_solution_ids=9b7c4222 -->
+<!-- esoi-base: solution_id=4cab97d8 name=e4cf33a8 description=10a0a3e0 advantages=ce9b6163 disadvantages=b7afcc87 artifacts=d91f4e56 uses_solution_ids=9b7c4222 -->
 
 **Solution id**: [measure-rating](#measure-rating) (Measure rating)
 
 **Name**: measurement-quality scale
 
-**Description**: The named scale measurement-quality (validity 0.5, reliability 0.25, economy 0.25; five levels; pass and floor Sound), commit 1f5bdaa. Selected because: the only one with five defined levels in three areas.
+**Description**: The named scale measurement-quality (validity 0.5, reliability 0.25, economy 0.25; five levels; pass and floor Sound). Selected because: the only one with five defined levels in three areas.
 
 **Advantages**: Same five values as content and specification ratings, so levels read alike everywhere.
 
@@ -808,13 +810,13 @@
 
 ### rating-scales:defined-levels-and-rating-quality
 
-<!-- esoi-base: solution_id=732bf004 name=c815756f description=c58050ea advantages=c610fe94 disadvantages=44bce998 artifacts=af091c08 uses_solution_ids=0bbe7c96 -->
+<!-- esoi-base: solution_id=732bf004 name=c815756f description=e1ccd723 advantages=c610fe94 disadvantages=44bce998 artifacts=af091c08 uses_solution_ids=0bbe7c96 -->
 
 **Solution id**: [rating-scales](#rating-scales) (Rating scales)
 
 **Name**: rating_scale.py form check and rating-quality
 
-**Description**: The parser refuses undefined parts; problem() reports a missing area meaning; rating-quality applies measurement-quality to a scale; esoi.rate_scale records a rating. Selected because: the only implementation.
+**Description**: Checks a scale's form in code (the parser refuses an undefined part, and problem() reports a missing area meaning) and leaves judgement to rating-quality, which applies measurement-quality to the scale, so rating effort goes only to what code cannot check. Selected because: the only implementation.
 
 **Advantages**: Form is checked free; judgement is on defined levels.
 

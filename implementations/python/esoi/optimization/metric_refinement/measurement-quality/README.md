@@ -8,7 +8,7 @@ This sub-intent arises as the implementation `metric-refinement:metric-hierarchy
 
 ## How the solutions fit together
 
-Measure rating holds every measure to the vision: does its result reflect how likely the measured solution fulfills its role toward its intent's ideals, repeatably and at a cost that buys a distinction; it is the intent's authoritative metric. Measure rating's result becomes a probability in the statistical sense, with its uncertainty and base rate, so results mean the same chance across metrics; the sub-intent Calibrated likelihood refines how. Rating scales make each rated level a stated degree of that likelihood a rater can check. Metric application lets one measure serve every intent where a solution plays the same role, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way: how likely a piece of content fulfills its role of conveying its owner's meaning to its audience. Whether a measure splits (per medium, per problem) is decided only when a role shows a different definition of best. Measure rating counts how far a rating repeats by asking Second reading whether another reader agrees. Rating scales check that two raters reach the same level through Second reading.
+Measure rating holds every measure to the vision, and is the intent's authoritative metric; Measure rating makes its result a probability in the statistical sense, with its uncertainty, through the sub-intent Calibrated likelihood. Measure rating rates a measure on levels that Rating scales make a stated degree of that likelihood a rater can check. Rating scales check that two raters reach the same level through Second reading. Measure rating counts how far a rating repeats by asking Second reading whether another reader agrees. Rating scales let one measure serve every intent where a solution plays the same role by calling Metric application, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way. Whether a measure splits is decided only when a role shows a different definition of best.
 
 ## Diagram
 
@@ -101,7 +101,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Ideals**
 
-- Role reflected (`ideal-role-reflected`): Every metric's result is the likelihood that the solution measured fulfills its role to bring about its intent's ideals.
+- Role reflected (`ideal-role-reflected`): What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
 - Defined once, applied everywhere (`ideal-defined-once-applied-everywhere`): A role is measured once and the measure applied wherever a solution plays that role, through its parameters, each application saying what every level means for its own role and ideals.
 - Checkable levels (`ideal-checkable-levels`): Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
 - Whole evidence in context (`ideal-whole-evidence`): A judgement rests on as much of the reachable data as is reasonable, from every perspective that would judge differently, with each claim held in the context it was seen from.
@@ -140,7 +140,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ### Ideals
 
-- Role reflected (`ideal-role-reflected`): Every metric's result is the likelihood that the solution measured fulfills its role to bring about its intent's ideals.
+- Role reflected (`ideal-role-reflected`): What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
 - Defined once, applied everywhere (`ideal-defined-once-applied-everywhere`): A role is measured once and the measure applied wherever a solution plays that role, through its parameters, each application saying what every level means for its own role and ideals.
 - Checkable levels (`ideal-checkable-levels`): Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
 - Whole evidence in context (`ideal-whole-evidence`): A judgement rests on as much of the reachable data as is reasonable, from every perspective that would judge differently, with each claim held in the context it was seen from.

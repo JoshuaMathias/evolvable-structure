@@ -70,13 +70,13 @@
 
 ### resource-metering:call-meter-and-run-cost
 
-<!-- esoi-base: solution_id=525be86f name=62669b08 description=7fe62596 advantages=c963ab43 disadvantages=8c6b1440 artifacts=67fe069b -->
+<!-- esoi-base: solution_id=525be86f name=62669b08 description=04f14dfa advantages=c963ab43 disadvantages=8c6b1440 artifacts=67fe069b -->
 
 **Solution id**: [resource-metering](#resource-metering) (Resource metering)
 
 **Name**: Call meter and run cost
 
-**Description**: CallMeter counts the model calls, tokens and source reads of a run and replays calls from a cassette; run_cost gives the dollar cost to record, from what the provider reported or else tokens times the configured price, and never a zero that reads as free when the cost is unknown.
+**Description**: CallMeter counts the model calls, tokens and source reads of a run and replays calls from a cassette (recorded model answers replayed, so a run makes no paid call); run_cost gives the dollar cost to record, from what the provider reported or else tokens times the configured price, and never a zero that reads as free when the cost is unknown.
 
 **Advantages**: What a case costs is counted as the run happens, at prices kept in configuration.
 

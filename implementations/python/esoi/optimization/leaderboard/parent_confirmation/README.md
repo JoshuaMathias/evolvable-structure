@@ -26,7 +26,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| A stage that requires the parent at the peer floor | `parent-confirmation:peer-floor` | A stage of the part's cascade names the parent's component with the key that puts the part's implementation in place, as `requires=<component>@<key>:peer`. An arm meets it unless its pooled pass rate on the parent is lower than that of the best arm and a two-sided exact Fisher test calls the difference significant. It does not yet take the parent result as the part's result for the leaders. | [`interface.py`](interface.py) | selected |
+| A stage that requires the parent at the peer floor | `parent-confirmation:peer-floor` | Holds an arm to the best arm on the parent's metric: an arm meets the stage unless its pooled pass rate on the parent is lower than that of the best arm and a two-sided exact Fisher test calls the difference significant. A stage of the part's cascade names the parent's component with the key that puts the part's implementation in place, as `requires=<component>@<key>:peer`. It does not yet take the parent result as the part's result for the leaders. | [`interface.py`](interface.py) | selected |
 
 ## Metrics
 

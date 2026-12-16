@@ -8,7 +8,7 @@
 
 ### public-evidence
 
-<!-- esoi-base: name=9a142ae4 description=573bb449 purpose=cdf66901 approach=a9afe31d out_of_scope=7bec5b92 measures_of_success=adbff35a milestones=48b0d9db limitations=57952b30 knowledge=36db4faf tags=5c7bc81a parameters=6afd23a8 inputs=a0dd1375 outputs=919b67de effects=f96b4283 usage_notes=fb24101b application_question=d578108a problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=575a51ef selected=a20f6f94 authoritative_metric_id=06a0ddb1 delegates_to=6a86dd61 change_driver=fdf9ba08 ideal_ids_limitations=e4c305d0 milestones_sentence=9800fa27 -->
+<!-- esoi-base: name=9a142ae4 description=573bb449 purpose=cdf66901 approach=a9afe31d out_of_scope=7bec5b92 measures_of_success=adbff35a milestones=48b0d9db limitations=57952b30 knowledge=36db4faf tags=5c7bc81a parameters=6afd23a8 inputs=a0dd1375 outputs=919b67de effects=f96b4283 usage_notes=c72b7de4 application_question=d578108a problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=575a51ef selected=a20f6f94 authoritative_metric_id=06a0ddb1 delegates_to=6a86dd61 change_driver=fdf9ba08 ideal_ids_limitations=e4c305d0 milestones_sentence=9800fa27 -->
 
 > Chosen now: [Grades by visible weights](#public-evidencegraded) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -55,7 +55,7 @@
 
 **Effects**: Refuses a malformed entry, with every problem named. Otherwise none.
 
-**Usage notes**: `esoi evidence list`, `grade` and `rank` read the kept entries (`esoi/evidence.csv` by default); `evidence.estimates(rows)` grades from code. See docs/how-to/use-public-evidence.md.
+**Usage notes**: `esoi evidence list`, `grade` and `rank` read the kept entries (`esoi/evidence.csv` by default); `evidence.estimates(rows)` grades from code. See docs/how-to/use-public-evidence.md. The pooled implementation reports each candidate's pooled result with its interval, each source's weight, and the order in which to run candidates our cases have not yet measured (highest share of admitted items passed first, candidates with no outside result after them in the order proposed).
 
 **Application question**: What results have others reported about your alternatives, from what date should they count as recent, and on which of your own cases can they be compared?
 
@@ -162,13 +162,13 @@
 
 ### public-evidence:pooled
 
-<!-- esoi-base: solution_id=19f78287 name=f1732e23 description=2e44fc0b advantages=fab7f00e disadvantages=b1c71c09 -->
+<!-- esoi-base: solution_id=19f78287 name=f1732e23 description=09d0b6e8 advantages=fab7f00e disadvantages=b1c71c09 -->
 
 **Solution id**: [public-evidence](#public-evidence) (Public evidence)
 
 **Name**: Outside results pooled by past agreement
 
-**Description**: Not yet built. An outside result is admitted only when it measures the same kind of work with the same scoring, the test is stated as kept out of what the candidate was built or tuned on, and the candidate's maker did not publish it. Each admitted source is weighted by the lower end of the 95 percent interval of the share of candidate pairs, measured by the source and by us, that it ranked the same way as our cases (zero until there are such pairs), and its results are added at that weight, rescaled to the size of our case set. The output is each candidate's pooled result with its interval, a source's weight, and the order in which to run candidates our cases have not yet measured (highest share of admitted items passed first, candidates with no outside result after them in the order proposed).
+**Description**: Not yet built. Admits only comparable, independent results: the same kind of work with the same scoring, a test stated as kept out of what the candidate was built or tuned on, and a source other than the candidate's maker. Weights each admitted source by how often it ranked pairs of candidates in the same order as our own cases did (the lower end of the 95 percent interval of that share, zero until there are such pairs), and counts its results as that fraction of our own case set.
 
 **Advantages**: A source counts only as far as it has agreed with our own measurements, so an unreliable source cannot move a selection, and a candidate our cases have not run can be placed in the order to run.
 
