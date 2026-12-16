@@ -34,7 +34,7 @@ Ensures each forecast of an approach rests on reasons that a rater who did not w
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Foundation scales and forecast | `approach-choice:foundation-scales` | The critical-thinking foundation (Evidence, Fit, Perspectives, Skill, each level a stated likelihood that a judgement holds) and approach-choice, which builds on it for one approach for one intent, registered as named scales; approach_forecast scores the answers, leaves out n/a parts, maps the number onto the stated priors and updates it as a Beta-binomial on recorded outcomes. An application states its own object and meanings in a CSV that begins builds on,approach-choice, and may rate only the parts it can. | [`rating_scale.py`](../../optimization/leaderboard/rating_scale.py) | selected |
+| Foundation scales and forecast | `approach-choice:foundation-scales` | Two named scales: the critical-thinking foundation (Evidence, read in the intent's context, and Perspectives; each level a stated likelihood that a judgement holds), and approach-choice, which builds on it for one approach for one intent with three parts (Effectiveness, Perspectives, and the Skill of whatever carries the approach). approach_forecast combines the answers, leaves out n/a parts, maps the number onto the stated priors and updates it as a Beta-binomial on recorded outcomes. An application gives its own object and meanings in a scale file that builds on approach-choice, and may rate only the parts it can. | [`rating_scale.py`](../../optimization/leaderboard/rating_scale.py) | selected |
 
 ## Metrics
 

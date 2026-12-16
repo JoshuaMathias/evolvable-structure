@@ -463,5 +463,5 @@ better alternatives arrive.
 
 Before a candidate has a result of its own, which candidates are worth building is a judgement too: the
 `approach-choice` measure (a child of `critical-thinking`, in `understanding/approach_choice/`) forecasts each one's
-likelihood from the evidence for its kind, its fit, the perspectives considered and the skill of what carries it, and the
-metric's results later test that forecast. It is never added to the metric's result.
+likelihood from three parts, its effectiveness (the evidence for its kind, read in the intent's context), the perspectives
+considered and the skill of what carries it, and the metric's results later test that forecast. It is never added to the metric's result.

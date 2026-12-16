@@ -77,8 +77,8 @@ budgets, which follow or have a default. Offer inventive restructurings as optio
     must keep holding belongs in measures of success, or in its own intent when shared (step 10). Direction is the
     ideals' job (step 8).
     Choose which solutions to have by critical thinking, not impression: before a candidate has runs, rate it on
-    `approach-choice` (evidence for its kind, fit, perspectives considered, skill of what carries it, with reach as a data
-    point) for a forecast that outcomes later test (the ESOI library's Approach choice, a child of `critical-thinking`).
+    `approach-choice` (its effectiveness, the evidence for its kind read in this intent's context; the perspectives
+    considered; the skill of what carries it; with reach as a data point) for a forecast that outcomes later test (the ESOI library's Approach choice, a child of `critical-thinking`).
 12. **Define the interfaces, and what stays stable.** For each solution, write its interface (parameters, inputs,
     outputs, effects) so implementations can change behind it without breaking what depends on it (3). Decide which
     parts are meant to stay stable and which are meant to change, from the purpose and what is likely to change next:

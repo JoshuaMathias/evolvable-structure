@@ -80,7 +80,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Approach choice: Rate each candidate on the four parts with a level and a reason, combine them with approach_forecast into a likelihood with a stated prior, and compare candidates by it; record outcomes as they come and update the prior by calibration. | `approach-choice` | no entry declared | Foundation scales and forecast (`foundation-scales`) | none yet |
+| Approach choice: Rate each candidate on the three parts with a level and a reason, combine them with approach_forecast into a likelihood with a stated prior, and compare candidates by it; record outcomes as they come and update the prior by calibration. | `approach-choice` | no entry declared | Foundation scales and forecast (`foundation-scales`) | none yet |
 | Approach choice quality: See the metric's record and cascading conditionals. | `measure-approach-choice` | no entry declared | none selected | none yet |
 | ESOI applied to AI behaviour: Give an AI that carries out an intent the framework's principles, and measure by one judge whether it acts by them. | `esoi-for-ai` | `esoi.run("esoi-for-ai", '.')` | Standing instructions (`skill-as-standing-instructions`) | none yet |
 | Behaviour adherence: See the metric's record and cascading conditionals. | `measure-esoi-behaviour-adherence` | no entry declared | none selected | none yet |
@@ -211,7 +211,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Approach choice: Rate each candidate on the four parts with a level and a reason, combine them with approach_forecast into a likelihood with a stated prior, and compare candidates by it; record outcomes as they come and update the prior by calibration. | `approach-choice` | Foundation scales and forecast (`foundation-scales`) | none yet |
+| Approach choice: Rate each candidate on the three parts with a level and a reason, combine them with approach_forecast into a likelihood with a stated prior, and compare candidates by it; record outcomes as they come and update the prior by calibration. | `approach-choice` | Foundation scales and forecast (`foundation-scales`) | none yet |
 | Approach choice quality: See the metric's record and cascading conditionals. | `measure-approach-choice` | none selected | none yet |
 | ESOI applied to AI behaviour: Give an AI that carries out an intent the framework's principles, and measure by one judge whether it acts by them. | `esoi-for-ai` | Standing instructions (`skill-as-standing-instructions`) | none yet |
 | Behaviour adherence: See the metric's record and cascading conditionals. | `measure-esoi-behaviour-adherence` | none selected | none yet |
