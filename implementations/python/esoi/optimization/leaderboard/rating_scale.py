@@ -36,7 +36,17 @@ values stay comparable and no description written for one rating is applied to a
 
 The same parts can be rows of a CSV (``value,meaning``: ``construct``, ``object``, ... or a number). ``default`` is ESOI's scale for a
 "How likely would ..." question about an implementation's specification (``DEFAULT_SPEC``); ``metric-fit`` is the scale for a metric's metric
-(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification (``SPECIFICATION_QUALITY_SPEC``); ``certainty`` is the scale for how settled a person's own answer to an Application Question is (``CERTAINTY_SPEC``, one rating per answer, no questions of its own; ``by_priority`` orders answers lowest certainty first). ``named_scale(name)`` returns a named scale to an adopter. A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
+(``METRIC_FIT_SPEC``); ``specification-quality`` is the root scale for any specification (``SPECIFICATION_QUALITY_SPEC``); ``writing-quality`` is the foundation for any writing (``WRITING_QUALITY_SPEC``) and ``specification-quality`` builds on it; ``certainty`` is the scale for how settled a person's own answer to an Application Question is (``CERTAINTY_SPEC``, one rating per answer, no questions of its own; ``by_priority`` orders answers lowest certainty first). ``named_scale(name)`` returns a named scale to an adopter. A named scale may add parts after it (``default; pass: 0.75``). Every part not recognised is refused, as are duplicate values: a scale is read exactly or not at all.
+
+Building on a foundation scale (``FOUNDATION_SCALES``, today ``writing-quality``; the owner, 2026-12-15: a general writing-quality metric is the
+reusable base, and "every application of the metric should specify its own version of meaning for each rating value"): a scale text that starts
+with a foundation (or with a named scale built on one, such as ``specification-quality``) and adds parts does not repeat the base's parts, it
+replaces them: any keyed part (construct, object, domain, levels because, questions, weights because, areas, pass, floor), any base level meaning
+or phrase, and any ``<value> for <Area>`` meaning or phrase. The value set stays the base's (a value cannot be added or removed, so values stay
+comparable across applications), ``pass:`` and ``floor:`` may be kept or raised and never lowered (a building-on scale tightens, never loosens),
+and a replaced ``questions:`` needs a replaced ``areas:`` of the same count. ``Scale.builds_on`` names the base. The standard (``problem``) adds
+that such a scale gives its own ``object:`` and, in every area, its own meaning for the scored values rather than the base's. A plain named
+scale (``default; pass: 0.75``) still refuses a part its base already has.
 
 How many levels: the fewest that separate the implementations selection must choose between (the owner, 2026-12-12). Too few and
 implementations that differ share a level; too many and the levels claim a precision no rater applies reliably. ``ties`` finds the first in the
@@ -62,6 +72,8 @@ DEFAULT_NAME = "default"
 METRIC_FIT_NAME = "metric-fit"
 SPECIFICATION_QUALITY_NAME = "specification-quality"
 CERTAINTY_NAME = "certainty"
+WRITING_QUALITY_NAME = "writing-quality"
+FOUNDATION_SCALES = {WRITING_QUALITY_NAME}   # reusable bases: a scale that starts with one builds on it, replacing its parts with its own
 NOT_APPLICABLE = "n/a"
 NUMBER = re.compile(r"^-?\d+(?:\.\d+)?$")
 LEVEL = re.compile(r"^(?:a\s+)?(-?\d+(?:\.\d+)?|n/a)(?:\s*\(([^()]+)\))?\s+means\s+(.+)$", re.I | re.S)
@@ -69,6 +81,8 @@ AREA_LEVEL = re.compile(r"^(-?\d+(?:\.\d+)?)\s+for\s+([^()]+?)(?:\s*\(([^()]+)\)
 KEYED = re.compile(r"^(construct|object|domain|levels because|direction|questions|areas|weights because|pass|floor|scope)\s*:\s*(.+)$", re.I | re.S)
 QUESTION = re.compile(r"\s*(.+?)\s*=\s*(\d+(?:\.\d+)?)\s*(?:,|$)", re.S)
 PARTS = ("construct", "object", "domain")
+LEVEL_VALUE = re.compile(r"^(?:-?\d+(?:\.\d+)?|n/a)(?:\s+for\s+[^()]+?)?(?:\s*\([^()]+\))?$", re.I)   # a CSV row's value that is a level: `0.5`, `0.5 (Phrase)`, `0.5 for Area (Phrase)`
+BUILDS_ON = re.compile(r"^builds on\s*:\s*(\S+)$", re.I)
 
 DEFAULT_SPEC = (
     "construct: how likely the implementation brings about the whole of what the question names (the metric's purpose, a problem solved or "
@@ -112,26 +126,48 @@ METRIC_FIT_SPEC = (
     "wrongly whatever the others hold, so the facets are judged together rather than averaged; "
     "pass: 0.67")
 
+WRITING_QUALITY_SPEC = (
+    "construct: how fully the writing has the quality the question asks for, for its owner and its readers; "
+    "object: one piece of writing (a page, a post, an email, a script, a specification or a part of one), as its readers meet it, before its results are known; "
+    "domain: the writing, its owner's own words and stated purpose, who its readers are and what background they bring, and the application's own meaning for each level, and not its results (reach, replies, sales) or anything outside the brief; "
+    "levels because: five levels separate what the writer does next: start again from the owner's words, rework most of it, mend the part that falls short, fix what the reasons name and publish or build on it, or leave it alone, and a finer split is a precision a reading does not support; "
+    "direction: higher is better; "
+    "0 (Absent) means it lacks the quality the question asks for, or works against it; "
+    "0.25 (Slight) means it has the quality only in small part; "
+    "0.5 (Partial) means it has the quality in most of the writing, and the rest falls short in a way likely to affect readers; "
+    "0.75 (Sound) means it has the quality throughout, and what remains to improve is unlikely to affect readers; "
+    "1 (Full) means it has the quality throughout, and nothing remains to improve; "
+    "n/a (Unknown) means neither the owner's words nor the writing's stated purpose say what is meant for this writing; "
+    "questions: How likely would the writing say, with a scientist's precision, all that its owner means and nothing the owner did not mean, with every claim true to its source? = 0.5, How likely would the writing carry its owner's meaning with a poet's efficiency: do its words together carry as much of the meaning and its connotations as possible, while avoiding unintended meaning and words that could obfuscate or waste the readers' attention from what matters most? = 0.25, How likely would the writing's readers understand it with a teacher's clarity: would a reader who brings only the background its readers share, and what the writing itself gives, understand it as its owner would want? = 0.25; "
+    "areas: Precision, Efficiency, Clarity; "
+    "0 for Precision (Wrong) means hardly any of it says what its owner means, or its claims do not hold; "
+    "0.25 for Precision (Mostly off) means little of it says what its owner means; "
+    "0.5 for Precision (Partly off) means most of it says what its owner means, and the rest adds, omits, overstates or changes something likely to affect readers; "
+    "0.75 for Precision (Loosely right) means all of it says what its owner means, loosely in places, in ways unlikely to affect readers; "
+    "1 for Precision (Exact) means all of it says exactly what its owner means, every claim true to its source, nothing added and nothing missing; "
+    "0 for Efficiency (Hollow) means its words together carry little of the meaning; "
+    "0.25 for Efficiency (Thin) means its words together carry part of the meaning, diluted by many that add nothing; "
+    "0.5 for Efficiency (Uneven) means its words together carry most of the meaning, and some dilute or blur it; "
+    "0.75 for Efficiency (Dense) means its words together carry the whole meaning, and a few still dilute it or imply what was not meant; "
+    "1 for Efficiency (Distilled) means every word carries the best known representation to translate its owner's intuition to the intuition of its readers, without wasting their attention; "
+    "0 for Clarity (Opaque) means such a reader could not tell what is meant; "
+    "0.25 for Clarity (Subject only) means such a reader would grasp the subject and little else; "
+    "0.5 for Clarity (Must ask on some) means such a reader would understand most of it as its owner would want, and have to ask or guess about the rest; "
+    "0.75 for Clarity (With effort) means such a reader would come to understand all of it as its owner would want, with effort in places; "
+    "1 for Clarity (Readily) means such a reader would understand what they came to understand at first read, as its owner would want; "
+    "weights because: precision carries half because writing that says what its owner did not mean fails whatever else it does, and efficiency and clarity share the other half as the two ways right words still fail to reach their readers, each question asking for one quality of the skill's principle 13 so none is rated twice, and the floor at the pass level because only all three together achieve pragmatic understanding; "
+    "pass: 0.75; "
+    "floor: 0.75")
+
 SPECIFICATION_QUALITY_SPEC = (
+    "writing-quality; "
     "construct: how fully the specification has the quality the question asks for; "
     "object: one specification of any type (intent, problem, ideal, solution, implementation or metric), before anything is built, chosen or measured from it; "
     "domain: the specification, the specifications it connects to, the template's prompt for each of its fields, the skill's principles (which decide what is worth specifying and where to stop) and the owner's own words where the brief shows them, and not code, results or anything outside the brief; "
     "levels because: five levels separate what the writer does next: start again from the owner's words, rework most of it, mend the part that falls short, fix what the reasons name and build on it, or leave it alone, and a finer split is a precision a reading does not support; "
-    "direction: higher is better; "
-    "0 (Absent) means it lacks the quality the question asks for, or works against it; "
-    "0.25 (Slight) means it has the quality only in small part; "
     "0.5 (Partial) means it has the quality in most of the specification, and the rest falls short in a way likely to affect readers; "
-    "0.75 (Sound) means it has the quality throughout, and what remains to improve is unlikely to affect readers; "
-    "1 (Full) means it has the quality throughout, and nothing remains to improve; "
     "n/a (Unknown) means neither the owner's words nor the specifications it connects to say what is meant for this specification; "
-    "questions: How likely would the specification achieve the purpose of this metric with a scientist's precision: does each field "
-    "answer its template prompt with all the intent owner means, and nothing the intent owner did not mean? = 0.5, "
-    "How likely would the specification solve this problem (intent lost in its specification) with a poet's efficiency: "
-    "do the specification's words together carry as much meaning and connotations as possible to represent the intent, while avoiding "
-    "unintended meaning and words that could obfuscate or waste the reader's attention from what matters most? = 0.25, "
-    "How likely would the specification bring about this ideal (exact specification) with a teacher's clarity: would a reader with no "
-    "other context than the specification fields and connections of this intent, understand it as the intent owner would want? = 0.25; "
-    "areas: Precision, Efficiency, Clarity; "
+    "questions: How likely would the specification achieve the purpose of this metric with a scientist's precision: does each field answer its template prompt with all the intent owner means, and nothing the intent owner did not mean? = 0.5, How likely would the specification solve this problem (intent lost in its specification) with a poet's efficiency: do the specification's words together carry as much meaning and connotations as possible to represent the intent, while avoiding unintended meaning and words that could obfuscate or waste the reader's attention from what matters most? = 0.25, How likely would the specification bring about this ideal (exact specification) with a teacher's clarity: would a reader with no other context than the specification fields and connections of this intent, understand it as the intent owner would want? = 0.25; "
     "0 for Precision (Wrong) means hardly any of it says what the intent owner means; "
     "0.25 for Precision (Mostly off) means little of it says what the intent owner means; "
     "0.5 for Precision (Partly off) means most of it says what the intent owner means, and the rest adds, omits or changes something likely to affect readers; "
@@ -141,21 +177,11 @@ SPECIFICATION_QUALITY_SPEC = (
     "0.25 for Efficiency (Thin) means its words together carry part of the intent, diluted by many that add nothing; "
     "0.5 for Efficiency (Uneven) means its words together carry most of the intent, and some dilute or blur it; "
     "0.75 for Efficiency (Dense) means its words together carry the whole intent, and a few still dilute it or imply what was not meant; "
-    "1 for Efficiency (Distilled) means every word carries the best known representation to translate the intent owner's intuition to the "
-    "intuition of readers (whose backgrounds match the intent's background field while being different in all other respects), "
-    "without wasting the readers' attention; "
-    "0 for Clarity (Opaque) means such a reader could not tell what is meant; "
-    "0.25 for Clarity (Subject only) means such a reader would grasp the subject and little else; "
-    "0.5 for Clarity (Must ask on some) means such a reader would understand most of it as the intent owner would want, and have to ask "
-    "or guess about the rest; "
-    "0.75 for Clarity (With effort) means such a reader would come to understand all of it as the intent owner would want, with effort "
-    "in places; "
-    "1 for Clarity (Readily) means such a reader would understand what they came to understand at first read, as the intent owner "
-    "would want; "
-    "weights because: ESOI's default split, half on the metric's purpose and half shared by the one problem and the one ideal of the "
-    "metric's solution, with each question asking for one quality of the skill's principle 13 (precision, efficiency, clarity) so that "
-    "none is rated twice, and the floor at the pass level because only all three together achieve pragmatic understanding; "
-    "pass: 0.75; floor: 0.75")
+    "1 for Efficiency (Distilled) means every word carries the best known representation to translate the intent owner's intuition to the intuition of readers (whose backgrounds match the intent's background field while being different in all other respects), without wasting the readers' attention; "
+    "0.5 for Clarity (Must ask on some) means such a reader would understand most of it as the intent owner would want, and have to ask or guess about the rest; "
+    "0.75 for Clarity (With effort) means such a reader would come to understand all of it as the intent owner would want, with effort in places; "
+    "1 for Clarity (Readily) means such a reader would understand what they came to understand at first read, as the intent owner would want; "
+    "weights because: ESOI's default split, half on the metric's purpose and half shared by the one problem and the one ideal of the metric's solution, with each question asking for one quality of the skill's principle 13 (precision, efficiency, clarity) so that none is rated twice, and the floor at the pass level because only all three together achieve pragmatic understanding")
 
 CERTAINTY_SPEC = (
     "construct: how settled a person's own answer to an Application Question is; "
@@ -173,8 +199,8 @@ CERTAINTY_SPEC = (
 
 DEFAULT_QUESTIONS_BECAUSE = ("the purpose question carries half the weight because the metric's purpose is what selection serves; the other "
                              "half is shared equally by the solution's problems and ideals, which no specification ranks against each other")
-NAMED = {DEFAULT_NAME: DEFAULT_SPEC, METRIC_FIT_NAME: METRIC_FIT_SPEC, SPECIFICATION_QUALITY_NAME: SPECIFICATION_QUALITY_SPEC,
-         CERTAINTY_NAME: CERTAINTY_SPEC}
+NAMED = {DEFAULT_NAME: DEFAULT_SPEC, METRIC_FIT_NAME: METRIC_FIT_SPEC, WRITING_QUALITY_NAME: WRITING_QUALITY_SPEC,
+         SPECIFICATION_QUALITY_NAME: SPECIFICATION_QUALITY_SPEC, CERTAINTY_NAME: CERTAINTY_SPEC}
 
 
 class ScaleError(ValueError):
@@ -200,6 +226,7 @@ class Scale:
     areas: Tuple[str, ...] = ()                                  # one per question, in the questions' order, or empty
     area_levels: Tuple[Tuple[str, Tuple[Tuple[float, str], ...]], ...] = ()   # (area, ((value, meaning), ...)) for each area that defines its own
     area_phrases: Tuple[Tuple[str, Tuple[Tuple[float, str], ...]], ...] = ()  # (area, ((value, phrase), ...)) for each area that gives its own
+    builds_on: str = ""                     # the foundation scale this one builds on (its own parts replacing the base's), or ""
 
     @property
     def values(self) -> List[float]:
@@ -350,7 +377,7 @@ def read_csv_parts(path: Path) -> List[str]:
     out = []
     for r in rows:
         value, meaning = r["value"].strip(), (r.get("meaning") or "").strip()
-        out.append(f"{value} means {meaning}" if NUMBER.match(value) or value.lower() == NOT_APPLICABLE else f"{value}: {meaning}")
+        out.append(f"{value} means {meaning}" if LEVEL_VALUE.match(value) else f"{value}: {meaning}")
     return out
 
 
@@ -373,10 +400,22 @@ def parse(spec: str, root: Optional[Path] = None) -> Scale:
     spec = (spec or "").strip() or DEFAULT_NAME
     head, _, rest = spec.partition(";")
     name = head.strip() if head.strip() in NAMED else ""
-    text = NAMED[name] + (f"; {rest}" if rest.strip() else "") if name else spec   # a named scale may add parts: `default; pass: 0.75`
+    builds_on = ""
     path = (Path(root) / spec) if root and not Path(spec).is_absolute() else Path(spec)
-    parts = read_csv_parts(path) if spec.endswith(".csv") and path.is_file() else split_parts(text)
+    if name:
+        parts, builds_on = expand_named(name, split_parts(rest))   # a named scale may add parts: `default; pass: 0.75`
+    elif spec.endswith(".csv") and path.is_file():
+        parts = read_csv_parts(path)
+        base = next((BUILDS_ON.match(p).group(1) for p in parts if BUILDS_ON.match(p)), "")   # a row `builds on,<named scale>` makes the file an adaptation
+        if base:
+            if base not in NAMED:
+                raise ScaleError(f"builds on: {base!r} is not a named scale; the named scales are {', '.join(sorted(NAMED))}")
+            parts, builds_on = expand_named(base, [p for p in parts if not BUILDS_ON.match(p)])
+    else:
+        parts = split_parts(spec)
     source = name or (spec if spec.endswith(".csv") else "the metric's scale text")
+    if builds_on and (rest.strip() or not name):
+        source = "the metric's scale text"
     keyed: Dict[str, str] = {}
     levels: Dict[float, str] = {}
     not_applicable, not_applicable_phrase = "", ""
@@ -453,9 +492,83 @@ def parse(spec: str, root: Optional[Path] = None) -> Scale:
     rank = {v: i for i, (v, _) in enumerate(ordered)}
     if bars["pass"] is not None and bars["floor"] is not None and rank[bars["floor"]] > rank[bars["pass"]]:
         raise ScaleError(f"floor: {bars['floor']:g} is above pass: {bars['pass']:g}")
+    if builds_on:
+        held = parse(builds_on)
+        if lower != held.lower_is_better:
+            raise ScaleError(f"a scale that builds on {builds_on} keeps its direction")
+        for bar, kept in (("pass", held.pass_level), ("floor", held.floor_level)):
+            if kept is not None and (bars[bar] is None or rank[bars[bar]] < [v for v, _ in held.levels].index(kept)):
+                raise ScaleError(f"{bar}: {bars[bar]:g} is below {builds_on}'s {kept:g}: a scale that builds on {builds_on} tightens, never loosens")
     return Scale(ordered, source, construct, keyed.get("object", ""), keyed.get("domain", ""), keyed.get("levels because", ""), lower,
                  not_applicable, questions, keyed.get("weights because", ""), bars["pass"], bars["floor"], tuple(sorted(names.items(), reverse=lower)),
-                 not_applicable_phrase, areas, area_levels, area_phrases)
+                 not_applicable_phrase, areas, area_levels, area_phrases, builds_on)
+
+
+def part_key(part: str):
+    """What a part is about, so a building-on scale's part replaces the base's same part: a keyed part, a base value, or one area's value."""
+    own, level, key = AREA_LEVEL.match(part), LEVEL.match(part), KEYED.match(part)
+    if own:
+        return ("area", float(own.group(1)), own.group(2).strip())
+    if level:
+        return ("level", NOT_APPLICABLE if level.group(1).lower() == NOT_APPLICABLE else float(level.group(1)))
+    if key:
+        return ("key", "construct" if key.group(1).lower() == "scope" else key.group(1).lower())
+    return None
+
+
+def expand_named(name: str, added: Sequence[str], seen: Tuple[str, ...] = ()) -> Tuple[List[str], str]:
+    """``(parts, builds_on)`` of a named scale followed by the parts a text adds. A named scale whose own text starts with another named scale
+    is resolved through it (a cycle is refused). When the base is a foundation scale (or builds on one), the added parts replace the base's;
+    otherwise they are appended, and a part the base already has is refused later as written twice."""
+    if name in seen:
+        raise ScaleError(f"named scales refer to each other in a cycle: {' -> '.join(seen + (name,))}")
+    own = split_parts(NAMED[name])
+    base, held = list(own), ""
+    if own and own[0] in NAMED:
+        base, held = expand_named(own[0], own[1:], seen + (name,))
+    foundation = name if name in FOUNDATION_SCALES else held
+    if foundation and added:
+        return replace_parts(base, added, foundation), foundation
+    if foundation:
+        return base, held
+    return base + list(added), ""
+
+
+def replace_parts(base: Sequence[str], added: Sequence[str], foundation: str) -> List[str]:
+    """``base`` with each part of ``added`` replacing the base's same part, a value's phrase kept when the replacement gives none; values cannot
+    be added (the value set stays the base's), and a part written twice in ``added`` is refused."""
+    merged = list(base)
+    values = {part_key(p)[1] for p in base if part_key(p) and part_key(p)[0] == "level"}
+    if any(part_key(p) == ("key", "areas") for p in added):
+        new_areas = {a.strip() for p in added if part_key(p) == ("key", "areas") for a in KEYED.match(p).group(2).split(",")}
+        merged = [p for p in merged if not (part_key(p) or ("",))[0] == "area" or part_key(p)[2] in new_areas]
+    seen = set()
+    for part in added:
+        key = part_key(part)
+        if key is None:
+            merged.append(part)   # not a part: refused when read
+            continue
+        if key in seen:
+            raise ScaleError(f"{key[-1] if key[0] == 'key' else part[:40]!r} is written twice")
+        seen.add(key)
+        if key[0] == "level" and key[1] not in values:
+            raise ScaleError(f"a scale that builds on {foundation} keeps its values: {key[1]} is not one of them (no value is added or removed, "
+                             "so values stay comparable across applications)")
+        if key[0] == "area" and key[1] not in values:
+            raise ScaleError(f"a scale that builds on {foundation} keeps its values: {key[1]:g} is not one of them")
+        at = next((i for i, p in enumerate(merged) if part_key(p) == key), None)
+        if at is None:
+            merged.append(part)
+            continue
+        if key[0] in ("level", "area"):
+            old, new = (AREA_LEVEL if key[0] == "area" else LEVEL).match(merged[at]), (AREA_LEVEL if key[0] == "area" else LEVEL).match(part)
+            kept = (old.group(3) if key[0] == "area" else old.group(2))
+            given = new.group(3) if key[0] == "area" else new.group(2)
+            if kept and not given:
+                lead = f"{key[1]:g} for {key[2]}" if key[0] == "area" else (NOT_APPLICABLE if key[1] == NOT_APPLICABLE else f"{key[1]:g}")
+                part = f"{lead} ({kept.strip()}) means {new.group(4) if key[0] == 'area' else new.group(3)}"
+        merged[at] = part
+    return merged
 
 
 def area_levels_of(areas: Sequence[str], base: Sequence[float], written: Sequence[Tuple[str, float, str, str]]):
@@ -496,7 +609,7 @@ def problem(spec: str, root: Optional[Path] = None) -> str:
         return f"the scale states no {', '.join(scale.missing())}: a rater must know what is rated, from what, and why the levels are these"
     if scale.questions and not scale.weights_because:
         return "the scale weights its questions without `weights because:`, so the weights are numbers whose meaning nothing states"
-    standard = standard_problem(scale)
+    standard = standard_problem(scale) or building_problem(scale)
     if standard:
         return standard
     single = len(scale.questions) == 1 and scale.questions[0][0] not in ("cases", "case kinds")
@@ -530,6 +643,27 @@ def standard_problem(scale: Scale) -> str:
     return ("the scale rates several questions of its own, so it needs " + "; ".join(lacks) + ": several ratings in one metric share one base that says "
             "what each value represents, and each describes the values in its own terms, so values stay comparable and no description written for "
             "one rating is applied to another")
+
+
+def building_problem(scale: Scale) -> str:
+    """What a scale that builds on a foundation scale lacks: its own ``object:`` and, in every area, its own meaning for the scored values (the
+    owner, 2026-12-15), or an empty string. The base value meanings may stay the base's."""
+    if not scale.builds_on:
+        return ""
+    held = parse(scale.builds_on)
+    lacks = []
+    if scale.object == held.object:
+        lacks.append("its own `object:`")
+    base_own = dict(held.area_levels)
+    own = dict(scale.area_levels)
+    same = [a for a in scale.areas if own.get(a, base_own.get(a, ())) == base_own.get(a, None) or a not in own and a in base_own]
+    if same:
+        lacks.append("its own meaning for every value in " + ", ".join(same))
+    if not lacks:
+        return ""
+    return (f"a scale that builds on {scale.builds_on} gives its own object and its own meaning for every value in every area (the owner, 2026-12-15: "
+            "every application specifies its own meaning of each rating value), so a level means something checkable for this writing; "
+            + "; ".join(f"it lacks {x}" for x in lacks) + (f"; {', '.join(same)} still uses the base's meanings" if same else ""))
 
 
 @dataclass(frozen=True)
