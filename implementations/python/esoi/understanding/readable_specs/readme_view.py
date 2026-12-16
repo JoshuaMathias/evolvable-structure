@@ -57,7 +57,7 @@ def impl_label(registry: Registry, solution_id: str, selected: str) -> str:
     may be the arm's name, its full id or its file; with no specification or no name the handle is shown alone."""
     picked = one_line(selected)
     if not picked:
-        return "none selected"
+        return "None selected"
     for row in registry.implementations:
         ident = row.get("implementation_id", "")
         if row.get("solution_id") == solution_id and (ident == picked or ident == f"{solution_id}:{picked}"
@@ -109,8 +109,8 @@ def one_line(text: str) -> str:
 
 
 def metric_names(cell: str) -> str:
-    """The metric names of a solution row ('none yet' when it has none), each written, joined by commas."""
-    return ", ".join(n for n in (one_line(part) for part in (cell or "").split(";")) if n) or "none yet"
+    """The metric names of a solution row ('None yet' when it has none), each written, joined by commas."""
+    return ", ".join(n for n in (one_line(part) for part in (cell or "").split(";")) if n) or "None yet"
 
 
 def first_sentence(text: str, limit: int = 0) -> str:
@@ -181,7 +181,7 @@ def entry_call(view: View, config_package: str, solution_id: str, row: Optional[
     decl = view.declared.get(solution_id)
     if decl is None or not getattr(decl, "entry", "") and not getattr(decl, "kind", ""):
         recorded = recorded_call(row)
-        return f"`{recorded}`".replace("|", "/") if recorded else "no entry declared"
+        return f"`{recorded}`".replace("|", "/") if recorded else "No entry declared"
     package = config_package or "package"
     if getattr(decl, "has_example", False) and decl.example is not None:
         shown = repr(decl.example)

@@ -14,7 +14,7 @@ from esoi.structure.intent_registry.registry import Registry
 from esoi.understanding.readable_specs import readme_links, readme_top_implementations
 from esoi.understanding.readable_specs.readme_view import View, entry_call, impl_label, impl_row, one_line
 
-NO_FORMULA = "no formula is written yet"
+NO_FORMULA = "No formula is written yet"
 
 
 def formula_of(metric: Dict[str, str]) -> str:

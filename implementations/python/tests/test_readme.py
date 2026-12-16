@@ -29,7 +29,7 @@ def test_the_glance_page_is_one_page_in_the_owners_order_with_no_second_copy_of_
 def test_a_solution_row_carries_its_entry_call_or_says_none_is_declared_and_its_selected_implementation(cfg):
     text = page(cfg)
     row = next(ln for ln in text.splitlines() if ln.startswith("- Entry call:"))
-    assert "no entry declared" in row or "run(\"" in row
+    assert "No entry declared" in row or "run(\"" in row
     assert "- Selected implementation:" in text
 
 
@@ -138,7 +138,7 @@ def test_the_selected_implementation_leads_with_its_name_and_the_handle_follows_
     assert readme_view.impl_label(registry, "s", "tier_selector") == "Tier selector (`tier_selector`)"
     assert readme_view.impl_label(registry, "s", "s:tier_selector") == "Tier selector (`s:tier_selector`)"
     assert readme_view.impl_label(registry, "s", "pkg/tier.py") == "Tier selector (`pkg/tier.py`)"
-    assert readme_view.impl_label(registry, "s", "unknown") == "`unknown`" and readme_view.impl_label(registry, "s", "") == "none selected"
+    assert readme_view.impl_label(registry, "s", "unknown") == "`unknown`" and readme_view.impl_label(registry, "s", "") == "None selected"
 
 
 def test_a_problem_leads_with_its_name_or_failing_that_its_sentence_never_the_id():

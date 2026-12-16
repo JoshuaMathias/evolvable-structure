@@ -105,7 +105,7 @@ def test_the_formula_falls_back_to_the_legacy_record_and_is_never_blank(cfg):
     text = page(cfg)
     assert "  - Formula: Share of solutions with a recorded run." in text
     rewrite(cfg.structure / "metrics.csv", lambda rows, cols: [r.update(formula="", record="") for r in rows])
-    assert "  - Formula: no formula is written yet" in page(cfg)
+    assert "  - Formula: No formula is written yet" in page(cfg)
     assert "Formula: \n" not in page(cfg) and "Formula:\n" not in page(cfg)
 
 
