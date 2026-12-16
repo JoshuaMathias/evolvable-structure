@@ -184,8 +184,7 @@ def render_folder(registry: Registry, view: View, owner: str, folder: Path) -> s
     lines += one_level_below(registry, view, folder)
     picture = folder_diagram(registry, view, owner, folder)
     if picture:
-        lines += ["## Diagram", "", "An arrow runs from the solution that provides to the solution that builds on it; its label is "
-                  "what the provider outputs.", ""] + picture + [""]
+        lines += ["## Diagram", "", "Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.", ""] + picture + [""]
     lines += implementations_section(registry, view, folder) + metrics_section(registry, view, folder) + problems_and_ideals(registry, view, folder)
     lines += ["## Where to go next", ""] + folder_links(view, owner, folder) + ["", FOLDER_NOTE]
     return "\n".join(lines).rstrip() + "\n"

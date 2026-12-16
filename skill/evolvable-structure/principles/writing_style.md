@@ -7,7 +7,7 @@ One place for how the text of a specification's values, and the text a tool prin
 1. **Sentence case for natural language.** A value that is natural language (a name, a tier's name, a milestone's sentence, a tag's meaning) starts with a capital and is otherwise lower case, apart from proper names. The author, 2026-12-14: "The values should use sentence case if they're natural language text; this is more of a brand guide/style thing for writing values, not something to hide with code".
    - Before: `thirty owners`, `Intent Registry`
    - After: `Thirty owners`, `Intent registry`
-2. **Keys and ids are not natural language.** An id or a key (`apply-esoi`, `thirty-owners`) stays lower case with hyphens, and is shown beside the name it stands for, never in place of it.
+2. **Keys and ids are not natural language.** An id or a key (`apply-esoi`, `thirty-owners`) stays lower case with hyphens, and is shown in parentheses after the name it stands for, never in place of it and never on a line of its own: `Parent confirmation (parent-confirmation)`.
 3. **After a label and a colon, the text starts with a capital** (lesson 25 in `specification_lessons.md`). This includes a placeholder: `None yet`, `None selected`, `No entry declared`.
 4. **No em dashes.** Use two sentences, a comma, a colon or parentheses.
 5. **Say specification**, not record, for one filled-in template; "record" is what a metric records.

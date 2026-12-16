@@ -257,8 +257,7 @@ def render_glance(registry: Registry, intent: Intent, view: View) -> str:
         lines += ["## How the solutions fit together", "", one_line(intent.row["solution_coherence"]), ""]
     picture = diagram.block(registry, intent)
     if picture:
-        lines += ["## Diagram", "", "An arrow runs from the solution that provides to the solution that builds on it; its label is what "
-                  "the provider outputs.", ""] + picture + [""]
+        lines += ["## Diagram", "", "Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.", ""] + picture + [""]
     lines += running_experiments(view, intent)
     shorts = short_lists(view, registry, intent)
     if shorts:

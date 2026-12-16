@@ -65,7 +65,7 @@ def test_a_solution_needs_a_problem_of_its_own_intent_not_only_its_parents(cfg):
 
 def test_a_node_leads_with_the_display_name_and_shows_the_id_once_as_a_small_second_line():
     from esoi.understanding.readable_specs import diagram
-    assert diagram.label_of("mind", "The Mind") == "The Mind<br/><i>mind</i>"
+    assert diagram.label_of("mind", "The Mind") == "The Mind<br/>(mind)"
     assert diagram.label_of("mind", "mind") == "mind"                       # a name that is only the id is shown once
-    assert diagram.label_of("mind", "mind: the whole") == "the whole<br/><i>mind</i>"   # never "id: name"
+    assert diagram.label_of("mind", "mind: the whole") == "the whole<br/>(mind)"   # never "id: name"
     assert diagram.label_of("mind", "") == "mind"

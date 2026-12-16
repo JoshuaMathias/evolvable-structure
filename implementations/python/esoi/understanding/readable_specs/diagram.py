@@ -59,12 +59,12 @@ def edges(registry: Registry, intent_id: str) -> Dict[Tuple[str, str], str]:
 
 
 def label_of(sid: str, name: str) -> str:
-    """A node's label: the display name as the headline and the id as a small italic second line. A name that is only its id (or starts
+    """A node's label: the display name as the headline and the id in parentheses as a second line. A name that is only its id (or starts
     with the id and a colon) is shown once, never as ``id: name`` twice."""
     shown = without_id_prefix(" ".join((name or "").split()), sid)
     if not shown or shown.lower() == sid.lower():
         return clip(sid, 40)
-    return f"{clip(shown, 40)}<br/><i>{sid}</i>"
+    return f"{clip(shown, 40)}<br/>({sid})"
 
 
 def block(registry: Registry, intent: Intent) -> List[str]:
@@ -93,7 +93,7 @@ def render(registry: Registry, intent: Intent) -> str:
     head = [HEADER, "", f"# Solution diagram: {intent.row.get('name', '') or intent.intent_id}", ""]
     if paragraph:
         head += [paragraph, ""]   # the intent's own account of how its solutions fit, above the picture of it
-    head += ["An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.", ""]
+    head += ["Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.", ""]
     return "\n".join(head + lines + [""])
 
 
