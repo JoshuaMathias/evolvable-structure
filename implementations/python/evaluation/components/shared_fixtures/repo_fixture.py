@@ -93,11 +93,18 @@ def baseline_repo(dest: Path) -> Path:
     set_cell(root, "esoi/problems.csv", "problem_id", "greeting-by-hand", "solution_ids", "greet-a-person;project-purpose")
     path = root / "esoi/metrics.csv"
     rows, cols = read_rows(path), read_header(path)
-    rows.append({**{col: "" for col in cols}, "metric_id": "purpose-met", "name": "Purpose met",
-                 "purpose": "Ensure the greetings the project sends are the ones it meant to send.",
-                     "limitations": "It is reviewed by hand, so it sees only what the reviewer looks at.",
+    rows.append({**{col: "" for col in cols}, "metric_id": "purpose-met", "measuring_solution_ids": "measure-purpose-met",
                  "record": "Reviewed by hand; no run measures it yet.", "solution_ids": "project-purpose"})
     path.write_text(csv_text(cols, rows))
+    spath = root / "esoi/solutions.csv"   # a metric is carried out by a solution, which holds its name, purpose and limitations
+    srows, scols = read_rows(spath), read_header(spath)
+    srows.append({**{col: "" for col in scols}, "solution_id": "measure-purpose-met", "name": "Purpose met",
+                  "purpose": "Ensure the greetings the project sends are the ones it meant to send.",
+                  "limitations": "It is reviewed by hand, so it sees only what the reviewer looks at.",
+                  "description": "Carries out purpose-met for project-purpose.", "approach": "See the metric's record.",
+                  "measures_of_success": "purpose-met is recorded.", "milestones": "carries-out-metric",
+                  "milestones_sentence": '{"carries-out-metric": "purpose-met is carried out."}'})
+    spath.write_text(csv_text(scols, srows))
     toml = (root / "esoi.toml").read_text().replace('layers = ["core"]', 'layers = ["core", "adapters"]')
     write(root, "esoi.toml", toml + TOML_EXTRA)
     write(root, "demo/ports.py", PORTS)

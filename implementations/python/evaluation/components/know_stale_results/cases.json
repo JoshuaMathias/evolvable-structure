@@ -221,7 +221,7 @@
     {
      "op": "append",
      "path": "evaluation/components/greet_a_person/impls/live.py",
-     "content": "\n# changed after the result was recorded\n"
+     "content": "\nCHANGED = \"changed after the result was recorded\"\n"
     }
    ],
    "strict": true
@@ -285,7 +285,7 @@
     {
      "op": "append",
      "path": "evaluation/components/greet_a_person/impls/live.py",
-     "content": "\n# changed\n"
+     "content": "\nCHANGED = \"changed\"\n"
     }
    ],
    "strict": true
@@ -310,7 +310,7 @@
     {
      "op": "append",
      "path": "evaluation/components/greet_a_person/impls/shout.py",
-     "content": "\n# changed after the rival was recorded (the rival's own code)\n"
+     "content": "\nCHANGED = \"changed after the rival was recorded (the rival's own code)\"\n"
     },
     {
      "op": "git_commit"
@@ -346,7 +346,7 @@
     {
      "op": "append",
      "path": "evaluation/components/greet_a_person/impls/shout.py",
-     "content": "\n# changed after the rival was recorded\n"
+     "content": "\nCHANGED = \"changed after the rival was recorded\"\n"
     },
     {
      "op": "git_commit"
@@ -388,12 +388,12 @@
     {
      "op": "append",
      "path": "evaluation/components/greet_a_person/impls/live.py",
-     "content": "\n# changed\n"
+     "content": "\nCHANGED = \"changed\"\n"
     },
     {
      "op": "append",
      "path": "evaluation/components/greet_a_person/impls/shout.py",
-     "content": "\n# changed\n"
+     "content": "\nCHANGED = \"changed\"\n"
     },
     {
      "op": "git_commit"

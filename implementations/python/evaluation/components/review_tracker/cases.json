@@ -3,14 +3,14 @@
   "id": "TRK-001",
   "kind": "tracker",
   "area": "freshness",
-  "description": "a tracker built from the registry is current (the example's three solutions)",
+  "description": "a tracker built from the registry is current (the example's three solutions and the three measuring solutions of its metrics)",
   "args": {
    "edits": []
   },
   "expect": {
    "eq": {
     "stale": [],
-    "rows": 3
+    "rows": 6
    }
   }
  },

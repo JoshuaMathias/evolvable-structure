@@ -120,8 +120,12 @@ def raw_entries_from(intent_rows: List[Dict[str, str]], rows_by_kind: Dict[str, 
     for row in intent_rows:
         row = dict(row)
         entries.append({"id": row.get("intent_id", ""), "kind": "intent", "intent": row.get("intent_id", ""), "source": row})
+    from esoi.structure.intent_registry.measuring import measuring_set
+    carried = measuring_set(rows_by_kind.get("metric", []))   # a measuring solution is its metric's words: the metric is the entry, not a second solution that competes with the measured one
     for kind, rows in rows_by_kind.items():
         for row in rows:
+            if kind == "solution" and row.get("solution_id", "") in carried:
+                continue
             if kind == "solution" and (row.get("milestones") or "").strip():
                 row = dict(row, milestones=milestones.plain_text(row))   # a structured cell is searched by the owner's sentences, not its keys
             if row.get(KINDS[kind], "").strip():

@@ -1029,9 +1029,9 @@
    "edits": [
     {
      "op": "csv_cell",
-     "path": "esoi/metrics.csv",
-     "key_col": "metric_id",
-     "key": "greeting-pass-rate",
+     "path": "esoi/solutions.csv",
+     "key_col": "solution_id",
+     "key": "measure-greeting-pass-rate",
      "col": "purpose",
      "value": "The live greeter passes 12/16 of the cases."
     },
@@ -1470,7 +1470,7 @@
     {
      "op": "append",
      "path": "evaluation/components/greet_a_person/impls/live.py",
-     "content": "\n# changed after the result was recorded\n"
+     "content": "\nCHANGED = \"changed after the result was recorded\"\n"
     }
    ],
    "strict": true
@@ -1534,7 +1534,7 @@
     {
      "op": "append",
      "path": "evaluation/components/greet_a_person/impls/live.py",
-     "content": "\n# changed\n"
+     "content": "\nCHANGED = \"changed\"\n"
     }
    ],
    "strict": true
