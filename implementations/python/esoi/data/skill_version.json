@@ -122,6 +122,27 @@
    "skill_committed": false,
    "skill_md_sha256": "3cdf764a867b5c1eb412254a7b72012ad80ef98b546b0cd457dabebf2cf8f1a1",
    "version": 10
+  },
+  {
+   "changes": [
+    "solution.limitations: added (optional)",
+    "implementation.connects_to: added (optional)",
+    "metric.definition: question reworded",
+    "metric.name: made optional",
+    "metric.name: moved from the specify fields to the measuring fields",
+    "metric.purpose: made optional",
+    "metric.purpose: moved from the specify fields to the measuring fields",
+    "metric.limitations: moved from the specify fields to the measuring fields",
+    "metric.limitations: question reworded",
+    "metric.switching_tier: added (optional)",
+    "metric.connects_to: added (optional)"
+   ],
+   "date": "2026-12-15",
+   "sha256": "c9ebe376e06e",
+   "skill_commit": "cc0820470f03c77bef926554fd470f8de3577f4a",
+   "skill_committed": true,
+   "skill_md_sha256": "8308ee487bf909e77701763b8e465a2ffbfe9e373b9669159dd1c31bf400b562",
+   "version": 11
   }
  ],
  "skill": {
@@ -133,23 +154,19 @@
  },
  "template": {
   "changes": [
-   "solution.limitations: added (optional)",
-   "implementation.connects_to: added (optional)",
+   "solution.purpose: question reworded",
+   "solution.description: question reworded",
    "metric.definition: question reworded",
-   "metric.name: made optional",
-   "metric.name: moved from the specify fields to the measuring fields",
-   "metric.purpose: made optional",
-   "metric.purpose: moved from the specify fields to the measuring fields",
-   "metric.limitations: moved from the specify fields to the measuring fields",
-   "metric.limitations: question reworded",
-   "metric.switching_tier: added (optional)",
-   "metric.connects_to: added (optional)"
+   "metric.cascading_conditionals: made required",
+   "metric.cascading_conditionals: question reworded",
+   "metric.formula: added (required)",
+   "metric.record: removed"
   ],
-  "date": "2026-12-15",
-  "sha256": "c9ebe376e06e",
+  "date": "2026-12-16",
+  "sha256": "49b4aa3835fd",
   "skill_commit": "cc0820470f03c77bef926554fd470f8de3577f4a",
-  "skill_committed": true,
-  "skill_md_sha256": "8308ee487bf909e77701763b8e465a2ffbfe9e373b9669159dd1c31bf400b562",
-  "version": 11
+  "skill_committed": false,
+  "skill_md_sha256": "403fb7638d1d5ba983ec03e4215739335681209abaa42aae8a40919111831fed",
+  "version": 12
  }
 }

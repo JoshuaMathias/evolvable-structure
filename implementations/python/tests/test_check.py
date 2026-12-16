@@ -368,7 +368,7 @@ def test_s31_a_metric_must_be_meaningfully_real(cfg):
     assert any(line.startswith("S31") and "stand_in.py" in line for line in check.check(cfg))
     stand_in.unlink()
     assert not any(line.startswith("S31") for line in check.check(cfg))
-    edit(cfg, "metrics.csv", "metric_id", "greeting-pass-rate", "record", "Cases passed, judged by a scripted judge.")
+    edit(cfg, "solutions.csv", "solution_id", "measure-greeting-pass-rate", "purpose", "Cases passed, judged by a scripted judge.")   # a metric's text is its measuring solution's
     assert any(line.startswith("S31") and "greeting-pass-rate" in line for line in check.check(cfg))
 
 
@@ -376,6 +376,7 @@ def change_cases(cfg):
     from esoi.optimization.leaderboard import case_identity
     path = case_identity.cases_files("greet_a_person", cfg.evaluation)[0]
     path.write_text(path.read_text() + "\n")
+    check.write_docs(cfg, say=lambda text: None)   # the example metric now has a stage, so its page names the stage a stale result leaves: the pages follow the change
 
 
 def test_a_changed_case_file_is_advice_with_the_next_action_never_a_problem(cfg):

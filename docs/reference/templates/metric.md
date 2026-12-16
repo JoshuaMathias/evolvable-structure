@@ -2,7 +2,7 @@
 
 # Metric (template)
 
-> A practical way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose. Exists to answer: What metrics ensure that all decision-making factors are taken into account when choosing the best implementation of the solution? Note: Metrics are carried out by solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions); a metric is a specification that's tied to a particular solution, and the metric's solution may be under a different intent hierarchy or the same intent. This encourages reusability of metrics through the use of parameters and inputs, instead of building a metric from scratch for every solution. Especially for metrics that cost resources to run, it's recommended to define cascading conditionals.
+> A practical way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose. Exists to answer: What metrics ensure that all decision-making factors are taken into account when choosing the best implementation of the solution? Note: Metrics are carried out by solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions); a metric is a specification that's tied to a particular solution, and the metric's solution may be under a different intent hierarchy or the same intent. This encourages reusability of metrics through the use of parameters and inputs, instead of building a metric from scratch for every solution. Especially for metrics that cost resources to run, it's recommended to define multiple cascading conditionals.
 
 Copy this file once per specification. Answer every question; leave none empty. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
 
@@ -10,15 +10,15 @@ Copy this file once per specification. Answer every question; leave none empty. 
 
 <!-- the specification's id -->
 
-## Record
+## Cascading conditionals
 
-_What is recorded as the metric to compare implementations?_
+_This ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional._
 
 <!-- your answer -->
 
-## Cascading conditionals
+## Formula
 
-_If specified, this ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional._
+_What is recorded as the metric to compare implementations? Always between 0 and 1 with 1 higher. Format for a weighted sum: [<solution name>, <weight>), (<solution name>.<output name if multiple outputs>, <weight>), ...) with "-" directly in front of weight if it's intended to have negative impact. Note: ESOI provides a weighing measuring solution which standardizes what values within 0 and 1 represent, which ratings and the formula are expected to follow._
 
 <!-- your answer -->
 

@@ -40,7 +40,8 @@ def fill_top_intent(root):
     rows, cols = tables.read_csv(path), tables.read_header(path)
     if not any(r["metric_id"] == "purpose-met" for r in rows):
         rows.append({**{col: "" for col in cols}, "metric_id": "purpose-met", "measuring_solution_ids": "measure-purpose-met",
-                     "record": "Reviewed by hand; no run measures it yet.", "solution_ids": "project-purpose"})
+                     "formula": "[(Purpose met, 1)]", "cascading_conditionals": "whole [sample=full | real=yes | gate=all-pass | tier=1]", "solution_ids": "project-purpose",
+                     "cascading_conditionals_instruction": '{"whole": "A reviewer reads the greetings the project sends."}'})
     tables.write_csv(path, cols, rows)
     solutions_path = folder / "solutions.csv"
     solutions, solution_cols = tables.read_csv(solutions_path), tables.read_header(solutions_path)

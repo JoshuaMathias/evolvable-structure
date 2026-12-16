@@ -69,7 +69,8 @@ SAMPLE: Dict[str, Dict[str, str]] = {
     "metric": {
         "name": "Greeting pass rate",
         "purpose": "Ensure the greeting keeps the name and the standard form.",
-        "record": "Cases passed out of cases run, per implementation, on the same cases.",
+        "formula": "[(Greeting pass rate, 1)]",
+        "cascading_conditionals": "whole [sample=full | real=yes | gate=all-pass | tier=1]",
         "limitations": "It cannot see whether the greeting suits a person's culture or language."},
 }
 # What each example metric's measuring solution says about itself: written for what it measures, never derived from the metric's id (advisory S68 finds the
@@ -131,7 +132,8 @@ STRUCTURE = {
     "metric": {
         "name": "Coverage by measured solutions",
         "purpose": "Ensure the structure's building blocks each have a recorded run.",
-        "record": "The share of solutions the structure's implementation builds on that have a recorded run.",
+        "formula": "[(Coverage by measured solutions, 1)]",
+        "cascading_conditionals": "whole [sample=full | real=yes | gate=all-pass | tier=1]",
         "limitations": "It counts recorded runs, not whether the runs measure anything worth measuring."},
 }
 
@@ -313,9 +315,12 @@ def files_for(package: str, template) -> Dict[str, str]:
         ["implementation_id", "solution_id"] + fields(template, "implementation", True)
         + ["sub_intent", "uses_solution_ids"], impl_rows)
     out[f"{structure}/metrics.csv"] = render_csv(
-        ["metric_id"] + fields(template, "metric", True) + ["solution_ids", "measuring_solution_ids", "command", "parent_metric_ids"],
-        [record("metric", template, SAMPLE["metric"], metric_id="greeting-pass-rate", solution_ids=SOLUTION, measuring_solution_ids="measure-greeting-pass-rate", command=command),
-         record("metric", template, STRUCTURE["metric"], metric_id="structure-coverage", solution_ids="project-structure", measuring_solution_ids="measure-structure-coverage")])
+        ["metric_id"] + fields(template, "metric", True) + ["solution_ids", "measuring_solution_ids", "command", "parent_metric_ids",
+                                                           "cascading_conditionals_instruction"],
+        [record("metric", template, SAMPLE["metric"], metric_id="greeting-pass-rate", solution_ids=SOLUTION, measuring_solution_ids="measure-greeting-pass-rate", command=command,
+                cascading_conditionals_instruction='{"whole": "Every greeting case is run through the implementation."}'),
+         record("metric", template, STRUCTURE["metric"], metric_id="structure-coverage", solution_ids="project-structure", measuring_solution_ids="measure-structure-coverage",
+                cascading_conditionals_instruction='{"whole": "Every solution the structure builds on is checked for a recorded run."}')])
     COMPONENT_NAMES = {"package": "Package code", "evaluation": "Evaluation arms", "tests": "Test suite",
                        "structure-registry": "Intent specifications", "project-files": "Root files"}
     components = [

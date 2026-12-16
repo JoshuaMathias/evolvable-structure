@@ -1,1 +1,1 @@
-metric_id,record,cascading_conditionals,switching_tier,expiration,solution_ids,measuring_solution_ids,parameters,command,run_policy_ids,parent_metric_ids,reviewed_by,human_written_fields
+metric_id,cascading_conditionals,formula,switching_tier,expiration,solution_ids,measuring_solution_ids,parameters,command,run_policy_ids,parent_metric_ids,reviewed_by,human_written_fields

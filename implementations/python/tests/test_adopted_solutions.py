@@ -26,7 +26,8 @@ def attach_own_parts(repo):
             row.update(metric_ids="greeting-polite", implementations="demo/arm.py::Warm", selected="warm", interface_name="GreetingPort")
     tables.write_csv(path, cols, rows)
     add_row(repo, "metrics.csv", {"metric_id": "greeting-polite", "name": "Greeting polite", "solution_ids": "greet-people",
-                                  "purpose": "Ensure each greeting is polite.", "record": "Reviewed by hand; no run measures it yet."})
+                                  "purpose": "Ensure each greeting is polite.", "formula": "[(Greeting polite, 1)]",
+                                  "cascading_conditionals": "whole [sample=full | real=no | gate=all-pass | tier=1]"})
     add_row(repo, "implementations.csv", {"implementation_id": "greet-people:warm", "solution_id": "greet-people", "artifacts": "demo/arm.py::Warm", "name": "Warm",
                                           "description": "Greets with a warm opening.", "advantages": "Friendly.", "disadvantages": "Longer."})
     add_row(repo, "components.csv", {"component_id": "greeter", "layer": "core", "path": "demo/arm.py", "role": "Greets warmly.", "solutions": "greet-people"})

@@ -69,6 +69,8 @@ BARE_KEYS = [
     ("solution", r"when and how|other information", "usage_notes"),
     ("solution", r"effects", "effects"),
 ]
+#: Labels that the author writes indented under another field but which are columns of their own (``Formula`` sits under ``Cascading Conditionals``); any other deeper labelled line is guidance for the field above it.
+NESTED_FIELDS = {"formula"}
 PER_USE = re.compile(r"not part of the \w+'s spec", re.I)   # a field's guidance saying its sub-fields are specified per use, not in the specification
 INTERFACE = re.compile(r"^interface\s*(?:\(optional\))?\s*:?\s*$", re.I)
 HEADER = re.compile(r"^(specify|if technology[^:]*|what it'?s not|connects to)\s*:\s*(.*)$", re.I)
@@ -191,7 +193,12 @@ def add_to_section(current: dict, state: dict, raw: str, line: str, stripped: st
                 current["groups"][len(current["specify"]) - 1] = state["group"][0]
                 return
         elif current["specify"]:
-            current["specify"][-1] += " " + stripped   # deeper than a field of the group: guidance for it
+            nested = LABELLED.match(split_markers(stripped)[0])
+            if nested and snake(nested.group(1)) in NESTED_FIELDS:
+                current["specify"].append(stripped)    # a nested field of its own (``Formula``), of the same group
+                current["groups"][len(current["specify"]) - 1] = state["group"][0]
+            else:
+                current["specify"][-1] += " " + stripped   # deeper than a field of the group: guidance for it
             return
     if section == "specify" and GROUP_LINE.match(stripped) and (indent <= state["indent"] or not current["specify"]) and not stripped.startswith(("Note", "Application")):
         group = next((name for pattern, name in GROUPS if pattern.search(stripped.lower())), "specify")
@@ -201,6 +208,9 @@ def add_to_section(current: dict, state: dict, raw: str, line: str, stripped: st
     if section == "specify" and current[section] and indent > state["indent"] >= 0 and SUBFIELD.match(stripped) \
             and PER_USE.search(current[section][-1]):
         current["use"].append(stripped)               # a sub-field of a field whose guidance says these are specified per use: recorded per use, no column
+    elif section == "specify" and current[section] and indent > state["indent"] >= 0 and LABELLED.match(split_markers(stripped)[0]) \
+            and snake(LABELLED.match(split_markers(stripped)[0]).group(1)) in NESTED_FIELDS:
+        current[section].append(stripped)             # deeper, but a field of its own (``Formula`` under ``Cascading Conditionals``); its own deeper lines are its guidance
     elif section == "specify" and current[section] and indent > state["indent"] >= 0 and SUBFIELD.match(stripped):
         current[section].append(stripped)             # deeper, a bare label such as ``Application Answer (optional)``: a field of its own
     elif section in ("specify", "interface") and current[section] and indent > state["indent"] >= 0:
