@@ -22,6 +22,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 from esoi.structure.intent_registry import authorship, edges, intents
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.specs import HUMAN_COLUMN
+from esoi.understanding.specification_correction import spec_page_metric as metric_view
 from esoi.structure.intent_registry.registry import Registry
 from esoi.structure.intent_registry.rowedit import KINDS, Located, add_row, edit_row, new_id, write_changes
 from esoi.structure.intent_registry.specify_from_code import declarations
@@ -128,6 +129,8 @@ def compare(page: rp.PageData, expected: str, pages: List[rp.PageData], template
         names = [c for c in columns[s.kind] if c != key] + edges.columns_of(template, s.kind)
         names += [c for c in columns_of(pages, page.folder, s.kind, template) if (edges.split_column(c) or ("", ""))[0] == rf.MILESTONE_COLUMN and c not in names]
         mine = {c: rf.norm(s.row.get(c, "")) for c in names}
+        if s.kind == "metric":
+            mine["parameters"] = metric_view.page_form(s.row)   # compared as the page shows it
         shown = spec_knowledge.items_of(s.row.get("knowledge", ""), knowledge or {}) if s.kind == "solution" else None
         if shown is not None:
             mine["knowledge"] = spec_knowledge.view(shown)   # a list of items is compared as the page shows it

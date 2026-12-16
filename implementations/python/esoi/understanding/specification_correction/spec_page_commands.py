@@ -24,6 +24,7 @@ from esoi.structure.intent_registry.tables import read_csv
 from esoi.understanding.readable_specs import spec_fields as rf
 from esoi.understanding.readable_specs import spec_knowledge
 from esoi.understanding.specification_correction import spec_page as rp
+from esoi.understanding.specification_correction import spec_page_metric as metric_view
 from esoi.understanding.specification_correction import spec_page_sync as sync
 from esoi.understanding.specification_correction.spec_page_parse import parse
 from esoi.understanding.review_tracker import field_merge
@@ -50,6 +51,8 @@ def where(config: Config, ident: str, say: Say = print) -> int:
 def section_text(text: str, ident: str) -> str:
     """The ``###`` section of one specification out of a page's text."""
     start = re.search(rf"^### {re.escape(ident)}\s*$", text, re.M)
+    if start is None:   # a metric is headed by the solution it measures and gives its id on the line below
+        start = metric_view.heading_of(text, ident)
     if start is None:
         return ""
     end = re.search(r"^##+ ", text[start.end():], re.M)
@@ -129,6 +132,8 @@ def edit_text(config: Config, ident: str, text: str, prefer: str, by: str, probl
     names = [c for c in found.header if c not in (found.key, HUMAN_COLUMN) and not edges.split_column(c)] + edges.columns_of(template, found.kind)
     names = list(dict.fromkeys(names + [c for c in found.header if edges.split_column(c)]))
     mine = {c: rf.norm(found.row.get(c, "")) for c in names}
+    if found.kind == "metric":
+        mine["parameters"] = metric_view.page_form(found.row)   # compared as the page shows it
     kmap = spec_knowledge.load(config)
     shown = spec_knowledge.items_of(found.row.get("knowledge", ""), kmap) if found.kind == "solution" else None
     if shown is not None:

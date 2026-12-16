@@ -15,6 +15,7 @@ from esoi.structure.intent_registry import edges
 from esoi.structure.intent_registry.tables import ids
 from esoi.understanding.readable_specs import spec_fields as rf
 from esoi.understanding.readable_specs import spec_knowledge
+from esoi.understanding.specification_correction import spec_page_metric as metric_view
 from esoi.understanding.specification_correction.spec_page import BASE_MARK, TITLES
 
 H2 = re.compile(r"^##\s+(.+?)\s*#*\s*$")
@@ -34,6 +35,7 @@ class ParsedSpec:
     fields: Dict[str, str] = field(default_factory=dict)
     base: Optional[Dict[str, str]] = None
     knowledge: Optional[List[Dict[str, str]]] = None   # the knowledge items a solution's list holds, when it is one
+    title: str = ""   # a metric's heading when it is not its id (``Metric for <solution>``); ``heading`` is then the id its ``**Metric id**`` line gives
     problems: List[str] = field(default_factory=list)
 
     @property
@@ -62,6 +64,10 @@ def finish(spec: ParsedSpec, pending: List[Tuple[str, str, List[str], int]], col
             continue
         if column in spec.fields:
             spec.problems.append(f"line {line}: the field `{label}` is written twice")
+        if spec.kind == "metric" and column == metric_view.PARAMETERS:
+            spec.fields[column], found = metric_view.parse_parameters(first, rest)
+            spec.problems += [f"line {line}: {text}" for text in found]
+            continue
         found_items = spec_knowledge.parse(first, rest) if spec.kind == "solution" and column == "knowledge" else None
         if found_items is not None:
             spec.knowledge = found_items
@@ -99,7 +105,9 @@ def parse(text: str, columns: Dict[str, List[str]], keys: Dict[str, str], edge_l
             spec, kind = None, KIND_OF_TITLE.get(h2.group(1).strip().lower(), "")
         elif h3:
             close()
-            spec = ParsedSpec(kind, h3.group(1).strip(), number) if kind else None
+            text = h3.group(1).strip()
+            titled = kind == "metric" and text.startswith(metric_view.HEADING_PREFIX)
+            spec = ParsedSpec(kind, "" if titled else text, number, title=text if titled else "") if kind else None
             if spec is not None:
                 out.append(spec)
         elif spec is not None:
@@ -107,6 +115,11 @@ def parse(text: str, columns: Dict[str, List[str]], keys: Dict[str, str], edge_l
                 spec.base = base_of(line)
             elif line.lstrip().startswith(">") or line.strip().startswith("<!--"):
                 continue
+            elif spec.kind == "metric" and spec.title and not spec.heading and metric_view.id_in(line):
+                spec.heading = metric_view.id_in(line)   # the id of a metric headed by the solution it measures
+            elif (spec.kind == "metric" and pending and pending[-1][0].lower() == metric_view.PARAMETERS
+                  and re.match(r"^\s{0,1}[-*+]\s+\*\*", line)):
+                pending[-1][2].append(line)   # a method of Parameters, in bold after its bullet, is not a new field
             elif rf.LABEL.match(line) and len(line) - len(line.lstrip()) < 2:
                 found = rf.LABEL.match(line)
                 pending.append((rf.strip_mark(found.group(1)), found.group(2), [], number))

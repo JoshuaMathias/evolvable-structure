@@ -18,7 +18,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from esoi.structure.intent_registry import authorship, edges, intents
 from esoi.structure.intent_registry.config import Config
@@ -28,6 +28,7 @@ from esoi.structure.intent_registry.tables import read_csv, read_header
 from esoi.understanding.review_tracker import field_merge
 from esoi.understanding.readable_specs import spec_fields as rf
 from esoi.understanding.readable_specs import spec_knowledge
+from esoi.understanding.specification_correction import spec_page_metric as metric_view
 
 PAGE = "SPECS.md"
 BASE_MARK = "esoi-base"
@@ -94,14 +95,16 @@ def in_group(section: Section, kind: str) -> bool:
     return section.kind == kind
 
 
-def headings(page: PageData) -> List[Tuple[str, str]]:
-    """``(kind, heading text)`` of every ``##`` and ``###`` heading of a page, in order."""
-    out: List[Tuple[str, str]] = [("title", f"Specifications of {page.folder.name}")]
+def headings(page: PageData, metric_titles: Optional[Dict[str, str]] = None) -> List[Tuple[str, str, str]]:
+    """``(kind, heading text, specification id)`` of every ``##`` and ``###`` heading of a page, in order (the id is empty for a heading that is not a
+    specification's). A metric's heading is ``metric_titles[id]`` when it has one (``spec_page_metric.titles``), else its id."""
+    out: List[Tuple[str, str, str]] = [("title", f"Specifications of {page.folder.name}", "")]
     for kind in TITLES:
         mine = [s for s in page.sections if in_group(s, kind)]
         if mine:
-            out.append(("type", TITLES[kind]))
-            out += [(kind if kind != "baseline" else "implementation", s.ident) for s in mine]
+            out.append(("type", TITLES[kind], ""))
+            out += [(kind if kind != "baseline" else "implementation", (metric_titles or {}).get(s.ident, s.ident) if s.kind == "metric" else s.ident, s.ident)
+                    for s in mine]
     return out
 
 
@@ -113,18 +116,23 @@ class Index:
         self.where: Dict[str, Tuple[Path, str]] = {}
         self.names: Dict[str, str] = {}
         self.knowledge = spec_knowledge.load(config)
+        self.questions: Dict[str, str] = {}
         for page in pages:
-            used: Dict[str, int] = {}
-            for kind, text in headings(page):
-                base = slug(text)
-                count = used.get(base, 0)
-                used[base] = count + 1
-                if kind in KINDS:
-                    self.where[text] = (page.folder, base if not count else f"{base}-{count}")
             for s in page.sections:
                 name = s.row.get("name", "").strip() or s.row.get("vision_statement", "").strip()
                 if name:
                     self.names[s.ident] = name if len(name) <= 80 else name[:77].rstrip() + "..."
+                if s.kind == "solution" and s.row.get("application_question", "").strip():
+                    self.questions[s.ident] = s.row["application_question"].strip()
+        self.metric_titles = metric_view.titles([s.row for page in pages for s in page.sections if s.kind == "metric"], self.names)
+        for page in pages:
+            used: Dict[str, int] = {}
+            for kind, text, ident in headings(page, self.metric_titles):
+                base = slug(text)
+                count = used.get(base, 0)
+                used[base] = count + 1
+                if kind in KINDS:
+                    self.where[ident] = (page.folder, base if not count else f"{base}-{count}")
         for page in pages:
             for s in page.sections:
                 if s.kind == "implementation" and s.row.get("solution_id"):
@@ -186,6 +194,8 @@ def knowledge_items(section: Section, column: str, knowledge) -> Optional[List[D
 
 def field_block(page: PageData, index: Index, section: Section, column: str, key: str, links: Dict[str, List[str]]) -> List[str]:
     items = knowledge_items(section, column, index.knowledge)
+    if section.kind == "metric" and column == metric_view.PARAMETERS and rf.norm(section.row.get(column, "")):
+        return [f"**{rf.label_of(column)}**:"] + metric_view.parameters_lines(section.row, index.names, index.questions, link_to(page, index)) + [""]
     label = rf.label_of(column) + (f" {rf.HUMAN_MARK}" if column in authorship.listed(section.row.get(HUMAN_COLUMN)) else "")
     if items is not None:
         return [f"**{label}**:"] + spec_knowledge.render(items) + [""]
@@ -194,25 +204,47 @@ def field_block(page: PageData, index: Index, section: Section, column: str, key
     return [f"**{label}**:" + (f" {lines[0]}" if lines[0] else "")] + lines[1:] + [""]
 
 
+def link_to(page: PageData, index: Index) -> "Callable[[str], str]":
+    """A function that writes an id as a link to its specification from ``page`` (plain when none has it)."""
+    return lambda ident: f"[{ident}]({index.target(page.folder, ident)})" if index.target(page.folder, ident) else ident
+
+
 def spec_lines(page: PageData, index: Index, section: Section, template, chosen: Dict[str, Any]) -> List[str]:
     """The ``###`` section of one specification."""
     key = KINDS[section.kind][1]
     columns = page.header[section.kind]
     optional = optional_columns(index.config, section.kind, template, columns)
     items = knowledge_items(section, "knowledge", index.knowledge)
-    out = [f"### {section.ident}", "", base_comment(section.row, columns, key, {"knowledge": spec_knowledge.view(items)} if items is not None else None), ""]
+    shown = {"knowledge": spec_knowledge.view(items)} if items is not None else None
+    heading = section.ident
+    if section.kind == "metric":
+        shown = {metric_view.PARAMETERS: metric_view.page_form(section.row)}
+        heading = index.metric_titles.get(section.ident, section.ident)
+    out = [f"### {heading}", "", base_comment(section.row, columns, key, shown), ""]
+    if heading != section.ident:
+        out += [metric_view.id_line(section.row, link_to(page, index)), ""]
     if section.ident in chosen:
         out += [chosen[section.ident].line(index, page.folder), ""]
     empty = []
     links = {**{link: [name for name, _ in found] for link, found in edges.edge_fields(template, section.kind).items()},
              **rf.cascade_edge_links(section.kind)}
+    by_lines: List[str] = []
+    if section.kind == "metric":
+        by_lines = metric_view.measured_by_lines(section.row, index.names, link_to(page, index))
+        columns = sorted(columns, key=lambda c: c != "record")   # what the number is comes first, then who measures it
+        if "record" not in columns:
+            out += by_lines
+            by_lines = []
     for column in columns:
         if column == key or edges.split_column(column):
             continue
+        if by_lines and column != "record":
+            out, by_lines = out + by_lines, []
         if not rf.norm(section.row.get(column, "")) and column in optional:
             empty.append(rf.label_of(column))
             continue
         out += field_block(page, index, section, column, key, links)
+    out += by_lines
     if links:
         shown = [f"{rf.label_of(link)} ({', '.join(rf.label_of(n).lower() for n in names)})" for link, names in links.items()]
         out += [f"> Edge fields (optional): under an item of {' or '.join(shown)} write a nested bullet such as `  - **{rf.label_of(next(iter(links.values()))[0])}**: text`.", ""]
