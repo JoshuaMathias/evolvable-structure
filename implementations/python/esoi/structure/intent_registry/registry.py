@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
 from esoi.structure.intent_registry.config import Config, load as load_config
 from esoi.structure.intent_registry.intents import read_rows
@@ -84,6 +84,21 @@ def fill_columns(name: str, rows: List[Dict[str, str]], missing: List[Tuple[str,
     return rows
 
 
+def adopted_row(config: Config) -> Callable[[Dict[str, str]], Optional[Dict[str, str]]]:
+    """The library row an adopting row references (``@library/solution``), read the first time one is needed, so a project that adopts a library's
+    measuring solution specifies only its own part and its metrics still read the library's name, purpose and limitations."""
+    libraries: List[object] = []
+
+    def library_row(row: Dict[str, str]) -> Optional[Dict[str, str]]:
+        from esoi.structure.library_adoption.resolve import Libraries, parse   # read here: the resolver loads registries with this module
+        parsed = parse(row.get("adopts", ""))
+        if parsed is None:
+            return None
+        if not libraries:
+            libraries.append(Libraries(config))
+        return libraries[0].get(parsed[0]).solution(parsed[1])
+    return library_row
+
 
 def load(config: Config) -> Registry:
     """The specifications of every intent folder as one registry (the one structure folder in the legacy layout).
@@ -99,7 +114,7 @@ def load(config: Config) -> Registry:
     adopted = [r for r in rows if adopts(r)]
     every = rows
     from esoi.structure.intent_registry import measuring
-    legacy = measuring.resolve(metrics, every)   # name, purpose and limitations come from the measuring solution when one is named
+    legacy = measuring.resolve(metrics, every, adopted_row(config))   # name, purpose and limitations come from the measuring solution when one is named
     measured = [r for r in every if is_command(r.get("metric_command", ""), config.metric_command)]
     return Registry(
         components=fill_columns("components.csv", read_rows(config, "components.csv"), missing),

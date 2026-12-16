@@ -20,7 +20,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Set, Tuple
+from typing import Callable, Dict, Iterable, List, Optional, Set, Tuple
 
 from esoi.structure.intent_registry.tables import ids, read_csv, read_header, write_csv
 
@@ -66,16 +66,27 @@ def holds_text(metric: Row) -> bool:
     return any((metric.get(k) or "").strip() for k in TEXT)
 
 
-def resolve(metrics: List[Row], solutions: Iterable[Row]) -> List[str]:
+def text_of(owner: Row, key: str, adopted: Optional[Callable[[Row], Optional[Row]]]) -> str:
+    """A measuring solution's ``name``, ``purpose`` or ``limitations``: its own, else, for a row that adopts a library's solution and leaves the field to
+    the library, the library row's (``adopted`` reads it)."""
+    own = (owner.get(key) or "").strip()
+    if own or adopted is None or not (owner.get("adopts") or "").strip():
+        return own
+    source = adopted(owner)
+    return (source.get(key) or "").strip() if source else ""
+
+
+def resolve(metrics: List[Row], solutions: Iterable[Row], adopted: Optional[Callable[[Row], Optional[Row]]] = None) -> List[str]:
     """Give each metric that names a measuring solution its ``name``, ``purpose`` and ``limitations`` from the first measuring solution that has them, in place, so
-    every reader of ``metric.get("purpose")`` sees one source; a metric with no measuring solution (or whose measuring solution leaves a field empty) keeps its own
-    old text. Returns the ids of the metrics that held the text themselves before this (``legacy_text``)."""
+    every reader of ``metric.get("purpose")`` sees one source; a measuring solution adopted from a library has the library's words (``adopted`` returns the
+    library row of an adopting row). A metric with no measuring solution (or whose measuring solution leaves a field empty) keeps its own old text. Returns the
+    ids of the metrics that held the text themselves before this (``legacy_text``)."""
     by_id = {s.get("solution_id", ""): s for s in solutions}
     held = [m.get("metric_id", "") for m in metrics if holds_text(m)]
     for metric in metrics:
         owners = [by_id[i] for i in measuring_ids(metric) if i in by_id]
         for key in TEXT:
-            found = next((o[key] for o in owners if (o.get(key) or "").strip()), "")
+            found = next((t for t in (text_of(o, key, adopted) for o in owners) if t), "")
             if found:
                 metric[key] = found
     return held

@@ -59,6 +59,18 @@ def test_a_metric_reads_its_text_from_the_measuring_solution_and_falls_back_to_i
     assert metrics[1]["purpose"] == "Old purpose" and legacy == ["m2"]
 
 
+def test_a_measuring_solution_adopted_from_a_library_gives_the_library_words_unless_the_row_states_its_own():
+    metrics = [{"metric_id": "m1", "measuring_solution_ids": "s1", "name": "", "purpose": ""},
+               {"metric_id": "m2", "measuring_solution_ids": "s2", "name": "", "purpose": ""}]
+    solutions = [{"solution_id": "s1", "adopts": "@lib/s1", "name": "", "purpose": ""},
+                 {"solution_id": "s2", "adopts": "@lib/s2", "name": "Ours", "purpose": ""}]
+    library = {"@lib/s1": {"name": "Case-set score", "purpose": "Score cases", "limitations": "Unwritten kinds unseen"},
+               "@lib/s2": {"name": "Theirs", "purpose": "Their purpose"}}
+    measuring.resolve(metrics, solutions, lambda row: library.get(row["adopts"]))
+    assert (metrics[0]["name"], metrics[0]["purpose"], metrics[0]["limitations"]) == ("Case-set score", "Score cases", "Unwritten kinds unseen")
+    assert (metrics[1]["name"], metrics[1]["purpose"]) == ("Ours", "Their purpose")   # a field the row states is its own; one it leaves empty is the library's
+
+
 def test_parameters_are_a_json_object_or_plain_text_for_one_measuring_solution():
     assert measuring.parameters_of({"measuring_solution_ids": "a;b", "parameters": json.dumps({"a": "x", "b": "y"})}) == {"a": "x", "b": "y"}
     assert measuring.parameters_of({"measuring_solution_ids": "a", "parameters": "plain"}) == {"a": "plain"}

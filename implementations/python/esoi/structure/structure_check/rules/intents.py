@@ -120,8 +120,9 @@ def role_scope(ctx: Context) -> List[str]:
 
 
 def role_facts(ctx: Context, rows: list) -> RoleFacts:
-    """What the role check reads across all solutions."""
-    known = {r.get("solution_id", "") for r in rows}
+    """What the role check reads across all solutions. ``known`` is every solution, a measuring solution included: one left out of the role check
+    (its role is its metric's) is still a solution a sibling may delegate to."""
+    known = {r.get("solution_id", "") for r in ctx.registry.every_solution()}
     containers = {r.get("solution_id", "") for r in ctx.registry.implementations if (r.get("sub_intent") or "").strip()}
     scoped = any("delegates_to" in row for row in rows)   # a repository that has the column records who owns what each solution excludes
     return RoleFacts(known, containers, scoped)

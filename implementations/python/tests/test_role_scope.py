@@ -40,6 +40,12 @@ def test_delegating_to_something_that_is_no_solution_is_informed():
     assert any("delegates_to names ghost, which is no solution" in line for line in found)
 
 
+def test_delegating_to_a_measuring_solution_names_a_solution():
+    context = ctx([sol("mind", delegates_to="judge"), sol("body"), sol("judge")])
+    context.registry.metrics = [{"metric_id": "metric-mind", "measuring_solution_ids": "judge"}]   # judge carries out a metric, so its role is left to it
+    assert not any("which is no solution" in line for line in rules.role_scope(context))
+
+
 def test_two_siblings_with_strongly_overlapping_purposes_are_informed_and_a_waiver_excuses_the_pair():
     text = "Carries out a goal by running a coding agent over the files of a repository and reporting the result"
     group = [sol("acting", purpose=text, description="Edits files"), sol("coding", purpose=text + " carefully", description="Edits files")]
