@@ -112,11 +112,11 @@
   }
  ],
  "skill": {
-  "commit": "9f6650b7e83bfd69afc84cb810965c8b03addc38",
+  "commit": "82b276aac55687cc50649de3a560b85e591ad5c4",
   "committed": false,
-  "copy_sha256": "170c100516531af0d3eb023a6b648f7a3d27eb819a5de135d88d2d3cbcaf5b69",
-  "date": "2026-12-14",
-  "skill_md_sha256": "3cdf764a867b5c1eb412254a7b72012ad80ef98b546b0cd457dabebf2cf8f1a1"
+  "copy_sha256": "84316d375cefd3db527d0570e4f29f9000514c65d21e8d8167e603e13bbf346f",
+  "date": "2026-12-15",
+  "skill_md_sha256": "a9ef58e129e4a604f396466f56b2a85a721f3e296f6ffff82924729ea249c0cc"
  },
  "template": {
   "changes": [

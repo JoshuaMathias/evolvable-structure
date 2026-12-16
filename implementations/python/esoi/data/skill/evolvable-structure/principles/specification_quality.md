@@ -3,6 +3,11 @@
 Read when you write or change any specification (intent, problem, ideal, solution, implementation, metric).
 It makes principle 13 measurable: a scientist's precision, a poet's efficiency, a teacher's clarity.
 
+It is one application of the general writing quality metric (the `writing-quality` scale, for any writing, its owner and its readers):
+a specification is writing whose owner is the intent owner and whose readers bring only the intent's fields and connections. The values, their
+principles and the pass come from that foundation; the questions and each area's meaning of every value below are this application's own
+(`metrics.md`, "Reusing a metric solution").
+
 The principles in `SKILL.md` decide what to specify and where to stop: specify what serves the intent's purpose, and stop when
 more would no longer help. That is a judgement, not a rule. Fields marked optional are optional for people; an AI usually fills
 them, since its words are cheap. This metric then judges how well what you wrote says what the intent owner means.
