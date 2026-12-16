@@ -214,7 +214,7 @@ def test_source_access_is_priced_bounded_and_only_tightened():
 
 def test_a_request_that_breaks_a_read_gate_fails_and_reads_are_priced(tmp_path):
     root = tmp_path
-    (root / "esoi.toml").write_text('package = "nopkg"\n[balance.reads_comp]\ncost_per_case_usd = 1\nseconds_per_case = 100\n'
+    (root / "esoi.toml").write_text('package = "nopkg"\n[balance.reads_comp]\nweights = { accuracy = 0.7, cost = 0.15, time = 0.15 }\ncost_per_case_usd = 1\nseconds_per_case = 100\n'
                                     '[balance.reads_comp.source_access]\nusd_per_record = 0.5\nmax_records_per_request = 3\n')
     component(root, "reads_comp", '[{"id": "a", "n": 2}, {"id": "b", "n": 9}]',
               'def score_case(fn, case):\n    return dict(ok=bool(fn(case)))\n',

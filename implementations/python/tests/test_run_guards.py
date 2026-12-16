@@ -81,7 +81,7 @@ def test_force_runs_it_and_records_the_reason(tmp_path):
 
 
 def test_balanced_metric_lets_a_cheaper_or_faster_arm_run_and_refuses_a_provably_worse_one(tmp_path):
-    cfg = project(tmp_path, "c4", balance={"cost_per_case_usd": 1.0, "seconds_per_case": 60})
+    cfg = project(tmp_path, "c4", balance={"weights": {"accuracy": 0.7, "cost": 0.15, "time": 0.15}, "cost_per_case_usd": 1.0, "seconds_per_case": 60})
     record(cfg, "c4", "cheap", 0.10, seconds=10)
     record(cfg, "c4", "big", 0.50, seconds=20, passed=1)   # costlier and slower: cannot beat a perfect cheap arm
     assert run(cfg, "c4", "big")[0] == 2
@@ -92,7 +92,7 @@ def test_balanced_metric_lets_a_cheaper_or_faster_arm_run_and_refuses_a_provably
 
 
 def test_balanced_metric_does_not_read_an_unknown_cost_as_a_loss(tmp_path):
-    cfg = project(tmp_path, "c5", balance={"cost_per_case_usd": 1.0, "seconds_per_case": 60})
+    cfg = project(tmp_path, "c5", balance={"weights": {"accuracy": 0.7, "cost": 0.15, "time": 0.15}, "cost_per_case_usd": 1.0, "seconds_per_case": 60})
     record(cfg, "c5", "cheap", 0.10, seconds=10)
     assert run(cfg, "c5", "big")[0] == 0   # never recorded: nothing proves it is no cheaper
 

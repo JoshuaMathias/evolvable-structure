@@ -12,7 +12,7 @@
 
 ### optimization
 
-<!-- esoi-base: name=eaac6d8c vision_statement=63c03eb9 implements=2d995142 opportunities=0c47f29a description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=db613759 uses_solution_ids=8bda1017 solution_coherence=87048686 solution_diagram=2c1d1ba8 -->
+<!-- esoi-base: name=eaac6d8c vision_statement=63c03eb9 implements=2d995142 opportunities=0c47f29a description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=db613759 uses_solution_ids=8bda1017 solution_coherence=e95ab45a solution_diagram=2c1d1ba8 -->
 
 **Name [human]**: ESOI library's optimization tools
 
@@ -43,7 +43,7 @@
 - [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
 - [spec-search](../understanding/spec_search/SPECS.md#spec-search) (Specification search)
 
-**Solution coherence**: Twenty solutions together make improvement by metric continuous. Metric refinement holds each metric to its intent owner's own judgement, and has Cascading comparison compare alternative forms of a metric by the owner's ratings, as it compares any implementations. Alternative exploration widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Real measurement measures every implementation as it is truly used and keeps each result with what produced it. Before anything is spent, Real measurement asks whether the run is worth its cost, which Measurement policy decides. Real measurement also measures the deliberately worse implementations that Known-worse implementations supplies, which shows whether a metric rates a worse implementation lower, and adds each result to the log that Cascading comparison reads. To decide what is worth measuring, Measurement policy learns which results still describe what they measured from Result freshness, and turns for what others have already measured to Public evidence. Public evidence grades what others report and sets each grade beside the standings that Cascading comparison holds. Cascading comparison reads each solution, its implementations and its metric from Intent registry, and determines the best implementation tier by tier, stating how certain its lead is. Automatic promotion makes that implementation its solution's selection, acting only on a lead determined by Cascading comparison and only on results that were produced on the same cases by Real measurement; Contextual selection then serves the selection to all who depend on the solution. Measured improvement finds the solution a request serves through Specification search, directs the work to that solution's next priority, and shows what the work changed in the metric. For each reading, Measured improvement takes the metric's latest result from the log of Cascading comparison when Result freshness judges that result current, and otherwise makes an offline run through Real measurement within the limits of Measurement policy. The metric thereby carries the intent owner's judgement through every step, so implementations keep improving where the owner is not attending. Real measurement settles a case a script can decide with Scripted check, and runs Resource metering to count each case's time, calls and money, Reference-set check to compare a returned set with what was needed, Labelled-answer check to score answers against labelled cases, Pairwise preference where outputs have no pass or fail, and Real-use replay to judge what people really asked. Cascading comparison holds a part to the whole it serves by consulting Parent confirmation.
+**Solution coherence**: Twenty-one solutions together make improvement by metric continuous. Metric refinement holds each metric to its intent owner's own judgement, and has Cascading comparison compare alternative forms of a metric by the owner's ratings, as it compares any implementations. Alternative exploration widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Real measurement measures every implementation as it is truly used and keeps each result with what produced it. Before anything is spent, Real measurement asks whether the run is worth its cost, which Measurement policy decides. Real measurement also measures the deliberately worse implementations that Known-worse implementations supplies, which shows whether a metric rates a worse implementation lower, and adds each result to the log that Cascading comparison reads. To decide what is worth measuring, Measurement policy learns which results still describe what they measured from Result freshness, and turns for what others have already measured to Public evidence. Public evidence grades what others report and sets each grade beside the standings that Cascading comparison holds. Cascading comparison reads each solution, its implementations and its metric from Intent registry, and determines the best implementation tier by tier, stating how certain its lead is. Automatic promotion makes that implementation its solution's selection, acting only on a lead determined by Cascading comparison and only on results that were produced on the same cases by Real measurement; Contextual selection then serves the selection to all who depend on the solution. Measured improvement finds the solution a request serves through Specification search, directs the work to that solution's next priority, and shows what the work changed in the metric. For each reading, Measured improvement takes the metric's latest result from the log of Cascading comparison when Result freshness judges that result current, and otherwise makes an offline run through Real measurement within the limits of Measurement policy. The metric thereby carries the intent owner's judgement through every step, so implementations keep improving where the owner is not attending. Real measurement settles a case a script can decide with Scripted check, and runs Resource metering to count each case's time, calls and money, Reference-set check to compare a returned set with what was needed, Labelled-answer check to score answers against labelled cases, Pairwise preference where outputs have no pass or fail, and Real-use replay to judge what people really asked. Real measurement folds accuracy, cost and time into one number with weights it takes from Weighing, which decides them from each solution's own ideals and records why, and which refuses to decide when its evidence decides nothing. Cascading comparison holds a part to the whole it serves by consulting Parent confirmation.
 
 **Solution diagram**: flowchart LR; MR["Metric refinement"]; AE["Alternative exploration"]; RM["Real measurement"]; DC["Known-worse implementations"]; MP["Measurement policy"]; RC["Result freshness"]; PE["Public evidence"]; CC["Cascading comparison"]; AP["Automatic promotion"]; MI["Measured improvement"]; IR["Intent registry"]; CS["Contextual selection"]; SS["Specification search"]; CC -->|"The comparison of alternative forms of a metric"| MR; MR -->|"The intent owner's ratings of each metric"| CC; IR -->|"Each solution, its implementations and its metric"| CC; DC -->|"Implementations made deliberately worse, to be measured"| RM; MP -->|"Whether a run is worth its cost"| RM; RM -->|"Results kept with what produced them"| CC; RC -->|"Which results still describe what they measured"| MP; PE -->|"Graded evidence that others measured"| MP; CC -->|"The standings of one's own results"| PE; CC -->|"The implementation determined best and how certain its lead is"| AP; RM -->|"The results behind a determination, on the same cases"| AP; SS -->|"The solution a request serves"| MI; CC -->|"The latest result of a solution's metric"| MI; RC -->|"Whether that result is still current"| MI; RM -->|"An offline reading of the metric"| MI; MP -->|"The limits of an offline reading"| MI; SC["Scripted check"]; RMT["Resource metering"]; RSC["Reference-set check"]; LAC["Labelled-answer check"]; PP["Pairwise preference"]; RUR["Real-use replay"]; PC["Parent confirmation"]; SC -->|"Cases settled by a script"| RM; RMT -->|"What each case costs in time and money"| RM; RSC -->|"Whether a returned set holds what was needed"| RM; LAC -->|"Answers scored against labelled cases"| RM; PP -->|"Which of two outputs a reader prefers"| RM; RUR -->|"Verdicts on what people really asked"| RM; PC -->|"The result of the whole a part serves"| CC
 
@@ -181,7 +181,7 @@
 
 ### prob-metric-measures-a-stand-in
 
-<!-- esoi-base: name=4bc5ce1f description=f7fa73c2 who_has_it=7e2167ea significance=0a92b88e impediment=06b1fdb4 constraints=e5d5d8ed workarounds=b72dcdf1 solution_ids=997184e0 ideal_ids=c9de3556 parent_problem_ids=aae851f8 -->
+<!-- esoi-base: name=4bc5ce1f description=f7fa73c2 who_has_it=7e2167ea significance=0a92b88e impediment=06b1fdb4 constraints=e5d5d8ed workarounds=b72dcdf1 solution_ids=2f5c7118 ideal_ids=c9de3556 parent_problem_ids=aae851f8 -->
 
 **Name**: Metric measures a stand-in
 
@@ -209,6 +209,7 @@
 - [pairwise-preference](measurement_harness/pairwise_preference/SPECS.md#pairwise-preference) (Pairwise preference)
 - [real-use-replay](measurement_harness/real_use_replay/SPECS.md#real-use-replay) (Real-use replay)
 - [parent-confirmation](leaderboard/parent_confirmation/SPECS.md#parent-confirmation) (Parent confirmation)
+- [weighing-metric-parts](measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
 
 **Ideal ids**:
 - [ideal-faithful-measurement](#ideal-faithful-measurement) (Faithful measurement)
@@ -310,7 +311,7 @@
 
 ### ideal-trustworthy-evidence
 
-<!-- esoi-base: name=b60bfbae principle=fa7a53bc state_description=2b863401 hints_of_measurement=30a36c69 problem_ids=58fba27d solution_ids=6cebfc6e parent_ideal_ids=a7913531 -->
+<!-- esoi-base: name=b60bfbae principle=fa7a53bc state_description=2b863401 hints_of_measurement=30a36c69 problem_ids=58fba27d solution_ids=6e3ec2e6 parent_ideal_ids=a7913531 -->
 
 **Name**: Trustworthy evidence
 
@@ -341,13 +342,14 @@
 - [real-use-replay](measurement_harness/real_use_replay/SPECS.md#real-use-replay) (Real-use replay)
 - [parent-confirmation](leaderboard/parent_confirmation/SPECS.md#parent-confirmation) (Parent confirmation)
 - [second-reading](metric_refinement/measurement-quality/SPECS.md#second-reading) (Second reading)
+- [weighing-metric-parts](measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
 
 **Parent ideal ids**:
 - [ideal-review-by-metric](../SPECS.md#ideal-review-by-metric) (Optimized human value)
 
 ### ideal-faithful-measurement
 
-<!-- esoi-base: name=30baa0d1 principle=3f843255 state_description=34ac9025 hints_of_measurement=b7567412 problem_ids=beadf9d6 solution_ids=23e95d0f parent_ideal_ids=bb0687e8 -->
+<!-- esoi-base: name=30baa0d1 principle=3f843255 state_description=34ac9025 hints_of_measurement=b7567412 problem_ids=beadf9d6 solution_ids=041afb5f parent_ideal_ids=bb0687e8 -->
 
 **Name**: Faithful measurement
 
@@ -372,6 +374,7 @@
 - [resource-metering](measurement_harness/resource_metering/SPECS.md#resource-metering) (Resource metering)
 - [pairwise-preference](measurement_harness/pairwise_preference/SPECS.md#pairwise-preference) (Pairwise preference)
 - [real-use-replay](measurement_harness/real_use_replay/SPECS.md#real-use-replay) (Real-use replay)
+- [weighing-metric-parts](measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
 
 **Parent ideal ids**:
 - [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)

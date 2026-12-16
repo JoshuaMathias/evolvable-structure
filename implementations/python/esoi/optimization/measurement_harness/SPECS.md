@@ -39,13 +39,13 @@
 
 ### measurement-harness
 
-<!-- esoi-base: name=56997757 description=5c1a7900 purpose=01a1af5b approach=13111b65 out_of_scope=0f0978bc measures_of_success=13eda415 milestones=986327d5 limitations=07d69009 knowledge=5493b786 tags=5c7bc81a parameters=e6300ce2 inputs=a2232676 outputs=0450b613 effects=2da00977 usage_notes=34c0be76 application_question=eb63bf9d problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 delegates_to=af8b6932 change_driver=fdf9ba08 ideal_ids_limitations=77793832 milestones_sentence=4a012f30 -->
+<!-- esoi-base: name=56997757 description=395fd7cb purpose=01a1af5b approach=13111b65 out_of_scope=0f0978bc measures_of_success=13eda415 milestones=986327d5 limitations=07d69009 knowledge=5493b786 tags=5c7bc81a parameters=e6300ce2 inputs=a2232676 outputs=0450b613 effects=2da00977 usage_notes=34c0be76 application_question=eb63bf9d problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 delegates_to=af8b6932 change_driver=fdf9ba08 ideal_ids_limitations=77793832 milestones_sentence=d6a4b7ed -->
 
 > Chosen now: [Cases kept beside the implementation](#measurement-harnesscomponent-harness) (it is the one selected and the metric determines it best, 29 of 29 cases).
 
 **Name**: Real measurement
 
-**Description**: A metric informs a choice only when its value comes from the implementation as it is truly used. Each implementation of a solution is measured on the same cases, through the path by which those who depend on the solution use it, so results are comparable and describe the real thing. All that the intent owner values in an outcome, such as accuracy, cost and time, is combined into one number by weights fixed before any implementation is measured. Every result is kept with what produced it, so anyone can produce it again.
+**Description**: A metric informs a choice only when its value comes from the implementation as it is truly used. Each implementation of a solution is measured on the same cases, through the path by which those who depend on the solution use it, so results are comparable and describe the real thing. All that the intent owner values in an outcome, such as accuracy, cost and time, is combined into one number by weights that Weighing decides from the solution's own ideals, fixed before any implementation is measured. Every result is kept with what produced it, so anyone can produce it again.
 
 **Purpose**: Measure every implementation as it is truly used.
 
@@ -65,7 +65,7 @@
 - human-intent-owners
   - **Sentence**: Human intent owners of 5 intents find that 30 measured results of their own solutions matched what they then experienced in use.
 - gap-1-limits-from-owner-bounds
-  - **Sentence**: balance.py's DEFAULT_WEIGHTS (0.7/0.15/0.15) are set by hand; the limits and weights come from the owner's bounds, and no default is invented.
+  - **Sentence**: No metric table's weights are assumed or set by hand: balance.py holds no default weights (removed 2026-12-16) and refuses a table with none, every table's weights carry the source that Weighing gives, and the budgets come from the owner's bounds.
 - gap-2-no-set-margin
   - **Sentence**: lead_requirement's `margin:<x>` allows a set margin; every limit comes from the metric's own bounds, its cases, a measured disagreement or an interval.
 - gap-3-held-out-interval

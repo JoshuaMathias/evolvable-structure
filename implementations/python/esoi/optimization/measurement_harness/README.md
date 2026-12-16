@@ -44,6 +44,8 @@ Ensures a result describes the implementation as those who depend on the solutio
 - [Reference-set check](reference_set_check/README.md) (solution with implementations): Decides whether a returned set holds every item that was needed, nothing that is forbidden, and no more than can be used.
 - [Resource metering](resource_metering/README.md) (solution with implementations): Counts what each case costs in time, model calls and money, and fails a case that exceeds the bounds a person will wait and pay for.
 - [Scripted check](scripted_check/README.md) (solution with implementations): Decides, for each situation, whether what is run (a component, the workspace an agent finished, or the built world after a request has run) keeps its written promise (a contract, or a task's proof).
+- [Weighing](weighing/README.md) (solution with implementations): Decides how a solution's metric parts (accuracy, cost, time, or any named parts) are weighted into one score, from the solution's own ideals and purpose, and records why.
+- [Weighing fidelity](weighing/README.md) (solution with implementations): Ensures the weights an implementation decides put the parts in the order the solution's owner values them, and that it decides none when its evidence decides nothing.
 
 ## Diagram
 
@@ -94,6 +96,7 @@ flowchart LR
 - Down: [implementations/python/esoi/optimization/measurement_harness/reference_set_check](reference_set_check/README.md)
 - Down: [implementations/python/esoi/optimization/measurement_harness/resource_metering](resource_metering/README.md)
 - Down: [implementations/python/esoi/optimization/measurement_harness/scripted_check](scripted_check/README.md)
+- Down: [implementations/python/esoi/optimization/measurement_harness/weighing](weighing/README.md)
 - Repository: [top README](../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

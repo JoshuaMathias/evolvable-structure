@@ -8,33 +8,51 @@ metric that ranks by accuracy alone picks it anyway. Each of the three parts is 
   cost score     = 1 - (dollars per case / cost budget per case), never below 0 (a run that spends the whole budget scores 0)
   time score     = 1 - (seconds per case / time budget per case), never below 0
 
-and the balanced score is the weighted sum (weights sum to 1). Free and instant arms score full marks on cost and time, so a
+and the balanced score is the weighted sum (weights sum to 1). The weights are never assumed: they express what the solution's own ideals say the parts
+are worth against each other, and the solution ``weighing-metric-parts`` (``measurement_harness/weighing``) decides them and says how; a table with no weights
+is refused. Free and instant arms score full marks on cost and time, so a
 paid stage has to buy its price in accuracy, and the metric says by how much. Standard library only.
 """
 from __future__ import annotations
 
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
-DEFAULT_WEIGHTS = {"accuracy": 0.7, "cost": 0.15, "time": 0.15}
+PARTS = ("accuracy", "cost", "time")
+
+# Deprecated, kept only so a consumer that still imports it (the hub's arm_choice.py) loads: it holds no weights, so a table without them fails loudly there
+# instead of scoring on invented numbers. Use ``weights_of(table)``.
+DEFAULT_WEIGHTS: Dict[str, float] = {}
 
 
 def clamp(value: float) -> float:
     return max(0.0, min(1.0, value))
 
 
+def weights_of(table: Optional[Mapping[str, Any]]) -> Dict[str, float]:
+    """The weights a ``[balance.<component>]`` table states, validated (accuracy, cost and time, summing to 1). Raises ValueError when the table states none: no
+    weights are assumed, and the solution ``weighing-metric-parts`` decides them from the solution's ideals and says how."""
+    stated = (table or {}).get("weights")
+    if not stated:
+        raise ValueError("balance has no weights: none are assumed. Decide them with the solution weighing-metric-parts (esoi.run('weighing-metric-parts', "
+                         "parts=['accuracy', 'cost', 'time'], evidence=...): stated priorities, ideal derived or outcome fitted) and write the result, with its "
+                         "source, into the table")
+    weights = {k: float(v) for k, v in stated.items()}
+    if set(weights) != set(PARTS) or abs(sum(weights.values()) - 1.0) > 1e-6:
+        raise ValueError(f"balance weights need accuracy, cost and time summing to 1, got {weights}")
+    return weights
+
+
 def settings(table: Optional[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
-    """The validated ``[balance.<component>]`` table (weights default to 0.7/0.15/0.15), or None when there is none.
-    Raises ValueError for weights that do not sum to 1 or a budget that is not positive."""
+    """The validated ``[balance.<component>]`` table, or None when there is none. Raises ValueError for a table with no weights (none are assumed; see
+    ``weights_of``), weights that do not sum to 1, or a budget that is not positive. ``source`` is how the weights were decided, when the table records it."""
     if not table:
         return None
-    weights = {**DEFAULT_WEIGHTS, **{k: float(v) for k, v in (table.get("weights") or {}).items()}}
-    if set(weights) != set(DEFAULT_WEIGHTS) or abs(sum(weights.values()) - 1.0) > 1e-6:
-        raise ValueError(f"balance weights need accuracy, cost and time summing to 1, got {weights}")
+    weights = weights_of(table)
     cost_budget = float(table.get("cost_per_case_usd", 0))
     seconds_budget = float(table.get("seconds_per_case", 0))
     if cost_budget <= 0 or seconds_budget <= 0:
         raise ValueError("balance needs cost_per_case_usd and seconds_per_case budgets above zero")
-    return {"weights": weights, "cost_per_case_usd": cost_budget, "seconds_per_case": seconds_budget}
+    return {"weights": weights, "cost_per_case_usd": cost_budget, "seconds_per_case": seconds_budget, "source": str(table.get("source", ""))}
 
 
 def balanced(passed: int, cases: int, cost_usd: Any, seconds: float, table: Optional[Mapping[str, Any]]) -> Dict[str, Any]:

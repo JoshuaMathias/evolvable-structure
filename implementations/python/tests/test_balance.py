@@ -29,5 +29,18 @@ def test_unknown_cost_or_no_table_is_not_scored():
 def test_bad_weights_or_budgets_raise():
     with pytest.raises(ValueError):
         balance.settings({"weights": {"accuracy": 0.9}, "cost_per_case_usd": 1, "seconds_per_case": 1})
-    with pytest.raises(ValueError):
-        balance.settings({"cost_per_case_usd": 0, "seconds_per_case": 1})
+    with pytest.raises(ValueError, match="budgets"):
+        balance.settings({"weights": TABLE["weights"], "cost_per_case_usd": 0, "seconds_per_case": 1})
+
+
+def test_a_table_with_no_weights_is_refused_naming_the_weighing_solution_and_never_defaults():
+    with pytest.raises(ValueError, match="weighing-metric-parts"):
+        balance.settings({"cost_per_case_usd": 1, "seconds_per_case": 1})
+    with pytest.raises(ValueError, match="weighing-metric-parts"):
+        balance.balanced(1, 1, 0.0, 1.0, {"cost_per_case_usd": 1, "seconds_per_case": 1})
+    assert balance.DEFAULT_WEIGHTS == {}
+
+
+def test_the_source_of_the_weights_is_recorded_when_the_table_has_one():
+    assert balance.settings(TABLE)["source"] == ""
+    assert balance.settings({**TABLE, "source": "stated priorities: the owner's rank"})["source"] == "stated priorities: the owner's rank"

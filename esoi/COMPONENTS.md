@@ -43,6 +43,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Template Sync Cases | `eval-sync-the-template` | evaluation | Cases for reading the template. | template-sync |
 | Harness Cases | `eval-measure-implementations` | evaluation | Cases for the harness. | measurement-harness |
 | Leaderboard Cases | `eval-rank-implementations` | evaluation | Cases for the leaderboard. | leaderboard |
+| Weighing Cases | `eval-weigh-metric-parts` | evaluation | Cases for Weighing: an owner's stated order of parts with the evidence it leaves, and evidence that decides nothing. | weighing-metric-parts |
 | Review Tracker Cases | `eval-review-tracker` | evaluation | Cases for the tracker. | review-tracker |
 | Consumer Check Cases | `eval-check-a-consumer` | evaluation | Mutation cases for the consumer check. | consumer-check |
 | Stale Result Cases | `eval-know-stale-results` | evaluation | Cases for telling a stale result from a current one. | when-metrics-are-run |
@@ -160,5 +161,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Knowledge Template | `knowledge-template` | core | The library-defined prompts of a knowledge item (claim, kind, source, perspective, context, status, expiration), generated into docs/reference/templates/knowledge.md and given to a solution's brief. | solution-consideration |
 | Interface of Scripted check | `interface-scripted-check` | tools | The Protocol declared with @solution for Scripted check and its selected arm. | scripted-check |
 | Interface of Resource metering | `interface-resource-metering` | tools | The Protocol declared with @solution for Resource metering and its selected arm. | resource-metering |
+| Weighing Methods | `weighing-code` | core | Deciding the weights of a metric's parts from the owner's stated priorities, the ideals each part serves, or recorded results against an outcome, with the source that says how. | weighing-metric-parts |
+| Interface of Weighing | `interface-weighing-metric-parts` | tools | The Protocol declared with @solution for Weighing and its three arms. | weighing-metric-parts |
 | Interface of Parent confirmation | `interface-parent-confirmation` | tools | The Protocol declared with @solution for Parent confirmation and its selected arm. | parent-confirmation |
 | Interface of Second reading | `interface-second-reading` | tools | The Protocol declared with @solution for Second reading and its selected arm. | second-reading |

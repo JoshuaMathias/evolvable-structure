@@ -64,7 +64,7 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=a84a5bd7 description=a1da89ba purpose=7c8e34ed approach=ca35ddc2 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=14cbcd53 limitations=b29ff999 knowledge=06867d9e tags=5c7bc81a parameters=86bf02b8 inputs=d11472c1 outputs=b1929668 effects=59095d96 usage_notes=9bce9457 application_question=aea26e43 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=40ebdb01 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 milestones_sentence=f3949083 -->
+<!-- esoi-base: name=a84a5bd7 description=a1da89ba purpose=7c8e34ed approach=ca35ddc2 out_of_scope=cec67cc1 measures_of_success=3c88ddd9 milestones=14cbcd53 limitations=b29ff999 knowledge=06867d9e tags=5c7bc81a parameters=86bf02b8 inputs=d11472c1 outputs=b1929668 effects=59095d96 usage_notes=9bce9457 application_question=aea26e43 problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=2b30f6c6 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 milestones_sentence=f3949083 -->
 
 > Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
 
@@ -167,6 +167,7 @@
 - [metric-owner-representation](../metric_refinement/SPECS.md#metric-owner-representation)
 - [metric-exploration-yield](../alternative_exploration/SPECS.md#metric-exploration-yield)
 - [metric-case-discrimination](../measurement_harness/discriminating_cases/SPECS.md#metric-case-discrimination)
+- [metric-weighing](../measurement_harness/weighing/SPECS.md#metric-weighing)
 
 **Authoritative metric id**: [metric-decisions-backed-by-current-results](#metric-decisions-backed-by-current-results)
 
