@@ -1,6 +1,6 @@
 # ESOI: Evolvable Structure that Optimizes Intent
 
-ESOI is a framework that ensure every aspect of your ideas or code can measurably improve over time, while maintaining "evolvable structure." You declare a solution interface, implement alternatives, run them on metrics, and the esoi library ensures the best implementation is what's used at any given time.
+ESOI is a design framework for pragmatic understanding. It ensures every aspect of your ideas or code can measurably improve over time, while maintaining "evolvable structure." You declare a solution interface, implement alternatives, run them on metrics, and the esoi library ensures the best implementation is what's used at any given time.
 
 The same specifications (problems, ideals, solutions, implementations, metrics) work for code, business, and life.
 
