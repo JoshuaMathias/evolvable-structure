@@ -13,7 +13,7 @@ from esoi.structure.intent_registry.config import Config
 
 
 PER_CASE_COLUMNS = ["component", "impl", "cases_sha", "circumstances_sha", "sample", "case_id", "heldout", "ok", "calls",
-                    "tokens_in", "tokens_out", "seconds", "circumstances", "score"]
+                    "tokens_in", "tokens_out", "seconds", "circumstances", "score", "gate"]
 
 
 PER_CASE_KEY = results_log.PER_CASE_KEY
@@ -33,7 +33,7 @@ def reject_unknown_columns(path: Path, header: List[str]) -> None:
 
 
 def upgrade_per_case_header(path: Path) -> None:
-    """Rewrite a per-case log written by an older version (a header without a column added since, such as ``score``) under the
+    """Rewrite a per-case log written by an older version (a header without a column added since, such as ``score`` or ``gate``) under the
     current header, in one move, so a new row never lands under a header that lacks its column. Existing values are kept and a
     column the old file lacked is left empty. A file already on the current header is not touched."""
     if not path.is_file() or path.stat().st_size == 0:

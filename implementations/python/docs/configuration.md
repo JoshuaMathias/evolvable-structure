@@ -124,7 +124,7 @@ there. See [Versioning](../../../docs/explanation/versioning.md).
 
 `esoi run --record` appends to `results` with columns `date, component, impl, cases, passed, dev, heldout, model_calls,
 tokens_in, tokens_out, cost_usd, seconds, git_sha, cases_sha, sample, model, details`, plus `code_shas` (`../sibling/pkg@abc1234`,
-`;`-separated, `-dirty` for uncommitted changes) when `code_paths` names code in another repository. `cost_usd` is what the
+`;`-separated, `-dirty` for uncommitted changes) when `code_paths` names code in another repository, and `gates` (`ran/total` gate cases) with `gate_failed` (the ids of the failed ones, `;`-separated) when the cases include gate cases (`"gate": true`): an arm with a failed gate case is not selectable at a cascade stage and is not promoted. `cost_usd` is what the
 provider reported, else tokens times the `prices` entry of the model (an exact name, else the longest listed prefix), `0.0` when no
 model was called, and blank when the model has no price. `sample` is blank for the full set, `sample:N` for `--sample N` and
 `only:ids` for `--only`, and `slice:<id>` (or `sample:N/slice:<id>`) on the derived row of a circumstance (`circumstances.csv`);

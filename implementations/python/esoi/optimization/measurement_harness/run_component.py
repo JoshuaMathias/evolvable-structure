@@ -35,6 +35,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Tuple
 
 from esoi.structure.intent_registry.interface import circumstances
+from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.measurement_harness import balance
 from esoi.optimization.measurement_harness.resource_metering.interface import cassette as cassettes
@@ -122,7 +123,7 @@ def build_summary(run: Run, rows: List[Dict[str, Any]], reused: Dict[str, Any], 
                 cli_reported_cost_usd=round(own_at[3] + reused["cost"], 4),
                 seconds=round(own_at[4] - started + reused["seconds"], 1),
                 model=SIMULATED_MODEL if declares_simulated(impl_path(config, component, variants.base_of(impl))) else meter.model,
-                sample=run.sample)
+                sample=run.sample, **gate_cases.fields(load_cases(component, config), run.cases, rows))
 
 
 class Totals(NamedTuple):
@@ -158,6 +159,10 @@ def say_totals(run: Run, summary: Dict[str, Any], totals: Totals, parts: list) -
     if not summary["model_calls"] and cost not in ("", 0, 0.0):
         say(f"note: no model was called, so the ${cost} is not money spent: it is the charge the arm's meter priced from the configuration "
             f"(store size, selected context size, source reads), which the balanced score weighs as cost")
+    if failed := gate_cases.failed_ids(summary):   # a gate case fails the run whatever the pass rate
+        say(f"GATE FAILED: {', '.join(failed)} ({summary['gates']} gate cases run): the run fails and its arm is not selectable or promotable, whatever its pass rate")
+    elif missing := gate_cases.not_run(summary):
+        say(f"note: only {missing[0]} of {missing[1]} gate cases were run, so the gates are not shown to hold; an arm is promoted only on a run of every gate case")
     if "balanced" in summary:
         say(f"balanced score {summary['balanced']} = accuracy {summary['accuracy']}, ${summary['cost_per_case']}/case, "
             f"{summary['seconds_per_case']}s/case (weights and budgets: [balance.{component}] in the configuration)")

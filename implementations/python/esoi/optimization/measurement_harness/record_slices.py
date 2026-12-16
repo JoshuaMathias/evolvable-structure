@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List
 
 from esoi.structure.intent_registry.interface import check_name, Circumstance, case_circumstances, digest, run_context, slices
+from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.measurement_harness import balance
 from esoi.optimization.measurement_harness.per_case_log import write_per_case
@@ -46,7 +47,7 @@ def record_slices(config: Config, component: str, circs: List[Circumstance], sum
     write_per_case(config, [dict(key, case_id=str(c["id"]), heldout="yes" if c.get("heldout") else "", ok="1" if r["ok"] else "0",
                                  calls=r["calls"], tokens_in=r["tokens_in"], tokens_out=r["tokens_out"], seconds=r["seconds"],
                                  circumstances=";".join(case_circumstances(circs, c)),
-                                 score=scores[i] if scores else "") for i, (c, r) in enumerate(zip(cases, rows))])
+                                 score=scores[i] if scores else "", gate="yes" if gate_cases.is_gate(c) else "") for i, (c, r) in enumerate(zip(cases, rows))])
     if not circs:
         return []   # no circumstances: no derived slice rows, but the per-case outcomes still support the paired test
     written = []
@@ -89,8 +90,9 @@ def slice_row(config: Config, component: str, scored: Scored, cid: str, found: L
                  tokens_out=sum(r["tokens_out"] for r in part), seconds=round(sum(r["seconds"] for r in part), 1),
                  cli_reported_cost_usd=round(summary["cli_reported_cost_usd"] * share, 4),
                  sample=(summary["sample"] + "/" if summary["sample"] else "") + f"slice:{cid}", details="derived from the run of the same date")
-    for stale_key in ("balanced", "accuracy", "cost_per_case", "seconds_per_case"):
+    for stale_key in ("balanced", "accuracy", "cost_per_case", "seconds_per_case") + gate_cases.COLUMNS:
         piece.pop(stale_key, None)
+    piece.update(gate_cases.fields([cases[i] for i in found], [cases[i] for i in found], part))   # a slice fails a gate case it holds
     piece.update(balance.balanced(piece["passed"], piece["cases"], run_cost(config, piece, piece["model"]), piece["seconds"],
                                   config.balance.get(component)))
     return piece

@@ -34,6 +34,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
+from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.cascade_stages import FINAL_TIER, Stage, load_stages
 
 FINAL = 99                     # the number the final tier sorts as; written tiers are 1 to 98 below it
@@ -154,6 +155,8 @@ def bar_passed(c: Cascade, arm: str, index: int) -> Tuple[bool, str]:
         if any(stage_standings.matches(stage, r) for r in c.stopped.get(arm, [])):
             return False, "its run stopped at the first failing case (the stage's stop rule)"
         return False, f"expired: {mine.expired[index][1]}" if mine and index in mine.expired else "not run"
+    if failed := gate_cases.why_failed(row):   # a gate case fails the stage whatever its bar and its pass rate
+        return False, failed
     if not has_bar(stage):
         return False, "the stage states no absolute bar (gate=all-pass or min-pass-rate), so no result passes it"
     rate = ranking.accuracy(row)

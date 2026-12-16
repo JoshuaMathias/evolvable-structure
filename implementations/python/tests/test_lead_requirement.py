@@ -271,3 +271,29 @@ def test_decide_keeps_a_child_arm_the_parent_did_not_do_measurably_worse_for_and
     found = stage_standings.decide(stages, standing, None, "", None, {"end_to_end": other})
     assert found.winner == "good" and any("bad is not selectable" in n and "significantly below" in n for n in found.notes)
     assert not any("near is not selectable" in n for n in found.notes)
+
+
+# the parent result is taken as the leaders' result; a missing one is named and never a pass
+
+def test_parent_results_name_the_row_taken_and_the_missing_row_of_an_arm_without_one():
+    req = stage("requires=end_to_end@route_arm:peer")[0].requirement
+    run = {f"q@route_arm={n}": result(f"q@route_arm={n}", p, 100) for n, p in (("good", 90), ("near", 85))}
+    got = peer_floor.parent_results(req.requires, "good", {"end_to_end": run}, PEER_READING)
+    assert [(g.row, g.counts, g.missing) for g in got] == [("q@route_arm=good", (90, 100), False)] and got[0].text() == "90/100 on end_to_end (q@route_arm=good)"
+    gone = peer_floor.parent_results(req.requires, "none", {"end_to_end": run}, PEER_READING)[0]
+    assert gone.missing and gone.counts is None and "no counting end_to_end run with route_arm=none" in gone.text() and "not confirmed" in gone.text()
+    assert peer_floor.parent_results(req.requires, "none", {}, PEER_READING)[0].missing
+
+
+def test_decide_reports_each_leaders_parent_result_and_names_a_missing_one_even_when_the_requirement_is_skipped():
+    stages = stage("requires=end_to_end@route_arm:peer")
+    rows = [result("good", 9, 10, cost="5"), result("fresh", 8, 10, cost="1")]
+    standing = stage_standings.standings(stages, {r["impl"]: [r] for r in rows}, TODAY, fresh)
+    parent = {"q@route_arm=good": [result("q@route_arm=good", 90, 100)]}
+    other = stage_standings.standings(stages, parent, TODAY, fresh)
+    found = stage_standings.decide(stages, standing, None, "", None, {"end_to_end": other})
+    assert any("fresh is not selectable" in n and "no counting end_to_end run with route_arm=fresh" in n for n in found.notes)
+    assert found.winner == "good" and found.parent_results == {"good": ["90/100 on end_to_end (q@route_arm=good)"]}
+    alone = stage_standings.decide(stages, standing, None, "", None, {"end_to_end": {}})   # no parent run by any arm: skipped, but the leaders' missing result is named
+    assert alone.winner == "good" and all("parent result is missing" in t for texts in alone.parent_results.values() for t in texts)
+    assert any(n.startswith("good: no counting end_to_end run with route_arm=good") for n in alone.notes)

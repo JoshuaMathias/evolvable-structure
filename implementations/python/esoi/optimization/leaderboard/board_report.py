@@ -13,6 +13,7 @@ from typing import Callable, Dict, List, Optional
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.registry import Registry
+from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.arm_kinds import arm_kind, invariant_reason
 from esoi.optimization.leaderboard.declared_choice import declared_decision
 from esoi.optimization.leaderboard.arm_selection import selected_impls
@@ -36,6 +37,8 @@ def format_rows(rows: Rows, sel: Optional[str], eval_dir: Optional[Path] = None)
                      f"calls={r.get('model_calls', '')} tokens={tokens_label(r)} "
                      f"cost={'$%.4f' % float(r['cost_usd']) if cost_known(r) else 'unknown'}  "
                      f"{r.get('date', '')}{tag}{flag}")
+        if failed := gate_cases.failed_ids(r):   # named by id: the run fails whatever its pass rate
+            lines.append(f"      GATE FAILED: {', '.join(failed)}; the run fails whatever its pass rate and the arm is not promoted")
         if (r.get("details") or "").strip():
             lines.append(f"      per-case reasons: {r['details'].strip()}")
     return lines

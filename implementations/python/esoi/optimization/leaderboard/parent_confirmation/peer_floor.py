@@ -5,7 +5,7 @@ as a ``Reading``. Standard library only."""
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Callable, Dict, Optional, Tuple, Union
+from typing import Callable, Dict, List, Optional, Tuple, Union
 
 from esoi.runtime.implementation_selection import variants
 
@@ -23,8 +23,8 @@ class Reading:
     p_value: Callable[[int, int, int, int], float]
 
 
-def variant_row(reading: Reading, have: Dict[str, Row], key: str, impl: str) -> Optional[Row]:
-    """The row of the component run with ``key=impl`` in its variant name, whatever its base: the one with the most cases, then the most runs, then the
+def variant_named(reading: Reading, have: Dict[str, Row], key: str, impl: str) -> Optional[Tuple[str, Row]]:
+    """``(name, row)`` of the component run with ``key=impl`` in its variant name, whatever its base: the one with the most cases, then the most runs, then the
     name (rows of different bases are never pooled), or ``None`` when no run carries it."""
     found = []
     for name, row in have.items():
@@ -34,7 +34,51 @@ def variant_row(reading: Reading, have: Dict[str, Row], key: str, impl: str) -> 
             continue
         if key in given and variants.spell(given[key]) == impl:
             found.append((-(reading.counts(row) or (0, 0))[1], -int(float(row.get("runs") or 1)), name, row))
-    return min(found, key=lambda f: f[:3])[3] if found else None
+    if not found:
+        return None
+    best = min(found, key=lambda f: f[:3])
+    return best[2], best[3]
+
+
+def variant_row(reading: Reading, have: Dict[str, Row], key: str, impl: str) -> Optional[Row]:
+    """The row ``variant_named`` finds, or ``None`` when no run carries ``key=impl``."""
+    named = variant_named(reading, have, key, impl)
+    return named[1] if named else None
+
+
+@dataclass(frozen=True)
+class ParentResult:
+    """The parent-level result taken as an arm's result: the component, the name of the row it comes from and its counts, or no row and no counts when the
+    arm has none (a missing result is never a pass; ``text`` names the row that is missing)."""
+    component: str
+    key: str
+    impl: str
+    row: str = ""
+    counts: Optional[Tuple[int, int]] = None
+
+    @property
+    def missing(self) -> bool:
+        return self.counts is None
+
+    def text(self) -> str:
+        if self.counts is None:
+            wanted = f"{self.component} run with {self.key}={self.impl}" if self.key else f"{self.component} result"
+            return f"no counting {wanted}: the parent result is missing, so the arm is not confirmed"
+        return f"{self.counts[0]}/{self.counts[1]} on {self.component} ({self.row})"
+
+
+def parent_results(requires: Requires, impl: str, rows: Dict[str, Dict[str, Row]], reading: Reading) -> List[ParentResult]:
+    """The parent result for ``impl`` under each ``requires`` entry, taken as the arm's result: the row of the component whose variant carries
+    ``key=impl`` (or, with no key, the component row named ``impl``), whether or not the requirement is skipped. An arm with no such row gets a
+    ``ParentResult`` with no counts, which names the missing row and never counts as a pass."""
+    found = []
+    for name, _, _ in requires:
+        component, key = reading.target(name)
+        have = rows.get(component, {})
+        named = variant_named(reading, have, key, impl) if key else ((impl, have[impl]) if impl in have else None)
+        counts = reading.counts(named[1]) if named else None
+        found.append(ParentResult(component, key, impl, named[0] if named and counts else "", counts))
+    return found
 
 
 def unmet(requires: Requires, impl: str, rows: Dict[str, Dict[str, Row]], alpha: float, reading: Reading) -> str:

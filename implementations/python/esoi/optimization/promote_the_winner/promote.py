@@ -28,7 +28,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
 from esoi.structure.intent_registry import artifacts
-from esoi.optimization.leaderboard import arm_selection, case_identity, ranking, results_log, rival_decisions, switching_policy, cascade_stages
+from esoi.optimization.leaderboard import arm_selection, case_identity, gate_cases, ranking, results_log, rival_decisions, switching_policy, cascade_stages
 from esoi.optimization.leaderboard import tiers
 from esoi.optimization.leaderboard.interface import held_out_parts, rival_pairing, stage_standings
 from esoi.structure.intent_registry import intents
@@ -168,6 +168,9 @@ def first_choice(subject: Subject) -> Proposal:
                            + "; the metric cannot break it (best guess on the point estimate), so no arm is selected")
         return proposal
     leader = rows[winner_name]
+    if unconfirmed := gate_cases.why_unconfirmed(leader):
+        proposal.reason = f"{leader['impl']} leads at {where} but cannot be selected: {unconfirmed}"
+        return proposal
     if stage is not None and not stage_standings.gate_met(stage, leader, None, config.evaluation)[0]:
         proposal.reason = f"{leader['impl']} leads at {where} but does not meet that stage's gate"
         return proposal
@@ -269,6 +272,8 @@ def block_reason(subject: Subject, choice: Choice, own: Row, rival: Row) -> str:
                 if (text := "its row has no cases_sha" if case_identity.unverified(row) else subject.stale_reason(row))), "")
     if why:
         return f"a result does not count ({why}); re-run `esoi run --stale` on committed code"
+    if unconfirmed := gate_cases.why_unconfirmed(rival):   # a failed gate case blocks whatever the pass rate; a gate not run is not shown to hold
+        return f"{winner} cannot be promoted: {unconfirmed}"
     need = policy.require_stage
     waits = stage_missing(subject, winner, need, policy.source("require_stage")) if need else ""
     if waits:

@@ -6,6 +6,7 @@ A component is a folder under `evaluation_dir` that measures one solution:
 evaluation/components/<component>/
   score.py        score_case(fn, case) -> {"ok": bool, "got": ..., "note": ...}; optional aggregate(rows), load_cases()
   cases.json      the cases (or cases.csv, when the dataset is reviewed as a sheet; a "heldout" cell marks held-out cases)
+                  a case with "gate": true (a "gate" cell of yes in a sheet) is a gate case: if it fails, the run fails whatever its pass rate
   interface.py    the one function every implementation exposes (a docstring is enough)
   impls/<name>.py build(meter) -> fn          one file per alternative; drives the real code
   broken/<name>.py                            the naive baseline the cases of a single-implementation solution must fail

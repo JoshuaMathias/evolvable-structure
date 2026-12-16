@@ -7,6 +7,7 @@ import importlib
 import json
 from typing import Dict, List, Optional
 
+from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.measurement_harness.component_folder import prepare_path
 from esoi.structure.intent_registry.config import Config
@@ -76,7 +77,7 @@ def sample_args(config: Config, component: str, row: Optional[Dict[str, str]]) -
 def load_cases(component: str, config: Config) -> List[dict]:
     """The component's cases: the ``load_cases()`` of its score module when it has one (a dataset folder another
     harness also reads), else ``cases.json``, or ``cases.csv`` when the dataset is reviewed as a sheet (a
-    ``heldout`` cell of ``yes`` marks a held-out case), with the corrections and choices people recorded in ``case_corrections.csv`` applied."""
+    ``heldout`` cell of ``yes`` marks a held-out case and a ``gate`` cell of ``yes`` a gate case, see ``leaderboard.gate_cases``), with the corrections and choices people recorded in ``case_corrections.csv`` applied."""
     from esoi.optimization.measurement_harness import case_corrections
     folder = config.evaluation / component
     rows = case_corrections.read(folder)
@@ -99,4 +100,5 @@ def written_cases(component: str, config: Config) -> List[dict]:
         cases = list(csv.DictReader(fh))
     for case in cases:
         case["heldout"] = (case.get("heldout") or "").strip().lower() == "yes"
+        case["gate"] = gate_cases.is_gate(case)
     return cases

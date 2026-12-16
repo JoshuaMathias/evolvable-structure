@@ -6,6 +6,7 @@ import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from esoi.optimization.leaderboard import gate_cases
 from esoi.optimization.leaderboard.case_identity import cases_digest
 from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import code_shas, current_sha, external_code_paths
 from esoi.optimization.measurement_harness.resource_metering.interface import run_cost
@@ -29,7 +30,7 @@ def record_result(summary: Dict[str, Any], config: Config, date: Optional[str] =
     wanted = bool(external_code_paths(config))
     if wanted:
         row["code_shas"] = code_shas(config)
-    append_row(target, row, wanted, [c for c in ("builds_on", "stopped") if row.get(c)])
+    append_row(target, row, wanted, [c for c in ("builds_on", "stopped") + gate_cases.COLUMNS if row.get(c)])
     return row
 
 

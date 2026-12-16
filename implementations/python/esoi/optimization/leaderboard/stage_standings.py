@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, FrozenSet, List, Optional, Tuple
 
-from esoi.optimization.leaderboard import arm_kinds, case_identity, lead_requirement, ranking, stats
+from esoi.optimization.leaderboard import arm_kinds, case_identity, gate_cases, lead_requirement, ranking, stats
 from esoi.optimization.leaderboard.parent_confirmation.interface import Reading, peer_floor
 from esoi.optimization.leaderboard import results_log
 from esoi.optimization.leaderboard.results_log import Row
@@ -182,6 +182,7 @@ def pooled_row(rows: List[Row]) -> Row:
         pooled[key] = mean_of(rows, key)
     balanced = [r.get("balanced") for r in rows]
     pooled["balanced"] = f"{sum(float(b) for b in balanced) / len(rows):.6g}" if all(str(b or "").strip() for b in balanced) else ""
+    pooled.update(gate_cases.union(rows))   # a gate case any pooled run failed fails the pool
     return pooled
 
 
@@ -198,6 +199,7 @@ class Decision:
     sufficient: str = ""             # the name of the stage the end user stated as sufficient for switching, when it decided (results at a later stage existed but did not decide)
     challengers: List[str] = field(default_factory=list)   # arms that lead the leader at an earlier shared stage but have no result at `stage`, best first: reported, never chosen, until run there
     challenger_stages: Dict[str, str] = field(default_factory=dict)   # for each challenger, the name of the earlier stage it leads at
+    parent_results: Dict[str, List[str]] = field(default_factory=dict)   # for each leader (winner, leader, contenders) when the stage ``requires`` a parent: its parent result as text, or the missing row named
 
 
 def led_earlier(counting: Dict[str, "Standing"], latest: int, leader: str, impl: str) -> Optional[Tuple[int, Row]]:
@@ -362,6 +364,14 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
         at_latest = {impl: row for impl, row in at_latest.items() if impl not in blocked}
         if not at_latest:
             return Decision(stage=latest, notes=notes + [f"no arm meets what the {stages[latest].name} stage requires"], required=True)
+    gated = {impl: why for impl, row in sorted(at_latest.items()) if (why := gate_cases.why_failed(row))}   # a failed gate case bars the arm whatever its pass rate
+    if gated:
+        notes += [f"{impl} is not selectable at {stages[latest].name}: {why}" for impl, why in gated.items()]
+        counting = {impl: s for impl, s in counting.items() if impl not in gated}
+        selectable = {impl: s for impl, s in selectable.items() if impl not in gated}
+        at_latest = {impl: row for impl, row in at_latest.items() if impl not in gated}
+        if not at_latest:
+            return Decision(stage=latest, notes=notes + [f"no arm passes every gate case at {stages[latest].name}"], required=True)
     reference = case_identity.largest_run(at_latest)
     at_latest, reused = comparable_rows(counting, at_latest, latest, reference)
     notes += reused
@@ -386,11 +396,17 @@ def decide(stages: List[Stage], standing: Dict[str, Standing], eval_dir: Optiona
     if held:
         notes.append(f"{winner} stays chosen, kept until measured at {stages[latest].name}: it scored higher than {leader} at an earlier stage and has not been run "
                      f"at {stages[latest].name} (the tier worth running on it next)")
+    taken: Dict[str, List[str]] = {}
+    if requirement.requires:   # the parent result is the leaders' result at this stage; a missing one is named and never a pass (``peer_floor.parent_results``)
+        for impl in dict.fromkeys([winner, leader] + list(choice.contenders)):
+            results = peer_floor.parent_results(requirement.requires, impl, found, PEER_READING)
+            taken[impl] = [r.text() for r in results]
+            notes += [f"{impl}: parent result {r.text()}" if not r.missing else f"{impl}: {r.text()}" for r in results]
     challengers = challengers_to_measure(selectable, latest, leader, winner)
     notes += [f"{impl} leads {leader} at {stages[at].name} and is not yet measured at {stages[latest].name}, so {winner} stays until it is; "
               f"run it at {stages[latest].name} to settle which is better" for impl, at in challengers.items()]
     return Decision(winner, latest, leader, sorted(held), notes, "" if held else choice.why, requirement.declared, choice.contenders,
-                    stages[latest].name if used else "", list(challengers), {impl: stages[at].name for impl, at in challengers.items()})
+                    stages[latest].name if used else "", list(challengers), {impl: stages[at].name for impl, at in challengers.items()}, taken)
 
 
 def ranking_order(at_latest: Dict[str, Row], reference: Row) -> List[str]:
@@ -399,7 +415,9 @@ def ranking_order(at_latest: Dict[str, Row], reference: Row) -> List[str]:
 
 
 def gate_met(stage: Stage, row: Row, selected_row: Optional[Row], eval_dir: Optional[Path] = None) -> Tuple[bool, str]:
-    """Whether a result at this stage earns the next stage, and if not, why."""
+    """Whether a result at this stage earns the next stage, and if not, why. A failed gate case (``gate_cases``) fails it whatever the stage's gate."""
+    if failed := gate_cases.why_failed(row):
+        return False, failed
     if stage.gate == "all-pass" and ranking.accuracy(row) < 1:
         return False, "not every case passed"
     if stage.gate == "competitive" and selected_row is not None and ranking.higher(selected_row, row):
