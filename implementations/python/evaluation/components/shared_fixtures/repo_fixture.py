@@ -48,7 +48,8 @@ def read_header(path: Path) -> List[str]:
 
 def csv_text(cols: List[str], rows: List[Dict[str, str]]) -> str:
     buf = io.StringIO()
-    writer = csv.DictWriter(buf, fieldnames=cols, lineterminator="\n")
+    extra = [k for row in rows for k in row if k not in cols]   # columns a case still writes in an older shape (a metric's name, purpose, limitations), kept as the reader's fallback
+    writer = csv.DictWriter(buf, fieldnames=list(cols) + list(dict.fromkeys(extra)), lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
     return buf.getvalue()

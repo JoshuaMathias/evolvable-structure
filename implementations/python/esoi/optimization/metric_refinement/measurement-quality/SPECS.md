@@ -515,7 +515,7 @@
 
 ### metric-application
 
-<!-- esoi-base: name=cfc96886 description=65b02ce3 purpose=a371d563 approach=696c4129 out_of_scope=22c8dab6 measures_of_success=28763dd5 milestones=4bfb499e knowledge=0f7c234f parameters=8a940a79 inputs=ef893c78 outputs=c3df3d05 application_question=d4ab2462 problem_ids=079044e6 ideal_ids=de4adef8 metric_ids=24648696 interface_name=f7d36577 implementations=4855ff6c selected=4855ff6c parent_problem_ids=afa12281 authoritative_metric_id=24648696 -->
+<!-- esoi-base: name=cfc96886 description=65b02ce3 purpose=a371d563 approach=696c4129 out_of_scope=22c8dab6 measures_of_success=28763dd5 milestones=4bfb499e knowledge=0f7c234f parameters=8a940a79 inputs=ef893c78 outputs=c3df3d05 application_question=d4ab2462 problem_ids=079044e6 ideal_ids=de4adef8 metric_ids=6dbdeb0c interface_name=f7d36577 implementations=4855ff6c selected=4855ff6c parent_problem_ids=afa12281 authoritative_metric_id=6dbdeb0c -->
 
 > Chosen now: [Scale adaptation in rating_scale.py](#metric-applicationscale-adaptation) (it is the one selected).
 
@@ -555,7 +555,7 @@
 - [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Metric ids**:
-- [metric-rating-quality](#metric-rating-quality)
+- [metric-metric-application](#metric-metric-application)
 
 **Interface name**: rating_scale
 
@@ -567,7 +567,7 @@
 **Parent problem ids**:
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-**Authoritative metric id**: [metric-rating-quality](#metric-rating-quality)
+**Authoritative metric id**: [metric-metric-application](#metric-metric-application)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
@@ -575,7 +575,7 @@
 
 ### content-representation
 
-<!-- esoi-base: name=a1adecba description=abd9e2ca purpose=6079dc4c approach=b6f50c3f out_of_scope=bc0db6b3 measures_of_success=cc4f5550 milestones=f3ae9779 knowledge=5fa01a1d parameters=afb6054c inputs=017ab02a outputs=fbbae079 application_question=35343038 problem_ids=f197b156 ideal_ids=82776a0b metric_ids=15b06dda interface_name=f7d36577 implementations=ef727053 selected=92b3d9f1 parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
+<!-- esoi-base: name=a1adecba description=abd9e2ca purpose=6079dc4c approach=b6f50c3f out_of_scope=bc0db6b3 measures_of_success=cc4f5550 milestones=f3ae9779 knowledge=5fa01a1d parameters=afb6054c inputs=017ab02a outputs=fbbae079 application_question=35343038 problem_ids=f197b156 ideal_ids=82776a0b metric_ids=69771a1a interface_name=f7d36577 implementations=ef727053 selected=92b3d9f1 parent_problem_ids=afa12281 authoritative_metric_id=69771a1a -->
 
 > Chosen now: [One measure, medium as a parameter](#content-representationone-measure-medium-parameter) (it is the one selected).
 
@@ -613,7 +613,7 @@
 - [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Metric ids**:
-- [metric-measurement-quality](#metric-measurement-quality)
+- [metric-content-representation](#metric-content-representation)
 
 **Interface name**: rating_scale
 
@@ -627,7 +627,7 @@
 **Parent problem ids**:
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-**Authoritative metric id**: [metric-measurement-quality](#metric-measurement-quality)
+**Authoritative metric id**: [metric-content-representation](#metric-content-representation)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
@@ -696,7 +696,7 @@
 
 ### contextual-knowledge
 
-<!-- esoi-base: name=d6e7abe0 description=012d1c50 purpose=aa7c195b approach=e6464fb4 out_of_scope=1db87ea3 measures_of_success=a819c911 milestones=30bc208d knowledge=dfe8c8db parameters=53c795f9 inputs=d4a2a000 outputs=be2bea32 application_question=1fd9e232 problem_ids=af20471b ideal_ids=7260319a metric_ids=15b06dda interface_name=e0f89587 implementations=da717c0c selected=da717c0c parent_problem_ids=97efeebd authoritative_metric_id=15b06dda -->
+<!-- esoi-base: name=d6e7abe0 description=012d1c50 purpose=aa7c195b approach=e6464fb4 out_of_scope=1db87ea3 measures_of_success=a819c911 milestones=30bc208d knowledge=dfe8c8db parameters=53c795f9 inputs=d4a2a000 outputs=be2bea32 application_question=1fd9e232 problem_ids=af20471b ideal_ids=7260319a metric_ids=c633076f interface_name=e0f89587 implementations=da717c0c selected=da717c0c parent_problem_ids=97efeebd authoritative_metric_id=c633076f -->
 
 > Chosen now: [A context column in knowledge.csv](#contextual-knowledgecontext-field) (it is the one selected).
 
@@ -737,7 +737,7 @@
 - [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
 
 **Metric ids**:
-- [metric-measurement-quality](#metric-measurement-quality)
+- [metric-contextual-knowledge](#metric-contextual-knowledge)
 
 **Interface name**: knowledge
 
@@ -749,7 +749,7 @@
 **Parent problem ids**:
 - [prob-measurements-untrusted](../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
 
-**Authoritative metric id**: [metric-measurement-quality](#metric-measurement-quality)
+**Authoritative metric id**: [metric-contextual-knowledge](#metric-contextual-knowledge)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
@@ -1033,7 +1033,7 @@
 
 ### metric-measurement-quality
 
-<!-- esoi-base: record=1cc3cdd7 cascading_conditionals=275d6f14 solution_ids=3480d7af measuring_solution_ids=2b88aaea parent_metric_ids=2d3a7ac8 -->
+<!-- esoi-base: record=1cc3cdd7 cascading_conditionals=275d6f14 solution_ids=4cab97d8 measuring_solution_ids=2b88aaea parent_metric_ids=2d3a7ac8 -->
 
 **Record**: Per measure: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -1043,8 +1043,6 @@
 
 **Solution ids**:
 - [measure-rating](#measure-rating) (Measure rating)
-- [content-representation](#content-representation) (Content representation)
-- [contextual-knowledge](#contextual-knowledge) (Contextual knowledge)
 
 **Measuring solution ids**:
 - [measure-measurement-quality](#measure-measurement-quality) (Measurement quality)
@@ -1054,11 +1052,11 @@
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command, Run policy ids.
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Parameters, Command, Run policy ids.
 
 ### metric-rating-quality
 
-<!-- esoi-base: record=6fb083fa cascading_conditionals=bbb72a52 solution_ids=6042148c measuring_solution_ids=2e3a8cb2 parent_metric_ids=15b06dda -->
+<!-- esoi-base: record=6fb083fa cascading_conditionals=bbb72a52 solution_ids=732bf004 measuring_solution_ids=2e3a8cb2 parent_metric_ids=15b06dda -->
 
 **Record**: Per scale: a level and reason for validity, reliability and economy on the rating-quality scale (an application of measurement-quality); the number and whether it passes.
 
@@ -1069,7 +1067,6 @@
 
 **Solution ids**:
 - [rating-scales](#rating-scales) (Rating scales)
-- [metric-application](#metric-application) (Metric application)
 
 **Measuring solution ids**:
 - [measure-rating-quality](#measure-rating-quality) (Rating quality)
@@ -1079,7 +1076,7 @@
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command, Run policy ids.
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Parameters, Command, Run policy ids.
 
 ### metric-likelihood-calibration
 
@@ -1096,6 +1093,82 @@
 
 **Measuring solution ids**:
 - [measure-likelihood-calibration](#measure-likelihood-calibration) (Likelihood calibration)
+
+**Parent metric ids**:
+- [metric-measurement-quality](#metric-measurement-quality)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Parameters, Command, Run policy ids.
+
+### metric-content-representation
+
+<!-- esoi-base: record=8ab2bb6f cascading_conditionals=275d6f14 solution_ids=130eea87 measuring_solution_ids=2b88aaea parameters=9df1b2de parent_metric_ids=2d3a7ac8 -->
+
+**Record**: Per application of the content-quality measure: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
+
+**Cascading conditionals**:
+- self-rating [kind=idea | scale=measurement-quality | tier=1 | by=either]
+- review [kind=idea | scale=measurement-quality | tier=2 | by=either]
+
+**Solution ids**:
+- [content-representation](#content-representation) (Content representation)
+
+**Measuring solution ids**:
+- [measure-measurement-quality](#measure-measurement-quality) (Measurement quality)
+
+**Parameters**: object: the content-quality measure and its applications (writing-quality, specification-quality, site language)
+
+**Parent metric ids**:
+- [metric-owner-representation](../SPECS.md#metric-owner-representation)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command, Run policy ids.
+
+### metric-contextual-knowledge
+
+<!-- esoi-base: record=d719a782 cascading_conditionals=275d6f14 solution_ids=0e0a0a4e measuring_solution_ids=2b88aaea parameters=671b4045 parent_metric_ids=2d3a7ac8 -->
+
+**Record**: Per intent: a level and reason for validity, reliability and economy on the measurement-quality scale for how well its knowledge rows' perspective and context let conflicting rows be weighed; the weighted number and whether it passes.
+
+**Cascading conditionals**:
+- self-rating [kind=idea | scale=measurement-quality | tier=1 | by=either]
+- review [kind=idea | scale=measurement-quality | tier=2 | by=either]
+
+**Solution ids**:
+- [contextual-knowledge](#contextual-knowledge) (Contextual knowledge)
+
+**Measuring solution ids**:
+- [measure-measurement-quality](#measure-measurement-quality) (Measurement quality)
+
+**Parameters**: object: the knowledge rows of an intent, through their perspective and context fields
+
+**Parent metric ids**:
+- [metric-owner-representation](../SPECS.md#metric-owner-representation)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command, Run policy ids.
+
+### metric-metric-application
+
+<!-- esoi-base: record=834e00ad cascading_conditionals=bbb72a52 solution_ids=18e3400a measuring_solution_ids=2e3a8cb2 parameters=9ce9d13e parent_metric_ids=15b06dda -->
+
+**Record**: Per application: a level and reason for validity, reliability and economy on the rating-quality scale; the number and whether it passes.
+
+**Cascading conditionals**:
+- self-rating [kind=idea | scale=rating-quality | tier=1 | by=either]
+- review [kind=idea | scale=rating-quality | tier=2 | by=either]
+- agreement [real=yes | sample=sample:1 | gate=all-pass | tier=3 | by=either]
+
+**Solution ids**:
+- [metric-application](#metric-application) (Metric application)
+
+**Measuring solution ids**:
+- [measure-rating-quality](#measure-rating-quality) (Rating quality)
+
+**Parameters**: object: one application of a measure (its scale text or CSV with the meanings it gives each level)
 
 **Parent metric ids**:
 - [metric-measurement-quality](#metric-measurement-quality)

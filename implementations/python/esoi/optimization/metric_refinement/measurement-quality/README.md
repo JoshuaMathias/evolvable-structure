@@ -119,6 +119,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Measurement quality (`metric-measurement-quality`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
 - Rating quality (`metric-rating-quality`): Ensures a rating scale's levels are degrees of the likelihood that the rated thing fulfills its role, separate the decisions its ratings feed, and lead two raters to the same level.
 - Likelihood calibration (`metric-likelihood-calibration`): Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
+- Measurement quality (`metric-content-representation`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
+- Measurement quality (`metric-contextual-knowledge`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
+- Rating quality (`metric-metric-application`): Ensures a rating scale's levels are degrees of the likelihood that the rated thing fulfills its role, separate the decisions its ratings feed, and lead two raters to the same level.
 
 ## Where to go next
 
@@ -186,6 +189,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Measurement quality (`metric-measurement-quality`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.; `none`
 - Rating quality (`metric-rating-quality`): Ensures a rating scale's levels are degrees of the likelihood that the rated thing fulfills its role, separate the decisions its ratings feed, and lead two raters to the same level.; `none`
 - Likelihood calibration (`metric-likelihood-calibration`): Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.; `none`
+- Measurement quality (`metric-content-representation`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.; `none`
+- Measurement quality (`metric-contextual-knowledge`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.; `none`
+- Rating quality (`metric-metric-application`): Ensures a rating scale's levels are degrees of the likelihood that the rated thing fulfills its role, separate the decisions its ratings feed, and lead two raters to the same level.; `none`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

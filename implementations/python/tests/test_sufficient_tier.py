@@ -30,16 +30,23 @@ def decide(history, sufficient="", incumbent="", text=LIST):
     return stage_standings.decide(stages, standing, None, incumbent, sufficient=stage_standings.effective_sufficient(stages, sufficient))
 
 
-def test_without_the_setting_the_latest_tier_run_decides():
+def test_latest_stated_makes_the_latest_tier_run_decide():
+    history = {"a": [staged("a", 6), whole("a", 9)], "b": [staged("b", 5), whole("b", 7)]}
+    decision = decide(history, "latest")
+    assert (decision.winner, decision.stage) == ("a", 2)
+
+
+def test_without_the_setting_the_template_default_tier_4_decides_when_a_higher_tier_exists():
+    # Joshua's SKILL.md, 2026-12-15: "Tier 4 by default (only relevant if any implementation has been run on a higher tier)"
     history = {"a": [staged("a", 6), whole("a", 9)], "b": [staged("b", 5), whole("b", 7)]}
     decision = decide(history)
-    assert (decision.winner, decision.stage, decision.sufficient) == ("a", 2, "")
+    assert (decision.winner, decision.stage) == ("a", 1)
 
 
 def test_the_stated_tier_decides_though_a_later_tier_was_run_only_on_some():
     # a and c ran the later tier on older code; b has only the stated tier. c is best at the stated tier, a at the later one
     history = {"a": [staged("a", 6, "old"), whole("a", 9, "new")], "b": [staged("b", 8)], "c": [staged("c", 9, "old"), whole("c", 5, "new")]}
-    assert decide(history).winner == "a"                       # b led a stage it shares with the latest leader but was not run at the latest, and is not selected
+    assert decide(history, "latest").winner == "a"             # b led a stage it shares with the latest leader but was not run at the latest, and is not selected
     decision = decide(history, "staged")
     assert (decision.winner, decision.stage, decision.sufficient) == ("c", 1, "staged")
     assert decide(history, str(tiers.stage_tiers(cascade_stages.parse(LIST)[0])[1])).winner == "c"   # a tier number names the same stage
@@ -77,10 +84,10 @@ OLD_AND_NEW = {"a": [staged("a", 8), whole("a", 7)], "b": [staged("b", 10)]}   #
 
 
 def test_a_new_implementation_that_led_only_the_first_tier_does_not_replace_the_old_one():
-    decision = decide(OLD_AND_NEW, incumbent="a", text=TWO)
+    decision = decide(OLD_AND_NEW, "latest", incumbent="a", text=TWO)
     assert decision.winner == "a" and decision.challengers == ["b"] and decision.challenger_stages == {"b": "staged"}
     assert any("b leads a at staged and is not yet measured at whole" in n for n in decision.notes)
-    assert decide(OLD_AND_NEW, text=TWO).winner == "a"        # selected by no one: still the best at the latest tier run
+    assert decide(OLD_AND_NEW, "latest", text=TWO).winner == "a"   # selected by no one: still the best at the latest tier run
 
 
 def test_once_run_and_leading_at_the_latest_tier_the_new_one_replaces_it():

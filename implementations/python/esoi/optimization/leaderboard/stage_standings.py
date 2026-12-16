@@ -244,10 +244,28 @@ def sufficient_stage(stages: List[Stage], wanted: str) -> Optional[int]:
 
 
 def effective_sufficient(stages: List[Stage], wanted: str) -> Optional[int]:
-    """The index of the stage switching is decided at: the caller's stated ``sufficient_tier`` (``sufficient_stage``), else the stage the metric's own list marks
-    ``sufficient=yes``, else ``None`` (the latest stage run decides). A caller's statement always overrides the metric's default."""
+    """The index of the stage switching is decided at: the caller's stated ``sufficient_tier`` (``sufficient_stage``; ``latest`` means the latest stage run
+    decides), else the stage the metric's own list marks ``sufficient=yes``, else the template's default, tier 4 when a higher tier exists
+    (``default_sufficient``), else ``None`` (the latest stage run decides). A caller's statement always overrides the metric's default."""
+    if str(wanted or "").strip().lower() == "latest":
+        return None   # stated explicitly: the latest stage run decides, with no default
     stated = sufficient_stage(stages, wanted)
-    return stated if stated is not None else next((i for i, s in enumerate(stages) if s.sufficient), None)
+    if stated is not None:
+        return stated
+    marked = next((i for i, s in enumerate(stages) if s.sufficient), None)
+    return marked if marked is not None else default_sufficient(stages)
+
+
+def default_sufficient(stages: List[Stage]) -> Optional[int]:
+    """The template's default switching tier when nothing states one: the first stage of tier 4 (Joshua's SKILL.md, 2026-12-15: "Tier 4 by
+    default (only relevant if any implementation has been run on a higher tier)"). ``None`` when the cascade has no tier 4 stage or no stage
+    above it, where the default changes nothing."""
+    from esoi.optimization.leaderboard import tiers
+    found = tiers.stage_tiers(stages)
+    index = next((i for i, t in enumerate(found) if t == 4 and not stages[i].unrun), None)
+    if index is None or not any(t is not None and t > 4 for t in found[index + 1:]):
+        return None
+    return index
 
 
 def superseded_by_higher(stages: List[Stage], counting: Dict[str, "Standing"], candidates: List[str], sufficient: int, latest: int) -> Tuple[List[str], List[str]]:
