@@ -25,6 +25,14 @@ cascading conditionals, its `switching_tier` and its `expiration`, and gives the
 (`parameters`, a JSON object from solution id to answer, or plain text for one). A metric that still holds name, purpose and limitations itself keeps working
 (advisory S68); `esoi migrate metrics` moves them. See [the metric template](../reference/templates/metric.md).
 
+A foundational measuring solution is a way of measuring, not a thing measured. Scoring a case set as a share passed with its interval, a judge reading
+output against written criteria, a scripted check of a contract and pooling outside evidence by its past agreement are ways of measuring: metrics in
+unrelated domains use them, each with its own parameters. What a project measures (how often an assistant handles a request right, how often a search finds
+what an answer needs) is the metric of one of its solutions, which names those ways of measuring and answers their application questions. The test for a
+proposed foundation: would a metric in an unrelated domain use it with different parameters? If its text names the objects of one domain, it is that
+domain's metric, and its measuring solutions are the ways of measuring it combines. A way of measuring that holds in any domain belongs in this library; one
+that holds only for one kind of system (a model judge for AI systems, for example) belongs in the library for that kind of system.
+
 ## Every metric outputs a number
 
 Every metric outputs a number, so they are all the same kind. A rule that holds or does not, such as "a write stays inside
