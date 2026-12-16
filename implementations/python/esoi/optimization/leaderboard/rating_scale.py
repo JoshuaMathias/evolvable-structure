@@ -190,7 +190,7 @@ WRITING_QUALITY_SPEC = (
     "weights because: precision carries half because writing that says what its owner did not mean fails whatever else it does, and efficiency and clarity share the other half as the two ways right words still fail to reach their readers, each question asking for one quality of the skill's principle 13 so none is rated twice, and the floor at the pass level because only all three together achieve pragmatic understanding")
 
 MEASUREMENT_QUALITY_SPEC = (
-    "construct: how fully the measure has the quality the question asks for, so that what it selects is what its owner would select; "
+    "construct: how fully the measure has the quality the question asks for, so that its result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals; "
     "object: one measure (a metric, a rating scale, a set of cases, a check, or a part of one), as its specification and recorded runs describe it; "
     "domain: the measure's specification, the solution it measures with that solution's purpose, problems and ideals, and its recorded runs and ratings where they exist, and not the implementations it ranks or anything outside the brief; "
     "levels because: five levels separate what the measure's owner does next: replace it, rework most of it, mend the part that falls short, fix what the reasons name and measure with it, or leave it alone, and a finer split is a precision a judgement of a measure does not support; "
@@ -201,13 +201,13 @@ MEASUREMENT_QUALITY_SPEC = (
     "0.75 (Sound) means it has the quality throughout, and what remains to improve is unlikely to change a selection; "
     "1 (Full) means it has the quality throughout, and nothing remains to improve; "
     "n/a (Unknown) means the specifications in the domain say too little about the measure to judge it; "
-    "questions: How likely would the measure be valid: does it measure the whole of what it is meant to, and only that, so that it cannot be won without doing the job? = 0.5, How likely would the measure be reliable: would another rater or another run, given the same domain, reach the same result? = 0.25, How likely would the measure be economical: does it use the fewest levels, cases and costs that still separate the choices it must make? = 0.25; "
+    "questions: How likely would the measure be valid: does its result reflect the whole likelihood that the solution measured fulfills its role to bring about its intent's ideals, and nothing else, so that it cannot be won without fulfilling that role? = 0.5, How likely would the measure be reliable: would another rater or another run, given the same domain, reach the same result? = 0.25, How likely would the measure be economical: does it use the fewest levels, cases and costs that still separate the choices it must make? = 0.25; "
     "areas: Validity, Reliability, Economy; "
-    "0 for Validity (Off target) means it measures something other than what it is meant to, or can be won without doing the job; "
-    "0.25 for Validity (Narrow) means it measures a small part of what it is meant to; "
-    "0.5 for Validity (Gapped) means it measures most of what it is meant to, and a part left out, or a way to score well without the job, is likely to change a selection; "
-    "0.75 for Validity (On target) means it measures all of what it is meant to, with gaps unlikely to change a selection; "
-    "1 for Validity (Whole) means it measures all of what it is meant to and only that, with no way to score well without doing the job; "
+    "0 for Validity (Off target) means its result tracks something other than the solution's role toward its intent's ideals, or can be won without fulfilling that role; "
+    "0.25 for Validity (Narrow) means its result reflects a small part of the solution's role toward its intent's ideals; "
+    "0.5 for Validity (Gapped) means its result reflects most of the solution's role toward its intent's ideals, and a part of the role or an ideal left out, or a way to score well without fulfilling the role, is likely to change a selection; "
+    "0.75 for Validity (On target) means its result reflects the solution's whole role toward every ideal it serves, with gaps unlikely to change a selection; "
+    "1 for Validity (Whole) means its result reflects exactly the likelihood that the solution fulfills its whole role toward every ideal it serves, with no way to score well without fulfilling it; "
     "0 for Reliability (Arbitrary) means another rater or run would reach an unrelated result; "
     "0.25 for Reliability (Loose) means another rater or run would agree only on the extremes; "
     "0.5 for Reliability (Wavering) means another rater or run would usually agree, and disagree where it is likely to change a selection; "
@@ -218,20 +218,20 @@ MEASUREMENT_QUALITY_SPEC = (
     "0.5 for Economy (Uneven) means most of it separates the choices it must make, and some of it is spent on distinctions no choice needs or misses one a choice needs; "
     "0.75 for Economy (Lean) means it separates the choices it must make with little spent on anything else; "
     "1 for Economy (Minimal) means it uses the fewest levels, cases and costs that still separate every choice it must make; "
-    "weights because: validity carries half because a measure of the wrong thing selects wrongly however steady and cheap it is, and reliability and economy share the other half as the two ways a valid measure still fails its owner (results that do not repeat, and cost that buys no distinction), with the floor at the pass level because a measure weak on any one of them selects wrongly whatever the others hold; "
+    "weights because: validity carries half because a measure that does not reflect the solution's role toward its ideals selects wrongly however steady and cheap it is, and reliability and economy share the other half as the two ways a valid measure still fails its owner (results that do not repeat, and cost that buys no distinction), with the floor at the pass level because a measure weak on any one of them selects wrongly whatever the others hold; "
     "pass: 0.75; "
     "floor: 0.75")
 
 RATING_QUALITY_SPEC = (
     "measurement-quality; "
-    "construct: how fully a rating scale has the quality the question asks for, so that raters using it reach the levels its owner would reach; "
+    "construct: how fully a rating scale has the quality the question asks for, so that the levels raters reach reflect the likelihood that what they rate fulfills its role to bring about its intent's ideals; "
     "object: one rating scale (its construct, object, domain, levels, the phrase and meaning of each level, its questions, areas and each area's meanings), before or between uses; "
     "domain: the scale's text, the metric and solution that use it, recorded ratings on it and agreement between raters where they exist, and not the things it rates or anything outside the brief; "
-    "0 for Validity (Off target) means its levels describe something other than the quality its metric needs; "
-    "0.25 for Validity (Narrow) means its levels describe a small part of the quality its metric needs, or most levels cannot be checked against the domain it names; "
-    "0.5 for Validity (Gapped) means its levels describe most of the quality, and a level, an area or the domain leaves out or confuses a part likely to change a rating; "
-    "0.75 for Validity (On target) means every level describes the quality in terms checkable against its domain, and each area describes every value in its own terms, with wording in places unlikely to change a rating; "
-    "1 for Validity (Whole) means every level describes the quality exactly, checkable against its domain, each area in its own terms rising with the value; "
+    "0 for Validity (Off target) means its levels describe something other than how likely the rated thing fulfills its role toward its intent's ideals; "
+    "0.25 for Validity (Narrow) means its levels describe a small part of that likelihood, or most levels cannot be checked against the domain it names; "
+    "0.5 for Validity (Gapped) means its levels describe most of that likelihood, and a level, an area or the domain leaves out or confuses a part likely to change a rating; "
+    "0.75 for Validity (On target) means every level describes a degree of that likelihood in terms checkable against its domain, and each area describes every value in its own terms, with wording in places unlikely to change a rating; "
+    "1 for Validity (Whole) means every level describes a degree of that likelihood exactly, checkable against its domain, each area in its own terms rising with the value; "
     "0 for Reliability (Arbitrary) means two raters with the same domain would choose levels at random; "
     "0.25 for Reliability (Loose) means two raters would agree only on the top or bottom level; "
     "0.5 for Reliability (Wavering) means two raters would usually agree, and some neighbouring levels overlap or leave a gap likely to split them; "
@@ -242,7 +242,7 @@ RATING_QUALITY_SPEC = (
     "0.5 for Economy (Uneven) means most levels separate a decision, and a level or area is spent on a distinction no decision needs or misses one a decision needs; "
     "0.75 for Economy (Lean) means every level separates a decision, with phrases or meanings longer in places than a rater needs; "
     "1 for Economy (Minimal) means it has the fewest levels that separate the decisions its ratings feed, each phrase readable at a glance; "
-    "questions: How likely would the scale be valid: does each level describe the quality its metric needs, checkable against the domain it names? = 0.5, How likely would the scale be reliable: would two raters with the same domain choose the same level? = 0.25, How likely would the scale be economical: are its levels the fewest that separate the decisions its ratings feed, each readable at a glance? = 0.25; "
+    "questions: How likely would the scale be valid: does each level describe how likely the rated thing fulfills its role toward its intent's ideals, checkable against the domain it names? = 0.5, How likely would the scale be reliable: would two raters with the same domain choose the same level? = 0.25, How likely would the scale be economical: are its levels the fewest that separate the decisions its ratings feed, each readable at a glance? = 0.25; "
     "weights because: as measurement-quality's, applied to one scale.")
 
 SPECIFICATION_QUALITY_SPEC = (

@@ -9,31 +9,59 @@
 
 ### measurement-quality
 
-<!-- esoi-base: name=4f5ab429 vision_statement=ed9dea66 implements=a6517f66 opportunities=3df9d654 description=ec149bfd solution_coherence=2d371be2 -->
+<!-- esoi-base: name=4f5ab429 vision_statement=885e25cf implements=a6517f66 opportunities=f67bb484 description=505de1ed solution_coherence=45d7f739 -->
 
 **Name**: Measurement quality
 
-**Vision statement**: Every metric, in any intent, selects what its owner would select, at the least cost, and a judgement measured well once serves every intent that needs one like it.
+**Vision statement [human]**: All metrics reflect the likelihood that the solution measured fulfills its role to bring about the intent's ideals.
 
 **Implements**: [metric-refinement:metric-hierarchy](../SPECS.md#metric-refinementmetric-hierarchy) (Metrics as solutions in a hierarchy of their own)
 
-**Opportunities**: A rating defined once (does this writing say what its owner means?) could serve specifications, websites, posts and grant drafts, and each refinement made for one would reach the rest; a person could judge their own practice records with the same defined levels an AI uses.
+**Opportunities**: A measure of one role (does this writing convey what its owner means?) could serve every intent where content plays that role, so a refinement made for one reaches the rest; a person could judge their own practice records with the same defined levels an AI uses.
 
-**Description**: The root intent for metrics: each metric is a solution here, separate from the intent of the solution it serves, compared and refined like any solution, and reused through its parameters.
+**Description**: The root intent for metrics: each metric is a solution here, separate from the intent of the solution it serves, refined until its result reflects how likely that solution fulfills its role toward its intent's ideals, and reused through its parameters.
 
-**Solution coherence**: Draft (2026-12-15), for Joshua: Measure rating judges any measure for validity, reliability and economy, and is the intent's authoritative metric. Rating scales and Metric application are the two ways a measure is made reusable: a scale whose every level is defined, and an application that answers the measure's parameters with its own meaning per value. Content representation is the first measure built on them. Which measures split into separate solutions (per medium, per problem) is decided here only when a problem shows a different definition of best.
+**Solution coherence**: Measure rating holds every measure to the vision: does its result reflect how likely the measured solution fulfills its role toward its intent's ideals, repeatably and at a cost that buys a distinction; it is the intent's authoritative metric. Rating scales make each rated level a stated degree of that likelihood a rater can check. Metric application lets one measure serve every intent where a solution plays the same role, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way: how likely a piece of content fulfills its role of conveying its owner's meaning to its audience. Whether a measure splits (per medium, per problem) is decided only when a role shows a different definition of best.
 
 > Not filled in (add a line such as `**Advantages**: text` to fill one): Advantages, Disadvantages, Artifacts, Uses solution ids, Solution diagram.
 
 ## Problems
 
+### prob-role-left-out
+
+<!-- esoi-base: name=b35fca72 description=453e5243 who_has_it=fae54426 significance=60e24e86 impediment=8a2e3abd workarounds=125a600f solution_ids=a023f736 ideal_ids=b0f22626 parent_problem_ids=afa12281 -->
+
+**Name**: Role left out of the metric
+
+**Description**: A metric is written from what is easy to count rather than from the solution's role and the ideals that role serves, so its result can rise while the likelihood that the solution fulfills its role does not.
+
+**Who has it**: Intent owners relying on automatic selection, and every solution that depends on the one measured.
+
+**Significance**: Selection optimizes the count instead of the intent, and nobody sees the drift because the number keeps improving.
+
+**Impediment**: A solution's role and its ideals are written in words; turning them into something measurable tempts a stand-in.
+
+**Workarounds**: Metric fit asks whether a metric covers its solution's purpose; owner representation compares a metric's order with the owner's.
+
+**Solution ids**:
+- [measure-rating](#measure-rating) (Measure rating)
+- [rating-scales](#rating-scales) (Rating scales)
+
+**Ideal ids**:
+- [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
+
+**Parent problem ids**:
+- [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent ideal ids.
+
 ### prob-judgement-defined-per-use
 
-<!-- esoi-base: name=4b24d9b8 description=5ffb3794 who_has_it=7828336c significance=73c1f2c9 impediment=89f8eead workarounds=1bafeee0 solution_ids=b3fb4cfe ideal_ids=72b38aa4 parent_problem_ids=afa12281 -->
+<!-- esoi-base: name=4b24d9b8 description=8af2dbe8 who_has_it=7828336c significance=73c1f2c9 impediment=89f8eead workarounds=1bafeee0 solution_ids=b3fb4cfe ideal_ids=82776a0b parent_problem_ids=afa12281 -->
 
 **Name**: Judgement defined per use
 
-**Description**: Each intent writes its own metric for a judgement another intent has already defined, so the same judgement has levels that mean different things in each place, and a refinement made in one never reaches the others.
+**Description**: Each intent writes its own metric for a role another intent already measures (does this content convey what its owner means?), so the same role has levels that mean different likelihoods in each place, and a refinement made in one never reaches the others.
 
 **Who has it**: Intent owners and the AIs that rate for them; readers comparing ratings across projects.
 
@@ -49,6 +77,7 @@
 
 **Ideal ids**:
 - [ideal-defined-once-applied-everywhere](#ideal-defined-once-applied-everywhere) (Defined once, applied everywhere)
+- [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Parent problem ids**:
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
@@ -57,11 +86,11 @@
 
 ### prob-level-meaning-misfits
 
-<!-- esoi-base: name=ad1dfb5f description=3ef61666 who_has_it=11255d63 significance=3a763521 impediment=154230c3 workarounds=2de8f924 solution_ids=eff1cff5 ideal_ids=286fdb9d parent_problem_ids=afa12281 -->
+<!-- esoi-base: name=ad1dfb5f description=23b1eaea who_has_it=11255d63 significance=3a763521 impediment=154230c3 workarounds=2de8f924 solution_ids=eff1cff5 ideal_ids=286fdb9d parent_problem_ids=afa12281 -->
 
 **Name**: Level meaning misfits
 
-**Description**: A level written for one kind of thing is applied to another, so it describes the wrong thing and raters guess what it means there.
+**Description**: A level does not state a degree of likelihood a rater can check for the role being rated: it was written for another kind of thing, or describes a fault rather than how likely the role is fulfilled, so raters guess what it means.
 
 **Who has it**: Raters, human or AI, and the owner reading their ratings.
 
@@ -85,11 +114,11 @@
 
 ### prob-measure-quality-unjudged
 
-<!-- esoi-base: name=66797670 description=10b22fc4 who_has_it=c8806e83 significance=6e86c2a0 impediment=d6178903 workarounds=de4e5e12 solution_ids=a023f736 ideal_ids=286fdb9d parent_problem_ids=afa12281 -->
+<!-- esoi-base: name=66797670 description=fa2464a8 who_has_it=c8806e83 significance=6e86c2a0 impediment=d6178903 workarounds=de4e5e12 solution_ids=a023f736 ideal_ids=b7b0a040 parent_problem_ids=afa12281 -->
 
 **Name**: Measures not judged as measures
 
-**Description**: A metric or scale is used without anyone judging whether it measures what it is meant to, whether its results repeat, and whether its cost buys a distinction a decision needs.
+**Description**: A metric or scale is used without anyone judging whether its result reflects how likely the measured solution fulfills its role toward its ideals, whether its results repeat, and whether its cost buys a distinction a decision needs.
 
 **Who has it**: Intent owners who rely on automatic selection.
 
@@ -105,6 +134,7 @@
 
 **Ideal ids**:
 - [ideal-checkable-levels](#ideal-checkable-levels) (Checkable levels)
+- [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Parent problem ids**:
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
@@ -113,13 +143,39 @@
 
 ## Ideals
 
+### ideal-role-reflected
+
+<!-- esoi-base: name=dfe09da1 principle=b3844f1e state_description=d62e1152 hints_of_measurement=3eb6f8a8 problem_ids=10e11f6d solution_ids=9917f373 parent_ideal_ids=a7e324b5 -->
+
+**Name**: Role reflected
+
+**Principle**: Every metric's result is the likelihood that the solution measured fulfills its role to bring about its intent's ideals.
+
+**State description**: Reading a metric's result tells an owner how likely the solution is to do what the intent needs of it, for every ideal it serves; a higher result never comes without a higher likelihood.
+
+**Hints of measurement**: Validity on the measurement-quality scale; how often a metric's order matches the owner's direct judgement (owner representation).
+
+**Problem ids**:
+- [prob-role-left-out](#prob-role-left-out) (Role left out of the metric)
+- [prob-judgement-defined-per-use](#prob-judgement-defined-per-use) (Judgement defined per use)
+- [prob-measure-quality-unjudged](#prob-measure-quality-unjudged) (Measures not judged as measures)
+
+**Solution ids**:
+- [measure-rating](#measure-rating) (Measure rating)
+- [rating-scales](#rating-scales) (Rating scales)
+- [metric-application](#metric-application) (Metric application)
+- [content-representation](#content-representation) (Content representation)
+
+**Parent ideal ids**:
+- [ideal-faithful-measurement](../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
+
 ### ideal-defined-once-applied-everywhere
 
-<!-- esoi-base: name=94d3b885 principle=545a9c6f state_description=504956eb hints_of_measurement=d2847089 problem_ids=f197b156 solution_ids=b3fb4cfe parent_ideal_ids=a7e324b5 -->
+<!-- esoi-base: name=94d3b885 principle=88e8f04c state_description=504956eb hints_of_measurement=d2847089 problem_ids=f197b156 solution_ids=b3fb4cfe parent_ideal_ids=a7e324b5 -->
 
 **Name**: Defined once, applied everywhere
 
-**Principle**: A judgement is defined once and applied wherever it is needed through its parameters, and each application says what every value means for what it rates.
+**Principle**: A role is measured once and the measure applied wherever a solution plays that role, through its parameters, each application saying what every level means for its own role and ideals.
 
 **State description**: An intent needing a rating finds the measure that makes that judgement, answers its Application Question, and its ratings are comparable with every other application's.
 
@@ -137,11 +193,11 @@
 
 ### ideal-checkable-levels
 
-<!-- esoi-base: name=557d22be principle=7a787e3c state_description=89b5275e hints_of_measurement=9aec1d2f problem_ids=cab387bb solution_ids=70bb0376 parent_ideal_ids=bb0687e8 -->
+<!-- esoi-base: name=557d22be principle=91b93df0 state_description=89b5275e hints_of_measurement=9aec1d2f problem_ids=cab387bb solution_ids=70bb0376 parent_ideal_ids=bb0687e8 -->
 
 **Name**: Checkable levels
 
-**Principle**: Every value of every scale names what a rater can see in what it rates, so two raters with the same evidence reach the same level.
+**Principle**: Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
 
 **State description**: A rating can be disputed against the words of its level, and a disagreement between raters points to a level to rewrite.
 
@@ -170,15 +226,15 @@
 
 ### measure-rating
 
-<!-- esoi-base: name=363f2efc description=262ff0f1 purpose=72a924c1 approach=e8e52c75 out_of_scope=3d5ee508 measures_of_success=0b8e3e14 milestones=2ad96221 parameters=70600a5f inputs=146411ec outputs=5f6c5601 application_question=1f36b7eb problem_ids=bf0bb6a2 ideal_ids=286fdb9d metric_ids=15b06dda interface_name=cde9a222 implementations=f9ee98a9 selected=678d10ef parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
+<!-- esoi-base: name=363f2efc description=24267ce9 purpose=260b2d2b approach=e8e52c75 out_of_scope=3d5ee508 measures_of_success=0b8e3e14 milestones=2ad96221 parameters=70600a5f inputs=146411ec outputs=5f6c5601 application_question=1f36b7eb problem_ids=1ae7bee7 ideal_ids=b7b0a040 metric_ids=15b06dda interface_name=cde9a222 implementations=f9ee98a9 selected=678d10ef parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
 
 > Chosen now: [measurement-quality scale](#measure-ratingmeasurement-quality-scale) (it is the one selected).
 
 **Name**: Measure rating
 
-**Description**: Any measure (a metric, a rating scale, a set of cases, a check) is rated for validity, reliability and economy on defined levels, before it is trusted to select.
+**Description**: Any measure (a metric, a rating scale, a set of cases, a check) is rated on whether its result reflects how likely the measured solution fulfills its role toward its intent's ideals (validity), whether that result repeats (reliability), and whether its cost buys a distinction a decision needs (economy).
 
-**Purpose**: Hold every measure to what its owner would select.
+**Purpose**: Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Approach**: Rate the measure's specification, and its recorded runs where they exist, on the measurement-quality scale; fix what the reasons name before measuring with it.
 
@@ -199,10 +255,12 @@
 **Application question**: What measure do you rely on, and what is it meant to measure?
 
 **Problem ids**:
+- [prob-role-left-out](#prob-role-left-out) (Role left out of the metric)
 - [prob-measure-quality-unjudged](#prob-measure-quality-unjudged) (Measures not judged as measures)
 
 **Ideal ids**:
 - [ideal-checkable-levels](#ideal-checkable-levels) (Checkable levels)
+- [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Metric ids**:
 - [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
@@ -226,7 +284,7 @@
 
 ### rating-scales
 
-<!-- esoi-base: name=ef23ed14 description=c3f04c64 purpose=2fdb2669 approach=074cfbca out_of_scope=38f83387 measures_of_success=6684a629 milestones=c355b34b parameters=e76a8796 inputs=e72c389c outputs=69f193ee application_question=8c4e605d problem_ids=cab387bb ideal_ids=286fdb9d metric_ids=24648696 interface_name=f7d36577 implementations=a8f07ade selected=a8f07ade parent_problem_ids=afa12281 authoritative_metric_id=24648696 -->
+<!-- esoi-base: name=ef23ed14 description=c3f04c64 purpose=f9ea827b approach=074cfbca out_of_scope=38f83387 measures_of_success=6684a629 milestones=c355b34b parameters=e76a8796 inputs=e72c389c outputs=69f193ee application_question=8c4e605d problem_ids=7876da2d ideal_ids=b7b0a040 metric_ids=24648696 interface_name=f7d36577 implementations=a8f07ade selected=a8f07ade parent_problem_ids=afa12281 authoritative_metric_id=24648696 -->
 
 > Chosen now: [rating_scale.py form check and rating-quality](#rating-scalesdefined-levels-and-rating-quality) (it is the one selected).
 
@@ -234,7 +292,7 @@
 
 **Description**: A rating is one level of a scale whose every value is defined, with a reason; a scale is judged for whether its levels describe the quality, separate the decisions, and can be applied the same way by two raters.
 
-**Purpose**: Make every rating a level a rater can see and a reader can dispute.
+**Purpose**: Make every rating a stated degree of how likely the rated thing fulfills its role, which a rater can see and a reader can dispute.
 
 **Approach**: Write each scale with its construct, object, domain, the fewest levels that separate decisions, a phrase and meaning per level and per area; check its form in code and rate it on rating quality.
 
@@ -253,11 +311,13 @@
 **Application question**: What do you rate, and what must each level tell the person who reads it?
 
 **Problem ids**:
+- [prob-role-left-out](#prob-role-left-out) (Role left out of the metric)
 - [prob-level-meaning-misfits](#prob-level-meaning-misfits) (Level meaning misfits)
 - [prob-measure-quality-unjudged](#prob-measure-quality-unjudged) (Measures not judged as measures)
 
 **Ideal ids**:
 - [ideal-checkable-levels](#ideal-checkable-levels) (Checkable levels)
+- [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Metric ids**:
 - [metric-rating-quality](#metric-rating-quality) (Rating quality)
@@ -280,7 +340,7 @@
 
 ### metric-application
 
-<!-- esoi-base: name=cfc96886 description=65b02ce3 purpose=5e0804f9 approach=696c4129 out_of_scope=22c8dab6 measures_of_success=28763dd5 milestones=4bfb499e knowledge=0f7c234f parameters=8a940a79 inputs=ef893c78 outputs=c3df3d05 application_question=d4ab2462 problem_ids=079044e6 ideal_ids=333ec060 metric_ids=24648696 interface_name=f7d36577 implementations=4855ff6c selected=4855ff6c parent_problem_ids=afa12281 authoritative_metric_id=24648696 -->
+<!-- esoi-base: name=cfc96886 description=65b02ce3 purpose=a371d563 approach=696c4129 out_of_scope=22c8dab6 measures_of_success=28763dd5 milestones=4bfb499e knowledge=0f7c234f parameters=8a940a79 inputs=ef893c78 outputs=c3df3d05 application_question=d4ab2462 problem_ids=079044e6 ideal_ids=de4adef8 metric_ids=24648696 interface_name=f7d36577 implementations=4855ff6c selected=4855ff6c parent_problem_ids=afa12281 authoritative_metric_id=24648696 -->
 
 > Chosen now: [Scale adaptation in rating_scale.py](#metric-applicationscale-adaptation) (it is the one selected).
 
@@ -288,7 +348,7 @@
 
 **Description**: A measure is reused by answering its Application Question: what one rating is of, whose meaning counts, for which audience, and each area's own meaning for every value; its values, weights and pass stay as they are, and a pass may only be tightened.
 
-**Purpose**: Let one judgement serve every intent that needs it, in each one's own terms.
+**Purpose**: Let one measure of a role serve every intent where a solution plays that role, in each one's own terms.
 
 **Approach**: An application names the measure it applies and gives only what differs; the library merges them and reports an area left on the measure's own words.
 
@@ -315,8 +375,9 @@
 - [prob-level-meaning-misfits](#prob-level-meaning-misfits) (Level meaning misfits)
 
 **Ideal ids**:
-- [ideal-defined-once-applied-everywhere](#ideal-defined-once-applied-everywhere) (Defined once, applied everywhere)
 - [ideal-checkable-levels](#ideal-checkable-levels) (Checkable levels)
+- [ideal-defined-once-applied-everywhere](#ideal-defined-once-applied-everywhere) (Defined once, applied everywhere)
+- [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Metric ids**:
 - [metric-rating-quality](#metric-rating-quality) (Rating quality)
@@ -339,15 +400,15 @@
 
 ### content-representation
 
-<!-- esoi-base: name=a1adecba description=98b3f3d0 purpose=20ea6c5d approach=b6f50c3f out_of_scope=bc0db6b3 measures_of_success=cc4f5550 milestones=f3ae9779 knowledge=5fa01a1d parameters=afb6054c inputs=017ab02a outputs=fbbae079 application_question=35343038 problem_ids=f197b156 ideal_ids=72b38aa4 metric_ids=15b06dda interface_name=f7d36577 implementations=ef727053 selected=92b3d9f1 parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
+<!-- esoi-base: name=a1adecba description=abd9e2ca purpose=6079dc4c approach=b6f50c3f out_of_scope=bc0db6b3 measures_of_success=cc4f5550 milestones=f3ae9779 knowledge=5fa01a1d parameters=afb6054c inputs=017ab02a outputs=fbbae079 application_question=35343038 problem_ids=f197b156 ideal_ids=82776a0b metric_ids=15b06dda interface_name=f7d36577 implementations=ef727053 selected=92b3d9f1 parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
 
 > Chosen now: [One measure, medium as a parameter](#content-representationone-measure-medium-parameter) (it is the one selected).
 
 **Name**: Content representation
 
-**Description**: How fully a piece of content conveys what its owner means to its audience, judged for precision, efficiency and clarity (the skill's principle 13).
+**Description**: How likely a piece of content fulfills its role of conveying what its owner means to its audience, judged for precision, efficiency and clarity (the skill's principle 13).
 
-**Purpose**: Give every intent that makes content one judgement of whether it says what its owner means.
+**Purpose**: Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
 
 **Approach**: One measure whose medium and audience are parameters; applications for words (writing) are shared by specifications, sites and posts. Whether a medium needs a measure of its own is the open strategic choice: see the implementations.
 
@@ -374,6 +435,7 @@
 
 **Ideal ids**:
 - [ideal-defined-once-applied-everywhere](#ideal-defined-once-applied-everywhere) (Defined once, applied everywhere)
+- [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Metric ids**:
 - [metric-measurement-quality](#metric-measurement-quality) (Measurement quality)
@@ -526,11 +588,11 @@
 
 ### metric-measurement-quality
 
-<!-- esoi-base: name=4f5ab429 purpose=9aa98a6f record=1cc3cdd7 limitations=5a6de4c1 cascading_conditionals=275d6f14 solution_ids=c5eb3681 parent_metric_ids=2d3a7ac8 -->
+<!-- esoi-base: name=4f5ab429 purpose=105142d0 record=1cc3cdd7 limitations=5a6de4c1 cascading_conditionals=275d6f14 solution_ids=c5eb3681 parent_metric_ids=2d3a7ac8 -->
 
 **Name**: Measurement quality
 
-**Purpose**: Ensures a measure is valid, reliable and economical, so that what it selects is what its owner would select.
+**Purpose**: Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
 
 **Record**: Per measure: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -553,11 +615,11 @@
 
 ### metric-rating-quality
 
-<!-- esoi-base: name=330de83a purpose=6db83eb5 record=6fb083fa limitations=5827c11a cascading_conditionals=bbb72a52 solution_ids=6042148c parent_metric_ids=15b06dda -->
+<!-- esoi-base: name=330de83a purpose=ed81a918 record=6fb083fa limitations=5827c11a cascading_conditionals=bbb72a52 solution_ids=6042148c parent_metric_ids=15b06dda -->
 
 **Name**: Rating quality
 
-**Purpose**: Ensures a rating scale's levels describe the quality, separate the decisions its ratings feed, and lead two raters to the same level.
+**Purpose**: Ensures a rating scale's levels are degrees of the likelihood that the rated thing fulfills its role, separate the decisions its ratings feed, and lead two raters to the same level.
 
 **Record**: Per scale: a level and reason for validity, reliability and economy on the rating-quality scale (an application of measurement-quality); the number and whether it passes.
 

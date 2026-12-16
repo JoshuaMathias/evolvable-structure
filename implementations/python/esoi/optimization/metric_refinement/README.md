@@ -23,7 +23,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## One level below
 
-- [Measurement quality](measurement-quality/README.md) (sub-intent): Every metric, in any intent, selects what its owner would select, at the least cost, and a judgement measured well once serves every intent that needs one like it.
+- [Measurement quality](measurement-quality/README.md) (sub-intent): All metrics reflect the likelihood that the solution measured fulfills its role to bring about the intent's ideals.
 
 ## Implementations
 

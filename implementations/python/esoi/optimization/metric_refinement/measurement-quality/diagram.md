@@ -2,7 +2,7 @@ These are ESOI specifications rendered as a diagram (evolvable structure that op
 
 # Solution diagram: Measurement quality
 
-Draft (2026-12-15), for Joshua: Measure rating judges any measure for validity, reliability and economy, and is the intent's authoritative metric. Rating scales and Metric application are the two ways a measure is made reusable: a scale whose every level is defined, and an application that answers the measure's parameters with its own meaning per value. Content representation is the first measure built on them. Which measures split into separate solutions (per medium, per problem) is decided here only when a problem shows a different definition of best.
+Measure rating holds every measure to the vision: does its result reflect how likely the measured solution fulfills its role toward its intent's ideals, repeatably and at a cost that buys a distinction; it is the intent's authoritative metric. Rating scales make each rated level a stated degree of that likelihood a rater can check. Metric application lets one measure serve every intent where a solution plays the same role, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way: how likely a piece of content fulfills its role of conveying its owner's meaning to its audience. Whether a measure splits (per medium, per problem) is decided only when a role shows a different definition of best.
 
 An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.
 

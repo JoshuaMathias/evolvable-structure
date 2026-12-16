@@ -1,14 +1,14 @@
 # Measurement quality
 
-**Vision statement:** Every metric, in any intent, selects what its owner would select, at the least cost, and a judgement measured well once serves every intent that needs one like it.
+**Vision statement:** All metrics reflect the likelihood that the solution measured fulfills its role to bring about the intent's ideals.
 
 Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > Measurement quality
 
-This sub-intent arises as the implementation `metric-refinement:metric-hierarchy` of its parent intent [`optimization`](../../README.md). Opportunities: A rating defined once (does this writing say what its owner means?) could serve specifications, websites, posts and grant drafts, and each refinement made for one would reach the rest; a person could judge their own practice records with the same defined levels an AI uses.
+This sub-intent arises as the implementation `metric-refinement:metric-hierarchy` of its parent intent [`optimization`](../../README.md). Opportunities: A measure of one role (does this writing convey what its owner means?) could serve every intent where content plays that role, so a refinement made for one reaches the rest; a person could judge their own practice records with the same defined levels an AI uses.
 
 ## How the solutions fit together
 
-Draft (2026-12-15), for Joshua: Measure rating judges any measure for validity, reliability and economy, and is the intent's authoritative metric. Rating scales and Metric application are the two ways a measure is made reusable: a scale whose every level is defined, and an application that answers the measure's parameters with its own meaning per value. Content representation is the first measure built on them. Which measures split into separate solutions (per medium, per problem) is decided here only when a problem shows a different definition of best.
+Measure rating holds every measure to the vision: does its result reflect how likely the measured solution fulfills its role toward its intent's ideals, repeatably and at a cost that buys a distinction; it is the intent's authoritative metric. Rating scales make each rated level a stated degree of that likelihood a rater can check. Metric application lets one measure serve every intent where a solution plays the same role, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way: how likely a piece of content fulfills its role of conveying its owner's meaning to its audience. Whether a measure splits (per medium, per problem) is decided only when a role shows a different definition of best.
 
 ## Diagram
 
@@ -27,10 +27,10 @@ flowchart LR
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
-- Measure rating (solution with no page of its own, its implementations are in this intent's specifications): Hold every measure to what its owner would select.
-- Rating scales (solution with no page of its own, its implementations are in this intent's specifications): Make every rating a level a rater can see and a reader can dispute.
-- Metric application (solution with no page of its own, its implementations are in this intent's specifications): Let one judgement serve every intent that needs it, in each one's own terms.
-- Content representation (solution with no page of its own, its implementations are in this intent's specifications): Give every intent that makes content one judgement of whether it says what its owner means.
+- Measure rating (solution with no page of its own, its implementations are in this intent's specifications): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+- Rating scales (solution with no page of its own, its implementations are in this intent's specifications): Make every rating a stated degree of how likely the rated thing fulfills its role, which a rater can see and a reader can dispute.
+- Metric application (solution with no page of its own, its implementations are in this intent's specifications): Let one measure of a role serve every intent where a solution plays that role, in each one's own terms.
+- Content representation (solution with no page of its own, its implementations are in this intent's specifications): Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
 
 ## Solutions at a glance
 
@@ -45,47 +45,49 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Measurement quality. Ensures a measure is valid, reliable and economical, so that what it selects is what its owner would select.
+**How it is scored:** Measurement quality. Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ### Top implementations of Rating scales
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Rating quality. Ensures a rating scale's levels describe the quality, separate the decisions its ratings feed, and lead two raters to the same level.
+**How it is scored:** Rating quality. Ensures a rating scale's levels are degrees of the likelihood that the rated thing fulfills its role, separate the decisions its ratings feed, and lead two raters to the same level.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ### Top implementations of Metric application
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Rating quality. Ensures a rating scale's levels describe the quality, separate the decisions its ratings feed, and lead two raters to the same level.
+**How it is scored:** Rating quality. Ensures a rating scale's levels are degrees of the likelihood that the rated thing fulfills its role, separate the decisions its ratings feed, and lead two raters to the same level.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ### Top implementations of Content representation
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Measurement quality. Ensures a measure is valid, reliable and economical, so that what it selects is what its owner would select.
+**How it is scored:** Measurement quality. Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Problems and ideals
 
 **Problems**
 
-- Judgement defined per use (`prob-judgement-defined-per-use`): Each intent writes its own metric for a judgement another intent has already defined, so the same judgement has levels that mean different things in each place, and a refinement made in one never reaches the others.
-- Level meaning misfits (`prob-level-meaning-misfits`): A level written for one kind of thing is applied to another, so it describes the wrong thing and raters guess what it means there.
-- Measures not judged as measures (`prob-measure-quality-unjudged`): A metric or scale is used without anyone judging whether it measures what it is meant to, whether its results repeat, and whether its cost buys a distinction a decision needs.
+- Role left out of the metric (`prob-role-left-out`): A metric is written from what is easy to count rather than from the solution's role and the ideals that role serves, so its result can rise while the likelihood that the solution fulfills its role does not.
+- Judgement defined per use (`prob-judgement-defined-per-use`): Each intent writes its own metric for a role another intent already measures (does this content convey what its owner means?), so the same role has levels that mean different likelihoods in each place, and a refinement made in one never reaches the others.
+- Level meaning misfits (`prob-level-meaning-misfits`): A level does not state a degree of likelihood a rater can check for the role being rated: it was written for another kind of thing, or describes a fault rather than how likely the role is fulfilled, so raters guess what it means.
+- Measures not judged as measures (`prob-measure-quality-unjudged`): A metric or scale is used without anyone judging whether its result reflects how likely the measured solution fulfills its role toward its ideals, whether its results repeat, and whether its cost buys a distinction a decision needs.
 
 **Ideals**
 
-- Defined once, applied everywhere (`ideal-defined-once-applied-everywhere`): A judgement is defined once and applied wherever it is needed through its parameters, and each application says what every value means for what it rates.
-- Checkable levels (`ideal-checkable-levels`): Every value of every scale names what a rater can see in what it rates, so two raters with the same evidence reach the same level.
+- Role reflected (`ideal-role-reflected`): Every metric's result is the likelihood that the solution measured fulfills its role to bring about its intent's ideals.
+- Defined once, applied everywhere (`ideal-defined-once-applied-everywhere`): A role is measured once and the measure applied wherever a solution plays that role, through its parameters, each application saying what every level means for its own role and ideals.
+- Checkable levels (`ideal-checkable-levels`): Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
 
 ## Metrics and their leaders
 
-- Measurement quality (`metric-measurement-quality`): Ensures a measure is valid, reliable and economical, so that what it selects is what its owner would select.
-- Rating quality (`metric-rating-quality`): Ensures a rating scale's levels describe the quality, separate the decisions its ratings feed, and lead two raters to the same level.
+- Measurement quality (`metric-measurement-quality`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
+- Rating quality (`metric-rating-quality`): Ensures a rating scale's levels are degrees of the likelihood that the rated thing fulfills its role, separate the decisions its ratings feed, and lead two raters to the same level.
 
 ## Where to go next
 
@@ -101,14 +103,16 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ### Problems
 
-- Judgement defined per use (`prob-judgement-defined-per-use`): Each intent writes its own metric for a judgement another intent has already defined, so the same judgement has levels that mean different things in each place, and a refinement made in one never reaches the others.
-- Level meaning misfits (`prob-level-meaning-misfits`): A level written for one kind of thing is applied to another, so it describes the wrong thing and raters guess what it means there.
-- Measures not judged as measures (`prob-measure-quality-unjudged`): A metric or scale is used without anyone judging whether it measures what it is meant to, whether its results repeat, and whether its cost buys a distinction a decision needs.
+- Role left out of the metric (`prob-role-left-out`): A metric is written from what is easy to count rather than from the solution's role and the ideals that role serves, so its result can rise while the likelihood that the solution fulfills its role does not.
+- Judgement defined per use (`prob-judgement-defined-per-use`): Each intent writes its own metric for a role another intent already measures (does this content convey what its owner means?), so the same role has levels that mean different likelihoods in each place, and a refinement made in one never reaches the others.
+- Level meaning misfits (`prob-level-meaning-misfits`): A level does not state a degree of likelihood a rater can check for the role being rated: it was written for another kind of thing, or describes a fault rather than how likely the role is fulfilled, so raters guess what it means.
+- Measures not judged as measures (`prob-measure-quality-unjudged`): A metric or scale is used without anyone judging whether its result reflects how likely the measured solution fulfills its role toward its ideals, whether its results repeat, and whether its cost buys a distinction a decision needs.
 
 ### Ideals
 
-- Defined once, applied everywhere (`ideal-defined-once-applied-everywhere`): A judgement is defined once and applied wherever it is needed through its parameters, and each application says what every value means for what it rates.
-- Checkable levels (`ideal-checkable-levels`): Every value of every scale names what a rater can see in what it rates, so two raters with the same evidence reach the same level.
+- Role reflected (`ideal-role-reflected`): Every metric's result is the likelihood that the solution measured fulfills its role to bring about its intent's ideals.
+- Defined once, applied everywhere (`ideal-defined-once-applied-everywhere`): A role is measured once and the measure applied wherever a solution plays that role, through its parameters, each application saying what every level means for its own role and ideals.
+- Checkable levels (`ideal-checkable-levels`): Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
 
 ### Solutions
 
@@ -133,8 +137,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ### Metrics
 
-- Measurement quality (`metric-measurement-quality`): Ensures a measure is valid, reliable and economical, so that what it selects is what its owner would select.; `none`
-- Rating quality (`metric-rating-quality`): Ensures a rating scale's levels describe the quality, separate the decisions its ratings feed, and lead two raters to the same level.; `none`
+- Measurement quality (`metric-measurement-quality`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.; `none`
+- Rating quality (`metric-rating-quality`): Ensures a rating scale's levels are degrees of the likelihood that the rated thing fulfills its role, separate the decisions its ratings feed, and lead two raters to the same level.; `none`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

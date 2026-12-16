@@ -44,7 +44,7 @@ flowchart LR
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
-- [Measurement quality](metric_refinement/measurement-quality/README.md) (sub-intent): Every metric, in any intent, selects what its owner would select, at the least cost, and a judgement measured well once serves every intent that needs one like it.
+- [Measurement quality](metric_refinement/measurement-quality/README.md) (sub-intent): All metrics reflect the likelihood that the solution measured fulfills its role to bring about the intent's ideals.
 - [Alternative exploration](alternative_exploration/README.md) (solution with implementations): Widen the alternatives compared for a solution beyond what its contributors already know.
 - [Measured improvement](keep_metric_record/README.md) (solution with implementations): Direct each piece of work to its solution's next priority, and show what it changed.
 - [Cascading comparison](leaderboard/README.md) (solution with implementations): Determine the best implementation of each solution by its metric.
@@ -107,7 +107,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Where to go next
 
-- Sub-intent: [Measurement quality](metric_refinement/measurement-quality/README.md): Every metric, in any intent, selects what its owner would select, at the least cost, and a judgement measured well once serves every intent that needs one like it.
+- Sub-intent: [Measurement quality](metric_refinement/measurement-quality/README.md): All metrics reflect the likelihood that the solution measured fulfills its role to bring about the intent's ideals.
 - Parent intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../../esoi/README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications beside the code: [implementations/python/esoi/optimization/alternative_exploration](alternative_exploration/README.md), [implementations/python/esoi/optimization/keep_metric_record](keep_metric_record/README.md), [implementations/python/esoi/optimization/leaderboard](leaderboard/README.md), [implementations/python/esoi/optimization/measurement_harness](measurement_harness/README.md), [implementations/python/esoi/optimization/metric_refinement](metric_refinement/README.md), [implementations/python/esoi/optimization/promote_the_winner](promote_the_winner/README.md), [implementations/python/esoi/optimization/when_metrics_are_run](when_metrics_are_run/README.md), [implementations/python/esoi/optimization/measurement_harness/discriminating_cases](measurement_harness/discriminating_cases/README.md), [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures](when_metrics_are_run/know_what_a_result_measures/README.md), [implementations/python/esoi/optimization/when_metrics_are_run/public_evidence](when_metrics_are_run/public_evidence/README.md)
