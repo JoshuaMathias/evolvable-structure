@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "esoi"
-version = "0.18.0"
+version = "0.18.1"
 description = "Evolvable Structure that Optimizes Intent: specifications, checks, measured selection and a leaderboard for any repository."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -39,7 +39,7 @@ Issues = "https://github.com/JoshuaMathias/evolvable-structure/issues"
 include = ["esoi*"]
 
 [tool.setuptools.package-data]
-esoi = ["esoi_selection.json", "data/*.csv", "data/*.md", "data/*.json", "data/skill/**/*", "**/solutions.csv"]
+esoi = ["esoi_selection.json", "data/*.csv", "data/*.md", "data/*.json", "**/*.json", "data/skill/**/*", "**/solutions.csv"]
 
 [tool.pytest.ini_options]
 markers = ["no_finder: run with no implementation of Find an applicable solution adopted (ESOI ships none), to test the hook itself"]
