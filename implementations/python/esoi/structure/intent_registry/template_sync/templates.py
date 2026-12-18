@@ -46,7 +46,7 @@ PARENT_CELLS = {"problem": ["parent_problem_ids", "parent_ideal_ids"], "ideal": 
 INTENT_COLUMNS = ["intent_id", "implements", OVERALL_COLUMN]
 LINKS = {"problem": ["solution_ids", "ideal_ids"], "ideal": ["problem_ids", "solution_ids"],
          "solution": ["problem_ids", "ideal_ids", "metric_ids", "interface_name", "implementations", "selected",
-                      "authoritative_metric_id", "governs_metric_ids", "delegates_to", "change_driver"],
+                      "authoritative_metric_id", "governs_metric_ids"],
          "implementation": ["solution_id"], "metric": ["solution_ids", "measuring_solution_ids", "parameters", "command", "run_policy_ids"]}
 KEYS = {"problem": "problem_id", "ideal": "ideal_id", "solution": "solution_id", "implementation": "implementation_id",
         "metric": "metric_id"}

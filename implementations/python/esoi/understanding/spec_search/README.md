@@ -2,9 +2,9 @@
 
 **Purpose:** Bring each reader the specifications that bear on their task.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Specification search
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../README.md) > Specification search
 
-Part of [ESOI library's understanding tools](../README.md)
+Part of [Pragmatic Understanding](../README.md)
 
 ## [Specification search](README.md) (`spec-search`)
 
@@ -74,7 +74,7 @@ flowchart LR
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [ESOI library's understanding tools](../README.md)
+- Intent: [Pragmatic Understanding](../README.md)
 - Down: [implementations/python/esoi/understanding/spec_search/word_ranking](word_ranking/README.md)
 - Repository: [top README](../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)

@@ -158,7 +158,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids, Delegates to, Change driver.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Effects, Usage notes, Parent ideal ids, Governs metric ids.
 
 ### measure-likelihood-calibration
 
@@ -190,11 +190,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ### outcome-observation
 
-<!-- esoi-base: name=13e82387 approach=f4cf95f4 purpose=bfa49b72 description=7f0b8d35 out_of_scope=6db0691e measures_of_success=71f7f270 milestones=df8369bd limitations=65fae254 knowledge=ec353d7d parameters=0759b7e9 inputs=4b05118a outputs=5cf80d09 application_question=e15d1af6 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=3fe819ba implementations=d14c45b5 authoritative_metric_id=3fe819ba delegates_to=85355e49 -->
+<!-- esoi-base: name=13e82387 approach=f4cf95f4 purpose=bfa49b72 description=7f0b8d35 out_of_scope=6db0691e measures_of_success=71f7f270 milestones=df8369bd limitations=65fae254 knowledge=ec353d7d parameters=0759b7e9 inputs=4b05118a outputs=5cf80d09 application_question=e15d1af6 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=3fe819ba implementations=d14c45b5 authoritative_metric_id=3fe819ba -->
 
 > No implementation is selected yet.
 
@@ -250,12 +250,9 @@
 
 **Authoritative metric id:** [metric-outcome-observation](#metric-for-outcome-observation)
 
-**Delegates to:**
-- [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

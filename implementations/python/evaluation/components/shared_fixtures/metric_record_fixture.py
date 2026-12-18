@@ -1,4 +1,4 @@
-"""The world of the metric-record evaluation and its tests: a throwaway repository written by ``esoi.understanding.the_standard.scaffold.init`` (specifications, a
+"""The world of the metric-record evaluation and its tests: a throwaway repository written by ``esoi.standards.the_standard.scaffold.init`` (specifications, a
 recorded run, an evaluation component), the edits a case makes to it, fake meters, and a spy on the processes an arm would start.
 
 ``run_case(kind, args, strategy)`` builds the world a case describes, calls ``strategy.<kind>(world, args)`` and returns its
@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import esoi
-from esoi.understanding.the_standard.interface import init
+from esoi.standards.the_standard.interface import init
 from esoi.optimization.keep_metric_record.interface import AFTER, BEFORE
 from esoi.optimization.keep_metric_record.interface import SpecSlice
 

@@ -2,7 +2,7 @@
 
 **Purpose:** Spare those who specify an intent from restating what is already stated by what is built.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's structure tools](../../README.md) > [Intent registry](../README.md) > Fact derivation
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Structure Tools](../../README.md) > [Intent registry](../README.md) > Fact derivation
 
 Part of [Intent registry](../README.md)
 
@@ -55,7 +55,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi/structure/intent_registry](../README.md)
-- Intent: [ESOI library's structure tools](../../README.md)
+- Intent: [Structure Tools](../../README.md)
 - Repository: [top README](../../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

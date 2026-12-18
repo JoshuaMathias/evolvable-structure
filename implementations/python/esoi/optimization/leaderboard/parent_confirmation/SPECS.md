@@ -2,13 +2,13 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's optimization tools](../../SPECS.md#optimization)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Optimization](../../SPECS.md#optimization)
 
 ## Solutions
 
 ### parent-confirmation
 
-<!-- esoi-base: name=187d20b6 approach=2a952fa2 purpose=2ea953b9 description=96d6ec31 out_of_scope=0fa7ced2 measures_of_success=a61b4605 milestones=97161cc3 limitations=fd84d493 knowledge=0f1d8c7f parameters=07ef7136 inputs=4b394a6e outputs=2ebd3df1 application_question=e0157d48 problem_ids=9d6cdbbe ideal_ids=92916a86 metric_ids=d92db3c1 interface_name=b62dfae7 implementations=32560a65 selected=32560a65 authoritative_metric_id=d92db3c1 delegates_to=6a86dd61 milestones_sentence=71a2776c -->
+<!-- esoi-base: name=187d20b6 approach=2a952fa2 purpose=2ea953b9 description=96d6ec31 out_of_scope=0fa7ced2 measures_of_success=a61b4605 milestones=97161cc3 limitations=fd84d493 knowledge=0f1d8c7f parameters=07ef7136 inputs=4b394a6e outputs=2ebd3df1 application_question=e0157d48 problem_ids=9d6cdbbe ideal_ids=92916a86 metric_ids=d92db3c1 interface_name=b62dfae7 implementations=32560a65 selected=32560a65 authoritative_metric_id=d92db3c1 milestones_sentence=71a2776c -->
 
 > Chosen now: [A stage that requires the parent at the peer floor](#parent-confirmationpeer-floor) (it is the one selected).
 
@@ -74,12 +74,9 @@
 
 **Authoritative metric id:** [metric-parent-confirmation](#metric-for-parent-confirmation)
 
-**Delegates to:**
-- [leaderboard](../SPECS.md#leaderboard) (Cascading comparison)
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

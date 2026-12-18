@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's structure tools](../SPECS.md#structure)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Structure Tools](../SPECS.md#structure)
 
 ## Problems
 
@@ -62,7 +62,7 @@
 
 ### structure-check
 
-<!-- esoi-base: name=081a8322 approach=7605f7ce purpose=2cc91701 description=85200474 out_of_scope=67c41789 measures_of_success=cd64c24b milestones=86100164 knowledge=b483e02c tags=7f0bd032 parameters=2f924404 inputs=619985ba outputs=f7680a9f effects=5f077fb8 usage_notes=2e1423bb application_question=9fb14689 problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e delegates_to=bd0c89f3 change_driver=f0371d4d ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f milestones_sentence=12593aae -->
+<!-- esoi-base: name=081a8322 approach=7605f7ce purpose=2cc91701 description=85200474 out_of_scope=67c41789 measures_of_success=cd64c24b milestones=86100164 knowledge=b483e02c tags=7f0bd032 parameters=2f924404 inputs=619985ba outputs=f7680a9f effects=5f077fb8 usage_notes=2e1423bb application_question=9fb14689 problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f milestones_sentence=12593aae -->
 
 > Chosen now: [Whole-intent rule runner](#structure-checkrule-script) (it is the one selected and it leads the metric, 76 of 76 cases).
 
@@ -138,12 +138,6 @@
 **Selected:** [rule-script](#structure-checkrule-script) (Whole-intent rule runner)
 
 **Authoritative metric id:** [metric-violation-detection](#metric-for-structure-check-violation-detection)
-
-**Delegates to:**
-- [structure-budget](../structure_budget/SPECS.md#structure-budget) (Structure weighing)
-- [ownership-map](../ownership_map/SPECS.md#ownership-map) (Purpose map)
-
-**Change driver:** the system's own data model or code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -278,7 +272,7 @@
 **Command:** esoi run check_the_structure --impl live_checker
 
 **Parent metric ids:**
-- [metric-evolvability](../../SPECS.md#metric-for-evolvable-structure)
+- [metric-evolvability](../../SPECS.md#metric-for-ensure-structure)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's structure tools](../../SPECS.md#structure)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Structure Tools](../../SPECS.md#structure)
 
 ## Problems
 
@@ -62,7 +62,7 @@
 
 ### specify-from-code
 
-<!-- esoi-base: name=93afb09a approach=1b03bc89 purpose=0f3f68eb description=0c3824fb out_of_scope=26c0704b measures_of_success=d1072819 milestones=78bfe03f knowledge=abab9b78 parameters=401ee613 inputs=acc56804 outputs=a1c60b6a effects=bb70d43c usage_notes=02db12f0 application_question=4cf832af problem_ids=ac6f39ab ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be delegates_to=140bedbf change_driver=f0371d4d milestones_sentence=036c60cf -->
+<!-- esoi-base: name=93afb09a approach=1b03bc89 purpose=0f3f68eb description=0c3824fb out_of_scope=26c0704b measures_of_success=d1072819 milestones=78bfe03f knowledge=abab9b78 parameters=401ee613 inputs=acc56804 outputs=a1c60b6a effects=bb70d43c usage_notes=02db12f0 application_question=4cf832af problem_ids=ac6f39ab ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be milestones_sentence=036c60cf -->
 
 > Chosen now: [Declarations derived into specifications](#specify-from-codedeclarations-and-sync) (it is the one selected and it leads the metric, 14 of 14 cases).
 
@@ -122,11 +122,6 @@
 **Selected:** [declarations-and-sync](#specify-from-codedeclarations-and-sync) (Declarations derived into specifications)
 
 **Authoritative metric id:** [metric-declaration-sync](#metric-for-fact-derivation)
-
-**Delegates to:**
-- none
-
-**Change driver:** the system's own data model or code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -213,7 +208,7 @@
 **Command:** esoi run specify_from_code --impl live_declarations
 
 **Parent metric ids:**
-- [metric-evolvability](../../../SPECS.md#metric-for-evolvable-structure)
+- [metric-evolvability](../../../SPECS.md#metric-for-ensure-structure)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

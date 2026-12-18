@@ -9,7 +9,7 @@ from esoi import command_table
 
 
 def run_init(config, args: argparse.Namespace) -> int:
-    from esoi.understanding.the_standard.interface import init
+    from esoi.standards.the_standard.interface import init
     init(Path(args.dir), args.package, args.force)
     print("next: write the top intent (the name and vision statement in intent.csv say why your project exists), "
           "git init && git add . && git commit, then `esoi run greet_a_person --impl live --record` and `esoi check --strict`")
@@ -17,7 +17,7 @@ def run_init(config, args: argparse.Namespace) -> int:
 
 
 def run_skill(config, args: argparse.Namespace) -> int:
-    from esoi.understanding.the_standard.skill_distribution.interface import check, install, sync
+    from esoi.structure.skill_distribution.interface import check, install, sync
     if args.action == "install":
         return install(args.project, args.dest, args.from_dir, args.force)
     if args.action == "sync":
@@ -36,7 +36,7 @@ def run_skill(config, args: argparse.Namespace) -> int:
 
 
 def run_docs(config, args: argparse.Namespace) -> int:
-    from esoi.understanding.the_standard.interface import run_cli
+    from esoi.standards.the_standard.interface import run_cli
     if args.action == "wiki" and not args.out:
         print("esoi docs wiki: pass --out DIR", file=sys.stderr)
         return 2

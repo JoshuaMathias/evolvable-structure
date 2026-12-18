@@ -12,11 +12,11 @@ prose view.
 
 ```text
 esoi/                            top intent esoi: Evolvable structure that optimizes intent (ESOI); its intent.csv
-implementations/python/esoi/     the package folder: the root solution apply-esoi, the four containers, and a generated README
-  understanding/                 sub-intent understanding, implements esoi-understanding:composition (second level: the-standard, esoi-for-ai, readable-specs, review-tracker, spec-search, local-application-index)
-  structure/                     sub-intent structure, implements esoi-structure:composition (intent-registry, ownership-map, structure-check, structure-budget)
-  optimization/                  sub-intent optimization, implements esoi-optimization:composition (measurement-harness, when-metrics-are-run, leaderboard, promote-the-winner, keep-metric-record)
-  runtime/                       sub-intent runtime, implements esoi-runtime:composition (implementation-selection, assemble-by-name, consumer-check)
+implementations/python/esoi/     the package folder: the root solution apply-framework, the four containers, and a generated README
+  understanding/                 sub-intent understanding, implements communicate-intent:composition (second level: the-standard, esoi-for-ai, readable-specs, review-tracker, spec-search, local-application-index)
+  structure/                     sub-intent structure, implements ensure-structure:composition (intent-registry, ownership-map, structure-check, structure-budget)
+  optimization/                  sub-intent optimization, implements optimize-intent:composition (measurement-harness, when-metrics-are-run, leaderboard, promote-the-winner, keep-metric-record)
+  runtime/                       sub-intent runtime, implements operate-esoi:composition (implementation-selection, assemble-by-name, consumer-check)
 ```
 
 Third-level solutions are solutions of their container's sub-intent and sit in the folder of the second-level solution whose
@@ -32,7 +32,7 @@ implementation of a solution in the parent. Each of the four sub-intents here do
 
 The vision statement is drawn from the skill's own words: every intention is turned into a structure that optimizes the
 fulfilling of that intent while supporting changes to it, and the intent and the structure evolve together in a continual
-feedback loop. It has a single top solution, `apply-esoi`, with two implementations:
+feedback loop. It has a single top solution, `apply-framework`, with two implementations:
 
 - `documents-templates-and-tools` (selected): explanation, templates, steps and the author's skill, read by people and
   agents, with the esoi tools beside them, so the specifications are checked and the best implementation is selected by metric
@@ -41,7 +41,7 @@ feedback loop. It has a single top solution, `apply-esoi`, with two implementati
   reads in terms of intents.
 - `documents-only` (a real rival): the same documents applied by hand, with nothing installed, checked or selected
   automatically. Its advantages (no install, quickest start) and disadvantages (specifications drift, nothing selects) are the
-  trade the choice rests on. No recorded trial compares the two, which `apply-esoi` records as a known gap with a review date.
+  trade the choice rests on. No recorded trial compares the two, which `apply-framework` records as a known gap with a review date.
 
 Everything else that does not earn a folder stays a solution inside a container: the registry, the template sync, the ownership map,
 selection, measurement, the leaderboard, the structure check, the review tracker, the consumer check, the standard, the
@@ -56,9 +56,9 @@ them in step with the code (the ownership map ties every file to a solution and 
 code is the selected implementation of the `intent-registry` solution, chosen by the navigable-specs measurement over
 `esoi_folder`, which stays listed.
 
-### Sub-intent `runtime` (folder `implementations/python/esoi/runtime/`, formerly `esoi-runtime`)
+### Sub-intent `runtime` (folder `implementations/python/esoi/runtime/`, formerly `operate-esoi`)
 
-- **Arises as:** the `composition` implementation of the container solution `esoi-runtime` (it was the `declarations` implementation of `implementation-selection`).
+- **Arises as:** the `composition` implementation of the container solution `operate-esoi` (it was the `declarations` implementation of `implementation-selection`).
 - **Opportunity that justifies it:** the Python package can become a runtime
   dependency inside other people's production code, not only a tool run on a repository: selection at run time, graceful
   declarations of alternatives (decorators, for example) and embedding without forking. That is a creative space beyond
@@ -70,8 +70,8 @@ code is the selected implementation of the `intent-registry` solution, chosen by
 
 ### Sub-intents `understanding`, `structure` and `optimization`
 
-Each arises as the `composition` implementation of its container solution (`esoi-understanding`, `esoi-structure`,
-`esoi-optimization`) and is a folder beside the code with its own `intent.csv`, vision statement, opportunity and coherence
+Each arises as the `composition` implementation of its container solution (`communicate-intent`, `ensure-structure`,
+`optimize-intent`) and is a folder beside the code with its own `intent.csv`, vision statement, opportunity and coherence
 paragraph. They group the solutions by the kind of change that moves their scores: alignment with humans or policies
 (Understanding), the system's own data model or code (Structure), ML task accuracy read as the accuracy of gathering and judging
 evidence (Optimization). The container ids carry the `esoi-` prefix because an intent id and a specification id may not be the same
@@ -112,7 +112,7 @@ on them.
 
 A solution none of whose metrics has a recorded run is a specification: it is defined and has alternatives, but it is not
 yet a way to follow principle 4 (the best implementation selected automatically). That is derived from the missing run, not
-declared. Its next step is its next milestone, a value of its metric: `apply-esoi`, `implementation-selection`,
+declared. Its next step is its next milestone, a value of its metric: `apply-framework`, `implementation-selection`,
 `discriminating-cases`, `the-standard`, `structure-budget`, `esoi-for-ai`, `the-steps` and `esoi-behaviour-judge`.
 
 ## The top intent's specifications, as first written

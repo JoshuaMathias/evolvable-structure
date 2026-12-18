@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../SPECS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Understanding](../SPECS.md#understanding)
 
 ## Problems
 
@@ -39,7 +39,7 @@
 
 ### remote-copy-sync
 
-<!-- esoi-base: name=a81e8ead approach=e84c1824 purpose=77070e14 description=7af0495d out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=e7a51fbd inputs=0833e3b1 outputs=ea528d6a effects=587d489d usage_notes=d82c1b28 application_question=27b9764f problem_ids=73ea429b ideal_ids=af071723 metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e delegates_to=841740c4 change_driver=bf22eee9 milestones_sentence=8044610a -->
+<!-- esoi-base: name=a81e8ead approach=e84c1824 purpose=77070e14 description=7af0495d out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=e7a51fbd inputs=0833e3b1 outputs=ea528d6a effects=587d489d usage_notes=d82c1b28 application_question=27b9764f problem_ids=73ea429b ideal_ids=af071723 metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e milestones_sentence=8044610a -->
 
 > Chosen now: [Two-way sync through an adapter](#remote-copy-syncadapter_sync) (it is the one selected).
 
@@ -98,11 +98,6 @@
 **Selected:** [adapter_sync](#remote-copy-syncadapter_sync) (Two-way sync through an adapter)
 
 **Authoritative metric id:** [metric-remote-sync-fidelity](#metric-for-remote-copy-sync)
-
-**Delegates to:**
-- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
-
-**Change driver:** the other system's data model or interface
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 

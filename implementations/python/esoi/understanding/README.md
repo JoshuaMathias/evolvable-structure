@@ -1,14 +1,14 @@
-# ESOI library's understanding tools
+# Pragmatic Understanding
 
-**Vision statement:** An intent is understood as its owner means it by everyone who carries it out.
+**Vision statement:** An intent specification provides a full picture of the intent from every angle necessary to delegate its fulfilment.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > ESOI library's understanding tools
+Breadcrumb: [Top](../../../../esoi/README.md) > Pragmatic Understanding
 
-This sub-intent is an implementation of the solution `esoi-understanding` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: Understanding of an intent could reach each person and AI in the medium in which they learn best. An AI that acts by its owner's principles could carry that understanding into work no person reads. Each correction could teach every later writer, so an intent owner's standard outlasts their attention.
+This sub-intent is an implementation of the solution `communicate-intent` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: Understanding of an intent could reach each person and AI in the medium in which they learn best. An AI that acts by its owner's principles could carry that understanding into work no person reads. Each correction could teach every later writer, so an intent owner's standard outlasts their attention.
 
 ## How the solutions fit together
 
-An intent is understood as its owner means it when the framework is taught to people and to AI, and when each specification is written, read, corrected, reviewed and found without losing that meaning; the solutions here follow in that order, each keeping one of these from failing. Framework guidance teaches anyone to apply ESOI without its author. It takes the order of the work from Application steps, and it reaches those who apply it through Guidance distribution, which delivers the author's current guidance whole and safe. Application steps conveys the author's own text, so it reaches its readers through Guidance distribution as well. ESOI applied to AI behaviour gives an AI the principles in the way that measures best. It reads the principles from the copy that Guidance distribution delivers, and its metric takes each verdict that fixed patterns can't settle from ESOI behaviour judge, whose agreement with the author is measured before its verdicts are trusted. Every metric here that runs on cases is run by Real measurement. Specification writing holds every specification to its owner's meaning through rating, rewriting and what the owner's corrections teach. It records each rating on the scale that Cascading comparison keeps for a metric's first tier, fills the templates that Template following keeps in step with the author's words, shows a writer the owner's confirmed example of a field in the form that Readable specifications gives it, and draws its lessons from the guidance that Guidance distribution delivers. Readable specifications displays an intent so a person understands it at a glance. Specification correction lets the owner change a field where they read it. It shows each field in the form that Readable specifications gives it, and writes each change through the one writer of Intent registry, which retains what a person replaced; Specification writing brings those corrections to whoever writes next, so a correction is made once. Remote copy sync carries a change made in another system back to the source of truth. Review tracker puts the whole intent and its latest results before its owner in one place. As an intent grows, Specification search brings each reader only the specifications that bear on the task. It begins from the few that Word ranking proposes, at no cost, by the words a task shares with them. Solution relevance names every solution a matter concerns. It ranks them from what Specification search finds. Solution consideration informs a judgement about each solution with what that solution has already learned. It learns from Solution relevance which solutions the matter concerns. Intent orientation points whoever begins work to where each intent is specified. Each solution declares its interface and its alternatives through Contextual selection, so a better implementation takes the place of the selected one without change to what depends on it. A correction thereby returns both to the specification and to every later writing, and the owner's meaning is carried further each time it is corrected. Approach choice is the critical thinking of the step where problems and ideals become chosen solutions: before a candidate has runs, it forecasts how likely the candidate is to work from the evidence for its kind, its fit, the perspectives weighed and the skill of what carries it, and recorded outcomes later test that reasoning.
+An intent is understood as its owner means it when the framework is taught to AI, and when each specification is written, read, corrected, reviewed and found without losing that meaning; the solutions here follow in that order, each keeping one of these from failing. ESOI applied to AI behaviour gives an AI the principles in the way that measures best. It reads the principles from the copy that Guidance distribution delivers, whole and safe, and its metric takes each verdict that fixed patterns can't settle from ESOI behaviour judge, whose agreement with the author is measured before its verdicts are trusted. Every metric here that runs on cases is run by Real measurement. Specification writing holds every specification to its owner's meaning through rating, rewriting and what the owner's corrections teach. It records each rating on the scale that Cascading comparison keeps for a metric's first tier, fills the templates that Template following keeps in step with the author's words, shows a writer the owner's confirmed example of a field in the form that Readable specifications gives it, and draws its lessons from the guidance that Guidance distribution delivers. Readable specifications displays an intent so a person understands it at a glance. Specification correction lets the owner change a field where they read it. It shows each field in the form that Readable specifications gives it, and writes each change through the one writer of Intent registry, which retains what a person replaced; Specification writing brings those corrections to whoever writes next, so a correction is made once. Remote copy sync carries a change made in another system back to the source of truth. Review tracker puts the whole intent and its latest results before its owner in one place. As an intent grows, Specification search brings each reader only the specifications that bear on the task. It begins from the few that Word ranking proposes, at no cost, by the words a task shares with them. Solution relevance names every solution a matter concerns. It ranks them from what Specification search finds. Solution consideration informs a judgement about each solution with what that solution has already learned. It learns from Solution relevance which solutions the matter concerns. Intent orientation points whoever begins work to where each intent is specified. Each solution declares its interface and its alternatives through Contextual selection, so a better implementation takes the place of the selected one without change to what depends on it. A correction thereby returns both to the specification and to every later writing, and the owner's meaning is carried further each time it is corrected. Approach choice is the critical thinking of the step where problems and ideals become chosen solutions: before a candidate has runs, it forecasts how likely the candidate is to work from the evidence for its kind, its fit, the perspectives weighed and the skill of what carries it, and recorded outcomes later test that reasoning.
 
 ## Diagram
 
@@ -23,22 +23,14 @@ flowchart LR
     s4["Specification search<br/>(spec-search)"]
     s5["Specification correction<br/>(specification-correction)"]
     s6["Specification writing<br/>(specification-writing)"]
-    s7["Framework guidance<br/>(the-standard)"]
-    s8["ESOI behaviour judge<br/>(esoi-behaviour-judge)"]
-    s9["Word ranking<br/>(word-ranking)"]
-    s10["Guidance distribution<br/>(skill-distribution)"]
-    s11["Application steps<br/>(the-steps)"]
+    s7["ESOI behaviour judge<br/>(esoi-behaviour-judge)"]
+    s8["Word ranking<br/>(word-ranking)"]
     s1 -->|"A page of each intent that opens with what a reader needs first, and every field of a specification as text a person can read, with lists as lists and connections as links"| s5
     s1 -->|"A page of each intent that opens with what a reader needs first, and every field of a specification as text a person can read, with lists as lists and connections as links"| s6
     s3 -->|"Solutions best first, each with a score and the specifications that brought it"| s2
     s4 -->|"The specifications that bear on the task, best first, each with what it connects to, and an indication when nothing bears on the task"| s3
-    s8 -->|"A verdict, pass or fail, with its reason in one line"| s0
-    s9 -->|"The specifications that share words with the task, best first, each with its score and the words matched"| s4
-    s10 -->|"Shared copies equal to what the source produces, and an installed copy for whoever receives one"| s0
-    s10 -->|"Shared copies equal to what the source produces, and an installed copy for whoever receives one"| s6
-    s10 -->|"Shared copies equal to what the source produces, and an installed copy for whoever receives one"| s7
-    s10 -->|"Shared copies equal to what the source produces, and an installed copy for whoever receives one"| s11
-    s11 -->|"The next step, until the intent is specified, built, measured and its best implementation selected"| s7
+    s7 -->|"A verdict, pass or fail, with its reason in one line"| s0
+    s8 -->|"The specifications that share words with the task, best first, each with its score and the words matched"| s4
 ```
 
 ## Running experiments
@@ -59,7 +51,7 @@ flowchart LR
 - **[Relevant solutions unknown](solution_relevance/SPECS.md#prob-relevant-solutions-not-named):** A matter (a change, a proposal or a request) concerns some of an intent's solutions, and which ones is not known when work on it begins.
 - **[Relevant specifications not found](spec_search/SPECS.md#prob-intent-specs-not-found-for-new-input):** Among all that an intent specifies, the few specifications that bear on the task at hand are not found, or are found only by reading most of the rest.
 - **[Correction out of reach](specification_correction/SPECS.md#prob-spec-hand-editing-is-hard):** An intent owner who notices that a specification doesn't say what they mean can't correct it at the moment and place they notice, because where a specification is read and where it is kept differ.
-- and 6 more: all 16 are in [specification_writing/SPECS.md](specification_writing/SPECS.md#problems)
+- and 3 more: all 13 are in [specification_writing/SPECS.md](specification_writing/SPECS.md#problems)
 
 **Ideals**
 
@@ -73,7 +65,6 @@ flowchart LR
 - **[Effortless correction](specification_correction/SPECS.md#ideal-specs-edited-where-people-work):** A correction is made when it costs no more than noticing the fault, and it holds its value when it changes only what was meant and reaches everywhere the intent is read.
 - **[Exact specification](specification_writing/SPECS.md#ideal-exact-specification):** An intent reaches as far as its specification carries it: a reader with nothing more acts as the intent owner would only when the words say all that is meant and nothing else. Meaning an intent owner has once given need not be given again.
 - **[Calibrated judgement](esoi_for_ai/esoi_behaviour_judge/SPECS.md#ideal-calibrated-judging):** A judgement that stands in for a person's is worth as much as its agreement with that person. Where the two disagree, knowing how they disagree is what allows the rest to be trusted.
-- and 2 more: all 12 are in [the_standard/skill_distribution/SPECS.md](the_standard/skill_distribution/SPECS.md#ideals)
 
 ## Solutions
 
@@ -116,7 +107,7 @@ flowchart LR
 **Out of scope:** The general ability of an AI; only whether it acts by the principles. It's also not the judgement of one piece of work, only of how an AI behaves across situations.
 
 - **Entry call:** `esoi.run("esoi-for-ai", '.')`
-- **Selected implementation:** **[Standing instructions](esoi_for_ai/SPECS.md#esoi-for-aiskill-as-standing-instructions):** The principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them. **Uses:** [ESOI behaviour judge](esoi_for_ai/esoi_behaviour_judge/README.md), [Guidance distribution](the_standard/skill_distribution/README.md).
+- **Selected implementation:** **[Standing instructions](esoi_for_ai/SPECS.md#esoi-for-aiskill-as-standing-instructions):** The principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them. **Uses:** [ESOI behaviour judge](esoi_for_ai/esoi_behaviour_judge/README.md), [Guidance distribution](../structure/skill_distribution/README.md).
 - **Metric:** **[Real measurement](esoi_for_ai/SPECS.md#metric-for-esoi-applied-to-ai-behaviour):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** No formula is written yet
   - **Measured by:**
@@ -306,7 +297,7 @@ flowchart LR
 **Out of scope:** Whether the intent is worthwhile; a mistaken intent stated exactly is well written. It's also not whether a specification is complete in form, and not a means of choosing between implementations.
 
 - **Entry call:** `esoi.run("specification-writing", '.')`
-- **Selected implementation:** **[Rated writing taught by corrections](specification_writing/SPECS.md#specification-writingrate-and-rewrite):** One practice whose three parts run together: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated. **Uses:** [Cascading comparison](../optimization/leaderboard/README.md), [Intent registry](../structure/intent_registry/README.md), [Readable specifications](readable_specs/README.md), [Guidance distribution](the_standard/skill_distribution/README.md).
+- **Selected implementation:** **[Rated writing taught by corrections](specification_writing/SPECS.md#specification-writingrate-and-rewrite):** One practice whose three parts run together: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated. **Uses:** [Cascading comparison](../optimization/leaderboard/README.md), [Intent registry](../structure/intent_registry/README.md), [Readable specifications](readable_specs/README.md), [Guidance distribution](../structure/skill_distribution/README.md).
 - **Metric:** **[Specification quality](specification_writing/SPECS.md#metric-for-specification-writing):** Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
   - **Formula:** No formula is written yet
   - **Measured by:**
@@ -319,38 +310,6 @@ flowchart LR
 **Approach:** A specification is judged by what a reader holding only its words can recover of the owner's meaning, field by field. Precision asks whether the words state that meaning and nothing else. Revising asks whether every word earns its place and the field is understood at first read. Padding does not raise the result.
 
 **Application question:** Which specifications do you want rated?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
-
-### [Framework guidance](the_standard/README.md) (`the-standard`)
-
-**Purpose:** Enable anyone to apply ESOI without its author.
-
-**Approach:** Convey ESOI as its author states it in a form a newcomer can act on alone, and improve that form wherever a newcomer had to ask.
-
-**Application question:** What intent do you want to apply ESOI to, and will a person or an AI do it?
-
-**Out of scope:** What ESOI says; its author decides that, and this solution is how it is conveyed. It's also not verification that an application is correct, only the understanding needed to make one.
-
-- **Entry call:** `esoi.run("the-standard", '.')`
-- **Selected implementation:** **[Documentation by reader need](the_standard/SPECS.md#the-standarddocumentation-folder):** Guidance is many short pages of four kinds, by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up. The reference holds the definitions, the principles and the specification template of each type of specification, generated from the author's words whenever they change. A newcomer begins from a small worked example written into their own project, and the how-to guides follow the author's steps. **Uses:** [Application steps](the_standard/the_steps/README.md), [Guidance distribution](the_standard/skill_distribution/README.md).
-- **Metric:** **[Application effort](../SPECS.md#metric-for-framework-application):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-  - **Formula:** No formula is written yet
-  - **Measured by:**
-    - **[Application effort](../README.md):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-- **Metric:** **[Guidance sufficiency](the_standard/SPECS.md#metric-for-framework-guidance):** Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
-  - **Formula:** No formula is written yet
-  - **Measured by:**
-    - **[Guidance sufficiency](the_standard/README.md):** Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
-
-### [Guidance sufficiency](the_standard/README.md) (`measure-docs-and-templates`)
-
-**Purpose:** Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
-
-**Approach:** Have a newcomer apply the standard from its guidance alone, rate how closely the application matches how its author would apply it, and divide the rating by the attention spent, counting each question asked as attention.
-
-**Application question:** What does the newcomer set out to apply, and from which guidance alone?
 
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
@@ -395,52 +354,6 @@ flowchart LR
     - **[Reference-set check](../optimization/measurement_harness/reference_set_check/README.md):** Give owners of a step that returns a set of items a trustworthy yes or no on whether each returned set was right.
       - **Parameters:** For each task the specifications it concerns, none forbidden, and the cap of the few ranked; the scan's cap is the set fraction of every specification in full.
 
-### [Guidance distribution](the_standard/skill_distribution/README.md) (`skill-distribution`)
-
-**Purpose:** Deliver an author's current guidance, whole and safe, to all who would apply it.
-
-**Approach:** Derive every shared copy from the author's one source, verify that each copy equals what the source produces now and holds nothing private, and offer it in a form that needs nothing else to receive.
-
-**Application question:** Where do you keep your guidance, what of it is for others, and what must stay private?
-
-**Out of scope:** What the guidance says; its author decides that. It's also not where a shared copy is hosted, nor who may receive it.
-
-- **Entry call:** `esoi.run("skill-distribution", '.')`
-- **Selected implementation:** **[Generated public copy](the_standard/skill_distribution/SPECS.md#skill-distributiongenerated-public-copy):** The author lists which files of the source are meant for others and marks any private passage within them. The shared copies are generated from that list, and a verification compares each copy with what the source would generate now and searches it for private terms, paths and addresses before anything is published. The copy is packaged so that receiving it takes one step.
-- **Metric:** **[Real measurement](the_standard/skill_distribution/SPECS.md#metric-for-guidance-distribution):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
-  - **Measured by:**
-    - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-      - **Parameters:** Cases: copies of an author's guidance: sound, stale, differing from another copy, holding planted private content, and a fresh installation beside the published copy. Pass rule: a case passes when verification answers correctly: a sound copy passes, a copy that is stale, differs or holds private content is caught, and a fresh installation equals the published copy. Ensures: Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it. Limits: It sees only the kinds of difference and of private content its cases plant, so private content of a kind the author did not name is not seen. A copy already in someone's hands that has since fallen behind is not seen.
-
-### [Application steps](the_standard/the_steps/README.md) (`the-steps`)
-
-**Purpose:** Guide anyone applying ESOI to their next step.
-
-**Approach:** State one order of application, sized to the work, that makes the next step evident at every point and marks where a person is needed, from the first step to the return after a change.
-
-**Application question:** What intent or change are you starting, and how large is the work?
-
-**Out of scope:** What each specification asks for; this solution is only the order in which specifications are written and applied. It's also not a schedule: it says what comes next, not when.
-
-- **Entry call:** `esoi.run("the-steps", '.')`
-- **Selected implementation:** **[Complete ordered steps](the_standard/the_steps/SPECS.md#the-stepsesoi-steps):** Every principle of the framework is carried out by at least one step, in one order from purpose to selection by metric and on to continued improvement. The steps where a person is needed are marked, each step says how to size it to the work, a map names the step to return to for each kind of change, and the steps are applied to themselves. A short first pass takes a newcomer through the whole order once, briefly, and ends in a measured choice. **Uses:** [Guidance distribution](the_standard/skill_distribution/README.md).
-- **Metric:** **[Steps followed](the_standard/the_steps/SPECS.md#metric-for-application-steps):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
-  - **Formula:** No formula is written yet
-  - **Measured by:**
-    - **[Steps followed](the_standard/the_steps/README.md):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
-
-### [Steps followed](the_standard/the_steps/README.md) (`measure-steps-followed`)
-
-**Purpose:** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
-
-**Approach:** Have each person apply the standard through its order of steps with one change made partway, and count the steps completed without asking what comes next and without omitting one silently, scoring an incorrect application as zero.
-
-**Application question:** Which order of steps is followed, and which change is made partway?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
-
 ## One level below
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
@@ -459,14 +372,12 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Specification correction](specification_correction/README.md)** (solution with implementations): Let an intent owner correct a specification at the moment and place they notice a fault.
 - **[Specification writing](specification_writing/README.md)** (solution with implementations): Represent the intent owner's meaning exactly in every specification.
 - **[Specification quality](specification_writing/README.md)** (solution with implementations): Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
-- **[Framework guidance](the_standard/README.md)** (solution with implementations and parts below it): Enable anyone to apply ESOI without its author.
-- **[Guidance sufficiency](the_standard/README.md)** (solution with implementations and parts below it): Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
 
 ## Where to go next
 
 - Parent intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../../esoi/README.md)
 - Repository: [top README](../../../../README.md)
-- Specifications beside the code: [implementations/python/esoi/understanding/approach_choice](approach_choice/README.md), [implementations/python/esoi/understanding/esoi_for_ai](esoi_for_ai/README.md), [implementations/python/esoi/understanding/local_application_index](local_application_index/README.md), [implementations/python/esoi/understanding/readable_specs](readable_specs/README.md), [implementations/python/esoi/understanding/remote_copy_sync](remote_copy_sync/README.md), [implementations/python/esoi/understanding/review_tracker](review_tracker/README.md), [implementations/python/esoi/understanding/solution_consideration](solution_consideration/README.md), [implementations/python/esoi/understanding/solution_relevance](solution_relevance/README.md), [implementations/python/esoi/understanding/spec_search](spec_search/README.md), [implementations/python/esoi/understanding/specification_correction](specification_correction/README.md), [implementations/python/esoi/understanding/specification_writing](specification_writing/README.md), [implementations/python/esoi/understanding/the_standard](the_standard/README.md), [implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge](esoi_for_ai/esoi_behaviour_judge/README.md), [implementations/python/esoi/understanding/spec_search/word_ranking](spec_search/word_ranking/README.md), [implementations/python/esoi/understanding/the_standard/skill_distribution](the_standard/skill_distribution/README.md), [implementations/python/esoi/understanding/the_standard/the_steps](the_standard/the_steps/README.md)
+- Specifications beside the code: [implementations/python/esoi/understanding/approach_choice](approach_choice/README.md), [implementations/python/esoi/understanding/esoi_for_ai](esoi_for_ai/README.md), [implementations/python/esoi/understanding/local_application_index](local_application_index/README.md), [implementations/python/esoi/understanding/readable_specs](readable_specs/README.md), [implementations/python/esoi/understanding/remote_copy_sync](remote_copy_sync/README.md), [implementations/python/esoi/understanding/review_tracker](review_tracker/README.md), [implementations/python/esoi/understanding/solution_consideration](solution_consideration/README.md), [implementations/python/esoi/understanding/solution_relevance](solution_relevance/README.md), [implementations/python/esoi/understanding/spec_search](spec_search/README.md), [implementations/python/esoi/understanding/specification_correction](specification_correction/README.md), [implementations/python/esoi/understanding/specification_writing](specification_writing/README.md), [implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge](esoi_for_ai/esoi_behaviour_judge/README.md), [implementations/python/esoi/understanding/spec_search/word_ranking](spec_search/word_ranking/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

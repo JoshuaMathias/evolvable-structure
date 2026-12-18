@@ -1,8 +1,8 @@
 # specification_writing
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > specification_writing
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../README.md) > specification_writing
 
-Part of [ESOI library's understanding tools](../README.md)
+Part of [Pragmatic Understanding](../README.md)
 
 ## [Specification writing](README.md) (`specification-writing`)
 
@@ -15,7 +15,7 @@ Part of [ESOI library's understanding tools](../README.md)
 **Out of scope:** Whether the intent is worthwhile; a mistaken intent stated exactly is well written. It's also not whether a specification is complete in form, and not a means of choosing between implementations.
 
 - **Entry call:** `esoi.run("specification-writing", '.')`
-- **Selected implementation:** **[Rated writing taught by corrections](SPECS.md#specification-writingrate-and-rewrite):** One practice whose three parts run together: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated. **Uses:** [Cascading comparison](../../optimization/leaderboard/README.md), [Intent registry](../../structure/intent_registry/README.md), [Readable specifications](../readable_specs/README.md), [Guidance distribution](../the_standard/skill_distribution/README.md).
+- **Selected implementation:** **[Rated writing taught by corrections](SPECS.md#specification-writingrate-and-rewrite):** One practice whose three parts run together: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated. **Uses:** [Cascading comparison](../../optimization/leaderboard/README.md), [Intent registry](../../structure/intent_registry/README.md), [Readable specifications](../readable_specs/README.md), [Guidance distribution](../../structure/skill_distribution/README.md).
 - **Metric:** **[Specification quality](SPECS.md#metric-for-specification-writing):** Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
   - **Formula:** No formula is written yet
   - **Measured by:**
@@ -44,7 +44,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Rated writing taught by corrections](SPECS.md#specification-writingrate-and-rewrite)** | `specification-writing:rate-and-rewrite` | One practice whose three parts run together: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated. | [`interface.py`](interface.py) | selected | [Cascading comparison](../../optimization/leaderboard/README.md), [Intent registry](../../structure/intent_registry/README.md), [Readable specifications](../readable_specs/README.md), [Guidance distribution](../the_standard/skill_distribution/README.md) |
+| **[Rated writing taught by corrections](SPECS.md#specification-writingrate-and-rewrite)** | `specification-writing:rate-and-rewrite` | One practice whose three parts run together: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated. | [`interface.py`](interface.py) | selected | [Cascading comparison](../../optimization/leaderboard/README.md), [Intent registry](../../structure/intent_registry/README.md), [Readable specifications](../readable_specs/README.md), [Guidance distribution](../../structure/skill_distribution/README.md) |
 | **[Owner reads and teaches](SPECS.md#specification-writingowner-reads-every-spec)** | `specification-writing:owner-reads-every-spec` | The intent owner reads each specification against what they mean, corrects it until precision, efficiency and clarity hold, and tells its writer the reason for each correction, so the writer brings it to the next. | no code yet |  | none |
 
 ## Metrics
@@ -63,7 +63,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [ESOI library's understanding tools](../README.md)
+- Intent: [Pragmatic Understanding](../README.md)
 - Repository: [top README](../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

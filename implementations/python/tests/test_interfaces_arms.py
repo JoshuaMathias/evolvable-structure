@@ -1,7 +1,7 @@
 """The arms of esoi's own interfaces reach the modules the specifications say they build on; nothing here calls a model or the network."""
 from esoi.optimization.keep_metric_record.interface import LibraryModules
 from esoi.optimization.measurement_harness.interface import ComponentHarness
-from esoi.understanding.the_standard import scaffold
+from esoi.standards.the_standard import scaffold
 
 
 def project(tmp_path):
@@ -11,8 +11,8 @@ def project(tmp_path):
 
 def test_apply_esoi_reports_every_container_in_order(tmp_path):
     import esoi
-    report = esoi.run("apply-esoi", project(tmp_path))
-    assert list(report) == ["understanding", "structure", "optimization", "runtime", "root_structure"]
+    report = esoi.run("apply-framework", project(tmp_path))
+    assert list(report) == ["standards", "understanding", "structure", "optimization", "runtime", "ui", "root_structure"]
     assert report["structure"]["structure-check"]["problems"] >= 0
 
 
@@ -29,16 +29,16 @@ def test_the_metric_record_arm_reads_the_slice_of_the_index(tmp_path):
 
 
 def test_apply_esoi_contract_the_two_arms_agree_on_understanding(tmp_path):
-    from esoi.apply_esoi import ApplyingEsoi, DocumentsOnly, ThroughTheFourContainers
+    from esoi.ui.apply_esoi import ApplyingEsoi, DocumentsOnly, EsoiUserInterface
     import esoi
     path = project(tmp_path)
-    full, hand = esoi.run("apply-esoi", path), esoi.run("apply-esoi", path, arms={"apply-esoi": "documents-only"})
-    assert ThroughTheFourContainers.review is not DocumentsOnly.review and ApplyingEsoi is not None
+    full, hand = esoi.run("apply-framework", path), esoi.run("apply-framework", path, arms={"apply-framework": "documents-only"})
+    assert EsoiUserInterface.review is not DocumentsOnly.review and ApplyingEsoi is not None
     assert list(hand) == ["understanding", "root_structure"] and hand["understanding"] == full["understanding"]
 
 
 def test_the_standard_contract_every_arm_describes_the_project_in_counts(tmp_path):
-    from esoi.understanding.the_standard.interface import DocumentationFolder, StandardDocument, TheStandard
+    from esoi.standards.the_standard.interface import DocumentationFolder, StandardDocument, TheStandard
     path = project(tmp_path)
     for arm in (StandardDocument(), DocumentationFolder()):
         assert isinstance(arm, TheStandard)

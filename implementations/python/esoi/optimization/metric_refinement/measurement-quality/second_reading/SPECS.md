@@ -8,7 +8,7 @@
 
 ### second-reading
 
-<!-- esoi-base: name=9e5ebb1e approach=5cd3a09f purpose=8ca3df3f description=981c405d out_of_scope=4b7e7f4e measures_of_success=92057c3d milestones=e771fb56 limitations=bd634d92 knowledge=ec353d7d parameters=b94d6dd6 inputs=dd4d2857 outputs=a22b4b05 application_question=79e97c7e problem_ids=fea6f6de ideal_ids=6f674623 metric_ids=a97becb3 interface_name=5abd6891 implementations=189481a4 selected=189481a4 authoritative_metric_id=a97becb3 delegates_to=a8083038 -->
+<!-- esoi-base: name=9e5ebb1e approach=5cd3a09f purpose=8ca3df3f description=981c405d out_of_scope=4b7e7f4e measures_of_success=92057c3d milestones=e771fb56 limitations=bd634d92 knowledge=ec353d7d parameters=b94d6dd6 inputs=dd4d2857 outputs=a22b4b05 application_question=79e97c7e problem_ids=fea6f6de ideal_ids=6f674623 metric_ids=a97becb3 interface_name=5abd6891 implementations=189481a4 selected=189481a4 authoritative_metric_id=a97becb3 -->
 
 > Chosen now: [Weighted kappa with a bootstrap interval](#second-readingkappa-bootstrap) (it is the one selected).
 
@@ -69,12 +69,9 @@
 
 **Authoritative metric id:** [metric-second-reading](#metric-for-second-reading)
 
-**Delegates to:**
-- [when-metrics-are-run](../../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

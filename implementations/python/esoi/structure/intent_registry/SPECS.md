@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's structure tools](../SPECS.md#structure)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Structure Tools](../SPECS.md#structure)
 
 ## Problems
 
@@ -91,7 +91,7 @@
 
 ### intent-registry
 
-<!-- esoi-base: name=a427f43c approach=ef1b680e purpose=0a35a751 description=a6b7cb01 out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=ac83d4e0 inputs=ea06dab6 outputs=aa62ecf2 effects=a7de967b usage_notes=c00d6536 application_question=2e180c6b problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee delegates_to=dbbd6e59 change_driver=f0371d4d ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc -->
+<!-- esoi-base: name=a427f43c approach=ef1b680e purpose=0a35a751 description=a6b7cb01 out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=ac83d4e0 inputs=ea06dab6 outputs=aa62ecf2 effects=a7de967b usage_notes=c00d6536 application_question=2e180c6b problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc -->
 
 > Chosen now: [Specifications beside what is built](#intent-registrybeside_code) (it is the one selected and it leads the metric, 23 of 50 cases).
 
@@ -167,13 +167,6 @@
 **Selected:** [beside_code](#intent-registrybeside_code) (Specifications beside what is built)
 
 **Authoritative metric id:** [metric-navigable-records](#metric-for-intent-registry-navigable-records)
-
-**Delegates to:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [readable-specs](../../understanding/readable_specs/SPECS.md#readable-specs) (Readable specifications)
-- [specification-correction](../../understanding/specification_correction/SPECS.md#specification-correction) (Specification correction)
-
-**Change driver:** the system's own data model or code
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -356,7 +349,7 @@
 **Command:** esoi run navigable_specs --impl beside_code; esoi run navigable_specs --impl esoi_folder
 
 **Parent metric ids:**
-- [metric-evolvability](../../SPECS.md#metric-for-evolvable-structure)
+- [metric-evolvability](../../SPECS.md#metric-for-ensure-structure)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

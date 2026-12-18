@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's structure tools](../SPECS.md#structure)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Structure Tools](../SPECS.md#structure)
 
 ## Problems
 
@@ -62,7 +62,7 @@
 
 ### structure-quality
 
-<!-- esoi-base: name=90bd693f approach=903f3e5d purpose=9f5d6ccb description=a04ed0bd out_of_scope=d1234aeb measures_of_success=78967d9b milestones=e67d14b0 knowledge=4c1c5660 tags=f1cb5154 parameters=a6be9b2f inputs=d9146690 outputs=5d7e867f effects=4c76cd79 usage_notes=4097fd92 application_question=1d814cee problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=72b3ed85 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 delegates_to=a5ee610b milestones_sentence=1abf0c9c -->
+<!-- esoi-base: name=90bd693f approach=903f3e5d purpose=9f5d6ccb description=a04ed0bd out_of_scope=d1234aeb measures_of_success=78967d9b milestones=e67d14b0 knowledge=4c1c5660 tags=f1cb5154 parameters=a6be9b2f inputs=d9146690 outputs=5d7e867f effects=4c76cd79 usage_notes=4097fd92 application_question=1d814cee problem_ids=ea1250b0 ideal_ids=432dc490 metric_ids=72b3ed85 interface_name=4cd5d9c6 implementations=6213ef4d selected=60fb4dd1 authoritative_metric_id=624bf955 milestones_sentence=1abf0c9c -->
 
 > Chosen now: [Balanced read-only scorer](#structure-qualitybalanced_static) (it is the one selected and it leads the metric, 49 of 49 cases).
 
@@ -132,12 +132,9 @@
 
 **Authoritative metric id:** [metric-structure-quality-agreement](#metric-for-division-quality)
 
-**Delegates to:**
-- [structure-check](../structure_check/SPECS.md#structure-check) (Structure check)
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -271,7 +268,7 @@
 **Command:** esoi run score_structure_quality --impl balanced_static; esoi run score_structure_quality --impl file_size_only; esoi run score_structure_quality --impl expert_review
 
 **Parent metric ids:**
-- [metric-evolvability](../../SPECS.md#metric-for-evolvable-structure)
+- [metric-evolvability](../../SPECS.md#metric-for-ensure-structure)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

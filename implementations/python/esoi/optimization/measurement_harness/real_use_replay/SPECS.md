@@ -2,13 +2,13 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's optimization tools](../../SPECS.md#optimization)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Optimization](../../SPECS.md#optimization)
 
 ## Solutions
 
 ### real-use-replay
 
-<!-- esoi-base: name=20652c04 approach=8dc4da10 purpose=58193f50 description=44cdf228 out_of_scope=cccef781 measures_of_success=9fa059b7 milestones=c2bae211 limitations=ac44850a knowledge=3c6c9ec4 parameters=114455d7 inputs=b6b36301 outputs=077b585e application_question=6df7a02b problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=05fa6094 implementations=26314b00 authoritative_metric_id=05fa6094 delegates_to=e3b121c9 -->
+<!-- esoi-base: name=20652c04 approach=8dc4da10 purpose=58193f50 description=44cdf228 out_of_scope=cccef781 measures_of_success=9fa059b7 milestones=c2bae211 limitations=ac44850a knowledge=3c6c9ec4 parameters=114455d7 inputs=b6b36301 outputs=077b585e application_question=6df7a02b problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=05fa6094 implementations=26314b00 authoritative_metric_id=05fa6094 -->
 
 > No implementation is selected yet.
 
@@ -66,12 +66,9 @@
 
 **Authoritative metric id:** [metric-real-use-replay](#metric-for-real-use-replay)
 
-**Delegates to:**
-- [second-reading](../../metric_refinement/measurement-quality/second_reading/SPECS.md#second-reading) (Second reading)
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

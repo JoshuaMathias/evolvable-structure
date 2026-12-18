@@ -2,7 +2,7 @@
 
 **Purpose:** Let one measure of a role serve every intent where a solution plays that role, in each one's own terms.
 
-Breadcrumb: [Top](../../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../../README.md) > [Measurement quality](../README.md) > Metric application
+Breadcrumb: [Top](../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../README.md) > [Measurement quality](../README.md) > Metric application
 
 Part of [Measurement quality](../README.md)
 

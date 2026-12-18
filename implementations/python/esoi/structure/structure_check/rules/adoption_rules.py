@@ -33,7 +33,7 @@ SUMMARIES = {
 
 #: What the library already says about an adopted solution: the application records none of it.
 INHERITED = ("description", "purpose", "approach", "out_of_scope", "milestones", "knowledge", "measures_of_success",
-             "milestones_sentence", "milestones_end_condition", "problem_ids", "ideal_ids", "delegates_to", "change_driver")
+             "milestones_sentence", "milestones_end_condition", "problem_ids", "ideal_ids")
 
 
 def restated(ctx: Context) -> List[str]:

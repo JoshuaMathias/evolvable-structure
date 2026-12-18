@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../SPECS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Understanding](../SPECS.md#understanding)
 
 ## Problems
 
@@ -65,7 +65,7 @@
 
 ### specification-correction
 
-<!-- esoi-base: name=c854aa61 approach=4e2fb464 purpose=367ec39e description=aeb23aad out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=8afbb588 knowledge=6bd431d4 parameters=f1ce64b9 inputs=53f07abe outputs=67c7346e effects=79dd8b82 usage_notes=e7cb02eb application_question=4922ed9e problem_ids=f646955c ideal_ids=af071723 metric_ids=f8b4b66b interface_name=8403cb56 implementations=1573c289 selected=1573c289 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=f8b4b66b delegates_to=a5801e14 change_driver=59e094f3 milestones_sentence=6205425d -->
+<!-- esoi-base: name=c854aa61 approach=4e2fb464 purpose=367ec39e description=aeb23aad out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=8afbb588 knowledge=6bd431d4 parameters=f1ce64b9 inputs=53f07abe outputs=67c7346e effects=79dd8b82 usage_notes=e7cb02eb application_question=4922ed9e problem_ids=f646955c ideal_ids=af071723 metric_ids=f8b4b66b interface_name=8403cb56 implementations=1573c289 selected=1573c289 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=f8b4b66b milestones_sentence=6205425d -->
 
 > Chosen now: [Field-by-field correction](#specification-correctionspecs_page) (it is the one selected).
 
@@ -128,12 +128,6 @@
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
 
 **Authoritative metric id:** [metric-spec-editability](#metric-for-specification-correction)
-
-**Delegates to:**
-- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
-- [specification-writing](../specification_writing/SPECS.md#specification-writing) (Specification writing)
-
-**Change driver:** alignment with humans or policies
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -226,7 +220,7 @@
 **Command:** python -m pytest implementations/python/tests/test_row_edit.py implementations/python/tests/test_spec_pages.py -q
 
 **Parent metric ids:**
-- [metric-intent-fidelity](../../SPECS.md#metric-for-pragmatic-understanding-intent-fidelity)
+- [metric-intent-fidelity](../../SPECS.md#metric-for-communicate-intent-intent-fidelity)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

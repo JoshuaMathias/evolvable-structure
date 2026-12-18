@@ -2,13 +2,13 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's optimization tools](../SPECS.md#optimization)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Optimization](../SPECS.md#optimization)
 
 ## Solutions
 
 ### leaderboard
 
-<!-- esoi-base: name=742d2e72 approach=d22bbec6 purpose=2c36fc25 description=a9d8d088 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=d86a2128 knowledge=d8a64281 tags=883c14b3 parameters=27087f8f inputs=7f857fb3 outputs=f3883738 effects=844bf4ec usage_notes=1099d32a application_question=53308847 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e delegates_to=cbb371be change_driver=fdf9ba08 ideal_ids_limitations=8dca809f milestones_sentence=3047b95a -->
+<!-- esoi-base: name=742d2e72 approach=d22bbec6 purpose=2c36fc25 description=a9d8d088 out_of_scope=e3796d6a measures_of_success=3a9749dc milestones=d86a2128 knowledge=d8a64281 tags=883c14b3 parameters=27087f8f inputs=7f857fb3 outputs=f3883738 effects=844bf4ec usage_notes=1099d32a application_question=53308847 problem_ids=49eb0632 ideal_ids=61759337 metric_ids=f4d3bc0e interface_name=4a6d15e1 implementations=4c974a72 selected=7a8c09b9 authoritative_metric_id=f4d3bc0e ideal_ids_limitations=8dca809f milestones_sentence=3047b95a -->
 
 > Chosen now: [Highest result, with exact tests of its lead](#leaderboardmargin-leaderboard) (it is the one selected and it leads the metric, 57 of 57 cases).
 
@@ -82,12 +82,6 @@
 **Selected:** [margin-leaderboard](#leaderboardmargin-leaderboard) (Highest result, with exact tests of its lead)
 
 **Authoritative metric id:** [metric-ranking-correctness](#metric-for-cascading-comparison)
-
-**Delegates to:**
-- [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [promote-the-winner](../promote_the_winner/SPECS.md#promote-the-winner) (Automatic promotion)
-
-**Change driver:** ML task accuracy
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -194,7 +188,7 @@
 **Command:** esoi run rank_implementations --impl live_leaderboard
 
 **Parent metric ids:**
-- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-pragmatic-optimization)
+- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
 - [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

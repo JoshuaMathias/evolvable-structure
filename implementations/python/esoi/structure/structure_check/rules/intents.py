@@ -1,4 +1,4 @@
-"""Rules about intents as containers: S28 and S29, S46 (a name is a name, not a handle), S48 and S49 (the role of a solution against its siblings). They apply only where the structure folder holds an ``intent.csv``.
+"""Rules about intents as containers: S28 and S29, S46 (a name is a name, not a handle) and S49 (a review prompt for a solution whose implementations may serve different purposes). They apply only where the structure folder holds an ``intent.csv``.
 
 S28 the intent folders and the link from a sub-intent to the implementation it arises from, S29 ids across the tree
 and the solutions an implementation builds on. The specification rules (R1 to R8, inside S26) check each specification type.
@@ -6,17 +6,15 @@ and the solutions an implementation builds on. The specification rules (R1 to R8
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
 from collections import defaultdict
 from typing import Dict, List
 
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.specs import FILES, MAY_BE_EMPTY
 from esoi.structure.intent_registry import sub_intents
-from esoi.structure.intent_registry.registry import adopts
 from esoi.structure.intent_registry.tables import ids
 from esoi.structure.structure_check.rules.base import Context, RuleGroup
-from esoi.structure.structure_quality.interface import ARMS_SHARE_LITTLE, OVERLAP, OVERLAP_WORDS, content, mean_overlap
+from esoi.structure.structure_quality.interface import ARMS_SHARE_LITTLE, mean_overlap
 
 CROSS_PROJECT = re.compile(r"^@[\w.-]+/[\w.-]+$")
 CROSS_PROJECT_IMPLEMENTS = re.compile(r"^@[\w.-]+/[\w.-]+(:[\w.-]+)?$")
@@ -32,116 +30,9 @@ SUMMARIES = {
     "S46": "Advisory: a specification's `name` is the human-readable label that leads every generated page, not its handle: a name that is missing, equals its "
            "own id (or the arm part of it), is the id with a suffix or after a colon, or is written kebab-case or snake_case is informed, for intents, "
            "solutions, implementations, metrics, ideals, problems and components (waive as the specification id).",
-    "S48": "Advisory role scoping: a solution with siblings states what it is not responsible for (out_of_scope) and who owns that (`delegates_to` "
-           "or a named sibling; `none` says nothing is delegated), two siblings do not overlap strongly in purpose and description, and a container names the `change_driver` that moves its "
-           "metric (waive as the solution id, or a+b for a pair).",
     "S49": "Advisory review prompt: a solution with three or more implementations whose descriptions share little is read for one purpose and one level "
            "of specificity (a solution holds alternatives of the same job); a prompt, never a verdict (waive as the solution id).",
 }
-
-CHANGE_DRIVERS = "outside systems, the system's own data model or code, ML task accuracy, alignment with humans or policies"
-
-
-def named_in(text: str, row) -> bool:
-    low = (text or "").lower()
-    for ident in (row.get("solution_id", ""), " ".join(row.get("name", "").split())):
-        if ident and re.search(r"(?<![\w-])" + re.escape(ident.lower()) + r"(?![\w-])", low):
-            return True
-    return False
-
-
-def exclusion_problems(sid: str, intent: str, row, siblings: list, scoped: bool) -> List[str]:
-    """S48 for a solution that states no exclusions, or states them without naming who owns them."""
-    scope, delegates = (row.get("out_of_scope") or "").strip(), ids(row.get("delegates_to", ""))
-    if siblings and not scope:
-        return [f"S48 {sid}: it has {len(siblings)} sibling solution(s) in {intent} but states no exclusions (out_of_scope is empty); next: "
-                "say what it is NOT responsible for and which sibling owns that (name the owner in `delegates_to`), or why nothing is excluded"]
-    if scoped and siblings and scope and not delegates and not any(named_in(scope, s) for s in siblings):
-        return [f"S48 {sid}: out_of_scope says what it is not responsible for but not who owns it (it names no sibling); next: name the "
-                "owning sibling in `delegates_to`, or record that nothing owns it, which is a gap in the hierarchy"]
-    return []
-
-
-@dataclass(frozen=True)
-class RoleFacts:
-    """The solution ids, the ids of containers (an implementation of them is a sub-intent), and whether the repository records ``delegates_to``."""
-    known: set
-    containers: set
-    scoped: bool
-
-
-def row_role_problems(ctx: Context, facts: RoleFacts, row, group: list, intent: str) -> List[str]:
-    """S48 for one solution: exclusions stated, an owner named for them, delegates that exist, a change driver for a container."""
-    known, containers, scoped = facts.known, facts.containers, facts.scoped
-    sid = row.get("solution_id", "")
-    if not sid or ctx.waived("S48", sid) or adopts(row):   # the library states an adopted solution's role
-        return []
-    out = exclusion_problems(sid, intent, row, [s for s in group if s is not row], scoped)
-    out += [f"S48 {sid}: delegates_to names {target}, which is no solution; next: name the sibling that owns that part of the job"
-            for target in ids(row.get("delegates_to", "")) if target != "none" and target not in known]
-    if sid in containers and not (row.get("change_driver") or "").strip():
-        out.append(f"S48 {sid}: it is a container (an implementation of it is a sub-intent) but names no change_driver; next: say what kind "
-                   f"of change moves its metric: {CHANGE_DRIVERS}")
-    return out
-
-
-def overlap_problems(ctx: Context, group: list) -> List[str]:
-    """S48 for each pair of sibling solutions whose purpose and description texts overlap strongly."""
-    out: List[str] = []
-    words = [(row, content(" ".join([row.get("purpose", ""), row.get("description", "")]))) for row in group if not adopts(row)]
-    for i, (a, wa) in enumerate(words):
-        for b, wb in words[i + 1:]:
-            shared = wa & wb
-            if len(shared) >= OVERLAP_WORDS and len(shared) / max(1, len(wa | wb)) >= OVERLAP:
-                ia, ib = a.get("solution_id", ""), b.get("solution_id", "")
-                if ctx.waived("S48", ia) or ctx.waived("S48", ib) or ctx.waived("S48", f"{ia}+{ib}"):
-                    continue
-                out.append(f"S48 {ia}+{ib}: their purpose and description texts overlap strongly ({', '.join(sorted(shared)[:6])}); next: merge them, "
-                           "split the job so each owns one role, or let one delegate to the other (delegates_to). Also ask whether either exists only "
-                           "for a capability the other, or the world, already provides")
-    return out
-
-
-def role_scope(ctx: Context) -> List[str]:
-    """S48: the role of each solution against its siblings: what it is not responsible for and who owns that, overlap of purposes, and the
-    kind of change that moves a container's metric. Informing only: the texts are judged by people, these are the prompts."""
-    out: List[str] = []
-    from esoi.structure.intent_registry.measuring import measuring_set
-    carries_out = measuring_set(getattr(ctx.registry, "metrics", []))   # "a metric is a specification that's tied to a particular solution": its measuring solution's role is the metric's, not a sibling's
-    rows = [r for r in ctx.registry.every_solution() if r.get("solution_id", "") not in carries_out]
-    facts = role_facts(ctx, rows)
-    for intent, group in solutions_by_intent(rows).items():
-        if not facts.scoped and len(group) > 1 and intent and not ctx.waived("S48", intent):
-            out.append(unscoped_line(intent, len(group)))
-        for row in group:
-            out += row_role_problems(ctx, facts, row, group, intent)
-        out += overlap_problems(ctx, group)
-    return out
-
-
-def role_facts(ctx: Context, rows: list) -> RoleFacts:
-    """What the role check reads across all solutions. ``known`` is every solution, a measuring solution included: one left out of the role check
-    (its role is its metric's) is still a solution a sibling may delegate to."""
-    known = {r.get("solution_id", "") for r in ctx.registry.every_solution()}
-    containers = {r.get("solution_id", "") for r in ctx.registry.implementations if (r.get("sub_intent") or "").strip()}
-    scoped = any("delegates_to" in row for row in rows)   # a repository that has the column records who owns what each solution excludes
-    return RoleFacts(known, containers, scoped)
-
-
-def solutions_by_intent(rows: list) -> Dict[str, list]:
-    """The solution rows grouped by the intent that holds them."""
-    by_intent: Dict[str, list] = defaultdict(list)
-    for row in rows:
-        by_intent[row.get("intent_id", "")].append(row)
-    return by_intent
-
-
-def unscoped_line(intent: str, count: int) -> str:
-    """The S48 line for an intent with sibling solutions in a repository that records no ``delegates_to`` at all."""
-    return (f"S48 {intent}: its {count} solutions have siblings, but no solution records `delegates_to` (who owns what each one is not "
-            "responsible for); next: add the `delegates_to` and `change_driver` columns to solutions.csv and scope each role "
-            "(docs/how-to/scope-the-role-of-a-solution.md)")
-
 
 def review_prompts(ctx: Context) -> List[str]:
     """S49: a review prompt, not a verdict, for each solution with three or more implementations whose descriptions share little: read the list for
@@ -370,8 +261,6 @@ def run(ctx: Context) -> List[str]:
     bad += uses_problems(ctx, spec_rows)
     if not config.is_disabled("S46"):
         ctx.advisory.extend(handle_names(ctx))
-    if not config.is_disabled("S48"):
-        ctx.advisory.extend(role_scope(ctx))
     if not config.is_disabled("S49"):
         ctx.advisory.extend(review_prompts(ctx))
     return bad

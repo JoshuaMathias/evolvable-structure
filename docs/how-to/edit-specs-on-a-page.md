@@ -8,8 +8,8 @@ Change a specification without finding its CSV file or editing a long cell: read
 `esoi specs where ID` prints the file, the row and the page section that hold a specification, for any id (an intent's too):
 
 ```
-solution apply-esoi: implementations/python/esoi/solutions.csv (row 1 of 5)
-page: implementations/python/esoi/SPECS.md#apply-esoi
+solution apply-framework: implementations/python/esoi/solutions.csv (row 1 of 5)
+page: implementations/python/esoi/SPECS.md#apply-framework
 ```
 
 The top intent's own specification is `esoi/intent.csv`; its other specifications sit beside the code, in the package folder and each solution's folder. Every
@@ -19,7 +19,7 @@ folder's README links its `SPECS.md`, and every id on a page is a link, so on Gi
 
 ```
 esoi specs set prob-specs-unreadable-at-a-glance significance "Specifications that take several files to read are reviewed less often."
-esoi specs set apply-esoi solution_ids "a;b"          # a list column takes ; between entries
+esoi specs set apply-framework solution_ids "a;b"          # a list column takes ; between entries
 esoi specs set some-metric limitations --from-file notes.txt
 esoi specs show some-id --out record.md               # the specification as a document ...
 esoi specs edit some-id --file record.md              # ... edit the file, then write back only the fields you changed

@@ -84,7 +84,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Public Evidence Cases | `eval-public_evidence` | evaluation | Cases for grading evidence and for ranking candidates on one shared basis. | public-evidence |
 | Choice Statistics | `stats` | core | Wilson interval, exact paired McNemar test and Holm correction for choosing by metric. | leaderboard |
 | Evidence Table | `evidence-table` | tools | Markdown table of every evaluated solution's arms with intervals, verdicts and public evidence, written between markers. | leaderboard |
-| One-Line Entry | `one-line-entry` | tools | One line for any solution or intent: run(id, input) through the declared interface, and its offline check. | implementation-selection, structure-check, apply-esoi |
+| One-Line Entry | `one-line-entry` | tools | One line for any solution or intent: run(id, input) through the declared interface, and its offline check. | implementation-selection, structure-check, apply-framework |
 | Standards Navigation | `standards-navigation` | tools | Showing an author only the standards whose risk tags and paths match the file in hand, checking a commit against them on the lines it adds, and measuring on past commits whether the standards shown for a task were the ones its work needed. | esoi-for-ai |
 | Specs Beside the Code | `beside-code-specs` | tools | Specs kept beside the code: where each spec belongs, the moves that put it there or back, and the advisory rule S40. | intent-registry |
 | Stale Result Rules | `staleness` | tools | Which changed files make a recorded result stale: the whole repository, the files the arm's component owns, or the files its module imports,  and the attestations that a change to the arm did not move what its result measures. | know-what-a-result-measures |
@@ -122,12 +122,13 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Interface of Contextual selection | `interface-implementation-selection` | tools | The Protocol declared with @solution for Contextual selection and its selected arm. | implementation-selection |
 | Interface of Assembly by interface | `interface-assemble-by-name` | tools | The Protocol declared with @solution for Assembly by interface and its selected arm. | assemble-by-name |
 | Interface of Dependent verification | `interface-consumer-check` | tools | The Protocol declared with @solution for Dependent verification and its selected arm. | consumer-check |
-| Flow of Pragmatic understanding | `flow-understanding` | tools | The interface of Pragmatic understanding and its composition arm: the order in which it calls its parts. | esoi-understanding |
-| Flow of Evolvable structure | `flow-structure` | tools | The interface of Evolvable structure and its composition arm: the order in which it calls its parts. | esoi-structure |
-| Flow of Pragmatic optimization | `flow-optimization` | tools | The interface of Pragmatic optimization and its composition arm: the order in which it calls its parts. | esoi-optimization |
-| Flow of Adaptable operation | `flow-runtime` | tools | The interface of Adaptable operation and its composition arm: the order in which it calls its parts. | esoi-runtime |
-| Flow of Framework application | `flow-root` | tools | The root's interface and its two arms: through the four containers, or documents only. | apply-esoi |
-| Package Folders | `package-folders` | core | The empty __init__.py that makes each folder of the four containers a package. | apply-esoi |
+| Flow of ESOI Standards | `flow-standards` | tools | The interface of Design the framework and its composition arm: the order in which it calls its parts. | design-framework |
+| Flow of Pragmatic Understanding | `flow-understanding` | tools | The interface of Pragmatic understanding and its composition arm: the order in which it calls its parts. | communicate-intent |
+| Flow of Structure Tools | `flow-structure` | tools | The interface of Evolvable structure and its composition arm: the order in which it calls its parts. | ensure-structure |
+| Flow of Pragmatic Optimization | `flow-optimization` | tools | The interface of Pragmatic optimization and its composition arm: the order in which it calls its parts. | optimize-intent |
+| Flow of ESOI Runtime | `flow-runtime` | tools | The interface of Adaptable operation and its composition arm: the order in which it calls its parts. | operate-esoi |
+| Entry of ESOI User Interface | `flow-root` | tools | The interface of Apply the framework and its two arms: through the other five sub-intents (the ESOI User Interface), or documents only. | apply-framework |
+| Package Folders | `package-folders` | core | The empty __init__.py that makes each folder of the four containers a package. | apply-framework |
 | Library Adoption Reader | `library-adoption` | tools | Reading the adopts and specializes references of a repository and the library specs they point at. | library-adoption |
 | Interface of Solution adoption | `interface-library-adoption` | tools | The Protocol declared with @solution for Solution adoption and its selected arm. | library-adoption |
 | Adoption Rule | `rules-adoption` | tools | The advisory rule S53: references resolve, an adopted row restates nothing, an own solution does not repeat a library solution, an arm declares the library solution id. | structure-check, library-adoption |
@@ -149,6 +150,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Spec Editing | `spec-editing` | core | Finding one spec by id across the intent tree and writing one row: the one row writer promote and admit share,  it also keeps a person's before and after pair when a person changes AI text, and keeps each row's human_written_fields true (a person's fields listed, an AI write to one refused). | intent-registry |
 | Specification Pages | `specs-pages` | tools | Each folder's SPECS.md: every specification as a document with links, edited by a person and written back to the CSV files. | specification-correction |
 | Specification Fields as Text | `specification-fields` | tools | How each field of a specification is written as text on a page (lists, links, knowledge items), and the page of worked field examples. | readable-specs |
+| Roots Page | `roots-page` | tools | Writing ROOTS.md: what a root is, how it is determined, and each type's creating and applying root with its purpose and a link, from roots.csv and the specifications. | readable-specs |
 | Interface of Specification correction | `interface-specification-correction` | tools | The Protocol declared with @solution for Specification correction and its selected arm. | specification-correction |
 | Field Merge | `field-merge` | tools | The per-value and per-field three-way merge that the sheet sync, the specification pages and the remote sync share. | review-tracker, remote-copy-sync, specification-correction |
 | Remote Sync | `remote-sync` | tools | Keeping one intent's specs in step, both ways, with a remote copy people edit elsewhere through an adapter. | remote-copy-sync |

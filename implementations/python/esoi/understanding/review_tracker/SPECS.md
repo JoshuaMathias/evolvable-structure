@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../SPECS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Understanding](../SPECS.md#understanding)
 
 ## Problems
 
@@ -39,7 +39,7 @@
 
 ### review-tracker
 
-<!-- esoi-base: name=821f9455 approach=eebb3ed1 purpose=8d65c1c5 description=60f83785 out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=0d9b149d knowledge=3bb3daae parameters=9c311e53 inputs=be092d96 outputs=2fc74cab effects=b7c9d98b usage_notes=05cb41dd application_question=8d3a2a5f problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc delegates_to=9ef33d0f change_driver=59e094f3 ideal_ids_limitations=2a93fe08 milestones_sentence=7837a11e -->
+<!-- esoi-base: name=821f9455 approach=eebb3ed1 purpose=8d65c1c5 description=60f83785 out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=0d9b149d knowledge=3bb3daae parameters=9c311e53 inputs=be092d96 outputs=2fc74cab effects=b7c9d98b usage_notes=05cb41dd application_question=8d3a2a5f problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc ideal_ids_limitations=2a93fe08 milestones_sentence=7837a11e -->
 
 > Chosen now: [Spreadsheet of the whole network](#review-trackertracker-and-sheet) (it is the one selected and it leads the metric, 10 of 10 cases).
 
@@ -99,12 +99,6 @@
 **Selected:** [tracker-and-sheet](#review-trackertracker-and-sheet) (Spreadsheet of the whole network)
 
 **Authoritative metric id:** [metric-review-coverage](#metric-for-review-tracker)
-
-**Delegates to:**
-- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
-- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-
-**Change driver:** alignment with humans or policies
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -210,7 +204,7 @@
 **Command:** esoi run review_tracker --impl live_tracker
 
 **Parent metric ids:**
-- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-pragmatic-optimization)
+- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

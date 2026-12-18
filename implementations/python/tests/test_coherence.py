@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from esoi.structure.structure_check import coherence, coherence_code_evidence, coherence_paragraph
-from esoi.understanding.the_standard import scaffold
+from esoi.standards.the_standard import scaffold
 
 
 @pytest.fixture()

@@ -19,7 +19,7 @@ from typing import Dict, List
 
 from esoi.structure.structure_check.interface import check_report, write_docs
 from esoi.structure.intent_registry import config
-from esoi.understanding.the_standard.interface import init
+from esoi.standards.the_standard.interface import init
 
 PORTS = ('"""The fixture port."""\nfrom typing import Protocol\n\n\nclass Greeter(Protocol):\n'
          '    """Says hello."""\n\n    def greet(self, name: str) -> str: ...\n')

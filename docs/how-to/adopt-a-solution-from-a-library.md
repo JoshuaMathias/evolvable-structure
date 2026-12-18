@@ -54,8 +54,8 @@ so your arm is scored on the library's cases plus your own, in one number.
 
 ## 5. Specialize, when the library's solution needs your data
 
-Write a full specification in your own `solutions.csv` with a short vision of what your data adds, scope the role (`out_of_scope`, `delegates_to`
-naming the adopted solution), and set `specializes` to the library's solution:
+Write a full specification in your own `solutions.csv` with a short vision of what your data adds, scope the role (`purpose`, `out_of_scope`;
+the adopted solution is named in your implementations' dependencies), and set `specializes` to the library's solution:
 
 ```csv
 solution_id,name,specializes

@@ -2,7 +2,7 @@
 
 **Purpose:** Save teams choosing between alternatives the cost of measuring what others have already measured.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [Measurement policy](../README.md) > Public evidence
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [Measurement policy](../README.md) > Public evidence
 
 Part of [Measurement policy](../README.md)
 
@@ -47,7 +47,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi/optimization/when_metrics_are_run](../README.md)
-- Intent: [ESOI library's optimization tools](../../README.md)
+- Intent: [Pragmatic Optimization](../../README.md)
 - Repository: [top README](../../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

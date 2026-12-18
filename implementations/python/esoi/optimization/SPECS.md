@@ -1,6 +1,6 @@
 # Specifications of optimization
 
-**ESOI library's optimization tools**
+**Pragmatic Optimization**
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
 **Go to**: [Overview of this folder](README.md) · Parent intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../../esoi/SPECS.md#esoi)
@@ -12,11 +12,11 @@
 
 ### optimization
 
-<!-- esoi-base: name=eaac6d8c vision_statement=63c03eb9 opportunities=0c47f29a solution_coherence=ba33e534 solution_diagram=2c1d1ba8 implements=2d995142 description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=db613759 uses_solution_ids=8bda1017 -->
+<!-- esoi-base: name=cc035fd4 vision_statement=c8dca057 opportunities=0c47f29a solution_coherence=ba33e534 solution_diagram=2c1d1ba8 implements=990c65f7 description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=0927e4bc uses_solution_ids=8bda1017 -->
 
-**Name [human]:** ESOI library's optimization tools
+**Name [human]:** Pragmatic Optimization
 
-**Vision statement:** The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and real world value is prioritized through immediate improvement and a pragmatic balance of exploration vs decision.
+**Vision statement:** The best known implementation of every solution is selected automatically by a metric, and the best metric is selected according to root philosophy.
 
 **Opportunities:** Because the same tools serve any system, what one system learns could serve every other: a metric refined by one intent owner, or an alternative measured in one project, could become the starting point wherever a like solution appears. Optimization could also reach beyond software to anything a metric can represent, such as a way of teaching or what an organization offers.
 
@@ -24,7 +24,7 @@
 
 **Solution diagram:** flowchart LR; MR["Metric refinement"]; AE["Alternative exploration"]; RM["Real measurement"]; DC["Known-worse implementations"]; MP["Measurement policy"]; RC["Result freshness"]; PE["Public evidence"]; CC["Cascading comparison"]; AP["Automatic promotion"]; MI["Measured improvement"]; IR["Intent registry"]; CS["Contextual selection"]; SS["Specification search"]; CC -->|"The comparison of alternative forms of a metric"| MR; MR -->|"The intent owner's ratings of each metric"| CC; IR -->|"Each solution, its implementations and its metric"| CC; DC -->|"Implementations made deliberately worse, to be measured"| RM; MP -->|"Whether a run is worth its cost"| RM; RM -->|"Results kept with what produced them"| CC; RC -->|"Which results still describe what they measured"| MP; PE -->|"Graded evidence that others measured"| MP; CC -->|"The standings of one's own results"| PE; CC -->|"The implementation determined best and how certain its lead is"| AP; RM -->|"The results behind a determination, on the same cases"| AP; SS -->|"The solution a request serves"| MI; CC -->|"The latest result of a solution's metric"| MI; RC -->|"Whether that result is still current"| MI; RM -->|"An offline reading of the metric"| MI; MP -->|"The limits of an offline reading"| MI; SC["Scripted check"]; RMT["Resource metering"]; RSC["Reference-set check"]; LAC["Labelled-answer check"]; PP["Pairwise preference"]; RUR["Real-use replay"]; PC["Parent confirmation"]; SC -->|"Cases settled by a script"| RM; RMT -->|"What each case costs in time and money"| RM; RSC -->|"Whether a returned set holds what was needed"| RM; LAC -->|"Answers scored against labelled cases"| RM; PP -->|"Which of two outputs a reader prefers"| RM; RUR -->|"Verdicts on what people really asked"| RM; PC -->|"The result of the whole a part serves"| CC
 
-**Implements:** [esoi-optimization](../SPECS.md#esoi-optimization) (Pragmatic optimization)
+**Implements:** [optimize-intent](../SPECS.md#optimize-intent) (Optimize intent)
 
 **Description [human]:** An open-source library of automation tools and documentation, applicable to any system and intent. For each solution it keeps one authoritative metric, runs the metric's cascading tiers from least to most costly, and automatically selects the implementation with the best value, so all who depend on the solution benefit by default. Metrics are themselves solutions in their own intent hierarchy, reused through parameters and improved to better represent the intent owner. Exploration draws on systematic diversity of consideration and perspective and is weighed against the intention at hand, with immediate improvement placed before further measurement. ESOI specifications are displayed for people, and their corrections are tracked.
 
@@ -40,7 +40,7 @@
 - $ esoi cascade | shows a metric's tiers and what to run next
 - $ esoi select | shows or switches the implementation in use
 - [docs/how-to/](../../../../docs/how-to) | how each tool is applied
-- `esoi.run("esoi-optimization", ".")` | the call from code that returns the report of each tool
+- `esoi.run("optimize-intent", ".")` | the call from code that returns the report of each tool
 
 **Uses solution ids:**
 - [intent-registry](../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)

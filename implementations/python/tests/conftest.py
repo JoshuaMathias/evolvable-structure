@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from esoi.structure.intent_registry import config
-from esoi.understanding.the_standard import scaffold
+from esoi.standards.the_standard import scaffold
 
 TEMPLATE_REPO = {}
 

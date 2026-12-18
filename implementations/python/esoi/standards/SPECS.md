@@ -1,0 +1,38 @@
+# Specifications of standards
+
+**ESOI Standards**
+*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
+
+**Go to**: [Overview of this folder](README.md) · Parent intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../../esoi/SPECS.md#esoi)
+
+## Intent
+
+### standards
+
+<!-- esoi-base: name=8499a69f vision_statement=fa8ec2c4 opportunities=bb5cb2de solution_coherence=abb82ee9 solution_diagram=6ff73f26 implements=ce7fcfb0 description=07385d35 advantages=c7d0fbad disadvantages=9324103d artifacts=8633fefe uses_solution_ids=a1bf3155 -->
+
+**Name:** ESOI Standards
+
+**Vision statement:** ESOI's instructions are sufficient for AI to embody the ESOI philosophy at every moment and context.
+
+**Opportunities:** The author's philosophy and assumptions, held in the author's own words, could be interpreted into a framework that any AI applies to decisions the author never wrote about, and could be examined, compared with other philosophies and revised as the author's thinking develops. Each judgement derived from them could be traced to the assumption it rests on, and changed where that assumption changes.
+
+**Solution coherence:** The framework is sufficient for AI to embody its philosophy when the philosophy is interpreted into how judgements are made, and each decision is judged that way and traced to what it rests on. Interpret philosophy turns the author's philosophy and assumptions, held here in the author's words, into an interpretive framework. Apply philosophy judges each decision by an interpretive framework and names the assumptions the judgement rests on, so a caller can keep the judgement as its own derived assumption. Framework guidance teaches anyone to carry out the author's instructions without the author.
+
+**Solution diagram:** flowchart LR; IP["Interpret philosophy"]; AP["Apply philosophy"]; FG["Framework guidance"]
+
+**Implements:** [design-framework](../SPECS.md#design-framework) (Design the framework)
+
+**Description:** The root philosophy, the assumptions that follow from it and the instruction of the framework, kept as the author's words, with the solutions that interpret the philosophy and apply it to decisions. Following the current state of ESOI principles, AI extrapolates as much as possible based on what the author provides and does so with the highest quality reasonably possible according to metrics. Framework guidance teaches the instruction to everyone who applies the framework.
+
+**Advantages:** Every judgement in the framework can be traced to one place, the author's own words, so AI acts from the author's meaning and not from habit. The philosophy is interpreted once and applied wherever a decision needs it, and a judgement that rests on an assumption changes where the assumption changes.
+
+**Disadvantages:** It is one person's philosophy in that person's words, so readers of a different background may need those words translated, and a judgement derived from it is only as sound as the interpretation of the philosophy. Changes to the author's own words are only proposed to the author, so they wait for the author.
+
+**Artifacts:**
+- [implementations/python/esoi/standards/flow.py::StandardsFlow](flow.py) | the entry that calls each part in turn, run as esoi.run("design-framework", ".")
+- [implementations/python/esoi/standards/the_standard/](the_standard) | Framework guidance, the standard document and the documentation folder
+
+**Uses solution ids:**
+- [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
+- [skill-distribution](../structure/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)

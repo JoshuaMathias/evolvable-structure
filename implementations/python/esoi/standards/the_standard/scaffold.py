@@ -257,11 +257,10 @@ def files_for(package: str, template) -> Dict[str, str]:
 
     solution = record("solution", template, SAMPLE["solution"], solution_id=SOLUTION, problem_ids="greeting-by-hand",
                       ideal_ids="consistent-greeting", metric_ids="greeting-pass-rate", interface_name="greet",
-                      implementations=";".join(greet_paths), selected=greet_paths[0], delegates_to="none",
-                      change_driver="")
+                      implementations=";".join(greet_paths), selected=greet_paths[0])
     structure_solution = record("solution", template, STRUCTURE["solution"], solution_id="project-structure",
                                 problem_ids="purpose-unrecorded", ideal_ids="explicit-purpose", metric_ids="structure-coverage",
-                                implementations="esoi-specs", selected="esoi-specs", delegates_to="none", change_driver="")
+                                implementations="esoi-specs", selected="esoi-specs")
     # A metric is carried out by a solution: its name, purpose and limitations are the measuring solution's (the template's metric note), the metric keeps the rest.
     def measuring_solution(metric_id: str, measured: str, sample: Dict[str, str]) -> Dict[str, str]:
         mid = "measure-" + metric_id
@@ -276,7 +275,7 @@ def files_for(package: str, template) -> Dict[str, str]:
     # The single solution at the top: why the project exists is the project's own, so every cell is left for it to write
     # and `esoi check` reports each one. Its implementation builds on the project's other solutions.
     purpose_solution = record("solution", template, {}, solution_id=PURPOSE, implementations="the-project;by-hand",
-                              selected="the-project", interface_name="purpose", delegates_to="none")
+                              selected="the-project", interface_name="purpose")
     impl_rows = []
     for path in greet_paths:
         stem = path.rsplit("/", 1)[-1][:-3]
@@ -309,7 +308,7 @@ def files_for(package: str, template) -> Dict[str, str]:
          record("ideal", template, STRUCTURE["ideal"], ideal_id="explicit-purpose", problem_ids="purpose-unrecorded")])
     out[f"{structure}/solutions.csv"] = render_csv(
         sol_cols(["problem_ids", "ideal_ids", "metric_ids", "interface_name", "implementations", "selected",
-                  "authoritative_metric_id", "delegates_to", "change_driver", "parent_problem_ids", "parent_ideal_ids", "milestones_sentence"]),
+                  "authoritative_metric_id", "parent_problem_ids", "parent_ideal_ids", "milestones_sentence"]),
         [solution, structure_solution, purpose_solution] + measuring_rows)
     out[f"{structure}/implementations.csv"] = render_csv(
         ["implementation_id", "solution_id"] + fields(template, "implementation", True)

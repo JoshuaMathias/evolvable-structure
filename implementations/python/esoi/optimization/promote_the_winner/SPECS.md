@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's optimization tools](../SPECS.md#optimization)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Optimization](../SPECS.md#optimization)
 
 ## Problems
 
@@ -41,7 +41,7 @@
 
 ### promote-the-winner
 
-<!-- esoi-base: name=372f3c68 approach=9c8bb915 purpose=ae927d59 description=3a007725 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=2a29c6b9 inputs=4ef7c784 outputs=3dabbee7 effects=fc4292db usage_notes=189e339b application_question=1042af26 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 delegates_to=fa28d557 change_driver=fdf9ba08 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 -->
+<!-- esoi-base: name=372f3c68 approach=9c8bb915 purpose=ae927d59 description=3a007725 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=2a29c6b9 inputs=4ef7c784 outputs=3dabbee7 effects=fc4292db usage_notes=189e339b application_question=1042af26 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 -->
 
 > Chosen now: [Promotion written into the specification](#promote-the-winnermargin-promotion) (it is the one selected and it leads the metric, 17 of 17 cases).
 
@@ -106,12 +106,6 @@
 **Selected:** [margin-promotion](#promote-the-winnermargin-promotion) (Promotion written into the specification)
 
 **Authoritative metric id:** [metric-promotion-correctness](#metric-for-automatic-promotion)
-
-**Delegates to:**
-- [leaderboard](../leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-- [review-tracker](../../understanding/review_tracker/SPECS.md#review-tracker) (Review tracker)
-
-**Change driver:** ML task accuracy
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -202,7 +196,7 @@
 **Command:** esoi run promote_the_winner --impl live_promote
 
 **Parent metric ids:**
-- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-pragmatic-optimization)
+- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
 - [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

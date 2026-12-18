@@ -69,7 +69,7 @@ exclude = ["tests/fixtures/"]
 [hygiene.patterns]                     # your own secret shapes, reported under these names
 acme-key = "acme_[A-Za-z0-9]{24,}"
 
-[skill]                                # for `esoi skill`: a public copy of a private skill (see esoi/understanding/the_standard/skill_distribution/skill.py)
+[skill]                                # for `esoi skill`: a public copy of a private skill (see esoi/structure/skill_distribution/skill.py)
 dir = "skill/myskill"                  # the primary copy; `copies` lists folders that must hold the identical copy
 include = ["SKILL.md", "notes/*.md"]   # the files that ship, relative to the source (ESOI_SKILL_SOURCE or --source)
 [[skill.substitute]]                   # a regular expression that must match once; the reason is required

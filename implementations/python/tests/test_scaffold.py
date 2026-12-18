@@ -5,7 +5,7 @@ from esoi.structure.structure_check import check
 from esoi.structure.intent_registry import config, tables
 from esoi.optimization.measurement_harness import component_folder
 from esoi.optimization.measurement_harness import run_component
-from esoi.understanding.the_standard import scaffold
+from esoi.standards.the_standard import scaffold
 
 
 def test_init_passes_every_rule_but_the_top_intent_and_solution_and_does_not_overwrite(tmp_path):

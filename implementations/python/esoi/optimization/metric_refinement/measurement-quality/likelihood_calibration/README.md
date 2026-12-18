@@ -2,7 +2,7 @@
 
 **Vision statement:** Every metric's result is a probability in the statistical sense, with its uncertainty, so results mean the same chance across metrics.
 
-Breadcrumb: [Top](../../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../../README.md) > [Measurement quality](../README.md) > Calibrated likelihood
+Breadcrumb: [Top](../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../README.md) > [Measurement quality](../README.md) > Calibrated likelihood
 
 This sub-intent is an implementation of the solution `measure-rating` of its parent intent [`measurement-quality`](../README.md). Opportunities: What people did with a result (kept it, edited it, undid it, asked again) is real-use ground truth that no stated level gives, and it arrives with every use; reading it could show which results drift from what happened and recalibrate them, for every metric alike.
 

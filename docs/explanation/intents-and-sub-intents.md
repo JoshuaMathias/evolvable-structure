@@ -83,8 +83,9 @@ solution's interface.
 The quoted bullet says the single top solution "encapsulates sub-solutions for more specific components". In the current
 terms, the more specific components are what the top solution's implementations are made of: sub-intents (each with
 solutions of its own) and the solutions those implementations build on. The words are the author's; the structure that
-carries them is intents. In this repository the top solution is `apply-esoi`, whose implementation builds on the other
-solutions of the top intent.
+carries them is intents. In this repository the top intent has six solutions, each implemented by a sub-intent: `design-framework` (ESOI Standards), `communicate-intent`
+(Pragmatic Understanding), `ensure-structure` (Structure Tools), `optimize-intent` (Pragmatic Optimization), `operate-esoi` (ESOI Runtime) and
+`apply-framework` (ESOI User Interface), whose implementation builds on the other five.
 
 ## The legacy two-level layout
 

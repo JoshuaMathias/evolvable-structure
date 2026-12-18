@@ -1,6 +1,6 @@
 # Specifications of runtime
 
-**ESOI library's operation tools**
+**ESOI Runtime**
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
 **Go to**: [Overview of this folder](README.md) · Parent intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../../esoi/SPECS.md#esoi)
@@ -9,19 +9,19 @@
 
 ### runtime
 
-<!-- esoi-base: name=fc621c0f vision_statement=a366bebe opportunities=32d8cdbd solution_coherence=c31736f5 solution_diagram=2892457c implements=677e08c5 description=962e448c advantages=39b14412 disadvantages=dc6c6a2a artifacts=6de005f5 uses_solution_ids=8a4cf1df -->
+<!-- esoi-base: name=03967bc7 vision_statement=8a961aef opportunities=32d8cdbd solution_coherence=0549bb5a solution_diagram=a9e4391d implements=0bff53ea description=962e448c advantages=39b14412 disadvantages=dc6c6a2a artifacts=8e1d349b uses_solution_ids=8a4cf1df -->
 
-**Name:** ESOI library's operation tools
+**Name:** ESOI Runtime
 
-**Vision statement:** Each use of a solution is served the best implementation for its context, with no change to what depends on it, and every dependence stays sound as implementations change.
+**Vision statement:** Systems running ESOI leverage the evolving best across all areas without additional effort.
 
 **Opportunities:** A library that is present while a system runs sees each use as it happens: which implementation served, in what context, and what depended on it. Dependencies could then be learned from operation where no one declared them, alternatives could be compared on the real uses a system meets, and a system could show anyone what it is made of at this moment.
 
-**Solution coherence:** Three solutions build on one another. Contextual selection serves each use with the most specific choice made for its context, and otherwise with the solution's default. The decision of which implementation is best is made outside this intent, by the solution's authoritative metric, and written into the solution's specification. Contextual selection reads that default from the specifications that Intent registry holds, at the moment of use, so a newly selected implementation serves every use with no dependent changing. Assembly by interface composes a system from parts that state each need as a solution's interface. It reads those needs and the defaults from the specifications in Intent registry, obtains the part for each need from Contextual selection in the context the system states at start, and refuses to start when a need can't be met, so each dependency is known as it forms and a newly selected implementation enters the whole system at once. Dependent verification lets a system built on another's solutions know that it still depends on them soundly. It reads from Contextual selection what each of the two systems now selects and holds, and from Assembly by interface the choices the dependent system inherits and the reason for each one it makes differently. It judges each newly selected implementation by the dependent system's own metric, through Real measurement and Cascading comparison. Each alternative is measured as it would be served here, so a result describes what dependents receive. A contribution made once to a solution thereby reaches every use, every assembled system and every dependent system, and the owner of each can see which implementation serves it and why.
+**Solution coherence:** Four solutions build on one another. Contextual selection serves each use with the most specific choice made for its context, and otherwise with the solution's default. The decision of which implementation is best is made outside this intent, by the solution's authoritative metric, and written into the solution's specification. Contextual selection reads that default from the specifications that Intent registry holds, at the moment of use, so a newly selected implementation serves every use with no dependent changing. Assembly by interface composes a system from parts that state each need as a solution's interface. It reads those needs and the defaults from the specifications in Intent registry, obtains the part for each need from Contextual selection in the context the system states at start, and refuses to start when a need can't be met, so each dependency is known as it forms and a newly selected implementation enters the whole system at once. Dependent verification lets a system built on another's solutions know that it still depends on them soundly. It reads from Contextual selection what each of the two systems now selects and holds, and from Assembly by interface the choices the dependent system inherits and the reason for each one it makes differently. It judges each newly selected implementation by the dependent system's own metric, through Real measurement and Cascading comparison. Each alternative is measured as it would be served here, so a result describes what dependents receive. Reuse unchanged outputs spares a caller the cost of recomputing an output that would come out the same, such as a derived assumption, and tells whoever recorded the output when it changes. A contribution made once to a solution thereby reaches every use, every assembled system and every dependent system, and the owner of each can see which implementation serves it and why.
 
-**Solution diagram:** flowchart LR; CS["Contextual selection"]; AB["Assembly by interface"]; DV["Dependent verification"]; IR["Intent registry"]; RM["Real measurement"]; CC["Cascading comparison"]; IR -->|"Each solution's default"| CS; IR -->|"Each part's needs, and the defaults"| AB; CS -->|"The implementation chosen for each need"| AB; CS -->|"What each system now selects and holds"| DV; AB -->|"The choices a system inherits, and the reason for each that differs"| DV; RM -->|"The dependent system's results on its own metric"| DV; CC -->|"The rank of a newly selected implementation among those results"| DV
+**Solution diagram:** flowchart LR; CS["Contextual selection"]; AB["Assembly by interface"]; DV["Dependent verification"]; RO["Reuse unchanged outputs"]; IR["Intent registry"]; RM["Real measurement"]; CC["Cascading comparison"]; IR -->|"Each solution's default"| CS; IR -->|"Each part's needs, and the defaults"| AB; CS -->|"The implementation chosen for each need"| AB; CS -->|"What each system now selects and holds"| DV; AB -->|"The choices a system inherits, and the reason for each that differs"| DV; RM -->|"The dependent system's results on its own metric"| DV; CC -->|"The rank of a newly selected implementation among those results"| DV
 
-**Implements:** [esoi-runtime](../SPECS.md#esoi-runtime) (Adaptable operation)
+**Implements:** [operate-esoi](../SPECS.md#operate-esoi) (Operate ESOI)
 
 **Description:** An open-source library that a program uses while it runs, applicable to any software system and intent. Each use of a solution's interface is served the implementation selected as best, or the choice made for the context of that use. Whole systems are assembled from parts that state what they need as solutions' interfaces, in the order of those needs, and what each part requires of its environment is verified before anything runs. A system built on another's solutions verifies from its own side that it still depends on them soundly, and judges by its own metric each implementation they newly select.
 
@@ -30,7 +30,7 @@
 **Disadvantages:** It serves only software, and only programs written in Python; operation of any other kind applies the same principles by hand. A program that uses it can't run without it, so a fault in the library reaches every program built on it. Because the implementation is chosen while the program runs, reading the code doesn't show which one runs; the library has to be asked.
 
 **Artifacts:**
-- [implementations/python/esoi/runtime/flow.py::RuntimeFlow](flow.py) | the entry that calls each tool in turn, run as esoi.run("esoi-runtime", "<solution id>")
+- [implementations/python/esoi/runtime/flow.py::RuntimeFlow](flow.py) | the entry that calls each tool in turn, run as esoi.run("operate-esoi", "<solution id>")
 - [implementations/python/esoi/runtime/](.) | the tools themselves, one folder per solution
 - $ esoi select | shows or switches the implementation in use
 - $ esoi requirements | lists what the implementations need from their environment
@@ -67,7 +67,7 @@
 - [assemble-by-name](assemble_by_name/SPECS.md#assemble-by-name) (Assembly by interface)
 
 **Ideal ids:**
-- [ideal-effortless-substitution](../SPECS.md#ideal-effortless-substitution) (Scaled impact)
+- [ideal-effortless-substitution](../SPECS.md#ideal-effortless-substitution) (Scaled value)
 
 **Parent problem ids:**
 - [prob-switching-means-editing-code](../SPECS.md#prob-switching-means-editing-code) (Contributions stay local)

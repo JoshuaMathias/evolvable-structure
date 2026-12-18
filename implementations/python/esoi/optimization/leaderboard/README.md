@@ -2,9 +2,9 @@
 
 **Purpose:** Determine the best implementation of each solution by its metric.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > Cascading comparison
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > Cascading comparison
 
-Part of [ESOI library's optimization tools](../README.md)
+Part of [Pragmatic Optimization](../README.md)
 
 ## [Cascading comparison](README.md) (`leaderboard`)
 
@@ -63,7 +63,7 @@ flowchart LR
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [ESOI library's optimization tools](../README.md)
+- Intent: [Pragmatic Optimization](../README.md)
 - Down: [implementations/python/esoi/optimization/leaderboard/parent_confirmation](parent_confirmation/README.md)
 - Repository: [top README](../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)

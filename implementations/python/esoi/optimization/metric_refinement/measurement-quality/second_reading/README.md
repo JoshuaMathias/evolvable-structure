@@ -2,7 +2,7 @@
 
 **Purpose:** Give metric owners and anyone choosing between options evidence that a label, grade or verdict does not depend on which reader gave it.
 
-Breadcrumb: [Top](../../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../../README.md) > [Measurement quality](../README.md) > Second reading
+Breadcrumb: [Top](../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../README.md) > [Measurement quality](../README.md) > Second reading
 
 Part of [Measurement quality](../README.md)
 

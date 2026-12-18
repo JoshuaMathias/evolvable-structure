@@ -2,9 +2,9 @@
 
 **Purpose:** Compose any system from parts that depend only on each other's interfaces.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's operation tools](../README.md) > Assembly by interface
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Runtime](../README.md) > Assembly by interface
 
-Part of [ESOI library's operation tools](../README.md)
+Part of [ESOI Runtime](../README.md)
 
 ## [Assembly by interface](README.md) (`assemble-by-name`)
 
@@ -48,7 +48,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [ESOI library's operation tools](../README.md)
+- Intent: [ESOI Runtime](../README.md)
 - Repository: [top README](../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

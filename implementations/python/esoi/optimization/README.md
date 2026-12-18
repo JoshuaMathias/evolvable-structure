@@ -1,10 +1,10 @@
-# ESOI library's optimization tools
+# Pragmatic Optimization
 
-**Vision statement:** The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and real world value is prioritized through immediate improvement and a pragmatic balance of exploration vs decision.
+**Vision statement:** The best known implementation of every solution is selected automatically by a metric, and the best metric is selected according to root philosophy.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > ESOI library's optimization tools
+Breadcrumb: [Top](../../../../esoi/README.md) > Pragmatic Optimization
 
-This sub-intent is an implementation of the solution `esoi-optimization` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: Because the same tools serve any system, what one system learns could serve every other: a metric refined by one intent owner, or an alternative measured in one project, could become the starting point wherever a like solution appears. Optimization could also reach beyond software to anything a metric can represent, such as a way of teaching or what an organization offers.
+This sub-intent is an implementation of the solution `optimize-intent` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: Because the same tools serve any system, what one system learns could serve every other: a metric refined by one intent owner, or an alternative measured in one project, could become the starting point wherever a like solution appears. Optimization could also reach beyond software to anything a metric can represent, such as a way of teaching or what an organization offers.
 
 ## How the solutions fit together
 

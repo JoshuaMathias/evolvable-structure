@@ -177,7 +177,7 @@
   },
   "expect": {
    "contains": [
-    "Understanding (esoi-understanding)",
+    "Understanding (communicate-intent)",
     "## Parent (the scope above)"
    ]
   }
@@ -188,7 +188,7 @@
   "area": "live children combine",
   "description": "a container judged on its children",
   "args": {
-   "solution": "esoi-understanding",
+   "solution": "communicate-intent",
    "repo": "live",
    "budget": 24000,
    "task": "Should the candidate be adopted?"

@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../SPECS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Understanding](../SPECS.md#understanding)
 
 ## Problems
 
@@ -92,7 +92,7 @@
 
 ### specification-writing
 
-<!-- esoi-base: name=34db89e6 approach=d6baace2 purpose=84e06a5f description=8001a78d out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7dc79f13 knowledge=de58029e tags=ec591713 parameters=0eae91cd inputs=674d34f6 outputs=4202faeb effects=e07d3159 usage_notes=e58530ad application_question=d0245ac4 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=00dabe44 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 delegates_to=60d570a9 change_driver=59e094f3 milestones_sentence=b058ca2b -->
+<!-- esoi-base: name=34db89e6 approach=d6baace2 purpose=84e06a5f description=8001a78d out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7dc79f13 knowledge=de58029e tags=ec591713 parameters=0eae91cd inputs=674d34f6 outputs=4202faeb effects=e07d3159 usage_notes=e58530ad application_question=d0245ac4 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=00dabe44 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 milestones_sentence=b058ca2b -->
 
 > Chosen now: [Rated writing taught by corrections](#specification-writingrate-and-rewrite) (it is the one selected).
 
@@ -166,12 +166,6 @@
 
 **Authoritative metric id:** [metric-specification-quality](#metric-for-specification-writing)
 
-**Delegates to:**
-- [structure-check](../../structure/structure_check/SPECS.md#structure-check) (Structure check)
-- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-
-**Change driver:** alignment with humans or policies
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Governs metric ids.
@@ -210,7 +204,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -240,7 +234,7 @@
 - [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
 - [readable-specs](../readable_specs/SPECS.md#readable-specs) (Readable specifications)
-- [skill-distribution](../the_standard/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
+- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

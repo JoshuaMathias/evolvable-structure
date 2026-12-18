@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's optimization tools](../../SPECS.md#optimization)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Optimization](../../SPECS.md#optimization)
 
 ## Problems
 
@@ -62,7 +62,7 @@
 
 ### know-what-a-result-measures
 
-<!-- esoi-base: name=69fac44e approach=f95b584a purpose=d87981da description=29a42f9f out_of_scope=0e812c68 measures_of_success=f26df842 milestones=1c110986 knowledge=df498a2c tags=5c7bc81a parameters=fc6d9fa4 inputs=8d1f01b1 outputs=9409b6f5 effects=e4eac102 usage_notes=2c40ddb2 application_question=b0a4a24d problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 delegates_to=a8083038 change_driver=fdf9ba08 milestones_sentence=486bed72 -->
+<!-- esoi-base: name=69fac44e approach=f95b584a purpose=d87981da description=29a42f9f out_of_scope=0e812c68 measures_of_success=f26df842 milestones=1c110986 knowledge=df498a2c tags=5c7bc81a parameters=fc6d9fa4 inputs=8d1f01b1 outputs=9409b6f5 effects=e4eac102 usage_notes=2c40ddb2 application_question=b0a4a24d problem_ids=e6124c11 ideal_ids=d0848c23 metric_ids=96ebea17 interface_name=7d9e08a6 implementations=d62a5e2e selected=0ad2cdc0 authoritative_metric_id=96ebea17 milestones_sentence=486bed72 -->
 
 > Chosen now: [Changes within what is truly used](#know-what-a-result-measuresimport_closure) (it is the one selected and it leads the metric, 46 of 55 cases).
 
@@ -128,11 +128,6 @@
 **Selected:** [import_closure](#know-what-a-result-measuresimport_closure) (Changes within what is truly used)
 
 **Authoritative metric id:** [metric-staleness-precision](#metric-for-result-freshness)
-
-**Delegates to:**
-- [when-metrics-are-run](../SPECS.md#when-metrics-are-run) (Measurement policy)
-
-**Change driver:** ML task accuracy
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -257,7 +252,7 @@
 **Command:** esoi run staleness_precision --impl repo_wide; esoi run staleness_precision --impl component_paths; esoi run staleness_precision --impl import_closure
 
 **Parent metric ids:**
-- [metric-intent-owner-value-efficiency](../../../SPECS.md#metric-for-pragmatic-optimization)
+- [metric-intent-owner-value-efficiency](../../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
 - [when-metrics-are-run](../SPECS.md#when-metrics-are-run) (Measurement policy)

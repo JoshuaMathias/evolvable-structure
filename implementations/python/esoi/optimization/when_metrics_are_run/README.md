@@ -2,9 +2,9 @@
 
 **Purpose:** Spare the people who run metrics from paying for measurements that cannot change a decision, and from skipping the ones a decision needs.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > Measurement policy
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > Measurement policy
 
-Part of [ESOI library's optimization tools](../README.md)
+Part of [Pragmatic Optimization](../README.md)
 
 ## [Measurement policy](README.md) (`when-metrics-are-run`)
 
@@ -74,7 +74,7 @@ flowchart LR
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [ESOI library's optimization tools](../README.md)
+- Intent: [Pragmatic Optimization](../README.md)
 - Down: [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures](know_what_a_result_measures/README.md)
 - Down: [implementations/python/esoi/optimization/when_metrics_are_run/public_evidence](public_evidence/README.md)
 - Repository: [top README](../../../../../README.md)

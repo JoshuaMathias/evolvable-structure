@@ -188,8 +188,8 @@ def implementations_of(network: Network, sid: str) -> List[Dict[str, str]]:
 
 
 def dependencies_of(network: Network, sid: str) -> Dict[str, str]:
-    """``{solution id: how it is used}``: the solutions it delegates to and those its implementations use."""
-    out = {d: "delegated to" for d in real_ids(network.solutions.get(sid, {}).get("delegates_to", ""))}
+    """``{solution id: how it is used}``: the solutions its implementations use."""
+    out: Dict[str, str] = {}
     for impl in implementations_of(network, sid):
         for used in real_ids(impl.get("uses_solution_ids", "")):
             out.setdefault(used, f"used by {impl.get('implementation_id', '')}")
@@ -197,11 +197,8 @@ def dependencies_of(network: Network, sid: str) -> Dict[str, str]:
 
 
 def dependents_of(network: Network, sid: str) -> Dict[str, str]:
-    """``{solution id: what relies on it}``: solutions that delegate to ``sid`` or whose implementations use it."""
+    """``{solution id: what relies on it}``: solutions whose implementations use ``sid``."""
     out: Dict[str, str] = {}
-    for other, row in network.solutions.items():
-        if other != sid and sid in real_ids(row.get("delegates_to", "")):
-            out[other] = "delegates to it"
     for impl in network.registry.implementations:
         if sid in real_ids(impl.get("uses_solution_ids", "")) and impl.get("solution_id") not in ("", sid):
             out.setdefault(impl["solution_id"], f"its implementation {impl.get('implementation_id', '')} uses it")

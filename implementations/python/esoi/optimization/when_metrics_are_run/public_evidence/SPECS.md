@@ -2,13 +2,13 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's optimization tools](../../SPECS.md#optimization)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Optimization](../../SPECS.md#optimization)
 
 ## Solutions
 
 ### public-evidence
 
-<!-- esoi-base: name=9a142ae4 approach=63adc676 purpose=bd82f7b1 description=36e61c53 out_of_scope=bee21e82 measures_of_success=23df0232 milestones=409847af limitations=86e2227f knowledge=36db4faf parameters=773a978b inputs=6d3fdedd outputs=a509f771 effects=f96b4283 usage_notes=4a2a31fa application_question=1bbd65cc problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=575a51ef selected=a20f6f94 authoritative_metric_id=06a0ddb1 delegates_to=6a86dd61 change_driver=fdf9ba08 ideal_ids_limitations=e4c305d0 milestones_sentence=506b47f8 -->
+<!-- esoi-base: name=9a142ae4 approach=63adc676 purpose=bd82f7b1 description=36e61c53 out_of_scope=bee21e82 measures_of_success=23df0232 milestones=409847af limitations=86e2227f knowledge=36db4faf parameters=773a978b inputs=6d3fdedd outputs=a509f771 effects=f96b4283 usage_notes=4a2a31fa application_question=1bbd65cc problem_ids=39e7585b ideal_ids=a3c5646b metric_ids=06a0ddb1 interface_name=1a6bd499 implementations=575a51ef selected=a20f6f94 authoritative_metric_id=06a0ddb1 ideal_ids_limitations=e4c305d0 milestones_sentence=506b47f8 -->
 
 > Chosen now: [Grades by visible weights](#public-evidencegraded) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -88,11 +88,6 @@
 **Selected:** [graded](#public-evidencegraded) (Grades by visible weights)
 
 **Authoritative metric id:** [metric-public-evidence](#metric-for-public-evidence)
-
-**Delegates to:**
-- [leaderboard](../../leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-
-**Change driver:** ML task accuracy
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -211,7 +206,7 @@
 **Command:** esoi run public_evidence --impl graded
 
 **Parent metric ids:**
-- [metric-intent-owner-value-efficiency](../../../SPECS.md#metric-for-pragmatic-optimization)
+- [metric-intent-owner-value-efficiency](../../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
 - [when-metrics-are-run](../SPECS.md#when-metrics-are-run) (Measurement policy)

@@ -2,11 +2,11 @@
  {
   "id": "NAV-001",
   "kind": "layout",
-  "area": "the solution apply-esoi of this can be navigated from its spec to its code",
-  "description": "the solution apply-esoi of this repository: its spec and code are near, it is reachable from the top README, its specifications are kept once, its code folders have a README",
+  "area": "the solution apply-framework of this can be navigated from its spec to its code",
+  "description": "the solution apply-framework of this repository: its spec and code are near, it is reachable from the top README, its specifications are kept once, its code folders have a README",
   "args": {
    "repo": "this",
-   "solution": "apply-esoi"
+   "solution": "apply-framework"
   }
  },
  {

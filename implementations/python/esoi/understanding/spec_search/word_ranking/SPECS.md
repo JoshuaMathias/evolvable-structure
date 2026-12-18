@@ -2,13 +2,13 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../../SPECS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Understanding](../../SPECS.md#understanding)
 
 ## Solutions
 
 ### word-ranking
 
-<!-- esoi-base: name=66f0e465 approach=a33327ce purpose=54569005 description=8251dbb5 out_of_scope=2720aa1b measures_of_success=484fcbef milestones=c5419914 knowledge=60139df7 parameters=b07b53fa inputs=c2aa71db outputs=d43a975c effects=903ea500 usage_notes=a0223b09 application_question=c218c2d9 problem_ids=5ad31ec5 ideal_ids=66e0fcc4 metric_ids=47b1aee9 interface_name=24801d7c implementations=e4035d44 selected=56b5f859 authoritative_metric_id=47b1aee9 delegates_to=140bedbf change_driver=fdf9ba08 ideal_ids_limitations=2a1449d7 milestones_sentence=f29cdbc3 -->
+<!-- esoi-base: name=66f0e465 approach=a33327ce purpose=54569005 description=8251dbb5 out_of_scope=2720aa1b measures_of_success=484fcbef milestones=c5419914 knowledge=60139df7 parameters=b07b53fa inputs=c2aa71db outputs=d43a975c effects=903ea500 usage_notes=a0223b09 application_question=c218c2d9 problem_ids=5ad31ec5 ideal_ids=66e0fcc4 metric_ids=47b1aee9 interface_name=24801d7c implementations=e4035d44 selected=56b5f859 authoritative_metric_id=47b1aee9 ideal_ids_limitations=2a1449d7 milestones_sentence=f29cdbc3 -->
 
 > Chosen now: [Weighted words](#word-rankingweighted-tfidf) (it is the one selected and it leads the metric, 31 of 35 cases).
 
@@ -66,11 +66,6 @@
 **Selected:** [weighted-tfidf](#word-rankingweighted-tfidf) (Weighted words)
 
 **Authoritative metric id:** [metric-spec-index-recall](#metric-for-word-ranking)
-
-**Delegates to:**
-- none
-
-**Change driver:** ML task accuracy
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 

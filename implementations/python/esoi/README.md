@@ -4,134 +4,156 @@ Breadcrumb: [Top](../../../esoi/README.md) > esoi
 
 Part of [Evolvable Structure that Optimizes Intent (ESOI)](../../../esoi/README.md)
 
-## [Framework application](README.md) (`apply-esoi`)
+## [Design the framework](README.md) (`design-framework`)
 
-**Purpose:** Establish ESOI as the root structure of any intent.
+**Purpose:** Establish what the design framework is.
 
-**Approach:** Begin from the intent owner's own words and put each part of the framework in place in the simplest form that serves the intent, so that everything added later builds on what is already specified.
+**Approach:** Communicate the framework's design decisions through a coherent artwork of instruction that embodies its architect.
 
-**Application question:** What intent do you want to start from, in your own words, and who owns it?
+**Application question:** What can the framework learn from the author to achieve its purpose?
 
-**Out of scope:** What the intent is for: its owner decides that, and this solution begins once there is an intention to specify. It's also not what the framework does for an intent once it is established; this solution ends where ESOI is the intent's root structure.
+**Out of scope:** How the framework applies to a particular intent or project.
 
-- **Entry call:** `esoi.run("apply-esoi", '.')`
-- **Selected implementation:** **[ESOI library applied to every part](SPECS.md#apply-esoithrough-the-four-containers):** The intent is specified from its owner's own words through the framework's guidance and specification templates, each part first in its simplest form, and the open-source ESOI library then carries out what can be automated in each part. It displays and searches specifications, verifies that they stay connected to each other and to what is built, runs metrics by their cascading tiers, selects the best implementation, and serves that selection wherever the solution is used. **Uses:** [Pragmatic understanding](README.md), [Evolvable structure](README.md), [Pragmatic optimization](README.md), [Adaptable operation](README.md).
-- **Metric:** **[Application effort](SPECS.md#metric-for-framework-application):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-  - **Formula:** No formula is written yet
+- **Entry call:** `esoi.run("design-framework", '.')`
+- **Selected implementation:** **ESOI Standards:** The root philosophy, the assumptions that follow from it and the instruction of the framework, kept as the author's words, with the solutions that interpret the philosophy and apply it to decisions. Following the current state of ESOI principles, AI extrapolates as much as possible based on what the author provides and does so with the highest quality reasonably possible according to metrics. Framework guidance teaches the instruction to everyone who applies the framework. **Uses:** [Contextual selection](runtime/implementation_selection/README.md), [Guidance distribution](structure/skill_distribution/README.md), [Apply philosophy](standards/apply_philosophy/README.md), [Interpret philosophy](standards/interpret_philosophy/README.md), [Framework guidance](standards/the_standard/README.md), [Guidance sufficiency](standards/the_standard/README.md).
+- **Metric:** **[Intent fidelity](SPECS.md#metric-for-design-the-framework):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+  - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
-    - **[Application effort](README.md):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-- Implemented by: [`implementations/python/esoi/apply_esoi.py`](apply_esoi.py), [`implementations/python/esoi/esoi_selection.json`](esoi_selection.json), [`implementations/python/esoi/optimization/__init__.py`](optimization/__init__.py), [`implementations/python/esoi/optimization/keep_metric_record/__init__.py`](optimization/keep_metric_record/__init__.py), [`implementations/python/esoi/optimization/leaderboard/__init__.py`](optimization/leaderboard/__init__.py), [`implementations/python/esoi/optimization/leaderboard/parent_confirmation/__init__.py`](optimization/leaderboard/parent_confirmation/__init__.py), [`implementations/python/esoi/optimization/leaderboard/second_reading/__init__.py`](optimization/leaderboard/second_reading/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/__init__.py`](optimization/measurement_harness/__init__.py) and 86 more
+    - **[Intent fidelity](README.md):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+      - **Parameters:** Owner: the author. Specification: the root instruction, SKILL.md. Decisions: the decisions AI makes at moments and contexts where ESOI is applied, each rated by the author against what they would have decided.
+- Implemented by: [`implementations/python/esoi/standards/flow.py`](standards/flow.py), [`implementations/python/esoi/standards/interface.py`](standards/interface.py)
 
-### Top implementations of Framework application
+### Top implementations of Design the framework
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Application effort](SPECS.md#metric-for-framework-application)**. Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+**How it is scored:** **[Intent fidelity](SPECS.md#metric-for-design-the-framework)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## [Pragmatic understanding](README.md) (`esoi-understanding`)
+## [Communicate intent](README.md) (`communicate-intent`)
 
 **Purpose:** Convey the intent owner's meaning to all who carry out the intent.
 
-**Approach:** Establish specification that represents an intent with precision, efficiency and clarity, provides each reader only what is relevant to them, and improves through the intent owner's corrections.
+**Approach:** Leverage the framework's structure to optimize the writing of intents.
 
-**Application question:** What intent do you want understood as you mean it, and who owns it?
+**Application question:** What do you intend?
 
-**Out of scope:** The content of any particular intent; this solution is how an intent is specified and understood, not what is intended. It's also not agreement with the intent: an intent that is understood may or may not be worthwhile.
+**Out of scope:** Deciding what the intent should be.
 
-- **Entry call:** `esoi.run("esoi-understanding", '.')`
-- **Selected implementation:** **ESOI library's understanding tools:** An open-source library of documentation, specification templates and automation tools, applicable to any system and intent. The documentation explains ESOI's definitions, principles and steps in its author's words, and is distributed whole as instructions an AI loads before it works; whether an AI then acts by the principles is measured, by a judge whose agreement with the author is itself measured. Specification templates, kept in step with the author's words, give every field a prompt for the role it serves. Specifications are rated for precision, efficiency and clarity, displayed as pages that people read at a glance and correct in place, kept in step with copies held in other systems, and gathered with their latest results for review in one place. An intent owner's corrections are retained and learned from in later writing. Search brings a reader only the specifications relevant to the task at hand, names the solutions a matter concerns with what each has already learned, and orients whoever begins work to where each intent is specified. **Uses:** [Intent registry](structure/intent_registry/README.md), [Template following](structure/intent_registry/template_sync/README.md), [Cascading comparison](optimization/leaderboard/README.md), [Real measurement](optimization/measurement_harness/README.md), [Contextual selection](runtime/implementation_selection/README.md), [Approach choice](understanding/approach_choice/README.md), [Approach choice quality](understanding/approach_choice/README.md), [ESOI applied to AI behaviour](understanding/esoi_for_ai/README.md), [Intent orientation](understanding/local_application_index/README.md), [Readable specifications](understanding/readable_specs/README.md), [Remote copy sync](understanding/remote_copy_sync/README.md), [Review tracker](understanding/review_tracker/README.md), [Solution consideration](understanding/solution_consideration/README.md), [Metric fit](understanding/solution_consideration/README.md), [Solution relevance](understanding/solution_relevance/README.md), [Specification search](understanding/spec_search/README.md), [Specification correction](understanding/specification_correction/README.md), [Specification writing](understanding/specification_writing/README.md), [Specification quality](understanding/specification_writing/README.md), [Framework guidance](understanding/the_standard/README.md), [Guidance sufficiency](understanding/the_standard/README.md), [ESOI behaviour judge](understanding/esoi_for_ai/esoi_behaviour_judge/README.md), [Word ranking](understanding/spec_search/word_ranking/README.md), [Guidance distribution](understanding/the_standard/skill_distribution/README.md), [Application steps](understanding/the_standard/the_steps/README.md), [Steps followed](understanding/the_standard/the_steps/README.md).
-- **Metric:** **[Intent fidelity](SPECS.md#metric-for-pragmatic-understanding-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+- **Entry call:** `esoi.run("communicate-intent", '.')`
+- **Selected implementation:** **Pragmatic Understanding:** An open-source library of documentation, specification templates and automation tools, applicable to any system and intent. The documentation explains ESOI's definitions, principles and steps in its author's words, and is distributed whole as instructions an AI loads before it works; whether an AI then acts by the principles is measured, by a judge whose agreement with the author is itself measured. Specification templates, kept in step with the author's words, give every field a prompt for the role it serves. Specifications are rated for precision, efficiency and clarity, displayed as pages that people read at a glance and correct in place, kept in step with copies held in other systems, and gathered with their latest results for review in one place. An intent owner's corrections are retained and learned from in later writing. Search brings a reader only the specifications relevant to the task at hand, names the solutions a matter concerns with what each has already learned, and orients whoever begins work to where each intent is specified. **Uses:** [Intent registry](structure/intent_registry/README.md), [Template following](structure/intent_registry/template_sync/README.md), [Cascading comparison](optimization/leaderboard/README.md), [Real measurement](optimization/measurement_harness/README.md), [Contextual selection](runtime/implementation_selection/README.md), [Approach choice](understanding/approach_choice/README.md), [Approach choice quality](understanding/approach_choice/README.md), [ESOI applied to AI behaviour](understanding/esoi_for_ai/README.md), [Intent orientation](understanding/local_application_index/README.md), [Readable specifications](understanding/readable_specs/README.md), [Remote copy sync](understanding/remote_copy_sync/README.md), [Review tracker](understanding/review_tracker/README.md), [Solution consideration](understanding/solution_consideration/README.md), [Metric fit](understanding/solution_consideration/README.md), [Solution relevance](understanding/solution_relevance/README.md), [Specification search](understanding/spec_search/README.md), [Specification correction](understanding/specification_correction/README.md), [Specification writing](understanding/specification_writing/README.md), [Specification quality](understanding/specification_writing/README.md), [ESOI behaviour judge](understanding/esoi_for_ai/esoi_behaviour_judge/README.md), [Word ranking](understanding/spec_search/word_ranking/README.md).
+- **Metric:** **[Intent fidelity](SPECS.md#metric-for-communicate-intent-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** No formula is written yet
   - **Measured by:**
     - **[Intent fidelity](README.md):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
-- **Metric:** **[Scripted check](SPECS.md#metric-for-pragmatic-understanding-solution-coherence):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+- **Metric:** **[Scripted check](SPECS.md#metric-for-communicate-intent-solution-coherence):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** No formula is written yet
   - **Measured by:**
     - **[Scripted check](optimization/measurement_harness/scripted_check/README.md):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
       - **Parameters:** Promises: every connection the solutions of an intent declare is stated in its solution coherence and its solution diagram, and no connection they do not declare is stated. Scripts: python3 -m esoi.structure.structure_check.coherence --gate, run over every intent, where repeated runs must agree. Ensures: Ensures a reader of an intent is told how its solutions truly connect, with every real connection stated and none invented. Limits: A connection exists for it only where a selected implementation declares that it uses another solution, so a flow that is real and undeclared is not seen. A paragraph can state every connection and still not read as one line of thought toward the vision statement; only a rating of that field on Specification quality sees that.
 - Implemented by: [`implementations/python/esoi/understanding/flow.py`](understanding/flow.py), [`implementations/python/esoi/understanding/interface.py`](understanding/interface.py)
 
-### Top implementations of Pragmatic understanding
+### Top implementations of Communicate intent
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Intent fidelity](SPECS.md#metric-for-pragmatic-understanding-intent-fidelity)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+**How it is scored:** **[Intent fidelity](SPECS.md#metric-for-communicate-intent-intent-fidelity)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## [Evolvable structure](README.md) (`esoi-structure`)
+## [Ensure structure](README.md) (`ensure-structure`)
 
 **Purpose:** Provide every intent a stable foundation that evolves with it.
 
-**Approach:** Establish a network of intent specifications that defines what is stable and what is changeable, places everything implemented under a solution, and makes the next highest priority improvement clear.
+**Approach:** Establish solutions that distinguish structure and system recursively.
 
-**Application question:** What intent do you want a lasting structure for, and what in it is likely to change?
+**Application question:** Where is your intent's work kept, and which version of the standards does it follow?
 
-**Out of scope:** What fills the structure; this solution is the form that specifications and their connections take, not what any of them say. It's also not structure for its own sake: where the disadvantages of a structure outweigh its advantages for a purpose, less is applied.
+**Out of scope:** Choosing which implementation of a solution is best.
 
-- **Entry call:** `esoi.run("esoi-structure", '.')`
-- **Selected implementation:** **ESOI library's structure tools:** An open-source library of automation tools and documentation, applicable to any system and intent. It holds an intent's specifications as one network, with sub-intents arising as implementations of solutions. Each solution's specification is what stays stable for those who depend on it, its implementations are what may change, and its milestones give its priorities in order. It traces everything implemented to the solution it serves, verifies on each change that the network is whole and consistent against the structure's own rules, each stated with the risk it mitigates, and reports what falls short with the next action to take. It measures how well the structure divides its work and whether the structure is worth its cost, and lets an intent build on solutions defined under another intent instead of defining them again. **Uses:** [Readable specifications](understanding/readable_specs/README.md), [Specification correction](understanding/specification_correction/README.md), [Review tracker](understanding/review_tracker/README.md), [Contextual selection](runtime/implementation_selection/README.md), [Cascading comparison](optimization/leaderboard/README.md), [Intent registry](structure/intent_registry/README.md), [Solution adoption](structure/library_adoption/README.md), [Purpose map](structure/ownership_map/README.md), [Structure weighing](structure/structure_budget/README.md), [Structure return for cost](structure/structure_budget/README.md), [Structure check](structure/structure_check/README.md), [Division quality](structure/structure_quality/README.md), [Fact derivation](structure/intent_registry/specify_from_code/README.md), [Template following](structure/intent_registry/template_sync/README.md).
-- **Metric:** **[Evolvability](SPECS.md#metric-for-evolvable-structure):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+- **Entry call:** `esoi.run("ensure-structure", '.')`
+- **Selected implementation:** **Structure Tools:** An open-source library of automation tools and documentation, applicable to any system and intent. It holds an intent's specifications as one network, with sub-intents arising as implementations of solutions. Each solution's specification is what stays stable for those who depend on it, its implementations are what may change, and its milestones give its priorities in order. It traces everything implemented to the solution it serves, verifies on each change that the network is whole and consistent against the structure's own rules, each stated with the risk it mitigates, and reports what falls short with the next action to take. It measures how well the structure divides its work and whether the structure is worth its cost, and lets an intent build on solutions defined under another intent instead of defining them again. **Uses:** [Readable specifications](understanding/readable_specs/README.md), [Specification correction](understanding/specification_correction/README.md), [Review tracker](understanding/review_tracker/README.md), [Contextual selection](runtime/implementation_selection/README.md), [Cascading comparison](optimization/leaderboard/README.md), [Intent registry](structure/intent_registry/README.md), [Solution adoption](structure/library_adoption/README.md), [Purpose map](structure/ownership_map/README.md), [Guidance distribution](structure/skill_distribution/README.md), [Structure weighing](structure/structure_budget/README.md), [Structure return for cost](structure/structure_budget/README.md), [Structure check](structure/structure_check/README.md), [Division quality](structure/structure_quality/README.md), [Fact derivation](structure/intent_registry/specify_from_code/README.md), [Template following](structure/intent_registry/template_sync/README.md).
+- **Metric:** **[Evolvability](SPECS.md#metric-for-ensure-structure):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
   - **Formula:** No formula is written yet
   - **Measured by:**
     - **[Evolvability](README.md):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
 - Implemented by: [`implementations/python/esoi/structure/flow.py`](structure/flow.py), [`implementations/python/esoi/structure/interface.py`](structure/interface.py)
 
-### Top implementations of Evolvable structure
+### Top implementations of Ensure structure
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Evolvability](SPECS.md#metric-for-evolvable-structure)**. Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+**How it is scored:** **[Evolvability](SPECS.md#metric-for-ensure-structure)**. Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## [Pragmatic optimization](README.md) (`esoi-optimization`)
+## [Optimize intent](README.md) (`optimize-intent`)
 
 **Purpose:** Scale the value of the intent owner's contributions.
 
-**Approach:** Establish structure that optimizes a metric's representation of the intent owner, leverages metrics to improve implementations, and prioritizes real world value through immediate improvement and a pragmatic balance of exploration vs decision.
+**Approach:** Establish structure that optimizes a metric's representation of the intent owner and then optimizes the operation of the intent through the metric.
 
 **Application question:** What intent do you want to make progress on, and who will own its progress?
 
 **Out of scope:** The instance of the metric and implementation itself; this solution is structure and adaptable standard. It's also not the actor who makes improvements the metrics inform, but it does give them direction and awareness of when to work.
 
-- **Entry call:** `esoi.run("esoi-optimization", '.')`
-- **Selected implementation:** **ESOI library's optimization tools:** An open-source library of automation tools and documentation, applicable to any system and intent. For each solution it keeps one authoritative metric, runs the metric's cascading tiers from least to most costly, and automatically selects the implementation with the best value, so all who depend on the solution benefit by default. Metrics are themselves solutions in their own intent hierarchy, reused through parameters and improved to better represent the intent owner. Exploration draws on systematic diversity of consideration and perspective and is weighed against the intention at hand, with immediate improvement placed before further measurement. ESOI specifications are displayed for people, and their corrections are tracked. **Uses:** [Intent registry](structure/intent_registry/README.md), [Contextual selection](runtime/implementation_selection/README.md), [Specification search](understanding/spec_search/README.md), [Alternative exploration](optimization/alternative_exploration/README.md), [Exploration yield](optimization/alternative_exploration/README.md), [Measured improvement](optimization/keep_metric_record/README.md), [Cascading comparison](optimization/leaderboard/README.md), [Real measurement](optimization/measurement_harness/README.md), [Measurement fidelity](optimization/measurement_harness/README.md), [Metric refinement](optimization/metric_refinement/README.md), [Owner representation](optimization/metric_refinement/README.md), [Automatic promotion](optimization/promote_the_winner/README.md), [Measurement policy](optimization/when_metrics_are_run/README.md), [Parent confirmation](optimization/leaderboard/parent_confirmation/README.md), [Known-worse implementations](optimization/measurement_harness/discriminating_cases/README.md), [Metric discrimination](optimization/measurement_harness/discriminating_cases/README.md), [Labelled-answer check](optimization/measurement_harness/labelled_answer_check/README.md), [Pairwise preference](optimization/measurement_harness/pairwise_preference/README.md), [Real-use replay](optimization/measurement_harness/real_use_replay/README.md), [Reference-set check](optimization/measurement_harness/reference_set_check/README.md), [Resource metering](optimization/measurement_harness/resource_metering/README.md), [Scripted check](optimization/measurement_harness/scripted_check/README.md), [Weighing](optimization/measurement_harness/weighing/README.md), [Result freshness](optimization/when_metrics_are_run/know_what_a_result_measures/README.md), [Public evidence](optimization/when_metrics_are_run/public_evidence/README.md).
-- **Metric:** **[Intent owner value efficiency](SPECS.md#metric-for-pragmatic-optimization):** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+- **Entry call:** `esoi.run("optimize-intent", '.')`
+- **Selected implementation:** **Pragmatic Optimization:** An open-source library of automation tools and documentation, applicable to any system and intent. For each solution it keeps one authoritative metric, runs the metric's cascading tiers from least to most costly, and automatically selects the implementation with the best value, so all who depend on the solution benefit by default. Metrics are themselves solutions in their own intent hierarchy, reused through parameters and improved to better represent the intent owner. Exploration draws on systematic diversity of consideration and perspective and is weighed against the intention at hand, with immediate improvement placed before further measurement. ESOI specifications are displayed for people, and their corrections are tracked. **Uses:** [Intent registry](structure/intent_registry/README.md), [Contextual selection](runtime/implementation_selection/README.md), [Specification search](understanding/spec_search/README.md), [Alternative exploration](optimization/alternative_exploration/README.md), [Exploration yield](optimization/alternative_exploration/README.md), [Measured improvement](optimization/keep_metric_record/README.md), [Cascading comparison](optimization/leaderboard/README.md), [Real measurement](optimization/measurement_harness/README.md), [Measurement fidelity](optimization/measurement_harness/README.md), [Metric refinement](optimization/metric_refinement/README.md), [Owner representation](optimization/metric_refinement/README.md), [Automatic promotion](optimization/promote_the_winner/README.md), [Measurement policy](optimization/when_metrics_are_run/README.md), [Parent confirmation](optimization/leaderboard/parent_confirmation/README.md), [Known-worse implementations](optimization/measurement_harness/discriminating_cases/README.md), [Metric discrimination](optimization/measurement_harness/discriminating_cases/README.md), [Labelled-answer check](optimization/measurement_harness/labelled_answer_check/README.md), [Pairwise preference](optimization/measurement_harness/pairwise_preference/README.md), [Real-use replay](optimization/measurement_harness/real_use_replay/README.md), [Reference-set check](optimization/measurement_harness/reference_set_check/README.md), [Resource metering](optimization/measurement_harness/resource_metering/README.md), [Scripted check](optimization/measurement_harness/scripted_check/README.md), [Weighing](optimization/measurement_harness/weighing/README.md), [Result freshness](optimization/when_metrics_are_run/know_what_a_result_measures/README.md), [Public evidence](optimization/when_metrics_are_run/public_evidence/README.md).
+- **Metric:** **[Intent owner value efficiency](SPECS.md#metric-for-optimize-intent):** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
   - **Formula:** No formula is written yet
   - **Measured by:**
     - **[Intent owner value efficiency](README.md):** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 - Implemented by: [`implementations/python/esoi/optimization/flow.py`](optimization/flow.py), [`implementations/python/esoi/optimization/interface.py`](optimization/interface.py)
 
-### Top implementations of Pragmatic optimization
+### Top implementations of Optimize intent
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Intent owner value efficiency](SPECS.md#metric-for-pragmatic-optimization)**. Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+**How it is scored:** **[Intent owner value efficiency](SPECS.md#metric-for-optimize-intent)**. Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## [Adaptable operation](README.md) (`esoi-runtime`)
+## [Operate ESOI](README.md) (`operate-esoi`)
 
 **Purpose:** Deliver every improvement to all who depend on a solution.
 
-**Approach:** Connect dependents to solutions through stable interfaces, so that the best implementation for each context is used automatically and dependencies remain sound as implementations change.
+**Approach:** Establish stable interfaces through which end users are served the best implementation for their context automatically.
 
-**Application question:** What solution do others depend on, and in what contexts of use do they need something different from it?
+**Out of scope:** Deciding which implementation is best.
 
-**Out of scope:** The interfaces and implementations themselves; this solution is how they connect in operation. It's also not the decision of which implementation is best, in general or for a context: each solution's metric decides that, and this solution ensures that what is decided is what is used.
-
-- **Entry call:** `esoi.run("esoi-runtime", 'structure-check')`
-- **Selected implementation:** **ESOI library's operation tools:** An open-source library that a program uses while it runs, applicable to any software system and intent. Each use of a solution's interface is served the implementation selected as best, or the choice made for the context of that use. Whole systems are assembled from parts that state what they need as solutions' interfaces, in the order of those needs, and what each part requires of its environment is verified before anything runs. A system built on another's solutions verifies from its own side that it still depends on them soundly, and judges by its own metric each implementation they newly select. **Uses:** [Intent registry](structure/intent_registry/README.md), [Real measurement](optimization/measurement_harness/README.md), [Cascading comparison](optimization/leaderboard/README.md), [Assembly by interface](runtime/assemble_by_name/README.md), [Dependent verification](runtime/consumer_check/README.md), [Contextual selection](runtime/implementation_selection/README.md).
-- **Metric:** **[Contribution reach](SPECS.md#metric-for-adaptable-operation):** Ensures an improvement to a solution benefits all who depend on it, without them changing.
+- **Entry call:** `esoi.run("operate-esoi", 'structure-check')`
+- **Selected implementation:** **ESOI Runtime:** An open-source library that a program uses while it runs, applicable to any software system and intent. Each use of a solution's interface is served the implementation selected as best, or the choice made for the context of that use. Whole systems are assembled from parts that state what they need as solutions' interfaces, in the order of those needs, and what each part requires of its environment is verified before anything runs. A system built on another's solutions verifies from its own side that it still depends on them soundly, and judges by its own metric each implementation they newly select. **Uses:** [Intent registry](structure/intent_registry/README.md), [Real measurement](optimization/measurement_harness/README.md), [Cascading comparison](optimization/leaderboard/README.md), [Assembly by interface](runtime/assemble_by_name/README.md), [Dependent verification](runtime/consumer_check/README.md), [Contextual selection](runtime/implementation_selection/README.md), [Reuse unchanged outputs](runtime/reuse_outputs/README.md).
+- **Metric:** **[Contribution reach](SPECS.md#metric-for-operate-esoi):** Ensures an improvement to a solution benefits all who depend on it, without them changing.
   - **Formula:** No formula is written yet
   - **Measured by:**
     - **[Contribution reach](README.md):** Ensures an improvement to a solution benefits all who depend on it, without them changing.
 - Implemented by: [`implementations/python/esoi/runtime/flow.py`](runtime/flow.py), [`implementations/python/esoi/runtime/interface.py`](runtime/interface.py)
 
-### Top implementations of Adaptable operation
+### Top implementations of Operate ESOI
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Contribution reach](SPECS.md#metric-for-adaptable-operation)**. Ensures an improvement to a solution benefits all who depend on it, without them changing.
+**How it is scored:** **[Contribution reach](SPECS.md#metric-for-operate-esoi)**. Ensures an improvement to a solution benefits all who depend on it, without them changing.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## [Apply the framework](README.md) (`apply-framework`)
+
+**Purpose:** Increase the value of the design framework.
+
+**Approach:** Walk an intent owner through the most efficient path to sufficient specification such that every next effort leverages the past.
+
+**Out of scope:** Specifying more than the owner's next step needs.
+
+- **Entry call:** `esoi.run("apply-framework", '.')`
+- **Selected implementation:** **ESOI User Interface:** The intent is specified from its owner's own words through the framework's guidance and specification templates, each part first in its simplest form, and the open-source ESOI library then carries out what can be automated in each part. It displays and searches specifications, verifies that they stay connected to each other and to what is built, runs metrics by their cascading tiers, selects the best implementation, and serves that selection wherever the solution is used. Quest and AHOHS integrate ESOI as solutions in this sub-intent. Life Design and Quest creation are the interfaces to the starting point: Life Design is recommended first, after which Quest creation starts each new intention underneath the top intention it serves. **Uses:** [Design the framework](README.md), [Communicate intent](README.md), [Ensure structure](README.md), [Optimize intent](README.md), [Operate ESOI](README.md), [Guidance distribution](structure/skill_distribution/README.md), [Start where the owner is](ui/start_where_owner_is/README.md), [Application steps](ui/the_steps/README.md), [Steps followed](ui/the_steps/README.md).
+- **Metric:** **[Application effort](SPECS.md#metric-for-apply-the-framework):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Application effort](README.md):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+- Implemented by: [`implementations/python/esoi/esoi_selection.json`](esoi_selection.json), [`implementations/python/esoi/optimization/__init__.py`](optimization/__init__.py), [`implementations/python/esoi/optimization/keep_metric_record/__init__.py`](optimization/keep_metric_record/__init__.py), [`implementations/python/esoi/optimization/leaderboard/__init__.py`](optimization/leaderboard/__init__.py), [`implementations/python/esoi/optimization/leaderboard/parent_confirmation/__init__.py`](optimization/leaderboard/parent_confirmation/__init__.py), [`implementations/python/esoi/optimization/leaderboard/second_reading/__init__.py`](optimization/leaderboard/second_reading/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/__init__.py`](optimization/measurement_harness/__init__.py), [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/__init__.py`](optimization/measurement_harness/discriminating_cases/__init__.py) and 88 more
+
+### Top implementations of Apply the framework
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Application effort](SPECS.md#metric-for-apply-the-framework)**. Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Application effort](README.md) (`measure-adoption-effort`)
@@ -191,10 +213,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## One level below
 
-- **[ESOI library's optimization tools](optimization/README.md)** (sub-intent): The best known implementation of every solution is selected automatically by a metric that represents its intent owner, all who depend on the solution benefit by default, and real world value is prioritized through immediate improvement and a pragmatic balance of exploration vs decision.
-- **[ESOI library's operation tools](runtime/README.md)** (sub-intent): Each use of a solution is served the best implementation for its context, with no change to what depends on it, and every dependence stays sound as implementations change.
-- **[ESOI library's structure tools](structure/README.md)** (sub-intent): Every intent stands on a network of specifications that keeps the benefit of what is built as the intent changes, shows its next highest priority improvement, and improves by its own metrics.
-- **[ESOI library's understanding tools](understanding/README.md)** (sub-intent): An intent is understood as its owner means it by everyone who carries it out.
+- **[Pragmatic Optimization](optimization/README.md)** (sub-intent): The best known implementation of every solution is selected automatically by a metric, and the best metric is selected according to root philosophy.
+- **[ESOI Runtime](runtime/README.md)** (sub-intent): Systems running ESOI leverage the evolving best across all areas without additional effort.
+- **[ESOI Standards](standards/README.md)** (sub-intent): ESOI's instructions are sufficient for AI to embody the ESOI philosophy at every moment and context.
+- **[Structure Tools](structure/README.md)** (sub-intent): ESOI projects automatically benefit from ESOI standards.
+- **[ESOI User Interface](ui/README.md)** (sub-intent): The experience of intent owners is optimized through a wealth of solutions that are automatically fit to their present moment.
+- **[Pragmatic Understanding](understanding/README.md)** (sub-intent): An intent specification provides a full picture of the intent from every angle necessary to delegate its fulfilment.
 - **[Alternative exploration](optimization/alternative_exploration/README.md)** (solution with implementations): Widen the alternatives compared for a solution beyond what its contributors already know.
 - **[Exploration yield](optimization/alternative_exploration/README.md)** (solution with implementations): Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 - **[Measured improvement](optimization/keep_metric_record/README.md)** (solution with implementations): Direct each piece of work to its solution's next priority, and show what it changed.
@@ -208,13 +232,22 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **[Assembly by interface](runtime/assemble_by_name/README.md)** (solution with implementations): Compose any system from parts that depend only on each other's interfaces.
 - **[Dependent verification](runtime/consumer_check/README.md)** (solution with implementations): Show every system built on another's solutions whether its dependence on them is sound.
 - **[Contextual selection](runtime/implementation_selection/README.md)** (solution with implementations): Serve every use of a solution with the implementation decided as best for its context.
+- **[Reuse unchanged outputs](runtime/reuse_outputs/README.md)** (solution with implementations): Spare callers the cost of recomputing outputs that would come out the same, such as derived assumptions.
+- **[Apply philosophy](standards/apply_philosophy/README.md)** (solution with implementations): Give every decision in the framework a judgement traced to its philosophy.
+- **[Interpret philosophy](standards/interpret_philosophy/README.md)** (solution with implementations): Let anyone judge as a philosophy would, without its holder.
+- **[Framework guidance](standards/the_standard/README.md)** (solution with implementations): Enable anyone to apply ESOI without its author.
+- **[Guidance sufficiency](standards/the_standard/README.md)** (solution with implementations): Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
 - **[Intent registry](structure/intent_registry/README.md)** (solution with implementations and parts below it): Hold an intent's specifications as one source of truth for all who work on it.
 - **[Solution adoption](structure/library_adoption/README.md)** (solution with implementations): Let an intent build on solutions defined elsewhere while specifying only what is its own.
 - **[Purpose map](structure/ownership_map/README.md)** (solution with implementations): Give every part of what is built a known purpose.
+- **[Guidance distribution](structure/skill_distribution/README.md)** (solution with implementations): Deliver an author's current guidance, whole and safe, to all who would apply it.
 - **[Structure weighing](structure/structure_budget/README.md)** (solution with implementations): Keep a structure worth more than it costs those who contribute to it.
 - **[Structure return for cost](structure/structure_budget/README.md)** (solution with implementations): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 - **[Structure check](structure/structure_check/README.md)** (solution with implementations): Keep a structure true to its own rules as it changes.
 - **[Division quality](structure/structure_quality/README.md)** (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
+- **[Start where the owner is](ui/start_where_owner_is/README.md)** (solution with implementations): Give every intent owner the best entry into the framework for where they are now.
+- **[Application steps](ui/the_steps/README.md)** (solution with implementations): Guide anyone applying ESOI to their next step.
+- **[Steps followed](ui/the_steps/README.md)** (solution with implementations): Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 - **[Approach choice](understanding/approach_choice/README.md)** (solution with implementations): Choose which solutions an intent has by a stated, comparable likelihood instead of by impression.
 - **[Approach choice quality](understanding/approach_choice/README.md)** (solution with implementations): Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded.
 - **[ESOI applied to AI behaviour](understanding/esoi_for_ai/README.md)** (solution with implementations and parts below it): Ensure AI acts by ESOI's principles in its own work.
@@ -229,8 +262,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **[Specification correction](understanding/specification_correction/README.md)** (solution with implementations): Let an intent owner correct a specification at the moment and place they notice a fault.
 - **[Specification writing](understanding/specification_writing/README.md)** (solution with implementations): Represent the intent owner's meaning exactly in every specification.
 - **[Specification quality](understanding/specification_writing/README.md)** (solution with implementations): Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
-- **[Framework guidance](understanding/the_standard/README.md)** (solution with implementations and parts below it): Enable anyone to apply ESOI without its author.
-- **[Guidance sufficiency](understanding/the_standard/README.md)** (solution with implementations and parts below it): Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
 
 ## Diagram
 
@@ -238,32 +269,34 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Framework application<br/>(apply-esoi)"]
-    s1["Pragmatic understanding<br/>(esoi-understanding)"]
-    s2["Evolvable structure<br/>(esoi-structure)"]
-    s3["Pragmatic optimization<br/>(esoi-optimization)"]
-    s4["Adaptable operation<br/>(esoi-runtime)"]
-    s1 -->|"The intent specification, understood as its owner means it"| s0
-    s2 -->|"A network in which every specification and everything implemented has its place"| s0
-    s3 -->|"The current best implementations of intent solutions"| s0
-    s4 -->|"The implementation selected as best, in use by all who depend on the solution"| s0
+    s0["Design the framework<br/>(design-framework)"]
+    s1["Communicate intent<br/>(communicate-intent)"]
+    s2["Ensure structure<br/>(ensure-structure)"]
+    s3["Optimize intent<br/>(optimize-intent)"]
+    s4["Operate ESOI<br/>(operate-esoi)"]
+    s5["Apply the framework<br/>(apply-framework)"]
+    s0 -->|"philosophy assumptions (the philosophy and its assumptions, in the author's words) instruction (SKILL.md)"| s5
+    s1 -->|"intent_specification"| s5
+    s2 -->|"esoi_status (the intent's specifications checked against the standards, with everything built tied to a solution) next_priority (the next unmet milestone)"| s5
+    s3 -->|"best_implementations (The current best implementations of intent solutions.)"| s5
+    s4 -->|"outputs (from the implementation selected as best for that context)"| s5
 ```
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Documentation applied by hand](SPECS.md#apply-esoidocuments-only)** | `apply-esoi:documents-only` | The intent owner, or an AI on their behalf, establishes the framework by following its guidance and filling in its specification templates. Only Pragmatic understanding is used as built; the rest of the framework is kept by hand in the intent specification, which is the structure that what is built is placed under, the place where each comparison of alternatives is written down, and the statement of which implementation those who depend on a solution are to use. Specifications are kept wherever the intent already keeps its writing, and no tool is required. | [`apply_esoi.py`](apply_esoi.py) |  | [Pragmatic understanding](README.md) |
-| **[ESOI library applied to every part](SPECS.md#apply-esoithrough-the-four-containers)** | `apply-esoi:through-the-four-containers` | The intent is specified from its owner's own words through the framework's guidance and specification templates, each part first in its simplest form, and the open-source ESOI library then carries out what can be automated in each part. It displays and searches specifications, verifies that they stay connected to each other and to what is built, runs metrics by their cascading tiers, selects the best implementation, and serves that selection wherever the solution is used. | [`apply_esoi.py`](apply_esoi.py) | selected | [Pragmatic understanding](README.md), [Evolvable structure](README.md), [Pragmatic optimization](README.md), [Adaptable operation](README.md) |
+| **[Documentation applied by hand](SPECS.md#apply-frameworkdocuments-only)** | `apply-framework:documents-only` | The intent owner, or an AI on their behalf, establishes the framework by following its guidance and filling in its specification templates. Only Pragmatic understanding is used as built; the rest of the framework is kept by hand in the intent specification, which is the structure that what is built is placed under, the place where each comparison of alternatives is written down, and the statement of which implementation those who depend on a solution are to use. Specifications are kept wherever the intent already keeps its writing, and no tool is required. | [`apply_esoi.py`](ui/apply_esoi.py) |  | [Communicate intent](README.md) |
 
 ## Metrics
 
-- **[Application effort](SPECS.md#metric-for-framework-application):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-- **[Intent fidelity](SPECS.md#metric-for-pragmatic-understanding-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
-- **[Evolvability](SPECS.md#metric-for-evolvable-structure):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
-- **[Intent owner value efficiency](SPECS.md#metric-for-pragmatic-optimization):** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
-- **[Contribution reach](SPECS.md#metric-for-adaptable-operation):** Ensures an improvement to a solution benefits all who depend on it, without them changing.
-- **[Scripted check](SPECS.md#metric-for-pragmatic-understanding-solution-coherence):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+- **[Application effort](SPECS.md#metric-for-apply-the-framework):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+- **[Intent fidelity](SPECS.md#metric-for-communicate-intent-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+- **[Evolvability](SPECS.md#metric-for-ensure-structure):** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+- **[Intent owner value efficiency](SPECS.md#metric-for-optimize-intent):** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+- **[Contribution reach](SPECS.md#metric-for-operate-esoi):** Ensures an improvement to a solution benefits all who depend on it, without them changing.
+- **[Scripted check](SPECS.md#metric-for-communicate-intent-solution-coherence):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+- **[Intent fidelity](SPECS.md#metric-for-design-the-framework):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 ## Problems
 
@@ -284,7 +317,7 @@ flowchart LR
 - **[Rooted intention](SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
 - **[Lasting progress](SPECS.md#ideal-lasting-progress):** Progress over time comes from iterating on the same things. What is changed in a way that is useful the next time accumulates, and what is done only for now is done again.
 - **[Optimized human value](SPECS.md#ideal-review-by-metric):** An intent owner's most practical value may be at any part of a structure, to optimize a system's intended outcomes. An optimized structure makes it more likely for the greatest value opportunities to be at the root metric.
-- **[Scaled impact](SPECS.md#ideal-effortless-substitution):** The impact of a contribution is the sum of all that benefits from it. A contribution made once, where many depend on it, can benefit them all.
+- **[Scaled value](SPECS.md#ideal-effortless-substitution):** The value of a contribution is the sum of all that benefits from it. A contribution made once, where many depend on it, can benefit them all.
 - **[Self-sustaining progress](SPECS.md#ideal-self-evolving-structure):** Where it is clear how to improve and what the next highest priority improvement is, progress continues without further instruction.
 - **[Leveraged structure](SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
 
@@ -301,12 +334,19 @@ flowchart LR
 - Down: [implementations/python/esoi/runtime/assemble_by_name](runtime/assemble_by_name/README.md)
 - Down: [implementations/python/esoi/runtime/consumer_check](runtime/consumer_check/README.md)
 - Down: [implementations/python/esoi/runtime/implementation_selection](runtime/implementation_selection/README.md)
+- Down: [implementations/python/esoi/runtime/reuse_outputs](runtime/reuse_outputs/README.md)
+- Down: [implementations/python/esoi/standards/apply_philosophy](standards/apply_philosophy/README.md)
+- Down: [implementations/python/esoi/standards/interpret_philosophy](standards/interpret_philosophy/README.md)
+- Down: [implementations/python/esoi/standards/the_standard](standards/the_standard/README.md)
 - Down: [implementations/python/esoi/structure/intent_registry](structure/intent_registry/README.md)
 - Down: [implementations/python/esoi/structure/library_adoption](structure/library_adoption/README.md)
 - Down: [implementations/python/esoi/structure/ownership_map](structure/ownership_map/README.md)
+- Down: [implementations/python/esoi/structure/skill_distribution](structure/skill_distribution/README.md)
 - Down: [implementations/python/esoi/structure/structure_budget](structure/structure_budget/README.md)
 - Down: [implementations/python/esoi/structure/structure_check](structure/structure_check/README.md)
 - Down: [implementations/python/esoi/structure/structure_quality](structure/structure_quality/README.md)
+- Down: [implementations/python/esoi/ui/start_where_owner_is](ui/start_where_owner_is/README.md)
+- Down: [implementations/python/esoi/ui/the_steps](ui/the_steps/README.md)
 - Down: [implementations/python/esoi/understanding/approach_choice](understanding/approach_choice/README.md)
 - Down: [implementations/python/esoi/understanding/esoi_for_ai](understanding/esoi_for_ai/README.md)
 - Down: [implementations/python/esoi/understanding/local_application_index](understanding/local_application_index/README.md)
@@ -318,7 +358,6 @@ flowchart LR
 - Down: [implementations/python/esoi/understanding/spec_search](understanding/spec_search/README.md)
 - Down: [implementations/python/esoi/understanding/specification_correction](understanding/specification_correction/README.md)
 - Down: [implementations/python/esoi/understanding/specification_writing](understanding/specification_writing/README.md)
-- Down: [implementations/python/esoi/understanding/the_standard](understanding/the_standard/README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

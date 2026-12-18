@@ -12,11 +12,12 @@ from esoi.structure.interface import Structuring
 from esoi.structure.intent_registry.interface import IntentRegistering
 from esoi.structure.library_adoption.interface import LibraryAdopting
 from esoi.structure.ownership_map.interface import OwnershipMapping
+from esoi.structure.skill_distribution.interface import SkillDistributing
 from esoi.structure.structure_check.interface import StructureChecking
 from esoi.structure.structure_budget.interface import StructureBudgeting
 
 
-@implementation("esoi-structure", "structure")
+@implementation("ensure-structure", "structure")
 @dataclass
 class StructureFlow:
     """Hands the call to each part of Structure in turn and gathers what each reports; the parts are typed needs, so each one can be
@@ -27,6 +28,15 @@ class StructureFlow:
     check: Lazy[StructureChecking]
     budget: Lazy[StructureBudgeting]
     adoption: Lazy[LibraryAdopting]
+    distribution: Lazy[SkillDistributing]
+
+    def copies_of(self, project: str) -> Dict[str, Any]:
+        """The copies of the guidance a project keeps; a project that keeps none (no ``[skill]`` table) reports that and is not an error."""
+        from esoi.structure.skill_distribution.skill import SkillError
+        try:
+            return self.distribution.copies(project)
+        except SkillError as error:
+            return {"skipped": str(error)}
 
     def review(self, project: str) -> Dict[str, Any]:
         with intents.session():    # the specification folders are found once for the whole review
@@ -35,6 +45,7 @@ class StructureFlow:
                 "ownership-map": self.ownership.unowned(project),
                 "structure-budget": self.budget.describe(project),
                 "library-adoption": self.adoption.unresolved(project),
+                "skill-distribution": self.copies_of(project),
             }
             if os.environ.get("ESOI_IN_ENTRY_CHECK"):    # the entry check (rule S37) calls this flow from inside a structure check: it does not start another
                 report["structure-check"] = {"skipped": "inside an entry check"}

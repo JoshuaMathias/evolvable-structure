@@ -2,7 +2,7 @@
 
 **Purpose:** Give people who rely on a rating scale levels they can trust to guide their decisions.
 
-Breadcrumb: [Top](../../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../../README.md) > [Measurement quality](../README.md) > Rating quality
+Breadcrumb: [Top](../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../README.md) > [Measurement quality](../README.md) > Rating quality
 
 Part of [Measurement quality](../README.md)
 

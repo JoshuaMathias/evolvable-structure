@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../SPECS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Understanding](../SPECS.md#understanding)
 
 ## Problems
 
@@ -64,7 +64,7 @@
 
 ### spec-search
 
-<!-- esoi-base: name=0876747c approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=32cd6c9d inputs=7252fa77 outputs=4a681e34 effects=903ea500 usage_notes=f5f1da72 application_question=54cf16a2 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=990bacb9 selected=969b3a17 authoritative_metric_id=19500e18 delegates_to=0a1344c5 change_driver=59e094f3 milestones_sentence=e4c71760 -->
+<!-- esoi-base: name=0876747c approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=32cd6c9d inputs=7252fa77 outputs=4a681e34 effects=903ea500 usage_notes=f5f1da72 application_question=54cf16a2 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=990bacb9 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=e4c71760 -->
 
 > Chosen now: [Staged search with a confidence gate](#spec-searchlexical-vector-gated) (it is the one selected and it leads the metric, 6 of 6 cases).
 
@@ -126,11 +126,6 @@
 **Selected:** [lexical-vector-gated](#spec-searchlexical-vector-gated) (Staged search with a confidence gate)
 
 **Authoritative metric id:** [metric-spec-search](#metric-for-specification-search)
-
-**Delegates to:**
-- [word-ranking](word_ranking/SPECS.md#word-ranking) (Word ranking)
-
-**Change driver:** alignment with humans or policies
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -247,7 +242,7 @@
 **Command:** esoi run spec_search --impl gated; esoi run spec_search --impl lexical_only
 
 **Parent metric ids:**
-- [metric-adoption-effort](../../SPECS.md#metric-for-framework-application)
+- [metric-adoption-effort](../../SPECS.md#metric-for-apply-the-framework)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

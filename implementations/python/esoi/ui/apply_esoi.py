@@ -1,13 +1,15 @@
-"""The root of esoi: Apply ESOI to a Project. ``esoi.run("apply-esoi", ".")`` calls the four containers in the order the work happens, each
-through its one-line entry: Understanding, Structure, Optimization, Runtime."""
+"""The entry of ESOI User Interface: Apply the framework to a project. ``esoi.run("apply-framework", ".")`` calls the other five sub-intents in the
+order the work happens, each through its one-line entry: Standards, Understanding, Structure, Optimization, Runtime."""
 import re
 from typing import Any, Dict, List, Mapping, Optional, Protocol, Tuple, runtime_checkable
 
 from esoi.optimization.interface import Optimizing
 from esoi.runtime.assemble_by_name.lazy_need import Lazy
 from esoi.runtime.implementation_selection.declare import implementation, solution
+from esoi.standards.interface import Standards
 from esoi.structure.interface import Structuring
 from esoi.structure.intent_registry import intents
+from esoi.ui.the_steps.interface import TheSteps
 from esoi.understanding.interface import Understanding
 from esoi.runtime.interface import RuntimeServing
 
@@ -29,7 +31,7 @@ FIELD_GAP = r"[\s_'\u2019-]*(?:s)?[\s_'\u2019-]*"
 
 def guidance_text(project: str) -> str:
     """The text of the guidance the project keeps for an intent owner: every markdown file of its copy of the skill (empty without one)."""
-    from esoi.understanding.the_standard.skill_distribution.interface import skill_file
+    from esoi.structure.skill_distribution.interface import skill_file
     entry = skill_file(project, "SKILL.md")
     return "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in sorted(entry.parent.rglob("*.md"))) if entry.is_file() else ""
 
@@ -88,7 +90,7 @@ def root_structure(project: str, parts: Mapping[str, Any]) -> Dict[str, Any]:
     return {"statements": out, "form": form}
 
 
-@solution("apply-esoi", kind="evaluate", entry="review", example=".")
+@solution("apply-framework", kind="evaluate", entry="review", example=".")
 @runtime_checkable
 class ApplyingEsoi(Protocol):
     """How far a project applies ESOI: one read-only report from each container, and the four statements that make ESOI the root structure
@@ -97,21 +99,24 @@ class ApplyingEsoi(Protocol):
     def review(self, project: str) -> Dict[str, Any]: ...
 
 
-@implementation("apply-esoi", "through-the-four-containers")
-class ThroughTheFourContainers:
-    """Understanding, then Structure, then Optimization, then Runtime, each called through its entry."""
+@implementation("apply-framework", "ui")
+class EsoiUserInterface:
+    """Standards, then Understanding, then Structure, then Optimization, then Runtime, each called through its entry."""
 
-    def __init__(self, understanding: Lazy[Understanding], structure: Lazy[Structuring], optimization: Lazy[Optimizing], runtime: Lazy[RuntimeServing]):
-        self.understanding, self.structure, self.optimization, self.runtime = understanding, structure, optimization, runtime
+    def __init__(self, standards: Lazy[Standards], understanding: Lazy[Understanding], structure: Lazy[Structuring], optimization: Lazy[Optimizing],
+                 runtime: Lazy[RuntimeServing], steps: Lazy[TheSteps]):
+        self.steps = steps
+        self.standards, self.understanding, self.structure, self.optimization, self.runtime = standards, understanding, structure, optimization, runtime
 
     def review(self, project: str) -> Dict[str, Any]:
         with intents.session():    # the specification folders are found once for the whole review
-            parts = {"understanding": self.understanding.review(project), "structure": self.structure.review(project),
-                     "optimization": self.optimization.review(project), "runtime": self.runtime.review()}
+            parts = {"standards": self.standards.review(project), "understanding": self.understanding.review(project), "structure": self.structure.review(project),
+                     "optimization": self.optimization.review(project), "runtime": self.runtime.review(),
+                     "ui": {"the-steps": self.steps.describe(project)}}
             return {**parts, "root_structure": root_structure(project, parts)}
 
 
-@implementation("apply-esoi", "documents-only")
+@implementation("apply-framework", "documents-only")
 class DocumentsOnly:
     """What applying ESOI by hand needs: Understanding alone, with no checks and no measurements."""
 

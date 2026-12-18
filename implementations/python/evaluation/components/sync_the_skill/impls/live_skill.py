@@ -1,8 +1,8 @@
-"""CURRENT: the live generator and checker, ``esoi.understanding.the_standard.skill_distribution.skill`` (``build_copy``, ``sync``, ``check``, ``scan``, ``install``). Zero model calls."""
+"""CURRENT: the live generator and checker, ``esoi.structure.skill_distribution.skill`` (``build_copy``, ``sync``, ``check``, ``scan``, ``install``). Zero model calls."""
 import tempfile
 from pathlib import Path
 
-from esoi.understanding.the_standard.skill_distribution.interface import SkillError, build_copy, install, load_denylist, scan, settings_from, sync
+from esoi.structure.skill_distribution.interface import SkillError, build_copy, install, load_denylist, scan, settings_from, sync
 from esoi.structure.intent_registry.config import Config
 
 

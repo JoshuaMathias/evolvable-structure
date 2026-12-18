@@ -2,7 +2,7 @@
 
 **Purpose:** Hold each piece of knowledge in the context it was seen from, so objectivity stays relative and contextual.
 
-Breadcrumb: [Top](../../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../../README.md) > [Measurement quality](../README.md) > Contextual knowledge
+Breadcrumb: [Top](../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../README.md) > [Measurement quality](../README.md) > Contextual knowledge
 
 Part of [Measurement quality](../README.md)
 

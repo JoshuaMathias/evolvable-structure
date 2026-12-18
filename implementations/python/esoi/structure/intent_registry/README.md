@@ -2,9 +2,9 @@
 
 **Purpose:** Hold an intent's specifications as one source of truth for all who work on it.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's structure tools](../README.md) > Intent registry
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Structure Tools](../README.md) > Intent registry
 
-Part of [ESOI library's structure tools](../README.md)
+Part of [Structure Tools](../README.md)
 
 ## [Intent registry](README.md) (`intent-registry`)
 
@@ -26,7 +26,7 @@ Part of [ESOI library's structure tools](../README.md)
   - **Measured by:**
     - **[Real measurement](../../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: an intent's solutions with the two places a person starts from, what is built and the intent's entry, and the number of steps allowed. Pass rule: a solution passes when its specification is found within the steps allowed from both starts and is kept in one place only; arrangements compete on the share passed. Ensures: Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. Limits: At the offline tier it reads only what an arrangement shows, so whether a person finds a specification sooner, and whether they can tell whose words it holds, are seen only in the tiers where readers look. A specification can be reached and still be wrong.
-- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/standards/naming.md`](../../../../../esoi/standards/naming.md), [`esoi/standards/no-em-dash.md`](../../../../../esoi/standards/no-em-dash.md), [`esoi/standards/restructure-by-structure-quality.md`](../../../../../esoi/standards/restructure-by-structure-quality.md) and 106 more
+- Implemented by: [`esoi/COMPONENTS.md`](../../../../../esoi/COMPONENTS.md), [`esoi/ROOTS.md`](../../../../../esoi/ROOTS.md), [`esoi/components.csv`](../../../../../esoi/components.csv), [`esoi/esoi_template.csv`](../../../../../esoi/esoi_template.csv), [`esoi/metric-run-policy.md`](../../../../../esoi/metric-run-policy.md), [`esoi/network.md`](../../../../../esoi/network.md), [`esoi/roots.csv`](../../../../../esoi/roots.csv), [`esoi/standards/naming.md`](../../../../../esoi/standards/naming.md) and 109 more
 
 ### Top implementations of Intent registry
 
@@ -82,7 +82,7 @@ flowchart LR
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [ESOI library's structure tools](../README.md)
+- Intent: [Structure Tools](../README.md)
 - Down: [implementations/python/esoi/structure/intent_registry/specify_from_code](specify_from_code/README.md)
 - Down: [implementations/python/esoi/structure/intent_registry/template_sync](template_sync/README.md)
 - Repository: [top README](../../../../../README.md)

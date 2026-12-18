@@ -3,7 +3,7 @@ from typing import Dict, Protocol, runtime_checkable
 
 from esoi.runtime.implementation_selection.declare import implementation, solution
 from esoi.structure.intent_registry.tables import read_lines
-from esoi.understanding.the_standard.skill_distribution.interface import skill_file
+from esoi.structure.skill_distribution.interface import skill_file
 from esoi.optimization.measurement_harness.interface import count_cases
 from esoi.understanding.esoi_for_ai.esoi_behaviour_judge.interface import EsoiBehaviourJudging
 from esoi.understanding.esoi_for_ai.behaviour import aggregate as behaviour_aggregate, regex_problems, score_reply, skill_description

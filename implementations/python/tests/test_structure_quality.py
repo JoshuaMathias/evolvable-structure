@@ -136,9 +136,9 @@ def test_units_follow_the_nearest_interface_or_records_folder():
     assert project.unit_of("mod.py", set()) == "."
 
 
-def test_the_overlap_measure_is_the_one_rules_s48_and_s49_read():
+def test_the_overlap_measure_is_the_one_rule_s49_reads():
     from esoi.structure.structure_check.rules import intents
-    assert intents.content is overlap.content and intents.OVERLAP == overlap.OVERLAP
+    assert intents.mean_overlap is overlap.mean_overlap
     assert overlap.mean_overlap(["reads the specifications and reports balance", "reads the specifications and reports delivery"]) > overlap.mean_overlap(["reads the specifications", "zebra quilting"])
 
 

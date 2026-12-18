@@ -11,7 +11,7 @@ def test_each_rule_is_listed_with_its_exceptions_and_the_reasons_missing():
 
 
 def test_describe_keeps_the_counts_and_adds_the_elements(tmp_path):
-    from esoi.understanding.the_standard import scaffold
+    from esoi.standards.the_standard import scaffold
     scaffold.init(tmp_path, package="demo", say=lambda text: None)
     report = interface.WrittenWeighingRule().describe(str(tmp_path))
     assert report["rules"] == len(report["elements"]) and report["waivers"] == 0 and report["reasonless_waivers"] == 0

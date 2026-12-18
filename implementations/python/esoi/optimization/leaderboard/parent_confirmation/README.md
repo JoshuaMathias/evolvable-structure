@@ -2,7 +2,7 @@
 
 **Purpose:** Protect the whole a part serves by ensuring no implementation of the part is chosen on a gain that lowers the whole's result.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [Cascading comparison](../README.md) > Parent confirmation
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [Cascading comparison](../README.md) > Parent confirmation
 
 Part of [Cascading comparison](../README.md)
 
@@ -42,7 +42,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi/optimization/leaderboard](../README.md)
-- Intent: [ESOI library's optimization tools](../../README.md)
+- Intent: [Pragmatic Optimization](../../README.md)
 - Repository: [top README](../../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

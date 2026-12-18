@@ -2,13 +2,13 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's operation tools](../SPECS.md#runtime)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI Runtime](../SPECS.md#runtime)
 
 ## Problems
 
 ### prob-embedding-soundness-unknown
 
-<!-- esoi-base: name=fa877d48 description=355dc53f who_has_it=4f6d64d7 significance=0b391306 impediment=39993cbb constraints=33790338 workarounds=8a6f1df4 solution_ids=fa09114c ideal_ids=9baa4450 parent_problem_ids=c96d5a96 -->
+<!-- esoi-base: name=fa877d48 description=355dc53f who_has_it=4f6d64d7 significance=0b391306 impediment=39993cbb constraints=33790338 workarounds=8a6f1df4 solution_ids=91bd9ce3 ideal_ids=9baa4450 parent_problem_ids=c96d5a96 -->
 
 **Name:** Dependence unverified
 
@@ -26,6 +26,7 @@
 
 **Solution ids:**
 - [consumer-check](#consumer-check) (Dependent verification)
+- [reuse-outputs](../reuse_outputs/SPECS.md#reuse-outputs) (Reuse unchanged outputs)
 
 **Ideal ids:**
 - [ideal-sound-integration](#ideal-sound-integration) (Sound dependence)
@@ -59,13 +60,13 @@
 - [assemble-by-name](../assemble_by_name/SPECS.md#assemble-by-name) (Assembly by interface)
 
 **Parent ideal ids:**
-- [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled impact)
+- [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled value)
 
 ## Solutions
 
 ### consumer-check
 
-<!-- esoi-base: name=e8807bb0 approach=44259ccb purpose=77ef3881 description=928966e3 out_of_scope=1ee74472 measures_of_success=7d50c492 milestones=f4ae29ef knowledge=3889b6c7 tags=6206ffff parameters=12f8790f inputs=a7691089 outputs=7f3b0b7e effects=d11d06b1 usage_notes=c6cf8133 application_question=fa93eb60 problem_ids=d11d776f ideal_ids=bd4ef76c metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 delegates_to=dec5ed98 change_driver=82edf9a2 ideal_ids_limitations=73c291a0 milestones_sentence=499fe05b -->
+<!-- esoi-base: name=e8807bb0 approach=44259ccb purpose=77ef3881 description=928966e3 out_of_scope=1ee74472 measures_of_success=7d50c492 milestones=f4ae29ef knowledge=3889b6c7 tags=6206ffff parameters=12f8790f inputs=a7691089 outputs=7f3b0b7e effects=d11d06b1 usage_notes=c6cf8133 application_question=fa93eb60 problem_ids=d11d776f ideal_ids=bd4ef76c metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 ideal_ids_limitations=73c291a0 milestones_sentence=499fe05b -->
 
 > Chosen now: [Declared list, verified by command](#consumer-checkconsumer-command) (it is the one selected and the metric determines it best, 22 of 22 cases).
 
@@ -122,7 +123,7 @@
 **Ideal ids:**
 - [ideal-sound-integration](#ideal-sound-integration) (Sound dependence)
   - **Limitations:** Whether the dependent system then becomes sound is outside the measurement, which observes whether the state of its dependence is reported as it truly is; the time from an improvement to the dependent system's decision about it is not measured either.
-- [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled impact)
+- [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled value)
 
 **Metric ids:**
 - [metric-consumer-soundness](#metric-for-dependent-verification)
@@ -140,17 +141,9 @@
 - [prob-dependents-unaware-of-change](../../SPECS.md#prob-dependents-unaware-of-change) (Unseen dependencies)
 
 **Parent ideal ids:**
-- [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled impact)
+- [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled value)
 
 **Authoritative metric id:** [metric-consumer-soundness](#metric-for-dependent-verification)
-
-**Delegates to:**
-- [implementation-selection](../implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
-- [assemble-by-name](../assemble_by_name/SPECS.md#assemble-by-name) (Assembly by interface)
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-
-**Change driver:** outside systems
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -259,7 +252,7 @@
 **Command:** esoi run check_a_consumer --impl live_consumer_check
 
 **Parent metric ids:**
-- [metric-contribution-reach](../../SPECS.md#metric-for-adaptable-operation)
+- [metric-contribution-reach](../../SPECS.md#metric-for-operate-esoi)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

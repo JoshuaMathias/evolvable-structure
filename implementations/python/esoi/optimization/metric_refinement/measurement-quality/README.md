@@ -2,7 +2,7 @@
 
 **Vision statement:** All metrics reflect the likelihood that the solution measured fulfills its role to bring about the intent's ideals.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > Measurement quality
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > Measurement quality
 
 This sub-intent arises as the implementation `metric-refinement:metric-hierarchy` of its parent intent [`optimization`](../../README.md). Opportunities: A measure of one role (does this writing convey what its owner means?) could serve every intent where content plays that role, so a refinement made for one reaches the rest; a person could judge their own practice records with the same defined levels an AI uses.
 
@@ -240,7 +240,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 ## Where to go next
 
 - Sub-intent: **[Calibrated likelihood](likelihood_calibration/README.md)**: Every metric's result is a probability in the statistical sense, with its uncertainty, so results mean the same chance across metrics.
-- Parent intent: [ESOI library's optimization tools](../../README.md)
+- Parent intent: [Pragmatic Optimization](../../README.md)
 - Repository: [top README](../../../../../../README.md)
 - Specifications beside the code: [implementations/python/esoi/optimization/metric_refinement/measurement-quality/content_representation](content_representation/README.md), [implementations/python/esoi/optimization/metric_refinement/measurement-quality/contextual_knowledge](contextual_knowledge/README.md), [implementations/python/esoi/optimization/metric_refinement/measurement-quality/epistemology](epistemology/README.md), [implementations/python/esoi/optimization/metric_refinement/measurement-quality/measure_measurement_quality](measure_measurement_quality/README.md), [implementations/python/esoi/optimization/metric_refinement/measurement-quality/measure_rating](measure_rating/README.md), [implementations/python/esoi/optimization/metric_refinement/measurement-quality/measure_rating_quality](measure_rating_quality/README.md), [implementations/python/esoi/optimization/metric_refinement/measurement-quality/measurement_philosophy](measurement_philosophy/README.md), [implementations/python/esoi/optimization/metric_refinement/measurement-quality/metric_application](metric_application/README.md), [implementations/python/esoi/optimization/metric_refinement/measurement-quality/rating_scales](rating_scales/README.md), [implementations/python/esoi/optimization/metric_refinement/measurement-quality/second_reading](second_reading/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)

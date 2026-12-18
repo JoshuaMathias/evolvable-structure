@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../SPECS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Understanding](../SPECS.md#understanding)
 
 ## Problems
 
@@ -62,7 +62,7 @@
 
 ### esoi-for-ai
 
-<!-- esoi-base: name=547ac049 approach=fd52577e purpose=414333ba description=c0869e8f out_of_scope=21353b99 measures_of_success=f18baf0e milestones=ea0d9fad knowledge=c1ffb0e0 tags=ec591713 parameters=123b150b inputs=faa738a6 outputs=c1f9740e effects=92306903 usage_notes=a5dfe7aa application_question=123e25c0 problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 delegates_to=2048ae6f change_driver=59e094f3 ideal_ids_limitations=2a05bb67 milestones_sentence=e7add099 -->
+<!-- esoi-base: name=547ac049 approach=fd52577e purpose=414333ba description=c0869e8f out_of_scope=21353b99 measures_of_success=f18baf0e milestones=ea0d9fad knowledge=c1ffb0e0 tags=ec591713 parameters=123b150b inputs=faa738a6 outputs=c1f9740e effects=92306903 usage_notes=a5dfe7aa application_question=123e25c0 problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 ideal_ids_limitations=2a05bb67 milestones_sentence=e7add099 -->
 
 > Chosen now: [Standing instructions](#esoi-for-aiskill-as-standing-instructions) (it is the one selected).
 
@@ -127,11 +127,6 @@
 
 **Authoritative metric id:** [metric-esoi-behaviour-adherence](#metric-for-esoi-applied-to-ai-behaviour)
 
-**Delegates to:**
-- [esoi-behaviour-judge](esoi_behaviour_judge/SPECS.md#esoi-behaviour-judge) (ESOI behaviour judge)
-
-**Change driver:** alignment with humans or policies
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -157,7 +152,7 @@
 
 **Uses solution ids:**
 - [esoi-behaviour-judge](esoi_behaviour_judge/SPECS.md#esoi-behaviour-judge) (ESOI behaviour judge)
-- [skill-distribution](../the_standard/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
+- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -180,7 +175,7 @@
 
 **Uses solution ids:**
 - [esoi-behaviour-judge](esoi_behaviour_judge/SPECS.md#esoi-behaviour-judge) (ESOI behaviour judge)
-- [skill-distribution](../the_standard/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
+- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -256,7 +251,7 @@
 **Command:** esoi run behave_by_esoi --impl standing_instructions
 
 **Parent metric ids:**
-- [metric-intent-fidelity](../../SPECS.md#metric-for-pragmatic-understanding-intent-fidelity)
+- [metric-intent-fidelity](../../SPECS.md#metric-for-communicate-intent-intent-fidelity)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

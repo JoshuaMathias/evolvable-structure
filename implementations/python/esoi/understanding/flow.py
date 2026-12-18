@@ -6,7 +6,6 @@ from esoi.runtime.assemble_by_name.lazy_need import Lazy
 from esoi.structure.intent_registry import intents
 from esoi.runtime.implementation_selection.declare import implementation
 from esoi.understanding.interface import Understanding
-from esoi.understanding.the_standard.interface import TheStandard
 from esoi.understanding.esoi_for_ai.interface import EsoiForAi
 from esoi.understanding.readable_specs.interface import ReadableSpecs
 from esoi.understanding.specification_correction.interface import SpecificationCorrecting
@@ -16,13 +15,12 @@ from esoi.understanding.local_application_index.interface import LocalApplicatio
 from esoi.understanding.specification_writing.interface import SpecificationWriting
 
 
-@implementation("esoi-understanding", "understanding")
+@implementation("communicate-intent", "understanding")
 @dataclass
 class UnderstandingFlow:
     """Hands the call to each part of Understanding in turn and gathers what each reports; the parts are typed needs, so each one can be
     replaced without changing this flow."""
 
-    the_standard: Lazy[TheStandard]
     esoi_for_ai: Lazy[EsoiForAi]
     readable_specs: Lazy[ReadableSpecs]
     specification_correction: Lazy[SpecificationCorrecting]
@@ -34,7 +32,6 @@ class UnderstandingFlow:
     def review(self, project: str) -> Dict[str, Any]:
         with intents.session():    # the specification folders are found once for the whole review
             report: Dict[str, Any] = {
-                "the-standard": self.the_standard.describe(project),
                 "esoi-for-ai": self.esoi_for_ai.describe(project),
                 "readable-specs": self.readable_specs.page(project),
                 "specification-correction": self.specification_correction.pending(project),

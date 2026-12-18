@@ -2,13 +2,13 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../../SPECS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI User Interface](../SPECS.md#ui)
 
 ## Problems
 
 ### prob-no-order-to-follow
 
-<!-- esoi-base: name=5161d148 description=c9577597 who_has_it=56d8e985 significance=97ac054a impediment=702d4c56 constraints=0efc30a7 workarounds=1d47baea solution_ids=3def7e2c ideal_ids=c97a8476 parent_problem_ids=1749fd6d -->
+<!-- esoi-base: name=5161d148 description=c9577597 who_has_it=56d8e985 significance=97ac054a impediment=702d4c56 constraints=0efc30a7 workarounds=1d47baea solution_ids=17513b0b ideal_ids=c97a8476 parent_problem_ids=1749fd6d -->
 
 **Name:** No order to follow
 
@@ -26,12 +26,13 @@
 
 **Solution ids:**
 - [the-steps](#the-steps) (Application steps)
+- [start-where-owner-is](../start_where_owner_is/SPECS.md#start-where-owner-is) (Start where the owner is)
 
 **Ideal ids:**
 - [ideal-followable-process](#ideal-followable-process) (Evident next step)
 
 **Parent problem ids:**
-- [prob-others-cannot-adopt](../SPECS.md#prob-others-cannot-adopt) (Framework bound to its author)
+- [prob-others-cannot-adopt](../../standards/the_standard/SPECS.md#prob-others-cannot-adopt) (Framework bound to its author)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
 
@@ -56,13 +57,13 @@
 - [the-steps](#the-steps) (Application steps)
 
 **Parent ideal ids:**
-- [ideal-adoptable-structure](../../../SPECS.md#ideal-adoptable-structure) (Rooted intention)
+- [ideal-adoptable-structure](../../SPECS.md#ideal-adoptable-structure) (Rooted intention)
 
 ## Solutions
 
 ### the-steps
 
-<!-- esoi-base: name=b3ad61ea approach=c98bc988 purpose=c342a2b5 description=bb772742 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=c5a65c7d parameters=1805c804 inputs=bb3092c5 outputs=91ab4d96 effects=bcb3568c usage_notes=1fc8347a application_question=53a3aced problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e6120f8a selected=bdc9407c authoritative_metric_id=847a20fa delegates_to=bab5b2e1 change_driver=59e094f3 milestones_sentence=81ddfc06 -->
+<!-- esoi-base: name=b3ad61ea approach=c98bc988 purpose=c342a2b5 description=bb772742 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=c5a65c7d parameters=1805c804 inputs=bb3092c5 outputs=91ab4d96 effects=bcb3568c usage_notes=1fc8347a application_question=53a3aced problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e6120f8a selected=bdc9407c authoritative_metric_id=847a20fa milestones_sentence=81ddfc06 -->
 
 > Chosen now: [Complete ordered steps](#the-stepsesoi-steps) (it is the one selected).
 
@@ -122,11 +123,6 @@
 
 **Authoritative metric id:** [metric-steps-followed](#metric-for-application-steps)
 
-**Delegates to:**
-- [the-standard](../SPECS.md#the-standard) (Framework guidance)
-
-**Change driver:** alignment with humans or policies
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -163,13 +159,13 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
 ### the-steps:esoi-steps
 
-<!-- esoi-base: name=aa9b9033 description=b2c06faf advantages=c7b95f6c disadvantages=a7b59785 artifacts=d8490d02 solution_id=3def7e2c uses_solution_ids=d1dcadf0 -->
+<!-- esoi-base: name=aa9b9033 description=b2c06faf advantages=c7b95f6c disadvantages=a7b59785 artifacts=49587713 solution_id=3def7e2c uses_solution_ids=d1dcadf0 -->
 
 **Name:** Complete ordered steps
 
@@ -180,14 +176,14 @@
 **Disadvantages:** Its length asks more reading than a small task appears to deserve, so it depends on the reader sizing each step instead of skipping it. More steps mean more places where the order can fall out of step with the framework as it evolves.
 
 **Artifacts:**
-- [implementations/python/esoi/understanding/the_standard/the_steps/interface.py::EsoiSteps](interface.py)
-- [skill/evolvable-structure/steps.md](../../../../../../skill/evolvable-structure/steps.md) | the steps, as their author states them
-- [docs/how-to/apply-by-hand.md](../../../../../../docs/how-to/apply-by-hand.md) | the first pass of about an hour
+- [implementations/python/esoi/ui/the_steps/interface.py::EsoiSteps](interface.py)
+- [skill/evolvable-structure/steps.md](../../../../../skill/evolvable-structure/steps.md) | the steps, as their author states them
+- [docs/how-to/apply-by-hand.md](../../../../../docs/how-to/apply-by-hand.md) | the first pass of about an hour
 
 **Solution id:** [the-steps](#the-steps) (Application steps)
 
 **Uses solution ids:**
-- [skill-distribution](../skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
+- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
@@ -260,7 +256,7 @@
 - [measure-steps-followed](#measure-steps-followed) (Steps followed)
 
 **Parent metric ids:**
-- [metric-docs-and-templates](../SPECS.md#metric-for-framework-guidance)
+- [metric-docs-and-templates](../../standards/the_standard/SPECS.md#metric-for-framework-guidance)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

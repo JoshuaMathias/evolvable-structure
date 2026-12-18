@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../SPECS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Understanding](../SPECS.md#understanding)
 
 ## Problems
 
@@ -62,7 +62,7 @@
 
 ### readable-specs
 
-<!-- esoi-base: name=78bf1786 approach=988d0dcd purpose=9c54bf6b description=7f090174 out_of_scope=7655b95d measures_of_success=8019a33d milestones=36ce09ed knowledge=2c0c675f parameters=903ea500 inputs=c2ed4051 outputs=653d6b34 effects=84400a4e usage_notes=ed760ffd application_question=8530b0dc problem_ids=cf013b23 ideal_ids=a138da57 metric_ids=4b757344 interface_name=47582fe0 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 delegates_to=15f488ad change_driver=59e094f3 milestones_sentence=24a8342d -->
+<!-- esoi-base: name=78bf1786 approach=988d0dcd purpose=9c54bf6b description=7f090174 out_of_scope=7655b95d measures_of_success=8019a33d milestones=36ce09ed knowledge=2c0c675f parameters=903ea500 inputs=c2ed4051 outputs=653d6b34 effects=84400a4e usage_notes=ed760ffd application_question=8530b0dc problem_ids=cf013b23 ideal_ids=a138da57 metric_ids=4b757344 interface_name=47582fe0 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 milestones_sentence=24a8342d -->
 
 > Chosen now: [At a glance, full specification below](#readable-specsat_a_glance) (it is the one selected and the metric determines it best, 2 of 4 cases).
 
@@ -125,13 +125,6 @@
 **Selected:** [at_a_glance](#readable-specsat_a_glance) (At a glance, full specification below)
 
 **Authoritative metric id:** [metric-readme-glanceability](#metric-for-readable-specifications-readme-glanceability)
-
-**Delegates to:**
-- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
-- [review-tracker](../review_tracker/SPECS.md#review-tracker) (Review tracker)
-- [specification-correction](../specification_correction/SPECS.md#specification-correction) (Specification correction)
-
-**Change driver:** alignment with humans or policies
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -296,7 +289,7 @@
 **Command:** esoi run readme_at_a_glance --impl at_a_glance; esoi run readme_at_a_glance --impl full_page; esoi run readme_at_a_glance --impl links_page
 
 **Parent metric ids:**
-- [metric-intent-fidelity](../../SPECS.md#metric-for-pragmatic-understanding-intent-fidelity)
+- [metric-intent-fidelity](../../SPECS.md#metric-for-communicate-intent-intent-fidelity)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

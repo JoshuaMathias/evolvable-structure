@@ -206,7 +206,7 @@ def own_modules(package: Path) -> Tuple[str, ...]:
     """Every module of esoi that declares a solution: the root's ``apply_esoi``, each solution's ``interface.py`` beside its code, and the
     few modules that declare a solution in the file that does its work."""
     interfaces = sorted("esoi." + ".".join(p.relative_to(package).with_suffix("").parts) for p in package.rglob("interface.py"))
-    return ("esoi.apply_esoi", *interfaces, *SELF_DECLARING)
+    return ("esoi.ui.apply_esoi", *interfaces, *SELF_DECLARING)
 
 
 def own_runner() -> Runner:

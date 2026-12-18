@@ -31,8 +31,8 @@ flow step.
 
 ## When you do create one
 
-Write the justification against each sibling in its specification: its `purpose`, its `out_of_scope` (what it is not responsible for) and
-its `delegates_to` (who owns that instead). Rule S48 reads these. A project can require the owner's approval for a new
+Write the justification against each sibling in its specification: its `purpose` carries its scope relative to its siblings, and its
+`out_of_scope` says what it is not responsible for. A project can require the owner's approval for a new
 top-level solution of its hierarchy by saying so in its own instructions; there, propose it as a decision rather than adding it.
 Everywhere else, add it with that justification. Never hang a specification on an unrelated sibling to avoid creating the solution it
 needs: the sibling's alternatives then stop competing on one metric.

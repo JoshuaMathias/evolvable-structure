@@ -1,4 +1,4 @@
-"""Generate this repository's GitHub wiki from docs/: a thin wrapper over `esoi docs wiki` (the code lives in esoi/understanding/the_standard/docs.py).
+"""Generate this repository's GitHub wiki from docs/: a thin wrapper over `esoi docs wiki` (the code lives in esoi/standards/the_standard/docs.py).
 
     python scripts/docs_to_wiki.py --out <wiki checkout> [--check]
 

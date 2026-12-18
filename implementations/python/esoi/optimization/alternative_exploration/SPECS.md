@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's optimization tools](../SPECS.md#optimization)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Optimization](../SPECS.md#optimization)
 
 ## Problems
 
@@ -39,7 +39,7 @@
 
 ### alternative-exploration
 
-<!-- esoi-base: name=883439c9 approach=c61ffd3b purpose=aa0dfffc description=a2f57682 out_of_scope=e056fcd2 measures_of_success=8a960405 milestones=6616269a knowledge=1880c82d parameters=f3817021 inputs=6b4b5ac9 outputs=43a080a1 effects=54b89046 usage_notes=914c74ab application_question=daf50465 problem_ids=15ff88ec ideal_ids=161e6357 metric_ids=50d2e734 implementations=eba57543 selected=fad6827e parent_problem_ids=aae851f8 authoritative_metric_id=50d2e734 delegates_to=6cb60697 milestones_sentence=8d96f6b5 -->
+<!-- esoi-base: name=883439c9 approach=c61ffd3b purpose=aa0dfffc description=a2f57682 out_of_scope=e056fcd2 measures_of_success=8a960405 milestones=6616269a knowledge=1880c82d parameters=f3817021 inputs=6b4b5ac9 outputs=43a080a1 effects=54b89046 usage_notes=914c74ab application_question=daf50465 problem_ids=15ff88ec ideal_ids=161e6357 metric_ids=50d2e734 implementations=eba57543 selected=fad6827e parent_problem_ids=aae851f8 authoritative_metric_id=50d2e734 milestones_sentence=8d96f6b5 -->
 
 > Chosen now: [Perspectives taken in turn](#alternative-explorationperspectives-in-turn) (it is the one selected).
 
@@ -100,13 +100,9 @@
 
 **Authoritative metric id:** [metric-exploration-yield](#metric-for-alternative-exploration)
 
-**Delegates to:**
-- [leaderboard](../leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-- [public-evidence](../when_metrics_are_run/public_evidence/SPECS.md#public-evidence) (Public evidence)
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Interface name, Parent ideal ids, Governs metric ids, Change driver.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Interface name, Parent ideal ids, Governs metric ids.
 
 ### measure-exploration-yield
 
@@ -140,7 +136,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -227,7 +223,7 @@
 - [measure-exploration-yield](#measure-exploration-yield) (Exploration yield)
 
 **Parent metric ids:**
-- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-pragmatic-optimization)
+- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
 - [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

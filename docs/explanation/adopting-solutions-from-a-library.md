@@ -17,7 +17,7 @@ An adopted solution is a solution of the application in every way except its wor
 arm, a metric, a port in `interface_name`, a component, a waiver, a tracker row or another arm's `uses_solution_ids` may name it, and the
 run-time selection, the lock file and `esoi run --stale` treat it like any solution. Only what the library already says (description,
 purpose, approach, scope, milestones, problems, ideals and role) is inherited, so the rules that read those words (the template fields,
-problems and ideals of S26 and S20, S46, S48) do not apply to an adopted row.
+problems and ideals of S26 and S20, S46) do not apply to an adopted row.
 
 This is [override only what differs](override-only-what-differs.md) applied to specifications, with [a metric building on its
 foundation](a-metric-builds-on-its-foundation.md) as the way the two measure together and [dependence by name](cross-dependency-by-name.md)

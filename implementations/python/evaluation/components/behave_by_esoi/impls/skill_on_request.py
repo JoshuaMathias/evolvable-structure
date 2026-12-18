@@ -4,7 +4,7 @@ grades the reply. Two to three model calls per case, which costs money: run only
 (structure/metric-run-policy.md). It measures the loading decision as well as the instructions."""
 from shared_fixtures.interface import model_arms
 from esoi.understanding.esoi_for_ai.interface import skill_description
-from esoi.understanding.the_standard.skill_distribution.interface import BUNDLED, skill_SKILL_FILE
+from esoi.structure.skill_distribution.interface import BUNDLED, skill_SKILL_FILE
 
 PAID = True
 SKILL_PATH = BUNDLED / "evolvable-structure" / skill_SKILL_FILE

@@ -2,9 +2,9 @@
 
 **Purpose:** Ensure AI acts by ESOI's principles in its own work.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > ESOI applied to AI behaviour
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../README.md) > ESOI applied to AI behaviour
 
-Part of [ESOI library's understanding tools](../README.md)
+Part of [Pragmatic Understanding](../README.md)
 
 ## [ESOI applied to AI behaviour](README.md) (`esoi-for-ai`)
 
@@ -15,7 +15,7 @@ Part of [ESOI library's understanding tools](../README.md)
 **Out of scope:** The general ability of an AI; only whether it acts by the principles. It's also not the judgement of one piece of work, only of how an AI behaves across situations.
 
 - **Entry call:** `esoi.run("esoi-for-ai", '.')`
-- **Selected implementation:** **[Standing instructions](SPECS.md#esoi-for-aiskill-as-standing-instructions):** The principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them. **Uses:** [ESOI behaviour judge](esoi_behaviour_judge/README.md), [Guidance distribution](../the_standard/skill_distribution/README.md).
+- **Selected implementation:** **[Standing instructions](SPECS.md#esoi-for-aiskill-as-standing-instructions):** The principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them. **Uses:** [ESOI behaviour judge](esoi_behaviour_judge/README.md), [Guidance distribution](../../structure/skill_distribution/README.md).
 - **Metric:** **[Real measurement](SPECS.md#metric-for-esoi-applied-to-ai-behaviour):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** No formula is written yet
   - **Measured by:**
@@ -54,8 +54,8 @@ flowchart LR
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Standing instructions](SPECS.md#esoi-for-aiskill-as-standing-instructions)** | `esoi-for-ai:skill-as-standing-instructions` | The principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them. | [`interface.py`](interface.py) | selected | [ESOI behaviour judge](esoi_behaviour_judge/README.md), [Guidance distribution](../the_standard/skill_distribution/README.md) |
-| **[Principles on request](SPECS.md#esoi-for-aiskill-on-request)** | `esoi-for-ai:skill-on-request` | The AI sees only a short description of the principles and reads them in full when it judges that a task concerns design, reuse or how it should behave. | [`skill_on_request.py`](../../../evaluation/components/behave_by_esoi/impls/skill_on_request.py) |  | [ESOI behaviour judge](esoi_behaviour_judge/README.md), [Guidance distribution](../the_standard/skill_distribution/README.md) |
+| **[Standing instructions](SPECS.md#esoi-for-aiskill-as-standing-instructions)** | `esoi-for-ai:skill-as-standing-instructions` | The principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them. | [`interface.py`](interface.py) | selected | [ESOI behaviour judge](esoi_behaviour_judge/README.md), [Guidance distribution](../../structure/skill_distribution/README.md) |
+| **[Principles on request](SPECS.md#esoi-for-aiskill-on-request)** | `esoi-for-ai:skill-on-request` | The AI sees only a short description of the principles and reads them in full when it judges that a task concerns design, reuse or how it should behave. | [`skill_on_request.py`](../../../evaluation/components/behave_by_esoi/impls/skill_on_request.py) |  | [ESOI behaviour judge](esoi_behaviour_judge/README.md), [Guidance distribution](../../structure/skill_distribution/README.md) |
 | **[Principles held by reviewers](SPECS.md#esoi-for-aiperspective-review)** | `esoi-for-ai:perspective-review` | The principles are given to reviewers and not to the AI that drafts: its work is read from several named perspectives, each holding the principles with a different concern, and revised by what they find. | no code yet |  | none |
 
 ## Metrics
@@ -73,7 +73,7 @@ flowchart LR
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [ESOI library's understanding tools](../README.md)
+- Intent: [Pragmatic Understanding](../README.md)
 - Down: [implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge](esoi_behaviour_judge/README.md)
 - Repository: [top README](../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)

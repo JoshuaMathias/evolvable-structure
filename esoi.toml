@@ -156,6 +156,6 @@ output = 0.50
 # The worked examples the field-examples page quotes: specs their author went through field by field (docs/reference/field-examples.md).
 [examples]
 page = "docs/reference/field-examples.md"
-records = ["esoi", "prob-best-alternative-unknown", "ideal-review-by-metric", "esoi-optimization", "optimization", "metric-intent-owner-value-efficiency", "metric-specification-quality"]
+records = ["esoi", "prob-best-alternative-unknown", "ideal-review-by-metric", "optimize-intent", "optimization", "metric-intent-owner-value-efficiency", "metric-specification-quality"]
 # Where the owner's before and after pairs are kept (esoi specs corrections), beside the specification-writing specs they teach.
 corrections = "implementations/python/esoi/understanding/specification_writing/corrections.csv"

@@ -5,7 +5,7 @@ builder and measured, and it lost (3 of 63 against 43 of 63). The loss is held o
 solution's own row, so a pass that reads the solution alone cannot see it.
 
 ``write_repo(dest)`` writes the repository and returns its root: a top intent with one solution (Recall), a sub-intent that implements
-it with two children (Card Builder, which delegates to Card Store), a results log, and a findings file declared in
+it with two children (Card Builder, which depends on Card Store), a results log, and a findings file declared in
 ``[[consider.records]]``.
 """
 from __future__ import annotations
@@ -30,7 +30,7 @@ scale = "construct: whether the candidate should be adopted for the solution, al
 
 INTENT = ["intent_id", "name", "vision_statement", "implements", "opportunities", "solution_coherence", "solution_diagram"]
 SOLUTION = ["solution_id", "name", "description", "purpose", "approach", "out_of_scope", "milestones", "knowledge", "inputs", "outputs",
-            "problem_ids", "ideal_ids", "metric_ids", "implementations", "selected", "delegates_to"]
+            "problem_ids", "ideal_ids", "metric_ids", "implementations", "selected"]
 IMPLEMENTATION = ["implementation_id", "solution_id", "artifacts", "name", "description", "advantages", "disadvantages", "uses_solution_ids"]
 METRIC = ["metric_id", "name", "purpose", "record", "cascading_conditionals", "solution_ids", "command"]
 PROBLEM = ["problem_id", "name", "description", "significance", "solution_ids", "ideal_ids"]
@@ -85,12 +85,12 @@ FILES = {
         {"solution_id": "card-builder", "name": "Card Builder", "purpose": "Propose the cards a folder of files needs.",
          "approach": "Group files that belong together and describe each group.",
          "inputs": "A folder.", "outputs": "Cards.", "problem_ids": "prob-no-cards", "ideal_ids": "ideal-cards", "metric_ids": "metric-card-builder",
-         "implementations": "import_cards;graph_groups", "selected": "import_cards", "delegates_to": "card-store"},
+         "implementations": "import_cards;graph_groups", "selected": "import_cards"},
         {"solution_id": "card-store", "name": "Card Store", "purpose": "Keep cards and find them again.", "approach": "Store cards by id.",
          "inputs": "A card.", "outputs": "The card's id.", "implementations": "local_store", "selected": "local_store"}]),
     "esoi/recall_parts/implementations.csv": table(IMPLEMENTATION, [
         {"implementation_id": "card-builder:import_cards", "solution_id": "card-builder", "name": "Import cards",
-         "description": "Files that import each other are one card."},
+         "description": "Files that import each other are one card.", "uses_solution_ids": "card-store"},
         {"implementation_id": "card-builder:graph_groups", "solution_id": "card-builder", "name": "Graph groups",
          "description": "An outside graph tool's communities of files, one card each."},
         {"implementation_id": "card-store:local_store", "solution_id": "card-store", "name": "Local store", "description": "A file per card."}]),

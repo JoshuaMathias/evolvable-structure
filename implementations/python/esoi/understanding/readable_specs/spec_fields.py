@@ -35,7 +35,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry.tables import SEP
 
-LIST_COLUMNS = {"implementations", "delegates_to"}   # ``;`` lists whose name does not end ``_ids``
+LIST_COLUMNS = {"implementations"}   # ``;`` lists whose name does not end ``_ids``
 SINGLE_LINK_COLUMNS = {"selected", "sub_intent", "implements", "authoritative_metric_id", "solution_id"}
 NUMBERED_COLUMNS = {"milestones"}
 STAGED_COLUMNS = {"cascading_conditionals"}

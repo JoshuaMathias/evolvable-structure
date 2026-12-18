@@ -127,8 +127,8 @@ PUBLIC: Dict[str, Tuple[str, str]] = {
     "render_line": ("esoi.optimization.keep_metric_record.metric_results", "render_line"),
     "run_entry": ("esoi.runtime.assemble_by_name.entry", "run"),
     "served_by_solution": ("esoi.understanding.spec_search.spec_search", "served_by_solution"),
-    "skill_dir": ("esoi.understanding.the_standard.skill_distribution.skill", "skill_dir"),
-    "skill_text": ("esoi.understanding.the_standard.skill_distribution.skill", "skill_text"),
+    "skill_dir": ("esoi.structure.skill_distribution.skill", "skill_dir"),
+    "skill_text": ("esoi.structure.skill_distribution.skill", "skill_text"),
     "split_ids": ("esoi.structure.intent_registry.tables", "ids"),
     "stratified_sample": ("esoi.optimization.measurement_harness.case_loading", "stratified_sample"),
     "tables_of": ("esoi.structure.intent_registry.specs", "tables_of"),
@@ -225,7 +225,7 @@ NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
         "esoi.runtime.assemble_by_name.environment_needs.report": ('describe',),
     },
     "scaffold": {
-        "esoi.understanding.the_standard.scaffold": ('init',),
+        "esoi.standards.the_standard.scaffold": ('init',),
     },
     "selection": {
         "esoi.runtime.implementation_selection.declare": ('override', 'register', 'resolve'),

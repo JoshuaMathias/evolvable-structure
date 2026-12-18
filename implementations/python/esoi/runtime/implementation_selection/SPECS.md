@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's operation tools](../SPECS.md#runtime)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI Runtime](../SPECS.md#runtime)
 
 ## Problems
 
@@ -36,7 +36,7 @@
 
 ### implementation-selection
 
-<!-- esoi-base: name=c206ae29 approach=a1d9761a purpose=93bd9a69 description=853d1fec out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=576cfd87 knowledge=d562a1b3 tags=51a91ab8 parameters=c3856e56 inputs=088942ea outputs=7fcf888b effects=88c123fa usage_notes=ae0a011f application_question=de8a864b problem_ids=02919e31 ideal_ids=610210ab metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 delegates_to=d5f90c94 change_driver=82edf9a2 ideal_ids_limitations=0cc8048c milestones_sentence=1e879837 -->
+<!-- esoi-base: name=c206ae29 approach=a1d9761a purpose=93bd9a69 description=853d1fec out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=576cfd87 knowledge=d562a1b3 tags=51a91ab8 parameters=c3856e56 inputs=088942ea outputs=7fcf888b effects=88c123fa usage_notes=ae0a011f application_question=de8a864b problem_ids=02919e31 ideal_ids=610210ab metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 ideal_ids_limitations=0cc8048c milestones_sentence=1e879837 -->
 
 > Chosen now: [Declarations in code](#implementation-selectiondeclarations) (it is the one selected and it leads the metric, 32 of 32 cases).
 
@@ -93,7 +93,7 @@
 - [prob-swappable-needs-ceremony](../SPECS.md#prob-swappable-needs-ceremony) (Replaceability mistimed)
 
 **Ideal ids:**
-- [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled impact)
+- [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled value)
   - **Limitations:** How many depend on a solution and how much each gains are outside the measurement, which observes whether each use is served as decided; the effort of making a part replaceable is not yet measured and stands as a milestone.
 - [ideal-metric-chosen-defaults](../../optimization/SPECS.md#ideal-metric-chosen-defaults) (Humble selection)
   - **Limitations:** Whether the default was in fact chosen by a metric is outside the measurement, which begins once a default is decided.
@@ -116,15 +116,9 @@
 - [prob-switching-means-editing-code](../../SPECS.md#prob-switching-means-editing-code) (Contributions stay local)
 
 **Parent ideal ids:**
-- [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled impact)
+- [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled value)
 
 **Authoritative metric id:** [metric-resolution-correctness](#metric-for-contextual-selection)
-
-**Delegates to:**
-- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-- [promote-the-winner](../../optimization/promote_the_winner/SPECS.md#promote-the-winner) (Automatic promotion)
-
-**Change driver:** outside systems
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -249,7 +243,7 @@
 **Command:** esoi run select_an_implementation --impl live_selector
 
 **Parent metric ids:**
-- [metric-contribution-reach](../../SPECS.md#metric-for-adaptable-operation)
+- [metric-contribution-reach](../../SPECS.md#metric-for-operate-esoi)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)

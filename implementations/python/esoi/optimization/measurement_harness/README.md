@@ -1,8 +1,8 @@
 # measurement_harness
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > measurement_harness
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > measurement_harness
 
-Part of [ESOI library's optimization tools](../README.md)
+Part of [Pragmatic Optimization](../README.md)
 
 ## [Real measurement](README.md) (`measurement-harness`)
 
@@ -97,7 +97,7 @@ flowchart LR
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [ESOI library's optimization tools](../README.md)
+- Intent: [Pragmatic Optimization](../README.md)
 - Down: [implementations/python/esoi/optimization/measurement_harness/discriminating_cases](discriminating_cases/README.md)
 - Down: [implementations/python/esoi/optimization/measurement_harness/labelled_answer_check](labelled_answer_check/README.md)
 - Down: [implementations/python/esoi/optimization/measurement_harness/pairwise_preference](pairwise_preference/README.md)

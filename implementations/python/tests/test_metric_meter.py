@@ -1,7 +1,7 @@
 """The meters that read a metric's value, and the budget a reading keeps.
 
 The meters give a slice's metric a number from the program's own side: a recorded row while it is current, or an offline arm run
-now, and never an arm that could spend money. A throwaway repository written by ``esoi.understanding.the_standard.scaffold.init`` stands in for a real
+now, and never an arm that could spend money. A throwaway repository written by ``esoi.standards.the_standard.scaffold.init`` stands in for a real
 one. Offline: no model, no network.
 """
 import os
@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from esoi.understanding.the_standard import scaffold
+from esoi.standards.the_standard import scaffold
 from esoi.optimization.keep_metric_record.metric_meter import (
     AFTER,
     BEFORE,

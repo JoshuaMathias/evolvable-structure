@@ -16,7 +16,7 @@ from esoi.understanding.esoi_for_ai.esoi_behaviour_judge import behaviour_judge
 from esoi.optimization.measurement_harness.resource_metering import call_meter
 from esoi.optimization.measurement_harness import case_loading
 from esoi.optimization.when_metrics_are_run import paid_gating
-from esoi.understanding.the_standard.skill_distribution import skill
+from esoi.structure.skill_distribution import skill
 from esoi.structure.intent_registry.config import Config
 
 CONFIG = Config(root=ROOT, package="esoi", evaluation_dir="evaluation/components")

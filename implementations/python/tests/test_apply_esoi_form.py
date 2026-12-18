@@ -1,11 +1,11 @@
-"""The four statements of the root structure that ``apply-esoi``'s review reports, and the form check (tier 2 of Application effort) that
+"""The four statements of the root structure that ``apply-framework``'s review reports, and the form check (tier 2 of Application effort) that
 the guidance covers every template field and each statement."""
 from types import SimpleNamespace
 
 import pytest
 
-from esoi import apply_esoi
-from esoi.understanding.the_standard import scaffold
+from esoi.ui import apply_esoi
+from esoi.standards.the_standard import scaffold
 
 
 @pytest.fixture()

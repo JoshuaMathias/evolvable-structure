@@ -2,13 +2,13 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../SPECS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI Standards](../SPECS.md#standards)
 
 ## Problems
 
 ### prob-others-cannot-adopt
 
-<!-- esoi-base: name=3de9ae05 description=dee1fb2d who_has_it=15326c25 significance=ecd66c8d impediment=ab9625c3 constraints=5ee0ebea workarounds=20fee076 solution_ids=bab5b2e1 ideal_ids=82e33341 parent_problem_ids=db1e4c34 -->
+<!-- esoi-base: name=3de9ae05 description=dee1fb2d who_has_it=15326c25 significance=ecd66c8d impediment=ab9625c3 constraints=5ee0ebea workarounds=20fee076 solution_ids=4b676825 ideal_ids=82e33341 parent_problem_ids=db1e4c34 -->
 
 **Name:** Framework bound to its author
 
@@ -26,6 +26,8 @@
 
 **Solution ids:**
 - [the-standard](#the-standard) (Framework guidance)
+- [apply-philosophy](../apply_philosophy/SPECS.md#apply-philosophy) (Apply philosophy)
+- [interpret-philosophy](../interpret_philosophy/SPECS.md#interpret-philosophy) (Interpret philosophy)
 
 **Ideal ids:**
 - [ideal-adoptable-structure](../../SPECS.md#ideal-adoptable-structure) (Rooted intention)
@@ -39,7 +41,7 @@
 
 ### the-standard
 
-<!-- esoi-base: name=0e706d88 approach=77bf960c purpose=25b10d76 description=9a99cd99 out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=3a15878d inputs=7d209e24 outputs=375f51ab effects=4c5804bb usage_notes=e5bad964 application_question=6cb80fac problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b delegates_to=b3b286ae change_driver=59e094f3 ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=d3a7055f -->
+<!-- esoi-base: name=0e706d88 approach=77bf960c purpose=25b10d76 description=9a99cd99 out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=3a15878d inputs=7d209e24 outputs=375f51ab effects=4c5804bb usage_notes=e5bad964 application_question=6cb80fac problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=d3a7055f -->
 
 > Chosen now: [Documentation by reader need](#the-standarddocumentation-folder) (it is the one selected).
 
@@ -93,7 +95,7 @@
 
 **Metric ids:**
 - [metric-docs-and-templates](#metric-for-framework-guidance)
-- [metric-adoption-effort](../../SPECS.md#metric-for-framework-application)
+- [metric-adoption-effort](../../SPECS.md#metric-for-apply-the-framework)
   - **Limitations:** It measures the whole path of establishing ESOI as the root structure of an intent, of which guidance is one part, so it can't compare forms of guidance alone.
 
 **Interface name:** TheStandard
@@ -107,12 +109,6 @@
 **Selected:** [documentation-folder](#the-standarddocumentation-folder) (Documentation by reader need)
 
 **Authoritative metric id:** [metric-docs-and-templates](#metric-for-framework-guidance)
-
-**Delegates to:**
-- [structure-check](../../structure/structure_check/SPECS.md#structure-check) (Structure check)
-- [esoi-for-ai](../esoi_for_ai/SPECS.md#esoi-for-ai) (ESOI applied to AI behaviour)
-
-**Change driver:** alignment with humans or policies
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -150,13 +146,13 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
 ### the-standard:standard-document
 
-<!-- esoi-base: name=58573e48 description=78f6504e advantages=39a69c7b disadvantages=e4c09f79 artifacts=d007d61c solution_id=bab5b2e1 -->
+<!-- esoi-base: name=58573e48 description=78f6504e advantages=39a69c7b disadvantages=e4c09f79 artifacts=cb4395ea solution_id=bab5b2e1 -->
 
 **Name:** Single reference document
 
@@ -167,7 +163,7 @@
 **Disadvantages:** One document serves every reader the same, so a reader with one question reads past everything else, and it lengthens as ESOI grows. It holds what ESOI is, and leaves the order of the work and the reasons behind it for the reader to infer.
 
 **Artifacts:**
-- [implementations/python/esoi/understanding/the_standard/interface.py::StandardDocument](interface.py)
+- [implementations/python/esoi/standards/the_standard/interface.py::StandardDocument](interface.py)
 - [docs/reference/templates/repository-standard.md](../../../../../docs/reference/templates/repository-standard.md) | the document
 
 **Solution id:** [the-standard](#the-standard) (Framework guidance)
@@ -176,7 +172,7 @@
 
 ### the-standard:documentation-folder
 
-<!-- esoi-base: name=fae8f171 description=8aa3263f advantages=a314e4ea disadvantages=7bf23774 artifacts=51b48cfe solution_id=bab5b2e1 uses_solution_ids=1a47eac7 -->
+<!-- esoi-base: name=fae8f171 description=8aa3263f advantages=a314e4ea disadvantages=7bf23774 artifacts=3d002f05 solution_id=bab5b2e1 uses_solution_ids=1a47eac7 -->
 
 **Name:** Documentation by reader need
 
@@ -187,7 +183,7 @@
 **Disadvantages:** A newcomer has to choose where to begin and can't tell when they have read enough. Pages written by hand restate the author's ideas, and can drift from the author's words unless each is reviewed when those words change.
 
 **Artifacts:**
-- [implementations/python/esoi/understanding/the_standard/interface.py::DocumentationFolder](interface.py)
+- [implementations/python/esoi/standards/the_standard/interface.py::DocumentationFolder](interface.py)
 - [docs/](../../../../../docs) | the pages, in their four kinds
 - [docs/reference/templates/](../../../../../docs/reference/templates) | the reference generated from the author's words
 - $ esoi init | writes a small worked example into a new project as a starting point
@@ -197,8 +193,8 @@
 **Solution id:** [the-standard](#the-standard) (Framework guidance)
 
 **Uses solution ids:**
-- [the-steps](the_steps/SPECS.md#the-steps) (Application steps)
-- [skill-distribution](skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
+- [the-steps](../../ui/the_steps/SPECS.md#the-steps) (Application steps)
+- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
@@ -289,7 +285,7 @@
 **Command:** none
 
 **Parent metric ids:**
-- [metric-adoption-effort](../../SPECS.md#metric-for-framework-application)
+- [metric-adoption-effort](../../SPECS.md#metric-for-apply-the-framework)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

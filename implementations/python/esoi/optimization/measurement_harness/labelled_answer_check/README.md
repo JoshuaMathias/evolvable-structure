@@ -2,7 +2,7 @@
 
 **Purpose:** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [measurement_harness](../README.md) > Labelled-answer check
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [measurement_harness](../README.md) > Labelled-answer check
 
 Part of [measurement_harness](../README.md)
 
@@ -41,7 +41,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi/optimization/measurement_harness](../README.md)
-- Intent: [ESOI library's optimization tools](../../README.md)
+- Intent: [Pragmatic Optimization](../../README.md)
 - Repository: [top README](../../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

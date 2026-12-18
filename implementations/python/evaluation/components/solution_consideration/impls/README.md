@@ -1,6 +1,6 @@
 # Arms in impls
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understanding tools](../../../../esoi/understanding/README.md) > Arms in impls
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Understanding](../../../../esoi/understanding/README.md) > Arms in impls
 
 | Implementation | Handle | Code | Selected |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's understand
 
 ## Where to go next
 
-- Owning intent: [ESOI library's understanding tools](../../../../esoi/understanding/solution_consideration/README.md)
+- Owning intent: [Pragmatic Understanding](../../../../esoi/understanding/solution_consideration/README.md)
 - Repository: [top README](../../../../../../README.md)
 
 *Generated from the specifications of the intents that own these arms by `esoi readmes`. Edit those specifications, not this page.*

@@ -11,11 +11,11 @@ from esoi import __version__
 from esoi import __main__ as cli
 from esoi.structure.structure_check import check
 from esoi.structure.intent_registry import config
-from esoi.understanding.the_standard.skill_distribution import skill
+from esoi.structure.skill_distribution import skill
 from esoi.structure.intent_registry.template_sync import templates, versioning
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.structure_check.rules import version_rules
-from esoi.understanding.the_standard import scaffold
+from esoi.standards.the_standard import scaffold
 from test_skill import TABLE
 from test_templates import SKILL, make
 
@@ -264,7 +264,7 @@ def test_s34_offers_the_field_migration_when_old_columns_are_present(repo, monke
 
 
 def test_the_scaffold_records_the_current_template_version(tmp_path):
-    from esoi.understanding.the_standard import scaffold
+    from esoi.standards.the_standard import scaffold
     scaffold.init(tmp_path, "versioned_demo", say=lambda text: None)
     cfg = config.load(tmp_path)
     assert versioning.recorded_version(cfg) == (versioning.template_version(versioning.bundled_stamp()), "")

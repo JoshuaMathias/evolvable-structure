@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's structure tools](../SPECS.md#structure)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Structure Tools](../SPECS.md#structure)
 
 ## Problems
 
@@ -63,7 +63,7 @@
 
 ### library-adoption
 
-<!-- esoi-base: name=ca9d4648 approach=16cb4933 purpose=867b48e6 description=c09a4d1d out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=792aa928 tags=6206ffff parameters=40d47df6 inputs=619acb0d outputs=2d00524e effects=872c6502 application_question=fe9eb228 problem_ids=0bc6552b ideal_ids=b86f12a5 metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd delegates_to=f960ca1b change_driver=7b9ae9d4 milestones_sentence=784ad0a0 -->
+<!-- esoi-base: name=ca9d4648 approach=16cb4933 purpose=867b48e6 description=c09a4d1d out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=792aa928 tags=6206ffff parameters=40d47df6 inputs=619acb0d outputs=2d00524e effects=872c6502 application_question=fe9eb228 problem_ids=0bc6552b ideal_ids=b86f12a5 metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd milestones_sentence=784ad0a0 -->
 
 > Chosen now: [Reference kept on the specification](#library-adoptionreference-column) (it is the one selected).
 
@@ -126,14 +126,6 @@
 **Selected:** [reference-column](#library-adoptionreference-column) (Reference kept on the specification)
 
 **Authoritative metric id:** [metric-adoption-clarity](#metric-for-solution-adoption)
-
-**Delegates to:**
-- [intent-registry](../intent_registry/SPECS.md#intent-registry) (Intent registry)
-- [structure-check](../structure_check/SPECS.md#structure-check) (Structure check)
-- [readable-specs](../../understanding/readable_specs/SPECS.md#readable-specs) (Readable specifications)
-- [consumer-check](../../runtime/consumer_check/SPECS.md#consumer-check) (Dependent verification)
-
-**Change driver:** the way people write their specifications
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -219,7 +211,7 @@
   - **Answer:** Each intent's solutions labelled by the intent owner as adopted, specialised or its own, with the names a reader may give for each, and any solution restated from a source marked; fixed before any reader answers, and no implementation learns from them. Ensures: Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source. Limits: Whether two solutions are truly the same is the intent owner's judgement, so a restatement in different words, made without a reference, is not seen. The sample intents cover the kinds of reference foreseen, not what real intents will invent. It does not see whether the library's solution suits the intent that adopts it.
 
 **Parent metric ids:**
-- [metric-evolvability](../../SPECS.md#metric-for-evolvable-structure)
+- [metric-evolvability](../../SPECS.md#metric-for-ensure-structure)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

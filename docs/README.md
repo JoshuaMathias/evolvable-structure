@@ -116,7 +116,7 @@ Facts to look up.
 - [Requirements: every kind, its fields, and the commands](reference/requirements.md): includes `esoi install`.
 - [The skill text API](reference/skill-text.md): `esoi.skill_text` and `esoi.skill_dir`, the packaged skill read from Python.
 - [The lock: file, API, command line and exit codes](reference/lock.md): `esoi lock`, `esoi.runtime.implementation_selection.lock`, the status plan.
-- [Scope the role of a solution](how-to/scope-the-role-of-a-solution.md): purpose, exclusions and who owns them, delegation, the change driver of a container; rules S48 and S49.
+- [Scope the role of a solution](how-to/scope-the-role-of-a-solution.md): purpose, exclusions and what a solution uses; rule S49.
 - [A solution holds alternatives of one job](explanation/a-solution-holds-alternatives-of-one-job.md): read the implementation list for purpose and specificity; split by purpose.
 - [Start from the flow](how-to/start-from-the-flow.md): write the flow the coherence paragraph describes, in the medium of the implementation, then what it reaches; rule S50.
 - [Names and ids](reference/names-and-ids.md): the name leads every generated output, the id is the handle; rule S46.
@@ -131,6 +131,7 @@ Facts to look up.
 - [Field examples](reference/field-examples.md): for each field of a problem, an ideal and a solution, the template's prompt and the author's confirmed example, quoted from the specifications.
 - [Milestones and tasks](reference/milestones-and-tasks.md): the structured milestones of a solution, `esoi next`, `esoi milestones migrate`, the milestone id a task in another system carries, the check S66.
 - [Remote sync](reference/remote-sync.md): `esoi remote`, the `[remote]` table, the adapter contract, the state file and the merge rules.
+- [The roots page](reference/roots-page.md): `esoi/ROOTS.md`, what a root is, the `roots.csv` that names each type's creating and applying root, and the gaps it shows.
 - [The README of an intent folder](reference/intent-readme.md): the layout every generated page follows, and how it is measured.
 - [Docs commands](reference/docs-commands.md): `esoi docs check` and `esoi docs wiki`.
 - [Consideration commands](reference/consider-commands.md): `esoi consider` and its options.

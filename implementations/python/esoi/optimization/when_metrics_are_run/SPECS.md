@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's optimization tools](../SPECS.md#optimization)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Optimization](../SPECS.md#optimization)
 
 ## Problems
 
@@ -66,7 +66,7 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=a84a5bd7 approach=ff9507e4 purpose=2416773e description=fbf05e92 out_of_scope=65b31619 measures_of_success=47ad37f1 milestones=136d3202 limitations=3eb31c37 knowledge=06867d9e tags=5c7bc81a parameters=9469727c inputs=823a55d4 outputs=2663314d effects=59095d96 usage_notes=1a250314 application_question=bace939b problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=82ada4a0 authoritative_metric_id=67538bb8 delegates_to=a247d845 change_driver=fdf9ba08 milestones_sentence=28a9c3b4 -->
+<!-- esoi-base: name=a84a5bd7 approach=ff9507e4 purpose=2416773e description=fbf05e92 out_of_scope=65b31619 measures_of_success=47ad37f1 milestones=136d3202 limitations=3eb31c37 knowledge=06867d9e tags=5c7bc81a parameters=9469727c inputs=823a55d4 outputs=2663314d effects=59095d96 usage_notes=1a250314 application_question=bace939b problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=82ada4a0 authoritative_metric_id=67538bb8 milestones_sentence=28a9c3b4 -->
 
 > Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
 
@@ -160,7 +160,7 @@
 - [metric-review-coverage](../../understanding/review_tracker/SPECS.md#metric-for-review-tracker)
 - [metric-consumer-soundness](../../runtime/consumer_check/SPECS.md#metric-for-dependent-verification)
 - [metric-decisions-backed-by-current-results](#metric-for-measurement-policy)
-- [metric-skill-copy-agreement](../../understanding/the_standard/skill_distribution/SPECS.md#metric-for-guidance-distribution)
+- [metric-skill-copy-agreement](../../structure/skill_distribution/SPECS.md#metric-for-guidance-distribution)
 - [metric-spec-completeness](../../structure/intent_registry/SPECS.md#metric-for-intent-registry-spec-completeness)
 - [metric-resolution-correctness](../../runtime/implementation_selection/SPECS.md#metric-for-contextual-selection)
 - [metric-declaration-sync](../../structure/intent_registry/specify_from_code/SPECS.md#metric-for-fact-derivation)
@@ -188,12 +188,6 @@
 - [metric-measurement-philosophy](../metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#metric-for-measurement-philosophy)
 
 **Authoritative metric id:** [metric-decisions-backed-by-current-results](#metric-for-measurement-policy)
-
-**Delegates to:**
-- [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [leaderboard](../leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-
-**Change driver:** ML task accuracy
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -298,7 +292,7 @@
 **Command:** esoi run know_stale_results --impl live_checker
 
 **Parent metric ids:**
-- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-pragmatic-optimization)
+- [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
 - [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)

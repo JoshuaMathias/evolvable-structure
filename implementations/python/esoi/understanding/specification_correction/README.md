@@ -2,9 +2,9 @@
 
 **Purpose:** Let an intent owner correct a specification at the moment and place they notice a fault.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's understanding tools](../README.md) > Specification correction
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../README.md) > Specification correction
 
-Part of [ESOI library's understanding tools](../README.md)
+Part of [Pragmatic Understanding](../README.md)
 
 ## [Specification correction](README.md) (`specification-correction`)
 
@@ -51,7 +51,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [ESOI library's understanding tools](../README.md)
+- Intent: [Pragmatic Understanding](../README.md)
 - Repository: [top README](../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../../SPECS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Structure Tools](../SPECS.md#structure)
 
 ## Problems
 
@@ -31,7 +31,7 @@
 - [ideal-installable-skill](#ideal-installable-skill) (Faithful guidance)
 
 **Parent problem ids:**
-- [prob-others-cannot-adopt](../SPECS.md#prob-others-cannot-adopt) (Framework bound to its author)
+- [prob-others-cannot-adopt](../../standards/the_standard/SPECS.md#prob-others-cannot-adopt) (Framework bound to its author)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
 
@@ -56,13 +56,13 @@
 - [skill-distribution](#skill-distribution) (Guidance distribution)
 
 **Parent ideal ids:**
-- [ideal-explicit-intent](../../../SPECS.md#ideal-explicit-intent) (Understood intent)
+- [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
 
 ## Solutions
 
 ### skill-distribution
 
-<!-- esoi-base: name=d3f55922 approach=d38f6574 purpose=b3af8ac7 description=d37a0800 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=b84619e5 inputs=9a955cec outputs=ca6172df effects=5036784d usage_notes=bec97e74 application_question=d573b082 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 -->
+<!-- esoi-base: name=d3f55922 approach=d38f6574 purpose=b3af8ac7 description=d37a0800 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=b84619e5 inputs=9a955cec outputs=ca6172df effects=5036784d usage_notes=bec97e74 application_question=d573b082 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 -->
 
 > Chosen now: [Generated public copy](#skill-distributiongenerated-public-copy) (it is the one selected and the metric determines it best, 26 of 26 cases).
 
@@ -121,11 +121,6 @@
 
 **Authoritative metric id:** [metric-skill-copy-agreement](#metric-for-guidance-distribution)
 
-**Delegates to:**
-- none
-
-**Change driver:** alignment with humans or policies
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
@@ -134,7 +129,7 @@
 
 ### skill-distribution:generated-public-copy
 
-<!-- esoi-base: name=ec58db50 description=5e7ab036 advantages=e838952f disadvantages=7c54c022 artifacts=8281c718 solution_id=d1dcadf0 -->
+<!-- esoi-base: name=ec58db50 description=5e7ab036 advantages=e838952f disadvantages=7c54c022 artifacts=295f59ea solution_id=d1dcadf0 -->
 
 **Name:** Generated public copy
 
@@ -145,7 +140,7 @@
 **Disadvantages:** The author has to mark what is private and keep the list of private terms, and the verification sees only what that list anticipates. The list is itself private, so only the author can run the full verification.
 
 **Artifacts:**
-- [implementations/python/esoi/understanding/the_standard/skill_distribution/interface.py::GeneratedPublicCopy](interface.py)
+- [implementations/python/esoi/structure/skill_distribution/interface.py::GeneratedPublicCopy](interface.py)
 - $ esoi skill sync | generates the shared copies from the source
 - $ esoi skill check | verifies that each copy is current and holds nothing private
 - $ esoi skill install | gives the guidance to a person or a project in one step
@@ -189,7 +184,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of cases in which the verification answers correctly: a sound copy passes, and a copy that is stale, differs from another copy, or holds planted private content is caught, and a fresh installation equals the published copy.
 
@@ -212,21 +207,21 @@
 - [skill-distribution](#skill-distribution) (Guidance distribution)
 
 **Measuring solution ids:**
-- [measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: copies of an author's guidance: sound, stale, differing from another copy, holding planted private content, and a fresh installation beside the published copy. Pass rule: a case passes when verification answers correctly: a sound copy passes, a copy that is stale, differs or holds private content is caught, and a fresh installation equals the published copy. Ensures: Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it. Limits: It sees only the kinds of difference and of private content its cases plant, so private content of a kind the author did not name is not seen. A copy already in someone's hands that has since fallen behind is not seen.
 
 **Command:** esoi run sync_the_skill --impl live_skill
 
 **Parent metric ids:**
-- [metric-docs-and-templates](../SPECS.md#metric-for-framework-guidance)
+- [metric-docs-and-templates](../../standards/the_standard/SPECS.md#metric-for-framework-guidance)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

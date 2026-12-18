@@ -86,8 +86,8 @@ The full walk through is [docs/how-to/apply-with-tools.md](https://github.com/Jo
 | `esoi.understanding.review_tracker.tracker`, `esoi.understanding.review_tracker.sheets` | The review sheet tabs and their two-way sync |
 | `esoi.runtime.consumer_check.consumer` | Check a repository that builds on a library |
 | `esoi.structure.structure_check.hygiene` | Secret and private-data scan, working tree and history |
-| `esoi.understanding.the_standard.skill_distribution.skill` | Generate, check and install the public copy of the author's skill |
-| `esoi.understanding.the_standard.scaffold`, `esoi.__main__`, the `commands` module of each container | `esoi init` and the command |
+| `esoi.structure.skill_distribution.skill` | Generate, check and install the public copy of the author's skill |
+| `esoi.standards.the_standard.scaffold`, `esoi.__main__`, the `commands` module of each container | `esoi init` and the command |
 
 Reference: [configuration](https://github.com/JoshuaMathias/evolvable-structure/blob/main/implementations/python/docs/configuration.md), [evaluation components](https://github.com/JoshuaMathias/evolvable-structure/blob/main/implementations/python/docs/evaluation-components.md),
 [rules](https://github.com/JoshuaMathias/evolvable-structure/blob/main/implementations/python/docs/rules.md).

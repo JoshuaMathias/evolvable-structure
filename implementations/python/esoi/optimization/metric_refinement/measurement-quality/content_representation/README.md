@@ -2,7 +2,7 @@
 
 **Purpose:** Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
 
-Breadcrumb: [Top](../../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../../README.md) > [Measurement quality](../README.md) > Content representation
+Breadcrumb: [Top](../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../README.md) > [Measurement quality](../README.md) > Content representation
 
 Part of [Measurement quality](../README.md)
 

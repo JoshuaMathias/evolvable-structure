@@ -31,7 +31,7 @@ def skill_lessons(config: Config) -> Dict[str, str]:
     """``{lesson id: lesson}`` of the numbered lessons in the project's copy of the skill; empty when the project keeps no copy."""
     import re
     from esoi.structure.intent_registry.tables import read_lines
-    from esoi.understanding.the_standard.skill_distribution.interface import skill_file
+    from esoi.structure.skill_distribution.interface import skill_file
     path = skill_file(str(config.root), LESSONS_FILE)
     found = (re.match(r"(\d+)\. (.+)", line) for line in (read_lines(path) if path.is_file() else []))
     return {LESSON_ID.format(hit.group(1)): hit.group(2).strip() for hit in found if hit}

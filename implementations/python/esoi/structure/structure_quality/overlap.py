@@ -1,4 +1,4 @@
-"""The word-overlap measure of two texts: the one measure rule S48 (siblings that say the same job), rule S53 (an own solution that repeats a library
+"""The word-overlap measure of two texts: the one measure rule S53 (an own solution that repeats a library
 solution) and Structure Quality (do the arms of one solution share one purpose) all read, so it is written once.
 
 It compares the content words of two texts (the words of four or more letters that are not filler). It finds candidates for a person to read;

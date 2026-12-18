@@ -42,7 +42,7 @@ def test_edges_are_read_at_their_depth(net):
     builder = solution_prompt.prompt(net, "card-builder")
     assert builder["parent"] == "recall" and builder["children"] == []
     assert "Card Store (card-store): Keep cards" in builder["text"] and "Selected: local_store" in builder["text"]
-    assert "Card Builder (card-builder) delegates to it" in solution_prompt.prompt(net, "card-store")["text"]
+    assert "its implementation card-builder:import_cards uses it" in solution_prompt.prompt(net, "card-store")["text"]
 
 
 def test_a_parent_is_judged_on_how_its_children_combine(net):

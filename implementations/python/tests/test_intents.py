@@ -60,7 +60,7 @@ def lines(cfg, rule):
 
 
 def test_the_scaffold_leaves_the_top_intent_and_the_top_solution_to_the_project(tmp_path):
-    from esoi.understanding.the_standard import scaffold
+    from esoi.standards.the_standard import scaffold
     scaffold.init(tmp_path, "mine", say=lambda text: None)
     problems = check.check(config.load(tmp_path))
     assert any(line.startswith("S28") and "name, vision_statement" in line for line in problems)

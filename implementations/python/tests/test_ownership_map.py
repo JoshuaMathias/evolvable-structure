@@ -16,7 +16,7 @@ def test_a_part_no_component_owns_is_under_no_solution():
 
 
 def test_the_arm_answers_for_a_project(tmp_path):
-    from esoi.understanding.the_standard import scaffold
+    from esoi.standards.the_standard import scaffold
     scaffold.init(tmp_path, package="demo", say=lambda text: None)
     found = interface.ComponentRows().by_solution(str(tmp_path))
     assert isinstance(found, dict) and all(isinstance(files, list) for files in found.values())

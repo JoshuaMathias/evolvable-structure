@@ -1,8 +1,8 @@
 # metric_refinement
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI library's optimization tools](../README.md) > metric_refinement
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > metric_refinement
 
-Part of [ESOI library's optimization tools](../README.md)
+Part of [Pragmatic Optimization](../README.md)
 
 ## [Metric refinement](README.md) (`metric-refinement`)
 
@@ -67,7 +67,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [implementations/python/esoi](../../README.md)
-- Intent: [ESOI library's optimization tools](../README.md)
+- Intent: [Pragmatic Optimization](../README.md)
 - Down: [implementations/python/esoi/optimization/metric_refinement/measurement-quality/content_representation](measurement-quality/content_representation/README.md)
 - Down: [implementations/python/esoi/optimization/metric_refinement/measurement-quality/contextual_knowledge](measurement-quality/contextual_knowledge/README.md)
 - Down: [implementations/python/esoi/optimization/metric_refinement/measurement-quality/epistemology](measurement-quality/epistemology/README.md)

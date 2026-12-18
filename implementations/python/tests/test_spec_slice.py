@@ -1,7 +1,7 @@
 """The slice of the specification a task serves: found with no model and no guessing.
 
 A clear solution, its next open milestone, the one metric that measures it. A throwaway repository written by
-``esoi.understanding.the_standard.scaffold.init`` stands in for a real one, so the specifications, the results log and the evaluation component are the real
+``esoi.standards.the_standard.scaffold.init`` stands in for a real one, so the specifications, the results log and the evaluation component are the real
 shapes. Offline: no model, no network.
 """
 import csv
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from esoi.understanding.the_standard import scaffold
+from esoi.standards.the_standard import scaffold
 from esoi.optimization.keep_metric_record import spec_slice
 from esoi.optimization.keep_metric_record.spec_slice import (
     Chosen,

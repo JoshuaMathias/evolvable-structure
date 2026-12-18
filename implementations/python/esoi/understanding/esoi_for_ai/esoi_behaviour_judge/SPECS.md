@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../../SPECS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Understanding](../../SPECS.md#understanding)
 
 ## Problems
 
@@ -64,7 +64,7 @@
 
 ### esoi-behaviour-judge
 
-<!-- esoi-base: name=ba0d9868 approach=b2531b21 purpose=a2fe4556 description=8dd79dc2 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=9bc097d9 inputs=0e6d8a76 outputs=5b41273a effects=e4bff258 usage_notes=ca0021a7 application_question=136301a6 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb delegates_to=140bedbf change_driver=59e094f3 ideal_ids_limitations=76602ef3 milestones_sentence=e80037d5 -->
+<!-- esoi-base: name=ba0d9868 approach=b2531b21 purpose=a2fe4556 description=8dd79dc2 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=9bc097d9 inputs=0e6d8a76 outputs=5b41273a effects=e4bff258 usage_notes=ca0021a7 application_question=136301a6 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb ideal_ids_limitations=76602ef3 milestones_sentence=e80037d5 -->
 
 > Chosen now: [AI judge by stated criteria](#esoi-behaviour-judgemodel-judge-on-the-rubric) (it is the one selected). The metric's leader is [Fixed patterns only](#esoi-behaviour-judgeregex-checks-only).
 
@@ -127,11 +127,6 @@
 **Selected:** [model-judge-on-the-rubric](#esoi-behaviour-judgemodel-judge-on-the-rubric) (AI judge by stated criteria)
 
 **Authoritative metric id:** [metric-esoi-judge-agreement](#metric-for-esoi-behaviour-judge)
-
-**Delegates to:**
-- none
-
-**Change driver:** alignment with humans or policies
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 

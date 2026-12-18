@@ -1,6 +1,6 @@
 # Arms in second_reading
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [ESOI library's optimization tools](../../README.md) > [Measurement quality](../../metric_refinement/measurement-quality/README.md) > Arms in second_reading
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [Measurement quality](../../metric_refinement/measurement-quality/README.md) > Arms in second_reading
 
 | Implementation | Handle | Code | Selected |
 |---|---|---|---|

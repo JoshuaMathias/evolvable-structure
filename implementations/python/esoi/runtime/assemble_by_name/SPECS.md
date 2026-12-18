@@ -2,13 +2,13 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's operation tools](../SPECS.md#runtime)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI Runtime](../SPECS.md#runtime)
 
 ## Solutions
 
 ### assemble-by-name
 
-<!-- esoi-base: name=14d8a463 approach=c14e9fc7 purpose=52e1b46f description=69e9d8bc out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=f3478dbe tags=4999fd2f parameters=e3e23b7c inputs=1c3a7b2d outputs=41e4c47f effects=7bcee313 usage_notes=816e8a45 application_question=c22b26f6 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 delegates_to=88d8e555 change_driver=82edf9a2 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 -->
+<!-- esoi-base: name=14d8a463 approach=c14e9fc7 purpose=52e1b46f description=69e9d8bc out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=f3478dbe tags=4999fd2f parameters=e3e23b7c inputs=1c3a7b2d outputs=41e4c47f effects=7bcee313 usage_notes=816e8a45 application_question=c22b26f6 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 -->
 
 > Chosen now: [Dependency-ordered assembler](#assemble-by-nameassembler) (it is the one selected and the metric determines it best, 43 of 43 cases).
 
@@ -64,7 +64,7 @@
 - [prob-dependents-unaware-of-change](../../SPECS.md#prob-dependents-unaware-of-change) (Unseen dependencies)
 
 **Ideal ids:**
-- [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled impact)
+- [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled value)
   - **Limitations:** Whether dependents then benefit from an improvement, and the effort of stating each need as an interface, are outside the measurement, which observes that each dependency is met through an interface.
 - [ideal-sound-integration](../consumer_check/SPECS.md#ideal-sound-integration) (Sound dependence)
   - **Limitations:** Only that each dependency is known and met at start is within the measurement; whether what is depended on is proven for the system that depends on it is not.
@@ -84,14 +84,9 @@
 - [prob-switching-means-editing-code](../../SPECS.md#prob-switching-means-editing-code) (Contributions stay local)
 
 **Parent ideal ids:**
-- [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled impact)
+- [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled value)
 
 **Authoritative metric id:** [metric-assemble-by-name](#metric-for-assembly-by-interface)
-
-**Delegates to:**
-- [implementation-selection](../implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
-
-**Change driver:** outside systems
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -199,7 +194,7 @@
 **Command:** esoi run assemble_by_name --impl live_assembler
 
 **Parent metric ids:**
-- [metric-contribution-reach](../../SPECS.md#metric-for-adaptable-operation)
+- [metric-contribution-reach](../../SPECS.md#metric-for-operate-esoi)
 
 **Run policy ids:**
 - [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
