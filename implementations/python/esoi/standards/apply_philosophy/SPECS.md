@@ -8,9 +8,9 @@
 
 ### apply-philosophy
 
-<!-- esoi-base: name=e5a9c6b5 approach=97756a1b purpose=081aa56a description=3f8f5509 out_of_scope=2c523186 measures_of_success=25595e77 milestones=2c92d642 parameters=383b8017 inputs=ae4dc42d outputs=7910c44e application_question=a651d3ae problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=f2ad580a authoritative_metric_id=f2ad580a milestones_sentence=6c2bc83d -->
+<!-- esoi-base: name=e5a9c6b5 approach=97756a1b purpose=081aa56a description=3f8f5509 out_of_scope=2c523186 measures_of_success=25595e77 milestones=2c92d642 limitations=711df911 parameters=383b8017 inputs=ae4dc42d outputs=7910c44e usage_notes=d5a86f0a application_question=a651d3ae problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=f2ad580a interface_name=ba9a62bd implementations=953418de selected=953418de authoritative_metric_id=f2ad580a milestones_sentence=6c2bc83d -->
 
-> No implementation is selected yet.
+> Chosen now: [Model Judge with the Framework in Its Prompt](#apply-philosophymodel-judge) (it is the one selected).
 
 **Name:** Apply philosophy
 
@@ -28,6 +28,8 @@
 - thirty-decisions [metric=metric-apply-philosophy@tier-4]
   - **Sentence:** Tier 4 of Intent fidelity on 30 representative decisions, the first being the weighting rules D1 to D7.
 
+**Limitations:** A judgement says only what the framework says, and the framework is only as complete as its assumptions: under the author's framework the first judgements of D1 to D7 leave the size of 'matters more' open and do not state that every rating is a likelihood, so those need assumptions added to the framework (the author's to add). The judge is a model, so a judgement is kept until the framework changes, and a borderline decision can differ between runs before it is kept.
+
 **Parameters:** framework (the interpretive framework to apply; ESOI's by default)
 
 **Inputs:**
@@ -37,6 +39,8 @@
 **Outputs:**
 - judgement (the derived assumption)
 - assumptions_applied (the assumptions it rests on, and how)
+
+**Usage notes:** Weighing, the tier 1 and specification-writing briefs and metric formula derivation judge through it or carry the framework it reads. The applicability judge calls it as esoi.run("apply-philosophy", {"decision": ..., "solution": ...}) inside the call's framework.
 
 **Application question:** What decision needs a judgement?
 
@@ -50,11 +54,42 @@
 **Metric ids:**
 - [metric-apply-philosophy](#metric-for-apply-philosophy)
 
+**Interface name:** ApplyPhilosophy
+
+**Implementations:**
+- [model-judge](#apply-philosophymodel-judge) (Model Judge with the Framework in Its Prompt)
+
+**Selected:** [model-judge](#apply-philosophymodel-judge) (Model Judge with the Framework in Its Prompt)
+
 **Authoritative metric id:** [metric-apply-philosophy](#metric-for-apply-philosophy)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+## Implementations
+
+### apply-philosophy:model-judge
+
+<!-- esoi-base: name=a4a310d7 description=a19c37fa advantages=e6093d3f disadvantages=ebd391ee artifacts=8aee2dfe solution_id=9cf2d412 uses_solution_ids=295ee7c7 -->
+
+**Name:** Model Judge with the Framework in Its Prompt
+
+**Description:** A cheap pinned model is given the interpretive framework of the call (or one passed in), the solution and the decision, and answers with a judgement and the assumptions it applies, each with how. Assumption ids the framework does not hold are dropped. The judgement is kept under the framework's fingerprint, the decision and the model, so it is not paid for again until an assumption changes.
+
+**Advantages:** Any decision can be judged without writing a rule for it, and every judgement names the assumptions it rests on, so a person can see which one to change.
+
+**Disadvantages:** The judgement is a model's reading of the framework, so it can differ between runs before it is kept; a kept judgement is returned until the framework, the model or this implementation changes.
+
+**Artifacts:**
+- [implementations/python/esoi/standards/apply_philosophy/interface.py::ModelJudge](interface.py)
+
+**Solution id:** [apply-philosophy](#apply-philosophy) (Apply philosophy)
+
+**Uses solution ids:**
+- [reuse-outputs](../../runtime/reuse_outputs/SPECS.md#reuse-outputs) (Reuse unchanged outputs)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

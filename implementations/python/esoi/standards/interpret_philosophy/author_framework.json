@@ -1,0 +1,51 @@
+{
+  "holder": "the author",
+  "philosophy": {
+    "name": "Pragmatism",
+    "text": "An idea's meaning and worth are in the difference it makes in practice (Peirce, James, Dewey).",
+    "holder": "the author",
+    "source": "author",
+    "cited": "esoi_feedback.txt, 2026-12-17, Philosophy"
+  },
+  "kinds": {
+    "ontological": {
+      "asks": "What is real?",
+      "judgement_follows": "What is real decides what a decision's options and units are: judge among the structures the specification names, and treat a finite quantity as shares of one whole.",
+      "source": "Creswell and Poth, Qualitative Inquiry and Research Design, 4th edition, 2018"
+    },
+    "epistemological": {
+      "asks": "What counts as knowledge?",
+      "judgement_follows": "What counts as knowledge decides how far a claim is trusted: treat what is unknown alike, widen the coverage considered, and replace a default when evidence makes an unknown known.",
+      "source": "Creswell and Poth, Qualitative Inquiry and Research Design, 4th edition, 2018"
+    },
+    "axiological": {
+      "asks": "What is worth doing or being?",
+      "judgement_follows": "What is worth doing decides the order between options that evidence leaves open: choose the option that serves what the assumptions value most.",
+      "source": "Creswell and Poth, Qualitative Inquiry and Research Design, 4th edition, 2018"
+    },
+    "methodological": {
+      "asks": "How is a question answered?",
+      "judgement_follows": "How a question is answered decides the form of the judgement: state it in the form the method allows, so that anyone can check it.",
+      "source": "Creswell and Poth, Qualitative Inquiry and Research Design, 4th edition, 2018"
+    }
+  },
+  "assumptions": [
+    {"id": "ontology-structure", "kind": "ontological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Ontological",
+     "text": "All reality is structure of relative stability; applicable reality depends on the current structures connected to the self in that reality, and connections are also structures."},
+    {"id": "ontology-attention", "kind": "ontological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Ontological",
+     "text": "Attention (consciousness) strengthens structure, and every consciousness has a total quantity of attention, of which a percentage is on any particular thing."},
+    {"id": "epistemology-unknowns-equal", "kind": "epistemological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Epistemological (truth is useful understanding)",
+     "text": "Treating known unknowns equally maximizes the likelihood of reaching useful understanding."},
+    {"id": "epistemology-diverse-coverage", "kind": "epistemological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Epistemological (truth is useful understanding)",
+     "text": "Diverse coverage of consideration increases the chances of reaching useful understanding."},
+    {"id": "axiology-farthest-future", "kind": "axiological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Axiological (value is what's worth doing or being)",
+     "text": "The farthest reasonable future comes first."},
+    {"id": "axiology-communal-benefit", "kind": "axiological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Axiological (value is what's worth doing or being)",
+     "text": "Communal benefit of individual contributions is ideal."},
+    {"id": "axiology-individuation", "kind": "axiological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Axiological (value is what's worth doing or being)",
+     "text": "Individuation enables better contribution."},
+    {"id": "methodology-numbers", "kind": "methodological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Methodological",
+     "text": "Numbers can represent any decision."}
+  ],
+  "note": "More specific assumptions are judgements of Apply philosophy, held downstream by the solutions that use them."
+}

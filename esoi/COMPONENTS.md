@@ -166,3 +166,10 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Interface of Weighing | `interface-weighing-metric-parts` | tools | The Protocol declared with @solution for Weighing and its three arms. | weighing-metric-parts |
 | Interface of Parent confirmation | `interface-parent-confirmation` | tools | The Protocol declared with @solution for Parent confirmation and its selected arm. | parent-confirmation |
 | Interface of Second reading | `interface-second-reading` | tools | The Protocol declared with @solution for Second reading and its selected arm. | second-reading |
+| Interpretive Framework Data | `interpretive-framework` | core | The author's philosophy and assumptions as data, a person's layer in the same shape, and the merge that keeps the author's wherever the layer is silent. | interpret-philosophy |
+| Framework Model Call | `framework-model-call` | tools | The one place the framework's judges call a cheap pinned model, through the library's command provider. | interpret-philosophy, apply-philosophy |
+| Interface of Interpret philosophy | `interface-interpret-philosophy` | tools | The Protocol declared with @solution for Interpret philosophy and its two arms. | interpret-philosophy |
+| Interface of Apply philosophy | `interface-apply-philosophy` | tools | The Protocol declared with @solution for Apply philosophy and its model judge. | apply-philosophy |
+| Kept Outputs | `kept-outputs` | core | Keeping each output under the implementation version, inputs and parameters that produced it, and returning it only while all three are unchanged. | reuse-outputs |
+| Interface of Reuse unchanged outputs | `interface-reuse-outputs` | tools | The Protocol declared with @solution for Reuse unchanged outputs and its file store. | reuse-outputs |
+| Framework in the Call Context | `framework-context` | tools | The interpretive framework a served call carries: the caller's layer, else the project's, else the author's, resolved once per call. | implementation-selection, interpret-philosophy |

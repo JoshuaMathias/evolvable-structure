@@ -19,13 +19,15 @@ Part of [ESOI Standards](../README.md)
   - **[Framework bound to its author](../the_standard/SPECS.md#prob-others-cannot-adopt):** ESOI is applied as its author intends only by those the author has taught, because what is written about it does not suffice alone.
 - **Ideals:**
   - **[Understood intent](../../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
+- **Uses:** [Reuse unchanged outputs](../../runtime/reuse_outputs/README.md)
 - **Used by:** [Design the framework](../../README.md)
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Entry call:** `esoi.run("interpret-philosophy", {'person_layer': None})`
+- **Selected implementation:** **[Judged Merge of a Person's Layer](SPECS.md#interpret-philosophyjudged-merge):** A person's or project's assumptions are laid over the author's. One call to a cheap pinned model reads both lists and names which of the author's assumptions each of the person's contradicts. The author's assumption is kept wherever the person states nothing for it, and is dropped only where the person's contradicts it; every assumption of the person's is added with its source. With no layer it returns the author's framework without a call. The decision is kept under the base framework, the layer and the model, so the same layer is judged once.
 - **Metric:** **[Measure intent fidelity](SPECS.md#metric-for-interpret-philosophy):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
     - **[Measure intent fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+- Implemented by: [`implementations/python/esoi/runtime/implementation_selection/call_context.py`](../../runtime/implementation_selection/call_context.py), [`implementations/python/esoi/standards/interpret_philosophy/author_framework.json`](author_framework.json), [`implementations/python/esoi/standards/interpret_philosophy/framework.py`](framework.py), [`implementations/python/esoi/standards/interpret_philosophy/interface.py`](interface.py), [`implementations/python/esoi/standards/interpret_philosophy/model_call.py`](model_call.py)
 
 ### Top implementations of Interpret philosophy
 
@@ -33,6 +35,13 @@ Part of [ESOI Standards](../README.md)
 
 **How it is scored:** **[Measure intent fidelity](SPECS.md#metric-for-interpret-philosophy)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Implementations
+
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Author's Layer Alone](SPECS.md#interpret-philosophyauthor-layer)** | `interpret-philosophy:author-layer` | The framework is the author's philosophy and assumptions as recorded data (author_framework.json), with what each kind asks and how a judgement follows from it. It takes no person's layer: with none, nothing can contradict the author's assumptions, so it returns them whole and calls no model. A caller may pass its own philosophy and assumptions in place of the author's. | [`interface.py`](interface.py) |  | none |
+| **[Judged Merge of a Person's Layer](SPECS.md#interpret-philosophyjudged-merge)** | `interpret-philosophy:judged-merge` | A person's or project's assumptions are laid over the author's. One call to a cheap pinned model reads both lists and names which of the author's assumptions each of the person's contradicts. The author's assumption is kept wherever the person states nothing for it, and is dropped only where the person's contradicts it; every assumption of the person's is added with its source. With no layer it returns the author's framework without a call. The decision is kept under the base framework, the layer and the model, so the same layer is judged once. | [`interface.py`](interface.py) | selected | [Reuse unchanged outputs](../../runtime/reuse_outputs/README.md) |
 
 ## Metrics
 

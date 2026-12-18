@@ -8,9 +8,9 @@
 
 ### reuse-outputs
 
-<!-- esoi-base: name=ab568d79 approach=1de53851 purpose=8cf1c3f1 description=8993df6e out_of_scope=88a9b2ef measures_of_success=bf4a85c7 milestones=951f54b3 parameters=8be1cca1 inputs=8a83d448 outputs=01963146 effects=004df34d application_question=3e25fbdf problem_ids=f1570b5f ideal_ids=6170bc12 metric_ids=f8ce03b3 authoritative_metric_id=f8ce03b3 milestones_sentence=2d28ce06 -->
+<!-- esoi-base: name=ab568d79 approach=1de53851 purpose=8cf1c3f1 description=8993df6e out_of_scope=88a9b2ef measures_of_success=bf4a85c7 milestones=951f54b3 parameters=8be1cca1 inputs=8a83d448 outputs=01963146 effects=004df34d usage_notes=7a9ef24a application_question=3e25fbdf problem_ids=f1570b5f ideal_ids=6170bc12 metric_ids=f8ce03b3 interface_name=8ac35810 implementations=eecbd557 selected=eecbd557 authoritative_metric_id=f8ce03b3 milestones_sentence=2d28ce06 -->
 
-> No implementation is selected yet.
+> Chosen now: [Kept Outputs in a Project File](#reuse-outputsjson-file-store) (it is the one selected).
 
 **Name:** Reuse unchanged outputs
 
@@ -45,6 +45,8 @@
 
 **Effects:** marks_outputs_stale (When an implementation changes, its kept outputs are marked stale), dependents_told (Their registered dependents are told)
 
+**Usage notes:** Apply philosophy keeps every judgement and the model merge of Interpret philosophy keeps its decision through it; the store is .esoi_cache/outputs.json under the project (ESOI_REUSE_DIR names another folder). The interpretive framework's fingerprint is part of a judgement's parameters, so changing one assumption makes the judgements that depended on it stale and they are recomputed.
+
 **Application question:** May this solution's outputs be reused, and for how long?
 
 **Problem ids:**
@@ -57,11 +59,40 @@
 **Metric ids:**
 - [metric-reuse-outputs](#metric-for-reuse-unchanged-outputs)
 
+**Interface name:** ReuseOutputs
+
+**Implementations:**
+- [json-file-store](#reuse-outputsjson-file-store) (Kept Outputs in a Project File)
+
+**Selected:** [json-file-store](#reuse-outputsjson-file-store) (Kept Outputs in a Project File)
+
 **Authoritative metric id:** [metric-reuse-outputs](#metric-for-reuse-unchanged-outputs)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Usage notes, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+## Implementations
+
+### reuse-outputs:json-file-store
+
+<!-- esoi-base: name=4b172fb6 description=442799d7 advantages=85cdb91d disadvantages=c8e4959f artifacts=399a88d0 solution_id=295ee7c7 -->
+
+**Name:** Kept Outputs in a Project File
+
+**Description:** Outputs are kept in one JSON file under the project (.esoi_cache/outputs.json, or the folder ESOI_REUSE_DIR names), each under a digest of the solution, its inputs and its parameters, with the implementation version that produced it (a digest of the implementation's source). A lookup returns the output only when the version matches and it has not expired. Recording an output made by a new version replaces the old one and tells the dependents registered for the solution.
+
+**Advantages:** It needs no service, and a change to the implementation, an input or a parameter (the interpretive framework is one) cannot return a stale output.
+
+**Disadvantages:** One file serves one project and is not shared between machines; a version is the source of a whole module, so an edit that changes nothing in behaviour still recomputes.
+
+**Artifacts:**
+- [implementations/python/esoi/runtime/reuse_outputs/interface.py::JsonFileStore](interface.py)
+- [implementations/python/esoi/runtime/reuse_outputs/reuse.py](reuse.py)
+
+**Solution id:** [reuse-outputs](#reuse-outputs) (Reuse unchanged outputs)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 

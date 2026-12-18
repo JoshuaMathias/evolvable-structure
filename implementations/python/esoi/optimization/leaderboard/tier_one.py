@@ -828,6 +828,15 @@ GIST = {"intent": ("vision_statement",), "problem": ("description",), "ideal": (
 
 
 def brief(config, metric_id: str, arm: str, loaded=None, owner_words: str = "", perspective: str = "", field: str = "") -> str:
+    """The brief of ``rated_brief`` followed by the interpretive framework the call carries (the caller's, else the project's, else the author's),
+    so every rating and every writing of a specification is judged under it and no brief cites an assumption by hand."""
+    from esoi.runtime.implementation_selection import call_context
+    from esoi.standards.interpret_philosophy import framework as shape
+    text = rated_brief(config, metric_id, arm, loaded, owner_words, perspective, field)
+    return text + "\n\nJudge as this interpretive framework does, and where it states a position that bears on a question, follow it:\n" + shape.render(call_context.RESOLVED.get() or call_context.resolve(call_context.LAYER.get(), getattr(config, "root", None)))
+
+
+def rated_brief(config, metric_id: str, arm: str, loaded=None, owner_words: str = "", perspective: str = "", field: str = "") -> str:
     """Everything a tier 1 rater needs, as text: the intent, the solution with its problems and ideals, the specification rated, the metric, the scale
     (construct, object, domain, every level), the questions with their weights and the reason for them, and the corrections people made to
     earlier AI ratings of this metric, question by question."""

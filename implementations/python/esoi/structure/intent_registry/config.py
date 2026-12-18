@@ -105,6 +105,7 @@ class Config:
     harness: Dict[str, Any] = field(default_factory=dict)   # [harness] cassette = "dir": record and replay model calls (esoi.optimization.measurement_harness.resource_metering.cassette); off by default
     builds_on: Dict[str, Any] = field(default_factory=dict)   # [builds_on.<component>.<name>] repo, component, share, on_stale: metrics this one builds on (esoi.optimization.when_metrics_are_run.know_what_a_result_measures.builds_on)
     consider: Dict[str, Any] = field(default_factory=dict)   # [consider] budget and [[consider.records]] files of findings and candidates that join a solution's prompt (esoi.understanding.solution_consideration.network_specs)
+    philosophy: Dict[str, Any] = field(default_factory=dict)   # [philosophy] assumptions = "path.json" or ".toml": the project's own assumptions, layered over the author's framework (esoi.runtime.implementation_selection.call_context)
     adopts: Dict[str, Any] = field(default_factory=dict)   # [adopts.<library>] repo, url: libraries whose solutions this repository adopts (esoi.structure.library_adoption.resolve)
     source: Optional[Path] = None
 

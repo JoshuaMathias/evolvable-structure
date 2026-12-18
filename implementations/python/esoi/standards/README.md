@@ -30,7 +30,7 @@ Each solution as a function call: inputs by position, parameters by name, output
 ```python
 judgement, assumptions_applied = apply_philosophy(decision, solution, framework=framework)
 instruction = instruct_as_author(author_words, reader=reader)
-interpretive_framework = interpret_philosophy(philosophy, assumptions, holder=holder)
+interpretive_framework = interpret_philosophy(philosophy, assumptions, person_layer, holder=holder)
 steps_and_explanations = the_standard(author_words, newcomer, intent=intent, newcomer_kind=newcomer_kind)
 ```
 
@@ -57,9 +57,10 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
   - **[Framework bound to its author](the_standard/SPECS.md#prob-others-cannot-adopt):** ESOI is applied as its author intends only by those the author has taught, because what is written about it does not suffice alone.
 - **Ideals:**
   - **[Understood intent](../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
-- **Used by:** [Design the framework](../README.md)
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Uses:** [Reuse unchanged outputs](../runtime/reuse_outputs/README.md)
+- **Used by:** [Weigh metric parts](../optimization/measurement_harness/weighing/README.md), [Design the framework](../README.md)
+- **Entry call:** `esoi.run("apply-philosophy", ...)`
+- **Selected implementation:** **[Model Judge with the Framework in Its Prompt](apply_philosophy/SPECS.md#apply-philosophymodel-judge):** A cheap pinned model is given the interpretive framework of the call (or one passed in), the solution and the decision, and answers with a judgement and the assumptions it applies, each with how. Assumption ids the framework does not hold are dropped. The judgement is kept under the framework's fingerprint, the decision and the model, so it is not paid for again until an assumption changes.
 - **Metric:** **[Measure intent fidelity](apply_philosophy/SPECS.md#metric-for-apply-philosophy):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
@@ -101,9 +102,10 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
   - **[Framework bound to its author](the_standard/SPECS.md#prob-others-cannot-adopt):** ESOI is applied as its author intends only by those the author has taught, because what is written about it does not suffice alone.
 - **Ideals:**
   - **[Understood intent](../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
+- **Uses:** [Reuse unchanged outputs](../runtime/reuse_outputs/README.md)
 - **Used by:** [Design the framework](../README.md)
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Entry call:** `esoi.run("interpret-philosophy", {'person_layer': None})`
+- **Selected implementation:** **[Judged Merge of a Person's Layer](interpret_philosophy/SPECS.md#interpret-philosophyjudged-merge):** A person's or project's assumptions are laid over the author's. One call to a cheap pinned model reads both lists and names which of the author's assumptions each of the person's contradicts. The author's assumption is kept wherever the person states nothing for it, and is dropped only where the person's contradicts it; every assumption of the person's is added with its source. With no layer it returns the author's framework without a call. The decision is kept under the base framework, the layer and the model, so the same layer is judged once.
 - **Metric:** **[Measure intent fidelity](interpret_philosophy/SPECS.md#metric-for-interpret-philosophy):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**

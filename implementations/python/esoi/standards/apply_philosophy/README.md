@@ -19,13 +19,15 @@ Part of [ESOI Standards](../README.md)
   - **[Framework bound to its author](../the_standard/SPECS.md#prob-others-cannot-adopt):** ESOI is applied as its author intends only by those the author has taught, because what is written about it does not suffice alone.
 - **Ideals:**
   - **[Understood intent](../../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
-- **Used by:** [Design the framework](../../README.md)
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Uses:** [Reuse unchanged outputs](../../runtime/reuse_outputs/README.md)
+- **Used by:** [Weigh metric parts](../../optimization/measurement_harness/weighing/README.md), [Design the framework](../../README.md)
+- **Entry call:** `esoi.run("apply-philosophy", ...)`
+- **Selected implementation:** **[Model Judge with the Framework in Its Prompt](SPECS.md#apply-philosophymodel-judge):** A cheap pinned model is given the interpretive framework of the call (or one passed in), the solution and the decision, and answers with a judgement and the assumptions it applies, each with how. Assumption ids the framework does not hold are dropped. The judgement is kept under the framework's fingerprint, the decision and the model, so it is not paid for again until an assumption changes.
 - **Metric:** **[Measure intent fidelity](SPECS.md#metric-for-apply-philosophy):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
     - **[Measure intent fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+- Implemented by: [`implementations/python/esoi/standards/apply_philosophy/interface.py`](interface.py), [`implementations/python/esoi/standards/interpret_philosophy/model_call.py`](../interpret_philosophy/model_call.py)
 
 ### Top implementations of Apply philosophy
 
@@ -33,6 +35,12 @@ Part of [ESOI Standards](../README.md)
 
 **How it is scored:** **[Measure intent fidelity](SPECS.md#metric-for-apply-philosophy)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Implementations
+
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Model Judge with the Framework in Its Prompt](SPECS.md#apply-philosophymodel-judge)** | `apply-philosophy:model-judge` | A cheap pinned model is given the interpretive framework of the call (or one passed in), the solution and the decision, and answers with a judgement and the assumptions it applies, each with how. Assumption ids the framework does not hold are dropped. The judgement is kept under the framework's fingerprint, the decision and the model, so it is not paid for again until an assumption changes. | [`interface.py`](interface.py) | selected | [Reuse unchanged outputs](../../runtime/reuse_outputs/README.md) |
 
 ## Metrics
 

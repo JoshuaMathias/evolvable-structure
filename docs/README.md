@@ -26,6 +26,7 @@ Steps for a task you already know you want to do.
 - [Apply ESOI by hand](how-to/apply-by-hand.md): a first pass in about an hour, with no tools.
 - [Apply ESOI with the Python tools](how-to/apply-with-tools.md)
 - [Measure structure quality](how-to/measure-structure-quality.md): `esoi structure-quality` at stage one and two, comparing two structures, how to read the report, the rules S54 to S59, and tightening budgets.
+- [Set the interpretive framework once](how-to/set-the-interpretive-framework.md): where the philosophy and assumptions are set (the caller's layer, else the project's, else the author's), how a call carries them, and how a changed assumption makes dependent judgements recompute.
 - [Migrate to intents](how-to/migrate-to-intents.md): from the two-level overall layout.
 - [Migrate from esoi 0.3 to 0.4](how-to/migrate-from-0.x.md): the public API, the commands and where every module went.
 - [Install the skill](how-to/install-the-skill.md): give an AI agent the principles.

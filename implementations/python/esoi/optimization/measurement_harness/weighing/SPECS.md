@@ -8,7 +8,7 @@
 
 ### weighing-metric-parts
 
-<!-- esoi-base: name=50d3a2c0 approach=598c85cc purpose=930f803a description=6d08f091 out_of_scope=de15c7b7 measures_of_success=197caf5a milestones=0f1c610d limitations=30757c62 knowledge=578d731e parameters=049926ac inputs=75b6f973 outputs=98eea5cc effects=e3f5e815 usage_notes=ed022f11 application_question=ff6b4f89 problem_ids=62237ad3 ideal_ids=b291b8f0 metric_ids=442ecabc interface_name=8fa8fa5c implementations=b530d4e6 selected=277a283f authoritative_metric_id=442ecabc milestones_sentence=184eef03 -->
+<!-- esoi-base: name=50d3a2c0 approach=598c85cc purpose=930f803a description=6d08f091 out_of_scope=de15c7b7 measures_of_success=197caf5a milestones=0f1c610d limitations=30757c62 knowledge=28575b5e parameters=049926ac inputs=75b6f973 outputs=98eea5cc effects=e3f5e815 usage_notes=a3bfcc8c application_question=ff6b4f89 problem_ids=62237ad3 ideal_ids=b291b8f0 metric_ids=442ecabc interface_name=8fa8fa5c implementations=7a497214 selected=277a283f authoritative_metric_id=442ecabc milestones_sentence=184eef03 -->
 
 > Chosen now: [Priorities to Weights](#weighing-metric-partspriorities-to-weights) (it is the one selected).
 
@@ -59,13 +59,7 @@
 - Rating values should be the same across scales and easy to understand, which is why a few fixed values are shown, while Weighing itself is not limited by usability and may decide in more detail than those fixed values. *(assumption; person:the owner, 2026-12-16 (relayed): rating values are ideally the same across scales and easy to understand; that usability need explains the few fixed values; Weighing may go into more detail.)* [perspective: the owner, as ESOI's author] <!-- k-weighing-metric-parts-8 -->
 - The owner prioritizes accuracy when writing, which fits precision standing as a group of its own against efficiency and clarity; this is the owner's perspective and not evidence that precision failures cause more downstream failures. *(perspective; person:the owner, 2026-12-16 (relayed): the owner prioritizes accuracy when writing; for pragmatism precision matters most.)* [perspective: owner] <!-- k-weighing-metric-parts-9 -->
 - Every grouping in a weighting states what the group represents: for specification quality, Precision is what the specification states and the group of Efficiency and Clarity is revising what precision states so it reaches the reader; the word revising is the owner's and is flagged for the owner to confirm. *(perspective; person:the owner, 2026-12-16 (relayed): any grouping must be explicit about what the group represents; Precision is what the specification states; Efficiency and Clarity together are revising what precision states so it reaches the reader.)* [perspective: owner] <!-- k-weighing-metric-parts-10 -->
-- D1. Weights are shares between 0 and 1 that sum to 1: a weight is the percentage of the owner's attention a factor gets. A rating is a likelihood, so it is between 0 and 1. *(assumption; derived by Apply philosophy from ESOI's philosophy, esoi_feedback.txt, 2026-12-17, drafted by an AI for the owner to confirm; applies T5 (k-interpret-philosophy-3); T1 (k-interpret-philosophy-9); P (k-interpret-philosophy-1))* [perspective: pragmatism, with the author's assumptions] <!-- k-weighing-metric-parts-11 -->
-- D2. Options with no known difference share weight equally. This is the principle of indifference (Keynes, 1921) and maximum entropy (Jaynes, 1957). *(assumption; derived by Apply philosophy from ESOI's philosophy, esoi_feedback.txt, 2026-12-17, drafted by an AI for the owner to confirm; applies T2 (k-interpret-philosophy-4))* [perspective: pragmatism, with the author's assumptions] <!-- k-weighing-metric-parts-12 -->
-- D3. What counts as the options is the structure the intent's specification names, so D2 applies among the siblings at each named node, and every group is a named node. This answers Bertrand's paradox: {A, B, C} gives a third each, {A, {B, C}} gives 0.5, 0.25, 0.25, and the specification says which grouping is real. *(assumption; derived by Apply philosophy from ESOI's philosophy, esoi_feedback.txt, 2026-12-17, drafted by an AI for the owner to confirm; applies T4 (k-interpret-philosophy-2))* [perspective: pragmatism, with the author's assumptions] <!-- k-weighing-metric-parts-13 -->
-- D4. "A matters more" is known, and how much more is a known unknown. The known part makes A a node of its own beside the rest, and D2 applies at each node: 0.5 for A, and the rest split equally. *(assumption; derived by Apply philosophy from ESOI's philosophy, esoi_feedback.txt, 2026-12-17, drafted by an AI for the owner to confirm; applies T4 (k-interpret-philosophy-2))* [perspective: pragmatism, with the author's assumptions] <!-- k-weighing-metric-parts-14 -->
-- D5. The owner's perspective is a valid way to know A matters more. It is recorded as perspective, with a milestone to test it against evidence. *(assumption; derived by Apply philosophy from ESOI's philosophy, esoi_feedback.txt, 2026-12-17, drafted by an AI for the owner to confirm; applies T4 (k-interpret-philosophy-2); V3 (k-interpret-philosophy-8); T3 (k-interpret-philosophy-5))* [perspective: pragmatism, with the author's assumptions] <!-- k-weighing-metric-parts-15 -->
-- D6. A default is replaced when evidence makes an unknown known. *(assumption; derived by Apply philosophy from ESOI's philosophy, esoi_feedback.txt, 2026-12-17, drafted by an AI for the owner to confirm; applies T2 (k-interpret-philosophy-4); V1 (k-interpret-philosophy-6))* [perspective: pragmatism, with the author's assumptions] <!-- k-weighing-metric-parts-16 -->
-- D7. Every rating is a likelihood. Reality is structure of relative stability, so nothing is certain and every judgement is how likely something holds. Each application says what the likelihood is of (that a specification conveys its owner's meaning, that an implementation handles its cases), and its level meanings describe the evidence for that likelihood in its own terms. 1 and 0 are limits relative to the stated context. *(assumption; derived by Apply philosophy from ESOI's philosophy, esoi_feedback.txt, 2026-12-17, drafted by an AI for the owner to confirm; applies T4 (k-interpret-philosophy-2))* [perspective: pragmatism, with the author's assumptions] <!-- k-weighing-metric-parts-17 -->
+- The weighing decisions D1 to D7 (what a weight and a rating are, how parts with no known difference share weight, how groups and a stated 'matters more' are weighed, how an owner's perspective and a default are treated) are outputs of Apply philosophy under the author's framework, recorded in derived_judgements.json with the assumptions each applies. They are recomputed when the framework changes; no judgement is written here by hand. *(assumption; derived by Apply philosophy from the author's framework (standards/interpret_philosophy/author_framework.json), recorded 2026-12-17 in derived_judgements.json)* [perspective: pragmatism, with the author's assumptions] <!-- k-weighing-metric-parts-11 -->
 - Convention, not derived from the philosophy's assumptions: with only two options, D4 gives 0.5 and 0.5, which says nothing about "more", so using 0.75 and 0.25 (as critical thinking does) is a convention, the next step of the same halving, and not a derivation. *(assumption; stated as a downstream assumption by Apply philosophy's first judgements, esoi_feedback.txt, 2026-12-17; a convention to state, not a derivation)* [perspective: pragmatism, with the author's assumptions] <!-- k-weighing-metric-parts-18 -->
 - Convention, not derived from the philosophy's assumptions: five rating levels and the 0.75 pass bar come from usability and the meaning of each level ("Sound": what remains is unlikely to affect readers). That the levels are equally spaced does follow from D2: with nothing known about the gaps between levels, they are equal. *(assumption; stated as a downstream assumption by Apply philosophy's first judgements, esoi_feedback.txt, 2026-12-17; a convention to state, not a derivation)* [perspective: pragmatism, with the author's assumptions] <!-- k-weighing-metric-parts-19 -->
 - Convention, not derived from the philosophy's assumptions: case counts per tier and the statistical test for switching come from sampling statistics. *(assumption; stated as a downstream assumption by Apply philosophy's first judgements, esoi_feedback.txt, 2026-12-17; a convention to state, not a derivation)* [perspective: pragmatism, with the author's assumptions] <!-- k-weighing-metric-parts-20 -->
@@ -78,7 +72,7 @@
 
 **Effects:** writes_weights_record (Writes the weights record), refuses_without_evidence (Refuses, naming the reason, when its evidence decides nothing)
 
-**Usage notes:** Rating scales and metrics call it for their level meanings, weights, pass bar and normalization instead of writing a number.
+**Usage notes:** Rating scales and metrics call it for their level meanings, weights, pass bar and normalization instead of writing a number. The framework-judged arm decides from the interpretive framework the call carries, through Apply philosophy; derived_judgements.json records the weighing decisions D1 to D7 as its outputs under the author's framework.
 
 **Application question:** Does this metric write a level, a weight, a pass bar or a normalization without a recorded reason?
 
@@ -102,6 +96,7 @@
 - [priorities-to-weights](#weighing-metric-partspriorities-to-weights) (Priorities to Weights)
 - [stated-priorities](#weighing-metric-partsstated-priorities) (Stated Pairwise Priorities)
 - [outcome-fitted](#weighing-metric-partsoutcome-fitted) (Outcome-Fitted Weights)
+- [framework-judged](#weighing-metric-partsframework-judged) (Weights Judged by the Framework)
 
 **Selected:** [priorities-to-weights](#weighing-metric-partspriorities-to-weights) (Priorities to Weights)
 
@@ -173,6 +168,30 @@
 
 **Uses solution ids:**
 - [measurement-philosophy](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#measurement-philosophy) (Set measure priorities from ideals)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### weighing-metric-parts:framework-judged
+
+<!-- esoi-base: name=202e2c99 description=9b7f1123 advantages=3d1a4159 disadvantages=97074100 artifacts=bc51d330 solution_id=c5671614 uses_solution_ids=9cf2d412 -->
+
+**Name:** Weights Judged by the Framework
+
+**Description:** The parts, and what is known about each with its basis (evidence or perspective), go to Apply philosophy as a decision. The interpretive framework of the call (the caller's, else the project's, else the author's) decides how weight is shared, and its judgement is the weights, checked to name exactly the parts and normalized to sum to 1. The assumptions that decided are recorded beside the weights, so a different framework gives different weights and says which assumption changed them. With no model or no readable judgement it refuses.
+
+**Advantages:** Weights follow the framework set in one place, so a person who states that evidence counts more than perspective gets different weights from the author's without any rule written for weighing. Each result names the assumptions it rests on.
+
+**Disadvantages:** A model reads the framework, so the size of a share can differ between frameworks in ways nobody wrote down; a kept judgement hides that until the framework changes. It needs a model command and costs a call per new decision.
+
+**Artifacts:**
+- [implementations/python/esoi/optimization/measurement_harness/weighing/interface.py::FrameworkJudged](interface.py)
+- [implementations/python/esoi/optimization/measurement_harness/weighing/framework_judged.py](framework_judged.py)
+- [implementations/python/esoi/optimization/measurement_harness/weighing/derived_judgements.json](derived_judgements.json)
+
+**Solution id:** [weighing-metric-parts](#weighing-metric-parts) (Weigh metric parts)
+
+**Uses solution ids:**
+- [apply-philosophy](../../../standards/apply_philosophy/SPECS.md#apply-philosophy) (Apply philosophy)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

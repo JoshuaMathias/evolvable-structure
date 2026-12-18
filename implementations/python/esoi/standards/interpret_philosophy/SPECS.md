@@ -8,9 +8,9 @@
 
 ### interpret-philosophy
 
-<!-- esoi-base: name=6fc70c44 approach=03cb4b82 purpose=277129b9 description=c5fd3bfa out_of_scope=dc1916d1 measures_of_success=16e08d90 milestones=f902e29d knowledge=c5d9b34f parameters=917bf3a9 inputs=2a9d2867 outputs=cc15a17c application_question=4ebe8c90 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=de43a1b2 authoritative_metric_id=de43a1b2 milestones_sentence=1a9bc668 -->
+<!-- esoi-base: name=6fc70c44 approach=03cb4b82 purpose=277129b9 description=c5fd3bfa out_of_scope=dc1916d1 measures_of_success=16e08d90 milestones=f902e29d limitations=309f0afb knowledge=b31edb4d parameters=917bf3a9 inputs=0e23c2e9 outputs=ec5e95c9 usage_notes=def7aa87 application_question=4ebe8c90 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=de43a1b2 interface_name=10b126d2 implementations=e489bcf5 selected=29416795 authoritative_metric_id=de43a1b2 milestones_sentence=1a9bc668 -->
 
-> No implementation is selected yet.
+> Chosen now: [Judged Merge of a Person's Layer](#interpret-philosophyjudged-merge) (it is the one selected).
 
 **Name:** Interpret philosophy
 
@@ -28,26 +28,22 @@
 - thirty-judgements [metric=metric-interpret-philosophy@tier-4]
   - **Sentence:** Tier 4 of Intent fidelity on 30 representative judgements.
 
+**Limitations:** Whether a person's assumption contradicts the author's is a model's judgement, so a borderline case can go either way; the framework lists which of the author's assumptions were replaced and by what so a person can correct it. A philosophy a person states of their own is carried beside the author's and not merged.
+
 **Knowledge:**
-- Pragmatism. An idea's meaning and worth are in the difference it makes in practice (Peirce, James, Dewey). *(assumption; person:the author, esoi_feedback.txt, 2026-12-17, Philosophy: "Pragmatism. An idea's meaning and worth are in the difference it makes in practice (Peirce, James, Dewey).")* [perspective: the author, as ESOI's author] <!-- k-interpret-philosophy-1 -->
-- All reality is structure of relative stability; applicable reality depends on the current structures connected to the self in that reality, and connections are also structures. *(assumption; person:the author, esoi_feedback.txt, 2026-12-17, Ontological: "All reality is structure of relative stability; applicable reality depends on the current structures connected to the self in that reality, and connections are also structures.")* [perspective: the author, as ESOI's author] <!-- k-interpret-philosophy-2 -->
-- Attention (consciousness) strengthens structure, and every consciousness has a total quantity of attention, of which a percentage is on any particular thing. *(assumption; person:the author, esoi_feedback.txt, 2026-12-17, Ontological: "Attention (consciousness) strengthens structure, and every consciousness has a total quantity of attention, of which a percentage is on any particular thing.")* [perspective: the author, as ESOI's author] <!-- k-interpret-philosophy-3 -->
-- Treating known unknowns equally maximizes the likelihood of reaching useful understanding. *(assumption; person:the author, esoi_feedback.txt, 2026-12-17, Epistemological (truth is useful understanding): "Treating known unknowns equally maximizes the likelihood of reaching useful understanding.")* [perspective: the author, as ESOI's author] <!-- k-interpret-philosophy-4 -->
-- Diverse coverage of consideration increases the chances of reaching useful understanding. *(assumption; person:the author, esoi_feedback.txt, 2026-12-17, Epistemological (truth is useful understanding): "Diverse coverage of consideration increases the chances of reaching useful understanding.")* [perspective: the author, as ESOI's author] <!-- k-interpret-philosophy-5 -->
-- The farthest reasonable future comes first. *(assumption; person:the author, esoi_feedback.txt, 2026-12-17, Axiological (value is what's worth doing or being): "The farthest reasonable future comes first.")* [perspective: the author, as ESOI's author] <!-- k-interpret-philosophy-6 -->
-- Communal benefit of individual contributions is ideal. *(assumption; person:the author, esoi_feedback.txt, 2026-12-17, Axiological (value is what's worth doing or being): "Communal benefit of individual contributions is ideal.")* [perspective: the author, as ESOI's author] <!-- k-interpret-philosophy-7 -->
-- Individuation enables better contribution. *(assumption; person:the author, esoi_feedback.txt, 2026-12-17, Axiological (value is what's worth doing or being): "Individuation enables better contribution.")* [perspective: the author, as ESOI's author] <!-- k-interpret-philosophy-8 -->
-- Numbers can represent any decision. *(assumption; person:the author, esoi_feedback.txt, 2026-12-17, Methodological: "Numbers can represent any decision.")* [perspective: the author, as ESOI's author] <!-- k-interpret-philosophy-9 -->
-- More specific assumptions are judgements of Apply philosophy, held downstream by the solutions that use them. *(assumption; person:the author, esoi_feedback.txt, 2026-12-17, note: "More specific assumptions are judgements of Apply philosophy, held downstream by the solutions that use them.")* [perspective: the author, as ESOI's author] <!-- k-interpret-philosophy-10 -->
-- A philosophy's assumptions come in four kinds, ontological, epistemological, axiological and methodological, and an interpretive framework says how the position judges. *(theory; Creswell and Poth, Qualitative Inquiry and Research Design, 4th edition, 2018)* [perspective: qualitative research methodology] <!-- k-interpret-philosophy-11 -->
+- The author's framework is the default layer and is kept as data beside this solution's code (author_framework.json): the philosophy, what each kind asks and how a judgement follows from it, and eight assumptions in four kinds, each with its id, text, kind and source. Interpret philosophy reads it; nothing cites an assumption by hand. More specific assumptions are judgements of Apply philosophy, held downstream by the solutions that use them. *(assumption; person:the author, esoi_feedback.txt, 2026-12-17: Philosophy, Ontological, Epistemological, Axiological and Methodological assumptions, and the note on more specific assumptions)* [perspective: the author, as ESOI's author] <!-- k-interpret-philosophy-1 -->
+- A philosophy's assumptions come in four kinds, ontological, epistemological, axiological and methodological, and an interpretive framework says how the position judges. *(theory; Creswell and Poth, Qualitative Inquiry and Research Design, 4th edition, 2018)* [perspective: qualitative research methodology] <!-- k-interpret-philosophy-2 -->
 
 **Parameters:** holder (whose philosophy it is; the author by default)
 
 **Inputs:**
-- philosophy (in its holder's words)
-- assumptions (its ontological, epistemological, axiological and methodological assumptions)
+- philosophy (in its holder's words; the author's by default)
+- assumptions (its ontological, epistemological, axiological and methodological assumptions, each with an id, text, kind and source; the author's by default)
+- person_layer (optional: a person's or project's assumptions in the same shape)
 
-**Outputs:** interpretive_framework (a specification of how judgements are made)
+**Outputs:** interpretive_framework (the philosophy, what each kind asks and how a judgement follows from it, the merged assumptions, which of the author's a person's replaced, and a fingerprint that changes when any assumption does)
+
+**Usage notes:** The framework is set in one place: the layer the caller passes, else the project's `[philosophy] assumptions` file in esoi.toml, else the author's. Every call the runtime serves carries the result (esoi.runtime.implementation_selection.call_context); judges read it from there.
 
 **Application question:** What philosophy should judgements follow?
 
@@ -61,11 +57,66 @@
 **Metric ids:**
 - [metric-interpret-philosophy](#metric-for-interpret-philosophy)
 
+**Interface name:** InterpretPhilosophy
+
+**Implementations:**
+- [author-layer](#interpret-philosophyauthor-layer) (Author's Layer Alone)
+- [judged-merge](#interpret-philosophyjudged-merge) (Judged Merge of a Person's Layer)
+
+**Selected:** [judged-merge](#interpret-philosophyjudged-merge) (Judged Merge of a Person's Layer)
+
 **Authoritative metric id:** [metric-interpret-philosophy](#metric-for-interpret-philosophy)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Effects, Usage notes, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+## Implementations
+
+### interpret-philosophy:author-layer
+
+<!-- esoi-base: name=eec89c85 description=061ebd5e advantages=a61199f4 disadvantages=9635ccb8 artifacts=112f76ba solution_id=696997e1 -->
+
+**Name:** Author's Layer Alone
+
+**Description:** The framework is the author's philosophy and assumptions as recorded data (author_framework.json), with what each kind asks and how a judgement follows from it. It takes no person's layer: with none, nothing can contradict the author's assumptions, so it returns them whole and calls no model. A caller may pass its own philosophy and assumptions in place of the author's.
+
+**Advantages:** It costs nothing and gives the same framework every time, so it is the default when no person or project has stated assumptions.
+
+**Disadvantages:** It cannot take a person's layer, because deciding whether a person's assumption contradicts the author's is a judgement, not a lookup.
+
+**Artifacts:**
+- [implementations/python/esoi/standards/interpret_philosophy/interface.py::AuthorLayer](interface.py)
+- [implementations/python/esoi/standards/interpret_philosophy/framework.py](framework.py)
+- [implementations/python/esoi/standards/interpret_philosophy/author_framework.json](author_framework.json)
+
+**Solution id:** [interpret-philosophy](#interpret-philosophy) (Interpret philosophy)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
+
+### interpret-philosophy:judged-merge
+
+<!-- esoi-base: name=d74b4f2b description=07f93cc8 advantages=6592f69d disadvantages=0af51966 artifacts=e6868380 solution_id=696997e1 uses_solution_ids=295ee7c7 -->
+
+**Name:** Judged Merge of a Person's Layer
+
+**Description:** A person's or project's assumptions are laid over the author's. One call to a cheap pinned model reads both lists and names which of the author's assumptions each of the person's contradicts. The author's assumption is kept wherever the person states nothing for it, and is dropped only where the person's contradicts it; every assumption of the person's is added with its source. With no layer it returns the author's framework without a call. The decision is kept under the base framework, the layer and the model, so the same layer is judged once.
+
+**Advantages:** A person answers a few prompts and still gets a whole framework, since everything they leave unstated keeps the author's assumption. A contradiction is found by meaning, not by matching words.
+
+**Disadvantages:** A model judges the contradictions, so a borderline case can go either way; the merged framework lists which author assumptions were replaced and by what so a person can correct it. It needs a model command.
+
+**Artifacts:**
+- [implementations/python/esoi/standards/interpret_philosophy/interface.py::JudgedMerge](interface.py)
+- [implementations/python/esoi/standards/interpret_philosophy/model_call.py](model_call.py)
+- [implementations/python/esoi/standards/interpret_philosophy/framework.py](framework.py)
+
+**Solution id:** [interpret-philosophy](#interpret-philosophy) (Interpret philosophy)
+
+**Uses solution ids:**
+- [reuse-outputs](../../runtime/reuse_outputs/SPECS.md#reuse-outputs) (Reuse unchanged outputs)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

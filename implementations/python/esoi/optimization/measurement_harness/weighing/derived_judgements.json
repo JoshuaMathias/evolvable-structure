@@ -1,0 +1,146 @@
+{
+ "about": "D1 to D7: the weighing decisions as Apply philosophy's outputs under the author's framework, recorded 2026-12-17 with a cheap pinned model. A decision is a neutral question, so the judgement is the framework's and not a restated rule. Regenerate by calling esoi.run(\"apply-philosophy\", {\"decision\": ..., \"solution\": \"weighing-metric-parts\"}); the output changes only when the framework, the model or Apply philosophy's implementation changes.",
+ "framework": "6e1977e31e39",
+ "model": "claude-haiku-5-5",
+ "recorded": "2026-12-17",
+ "judgements": {
+  "D1": {
+   "decision": "How should the weights of a metric's parts be scaled and related to each other, and what kind of number is a rating?",
+   "judgement": "Scale the parts' weights as percentage shares of one whole: the metric's total is 100 percent, and each part takes a share of that total, so the shares of the parts the specification names sum to 100. A part whose weight is unknown takes an equal share with the other unknown parts, and that equal share is replaced once evidence makes the part's weight known. A rating is a number, a point on a numeric scale that represents the decision. The framework states nothing on the numeric range of a rating, on whether ratings may be ordinal rather than numeric, or on how the parts' weights and ratings combine into one metric value, so those points are not decided by this judgement.",
+   "assumptions_applied": [
+    {
+     "id": "ontology-attention",
+     "how": "Because each consciousness has one total quantity of attention with a percentage on each thing, the parts' weights are percentage shares of one whole that sum to 100 percent."
+    },
+    {
+     "id": "ontology-structure",
+     "how": "The parts are the structures the specification names, so the weights are scaled across those named parts and no other parts are introduced."
+    },
+    {
+     "id": "epistemology-unknowns-equal",
+     "how": "Parts whose weight is unknown are treated alike with equal shares, and an equal share gives way once evidence makes a part's weight known."
+    },
+    {
+     "id": "methodology-numbers",
+     "how": "Since numbers can represent any decision, the rating is expressed as a number that can be checked."
+    }
+   ]
+  },
+  "D2": {
+   "decision": "Several parts of a metric have no known difference in worth. How should weight be shared among them, and what is the basis?",
+   "judgement": "Give each of the n parts an equal share of the metric's weight, 1/n each (for example, 25% each for four parts), so the shares sum to the whole weight of 100%. The basis is that no part's worth is known to differ, so the unknown differences are treated alike. State each share as a number so that anyone can check the division. Replace the equal share for a part only when evidence shows that its worth differs. The framework does not say how many parts there are, what the metric measures, or how the parts would rank, so the count and any unequal shares must come from outside it.",
+   "assumptions_applied": [
+    {
+     "id": "ontology-attention",
+     "how": "A finite total quantity is divided into percentages, so the metric's weight is treated as shares of one whole rather than as independent amounts."
+    },
+    {
+     "id": "epistemology-unknowns-equal",
+     "how": "Because no part's worth is known to differ, each part is treated alike and receives the same share."
+    },
+    {
+     "id": "methodology-numbers",
+     "how": "The shares are expressed as numbers (1/n each, summing to 100%) so that the division can be checked by anyone."
+    }
+   ]
+  },
+  "D3": {
+   "decision": "Parts of a metric may be grouped (for example A with B and C together). What counts as the options among which weight is shared equally, and what do the groups do to the result?",
+   "judgement": "The framework does not name metric parts, groups, or weighting rules, so this judgement follows only from its general rules. The options among which weight is shared equally are the structures the specification names at the level being weighed. A group is a connection, and connections are structures, so a group counts as one option only if the specification names it. Where the specification names only the parts, the parts are the options and the grouping does not change the weights. Where it names the group as an option, the group takes one share of the whole, and that share is split equally among its members. With n options, each option gets 1/n of the whole, and the shares sum to 1. For example, with options A, B, C (grouped as G) and D, the options are G and D, so G = 1/2 and D = 1/2. Each of A, B, and C then gets 1/6, since G's half is divided equally among its three members. What the groups do to the result: the group's total weight stays at one option's share however many members it has, so adding a member does not add weight. Grouping changes only how the weight is distributed, not the total, which stays 1. A group cannot outweigh an ungrouped part by counting its members separately. The framework says nothing on whether a group should keep its members as separate options, and nothing on what weight a particular metric should carry.",
+   "assumptions_applied": [
+    {
+     "id": "ontology-structure",
+     "how": "A group is a connection between parts, and connections are structures, so a group is an option only when the specification names it as one; otherwise the parts are the options."
+    },
+    {
+     "id": "ontology-attention",
+     "how": "A finite quantity is treated as shares of one whole, so the options' weights are fractions of 1 that sum to 1, and a group's share is fixed at one option's share."
+    },
+    {
+     "id": "epistemology-unknowns-equal",
+     "how": "When the specification gives no basis for unequal weights, the options receive equal shares, treating what is unknown about their contributions alike."
+    },
+    {
+     "id": "axiology-individuation",
+     "how": "Each member keeps its own recorded share within a group, so individual contributions stay identifiable in the result even when the group is one option."
+    },
+    {
+     "id": "methodology-numbers",
+     "how": "The rule is stated as fractions (1/n for each option, and the group's share divided by its member count), so anyone can recompute the weights and check that they sum to 1."
+    }
+   ]
+  },
+  "D4": {
+   "decision": "The owner says one part (A) matters more than the others but not how much more. How are the weights decided?",
+   "judgement": "Decide the weights as numbers that are shares of one whole. The parts' weights sum to 100 percent, and A's share is a stated number rather than the word \"more.\" The framework does not say how large A's share should be relative to the other parts, so its magnitude is not decided by the framework. It has to come from the owner or from evidence. Treat the unknown size of A's advantage like any other unknown: do not adopt a default ratio silently. Instead, compute the weights for a considered range of values for A's share (for example a small, a medium, and a large case), show how each range changes which options rank highest, and replace the working value once the owner or evidence makes the magnitude known. The first concrete step is to ask the owner for A's ratio against one other part and record that number with the reasoning beside it.",
+   "assumptions_applied": [
+    {
+     "id": "ontology-attention",
+     "how": "Because attention is a total quantity of which each thing takes a percentage, the weights are shares of one whole that sum to 100 percent."
+    },
+    {
+     "id": "epistemology-unknowns-equal",
+     "how": "The unknown magnitude of A's advantage is treated like other unknowns rather than fixed by a silent default, and the working value is replaced when evidence makes it known."
+    },
+    {
+     "id": "epistemology-diverse-coverage",
+     "how": "A range of candidate values for A's share is considered so the ranking's sensitivity to that unknown is visible rather than hidden behind one choice."
+    },
+    {
+     "id": "methodology-numbers",
+     "how": "The weights are stated as numbers so that anyone can check the arithmetic and the resulting ranking."
+    }
+   ]
+  },
+  "D5": {
+   "decision": "The owner's perspective says A matters more, and no test against evidence has been run. Is that a valid way to know it, and how is it recorded?",
+   "judgement": "Not a valid way to know it yet. The framework treats an owner's view that A matters more, with no test run, as an unknown that has not been checked, so it stands as a default weight rather than a finding. Alternatives should be treated alike until evidence is gathered from diverse sources, and the default should be replaced once a test makes the question known. Record it as a numeric weight on A, expressed as a share of one whole, labelled as the owner's untested estimate with its source, and paired with the test that would confirm or replace it, so anyone can check the result. The framework says nothing about whether an owner's perspective counts as evidence, so that question is not settled by it.",
+   "assumptions_applied": [
+    {
+     "id": "epistemology-unknowns-equal",
+     "how": "Because whether A matters more is still an unknown, it is treated alike with the alternatives instead of being privileged by the owner's view alone."
+    },
+    {
+     "id": "epistemology-diverse-coverage",
+     "how": "A single perspective is not enough coverage, so the claim needs testing against varied evidence before it is trusted."
+    },
+    {
+     "id": "methodology-numbers",
+     "how": "Because numbers can represent any decision, the owner's view is recorded as a checkable numeric weight with its test attached, so the judgement is stated in a form anyone can verify."
+    }
+   ]
+  },
+  "D6": {
+   "decision": "A part has a default weight and evidence arrives that settles what was unknown. What happens to the default?",
+   "judgement": "Replace the default. Once evidence makes the unknown weight known, the default is no longer the operative value: set the part's weight to the value the evidence settles, and record that value as a number so anyone can check it. Keep the default only for any part of the weight the evidence still leaves unknown. The framework does not say how much evidence is enough, how to combine a default with partial evidence, or what the settled value should be, so those points are not decided here.",
+   "assumptions_applied": [
+    {
+     "id": "epistemology-unknowns-equal",
+     "how": "The default is one unknown among the others, so it has no standing of its own and is replaced once evidence makes it known."
+    },
+    {
+     "id": "methodology-numbers",
+     "how": "The replacement is stated as a number, since numbers can represent this decision in a form anyone can check."
+    }
+   ]
+  },
+  "D7": {
+   "decision": "What does a rating state when an implementation or a specification is rated with a number between 0 and 1, and what do 1 and 0 stand for?",
+   "judgement": "A rating is a share of one whole: the proportion of the structures that the specification names which the implementation or specification has, stated as a number from 0 to 1 so that anyone can check it against those named structures. 1 stands for the whole of the named structures present and stable in the thing rated, and 0 stands for none of them present. The rating states how much of the named structure is there, not an overall grade of worth. An unassessed item is not given 0 or 1 as a default. It is treated like every other known unknown, and the placeholder is replaced when evidence makes it known. The framework does not say whether higher always means better, which end of the scale is the desired one, or what an unassessed item's rating should be. Those points are left to the specification the decision serves.",
+   "assumptions_applied": [
+    {
+     "id": "ontology-structure",
+     "how": "Because reality is structure of relative stability and the options are the structures the specification names, the rating is a share of those named structures, so 1 is the whole of them and 0 is none."
+    },
+    {
+     "id": "epistemology-unknowns-equal",
+     "how": "Because unknowns are treated alike and a default is replaced when evidence makes an unknown known, an unassessed rating cannot be fixed at 0 or 1 in a way that privileges it over other unknowns."
+    },
+    {
+     "id": "methodology-numbers",
+     "how": "Because numbers can represent any decision, the judgement is stated as a number from 0 to 1 whose referent is the named structures, so that anyone can check it."
+    }
+   ]
+  }
+ }
+}

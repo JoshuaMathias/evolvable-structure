@@ -34,7 +34,7 @@ from esoi.runtime.assemble_by_name.entry_types import EntryError, Pending
 from esoi.runtime.assemble_by_name.intent_map import intent_target, library_only, packaged_map, specs_root, tree
 from esoi.runtime.assemble_by_name.seat_blockers import blockers
 from esoi.runtime.assemble_by_name.target_lookup import declared, locate, solution_of
-from esoi.runtime.implementation_selection import declare
+from esoi.runtime.implementation_selection import call_context, declare
 from esoi.runtime.implementation_selection import selection_registry
 
 __all__ = ["Runner", "call_entry", "describe", "run", "runner", "targets"]
@@ -79,10 +79,15 @@ def build_handle(assembler: Any, sid: str, env: Mapping[str, str], chosen: Mappi
 
 def run(target: Any, input: Any = None, *, assembler: Any, environ: Optional[Mapping[str, str]] = None,
         arms: Optional[Mapping[str, str]] = None, options: Optional[Mapping[str, Any]] = None,
-        provided: Optional[Mapping[str, Any]] = None, lock: Any = None) -> Any:
+        provided: Optional[Mapping[str, Any]] = None, lock: Any = None, framework: Optional[Mapping[str, Any]] = None) -> Any:
     """Run the solution or intent ``target`` on ``input`` and return what its declared kind returns (module docstring). Given an
     interface class declared with ``@solution`` instead of an id, return the ready handle. Packages bind ``assembler`` with
-    ``runner``; callers write ``<package>.run(id, input)``."""
+    ``runner``; callers write ``<package>.run(id, input)``. Every call carries the interpretive framework in its context
+    (``esoi.runtime.implementation_selection.call_context``): the layer passed as ``framework`` (a person's), else the project's, else the author's."""
+    if framework is not None:
+        with call_context.using_framework(framework):
+            return run(target, input, assembler=assembler, environ=environ, arms=arms, options=options, provided=provided, lock=lock)
+    call_context.framework()   # resolved once for this call, whatever the caller is (an outer using_framework block keeps its own)
     handle_only = not isinstance(target, str)
     env, sid, chosen = prepare(assembler, solution_of(assembler, target) if handle_only else target, environ, arms)
     entry = declared(assembler, sid)
