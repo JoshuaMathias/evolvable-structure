@@ -113,7 +113,7 @@
 
 > **Measured by:**
 >
-> - **Measurement quality** ([measure-measurement-quality](../../metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 **Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -127,10 +127,10 @@
 - [scripted-check](#scripted-check) (Scripted check)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../../metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measurement quality)
+- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measurement quality)
 
 **Parent metric ids:**
-- [metric-measurement-quality](../../metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-measure-rating)
+- [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-measure-rating)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

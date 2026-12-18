@@ -1,2 +1,0 @@
-knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
-k-spec-search-2,"A word that is rare across documents identifies a document better than a common one, and a word in a title better than one in the body, so words are weighted by rarity and by the field they appear in.",theory,"Sparck Jones, A Statistical Interpretation of Term Specificity, 1972; Robertson, Zaragoza and Taylor, Simple BM25 Extension to Multiple Weighted Fields, 2004",word-ranking,active,,2026-12-13,

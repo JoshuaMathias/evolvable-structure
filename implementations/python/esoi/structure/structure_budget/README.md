@@ -1,12 +1,12 @@
-# structure_budget
+# Structure weighing
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [Structure Tools](../README.md) > structure_budget
+**Purpose:** Keep a structure worth more than it costs those who contribute to it.
+
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Structure Tools](../README.md) > Structure weighing
 
 Part of [Structure Tools](../README.md)
 
 ## [Structure weighing](README.md) (`structure-budget`)
-
-**Purpose:** Keep a structure worth more than it costs those who contribute to it.
 
 **Approach:** Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost.
 
@@ -19,7 +19,7 @@ Part of [Structure Tools](../README.md)
 - **Metric:** **[Structure return for cost](SPECS.md#metric-for-structure-weighing):** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Structure return for cost](README.md):** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
+    - **[Structure return for cost](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches):** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 - Implemented by: [`implementations/python/esoi/structure/structure_budget/interface.py`](interface.py)
 
 ### Top implementations of Structure weighing
@@ -28,17 +28,6 @@ Part of [Structure Tools](../README.md)
 
 **How it is scored:** **[Structure return for cost](SPECS.md#metric-for-structure-weighing)**. Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
-
-## [Structure return for cost](README.md) (`measure-structure-cost-against-catches`)
-
-**Purpose:** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
-
-**Approach:** Set the owner's estimate of what prevented mistakes would have cost and what opened opportunities are worth against what the structure added to the changes made over the same period, in one unit of resources.
-
-**Application question:** Which period and which changes are counted, and in which unit of resources are the return and the cost stated?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
 
 ## Implementations
 

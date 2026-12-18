@@ -2,7 +2,7 @@
 
 **Purpose:** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
-Breadcrumb: [Top](../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../README.md) > [Measurement quality](../README.md) > Measurement quality
+Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../../../README.md) > [Measuring Solutions](../../../README.md) > [Measurement quality](../README.md) > Measurement quality
 
 Part of [Measurement quality](../README.md)
 
@@ -19,9 +19,9 @@ Part of [Measurement quality](../README.md)
 
 ## Where to go next
 
-- Up: [implementations/python/esoi/optimization/metric_refinement](../../README.md)
+- Up: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](../../README.md)
 - Intent: [Measurement quality](../README.md)
-- Repository: [top README](../../../../../../../README.md)
+- Repository: [top README](../../../../../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

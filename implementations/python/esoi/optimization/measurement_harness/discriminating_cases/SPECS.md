@@ -77,40 +77,6 @@
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
 
-### measure-case-discrimination
-
-<!-- esoi-base: name=2bf84e1f approach=690e8749 purpose=3b48ab6f description=f4b18b4e measures_of_success=7df8b8ba milestones=16b67cc6 limitations=463b168a application_question=84bbbb85 milestones_sentence=03976c08 -->
-
-> No implementation is selected yet.
-
-**Name:** Metric discrimination
-
-**Approach:** Present each metric with implementations made deliberately worse in ways that matter to the intent owner, and count those it rates below the implementation in use.
-
-**Purpose:** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
-
-**Description:** A metric deserves trust only when its result is lower for a worse implementation, and a metric that passes everything looks the same as one that is satisfied. Each metric is shown implementations made deliberately worse in ways that matter to the intent owner, and the share it rates below the implementation in use is counted, so what a metric fails to notice is found and is where the metric improves next.
-
-**Measures of success:** The share of implementations known to be worse that a metric rates below the implementation in use, and the share of mistakes that reached real use that the metric would have rated lower.
-
-**Milestones:**
-- baselines-kept
-  - **Sentence:** Every metric has deliberately worse implementations kept beside its cases, and each is rated lower by the metric at no cost.
-- one-metric-discriminates
-  - **Sentence:** For one real metric, every implementation made worse in a way that truly occurred in its solution's history is rated lower.
-- thirty-metrics-discriminate
-  - **Sentence:** Thirty metrics in five diverse projects rate every such implementation lower, and each one a metric missed has improved that metric.
-- in-use-confirmed
-  - **Sentence:** Mistakes that reached real use are each rated lower by the metric that was relied on when they were made.
-
-**Limitations:** It sees only the kinds of worse that someone thought to make, so a metric can pass and still miss a fault no one imagined. It cannot see whether a metric rewards the right thing, only that it does not reward everything. A deliberately worse implementation may be cruder than the mistakes that truly occur. Crude faults are the easiest to rate lower, so a high value from made-up faults says less than one from mistakes that truly occurred.
-
-**Application question:** What would a hurried first attempt at the solution get wrong, and which of those faults does each metric rate lower?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
-
 ## Implementations
 
 ### discriminating-cases:broken-baselines
@@ -162,7 +128,7 @@
 
 > **Measured by:**
 >
-> - **Metric discrimination** ([measure-case-discrimination](#measure-case-discrimination)): Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+> - **Metric discrimination** ([measure-case-discrimination](../../provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination)): Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 
 **Purpose:** The average share of implementations known to be worse that a metric rates below the implementation in use, over all metrics relied on through the implementation being compared.
 
@@ -193,7 +159,7 @@
 - [discriminating-cases](#discriminating-cases) (Known-worse implementations)
 
 **Measuring solution ids:**
-- [measure-case-discrimination](#measure-case-discrimination) (Metric discrimination)
+- [measure-case-discrimination](../../provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination) (Metric discrimination)
 
 **Parent metric ids:**
 - [metric-intent-owner-value-efficiency](../../../SPECS.md#metric-for-optimize-intent)

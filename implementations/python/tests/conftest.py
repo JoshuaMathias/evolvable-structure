@@ -12,6 +12,16 @@ from esoi.standards.the_standard import scaffold
 TEMPLATE_REPO = {}
 
 
+@pytest.fixture(autouse=True)
+def adopted_ranking(request):
+    """Adopt the test double ranking for every test (ESOI ships none); a test of the hook itself asks for ``no_ranking`` to release it."""
+    from esoi.understanding.spec_search import ranking_hook
+    from ranking_double import ranking
+    ranking_hook.adopt(None if "no_ranking" in request.keywords else ranking)
+    yield
+    ranking_hook.adopt(None)
+
+
 def fill_top_intent(root):
     """The scaffold leaves the top intent and the top solution to the project; the fixture writes the stand-in project's own."""
     from esoi.structure.intent_registry import tables

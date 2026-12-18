@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 from esoi.structure.intent_registry.tables import SEP
-from esoi.understanding.spec_search.spec_index import tokens
+from esoi.understanding.spec_search.identifiers import tokens
 
 SOLUTION_COLUMNS = ("solution_id", "solution_ids", "solution")
 CANDIDATE_COLUMNS = ("candidate",)

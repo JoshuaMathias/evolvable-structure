@@ -3,7 +3,7 @@
 **Measurement quality**
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Parent intent: [Pragmatic Optimization](../../SPECS.md#optimization)
+**Go to**: [Overview of this folder](README.md) · Parent intent: [Measuring Solutions](../../SPECS.md#measuring)
 
 **Sub-intents**:
 - [likelihood_calibration](likelihood_calibration/SPECS.md#likelihood_calibration) (Calibrated likelihood)
@@ -59,7 +59,7 @@
 - [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Parent problem ids:**
-- [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-metric-measures-a-stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 > Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent ideal ids.
 
@@ -88,7 +88,7 @@
 - [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Parent problem ids:**
-- [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-metric-measures-a-stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 > Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent ideal ids.
 
@@ -111,13 +111,13 @@
 **Solution ids:**
 - [metric-application](metric_application/SPECS.md#metric-application) (Metric application)
 - [rating-scales](rating_scales/SPECS.md#rating-scales) (Rating scales)
-- [weighing-metric-parts](../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
+- [weighing-metric-parts](../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
 
 **Ideal ids:**
 - [ideal-checkable-levels](#ideal-checkable-levels) (Checkable levels)
 
 **Parent problem ids:**
-- [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-metric-measures-a-stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 > Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent ideal ids.
 
@@ -149,7 +149,7 @@
 - [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Parent problem ids:**
-- [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-metric-measures-a-stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
 
@@ -176,7 +176,7 @@
 - [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
 
 **Parent problem ids:**
-- [prob-measurements-untrusted](../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
+- [prob-measurements-untrusted](../../../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
 
 > Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent ideal ids.
 
@@ -204,7 +204,7 @@
 - [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
 
 **Parent problem ids:**
-- [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-metric-measures-a-stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 > Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent ideal ids.
 
@@ -233,7 +233,7 @@
 - [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
 
 **Parent problem ids:**
-- [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-metric-measures-a-stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 > Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent ideal ids.
 
@@ -262,7 +262,7 @@
 - [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
 
 **Parent problem ids:**
-- [prob-measurements-untrusted](../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
+- [prob-measurements-untrusted](../../../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
 
@@ -286,13 +286,13 @@
 
 **Solution ids:**
 - [measurement-philosophy](measurement_philosophy/SPECS.md#measurement-philosophy) (Measurement philosophy)
-- [weighing-metric-parts](../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
+- [weighing-metric-parts](../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
 
 **Ideal ids:**
 - [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
 
 **Parent problem ids:**
-- [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-metric-measures-a-stand-in](../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
 
@@ -325,10 +325,10 @@
 - [likelihood-calibration](likelihood_calibration/SPECS.md#likelihood-calibration) (Likelihood calibration)
 - [outcome-observation](likelihood_calibration/SPECS.md#outcome-observation) (Outcome observation)
 - [measurement-philosophy](measurement_philosophy/SPECS.md#measurement-philosophy) (Measurement philosophy)
-- [weighing-metric-parts](../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
+- [weighing-metric-parts](../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
 
 **Parent ideal ids:**
-- [ideal-faithful-measurement](../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
+- [ideal-faithful-measurement](../../../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
 
 ### ideal-defined-once-applied-everywhere
 
@@ -350,7 +350,7 @@
 - [content-representation](content_representation/SPECS.md#content-representation) (Content representation)
 
 **Parent ideal ids:**
-- [ideal-faithful-measurement](../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
+- [ideal-faithful-measurement](../../../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
 
 ### ideal-checkable-levels
 
@@ -373,10 +373,10 @@
 - [measure-rating](measure_rating/SPECS.md#measure-rating) (Measure rating)
 - [metric-application](metric_application/SPECS.md#metric-application) (Metric application)
 - [second-reading](second_reading/SPECS.md#second-reading) (Second reading)
-- [weighing-metric-parts](../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
+- [weighing-metric-parts](../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
 
 **Parent ideal ids:**
-- [ideal-trustworthy-evidence](../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-trustworthy-evidence](../../../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 ### ideal-whole-evidence
 
@@ -402,4 +402,4 @@
 - [epistemology](epistemology/SPECS.md#epistemology) (Epistemology)
 
 **Parent ideal ids:**
-- [ideal-trustworthy-evidence](../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-trustworthy-evidence](../../../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)

@@ -139,6 +139,11 @@ weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.002
 seconds_per_case = 2
 
+[consider]
+# Every solution has a consideration record here (rule S69): the existing solutions and the more foundational ones that could exist, ranked by the
+# similarity of problems and then ideals by the ranking the repository adopts, and the decision. A solution that existed before the file says so.
+solutions = "esoi/considerations.csv"
+
 # The balanced score of Solution Consideration (the prompt of one solution). One prompt is assembled per pass, so it is worth at most a
 # cent and five seconds before the pass itself. Fixed before any arm was scored.
 [balance.solution_consideration]

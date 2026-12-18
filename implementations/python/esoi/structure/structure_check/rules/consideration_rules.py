@@ -1,4 +1,4 @@
-"""Rules S60 and S61. S60: a finding or candidate rated against a solution that has recorded results cites those results, and is about
+"""Rules S60, S61 and S69. S60: a finding or candidate rated against a solution that has recorded results cites those results, and is about
 one solution. S61: a knowledge item has a source and stays current (``esoi.understanding.solution_consideration.knowledge.problems``).
 
 The files are the ones ``[[consider.records]]`` in the configuration declares with ``kind = "finding"`` or ``"candidate"``
@@ -11,6 +11,11 @@ candidate that is one of the solution's implementations. Two failures:
 * the file has no column that names the solution: a row can then be tied to a solution only through its candidate.
 
 A waiver excuses one key: the row's id (or the file's path for the missing column).
+
+S69: when ``[consider] solutions`` names a file (this repository: ``esoi/considerations.csv``), every solution, a measuring solution included, has a row there
+recording how it was considered when it was new: the existing solutions and the more foundational ones that could exist, as the ranking the repository
+adopted ordered them (by the similarity of problems and then of ideals; ESOI names no algorithm), and what was decided. A solution with no row is a new one
+written without that consideration. A row with ``status`` ``predates`` records only that the solution existed before the file did.
 """
 from __future__ import annotations
 
@@ -26,7 +31,14 @@ SUMMARIES = {
            "number whose meaning nothing defines (waive as the row id, or the file path).",
     "S61": "A knowledge item (knowledge.csv) has a source, a known kind, status and solution; an active item is not past its expiration, and "
            "one sourced on a result is re-confirmed when a newer result of that arm departs from it (waive as the knowledge id).",
+    "S69": "Every solution, a measuring solution included, has a consideration record in the file `[consider] solutions` names: the existing solutions and the more "
+           "foundational ones that could exist, ranked by the similarity of their problems and then of their ideals (by the ranking the repository adopted, since ESOI "
+           "names no algorithm), and the decision: a new solution (with why none fits), a measuring solution applied with parameters, or a solution placed beneath "
+           "an existing one (waive as the solution id). Off when no file is named.",
 }
+
+CONSIDERATION_COLUMNS = ("solution_id", "status", "considered_on", "candidates", "more_foundational", "decision", "reason")
+DECISIONS = ("new", "applies:", "beneath:")
 
 
 def measured_solutions(ctx: Context) -> Dict[str, str]:
@@ -51,7 +63,40 @@ def knowledge_lines(ctx: Context) -> List[str]:
 
 
 def run(ctx: Context) -> List[str]:
-    return finding_lines(ctx) + knowledge_lines(ctx)
+    return finding_lines(ctx) + knowledge_lines(ctx) + record_lines(ctx)
+
+
+def record_lines(ctx: Context) -> List[str]:
+    """S69: each solution has a consideration record, and a record of a new solution names its candidates and a decision."""
+    named = (getattr(ctx.config, "consider", {}) or {}).get("solutions", "")
+    if not named:
+        return []
+    from esoi.structure.intent_registry.tables import ids, read_csv
+    from esoi.structure.intent_registry.measuring import measuring_set
+    path = ctx.root / named
+    if not path.is_file():
+        return [f"S69 {named}: the file `[consider] solutions` names does not exist; every new solution needs a consideration record in it "
+                f"(columns {', '.join(CONSIDERATION_COLUMNS)})"]
+    rows = {r.get("solution_id", ""): r for r in read_csv(path)}
+    solutions = {r.get("solution_id", "") for r in ctx.registry.every_solution()} | measuring_set(ctx.registry.metrics)
+    bad: List[str] = []
+    for sid in sorted(s for s in solutions if s):
+        row = rows.get(sid)
+        if ctx.waived("S69", sid):
+            continue
+        if row is None:
+            bad.append(f"S69 {sid}: a solution with no consideration record in {named}; consider the existing solutions and the more foundational ones that could "
+                       "exist (ranked by the similarity of problems, then ideals) and record the decision before writing it")
+        elif (row.get("status") or "").strip() != "predates":
+            missing = [c for c in ("considered_on", "candidates", "decision", "reason") if not (row.get(c) or "").strip()]
+            decision = (row.get("decision") or "").strip()
+            if missing:
+                bad.append(f"S69 {sid}: its consideration record leaves {', '.join(missing)} empty")
+            elif not decision.startswith(DECISIONS):
+                bad.append(f"S69 {sid}: its decision is {decision!r}; write `new`, `applies:<solution id>` or `beneath:<solution id>`")
+            elif decision.startswith(("applies:", "beneath:")) and decision.split(":", 1)[1].strip() not in solutions:
+                bad.append(f"S69 {sid}: its decision names {decision.split(':', 1)[1].strip()!r}, which is not a solution")
+    return bad
 
 
 def finding_lines(ctx: Context) -> List[str]:

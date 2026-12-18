@@ -1,12 +1,12 @@
-# specification_writing
+# Specification writing
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../README.md) > specification_writing
+**Purpose:** Represent the intent owner's meaning exactly in every specification.
+
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../README.md) > Specification writing
 
 Part of [Pragmatic Understanding](../README.md)
 
 ## [Specification writing](README.md) (`specification-writing`)
-
-**Purpose:** Represent the intent owner's meaning exactly in every specification.
 
 **Approach:** Judge each specification against its intent owner's meaning for precision, efficiency and clarity, rewrite until all three hold, and bring the owner's earlier corrections to each new writing.
 
@@ -16,29 +16,19 @@ Part of [Pragmatic Understanding](../README.md)
 
 - **Entry call:** `esoi.run("specification-writing", '.')`
 - **Selected implementation:** **[Rated writing taught by corrections](SPECS.md#specification-writingrate-and-rewrite):** One practice whose three parts run together: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated. **Uses:** [Cascading comparison](../../optimization/leaderboard/README.md), [Intent registry](../../structure/intent_registry/README.md), [Readable specifications](../readable_specs/README.md), [Guidance distribution](../../structure/skill_distribution/README.md).
-- **Metric:** **[Specification quality](SPECS.md#metric-for-specification-writing):** Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
+- **Metric:** **[Content representation](SPECS.md#metric-for-specification-writing):** Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Specification quality](README.md):** Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
+    - **[Content representation](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/README.md):** Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
+      - **Parameters:** Medium: words, as the specification-quality application of the content-representation measure. Owner: the intent owner whose meaning each specification states. Audience: a reader holding only the specification's words. Areas: Precision, Efficiency and Clarity (the last two together are revising), each rated field by field by a rater who did not write the specification, the three combined into one rating whose weights, level steps and pass bar Weighing records. Was the solution Specification quality (measure-specification-quality), now only these parameters. Purpose: Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original. Approach: A specification is judged by what a reader holding only its words can recover of the owner's meaning, field by field. Precision asks whether the words state that meaning and nothing else. Revising asks whether every word earns its place and the field is understood at first read. Padding does not raise the result. Measures of success: Precision: the share of fields whose stated content matches the owner's meaning, as judged by a blind rater. Efficiency: the share of fields in which a blind rater finds every word carrying meaning. Clarity: the share of fields a blind rater understands at first read. Combined rating: the share of specifications that pass. Delegation: the share of rated fields on which a delegate given only the specification acts as the owner would. Limitations: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
 - Implemented by: [`implementations/python/esoi/structure/intent_registry/corrections.py`](../../structure/intent_registry/corrections.py), [`implementations/python/esoi/understanding/specification_writing/interface.py`](interface.py), [`implementations/python/esoi/understanding/specification_writing/learning.py`](learning.py), [`skill/evolvable-structure/principles/specification_lessons.md`](../../../../../skill/evolvable-structure/principles/specification_lessons.md), [`skill/evolvable-structure/principles/specification_quality.md`](../../../../../skill/evolvable-structure/principles/specification_quality.md)
 
 ### Top implementations of Specification writing
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Specification quality](SPECS.md#metric-for-specification-writing)**. Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
+**How it is scored:** **[Content representation](SPECS.md#metric-for-specification-writing)**. Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
-
-## [Specification quality](README.md) (`measure-specification-quality`)
-
-**Purpose:** Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
-
-**Approach:** A specification is judged by what a reader holding only its words can recover of the owner's meaning, field by field. Precision asks whether the words state that meaning and nothing else. Revising asks whether every word earns its place and the field is understood at first read. Padding does not raise the result.
-
-**Application question:** Which specifications do you want rated?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
 
 ## Implementations
 
@@ -49,7 +39,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Specification quality](SPECS.md#metric-for-specification-writing):** Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
+- **[Content representation](SPECS.md#metric-for-specification-writing):** Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
 
 ## Problems
 

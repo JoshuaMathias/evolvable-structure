@@ -1,12 +1,12 @@
-# alternative_exploration
+# Alternative exploration
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > alternative_exploration
+**Purpose:** Widen the alternatives compared for a solution beyond what its contributors already know.
+
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > Alternative exploration
 
 Part of [Pragmatic Optimization](../README.md)
 
 ## [Alternative exploration](README.md) (`alternative-exploration`)
-
-**Purpose:** Widen the alternatives compared for a solution beyond what its contributors already know.
 
 **Approach:** Seek alternatives systematically across diverse perspectives, specify each as an idea to be rated before it is built, and continue only while another alternative is likely to gain more than delaying the decision costs.
 
@@ -19,7 +19,7 @@ Part of [Pragmatic Optimization](../README.md)
 - **Metric:** **[Exploration yield](SPECS.md#metric-for-alternative-exploration):** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Exploration yield](README.md):** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
+    - **[Exploration yield](../provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield):** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 
 ### Top implementations of Alternative exploration
 
@@ -27,17 +27,6 @@ Part of [Pragmatic Optimization](../README.md)
 
 **How it is scored:** **[Exploration yield](SPECS.md#metric-for-alternative-exploration)**. Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
-
-## [Exploration yield](README.md) (`measure-exploration-yield`)
-
-**Purpose:** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
-
-**Approach:** Count the alternatives proposed that were not already among the solution's implementations and that pass the first tier of its metric, and divide by the effort spent exploring.
-
-**Application question:** Which sources explore the solution, and how is the effort spent counted?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
 
 ## Implementations
 

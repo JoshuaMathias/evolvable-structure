@@ -104,40 +104,6 @@
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Interface name, Parent ideal ids, Governs metric ids.
 
-### measure-exploration-yield
-
-<!-- esoi-base: name=5cf5ad3c approach=e2d7fb3d purpose=1fee3a04 description=d3610400 measures_of_success=e5e82f81 milestones=9d75cc5d limitations=d3b209ca application_question=9f726247 milestones_sentence=167d5e28 -->
-
-> No implementation is selected yet.
-
-**Name:** Exploration yield
-
-**Approach:** Count the alternatives proposed that were not already among the solution's implementations and that pass the first tier of its metric, and divide by the effort spent exploring.
-
-**Purpose:** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
-
-**Description:** A solution improves by alternatives its contributors had not thought of, and exploring costs effort, so exploring is worth what it brings per unit of effort. The alternatives proposed that were not already implementations and that pass the first tier of the solution's metric are counted and divided by the effort spent finding them, so an explorer is judged by what passes a test and not by how many ideas were proposed.
-
-**Measures of success:** The number of new alternatives passing the first tier per unit of effort, and the share of them that go on to pass the tiers beyond it.
-
-**Milestones:**
-- form-checked
-  - **Sentence:** What counts as a new alternative and as effort spent is written so that two counters give the same figures for one recorded exploration.
-- one-solution-explored
-  - **Sentence:** One solution is explored, and its new alternatives that pass the first tier are counted against the effort spent.
-- thirty-solutions-explored
-  - **Sentence:** Thirty solutions are explored and the yield per unit of effort is above that of the explorers' usual ways.
-- owners-confirm
-  - **Sentence:** Three owners say that the alternatives counted were ones they had not considered.
-
-**Limitations:** It counts alternatives that pass a first tier, not those that prove best once built, so it can reward many plausible ideas over the one that matters. It can't see an alternative that no source of exploration reached. Effort is the explorer's own estimate, so an explorer who underestimates it raises the value.
-
-**Application question:** Which sources explore the solution, and how is the effort spent counted?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
-
 ## Implementations
 
 ### alternative-exploration:perspectives-in-turn
@@ -186,7 +152,7 @@
 
 > **Measured by:**
 >
-> - **Exploration yield** ([measure-exploration-yield](#measure-exploration-yield)): Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
+> - **Exploration yield** ([measure-exploration-yield](../provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield)): Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 
 **Purpose:** The number of alternatives proposed that were not already among the solution's implementations and that pass the first tier of the solution's metric, divided by the effort spent exploring.
 
@@ -220,7 +186,7 @@
 - [alternative-exploration](#alternative-exploration) (Alternative exploration)
 
 **Measuring solution ids:**
-- [measure-exploration-yield](#measure-exploration-yield) (Exploration yield)
+- [measure-exploration-yield](../provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield) (Exploration yield)
 
 **Parent metric ids:**
 - [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-optimize-intent)

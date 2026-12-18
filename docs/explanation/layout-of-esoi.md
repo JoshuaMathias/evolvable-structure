@@ -55,7 +55,7 @@ inside it: `esoi_for_ai/esoi_behaviour_judge`,
 |---|---|
 | `docs-and-templates` (Documentation and Templates) | an arm of `the-standard`, with its metric |
 | `structure-rules` (Structure Rules) | `structure-check` holds the rule set, `structure-budget` holds rule admission and pruning; `structure-check` is again named Structure Check |
-| `spec-index` (Specification Index) | `word-ranking` (Word ranking), a solution of its own that the staged search of `spec-search` begins from, with its two arms and its metric; the index it ranks stays in `spec_search/spec_index.py` |
+| `spec-index` (Specification Index) | the ranking hook (`spec_search/ranking_hook.py`) through which the staged search of `spec-search` calls the ranking the repository adopts; ESOI holds no ranking algorithm, and the index stays in `spec_search/spec_index.py` |
 | `runtime-selection` (Selection at Run Time) | `implementation-selection`, with its selector as an arm and its metric merged into resolution correctness |
 
 ## Where things went

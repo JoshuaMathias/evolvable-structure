@@ -1,0 +1,454 @@
+# Specifications of measuring
+
+**Measuring Solutions**
+*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
+
+**Go to**: [Overview of this folder](README.md) · Parent intent: [Pragmatic Optimization](../../SPECS.md#optimization)
+
+**Sub-intents**:
+- [measurement-quality](metric_refinement/measurement-quality/SPECS.md#measurement-quality) (Measurement quality)
+
+## Intent
+
+### measuring
+
+<!-- esoi-base: name=410f0617 vision_statement=b08fdbff opportunities=1cc1ee2c owner=e6545957 implements=4fec6b35 description=c744aba0 advantages=787bc069 disadvantages=f13d96d6 uses_solution_ids=9b20962d -->
+
+**Name:** Measuring Solutions
+
+**Vision statement:** Every metric applies a measuring solution with its own parameters, and no measure is written twice.
+
+**Opportunities:** A foundational measure improved once could improve every metric that applies it, and a measure that many metrics apply could be found by what it measures.
+
+**Owner:** Joshua Mathias
+
+**Implements:** [provide-measuring-solutions](../SPECS.md#provide-measuring-solutions) (Provide measuring solutions)
+
+**Description:** Every measuring solution is held in this one hierarchy, with Measurement quality as the sub-intent that refines them. A metric of any intent names one of its solutions and gives parameters, and the solution's own specification says what each parameter means.
+
+**Advantages:** Every measure is found in one place, so a new metric sees what exists before it writes a measure, and an improvement to one measuring solution reaches every metric that applies it.
+
+**Disadvantages:** A reader of a solution's intent has to go to another hierarchy to read how its metric measures, and the hierarchy grows with every measure that is not consolidated.
+
+**Uses solution ids:**
+- [metric-refinement](metric_refinement/SPECS.md#metric-refinement) (Metric refinement)
+
+> Not filled in (add a line such as `**Background:** text` to fill one): Background, Solution coherence, Solution diagram, Artifacts.
+
+## Problems
+
+### prob-measure-restated-per-metric
+
+<!-- esoi-base: name=9f879c38 description=429a5fea who_has_it=65606912 significance=a6eaa6de impediment=98d41efc constraints=17e2e934 workarounds=60f4203e solution_ids=a2608027 ideal_ids=4a4d2e68 -->
+
+**Name:** Measure restated per metric
+
+**Description:** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
+
+**Who has it:** Intent owners and metric authors.
+
+**Significance:** Every copy has to be rated and improved separately, and a better measure in one place does not reach the metrics that restate it.
+
+**Impediment:** A measure written beside the solution it measures is easy to start and its parameters are hard to see as parameters.
+
+**Constraints:** A metric must still be free to give its own parameters.
+
+**Workarounds:** Consideration of existing solutions before a new one is written.
+
+**Solution ids:**
+- [metric-refinement](metric_refinement/SPECS.md#metric-refinement) (Metric refinement)
+- [provide-measuring-solutions](../SPECS.md#provide-measuring-solutions) (Provide measuring solutions)
+
+**Ideal ids:**
+- [ideal-measure-defined-once](#ideal-measure-defined-once) (Measure defined once)
+
+> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids, Parent ideal ids.
+
+## Ideals
+
+### ideal-measure-defined-once
+
+<!-- esoi-base: name=2df4ae87 principle=9b07ae1c state_description=d14b6301 hints_of_measurement=7cad7f1c problem_ids=2371ee41 solution_ids=a2608027 -->
+
+**Name:** Measure defined once
+
+**Principle:** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
+
+**State description:** You ask what a metric should measure and find the measure already there, with the parameters that make it yours. A better measure reaches every metric that applies it, and nothing you read says the same thing twice.
+
+**Hints of measurement:** Every metric names a measuring solution and gives its parameters, and no measuring solution restates another with fixed parameters.
+
+**Problem ids:**
+- [prob-measure-restated-per-metric](#prob-measure-restated-per-metric) (Measure restated per metric)
+
+**Solution ids:**
+- [metric-refinement](metric_refinement/SPECS.md#metric-refinement) (Metric refinement)
+- [provide-measuring-solutions](../SPECS.md#provide-measuring-solutions) (Provide measuring solutions)
+
+> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+
+## Solutions
+
+> **Solutions of this intent at a glance** (generated)
+>
+> - [measure-exploration-yield](#measure-exploration-yield): Count the alternatives proposed that were not already among the solution's implementations and that pass the first tier of its metric, and divide by the effort spent exploring. No implementation is selected yet.
+> - [measure-case-discrimination](#measure-case-discrimination): Present each metric with implementations made deliberately worse in ways that matter to the intent owner, and count those it rates below the implementation in use. No implementation is selected yet.
+> - [measure-provenance-completeness](#measure-provenance-completeness): Produce each result again from what was kept with it, by someone who did not make the first, and compare both with the outcome observed where the implementation is used. No implementation is selected yet.
+> - [measure-adoption-effort](#measure-adoption-effort): Follow each owner from first stating an intent until the structure holds and one later change is carried through, count the time and attention spent, and divide it by what the same intent costs with the best available baseline. No implementation is selected yet.
+> - [measure-intent-fidelity](#measure-intent-fidelity): Have delegates decide from the intent specification alone, have the owner judge each decision against what they would have decided, and divide the match rate by the attention both spent reaching understanding. No implementation is selected yet.
+> - [measure-evolvability](#measure-evolvability): Carry each change of an intent through its structure, estimate the share of earlier benefit that remains, and divide it by the human input the change required. No implementation is selected yet.
+> - [measure-intent-owner-value-efficiency](#measure-intent-owner-value-efficiency): Divide the normalized increase in an intent's fulfilment by the normalized resources its owner spent, and average over owners, each owner over their intents. No implementation is selected yet.
+> - [measure-contribution-reach](#measure-contribution-reach): Follow each improvement of a solution to every known dependent, and count the dependents that benefit without changing against those that fail because of it. No implementation is selected yet.
+> - [measure-structure-cost-against-catches](#measure-structure-cost-against-catches): Set the owner's estimate of what prevented mistakes would have cost and what opened opportunities are worth against what the structure added to the changes made over the same period, in one unit of resources. No implementation is selected yet.
+> - [measure-steps-followed](#measure-steps-followed): Have each person apply the standard through its order of steps with one change made partway, and count the steps completed without asking what comes next and without omitting one silently, scoring an incorrect application as zero. No implementation is selected yet.
+> - [metric-refinement](metric_refinement/SPECS.md#metric-refinement): Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ. Chosen now: [Fit rated by the intent owner](metric_refinement/SPECS.md#metric-refinementowner-rated-fit) (it is the one selected).
+
+### measure-exploration-yield
+
+<!-- esoi-base: name=5cf5ad3c approach=e2d7fb3d purpose=1fee3a04 description=d3610400 measures_of_success=e5e82f81 milestones=9d75cc5d limitations=d3b209ca application_question=9f726247 milestones_sentence=167d5e28 -->
+
+> No implementation is selected yet.
+
+**Name:** Exploration yield
+
+**Approach:** Count the alternatives proposed that were not already among the solution's implementations and that pass the first tier of its metric, and divide by the effort spent exploring.
+
+**Purpose:** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
+
+**Description:** A solution improves by alternatives its contributors had not thought of, and exploring costs effort, so exploring is worth what it brings per unit of effort. The alternatives proposed that were not already implementations and that pass the first tier of the solution's metric are counted and divided by the effort spent finding them, so an explorer is judged by what passes a test and not by how many ideas were proposed.
+
+**Measures of success:** The number of new alternatives passing the first tier per unit of effort, and the share of them that go on to pass the tiers beyond it.
+
+**Milestones:**
+- form-checked
+  - **Sentence:** What counts as a new alternative and as effort spent is written so that two counters give the same figures for one recorded exploration.
+- one-solution-explored
+  - **Sentence:** One solution is explored, and its new alternatives that pass the first tier are counted against the effort spent.
+- thirty-solutions-explored
+  - **Sentence:** Thirty solutions are explored and the yield per unit of effort is above that of the explorers' usual ways.
+- owners-confirm
+  - **Sentence:** Three owners say that the alternatives counted were ones they had not considered.
+
+**Limitations:** It counts alternatives that pass a first tier, not those that prove best once built, so it can reward many plausible ideas over the one that matters. It can't see an alternative that no source of exploration reached. Effort is the explorer's own estimate, so an explorer who underestimates it raises the value.
+
+**Application question:** Which sources explore the solution, and how is the effort spent counted?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-case-discrimination
+
+<!-- esoi-base: name=2bf84e1f approach=690e8749 purpose=3b48ab6f description=f4b18b4e measures_of_success=7df8b8ba milestones=16b67cc6 limitations=463b168a application_question=84bbbb85 milestones_sentence=03976c08 -->
+
+> No implementation is selected yet.
+
+**Name:** Metric discrimination
+
+**Approach:** Present each metric with implementations made deliberately worse in ways that matter to the intent owner, and count those it rates below the implementation in use.
+
+**Purpose:** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+
+**Description:** A metric deserves trust only when its result is lower for a worse implementation, and a metric that passes everything looks the same as one that is satisfied. Each metric is shown implementations made deliberately worse in ways that matter to the intent owner, and the share it rates below the implementation in use is counted, so what a metric fails to notice is found and is where the metric improves next.
+
+**Measures of success:** The share of implementations known to be worse that a metric rates below the implementation in use, and the share of mistakes that reached real use that the metric would have rated lower.
+
+**Milestones:**
+- baselines-kept
+  - **Sentence:** Every metric has deliberately worse implementations kept beside its cases, and each is rated lower by the metric at no cost.
+- one-metric-discriminates
+  - **Sentence:** For one real metric, every implementation made worse in a way that truly occurred in its solution's history is rated lower.
+- thirty-metrics-discriminate
+  - **Sentence:** Thirty metrics in five diverse projects rate every such implementation lower, and each one a metric missed has improved that metric.
+- in-use-confirmed
+  - **Sentence:** Mistakes that reached real use are each rated lower by the metric that was relied on when they were made.
+
+**Limitations:** It sees only the kinds of worse that someone thought to make, so a metric can pass and still miss a fault no one imagined. It cannot see whether a metric rewards the right thing, only that it does not reward everything. A deliberately worse implementation may be cruder than the mistakes that truly occur. Crude faults are the easiest to rate lower, so a high value from made-up faults says less than one from mistakes that truly occurred.
+
+**Application question:** What would a hurried first attempt at the solution get wrong, and which of those faults does each metric rate lower?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-provenance-completeness
+
+<!-- esoi-base: name=ca97272b approach=9e5a1b8e purpose=540bc802 description=64d82c62 measures_of_success=cc271291 milestones=2f52d08b limitations=84a66e35 application_question=4e2b8f59 milestones_sentence=7d0c11f6 -->
+
+> No implementation is selected yet.
+
+**Name:** Measurement fidelity
+
+**Approach:** Produce each result again from what was kept with it, by someone who did not make the first, and compare both with the outcome observed where the implementation is used.
+
+**Purpose:** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+
+**Description:** A measurement result is useful only when it describes the implementation as those who depend on the solution experience it, and when anyone can produce it again. Each result is produced again from what was kept with it by someone who did not make the first, and both are compared with the outcome observed where the implementation is used, so a result that cannot be reproduced or does not match use is found before a decision rests on it.
+
+**Measures of success:** The share of results that are confirmed, meaning produced from the implementation in use, produced again from what was kept, and agreeing with the observed outcome.
+
+**Milestones:**
+- cases-measured
+  - **Sentence:** Every case made for the metric, each a run with a known right outcome, is measured at no cost: a result is kept with what produced it, what a run spends is counted, and a run that may spend money or is simulated is treated as such.
+- one-solution-confirmed
+  - **Sentence:** One implementation of one real solution has its result produced again by someone who did not make it, and both agree with the outcome observed in use.
+- thirty-results-confirmed
+  - **Sentence:** Thirty results across five or more diverse real solutions are all confirmed.
+- owners-confirm
+  - **Sentence:** Thirty results of five or more intent owners' own solutions are marked by them as matching what they then experienced in use.
+
+**Limitations:** Real use is observed only in the cases sampled, so a disagreement that would show elsewhere is not seen. A case made for the metric confirms that a result is kept with what produced it, not that the cases resemble real use. Agreement with real use is an estimate wherever the real outcome is itself a judgement.
+
+**Application question:** Which results are produced again, by whom, and against which observed outcome?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-adoption-effort
+
+<!-- esoi-base: name=1877c210 approach=a56a49fe purpose=35274c02 description=70252993 measures_of_success=10dcf55e milestones=825e6084 limitations=abb2246e application_question=61ce8017 milestones_sentence=9ff87b1e -->
+
+> No implementation is selected yet.
+
+**Name:** Application effort
+
+**Approach:** Follow each owner from first stating an intent until the structure holds and one later change is carried through, count the time and attention spent, and divide it by what the same intent costs with the best available baseline.
+
+**Purpose:** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+
+**Description:** An intent owner's own time and attention is the scarce resource that adopting a structure spends, so a structure justifies itself only when it costs less of it than the alternative. Each owner is followed from first stating an intent until ESOI is its root structure and one later change has been carried through, and what they spend is set against what the same owner spends to bring the same intent to the same state with the best available baseline, so the number shows a saving and not only a spend.
+
+**Measures of success:** The share of owners whose effort is below the baseline's, the agreement of a second counter with the first on the effort of the same recorded owner, and the agreement of estimated effort with observed effort where an owner was observed.
+
+**Milestones:**
+- form-checked
+  - **Sentence:** The four statements that make ESOI an intent's root structure, and what counts as time and attention, are written so that two counters give the same effort for one recorded owner.
+- one-owner-followed
+  - **Sentence:** One owner is followed from stating an intent until the four statements hold and one later change is carried through, and the effort is divided by the baseline's for the same intent.
+- thirty-owners-followed
+  - **Sentence:** Thirty owners are followed in the same way and the average ratio is below 1.
+- people-confirm
+  - **Sentence:** Seven people who own real intents say, from the kept record, that the effort counted is the effort they spent.
+- study-completed
+  - **Sentence:** A study of thirty real owners finds the ratio below 1, and each owner whose effort the metric misjudged has improved how effort is counted.
+
+**Limitations:** It follows one later change, so what an intent gains or loses over many changes is not seen. Each of the four statements is judged as holding or not, so an intent that barely satisfies one counts the same as an intent that satisfies it well. A simulated owner meets different obstacles than a person. Time and attention are estimates wherever they are not observed directly, and least certain where a person estimates an alternative they did not attempt.
+
+**Application question:** Which intent and which later change does the owner carry through, and which baseline framework do you divide by?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-intent-fidelity
+
+<!-- esoi-base: name=370e8a11 approach=b33a6cf1 purpose=0f62621b description=bbb6f514 measures_of_success=4332ebfb milestones=9164d55b limitations=e06d34a4 application_question=ac405d0f milestones_sentence=5ef3f74a -->
+
+> No implementation is selected yet.
+
+**Name:** Intent fidelity
+
+**Approach:** Have delegates decide from the intent specification alone, have the owner judge each decision against what they would have decided, and divide the match rate by the attention both spent reaching understanding.
+
+**Purpose:** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+
+**Description:** Delegation works only when those who carry out an intent decide as its owner would, and an owner cannot watch every decision. Fidelity is therefore judged on the decisions delegates make from the intent specification alone, and the owner's match rate is divided by the attention both spent reaching understanding, so a specification that matches only by taking a great deal of the owner's time does not look as good as one that matches by itself.
+
+**Measures of success:** The average match of delegates' decisions with the owner's, divided by attention, above that of delegates given the best available baseline description, and a second judge agreeing with the owner on a sample of matches.
+
+**Milestones:**
+- form-checked
+  - **Sentence:** What counts as a matching decision and as attention spent is written so that two judges give the same match for one recorded decision.
+- one-delegate-followed
+  - **Sentence:** One delegate decides from the specification alone, the owner judges each decision, and the match rate is divided by attention.
+- thirty-delegates-followed
+  - **Sentence:** Thirty delegates do the same and the average is above that of the best available baseline.
+- people-confirm
+  - **Sentence:** Seven owners say, from the kept record, that the matches judged are the matches they would give.
+- study-completed
+  - **Sentence:** A study of thirty real intents finds the average above the baseline's, and each mismatch the owner found that the metric missed has improved how matches are judged.
+
+**Limitations:** Fidelity is seen only in the decisions sampled, so a misunderstanding that would show in another situation is not seen. Dividing by attention can reward a specification too thin to cover what was not sampled. A simulated owner or delegate understands differently from a person. The owner judges each match, so the metric inherits what the owner notices.
+
+**Application question:** Which decisions do delegates make, and what does the owner count as the same decision?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-evolvability
+
+<!-- esoi-base: name=f0a9cac1 approach=060f0456 purpose=6740f3b1 description=6e6c4b38 measures_of_success=02ce7686 milestones=4593d596 limitations=25236b94 application_question=ac8ec5f7 milestones_sentence=71f8afbd -->
+
+> No implementation is selected yet.
+
+**Name:** Evolvability
+
+**Approach:** Carry each change of an intent through its structure, estimate the share of earlier benefit that remains, and divide it by the human input the change required.
+
+**Purpose:** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+
+**Description:** A structure earns its keep when what it held survives change, and most of what change costs is the human input it takes. Each change of an intent is carried through its structure, the share of earlier benefit that remains is estimated, and it is divided by the human input the change required, so a structure that survives change only by being rebuilt by hand does not look as good as one that carries it.
+
+**Measures of success:** The average of benefit retained per unit of human input over the changes, and a second estimator agreeing with the first on the benefit retained in a sample of changes.
+
+**Milestones:**
+- form-checked
+  - **Sentence:** What counts as benefit and as human input is written so that two estimators give the same figures for one recorded change.
+- one-change-followed
+  - **Sentence:** One change of one intent is carried through its structure, with the benefit retained estimated and the human input counted.
+- thirty-changes-followed
+  - **Sentence:** Thirty changes are carried through and the average is above that of the best available baseline structure.
+- people-confirm
+  - **Sentence:** Seven owners say, from the kept record, that the benefit retained is the benefit they kept.
+- study-completed
+  - **Sentence:** A study of thirty real changes finds the average above the baseline's, and each change whose benefit the metric misjudged has improved how benefit is estimated.
+
+**Limitations:** A change that was simulated or chosen for evaluation may be easier or harder than those an intent truly meets. Benefit retained is an estimate, so the metric inherits the judgement of whoever estimates it. A change that should have happened and did not is not seen.
+
+**Application question:** Which change of the intent is carried through, and what is the benefit its owner counts as retained?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-intent-owner-value-efficiency
+
+<!-- esoi-base: name=69ceda95 approach=184a8a1f purpose=61c380c0 description=8924b3ce measures_of_success=f6a93cac milestones=825e6084 limitations=9d2e39f1 application_question=7fb774a0 milestones_sentence=0f6e5390 -->
+
+> No implementation is selected yet.
+
+**Name [human]:** Intent owner value efficiency
+
+**Approach:** Divide the normalized increase in an intent's fulfilment by the normalized resources its owner spent, and average over owners, each owner over their intents.
+
+**Purpose [human]:** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+
+**Description:** An owner's resources are finite, so what matters is how much of an intent is fulfilled for each unit they spend, not how much they spend or how much is fulfilled alone. The owner's contributions are followed through the structure and the normalized increase in fulfilment is divided by the normalized resources spent, so a structure that raises fulfilment only by taking more of the owner does not look better than one that raises it for less.
+
+**Measures of success:** The average increase in fulfilment per unit of resources over owners, above the same owners' with the best available baseline, and a second estimator agreeing with the first on the increase in a sample of intents.
+
+**Milestones:**
+- form-checked
+  - **Sentence:** What counts as fulfilment and as resources is written so that two estimators give the same figures for one recorded owner.
+- one-owner-followed
+  - **Sentence:** One owner's contributions to one intent are followed, with the increase in fulfilment estimated and the resources counted.
+- thirty-owners-followed
+  - **Sentence:** Thirty owners are followed in the same way and the average is above that of the best available baseline.
+- people-confirm
+  - **Sentence:** Seven people who own real intents say that the increase and the resources counted match what they experienced.
+- study-completed
+  - **Sentence:** A study of thirty real owners finds the average above the baseline's, and each owner whose value the metric misjudged has improved how value is estimated.
+
+**Limitations [human]:** Value and contribution are estimates, so the metric inherits the judgement of whoever estimates them. A simulated owner contributes differently from a person. Value that arrives after the measured period is not seen.
+
+**Application question:** Which resources does the owner spend, and what is the fulfilment of the intent at the start and the end?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-contribution-reach
+
+<!-- esoi-base: name=8efa3162 approach=4bad4bf4 purpose=1c8f657b description=594bc0c3 measures_of_success=bf7ded07 milestones=49f6dfe0 limitations=ad6743a4 application_question=af3aa197 milestones_sentence=95e47b23 -->
+
+> No implementation is selected yet.
+
+**Name:** Contribution reach
+
+**Approach:** Follow each improvement of a solution to every known dependent, and count the dependents that benefit without changing against those that fail because of it.
+
+**Purpose:** Ensures an improvement to a solution benefits all who depend on it, without them changing.
+
+**Description:** An improvement that reaches only some of those who depend on a solution leaves the rest behind, and one that breaks a dependent costs more than it gives. Each improvement is followed to every known dependent, and the dependents that benefit without changing are set against those that fail, so an improvement is valued by whom it reaches and not by who made it.
+
+**Measures of success:** The share of known dependents that benefit minus the share that fail, averaged over improvements, and the share of dependents found by an independent inspection that the count also found.
+
+**Milestones:**
+- form-checked
+  - **Sentence:** What counts as a dependent that benefits, and as one that fails, is written so that two counters give the same counts for one recorded improvement.
+- one-improvement-followed
+  - **Sentence:** One improvement is followed to every known dependent of its solution, with those that benefit and those that fail counted.
+- thirty-improvements-followed
+  - **Sentence:** Thirty improvements are followed in the same way and the average is above that of the best available baseline.
+- people-confirm
+  - **Sentence:** Seven owners of real systems say, from the kept record, that the dependents counted are the ones they have.
+- study-completed
+  - **Sentence:** A study of thirty real improvements finds the average above the baseline's, and each dependent that was missed has improved how dependents are found.
+
+**Limitations:** It counts whom an improvement reaches, not how much each gains. A dependent the improvement could not have helped counts as not reached, which understates reach. A dependent that is not known cannot be counted. A simulated system has fewer and simpler dependents than one in real operation.
+
+**Application question:** Which improvement is followed, and how are the dependents of the solution found?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-structure-cost-against-catches
+
+<!-- esoi-base: name=78af7e29 approach=95ccc17e purpose=dd6210ab description=095a1ec5 measures_of_success=3928d6ec milestones=e8651f6b limitations=f3048974 application_question=297b672c milestones_sentence=257a2395 -->
+
+> No implementation is selected yet.
+
+**Name:** Structure return for cost
+
+**Approach:** Set the owner's estimate of what prevented mistakes would have cost and what opened opportunities are worth against what the structure added to the changes made over the same period, in one unit of resources.
+
+**Purpose:** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
+
+**Description:** A structure that costs more than it returns will be dropped, yet what it returns, the mistakes it prevented and the opportunities it opened, is seldom counted against what it cost on each change. The owner's estimate of what those mistakes would have cost and what the opportunities were worth is set against what the structure added to the changes made over the same period, in one unit of resources, so a structure is kept for what it returns and not for how much it checks.
+
+**Measures of success:** The average ratio of return to cost over intents above 1, and an owner who reads the mistakes prevented agreeing that each would have happened.
+
+**Milestones:**
+- form-checked
+  - **Sentence:** What counts as a mistake prevented, an opportunity opened and a cost added is written so that two estimators give the same figures for one recorded period.
+- one-intent-estimated
+  - **Sentence:** One intent's owner estimates the return of its structure and what it added to its changes over one period, and the ratio is recorded.
+- three-intents-estimated
+  - **Sentence:** Three intents are estimated in the same way and the average ratio is above 1.
+- people-confirm
+  - **Sentence:** Seven people say, from the kept record, that the mistakes counted as prevented would have happened and the costs counted were spent.
+
+**Limitations:** What a prevented mistake would have cost is an estimate, so the metric inherits the judgement of whoever estimates it. A mistake that a rule deterred from being attempted is not seen. Returns of structure other than prevented mistakes, such as understanding, are not counted.
+
+**Application question:** Which period and which changes are counted, and in which unit of resources are the return and the cost stated?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-steps-followed
+
+<!-- esoi-base: name=05b06ef4 approach=4af5c722 purpose=6d2e1104 description=b5a1dbe6 measures_of_success=90d92c97 milestones=86ddb8fa limitations=6d8a4f8f application_question=14318865 milestones_sentence=a22e5a29 -->
+
+> No implementation is selected yet.
+
+**Name:** Steps followed
+
+**Approach:** Have each person apply the standard through its order of steps with one change made partway, and count the steps completed without asking what comes next and without omitting one silently, scoring an incorrect application as zero.
+
+**Purpose:** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
+
+**Description:** An order of steps helps only when whoever follows it knows the next step at every point and arrives at a correct application without help. Each person applies the standard through the order, with one change made partway, and the steps they complete without asking what comes next and without silently omitting one are counted, so an order that is short because it leaves out what the person needs does not look as good as one that carries them through.
+
+**Measures of success:** The average share of steps completed over trials above that of the best available baseline order, and a second reader of the record counting the same steps completed.
+
+**Milestones:**
+- coverage-checked
+  - **Sentence:** Every step of the order is either completed in a recorded trial or listed as not yet reached, and what counts as a silent omission is written so that two readers count the same ones.
+- one-trial-followed
+  - **Sentence:** One person applies the standard through the order with a change made partway, and the share of steps completed is recorded, zero if the application is not correct.
+- thirty-trials-followed
+  - **Sentence:** Thirty trials are followed in the same way and the average share is above that of the best available baseline order.
+- people-confirm
+  - **Sentence:** Five people who applied the standard say that the steps counted as completed are the steps they completed.
+
+**Limitations:** A step completed is not a step done well: the quality of what each step produced is seen only in whether the whole application is correct. A simulated trial hesitates and omits differently from a person. An order with fewer steps has less to omit, which the metric could reward wrongly on work where a correct application comes easily. A correct application is judged by the form of what was specified and by one check of its metric, which is less than the intent owner judging it.
+
+**Application question:** Which order of steps is followed, and which change is made partway?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.

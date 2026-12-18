@@ -63,19 +63,19 @@
 
 ### solution-consideration
 
-<!-- esoi-base: name=e7820e85 approach=7453aa42 purpose=7f95bd4a description=b5d3ffe7 out_of_scope=ec2e2462 measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=66602b59 inputs=f0827901 outputs=8f9ac877 effects=6b393ae8 usage_notes=9807d2cf application_question=39a80934 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
+<!-- esoi-base: name=e7820e85 approach=4c353aa1 purpose=7f95bd4a description=9a4238f1 out_of_scope=67db7321 measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=66602b59 inputs=2aeca591 outputs=21033ae8 effects=6b393ae8 usage_notes=9807d2cf application_question=cc2befc0 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
 
 > Chosen now: [Network by closeness](#solution-considerationnetwork_tiered) (it is the one selected and it leads the metric, 22 of 22 cases).
 
 **Name:** Solution consideration
 
-**Approach:** Prepare, for each solution a matter concerns, a briefing of what that solution has specified, measured and learned, placing what decides the judgement first within the attention available.
+**Approach:** Prepare, for each solution a matter concerns, a briefing of what that solution has specified, measured and learned, placing what decides the judgement first within the attention available, and for each new solution list the existing and the more foundational candidates in order of the similarity of their problems and then their ideals.
 
 **Purpose:** Inform every judgement about a solution with what that solution has already learned.
 
-**Description:** A judgement is only as good as what informs it, and what best informs a judgement about a solution is what that solution already knows. Each solution a matter concerns is considered on its own, from a briefing of what it has specified, measured and learned, with what decides the judgement first and whatever did not fit named. A parent is considered as a scope of its own, on how its children combine. Because a briefing is drawn from the specifications themselves, it is as current as they are, and every solution has one.
+**Description:** A judgement is only as good as what informs it, and what best informs a judgement about a solution is what that solution already knows. Each solution a matter concerns is considered on its own, from a briefing of what it has specified, measured and learned, with what decides the judgement first and whatever did not fit named. A parent is considered as a scope of its own, on how its children combine. A new solution, a measuring solution included, is considered the same way before it is written: the existing solutions and the more foundational ones that could exist, with more dependents than a solution in the intent it would join, are listed in order of the similarity of their problems first and then of their ideals, and the decision is recorded (a new solution, a measure applied with parameters, or a solution placed beneath a match). ESOI specifies no algorithm for that order; the repository adopts a ranking, and with none adopted the consideration says so instead of ordering by words. Because a briefing is drawn from the specifications themselves, it is as current as they are, and every solution has one.
 
-**Out of scope:** Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns.
+**Out of scope:** Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns. It also holds no ranking algorithm: how candidates are ordered is the adopted ranking's.
 
 **Measures of success:** The share of judgements that reach the verdict a solution's own specifications, results and knowledge support, for the attention spent.
 
@@ -98,15 +98,15 @@
 
 **Parameters:** The attention available for a briefing.
 
-**Inputs:** A solution, the matter to judge, and the intent's specifications, recorded results and findings awaiting action.
+**Inputs:** A solution, the matter to judge, and the intent's specifications, recorded results and findings awaiting action. For a new solution, its problems and ideals and the ranking the repository adopts.
 
-**Outputs:** The briefing, what did not fit in it, the solution's parent and children, and the knowledge offered with it.
+**Outputs:** The briefing, what did not fit in it, the solution's parent and children, and the knowledge offered with it. For a new solution, the ranked candidates, the more foundational solutions that could exist, and the consideration record to write.
 
 **Effects:** None; it reads, and changes nothing.
 
 **Usage notes:** Use before judging any matter that concerns a solution, one solution at a time.
 
-**Application question:** What matter do you need to judge, what solution does it concern, and how much can the briefing hold?
+**Application question:** What matter do you need to judge, what solution does it concern (or is it a new solution), and how much can the briefing hold?
 
 **Problem ids:**
 - [prob-solution-skipped-in-a-broad-pass](#prob-solution-skipped-in-a-broad-pass) (Uninformed judgement)
@@ -137,36 +137,6 @@
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
-
-### measure-solution-consideration-fit
-
-<!-- esoi-base: name=209297e5 approach=47865e6e purpose=caa9ed41 description=e1c76aa1 measures_of_success=46a56396 milestones=90745240 limitations=32f927af application_question=8cc2d4cd milestones_sentence=ecd41eaa -->
-
-> No implementation is selected yet.
-
-**Name:** Metric fit
-
-**Approach:** Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1.
-
-**Purpose:** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
-
-**Description:** A metric whose implementations may call an AI is only useful if it measures what its solution needs, and the person best placed to say so is the intent owner who depends on the solution. The owner rates one metric at a time on one question of validity, as a level from 0 to 1, from its design and what its runs have covered, so a metric is questioned before the cost of running it, and each metric is judged on its own.
-
-**Measures of success:** The share of the listed metrics rated by their intent owner, and the agreement of a second rater with the owner on the level given to a sample of them.
-
-**Milestones:**
-- every-metric-rated
-  - **Sentence:** Every metric listed under the metrics this one measures has been rated by its intent owner on the question of validity, each on its own.
-- second-rater-agrees
-  - **Sentence:** A second rater gives the same level as the owner on a sample of the rated metrics, and each difference has improved the question.
-
-**Limitations:** It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
-
-**Application question:** Which metric is rated, and which question of validity is asked of it?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
@@ -320,7 +290,7 @@
 
 ### Metric for Solution consideration (fit)
 
-<!-- esoi-base: purpose=ff259f30 cascading_conditionals=2f544929 expiration=dc7d225a solution_ids=05e2b5f9 measuring_solution_ids=ee6ab9a4 parent_metric_ids=d7e91467 measures_metric_ids=4a72db84 cascading_conditionals_instruction=132df637 cascading_conditionals_rating=901ce246 cascading_conditionals_pass=5e8bdae7 cascading_conditionals_when=71cb5a39 -->
+<!-- esoi-base: purpose=ff259f30 cascading_conditionals=2f544929 expiration=dc7d225a solution_ids=05e2b5f9 measuring_solution_ids=4cab97d8 parameters=f7dbb7d5 parent_metric_ids=d7e91467 measures_metric_ids=4a72db84 cascading_conditionals_instruction=132df637 cascading_conditionals_rating=901ce246 cascading_conditionals_pass=5e8bdae7 cascading_conditionals_when=71cb5a39 -->
 
 **Metric id:** metric-solution-consideration-fit · **Measures:** [solution-consideration](#solution-consideration)
 
@@ -330,7 +300,7 @@
 
 > **Measured by:**
 >
-> - **Metric fit** ([measure-solution-consideration-fit](#measure-solution-consideration-fit)): Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+> - **Measure rating** ([measure-rating](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Purpose:** The intent owner's rating of one metric on one question of validity, a level from 0 to 1. Each metric listed under Measures metric ids is rated on its own.
 
@@ -349,7 +319,13 @@
 - [structure-quality](../../structure/structure_quality/SPECS.md#structure-quality) (Division quality)
 
 **Measuring solution ids:**
-- [measure-solution-consideration-fit](#measure-solution-consideration-fit) (Metric fit)
+- [measure-rating](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating) (Measure rating)
+
+**Parameters:**
+
+- **Measure rating** ([measure-rating](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating))
+  - **Question:** What measure do you rely on, and what is it meant to measure?
+  - **Answer:** Measure: the metric of a solution whose implementations may call an AI, one at a time (the metrics named under Measures metric ids). Role: what its solution needs. Rater: the intent owner. Scale: the metric-fit scale (the measure-rating arm metric-fit), one question of validity, a level from 0 to 1. Was the solution Metric fit (measure-solution-consideration-fit), now only these parameters. Purpose: Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it. Approach: Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1. Measures of success: The share of the listed metrics rated by their intent owner, and the agreement of a second rater with the owner on the level given to a sample of them. Limitations: It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
 
 **Parent metric ids:**
 - [metric-specification-quality](../specification_writing/SPECS.md#metric-for-specification-writing)
@@ -361,4 +337,4 @@
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Command, Run policy ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Command, Run policy ids.

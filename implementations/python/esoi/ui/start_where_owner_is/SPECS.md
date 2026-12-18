@@ -66,7 +66,7 @@
 
 > **Measured by:**
 >
-> - **Application effort** ([measure-adoption-effort](../../SPECS.md#measure-adoption-effort)): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+> - **Application effort** ([measure-adoption-effort](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort)): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
 **Cascading conditionals:**
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -92,7 +92,7 @@
 - [start-where-owner-is](#start-where-owner-is) (Start where the owner is)
 
 **Measuring solution ids:**
-- [measure-adoption-effort](../../SPECS.md#measure-adoption-effort) (Application effort)
+- [measure-adoption-effort](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort) (Application effort)
 
 **Parent metric ids:**
 - [metric-adoption-effort](../../SPECS.md#metric-for-apply-the-framework)

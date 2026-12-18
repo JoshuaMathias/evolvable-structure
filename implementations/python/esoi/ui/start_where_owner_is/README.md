@@ -19,7 +19,7 @@ Part of [ESOI User Interface](../README.md)
 - **Metric:** **[Application effort](SPECS.md#metric-for-start-where-the-owner-is):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
-    - **[Application effort](../../README.md):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+    - **[Application effort](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
 ### Top implementations of Start where the owner is
 

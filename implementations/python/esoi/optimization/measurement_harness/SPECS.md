@@ -146,40 +146,6 @@
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
-### measure-provenance-completeness
-
-<!-- esoi-base: name=ca97272b approach=9e5a1b8e purpose=540bc802 description=64d82c62 measures_of_success=cc271291 milestones=2f52d08b limitations=84a66e35 application_question=4e2b8f59 milestones_sentence=7d0c11f6 -->
-
-> No implementation is selected yet.
-
-**Name:** Measurement fidelity
-
-**Approach:** Produce each result again from what was kept with it, by someone who did not make the first, and compare both with the outcome observed where the implementation is used.
-
-**Purpose:** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
-
-**Description:** A measurement result is useful only when it describes the implementation as those who depend on the solution experience it, and when anyone can produce it again. Each result is produced again from what was kept with it by someone who did not make the first, and both are compared with the outcome observed where the implementation is used, so a result that cannot be reproduced or does not match use is found before a decision rests on it.
-
-**Measures of success:** The share of results that are confirmed, meaning produced from the implementation in use, produced again from what was kept, and agreeing with the observed outcome.
-
-**Milestones:**
-- cases-measured
-  - **Sentence:** Every case made for the metric, each a run with a known right outcome, is measured at no cost: a result is kept with what produced it, what a run spends is counted, and a run that may spend money or is simulated is treated as such.
-- one-solution-confirmed
-  - **Sentence:** One implementation of one real solution has its result produced again by someone who did not make it, and both agree with the outcome observed in use.
-- thirty-results-confirmed
-  - **Sentence:** Thirty results across five or more diverse real solutions are all confirmed.
-- owners-confirm
-  - **Sentence:** Thirty results of five or more intent owners' own solutions are marked by them as matching what they then experienced in use.
-
-**Limitations:** Real use is observed only in the cases sampled, so a disagreement that would show elsewhere is not seen. A case made for the metric confirms that a result is kept with what produced it, not that the cases resemble real use. Agreement with real use is an estimate wherever the real outcome is itself a judgement.
-
-**Application question:** Which results are produced again, by whom, and against which observed outcome?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
-
 ## Implementations
 
 ### measurement-harness:component-harness
@@ -246,7 +212,7 @@
 
 > **Measured by:**
 >
-> - **Measurement fidelity** ([measure-provenance-completeness](#measure-provenance-completeness)): Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+> - **Measurement fidelity** ([measure-provenance-completeness](../provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness)): Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
 
 **Purpose:** The share of results that are confirmed, over all results evaluated: a result is confirmed when it was produced from the implementation in use, can be produced again from what is kept with it, and agrees with the outcome observed in real use.
 
@@ -277,7 +243,7 @@
 - [measurement-harness](#measurement-harness) (Real measurement)
 
 **Measuring solution ids:**
-- [measure-provenance-completeness](#measure-provenance-completeness) (Measurement fidelity)
+- [measure-provenance-completeness](../provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness) (Measurement fidelity)
 
 **Command:** esoi run measure_implementations --impl live_harness
 

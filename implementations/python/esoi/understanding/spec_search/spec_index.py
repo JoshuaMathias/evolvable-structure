@@ -3,10 +3,10 @@ can find the few specifications that matter for a new use case or input without 
 
 It is built from the specifications and holds no copy of them that a person edits. Every specification becomes one entry with a
 stable id (the specification's own id), a tier-0 line (kind, id, name), a tier-1 summary (what it says in a sentence or two),
-weighted terms for lexical matching, and its links to other specifications in both directions. Reading goes by tiers
+and its links to other specifications in both directions. Reading goes by tiers
 (progressive disclosure): tier 0 to scan, tier 1 to decide, tier 2 (the full specification row) only for what was chosen.
 
-``find`` ranks entries lexically (field-weighted TF-IDF over the index's own document frequencies) and can pull in the
+``find_specs`` ranks entries with the ranking the repository has adopted (``ranking_hook``; ESOI holds no ranking algorithm) and can pull in the
 linked specifications of each hit (a problem's solutions, a solution's metrics). That is candidate narrowing and nothing more:
 embeddings, vector stores and model calls are deliberately not here. A system that wants them (an agent runner is
 one) takes the index's entries as its candidate set, adds its own semantic search and a model for the final choice.
@@ -17,9 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 import re
-from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -27,10 +25,10 @@ from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry import intents, registry as registry_module
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import SEP
-from esoi.runtime.implementation_selection.declare import implementation, solution
+from esoi.understanding.spec_search import ranking_hook
 from esoi.structure.intent_registry import milestones
 
-VERSION = 1
+VERSION = 2
 KINDS = {"intent": "intent", "problem": "problem_id", "ideal": "ideal_id", "solution": "solution_id",
          "implementation": "implementation_id", "metric": "metric_id"}
 # Columns that carry the words a person would use for the specification, by weight. The first non-empty one is the title.
@@ -40,40 +38,11 @@ TITLE = {"intent": ["name"], "problem": ["name", "description"], "ideal": ["name
 SUMMARY = {kind: list(dict.fromkeys(([one_liner.field_of(kind)] if one_liner.field_of(kind) else []) + rest)) for kind, rest in
            {"intent": [], "problem": ["significance"], "ideal": ["state_description"], "solution": ["purpose", "milestones"],
             "implementation": ["description"], "metric": []}.items()}
-BODY = {"intent": ["opportunities"], "problem": ["who_has_it", "impediment", "constraints", "workarounds"], "ideal": ["hints_of_measurement"],
-        "solution": ["description", "out_of_scope", "knowledge", "usage_notes", "inputs", "outputs"], "implementation": ["advantages"],
-        "metric": ["record"]}
-WEIGHTS = {"id": 3.0, "title": 3.0, "summary": 2.0, "body": 1.0}
-STOP = frozenset("a an and are as at be by for from has have in is it its of on or that the their this to was were which "
-                 "with without not no but can may use used uses when what who why how into than then them they there so "
-                 "such each every any all one more most only also other another own same too very if over under up out "
-                 "about after before between both do does done get gets via per".split())
-TOKEN = re.compile(r"[a-z0-9]+")
-MAX_TERMS = 60
 SUMMARY_CHARS = 280
 LINK_COLUMN = re.compile(r"_ids?$")
 # When reading outward from a specification, what matters most first: a problem leads to the solutions that address it and the
 # ideals it opposes, a solution to its metrics and implementations. Lower rank is shown first within one step.
 KIND_RANK = {"problem": 0, "solution": 1, "ideal": 2, "metric": 3, "implementation": 4, "intent": 5}
-
-
-def tokens(text: str) -> List[str]:
-    """Lowercase words of at least three letters (or a digit) that are not stop words, with a light plural fold."""
-    out = []
-    for word in TOKEN.findall((text or "").lower()):
-        if word in STOP or (len(word) < 3 and not word.isdigit()):
-            continue
-        out.append(fold_plural(word))
-    return out
-
-
-def fold_plural(word: str) -> str:
-    """The singular of a plural word: ``ies`` becomes ``y`` and a lone trailing ``s`` is dropped."""
-    if len(word) > 4 and word.endswith("ies"):
-        return word[:-3] + "y"
-    if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
-        return word[:-1]
-    return word
 
 
 def squash(text: str) -> str:
@@ -89,17 +58,6 @@ def clip(text: str, chars: int) -> str:
         return text
     cut = text[:chars].rsplit(" ", 1)[0].rstrip(",;:")
     return cut + "..."
-
-
-def weighted_terms(entry_id: str, title: str, summary: str, body: str) -> Dict[str, float]:
-    """The entry's terms with the heaviest field each appeared in, the strongest ``MAX_TERMS`` kept."""
-    found: Dict[str, float] = {}
-    for field, text in (("id", entry_id.replace("-", " ").replace(":", " ").replace("_", " ")), ("title", title),
-                        ("summary", summary), ("body", body)):
-        for term in tokens(text):
-            found[term] = max(found.get(term, 0.0), WEIGHTS[field])
-    kept = sorted(found.items(), key=lambda kv: (-kv[1], kv[0]))[:MAX_TERMS]
-    return dict(sorted(kept))
 
 
 def digest_of(row: Dict[str, str]) -> str:
@@ -163,22 +121,20 @@ def entries_of(config: Config) -> List[Dict[str, Any]]:
 
 
 def linked_entries(entries: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Raw entries with their titles, summaries, terms, links both ways and digests."""
+    """Raw entries with their titles, summaries, links both ways and digests."""
     forward, back = links_between(entries)
     out = []
     for e in entries:
         row = e.pop("source")
         title = clip(first_text(row, TITLE[e["kind"]]), 100)
         summary = clip(first_text(row, SUMMARY[e["kind"]]), SUMMARY_CHARS)
-        body = " ".join(squash(row.get(c, "")) for c in BODY[e["kind"]])
         refs = forward[e["id"]] + [i for i in back[e["id"]] if i not in forward[e["id"]]]
-        out.append({**e, "title": title, "summary": summary, "refs": refs, "terms": weighted_terms(e["id"], title, summary, body),
-                    "digest": digest_of(row)})
+        out.append({**e, "title": title, "summary": summary, "refs": refs, "digest": digest_of(row)})
     return out
 
 
 def build(config: Config) -> Dict[str, Any]:
-    """The whole index: ``version``, ``digest``, entry count ``n``, ``df`` (how many entries hold each term) and ``entries``."""
+    """The whole index: ``version``, ``digest``, entry count ``n`` and ``entries``."""
     return index_of(entries_of(config))
 
 
@@ -191,9 +147,8 @@ def build_from_rows(tables: Dict[str, List[Dict[str, str]]]) -> Dict[str, Any]:
 
 
 def index_of(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
-    df = Counter(term for e in entries for term in e["terms"])
     whole = hashlib.sha256("".join(e["id"] + e["digest"] for e in entries).encode("utf-8")).hexdigest()[:12]
-    return {"version": VERSION, "digest": whole, "n": len(entries), "df": dict(sorted(df.items())), "entries": entries}
+    return {"version": VERSION, "digest": whole, "n": len(entries), "entries": entries}
 
 
 def line(entry: Dict[str, Any]) -> str:
@@ -201,32 +156,15 @@ def line(entry: Dict[str, Any]) -> str:
     return f"{entry['kind']} {entry['id']}: {entry['title']}"
 
 
-def find_specs(index: Dict[str, Any], text: str, k: int = 8, expand: int = 0) -> List[Dict[str, Any]]:
-    """The ``k`` entries of ``index`` that best match the words of a new use case or input, best first, each as
-    ``{id, kind, score, matched, via}`` (``via`` is the hit a linked entry came in through, empty for a direct match).
-    ``expand`` adds up to that many linked entries per hit after the direct matches. No model is called. This is the field-weighted
-    ranking Word ranking has selected (``weighted_tfidf`` today); ``term_overlap`` is the baseline arm kept beside it so the metric can show
-    what the weighting buys."""
-    return rank_by_words(index, text, k, expand)
-
-
-@solution("word-ranking", kind="event", example={"index": {"n": 0, "df": {}, "entries": []}, "text": "which solution ranks implementations"})
-def rank_by_words(index: Dict[str, Any], text: str, k: int = 8, expand: int = 0) -> List[Dict[str, Any]]:
-    """The entries of ``index`` that share words with ``text``, best first, each as ``{id, kind, score, matched, via}``. The implementation
-    that Word ranking has selected answers; ``index`` needs ``n``, ``df`` and ``entries`` (each with ``id``, ``kind``, ``terms``, and ``refs``
-    when ``expand`` is above zero)."""
-
-
-def ranked(index: Dict[str, Any], text: str, idf_of) -> List[Dict[str, Any]]:
-    query = Counter(tokens(text))
-    scored = []
-    for entry in index["entries"]:
-        matched = sorted(t for t in query if t in entry["terms"])
-        if not matched:
-            continue
-        score = sum(entry["terms"][t] * idf_of(t) for t in matched)
-        scored.append({"id": entry["id"], "kind": entry["kind"], "score": round(score, 3), "matched": matched, "via": ""})
-    return sorted(scored, key=lambda h: (-h["score"], h["id"]))
+def find_specs(index: Dict[str, Any], text: str, k: int = 8, expand: int = 0, ranking: Optional[ranking_hook.Ranking] = None) -> List[Dict[str, Any]]:
+    """The ``k`` entries of ``index`` that the adopted ranking puts first for a new use case or input, best first, each as
+    ``{id, kind, score, matched, via}`` (``via`` is the hit a linked entry came in through, empty for a direct match; ``matched`` is empty, the ranking
+    decides what it compares). ``expand`` adds up to that many linked entries per hit after the direct matches. ESOI ranks nothing itself: with no
+    ranking adopted (``ranking_hook``) this raises ``RankingNotAdopted``."""
+    kind_of = {e["id"]: e["kind"] for e in index["entries"]}
+    hits = [{"id": i, "kind": kind_of[i], "score": round(score, 3), "matched": [], "via": ""}
+            for i, score in ranking_hook.rank(index["entries"], text, k, ranking)]
+    return with_links(index, hits, k, expand)
 
 
 def with_links(index: Dict[str, Any], hits: List[Dict[str, Any]], k: int, expand: int) -> List[Dict[str, Any]]:
@@ -242,22 +180,6 @@ def with_links(index: Dict[str, Any], hits: List[Dict[str, Any]], k: int, expand
                     added += 1
                     out.append({"id": ref, "kind": by_id[ref]["kind"], "score": 0.0, "matched": [], "via": hit["id"]})
     return out
-
-
-@implementation("word-ranking", "weighted-tfidf")
-def weighted_tfidf(index: Dict[str, Any], text: str, k: int = 8, expand: int = 0) -> List[Dict[str, Any]]:
-    """Field-weighted TF-IDF over the index's own document frequencies: a rare term is worth more than a common one, and
-    a word in a specification's id or name is worth more than one in its body."""
-    n, df = index["n"], index["df"]
-    return with_links(index, ranked(index, text, lambda t: math.log((n + 1) / (df.get(t, 0) + 1)) + 1.0), k, expand)
-
-
-@implementation("word-ranking", "term-overlap")
-def term_overlap(index: Dict[str, Any], text: str, k: int = 8, expand: int = 0) -> List[Dict[str, Any]]:
-    """The baseline: count shared terms, every term and field worth the same. Kept so the metric can show what the
-    weighting buys."""
-    flat = {**index, "entries": [{**e, "terms": {t: 1.0 for t in e["terms"]}} for e in index["entries"]]}
-    return with_links(index, ranked(flat, text, lambda t: 1.0), k, expand)
 
 
 def related(index: Dict[str, Any], entry_id: str, depth: int = 1, limit: int = 30) -> List[Dict[str, Any]]:

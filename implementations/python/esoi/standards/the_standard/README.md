@@ -1,12 +1,12 @@
-# the_standard
+# Framework guidance
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Standards](../README.md) > the_standard
+**Purpose:** Enable anyone to apply ESOI without its author.
+
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Standards](../README.md) > Framework guidance
 
 Part of [ESOI Standards](../README.md)
 
 ## [Framework guidance](README.md) (`the-standard`)
-
-**Purpose:** Enable anyone to apply ESOI without its author.
 
 **Approach:** Convey ESOI as its author states it in a form a newcomer can act on alone, and improve that form wherever a newcomer had to ask.
 
@@ -15,15 +15,16 @@ Part of [ESOI Standards](../README.md)
 **Out of scope:** What ESOI says; its author decides that, and this solution is how it is conveyed. It's also not verification that an application is correct, only the understanding needed to make one.
 
 - **Entry call:** `esoi.run("the-standard", '.')`
-- **Selected implementation:** **[Documentation by reader need](SPECS.md#the-standarddocumentation-folder):** Guidance is many short pages of four kinds, by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up. The reference holds the definitions, the principles and the specification template of each type of specification, generated from the author's words whenever they change. A newcomer begins from a small worked example written into their own project, and the how-to guides follow the author's steps. **Uses:** [Application steps](../../ui/the_steps/README.md), [Guidance distribution](../../structure/skill_distribution/README.md).
+- **Selected implementation:** **[Documentation by reader need](SPECS.md#the-standarddocumentation-folder):** Guidance is many short pages of four kinds, by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up. The reference holds the definitions, the principles and the specification template of each type of specification, generated from the author's words whenever they change. A newcomer begins from a small worked example written into their own project, and the how-to guides follow the author's steps. **Uses:** [Application steps](../../ui/the_steps/README.md), [Guidance distribution](../../structure/skill_distribution/README.md), [Instruct as the author](../instruct_as_author/README.md).
 - **Metric:** **[Application effort](../../SPECS.md#metric-for-apply-the-framework):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Application effort](../../README.md):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-- **Metric:** **[Guidance sufficiency](SPECS.md#metric-for-framework-guidance):** Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
+    - **[Application effort](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+- **Metric:** **[Intent fidelity](SPECS.md#metric-for-framework-guidance):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Guidance sufficiency](README.md):** Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
+    - **[Intent fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+      - **Parameters:** Owner: the author of ESOI. Specification: the guidance alone, which is what a newcomer reads to begin. Decisions: each newcomer's application of ESOI to an intent, rated by the author on how closely it matches how the author would apply it, divided by the attention spent, each question asked counting as attention. Baseline: newcomers given the best available baseline guidance. Was the solution Guidance sufficiency (measure-docs-and-templates), now only these parameters. Purpose: Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible. Approach: Have a newcomer apply the standard from its guidance alone, rate how closely the application matches how its author would apply it, and divide the rating by the attention spent, counting each question asked as attention. Measures of success: The average rating divided by attention over newcomers, above that of newcomers given the best available baseline guidance, and a second rater giving the same rating on a sample of applications. Limitations: A simulated newcomer misreads and asks differently from a person. Each rating is the judgement of ESOI's author or of a delegate, so the metric inherits what they notice. Whether an application goes on to benefit its intent is not seen.
 - Implemented by: [`.gitignore`](../../../../../.gitignore), [`CHANGELOG.md`](../../../../../CHANGELOG.md), [`CLAUDE.md`](../../../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../../../CONTRIBUTING.md), [`LICENSE`](../../../../../LICENSE), [`NOTICE`](../../../../../NOTICE), [`SECURITY.md`](../../../../../SECURITY.md), [`docs/assets/esoi-structure.svg`](../../../../../docs/assets/esoi-structure.svg) and 123 more
 
 ### Top implementations of Framework guidance
@@ -33,29 +34,18 @@ Part of [ESOI Standards](../README.md)
 **How it is scored:** **[Application effort](../../SPECS.md#metric-for-apply-the-framework)**. Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## [Guidance sufficiency](README.md) (`measure-docs-and-templates`)
-
-**Purpose:** Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
-
-**Approach:** Have a newcomer apply the standard from its guidance alone, rate how closely the application matches how its author would apply it, and divide the rating by the attention spent, counting each question asked as attention.
-
-**Application question:** What does the newcomer set out to apply, and from which guidance alone?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
-
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
 | **[Single reference document](SPECS.md#the-standardstandard-document)** | `the-standard:standard-document` | Guidance is one document that holds everything a newcomer needs: each definition, each principle and the specification template of each type of specification, generated from the author's words whenever they change, and read from start to end before beginning. | [`interface.py`](interface.py) |  | none |
 | **[Worked example alone](SPECS.md#the-standardworked-example-repository)** | `the-standard:worked-example-repository` | Guidance is a small, complete application of ESOI to a simple intent, read and copied in place of explanation: every type of specification filled in, connected and measured. | no code yet |  | none |
-| **[Documentation by reader need](SPECS.md#the-standarddocumentation-folder)** | `the-standard:documentation-folder` | Guidance is many short pages of four kinds, by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up. The reference holds the definitions, the principles and the specification template of each type of specification, generated from the author's words whenever they change. A newcomer begins from a small worked example written into their own project, and the how-to guides follow the author's steps. | [`interface.py`](interface.py) | selected | [Application steps](../../ui/the_steps/README.md), [Guidance distribution](../../structure/skill_distribution/README.md) |
+| **[Documentation by reader need](SPECS.md#the-standarddocumentation-folder)** | `the-standard:documentation-folder` | Guidance is many short pages of four kinds, by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up. The reference holds the definitions, the principles and the specification template of each type of specification, generated from the author's words whenever they change. A newcomer begins from a small worked example written into their own project, and the how-to guides follow the author's steps. | [`interface.py`](interface.py) | selected | [Application steps](../../ui/the_steps/README.md), [Guidance distribution](../../structure/skill_distribution/README.md), [Instruct as the author](../instruct_as_author/README.md) |
 | **[Guided questions](SPECS.md#the-standardguided-questionnaire)** | `the-standard:guided-questionnaire` | Guidance is given as questions: the prompt of each field of the specification templates is asked of a newcomer one at a time, in order, and the specifications are written from the answers. | no code yet |  | none |
 
 ## Metrics
 
-- **[Guidance sufficiency](SPECS.md#metric-for-framework-guidance):** Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
+- **[Intent fidelity](SPECS.md#metric-for-framework-guidance):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 ## Problems
 

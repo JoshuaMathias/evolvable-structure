@@ -2,7 +2,7 @@
 
 **Purpose:** Give metric owners and anyone choosing between options evidence that a label, grade or verdict does not depend on which reader gave it.
 
-Breadcrumb: [Top](../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../README.md) > [Measurement quality](../README.md) > Second reading
+Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../../../README.md) > [Measuring Solutions](../../../README.md) > [Measurement quality](../README.md) > Second reading
 
 Part of [Measurement quality](../README.md)
 
@@ -21,7 +21,7 @@ Part of [Measurement quality](../README.md)
   - **Measured by:**
     - **[Measurement quality](../measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
       - **Parameters:** object: the Second reading method as specified
-- Implemented by: [`implementations/python/esoi/optimization/leaderboard/second_reading/agreement.py`](../../../leaderboard/second_reading/agreement.py), [`implementations/python/esoi/optimization/leaderboard/second_reading/interface.py`](../../../leaderboard/second_reading/interface.py)
+- Implemented by: [`implementations/python/esoi/optimization/leaderboard/second_reading/agreement.py`](../../../../../leaderboard/second_reading/agreement.py), [`implementations/python/esoi/optimization/leaderboard/second_reading/interface.py`](../../../../../leaderboard/second_reading/interface.py)
 
 ### Top implementations of Second reading
 
@@ -34,7 +34,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Weighted kappa with a bootstrap interval](SPECS.md#second-readingkappa-bootstrap)** | `second-reading:kappa-bootstrap` | weighted_kappa measures agreement between two raters' levels on a scale, and bootstrap_interval gives its percentile bootstrap interval at stats.CONFIDENCE (95 percent, the one level every interval of the library shares) with a fixed seed, so it is the same every time. | [`interface.py`](../../../leaderboard/second_reading/interface.py) | selected | none |
+| **[Weighted kappa with a bootstrap interval](SPECS.md#second-readingkappa-bootstrap)** | `second-reading:kappa-bootstrap` | weighted_kappa measures agreement between two raters' levels on a scale, and bootstrap_interval gives its percentile bootstrap interval at stats.CONFIDENCE (95 percent, the one level every interval of the library shares) with a fixed seed, so it is the same every time. | [`interface.py`](../../../../../leaderboard/second_reading/interface.py) | selected | none |
 
 ## Metrics
 
@@ -42,9 +42,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Where to go next
 
-- Up: [implementations/python/esoi/optimization/metric_refinement](../../README.md)
+- Up: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](../../README.md)
 - Intent: [Measurement quality](../README.md)
-- Repository: [top README](../../../../../../../README.md)
+- Repository: [top README](../../../../../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

@@ -40,3 +40,6 @@ include = ["esoi*"]
 
 [tool.setuptools.package-data]
 esoi = ["esoi_selection.json", "data/*.csv", "data/*.md", "data/*.json", "data/skill/**/*"]
+
+[tool.pytest.ini_options]
+markers = ["no_ranking: run with no ranking adopted (ESOI ships none), to test the hook itself"]

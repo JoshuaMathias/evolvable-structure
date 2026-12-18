@@ -19,7 +19,7 @@ Part of [ESOI Standards](../README.md)
 - **Metric:** **[Intent fidelity](SPECS.md#metric-for-apply-philosophy):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
-    - **[Intent fidelity](../../README.md):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+    - **[Intent fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 ### Top implementations of Apply philosophy
 

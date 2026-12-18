@@ -30,8 +30,7 @@ disagree with them.
 | entry `id`, `kind`, `intent` | the specification's own id (stable across rebuilds), its type, the intent whose folder holds it |
 | `title`, `summary` | tier 0 (one line) and tier 1 (a sentence or two), cut from fields every specification already has |
 | `refs` | the specifications it links to, and the specifications that link to it, so a hit's neighbours can come with it |
-| `terms` | the words that identify it, weighted by field (id and name 3, summary 2, body 1) |
-| `df`, `n`, `digest` | document frequencies for TF-IDF with no corpus pass, the entry count, and a hash that says when a cached copy is stale |
+| `n`, `digest` | the entry count, and a hash that says when a cached copy is stale |
 
 Nothing is added to the template: the index is derived from the fields the five specification types already require, so a project
 adopts it by running a command. Write specifications so their names and first sentences say what they are for; that is also what
@@ -58,9 +57,7 @@ esoi spec show prob-winner-not-adopted --tier 2                   # one specific
 esoi spec index --out spec_index.json                             # the JSON a consuming system reads
 ```
 
-In code, `esoi.understanding.spec_search.spec_index.build(config)` returns the index and `find_specs(index, text, k, expand)` is the ranking by words that the solution `spec-search` begins from. That ranking is the solution `word-ranking`, whose arms
-`weighted-tfidf` and `term-overlap` the metric `metric-spec-index-recall` compares: field-weighted TF-IDF (the better) and plain
-term overlap (the baseline).
+In code, `esoi.understanding.spec_search.spec_index.build(config)` returns the index and `find_specs(index, text, k, expand)` asks the ranking the repository has adopted for the entries that bear on the text. ESOI holds no ranking algorithm, neither by words nor by meaning: the ranking is adopted with `ranking_hook.adopt(function)` or by naming `module:function` in `ESOI_RANKING`, and with none adopted every search raises `RankingNotAdopted` and says so; nothing falls back to matching words. A ranking compares the request with the specifications by the similarity of problems first and then of ideals, and returns `(id, score)` pairs best first.
 
 ## What the metric does not show
 

@@ -8,7 +8,7 @@
 
 ### prob-relevant-solutions-not-named
 
-<!-- esoi-base: name=d91db111 description=7692c7c5 who_has_it=f747ced3 significance=5b03f7d6 impediment=9a9769fb constraints=f9d42f8a workarounds=01498f8d solution_ids=6b704032 ideal_ids=b05b800b parent_problem_ids=5ad31ec5 -->
+<!-- esoi-base: name=d91db111 description=7692c7c5 who_has_it=f747ced3 significance=5b03f7d6 impediment=9a9769fb constraints=f9d42f8a workarounds=01498f8d solution_ids=db3c2b7c ideal_ids=b05b800b parent_problem_ids=5ad31ec5 -->
 
 **Name:** Relevant solutions unknown
 
@@ -26,6 +26,7 @@
 
 **Solution ids:**
 - [solution-relevance](#solution-relevance) (Solution relevance)
+- [solution-placement](../solution_placement/SPECS.md#solution-placement) (Place a new solution)
 
 **Ideal ids:**
 - [ideal-no-solution-skipped](#ideal-no-solution-skipped) (Relevant awareness)
@@ -39,7 +40,7 @@
 
 ### ideal-no-solution-skipped
 
-<!-- esoi-base: name=8f4ff6b5 principle=cf6bd664 state_description=d314dd8e hints_of_measurement=634cbb0d problem_ids=477ee40b solution_ids=6b704032 parent_ideal_ids=66e0fcc4 -->
+<!-- esoi-base: name=8f4ff6b5 principle=cf6bd664 state_description=d314dd8e hints_of_measurement=634cbb0d problem_ids=477ee40b solution_ids=db3c2b7c parent_ideal_ids=66e0fcc4 -->
 
 **Name:** Relevant awareness
 
@@ -55,6 +56,7 @@
 
 **Solution ids:**
 - [solution-relevance](#solution-relevance) (Solution relevance)
+- [solution-placement](../solution_placement/SPECS.md#solution-placement) (Place a new solution)
 
 **Parent ideal ids:**
 - [ideal-right-spec-at-the-right-time](../spec_search/SPECS.md#ideal-right-spec-at-the-right-time) (Focused attention)

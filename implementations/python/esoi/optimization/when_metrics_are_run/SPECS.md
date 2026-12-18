@@ -56,8 +56,8 @@
 **Solution ids:**
 - [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)
 - [public-evidence](public_evidence/SPECS.md#public-evidence) (Public evidence)
-- [epistemology](../metric_refinement/measurement-quality/epistemology/SPECS.md#epistemology) (Epistemology)
-- [measurement-philosophy](../metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#measurement-philosophy) (Measurement philosophy)
+- [epistemology](../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/epistemology/SPECS.md#epistemology) (Epistemology)
+- [measurement-philosophy](../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#measurement-philosophy) (Measurement philosophy)
 
 **Parent ideal ids:**
 - [ideal-review-by-metric](../../SPECS.md#ideal-review-by-metric) (Optimized human value)
@@ -66,7 +66,7 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=a84a5bd7 approach=ff9507e4 purpose=2416773e description=fbf05e92 out_of_scope=65b31619 measures_of_success=47ad37f1 milestones=136d3202 limitations=3eb31c37 knowledge=06867d9e tags=5c7bc81a parameters=9469727c inputs=823a55d4 outputs=2663314d effects=59095d96 usage_notes=1a250314 application_question=bace939b problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=82ada4a0 authoritative_metric_id=67538bb8 milestones_sentence=28a9c3b4 -->
+<!-- esoi-base: name=a84a5bd7 approach=ff9507e4 purpose=2416773e description=fbf05e92 out_of_scope=65b31619 measures_of_success=47ad37f1 milestones=136d3202 limitations=3eb31c37 knowledge=06867d9e tags=5c7bc81a parameters=9469727c inputs=823a55d4 outputs=2663314d effects=59095d96 usage_notes=1a250314 application_question=bace939b problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=2a8c8064 authoritative_metric_id=67538bb8 milestones_sentence=28a9c3b4 -->
 
 > Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
 
@@ -167,7 +167,6 @@
 - [metric-readme-fidelity](../../understanding/readable_specs/SPECS.md#metric-for-readable-specifications-readme-fidelity)
 - [metric-promotion-correctness](../promote_the_winner/SPECS.md#metric-for-automatic-promotion)
 - [metric-check-dependability](../../structure/structure_check/SPECS.md#metric-for-structure-check-check-dependability)
-- [metric-spec-index-recall](../../understanding/spec_search/word_ranking/SPECS.md#metric-for-word-ranking)
 - [metric-assemble-by-name](../../runtime/assemble_by_name/SPECS.md#metric-for-assembly-by-interface)
 - [metric-keep-metric-record](../keep_metric_record/SPECS.md#metric-for-measured-improvement)
 - [metric-spec-search](../../understanding/spec_search/SPECS.md#metric-for-specification-search)
@@ -180,12 +179,12 @@
 - [metric-solution-relevance](../../understanding/solution_relevance/SPECS.md#metric-for-solution-relevance)
 - [metric-spec-editability](../../understanding/specification_correction/SPECS.md#metric-for-specification-correction)
 - [metric-remote-sync-fidelity](../../understanding/remote_copy_sync/SPECS.md#metric-for-remote-copy-sync)
-- [metric-owner-representation](../metric_refinement/SPECS.md#metric-for-metric-refinement)
+- [metric-owner-representation](../provide_measuring_solutions/measuring/metric_refinement/SPECS.md#metric-for-metric-refinement)
 - [metric-exploration-yield](../alternative_exploration/SPECS.md#metric-for-alternative-exploration)
 - [metric-case-discrimination](../measurement_harness/discriminating_cases/SPECS.md#metric-for-known-worse-implementations)
 - [metric-weighing](../measurement_harness/weighing/SPECS.md#metric-for-weighing)
-- [metric-epistemology](../metric_refinement/measurement-quality/epistemology/SPECS.md#metric-for-epistemology)
-- [metric-measurement-philosophy](../metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#metric-for-measurement-philosophy)
+- [metric-epistemology](../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/epistemology/SPECS.md#metric-for-epistemology)
+- [metric-measurement-philosophy](../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#metric-for-measurement-philosophy)
 
 **Authoritative metric id:** [metric-decisions-backed-by-current-results](#metric-for-measurement-policy)
 

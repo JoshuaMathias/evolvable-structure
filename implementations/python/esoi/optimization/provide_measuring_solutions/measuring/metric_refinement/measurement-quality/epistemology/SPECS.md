@@ -83,7 +83,7 @@
 
 **Ideal ids:**
 - [ideal-whole-evidence](../SPECS.md#ideal-whole-evidence) (Whole evidence in context)
-- [ideal-timely-affordable-evidence](../../../when_metrics_are_run/SPECS.md#ideal-timely-affordable-evidence) (Worthwhile measurement)
+- [ideal-timely-affordable-evidence](../../../../../when_metrics_are_run/SPECS.md#ideal-timely-affordable-evidence) (Worthwhile measurement)
 
 **Metric ids:**
 - [metric-epistemology](#metric-for-epistemology)
@@ -165,8 +165,8 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../../measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-> - **Labelled-answer check** ([labelled-answer-check](../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+> - **Real measurement** ([measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Labelled-answer check** ([labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 
 **Purpose:** The formula uses the Passed share output of measurement-harness, from 0 to 1 with 1 higher: the share of decisions where the implementation's answer is the owner's choice.
 
@@ -209,15 +209,15 @@
 - [epistemology](#epistemology) (Epistemology)
 
 **Measuring solution ids:**
-- [measurement-harness](../../../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [labelled-answer-check](../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
+- [measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../../measurement_harness/SPECS.md#measurement-harness))
+- **Real measurement** ([measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: decisions whose right standard is known: first cases made for the metric (an intent whose right standard is known by construction), then the owner's recorded corrections of a selection, a rating or a weight, then decisions judged by their intent owners. Each case holds the intent, the decision and the standard the owner chose. Pass rule: a case passes when the standard the implementation decides is the one the owner chose. Two standards are the same when they bound the data, compare and set confidence, pick perspectives and set context the same way. A repeat of the case must also decide the same standard. Ensures: Ensures the evidence standard the implementation decides is the one the intent's owner would have chosen for the same decision, and that it is the same each time. Limits: The owner's recorded corrections are too few to run the thirty-correction tier (see the milestone owner-corrections-fixture). A case made for the metric has a right answer by construction, which a real decision lacks. A correction records what the owner chose and not the standard that produced the choice.
-- **Labelled-answer check** ([labelled-answer-check](../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
+- **Labelled-answer check** ([labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
   - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
   - **Answer:** The labelled cases are the owner's corrections of a selection, a rating or a weight, each labelled with the standard the owner chose, fixed before any implementation is scored. The answers accepted for a case are the owner's choice and any standard the owner states would have done as well. No implementation learns from the cases, so there are no splits.
 
@@ -225,7 +225,7 @@
 - [metric-owner-representation](../../SPECS.md#metric-for-metric-refinement)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../../../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

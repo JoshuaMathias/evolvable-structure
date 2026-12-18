@@ -51,11 +51,11 @@
 
 **Problem ids:**
 - [prob-measure-quality-unjudged](../SPECS.md#prob-measure-quality-unjudged) (Measures not judged as measures)
-- [prob-measurements-untrusted](../../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
+- [prob-measurements-untrusted](../../../../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
 
 **Ideal ids:**
 - [ideal-checkable-levels](../SPECS.md#ideal-checkable-levels) (Checkable levels)
-- [ideal-trustworthy-evidence](../../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-trustworthy-evidence](../../../../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 **Metric ids:**
 - [metric-second-reading](#metric-for-second-reading)
@@ -88,9 +88,9 @@
 **Disadvantages:** The bootstrap interval is a fixed-sample interval, not valid at every look, where the method asks for one that is; it reads agreement between levels of a scale, not the rate at which two readers' verdicts differ.
 
 **Artifacts:**
-- [implementations/python/esoi/optimization/leaderboard/second_reading/interface.py::KappaBootstrap](../../../leaderboard/second_reading/interface.py)
-- [implementations/python/esoi/optimization/leaderboard/second_reading/agreement.py::bootstrap_interval](../../../leaderboard/second_reading/agreement.py)
-- [implementations/python/esoi/optimization/leaderboard/second_reading/agreement.py::weighted_kappa](../../../leaderboard/second_reading/agreement.py)
+- [implementations/python/esoi/optimization/leaderboard/second_reading/interface.py::KappaBootstrap](../../../../../leaderboard/second_reading/interface.py)
+- [implementations/python/esoi/optimization/leaderboard/second_reading/agreement.py::bootstrap_interval](../../../../../leaderboard/second_reading/agreement.py)
+- [implementations/python/esoi/optimization/leaderboard/second_reading/agreement.py::weighted_kappa](../../../../../leaderboard/second_reading/agreement.py)
 
 **Solution id:** [second-reading](#second-reading) (Second reading)
 

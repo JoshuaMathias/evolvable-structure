@@ -1,0 +1,175 @@
+# Measuring Solutions
+
+**Vision statement:** Every metric applies a measuring solution with its own parameters, and no measure is written twice.
+
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > Measuring Solutions
+
+This sub-intent is an implementation of the solution `provide-measuring-solutions` of its parent intent [`optimization`](../../README.md). Opportunities: A foundational measure improved once could improve every metric that applies it, and a measure that many metrics apply could be found by what it measures.
+
+## Problems and ideals
+
+**Problems**
+
+- **[Measure restated per metric](SPECS.md#prob-measure-restated-per-metric):** A metric that needs a measure writes one of its own, so the same measure exists several times with fixed parameters and each copy is improved alone.
+
+**Ideals**
+
+- **[Measure defined once](SPECS.md#ideal-measure-defined-once):** A way of measuring has one definition wherever it is used, and each metric that uses it gives only its own parameters.
+
+## Solutions
+
+### [Exploration yield](SPECS.md#measure-exploration-yield) (`measure-exploration-yield`)
+
+**Purpose:** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
+
+**Approach:** Count the alternatives proposed that were not already among the solution's implementations and that pass the first tier of its metric, and divide by the effort spent exploring.
+
+**Application question:** Which sources explore the solution, and how is the effort spent counted?
+
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Metric discrimination](SPECS.md#measure-case-discrimination) (`measure-case-discrimination`)
+
+**Purpose:** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+
+**Approach:** Present each metric with implementations made deliberately worse in ways that matter to the intent owner, and count those it rates below the implementation in use.
+
+**Application question:** What would a hurried first attempt at the solution get wrong, and which of those faults does each metric rate lower?
+
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Measurement fidelity](SPECS.md#measure-provenance-completeness) (`measure-provenance-completeness`)
+
+**Purpose:** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+
+**Approach:** Produce each result again from what was kept with it, by someone who did not make the first, and compare both with the outcome observed where the implementation is used.
+
+**Application question:** Which results are produced again, by whom, and against which observed outcome?
+
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Application effort](SPECS.md#measure-adoption-effort) (`measure-adoption-effort`)
+
+**Purpose:** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+
+**Approach:** Follow each owner from first stating an intent until the structure holds and one later change is carried through, count the time and attention spent, and divide it by what the same intent costs with the best available baseline.
+
+**Application question:** Which intent and which later change does the owner carry through, and which baseline framework do you divide by?
+
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Intent fidelity](SPECS.md#measure-intent-fidelity) (`measure-intent-fidelity`)
+
+**Purpose:** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+
+**Approach:** Have delegates decide from the intent specification alone, have the owner judge each decision against what they would have decided, and divide the match rate by the attention both spent reaching understanding.
+
+**Application question:** Which decisions do delegates make, and what does the owner count as the same decision?
+
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Evolvability](SPECS.md#measure-evolvability) (`measure-evolvability`)
+
+**Purpose:** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+
+**Approach:** Carry each change of an intent through its structure, estimate the share of earlier benefit that remains, and divide it by the human input the change required.
+
+**Application question:** Which change of the intent is carried through, and what is the benefit its owner counts as retained?
+
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Intent owner value efficiency](SPECS.md#measure-intent-owner-value-efficiency) (`measure-intent-owner-value-efficiency`)
+
+**Purpose:** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+
+**Approach:** Divide the normalized increase in an intent's fulfilment by the normalized resources its owner spent, and average over owners, each owner over their intents.
+
+**Application question:** Which resources does the owner spend, and what is the fulfilment of the intent at the start and the end?
+
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Contribution reach](SPECS.md#measure-contribution-reach) (`measure-contribution-reach`)
+
+**Purpose:** Ensures an improvement to a solution benefits all who depend on it, without them changing.
+
+**Approach:** Follow each improvement of a solution to every known dependent, and count the dependents that benefit without changing against those that fail because of it.
+
+**Application question:** Which improvement is followed, and how are the dependents of the solution found?
+
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Structure return for cost](SPECS.md#measure-structure-cost-against-catches) (`measure-structure-cost-against-catches`)
+
+**Purpose:** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
+
+**Approach:** Set the owner's estimate of what prevented mistakes would have cost and what opened opportunities are worth against what the structure added to the changes made over the same period, in one unit of resources.
+
+**Application question:** Which period and which changes are counted, and in which unit of resources are the return and the cost stated?
+
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Steps followed](SPECS.md#measure-steps-followed) (`measure-steps-followed`)
+
+**Purpose:** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
+
+**Approach:** Have each person apply the standard through its order of steps with one change made partway, and count the steps completed without asking what comes next and without omitting one silently, scoring an incorrect application as zero.
+
+**Application question:** Which order of steps is followed, and which change is made partway?
+
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Metric refinement](metric_refinement/README.md) (`metric-refinement`)
+
+**Purpose:** Refine each metric toward what its intent owner values.
+
+**Approach:** Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ.
+
+**Application question:** What metric should better reflect what you value, and on what scale will you rate how well it does?
+
+**Out of scope:** What the intent owner should value; this solution represents their judgement and does not form it. It's also not a metric of a metric without end: the owner's own rating is where it stops.
+
+- **Entry call:** `esoi.record_tier_one`
+- **Selected implementation:** **[Fit rated by the intent owner](metric_refinement/SPECS.md#metric-refinementowner-rated-fit):** The intent owner, or an AI acting as them whom a person can override, rates each metric on a scale whose every value is defined: how fully it covers the solution's purpose, how well it resists being satisfied without serving that purpose, and how representative its cases are. Where a solution has alternative metrics, the ratings say which is used. The ratings are held by a metric of the metric, which names the metrics it rates, and rating stops there: that metric has no metric of its own. **Uses:** [Cascading comparison](../../leaderboard/README.md).
+- **Metric:** **[Pairwise preference](metric_refinement/SPECS.md#metric-for-metric-refinement):** Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
+  - **Formula:** No formula is written yet
+  - **Measured by:**
+    - **[Pairwise preference](../../measurement_harness/pairwise_preference/README.md):** Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
+      - **Parameters:** Criterion: which implementation the intent owner values more. Cases: pairs of implementations of one solution. Reader: the intent owner, judging each pair directly. Repeat sample: pairs the owner judges again, to count their agreement with themselves. The share of pairs the metric orders as the owner did is the result. Was the solution Owner representation (measure-owner-representation), now only these parameters. Purpose: Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values. Approach: Have the intent owner judge pairs of implementations directly, and count the pairs the metric orders as the owner did. Measures of success: The share of pairs the metric orders as the owner does, over all pairs judged, and the agreement of the owner with themselves when they judge the same pair again. Limitations: The owner's direct judgement is limited by what they can observe of an implementation, so a metric can be right where the owner is mistaken. Direct judgement costs the owner's attention, so only a sample of pairs is ever judged. A value the owner holds goes unseen where no two compared implementations differ in it.
+
+## One level below
+
+This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper. A link to SPECS.md goes to a solution with no page of its own: its full specification, with its implementations, is there.
+
+- **[Measurement quality](metric_refinement/measurement-quality/README.md)** (sub-intent): All metrics reflect the likelihood that the solution measured fulfills its role to bring about the intent's ideals.
+- **[Exploration yield](SPECS.md#measure-exploration-yield)**: Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
+- **[Metric discrimination](SPECS.md#measure-case-discrimination)**: Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+- **[Measurement fidelity](SPECS.md#measure-provenance-completeness)**: Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+- **[Application effort](SPECS.md#measure-adoption-effort)**: Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+- **[Intent fidelity](SPECS.md#measure-intent-fidelity)**: Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+- **[Evolvability](SPECS.md#measure-evolvability)**: Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+- **[Intent owner value efficiency](SPECS.md#measure-intent-owner-value-efficiency)**: Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+- **[Contribution reach](SPECS.md#measure-contribution-reach)**: Ensures an improvement to a solution benefits all who depend on it, without them changing.
+- **[Structure return for cost](SPECS.md#measure-structure-cost-against-catches)**: Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
+- **[Steps followed](SPECS.md#measure-steps-followed)**: Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
+
+## Where to go next
+
+- Sub-intent: **[Measurement quality](metric_refinement/measurement-quality/README.md)**: All metrics reflect the likelihood that the solution measured fulfills its role to bring about the intent's ideals.
+- Parent intent: [Pragmatic Optimization](../../README.md)
+- Repository: [top README](../../../../../../README.md)
+- Specifications beside the code: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](metric_refinement/README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
+- Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv)
+- This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
+
+*Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

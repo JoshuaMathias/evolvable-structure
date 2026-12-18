@@ -98,14 +98,14 @@
 
 **Problem ids:**
 - [prob-metric-measures-a-stand-in](../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
-- [prob-priorities-invented-per-metric](../../metric_refinement/measurement-quality/SPECS.md#prob-priorities-invented-per-metric) (Measure priorities invented)
-- [prob-level-meaning-misfits](../../metric_refinement/measurement-quality/SPECS.md#prob-level-meaning-misfits) (Level meaning misfits)
+- [prob-priorities-invented-per-metric](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/SPECS.md#prob-priorities-invented-per-metric) (Measure priorities invented)
+- [prob-level-meaning-misfits](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/SPECS.md#prob-level-meaning-misfits) (Level meaning misfits)
 
 **Ideal ids:**
 - [ideal-faithful-measurement](../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
 - [ideal-trustworthy-evidence](../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
-- [ideal-role-reflected](../../metric_refinement/measurement-quality/SPECS.md#ideal-role-reflected) (Role reflected)
-- [ideal-checkable-levels](../../metric_refinement/measurement-quality/SPECS.md#ideal-checkable-levels) (Checkable levels)
+- [ideal-role-reflected](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/SPECS.md#ideal-role-reflected) (Role reflected)
+- [ideal-checkable-levels](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/SPECS.md#ideal-checkable-levels) (Checkable levels)
 
 **Metric ids:**
 - [metric-weighing](#metric-for-weighing)
@@ -169,7 +169,7 @@
 
 ### weighing-metric-parts:priorities-to-weights
 
-<!-- esoi-base: name=90904c91 description=c557c005 advantages=9095da9d disadvantages=90000b92 solution_id=c5671614 uses_solution_ids=f7a8c37e -->
+<!-- esoi-base: name=90904c91 description=c557c005 advantages=9095da9d disadvantages=90000b92 artifacts=3a42daca solution_id=c5671614 uses_solution_ids=f7a8c37e -->
 
 **Name:** Priorities to weights
 
@@ -179,12 +179,16 @@
 
 **Disadvantages:** Its weights are no more accurate than the priorities it reads, and weights in proportion to priorities cannot express a measure that is worth more than its share of the ideals.
 
+**Artifacts:**
+- [implementations/python/esoi/optimization/measurement_harness/weighing/interface.py::PrioritiesToWeights](interface.py)
+- [implementations/python/esoi/optimization/measurement_harness/weighing/priorities_to_weights.py](priorities_to_weights.py)
+
 **Solution id:** [weighing-metric-parts](#weighing-metric-parts) (Weighing)
 
 **Uses solution ids:**
-- [measurement-philosophy](../../metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#measurement-philosophy) (Measurement philosophy)
+- [measurement-philosophy](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#measurement-philosophy) (Measurement philosophy)
 
-> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 
@@ -257,7 +261,7 @@
 **Command:** esoi run weigh_metric_parts --impl stated-priorities; esoi run weigh_metric_parts --impl outcome-fitted
 
 **Parent metric ids:**
-- [metric-measurement-philosophy](../../metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#metric-for-measurement-philosophy)
+- [metric-measurement-philosophy](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#metric-for-measurement-philosophy)
 - [metric-provenance-completeness](../SPECS.md#metric-for-real-measurement)
 
 **Run policy ids:**

@@ -1,12 +1,12 @@
-# discriminating_cases
-
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [measurement_harness](../README.md) > discriminating_cases
-
-Part of [measurement_harness](../README.md)
-
-## [Known-worse implementations](README.md) (`discriminating-cases`)
+# Known-worse implementations
 
 **Purpose:** Show that a metric can tell a better implementation from a worse one.
+
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [Real measurement](../README.md) > Known-worse implementations
+
+Part of [Real measurement](../README.md)
+
+## [Known-worse implementations](README.md) (`discriminating-cases`)
 
 **Approach:** Present each metric with implementations made deliberately worse in ways that matter, and rely on it only where it rates each of them lower.
 
@@ -19,7 +19,7 @@ Part of [measurement_harness](../README.md)
 - **Metric:** **[Metric discrimination](SPECS.md#metric-for-known-worse-implementations):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Metric discrimination](README.md):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+    - **[Metric discrimination](../../provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 - Implemented by: [`implementations/python/esoi/optimization/measurement_harness/discriminating_cases/interface.py`](interface.py)
 
 ### Top implementations of Known-worse implementations
@@ -28,17 +28,6 @@ Part of [measurement_harness](../README.md)
 
 **How it is scored:** **[Metric discrimination](SPECS.md#metric-for-known-worse-implementations)**. Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
-
-## [Metric discrimination](README.md) (`measure-case-discrimination`)
-
-**Purpose:** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
-
-**Approach:** Present each metric with implementations made deliberately worse in ways that matter to the intent owner, and count those it rates below the implementation in use.
-
-**Application question:** What would a hurried first attempt at the solution get wrong, and which of those faults does each metric rate lower?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
 
 ## Implementations
 

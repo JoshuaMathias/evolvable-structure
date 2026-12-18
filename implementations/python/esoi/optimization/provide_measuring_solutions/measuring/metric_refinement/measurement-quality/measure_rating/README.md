@@ -2,7 +2,7 @@
 
 **Purpose:** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
-Breadcrumb: [Top](../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../README.md) > [Measurement quality](../README.md) > Measure rating
+Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../../../README.md) > [Measuring Solutions](../../../README.md) > [Measurement quality](../README.md) > Measure rating
 
 Part of [Measurement quality](../README.md)
 
@@ -15,7 +15,7 @@ Part of [Measurement quality](../README.md)
 **Out of scope:** Ranking the implementations the measure is for; that is the measure's own job.
 
 - **Entry call:** No entry declared
-- **Selected implementation:** **[measurement-quality scale](SPECS.md#measure-ratingmeasurement-quality-scale):** The named scale measurement-quality (validity 0.5, reliability 0.25, economy 0.25; five levels; pass and floor Sound). Selected because: the only one with five defined levels in three areas. **Uses:** [Rating scales](../rating_scales/README.md), [Second reading](../second_reading/README.md), [Weighing](../../../measurement_harness/weighing/README.md).
+- **Selected implementation:** **[measurement-quality scale](SPECS.md#measure-ratingmeasurement-quality-scale):** The named scale measurement-quality (validity 0.5, reliability 0.25, economy 0.25; five levels; pass and floor Sound). Selected because: the only one with five defined levels in three areas. **Uses:** [Rating scales](../rating_scales/README.md), [Second reading](../second_reading/README.md), [Weighing](../../../../../measurement_harness/weighing/README.md).
 - **Metric:** **[Measurement quality](SPECS.md#metric-for-measure-rating):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
@@ -36,7 +36,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[measurement-quality scale](SPECS.md#measure-ratingmeasurement-quality-scale)** | `measure-rating:measurement-quality-scale` | The named scale measurement-quality (validity 0.5, reliability 0.25, economy 0.25; five levels; pass and floor Sound). Selected because: the only one with five defined levels in three areas. | no code yet | selected | [Rating scales](../rating_scales/README.md), [Second reading](../second_reading/README.md), [Weighing](../../../measurement_harness/weighing/README.md) |
+| **[measurement-quality scale](SPECS.md#measure-ratingmeasurement-quality-scale)** | `measure-rating:measurement-quality-scale` | The named scale measurement-quality (validity 0.5, reliability 0.25, economy 0.25; five levels; pass and floor Sound). Selected because: the only one with five defined levels in three areas. | no code yet | selected | [Rating scales](../rating_scales/README.md), [Second reading](../second_reading/README.md), [Weighing](../../../../../measurement_harness/weighing/README.md) |
 | **[metric-fit scale](SPECS.md#measure-ratingmetric-fit)** | `measure-rating:metric-fit` | The existing four-level metric-fit scale for whole metrics, with recorded ratings. | no code yet |  | none |
 | **[Coverage record beside each rating](SPECS.md#measure-ratingcoverage-record)** | `measure-rating:coverage-record` | With each measure rating, a short record: reachable data listed with the share used, and perspectives considered and named as missing. Not yet built. | no code yet |  | none |
 
@@ -46,9 +46,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Where to go next
 
-- Up: [implementations/python/esoi/optimization/metric_refinement](../../README.md)
+- Up: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](../../README.md)
 - Intent: [Measurement quality](../README.md)
-- Repository: [top README](../../../../../../../README.md)
+- Repository: [top README](../../../../../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

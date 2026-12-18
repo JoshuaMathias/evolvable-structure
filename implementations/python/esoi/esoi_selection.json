@@ -13,6 +13,10 @@
     "arm": "metric-hierarchy",
     "root": "metric-refinement"
    },
+   "measuring": {
+    "arm": "",
+    "root": "metric-refinement"
+   },
    "optimization": {
     "arm": "optimization",
     "root": "optimize-intent"
@@ -46,7 +50,6 @@
    "assemble-by-name": "esoi",
    "communicate-intent": "esoi",
    "consumer-check": "esoi",
-   "content-representation": "esoi",
    "contextual-knowledge": "esoi",
    "design-framework": "esoi",
    "discriminating-cases": "esoi",
@@ -55,6 +58,7 @@
    "esoi-behaviour-judge": "esoi",
    "esoi-for-ai": "esoi",
    "implementation-selection": "esoi",
+   "instruct-as-author": "esoi",
    "intent-registry": "esoi",
    "interpret-philosophy": "esoi",
    "keep-metric-record": "esoi",
@@ -63,7 +67,6 @@
    "library-adoption": "esoi",
    "likelihood-calibration": "esoi",
    "local-application-index": "esoi",
-   "measure-rating": "esoi",
    "measurement-philosophy": "esoi",
    "metric-application": "esoi",
    "metric-refinement": "esoi",
@@ -71,9 +74,9 @@
    "optimize-intent": "esoi",
    "outcome-observation": "esoi",
    "ownership-map": "esoi",
-   "pairwise-preference": "esoi",
    "parent-confirmation": "esoi",
    "promote-the-winner": "esoi",
+   "provide-measuring-solutions": "esoi",
    "public-evidence": "esoi",
    "rating-scales": "esoi",
    "readable-specs": "esoi",
@@ -84,6 +87,7 @@
    "second-reading": "esoi",
    "skill-distribution": "esoi",
    "solution-consideration": "esoi",
+   "solution-placement": "esoi",
    "solution-relevance": "esoi",
    "spec-search": "esoi",
    "specification-correction": "esoi",
@@ -97,8 +101,7 @@
    "the-standard": "esoi",
    "the-steps": "esoi",
    "weighing-metric-parts": "esoi",
-   "when-metrics-are-run": "esoi",
-   "word-ranking": "esoi"
+   "when-metrics-are-run": "esoi"
   }
  },
  "apply-framework": {
@@ -409,8 +412,7 @@
    "verdict": "TIE"
   },
   "modules": {
-   "lexical-vector-gated": "esoi.understanding.spec_search.spec_search",
-   "weighted-tfidf": "esoi.understanding.spec_search.spec_search"
+   "lexical-vector-gated": "esoi.understanding.spec_search.spec_search"
   }
  },
  "specification-correction": {
@@ -512,18 +514,6 @@
   },
   "modules": {
    "on-a-decision": "esoi.optimization.when_metrics_are_run.interface"
-  }
- },
- "word-ranking": {
-  "default": "weighted-tfidf",
-  "evidence": {
-   "detail": "weighted_tfidf leads term_overlap (term_overlap 0.743 against weighted_tfidf 0.886; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.0625, 5 of 35 cases disagree)",
-   "p": 0.0625,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "term-overlap": "esoi.understanding.spec_search.spec_index",
-   "weighted-tfidf": "esoi.understanding.spec_search.spec_index"
   }
  }
 }

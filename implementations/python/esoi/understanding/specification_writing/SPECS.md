@@ -170,42 +170,6 @@
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Governs metric ids.
 
-### measure-specification-quality
-
-<!-- esoi-base: name=d5d4eb8f approach=9baf8754 purpose=b3f0292f description=ca959b93 measures_of_success=892d2a5e milestones=829590b0 limitations=606d9043 application_question=3e7f0f91 milestones_sentence=f535a721 -->
-
-> No implementation is selected yet.
-
-**Name [human]:** Specification quality
-
-**Approach:** A specification is judged by what a reader holding only its words can recover of the owner's meaning, field by field. Precision asks whether the words state that meaning and nothing else. Revising asks whether every word earns its place and the field is understood at first read. Padding does not raise the result.
-
-**Purpose [human]:** Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
-
-**Description:** A specification is worth what the delegate of its owner can do with it, and the words are all the delegate has. Each field is rated against the role it serves, using the owner's stated meaning. Precision is what the specification states: all the owner means and nothing else. Efficiency and Clarity together are revising, the owner's word to confirm. Revising is changing what precision states so that it reaches the reader: every word carries meaning, and the field is understood at first read. The three ratings become one, so better wording raises it and extra length does not. A rater who did not write the specification and has seen only its fields gives the rating. Weighing records the area weights, the level steps and the pass bar, each with its reason.
-
-**Measures of success:** Precision: the share of fields whose stated content matches the owner's meaning, as judged by a blind rater. Efficiency: the share of fields in which a blind rater finds every word carrying meaning. Clarity: the share of fields a blind rater understands at first read. Combined rating: the share of specifications that pass. Delegation: the share of rated fields on which a delegate given only the specification acts as the owner would.
-
-**Milestones:**
-- self-rated
-  - **Sentence:** Every specification is rated by its author on the specification-quality scale.
-- reviewed-blind
-  - **Sentence:** A rater who did not write the specification and does not know its author's rating gives the same pass or fail on every specification.
-- trial-carried
-  - **Sentence:** A delegate given only the specification acts as the owner would on every field rated.
-- owner-confirmed
-  - **Sentence:** The intent owner says that each rated specification represents their meaning.
-- weighing-sourced
-  - **Sentence:** Every scale that names this solution takes its area weights, level steps and pass bar from a reason recorded by Weighing.
-
-**Limitations [human]:** It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
-
-**Application question:** Which specifications do you want rated?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
-
 ## Implementations
 
 ### specification-writing:rate-and-rewrite
@@ -258,7 +222,7 @@
 
 ### Metric for Specification writing
 
-<!-- esoi-base: purpose=e439558d cascading_conditionals=6a1b5b28 expiration=a42bf60b solution_ids=78c76024 measuring_solution_ids=21b026e4 cascading_conditionals_instruction=04487549 cascading_conditionals_rating=a4aeebff cascading_conditionals_pass=b7886a2f cascading_conditionals_when=0953d3a2 -->
+<!-- esoi-base: purpose=e439558d cascading_conditionals=6a1b5b28 expiration=a42bf60b solution_ids=78c76024 measuring_solution_ids=130eea87 cascading_conditionals_instruction=04487549 cascading_conditionals_rating=a4aeebff cascading_conditionals_pass=b7886a2f cascading_conditionals_when=0953d3a2 parameters=7f610865 -->
 
 **Metric id:** metric-specification-quality · **Measures:** [specification-writing](#specification-writing)
 
@@ -268,7 +232,7 @@
 
 > **Measured by:**
 >
-> - **Specification quality** ([measure-specification-quality](#measure-specification-quality)): Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
+> - **Content representation** ([content-representation](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/SPECS.md#content-representation)): Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
 
 **Purpose [human]:** The weighted average of the three ratings (half precision, half efficiency and clarity).
 
@@ -295,7 +259,13 @@
 - [specification-writing](#specification-writing) (Specification writing)
 
 **Measuring solution ids:**
-- [measure-specification-quality](#measure-specification-quality) (Specification quality)
+- [content-representation](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/SPECS.md#content-representation) (Content representation)
+
+**Parameters:**
+
+- **Content representation** ([content-representation](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/SPECS.md#content-representation))
+  - **Question:** What content do you make, for whom, and what must it convey?
+  - **Answer:** Medium: words, as the specification-quality application of the content-representation measure. Owner: the intent owner whose meaning each specification states. Audience: a reader holding only the specification's words. Areas: Precision, Efficiency and Clarity (the last two together are revising), each rated field by field by a rater who did not write the specification, the three combined into one rating whose weights, level steps and pass bar Weighing records. Was the solution Specification quality (measure-specification-quality), now only these parameters. Purpose: Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original. Approach: A specification is judged by what a reader holding only its words can recover of the owner's meaning, field by field. Precision asks whether the words state that meaning and nothing else. Revising asks whether every word earns its place and the field is understood at first read. Padding does not raise the result. Measures of success: Precision: the share of fields whose stated content matches the owner's meaning, as judged by a blind rater. Efficiency: the share of fields in which a blind rater finds every word carrying meaning. Clarity: the share of fields a blind rater understands at first read. Combined rating: the share of specifications that pass. Delegation: the share of rated fields on which a delegate given only the specification acts as the owner would. Limitations: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

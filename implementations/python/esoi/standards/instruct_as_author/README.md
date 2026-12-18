@@ -1,0 +1,46 @@
+# Instruct as the author
+
+**Purpose:** Give everyone who applies the framework the author's own direction, which no other instruction overrides.
+
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI Standards](../README.md) > Instruct as the author
+
+Part of [ESOI Standards](../README.md)
+
+## [Instruct as the author](README.md) (`instruct-as-author`)
+
+**Approach:** Write the root instruction in the author's words only, and derive all other instruction from it.
+
+**Application question:** What has the author said that everyone applying the framework should follow?
+
+- **Entry call:** No entry declared
+- **Selected implementation:** **[The Author's SKILL.md](SPECS.md#instruct-as-authorauthors-skill-file):** One file, SKILL.md of the author's skill folder, written by the author alone and superseding every AI-written instruction. Every other instruction file (principle files, guides, the public copy in this library, copies in projects) is written or improved by AI from it, and AI proposes changes to SKILL.md as exact wording for the author to accept.
+- **Metric:** **[Intent fidelity](SPECS.md#metric-for-instruct-as-the-author):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+  - **Formula:** [(measure-intent-fidelity, 1)]
+  - **Measured by:**
+    - **[Intent fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+
+### Top implementations of Instruct as the author
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Intent fidelity](SPECS.md#metric-for-instruct-as-the-author)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Implementations
+
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[The Author's SKILL.md](SPECS.md#instruct-as-authorauthors-skill-file)** | `instruct-as-author:authors-skill-file` | One file, SKILL.md of the author's skill folder, written by the author alone and superseding every AI-written instruction. Every other instruction file (principle files, guides, the public copy in this library, copies in projects) is written or improved by AI from it, and AI proposes changes to SKILL.md as exact wording for the author to accept. | no code yet | selected | none |
+
+## Metrics
+
+- **[Intent fidelity](SPECS.md#metric-for-instruct-as-the-author):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+
+## Where to go next
+
+- Up: [implementations/python/esoi](../../README.md)
+- Intent: [ESOI Standards](../README.md)
+- Repository: [top README](../../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
+
+*Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

@@ -1,6 +1,6 @@
-"""One search over specifications and other items: lexical, optional semantic, a confidence gate and at most one judging call.
+"""One search over specifications and other items: an adopted ranking, optional semantic, a confidence gate and at most one judging call.
 
-``esoi.understanding.spec_search.spec_index`` narrows the repository's specifications lexically. A system that also wants a semantic search, a model's final
+``esoi.understanding.spec_search.spec_index`` narrows the repository's specifications with the adopted ranking. A system that also wants a semantic search, a model's final
 choice, or one ranking across several sources (the specifications and its own notes, cards or documents) needs the stages around
 that narrowing. They hold nothing about any one product, so they are here, and the product supplies only what is its own:
 
@@ -13,7 +13,7 @@ that narrowing. They hold nothing about any one product, so they are here, and t
     list or as the model's reply text (``parse_ids`` reads ``{"ids": [...]}``). The library calls no model and holds no
     prompt; the caller's judge does both. A judge that raises or returns nothing readable keeps the candidates it was given.
 
-The stages: lexical scores (field-weighted TF-IDF, the formula of ``spec_index.weighted_tfidf``), semantic scores, reciprocal
+The stages: ranking scores (the ranking the repository adopted, ``ranking_hook``: ESOI holds no ranking algorithm and fails with ``RankingNotAdopted`` when none is adopted, so the stage that callers name lexical is that ranking), semantic scores, reciprocal
 rank fusion, then by ``strategy``:
 
   * ``gated`` (default). A ``Gate`` answers a clear case from the two searches' agreement and an empty case with nothing,
@@ -37,9 +37,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
-import math
-
-from esoi.understanding.spec_search import spec_index
+from esoi.understanding.spec_search import ranking_hook, spec_index
 from esoi.runtime.implementation_selection.declare import implementation, solution
 
 log = logging.getLogger("esoi.understanding.spec_search.spec_search")
@@ -51,7 +49,6 @@ TAG_MODES = ("boost", "filter")
 SPEC_CANDIDATE_KINDS = ("intent", "problem", "ideal", "solution", "metric")
 NO_SOLUTION_KINDS = ("problem", "intent")
 RRF_OFFSET = 60            # reciprocal rank fusion: score = sum 1 / (RRF_OFFSET + rank)
-ITEM_WEIGHTS = (("title", 3.0), ("keywords", 2.0), ("text", 1.0))   # what the spec index gives a name, a short field, a body
 LINE_TEXT = 160
 
 
@@ -80,7 +77,6 @@ class View:
     source: str = SPEC_SOURCE
     links: Tuple[str, ...] = ()
     tags: Tuple[str, ...] = ()
-    terms: Mapping[str, float] = field(default_factory=dict)
     intent: str = ""
 
     @property
@@ -140,15 +136,6 @@ VectorSearch = Callable[[str, int], List[Any]]
 Judge = Callable[[str, List[str], int], Union[str, Sequence[str], None]]
 
 
-def terms_of(title: str, text: str = "", keywords: Sequence[str] = ()) -> Dict[str, float]:
-    """Field-weighted terms for an item the index did not build, folded exactly as the index folds a specification."""
-    out: Dict[str, float] = {}
-    for (name, weight), words in zip(ITEM_WEIGHTS, (title, " ".join(map(str, keywords)), text)):
-        for term in spec_index.tokens(words):
-            out[term] = max(out.get(term, 0.0), weight)
-    return out
-
-
 def views_from_items(items: Mapping[str, Mapping[str, Any]], *, kind: str = "item", source: str = "items",
                      text_of: Optional[Callable[[Mapping[str, Any]], str]] = None) -> List[View]:
     """A view per item dict (``{id: item}``) with optional ``name``, ``description`` or ``summary``, ``keywords`` and
@@ -165,8 +152,9 @@ def item_view(item_id: str, item: Mapping[str, Any], kind: str, source: str, tex
     title = str(item.get("name") or item_id)
     text = text_of(item) if text_of else str(item.get("description") or item.get("summary") or "")
     keywords = [k for k in (item.get("keywords") or []) if isinstance(k, str)]
+    text = " ".join(part for part in (text, " ".join(keywords)) if part)
     tags = tuple(t for t in (item.get("tags") or []) if isinstance(t, str))
-    return View(kind=kind, id=str(item_id), title=title, text=text, source=source, tags=tags, terms=terms_of(title, text, keywords))
+    return View(kind=kind, id=str(item_id), title=title, text=text, source=source, tags=tags)
 
 
 def spec_tags(entry: Dict[str, Any], links: tuple, kind_of: Dict[str, str], mitigated_by: Dict[str, List[str]],
@@ -194,20 +182,18 @@ def views_from_index(index: Mapping[str, Any], tag_table: Optional[TagTable] = N
         links = tuple(e.get("refs") or ())
         tags = spec_tags(e, links, kind_of, mitigated_by, tag_table)
         views.append(View(kind=e["kind"], id=e["id"], title=e.get("title", ""), text=e.get("summary", ""), links=links,
-                          tags=tuple(dict.fromkeys(tags)), terms=e.get("terms") or {}, intent=e.get("intent", "")))
+                          tags=tuple(dict.fromkeys(tags)), intent=e.get("intent", "")))
     return views
 
 
-def lexical_scored(views: Sequence[View], text: str, k: int, kinds: Optional[Sequence[str]] = None) -> List[Tuple[str, float]]:
-    """``(key, score)`` of the ``k`` views of the wanted kinds that best match the request: field-weighted TF-IDF with the
-    document frequencies taken from ``views`` themselves, ranked by the implementation Word ranking has selected
-    (``spec_index.rank_by_words``)."""
-    df: Counter = Counter()
-    for v in views:
-        df.update(v.terms.keys())
-    index = {"n": len(views), "df": df, "entries": [{"id": v.key, "kind": v.kind, "terms": v.terms} for v in views
-                                                    if kinds is None or v.kind in kinds]}
-    return [(h["id"], h["score"]) for h in spec_index.rank_by_words(index, text, k)]
+def lexical_scored(views: Sequence[View], text: str, k: int, kinds: Optional[Sequence[str]] = None,
+                   ranking: Optional[ranking_hook.Ranking] = None) -> List[Tuple[str, float]]:
+    """``(key, score)`` of the ``k`` views of the wanted kinds that the adopted ranking puts first for the request (``ranking_hook``; ESOI ranks nothing
+    itself, and with none adopted this raises ``RankingNotAdopted``). The first of the two searches the stages fuse is named lexical for the callers that
+    already pass ``k_lexical`` and ``lexical_top``; here it is whatever ranking the repository adopted."""
+    entries = [{"id": v.key, "kind": v.kind, "title": v.title, "summary": v.text, "refs": list(v.links), "intent": v.intent}
+               for v in views if kinds is None or v.kind in kinds]
+    return ranking_hook.rank(entries, text, k, ranking)
 
 
 def semantic_scored(vector_search: Optional[VectorSearch], text: str, k: int, kind_of: Mapping[str, str],
@@ -493,19 +479,6 @@ def gated(task: str, views: Sequence[View], *, judge: Optional[Judge] = None, ve
     if strategy == "judge-all":
         return judge_every(result, stage, batch_size, max_workers)
     return judge_gated(result, stage, cap or unjudged_top, gate_decision(lexical, semantic, gate), gate, (lexical, semantic))
-
-
-@implementation("spec-search", "weighted-tfidf")
-def lexical_only(task: str, views: Sequence[View], *, judge: Optional[Judge] = None, vector_search: Optional[VectorSearch] = None,
-                 strategy: str = "lexical", k_lexical: int = 15, k_vector: int = 15, max_ranked: Optional[int] = None,
-                 expand: int = 1, ranked_kinds: Optional[Sequence[str]] = None, link_kinds: Optional[Sequence[str]] = None,
-                 tags: Optional[Sequence[str]] = None, tag_table: Optional[TagTable] = None, tag_mode: str = "boost",
-                 gate: Gate = Gate(), batch_size: int = 10, max_workers: int = 4, unjudged_top: int = 3,
-                 lexical_top: int = 3, line_text: Optional[int] = LINE_TEXT) -> Selection:
-    """The baseline: the lexical top three, no vector search and no judge. Free and instant; shows what the rest adds. It is ``gated``
-    with ``strategy="lexical"``: the whole search is then the ranking by words (the ``weighted-tfidf`` implementation of Specification search)."""
-    return gated(task, views, strategy="lexical", k_lexical=k_lexical, max_ranked=max_ranked, expand=expand,
-                 ranked_kinds=ranked_kinds, link_kinds=link_kinds, lexical_top=lexical_top)
 
 
 def render(result: Selection, budget: int = 4000) -> str:

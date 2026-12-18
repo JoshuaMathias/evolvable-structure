@@ -95,7 +95,6 @@ PUBLIC: Dict[str, Tuple[str, str]] = {
     "first_arm": ("esoi.structure.intent_registry.registry", "first_arm"),
     "format_value": ("esoi.optimization.keep_metric_record.metric_results", "format_value"),
     "harness_arms": ("esoi.structure.intent_registry.registry", "harness_arms"),
-    "index_tokens": ("esoi.understanding.spec_search.spec_index", "tokens"),
     "load": ("esoi.structure.intent_registry.registry", "load"),
     "load_cases": ("esoi.optimization.measurement_harness.case_loading", "load_cases"),
     "load_template": ("esoi.structure.intent_registry.specs", "load_template"),
@@ -133,7 +132,6 @@ PUBLIC: Dict[str, Tuple[str, str]] = {
     "stratified_sample": ("esoi.optimization.measurement_harness.case_loading", "stratified_sample"),
     "tables_of": ("esoi.structure.intent_registry.specs", "tables_of"),
     "targets": ("esoi.runtime.assemble_by_name.entry", "targets"),
-    "terms_of": ("esoi.understanding.spec_search.spec_search", "terms_of"),
     "views_from_index": ("esoi.understanding.spec_search.spec_search", "views_from_index"),
     "views_from_items": ("esoi.understanding.spec_search.spec_search", "views_from_items"),
     "without_line": ("esoi.optimization.keep_metric_record.metric_results", "without_line"),
@@ -233,10 +231,10 @@ NAMESPACES: Dict[str, Dict[str, Tuple[str, ...]]] = {
         "esoi.runtime.implementation_selection.selection_registry": ('REGISTRY', 'SelectionError', 'entry_for'),
     },
     "spec_index": {
-        "esoi.understanding.spec_search.spec_index": ('build', 'cached', 'find_specs', 'of_intent', 'related', 'show', 'tokens'),
+        "esoi.understanding.spec_search.spec_index": ('build', 'cached', 'find_specs', 'of_intent', 'related', 'show'),
     },
     "spec_search": {
-        "esoi.understanding.spec_search.spec_search": ('Found', 'Gate', 'SPEC_CANDIDATE_KINDS', 'SPEC_SOURCE', 'Selection', 'TagTable', 'VectorSearch', 'View', 'fuse', 'gate_decision', 'gated', 'lexical_scored', 'render', 'search', 'terms_of', 'views_from_index', 'views_from_items'),
+        "esoi.understanding.spec_search.spec_search": ('Found', 'Gate', 'SPEC_CANDIDATE_KINDS', 'SPEC_SOURCE', 'Selection', 'TagTable', 'VectorSearch', 'View', 'fuse', 'gate_decision', 'gated', 'lexical_scored', 'render', 'search', 'views_from_index', 'views_from_items'),
     },
     "standards_nav": {
         "esoi.understanding.spec_search.standards_nav": ('MAX_SHOWN', 'lint', 'select_for_task'),

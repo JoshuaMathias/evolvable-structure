@@ -80,7 +80,7 @@
 
 **Ideal ids:**
 - [ideal-role-reflected](../SPECS.md#ideal-role-reflected) (Role reflected)
-- [ideal-timely-affordable-evidence](../../../when_metrics_are_run/SPECS.md#ideal-timely-affordable-evidence) (Worthwhile measurement)
+- [ideal-timely-affordable-evidence](../../../../../when_metrics_are_run/SPECS.md#ideal-timely-affordable-evidence) (Worthwhile measurement)
 
 **Metric ids:**
 - [metric-measurement-philosophy](#metric-for-measurement-philosophy)
@@ -171,8 +171,8 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../../measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-> - **Labelled-answer check** ([labelled-answer-check](../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+> - **Real measurement** ([measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Labelled-answer check** ([labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 
 **Purpose:** The formula uses the Passed share output of measurement-harness (Real measurement), from 0 to 1 with 1 higher: the share of decisions where the implementation's answer is the owner's choice.
 
@@ -215,15 +215,15 @@
 - [measurement-philosophy](#measurement-philosophy) (Measurement philosophy)
 
 **Measuring solution ids:**
-- [measurement-harness](../../../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [labelled-answer-check](../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
+- [measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../../measurement_harness/SPECS.md#measurement-harness))
+- **Real measurement** ([measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: solutions whose measures have a right order. Three sources, in this order. First, cases made for the metric. Second, the owner's recorded corrections of a weight or a ranking. Third, solutions whose owners judge the order. Each case holds the solution, its ideals and measures, and the order the owner chose. The made cases cover four situations. A measure serving two ideals counts more than one serving one. A cost counts against a measure. A solution with thin ideals gets flat priorities, marked as flat. Stage certainty rises with the stage's cost and reaches the evidence standard's at the last stage. Pass rule: a case passes when the priorities the implementation decides put the measures in the owner's order. A thin-ideals case must be reported as flat, not given a guessed order. Every stage's certainty must be at least the previous stage's, and the last must equal the evidence standard's. Ensures: the priorities and stage certainties the implementation decides are the ones the solution's owner would have chosen from the solution's own ideals. Limits: the owner's recorded corrections of a weight are still too few to fill the thirty-correction tier. A case made for the metric has a right order by construction, which a real solution lacks. A correction records the order the owner chose, not the ideals that produced it.
-- **Labelled-answer check** ([labelled-answer-check](../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
+- **Labelled-answer check** ([labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
   - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
   - **Answer:** The labelled cases are the owner's corrections of a weight or a ranking of measures, each labelled with the order the owner chose, fixed before any implementation is scored. The answers accepted for a case are the owner's order and any order the owner states would have done as well. No implementation learns from the cases, so there are no splits.
 
@@ -231,7 +231,7 @@
 - [metric-epistemology](../epistemology/SPECS.md#metric-for-epistemology)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../../../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

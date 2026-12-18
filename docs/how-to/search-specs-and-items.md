@@ -51,7 +51,7 @@ raises leaves the lexical answer. With no judge the fused candidates are the ans
 | `judge-all` | the judge sees every candidate in parallel batches of `batch_size` | one per batch |
 | `lexical` | the best `lexical_top` lexical matches | 0 |
 
-`search` is the solution `spec-search`; call `search(..., using="weighted-tfidf")` to pick an implementation by name like any
+`search` is the solution `spec-search`; call `search(..., using="lexical-vector-gated")` to pick an implementation by name like any
 other, and `esoi select` chooses the default by the metric `metric-spec-search`.
 
 ## Filter or boost by tag

@@ -58,7 +58,7 @@
 **Selected:** [one-measure-medium-parameter](#content-representationone-measure-medium-parameter) (One measure, medium as a parameter)
 
 **Parent problem ids:**
-- [prob-metric-measures-a-stand-in](../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-metric-measures-a-stand-in](../../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 **Authoritative metric id:** [metric-content-representation](#metric-for-content-representation)
 

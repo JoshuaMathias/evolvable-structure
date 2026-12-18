@@ -1,12 +1,12 @@
-# measurement_harness
+# Real measurement
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > measurement_harness
+**Purpose:** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > Real measurement
 
 Part of [Pragmatic Optimization](../README.md)
 
 ## [Real measurement](README.md) (`measurement-harness`)
-
-**Purpose:** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Approach:** Run every implementation on the same cases, drawn in the shares users meet them and run through the path users take. Fail the run on any must-never-fail case, check against cases held out from tuning, and keep each result with what produced it.
 
@@ -19,7 +19,7 @@ Part of [Pragmatic Optimization](../README.md)
 - **Metric:** **[Measurement fidelity](SPECS.md#metric-for-real-measurement):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Measurement fidelity](README.md):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+    - **[Measurement fidelity](../provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../__main__.py), [`implementations/python/esoi/command_table.py`](../../command_table.py), [`implementations/python/esoi/optimization/leaderboard/inherited_gate.py`](../leaderboard/inherited_gate.py), [`implementations/python/esoi/optimization/measurement_harness/arm_loading.py`](arm_loading.py), [`implementations/python/esoi/optimization/measurement_harness/balance.py`](balance.py), [`implementations/python/esoi/optimization/measurement_harness/case_corrections.py`](case_corrections.py), [`implementations/python/esoi/optimization/measurement_harness/case_count.py`](case_count.py), [`implementations/python/esoi/optimization/measurement_harness/case_loading.py`](case_loading.py) and 54 more
 
 ### Top implementations of Real measurement
@@ -33,21 +33,9 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 **How it is scored:** **[Measurement fidelity](SPECS.md#metric-for-real-measurement)**. Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## [Measurement fidelity](README.md) (`measure-provenance-completeness`)
-
-**Purpose:** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
-
-**Approach:** Produce each result again from what was kept with it, by someone who did not make the first, and compare both with the outcome observed where the implementation is used.
-
-**Application question:** Which results are produced again, by whom, and against which observed outcome?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
-
 ## One level below
 
 - **[Known-worse implementations](discriminating_cases/README.md)** (solution with implementations): Show that a metric can tell a better implementation from a worse one.
-- **[Metric discrimination](discriminating_cases/README.md)** (solution with implementations): Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 - **[Labelled-answer check](labelled_answer_check/README.md)** (solution with implementations): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 - **[Pairwise preference](pairwise_preference/README.md)** (solution with implementations): Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
 - **[Real-use replay](real_use_replay/README.md)** (solution with implementations): Show developers and reviewers whether a system serves what people actually asked, rather than what its authors imagined.

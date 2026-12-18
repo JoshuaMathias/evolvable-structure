@@ -36,17 +36,17 @@ What makes a solution its root: what every derived assumption traces to.
 Applies: assumptions.
 What makes a solution its root: the scale every rating uses.
 
-- **Creating root**: [Rating scales](../implementations/python/esoi/optimization/metric_refinement/measurement-quality/rating_scales/SPECS.md#rating-scales) (`rating-scales`): Show readers how likely each rated thing is to fulfill its role, in a form a rater can see and a reader can dispute.
-- **Applying root**: [Content representation](../implementations/python/esoi/optimization/metric_refinement/measurement-quality/content_representation/SPECS.md#content-representation) (`content-representation`): Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
+- **Creating root**: [Rating scales](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/rating_scales/SPECS.md#rating-scales) (`rating-scales`): Show readers how likely each rated thing is to fulfill its role, in a form a rater can see and a reader can dispute.
+- **Applying root**: [Content representation](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/SPECS.md#content-representation) (`content-representation`): Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
 
 ### 4. Instruction
 
 Applies: quality standard.
 What makes a solution its root: the instruction no other overrides.
 
-- **Creating root**: [Design the framework](../implementations/python/esoi/SPECS.md#design-framework) (`design-framework`): Establish what the design framework is.
+- **Creating root**: [Instruct as the author](../implementations/python/esoi/standards/instruct_as_author/SPECS.md#instruct-as-author) (`instruct-as-author`): Give everyone who applies the framework the author's own direction, which no other instruction overrides.
 - **Applying root**: [Framework guidance](../implementations/python/esoi/standards/the_standard/SPECS.md#the-standard) (`the-standard`): Enable anyone to apply ESOI without its author.
-- Design the framework creates it because its first output is SKILL.md.
+- Instruct as the author is in ESOI Standards. Design the framework produces SKILL.md through it.
 
 ### 5. Structure
 
@@ -70,7 +70,7 @@ What makes a solution its root: what every spec in ESOI's format is written or f
 Applies: specification.
 What makes a solution its root: what every metric is created and run through.
 
-- **Creating root**: [Metric application](../implementations/python/esoi/optimization/metric_refinement/measurement-quality/metric_application/SPECS.md#metric-application) (`metric-application`): Let one measure of a role serve every intent where a solution plays that role, in each one's own terms.
+- **Creating root**: [Metric application](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/metric_application/SPECS.md#metric-application) (`metric-application`): Let one measure of a role serve every intent where a solution plays that role, in each one's own terms.
 - **Applying root**: [Cascading comparison](../implementations/python/esoi/optimization/leaderboard/SPECS.md#leaderboard) (`leaderboard`): Determine the best implementation of each solution by its metric.
 - Cascading comparison (`leaderboard`) runs each tier through Real measurement (`measurement-harness`).
 

@@ -1,12 +1,12 @@
-# the_steps
+# Application steps
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI User Interface](../README.md) > the_steps
+**Purpose:** Guide anyone applying ESOI to their next step.
+
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI User Interface](../README.md) > Application steps
 
 Part of [ESOI User Interface](../README.md)
 
 ## [Application steps](README.md) (`the-steps`)
-
-**Purpose:** Guide anyone applying ESOI to their next step.
 
 **Approach:** State one order of application, sized to the work, that makes the next step evident at every point and marks where a person is needed, from the first step to the return after a change.
 
@@ -19,7 +19,7 @@ Part of [ESOI User Interface](../README.md)
 - **Metric:** **[Steps followed](SPECS.md#metric-for-application-steps):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Steps followed](README.md):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
+    - **[Steps followed](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 - Implemented by: [`.claude-plugin/marketplace.json`](../../../../../.claude-plugin/marketplace.json), [`docs/assets/esoi-structure.svg`](../../../../../docs/assets/esoi-structure.svg), [`docs/explanation/a-cascade-runs-one-criterion.md`](../../../../../docs/explanation/a-cascade-runs-one-criterion.md), [`docs/explanation/a-metric-builds-on-its-foundation.md`](../../../../../docs/explanation/a-metric-builds-on-its-foundation.md), [`docs/explanation/a-problem-says-what-is-true.md`](../../../../../docs/explanation/a-problem-says-what-is-true.md), [`docs/explanation/a-solution-holds-alternatives-of-one-job.md`](../../../../../docs/explanation/a-solution-holds-alternatives-of-one-job.md), [`docs/explanation/admitting-a-technology.md`](../../../../../docs/explanation/admitting-a-technology.md), [`docs/explanation/adopting-solutions-from-a-library.md`](../../../../../docs/explanation/adopting-solutions-from-a-library.md) and 186 more
 
 ### Top implementations of Application steps
@@ -28,17 +28,6 @@ Part of [ESOI User Interface](../README.md)
 
 **How it is scored:** **[Steps followed](SPECS.md#metric-for-application-steps)**. Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
-
-## [Steps followed](README.md) (`measure-steps-followed`)
-
-**Purpose:** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
-
-**Approach:** Have each person apply the standard through its order of steps with one change made partway, and count the steps completed without asking what comes next and without omitting one silently, scoring an incorrect application as zero.
-
-**Application question:** Which order of steps is followed, and which change is made partway?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
 
 ## Implementations
 

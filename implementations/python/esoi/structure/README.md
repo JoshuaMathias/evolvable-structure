@@ -158,18 +158,7 @@ flowchart LR
 - **Metric:** **[Structure return for cost](structure_budget/SPECS.md#metric-for-structure-weighing):** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Structure return for cost](structure_budget/README.md):** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
-
-### [Structure return for cost](structure_budget/README.md) (`measure-structure-cost-against-catches`)
-
-**Purpose:** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
-
-**Approach:** Set the owner's estimate of what prevented mistakes would have cost and what opened opportunities are worth against what the structure added to the changes made over the same period, in one unit of resources.
-
-**Application question:** Which period and which changes are counted, and in which unit of resources are the return and the cost stated?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
+    - **[Structure return for cost](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches):** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 
 ### [Structure check](structure_check/README.md) (`structure-check`)
 
@@ -215,10 +204,11 @@ flowchart LR
       - **Parameters:** Cases: structures of known quality, sound and faulty, from samples read statically, from history and from experts' reading. Pass rule: a structure passes when the scorer judges it as its known quality; a scorer's result is the share passed, combined with its cost and time by the weights fixed before any scorer was run (rightness 0.7, cost 0.15, time 0.15). Ensures: Ensures a measure of how well a structure divides its work agrees with what is known of structures, sound and faulty, and cannot be raised by improving one quality at the expense of another. Limits: The sample structures show that a scorer sees each known kind of fault, not how often real structures have it. Reading a structure cannot show behavior that was removed; only running what depends on it can. The samples hold faults of form, so a division that is well formed and wrong for its subject is first met in the restructurings their owners judged.
     - **[Labelled-answer check](../optimization/measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
       - **Parameters:** The structures and the known quality of each, labelled before any scorer is run, with each restructuring from history labelled by its owner's judgement; a scorer that learns is scored only on structures it did not learn from.
-- **Metric:** **[Metric fit](../understanding/solution_consideration/SPECS.md#metric-for-solution-consideration-fit):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+- **Metric:** **[Measure rating](../understanding/solution_consideration/SPECS.md#metric-for-solution-consideration-fit):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Metric fit](../understanding/solution_consideration/README.md):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+    - **[Measure rating](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: the metric of a solution whose implementations may call an AI, one at a time (the metrics named under Measures metric ids). Role: what its solution needs. Rater: the intent owner. Scale: the metric-fit scale (the measure-rating arm metric-fit), one question of validity, a level from 0 to 1. Was the solution Metric fit (measure-solution-consideration-fit), now only these parameters. Purpose: Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it. Approach: Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1. Measures of success: The share of the listed metrics rated by their intent owner, and the agreement of a second rater with the owner on the level given to a sample of them. Limitations: It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
 
 ### [Fact derivation](intent_registry/specify_from_code/README.md) (`specify-from-code`)
 
@@ -265,7 +255,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Purpose map](ownership_map/README.md)** (solution with implementations): Give every part of what is built a known purpose.
 - **[Guidance distribution](skill_distribution/README.md)** (solution with implementations): Deliver an author's current guidance, whole and safe, to all who would apply it.
 - **[Structure weighing](structure_budget/README.md)** (solution with implementations): Keep a structure worth more than it costs those who contribute to it.
-- **[Structure return for cost](structure_budget/README.md)** (solution with implementations): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 - **[Structure check](structure_check/README.md)** (solution with implementations): Keep a structure true to its own rules as it changes.
 - **[Division quality](structure_quality/README.md)** (solution with implementations): Show those who shape a structure how well it divides its work, and where to improve it next.
 

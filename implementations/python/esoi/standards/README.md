@@ -8,7 +8,18 @@ This sub-intent is an implementation of the solution `design-framework` of its p
 
 ## How the solutions fit together
 
-The framework is sufficient for AI to embody its philosophy when the philosophy is interpreted into how judgements are made, and each decision is judged that way and traced to what it rests on. Interpret philosophy turns the author's philosophy and assumptions, held here in the author's words, into an interpretive framework. Apply philosophy judges each decision by an interpretive framework and names the assumptions the judgement rests on, so a caller can keep the judgement as its own derived assumption. Framework guidance teaches anyone to carry out the author's instructions without the author.
+The framework is sufficient for AI to embody its philosophy when the philosophy is interpreted into how judgements are made, and each decision is judged that way and traced to what it rests on. Interpret philosophy turns the author's philosophy and assumptions, held here in the author's words, into an interpretive framework. Apply philosophy judges each decision by an interpretive framework and names the assumptions the judgement rests on, so a caller can keep the judgement as its own derived assumption. Instruct as the author holds the root instruction in the author's words only. Framework guidance takes that root instruction from Instruct as the author, and teaches anyone to carry out the author's instructions without the author.
+
+## Diagram
+
+Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.
+
+```mermaid
+flowchart LR
+    s0["Instruct as the author<br/>(instruct-as-author)"]
+    s1["Framework guidance<br/>(the-standard)"]
+    s0 -->|"instruction (SKILL.md)"| s1
+```
 
 ## Problems and ideals
 
@@ -33,7 +44,22 @@ The framework is sufficient for AI to embody its philosophy when the philosophy 
 - **Metric:** **[Intent fidelity](apply_philosophy/SPECS.md#metric-for-apply-philosophy):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
-    - **[Intent fidelity](../README.md):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+    - **[Intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+
+### [Instruct as the author](instruct_as_author/README.md) (`instruct-as-author`)
+
+**Purpose:** Give everyone who applies the framework the author's own direction, which no other instruction overrides.
+
+**Approach:** Write the root instruction in the author's words only, and derive all other instruction from it.
+
+**Application question:** What has the author said that everyone applying the framework should follow?
+
+- **Entry call:** No entry declared
+- **Selected implementation:** **[The Author's SKILL.md](instruct_as_author/SPECS.md#instruct-as-authorauthors-skill-file):** One file, SKILL.md of the author's skill folder, written by the author alone and superseding every AI-written instruction. Every other instruction file (principle files, guides, the public copy in this library, copies in projects) is written or improved by AI from it, and AI proposes changes to SKILL.md as exact wording for the author to accept.
+- **Metric:** **[Intent fidelity](instruct_as_author/SPECS.md#metric-for-instruct-as-the-author):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+  - **Formula:** [(measure-intent-fidelity, 1)]
+  - **Measured by:**
+    - **[Intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 ### [Interpret philosophy](interpret_philosophy/README.md) (`interpret-philosophy`)
 
@@ -50,7 +76,7 @@ The framework is sufficient for AI to embody its philosophy when the philosophy 
 - **Metric:** **[Intent fidelity](interpret_philosophy/SPECS.md#metric-for-interpret-philosophy):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
-    - **[Intent fidelity](../README.md):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+    - **[Intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 ### [Framework guidance](the_standard/README.md) (`the-standard`)
 
@@ -63,43 +89,34 @@ The framework is sufficient for AI to embody its philosophy when the philosophy 
 **Out of scope:** What ESOI says; its author decides that, and this solution is how it is conveyed. It's also not verification that an application is correct, only the understanding needed to make one.
 
 - **Entry call:** `esoi.run("the-standard", '.')`
-- **Selected implementation:** **[Documentation by reader need](the_standard/SPECS.md#the-standarddocumentation-folder):** Guidance is many short pages of four kinds, by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up. The reference holds the definitions, the principles and the specification template of each type of specification, generated from the author's words whenever they change. A newcomer begins from a small worked example written into their own project, and the how-to guides follow the author's steps. **Uses:** [Application steps](../ui/the_steps/README.md), [Guidance distribution](../structure/skill_distribution/README.md).
+- **Selected implementation:** **[Documentation by reader need](the_standard/SPECS.md#the-standarddocumentation-folder):** Guidance is many short pages of four kinds, by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up. The reference holds the definitions, the principles and the specification template of each type of specification, generated from the author's words whenever they change. A newcomer begins from a small worked example written into their own project, and the how-to guides follow the author's steps. **Uses:** [Application steps](../ui/the_steps/README.md), [Guidance distribution](../structure/skill_distribution/README.md), [Instruct as the author](instruct_as_author/README.md).
 - **Metric:** **[Application effort](../SPECS.md#metric-for-apply-the-framework):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Application effort](../README.md):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-- **Metric:** **[Guidance sufficiency](the_standard/SPECS.md#metric-for-framework-guidance):** Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
+    - **[Application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+- **Metric:** **[Intent fidelity](the_standard/SPECS.md#metric-for-framework-guidance):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Guidance sufficiency](the_standard/README.md):** Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
-
-### [Guidance sufficiency](the_standard/README.md) (`measure-docs-and-templates`)
-
-**Purpose:** Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
-
-**Approach:** Have a newcomer apply the standard from its guidance alone, rate how closely the application matches how its author would apply it, and divide the rating by the attention spent, counting each question asked as attention.
-
-**Application question:** What does the newcomer set out to apply, and from which guidance alone?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
+    - **[Intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+      - **Parameters:** Owner: the author of ESOI. Specification: the guidance alone, which is what a newcomer reads to begin. Decisions: each newcomer's application of ESOI to an intent, rated by the author on how closely it matches how the author would apply it, divided by the attention spent, each question asked counting as attention. Baseline: newcomers given the best available baseline guidance. Was the solution Guidance sufficiency (measure-docs-and-templates), now only these parameters. Purpose: Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible. Approach: Have a newcomer apply the standard from its guidance alone, rate how closely the application matches how its author would apply it, and divide the rating by the attention spent, counting each question asked as attention. Measures of success: The average rating divided by attention over newcomers, above that of newcomers given the best available baseline guidance, and a second rater giving the same rating on a sample of applications. Limitations: A simulated newcomer misreads and asks differently from a person. Each rating is the judgement of ESOI's author or of a delegate, so the metric inherits what they notice. Whether an application goes on to benefit its intent is not seen.
 
 ## One level below
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
 - **[Apply philosophy](apply_philosophy/README.md)** (solution with implementations): Give every decision in the framework a judgement traced to its philosophy.
+- **[Instruct as the author](instruct_as_author/README.md)** (solution with implementations): Give everyone who applies the framework the author's own direction, which no other instruction overrides.
 - **[Interpret philosophy](interpret_philosophy/README.md)** (solution with implementations): Let anyone judge as a philosophy would, without its holder.
 - **[Framework guidance](the_standard/README.md)** (solution with implementations): Enable anyone to apply ESOI without its author.
-- **[Guidance sufficiency](the_standard/README.md)** (solution with implementations): Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
 
 ## Where to go next
 
 - Parent intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../../esoi/README.md)
 - Repository: [top README](../../../../README.md)
-- Specifications beside the code: [implementations/python/esoi/standards/apply_philosophy](apply_philosophy/README.md), [implementations/python/esoi/standards/interpret_philosophy](interpret_philosophy/README.md), [implementations/python/esoi/standards/the_standard](the_standard/README.md)
+- Specifications beside the code: [implementations/python/esoi/standards/apply_philosophy](apply_philosophy/README.md), [implementations/python/esoi/standards/instruct_as_author](instruct_as_author/README.md), [implementations/python/esoi/standards/interpret_philosophy](interpret_philosophy/README.md), [implementations/python/esoi/standards/the_standard](the_standard/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
+- Diagram page: [diagram.md](diagram.md)
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

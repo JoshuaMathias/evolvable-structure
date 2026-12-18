@@ -60,7 +60,7 @@
 **Selected:** [defined-levels-and-rating-quality](#rating-scalesdefined-levels-and-rating-quality) (rating_scale.py form check and rating-quality)
 
 **Parent problem ids:**
-- [prob-metric-measures-a-stand-in](../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-metric-measures-a-stand-in](../../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 **Authoritative metric id:** [metric-rating-quality](#metric-for-rating-scales)
 

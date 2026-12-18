@@ -8,7 +8,7 @@
 
 ### prob-intent-lost-between-person-and-code
 
-<!-- esoi-base: name=cf17a5bc description=8050e7b1 who_has_it=3c219c11 significance=d4cdd5cc impediment=71f0fbf9 constraints=6e898858 workarounds=58c83013 solution_ids=261e9c32 ideal_ids=ade3d4a6 parent_problem_ids=db1e4c34 -->
+<!-- esoi-base: name=cf17a5bc description=8050e7b1 who_has_it=3c219c11 significance=d4cdd5cc impediment=71f0fbf9 constraints=6e898858 workarounds=58c83013 solution_ids=0cb56e48 ideal_ids=ade3d4a6 parent_problem_ids=db1e4c34 -->
 
 **Name:** Intent lost in translation
 
@@ -31,6 +31,7 @@
 - [apply-philosophy](standards/apply_philosophy/SPECS.md#apply-philosophy) (Apply philosophy)
 - [design-framework](#design-framework) (Design the framework)
 - [interpret-philosophy](standards/interpret_philosophy/SPECS.md#interpret-philosophy) (Interpret philosophy)
+- [instruct-as-author](standards/instruct_as_author/SPECS.md#instruct-as-author) (Instruct as the author)
 
 **Ideal ids:**
 - [ideal-explicit-intent](#ideal-explicit-intent) (Understood intent)
@@ -196,7 +197,7 @@
 
 ### prob-duplicate-solution
 
-<!-- esoi-base: name=6578cc69 description=21ec6121 who_has_it=25d4e86e significance=79d18b0b impediment=557fce2a constraints=59aae44f workarounds=3ef0b058 solution_ids=1648d2b3 ideal_ids=fd2221b5 parent_problem_ids=db1e4c34 -->
+<!-- esoi-base: name=6578cc69 description=21ec6121 who_has_it=25d4e86e significance=79d18b0b impediment=557fce2a constraints=59aae44f workarounds=3ef0b058 solution_ids=588a6240 ideal_ids=fd2221b5 parent_problem_ids=db1e4c34 -->
 
 **Name:** Duplicate solution
 
@@ -217,6 +218,7 @@
 - [spec-search](understanding/spec_search/SPECS.md#spec-search) (Specification search)
 - [library-adoption](structure/library_adoption/SPECS.md#library-adoption) (Solution adoption)
 - [local-application-index](understanding/local_application_index/SPECS.md#local-application-index) (Intent orientation)
+- [solution-placement](understanding/solution_placement/SPECS.md#solution-placement) (Place a new solution)
 
 **Ideal ids:**
 - [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
@@ -328,7 +330,7 @@
 
 ### ideal-explicit-intent
 
-<!-- esoi-base: name=3fc939ee principle=b459fcfe state_description=b7b33e05 hints_of_measurement=03b1a4da problem_ids=d0d500e3 solution_ids=63a5d734 parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=3fc939ee principle=b459fcfe state_description=b7b33e05 hints_of_measurement=03b1a4da problem_ids=d0d500e3 solution_ids=5e0aa72f parent_ideal_ids=82e33341 -->
 
 **Name:** Understood intent
 
@@ -351,6 +353,7 @@
 - [apply-philosophy](standards/apply_philosophy/SPECS.md#apply-philosophy) (Apply philosophy)
 - [design-framework](#design-framework) (Design the framework)
 - [interpret-philosophy](standards/interpret_philosophy/SPECS.md#interpret-philosophy) (Interpret philosophy)
+- [instruct-as-author](standards/instruct_as_author/SPECS.md#instruct-as-author) (Instruct as the author)
 
 **Parent ideal ids:**
 - [ideal-adoptable-structure](#ideal-adoptable-structure) (Rooted intention)
@@ -478,7 +481,7 @@
 
 ### ideal-declared-once
 
-<!-- esoi-base: name=f64f3fee principle=d837177e state_description=af97a5c1 hints_of_measurement=e82b93d9 problem_ids=d062f01e solution_ids=cd180dd7 parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=f64f3fee principle=d837177e state_description=af97a5c1 hints_of_measurement=e82b93d9 problem_ids=d062f01e solution_ids=8d4ee1fa parent_ideal_ids=82e33341 -->
 
 **Name:** Leveraged structure
 
@@ -502,6 +505,7 @@
 - [solution-consideration](understanding/solution_consideration/SPECS.md#solution-consideration) (Solution consideration)
 - [ensure-structure](#ensure-structure) (Ensure structure)
 - [reuse-outputs](runtime/reuse_outputs/SPECS.md#reuse-outputs) (Reuse unchanged outputs)
+- [solution-placement](understanding/solution_placement/SPECS.md#solution-placement) (Place a new solution)
 
 **Parent ideal ids:**
 - [ideal-adoptable-structure](#ideal-adoptable-structure) (Rooted intention)
@@ -928,186 +932,6 @@
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Effects, Usage notes, Application question, Parent problem ids, Parent ideal ids, Governs metric ids.
 
-### measure-adoption-effort
-
-<!-- esoi-base: name=1877c210 approach=a56a49fe purpose=35274c02 description=70252993 measures_of_success=10dcf55e milestones=825e6084 limitations=abb2246e application_question=61ce8017 milestones_sentence=9ff87b1e -->
-
-> No implementation is selected yet.
-
-**Name:** Application effort
-
-**Approach:** Follow each owner from first stating an intent until the structure holds and one later change is carried through, count the time and attention spent, and divide it by what the same intent costs with the best available baseline.
-
-**Purpose:** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-
-**Description:** An intent owner's own time and attention is the scarce resource that adopting a structure spends, so a structure justifies itself only when it costs less of it than the alternative. Each owner is followed from first stating an intent until ESOI is its root structure and one later change has been carried through, and what they spend is set against what the same owner spends to bring the same intent to the same state with the best available baseline, so the number shows a saving and not only a spend.
-
-**Measures of success:** The share of owners whose effort is below the baseline's, the agreement of a second counter with the first on the effort of the same recorded owner, and the agreement of estimated effort with observed effort where an owner was observed.
-
-**Milestones:**
-- form-checked
-  - **Sentence:** The four statements that make ESOI an intent's root structure, and what counts as time and attention, are written so that two counters give the same effort for one recorded owner.
-- one-owner-followed
-  - **Sentence:** One owner is followed from stating an intent until the four statements hold and one later change is carried through, and the effort is divided by the baseline's for the same intent.
-- thirty-owners-followed
-  - **Sentence:** Thirty owners are followed in the same way and the average ratio is below 1.
-- people-confirm
-  - **Sentence:** Seven people who own real intents say, from the kept record, that the effort counted is the effort they spent.
-- study-completed
-  - **Sentence:** A study of thirty real owners finds the ratio below 1, and each owner whose effort the metric misjudged has improved how effort is counted.
-
-**Limitations:** It follows one later change, so what an intent gains or loses over many changes is not seen. Each of the four statements is judged as holding or not, so an intent that barely satisfies one counts the same as an intent that satisfies it well. A simulated owner meets different obstacles than a person. Time and attention are estimates wherever they are not observed directly, and least certain where a person estimates an alternative they did not attempt.
-
-**Application question:** Which intent and which later change does the owner carry through, and which baseline framework do you divide by?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
-
-### measure-intent-fidelity
-
-<!-- esoi-base: name=370e8a11 approach=b33a6cf1 purpose=0f62621b description=bbb6f514 measures_of_success=4332ebfb milestones=9164d55b limitations=e06d34a4 application_question=ac405d0f milestones_sentence=5ef3f74a -->
-
-> No implementation is selected yet.
-
-**Name:** Intent fidelity
-
-**Approach:** Have delegates decide from the intent specification alone, have the owner judge each decision against what they would have decided, and divide the match rate by the attention both spent reaching understanding.
-
-**Purpose:** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
-
-**Description:** Delegation works only when those who carry out an intent decide as its owner would, and an owner cannot watch every decision. Fidelity is therefore judged on the decisions delegates make from the intent specification alone, and the owner's match rate is divided by the attention both spent reaching understanding, so a specification that matches only by taking a great deal of the owner's time does not look as good as one that matches by itself.
-
-**Measures of success:** The average match of delegates' decisions with the owner's, divided by attention, above that of delegates given the best available baseline description, and a second judge agreeing with the owner on a sample of matches.
-
-**Milestones:**
-- form-checked
-  - **Sentence:** What counts as a matching decision and as attention spent is written so that two judges give the same match for one recorded decision.
-- one-delegate-followed
-  - **Sentence:** One delegate decides from the specification alone, the owner judges each decision, and the match rate is divided by attention.
-- thirty-delegates-followed
-  - **Sentence:** Thirty delegates do the same and the average is above that of the best available baseline.
-- people-confirm
-  - **Sentence:** Seven owners say, from the kept record, that the matches judged are the matches they would give.
-- study-completed
-  - **Sentence:** A study of thirty real intents finds the average above the baseline's, and each mismatch the owner found that the metric missed has improved how matches are judged.
-
-**Limitations:** Fidelity is seen only in the decisions sampled, so a misunderstanding that would show in another situation is not seen. Dividing by attention can reward a specification too thin to cover what was not sampled. A simulated owner or delegate understands differently from a person. The owner judges each match, so the metric inherits what the owner notices.
-
-**Application question:** Which decisions do delegates make, and what does the owner count as the same decision?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
-
-### measure-evolvability
-
-<!-- esoi-base: name=f0a9cac1 approach=060f0456 purpose=6740f3b1 description=6e6c4b38 measures_of_success=02ce7686 milestones=4593d596 limitations=25236b94 application_question=ac8ec5f7 milestones_sentence=71f8afbd -->
-
-> No implementation is selected yet.
-
-**Name:** Evolvability
-
-**Approach:** Carry each change of an intent through its structure, estimate the share of earlier benefit that remains, and divide it by the human input the change required.
-
-**Purpose:** Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
-
-**Description:** A structure earns its keep when what it held survives change, and most of what change costs is the human input it takes. Each change of an intent is carried through its structure, the share of earlier benefit that remains is estimated, and it is divided by the human input the change required, so a structure that survives change only by being rebuilt by hand does not look as good as one that carries it.
-
-**Measures of success:** The average of benefit retained per unit of human input over the changes, and a second estimator agreeing with the first on the benefit retained in a sample of changes.
-
-**Milestones:**
-- form-checked
-  - **Sentence:** What counts as benefit and as human input is written so that two estimators give the same figures for one recorded change.
-- one-change-followed
-  - **Sentence:** One change of one intent is carried through its structure, with the benefit retained estimated and the human input counted.
-- thirty-changes-followed
-  - **Sentence:** Thirty changes are carried through and the average is above that of the best available baseline structure.
-- people-confirm
-  - **Sentence:** Seven owners say, from the kept record, that the benefit retained is the benefit they kept.
-- study-completed
-  - **Sentence:** A study of thirty real changes finds the average above the baseline's, and each change whose benefit the metric misjudged has improved how benefit is estimated.
-
-**Limitations:** A change that was simulated or chosen for evaluation may be easier or harder than those an intent truly meets. Benefit retained is an estimate, so the metric inherits the judgement of whoever estimates it. A change that should have happened and did not is not seen.
-
-**Application question:** Which change of the intent is carried through, and what is the benefit its owner counts as retained?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
-
-### measure-intent-owner-value-efficiency
-
-<!-- esoi-base: name=69ceda95 approach=184a8a1f purpose=61c380c0 description=8924b3ce measures_of_success=f6a93cac milestones=825e6084 limitations=9d2e39f1 application_question=7fb774a0 milestones_sentence=0f6e5390 -->
-
-> No implementation is selected yet.
-
-**Name [human]:** Intent owner value efficiency
-
-**Approach:** Divide the normalized increase in an intent's fulfilment by the normalized resources its owner spent, and average over owners, each owner over their intents.
-
-**Purpose [human]:** Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
-
-**Description:** An owner's resources are finite, so what matters is how much of an intent is fulfilled for each unit they spend, not how much they spend or how much is fulfilled alone. The owner's contributions are followed through the structure and the normalized increase in fulfilment is divided by the normalized resources spent, so a structure that raises fulfilment only by taking more of the owner does not look better than one that raises it for less.
-
-**Measures of success:** The average increase in fulfilment per unit of resources over owners, above the same owners' with the best available baseline, and a second estimator agreeing with the first on the increase in a sample of intents.
-
-**Milestones:**
-- form-checked
-  - **Sentence:** What counts as fulfilment and as resources is written so that two estimators give the same figures for one recorded owner.
-- one-owner-followed
-  - **Sentence:** One owner's contributions to one intent are followed, with the increase in fulfilment estimated and the resources counted.
-- thirty-owners-followed
-  - **Sentence:** Thirty owners are followed in the same way and the average is above that of the best available baseline.
-- people-confirm
-  - **Sentence:** Seven people who own real intents say that the increase and the resources counted match what they experienced.
-- study-completed
-  - **Sentence:** A study of thirty real owners finds the average above the baseline's, and each owner whose value the metric misjudged has improved how value is estimated.
-
-**Limitations [human]:** Value and contribution are estimates, so the metric inherits the judgement of whoever estimates them. A simulated owner contributes differently from a person. Value that arrives after the measured period is not seen.
-
-**Application question:** Which resources does the owner spend, and what is the fulfilment of the intent at the start and the end?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
-
-### measure-contribution-reach
-
-<!-- esoi-base: name=8efa3162 approach=4bad4bf4 purpose=1c8f657b description=594bc0c3 measures_of_success=bf7ded07 milestones=49f6dfe0 limitations=ad6743a4 application_question=af3aa197 milestones_sentence=95e47b23 -->
-
-> No implementation is selected yet.
-
-**Name:** Contribution reach
-
-**Approach:** Follow each improvement of a solution to every known dependent, and count the dependents that benefit without changing against those that fail because of it.
-
-**Purpose:** Ensures an improvement to a solution benefits all who depend on it, without them changing.
-
-**Description:** An improvement that reaches only some of those who depend on a solution leaves the rest behind, and one that breaks a dependent costs more than it gives. Each improvement is followed to every known dependent, and the dependents that benefit without changing are set against those that fail, so an improvement is valued by whom it reaches and not by who made it.
-
-**Measures of success:** The share of known dependents that benefit minus the share that fail, averaged over improvements, and the share of dependents found by an independent inspection that the count also found.
-
-**Milestones:**
-- form-checked
-  - **Sentence:** What counts as a dependent that benefits, and as one that fails, is written so that two counters give the same counts for one recorded improvement.
-- one-improvement-followed
-  - **Sentence:** One improvement is followed to every known dependent of its solution, with those that benefit and those that fail counted.
-- thirty-improvements-followed
-  - **Sentence:** Thirty improvements are followed in the same way and the average is above that of the best available baseline.
-- people-confirm
-  - **Sentence:** Seven owners of real systems say, from the kept record, that the dependents counted are the ones they have.
-- study-completed
-  - **Sentence:** A study of thirty real improvements finds the average above the baseline's, and each dependent that was missed has improved how dependents are found.
-
-**Limitations:** It counts whom an improvement reaches, not how much each gains. A dependent the improvement could not have helped counts as not reached, which understates reach. A dependent that is not known cannot be counted. A simulated system has fewer and simpler dependents than one in real operation.
-
-**Application question:** Which improvement is followed, and how are the dependents of the solution found?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
-
 ## Implementations
 
 ### apply-framework:documents-only
@@ -1148,7 +972,7 @@
 
 > **Measured by:**
 >
-> - **Application effort** ([measure-adoption-effort](#measure-adoption-effort)): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+> - **Application effort** ([measure-adoption-effort](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort)): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
 **Purpose:** The time and attention an intent owner spends from first stating an intent until ESOI is its root structure and one later change of the intent is carried through, divided by what the same owner spends to bring the same intent to the same state and through the same change with the best available baseline framework, averaged over all intent owners evaluated (below 1 is better). ESOI is the root structure of an intent when four statements hold: The intent is specified so that others can begin to carry it out. Everything built toward it falls under one of its solutions. Each solution has an authoritative metric and a selected implementation. Those who depend on a solution use that selection.
 
@@ -1188,7 +1012,7 @@
 - [the-standard](standards/the_standard/SPECS.md#the-standard) (Framework guidance)
 
 **Measuring solution ids:**
-- [measure-adoption-effort](#measure-adoption-effort) (Application effort)
+- [measure-adoption-effort](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort) (Application effort)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
@@ -1206,7 +1030,7 @@
 
 > **Measured by:**
 >
-> - **Intent fidelity** ([measure-intent-fidelity](#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+> - **Intent fidelity** ([measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 **Purpose:** The average rate at which delegates' decisions match the intent owner's, divided by the normalized attention the owner and delegates spent to reach understanding, over all intents evaluated.
 
@@ -1242,7 +1066,7 @@
 - [communicate-intent](#communicate-intent) (Communicate intent)
 
 **Measuring solution ids:**
-- [measure-intent-fidelity](#measure-intent-fidelity) (Intent fidelity)
+- [measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Intent fidelity)
 
 **Parent metric ids:**
 - [metric-adoption-effort](#metric-for-apply-the-framework)
@@ -1263,7 +1087,7 @@
 
 > **Measured by:**
 >
-> - **Evolvability** ([measure-evolvability](#measure-evolvability)): Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+> - **Evolvability** ([measure-evolvability](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-evolvability)): Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
 
 **Purpose:** The average share of prior benefit retained through a change of intent, divided by the normalized human input the change required, over all changes evaluated.
 
@@ -1299,7 +1123,7 @@
 - [ensure-structure](#ensure-structure) (Ensure structure)
 
 **Measuring solution ids:**
-- [measure-evolvability](#measure-evolvability) (Evolvability)
+- [measure-evolvability](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-evolvability) (Evolvability)
 
 **Parent metric ids:**
 - [metric-adoption-effort](#metric-for-apply-the-framework)
@@ -1320,7 +1144,7 @@
 
 > **Measured by:**
 >
-> - **Intent owner value efficiency** ([measure-intent-owner-value-efficiency](#measure-intent-owner-value-efficiency)): Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
+> - **Intent owner value efficiency** ([measure-intent-owner-value-efficiency](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency)): Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 
 **Purpose [human]:** The average normalized increase in intent fulfilment divided by the normalized resources spent by the intent owner, over all intent owners evaluated (each intent owner represented as average of multiple intents where applicable).
 
@@ -1359,7 +1183,7 @@
 - [optimize-intent](#optimize-intent) (Optimize intent)
 
 **Measuring solution ids:**
-- [measure-intent-owner-value-efficiency](#measure-intent-owner-value-efficiency) (Intent owner value efficiency)
+- [measure-intent-owner-value-efficiency](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency) (Intent owner value efficiency)
 
 **Parent metric ids:**
 - [metric-adoption-effort](#metric-for-apply-the-framework)
@@ -1380,7 +1204,7 @@
 
 > **Measured by:**
 >
-> - **Contribution reach** ([measure-contribution-reach](#measure-contribution-reach)): Ensures an improvement to a solution benefits all who depend on it, without them changing.
+> - **Contribution reach** ([measure-contribution-reach](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-contribution-reach)): Ensures an improvement to a solution benefits all who depend on it, without them changing.
 
 **Purpose:** The share of a solution's known dependents that benefit from an improvement to it without changing themselves, minus the share that fail because of it, averaged over all improvements evaluated.
 
@@ -1416,7 +1240,7 @@
 - [operate-esoi](#operate-esoi) (Operate ESOI)
 
 **Measuring solution ids:**
-- [measure-contribution-reach](#measure-contribution-reach) (Contribution reach)
+- [measure-contribution-reach](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-contribution-reach) (Contribution reach)
 
 **Parent metric ids:**
 - [metric-adoption-effort](#metric-for-apply-the-framework)
@@ -1480,7 +1304,7 @@
 
 > **Measured by:**
 >
-> - **Intent fidelity** ([measure-intent-fidelity](#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+> - **Intent fidelity** ([measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 **Cascading conditionals:**
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -1506,11 +1330,11 @@
 - [design-framework](#design-framework) (Design the framework)
 
 **Measuring solution ids:**
-- [measure-intent-fidelity](#measure-intent-fidelity) (Intent fidelity)
+- [measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Intent fidelity)
 
 **Parameters:**
 
-- **Intent fidelity** ([measure-intent-fidelity](#measure-intent-fidelity))
+- **Intent fidelity** ([measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity))
   - **Question:** Which decisions do delegates make, and what does the owner count as the same decision?
   - **Answer:** Owner: the author. Specification: the root instruction, SKILL.md. Decisions: the decisions AI makes at moments and contexts where ESOI is applied, each rated by the author against what they would have decided.
 

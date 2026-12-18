@@ -19,7 +19,7 @@ Part of [Cascading comparison](../README.md)
 - **Metric:** **[Measurement quality](SPECS.md#metric-for-parent-confirmation):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Measurement quality](../../metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 - Implemented by: [`implementations/python/esoi/optimization/leaderboard/lead_requirement.py`](../lead_requirement.py), [`implementations/python/esoi/optimization/leaderboard/parent_confirmation/interface.py`](interface.py), [`implementations/python/esoi/optimization/leaderboard/parent_confirmation/peer_floor.py`](peer_floor.py)
 
 ### Top implementations of Parent confirmation

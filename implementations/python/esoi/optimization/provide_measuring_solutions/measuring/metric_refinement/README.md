@@ -1,12 +1,12 @@
-# metric_refinement
-
-Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > metric_refinement
-
-Part of [Pragmatic Optimization](../README.md)
-
-## [Metric refinement](README.md) (`metric-refinement`)
+# Metric refinement
 
 **Purpose:** Refine each metric toward what its intent owner values.
+
+Breadcrumb: [Top](../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../README.md) > [Measuring Solutions](../README.md) > Metric refinement
+
+Part of [Measuring Solutions](../README.md)
+
+## [Metric refinement](README.md) (`metric-refinement`)
 
 **Approach:** Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ.
 
@@ -15,29 +15,19 @@ Part of [Pragmatic Optimization](../README.md)
 **Out of scope:** What the intent owner should value; this solution represents their judgement and does not form it. It's also not a metric of a metric without end: the owner's own rating is where it stops.
 
 - **Entry call:** `esoi.record_tier_one`
-- **Selected implementation:** **[Fit rated by the intent owner](SPECS.md#metric-refinementowner-rated-fit):** The intent owner, or an AI acting as them whom a person can override, rates each metric on a scale whose every value is defined: how fully it covers the solution's purpose, how well it resists being satisfied without serving that purpose, and how representative its cases are. Where a solution has alternative metrics, the ratings say which is used. The ratings are held by a metric of the metric, which names the metrics it rates, and rating stops there: that metric has no metric of its own. **Uses:** [Cascading comparison](../leaderboard/README.md).
-- **Metric:** **[Owner representation](SPECS.md#metric-for-metric-refinement):** Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
+- **Selected implementation:** **[Fit rated by the intent owner](SPECS.md#metric-refinementowner-rated-fit):** The intent owner, or an AI acting as them whom a person can override, rates each metric on a scale whose every value is defined: how fully it covers the solution's purpose, how well it resists being satisfied without serving that purpose, and how representative its cases are. Where a solution has alternative metrics, the ratings say which is used. The ratings are held by a metric of the metric, which names the metrics it rates, and rating stops there: that metric has no metric of its own. **Uses:** [Cascading comparison](../../../leaderboard/README.md).
+- **Metric:** **[Pairwise preference](SPECS.md#metric-for-metric-refinement):** Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Owner representation](README.md):** Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
+    - **[Pairwise preference](../../../measurement_harness/pairwise_preference/README.md):** Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
+      - **Parameters:** Criterion: which implementation the intent owner values more. Cases: pairs of implementations of one solution. Reader: the intent owner, judging each pair directly. Repeat sample: pairs the owner judges again, to count their agreement with themselves. The share of pairs the metric orders as the owner did is the result. Was the solution Owner representation (measure-owner-representation), now only these parameters. Purpose: Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values. Approach: Have the intent owner judge pairs of implementations directly, and count the pairs the metric orders as the owner did. Measures of success: The share of pairs the metric orders as the owner does, over all pairs judged, and the agreement of the owner with themselves when they judge the same pair again. Limitations: The owner's direct judgement is limited by what they can observe of an implementation, so a metric can be right where the owner is mistaken. Direct judgement costs the owner's attention, so only a sample of pairs is ever judged. A value the owner holds goes unseen where no two compared implementations differ in it.
 
 ### Top implementations of Metric refinement
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Owner representation](SPECS.md#metric-for-metric-refinement)**. Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
+**How it is scored:** **[Pairwise preference](SPECS.md#metric-for-metric-refinement)**. Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
-
-## [Owner representation](README.md) (`measure-owner-representation`)
-
-**Purpose:** Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
-
-**Approach:** Have the intent owner judge pairs of implementations directly, and count the pairs the metric orders as the owner did.
-
-**Application question:** Which pairs of implementations does the owner judge, and by what do they judge them?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
 
 ## One level below
 
@@ -57,28 +47,28 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Fit rated by the intent owner](SPECS.md#metric-refinementowner-rated-fit)** | `metric-refinement:owner-rated-fit` | The intent owner, or an AI acting as them whom a person can override, rates each metric on a scale whose every value is defined: how fully it covers the solution's purpose, how well it resists being satisfied without serving that purpose, and how representative its cases are. Where a solution has alternative metrics, the ratings say which is used. The ratings are held by a metric of the metric, which names the metrics it rates, and rating stops there: that metric has no metric of its own. | no code yet | selected | [Cascading comparison](../leaderboard/README.md) |
+| **[Fit rated by the intent owner](SPECS.md#metric-refinementowner-rated-fit)** | `metric-refinement:owner-rated-fit` | The intent owner, or an AI acting as them whom a person can override, rates each metric on a scale whose every value is defined: how fully it covers the solution's purpose, how well it resists being satisfied without serving that purpose, and how representative its cases are. Where a solution has alternative metrics, the ratings say which is used. The ratings are held by a metric of the metric, which names the metrics it rates, and rating stops there: that metric has no metric of its own. | no code yet | selected | [Cascading comparison](../../../leaderboard/README.md) |
 | **[Metrics as solutions in a hierarchy of their own](SPECS.md#metric-refinementmetric-hierarchy)** | `metric-refinement:metric-hierarchy` | Each metric is a solution in an intent hierarchy of metrics, separate from the intent of the solution it serves. Its implementations are alternative forms of the metric, such as other weights, other cases or another way of judging, and they are compared by the metric's own metric: how often each orders implementations as the intent owner does when judging them directly. The best form is selected automatically, and one metric serves many solutions through its parameters. The intent owner's rating remains the first tier of each metric's own metric, which is where the hierarchy ends. | no code yet |  | none |
 
 ## Metrics
 
-- **[Owner representation](SPECS.md#metric-for-metric-refinement):** Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
+- **[Pairwise preference](SPECS.md#metric-for-metric-refinement):** Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
 
 ## Where to go next
 
-- Up: [implementations/python/esoi](../../README.md)
-- Intent: [Pragmatic Optimization](../README.md)
-- Down: [implementations/python/esoi/optimization/metric_refinement/measurement-quality/content_representation](measurement-quality/content_representation/README.md)
-- Down: [implementations/python/esoi/optimization/metric_refinement/measurement-quality/contextual_knowledge](measurement-quality/contextual_knowledge/README.md)
-- Down: [implementations/python/esoi/optimization/metric_refinement/measurement-quality/epistemology](measurement-quality/epistemology/README.md)
-- Down: [implementations/python/esoi/optimization/metric_refinement/measurement-quality/measure_measurement_quality](measurement-quality/measure_measurement_quality/README.md)
-- Down: [implementations/python/esoi/optimization/metric_refinement/measurement-quality/measure_rating](measurement-quality/measure_rating/README.md)
-- Down: [implementations/python/esoi/optimization/metric_refinement/measurement-quality/measure_rating_quality](measurement-quality/measure_rating_quality/README.md)
-- Down: [implementations/python/esoi/optimization/metric_refinement/measurement-quality/measurement_philosophy](measurement-quality/measurement_philosophy/README.md)
-- Down: [implementations/python/esoi/optimization/metric_refinement/measurement-quality/metric_application](measurement-quality/metric_application/README.md)
-- Down: [implementations/python/esoi/optimization/metric_refinement/measurement-quality/rating_scales](measurement-quality/rating_scales/README.md)
-- Down: [implementations/python/esoi/optimization/metric_refinement/measurement-quality/second_reading](measurement-quality/second_reading/README.md)
-- Repository: [top README](../../../../../README.md)
+- Up: [implementations/python/esoi/optimization/provide_measuring_solutions](../../README.md)
+- Intent: [Measuring Solutions](../README.md)
+- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation](measurement-quality/content_representation/README.md)
+- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/contextual_knowledge](measurement-quality/contextual_knowledge/README.md)
+- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/epistemology](measurement-quality/epistemology/README.md)
+- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality](measurement-quality/measure_measurement_quality/README.md)
+- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating](measurement-quality/measure_rating/README.md)
+- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality](measurement-quality/measure_rating_quality/README.md)
+- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy](measurement-quality/measurement_philosophy/README.md)
+- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/metric_application](measurement-quality/metric_application/README.md)
+- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/rating_scales](measurement-quality/rating_scales/README.md)
+- Down: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/second_reading](measurement-quality/second_reading/README.md)
+- Repository: [top README](../../../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

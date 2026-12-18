@@ -1,6 +1,6 @@
 # Arms in second_reading
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [Measurement quality](../../metric_refinement/measurement-quality/README.md) > Arms in second_reading
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [Measuring Solutions](../../provide_measuring_solutions/measuring/README.md) > [Measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/README.md) > Arms in second_reading
 
 | Implementation | Handle | Code | Selected |
 |---|---|---|---|
@@ -8,7 +8,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](.
 
 ## Where to go next
 
-- Owning intent: [Measurement quality](../../metric_refinement/measurement-quality/second_reading/README.md)
+- Owning intent: [Measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/second_reading/README.md)
 - Repository: [top README](../../../../../../README.md)
 
 *Generated from the specifications of the intents that own these arms by `esoi readmes`. Edit those specifications, not this page.*

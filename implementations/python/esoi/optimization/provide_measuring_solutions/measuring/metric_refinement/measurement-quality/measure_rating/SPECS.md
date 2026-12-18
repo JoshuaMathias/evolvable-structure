@@ -64,7 +64,7 @@
 **Selected:** [measurement-quality-scale](#measure-ratingmeasurement-quality-scale) (measurement-quality scale)
 
 **Parent problem ids:**
-- [prob-metric-measures-a-stand-in](../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-metric-measures-a-stand-in](../../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 **Authoritative metric id:** [metric-measurement-quality](#metric-for-measure-rating)
 
@@ -94,7 +94,7 @@
 **Uses solution ids:**
 - [rating-scales](../rating_scales/SPECS.md#rating-scales) (Rating scales)
 - [second-reading](../second_reading/SPECS.md#second-reading) (Second reading)
-- [weighing-metric-parts](../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
+- [weighing-metric-parts](../../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

@@ -16,10 +16,11 @@ Part of [Pragmatic Understanding](../README.md)
 
 - **Entry call:** `esoi.run("solution-relevance", ...)`
 - **Selected implementation:** **[Word matches weighted by connections](SPECS.md#solution-relevanceindex_with_links):** A matter is matched by its words against every specification, a word counting more the rarer it is and more in a name than in the body. Each match counts toward the solutions that specification names, and counts again at half weight for each solution or implementation it connects to, so a solution approached through several of its specifications rises. Scores are summed per solution, and a solution scoring under a quarter of the best is left out. **Uses:** [Specification search](../spec_search/README.md).
-- **Metric:** **[Metric fit](../solution_consideration/SPECS.md#metric-for-solution-consideration-fit):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+- **Metric:** **[Measure rating](../solution_consideration/SPECS.md#metric-for-solution-consideration-fit):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Metric fit](../solution_consideration/README.md):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+    - **[Measure rating](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: the metric of a solution whose implementations may call an AI, one at a time (the metrics named under Measures metric ids). Role: what its solution needs. Rater: the intent owner. Scale: the metric-fit scale (the measure-rating arm metric-fit), one question of validity, a level from 0 to 1. Was the solution Metric fit (measure-solution-consideration-fit), now only these parameters. Purpose: Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it. Approach: Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1. Measures of success: The share of the listed metrics rated by their intent owner, and the agreement of a second rater with the owner on the level given to a sample of them. Limitations: It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
 - **Metric:** **[Real measurement](SPECS.md#metric-for-solution-relevance):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** No formula is written yet
   - **Measured by:**
@@ -33,7 +34,7 @@ Part of [Pragmatic Understanding](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Metric fit](../solution_consideration/SPECS.md#metric-for-solution-consideration-fit)**. Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+**How it is scored:** **[Measure rating](../solution_consideration/SPECS.md#metric-for-solution-consideration-fit)**. Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations

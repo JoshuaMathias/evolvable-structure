@@ -37,7 +37,7 @@ An owner reaches the framework from where they are when the entry fits their pre
 - **Metric:** **[Application effort](start_where_owner_is/SPECS.md#metric-for-start-where-the-owner-is):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** [(measure-adoption-effort, 1)]
   - **Measured by:**
-    - **[Application effort](../README.md):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+    - **[Application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
 ### [Application steps](the_steps/README.md) (`the-steps`)
 
@@ -54,18 +54,7 @@ An owner reaches the framework from where they are when the entry fits their pre
 - **Metric:** **[Steps followed](the_steps/SPECS.md#metric-for-application-steps):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Steps followed](the_steps/README.md):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
-
-### [Steps followed](the_steps/README.md) (`measure-steps-followed`)
-
-**Purpose:** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
-
-**Approach:** Have each person apply the standard through its order of steps with one change made partway, and count the steps completed without asking what comes next and without omitting one silently, scoring an incorrect application as zero.
-
-**Application question:** Which order of steps is followed, and which change is made partway?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
+    - **[Steps followed](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 
 ## One level below
 
@@ -73,7 +62,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 - **[Start where the owner is](start_where_owner_is/README.md)** (solution with implementations): Give every intent owner the best entry into the framework for where they are now.
 - **[Application steps](the_steps/README.md)** (solution with implementations): Guide anyone applying ESOI to their next step.
-- **[Steps followed](the_steps/README.md)** (solution with implementations): Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 
 ## Where to go next
 

@@ -58,7 +58,7 @@
 **Selected:** [scale-adaptation](#metric-applicationscale-adaptation) (Scale adaptation in rating_scale.py)
 
 **Parent problem ids:**
-- [prob-metric-measures-a-stand-in](../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
+- [prob-metric-measures-a-stand-in](../../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 **Authoritative metric id:** [metric-metric-application](#metric-for-metric-application)
 

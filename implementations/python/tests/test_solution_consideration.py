@@ -12,6 +12,7 @@ from esoi.structure.intent_registry import config as config_module, registry
 from esoi.structure.intent_registry.tables import read_csv, write_csv
 from esoi.structure.structure_check.rules import consideration_rules
 from esoi.structure.structure_check.rules.base import Context
+from esoi.understanding.spec_search import ranking_hook
 from esoi.understanding.solution_consideration import fan_out, knowledge, network_specs, solution_prompt
 from esoi.understanding.solution_relevance import relevance, relevance_cases
 from esoi.understanding.spec_search import spec_index
@@ -138,11 +139,19 @@ def test_knowledge_is_offered_beside_the_stable_prompt_not_dumped_into_it(net):
         solution_prompt.prompt(net, "card-builder", knowledge="everything")
 
 
-def test_the_situation_chooses_the_knowledge(net):
+def test_the_situation_chooses_the_knowledge_through_the_adopted_ranking(net):
     active, _ = knowledge.items(net, "card-builder")
-    assert [i["id"] for i in knowledge.select(active, "Should we adopt the graph tool for building cards?")][0] == "k-cb-1"
-    assert "k-cb-6" not in [i["id"] for i in knowledge.select(active, "Should each file get its own card?")]
+    pick = lambda entries, text, k: [("k-cb-1", 3.0), ("k-cb-6", 0.2)]
+    chosen = [i["id"] for i in knowledge.select(active, "Should we adopt the graph tool for building cards?", ranking=pick)]
+    assert chosen == ["k-cb-1"]
     assert knowledge.select(active, "") == []
+
+
+@pytest.mark.no_ranking
+def test_choosing_knowledge_with_no_ranking_adopted_says_so(net):
+    active, _ = knowledge.items(net, "card-builder")
+    with pytest.raises(ranking_hook.RankingNotAdopted):
+        knowledge.select(active, "Should we adopt the graph tool for building cards?")
 
 
 def test_sources_are_read_by_kind():
@@ -233,3 +242,20 @@ def test_s60_refuses_a_rating_number_no_scale_defines(toy):
     config = toy.root / "esoi.toml"
     config.write_text("\n".join(line for line in config.read_text().splitlines() if not line.startswith("scale = ")) + "\n")
     assert any("is a number whose meaning nothing defines" in line for line in rule_lines(config_module.load(toy.root)))
+
+
+def test_s69_asks_every_new_solution_for_a_consideration_record(toy):
+    assert not [line for line in rule_lines(toy) if line.startswith("S69")]            # off until `[consider] solutions` names a file
+    toy.consider["solutions"] = "registry/considerations.csv"
+    (toy.root / "registry" / "considerations.csv").write_text(
+        "solution_id,status,considered_on,candidates,more_foundational,decision,reason,ranked_by\n"
+        "card-store,predates,,,,,,\n"
+        "card-builder,considered,2026-12-17,card-store,none,applies:card-store,it only restates it,the writer\n")
+    lines = [line for line in rule_lines(toy) if line.startswith("S69")]
+    assert all("card-builder" not in line and "card-store" not in line for line in lines)
+    assert lines and all("a solution with no consideration record" in line for line in lines)      # the others have none
+    path = toy.root / "registry" / "considerations.csv"
+    path.write_text(path.read_text().replace("applies:card-store", "maybe"))
+    assert any("S69 card-builder: its decision is 'maybe'" in line for line in rule_lines(toy))
+    path.write_text(path.read_text().replace("maybe", "beneath:nothing-like-it"))
+    assert any("names 'nothing-like-it', which is not a solution" in line for line in rule_lines(toy))

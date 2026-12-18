@@ -22,7 +22,6 @@ so nothing waits for ``esoi knowledge migrate``. Standard library only; no model
 from __future__ import annotations
 
 import datetime
-import math
 import re
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
@@ -30,7 +29,8 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.tables import SEP, ids, read_csv, write_csv
 from esoi.understanding.solution_consideration import investigations
-from esoi.understanding.spec_search.spec_index import tokens
+from esoi.understanding.spec_search import ranking_hook
+from esoi.understanding.spec_search.identifiers import tokens
 
 FILE = "knowledge.csv"
 COLUMNS = ["knowledge_id", "claim", "kind", "source", "perspective", "context", "solution_ids", "status", "status_by", "recorded", "expiration", "investigation_id"]
@@ -150,26 +150,21 @@ def line(item: Mapping[str, Any]) -> str:
     return f"{item['id']} ({item['kind']}; {item['source_kind']}{grade}){label}: {item['claim']} Source: {item['source']}{where}"
 
 
-def select(found: Sequence[Mapping[str, Any]], task: str) -> List[Mapping[str, Any]]:
-    """The reference retriever: items whose claim shares rare words with the task, keeping those scoring near the best. A consumer with
-    its own retriever (cards, vectors) uses that instead; this one exists so a repository with none still chooses by the situation."""
-    wanted = set(tokens(task))
-    if not wanted or not found:
+def select(found: Sequence[Mapping[str, Any]], task: str, ranking: Any = None) -> List[Mapping[str, Any]]:
+    """The items the adopted ranking puts first for the task, best first, keeping those scoring near the best. ESOI holds no ranking
+    (``spec_search.ranking_hook``): with none adopted this raises ``RankingNotAdopted``. A consumer with its own retriever (cards, vectors) uses that
+    instead."""
+    if not task.strip() or not found:
         return []
-    counts: Dict[str, int] = {}
-    for item in found:
-        for term in set(tokens(item["claim"])):
-            counts[term] = counts.get(term, 0) + 1
-    scored = []
-    for item in found:
-        terms = set(tokens(item["claim"])) & wanted
-        score = sum(math.log((len(found) + 1) / counts[t]) for t in terms) * (1 + item["rank"] / 10)
-        if score > 0:
-            scored.append((score, item))
-    if not scored:
+    entries = [{"id": item["id"], "kind": "knowledge", "title": item["claim"][:100], "summary": item["claim"], "refs": list(item["solution_ids"]),
+                "intent": ""} for item in found]
+    ranked = ranking_hook.rank(entries, task, len(entries), ranking)
+    if not ranked:
         return []
-    best = max(s for s, _ in scored)
-    return [i for s, i in sorted(scored, key=lambda p: (-p[0], p[1]["id"])) if s >= KEEP_SHARE * best]
+    by_id = {item["id"]: item for item in found}
+    best = max(score * (1 + by_id[i]["rank"] / 10) for i, score in ranked)
+    return [by_id[i] for i, score in sorted(ranked, key=lambda p: (-p[1] * (1 + by_id[p[0]]["rank"] / 10), p[0]))
+            if best > 0 and score * (1 + by_id[i]["rank"] / 10) >= KEEP_SHARE * best]
 
 
 def folder_of(config, sid: str) -> Path:

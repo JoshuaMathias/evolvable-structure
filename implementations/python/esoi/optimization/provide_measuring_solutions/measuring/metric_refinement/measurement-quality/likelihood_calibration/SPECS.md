@@ -63,7 +63,7 @@
 - [ideal-role-reflected](../SPECS.md#ideal-role-reflected) (Role reflected)
 
 **Parent problem ids:**
-- [prob-one-run-decides-a-ranking](../../../SPECS.md#prob-one-run-decides-a-ranking) (One measurement decides)
+- [prob-one-run-decides-a-ranking](../../../../../SPECS.md#prob-one-run-decides-a-ranking) (One measurement decides)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
 
@@ -89,7 +89,7 @@
 - [outcome-observation](#outcome-observation) (Outcome observation)
 
 **Parent ideal ids:**
-- [ideal-trustworthy-evidence](../../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
+- [ideal-trustworthy-evidence](../../../../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
 
 ## Solutions
 
@@ -152,7 +152,7 @@
 **Selected:** [prior-and-update](#likelihood-calibrationprior-and-update) (Stated prior, updated on evidence)
 
 **Parent problem ids:**
-- [prob-one-run-decides-a-ranking](../../../SPECS.md#prob-one-run-decides-a-ranking) (One measurement decides)
+- [prob-one-run-decides-a-ranking](../../../../../SPECS.md#prob-one-run-decides-a-ranking) (One measurement decides)
 
 **Authoritative metric id:** [metric-likelihood-calibration](#metric-for-likelihood-calibration)
 

@@ -127,40 +127,6 @@
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
-### measure-steps-followed
-
-<!-- esoi-base: name=05b06ef4 approach=4af5c722 purpose=6d2e1104 description=b5a1dbe6 measures_of_success=90d92c97 milestones=86ddb8fa limitations=6d8a4f8f application_question=14318865 milestones_sentence=a22e5a29 -->
-
-> No implementation is selected yet.
-
-**Name:** Steps followed
-
-**Approach:** Have each person apply the standard through its order of steps with one change made partway, and count the steps completed without asking what comes next and without omitting one silently, scoring an incorrect application as zero.
-
-**Purpose:** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
-
-**Description:** An order of steps helps only when whoever follows it knows the next step at every point and arrives at a correct application without help. Each person applies the standard through the order, with one change made partway, and the steps they complete without asking what comes next and without silently omitting one are counted, so an order that is short because it leaves out what the person needs does not look as good as one that carries them through.
-
-**Measures of success:** The average share of steps completed over trials above that of the best available baseline order, and a second reader of the record counting the same steps completed.
-
-**Milestones:**
-- coverage-checked
-  - **Sentence:** Every step of the order is either completed in a recorded trial or listed as not yet reached, and what counts as a silent omission is written so that two readers count the same ones.
-- one-trial-followed
-  - **Sentence:** One person applies the standard through the order with a change made partway, and the share of steps completed is recorded, zero if the application is not correct.
-- thirty-trials-followed
-  - **Sentence:** Thirty trials are followed in the same way and the average share is above that of the best available baseline order.
-- people-confirm
-  - **Sentence:** Five people who applied the standard say that the steps counted as completed are the steps they completed.
-
-**Limitations:** A step completed is not a step done well: the quality of what each step produced is seen only in whether the whole application is correct. A simulated trial hesitates and omits differently from a person. An order with fewer steps has less to omit, which the metric could reward wrongly on work where a correct application comes easily. A correct application is judged by the form of what was specified and by one check of its metric, which is less than the intent owner judging it.
-
-**Application question:** Which order of steps is followed, and which change is made partway?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
-
 ## Implementations
 
 ### the-steps:esoi-steps
@@ -221,7 +187,7 @@
 
 > **Measured by:**
 >
-> - **Steps followed** ([measure-steps-followed](#measure-steps-followed)): Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
+> - **Steps followed** ([measure-steps-followed](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed)): Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 
 **Purpose:** The average share of an order's steps that those applying ESOI complete without asking what comes next and without omitting one silently, over all trials evaluated. Each trial includes one change made partway, and the step to return to counts among the steps; a trial whose application is not correct counts as zero.
 
@@ -253,7 +219,7 @@
 - [the-steps](#the-steps) (Application steps)
 
 **Measuring solution ids:**
-- [measure-steps-followed](#measure-steps-followed) (Steps followed)
+- [measure-steps-followed](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed) (Steps followed)
 
 **Parent metric ids:**
 - [metric-docs-and-templates](../../standards/the_standard/SPECS.md#metric-for-framework-guidance)

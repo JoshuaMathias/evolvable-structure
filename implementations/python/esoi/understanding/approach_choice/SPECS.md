@@ -56,8 +56,8 @@
 - [approach-choice](#approach-choice) (Approach choice)
 
 **Parent ideal ids:**
-- [ideal-calibrated-likelihood](../../optimization/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#ideal-calibrated-likelihood) (Calibrated likelihood)
-- [ideal-whole-evidence](../../optimization/metric_refinement/measurement-quality/SPECS.md#ideal-whole-evidence) (Whole evidence in context)
+- [ideal-calibrated-likelihood](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#ideal-calibrated-likelihood) (Calibrated likelihood)
+- [ideal-whole-evidence](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/SPECS.md#ideal-whole-evidence) (Whole evidence in context)
 
 ## Solutions
 
@@ -131,40 +131,6 @@
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Interface name, Parent ideal ids, Governs metric ids.
 
-### measure-approach-choice
-
-<!-- esoi-base: name=b41e6a7a approach=efa9b0fe purpose=3a31e342 description=f6f0f66f measures_of_success=a29452da milestones=aa3f4be4 limitations=e9f69450 application_question=27398f1e milestones_sentence=dfb87752 -->
-
-> No implementation is selected yet.
-
-**Name [human]:** Approach choice quality
-
-**Approach:** Rate the reasons behind each forecast of an approach on its scale, and once outcomes are recorded compare the share fulfilled among approaches forecast at each level with the prior stated for it.
-
-**Purpose [human]:** Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded.
-
-**Description:** A forecast of how likely an approach is to fulfil its role is useful only when its reasons are ones another rater would give and, once outcomes are known, when approaches forecast at each level are fulfilled about as often as forecast. Before outcomes the reasons behind each forecast are rated on the scale, and once outcomes are recorded the share fulfilled at each level is set against its stated prior, so a forecast earns trust first by its reasons and then by its record.
-
-**Measures of success:** Before outcomes, the agreement of a second rater with the first on the rating of reasons; after outcomes, how close the share fulfilled at each forecast level is to its stated prior.
-
-**Milestones:**
-- reasons-self-rated
-  - **Sentence:** Every forecast of an approach has its reasons rated on its scale by the one who made it.
-- reasons-reviewed
-  - **Sentence:** A rater who did not make the forecasts rates their reasons, and the two ratings are kept beside each other.
-- scale-tests-pass
-  - **Sentence:** The tests of the approach-choice scale and of each application's scale all pass.
-- calibration-measured
-  - **Sentence:** Once outcomes are recorded, the share fulfilled at each forecast level is within the interval of its stated prior.
-
-**Limitations [human]:** Until outcomes are recorded it checks the reasoning, not whether the forecast is right.
-
-**Application question:** Which approaches are forecast, at which levels, and against which prior?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
-
 ## Implementations
 
 ### approach-choice:foundation-scales
@@ -194,7 +160,7 @@
 
 ### Metric for Approach choice
 
-<!-- esoi-base: purpose=9ec20e7d cascading_conditionals=ae19cc0e expiration=06b6c403 solution_ids=496cfc30 measuring_solution_ids=77e9845c cascading_conditionals_instruction=205e06ca cascading_conditionals_pass=9668256d cascading_conditionals_when=149b14c3 -->
+<!-- esoi-base: purpose=9ec20e7d cascading_conditionals=ae19cc0e expiration=06b6c403 solution_ids=496cfc30 measuring_solution_ids=1b0fa851 cascading_conditionals_instruction=205e06ca cascading_conditionals_pass=9668256d cascading_conditionals_when=149b14c3 parameters=27eed191 -->
 
 **Metric id:** metric-approach-choice · **Measures:** [approach-choice](#approach-choice)
 
@@ -204,7 +170,8 @@
 
 > **Measured by:**
 >
-> - **Approach choice quality** ([measure-approach-choice](#measure-approach-choice)): Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded.
+> - **Rating quality** ([measure-rating-quality](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality/SPECS.md#measure-rating-quality)): Give people who rely on a rating scale levels they can trust to guide their decisions.
+> - **Likelihood calibration** ([measure-likelihood-calibration](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#measure-likelihood-calibration)): Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
 
 **Purpose:** Before outcomes, the rating quality of the approach-choice scale and of each application's scale; once outcomes are recorded, calibration: the share fulfilled among approaches forecast at each level, against its stated prior.
 
@@ -232,7 +199,17 @@
 - [approach-choice](#approach-choice) (Approach choice)
 
 **Measuring solution ids:**
-- [measure-approach-choice](#measure-approach-choice) (Approach choice quality)
+- [measure-rating-quality](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality/SPECS.md#measure-rating-quality) (Rating quality)
+- [measure-likelihood-calibration](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#measure-likelihood-calibration) (Likelihood calibration)
+
+**Parameters:**
+
+- **Rating quality** ([measure-rating-quality](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality/SPECS.md#measure-rating-quality))
+  - **Question:** Which rating scale do you want rated?
+  - **Answer:** Scale: the approach-choice scale and each application's scale. Before outcomes: the reasons behind each forecast of an approach are rated on the scale, and a second rater who did not write them checks the rating. Was the solution Approach choice quality (measure-approach-choice), now only these parameters. Purpose: Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded. Approach: Rate the reasons behind each forecast of an approach on its scale, and once outcomes are recorded compare the share fulfilled among approaches forecast at each level with the prior stated for it. Measures of success: Before outcomes, the agreement of a second rater with the first on the rating of reasons; after outcomes, how close the share fulfilled at each forecast level is to its stated prior. Limitations: Until outcomes are recorded it checks the reasoning, not whether the forecast is right.
+- **Likelihood calibration** ([measure-likelihood-calibration](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#measure-likelihood-calibration))
+  - **Question:** Which outcome shows, later, that the solution fulfilled its role, and how many outcomes are recorded beside the results?
+  - **Answer:** Results: the forecasts of approaches, by level. After outcomes are recorded: the share fulfilled among approaches forecast at each level is set against the prior stated for that level.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

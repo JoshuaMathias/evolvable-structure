@@ -8,7 +8,7 @@ This sub-intent is an implementation of the solution `optimize-intent` of its pa
 
 ## How the solutions fit together
 
-Twenty-one solutions together make improvement by metric continuous. Metric refinement holds each metric to its intent owner's own judgement, and has Cascading comparison compare alternative forms of a metric by the owner's ratings, as it compares any implementations. Alternative exploration widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Real measurement measures every implementation as it is truly used and keeps each result with what produced it. Before anything is spent, Real measurement asks whether the run is worth its cost, which Measurement policy decides. Real measurement also measures the deliberately worse implementations that Known-worse implementations supplies, which shows whether a metric rates a worse implementation lower, and adds each result to the log that Cascading comparison reads. To decide what is worth measuring, Measurement policy learns which results still describe what they measured from Result freshness, and turns for what others have already measured to Public evidence. Public evidence grades what others report and sets each grade beside the standings that Cascading comparison holds. Cascading comparison reads each solution, its implementations and its metric from Intent registry, and determines the best implementation tier by tier, stating how certain its lead is. Automatic promotion makes that implementation its solution's selection, acting only on a lead determined by Cascading comparison and only on results that were produced on the same cases by Real measurement; Contextual selection then serves the selection to all who depend on the solution. Measured improvement finds the solution a request serves through Specification search, directs the work to that solution's next priority, and shows what the work changed in the metric. For each reading, Measured improvement takes the metric's latest result from the log of Cascading comparison when Result freshness judges that result current, and otherwise makes an offline run through Real measurement within the limits of Measurement policy. The metric thereby carries the intent owner's judgement through every step, so implementations keep improving where the owner is not attending. Real measurement settles a case a script can decide with Scripted check, and runs Resource metering to count each case's time, calls and money, Reference-set check to compare a returned set with what was needed, Labelled-answer check to score answers against labelled cases, Pairwise preference where outputs have no pass or fail, and Real-use replay to judge what people really asked. Real measurement folds accuracy, cost and time into one number with weights it takes from Weighing, which turns the priorities that Measurement philosophy decides for each solution's metric into weights, records why, and refuses to decide when its evidence decides nothing. Cascading comparison holds a part to the whole it serves by consulting Parent confirmation.
+Eighteen solutions together make improvement by metric continuous. Provide measuring solutions gives every metric a measuring solution to apply with its own parameters, held in one hierarchy apart from the intents of the solutions they measure. In that hierarchy, Metric refinement holds each metric to its intent owner's own judgement, and has Cascading comparison compare alternative forms of a metric by the owner's ratings, as it compares any implementations. Alternative exploration widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Real measurement measures every implementation as it is truly used and keeps each result with what produced it. Before anything is spent, Real measurement asks whether the run is worth its cost, which Measurement policy decides. Real measurement also measures the deliberately worse implementations that Known-worse implementations supplies, which shows whether a metric rates a worse implementation lower, and adds each result to the log that Cascading comparison reads. To decide what is worth measuring, Measurement policy learns which results still describe what they measured from Result freshness, and turns for what others have already measured to Public evidence. Public evidence grades what others report and sets each grade beside the standings that Cascading comparison holds. Cascading comparison reads each solution, its implementations and its metric from Intent registry, and determines the best implementation tier by tier, stating how certain its lead is. Automatic promotion makes that implementation its solution's selection, acting only on a lead determined by Cascading comparison and only on results that were produced on the same cases by Real measurement; Contextual selection then serves the selection to all who depend on the solution. Measured improvement finds the solution a request serves through Specification search, directs the work to that solution's next priority, and shows what the work changed in the metric. For each reading, Measured improvement takes the metric's latest result from the log of Cascading comparison when Result freshness judges that result current, and otherwise makes an offline run through Real measurement within the limits of Measurement policy. The metric thereby carries the intent owner's judgement through every step, so implementations keep improving where the owner is not attending. Real measurement settles a case a script can decide with Scripted check, and runs Resource metering to count each case's time, calls and money, Reference-set check to compare a returned set with what was needed, Labelled-answer check to score answers against labelled cases, Pairwise preference where outputs have no pass or fail, and Real-use replay to judge what people really asked. Real measurement folds accuracy, cost and time into one number with weights it takes from Weighing, which turns the priorities that Measurement philosophy decides for each solution's metric into weights, records why, and refuses to decide when its evidence decides nothing. Cascading comparison holds a part to the whole it serves by consulting Parent confirmation.
 
 ## Diagram
 
@@ -19,39 +19,37 @@ flowchart LR
     s0["Measured improvement<br/>(keep-metric-record)"]
     s1["Cascading comparison<br/>(leaderboard)"]
     s2["Real measurement<br/>(measurement-harness)"]
-    s3["Metric refinement<br/>(metric-refinement)"]
-    s4["Automatic promotion<br/>(promote-the-winner)"]
-    s5["Measurement policy<br/>(when-metrics-are-run)"]
-    s6["Parent confirmation<br/>(parent-confirmation)"]
-    s7["Known-worse implementations<br/>(discriminating-cases)"]
-    s8["Labelled-answer check<br/>(labelled-answer-check)"]
-    s9["Pairwise preference<br/>(pairwise-preference)"]
-    s10["Real-use replay<br/>(real-use-replay)"]
-    s11["Reference-set check<br/>(reference-set-check)"]
-    s12["Resource metering<br/>(resource-metering)"]
-    s13["Scripted check<br/>(scripted-check)"]
-    s14["Result freshness<br/>(know-what-a-result-measures)"]
-    s15["Public evidence<br/>(public-evidence)"]
+    s3["Automatic promotion<br/>(promote-the-winner)"]
+    s4["Measurement policy<br/>(when-metrics-are-run)"]
+    s5["Parent confirmation<br/>(parent-confirmation)"]
+    s6["Known-worse implementations<br/>(discriminating-cases)"]
+    s7["Labelled-answer check<br/>(labelled-answer-check)"]
+    s8["Pairwise preference<br/>(pairwise-preference)"]
+    s9["Real-use replay<br/>(real-use-replay)"]
+    s10["Reference-set check<br/>(reference-set-check)"]
+    s11["Resource metering<br/>(resource-metering)"]
+    s12["Scripted check<br/>(scripted-check)"]
+    s13["Result freshness<br/>(know-what-a-result-measures)"]
+    s14["Public evidence<br/>(public-evidence)"]
     s1 -->|"For each solution"| s0
     s1 -->|"For each solution"| s2
     s1 -->|"For each solution"| s3
-    s1 -->|"For each solution"| s4
-    s1 -->|"For each solution"| s15
+    s1 -->|"For each solution"| s14
     s2 -->|"Result, Case outcomes, Passed share, Passed range, Balanced score, Held-out passed share, Kind shares, Repeat agreement, Gate failures"| s0
-    s2 -->|"Result, Case outcomes, Passed share, Passed range, Balanced score, Held-out passed share, Kind shares, Repeat agreement, Gate failures"| s4
-    s5 -->|"May proceed, Reason declined, Stale results, Worth renewing, Continue, Stop reason, Selection confidence"| s0
-    s5 -->|"May proceed, Reason declined, Stale results, Worth renewing, Continue, Stop reason, Selection confidence"| s2
-    s6 -->|"Parent result, Parent passed share, Confirmed, Confirmed reason, Rank agreement"| s1
-    s7 -->|"For each worse implementation, whether the metric rated it lower"| s2
-    s8 -->|"Case answers, Accepted share, Confusions"| s2
-    s9 -->|"Case preferences, Win share, Order agreement"| s2
-    s10 -->|"Verdicts, Tag agreement, Model agreement with a person"| s2
-    s11 -->|"Case verdicts, Passed share, Missed items, Forbidden items returned, Share of needed items returned, Share of returned items that were needed, Lists agreement"| s2
-    s12 -->|"Seconds, Model calls, Money, Time kept, Cost kept, Within bounds share, Cases over a bound, Unstable cases"| s2
-    s13 -->|"Script results, Passed share, Clause coverage, Unscripted clauses, Regressions, Disagreeing scripts"| s2
-    s14 -->|"For each result"| s0
-    s14 -->|"For each result"| s5
-    s15 -->|"Grade, Concerns, Settling measurement, Admitted results, Source weight"| s5
+    s2 -->|"Result, Case outcomes, Passed share, Passed range, Balanced score, Held-out passed share, Kind shares, Repeat agreement, Gate failures"| s3
+    s4 -->|"May proceed, Reason declined, Stale results, Worth renewing, Continue, Stop reason, Selection confidence"| s0
+    s4 -->|"May proceed, Reason declined, Stale results, Worth renewing, Continue, Stop reason, Selection confidence"| s2
+    s5 -->|"Parent result, Parent passed share, Confirmed, Confirmed reason, Rank agreement"| s1
+    s6 -->|"For each worse implementation, whether the metric rated it lower"| s2
+    s7 -->|"Case answers, Accepted share, Confusions"| s2
+    s8 -->|"Case preferences, Win share, Order agreement"| s2
+    s9 -->|"Verdicts, Tag agreement, Model agreement with a person"| s2
+    s10 -->|"Case verdicts, Passed share, Missed items, Forbidden items returned, Share of needed items returned, Share of returned items that were needed, Lists agreement"| s2
+    s11 -->|"Seconds, Model calls, Money, Time kept, Cost kept, Within bounds share, Cases over a bound, Unstable cases"| s2
+    s12 -->|"Script results, Passed share, Clause coverage, Unscripted clauses, Regressions, Disagreeing scripts"| s2
+    s13 -->|"For each result"| s0
+    s13 -->|"For each result"| s4
+    s14 -->|"Grade, Concerns, Settling measurement, Admitted results, Source weight"| s4
 ```
 
 ## Problems and ideals
@@ -96,18 +94,7 @@ flowchart LR
 - **Metric:** **[Exploration yield](alternative_exploration/SPECS.md#metric-for-alternative-exploration):** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Exploration yield](alternative_exploration/README.md):** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
-
-### [Exploration yield](alternative_exploration/README.md) (`measure-exploration-yield`)
-
-**Purpose:** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
-
-**Approach:** Count the alternatives proposed that were not already among the solution's implementations and that pass the first tier of its metric, and divide by the effort spent exploring.
-
-**Application question:** Which sources explore the solution, and how is the effort spent counted?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
+    - **[Exploration yield](provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield):** Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 
 ### [Measured improvement](keep_metric_record/README.md) (`keep-metric-record`)
 
@@ -160,46 +147,7 @@ flowchart LR
 - **Metric:** **[Measurement fidelity](measurement_harness/SPECS.md#metric-for-real-measurement):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Measurement fidelity](measurement_harness/README.md):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
-
-### [Measurement fidelity](measurement_harness/README.md) (`measure-provenance-completeness`)
-
-**Purpose:** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
-
-**Approach:** Produce each result again from what was kept with it, by someone who did not make the first, and compare both with the outcome observed where the implementation is used.
-
-**Application question:** Which results are produced again, by whom, and against which observed outcome?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
-
-### [Metric refinement](metric_refinement/README.md) (`metric-refinement`)
-
-**Purpose:** Refine each metric toward what its intent owner values.
-
-**Approach:** Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ.
-
-**Application question:** What metric should better reflect what you value, and on what scale will you rate how well it does?
-
-**Out of scope:** What the intent owner should value; this solution represents their judgement and does not form it. It's also not a metric of a metric without end: the owner's own rating is where it stops.
-
-- **Entry call:** `esoi.record_tier_one`
-- **Selected implementation:** **[Fit rated by the intent owner](metric_refinement/SPECS.md#metric-refinementowner-rated-fit):** The intent owner, or an AI acting as them whom a person can override, rates each metric on a scale whose every value is defined: how fully it covers the solution's purpose, how well it resists being satisfied without serving that purpose, and how representative its cases are. Where a solution has alternative metrics, the ratings say which is used. The ratings are held by a metric of the metric, which names the metrics it rates, and rating stops there: that metric has no metric of its own. **Uses:** [Cascading comparison](leaderboard/README.md).
-- **Metric:** **[Owner representation](metric_refinement/SPECS.md#metric-for-metric-refinement):** Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
-  - **Formula:** No formula is written yet
-  - **Measured by:**
-    - **[Owner representation](metric_refinement/README.md):** Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
-
-### [Owner representation](metric_refinement/README.md) (`measure-owner-representation`)
-
-**Purpose:** Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
-
-**Approach:** Have the intent owner judge pairs of implementations directly, and count the pairs the metric orders as the owner did.
-
-**Application question:** Which pairs of implementations does the owner judge, and by what do they judge them?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
+    - **[Measurement fidelity](provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness):** Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
 
 ### [Automatic promotion](promote_the_winner/README.md) (`promote-the-winner`)
 
@@ -218,6 +166,24 @@ flowchart LR
   - **Measured by:**
     - **[Real measurement](measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: occasions when a determination could change a solution's selection: evidence current and comparable, evidence that is not, a change permitted, and approval required. Pass rule: an occasion passes when the selection ends as it should: changed to the implementation determined best where evidence is current and comparable and the change is permitted, prepared for a person where approval is required, and left as it was otherwise. Ensures: Ensures each solution's selection is the implementation its metric determines best, so those who depend on it benefit by default, and that no selection changes on evidence that does not warrant it. Limits: It sees whether a change followed the evidence, not whether the evidence deserved to be followed: a metric that misrepresents the intent owner is promoted just as soundly. A case made for the metric has a right outcome by construction. How long a change left for a person waits is not seen.
+
+### [Provide measuring solutions](provide_measuring_solutions/README.md) (`provide-measuring-solutions`)
+
+**Purpose:** Give every metric a measuring solution to apply, found in one place apart from the solution it measures.
+
+**Approach:** Hold every measuring solution in one hierarchy, and have each metric apply one with its own parameters instead of writing a measure of its own.
+
+**Application question:** Which measuring solution does the metric apply, and with which parameters?
+
+**Out of scope:** Deciding whether a measure is good, which belongs to the measures of the measuring solutions, and running a metric.
+
+- **Entry call:** No entry declared
+- **Selected implementation:** **Measuring Solutions:** Every measuring solution is held in this one hierarchy, with Measurement quality as the sub-intent that refines them. A metric of any intent names one of its solutions and gives parameters, and the solution's own specification says what each parameter means. **Uses:** [Metric refinement](provide_measuring_solutions/measuring/metric_refinement/README.md), [Exploration yield](provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield), [Metric discrimination](provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination), [Measurement fidelity](provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness), [Application effort](provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort), [Intent fidelity](provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity), [Evolvability](provide_measuring_solutions/measuring/SPECS.md#measure-evolvability), [Intent owner value efficiency](provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency), [Contribution reach](provide_measuring_solutions/measuring/SPECS.md#measure-contribution-reach), [Structure return for cost](provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches), [Steps followed](provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed).
+- **Metric:** **[Scripted check](provide_measuring_solutions/SPECS.md#metric-for-provide-measuring-solutions):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 1)]
+  - **Measured by:**
+    - **[Scripted check](measurement_harness/scripted_check/README.md):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+      - **Parameters:** Promises: every metric names a measuring solution that exists; every measuring solution is in the measuring hierarchy. Scripts: one script reads every metrics file.
 
 ### [Measurement policy](when_metrics_are_run/README.md) (`when-metrics-are-run`)
 
@@ -252,7 +218,7 @@ flowchart LR
 - **Metric:** **[Measurement quality](leaderboard/parent_confirmation/SPECS.md#metric-for-parent-confirmation):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Measurement quality](metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 ### [Known-worse implementations](measurement_harness/discriminating_cases/README.md) (`discriminating-cases`)
 
@@ -269,18 +235,7 @@ flowchart LR
 - **Metric:** **[Metric discrimination](measurement_harness/discriminating_cases/SPECS.md#metric-for-known-worse-implementations):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Metric discrimination](measurement_harness/discriminating_cases/README.md):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
-
-### [Metric discrimination](measurement_harness/discriminating_cases/README.md) (`measure-case-discrimination`)
-
-**Purpose:** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
-
-**Approach:** Present each metric with implementations made deliberately worse in ways that matter to the intent owner, and count those it rates below the implementation in use.
-
-**Application question:** What would a hurried first attempt at the solution get wrong, and which of those faults does each metric rate lower?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
+    - **[Metric discrimination](provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination):** Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 
 ### [Labelled-answer check](measurement_harness/labelled_answer_check/README.md) (`labelled-answer-check`)
 
@@ -297,7 +252,7 @@ flowchart LR
 - **Metric:** **[Measurement quality](measurement_harness/labelled_answer_check/SPECS.md#metric-for-labelled-answer-check):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Measurement quality](metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 ### [Pairwise preference](measurement_harness/pairwise_preference/README.md) (`pairwise-preference`)
 
@@ -314,7 +269,7 @@ flowchart LR
 - **Metric:** **[Measurement quality](measurement_harness/pairwise_preference/SPECS.md#metric-for-pairwise-preference):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Measurement quality](metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 ### [Real-use replay](measurement_harness/real_use_replay/README.md) (`real-use-replay`)
 
@@ -331,7 +286,7 @@ flowchart LR
 - **Metric:** **[Measurement quality](measurement_harness/real_use_replay/SPECS.md#metric-for-real-use-replay):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Measurement quality](metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 ### [Reference-set check](measurement_harness/reference_set_check/README.md) (`reference-set-check`)
 
@@ -348,7 +303,7 @@ flowchart LR
 - **Metric:** **[Measurement quality](measurement_harness/reference_set_check/SPECS.md#metric-for-reference-set-check):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Measurement quality](metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 ### [Resource metering](measurement_harness/resource_metering/README.md) (`resource-metering`)
 
@@ -365,7 +320,7 @@ flowchart LR
 - **Metric:** **[Measurement quality](measurement_harness/resource_metering/SPECS.md#metric-for-resource-metering):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Measurement quality](metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 ### [Scripted check](measurement_harness/scripted_check/README.md) (`scripted-check`)
 
@@ -382,7 +337,7 @@ flowchart LR
 - **Metric:** **[Measurement quality](measurement_harness/scripted_check/SPECS.md#metric-for-scripted-check):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Measurement quality](metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Measurement quality](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 ### [Weighing](measurement_harness/weighing/README.md) (`weighing-metric-parts`)
 
@@ -395,7 +350,7 @@ flowchart LR
 **Out of scope:** Whether a metric built from these values picks the better implementation.
 
 - **Entry call:** `esoi.run("weighing-metric-parts", ...)`
-- **Selected implementation:** **[Priorities to weights](measurement_harness/weighing/SPECS.md#weighing-metric-partspriorities-to-weights):** Turns the priorities of the solution into weights in proportion to their strength, the positive weights summing to 1 and a cost taking a negative weight, and writes each weight's reason, which is its priority's own, once in the weights record. It takes the level meanings and the pass bar from what the evidence standard supports (the finest difference between results and the certainty a result needs to pass) and normalizes each output by the bounds that output names. Nothing is asked of the owner. **Uses:** [Measurement philosophy](metric_refinement/measurement-quality/measurement_philosophy/README.md).
+- **Selected implementation:** **[Priorities to weights](measurement_harness/weighing/SPECS.md#weighing-metric-partspriorities-to-weights):** Turns the priorities of the solution into weights in proportion to their strength, the positive weights summing to 1 and a cost taking a negative weight, and writes each weight's reason, which is its priority's own, once in the weights record. It takes the level meanings and the pass bar from what the evidence standard supports (the finest difference between results and the certainty a result needs to pass) and normalizes each output by the bounds that output names. Nothing is asked of the owner. **Uses:** [Measurement philosophy](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/README.md).
 - **Metric:** **[Real measurement](measurement_harness/weighing/SPECS.md#metric-for-weighing):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness.Passed share, 1)]
   - **Measured by:**
@@ -444,23 +399,20 @@ flowchart LR
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
-- **[Measurement quality](metric_refinement/measurement-quality/README.md)** (sub-intent): All metrics reflect the likelihood that the solution measured fulfills its role to bring about the intent's ideals.
+- **[Measuring Solutions](provide_measuring_solutions/measuring/README.md)** (sub-intent): Every metric applies a measuring solution with its own parameters, and no measure is written twice.
 - **[Alternative exploration](alternative_exploration/README.md)** (solution with implementations): Widen the alternatives compared for a solution beyond what its contributors already know.
-- **[Exploration yield](alternative_exploration/README.md)** (solution with implementations): Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 - **[Measured improvement](keep_metric_record/README.md)** (solution with implementations): Direct each piece of work to its solution's next priority, and show what it changed.
 - **[Cascading comparison](leaderboard/README.md)** (solution with implementations and parts below it): Determine the best implementation of each solution by its metric.
 - **[Real measurement](measurement_harness/README.md)** (solution with implementations and parts below it): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-- **[Measurement fidelity](measurement_harness/README.md)** (solution with implementations and parts below it): Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
-- **[Owner representation](metric_refinement/README.md)** (solution with implementations and parts below it): Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values.
 - **[Automatic promotion](promote_the_winner/README.md)** (solution with implementations): Make the best implementation of each solution its selection, for all who depend on it.
 - **[Measurement policy](when_metrics_are_run/README.md)** (solution with implementations and parts below it): Spare the people who run metrics from paying for measurements that cannot change a decision, and from skipping the ones a decision needs.
 
 ## Where to go next
 
-- Sub-intent: **[Measurement quality](metric_refinement/measurement-quality/README.md)**: All metrics reflect the likelihood that the solution measured fulfills its role to bring about the intent's ideals.
+- Sub-intent: **[Measuring Solutions](provide_measuring_solutions/measuring/README.md)**: Every metric applies a measuring solution with its own parameters, and no measure is written twice.
 - Parent intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../../esoi/README.md)
 - Repository: [top README](../../../../README.md)
-- Specifications beside the code: [implementations/python/esoi/optimization/alternative_exploration](alternative_exploration/README.md), [implementations/python/esoi/optimization/keep_metric_record](keep_metric_record/README.md), [implementations/python/esoi/optimization/leaderboard](leaderboard/README.md), [implementations/python/esoi/optimization/measurement_harness](measurement_harness/README.md), [implementations/python/esoi/optimization/metric_refinement](metric_refinement/README.md), [implementations/python/esoi/optimization/promote_the_winner](promote_the_winner/README.md), [implementations/python/esoi/optimization/when_metrics_are_run](when_metrics_are_run/README.md), [implementations/python/esoi/optimization/leaderboard/parent_confirmation](leaderboard/parent_confirmation/README.md), [implementations/python/esoi/optimization/measurement_harness/discriminating_cases](measurement_harness/discriminating_cases/README.md), [implementations/python/esoi/optimization/measurement_harness/labelled_answer_check](measurement_harness/labelled_answer_check/README.md), [implementations/python/esoi/optimization/measurement_harness/pairwise_preference](measurement_harness/pairwise_preference/README.md), [implementations/python/esoi/optimization/measurement_harness/real_use_replay](measurement_harness/real_use_replay/README.md), [implementations/python/esoi/optimization/measurement_harness/reference_set_check](measurement_harness/reference_set_check/README.md), [implementations/python/esoi/optimization/measurement_harness/resource_metering](measurement_harness/resource_metering/README.md), [implementations/python/esoi/optimization/measurement_harness/scripted_check](measurement_harness/scripted_check/README.md), [implementations/python/esoi/optimization/measurement_harness/weighing](measurement_harness/weighing/README.md), [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures](when_metrics_are_run/know_what_a_result_measures/README.md), [implementations/python/esoi/optimization/when_metrics_are_run/public_evidence](when_metrics_are_run/public_evidence/README.md)
+- Specifications beside the code: [implementations/python/esoi/optimization/alternative_exploration](alternative_exploration/README.md), [implementations/python/esoi/optimization/keep_metric_record](keep_metric_record/README.md), [implementations/python/esoi/optimization/leaderboard](leaderboard/README.md), [implementations/python/esoi/optimization/measurement_harness](measurement_harness/README.md), [implementations/python/esoi/optimization/promote_the_winner](promote_the_winner/README.md), [implementations/python/esoi/optimization/provide_measuring_solutions](provide_measuring_solutions/README.md), [implementations/python/esoi/optimization/when_metrics_are_run](when_metrics_are_run/README.md), [implementations/python/esoi/optimization/leaderboard/parent_confirmation](leaderboard/parent_confirmation/README.md), [implementations/python/esoi/optimization/measurement_harness/discriminating_cases](measurement_harness/discriminating_cases/README.md), [implementations/python/esoi/optimization/measurement_harness/labelled_answer_check](measurement_harness/labelled_answer_check/README.md), [implementations/python/esoi/optimization/measurement_harness/pairwise_preference](measurement_harness/pairwise_preference/README.md), [implementations/python/esoi/optimization/measurement_harness/real_use_replay](measurement_harness/real_use_replay/README.md), [implementations/python/esoi/optimization/measurement_harness/reference_set_check](measurement_harness/reference_set_check/README.md), [implementations/python/esoi/optimization/measurement_harness/resource_metering](measurement_harness/resource_metering/README.md), [implementations/python/esoi/optimization/measurement_harness/scripted_check](measurement_harness/scripted_check/README.md), [implementations/python/esoi/optimization/measurement_harness/weighing](measurement_harness/weighing/README.md), [implementations/python/esoi/optimization/when_metrics_are_run/know_what_a_result_measures](when_metrics_are_run/know_what_a_result_measures/README.md), [implementations/python/esoi/optimization/when_metrics_are_run/public_evidence](when_metrics_are_run/public_evidence/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

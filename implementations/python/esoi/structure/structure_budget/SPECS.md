@@ -181,40 +181,6 @@
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
-### measure-structure-cost-against-catches
-
-<!-- esoi-base: name=78af7e29 approach=95ccc17e purpose=dd6210ab description=095a1ec5 measures_of_success=3928d6ec milestones=e8651f6b limitations=f3048974 application_question=297b672c milestones_sentence=257a2395 -->
-
-> No implementation is selected yet.
-
-**Name:** Structure return for cost
-
-**Approach:** Set the owner's estimate of what prevented mistakes would have cost and what opened opportunities are worth against what the structure added to the changes made over the same period, in one unit of resources.
-
-**Purpose:** Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
-
-**Description:** A structure that costs more than it returns will be dropped, yet what it returns, the mistakes it prevented and the opportunities it opened, is seldom counted against what it cost on each change. The owner's estimate of what those mistakes would have cost and what the opportunities were worth is set against what the structure added to the changes made over the same period, in one unit of resources, so a structure is kept for what it returns and not for how much it checks.
-
-**Measures of success:** The average ratio of return to cost over intents above 1, and an owner who reads the mistakes prevented agreeing that each would have happened.
-
-**Milestones:**
-- form-checked
-  - **Sentence:** What counts as a mistake prevented, an opportunity opened and a cost added is written so that two estimators give the same figures for one recorded period.
-- one-intent-estimated
-  - **Sentence:** One intent's owner estimates the return of its structure and what it added to its changes over one period, and the ratio is recorded.
-- three-intents-estimated
-  - **Sentence:** Three intents are estimated in the same way and the average ratio is above 1.
-- people-confirm
-  - **Sentence:** Seven people say, from the kept record, that the mistakes counted as prevented would have happened and the costs counted were spent.
-
-**Limitations:** What a prevented mistake would have cost is an estimate, so the metric inherits the judgement of whoever estimates it. A mistake that a rule deterred from being attempted is not seen. Returns of structure other than prevented mistakes, such as understanding, are not counted.
-
-**Application question:** Which period and which changes are counted, and in which unit of resources are the return and the cost stated?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
-
 ## Implementations
 
 ### structure-budget:written-weighing-rule
@@ -271,7 +237,7 @@
 
 > **Measured by:**
 >
-> - **Structure return for cost** ([measure-structure-cost-against-catches](#measure-structure-cost-against-catches)): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
+> - **Structure return for cost** ([measure-structure-cost-against-catches](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches)): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 
 **Purpose:** The intent owner's estimate of what the mistakes a structure prevented would have cost and what the opportunities it opened were worth, divided by what the structure added to the changes made over the same period, both in the same unit of resources, averaged over all intents evaluated.
 
@@ -302,7 +268,7 @@
 - [structure-budget](#structure-budget) (Structure weighing)
 
 **Measuring solution ids:**
-- [measure-structure-cost-against-catches](#measure-structure-cost-against-catches) (Structure return for cost)
+- [measure-structure-cost-against-catches](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches) (Structure return for cost)
 
 **Parent metric ids:**
 - [metric-evolvability](../../SPECS.md#metric-for-ensure-structure)

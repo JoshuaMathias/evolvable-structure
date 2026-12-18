@@ -1,10 +1,10 @@
-"""The specification index: entries, links, tiers, lexical narrowing, and the command line, over a scaffolded project."""
+"""The specification index: entries, links, tiers, narrowing by the adopted ranking, and the command line, over a scaffolded project."""
 import json
 
 import pytest
 
 from esoi import __main__ as cli
-from esoi.understanding.spec_search import spec_index
+from esoi.understanding.spec_search import ranking_hook, spec_index
 
 
 def test_every_spec_is_one_entry_with_its_own_id_and_two_way_links(cfg):
@@ -36,12 +36,25 @@ def test_tiers_disclose_one_record_progressively(cfg):
         spec_index.show(cfg, index, "no-such-record")
 
 
-def test_find_ranks_by_rare_words_and_never_guesses(cfg):
+def test_find_ranks_with_the_adopted_ranking_and_never_guesses(cfg):
     index = spec_index.build(cfg)
     entry = next(e for e in index["entries"] if e["kind"] == "solution")
-    word = max(entry["terms"], key=lambda t: (index["df"][t] == 1, entry["terms"][t]))
-    assert spec_index.find_specs(index, word, 3)[0]["id"] in {e["id"] for e in index["entries"] if word in e["terms"]}
+    assert spec_index.find_specs(index, entry["id"].replace("-", " "), 3)[0]["id"]
     assert spec_index.find_specs(index, "zebra quokka marmalade", 5) == []
+
+
+@pytest.mark.no_ranking
+def test_with_no_ranking_adopted_a_search_says_so_and_matches_no_words(cfg):
+    index = spec_index.build(cfg)
+    with pytest.raises(ranking_hook.RankingNotAdopted, match="no ranking is adopted"):
+        spec_index.find_specs(index, "greet a person", 3)
+    assert all("terms" not in e for e in index["entries"]) and "df" not in index
+
+
+def test_a_ranking_that_returns_an_unknown_id_is_refused(cfg):
+    index = spec_index.build(cfg)
+    with pytest.raises(ValueError, match="not among the entries"):
+        spec_index.find_specs(index, "greet", 3, ranking=lambda entries, text, k: [("no-such-entry", 1.0)])
 
 
 def test_expand_adds_linked_specs_after_the_direct_hits(cfg):

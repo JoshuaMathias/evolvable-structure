@@ -2,9 +2,9 @@
 
 **Purpose:** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [measurement_harness](../README.md) > Labelled-answer check
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [Real measurement](../README.md) > Labelled-answer check
 
-Part of [measurement_harness](../README.md)
+Part of [Real measurement](../README.md)
 
 ## [Labelled-answer check](README.md) (`labelled-answer-check`)
 
@@ -19,7 +19,7 @@ Part of [measurement_harness](../README.md)
 - **Metric:** **[Measurement quality](SPECS.md#metric-for-labelled-answer-check):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Measurement quality](../../metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 ### Top implementations of Labelled-answer check
 

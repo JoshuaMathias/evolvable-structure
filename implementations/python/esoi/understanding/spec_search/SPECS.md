@@ -8,7 +8,7 @@
 
 ### prob-intent-specs-not-found-for-new-input
 
-<!-- esoi-base: name=c4eca9b8 description=9e85d690 who_has_it=56c78987 significance=4fbe7d05 impediment=99b27987 constraints=02d89d14 workarounds=73019434 solution_ids=538a1b4d ideal_ids=66e0fcc4 parent_problem_ids=4013cee1 -->
+<!-- esoi-base: name=c4eca9b8 description=9e85d690 who_has_it=56c78987 significance=4fbe7d05 impediment=99b27987 constraints=02d89d14 workarounds=73019434 solution_ids=d96dea04 ideal_ids=66e0fcc4 parent_problem_ids=4013cee1 -->
 
 **Name:** Relevant specifications not found
 
@@ -26,7 +26,6 @@
 
 **Solution ids:**
 - [spec-search](#spec-search) (Specification search)
-- [word-ranking](word_ranking/SPECS.md#word-ranking) (Word ranking)
 
 **Ideal ids:**
 - [ideal-right-spec-at-the-right-time](#ideal-right-spec-at-the-right-time) (Focused attention)
@@ -40,7 +39,7 @@
 
 ### ideal-right-spec-at-the-right-time
 
-<!-- esoi-base: name=2fc68ec1 principle=b81de378 state_description=9b12d412 hints_of_measurement=6e80b0f1 problem_ids=5ad31ec5 solution_ids=538a1b4d parent_ideal_ids=ade3d4a6 -->
+<!-- esoi-base: name=2fc68ec1 principle=b81de378 state_description=9b12d412 hints_of_measurement=6e80b0f1 problem_ids=5ad31ec5 solution_ids=d96dea04 parent_ideal_ids=ade3d4a6 -->
 
 **Name:** Focused attention
 
@@ -55,7 +54,6 @@
 
 **Solution ids:**
 - [spec-search](#spec-search) (Specification search)
-- [word-ranking](word_ranking/SPECS.md#word-ranking) (Word ranking)
 
 **Parent ideal ids:**
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
@@ -64,7 +62,7 @@
 
 ### spec-search
 
-<!-- esoi-base: name=0876747c approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=32cd6c9d inputs=7252fa77 outputs=4a681e34 effects=903ea500 usage_notes=f5f1da72 application_question=54cf16a2 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=990bacb9 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=e4c71760 -->
+<!-- esoi-base: name=0876747c approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=32cd6c9d inputs=9edf0e57 outputs=4a681e34 effects=903ea500 usage_notes=f5f1da72 application_question=54cf16a2 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=969b3a17 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=abe31cba -->
 
 > Chosen now: [Staged search with a confidence gate](#spec-searchlexical-vector-gated) (it is the one selected and it leads the metric, 6 of 6 cases).
 
@@ -84,7 +82,7 @@
 - tier-search-relevance [metric=metric-spec-search@tier-2 | met=2026-11-06]
   - **Sentence:** Tier 2 of Search relevance passes: every labelled task over this library's own specifications returns what it concerns, and nothing where it concerns nothing, with no judgement of meaning supplied.
 - tier-passes-real [metric=metric-spec-search@tier-4]
-  - **Sentence:** Tier 4 passes: for all of 30 real tasks worded by those who don't know the specifications, with an intent's own judgement of meaning supplied, more of the specifications bearing on each task are returned than by words alone, the best available baseline.
+  - **Sentence:** Tier 4 passes: for all of 30 real tasks worded by those who don't know the specifications, with an intent's own judgement of meaning supplied, more of the specifications bearing on each task are returned than by the adopted ranking alone, the best available baseline.
 - final-tier-people [metric=metric-spec-search@tier-final]
   - **Sentence:** The final tier: all of 7 people, each searching for five tasks from their own work on their own intents, indicate that what bears on each task reached them, and any miss has improved the search and been re-evaluated on the same person if available.
 
@@ -96,7 +94,7 @@
 
 **Parameters:** How many specifications are returned, whether what they connect to is brought along and of which kinds, and tags to narrow by.
 
-**Inputs:** A task in its own words and the intent's specifications; optionally, the intent's own ranking by meaning and judge.
+**Inputs:** A task in its own words, the intent's specifications and the ranking the repository adopts (ESOI specifies none, and the search names the missing ranking when there is none); optionally, the intent's own ranking by meaning and judge.
 
 **Outputs:** The specifications that bear on the task, best first, each with what it connects to, and an indication when nothing bears on the task.
 
@@ -121,7 +119,6 @@
 
 **Implementations:**
 - [lexical-vector-gated](#spec-searchlexical-vector-gated) (Staged search with a confidence gate)
-- [weighted-tfidf](#spec-searchweighted-tfidf) (Words alone)
 
 **Selected:** [lexical-vector-gated](#spec-searchlexical-vector-gated) (Staged search with a confidence gate)
 
@@ -135,11 +132,11 @@
 
 ### spec-search:lexical-vector-gated
 
-<!-- esoi-base: name=6d727924 description=54f3857d advantages=ef21b9c2 disadvantages=9f91e77d artifacts=dbc47b12 solution_id=d96dea04 uses_solution_ids=0a1344c5 -->
+<!-- esoi-base: name=6d727924 description=4d9aaf21 advantages=ef21b9c2 disadvantages=9f91e77d artifacts=26878b52 solution_id=d96dea04 -->
 
 **Name:** Staged search with a confidence gate
 
-**Description:** Relevance is found in stages of rising cost. Specifications are first ranked by the words they share with the task, as Word ranking proposes them, and that ranking is fused with a ranking by meaning when the intent supplies one. A gate then reads how strongly, and how alike, the two rankings point: a clear result or an empty one is returned at once, and any other is put once to a judge the intent supplies, over the best few candidates. Each specification returned brings the specifications it connects to. When no ranking by meaning or judge is supplied, or either fails, the ranking by words is the answer.
+**Description:** Relevance is found in stages of rising cost. Specifications are first ranked by the ranking the repository adopts (ESOI specifies none, and with none adopted the search stops and says so), and that ranking is fused with a ranking by meaning when the intent supplies one. A gate then reads how strongly, and how alike, the two rankings point: a clear result or an empty one is returned at once, and any other is put once to a judge the intent supplies, over the best few candidates. Each specification returned brings the specifications it connects to. When no ranking by meaning or judge is supplied, or either fails, the adopted ranking is the answer.
 
 **Advantages:** Most tasks are answered at no cost, since judgement is spent only where the cheaper stages leave doubt and never more than once for a task. Because the ranking by meaning and the judge are supplied by the intent that uses it, the same search serves any intent and holds no model of its own. It can answer that nothing bears on a task.
 
@@ -149,42 +146,17 @@
 - [implementations/python/esoi/understanding/spec_search/spec_search.py](spec_search.py)
 - [docs/how-to/search-specs-and-items.md](../../../../../docs/how-to/search-specs-and-items.md) | how an intent supplies its own ranking by meaning and judge
 - $ esoi run spec_search --impl gated | measures this implementation on its solution's metric
+- [implementations/python/esoi/understanding/spec_search/ranking_hook.py](ranking_hook.py) | the hook through which the repository adopts its ranking
 
 **Solution id:** [spec-search](#spec-search) (Specification search)
 
-**Uses solution ids:**
-- [word-ranking](word_ranking/SPECS.md#word-ranking) (Word ranking)
-
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
-
-### spec-search:weighted-tfidf
-
-<!-- esoi-base: name=ddf08278 description=a6be48ab advantages=aeeae0fb disadvantages=718a2295 artifacts=7c35181f solution_id=d96dea04 uses_solution_ids=0a1344c5 -->
-
-**Name:** Words alone
-
-**Description:** The ranking by words is the whole search: the first few specifications that Word ranking proposes are returned, each with those it connects to, and no judgement of meaning is made.
-
-**Advantages:** Because it calls no AI, it costs nothing, answers at once and gives the same answer every time.
-
-**Disadvantages:** A task worded differently from the specifications it concerns finds nothing, and a weak match can't be told from a task that nothing bears on.
-
-**Artifacts:**
-- [implementations/python/esoi/understanding/spec_search/spec_search.py::lexical_only](spec_search.py) | measured as the baseline of Search relevance
-- $ esoi run spec_search --impl lexical_only | measures this implementation on its solution's metric
-
-**Solution id:** [spec-search](#spec-search) (Specification search)
-
-**Uses solution ids:**
-- [word-ranking](word_ranking/SPECS.md#word-ranking) (Word ranking)
-
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 
 ### Metric for Specification search
 
-<!-- esoi-base: purpose=c95cf572 cascading_conditionals=0417d86f expiration=76f84392 solution_ids=d96dea04 measuring_solution_ids=54af77c5 parameters=b3f61564 command=cfb62a1b parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=ea97e5d2 cascading_conditionals_rating=3c3021d1 cascading_conditionals_pass=c06e91f3 cascading_conditionals_when=37691e97 -->
+<!-- esoi-base: purpose=c95cf572 cascading_conditionals=0417d86f expiration=76f84392 solution_ids=d96dea04 measuring_solution_ids=54af77c5 parameters=730b755a command=074631aa parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=5e176465 cascading_conditionals_rating=3c3021d1 cascading_conditionals_pass=c06e91f3 cascading_conditionals_when=37691e97 -->
 
 **Metric id:** metric-spec-search · **Measures:** [spec-search](#spec-search)
 
@@ -210,7 +182,7 @@
   - **Pass:** All pass.
   - **When:** After the idea tier passes, and when the search changes.
 - one-task [sample=sample:1 | real=yes | gate=competitive | tier=3]
-  - **Instruction:** One real task, worded by someone who doesn't know the specifications, is searched with an intent's own ranking by meaning and judge supplied, and by weighted words alone as the best available baseline; a simulated AI intent owner who has read every specification labels which bear on the task.
+  - **Instruction:** One real task, worded by someone who doesn't know the specifications, is searched with an intent's own ranking by meaning and judge supplied, and by the adopted ranking alone as the best available baseline; a simulated AI intent owner who has read every specification labels which bear on the task.
   - **Pass:** Every specification bearing on the task is returned, and no fewer than the baseline returns.
   - **When:** After the offline tier passes, once an intent supplies its own judgement of meaning and its owner approves the cost.
 - thirty-tasks [sample=sample:30 | real=yes | gate=competitive | tier=4]
@@ -234,12 +206,12 @@
 
 - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
-  - **Answer:** Cases: tasks, each with the specifications it concerns, and tasks that concern none. Pass rule: a task passes when every specification it concerns is among the few returned and nothing is returned for a task that concerns nothing; the value is the average over tasks. Ensures: Ensures each reader receives the specifications that bear on their task, and an indication when none do. Limits: Which specifications a task concerns is a labeller's judgement, so the metric inherits what the labeller noticed. With no judgement of meaning supplied, a task that shares no words with what it concerns is expected to be missed, and what an intent's own judgement adds is seen only where that intent measures it.
+  - **Answer:** Cases: tasks, each with the specifications it concerns, and tasks that concern none. Pass rule: a task passes when every specification it concerns is among the few returned and nothing is returned for a task that concerns nothing; the value is the average over tasks. Ensures: Ensures each reader receives the specifications that bear on their task, and an indication when none do. Limits: Which specifications a task concerns is a labeller's judgement, so the metric inherits what the labeller noticed. With no judgement of meaning supplied, a task that the adopted ranking does not match to what it concerns is expected to be missed, and what an intent's own judgement adds is seen only where that intent measures it.
 - **Reference-set check** ([reference-set-check](../../optimization/measurement_harness/reference_set_check/SPECS.md#reference-set-check))
   - **Question:** Which items must each case's returned set hold, and which must it never hold?
   - **Answer:** For each task the specifications it concerns, none forbidden, and the cap of a few returned; a task that concerns nothing needs none, and anything returned for it fails.
 
-**Command:** esoi run spec_search --impl gated; esoi run spec_search --impl lexical_only
+**Command:** esoi run spec_search --impl gated
 
 **Parent metric ids:**
 - [metric-adoption-effort](../../SPECS.md#metric-for-apply-the-framework)

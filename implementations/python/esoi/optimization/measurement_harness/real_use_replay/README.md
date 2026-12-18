@@ -2,9 +2,9 @@
 
 **Purpose:** Show developers and reviewers whether a system serves what people actually asked, rather than what its authors imagined.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [measurement_harness](../README.md) > Real-use replay
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [Real measurement](../README.md) > Real-use replay
 
-Part of [measurement_harness](../README.md)
+Part of [Real measurement](../README.md)
 
 ## [Real-use replay](README.md) (`real-use-replay`)
 
@@ -19,7 +19,7 @@ Part of [measurement_harness](../README.md)
 - **Metric:** **[Measurement quality](SPECS.md#metric-for-real-use-replay):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Measurement quality](../../metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 ### Top implementations of Real-use replay
 

@@ -2,9 +2,9 @@
 
 **Purpose:** Keep every case within the time and money a person will accept, so readers can trust a measurement's cost was checked.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [measurement_harness](../README.md) > Resource metering
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Optimization](../../README.md) > [Real measurement](../README.md) > Resource metering
 
-Part of [measurement_harness](../README.md)
+Part of [Real measurement](../README.md)
 
 ## [Resource metering](README.md) (`resource-metering`)
 
@@ -19,7 +19,7 @@ Part of [measurement_harness](../README.md)
 - **Metric:** **[Measurement quality](SPECS.md#metric-for-resource-metering):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Measurement quality](../../metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+    - **[Measurement quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/README.md):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 - Implemented by: [`implementations/python/esoi/optimization/measurement_harness/resource_metering/call_meter.py`](call_meter.py), [`implementations/python/esoi/optimization/measurement_harness/resource_metering/interface.py`](interface.py), [`implementations/python/esoi/optimization/measurement_harness/resource_metering/run_cost.py`](run_cost.py)
 
 ### Top implementations of Resource metering

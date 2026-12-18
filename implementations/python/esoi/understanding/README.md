@@ -8,7 +8,7 @@ This sub-intent is an implementation of the solution `communicate-intent` of its
 
 ## How the solutions fit together
 
-An intent is understood as its owner means it when the framework is taught to AI, and when each specification is written, read, corrected, reviewed and found without losing that meaning; the solutions here follow in that order, each keeping one of these from failing. ESOI applied to AI behaviour gives an AI the principles in the way that measures best. It reads the principles from the copy that Guidance distribution delivers, whole and safe, and its metric takes each verdict that fixed patterns can't settle from ESOI behaviour judge, whose agreement with the author is measured before its verdicts are trusted. Every metric here that runs on cases is run by Real measurement. Specification writing holds every specification to its owner's meaning through rating, rewriting and what the owner's corrections teach. It records each rating on the scale that Cascading comparison keeps for a metric's first tier, fills the templates that Template following keeps in step with the author's words, shows a writer the owner's confirmed example of a field in the form that Readable specifications gives it, and draws its lessons from the guidance that Guidance distribution delivers. Readable specifications displays an intent so a person understands it at a glance. Specification correction lets the owner change a field where they read it. It shows each field in the form that Readable specifications gives it, and writes each change through the one writer of Intent registry, which retains what a person replaced; Specification writing brings those corrections to whoever writes next, so a correction is made once. Remote copy sync carries a change made in another system back to the source of truth. Review tracker puts the whole intent and its latest results before its owner in one place. As an intent grows, Specification search brings each reader only the specifications that bear on the task. It begins from the few that Word ranking proposes, at no cost, by the words a task shares with them. Solution relevance names every solution a matter concerns. It ranks them from what Specification search finds. Solution consideration informs a judgement about each solution with what that solution has already learned. It learns from Solution relevance which solutions the matter concerns. Intent orientation points whoever begins work to where each intent is specified. Each solution declares its interface and its alternatives through Contextual selection, so a better implementation takes the place of the selected one without change to what depends on it. A correction thereby returns both to the specification and to every later writing, and the owner's meaning is carried further each time it is corrected. Approach choice is the critical thinking of the step where problems and ideals become chosen solutions: before a candidate has runs, it forecasts how likely the candidate is to work from the evidence for its kind, its fit, the perspectives weighed and the skill of what carries it, and recorded outcomes later test that reasoning.
+An intent is understood as its owner means it when the framework is taught to AI, and when each specification is written, read, corrected, reviewed and found without losing that meaning; the solutions here follow in that order, each keeping one of these from failing. ESOI applied to AI behaviour gives an AI the principles in the way that measures best. It reads the principles from the copy that Guidance distribution delivers, whole and safe, and its metric takes each verdict that fixed patterns can't settle from ESOI behaviour judge, whose agreement with the author is measured before its verdicts are trusted. Every metric here that runs on cases is run by Real measurement. Specification writing holds every specification to its owner's meaning through rating, rewriting and what the owner's corrections teach. It records each rating on the scale that Cascading comparison keeps for a metric's first tier, fills the templates that Template following keeps in step with the author's words, shows a writer the owner's confirmed example of a field in the form that Readable specifications gives it, and draws its lessons from the guidance that Guidance distribution delivers. Readable specifications displays an intent so a person understands it at a glance. Specification correction lets the owner change a field where they read it. It shows each field in the form that Readable specifications gives it, and writes each change through the one writer of Intent registry, which retains what a person replaced; Specification writing brings those corrections to whoever writes next, so a correction is made once. Remote copy sync carries a change made in another system back to the source of truth. Review tracker puts the whole intent and its latest results before its owner in one place. As an intent grows, Specification search brings each reader only the specifications that bear on the task. It begins from the few that the ranking the repository adopts proposes; ESOI specifies no ranking. Solution relevance names every solution a matter concerns. It ranks them from what Specification search finds. Solution consideration informs a judgement about each solution with what that solution has already learned. It learns from Solution relevance which solutions the matter concerns. For a new solution, Solution consideration also lists the existing and the more foundational candidates in order of the similarity of their problems and then their ideals. Place a new solution takes those ranked candidates from Solution consideration and proposes the implementing intent of the match the new solution belongs beneath. Intent orientation points whoever begins work to where each intent is specified. Each solution declares its interface and its alternatives through Contextual selection, so a better implementation takes the place of the selected one without change to what depends on it. A correction thereby returns both to the specification and to every later writing, and the owner's meaning is carried further each time it is corrected. Approach choice is the critical thinking of the step where problems and ideals become chosen solutions: before a candidate has runs, it forecasts how likely the candidate is to work from the evidence for its kind, its fit, the perspectives weighed and the skill of what carries it, and recorded outcomes later test that reasoning.
 
 ## Diagram
 
@@ -19,18 +19,18 @@ flowchart LR
     s0["ESOI applied to AI behaviour<br/>(esoi-for-ai)"]
     s1["Readable specifications<br/>(readable-specs)"]
     s2["Solution consideration<br/>(solution-consideration)"]
-    s3["Solution relevance<br/>(solution-relevance)"]
-    s4["Specification search<br/>(spec-search)"]
-    s5["Specification correction<br/>(specification-correction)"]
-    s6["Specification writing<br/>(specification-writing)"]
-    s7["ESOI behaviour judge<br/>(esoi-behaviour-judge)"]
-    s8["Word ranking<br/>(word-ranking)"]
-    s1 -->|"A page of each intent that opens with what a reader needs first, and every field of a specification as text a person can read, with lists as lists and connections as links"| s5
+    s3["Place a new solution<br/>(solution-placement)"]
+    s4["Solution relevance<br/>(solution-relevance)"]
+    s5["Specification search<br/>(spec-search)"]
+    s6["Specification correction<br/>(specification-correction)"]
+    s7["Specification writing<br/>(specification-writing)"]
+    s8["ESOI behaviour judge<br/>(esoi-behaviour-judge)"]
     s1 -->|"A page of each intent that opens with what a reader needs first, and every field of a specification as text a person can read, with lists as lists and connections as links"| s6
-    s3 -->|"Solutions best first, each with a score and the specifications that brought it"| s2
-    s4 -->|"The specifications that bear on the task, best first, each with what it connects to, and an indication when nothing bears on the task"| s3
-    s7 -->|"A verdict, pass or fail, with its reason in one line"| s0
-    s8 -->|"The specifications that share words with the task, best first, each with its score and the words matched"| s4
+    s1 -->|"A page of each intent that opens with what a reader needs first, and every field of a specification as text a person can read, with lists as lists and connections as links"| s7
+    s2 -->|"The briefing, what did not fit in it, the solution's parent and children, and the knowledge offered with it. For a new solution, the ranked candidates, the more foundational solutions that could exist, and the consideration record to write"| s3
+    s4 -->|"Solutions best first, each with a score and the specifications that brought it"| s2
+    s5 -->|"The specifications that bear on the task, best first, each with what it connects to, and an indication when nothing bears on the task"| s4
+    s8 -->|"A verdict, pass or fail, with its reason in one line"| s0
 ```
 
 ## Running experiments
@@ -80,21 +80,13 @@ flowchart LR
 
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Foundation scales and forecast](approach_choice/SPECS.md#approach-choicefoundation-scales):** Two named scales: the critical-thinking foundation (Evidence, read in the intent's context, and Perspectives; each level a stated likelihood that a judgement holds), and approach-choice, which builds on it for one approach for one intent with three parts (Effectiveness, Perspectives, and the Skill of whatever carries the approach). approach_forecast combines the answers, leaves out n/a parts, maps the number onto the stated priors and updates it as a Beta-binomial on recorded outcomes. An application gives its own object and meanings in a scale file that builds on approach-choice, and may rate only the parts it can. **Uses:** [Cascading comparison](../optimization/leaderboard/README.md).
-- **Metric:** **[Approach choice quality](approach_choice/SPECS.md#metric-for-approach-choice):** Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded.
+- **Metric:** **[Rating quality](approach_choice/SPECS.md#metric-for-approach-choice):** Give people who rely on a rating scale levels they can trust to guide their decisions.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Approach choice quality](approach_choice/README.md):** Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded.
-
-### [Approach choice quality](approach_choice/README.md) (`measure-approach-choice`)
-
-**Purpose:** Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded.
-
-**Approach:** Rate the reasons behind each forecast of an approach on its scale, and once outcomes are recorded compare the share fulfilled among approaches forecast at each level with the prior stated for it.
-
-**Application question:** Which approaches are forecast, at which levels, and against which prior?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
+    - **[Rating quality](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality/README.md):** Give people who rely on a rating scale levels they can trust to guide their decisions.
+      - **Parameters:** Scale: the approach-choice scale and each application's scale. Before outcomes: the reasons behind each forecast of an approach are rated on the scale, and a second rater who did not write them checks the rating. Was the solution Approach choice quality (measure-approach-choice), now only these parameters. Purpose: Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded. Approach: Rate the reasons behind each forecast of an approach on its scale, and once outcomes are recorded compare the share fulfilled among approaches forecast at each level with the prior stated for it. Measures of success: Before outcomes, the agreement of a second rater with the first on the rating of reasons; after outcomes, how close the share fulfilled at each forecast level is to its stated prior. Limitations: Until outcomes are recorded it checks the reasoning, not whether the forecast is right.
+    - **[Likelihood calibration](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#measure-likelihood-calibration):** Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
+      - **Parameters:** Results: the forecasts of approaches, by level. After outcomes are recorded: the share fulfilled among approaches forecast at each level is set against the prior stated for that level.
 
 ### [ESOI applied to AI behaviour](esoi_for_ai/README.md) (`esoi-for-ai`)
 
@@ -195,11 +187,11 @@ flowchart LR
 
 **Purpose:** Inform every judgement about a solution with what that solution has already learned.
 
-**Approach:** Prepare, for each solution a matter concerns, a briefing of what that solution has specified, measured and learned, placing what decides the judgement first within the attention available.
+**Approach:** Prepare, for each solution a matter concerns, a briefing of what that solution has specified, measured and learned, placing what decides the judgement first within the attention available, and for each new solution list the existing and the more foundational candidates in order of the similarity of their problems and then their ideals.
 
-**Application question:** What matter do you need to judge, what solution does it concern, and how much can the briefing hold?
+**Application question:** What matter do you need to judge, what solution does it concern (or is it a new solution), and how much can the briefing hold?
 
-**Out of scope:** Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns.
+**Out of scope:** Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns. It also holds no ranking algorithm: how candidates are ordered is the adopted ranking's.
 
 - **Entry call:** `esoi.run("solution-consideration", {'project': '.', 'solution_id': ''})`
 - **Selected implementation:** **[Network by closeness](solution_consideration/SPECS.md#solution-considerationnetwork_tiered):** A briefing is assembled from the network of specifications in rings of closeness to the solution: first its definition, its recorded results and which implementation is selected; then its metric, problems, ideals, implementations and the findings awaiting action on it; then its parent in brief, its children and the solutions it depends on by purpose and interface, and the solutions that depend on it by what they rely on. A solution with children adds how they combine. The rings fill the attention allowed in order, and what is cut is named. The solution's knowledge items are offered with the briefing: those that share rare words with the matter, with what is contradicted or expired left out. **Uses:** [Solution relevance](solution_relevance/README.md).
@@ -208,21 +200,29 @@ flowchart LR
   - **Measured by:**
     - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: cases, each with the facts a supported verdict depends on and what to leave out, and where an AI judges, the supported verdict. Pass rule: a case passes when the briefing holds the facts the verdict depends on and leaves out what the case says to leave out (where an AI judges, when the supported verdict is reached); the result is balanced with cost and time by weights fixed before any implementation was scored (accuracy 0.7, cost 0.15, time 0.15). Ensures: Ensures a judgement about a solution is informed by what that solution has specified, measured and learned, most of all where the deciding fact is held nowhere else. Limits: Where no one judges (tier 2), it sees whether the deciding fact is present, not whether a reader uses it. Most cases are constructed after one real occasion or drawn from ESOI's own specifications, so other intents may differ. The cases on knowledge are few and were written alongside the selection they test.
-- **Metric:** **[Metric fit](solution_consideration/SPECS.md#metric-for-solution-consideration-fit):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+- **Metric:** **[Measure rating](solution_consideration/SPECS.md#metric-for-solution-consideration-fit):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Metric fit](solution_consideration/README.md):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+    - **[Measure rating](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: the metric of a solution whose implementations may call an AI, one at a time (the metrics named under Measures metric ids). Role: what its solution needs. Rater: the intent owner. Scale: the metric-fit scale (the measure-rating arm metric-fit), one question of validity, a level from 0 to 1. Was the solution Metric fit (measure-solution-consideration-fit), now only these parameters. Purpose: Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it. Approach: Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1. Measures of success: The share of the listed metrics rated by their intent owner, and the agreement of a second rater with the owner on the level given to a sample of them. Limitations: It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
 
-### [Metric fit](solution_consideration/README.md) (`measure-solution-consideration-fit`)
+### [Place a new solution](solution_placement/README.md) (`solution-placement`)
 
-**Purpose:** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+**Purpose:** Put each new solution in the intent that implements the solution it belongs beneath.
 
-**Approach:** Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1.
+**Approach:** Propose the implementing intent of a matching solution as the home of a new solution, naming the problems and ideals that made it match.
 
-**Application question:** Which metric is rated, and which question of validity is asked of it?
+**Application question:** Which solution does the new solution belong beneath?
+
+**Out of scope:** Ordering the candidates, which Solution consideration does, and moving solutions that already exist.
 
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Implementing Intent of the Match](solution_placement/SPECS.md#solution-placementimplementing-intent-of-match):** The best-ranked candidate from Solution consideration that has an implementing sub-intent, and shares both a problem and an ideal with the new solution, is proposed as its home; when the candidates share only problems, or none has a sub-intent, no intent is proposed and the new solution stays beside its siblings. **Uses:** [Solution consideration](solution_consideration/README.md).
+- **Metric:** **[Intent fidelity](solution_placement/SPECS.md#metric-for-place-a-new-solution):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+  - **Formula:** [(measure-intent-fidelity, 1)]
+  - **Measured by:**
+    - **[Intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+      - **Parameters:** Owner: the owner of the intent a new solution is proposed for. Specification: the intent's specifications. Decisions: where each new solution is placed, rated by the owner against where they would place it.
 
 ### [Solution relevance](solution_relevance/README.md) (`solution-relevance`)
 
@@ -236,10 +236,11 @@ flowchart LR
 
 - **Entry call:** `esoi.run("solution-relevance", ...)`
 - **Selected implementation:** **[Word matches weighted by connections](solution_relevance/SPECS.md#solution-relevanceindex_with_links):** A matter is matched by its words against every specification, a word counting more the rarer it is and more in a name than in the body. Each match counts toward the solutions that specification names, and counts again at half weight for each solution or implementation it connects to, so a solution approached through several of its specifications rises. Scores are summed per solution, and a solution scoring under a quarter of the best is left out. **Uses:** [Specification search](spec_search/README.md).
-- **Metric:** **[Metric fit](solution_consideration/SPECS.md#metric-for-solution-consideration-fit):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+- **Metric:** **[Measure rating](solution_consideration/SPECS.md#metric-for-solution-consideration-fit):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Metric fit](solution_consideration/README.md):** Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+    - **[Measure rating](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/README.md):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+      - **Parameters:** Measure: the metric of a solution whose implementations may call an AI, one at a time (the metrics named under Measures metric ids). Role: what its solution needs. Rater: the intent owner. Scale: the metric-fit scale (the measure-rating arm metric-fit), one question of validity, a level from 0 to 1. Was the solution Metric fit (measure-solution-consideration-fit), now only these parameters. Purpose: Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it. Approach: Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1. Measures of success: The share of the listed metrics rated by their intent owner, and the agreement of a second rater with the owner on the level given to a sample of them. Limitations: It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
 - **Metric:** **[Real measurement](solution_relevance/SPECS.md#metric-for-solution-relevance):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** No formula is written yet
   - **Measured by:**
@@ -259,12 +260,12 @@ flowchart LR
 **Out of scope:** Understanding what is found, or judging whether work satisfies it; this solution finds and the reader understands. It's also not a judge of meaning: where one is used, the intent that uses the search supplies it.
 
 - **Entry call:** `esoi.run("spec-search", ...)`
-- **Selected implementation:** **[Staged search with a confidence gate](spec_search/SPECS.md#spec-searchlexical-vector-gated):** Relevance is found in stages of rising cost. Specifications are first ranked by the words they share with the task, as Word ranking proposes them, and that ranking is fused with a ranking by meaning when the intent supplies one. A gate then reads how strongly, and how alike, the two rankings point: a clear result or an empty one is returned at once, and any other is put once to a judge the intent supplies, over the best few candidates. Each specification returned brings the specifications it connects to. When no ranking by meaning or judge is supplied, or either fails, the ranking by words is the answer. **Uses:** [Word ranking](spec_search/word_ranking/README.md).
+- **Selected implementation:** **[Staged search with a confidence gate](spec_search/SPECS.md#spec-searchlexical-vector-gated):** Relevance is found in stages of rising cost. Specifications are first ranked by the ranking the repository adopts (ESOI specifies none, and with none adopted the search stops and says so), and that ranking is fused with a ranking by meaning when the intent supplies one. A gate then reads how strongly, and how alike, the two rankings point: a clear result or an empty one is returned at once, and any other is put once to a judge the intent supplies, over the best few candidates. Each specification returned brings the specifications it connects to. When no ranking by meaning or judge is supplied, or either fails, the adopted ranking is the answer.
 - **Metric:** **[Real measurement](spec_search/SPECS.md#metric-for-specification-search):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** No formula is written yet
   - **Measured by:**
     - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-      - **Parameters:** Cases: tasks, each with the specifications it concerns, and tasks that concern none. Pass rule: a task passes when every specification it concerns is among the few returned and nothing is returned for a task that concerns nothing; the value is the average over tasks. Ensures: Ensures each reader receives the specifications that bear on their task, and an indication when none do. Limits: Which specifications a task concerns is a labeller's judgement, so the metric inherits what the labeller noticed. With no judgement of meaning supplied, a task that shares no words with what it concerns is expected to be missed, and what an intent's own judgement adds is seen only where that intent measures it.
+      - **Parameters:** Cases: tasks, each with the specifications it concerns, and tasks that concern none. Pass rule: a task passes when every specification it concerns is among the few returned and nothing is returned for a task that concerns nothing; the value is the average over tasks. Ensures: Ensures each reader receives the specifications that bear on their task, and an indication when none do. Limits: Which specifications a task concerns is a labeller's judgement, so the metric inherits what the labeller noticed. With no judgement of meaning supplied, a task that the adopted ranking does not match to what it concerns is expected to be missed, and what an intent's own judgement adds is seen only where that intent measures it.
     - **[Reference-set check](../optimization/measurement_harness/reference_set_check/README.md):** Give owners of a step that returns a set of items a trustworthy yes or no on whether each returned set was right.
       - **Parameters:** For each task the specifications it concerns, none forbidden, and the cap of a few returned; a task that concerns nothing needs none, and anything returned for it fails.
 
@@ -298,21 +299,11 @@ flowchart LR
 
 - **Entry call:** `esoi.run("specification-writing", '.')`
 - **Selected implementation:** **[Rated writing taught by corrections](specification_writing/SPECS.md#specification-writingrate-and-rewrite):** One practice whose three parts run together: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated. **Uses:** [Cascading comparison](../optimization/leaderboard/README.md), [Intent registry](../structure/intent_registry/README.md), [Readable specifications](readable_specs/README.md), [Guidance distribution](../structure/skill_distribution/README.md).
-- **Metric:** **[Specification quality](specification_writing/SPECS.md#metric-for-specification-writing):** Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
+- **Metric:** **[Content representation](specification_writing/SPECS.md#metric-for-specification-writing):** Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Specification quality](specification_writing/README.md):** Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
-
-### [Specification quality](specification_writing/README.md) (`measure-specification-quality`)
-
-**Purpose:** Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
-
-**Approach:** A specification is judged by what a reader holding only its words can recover of the owner's meaning, field by field. Precision asks whether the words state that meaning and nothing else. Revising asks whether every word earns its place and the field is understood at first read. Padding does not raise the result.
-
-**Application question:** Which specifications do you want rated?
-
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
+    - **[Content representation](../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/README.md):** Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
+      - **Parameters:** Medium: words, as the specification-quality application of the content-representation measure. Owner: the intent owner whose meaning each specification states. Audience: a reader holding only the specification's words. Areas: Precision, Efficiency and Clarity (the last two together are revising), each rated field by field by a rater who did not write the specification, the three combined into one rating whose weights, level steps and pass bar Weighing records. Was the solution Specification quality (measure-specification-quality), now only these parameters. Purpose: Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original. Approach: A specification is judged by what a reader holding only its words can recover of the owner's meaning, field by field. Precision asks whether the words state that meaning and nothing else. Revising asks whether every word earns its place and the field is understood at first read. Padding does not raise the result. Measures of success: Precision: the share of fields whose stated content matches the owner's meaning, as judged by a blind rater. Efficiency: the share of fields in which a blind rater finds every word carrying meaning. Clarity: the share of fields a blind rater understands at first read. Combined rating: the share of specifications that pass. Delegation: the share of rated fields on which a delegate given only the specification acts as the owner would. Limitations: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
 
 ### [ESOI behaviour judge](esoi_for_ai/esoi_behaviour_judge/README.md) (`esoi-behaviour-judge`)
 
@@ -334,50 +325,28 @@ flowchart LR
     - **[Labelled-answer check](../optimization/measurement_harness/labelled_answer_check/README.md):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
       - **Parameters:** The examples and their known verdicts, each marked as the author's own or as written by whoever wrote the judge's criteria; the share that are the author's own is kept beside the result.
 
-### [Word ranking](spec_search/word_ranking/README.md) (`word-ranking`)
-
-**Purpose:** Narrow an intent's specifications to the few a task's words point to, at no cost, and let all of them be scanned in brief.
-
-**Approach:** Rank every specification by the words it shares with the task, propose the few that rank highest, and keep one line of each for scanning.
-
-**Application question:** What task's words should be matched against your specifications, and how many specifications should be proposed?
-
-**Out of scope:** Meaning beyond the words: a specification that bears on a task worded differently is not found here. It's also not the decision of what reaches the reader, only of what is proposed.
-
-- **Entry call:** `esoi.run("word-ranking", ...)`
-- **Selected implementation:** **[Weighted words](spec_search/word_ranking/SPECS.md#word-rankingweighted-tfidf):** A word counts more the rarer it is across all specifications, and more in a name than in a summary, and in a summary than in the body. A specification's rank is the sum of what each word it shares with the task counts, with singular and plural forms taken as one word.
-- **Metric:** **[Real measurement](spec_search/word_ranking/SPECS.md#metric-for-word-ranking):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** No formula is written yet
-  - **Measured by:**
-    - **[Real measurement](../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-      - **Parameters:** Cases: labelled tasks over the library's own specifications, and the scan of one line for each specification. Pass rule: a task passes when every specification it concerns is among the first few ranked, and the scan passes when its lines, all taken together, are under a set fraction of every specification in full. Ensures: Ensures the specifications a task concerns are among the few proposed before any judgement of meaning, and that scanning every specification in brief stays a small fraction of reading them all in full. Limits: A task that shares no words with the specification it concerns is expected to be missed. The tasks are labelled over this library's own specifications, so the result may not hold for specifications written in another vocabulary.
-    - **[Reference-set check](../optimization/measurement_harness/reference_set_check/README.md):** Give owners of a step that returns a set of items a trustworthy yes or no on whether each returned set was right.
-      - **Parameters:** For each task the specifications it concerns, none forbidden, and the cap of the few ranked; the scan's cap is the set fraction of every specification in full.
-
 ## One level below
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
 - **[Approach choice](approach_choice/README.md)** (solution with implementations): Choose which solutions an intent has by a stated, comparable likelihood instead of by impression.
-- **[Approach choice quality](approach_choice/README.md)** (solution with implementations): Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded.
 - **[ESOI applied to AI behaviour](esoi_for_ai/README.md)** (solution with implementations and parts below it): Ensure AI acts by ESOI's principles in its own work.
 - **[Intent orientation](local_application_index/README.md)** (solution with implementations): Orient those who carry out intents to where each intent is specified.
 - **[Readable specifications](readable_specs/README.md)** (solution with implementations): Display an intent specification for people to understand at a glance.
 - **[Remote copy sync](remote_copy_sync/README.md)** (solution with implementations): Let people correct an intent specification in the system where they already work.
 - **[Review tracker](review_tracker/README.md)** (solution with implementations): Bring the whole of an intent and its latest results before its owner for review.
 - **[Solution consideration](solution_consideration/README.md)** (solution with implementations): Inform every judgement about a solution with what that solution has already learned.
-- **[Metric fit](solution_consideration/README.md)** (solution with implementations): Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it.
+- **[Place a new solution](solution_placement/README.md)** (solution with implementations): Put each new solution in the intent that implements the solution it belongs beneath.
 - **[Solution relevance](solution_relevance/README.md)** (solution with implementations): Identify every solution a matter concerns.
-- **[Specification search](spec_search/README.md)** (solution with implementations and parts below it): Bring each reader the specifications that bear on their task.
+- **[Specification search](spec_search/README.md)** (solution with implementations): Bring each reader the specifications that bear on their task.
 - **[Specification correction](specification_correction/README.md)** (solution with implementations): Let an intent owner correct a specification at the moment and place they notice a fault.
 - **[Specification writing](specification_writing/README.md)** (solution with implementations): Represent the intent owner's meaning exactly in every specification.
-- **[Specification quality](specification_writing/README.md)** (solution with implementations): Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
 
 ## Where to go next
 
 - Parent intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../../esoi/README.md)
 - Repository: [top README](../../../../README.md)
-- Specifications beside the code: [implementations/python/esoi/understanding/approach_choice](approach_choice/README.md), [implementations/python/esoi/understanding/esoi_for_ai](esoi_for_ai/README.md), [implementations/python/esoi/understanding/local_application_index](local_application_index/README.md), [implementations/python/esoi/understanding/readable_specs](readable_specs/README.md), [implementations/python/esoi/understanding/remote_copy_sync](remote_copy_sync/README.md), [implementations/python/esoi/understanding/review_tracker](review_tracker/README.md), [implementations/python/esoi/understanding/solution_consideration](solution_consideration/README.md), [implementations/python/esoi/understanding/solution_relevance](solution_relevance/README.md), [implementations/python/esoi/understanding/spec_search](spec_search/README.md), [implementations/python/esoi/understanding/specification_correction](specification_correction/README.md), [implementations/python/esoi/understanding/specification_writing](specification_writing/README.md), [implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge](esoi_for_ai/esoi_behaviour_judge/README.md), [implementations/python/esoi/understanding/spec_search/word_ranking](spec_search/word_ranking/README.md)
+- Specifications beside the code: [implementations/python/esoi/understanding/approach_choice](approach_choice/README.md), [implementations/python/esoi/understanding/esoi_for_ai](esoi_for_ai/README.md), [implementations/python/esoi/understanding/local_application_index](local_application_index/README.md), [implementations/python/esoi/understanding/readable_specs](readable_specs/README.md), [implementations/python/esoi/understanding/remote_copy_sync](remote_copy_sync/README.md), [implementations/python/esoi/understanding/review_tracker](review_tracker/README.md), [implementations/python/esoi/understanding/solution_consideration](solution_consideration/README.md), [implementations/python/esoi/understanding/solution_placement](solution_placement/README.md), [implementations/python/esoi/understanding/solution_relevance](solution_relevance/README.md), [implementations/python/esoi/understanding/spec_search](spec_search/README.md), [implementations/python/esoi/understanding/specification_correction](specification_correction/README.md), [implementations/python/esoi/understanding/specification_writing](specification_writing/README.md), [implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge](esoi_for_ai/esoi_behaviour_judge/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

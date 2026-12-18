@@ -7,11 +7,10 @@ from esoi.understanding.spec_search import spec_search as ss
 
 
 def entry(kind, id_, title, summary="", refs=(), intent="demo"):
-    return {"id": id_, "kind": kind, "intent": intent, "title": title, "summary": summary, "refs": list(refs),
-            "terms": ss.terms_of(title, summary)}
+    return {"id": id_, "kind": kind, "intent": intent, "title": title, "summary": summary, "refs": list(refs)}
 
 
-INDEX = {"version": 1, "n": 9, "df": {}, "entries": [
+INDEX = {"version": 2, "n": 9, "entries": [
     entry("intent", "demo", "Reliable nightly invoices for small shops"),
     entry("problem", "prob-invoices-late", "Invoices arrive late", "Nightly invoice batch finishes after shops open.",
           refs=("sol-invoice-queue", "ideal-on-time")),

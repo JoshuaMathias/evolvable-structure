@@ -59,7 +59,7 @@
 **Selected:** [context-field](#contextual-knowledgecontext-field) (A context column in knowledge.csv)
 
 **Parent problem ids:**
-- [prob-measurements-untrusted](../../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
+- [prob-measurements-untrusted](../../../../../SPECS.md#prob-measurements-untrusted) (Results untrusted)
 
 **Authoritative metric id:** [metric-contextual-knowledge](#metric-for-contextual-knowledge)
 

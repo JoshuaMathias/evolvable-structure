@@ -8,7 +8,7 @@
 
 ### prob-others-cannot-adopt
 
-<!-- esoi-base: name=3de9ae05 description=dee1fb2d who_has_it=15326c25 significance=ecd66c8d impediment=ab9625c3 constraints=5ee0ebea workarounds=20fee076 solution_ids=4b676825 ideal_ids=82e33341 parent_problem_ids=db1e4c34 -->
+<!-- esoi-base: name=3de9ae05 description=dee1fb2d who_has_it=15326c25 significance=ecd66c8d impediment=ab9625c3 constraints=5ee0ebea workarounds=20fee076 solution_ids=2af6212c ideal_ids=82e33341 parent_problem_ids=db1e4c34 -->
 
 **Name:** Framework bound to its author
 
@@ -28,6 +28,7 @@
 - [the-standard](#the-standard) (Framework guidance)
 - [apply-philosophy](../apply_philosophy/SPECS.md#apply-philosophy) (Apply philosophy)
 - [interpret-philosophy](../interpret_philosophy/SPECS.md#interpret-philosophy) (Interpret philosophy)
+- [instruct-as-author](../instruct_as_author/SPECS.md#instruct-as-author) (Instruct as the author)
 
 **Ideal ids:**
 - [ideal-adoptable-structure](../../SPECS.md#ideal-adoptable-structure) (Rooted intention)
@@ -114,40 +115,6 @@
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
 
-### measure-docs-and-templates
-
-<!-- esoi-base: name=3fb9ae65 approach=9dc32cca purpose=a999127f description=595c7f7b measures_of_success=c091719c milestones=458d1368 limitations=619c1e40 application_question=cec6ea28 milestones_sentence=ccb3b35c -->
-
-> No implementation is selected yet.
-
-**Name:** Guidance sufficiency
-
-**Approach:** Have a newcomer apply the standard from its guidance alone, rate how closely the application matches how its author would apply it, and divide the rating by the attention spent, counting each question asked as attention.
-
-**Purpose:** Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
-
-**Description:** Guidance is worth what a newcomer can do with it alone, and each question a newcomer has to ask is attention the author would have spared them. A newcomer applies the standard from its guidance without help, the application is rated by how closely it matches how its author would apply it, and the rating is divided by the attention spent, so guidance that is accurate only for those who already know it does not look as good as guidance that works for a stranger.
-
-**Measures of success:** The average rating divided by attention over newcomers, above that of newcomers given the best available baseline guidance, and a second rater giving the same rating on a sample of applications.
-
-**Milestones:**
-- form-checked
-  - **Sentence:** What counts as a close match with the author's application, and as attention spent, is written so that two raters give the same figures for one recorded newcomer.
-- one-newcomer-followed
-  - **Sentence:** One newcomer applies the standard from its guidance alone, the application is rated, and the rating is divided by the attention spent.
-- thirty-newcomers-followed
-  - **Sentence:** Thirty newcomers do the same and the average is above that of the best available baseline guidance.
-- people-confirm
-  - **Sentence:** Five people who are newcomers to ESOI say that the attention counted is the attention they spent.
-
-**Limitations:** A simulated newcomer misreads and asks differently from a person. Each rating is the judgement of ESOI's author or of a delegate, so the metric inherits what they notice. Whether an application goes on to benefit its intent is not seen.
-
-**Application question:** What does the newcomer set out to apply, and from which guidance alone?
-
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
-
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
-
 ## Implementations
 
 ### the-standard:standard-document
@@ -172,7 +139,7 @@
 
 ### the-standard:documentation-folder
 
-<!-- esoi-base: name=fae8f171 description=8aa3263f advantages=a314e4ea disadvantages=7bf23774 artifacts=3d002f05 solution_id=bab5b2e1 uses_solution_ids=1a47eac7 -->
+<!-- esoi-base: name=fae8f171 description=8aa3263f advantages=a314e4ea disadvantages=7bf23774 artifacts=3d002f05 solution_id=bab5b2e1 uses_solution_ids=d217bfd3 -->
 
 **Name:** Documentation by reader need
 
@@ -195,6 +162,7 @@
 **Uses solution ids:**
 - [the-steps](../../ui/the_steps/SPECS.md#the-steps) (Application steps)
 - [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
+- [instruct-as-author](../instruct_as_author/SPECS.md#instruct-as-author) (Instruct as the author)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
@@ -238,7 +206,7 @@
 
 ### Metric for Framework guidance
 
-<!-- esoi-base: purpose=ed7c5169 cascading_conditionals=4071ebc4 expiration=64123734 solution_ids=bab5b2e1 measuring_solution_ids=16dec712 command=140bedbf parent_metric_ids=954550da cascading_conditionals_instruction=79495ede cascading_conditionals_rating=c51d56e7 cascading_conditionals_pass=0f9182f2 cascading_conditionals_when=20c7fe64 -->
+<!-- esoi-base: purpose=ed7c5169 cascading_conditionals=4071ebc4 expiration=64123734 solution_ids=bab5b2e1 measuring_solution_ids=41a3f478 command=140bedbf parent_metric_ids=954550da cascading_conditionals_instruction=79495ede cascading_conditionals_rating=c51d56e7 cascading_conditionals_pass=0f9182f2 cascading_conditionals_when=20c7fe64 parameters=8f589978 -->
 
 **Metric id:** metric-docs-and-templates · **Measures:** [the-standard](#the-standard)
 
@@ -248,7 +216,7 @@
 
 > **Measured by:**
 >
-> - **Guidance sufficiency** ([measure-docs-and-templates](#measure-docs-and-templates)): Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible.
+> - **Intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 **Purpose:** The average rating of how closely each newcomer's application of ESOI matches how its author would apply it, divided by the normalized attention the newcomer spent, over all newcomers evaluated; a question a newcomer had to ask counts as attention.
 
@@ -280,12 +248,18 @@
 - [the-standard](#the-standard) (Framework guidance)
 
 **Measuring solution ids:**
-- [measure-docs-and-templates](#measure-docs-and-templates) (Guidance sufficiency)
+- [measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Intent fidelity)
 
 **Command:** none
 
 **Parent metric ids:**
 - [metric-adoption-effort](../../SPECS.md#metric-for-apply-the-framework)
+
+**Parameters:**
+
+- **Intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity))
+  - **Question:** Which decisions do delegates make, and what does the owner count as the same decision?
+  - **Answer:** Owner: the author of ESOI. Specification: the guidance alone, which is what a newcomer reads to begin. Decisions: each newcomer's application of ESOI to an intent, rated by the author on how closely it matches how the author would apply it, divided by the attention spent, each question asked counting as attention. Baseline: newcomers given the best available baseline guidance. Was the solution Guidance sufficiency (measure-docs-and-templates), now only these parameters. Purpose: Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible. Approach: Have a newcomer apply the standard from its guidance alone, rate how closely the application matches how its author would apply it, and divide the rating by the attention spent, counting each question asked as attention. Measures of success: The average rating divided by attention over newcomers, above that of newcomers given the best available baseline guidance, and a second rater giving the same rating on a sample of applications. Limitations: A simulated newcomer misreads and asks differently from a person. Each rating is the judgement of ESOI's author or of a delegate, so the metric inherits what they notice. Whether an application goes on to benefit its intent is not seen.
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

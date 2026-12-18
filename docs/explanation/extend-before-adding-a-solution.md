@@ -3,6 +3,15 @@
 A task that comes up is almost never a new solution. The solutions of an intent are its long-term jobs; a task is one occasion
 that touches one of them. So extend what exists first, and create a solution only when one is genuinely missing and lasting.
 
+## The one mechanism: consideration
+
+A new solution, a measuring solution included, is considered before it is written, whatever it measures. Solution consideration lists the existing
+solutions and the more foundational ones that could exist (those with more dependents than a solution in the intent the new one would join), in order of
+the similarity of their problems first and then of their ideals, and the decision is recorded in the repository's consideration file (`[consider]
+solutions` in the configuration; rule S69 flags a solution with no record): a new solution, a measure applied with parameters, or a solution placed
+beneath a match (Place a new solution proposes the implementing intent). ESOI names no algorithm for the order: the repository adopts a ranking
+(`esoi.understanding.spec_search.ranking_hook`), and with none adopted the consideration says so instead of ordering by words.
+
 ## The rule
 
 When a new behaviour is wanted, look for the existing solution whose purpose it serves and extend that:
