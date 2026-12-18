@@ -182,6 +182,27 @@ def test_the_owners_correction_is_a_lesson_the_judge_reads_on_later_judgements(f
     assert "never average over invented sizes" in seen[0]
 
 
+def test_a_second_framework_in_sequence_never_sees_the_first_ones_state(fake, monkeypatch):
+    """Order dependence would be a bug: after the author's framework has judged (and kept) a decision, a person's framework judges the same decision from its own
+    framework, its own roots and its own keys, with no kept output and no context carried over."""
+    prompts = []
+    original = fake.answer
+    fake.answer = lambda messages, model=None, system=None: prompts.append(messages[0]["content"]) or original(messages, model, system)
+    author = call_context.resolve(None)
+    with call_context.using_framework(None):
+        first = ModelJudge().apply("how to share?", "weighing-metric-parts")
+        again = ModelJudge().apply("how to share?", "weighing-metric-parts")
+    assert (first["reused"], again["reused"], first["framework"]) == (False, True, author["fingerprint"])
+    before = len(prompts)
+    with call_context.using_framework(PERSON) as persons:
+        second = ModelJudge().apply("how to share?", "weighing-metric-parts")
+        assert call_context.framework() is persons and persons["fingerprint"] != author["fingerprint"]
+    assert second["reused"] is False and second["framework"] == persons["fingerprint"]       # the author's kept judgement is not returned for the person
+    asked = "\n".join(prompts[before:])
+    assert persons["fingerprint"] in asked and author["fingerprint"] not in asked and "pat-epistemological-1" in asked
+    assert call_context.RESOLVED.get() is None or call_context.RESOLVED.get()["fingerprint"] == author["fingerprint"]   # leaving the block leaves nothing of the person's behind
+
+
 def test_apply_philosophy_reuses_until_the_framework_changes(fake):
     judge = ModelJudge()
     first = judge.apply("how to share?", "weighing-metric-parts", framework.author_framework())
