@@ -13,6 +13,7 @@ from esoi.understanding.review_tracker.interface import ReviewTracking
 from esoi.understanding.remote_copy_sync.interface import RemoteCopySyncing
 from esoi.understanding.local_application_index.interface import LocalApplicationIndexing
 from esoi.understanding.specification_writing.interface import SpecificationWriting
+from esoi.understanding.apply_solution.interface import ApplySolution
 
 
 @implementation("communicate-intent", "understanding")
@@ -28,6 +29,7 @@ class UnderstandingFlow:
     remote_copy: Lazy[RemoteCopySyncing]
     local_index: Lazy[LocalApplicationIndexing]
     specification_writing: Lazy[SpecificationWriting]
+    apply_solution: Lazy[ApplySolution]
 
     def review(self, project: str) -> Dict[str, Any]:
         with intents.session():    # the specification folders are found once for the whole review
@@ -39,6 +41,7 @@ class UnderstandingFlow:
                 "remote-copy-sync": self.remote_copy.status(project),
                 "local-application-index": self.local_index.describe(project),
                 "specification-writing": self.specification_writing.describe(project),
+                "apply-solution": {"problems": len(self.apply_solution.problems(project))},
             }
             from esoi.structure.intent_registry.registry import load_project
             from esoi.understanding.spec_search import spec_index, spec_search

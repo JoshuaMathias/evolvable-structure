@@ -58,7 +58,7 @@
 
 ### write-implementations
 
-<!-- esoi-base: name=970c27f1 approach=9e93eaaf purpose=0ac7c14d description=0872ed6c out_of_scope=9ab640b5 measures_of_success=c86d06c7 milestones=f354b655 limitations=743340f7 knowledge=3b12f86a parameters=789ed8ca inputs=e49cf999 outputs=4b1e53ea effects=0265d52d usage_notes=aa2a980e application_question=2d352df1 problem_ids=514a2b0e ideal_ids=07a592bf metric_ids=67a24f5a implementations=9e2a8893 selected=74f44413 parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=67a24f5a milestones_sentence=84cda85a -->
+<!-- esoi-base: name=970c27f1 approach=9e93eaaf purpose=0ac7c14d description=0872ed6c out_of_scope=9ab640b5 measures_of_success=55ffc0ea milestones=f354b655 limitations=743340f7 knowledge=3b12f86a parameters=789ed8ca inputs=d116e3b5 outputs=4b1e53ea effects=0265d52d usage_notes=aa2a980e application_question=2d352df1 problem_ids=514a2b0e ideal_ids=07a592bf metric_ids=67a24f5a implementations=9e2a8893 selected=74f44413 parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=67a24f5a milestones_sentence=84cda85a -->
 
 > Chosen now: [Write the Plan and an Alternative](#write-implementationsplanned-plus-alternative) (it is the one selected).
 
@@ -72,7 +72,7 @@
 
 **Out of scope:** Building, measuring or choosing between implementations.
 
-**Measures of success:** Whether each implementation meets its definition, and the share of solutions with a planned implementation and at least one alternative that competes on the same metric. The weighted measure of written implementations: how well each meets its definition (0.5) and the share of solutions that have a planned implementation and an alternative competing on the same metric (0.5).
+**Measures of success:** Whether each implementation meets its definition, and the share of solutions with a planned implementation and at least one alternative that competes on the same metric. The measure of written implementations gives equal shares to how well each meets its definition and to the share of solutions that have a planned implementation and an alternative competing on the same metric.
 
 **Milestones:**
 - alternative-present-one [metric=metric-write-implementations@tier-3]
@@ -89,7 +89,7 @@
 
 **Parameters:** work_size (the size of the work, which sets how many alternatives each solution has)
 
-**Inputs:** solution (its interface and milestones, from Write the solution), metric (the authoritative metric and its cases, from Apply measures)
+**Inputs:** solution (its interface and milestones, from Write specifications), metric (the authoritative metric and its cases, from Apply measures)
 
 **Outputs:** implementations (each with its name, what it is, its advantages and its disadvantages), alternatives (at least one alternative to the planned implementation, such as do nothing), ready_to_measure (whether each implementation can be run on the metric's cases behind the solution's interface)
 

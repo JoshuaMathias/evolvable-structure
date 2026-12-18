@@ -64,6 +64,93 @@
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
 
+### prob-problems-missing-or-untrue
+
+<!-- esoi-base: name=082da2c9 description=9cced207 who_has_it=ed854056 significance=964fd67c impediment=7776bee4 constraints=e566c8c2 workarounds=bef90000 solution_ids=78c76024 ideal_ids=afc462cc parent_problem_ids=0437d879 -->
+
+**Name:** Problems missing or untrue
+
+**Description:** Problems are written as tasks, sweeping claims or strawmen, or left unwritten, so a solution is built for something that is not true or not the one that matters.
+
+**Who has it:** Owners and the AIs and people who carry out their intents.
+
+**Significance:** A solution built for a problem that is not true is measured by whether it addresses something that is not true, and the real problem goes unopposed.
+
+**Impediment:** A problem is easier to write as the absence of the solution already in mind, and what already exists is easy to overlook.
+
+**Constraints:** Every sentence is true; the existing structure and knowledge are searched everywhere the product's data lives, not only the repository at hand.
+
+**Workarounds:** A list of tasks, or a complaint written in sweeping terms.
+
+**Solution ids:**
+- [specification-writing](#specification-writing) (Write specifications)
+
+**Ideal ids:**
+- [ideal-true-problems](#ideal-true-problems) (True problems)
+
+**Parent problem ids:**
+- [prob-intent-lost-in-specification](#prob-intent-lost-in-specification) (Intent lost in its specification)
+
+> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+
+### prob-ideals-leave-problems-unopposed
+
+<!-- esoi-base: name=a60f1f16 description=c2f4c61f who_has_it=b9ae3ef4 significance=80c21885 impediment=b46d3ede constraints=d3fb20f4 workarounds=1d35d39b solution_ids=78c76024 ideal_ids=a833e6b6 parent_problem_ids=0437d879 -->
+
+**Name:** Ideals leave problems unopposed
+
+**Description:** Ideals are written as means, or too few are written, so a critical problem has no direction of improvement that opposes it and progress against it goes unmeasured.
+
+**Who has it:** Owners, and the AIs and people who write solutions toward the ideals.
+
+**Significance:** A critical problem with no ideal has no measure of progress, so solutions tend to be chosen by what is easy to build, and a means written as an ideal makes a solution that differs seem wrong.
+
+**Impediment:** A means is easier to name than a state, and a problem that no ideal opposes is not flagged.
+
+**Constraints:** Absolutes are expected in an ideal; the owner confirms each ideal, since it sets the direction.
+
+**Workarounds:** A wish list of features.
+
+**Solution ids:**
+- [specification-writing](#specification-writing) (Write specifications)
+
+**Ideal ids:**
+- [ideal-every-critical-problem-opposed](#ideal-every-critical-problem-opposed) (Every critical problem opposed)
+
+**Parent problem ids:**
+- [prob-intent-lost-in-specification](#prob-intent-lost-in-specification) (Intent lost in its specification)
+
+> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+
+### prob-solution-reinvented-or-underspecified
+
+<!-- esoi-base: name=f65a5e8a description=ff8b0719 who_has_it=d3f8670d significance=7ab85b5d impediment=3f423ac3 constraints=9aac106b workarounds=5d7f17f8 solution_ids=78c76024 ideal_ids=47b65ad6 parent_problem_ids=0437d879 -->
+
+**Name:** Solution reinvented or underspecified
+
+**Description:** A solution is written without looking for one that already does the job, or without an interface and milestones, so work is rebuilt and the owner or delegate cannot tell what to do next.
+
+**Who has it:** Owners, and the AIs and people who carry out their solutions.
+
+**Significance:** Rebuilt structure is a second thing to maintain and measure, and a solution without milestones or an interface cannot be carried out or changed safely.
+
+**Impediment:** Existing solutions are specified in other intents and are hard to find from the need, and writing a new one is more direct than looking.
+
+**Constraints:** An existing solution is applied before a new one is written; each field is written as the template asks; the inputs and outputs are named so that they connect.
+
+**Workarounds:** Searching by memory, and describing a solution as a task list.
+
+**Solution ids:**
+- [specification-writing](#specification-writing) (Write specifications)
+
+**Ideal ids:**
+- [ideal-solution-ready-to-carry-out](#ideal-solution-ready-to-carry-out) (Solution ready to carry out)
+
+**Parent problem ids:**
+- [prob-intent-lost-in-specification](#prob-intent-lost-in-specification) (Intent lost in its specification)
+
+> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+
 ## Ideals
 
 ### ideal-exact-specification
@@ -88,25 +175,88 @@
 **Parent ideal ids:**
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
 
+### ideal-true-problems
+
+<!-- esoi-base: name=ad6c3ee4 principle=da28b593 state_description=30a06125 hints_of_measurement=3d51de83 problem_ids=7528e4db solution_ids=78c76024 parent_ideal_ids=8f7d156a -->
+
+**Name:** True problems
+
+**Principle:** Each problem says what is true today, so that what is built answers something real.
+
+**State description:** I read the list of problems to someone who works in the field. They nod at each and name nothing that is false or already solved. Beside each problem I can see who has it, how often and at what cost, what makes it hard, and what is already known about it.
+
+**Hints of measurement:** The share of problems a person who knows the field accepts; the number of problems later dropped as false.
+
+**Problem ids:**
+- [prob-problems-missing-or-untrue](#prob-problems-missing-or-untrue) (Problems missing or untrue)
+
+**Solution ids:**
+- [specification-writing](#specification-writing) (Write specifications)
+
+**Parent ideal ids:**
+- [ideal-exact-specification](#ideal-exact-specification) (Exact specification)
+
+### ideal-every-critical-problem-opposed
+
+<!-- esoi-base: name=64a87487 principle=1ff63053 state_description=bb82e756 hints_of_measurement=115e8f57 problem_ids=b27cb8a8 solution_ids=78c76024 parent_ideal_ids=8f7d156a -->
+
+**Name:** Every critical problem opposed
+
+**Principle:** Every critical problem is opposed by an ideal, which states what is wanted and not how to get it.
+
+**State description:** I lay the problems on one side of a table and the ideals on the other and draw a line from each critical problem to an ideal that opposes it. No critical problem is without a line. Each ideal reads as a place I would like to be, and none names a tool I would have to use to get there.
+
+**Hints of measurement:** The share of critical problems opposed by an ideal; the number of ideals later found to be means.
+
+**Problem ids:**
+- [prob-ideals-leave-problems-unopposed](#prob-ideals-leave-problems-unopposed) (Ideals leave problems unopposed)
+
+**Solution ids:**
+- [specification-writing](#specification-writing) (Write specifications)
+
+**Parent ideal ids:**
+- [ideal-exact-specification](#ideal-exact-specification) (Exact specification)
+
+### ideal-solution-ready-to-carry-out
+
+<!-- esoi-base: name=04e208a3 principle=f6e6d176 state_description=95990372 hints_of_measurement=c6082658 problem_ids=03f12a45 solution_ids=78c76024 parent_ideal_ids=8f7d156a -->
+
+**Name:** Solution ready to carry out
+
+**Principle:** Each solution builds on what exists and is specified so that its owner or a delegate knows what to do next.
+
+**State description:** I hand a solution to someone who has not met the work. Its milestones, in order, tell them what to do next, its interface says what to give it and what comes back, and it names the existing solutions it builds on and the parameters it set on them. Nothing in it duplicates what the library already holds.
+
+**Hints of measurement:** The share of needs for which an existing solution that could do the job was found; whether a delegate can say what to do next from the solution alone.
+
+**Problem ids:**
+- [prob-solution-reinvented-or-underspecified](#prob-solution-reinvented-or-underspecified) (Solution reinvented or underspecified)
+
+**Solution ids:**
+- [specification-writing](#specification-writing) (Write specifications)
+
+**Parent ideal ids:**
+- [ideal-exact-specification](#ideal-exact-specification) (Exact specification)
+
 ## Solutions
 
 ### specification-writing
 
-<!-- esoi-base: name=7ac888fa approach=d6baace2 purpose=84e06a5f description=8001a78d out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7dc79f13 knowledge=a29484df tags=ec591713 parameters=109bbda2 inputs=f58ffe9c outputs=be10ef60 effects=47b5bb2e usage_notes=e58530ad application_question=d0245ac4 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=00dabe44 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 milestones_sentence=b058ca2b -->
+<!-- esoi-base: name=7ac888fa approach=2407bdce purpose=84e06a5f description=30a5fd3e out_of_scope=927a2cc5 measures_of_success=2be5d815 milestones=1e3ad0b6 limitations=3b25d006 knowledge=faaf95b8 tags=ec591713 parameters=52145e6f inputs=78268083 outputs=846b37ca effects=3253dac9 usage_notes=ea6d2077 application_question=c0acbc7e problem_ids=73df06cc ideal_ids=5b2b5aaf metric_ids=0681a33b interface_name=a9ca4842 implementations=0b0deedc selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 milestones_sentence=9acd41dc -->
 
 > Chosen now: [Rated Writing Taught by Corrections](#specification-writingrate-and-rewrite) (it is the one selected).
 
 **Name:** Write specifications
 
-**Approach:** Judge each specification against its intent owner's meaning for precision, efficiency and clarity, rewrite until all three hold, and bring the owner's earlier corrections to each new writing.
+**Approach:** Judge each specification against its intent owner's meaning for precision, efficiency and clarity, rewrite until all three hold, and bring the owner's earlier corrections to each new writing. For problems, ideals and solutions, decide the set (with candidates from Brainstorm specifications), write each, link them with the check that every critical problem is opposed by an ideal, reuse where an existing one serves, and iterate until a pass adds or changes nothing.
 
 **Purpose:** Represent the intent owner's meaning exactly in every specification.
 
-**Description:** A specification is worth building on only when it says what its intent owner means, and words can't be assumed to do so because they are complete. Every specification is judged against the meaning it stands for in three areas held together: precision, that each field answers its role with all that is meant and nothing else; efficiency, that every word carries meaning; and clarity, that a reader with only the specification understands it as the owner would. Each judgement has a defined meaning and a reason naming the words at fault, so a rating directs its own rewrite. Rigor rises only where more depends on a specification: the writer's own rating first, then a rater who did not write it, then the work of a delegate who acts from it, and finally the intent owner. Each correction the owner makes is retained with what it replaced and brought to whoever next writes a field of that kind, so the owner's standard is learned and not asked for twice.
+**Description:** A specification is worth building on only when it says what its intent owner means, and words can't be assumed to do so because they are complete. Every specification is judged against the meaning it stands for in three areas held together: precision, that each field answers its role with all that is meant and nothing else; efficiency, that every word carries meaning; and clarity, that a reader with only the specification understands it as the owner would. Each judgement has a defined meaning and a reason naming the words at fault, so a rating directs its own rewrite. Rigor rises only where more depends on a specification: the writer's own rating first, then a rater who did not write it, then the work of a delegate who acts from it, and finally the intent owner. Each correction the owner makes is retained with what it replaced and brought to whoever next writes a field of that kind, so the owner's standard is learned and not asked for twice. The same solution also writes the problems, ideals and solutions of an intent, with the type as a parameter: it decides the set, writes each specification, links them, reuses what exists and returns to an earlier type when reuse changes its set, until a pass adds or changes nothing. Without it, problems become strawmen, ideals leave problems unopposed and solutions are rebuilt.
 
-**Out of scope:** Whether the intent is worthwhile; a mistaken intent stated exactly is well written. It's also not whether a specification is complete in form, and not a means of choosing between implementations.
+**Out of scope:** Whether the intent is worthwhile; a mistaken intent stated exactly is well written. It's also not whether a specification is complete in form, not a means of choosing between implementations, and not the specifications of an intent, a metric or an implementation, which Define the intent, Apply measures and Write implementations write.
 
-**Measures of success:** The quality with which specifications represent their intent owner, as the owner would judge it.
+**Measures of success:** The quality with which specifications represent their intent owner, as the owner would judge it. For a set, how well each specification meets its definition and whether the set is true, opposed and reuses what exists.
 
 **Milestones:**
 - self-rating-passes
@@ -117,6 +267,12 @@
   - **Sentence:** Trial: In all of 7 trials, a delegate holding only the specifications applies them as the intent owner would (Sound or Full), and closer than a delegate given specifications written from the template prompts alone.
 - confirmation-intent-owner
   - **Sentence:** Confirmation: The intent owner confirms the intent specification, and across the 30 specifications written next, no correction of a kind already made recurs.
+- set-accepted-one [metric=metric-specification-set@tier-3]
+  - **Sentence:** One intent's problems, ideals and solutions are written by this flow and accepted by the intent owner.
+- set-accepted-thirty [metric=metric-specification-set@tier-4]
+  - **Sentence:** Thirty intents' sets are accepted, each with every critical problem opposed and an existing solution applied where one fit.
+
+**Limitations:** An AI can write a problem that reads as true to those who do not know the field, and only a reader who does can say it is not. A check that every problem is opposed cannot say whether the opposing ideal is the right one. Finding an existing solution depends on how well the existing solutions are specified, and an applicable one that is poorly described is missed.
 
 **Knowledge:**
 - Useful context can be lost when consciousness is translated into words, so a specification is judged against the meaning it came from and not by its own completeness. *(assumption; Chosen by the author; the definition of Intent in the skill)* <!-- k-specification-writing-1 -->
@@ -127,36 +283,59 @@
 - Specs are an art form and formal definition standards do not apply, so a term is clear when a reader who searches its words on the web, with their most likely connotations, would understand it as intended; a word is fixed or glossed only where its likely meaning differs from the intended one or the search would mislead, and plain or standard terms are left alone, with no padding by definitions. *(perspective; person:the owner, 2026-12-16 (relayed): specs are an art form, APA-style definitions do not apply; the clarity test for a word is whether a web search of the words, with their likely connotations, would be understood appropriately.)* [perspective: owner] <!-- k-specification-writing-6 -->
 - The current state of an application is not the text of any problem, and its purpose is not the purpose of a particular problem: each problem states what is true of its own part and each solution its own purpose. *(lesson; person:the author, 2026-12-02 (said once))* <!-- k-specification-writing-7 -->
 - An application's current state, purpose and preferences inform the specifications written for it, and they are not the same text: they are read and applied, never copied into a specification. *(lesson; person:the author, 2026-12-02 (said once))* <!-- k-specification-writing-8 -->
+- Problems are written by the AI, which gathers what is known and what exists, and a person is asked only about open questions. *(assumption; Joshua Mathias, 2026-12-18, in chat, confirmed the list of solutions for applying ESOI (writing the problems is an AI step, with difficulties, constraints, workarounds and what is already known).)* <!-- k-specification-writing-9 -->
+- A Concept AI design that searched only its own repository invented workspaces, projects and datasets that another repository's endpoints already had, so the search for what exists covers every repository the product's data lives in. *(lesson; Joshua Mathias, 2026-12-12.)* <!-- k-specification-writing-10 -->
+- A problem describes today, so every sentence must be true: no sweeping never, nobody or always that a person who knows the field would call false, and no strawman written to make a solution look needed. Say what is missing, for whom, how often and at what cost, in plain words. *(assumption; The author's steps (steps.md), step 5.)* <!-- k-specification-writing-11 -->
+- What may make the work hard (missing knowledge, approvals needed, dependencies, risks) becomes a problem, a piece of knowledge to find, or an open question for a person. A constraint shared by many intents (a spending budget, a privacy rule) is specified once, in the intent it belongs to, and applied where it matters; it never becomes a milestone of each solution it limits. *(assumption; The author's steps (steps.md), step 10.)* <!-- k-specification-writing-12 -->
+- Look for existing structure to reuse before building any: earlier work of your own, open-source tools, science, data, advice. Link each source to the specifications it affects, and review the problems again in light of what was found: merge, split, reword or drop them. *(assumption; The author's steps (steps.md), steps 6 and 7.)* <!-- k-specification-writing-13 -->
+- Writing the ideals is a step for the owner, with the coverage check: an AI drafts it and asks. *(assumption; Joshua Mathias, 2026-12-18, in chat, confirmed the list of solutions for applying ESOI (ideals are a human step with the coverage check that every critical problem is opposed; a separate coverage step is dropped).)* <!-- k-specification-writing-14 -->
+- An ideal is the state you want, seen by whoever is affected; absolutes are expected here, since it is the limit case. It is never a means: a tool, mechanism, component or role (use one router, build a dashboard) is a solution. *(assumption; The author's steps (steps.md), step 8.)* <!-- k-specification-writing-15 -->
+- Every critical problem is opposed by at least one ideal. A problem left uncovered gets a new ideal, or moves to probably-won't-be-done with a reason. *(assumption; The author's steps (steps.md), step 9.)* <!-- k-specification-writing-16 -->
+- Solutions are written by an AI that finds and applies an existing solution where one fits, using Consider existing solutions, Find an applicable solution, Identify relevant solutions and Apply a solution to an intent, and then writes the rest with its interface, milestones and knowledge. *(assumption; Joshua Mathias, 2026-12-18, in chat, confirmed the list of solutions for applying ESOI.)* <!-- k-specification-writing-17 -->
+- Give a part its own solution only when it has a different definition of best that could impact the intent's success. A sub-intent also needs an opportunity that does not emerge from its parent, worth its upkeep before the next milestone; risks and uncertainties alone never justify one. *(assumption; The author's steps (steps.md), step 11, and SKILL.md, When to split into sub-intents.)* <!-- k-specification-writing-18 -->
+- Build on a solution that already serves the need. A solution holds alternatives that do the SAME job; arms with different purposes split by purpose. Scope its role against its siblings. *(assumption; The author's steps (steps.md), step 11.)* <!-- k-specification-writing-19 -->
+- Milestones are ordered priorities, each a value of a metric related to the authoritative one; a condition that must keep holding belongs in measures of success, or in its own intent when shared. *(assumption; The author's steps (steps.md), step 11.)* <!-- k-specification-writing-20 -->
+- Choose which solutions to have by critical thinking, not impression: before a candidate has runs, rate it on approach-choice for a forecast that outcomes later test. *(assumption; The author's steps (steps.md), step 11.)* <!-- k-specification-writing-21 -->
+- Write the interface (parameters, inputs, outputs, effects) so implementations can change behind it without breaking what depends on it, and decide which parts are meant to stay stable and which are meant to change, from the purpose and what is likely to change next: this is the structure's niche of changeability. *(assumption; The author's steps (steps.md), step 12.)* <!-- k-specification-writing-22 -->
+- Problems, ideals and solutions are written by one solution with the type as a parameter, extended from this one by decision (extend before adding a solution). Its flow for each type is: decide the set, write each, link them, reuse where an existing one serves, and iterate. The types run in the order problems, ideals, solutions because each needs the earlier. Reuse is on for solutions and off for problems and ideals until they have reuse. What reuse finds, such as an existing solution's own problems and ideals or a need already met, can change the set of an earlier type, and the passes repeat until one adds or changes nothing or the owner says it is done, with no invented limit on the passes. *(assumption; person:Joshua Mathias, 2026-12-18, in chat, decided by ESOI principles to extend this solution and fold the separate writing solutions into it.)* <!-- k-specification-writing-23 -->
 
 **Tags:** [{"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Parameters:** rated_specification (The specification rated), owner_words (The intent owner's own words where there are any), rater (Who rates, and whether as writer, blind reviewer or intent owner)
+**Parameters:** rated_specification (The specification rated), owner_words (The intent owner's own words where there are any), rater (Who rates, and whether as writer, blind reviewer or intent owner), specification_type (problems, ideals or solutions: which set is being decided and written; it is set when the solution is placed in the structure, and the question the type exists to answer is read from the template data by it)
 
-**Inputs:** specification (One specification of any type, with the specifications it connects to)
+**Inputs:** specification (One specification of any type, with the specifications it connects to), intent (the name, vision, who it serves and timeframe, from Define the intent), known (earlier work, open-source tools, science, data and advice found, from every repository the product's data lives in), difficulties (what may make the work hard: missing knowledge, approvals needed, dependencies and risks), earlier_specifications (the problems and ideals already decided, for the types after problems), existing_solutions (candidates for the need, each with its purpose, problems and ideals)
 
-**Outputs:** ratings (For each specification rated, a level and a reason in each area, and whether it passes), owner_lessons (For whoever writes next, what the intent owner's corrections teach)
+**Outputs:** ratings (For each specification rated, a level and a reason in each area, and whether it passes), owner_lessons (For whoever writes next, what the intent owner's corrections teach), specifications (the set of the type, each with every field its template asks for), links (each specification's links to the others and, for each critical problem, the ideals that oppose it), wont_do (each problem moved to the list of what will probably not be done, with its reason), knowledge (each source linked to the specifications it affects), open_questions (each difficulty that became a question for a person), shared_constraints (constraints held by many intents, each given to the intent it belongs to), applied_solutions (each existing solution applied, with the parameter values that fit it, from Apply a solution to an intent), split_decision (whether a part became a sub-intent or a separate solution, and why), reuse_findings (what reuse found that changes the set of an earlier type)
 
-**Effects:** records_ratings (Each rating is recorded), retains_corrections (A person's change over earlier text is retained as a correction)
+**Effects:** records_ratings (Each rating is recorded), retains_corrections (A person's change over earlier text is retained as a correction), asks_the_owner (a person is asked only for the open questions, to confirm each ideal and any problem moved to the list of what will not be done, and where a choice sets direction)
 
-**Usage notes:** Rate when a specification is written or changed, and rewrite before building on one that does not pass.
+**Usage notes:** Rate when a specification is written or changed, and rewrite before building on one that does not pass. To write a set, run the flow for problems, then ideals, then solutions, each needing the one before: decide the set (starting from Brainstorm specifications; a separate solution only where its definition of best differs), write each specification, link them, reuse where an existing one serves (on for solutions, through Find an applicable solution and Apply a solution to an intent; off for problems and ideals until they have reuse), and iterate: what reuse finds can change the set of an earlier type, so return to it until a pass adds or changes nothing or the owner says it is done. Problems are an AI step that asks only about open questions, ideals are for the owner (an AI drafts and asks) and a solution is chosen by Choose approaches by likelihood. Learn ESOI explains a type when the context-sufficiency judge says the person lacks what it needs.
 
-**Application question:** What specification do you want rated against what you mean, and who should rate it?
+**Application question:** Which type is being written, and which specification should be rated against what you mean, and by whom?
 
 **Problem ids:**
 - [prob-intent-lost-in-specification](#prob-intent-lost-in-specification) (Intent lost in its specification)
 - [prob-owner-corrections-unlearned](#prob-owner-corrections-unlearned) (Corrections repeated)
+- [prob-problems-missing-or-untrue](#prob-problems-missing-or-untrue) (Problems missing or untrue)
+- [prob-ideals-leave-problems-unopposed](#prob-ideals-leave-problems-unopposed) (Ideals leave problems unopposed)
+- [prob-solution-reinvented-or-underspecified](#prob-solution-reinvented-or-underspecified) (Solution reinvented or underspecified)
 
 **Ideal ids:**
 - [ideal-exact-specification](#ideal-exact-specification) (Exact specification)
+- [ideal-true-problems](#ideal-true-problems) (True problems)
+- [ideal-every-critical-problem-opposed](#ideal-every-critical-problem-opposed) (Every critical problem opposed)
+- [ideal-solution-ready-to-carry-out](#ideal-solution-ready-to-carry-out) (Solution ready to carry out)
 
 **Metric ids:**
-- [metric-specification-quality](#metric-for-write-specifications)
+- [metric-specification-quality](#metric-for-write-specifications-specification-quality)
+- [metric-specification-set](#metric-for-write-specifications-specification-set)
 
 **Interface name:** SpecificationWriting
 
 **Implementations:**
 - [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rated Writing Taught by Corrections)
 - [owner-reads-every-spec](#specification-writingowner-reads-every-spec) (Owner Reading and Teaching)
+- [write-once-in-order](#specification-writingwrite-once-in-order) (Write Each Type Once, in Order)
 
 **Selected:** [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rated Writing Taught by Corrections)
 
@@ -166,25 +345,25 @@
 **Parent ideal ids:**
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
 
-**Authoritative metric id:** [metric-specification-quality](#metric-for-write-specifications)
+**Authoritative metric id:** [metric-specification-quality](#metric-for-write-specifications-specification-quality)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Governs metric ids.
+> Not filled in (add a line such as `**Governs metric ids:** text` to fill one): Governs metric ids.
 
 ## Implementations
 
 ### specification-writing:rate-and-rewrite
 
-<!-- esoi-base: name=84f58e2c description=8811a72b advantages=6e2feceb disadvantages=9c782693 artifacts=0542cbe2 solution_id=78c76024 uses_solution_ids=98d5dd60 -->
+<!-- esoi-base: name=84f58e2c description=14d0493b advantages=a21b0bbb disadvantages=3cc249f7 artifacts=0542cbe2 solution_id=78c76024 uses_solution_ids=c7ee33fc -->
 
 **Name:** Rated Writing Taught by Corrections
 
-**Description:** One practice whose three parts run together: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated.
+**Description:** One practice whose three parts run together: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated. For problems, ideals and solutions it also decides, writes and links the set, in the order problems, ideals, solutions. It decides each set from the candidates that Brainstorm specifications proposes, and gives a part its own solution only where its definition of best differs. It writes and rates each specification as above, links them, and checks that every critical problem is opposed by an ideal. For solutions it finds an existing solution that serves and applies it to the intent before writing a new one. What reuse finds, such as the problems and ideals an existing solution came from or a need already met, can change the set of an earlier type, so it returns there until a pass adds or changes nothing or the owner says it is done. It asks the owner only for the open questions, to confirm the ideals and where a choice sets direction.
 
-**Advantages:** Because the writer rates as they write, every specification is judged at almost no cost, by hand as well as with tools. Because each reason quotes the words at fault, a rating says what to rewrite. Because corrections are retained as they are made, the intent owner corrects a fault once, and their standard accumulates.
+**Advantages:** Because the writer rates as they write, every specification is judged at almost no cost, by hand as well as with tools. Because each reason quotes the words at fault, a rating says what to rewrite. Because corrections are retained as they are made, the intent owner corrects a fault once, and their standard accumulates. Because the set is decided before any specification is written, what is written answers something true, and because reuse is tried before a new solution is written, structure is not rebuilt.
 
-**Disadvantages:** A writer is lenient with their own words, so objectivity depends on a rater that did not write the specification, which costs attention or AI calls each time. Learning reaches only the kinds of field the intent owner has already corrected, and drawing a general lesson from a particular change is itself a judgement that can be wrong.
+**Disadvantages:** A writer is lenient with their own words, so objectivity depends on a rater that did not write the specification, which costs attention or AI calls each time. Learning reaches only the kinds of field the intent owner has already corrected, and drawing a general lesson from a particular change is itself a judgement that can be wrong. Deciding a set costs a search of every repository the product's data lives in, and what the search misses is missing from the set; passes repeat while reuse keeps finding something; and which problems are critical is for the owner alone to confirm.
 
 **Artifacts:**
 - [implementations/python/esoi/understanding/specification_writing/interface.py::RateAndRewrite](interface.py)
@@ -201,8 +380,11 @@
 - [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 - [readable-specs](../readable_specs/SPECS.md#readable-specs) (Display specifications readably)
 - [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
+- [brainstorm-specifications](../brainstorm_specifications/SPECS.md#brainstorm-specifications) (Brainstorm specifications)
+- [find-applicable-solution](../find_applicable_solution/SPECS.md#find-applicable-solution) (Find an applicable solution)
+- [apply-solution](../apply_solution/SPECS.md#apply-solution) (Apply a solution to an intent)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Baseline:** text` to fill one): Baseline, Sub intent.
 
 ### specification-writing:owner-reads-every-spec
 
@@ -218,11 +400,31 @@
 
 **Solution id:** [specification-writing](#specification-writing) (Write specifications)
 
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Baseline, Sub intent, Uses solution ids.
+
+## Baselines
+
+### specification-writing:write-once-in-order
+
+<!-- esoi-base: name=2a5aa49b description=4acbb1d4 advantages=790bb3b9 disadvantages=35ca9bd0 solution_id=78c76024 baseline=c6c7b5ef -->
+
+**Name:** Write Each Type Once, in Order
+
+**Description:** The AI writes the problems, then the ideals, then the solutions once each from the owner's words, without generating candidates, checking that every critical problem is opposed, looking for an existing solution or returning to an earlier type.
+
+**Advantages:** It is fast and needs no search.
+
+**Disadvantages:** Problems stay unchecked against what is known, a critical problem can be left unopposed without anyone noticing, and existing structure is rebuilt.
+
+**Solution id:** [specification-writing](#specification-writing) (Write specifications)
+
+**Baseline:** 2026-12-18: the baseline of writing each type once without reuse or iteration, kept to measure against.
+
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Write specifications
+### Metric for Write specifications (specification-quality)
 
 <!-- esoi-base: purpose=e439558d cascading_conditionals=6a1b5b28 expiration=a42bf60b solution_ids=78c76024 measuring_solution_ids=130eea87 cascading_conditionals_instruction=04487549 cascading_conditionals_rating=a4aeebff cascading_conditionals_pass=b7886a2f cascading_conditionals_when=0953d3a2 parameters=7f610865 -->
 
@@ -272,3 +474,62 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Command, Parent metric ids, Run policy ids.
+
+### Metric for Write specifications (specification-set)
+
+<!-- esoi-base: cascading_conditionals=7f6ef259 formula=6955ee7b solution_ids=78c76024 measuring_solution_ids=39cd1ce9 run_policy_ids=a8083038 cascading_conditionals_instruction=a6775bc9 cascading_conditionals_pass=fc8ffed5 cascading_conditionals_when=6d87945d parameters=b80cb377 -->
+
+**Metric id:** metric-specification-set · **Measures:** [specification-writing](#specification-writing)
+
+**Formula:** [(measure-field-rating, 0.333333), (measure-success-share, 0.333333), (measure-solution-applicability, 0.333333)]
+
+> **Measured by:**
+>
+> - **Rate a field against its definition** ([measure-field-rating](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-field-rating)): Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
+> - **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+> - **Measure solution applicability** ([measure-solution-applicability](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability)): Tell those about to create something whether an existing solution could already do the job.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=specification-quality | tier=1]
+  - **Instruction:** Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely it would produce a set whose specifications meet their definitions, are true and opposed, and reuse what exists.
+  - **Pass:** Every answer is Sound or Full.
+  - **When:** Before an implementation is built.
+- form [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction:** The specifications written pass the structure check and every field of the template is filled; this costs no model call.
+  - **Pass:** The structure check reports no problem in the specifications written.
+  - **When:** After the idea stage passes.
+- one-intent [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction:** The problems, ideals and solutions of one intent are written and read by someone who knows its field and by its owner.
+  - **Pass:** Every case passes.
+  - **When:** After the form stage passes.
+- thirty-intents [sample=sample:30 | real=yes | gate=all-pass | tier=4]
+  - **Instruction:** The sets of thirty intents are written and read the same way.
+  - **Pass:** Every case passes.
+  - **When:** After the one-intent stage passes.
+
+**Solution ids:**
+- [specification-writing](#specification-writing) (Write specifications)
+
+**Measuring solution ids:**
+- [measure-field-rating](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-field-rating) (Rate a field against its definition)
+- [measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
+- [measure-solution-applicability](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability) (Measure solution applicability)
+
+**Run policy ids:**
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
+
+**Parameters:**
+
+- **Rate a field against its definition** ([measure-field-rating](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-field-rating))
+  - **Question:** Which field and which value do you want rated?
+  - **Answer:** Field definition: the template's question, parts and what it is not, for each field of each specification written, whatever its type.
+- **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
+  - **Question:** What counts as a try, and what makes one turn out right?
+  - **Answer:** Right outcome: for problems, a problem that a person who knows the field accepts as true and not a strawman; for ideals, a critical problem opposed by an ideal or moved to the list of what will not be done, with its reason. Tries: the problems or critical problems of the set.
+- **Measure solution applicability** ([measure-solution-applicability](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability))
+  - **Question:** What job do you need done, and which existing solution might do it?
+  - **Answer:** Judges: one. Inputs: for each need of the intent, the purpose and the existing solutions found, and whether one was applied. Used for the solutions type only.
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Purpose:** text` to fill one): Purpose, Limitations, Expiration, Command, Parent metric ids.

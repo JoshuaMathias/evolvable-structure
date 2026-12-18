@@ -8,7 +8,7 @@
 
 ### prob-applicable-solution-unfound
 
-<!-- esoi-base: name=4cce4578 description=c1bd1a6a who_has_it=c40dc3e0 significance=50f3eb41 impediment=ce26245f constraints=35b215c2 workarounds=857729d2 solution_ids=af866d92 ideal_ids=6170bc12 -->
+<!-- esoi-base: name=4cce4578 description=c1bd1a6a who_has_it=c40dc3e0 significance=50f3eb41 impediment=ce26245f constraints=35b215c2 workarounds=857729d2 solution_ids=e56a5b71 ideal_ids=6170bc12 -->
 
 **Name:** Applicable solution unfound
 
@@ -26,6 +26,7 @@
 
 **Solution ids:**
 - [find-applicable-solution](#find-applicable-solution) (Find an applicable solution)
+- [apply-solution](../apply_solution/SPECS.md#apply-solution) (Apply a solution to an intent)
 
 **Ideal ids:**
 - [ideal-declared-once](../../SPECS.md#ideal-declared-once) (Leveraged structure)

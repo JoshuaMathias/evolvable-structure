@@ -58,7 +58,7 @@
 
 ### apply-measures
 
-<!-- esoi-base: name=4a874ad1 approach=107f3a03 purpose=22ecbcf5 description=1de341f5 out_of_scope=c8a43cf8 measures_of_success=5fc84180 milestones=b8d2c00e limitations=acfe917d knowledge=6d45bed3 parameters=2483acc5 inputs=0dbc1325 outputs=0909fffd effects=b7ecb5cd usage_notes=94129439 application_question=6dc7d61c problem_ids=19a3b051 ideal_ids=ee1385f8 metric_ids=adc37640 implementations=4131aabc selected=01b8b0d5 parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=adc37640 milestones_sentence=0cd643db -->
+<!-- esoi-base: name=4a874ad1 approach=107f3a03 purpose=22ecbcf5 description=1de341f5 out_of_scope=c8a43cf8 measures_of_success=fba2cbeb milestones=b8d2c00e limitations=acfe917d knowledge=6d45bed3 parameters=2483acc5 inputs=8525452b outputs=0909fffd effects=b7ecb5cd usage_notes=94129439 application_question=6dc7d61c problem_ids=19a3b051 ideal_ids=ee1385f8 metric_ids=adc37640 implementations=4131aabc selected=01b8b0d5 parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=adc37640 milestones_sentence=0cd643db -->
 
 > Chosen now: [Apply Foundational Measures With This Solution's Cases](#apply-measuresapply-foundations) (it is the one selected).
 
@@ -72,7 +72,7 @@
 
 **Out of scope:** Running the metric on any implementation.
 
-**Measures of success:** Whether each metric and its cases meet their definitions, and the share of metrics, drawn as formulas over existing foundational measures, that the owner confirms. The weighted measure of an applied metric: how well its fields meet their definitions (0.5) and the share of metrics, built from existing foundational measures, that the owner confirms (0.5).
+**Measures of success:** Whether each metric and its cases meet their definitions, and the share of metrics, drawn as formulas over existing foundational measures, that the owner confirms. The measure of an applied metric gives equal shares to how well its fields meet their definitions and to the share of metrics, built from existing foundational measures, that the owner confirms.
 
 **Milestones:**
 - metric-confirmed-one [metric=metric-apply-measures@tier-3]
@@ -91,7 +91,7 @@
 
 **Parameters:** work_size (the size of the work, which sets how many cases and cascade stages the metric has)
 
-**Inputs:** solution (its measures of success, interface and milestones, from Write the solution), ideals (the ideals the solution works toward, from Write the ideals), measuring_solutions (the foundational measuring solutions that exist, each with its parameters and outputs)
+**Inputs:** solution (its measures of success, interface and milestones, from Write specifications), ideals (the ideals the solution works toward, from Write specifications), measuring_solutions (the foundational measuring solutions that exist, each with its parameters and outputs)
 
 **Outputs:** metric (the authoritative metric as a formula over named foundational measuring solutions, with their weights and this solution's parameters), cases (each with its inputs and what a good result looks like, including cases where the right result is to do less), cascade (the stages, cheapest first, each with the value needed to move on), blind_spots (what the metric cannot see), confirmation (the owner's confirmation of the metric and the cases)
 

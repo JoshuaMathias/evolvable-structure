@@ -328,7 +328,7 @@
   - **Answer:** Measure: the metric of a solution whose implementations may call an AI, one at a time (the metrics named under Measures metric ids). Role: what its solution needs. Rater: the intent owner. Scale: the metric-fit scale (the measure-rating arm metric-fit), one question of validity, a level from 0 to 1. Was the solution Metric fit (measure-solution-consideration-fit), now only these parameters. Purpose: Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it. Approach: Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1. Measures of success: The share of the listed metrics rated by their intent owner, and the agreement of a second rater with the owner on the level given to a sample of them. Limitations: It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
 
 **Parent metric ids:**
-- [metric-specification-quality](../specification_writing/SPECS.md#metric-for-write-specifications)
+- [metric-specification-quality](../specification_writing/SPECS.md#metric-for-write-specifications-specification-quality)
 
 **Measures metric ids:**
 - [metric-solution-consideration](#metric-for-consider-existing-solutions)

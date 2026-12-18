@@ -35,3 +35,5 @@ applied.ok, applied.problems, applied.read_through, applied.update_available
 ```
 
 A lookup is a function `lookup(origin, version) -> row or None` returning the origin solution's columns (it may raise `esoi.ApplyOriginError`). `esoi.SolutionDictLookup(libraries={...}, intents={...}, versions={...})` builds one from dicts, and `esoi.esoi_solution_lookup` answers `@esoi/<solution>` from the package. `esoi.apply_solution_code(list_of_applied)` returns the code view lines.
+
+The interface of this solution is declared in `implementations/python/esoi/understanding/apply_solution/interface.py`, and its arm reads each applied row through to its origin with the code above.

@@ -24,7 +24,7 @@ Part of [Follow application steps](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Draft From the Owner's Words, Then Ask](SPECS.md#define-intentdraft-and-ask):** The AI drafts each field from the owner's words, checks the index for an existing intent, and asks the owner to confirm or change one field at a time at the level of the intent.
 - **Metric:** **[Rate a field against its definition](SPECS.md#metric-for-define-the-intent):** Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
-  - **Formula:** [(measure-field-rating, 0.6), (measure-success-share, 0.4)]
+  - **Formula:** [(measure-field-rating, 0.5), (measure-success-share, 0.5)]
   - **Measured by:**
     - **[Rate a field against its definition](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-field-rating):** Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
     - **[Measure the share of tries that turned out right](../../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share):** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.

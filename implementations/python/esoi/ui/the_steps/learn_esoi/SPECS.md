@@ -8,19 +8,19 @@
 
 ### prob-newcomer-misapplies-esoi
 
-<!-- esoi-base: name=04a1f188 description=2612ac63 who_has_it=84a96364 significance=8d1e9c1b impediment=64e4b9a6 constraints=fa34a5f8 workarounds=e7eea1b1 solution_ids=b98c2d17 ideal_ids=9559d5f8 -->
+<!-- esoi-base: name=2026e89f description=2612ac63 who_has_it=1b787f42 significance=8d1e9c1b impediment=64e4b9a6 constraints=8484e2ff workarounds=e7eea1b1 solution_ids=b98c2d17 ideal_ids=9559d5f8 -->
 
-**Name:** Newcomers misapply ESOI
+**Name:** Parts of ESOI misapplied
 
 **Description:** Those who have read ESOI's definitions but not tried them write problems as tasks, solutions as code and ideals as tools, so structure that looks complete cannot be trusted.
 
-**Who has it:** People and AIs applying ESOI for the first time.
+**Who has it:** People and AIs about to apply a part of ESOI they have not yet learned.
 
 **Significance:** A misplaced item is not caught by the structure check, which only sees links, so the error spreads to everything written under it.
 
 **Impediment:** The types resemble each other in everyday words, and each is easy to read as one already known.
 
-**Constraints:** Learn it once, in a time a newcomer can give before starting on real work, without a person at hand each time.
+**Constraints:** Explain only the topic at hand, at the moment it is needed, and not to someone who already has it, without a person at hand each time.
 
 **Workarounds:** Copying an existing intent's specifications, which transfers its wording and not the understanding.
 
@@ -36,18 +36,18 @@
 
 ### ideal-newcomer-applies-correctly
 
-<!-- esoi-base: name=0fb203c7 principle=d8d88034 state_description=b4939ace hints_of_measurement=b82efc16 problem_ids=488d36db solution_ids=b98c2d17 -->
+<!-- esoi-base: name=0fb203c7 principle=6afeb456 state_description=b4939ace hints_of_measurement=210e4f14 problem_ids=488d36db solution_ids=b98c2d17 -->
 
 **Name:** Correct first application
 
-**Principle:** A newcomer's first application of ESOI is correct, so what they build on is sound from the start.
+**Principle:** Whoever applies a part of ESOI for the first time applies it correctly, so what they build on is sound from the start.
 
 **State description:** A newcomer sits down with a small piece of their own work and writes it as an intent. Each item they write is the kind it is called: the problem names what is true today, the ideal names a state, the solution names a way. A reviewer reading it finds nothing to move from one type to another, and the newcomer starts their next intent without rereading the templates.
 
-**Hints of measurement:** The share of first applications a reviewer finds correct; the number of items moved from one type to another.
+**Hints of measurement:** The share of first applications of a topic that a reviewer finds correct; the number of items moved from one type to another; the share of people interrupted who already had what the topic needs.
 
 **Problem ids:**
-- [prob-newcomer-misapplies-esoi](#prob-newcomer-misapplies-esoi) (Newcomers misapply ESOI)
+- [prob-newcomer-misapplies-esoi](#prob-newcomer-misapplies-esoi) (Parts of ESOI misapplied)
 
 **Solution ids:**
 - [learn-esoi](#learn-esoi) (Learn ESOI)
@@ -58,48 +58,46 @@
 
 ### learn-esoi
 
-<!-- esoi-base: name=23a2c39b approach=852f2f03 purpose=1452fc49 description=9ad2dc06 out_of_scope=077e088f measures_of_success=3ee6d319 milestones=ead59e09 limitations=f49c88bd knowledge=ae0d5cff parameters=2243e72b inputs=0093fa48 outputs=256997b5 effects=67dac4bb usage_notes=9585d2c8 application_question=9786aab6 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=27b03c7b implementations=cfb010ba selected=d1aea0c8 parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=27b03c7b milestones_sentence=1444cb9a -->
+<!-- esoi-base: name=23a2c39b approach=49d1bf16 purpose=e967a867 description=adf38c6a out_of_scope=da56ad2b measures_of_success=1c9012f2 milestones=0118db74 limitations=b8d7f1b6 knowledge=792d24ec inputs=b907aa22 outputs=9a3f835e effects=7eddb207 usage_notes=507f5a36 application_question=f2b90435 problem_ids=488d36db ideal_ids=9559d5f8 metric_ids=27b03c7b implementations=8bebc5ca selected=9446f4cc parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=27b03c7b milestones_sentence=1e3368cc -->
 
-> Chosen now: [Read, Then Try One Small Intent](#learn-esoiguided-reading) (it is the one selected).
+> Chosen now: [Explain Just the Topic From ESOI's Text](#learn-esoiexplain-the-topic) (it is the one selected).
 
 **Name:** Learn ESOI
 
-**Approach:** Teach what each specification type is, is not and connects to, and which of risks, uncertainties and opportunities it carries, so that no problem is written as a task and no solution as code.
+**Approach:** Take what needs to be learned in this moment and explain just that topic in a short text drawn from ESOI's existing explanation text: what it is, what it is not and what it connects to. Run only when the context-sufficiency judge says the person lacks what the topic needs.
 
-**Purpose:** Give a newcomer the understanding to apply ESOI correctly the first time.
+**Purpose:** Give whoever is about to apply a part of ESOI the understanding of just that part.
 
-**Description:** A newcomer who has read the specification types still mistakes one for another, so what they write looks complete and is not. Learning ESOI once, on one small intent of their own, with a reviewer who corrects type by type, shows each boundary while a mistake is cheap, and every intent the newcomer applies ESOI to afterward starts from sound understanding and not from copying. It is done once per person or AI, so its cost is not paid again for each intent.
+**Description:** Someone who meets a part of ESOI they have not yet learned mistakes it for one they know, so what they write looks complete and is not. Explaining just that part, at the moment it is needed, from the explanation text ESOI already has, corrects the mistake while it is cheap, and a person who already has what the topic needs is not interrupted. It runs only when the context-sufficiency judge says the person lacks what the topic needs, so its cost is paid where it prevents a mistake and nowhere else.
 
-**Out of scope:** Applying ESOI to a particular intent, which is done as many times as there are intents.
+**Out of scope:** Applying ESOI to a particular intent, and judging whether the person lacks what the topic needs, which the context-sufficiency judge does.
 
-**Measures of success:** The share of newcomers whose first application of ESOI is correct, with the time and attention it took them. The weighted measure of whether newcomers apply ESOI correctly after learning it. Most weight goes to whether the first application is correct, since that is the purpose; the rest to the owner's time and attention it took, so a correct result bought with much help scores less.
+**Measures of success:** The share of explanations after which what the person writes on that topic is correct, with the time and attention it took them. The measure gives equal shares to whether the application of the topic is correct, since that is the purpose, and to the time and attention it took, so a correct result bought with much help scores less.
 
 **Milestones:**
-- first-intent-correct [metric=metric-learn-esoi@tier-3]
-  - **Sentence:** A newcomer's first small intent is judged correct by a reviewer.
-- correct-without-help [metric=metric-learn-esoi@tier-4]
-  - **Sentence:** Thirty simulated newcomers apply ESOI correctly with little help.
+- topic-correct-one [metric=metric-learn-esoi@tier-3]
+  - **Sentence:** After one explanation, what the person writes on that topic is judged correct by a reviewer.
+- topics-correct-thirty [metric=metric-learn-esoi@tier-4]
+  - **Sentence:** Thirty simulated people, of differing background, apply their topics correctly with little help after an explanation.
 
-**Limitations:** Reading and one small trial show whether a type is understood, not whether the newcomer will keep applying it under pressure of time.
+**Limitations:** One explanation shows whether a topic is understood in the moment, not whether the person will keep applying it under pressure of time, and it is only as good as the explanation text it draws on.
 
 **Knowledge:**
-- A newcomer learns ESOI once, before the first intent, and not as part of the order applied to each intent. *(assumption; Joshua Mathias, 2026-12-18, in chat, confirmed the list of solutions for applying ESOI (Learning ESOI, steps 2 and the learning side of 3, is its own solution done once, with the metric that a newcomer then applies ESOI correctly, and is not part of the per-intent flow).)* <!-- k-learn-esoi-1 -->
+- ESOI is learned a topic at a time, at the moment it is needed, and only when the context-sufficiency judge says the person lacks what the topic needs; it is not done once before the first intent. Its one input, what needs to be learned in this moment (for example the specification type about to be written, the step the person is on or a question asked from an information icon), is supplied at run time, so it takes no parameter. Its output is a short explanation of just that topic, drawn from ESOI's existing explanation text. *(assumption; person:Joshua Mathias, 2026-12-18, in chat, corrected the earlier list (Learning ESOI is its own solution, with the metric that a person then applies ESOI correctly).)* <!-- k-learn-esoi-1 -->
 - An intent brings insights on risks, uncertainties and opportunities: risks are addressed by the disadvantages of implementations and metrics, uncertainties by metrics, opportunities by solutions. Read what each type is, what it is not and what it connects to, so problems are not written as tasks and solutions are not written as code. *(assumption; The author's steps (steps.md), step 2.)* <!-- k-learn-esoi-2 -->
 
-**Parameters:** newcomer_kind (a person or an AI, and what they have already applied)
+**Inputs:** topic (what needs to be learned in this moment, for example the specification type about to be written, the step the person is on, or a question asked from an information icon; it is supplied at run time)
 
-**Inputs:** newcomer (who is learning, and what they have applied before), guidance (the specification templates and principles to read)
+**Outputs:** explanation (a short explanation of just that topic, drawn from ESOI's existing explanation text: what it is, what it is not and what it connects to)
 
-**Outputs:** understanding (for each specification type, what it is, what it is not and what it connects to, in the newcomer's words), first_application (one small intent specified by the newcomer, with each place a reviewer found a problem written as a task, a solution as code or an ideal as a tool)
+**Effects:** None: it explains and changes no specification.
 
-**Effects:** None beyond the newcomer's own notes and the small intent they wrote.
+**Usage notes:** Run it only when the context-sufficiency judge says the person lacks what the topic needs, so a person who already has it is not interrupted. It can run again for any later topic, such as the type about to be written or a question asked from an information icon.
 
-**Usage notes:** Done once per person or AI. After it, each new intent starts at its definition.
-
-**Application question:** Who is applying ESOI for the first time, and what have they applied it to so far?
+**Application question:** What needs to be learned in this moment?
 
 **Problem ids:**
-- [prob-newcomer-misapplies-esoi](#prob-newcomer-misapplies-esoi) (Newcomers misapply ESOI)
+- [prob-newcomer-misapplies-esoi](#prob-newcomer-misapplies-esoi) (Parts of ESOI misapplied)
 
 **Ideal ids:**
 - [ideal-newcomer-applies-correctly](#ideal-newcomer-applies-correctly) (Correct first application)
@@ -108,10 +106,10 @@
 - [metric-learn-esoi](#metric-for-learn-esoi)
 
 **Implementations:**
-- [guided-reading](#learn-esoiguided-reading) (Read, Then Try One Small Intent)
-- [read-only](#learn-esoiread-only) (Read the Templates Only)
+- [explain-the-topic](#learn-esoiexplain-the-topic) (Explain Just the Topic From ESOI's Text)
+- [show-all-templates](#learn-esoishow-all-templates) (Show Every Template Up Front)
 
-**Selected:** [guided-reading](#learn-esoiguided-reading) (Read, Then Try One Small Intent)
+**Selected:** [explain-the-topic](#learn-esoiexplain-the-topic) (Explain Just the Topic From ESOI's Text)
 
 **Parent problem ids:**
 - [prob-no-order-to-follow](../SPECS.md#prob-no-order-to-follow) (No order to follow)
@@ -123,24 +121,24 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Interface name, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parameters, Interface name, Governs metric ids.
 
 ## Implementations
 
-### learn-esoi:guided-reading
+### learn-esoi:explain-the-topic
 
-<!-- esoi-base: name=d0902cb8 description=18ac06cf advantages=57dba7b1 disadvantages=c3eedd02 artifacts=8496d339 solution_id=b98c2d17 -->
+<!-- esoi-base: name=52dbb207 description=592d8f25 advantages=75e3f9f3 disadvantages=36a67751 artifacts=d6a483e1 solution_id=b98c2d17 -->
 
-**Name:** Read, Then Try One Small Intent
+**Name:** Explain Just the Topic From ESOI's Text
 
-**Description:** Each type is read in the templates and explained by what it is not and what it connects to, and the newcomer then writes one small intent of their own, which a reviewer corrects type by type before the newcomer starts real work.
+**Description:** The topic is matched to the passages of ESOI's explanation text and templates that bear on it, and those are condensed into a short explanation of what the topic is, what it is not and what it connects to. It is shown only when the context-sufficiency judge says the person lacks what the topic needs.
 
-**Advantages:** Because the reading is tried at once on the newcomer's own work, a misunderstood type shows while it is cheap to fix. Because the reviewer corrects by type, the newcomer learns the boundaries and not only the definitions.
+**Advantages:** Because only the topic at hand is explained, the person reads little and meets each boundary when it matters. Because it draws on existing text, nothing new has to be kept in step with the author's words.
 
-**Disadvantages:** It needs a reviewer's time for the first intent, and a newcomer can write a small intent correctly without having met the harder cases.
+**Disadvantages:** It is only as clear as the text it draws on, and a topic the judge wrongly takes as known is not explained.
 
 **Artifacts:**
-- Applied by hand or by an AI from the section of the skill's steps named Learn ESOI
+- Applied by hand or by an AI from the explanation text in docs/explanation/ and the templates, as the section of the skill's steps named Learn ESOI says
 
 **Solution id:** [learn-esoi](#learn-esoi) (Learn ESOI)
 
@@ -148,21 +146,21 @@
 
 ## Baselines
 
-### learn-esoi:read-only
+### learn-esoi:show-all-templates
 
-<!-- esoi-base: name=09843682 description=e14c088f advantages=6d3ac8b6 disadvantages=d18734b7 solution_id=b98c2d17 baseline=705a4090 -->
+<!-- esoi-base: name=fcb51ed7 description=8171a3bb advantages=b4bb2830 disadvantages=b681c08b solution_id=b98c2d17 baseline=bf47169d -->
 
-**Name:** Read the Templates Only
+**Name:** Show Every Template Up Front
 
-**Description:** The newcomer reads the specification templates and principles and begins on a real intent.
+**Description:** Every specification template and principle is given to the person to read before they begin, whatever topic they are about to apply and whatever they already know.
 
-**Advantages:** It costs no reviewer time and begins real work at once.
+**Advantages:** It needs no judgement of what a person lacks and no matching of topics.
 
-**Disadvantages:** Nothing shows a misunderstood type until it has spread through the intent's specifications.
+**Disadvantages:** A person reads what they already know and still meets a topic they skim past, so a mistake shows only when it has spread.
 
 **Solution id:** [learn-esoi](#learn-esoi) (Learn ESOI)
 
-**Baseline:** 2026-12-18: the baseline of reading with no trial, kept to measure against.
+**Baseline:** 2026-12-18: the baseline of giving every template up front, kept to measure against.
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
@@ -170,11 +168,11 @@
 
 ### Metric for Learn ESOI
 
-<!-- esoi-base: cascading_conditionals=3472c274 formula=19424ba1 solution_ids=b98c2d17 measuring_solution_ids=d1e246bc run_policy_ids=a8083038 cascading_conditionals_instruction=31ac8a77 cascading_conditionals_pass=6dc9d5d7 cascading_conditionals_when=dcfadedc -->
+<!-- esoi-base: cascading_conditionals=5668b197 formula=f35fe777 solution_ids=b98c2d17 measuring_solution_ids=d1e246bc run_policy_ids=a8083038 cascading_conditionals_instruction=d40c6b8e cascading_conditionals_pass=662ce08c cascading_conditionals_when=d8753f90 -->
 
 **Metric id:** metric-learn-esoi · **Measures:** [learn-esoi](#learn-esoi)
 
-**Formula:** [(measure-success-share, 0.7), (measure-adoption-effort, 0.3)]
+**Formula:** [(measure-success-share, 0.5), (measure-adoption-effort, 0.5)]
 
 > **Measured by:**
 >
@@ -183,21 +181,21 @@
 
 **Cascading conditionals:**
 - idea [kind=idea | scale=specification-quality | tier=1]
-  - **Instruction:** Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely a newcomer who followed it would then apply ESOI correctly.
+  - **Instruction:** Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely a person who read its explanation would then apply that topic correctly.
   - **Pass:** Every answer is Sound or Full.
   - **When:** Before an implementation is built.
 - form [sample=full | real=no | gate=all-pass | tier=2]
   - **Instruction:** The specifications written pass the structure check and every field of the template is filled; this costs no model call.
   - **Pass:** The structure check reports no problem in the specifications written.
   - **When:** After the idea stage passes.
-- one-newcomer [sample=sample:1 | real=yes | gate=all-pass | tier=3]
-  - **Instruction:** One newcomer learns by the implementation and writes one small intent, which a reviewer judges.
+- one-topic [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction:** One person is given the explanation of one topic and writes what applies it, which a reviewer judges.
   - **Pass:** Every case passes.
   - **When:** After the form stage passes.
-- thirty-newcomers [sample=sample:30 | real=yes | gate=all-pass | tier=4]
-  - **Instruction:** Thirty newcomers, simulated AIs of differing background, do the same and a reviewer judges each first application.
+- thirty-topics [sample=sample:30 | real=yes | gate=all-pass | tier=4]
+  - **Instruction:** Thirty simulated people, of differing background and topics, do the same and a reviewer judges each application.
   - **Pass:** Every case passes.
-  - **When:** After the one-newcomer stage passes.
+  - **When:** After the one-topic stage passes.
 
 **Solution ids:**
 - [learn-esoi](#learn-esoi) (Learn ESOI)

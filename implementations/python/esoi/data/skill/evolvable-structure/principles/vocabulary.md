@@ -66,3 +66,7 @@ dependencies, defined by what it does and its measure of success. Other systems 
 only parameters, composed without modification; its inside stays free to improve behind the same
 interface. (From `components_research.md > Proposed wording`, which draws on Szyperski and on
 Heineman and Councill, plus Joshua's measure-of-success point under pattern 15.)
+
+**Delegate and actor:** a delegate represents the intent owner to carry out an intent; an actor carries out building and improving implementations. A delegate is an actor for the implementation or sub-intent it was delegated. (The author, 2026-12-16, said once.)
+
+**Root:** the first of a thing, such as the first metric or the first specification. A root is used both when the system runs and when the initial structure is created, so a type's root has a creating use and an applying use, and "root" is a property shown on a page, not part of a solution's name or key. (The author, 2026-12-18, said once.)

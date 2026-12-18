@@ -197,7 +197,7 @@
 
 ### prob-duplicate-solution
 
-<!-- esoi-base: name=6578cc69 description=21ec6121 who_has_it=25d4e86e significance=79d18b0b impediment=557fce2a constraints=59aae44f workarounds=3ef0b058 solution_ids=6d024086 ideal_ids=fd2221b5 parent_problem_ids=db1e4c34 -->
+<!-- esoi-base: name=6578cc69 description=21ec6121 who_has_it=25d4e86e significance=79d18b0b impediment=557fce2a constraints=59aae44f workarounds=3ef0b058 solution_ids=be240984 ideal_ids=fd2221b5 parent_problem_ids=db1e4c34 -->
 
 **Name:** Duplicate solution
 
@@ -221,6 +221,7 @@
 - [solution-placement](understanding/solution_placement/SPECS.md#solution-placement) (Place a new solution)
 - [find-applicable-solution](understanding/find_applicable_solution/SPECS.md#find-applicable-solution) (Find an applicable solution)
 - [measure-solution-applicability](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability) (Measure solution applicability)
+- [apply-solution](understanding/apply_solution/SPECS.md#apply-solution) (Apply a solution to an intent)
 
 **Ideal ids:**
 - [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
@@ -484,7 +485,7 @@
 
 ### ideal-declared-once
 
-<!-- esoi-base: name=f64f3fee principle=d837177e state_description=af97a5c1 hints_of_measurement=e82b93d9 problem_ids=84a64ca9 solution_ids=59317f99 parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=f64f3fee principle=d837177e state_description=af97a5c1 hints_of_measurement=e82b93d9 problem_ids=84a64ca9 solution_ids=b05aaeb1 parent_ideal_ids=82e33341 -->
 
 **Name:** Leveraged structure
 
@@ -512,6 +513,7 @@
 - [solution-placement](understanding/solution_placement/SPECS.md#solution-placement) (Place a new solution)
 - [find-applicable-solution](understanding/find_applicable_solution/SPECS.md#find-applicable-solution) (Find an applicable solution)
 - [measure-solution-applicability](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability) (Measure solution applicability)
+- [apply-solution](understanding/apply_solution/SPECS.md#apply-solution) (Apply a solution to an intent)
 
 **Parent ideal ids:**
 - [ideal-adoptable-structure](#ideal-adoptable-structure) (Rooted intention)

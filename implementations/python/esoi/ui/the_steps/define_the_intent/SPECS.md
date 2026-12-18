@@ -58,7 +58,7 @@
 
 ### define-intent
 
-<!-- esoi-base: name=3ebda020 approach=a23c0ebe purpose=75c41869 description=b39e72ca out_of_scope=bf310aa1 measures_of_success=10b5ec59 milestones=b5d018b8 limitations=8958c925 knowledge=5896dce3 parameters=57c0748c inputs=ebfdd014 outputs=bd44d81c effects=0f3e2f97 usage_notes=2027affa application_question=511ad915 problem_ids=f03524ae ideal_ids=2de8f34e metric_ids=03022591 implementations=91132d71 selected=17a8786c parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=03022591 milestones_sentence=9f396194 -->
+<!-- esoi-base: name=3ebda020 approach=a23c0ebe purpose=75c41869 description=b39e72ca out_of_scope=bf310aa1 measures_of_success=4c127133 milestones=b5d018b8 limitations=8958c925 knowledge=5896dce3 parameters=57c0748c inputs=ebfdd014 outputs=bd44d81c effects=0f3e2f97 usage_notes=2027affa application_question=511ad915 problem_ids=f03524ae ideal_ids=2de8f34e metric_ids=03022591 implementations=91132d71 selected=17a8786c parent_problem_ids=ec698463 parent_ideal_ids=c97a8476 authoritative_metric_id=03022591 milestones_sentence=9f396194 -->
 
 > Chosen now: [Draft From the Owner's Words, Then Ask](#define-intentdraft-and-ask) (it is the one selected).
 
@@ -72,7 +72,7 @@
 
 **Out of scope:** Anything written below the intent, and sizes, dates and budgets beyond its next milestone, which follow or have a default.
 
-**Measures of success:** Whether the intent's name, vision, who it serves and timeframe each answer their field's question, and the share of drafts the owner confirms with at most a change of wording. The weighted measure of a defined intent: how well its fields meet their definitions (0.6) and the share of drafts the owner confirms with at most a change of wording (0.4), because a well-formed draft the owner does not recognize is not the owner's intent.
+**Measures of success:** Whether the intent's name, vision, who it serves and timeframe each answer their field's question, and the share of drafts the owner confirms with at most a change of wording. The measure of a defined intent gives equal shares to how well its fields meet their definitions and to the share of drafts the owner confirms with at most a change of wording, because a well-formed draft the owner does not recognize is not the owner's intent.
 
 **Milestones:**
 - owner-confirms-one [metric=metric-define-intent@tier-3]
@@ -174,11 +174,11 @@
 
 ### Metric for Define the intent
 
-<!-- esoi-base: cascading_conditionals=7f6ef259 formula=c40c20a1 solution_ids=f55184a4 measuring_solution_ids=7a0f7973 run_policy_ids=a8083038 cascading_conditionals_instruction=4a9f78e8 cascading_conditionals_pass=fc8ffed5 cascading_conditionals_when=6d87945d -->
+<!-- esoi-base: cascading_conditionals=7f6ef259 formula=321dba7e solution_ids=f55184a4 measuring_solution_ids=7a0f7973 run_policy_ids=a8083038 cascading_conditionals_instruction=4a9f78e8 cascading_conditionals_pass=fc8ffed5 cascading_conditionals_when=6d87945d -->
 
 **Metric id:** metric-define-intent · **Measures:** [define-intent](#define-intent)
 
-**Formula:** [(measure-field-rating, 0.6), (measure-success-share, 0.4)]
+**Formula:** [(measure-field-rating, 0.5), (measure-success-share, 0.5)]
 
 > **Measured by:**
 >
