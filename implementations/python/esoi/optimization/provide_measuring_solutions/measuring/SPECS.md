@@ -102,6 +102,10 @@
 > - [measure-structure-cost-against-catches](#measure-structure-cost-against-catches): Set the owner's estimate of what prevented mistakes would have cost and what opened opportunities are worth against what the structure added to the changes made over the same period, in one unit of resources. No implementation is selected yet.
 > - [measure-steps-followed](#measure-steps-followed): Have each person apply the standard through its order of steps with one change made partway, and count the steps completed without asking what comes next and without omitting one silently, scoring an incorrect application as zero. No implementation is selected yet.
 > - [measure-solution-applicability](#measure-solution-applicability): Judge how likely an existing solution, given a parameter to adapt it to the new context, does the job described, weighing shared problems first and then shared ideals. No implementation is selected yet.
+> - [measure-count-against-target](#measure-count-against-target): Count the occurrences of the counted thing within each period and compare the count with the target for that period. No implementation is selected yet.
+> - [measure-success-share](#measure-success-share): Divide the number of tries that turned out right, as the person defined it, by the number of tries counted. No implementation is selected yet.
+> - [measure-daily-streak](#measure-daily-streak): Record each day as done or not done against the person's definition of done, and count the consecutive days done up to the latest day. No implementation is selected yet.
+> - [measure-outcome-by-date](#measure-outcome-by-date): Record whether the named outcome is reached and when, and answer yes when it was reached on or before the deadline and no when the deadline has passed without it. No implementation is selected yet.
 > - [metric-refinement](metric_refinement/SPECS.md#metric-refinement): Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ. Chosen now: [Fit Rated by the Intent Owner](metric_refinement/SPECS.md#metric-refinementowner-rated-fit) (it is the one selected).
 
 ### measure-exploration-yield
@@ -494,3 +498,155 @@
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-count-against-target
+
+<!-- esoi-base: name=e9be36fd approach=0a0094f5 purpose=1faa15a1 description=6d6f9728 out_of_scope=670e664d measures_of_success=4575fb88 milestones=fec458ff limitations=78eae7fd parameters=31542cd0 inputs=38cd484b outputs=e8a73e96 application_question=7c2cd107 milestones_sentence=121d4c45 -->
+
+> No implementation is selected yet.
+
+**Name:** Measure a count against a target
+
+**Approach:** Count the occurrences of the counted thing within each period and compare the count with the target for that period.
+
+**Purpose:** Ensures a person can see how far the occurrences they count have come toward the number they set for each period.
+
+**Description:** Many goals are a number of times something is done or happens in a span of time, such as sessions held in a week or pages written in a month. The occurrences that fall within each period are counted and set beside the target the person chose, so progress is the same kind of number for any goal of this shape.
+
+**Out of scope:** Whether the target is a good one, and the quality of each occurrence.
+
+**Measures of success:** The count of each period and its share of the target, and in how many periods the target was reached.
+
+**Milestones:**
+- form-checked
+  - **Sentence:** What counts as one occurrence and where each period begins and ends are written so that two counters give the same count from one record.
+- owners-confirm
+  - **Sentence:** Three people who set a count goal say the number shows what they meant by progress.
+
+**Limitations:** It counts occurrences, not their quality, so many hasty occurrences can look like progress. It is only as accurate as the record of occurrences, and it cannot say whether the person's target was well chosen.
+
+**Parameters:** counted_thing (what is counted as one occurrence), target (the number of occurrences the person aims for in one period), period (the span of time each count covers, such as a day, a week or a month)
+
+**Inputs:** occurrences (each with the moment it happened)
+
+**Outputs:** count (occurrences in the current period), progress (the count as a share of the target), periods_reached (how many finished periods reached the target)
+
+**Application question:** What do you count, how many do you aim for, and over what period?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-success-share
+
+<!-- esoi-base: name=cf611e9b approach=0e6a2efb purpose=65de69e2 description=f7e55845 out_of_scope=973d2d97 measures_of_success=f66c0b0e milestones=fec458ff limitations=a7fced21 parameters=e010a5e0 inputs=7bb4355c outputs=8a535dba application_question=8bb6fa7d milestones_sentence=6404ccdc -->
+
+> No implementation is selected yet.
+
+**Name:** Measure the share of tries that turned out right
+
+**Approach:** Divide the number of tries that turned out right, as the person defined it, by the number of tries counted.
+
+**Purpose:** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+**Description:** Some goals are about getting better at something that is tried repeatedly, such as answering correctly, finishing a draft without a rework or keeping a calm tone. The tries that turned out right are divided by all the tries counted, so a person sees a rate that does not rise just because they tried more often.
+
+**Out of scope:** Why a try went wrong, and whether trying more often is itself worth doing.
+
+**Measures of success:** The share of counted tries that turned out right, with the number of tries it rests on shown beside it.
+
+**Milestones:**
+- form-checked
+  - **Sentence:** What counts as a try and as turning out right are written so that two readers mark the same tries as right from one record.
+- owners-confirm
+  - **Sentence:** Three people who track a rate of tries say the share matches how well they think they are doing.
+
+**Limitations:** A share over few tries moves a great deal with one try, so it is shown with the number of tries. It depends on the person's own judgement of what turned out right and can drift if that judgement changes. It cannot tell an easy try from a hard one.
+
+**Parameters:** right_outcome (what makes one try count as turned out right), period (the span of time whose tries are counted; optional, all recorded tries by default)
+
+**Inputs:** tries (each with whether it turned out right)
+
+**Outputs:** share (tries that turned out right divided by tries counted), tries_counted (the number of tries the share rests on)
+
+**Application question:** What counts as a try, and what makes one turn out right?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-daily-streak
+
+<!-- esoi-base: name=2f502c18 approach=53152ab6 purpose=29cf4393 description=3661dd01 out_of_scope=f3a973fc measures_of_success=697ae747 milestones=fec458ff limitations=53c9e8f9 parameters=fc46de44 inputs=4de3367f outputs=249bab96 application_question=9fe955ce milestones_sentence=5dbeb03f -->
+
+> No implementation is selected yet.
+
+**Name:** Measure days done in a row
+
+**Approach:** Record each day as done or not done against the person's definition of done, and count the consecutive days done up to the latest day.
+
+**Purpose:** Ensures a person can see how many days in a row they have done a daily practice.
+
+**Description:** Some goals are a practice meant to happen every day, where what matters is not breaking the chain. Each day is recorded as done or not, and the run of consecutive days done is counted, so a person sees how long they have kept it up and how long they kept it up at best.
+
+**Out of scope:** How well the practice was done on a day it counted, and whether the practice is worth doing.
+
+**Measures of success:** The length of the current run of days done and of the longest run so far.
+
+**Milestones:**
+- form-checked
+  - **Sentence:** What makes a day done and how rest days are skipped are written so that two counters give the same run from one record.
+- owners-confirm
+  - **Sentence:** Three people who keep a daily practice say the run length shows what they meant by keeping it up.
+
+**Limitations:** It rewards never missing a day over doing the practice well, and one missed day resets the current run however long it was, which can discourage. It relies on the person recording each day honestly.
+
+**Parameters:** done_definition (what makes a day count as done), rest_days (days that do not break the run, such as days the practice is not expected; optional, none by default)
+
+**Inputs:** days (each with whether the practice was done)
+
+**Outputs:** current_streak (consecutive days done up to the latest day), longest_streak (the longest run recorded)
+
+**Application question:** What must happen for a day to count as done, and are there days that should not break the run?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-outcome-by-date
+
+<!-- esoi-base: name=b479f9a9 approach=48111cf3 purpose=f3afb6dc description=6de0ad50 out_of_scope=57c3cab3 measures_of_success=e9572ffd milestones=fec458ff limitations=492dc78d parameters=eec51d62 inputs=1917636f outputs=4c91c095 application_question=1c8431d5 milestones_sentence=0ff8843c -->
+
+> No implementation is selected yet.
+
+**Name:** Measure an outcome reached by a date
+
+**Approach:** Record whether the named outcome is reached and when, and answer yes when it was reached on or before the deadline and no when the deadline has passed without it.
+
+**Purpose:** Ensures a person can see whether a result they named was reached by the date they set.
+
+**Description:** Some goals are a single result to reach by a set date, such as submitting an application or finishing a course. The result is either reached by the date or it is not, and the answer is recorded with when it was reached, so the goal is judged by one clear yes or no.
+
+**Out of scope:** Progress toward the outcome before the deadline, and whether the deadline was a good one.
+
+**Measures of success:** Whether the outcome was reached by the deadline, and how long before or after it the outcome was reached.
+
+**Milestones:**
+- form-checked
+  - **Sentence:** What counts as reached and the deadline's moment are written so that two readers give the same answer from one record.
+- owners-confirm
+  - **Sentence:** Three people who set a date goal say the yes or no is what they meant by success.
+
+**Limitations:** It says nothing about progress until the answer is known, and a yes or no hides how near a miss was. It depends on the person stating clearly what reaching the outcome means.
+
+**Parameters:** outcome (the result that must be reached, in words that say when it counts as reached), deadline (the date by which it must be reached)
+
+**Inputs:** evidence (what shows the outcome was reached, with the date)
+
+**Outputs:** reached (yes or no by the deadline), reached_on (the date the outcome was reached, if it was)
+
+**Application question:** What result must be reached, and by what date?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.

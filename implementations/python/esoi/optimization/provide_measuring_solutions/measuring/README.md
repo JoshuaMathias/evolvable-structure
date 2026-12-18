@@ -24,6 +24,10 @@ measure_contribution_reach()
 measure_structure_cost_against_catches()
 measure_steps_followed()
 likelihood, reason, adapting_parameter = measure_solution_applicability(purpose, candidate, approach, problems, ideals, judges=judges)
+count, progress, periods_reached = measure_count_against_target(occurrences, counted_thing=counted_thing, target=target, period=period)
+share, tries_counted = measure_success_share(tries, right_outcome=right_outcome, period=period)
+current_streak, longest_streak = measure_daily_streak(days, done_definition=done_definition, rest_days=rest_days)
+reached, reached_on = measure_outcome_by_date(evidence, outcome=outcome, deadline=deadline)
 owner_rating, ordering_disagreements = metric_refinement(metric_specification, solution_specification, ordered_implementations, metric=metric, rating_scale=rating_scale)
 ```
 
@@ -178,6 +182,62 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
+### [Measure a count against a target](SPECS.md#measure-count-against-target) (`measure-count-against-target`)
+
+**Purpose:** Ensures a person can see how far the occurrences they count have come toward the number they set for each period.
+
+**Approach:** Count the occurrences of the counted thing within each period and compare the count with the target for that period.
+
+**Application question:** What do you count, how many do you aim for, and over what period?
+
+**Out of scope:** Whether the target is a good one, and the quality of each occurrence.
+
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Measure the share of tries that turned out right](SPECS.md#measure-success-share) (`measure-success-share`)
+
+**Purpose:** Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+
+**Approach:** Divide the number of tries that turned out right, as the person defined it, by the number of tries counted.
+
+**Application question:** What counts as a try, and what makes one turn out right?
+
+**Out of scope:** Why a try went wrong, and whether trying more often is itself worth doing.
+
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Measure days done in a row](SPECS.md#measure-daily-streak) (`measure-daily-streak`)
+
+**Purpose:** Ensures a person can see how many days in a row they have done a daily practice.
+
+**Approach:** Record each day as done or not done against the person's definition of done, and count the consecutive days done up to the latest day.
+
+**Application question:** What must happen for a day to count as done, and are there days that should not break the run?
+
+**Out of scope:** How well the practice was done on a day it counted, and whether the practice is worth doing.
+
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Measure an outcome reached by a date](SPECS.md#measure-outcome-by-date) (`measure-outcome-by-date`)
+
+**Purpose:** Ensures a person can see whether a result they named was reached by the date they set.
+
+**Approach:** Record whether the named outcome is reached and when, and answer yes when it was reached on or before the deadline and no when the deadline has passed without it.
+
+**Application question:** What result must be reached, and by what date?
+
+**Out of scope:** Progress toward the outcome before the deadline, and whether the deadline was a good one.
+
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
 ### [Refine metrics toward owner value](metric_refinement/README.md) (`metric-refinement`)
 
 **Purpose:** Refine each metric toward what its intent owner values.
@@ -222,6 +282,10 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Measure structure return for cost](SPECS.md#measure-structure-cost-against-catches)**: Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 - **[Measure steps followed](SPECS.md#measure-steps-followed)**: Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 - **[Measure solution applicability](SPECS.md#measure-solution-applicability)**: Tell those about to create something whether an existing solution could already do the job.
+- **[Measure a count against a target](SPECS.md#measure-count-against-target)**: Ensures a person can see how far the occurrences they count have come toward the number they set for each period.
+- **[Measure the share of tries that turned out right](SPECS.md#measure-success-share)**: Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
+- **[Measure days done in a row](SPECS.md#measure-daily-streak)**: Ensures a person can see how many days in a row they have done a daily practice.
+- **[Measure an outcome reached by a date](SPECS.md#measure-outcome-by-date)**: Ensures a person can see whether a result they named was reached by the date they set.
 
 ## Specification files
 
