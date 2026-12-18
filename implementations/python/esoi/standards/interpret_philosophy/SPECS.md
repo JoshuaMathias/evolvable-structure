@@ -8,7 +8,7 @@
 
 ### interpret-philosophy
 
-<!-- esoi-base: name=6fc70c44 approach=03cb4b82 purpose=277129b9 description=c5fd3bfa out_of_scope=dc1916d1 measures_of_success=16e08d90 milestones=f902e29d limitations=309f0afb knowledge=b31edb4d parameters=917bf3a9 inputs=0e23c2e9 outputs=ec5e95c9 usage_notes=def7aa87 application_question=4ebe8c90 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=de43a1b2 interface_name=10b126d2 implementations=e489bcf5 selected=29416795 authoritative_metric_id=de43a1b2 milestones_sentence=1a9bc668 -->
+<!-- esoi-base: name=6fc70c44 approach=03cb4b82 purpose=277129b9 description=c5fd3bfa out_of_scope=dc1916d1 measures_of_success=16e08d90 milestones=f902e29d limitations=309f0afb knowledge=75e53218 parameters=917bf3a9 inputs=0e23c2e9 outputs=ec5e95c9 usage_notes=def7aa87 application_question=4ebe8c90 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=de43a1b2 interface_name=10b126d2 implementations=e489bcf5 selected=29416795 authoritative_metric_id=de43a1b2 milestones_sentence=1a9bc668 -->
 
 > Chosen now: [Judged Merge of a Person's Layer](#interpret-philosophyjudged-merge) (it is the one selected).
 
@@ -33,6 +33,7 @@
 **Knowledge:**
 - The author's framework is the default layer and is kept as data beside this solution's code (author_framework.json): the philosophy, what each kind asks and how a judgement follows from it, and eight assumptions in four kinds, each with its id, text, kind and source. Interpret philosophy reads it; nothing cites an assumption by hand. More specific assumptions are judgements of Apply philosophy, held downstream by the solutions that use them. *(assumption; person:the author, esoi_feedback.txt, 2026-12-17: Philosophy, Ontological, Epistemological, Axiological and Methodological assumptions, and the note on more specific assumptions)* [perspective: the author, as ESOI's author] <!-- k-interpret-philosophy-1 -->
 - A philosophy's assumptions come in four kinds, ontological, epistemological, axiological and methodological, and an interpretive framework says how the position judges. *(theory; Creswell and Poth, Qualitative Inquiry and Research Design, 4th edition, 2018)* [perspective: qualitative research methodology] <!-- k-interpret-philosophy-2 -->
+- The interpretive framework is the foundation everything downstream depends on, so work in a project starts from its assumptions, and the framework helps both users of ESOI and the users of an application built on it start from their own assumptions and use them for everything else. *(lesson; person:the author, 2026-12-18 (said once))* <!-- k-interpret-philosophy-3 -->
 
 **Parameters:** holder (whose philosophy it is; the author by default)
 

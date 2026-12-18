@@ -63,7 +63,7 @@
 
 ### library-adoption
 
-<!-- esoi-base: name=681ae108 approach=16cb4933 purpose=867b48e6 description=c09a4d1d out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=792aa928 tags=6206ffff parameters=e3999653 inputs=cb0936c5 outputs=f871a42c effects=f0130fbd application_question=fe9eb228 problem_ids=0bc6552b ideal_ids=b86f12a5 metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd milestones_sentence=784ad0a0 -->
+<!-- esoi-base: name=681ae108 approach=16cb4933 purpose=867b48e6 description=c09a4d1d out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=51de364b tags=6206ffff parameters=e3999653 inputs=cb0936c5 outputs=f871a42c effects=f0130fbd application_question=fe9eb228 problem_ids=0bc6552b ideal_ids=b86f12a5 metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd milestones_sentence=784ad0a0 -->
 
 > Chosen now: [Reference Kept on the Specification](#library-adoptionreference-column) (it is the one selected).
 
@@ -93,6 +93,7 @@
 - A solution specified in two places must be changed in both, and the two come to disagree, so a solution defined elsewhere is referred to and not restated. *(theory; Don't Repeat Yourself: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-library-adoption-1 -->
 - A shared foundation serves many products only when each product states just its own variation on it. *(theory; Clements and Northrop, Software Product Lines: Practices and Patterns, 2001)* <!-- k-library-adoption-2 -->
 - Applications of a structure specify only what is different for the particular application. *(assumption; Chosen by the author; principle 12 in the skill)* <!-- k-library-adoption-3 -->
+- An intent applies a shared solution by calling it with its parameters and inputs, not by copying or restating what the solution does. *(lesson; person:the author, 2026-12-16 (said once))* <!-- k-library-adoption-4 -->
 
 **Tags:** [{"tag": "adoption", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "dependency", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 

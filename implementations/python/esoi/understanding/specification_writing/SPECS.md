@@ -92,7 +92,7 @@
 
 ### specification-writing
 
-<!-- esoi-base: name=7ac888fa approach=d6baace2 purpose=84e06a5f description=8001a78d out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7dc79f13 knowledge=de58029e tags=ec591713 parameters=109bbda2 inputs=f58ffe9c outputs=be10ef60 effects=47b5bb2e usage_notes=e58530ad application_question=d0245ac4 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=00dabe44 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 milestones_sentence=b058ca2b -->
+<!-- esoi-base: name=7ac888fa approach=d6baace2 purpose=84e06a5f description=8001a78d out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7dc79f13 knowledge=a29484df tags=ec591713 parameters=109bbda2 inputs=f58ffe9c outputs=be10ef60 effects=47b5bb2e usage_notes=e58530ad application_question=d0245ac4 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=00dabe44 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 milestones_sentence=b058ca2b -->
 
 > Chosen now: [Rated Writing Taught by Corrections](#specification-writingrate-and-rewrite) (it is the one selected).
 
@@ -125,6 +125,8 @@
 - Each correction the intent owner made of an AI-written field has been drawn into a general lesson and kept with the correction that taught it, so a writer is shown the lessons that bear on the field at hand and need not rediscover them. *(evidence; The lessons drawn from the author's corrections: principles/specification_lessons.md in the skill)* <!-- k-specification-writing-4 -->
 - A field prompt asks one question; a prompt joined by ', and' or asking two things is two fields. *(lesson; person:Joshua, 2026-12-15: "I'm not sure about context being two questions, the ', and' should have been a hint of this")* <!-- k-specification-writing-5 -->
 - Specs are an art form and formal definition standards do not apply, so a term is clear when a reader who searches its words on the web, with their most likely connotations, would understand it as intended; a word is fixed or glossed only where its likely meaning differs from the intended one or the search would mislead, and plain or standard terms are left alone, with no padding by definitions. *(perspective; person:the owner, 2026-12-16 (relayed): specs are an art form, APA-style definitions do not apply; the clarity test for a word is whether a web search of the words, with their likely connotations, would be understood appropriately.)* [perspective: owner] <!-- k-specification-writing-6 -->
+- The current state of an application is not the text of any problem, and its purpose is not the purpose of a particular problem: each problem states what is true of its own part and each solution its own purpose. *(lesson; person:the author, 2026-12-02 (said once))* <!-- k-specification-writing-7 -->
+- An application's current state, purpose and preferences inform the specifications written for it, and they are not the same text: they are read and applied, never copied into a specification. *(lesson; person:the author, 2026-12-02 (said once))* <!-- k-specification-writing-8 -->
 
 **Tags:** [{"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 

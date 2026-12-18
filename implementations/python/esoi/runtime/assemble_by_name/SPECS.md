@@ -8,7 +8,7 @@
 
 ### assemble-by-name
 
-<!-- esoi-base: name=9d9bd01f approach=c14e9fc7 purpose=52e1b46f description=69e9d8bc out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=f3478dbe tags=4999fd2f parameters=9f3b00cc inputs=3b535ec1 outputs=4279e5f5 effects=dead5dee usage_notes=816e8a45 application_question=c22b26f6 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 -->
+<!-- esoi-base: name=9d9bd01f approach=c14e9fc7 purpose=52e1b46f description=69e9d8bc out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=5a8802e6 tags=4999fd2f parameters=9f3b00cc inputs=3b535ec1 outputs=4279e5f5 effects=dead5dee usage_notes=816e8a45 application_question=c22b26f6 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 -->
 
 > Chosen now: [Dependency-Ordered Assembler](#assemble-by-nameassembler) (it is the one selected and the metric determines it best, 43 of 43 cases).
 
@@ -43,6 +43,7 @@
 - A name taken from configuration is data, while a path to code taken from configuration runs whatever it points to, so only names a specification lists are accepted. *(perspective; docs/explanation/cross-dependency-by-name.md)* <!-- k-assemble-by-name-4 -->
 - A system built on another stays current with it when it holds only the choices that differ, each with its reason. *(perspective; docs/explanation/override-only-what-differs.md)* <!-- k-assemble-by-name-5 -->
 - Implementations are expected to build through connecting solution interfaces, where such solutions are available. *(assumption; Chosen by the author; principle 2 in the skill)* <!-- k-assemble-by-name-6 -->
+- When several uses need the same behaviour, they run one shared code path, so any improvement made to it applies everywhere it is used. *(lesson; person:the author, 2026-11-24 (said once))* <!-- k-assemble-by-name-7 -->
 
 **Tags:** [{"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "dependency", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 

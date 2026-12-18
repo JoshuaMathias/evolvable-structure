@@ -1,4 +1,5 @@
-knowledge_id,claim,kind,source,solution_ids,status,status_by,recorded,expiration
-k-library-adoption-1,"A solution specified in two places must be changed in both, and the two come to disagree, so a solution defined elsewhere is referred to and not restated.",theory,"Don't Repeat Yourself: Hunt and Thomas, The Pragmatic Programmer, 1999",library-adoption,active,,2026-11-08,
-k-library-adoption-2,A shared foundation serves many products only when each product states just its own variation on it.,theory,"Clements and Northrop, Software Product Lines: Practices and Patterns, 2001",library-adoption,active,,2026-11-08,
-k-library-adoption-3,Applications of a structure specify only what is different for the particular application.,assumption,Chosen by the author; principle 12 in the skill,library-adoption,active,,2026-12-13,
+knowledge_id,claim,kind,source,perspective,context,solution_ids,status,status_by,recorded,expiration,investigation_id
+k-library-adoption-1,"A solution specified in two places must be changed in both, and the two come to disagree, so a solution defined elsewhere is referred to and not restated.",theory,"Don't Repeat Yourself: Hunt and Thomas, The Pragmatic Programmer, 1999",,,library-adoption,active,,2026-11-08,,
+k-library-adoption-2,A shared foundation serves many products only when each product states just its own variation on it.,theory,"Clements and Northrop, Software Product Lines: Practices and Patterns, 2001",,,library-adoption,active,,2026-11-08,,
+k-library-adoption-3,Applications of a structure specify only what is different for the particular application.,assumption,Chosen by the author; principle 12 in the skill,,,library-adoption,active,,2026-12-13,,
+k-library-adoption-4,"An intent applies a shared solution by calling it with its parameters and inputs, not by copying or restating what the solution does.",lesson,"person:the author, 2026-12-16 (said once)",,,library-adoption,active,,2026-12-17,,

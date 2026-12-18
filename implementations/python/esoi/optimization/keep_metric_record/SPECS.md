@@ -8,7 +8,7 @@
 
 ### keep-metric-record
 
-<!-- esoi-base: name=6c31a664 approach=88d3e854 purpose=92f8f35f description=3d930e8e out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=ae8a4e84 tags=5c7bc81a parameters=2f762bbc inputs=e517cb86 outputs=6ea8982e effects=b8050926 usage_notes=92bd7184 application_question=8bbd7f82 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f -->
+<!-- esoi-base: name=6c31a664 approach=88d3e854 purpose=92f8f35f description=3d930e8e out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=c02faef6 tags=5c7bc81a parameters=2f762bbc inputs=e517cb86 outputs=6ea8982e effects=b8050926 usage_notes=92bd7184 application_question=8bbd7f82 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f -->
 
 > Chosen now: [Readings Taken by a Program](#keep-metric-recordlibrary-modules) (it is the one selected and it leads the metric, 67 of 67 cases).
 
@@ -38,6 +38,7 @@
 - Most changes believed to be improvements are found, when measured, not to improve the metric they were meant for, so each piece of work is measured before and after. *(evidence; Kohavi, Tang and Xu, Trustworthy Online Controlled Experiments, 2020)* <!-- k-keep-metric-record-1 -->
 - A specific goal with feedback on progress raises performance more than an urging to do one's best, so each piece of work is given its next milestone and shown what it changed. *(evidence; Locke and Latham, Building a Practically Useful Theory of Goal Setting and Task Motivation, 2002)* <!-- k-keep-metric-record-2 -->
 - Every application of ESOI reports the relevant metric result before and after the change, and a solution's milestones are the priorities that all effort serves. *(assumption; Chosen by the author; the Purpose section and principle 1 in the skill)* <!-- k-keep-metric-record-3 -->
+- The record field of a metric is short and says only what the number itself is. How a metric's output differs from the record field, when a solution can have several metrics and the solutions a metric uses can change, is to be stated as a rule before the field is relied on. *(lesson; person:the author, 2026-12-16 (said twice, the second time asking for the rule to be clarified))* <!-- k-keep-metric-record-4 -->
 
 **Tags:** [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 

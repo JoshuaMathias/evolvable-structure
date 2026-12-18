@@ -8,7 +8,7 @@
 
 ### instruct-as-author
 
-<!-- esoi-base: name=11fbbe17 approach=0b4a2863 purpose=d1c225e7 description=649fdcce measures_of_success=6ad95df3 milestones=31d3e0b4 parameters=0f8baf17 inputs=8bbbc80a outputs=387f1a30 application_question=57b15983 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=b0020f3b implementations=c08af839 selected=c08af839 authoritative_metric_id=b0020f3b milestones_sentence=2d995f6e -->
+<!-- esoi-base: name=11fbbe17 approach=0b4a2863 purpose=d1c225e7 description=649fdcce measures_of_success=6ad95df3 milestones=31d3e0b4 knowledge=1b9405fe parameters=0f8baf17 inputs=8bbbc80a outputs=387f1a30 application_question=57b15983 problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=b0020f3b implementations=c08af839 selected=c08af839 authoritative_metric_id=b0020f3b milestones_sentence=2d995f6e -->
 
 > Chosen now: [The Author's SKILL.md](#instruct-as-authorauthors-skill-file) (it is the one selected).
 
@@ -25,6 +25,9 @@
 **Milestones:**
 - decides-as-author [metric=metric-instruct-as-author@tier-4]
   - **Sentence:** Tier 4 of Intent fidelity on 30 representative decisions an AI makes from the instructions alone, judged against what the author would decide.
+
+**Knowledge:**
+- When the top vision statement or another statement the author has refined is revised, the author's refined statements are kept, wording says value where the author chose it, and proposed text is written as the author would write it. *(lesson; person:the author, 2026-12-16 (said once))* <!-- k-instruct-as-author-1 -->
 
 **Parameters:** reader (who applies the instruction: AI by default, or a person)
 
@@ -53,7 +56,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Limitations, Knowledge, Tags, Effects, Usage notes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Limitations, Tags, Effects, Usage notes, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 

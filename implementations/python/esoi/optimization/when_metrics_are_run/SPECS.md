@@ -66,7 +66,7 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=06cde165 approach=ff9507e4 purpose=2416773e description=fbf05e92 out_of_scope=65b31619 measures_of_success=47ad37f1 milestones=136d3202 limitations=3eb31c37 knowledge=06867d9e tags=5c7bc81a parameters=c7cedab4 inputs=e2bcf4c0 outputs=eae4d183 effects=e929d05c usage_notes=1a250314 application_question=bace939b problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=a0fe3c4e authoritative_metric_id=67538bb8 milestones_sentence=28a9c3b4 -->
+<!-- esoi-base: name=06cde165 approach=ff9507e4 purpose=2416773e description=fbf05e92 out_of_scope=65b31619 measures_of_success=47ad37f1 milestones=136d3202 limitations=3eb31c37 knowledge=c9718cbb tags=5c7bc81a parameters=c7cedab4 inputs=e2bcf4c0 outputs=eae4d183 effects=e929d05c usage_notes=1a250314 application_question=bace939b problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=a0fe3c4e authoritative_metric_id=67538bb8 milestones_sentence=28a9c3b4 -->
 
 > Chosen now: [When a Decision Depends on It](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
 
@@ -102,6 +102,7 @@
 - An improvement is made at once after a single failure, and the failing case is measured again by itself before the whole is: improving an implementation comes before measuring it. *(assumption; Chosen by the author; principle 10 in the skill, the note on the iterative use of metrics)* <!-- k-when-metrics-are-run-3 -->
 - Running a metric is often not useful long-term when the implementation is about to change, so a metric is run only where what is learned is worth more than its cost. *(assumption; Chosen by the author; principle 11 in the skill)* <!-- k-when-metrics-are-run-4 -->
 - The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-when-metrics-are-run-5 -->
+- Before spending more on a measurement, apply the tier strategy: run the cheapest evidence tier first and move up only when the cheaper one cannot settle the decision. *(lesson; person:the author, 2026-12-18 (said once))* <!-- k-when-metrics-are-run-6 -->
 
 **Tags:** [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 

@@ -1,0 +1,2 @@
+knowledge_id,claim,kind,source,perspective,context,solution_ids,status,status_by,recorded,expiration,investigation_id
+k-instruct-as-author-1,"When the top vision statement or another statement the author has refined is revised, the author's refined statements are kept, wording says value where the author chose it, and proposed text is written as the author would write it.",lesson,"person:the author, 2026-12-16 (said once)",,,instruct-as-author,active,,2026-12-17,,

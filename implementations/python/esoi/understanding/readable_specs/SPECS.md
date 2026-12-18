@@ -62,7 +62,7 @@
 
 ### readable-specs
 
-<!-- esoi-base: name=7f9386af approach=988d0dcd purpose=9c54bf6b description=7f090174 out_of_scope=7655b95d measures_of_success=8019a33d milestones=36ce09ed knowledge=2c0c675f parameters=903ea500 inputs=41c40b0d outputs=2a7d337a effects=311cff84 usage_notes=ed760ffd application_question=8530b0dc problem_ids=cf013b23 ideal_ids=a138da57 metric_ids=4b757344 interface_name=47582fe0 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 milestones_sentence=24a8342d -->
+<!-- esoi-base: name=7f9386af approach=988d0dcd purpose=9c54bf6b description=7f090174 out_of_scope=7655b95d measures_of_success=8019a33d milestones=36ce09ed knowledge=3801c693 parameters=903ea500 inputs=41c40b0d outputs=2a7d337a effects=311cff84 usage_notes=ed760ffd application_question=8530b0dc problem_ids=cf013b23 ideal_ids=a138da57 metric_ids=4b757344 interface_name=47582fe0 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 milestones_sentence=24a8342d -->
 
 > Chosen now: [At a Glance, Full Specification below](#readable-specsat_a_glance) (it is the one selected and the metric determines it best, 2 of 4 cases).
 
@@ -92,6 +92,8 @@
 - A view generated from its source can't drift from it, where one kept by hand does, so pages are generated and never written by hand. *(perspective; One authoritative representation of every piece of knowledge: Hunt and Thomas, The Pragmatic Programmer, 1999)* <!-- k-readable-specs-1 -->
 - Readers scan and decide within the first screen whether to read on, so a page gives first what matters most. *(evidence; Nielsen, How Users Read on the Web, 1997)* <!-- k-readable-specs-2 -->
 - An intent's vision statement, solution coherence and solution diagram say what it is and how its solutions fit together, so a page opens with them. *(assumption; Chosen by the author; the Intent template in the skill)* <!-- k-readable-specs-3 -->
+- A diagram shows short labels. A long field description, or any text a reader would have to ask which field it came from, does not belong in a diagram. *(lesson; person:the author, 2026-12-16 (said once))* <!-- k-readable-specs-4 -->
+- A page heading that stands for a record names it in words a reader recognizes, such as Metric for followed by the solution's name, and never repeats the solution's own heading or shows a raw id. *(lesson; person:the author, 2026-12-16 and 2026-12-18 (said twice))* <!-- k-readable-specs-5 -->
 
 **Parameters:** None.
 

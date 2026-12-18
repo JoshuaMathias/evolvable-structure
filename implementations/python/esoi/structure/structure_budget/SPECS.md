@@ -112,7 +112,7 @@
 
 ### structure-budget
 
-<!-- esoi-base: name=b67c5d6f approach=f5d8ef84 purpose=e37f5baf description=61ced4ab out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=0955471e knowledge=38aa1982 inputs=806925cd outputs=adb27d35 application_question=dc7451b9 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba milestones_sentence=936e34fa -->
+<!-- esoi-base: name=b67c5d6f approach=f5d8ef84 purpose=e37f5baf description=61ced4ab out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=0955471e knowledge=0b63bb04 inputs=806925cd outputs=adb27d35 application_question=dc7451b9 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba milestones_sentence=936e34fa -->
 
 > Chosen now: [Written Weighing Rule](#structure-budgetwritten-weighing-rule) (it is the one selected).
 
@@ -145,6 +145,7 @@
 - A rule whose reason is unknown should not be removed until the reason is found, so the reason is kept with the rule. *(perspective; Chesterton's fence: Chesterton, The Thing, 1929)* <!-- k-structure-budget-2 -->
 - A warning that fires often without consequence is soon ignored, so rules that prevent no mistake weaken the ones that do. *(evidence; Alert fatigue: Ancker et al., Effects of Workload, Work Complexity, and Repeated Alerts on Alert Fatigue in a Clinical Decision Support System, 2017)* <!-- k-structure-budget-3 -->
 - Structural solutions are applied only where the disadvantages of the particular structure don't outweigh the advantages for its purpose and niche. *(assumption; Chosen by the author; principle 9 in the skill)* <!-- k-structure-budget-4 -->
+- Improve the quality of the tokens and files that already carry the core before adding more, and add tokens or files only as needed to improve that same core. *(lesson; person:the author, 2026-11-18 (said once))* <!-- k-structure-budget-5 -->
 
 **Inputs:** elements (The elements of a structure), change_costs (What each costs a change), prevented_mistakes (The mistakes each has prevented)
 
