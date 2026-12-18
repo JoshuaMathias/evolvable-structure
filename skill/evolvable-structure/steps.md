@@ -73,7 +73,7 @@ budgets, which follow or have a default. Offer inventive restructurings as optio
     does not emerge from its parent, worth its upkeep before the next milestone (SKILL.md, "When to split into
     sub-intents"; step 1); risks and uncertainties alone never justify one. Build on a solution that already serves the
     need. A solution holds alternatives that do the SAME job; arms with different purposes split by purpose. Scope its
-    role against its siblings, and name the `change_driver` for a container. Fill each field as SKILL.md asks, aimed at its core; knowledge carries the person's own principles word for word (Joshua, 2026-10-26). Milestones are ordered priorities, each a value of a metric related to the authoritative one; a condition that
+    role against its siblings. Fill each field as SKILL.md asks, aimed at its core; knowledge carries the person's own principles word for word (Joshua, 2026-10-26). Milestones are ordered priorities, each a value of a metric related to the authoritative one; a condition that
     must keep holding belongs in measures of success, or in its own intent when shared (step 10). Direction is the
     ideals' job (step 8).
     Choose which solutions to have by critical thinking, not impression: before a candidate has runs, rate it on

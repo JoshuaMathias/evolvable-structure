@@ -3,8 +3,8 @@ import math
 
 import pytest
 
-from esoi.optimization.measurement_harness.weighing import ideal_derived, outcome_fitted, stated_priorities
-from esoi.optimization.measurement_harness.weighing.interface import IdealDerived, OutcomeFitted, StatedPriorities
+from esoi.optimization.measurement_harness.weighing import priorities_to_weights, outcome_fitted, stated_priorities
+from esoi.optimization.measurement_harness.weighing.interface import PrioritiesToWeights, OutcomeFitted, StatedPriorities
 
 PARTS = ["accuracy", "cost", "time"]
 
@@ -45,27 +45,27 @@ def test_a_rank_gives_the_rank_order_centroid_and_no_evidence_gives_nothing():
         stated_priorities.weigh(PARTS, {})
 
 
-def test_ideal_derived_counts_the_ideals_each_part_serves(tmp_path):
+def test_priorities_to_weights_counts_the_ideals_each_part_serves(tmp_path):
     path = tmp_path / "ideals.csv"
     with open(path, "w", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(["ideal_id", "solution_ids"])
         writer.writerows([["i1", "s"], ["i2", "s;t"], ["i3", "s"], ["i4", "t"]])
-    ids = ideal_derived.ideals_of("s", path)
+    ids = priorities_to_weights.ideals_of("s", path)
     assert ids == ["i1", "i2", "i3"]
-    out = IdealDerived().weigh(PARTS, {"ideal_ids": ids, "serves": {"accuracy": ["i1", "i2", "i3"], "cost": ["i2"], "time": []}})
+    out = PrioritiesToWeights().weigh(PARTS, {"ideal_ids": ids, "serves": {"accuracy": ["i1", "i2", "i3"], "cost": ["i2"], "time": []}})
     sums_to_one(out)
     assert out["counts"] == {"accuracy": 3, "cost": 1, "time": 0}
     assert out["weights"] == {"accuracy": 0.75, "cost": 0.25, "time": 0.0}
 
 
-def test_ideal_derived_refuses_ideals_the_solution_lacks_and_no_ideals_served():
+def test_priorities_to_weights_refuses_ideals_the_solution_lacks_and_no_ideals_served():
     with pytest.raises(ValueError, match="does not have"):
-        ideal_derived.weigh(PARTS, {"ideal_ids": ["i1"], "serves": {"cost": ["zzz"]}})
+        priorities_to_weights.weigh(PARTS, {"ideal_ids": ["i1"], "serves": {"cost": ["zzz"]}})
     with pytest.raises(ValueError, match="serves any"):
-        ideal_derived.weigh(PARTS, {"ideal_ids": ["i1"], "serves": {"cost": []}})
+        priorities_to_weights.weigh(PARTS, {"ideal_ids": ["i1"], "serves": {"cost": []}})
     with pytest.raises(ValueError, match="no weights are assumed"):
-        ideal_derived.weigh(PARTS, {})
+        priorities_to_weights.weigh(PARTS, {})
 
 
 def rows(n=24):

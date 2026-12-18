@@ -1,14 +1,15 @@
 """The interface of Weighing: a Protocol declared with ``@solution`` and the three arms this solution ships. Importing this module runs nothing."""
 from typing import Any, Dict, Mapping, Protocol, Sequence, runtime_checkable
 
-from esoi.optimization.measurement_harness.weighing import ideal_derived, outcome_fitted, stated_priorities
+from esoi.optimization.measurement_harness.weighing import priorities_to_weights, outcome_fitted, stated_priorities
 from esoi.runtime.implementation_selection.declare import implementation, solution
 
-__all__ = ["ideal_derived", "outcome_fitted", "stated_priorities"]
+__all__ = ["priorities_to_weights", "outcome_fitted", "stated_priorities"]
 
 
 @solution("weighing-metric-parts", kind="event", entry="weigh",
-          example={"parts": ["accuracy", "cost", "time"], "evidence": {"rank": ["accuracy", "cost", "time"]}})
+          example={"parts": ["accuracy", "cost", "time"],
+                  "evidence": {"ideal_ids": ["i1", "i2"], "serves": {"accuracy": ["i1", "i2"], "cost": ["i2"], "time": ["i1"]}}})
 @runtime_checkable
 class Weighing(Protocol):
     """The weights, summing to 1, with the source that says how they were decided, for the named parts of a solution's metric."""
@@ -24,12 +25,12 @@ class StatedPriorities:
         return stated_priorities.weigh(parts, evidence)
 
 
-@implementation("weighing-metric-parts", "ideal-derived")
-class IdealDerived:
+@implementation("weighing-metric-parts", "priorities-to-weights")
+class PrioritiesToWeights:
     """Weights from how many of the solution's ideals each part serves."""
 
     def weigh(self, parts: Sequence[str], evidence: Mapping[str, Any]) -> Dict[str, Any]:
-        return ideal_derived.weigh(parts, evidence)
+        return priorities_to_weights.weigh(parts, evidence)
 
 
 @implementation("weighing-metric-parts", "outcome-fitted")

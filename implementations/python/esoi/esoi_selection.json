@@ -499,6 +499,7 @@
   },
   "modules": {
    "outcome-fitted": "esoi.optimization.measurement_harness.weighing.interface",
+   "priorities-to-weights": "esoi.optimization.measurement_harness.weighing.interface",
    "stated-priorities": "esoi.optimization.measurement_harness.weighing.interface"
   }
  },

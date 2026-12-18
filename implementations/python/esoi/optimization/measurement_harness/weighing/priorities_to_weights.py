@@ -24,7 +24,7 @@ def weigh(parts: Sequence[str], evidence: Mapping[str, Any]) -> Dict[str, Any]:
     serves = evidence.get("serves")
     ideals = [str(i) for i in evidence.get("ideal_ids") or []]
     if not serves or not ideals:
-        raise ValueError("ideal-derived weights need the solution's ideal ids and which of them each part serves; none was given, and no weights are assumed")
+        raise ValueError("priorities-to-weights weights need the solution's ideal ids and which of them each part serves; none was given, and no weights are assumed")
     unknown = {p for p in serves if p not in names}
     stray = {i for ids in serves.values() for i in ids if i not in ideals}
     if unknown or stray:

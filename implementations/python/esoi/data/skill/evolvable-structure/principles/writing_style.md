@@ -7,7 +7,7 @@ One place for how the text of a specification's values, and the text a tool prin
 1. **Sentence case for natural language.** A value that is natural language (a name, a tier's name, a milestone's sentence, a tag's meaning) starts with a capital and is otherwise lower case, apart from proper names. The author, 2026-12-14: "The values should use sentence case if they're natural language text; this is more of a brand guide/style thing for writing values, not something to hide with code".
    - Before: `thirty owners`, `Intent Registry`
    - After: `Thirty owners`, `Intent registry`
-2. **Keys and ids are not natural language.** An id or a key (`apply-esoi`, `thirty-owners`) stays lower case with hyphens, and is shown beside the name it stands for, never in place of it.
+2. **Keys and ids are not natural language.** An id or a key (`apply-framework`, `thirty-owners`) stays lower case with hyphens, and is shown beside the name it stands for, never in place of it.
 3. **After a label and a colon, the text starts with a capital** (lesson 25 in `specification_lessons.md`).
 4. **No em dashes.** Use two sentences, a comma, a colon or parentheses.
 5. **Say specification**, not record, for one filled-in template; "record" is what a metric records.
@@ -15,7 +15,7 @@ One place for how the text of a specification's values, and the text a tool prin
 ## Tool output
 
 1. **Labels are capitalized and aligned; values are printed as written.**
-2. **Names first, ids once.** Show display names, and the id on one labelled line with its form, for example `Reference: apply-esoi#diverse-simulated-ai (<solution ID>#<milestone key>)`.
+2. **Names first, ids once.** Show display names, and the id on one labelled line with its form, for example `Reference: apply-framework#diverse-simulated-ai (<solution ID>#<milestone key>)`.
 3. **No instruction repeated on every run.** The author, 2026-12-14: "instructions can get annoying to human and waste of tokens eventually if repeated every time". An explanation is written once in the documentation; the output carries facts.
 4. **A label says what the line is.** A line that names the next tier of a metric to run is labelled as the next measurement, not as the next thing to do: the thing to do is the milestone.
 5. **No word for something the framework does not have.** Output does not speak of tasks; work items live in whatever system does the work.
