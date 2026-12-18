@@ -4,7 +4,7 @@
 
 ## What a root is
 
-The root of a type is the solution that every instance of that type is created or applied through. A type can have a creating root, used to build the initial structure, and an applying root, used as the system runs. The first instance of a type (the top intent, the first metric) is its root's first output, not the root. Root is a property shown on the page, never part of a solution's name or id.
+A root is the first of a type: the first specification, the first metric, the first philosophy, the one every later instance of that type builds from (the author, 2026-12-18: root is the first of it). Root applies both to what builds the initial structure and to what is used as the system runs, so a type can have a creating root and an applying root. Every root is a solution specification. Root is a property shown on the page, never part of a solution's name or id.
 
 ## The data
 

@@ -2,7 +2,7 @@
 
 A root is a property, never part of a solution's name or id. The root of a type is the solution that every instance of that type is
 created or applied through. A type can have a creating root, used to build the initial structure, and an applying root, used as the
-system runs; the first instance of a type (the top intent, the first metric) is its root's first output, not the root.
+system runs; a root is the first of its type (the first specification, the first metric).
 
 What differs between projects is data, not prose: ``roots.csv`` in the structure folder holds one row per type, in order of first
 dependencies, with the rule that makes a solution that type's root and the id of the creating and of the applying root. This module
@@ -25,9 +25,7 @@ DATA = "roots.csv"
 ROLES = (("creating", "Creating root"), ("applying", "Applying root"))
 HEADER = ("This page is generated from `{data}` and the specifications by `esoi check --write-docs`. Edit `{data}` and the specifications, "
           "not this page.")
-WHAT = ("The root of a type is the solution that every instance of that type is created or applied through. A type can have a creating root, "
-        "used to build the initial structure, and an applying root, used as the system runs. The first instance of a type (the top intent, the "
-        "first metric) is its root's first output, not the root. Root is a property shown here, never part of a solution's name or id.")
+WHAT = ("A root is the first of a type: the first specification, the first metric, the first philosophy, the one every later instance of that type builds from (the author, 2026-12-18: root is the first of it). Root applies both to what builds the initial structure and to what is used as the system runs, so a type can have a creating root and an applying root. Every root is a solution specification. Root is a property shown here, never part of a solution's name or id.")
 HOW = ("From dependencies. Each type below says what makes a solution its root. The page names the solution that meets it, for creating and for "
        "applying, and shows each one's purpose beside it. Where no solution or more than one qualifies, the page says so, and that is a gap to fix.")
 
