@@ -63,7 +63,7 @@
 
 ### the-steps
 
-<!-- esoi-base: name=55b86b06 approach=c98bc988 purpose=c342a2b5 description=bb772742 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=c5a65c7d parameters=7ebc3661 inputs=90664407 outputs=d6cb1b5b effects=93708b94 usage_notes=1fc8347a application_question=53a3aced problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e6120f8a selected=bdc9407c authoritative_metric_id=847a20fa milestones_sentence=81ddfc06 -->
+<!-- esoi-base: name=55b86b06 approach=c98bc988 purpose=c342a2b5 description=bb772742 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=c5a65c7d parameters=7ebc3661 inputs=90664407 outputs=d6cb1b5b effects=93708b94 usage_notes=1fc8347a application_question=53a3aced problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e3c582ba selected=bdc9407c authoritative_metric_id=847a20fa milestones_sentence=81ddfc06 -->
 
 > Chosen now: [Complete Ordered Steps](#the-stepsesoi-steps) (it is the one selected).
 
@@ -118,6 +118,7 @@
 **Implementations:**
 - [esoi-steps](#the-stepsesoi-steps) (Complete Ordered Steps)
 - [board-checklist](#the-stepsboard-checklist) (Project Documentation Checklist)
+- [ahohs-solution-calls](#the-stepsahohs-solution-calls) (Every Operation as a Solution Call (AI Hub of Hubs Structure))
 
 **Selected:** [esoi-steps](#the-stepsesoi-steps) (Complete Ordered Steps)
 
@@ -152,6 +153,25 @@
 - [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
+
+### the-steps:ahohs-solution-calls
+
+<!-- esoi-base: name=ba9ca2b0 description=2a2a4183 advantages=4ec7310c disadvantages=4edc86ae artifacts=288ef95c solution_id=3def7e2c -->
+
+**Name:** Every Operation as a Solution Call (AI Hub of Hubs Structure)
+
+**Description:** Where the AI hub of hubs structure (AHOHS) is installed, every operation an AI performs is a call of a solution through its one front door, run(solution, inputs): reading or editing a file, searching the web, asking a model, delegating work, creating a card. The order of application is the order of those calls, and each next call is found from the solution's application question, so the AI enters only the parameters and inputs the solution's interface lists. What the operation does is the selected implementation's, chosen by the solution's metric. Specification search ranks the solutions that bear on a step with the hub's ranking by the similarity of problems and then ideals, and a step with no solution yet is reported as pending and never made up.
+
+**Advantages:** Because every operation is a solution call, no step can skip the structure: each has an interface, a metric and a selected implementation, and improving an implementation improves every caller. Because the AI enters only parameters and inputs, the same step is the same call for any AI. Because a missing solution is reported as pending, the gap shows where the next solution is needed.
+
+**Disadvantages:** Only an operation that has a solution can be called, and the hub holds solutions for a part of what an AI does, so the rest is pending until a solution is written. Each call adds an interface layer, so a trivial operation costs more than doing it directly. It is a specification only: no measurement of whether AIs complete the steps without help has been run for it.
+
+**Artifacts:**
+- ai-hub-of-hubs-structure:hubofhubs/api.py::run | the one front door through which every operation is a solution call
+
+**Solution id:** [the-steps](#the-steps) (Follow application steps)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
 
 ## Baselines
 
