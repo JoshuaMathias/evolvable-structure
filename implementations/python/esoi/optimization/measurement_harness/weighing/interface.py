@@ -1,8 +1,12 @@
 """The interface of Weighing: a Protocol declared with ``@solution`` and the three arms this solution ships. Importing this module runs nothing."""
+import json
+from pathlib import Path
 from typing import Any, Dict, Mapping, Protocol, Sequence, runtime_checkable
 
 from esoi.optimization.measurement_harness.weighing import framework_judged, priorities_to_weights, outcome_fitted, stated_priorities
 from esoi.runtime.implementation_selection.declare import implementation, solution
+
+ROOT_MODEL = "claude-sonnet-5-5"   # root judgements are kept and read by everything after them, so they are not left to the cheapest model
 
 __all__ = ["priorities_to_weights", "outcome_fitted", "stated_priorities"]
 
@@ -43,7 +47,7 @@ class OutcomeFitted:
 
 @implementation("weighing-metric-parts", "framework-judged")
 class FrameworkJudged:
-    """Weights the interpretive framework of the call decides, through Apply philosophy, from what is known about the parts and on what basis."""
+    """The interpretive framework of the call judges the structure of the parts (which stand alone, which are grouped, which differences are known and on what basis), through Apply philosophy; code shares weight equally among siblings at each node."""
 
     ENVIRON = {"command": "ESOI_MODEL_COMMAND", "model": "ESOI_MODEL"}
     ENVIRON_REQUIRED = ("command",)
@@ -54,4 +58,17 @@ class FrameworkJudged:
     def weigh(self, parts: Sequence[str], evidence: Mapping[str, Any]) -> Dict[str, Any]:
         from esoi.runtime.implementation_selection import declare
         judge = declare.resolve("apply-philosophy", scope="esoi")(command=self.command, model=self.model)
-        return framework_judged.weigh(parts, evidence, judge.apply)
+        return framework_judged.weigh(parts, evidence, judge.apply, self.roots(judge))
+
+    def roots(self, judge: Any) -> list:
+        """The root judgements the structure follows, under the call's framework: the recorded ones when it is the framework they were recorded under,
+        otherwise Apply philosophy's judgements of the same decisions on the stronger model, kept under the new framework's fingerprint."""
+        from esoi.runtime.implementation_selection import call_context
+        recorded = json.loads(Path(__file__).with_name("derived_judgements.json").read_text(encoding="utf-8"))
+        held = call_context.framework()
+        out = []
+        for key in framework_judged.ROOTS:
+            entry = recorded["judgements"][key]
+            out.append(entry["judgement"] if held["fingerprint"] == recorded["framework"]
+                       else judge.apply(entry["decision"], "weighing-metric-parts", model=ROOT_MODEL)["judgement"])
+        return out

@@ -78,6 +78,13 @@ def test_one_place_caller_then_project_then_author(fake, tmp_path, tmp_path_fact
     assert call_context.resolve(None, tmp_path_factory.mktemp("bare"))["fingerprint"] == author
 
 
+def test_contextual_selection_reads_the_framework_the_call_carries(fake):
+    from esoi.runtime.implementation_selection import declare, selection_cascade
+    with call_context.using_framework(None) as held:
+        assert selection_cascade.choose("interpret-philosophy", scope="esoi").framework == held["fingerprint"]
+    assert declare.framework is call_context.framework
+
+
 def test_apply_philosophy_reuses_until_the_framework_changes(fake):
     judge = ModelJudge()
     first = judge.apply("how to share?", "weighing-metric-parts", framework.author_framework())
@@ -100,31 +107,55 @@ def test_a_kept_output_is_never_returned_after_its_implementation_changes(tmp_pa
     assert told == [("s", "v1", "v2")] and reuse.stale({"s": "v3"}, str(tmp_path)) == ["s"]
 
 
-@pytest.mark.parametrize("said, weights", [('{"a": "1/2", "b": "50%"}', {"a": 0.5, "b": 0.5}), ("{'a': 3, 'b': 1}", {"a": 0.75, "b": 0.25})])
-def test_weighing_reads_the_judgement_as_weights(said, weights):
+@pytest.mark.parametrize("said, weights", [
+    ('["a", "b", "c"]', {"a": 1 / 3, "b": 1 / 3, "c": 1 / 3}),                       # D2: no known difference, equal shares
+    ("['a', ['b', 'c']]", {"a": 0.5, "b": 0.25, "c": 0.25}),                          # D3 and D2: a is its own node beside {b, c}
+    ('["a", ["b", ["c", "d"]]]', {"a": 0.5, "b": 0.25, "c": 0.125, "d": 0.125})])     # every group is a named node
+def test_weighing_shares_the_judged_structure_in_code(said, weights):
+    parts = sorted(weights)
     judge = lambda decision, solution: {"judgement": said, "assumptions_applied": [{"id": "x"}], "framework": "f"}
-    out = framework_judged.weigh(["a", "b"], {"known": []}, judge)
+    out = framework_judged.weigh(parts, {"known": []}, judge)
     assert out["weights"] == pytest.approx(weights) and "f" in out["source"]
 
 
-def test_weighing_refuses_weights_for_other_parts():
-    with pytest.raises(ValueError, match="not the parts"):
-        framework_judged.weigh(["a", "b"], {}, lambda d, s: {"judgement": '{"a": 1, "c": 1}', "assumptions_applied": [], "framework": "f"})
+def test_a_judgement_that_writes_weights_instead_of_a_structure_is_refused():
+    with pytest.raises(ValueError, match="no structure"):
+        framework_judged.weigh(["a", "b"], {}, lambda d, s: {"judgement": '{"a": 0.6, "b": 0.4}', "assumptions_applied": [], "framework": "f"})
+
+
+def test_weighing_refuses_a_structure_for_other_parts():
+    with pytest.raises(ValueError, match="not exactly the parts"):
+        framework_judged.weigh(["a", "b"], {}, lambda d, s: {"judgement": '["a", "c"]', "assumptions_applied": [], "framework": "f"})
+
+
+def test_the_holders_interpretation_is_part_of_the_framework():
+    found = framework.author_framework()
+    structure = next(a for a in found["assumptions"] if a["id"] == "ontology-structure")
+    assert structure["interpretations"][0]["holder"] == "Joshua" and "likelihood is always present" in structure["interpretations"][0]["text"]
+    assert "likelihood is always present" in framework.render(found)
+    bare = {**found, "assumptions": [{k: v for k, v in a.items() if k != "interpretations"} for a in found["assumptions"]]}
+    assert framework.fingerprint(bare) != found["fingerprint"]
 
 
 @pytest.mark.skipif(not os.environ.get("ESOI_MODEL_COMMAND"), reason="live proof: needs ESOI_MODEL_COMMAND (a cheap model command)")
 def test_live_a_persons_assumption_changes_a_weighing_decision(tmp_path, monkeypatch):
+    """The model judges only the structure; code shares the weight, so the numbers are exact. The author's framework, as written, counts evidence
+    as knowing a difference but does not count an untested owner's claim, so a person's assumption that the owner's own priority counts changes the result."""
     import esoi
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path))
     parts = ["accuracy", "cost", "time"]
-    person = {"holder": "Test person", "assumptions": [{"kind": "epistemological", "text": "Evidence counts more than perspective: what someone only believes or prefers does not make one option count more than another until evidence supports it."}]}
-    perspective = [{"claim": "the owner says accuracy matters more than cost or time", "basis": "perspective"}]
+    thirds = {p: 1 / 3 for p in parts}
+    halved = {"accuracy": 0.5, "cost": 0.25, "time": 0.25}
+    claim = "accuracy matters more than cost or time"
+    owner, evidence, other = ([{"claim": f"the intent owner states that {claim}" if basis == "owner" else f"a test shows that {claim}" if basis == "evidence" else f"a colleague thinks that {claim}", "basis": basis}] for basis in ("owner", "evidence", "perspective"))
+    counts_owner = {"holder": "Pat", "assumptions": [{"kind": "epistemological", "text": "The intent owner's own stated priority for their own intent counts as knowing a difference, even before it is tested."}]}
+    evidence_first = {"holder": "Sam", "assumptions": [{"kind": "epistemological", "text": "Evidence counts more than perspective: what someone only believes or prefers does not make one option count more than another until evidence supports it."}]}
 
     def weigh(layer, known):
         with call_context.using_framework(layer):
             return esoi.run("weighing-metric-parts", {"parts": parts, "evidence": {"known": known}}, arms={"weighing-metric-parts": "framework-judged"})["weights"]
-    nothing_known = weigh(None, [])
-    assert all(abs(v - 1 / 3) < 0.01 for v in nothing_known.values())             # the author's D2: equal shares
-    author, person_view = weigh(None, perspective), weigh(person, perspective)
-    assert author["accuracy"] > 0.4                                                # the author's framework lets the owner's perspective count
-    assert all(abs(v - 1 / 3) < 0.01 for v in person_view.values())                # the person's assumption removes that
+    assert weigh(None, []) == pytest.approx(thirds)                      # the author's D2: no known difference, equal shares
+    assert weigh(None, evidence) == pytest.approx(halved)                # D3 with D2: accuracy is its own node beside {cost, time}
+    assert weigh(None, owner) == pytest.approx(thirds)                   # the author's framework does not count an untested claim as knowing
+    assert weigh(counts_owner, owner) == pytest.approx(halved)           # a person's assumption that the owner's priority counts changes the weights
+    assert weigh(evidence_first, other) == pytest.approx(thirds)         # evidence counts more than perspective: a colleague's view is no known difference

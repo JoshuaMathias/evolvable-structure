@@ -1,58 +1,73 @@
-"""Weights decided by Apply philosophy: the interpretive framework of the call judges how weight is shared among parts, given what is known about them.
+"""Weights from the interpretive framework's judgement of STRUCTURE, shared by code: the model never writes a weight.
 
-``evidence`` holds ``known``: statements about the parts, each ``{"claim": "...", "basis": "evidence" | "perspective"}`` (for example the owner's
-view that one part matters more is a perspective). The decision goes to Apply philosophy with the parts and what is known, and its judgement is the
-weights as a JSON object; they are checked to name exactly the parts, to be positive, and are normalized to sum to 1. Which assumptions decided is
-shown beside the weights, so a different framework gives different weights and says why. Nothing here is a default weight: with no model or no
-parsable judgement it raises.
+``evidence`` holds ``known``: statements about the parts, each ``{"claim": "...", "basis": "evidence" | "perspective"}`` (the intent owner's own
+stated priority is basis "owner", anyone else's view is "perspective"). The framework of the call, through Apply philosophy, judges only the structure: which parts stand as their own node,
+which are grouped, and which differences are known given what the framework counts as knowing. The structure is a tree written as nested lists, a part
+name or a list of items that are siblings (``["accuracy", ["cost", "time"]]``). Code then shares weight equally among the siblings at each named node
+(the author's D2 and D3), so the same structure always gives the same weights: ``["accuracy", ["cost", "time"]]`` is 0.5, 0.25, 0.25 and
+``["accuracy", "cost", "time"]`` is a third each. A different framework changes the structure it judges, and so the shares, and names the assumptions
+that decided it. Nothing here is a default weight: with no model or no readable structure it raises.
 """
 from __future__ import annotations
 
 import ast
 import json
 import re
-from typing import Any, Dict, Mapping, Sequence
+from typing import Any, Dict, List, Mapping, Sequence, Union
 
 from esoi.optimization.measurement_harness.weighing import shares
 
-DECISION = ("Share one whole of weight among these parts of a metric: {parts}. What is known about them: {known}. "
-            "Put the weights in the judgement as a JSON object that maps each part's exact name to its weight as a decimal number, summing to 1, and explain in the same text only if needed.")
+Tree = Union[str, List[Any]]
+DECISION = ("Decide the structure of these parts of a metric, and nothing else: {parts}. What is known about them: {known}. "
+            "Answer in the judgement as one JSON list. Each item is a part's exact name, or a nested list that groups parts which have no known difference "
+            "from each other. Siblings in a list are the options among which weight is shared; a part that is known to matter more than others stands as its own "
+            "item beside the group of the others; parts with no known difference are siblings. Every part appears exactly once. Do not write any weight or number. "
+            "A claim's basis is one of: evidence (a test or measurement), owner (the intent owner's own stated priority for their own intent), or perspective (anyone else's view). "
+            "Judge what counts as known by the framework: a claim whose basis the framework does not accept as knowing is not a known difference.")
 
 
-def decision_text(parts: Sequence[str], known: Sequence[Mapping[str, str]]) -> str:
+ROOTS = ("D2", "D3", "D4", "D5")   # the root judgements of derived_judgements.json that bear on a structure: no known difference, groups, "matters more", the owner's perspective
+
+
+def decision_text(parts: Sequence[str], known: Sequence[Mapping[str, str]], roots: Sequence[str] = ()) -> str:
     stated = "; ".join(f"{k.get('claim', '')} (basis: {k.get('basis', 'perspective')})" for k in known) or "nothing distinguishes the parts"
-    return DECISION.format(parts=", ".join(parts), known=stated)
+    derived = ("Judgements already derived from this framework, which this decision follows:\n" + "\n".join(f"- {r}" for r in roots) + "\n\n") if roots else ""
+    return derived + DECISION.format(parts=", ".join(parts), known=stated)
 
 
-def number(value: Any) -> float:
-    """A weight as a number: a decimal, a fraction (``1/3``) or a percentage (``25%``)."""
-    text = str(value).strip()
-    if text.endswith("%"):
-        return float(text[:-1]) / 100
-    if "/" in text:
-        top, _, bottom = text.partition("/")
-        return float(top) / float(bottom)
-    return float(text)
-
-
-def mapping(text: str) -> Mapping[str, Any]:
-    """The object a judgement writes, in JSON or with single quotes."""
-    try:
-        return json.loads(text)
-    except ValueError:
-        return ast.literal_eval(text)
-
-
-def weigh(parts: Sequence[str], evidence: Mapping[str, Any], judge: Any) -> Dict[str, Any]:
-    """``judge(decision, solution)`` is Apply philosophy's ``apply``; the weights come from its judgement."""
-    names = shares.check_parts(parts)
-    judged = judge(decision_text(names, evidence.get("known") or []), "weighing-metric-parts")
-    found = re.search(r"\{[^{}]*\}", judged["judgement"], re.S)
+def read_tree(text: str) -> Tree:
+    """The list a judgement writes, in JSON or with single quotes."""
+    found = re.search(r"\[.*\]", text, re.S)
     if not found:
-        raise ValueError("the judgement holds no weights: " + judged["judgement"][:120])
-    raw = {str(k): number(v) for k, v in mapping(found.group(0)).items()}
-    if set(raw) != set(names):
-        raise ValueError(f"the judgement weighs {sorted(raw)}, not the parts {names}")
+        raise ValueError("the judgement holds no structure: " + text[:120])
+    try:
+        return json.loads(found.group(0))
+    except ValueError:
+        return ast.literal_eval(found.group(0))
+
+
+def leaves(tree: Tree) -> List[str]:
+    return [tree] if isinstance(tree, str) else [leaf for item in tree for leaf in leaves(item)]
+
+
+def share_out(tree: Tree, whole: float = 1.0) -> Dict[str, float]:
+    """Equal shares among the siblings at each node (D2), the node's own share being what its parent gave it (D3)."""
+    if isinstance(tree, str):
+        return {tree: whole}
+    out: Dict[str, float] = {}
+    for item in tree:
+        out.update(share_out(item, whole / len(tree)))
+    return out
+
+
+def weigh(parts: Sequence[str], evidence: Mapping[str, Any], judge: Any, roots: Sequence[str] = ()) -> Dict[str, Any]:
+    """``judge(decision, solution)`` is Apply philosophy's ``apply``; its judgement is the structure, and code computes the weights from it."""
+    names = shares.check_parts(parts)
+    judged = judge(decision_text(names, evidence.get("known") or [], roots), "weighing-metric-parts")
+    tree = read_tree(judged["judgement"])
+    if sorted(leaves(tree)) != sorted(names):
+        raise ValueError(f"the structure names {sorted(leaves(tree))}, not exactly the parts {names}")
     applied = ", ".join(a["id"] for a in judged["assumptions_applied"])
-    return shares.result(shares.normalized(raw), f"judged by Apply philosophy under framework {judged['framework']}; assumptions applied: {applied}",
-                         assumptions_applied=judged["assumptions_applied"], framework=judged["framework"])
+    return shares.result(shares.normalized(share_out(tree)),
+                         f"structure judged by Apply philosophy under framework {judged['framework']} ({json.dumps(tree)}), shared equally among siblings at each node; assumptions applied: {applied}",
+                         structure=tree, assumptions_applied=judged["assumptions_applied"], framework=judged["framework"])

@@ -24,6 +24,9 @@ Which implementation runs is decided by one cascade, the innermost layer that na
     4. deployment         ``[selection]`` in ``esoi.toml``: ``greet-a-person = "name"``
     5. project default    the solution's ``selected`` in the specifications (read at run time; or a snapshot, see below)
 
+The interpretive framework the call carries (``framework()``, set by ``using_framework`` or ``esoi.run(..., framework=...)``, see ``call_context``) is part
+of the same context: ``Choice.framework`` names its fingerprint, and an implementation or a layer that varies with it reads it from there.
+
 A name may be a variant, ``name@key=value`` (see ``esoi.runtime.implementation_selection.variants``): the implementation ``name`` is called with the
 parameters as keyword arguments.
 
@@ -56,6 +59,7 @@ import os
 from contextlib import contextmanager
 from typing import Any, Iterator, List, Mapping, Optional
 from esoi.runtime.implementation_selection import variants
+from esoi.runtime.implementation_selection.call_context import framework, using_framework  # noqa: F401  (the interpretive framework a call carries, read like the override context)
 from esoi.runtime.implementation_selection import selection_registry
 from esoi.runtime.implementation_selection import selection_cascade
 

@@ -30,9 +30,9 @@ def author_framework() -> Dict[str, Any]:
 
 
 def fingerprint(framework: Mapping[str, Any]) -> str:
-    """Twelve hex characters that change when the philosophy or any assumption's id, kind or text changes (sources and notes do not count)."""
+    """Twelve hex characters that change when the philosophy or any assumption's id, kind or text changes (sources and notes do not count; an assumption's interpretations do)."""
     core = {"philosophy": (framework.get("philosophy") or {}).get("text", ""),
-            "assumptions": sorted([a["id"], a["kind"], a["text"]] for a in framework.get("assumptions", []))}
+            "assumptions": sorted([a["id"], a["kind"], a["text"], [i["text"] for i in a.get("interpretations", [])]] for a in framework.get("assumptions", []))}
     return hashlib.sha256(json.dumps(core, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
 
 
@@ -92,7 +92,11 @@ def render(framework: Mapping[str, Any]) -> str:
     for kind in KINDS:
         info = (framework.get("kinds") or {}).get(kind, {})
         lines.append(f"{kind.capitalize()} ({info.get('asks', '')}) A judgement follows: {info.get('judgement_follows', '')}")
-        lines += [f"- [{a['id']}] {a['text']}" for a in framework.get("assumptions", []) if a["kind"] == kind] or ["- (none stated)"]
+        found = [a for a in framework.get("assumptions", []) if a["kind"] == kind]
+        for a in found:
+            lines.append(f"- [{a['id']}] {a['text']}")
+            lines += [f"  The holder's own interpretation ({i['holder']}, {i['date']}): {i['text']}" for i in a.get("interpretations", [])]
+        lines += [] if found else ["- (none stated)"]
     return "\n".join(lines)
 
 

@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 from esoi.structure.intent_registry import artifacts
 from esoi.structure.intent_registry import config as config_module
 from esoi.structure.intent_registry import registry as registry_module
-from esoi.runtime.implementation_selection import variants
+from esoi.runtime.implementation_selection import call_context, variants
 from esoi.runtime.implementation_selection.select import Selector, import_ref, specs_defaults
 from esoi.runtime.implementation_selection.selection_registry import Choice, ENV_PREFIX, Entry, INSTALLED_FOLDERS, LAYERS, OVERRIDES, PROJECTS, Project, REGISTRY, ROOT_ENV, SNAPSHOT_ENV, SNAPSHOT_NAME, SelectionError, entry_of, key, locate
 
@@ -180,7 +180,8 @@ def choose(solution_id: str, using: Optional[str] = None, environ: Optional[Mapp
     if variants.base_of(name) not in known:
         raise SelectionError(f"unknown implementation {name!r} for {solution_id!r} (named by the {layer} layer: {source}); "
                              f"choices: {', '.join(known) or 'none'}")
-    return Choice(name, layer, source)
+    carried = call_context.RESOLVED.get()
+    return Choice(name, layer, source, framework=carried["fingerprint"] if carried else "")
 
 
 def import_module_of(project: Project, module: str) -> None:

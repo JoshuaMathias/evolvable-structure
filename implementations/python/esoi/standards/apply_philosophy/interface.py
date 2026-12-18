@@ -23,7 +23,7 @@ SYSTEM = (
 class ApplyPhilosophy(Protocol):
     """A judgement for a decision, traced to the framework's assumptions it rests on."""
 
-    def apply(self, decision: str, solution: str = "", framework: Optional[Mapping[str, Any]] = None) -> Dict[str, Any]: ...
+    def apply(self, decision: str, solution: str = "", framework: Optional[Mapping[str, Any]] = None, model: str = "") -> Dict[str, Any]: ...
 
 
 @implementation("apply-philosophy", "model-judge")
@@ -36,13 +36,14 @@ class ModelJudge:
     def __init__(self, command: str = "", model: str = "", directory: str = ""):
         self.command, self.model, self.directory = command, model, directory
 
-    def apply(self, decision: str, solution: str = "", framework: Optional[Mapping[str, Any]] = None) -> Dict[str, Any]:
+    def apply(self, decision: str, solution: str = "", framework: Optional[Mapping[str, Any]] = None, model: str = "") -> Dict[str, Any]:
+        """``model`` names a stronger model for a root judgement that is kept and read by everything after it; ordinary served calls use the pinned cheap one."""
         held = dict(framework) if framework else call_context.framework()
-        model = model_call.model_of(self.model)
+        model = model_call.model_of(model or self.model)
         kept = reuse.call("apply-philosophy", {"decision": decision, "solution": solution},
                           {"framework": held["fingerprint"], "model": model}, reuse.version_of(ModelJudge, SYSTEM),
                           lambda: self.judge(held, decision, solution, model), directory=self.directory)
-        return {**kept["outputs"], "reused": kept["reused"], "framework": held["fingerprint"]}
+        return {**kept["outputs"], "reused": kept["reused"], "framework": held["fingerprint"], "model": model}
 
     def judge(self, held: Mapping[str, Any], decision: str, solution: str, model: str) -> Dict[str, Any]:
         user = f"{shape.render(held)}\n\nSolution the decision is for: {solution or '(none named)'}\nDecision: {decision}"

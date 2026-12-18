@@ -27,6 +27,7 @@ class Choice:
     layer: str
     source: str = ""
     reasons: Tuple[str, ...] = ()   # why a consumer chose this arm (specification ids, or an unconfirmed marker); set by esoi.runtime.assemble_by_name.assemble
+    framework: str = ""   # the fingerprint of the interpretive framework the call carries (call_context), "" before one is resolved; selection reads it like any other context
     when: str = ""   # the circumstance condition of a conditional entry (``name@key=value``) that applied; set by esoi.runtime.assemble_by_name.assemble
 
 

@@ -30,22 +30,78 @@
     }
   },
   "assumptions": [
-    {"id": "ontology-structure", "kind": "ontological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Ontological",
-     "text": "All reality is structure of relative stability; applicable reality depends on the current structures connected to the self in that reality, and connections are also structures."},
-    {"id": "ontology-attention", "kind": "ontological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Ontological",
-     "text": "Attention (consciousness) strengthens structure, and every consciousness has a total quantity of attention, of which a percentage is on any particular thing."},
-    {"id": "epistemology-unknowns-equal", "kind": "epistemological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Epistemological (truth is useful understanding)",
-     "text": "Treating known unknowns equally maximizes the likelihood of reaching useful understanding."},
-    {"id": "epistemology-diverse-coverage", "kind": "epistemological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Epistemological (truth is useful understanding)",
-     "text": "Diverse coverage of consideration increases the chances of reaching useful understanding."},
-    {"id": "axiology-farthest-future", "kind": "axiological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Axiological (value is what's worth doing or being)",
-     "text": "The farthest reasonable future comes first."},
-    {"id": "axiology-communal-benefit", "kind": "axiological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Axiological (value is what's worth doing or being)",
-     "text": "Communal benefit of individual contributions is ideal."},
-    {"id": "axiology-individuation", "kind": "axiological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Axiological (value is what's worth doing or being)",
-     "text": "Individuation enables better contribution."},
-    {"id": "methodology-numbers", "kind": "methodological", "holder": "the author", "source": "author", "cited": "esoi_feedback.txt, 2026-12-17, Methodological",
-     "text": "Numbers can represent any decision."}
+    {
+      "id": "ontology-structure",
+      "kind": "ontological",
+      "holder": "the author",
+      "source": "author",
+      "cited": "esoi_feedback.txt, 2026-12-17, Ontological",
+      "text": "All reality is structure of relative stability; applicable reality depends on the current structures connected to the self in that reality, and connections are also structures.",
+      "interpretations": [
+        {
+          "text": "because of my philosophy likelihood is always present, at least that's how I interpret the structure truth assumption",
+          "holder": "Joshua",
+          "date": "2026-12-16",
+          "source": "conversation with Claude Code"
+        }
+      ]
+    },
+    {
+      "id": "ontology-attention",
+      "kind": "ontological",
+      "holder": "the author",
+      "source": "author",
+      "cited": "esoi_feedback.txt, 2026-12-17, Ontological",
+      "text": "Attention (consciousness) strengthens structure, and every consciousness has a total quantity of attention, of which a percentage is on any particular thing."
+    },
+    {
+      "id": "epistemology-unknowns-equal",
+      "kind": "epistemological",
+      "holder": "the author",
+      "source": "author",
+      "cited": "esoi_feedback.txt, 2026-12-17, Epistemological (truth is useful understanding)",
+      "text": "Treating known unknowns equally maximizes the likelihood of reaching useful understanding."
+    },
+    {
+      "id": "epistemology-diverse-coverage",
+      "kind": "epistemological",
+      "holder": "the author",
+      "source": "author",
+      "cited": "esoi_feedback.txt, 2026-12-17, Epistemological (truth is useful understanding)",
+      "text": "Diverse coverage of consideration increases the chances of reaching useful understanding."
+    },
+    {
+      "id": "axiology-farthest-future",
+      "kind": "axiological",
+      "holder": "the author",
+      "source": "author",
+      "cited": "esoi_feedback.txt, 2026-12-17, Axiological (value is what's worth doing or being)",
+      "text": "The farthest reasonable future comes first."
+    },
+    {
+      "id": "axiology-communal-benefit",
+      "kind": "axiological",
+      "holder": "the author",
+      "source": "author",
+      "cited": "esoi_feedback.txt, 2026-12-17, Axiological (value is what's worth doing or being)",
+      "text": "Communal benefit of individual contributions is ideal."
+    },
+    {
+      "id": "axiology-individuation",
+      "kind": "axiological",
+      "holder": "the author",
+      "source": "author",
+      "cited": "esoi_feedback.txt, 2026-12-17, Axiological (value is what's worth doing or being)",
+      "text": "Individuation enables better contribution."
+    },
+    {
+      "id": "methodology-numbers",
+      "kind": "methodological",
+      "holder": "the author",
+      "source": "author",
+      "cited": "esoi_feedback.txt, 2026-12-17, Methodological",
+      "text": "Numbers can represent any decision."
+    }
   ],
   "note": "More specific assumptions are judgements of Apply philosophy, held downstream by the solutions that use them."
 }
