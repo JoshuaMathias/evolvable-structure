@@ -106,6 +106,7 @@
 > - [measure-success-share](#measure-success-share): Divide the number of tries that turned out right, as the person defined it, by the number of tries counted. No implementation is selected yet.
 > - [measure-daily-streak](#measure-daily-streak): Record each day as done or not done against the person's definition of done, and count the consecutive days done up to the latest day. No implementation is selected yet.
 > - [measure-outcome-by-date](#measure-outcome-by-date): Record whether the named outcome is reached and when, and answer yes when it was reached on or before the deadline and no when the deadline has passed without it. No implementation is selected yet.
+> - [measure-field-rating](#measure-field-rating): Take the field's definition (its question, its parts, its "What it's not"). For each part, give the likelihood that the value meets it as a probability, calibrated on labelled values. Give a question, in the field's own words, for each part that fails. No implementation is selected yet.
 > - [metric-refinement](metric_refinement/SPECS.md#metric-refinement): Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ. Chosen now: [Fit Rated by the Intent Owner](metric_refinement/SPECS.md#metric-refinementowner-rated-fit) (it is the one selected).
 
 ### measure-exploration-yield
@@ -646,6 +647,44 @@
 **Outputs:** reached (yes or no by the deadline), reached_on (the date the outcome was reached, if it was)
 
 **Application question:** What result must be reached, and by what date?
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-field-rating
+
+<!-- esoi-base: name=3f16a324 approach=7895660d purpose=7e17ad11 description=c4e6e687 out_of_scope=d450a719 measures_of_success=2daa01fa milestones=770d1bba limitations=0d3223b7 parameters=28e329bd inputs=310b6af0 outputs=4835aa4d application_question=00e83e18 milestones_sentence=921bf471 -->
+
+> No implementation is selected yet.
+
+**Name:** Rate a field against its definition
+
+**Approach:** Take the field's definition (its question, its parts, its "What it's not"). For each part, give the likelihood that the value meets it as a probability, calibrated on labelled values. Give a question, in the field's own words, for each part that fails.
+
+**Purpose:** Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
+
+**Description:** A field's definition says what a good value is: its question, its parts and its "What it's not". A value is rated against that definition part by part, so a reader sees which part is met, how likely, and what to ask for where one is not, in the field's own words. The likelihood of each part is calibrated on labelled values, so a line read from the labelled cases can say when a rating is sufficient.
+
+**Out of scope:** Whether the definition itself is a good one, and how a failing value should be rewritten beyond the question asked.
+
+**Measures of success:** The share of labelled values whose verdict equals the label (labelled-answer-check), and the Brier score or calibration of the likelihoods against the labels.
+
+**Milestones:**
+- form-checked
+  - **Sentence:** What counts as a part of a definition and as a failing part is written so that two raters name the same parts for one field and value.
+- labelled-values-checked
+  - **Sentence:** On labelled values for one field, the verdict equals the label for most values and the likelihoods are calibrated against the labels.
+
+**Limitations:** A rating is only as good as its labelled cases. A line read from a few cases moves with them. A score is not a probability until it is calibrated against labels.
+
+**Parameters:** sufficient_line (the line at which a rating counts as sufficient, read from labelled cases)
+
+**Inputs:** field_definition (the field's question, its parts and its "What it's not"), value (what is rated)
+
+**Outputs:** part_likelihoods (the likelihood that the value meets each part), verdict (sufficient or not, from the overall rating and the line), questions (one for each failing part, in the field's own words)
+
+**Application question:** Which field and which value do you want rated?
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 

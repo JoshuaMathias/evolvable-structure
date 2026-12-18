@@ -28,6 +28,7 @@ count, progress, periods_reached = measure_count_against_target(occurrences, cou
 share, tries_counted = measure_success_share(tries, right_outcome=right_outcome, period=period)
 current_streak, longest_streak = measure_daily_streak(days, done_definition=done_definition, rest_days=rest_days)
 reached, reached_on = measure_outcome_by_date(evidence, outcome=outcome, deadline=deadline)
+part_likelihoods, verdict, questions = measure_field_rating(field_definition, value, sufficient_line=sufficient_line)
 owner_rating, ordering_disagreements = metric_refinement(metric_specification, solution_specification, ordered_implementations, metric=metric, rating_scale=rating_scale)
 ```
 
@@ -238,6 +239,20 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
+### [Rate a field against its definition](SPECS.md#measure-field-rating) (`measure-field-rating`)
+
+**Purpose:** Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
+
+**Approach:** Take the field's definition (its question, its parts, its "What it's not"). For each part, give the likelihood that the value meets it as a probability, calibrated on labelled values. Give a question, in the field's own words, for each part that fails.
+
+**Application question:** Which field and which value do you want rated?
+
+**Out of scope:** Whether the definition itself is a good one, and how a failing value should be rewritten beyond the question asked.
+
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
 ### [Refine metrics toward owner value](metric_refinement/README.md) (`metric-refinement`)
 
 **Purpose:** Refine each metric toward what its intent owner values.
@@ -286,6 +301,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Measure the share of tries that turned out right](SPECS.md#measure-success-share)**: Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 - **[Measure days done in a row](SPECS.md#measure-daily-streak)**: Ensures a person can see how many days in a row they have done a daily practice.
 - **[Measure an outcome reached by a date](SPECS.md#measure-outcome-by-date)**: Ensures a person can see whether a result they named was reached by the date they set.
+- **[Rate a field against its definition](SPECS.md#measure-field-rating)**: Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
 
 ## Specification files
 
