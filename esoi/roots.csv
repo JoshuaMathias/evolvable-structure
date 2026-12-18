@@ -1,0 +1,10 @@
+type,name,applies,rule,creating,applying,note
+philosophy,Philosophy,the author's background,what every judgement in the framework traces to,interpret-philosophy,apply-philosophy,
+assumptions,Assumptions,philosophy,what every derived assumption traces to,design-framework,apply-philosophy,Design the framework creates them because its output holds them in the author's words.
+quality-standard,Quality standard,assumptions,the scale every rating uses,rating-scales,content-representation,
+instruction,Instruction,quality standard,the instruction no other overrides,design-framework,the-standard,Design the framework creates it because its first output is SKILL.md.
+structure,Structure,instruction,the template every intent is shaped by,template-sync,intent-registry,
+specification,Specification,structure,what every spec in ESOI's format is written or found through,specification-writing,spec-search,Specification writing is in Pragmatic Understanding. The solution above ESOI produces ESOI's top intent by applying it.
+metric,Metric,specification,what every metric is created and run through,metric-application,leaderboard,Cascading comparison (`leaderboard`) runs each tier through Real measurement (`measurement-harness`).
+system,System,metric,what every call goes through,assemble-by-name,implementation-selection,
+starting-point,Starting point,system,where every intent owner enters,,start-where-owner-is,

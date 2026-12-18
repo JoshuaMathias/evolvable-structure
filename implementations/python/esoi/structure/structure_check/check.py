@@ -193,6 +193,8 @@ def write_docs(config: Config, say: Callable[[str], None] = print) -> None:
         from esoi.understanding.specification_correction.interface import record_sync
         field_examples.write(config, say=say)
         record_sync.sync(config, lambda: load_registry(config), "apply", say=say)
+        from esoi.understanding.readable_specs import roots
+        roots.write(config, registry, say=lambda text: None)
     if config.tracker_dir.is_dir() or registry.solutions:
         tracker_write(config, registry, say=lambda text: None)
     ctx = build_context(config)

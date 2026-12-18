@@ -27,7 +27,7 @@ KEYS = {"problem": "problem_id", "ideal": "ideal_id", "solution": "solution_id",
         "metric": "metric_id"}
 
 SUMMARIES = {
-    "S8": "COMPONENTS.md matches components.csv, and each intent folder's README.md and diagram.md match its specifications (esoi check "
+    "S8": "COMPONENTS.md matches components.csv, ROOTS.md (written only when roots.csv exists) matches roots.csv and the specifications, and each intent folder's README.md and diagram.md match its specifications (esoi check "
           "--write-docs regenerates them). Each specification folder's SPECS.md is the specifications as a document a person edits: it is reported out "
           "of date when the specifications changed, and as holding changes not yet applied (`esoi specs apply`) when a person edited it.",
     "S17": "The tracker tabs match what the registry and the results log now produce (only tracking_* columns are "
@@ -69,6 +69,8 @@ def generated_page_problems(ctx: Context) -> List[str]:
         for page, text in readme_pages(config, ctx.registry, ctx.results, written_arm_pages_only=True):
             if not page.exists() or page.read_text(encoding="utf-8") != text:
                 bad.append(f"S8 {page.relative_to(config.root)}: out of date (run `esoi readmes`)")
+        from esoi.understanding.readable_specs import roots
+        bad.extend(f"S8 {path.relative_to(config.root)}: out of date (run `esoi check --write-docs`)" for path in roots.stale(config, ctx.registry))
         from esoi.understanding.readable_specs.interface import field_examples, stale
         from esoi.understanding.specification_correction.interface import record_sync
         bad.extend(f"S8 {path.relative_to(config.root)}: out of date (run `esoi check --write-docs`)" for path in field_examples.stale(config))

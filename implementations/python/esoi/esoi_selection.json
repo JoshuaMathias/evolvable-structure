@@ -3,52 +3,85 @@
   "intents": {
    "esoi": {
     "arm": "",
-    "root": "apply-esoi"
+    "root": "apply-framework"
+   },
+   "likelihood_calibration": {
+    "arm": "",
+    "root": "likelihood-calibration"
+   },
+   "measurement-quality": {
+    "arm": "metric-hierarchy",
+    "root": "metric-refinement"
    },
    "optimization": {
     "arm": "optimization",
-    "root": "esoi-optimization"
+    "root": "optimize-intent"
    },
    "runtime": {
-    "arm": "",
-    "root": "consumer-check"
+    "arm": "runtime",
+    "root": "operate-esoi"
+   },
+   "standards": {
+    "arm": "standards",
+    "root": "design-framework"
    },
    "structure": {
     "arm": "structure",
-    "root": "esoi-structure"
+    "root": "ensure-structure"
+   },
+   "ui": {
+    "arm": "ui",
+    "root": "apply-framework"
    },
    "understanding": {
     "arm": "understanding",
-    "root": "esoi-understanding"
+    "root": "communicate-intent"
    }
   },
   "scopes": {
    "alternative-exploration": "esoi",
-   "apply-esoi": "esoi",
+   "apply-framework": "esoi",
+   "apply-philosophy": "esoi",
+   "approach-choice": "esoi",
    "assemble-by-name": "esoi",
+   "communicate-intent": "esoi",
    "consumer-check": "esoi",
+   "content-representation": "esoi",
+   "contextual-knowledge": "esoi",
+   "design-framework": "esoi",
    "discriminating-cases": "esoi",
+   "ensure-structure": "esoi",
+   "epistemology": "esoi",
    "esoi-behaviour-judge": "esoi",
    "esoi-for-ai": "esoi",
-   "esoi-optimization": "esoi",
-   "esoi-runtime": "esoi",
-   "esoi-structure": "esoi",
-   "esoi-understanding": "esoi",
    "implementation-selection": "esoi",
    "intent-registry": "esoi",
+   "interpret-philosophy": "esoi",
    "keep-metric-record": "esoi",
    "know-what-a-result-measures": "esoi",
    "leaderboard": "esoi",
    "library-adoption": "esoi",
+   "likelihood-calibration": "esoi",
    "local-application-index": "esoi",
-   "measurement-harness": "esoi",
+   "measure-rating": "esoi",
+   "measurement-philosophy": "esoi",
+   "metric-application": "esoi",
    "metric-refinement": "esoi",
+   "operate-esoi": "esoi",
+   "optimize-intent": "esoi",
+   "outcome-observation": "esoi",
    "ownership-map": "esoi",
+   "pairwise-preference": "esoi",
+   "parent-confirmation": "esoi",
    "promote-the-winner": "esoi",
    "public-evidence": "esoi",
+   "rating-scales": "esoi",
    "readable-specs": "esoi",
+   "real-use-replay": "esoi",
    "remote-copy-sync": "esoi",
+   "reuse-outputs": "esoi",
    "review-tracker": "esoi",
+   "second-reading": "esoi",
    "skill-distribution": "esoi",
    "solution-consideration": "esoi",
    "solution-relevance": "esoi",
@@ -56,21 +89,29 @@
    "specification-correction": "esoi",
    "specification-writing": "esoi",
    "specify-from-code": "esoi",
+   "start-where-owner-is": "esoi",
    "structure-budget": "esoi",
    "structure-check": "esoi",
    "structure-quality": "esoi",
    "template-sync": "esoi",
    "the-standard": "esoi",
    "the-steps": "esoi",
+   "weighing-metric-parts": "esoi",
    "when-metrics-are-run": "esoi",
    "word-ranking": "esoi"
   }
  },
- "apply-esoi": {
-  "default": "through-the-four-containers",
+ "apply-framework": {
+  "default": "ui",
   "modules": {
-   "documents-only": "esoi.apply_esoi",
-   "through-the-four-containers": "esoi.apply_esoi"
+   "documents-only": "esoi.ui.apply_esoi",
+   "ui": "esoi.ui.apply_esoi"
+  }
+ },
+ "approach-choice": {
+  "default": "foundation-scales",
+  "modules": {
+   "foundation-scales": "esoi.optimization.leaderboard.rating_scale"
   }
  },
  "assemble-by-name": {
@@ -84,6 +125,12 @@
    "assembler": "esoi.runtime.assemble_by_name.interface"
   }
  },
+ "communicate-intent": {
+  "default": "understanding",
+  "modules": {
+   "understanding": "esoi.understanding.flow"
+  }
+ },
  "consumer-check": {
   "default": "consumer-command",
   "evidence": {
@@ -95,10 +142,22 @@
    "consumer-command": "esoi.runtime.consumer_check.interface"
   }
  },
+ "design-framework": {
+  "default": "standards",
+  "modules": {
+   "standards": "esoi.standards.flow"
+  }
+ },
  "discriminating-cases": {
   "default": "broken-baselines",
   "modules": {
    "broken-baselines": "esoi.optimization.measurement_harness.discriminating_cases.interface"
+  }
+ },
+ "ensure-structure": {
+  "default": "structure",
+  "modules": {
+   "structure": "esoi.structure.flow"
   }
  },
  "esoi-behaviour-judge": {
@@ -121,30 +180,6 @@
   },
   "modules": {
    "skill-as-standing-instructions": "esoi.understanding.esoi_for_ai.interface"
-  }
- },
- "esoi-optimization": {
-  "default": "optimization",
-  "modules": {
-   "optimization": "esoi.optimization.flow"
-  }
- },
- "esoi-runtime": {
-  "default": "runtime",
-  "modules": {
-   "runtime": "esoi.runtime.flow"
-  }
- },
- "esoi-structure": {
-  "default": "structure",
-  "modules": {
-   "structure": "esoi.structure.flow"
-  }
- },
- "esoi-understanding": {
-  "default": "understanding",
-  "modules": {
-   "understanding": "esoi.understanding.flow"
   }
  },
  "implementation-selection": {
@@ -214,7 +249,7 @@
  "local-application-index": {
   "default": "live_index",
   "evidence": {
-   "detail": "live_index is better than specs_only (two-sided exact McNemar test, Holm-adjusted p=0.0312, 7 of 10 cases disagree); live_index leads skill_rows (skill_rows 0.6 against live_index 1; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 10 cases disagree)",
+   "detail": "live_index leads skill_rows (skill_rows 0.6 against live_index 1; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 10 cases disagree); live_index leads specs_only (specs_only 0.3 against live_index 1; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.0312, 7 of 10 cases disagree)",
    "p": 0.03125,
    "verdict": "WIN"
   },
@@ -233,6 +268,18 @@
    "component-harness": "esoi.optimization.measurement_harness.interface"
   }
  },
+ "operate-esoi": {
+  "default": "runtime",
+  "modules": {
+   "runtime": "esoi.runtime.flow"
+  }
+ },
+ "optimize-intent": {
+  "default": "optimization",
+  "modules": {
+   "optimization": "esoi.optimization.flow"
+  }
+ },
  "ownership-map": {
   "default": "component-rows",
   "evidence": {
@@ -242,6 +289,12 @@
   },
   "modules": {
    "component-rows": "esoi.structure.ownership_map.interface"
+  }
+ },
+ "parent-confirmation": {
+  "default": "peer-floor",
+  "modules": {
+   "peer-floor": "esoi.optimization.leaderboard.parent_confirmation.interface"
   }
  },
  "promote-the-winner": {
@@ -285,6 +338,12 @@
    "adapter_sync": "esoi.understanding.remote_copy_sync.interface"
   }
  },
+ "resource-metering": {
+  "default": "call-meter-and-run-cost",
+  "modules": {
+   "call-meter-and-run-cost": "esoi.optimization.measurement_harness.resource_metering.interface"
+  }
+ },
  "review-tracker": {
   "default": "tracker-and-sheet",
   "evidence": {
@@ -296,6 +355,18 @@
    "tracker-and-sheet": "esoi.understanding.review_tracker.interface"
   }
  },
+ "scripted-check": {
+  "default": "expect-checks",
+  "modules": {
+   "expect-checks": "esoi.optimization.measurement_harness.scripted_check.interface"
+  }
+ },
+ "second-reading": {
+  "default": "kappa-bootstrap",
+  "modules": {
+   "kappa-bootstrap": "esoi.optimization.leaderboard.second_reading.interface"
+  }
+ },
  "skill-distribution": {
   "default": "generated-public-copy",
   "evidence": {
@@ -304,7 +375,7 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "generated-public-copy": "esoi.understanding.the_standard.skill_distribution.interface"
+   "generated-public-copy": "esoi.structure.skill_distribution.interface"
   }
  },
  "solution-consideration": {
@@ -409,14 +480,26 @@
  "the-standard": {
   "default": "documentation-folder",
   "modules": {
-   "documentation-folder": "esoi.understanding.the_standard.interface",
-   "standard-document": "esoi.understanding.the_standard.interface"
+   "documentation-folder": "esoi.standards.the_standard.interface",
+   "standard-document": "esoi.standards.the_standard.interface"
   }
  },
  "the-steps": {
   "default": "esoi-steps",
   "modules": {
-   "esoi-steps": "esoi.understanding.the_standard.the_steps.interface"
+   "esoi-steps": "esoi.ui.the_steps.interface"
+  }
+ },
+ "weighing-metric-parts": {
+  "default": "priorities-to-weights",
+  "evidence": {
+   "detail": "the selected implementation has no recorded row",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "outcome-fitted": "esoi.optimization.measurement_harness.weighing.interface",
+   "stated-priorities": "esoi.optimization.measurement_harness.weighing.interface"
   }
  },
  "when-metrics-are-run": {

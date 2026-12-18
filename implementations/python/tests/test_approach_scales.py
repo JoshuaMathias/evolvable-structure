@@ -40,7 +40,7 @@ def test_three_parts_each_in_its_own_terms():
     """The owner, 2026-12-16: "show three parts, one calibrated likelihood"; effectiveness is general likelihood contextuated to the case."""
     scale = rs.named_scale(rs.APPROACH_CHOICE_NAME)
     assert scale.areas == ("Effectiveness", "Perspectives", "Skill")
-    assert [w for _, w in scale.questions] == [0.6, 0.2, 0.2]
+    assert [w for _, w in scale.questions] == [0.5, 0.25, 0.25]
     assert [scale.phrase(0.75, a) for a in scale.areas] == ["Studied", "Converging", "Witnessed"]
     assert "context" in scale.questions[0][0]
     assert scale.phrase(0.75) == "Probable"

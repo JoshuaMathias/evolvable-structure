@@ -2,7 +2,7 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [ESOI library's understanding tools](../SPECS.md#understanding)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Pragmatic Understanding](../SPECS.md#understanding)
 
 ## Problems
 
@@ -63,7 +63,7 @@
 
 ### approach-choice
 
-<!-- esoi-base: name=6de0fd96 approach=29f4810b purpose=27bf3959 description=41f52852 out_of_scope=2f23c633 measures_of_success=10cea0ce milestones=aac57d78 limitations=485d2fa7 knowledge=4a8689f2 parameters=e73894b1 inputs=66d62af8 outputs=150ec18f effects=18a062ba usage_notes=85921bd1 application_question=085b63df problem_ids=e63712f9 ideal_ids=d91731aa metric_ids=05544357 implementations=8047af4f selected=8047af4f parent_problem_ids=aae851f8 authoritative_metric_id=05544357 delegates_to=6a86dd61 change_driver=59e094f3 milestones_sentence=0e6fd1b1 -->
+<!-- esoi-base: name=6de0fd96 approach=29f4810b purpose=27bf3959 description=41f52852 out_of_scope=2f23c633 measures_of_success=10cea0ce milestones=aac57d78 limitations=485d2fa7 knowledge=55f6f68c parameters=e73894b1 inputs=66d62af8 outputs=150ec18f effects=18a062ba usage_notes=85921bd1 application_question=085b63df problem_ids=e63712f9 ideal_ids=d91731aa metric_ids=05544357 implementations=8047af4f selected=8047af4f parent_problem_ids=aae851f8 authoritative_metric_id=05544357 milestones_sentence=0e6fd1b1 -->
 
 > Chosen now: [Foundation scales and forecast](#approach-choicefoundation-scales) (it is the one selected).
 
@@ -93,7 +93,7 @@
 - "This could finally close the gap on how to decide what solutions to have given problems and ideals." *(perspective; Joshua, the intent owner)* <!-- k-approach-choice-1 -->
 - Decided: critical thinking is the parent and this is its child for choosing approaches, a separate job from any solution's metric. In his words: "this is to improve the critical thinking process when creating intent solutions it's not the intent itself or its parent, so separate job from solution metric. Like a critical thinking metric"; "critical thinking would be a parent"; "In other words it's about applying ESOI"; "choosing approaches has to be in esoi library". The forecast is a prior that outcomes test by calibration; it never enters an intent's score. *(perspective; Joshua, the intent owner)* <!-- k-approach-choice-2 -->
 - Versions of a sub-intent are alternatives approach choice helps choose between (the owner). Claude's reading of how: before runs, a forecast decides which versions are worth creating; after runs, the parent solution's metric compares them and calibration updates each forecast; another version is most worth trying where a forecast is uncertain or two are close (Alternative exploration, Choosing by metric). *(theory; Joshua, the intent owner (first sentence); Claude, 2026-12-16 (the rest))* <!-- k-approach-choice-3 -->
-- Effectiveness carries 0.6 and perspectives and skill 0.2 each (in the parent, evidence 0.75 and perspectives 0.25), and the levels stand for 1, 3, 5, 7 and 9 in 10; all are stated priors, recalibrated once twenty outcomes are recorded. *(assumption; Claude, 2026-12-16, drafted for the owner to confirm)* <!-- k-approach-choice-4 -->
+- Effectiveness carries 0.5 and perspectives and skill 0.25 each, because "effectiveness matters more" is known and how much more is a known unknown, so Effectiveness is a node of its own beside the other two, which share the rest equally (Weighing's D4, k-weighing-metric-parts-14); in the parent, evidence 0.75 and perspectives 0.25 hold by the two-option convention (k-weighing-metric-parts-18); the levels stand for 1, 3, 5, 7 and 9 in 10; all are stated priors, recalibrated once twenty outcomes are recorded. *(assumption; Claude, 2026-12-16, drafted for the owner to confirm; weights changed from 0.6, 0.2 and 0.2 to 0.5, 0.25 and 0.25 on 2026-12-17 by applying D4)* <!-- k-approach-choice-4 -->
 - The parts, in his words: "approach effectiveness is about scientific perspective/likelihood in general (which then needs to be contextuated to the individual they're applied to), demonstrated ability is about their skill in what they're mentoring, and most students is just a data point that's a straightforward heuristic for human and AI to understand"; the third part is perspectives; "show three parts, one calibrated likelihood". Its object is a solution's Approach ("Approach works cleanly to tie to the solution's Approach field"), and the root measure is not about people, so skill is that of whatever carries the approach and reach (how many it has served) is the data point. *(perspective; Joshua, the intent owner)* <!-- k-approach-choice-5 -->
 
 **Parameters:** The scale to rate on (approach-choice, or an application of it in its own words), and the prior strength of the calibration.
@@ -126,11 +126,6 @@
 - [prob-best-alternative-unknown](../../SPECS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
 **Authoritative metric id:** [metric-approach-choice](#metric-for-approach-choice)
-
-**Delegates to:**
-- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-
-**Change driver:** alignment with humans or policies
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -168,7 +163,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id, Delegates to, Change driver.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
 
 ## Implementations
 
