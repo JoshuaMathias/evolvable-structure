@@ -63,7 +63,7 @@
 
 ### the-steps
 
-<!-- esoi-base: name=55b86b06 approach=c98bc988 purpose=c342a2b5 description=bb772742 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=c5a65c7d parameters=7ebc3661 inputs=90664407 outputs=d6cb1b5b effects=93708b94 usage_notes=1fc8347a application_question=53a3aced problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e3c582ba selected=bdc9407c authoritative_metric_id=847a20fa milestones_sentence=81ddfc06 -->
+<!-- esoi-base: name=55b86b06 approach=c98bc988 purpose=c342a2b5 description=bb772742 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=1101e520 parameters=7ebc3661 inputs=90664407 outputs=d6cb1b5b effects=93708b94 usage_notes=dac6a8a5 application_question=53a3aced problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e3c582ba selected=bdc9407c authoritative_metric_id=847a20fa milestones_sentence=81ddfc06 -->
 
 > Chosen now: [Complete Ordered Steps](#the-stepsesoi-steps) (it is the one selected).
 
@@ -91,6 +91,7 @@
 - A short list of the steps most easily omitted prevents failures that expertise alone does not, so the steps that address the greatest risks are stated and not left to memory. *(evidence; Haynes et al., A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population, 2009; Gawande, The Checklist Manifesto, 2009)* <!-- k-the-steps-1 -->
 - The order grew from a checklist the author used to document projects, which showed that a stated order is followed and that steps for verifying a metric, other perspectives and retirement were missing. *(evidence; The author's project documentation checklist of 2020, kept among the sources of the skill)* <!-- k-the-steps-2 -->
 - Work that begins from its purpose keeps later choices of what and how accountable to that purpose, so the order runs from the purpose of the work, to what would be best, to how it is built. *(perspective; Sinek, Start with Why, 2009)* <!-- k-the-steps-3 -->
+- The steps are composed of solutions: Learn ESOI once; per intent Define the intent (draft and ask), Write the problems and Write the ideals (draft and ask); per solution Write the solution, Apply measures (a person confirms) and Write the implementations, with the order derived from each solution's inputs and outputs. Building, measuring, selecting, improving and retiring are covered by Measure implementations on real cases, Promote the best implementation and Explore alternatives. Not made steps, by decision: a separate coverage step, a separate difficulties step, checking the metric (which belongs to the foundational measures), reviewing from other perspectives (handled by applying foundational measures) and routing a change (which follows from dependency, with Reuse unchanged outputs and Verify dependent systems). *(assumption; person:Joshua Mathias, 2026-12-18, in chat, confirmed the list.)* <!-- k-the-steps-4 -->
 
 **Parameters:** work_size (The size of the work, which sets the depth of each step)
 
@@ -100,7 +101,7 @@
 
 **Effects:** writes_specifications_only (None beyond the specifications written by following it)
 
-**Usage notes:** Follow the order from its first step on new work, and from the step it names on a change. The steps are their author's text: they change at their source and reach others with the rest of the guidance.
+**Usage notes:** Learn ESOI once, then for each intent Define the intent, Write the problems and Write the ideals, and for each solution of the intent Write the solution, Apply measures and Write the implementations, in that order: each step's outputs are the next step's inputs, and the metric is written before the implementations so that best is decided before anything is built to win it. Building, measuring, selecting, improving and retiring are carried out by measuring implementations on real cases, promoting the best implementation and exploring alternatives. On a change, what depends on a solution is found from its dependencies: unchanged outputs are reused and dependent systems are verified, so a change returns to the step whose outputs it alters and no further. Define the intent, Write the ideals and Apply measures are for the owner: an AI drafts them and asks. The steps are their author's text and change at their source.
 
 **Application question:** What intent or change are you starting, and how large is the work?
 
@@ -132,11 +133,11 @@
 
 ### the-steps:esoi-steps
 
-<!-- esoi-base: name=fc831a51 description=b2c06faf advantages=c7b95f6c disadvantages=a7b59785 artifacts=49587713 solution_id=3def7e2c uses_solution_ids=d1dcadf0 -->
+<!-- esoi-base: name=fc831a51 description=6e6859dd advantages=c7b95f6c disadvantages=a7b59785 artifacts=49587713 solution_id=3def7e2c uses_solution_ids=c39c8289 -->
 
 **Name:** Complete Ordered Steps
 
-**Description:** Every principle of the framework is carried out by at least one step, in one order from purpose to selection by metric and on to continued improvement. The steps where a person is needed are marked, each step says how to size it to the work, a map names the step to return to for each kind of change, and the steps are applied to themselves. A short first pass takes a newcomer through the whole order once, briefly, and ends in a measured choice.
+**Description:** Every principle of the framework is carried out by at least one step, in one order from purpose to selection by metric and on to continued improvement. The steps where a person is needed are marked, each step says how to size it to the work, a map names the step to return to for each kind of change, and the steps are applied to themselves. A short first pass takes a newcomer through the whole order once, briefly, and ends in a measured choice. The order is composed of solutions, one for each step, whose inputs and outputs connect: Learn ESOI is done once; then, for each intent, Define the intent gives the intent that Write the problems reads, whose problems Write the ideals reads; and, for each solution of the intent, Write the solution reads the intent, problems and ideals, Apply measures reads the solution it wrote and Write the implementations reads the solution and its metric. The steps are the readable form of those solutions.
 
 **Advantages:** Because every principle has a step, nothing the framework asks for depends on memory, and what is best is defined before anything is built. Because each step is sized to the work, one order serves a small change and a large project. Because the first pass ends in a measured choice, a newcomer experiences the whole loop before investing in any part of it.
 
@@ -151,6 +152,13 @@
 
 **Uses solution ids:**
 - [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
+- [define-intent](define_the_intent/SPECS.md#define-intent) (Define the intent)
+- [write-problems](write_the_problems/SPECS.md#write-problems) (Write the problems)
+- [write-ideals](write_the_ideals/SPECS.md#write-ideals) (Write the ideals)
+- [write-solution](write_the_solution/SPECS.md#write-solution) (Write the solution)
+- [apply-measures](apply_measures/SPECS.md#apply-measures) (Apply measures)
+- [write-implementations](write_the_implementations/SPECS.md#write-implementations) (Write the implementations)
+- [learn-esoi](learn_esoi/SPECS.md#learn-esoi) (Learn ESOI)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 

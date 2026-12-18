@@ -9,7 +9,7 @@
 
 ### ui
 
-<!-- esoi-base: name=d2f9133a vision_statement=c0f86f4d opportunities=e2978158 solution_coherence=d9be7673 solution_diagram=b10f6822 implements=1c678717 description=d874f969 advantages=91c90623 disadvantages=33b65949 artifacts=0dd1f4c8 uses_solution_ids=6e5a79a5 -->
+<!-- esoi-base: name=d2f9133a vision_statement=c0f86f4d opportunities=e2978158 solution_coherence=9ce76923 solution_diagram=fb82218b implements=1c678717 description=d874f969 advantages=91c90623 disadvantages=33b65949 artifacts=0dd1f4c8 uses_solution_ids=6e5a79a5 -->
 
 **Name:** ESOI User Interface
 
@@ -17,9 +17,9 @@
 
 **Opportunities:** Each intent owner could meet the framework through the entry that fits where they are now, and a wealth of solutions fitted automatically to that moment could replace one fixed path for everyone. Each integration of the framework into another system, such as Quest or AHOHS, could improve the path for every owner that system serves.
 
-**Solution coherence:** An owner reaches the framework from where they are when the entry fits their present moment and the order of the work follows from it. Start where the owner is gives each owner the best entry, beginning with their whole life and then each new intention underneath the intention it serves. Follow application steps gives the order of the work, in the author's own steps. Both are made of the framework's own solutions, so the path improves as their metrics improve them.
+**Solution coherence:** An owner reaches the framework from where they are when the entry fits their present moment and the order of the work follows from it. Start where the owner is gives each owner the best entry, beginning with their whole life and then each new intention underneath the intention it serves. Follow application steps gives the order of the work, in the author's own steps. Both are made of the framework's own solutions, so the path improves as their metrics improve them. Follow application steps begins, for any newcomer, with Learn ESOI, done once. Follow application steps then turns, for each intent, to Define the intent, which states the intent that the problems are written under. Follow application steps next relies on Write the problems to say what is true today under that intent. Follow application steps afterward goes on to ask for Write the ideals, which state what opposes each critical problem. For each solution of the intent, Follow application steps also draws directly on Write the solution to say how the problems are addressed toward the ideals. Follow application steps then depends, for the metric, on Apply measures, which decides what best means for the solution written. Last, Follow application steps hands the planned solution over to Write the implementations, which gives it ways to compete on its metric.
 
-**Solution diagram:** flowchart LR; A["Start where the owner is"]; B["Follow application steps"]
+**Solution diagram:** flowchart LR; A["Start where the owner is"]; B["Follow application steps"]; L["Learn ESOI"]; D["Define the intent"]; P["Write the problems"]; I["Write the ideals"]; S["Write the solution"]; M["Apply measures"]; X["Write the implementations"]; L --> B; D --> B; P --> B; I --> B; S --> B; M --> B; X --> B
 
 **Implements:** [apply-framework](../SPECS.md#apply-framework) (Apply the framework)
 

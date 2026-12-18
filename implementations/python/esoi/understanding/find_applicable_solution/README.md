@@ -19,7 +19,7 @@ Part of [Pragmatic Understanding](../README.md)
   - **[Duplicate solution](../../SPECS.md#prob-duplicate-solution):** A new solution is added that duplicates an existing one.
 - **Ideals:**
   - **[Leveraged structure](../../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
-- **Used by:** [Communicate intent](../../README.md)
+- **Used by:** [Write the solution](../../ui/the_steps/write_the_solution/README.md), [Communicate intent](../../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - **Metric:** **[Measure solution applicability](SPECS.md#metric-for-find-an-applicable-solution):** Tell those about to create something whether an existing solution could already do the job.

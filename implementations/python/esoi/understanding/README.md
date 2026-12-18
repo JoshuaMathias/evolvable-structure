@@ -157,7 +157,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Duplicate solution](../SPECS.md#prob-duplicate-solution):** A new solution is added that duplicates an existing one.
 - **Ideals:**
   - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
-- **Used by:** [Communicate intent](../README.md)
+- **Used by:** [Write the solution](../ui/the_steps/write_the_solution/README.md), [Communicate intent](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - **Metric:** **[Measure solution applicability](find_applicable_solution/SPECS.md#metric-for-find-an-applicable-solution):** Tell those about to create something whether an existing solution could already do the job.
@@ -283,7 +283,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Informed judgement](solution_consideration/SPECS.md#ideal-each-solution-considered):** A judgement about a solution is only as sound as what informs it, and what a solution has specified, measured and learned is the expertise that judging it requires. Each level of a hierarchy is a scope of its own, with value in how its parts combine.
   - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
 - **Uses:** [Identify relevant solutions](solution_relevance/README.md)
-- **Used by:** [Place a new solution](solution_placement/README.md), [Communicate intent](../README.md)
+- **Used by:** [Place a new solution](solution_placement/README.md), [Write the solution](../ui/the_steps/write_the_solution/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("solution-consideration", {'project': '.', 'solution_id': ''})`
 - **Selected implementation:** **[Network by Closeness](solution_consideration/SPECS.md#solution-considerationnetwork_tiered):** A briefing is assembled from the network of specifications in rings of closeness to the solution: first its definition, its recorded results and which implementation is selected; then its metric, problems, ideals, implementations and the findings awaiting action on it; then its parent in brief, its children and the solutions it depends on by purpose and interface, and the solutions that depend on it by what they rely on. A solution with children adds how they combine. The rings fill the attention allowed in order, and what is cut is named. The solution's knowledge items are offered with the briefing: those that share rare words with the matter, with what is contradicted or expired left out.
 - **Metric:** **[Measure implementations on real cases](solution_consideration/SPECS.md#metric-for-consider-existing-solutions):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
@@ -340,7 +340,7 @@ verdict = esoi_behaviour_judge(situation, work, judge=judge, criteria=criteria, 
   - **[Relevant awareness](solution_relevance/SPECS.md#ideal-no-solution-skipped):** Awareness of a solution is useful when a matter concerns it, and only then. Awareness that is absent omits what the solution knows, and awareness that is everywhere costs the attention it was meant to save.
   - **[Leveraged structure](../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
 - **Uses:** [Search specifications](spec_search/README.md)
-- **Used by:** [Consider existing solutions](solution_consideration/README.md), [Communicate intent](../README.md)
+- **Used by:** [Consider existing solutions](solution_consideration/README.md), [Write the solution](../ui/the_steps/write_the_solution/README.md), [Communicate intent](../README.md)
 - **Entry call:** `esoi.run("solution-relevance", ...)`
 - **Selected implementation:** **[Word Matches Weighted by Connections](solution_relevance/SPECS.md#solution-relevanceindex_with_links):** A matter is matched by its words against every specification, a word counting more the rarer it is and more in a name than in the body. Each match counts toward the solutions that specification names, and counts again at half weight for each solution or implementation it connects to, so a solution approached through several of its specifications rises. Scores are summed per solution, and a solution scoring under a quarter of the best is left out.
 - **Metric:** **[Rate a measure's specification](solution_consideration/SPECS.md#metric-for-consider-existing-solutions-fit):** Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
