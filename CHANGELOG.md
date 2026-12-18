@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.18.1 (2026-12-18)
+
+Fix: the installed package now ships every JSON data file (`standards/interpret_philosophy/author_framework.json` was missing from the wheel, so Apply philosophy raised FileNotFoundError in production). Package data now includes `**/*.json`.
+
 ## 0.18.0 (2026-12-17)
 
 Skill commit c188524, template version 12. The applied-solution record (Apply a solution to an intent) with its rule S70 and plain-dict API, and four foundational measuring solutions for a person's own goal.
