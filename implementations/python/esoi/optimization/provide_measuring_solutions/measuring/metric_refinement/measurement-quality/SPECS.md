@@ -210,7 +210,7 @@
 
 ### prob-perspectives-unrecorded
 
-<!-- esoi-base: name=f5fa30fc description=cb16a8ac who_has_it=a01a5f25 significance=cf6d6d60 impediment=cef41b0f workarounds=ef561887 solution_ids=1e6ebb79 ideal_ids=7260319a parent_problem_ids=afa12281 -->
+<!-- esoi-base: name=f5fa30fc description=cb16a8ac who_has_it=a01a5f25 significance=cf6d6d60 impediment=cef41b0f workarounds=ef561887 solution_ids=fe65ef2d ideal_ids=7260319a parent_problem_ids=afa12281 -->
 
 **Name:** Perspectives unrecorded
 
@@ -228,6 +228,7 @@
 - [measure-rating](measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
 - [contextual-knowledge](contextual_knowledge/SPECS.md#contextual-knowledge) (Hold knowledge in context)
 - [epistemology](epistemology/SPECS.md#epistemology) (Settle what counts as evidence)
+- [measure-perspective-coverage](../../SPECS.md#measure-perspective-coverage) (Measure perspective coverage)
 
 **Ideal ids:**
 - [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
@@ -380,7 +381,7 @@
 
 ### ideal-whole-evidence
 
-<!-- esoi-base: name=657216a4 principle=4c3cecf3 state_description=83605c9c hints_of_measurement=c21c29b5 problem_ids=b2117b1c solution_ids=1e6ebb79 parent_ideal_ids=bb0687e8 -->
+<!-- esoi-base: name=657216a4 principle=4c3cecf3 state_description=83605c9c hints_of_measurement=c21c29b5 problem_ids=b2117b1c solution_ids=fe65ef2d parent_ideal_ids=bb0687e8 -->
 
 **Name:** Whole evidence in context
 
@@ -400,6 +401,7 @@
 - [measure-rating](measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
 - [contextual-knowledge](contextual_knowledge/SPECS.md#contextual-knowledge) (Hold knowledge in context)
 - [epistemology](epistemology/SPECS.md#epistemology) (Settle what counts as evidence)
+- [measure-perspective-coverage](../../SPECS.md#measure-perspective-coverage) (Measure perspective coverage)
 
 **Parent ideal ids:**
 - [ideal-trustworthy-evidence](../../../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)

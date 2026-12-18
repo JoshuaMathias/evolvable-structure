@@ -37,7 +37,7 @@
 
 ### find-applicable-solution
 
-<!-- esoi-base: name=338d6c75 approach=0081bf82 purpose=5700155f description=c63511ae out_of_scope=4472b16d measures_of_success=b3b653ea milestones=272712cd limitations=d4f74ce4 parameters=429d2192 inputs=bd091819 outputs=d7dc0408 usage_notes=4180b6b8 application_question=be312d40 problem_ids=807576e2 ideal_ids=6170bc12 metric_ids=849d0454 interface_name=c80ecae5 authoritative_metric_id=849d0454 milestones_sentence=02afa2cf -->
+<!-- esoi-base: name=338d6c75 approach=0081bf82 purpose=5700155f description=4615526d out_of_scope=4472b16d measures_of_success=b3b653ea milestones=272712cd limitations=d4f74ce4 parameters=429d2192 inputs=bd091819 outputs=d7dc0408 usage_notes=3cfefce8 application_question=be312d40 problem_ids=807576e2 ideal_ids=6170bc12 metric_ids=849d0454 interface_name=c80ecae5 authoritative_metric_id=849d0454 milestones_sentence=02afa2cf -->
 
 > No implementation is selected yet.
 
@@ -47,7 +47,7 @@
 
 **Purpose:** Let anyone about to create a solution, or to implement a job, find the existing solution that could do it instead.
 
-**Description:** Purpose is the primary input, because an implementer often doesn't know yet which strategy they want and the solution they find can supply it. Approach, problems and ideals are optional. Consideration of existing solutions before a new one is written uses this solution. ESOI specifies only the interface and the measure; how candidates are gathered and ordered is each implementation's design choice, so the hub's finder competes here with any other. Tags and similar words may gather candidates, but a candidate's connected problems and ideals are what an implementation orders them by.
+**Description:** A metric is a solution, so the same search by purpose finds measuring solutions, foundational measures first. Purpose is the primary input, because an implementer often doesn't know yet which strategy they want and the solution they find can supply it. Approach, problems and ideals are optional. Consideration of existing solutions before a new one is written uses this solution. ESOI specifies only the interface and the measure; how candidates are gathered and ordered is each implementation's design choice, so the hub's finder competes here with any other. Tags and similar words may gather candidates, but a candidate's connected problems and ideals are what an implementation orders them by.
 
 **Out of scope:** Creating the new solution when nothing applies.
 
@@ -65,7 +65,7 @@
 
 **Outputs:** candidates (each with its likelihood of applying and the adapting parameter, if any)
 
-**Usage notes:** Use before writing any new solution, and before implementing a job that an existing solution may already do.
+**Usage notes:** Use before writing any new solution, before implementing a job that an existing solution may already do, and for each purpose that a solution's measures of success state, to find a metric solution.
 
 **Application question:** What is the purpose of what you need?
 

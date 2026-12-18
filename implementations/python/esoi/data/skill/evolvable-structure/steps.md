@@ -29,16 +29,9 @@ Each group of steps below is one solution of the ESOI library, specified under "
 the solutions is one solution, Write specifications (`implementations/python/esoi/understanding/specification_writing/`),
 with the type as a parameter. The order is the one the solutions' inputs and outputs give: one step's outputs are the
 next step's inputs. The step numbers are the author's and are kept, so references to them elsewhere still hold.
-Learn ESOI runs wherever a topic is needed and the person lacks it, and is not a step done once; **per intent**, Define the intent and Write specifications, run for the problems, then
-the ideals, then the solutions, each needing the one before it, and repeated until a pass adds or changes nothing or the
-owner says it is done; then, **per solution** of the intent, Apply measures and Write the implementations, with the metric
-written before the implementations so that "best" is decided before anything is built to win it. Building, measuring,
-selecting, improving and retiring are carried out by solutions that already exist (see "Carried out by existing
-solutions"). Steps marked **(draft and ask)** are the ones for a person: an AI drafts them and asks; the others an AI
-carries out and reports.
+Learn ESOI runs wherever a topic is needed and the person lacks it, and is not a step done once. **Per intent**, after Define the intent, the Specify loop runs: each iteration decides what is next to specify, does only that step (Brainstorm specifications for one-liners, Write specifications for full fields of what the owner kept) and takes the owner's feedback on just that output, and the next iteration starts from what the owner said. The metric of each solution is found or created from its measures of success inside the loop (see "Metrics of the solutions"), so that "best" is decided before anything is built to win it. Then, once the owner confirms the whole set, Write the implementations runs for the intent's next milestone across all its solutions; it is not part of the loop. Building, measuring, selecting, improving and retiring are carried out by solutions that already exist (see "Carried out by existing solutions"). Steps marked **(draft and ask)** are the ones for a person: an AI drafts them and asks; the others an AI carries out and reports.
 
-The sequence is: Learn ESOI (whenever a topic is needed) > Define the intent > Write specifications for the problems > for the ideals > for the
-solutions, repeating those three until a pass adds or changes nothing > Apply measures > Write the implementations.
+The sequence is: Learn ESOI (whenever a topic is needed) > Define the intent > the Specify loop (decide what is next, Brainstorm or Write that step, the owner's feedback, repeat until the owner confirms the whole set) > Write the implementations.
 
 ## Learn ESOI (when a topic is needed)
 
@@ -65,13 +58,15 @@ Solution `define-intent`. Inputs: the owner's words and the local ESOI index. Ou
    different, how serving them changes the way the work is done, and what may make it hard for them to use.
 ### Write specifications (draft and ask)
 
-Solution `specification-writing`, with the parameter `specification_type`: problems, ideals or solutions. Inputs: the intent, what is known and what makes the work hard, and the sets of the earlier types. Outputs: the set of the type with its links, the knowledge linked to it, the open questions, the shared constraints and the won't-do list and, for solutions, what was applied from an existing solution and the split decision. Run it for problems, then ideals, then solutions, because each type needs the earlier. For each type the flow is the same:
+Solution `specification-writing`, with the parameter `specification_type`: problems, ideals or solutions. It is one half of the Specify loop below. Inputs: the intent, what is known and what makes the work hard, the sets of the earlier types and the one-liners the owner kept. Outputs: full specifications for the one-liners the owner kept and only the new ones, with their links, the knowledge linked to them, the open questions, the shared constraints and the won't-do list and, for solutions, what was applied from an existing solution, the split decision and each solution's metric.
 
-- **Decide the set:** what problems, what ideals, what solutions. A separate solution only where the definition of best differs (the sub-intent test of step 11). Free-form brainstorming of candidates is part of this half, not a step of its own, and is carried out by Brainstorm specifications (`brainstorm-specifications`), which reads the question the type exists to answer from the templates.
-- **Write each** specification of the set, as the steps below say.
-- **Link them**, including the coverage check that every critical problem is opposed by at least one ideal.
-- **Reuse** where an existing one serves: on for solutions, through Find an applicable solution and Apply a solution to an intent; off for problems and ideals until they have reuse.
-- **Iterate:** what reuse finds, such as an existing solution's own problems and ideals or a need already met, can change the set of an earlier type. Return to that type and repeat until a pass adds or changes nothing, or the owner says it is done.
+**The Specify loop** (part of the composition, `the-steps`). Each iteration:
+
+- **Decide what is next to specify** from the current state: for example one-liners for the problems, one-liners for the ideals, full fields for the kept problems, one-liners for the solutions with the purposes of their measures, full fields for the kept solutions, or a revision the owner asked for. No existing solution does this (Work toward the next milestone directs work to a solution's next milestone, not what to specify next), so the composition does it. The order is not fixed: solutions found can send the work back to the problems, and specifications the owner already wrote are skipped.
+- **Do only that step.** Brainstorm specifications (type) gives one-liners: reused, applied and new candidates, and for solutions the one-line purposes of their measures. Write specifications (type) gives full fields for the one-liners the owner kept, and only the new ones, linking them, including the coverage check that every critical problem is opposed by at least one ideal.
+- **Owner feedback on just that output.** One solution reused every iteration: Review intents with their results presents the output and Correct specifications in place applies what the owner changes. On one-liners the owner adds, cuts, merges or rewords, including the measure purposes. The next iteration starts from what the owner said.
+
+The loop ends when the owner confirms the whole set. Reuse is on for solutions now and off for problems and ideals until they have reuse; what reuse finds, such as an existing solution's own problems and ideals or a need already met, can send the work back to an earlier type.
 
 #### Decide the set (Brainstorm specifications)
 
@@ -111,7 +106,7 @@ Solution `specification-writing`, with the parameter `specification_type`: probl
 
 #### Solutions
 
-Where an existing solution fits, it is found and applied (Consider existing solutions, Find an applicable solution, Identify relevant solutions, and Apply a solution to an intent, `apply-solution`) before a new one is written.
+Where an existing solution fits, Brainstorm specifications has already found and applied it (Consider existing solutions, Find an applicable solution, Identify relevant solutions, and Apply a solution to an intent, `apply-solution`), so only what is marked new is written here.
 
 11. **Write the solutions.** Fill in the intent's main solution, then give a part its own solution only when it has a
     different definition of best that could impact the intent's success. A sub-intent also needs an opportunity that
@@ -129,13 +124,11 @@ Where an existing solution fits, it is found and applied (Consider existing solu
     parts are meant to stay stable and which are meant to change, from the purpose and what is likely to change next:
     this is the structure's niche of changeability (5).
 
-## Per solution
+#### Metrics of the solutions
 
-### Apply measures (draft and ask: a person confirms)
+Apply measures is no longer a solution of its own. Inside the solutions pass, Brainstorm specifications breaks each solution's measures of success (in plain words) into potential purpose statements, one for each thing that would show success, covering every part of the approach and every ideal the solution works toward. For each purpose it calls Find an applicable solution with the purpose as the search (a metric is a solution, foundational measures first). A found metric solution is applied with Apply a solution to an intent and its parameters are bound; when none is found, a new metric solution is created from that purpose (Brainstorm specifications, then Write specifications, type solutions) and joins the library. Write specifications then combines the applied measures into the solution's one authoritative metric with equal shares at each level unless a reason is stated, and the foundational measures check that the metric tells a worse implementation from a better one, so the first sentence of step 14 below is not a step of its own. The decisions about when the metric is run and what makes a result expire stay here.
 
-Solution `apply-measures`. Inputs: the solution, the ideals and the foundational measuring solutions that exist. Outputs: the metric as a formula over them with this solution's values, its cases, its cascade and what it cannot see. Whether the metric tells good from bad is checked by the foundational measures it applies, so the first sentence of step 14 below is not a step of its own; the decisions about when the metric is run and what makes a result expire stay here.
-
-13. **Write the metrics (human confirms).** Every metric outputs a number, so there are no kinds of metric: a rule
+13. **Write the metrics.** Every metric outputs a number, so there are no kinds of metric: a rule
     that holds or does not is a pass rate, combinable with cost and time. A solution with more than one metric names
     one as authoritative. For each solution, one authoritative Metric measuring the distance to its
     ideals: what is recorded and on which cases. Write the cases now (inputs and what a good result looks like),
@@ -144,12 +137,14 @@ Solution `apply-measures`. Inputs: the solution, the ideals and the foundational
     cascading conditionals cheapest first, each with the value needed to move on: a stage that costs nothing (a unit
     test, or qualitative questions scored as a number), then one case or an end-to-end run (simulated if needed), then
     more cases, and last the most objective measure. Each later stage includes what is useful from the earlier ones
-    without rerunning cases already run. Every stage is the same single number at higher fidelity (patterns_change.md 9). A person confirms each metric and its
-    cases, since this is where people steer from (4).
+    without rerunning cases already run. Every stage is the same single number at higher fidelity (patterns_change.md 9). The owner confirms them in the one
+    feedback on the whole set, since this is where people steer from (4).
+
+## After the specifications are confirmed
 
 ### Write the implementations
 
-Solution `write-implementations`. Inputs: the solution and its metric. Outputs: the planned implementation and at least one alternative, ready to be measured.
+Solution `write-implementations`. Inputs: the solution and its metric. Outputs: the planned implementation and at least one alternative, ready to be measured. It is not part of the loop that writes the specifications: it runs after they are confirmed, driven by the intent's next milestone across all of the intent's solutions.
 
 16. **Write the implementations, with alternatives.** For each solution, the implementation you plan plus at least
     one alternative to compare it against. When there's no second idea yet, use a simple one such as "do nothing"
@@ -194,7 +189,7 @@ Checking the metric (step 14) and reviewing from other perspectives (step 15) ar
     Decide when the metric is run, and for any run that costs money, write the estimate, a staged sample (3, then 10,
     then 30 cases) and who approves the spend. Say what makes a result expire, such as an implementation that changed or
     a dataset that aged, and what checks the metric itself (10).
-15. **Review from other perspectives.** Read the specifications as the people served, the people who maintain the work, a
+15. **Review from other perspectives (done by applying Measure perspective coverage, with the other foundational measures, and not a step of its own; the guidance below is that measure's).** Read the specifications as the people served, the people who maintain the work, a
     critic looking for risk, and someone a year from now. Add the problems, ideals and cases they would add (6, 7). Read each
     solution's implementation list for purpose and specificity: arms that do different jobs mean a mis-defined solution (11). Check each against its siblings for overlap and for who owns what
     it excludes (11).
@@ -208,7 +203,7 @@ Routing a change is not a step either; it follows from dependency. What depends 
     - a new or changed problem, or a new person served: step 4 or 5
     - what reuse finds while the solutions are written (an existing solution's own problems and ideals, a need already met): the set of the earlier type, steps 5 to 9, then forward again
     - a new direction, priority or milestone: step 8 (and step 1 if the purpose changed)
-    - a metric that rewards the wrong thing, or disagrees with people: step 13 or 14, then measure again
+    - a metric that rewards the wrong thing, or disagrees with people: step 13 or 14 (Brainstorm specifications finds a better metric solution for the purpose), then measure again
     - a part that keeps growing, an implementation that shows a new opportunity, or two uses that want different bests: step 11 (a separate solution or a sub-intent)
     - a new idea for how to do it: step 16
     - the structure itself making the work harder: run these steps on the structure, which is itself a solution

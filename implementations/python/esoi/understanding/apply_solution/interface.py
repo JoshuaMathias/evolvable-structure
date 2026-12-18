@@ -4,6 +4,9 @@ from typing import List, Protocol, runtime_checkable
 from esoi.runtime.implementation_selection.declare import implementation, solution
 
 
+__all__ = ["ApplySolution"]
+
+
 @solution("apply-solution", kind="evaluate", entry="problems", example=".")
 @runtime_checkable
 class ApplySolution(Protocol):

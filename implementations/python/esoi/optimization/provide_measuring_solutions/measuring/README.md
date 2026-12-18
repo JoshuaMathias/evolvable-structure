@@ -29,6 +29,7 @@ share, tries_counted = measure_success_share(tries, right_outcome=right_outcome,
 current_streak, longest_streak = measure_daily_streak(days, done_definition=done_definition, rest_days=rest_days)
 reached, reached_on = measure_outcome_by_date(evidence, outcome=outcome, deadline=deadline)
 part_likelihoods, verdict, questions = measure_field_rating(field_definition, value, sufficient_line=sufficient_line)
+share, perspectives_missing = measure_perspective_coverage(subject, perspectives_listed, subject=subject, perspectives=perspectives)
 owner_rating, ordering_disagreements = metric_refinement(metric_specification, solution_specification, ordered_implementations, metric=metric, rating_scale=rating_scale)
 ```
 
@@ -253,6 +254,24 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
+### [Measure perspective coverage](SPECS.md#measure-perspective-coverage) (`measure-perspective-coverage`)
+
+**Purpose:** Ensures a person can see how many of the perspectives that bear on a set of specifications, a metric or a result either contributed to it or were named as missing.
+
+**Approach:** List the perspectives that bear on what is measured: the people served, the people who maintain the work, a critic looking for risk and someone a year from now, and any other that would judge differently. Divide the number that contributed or were named as missing by the number listed.
+
+**Application question:** What is being measured, and which perspectives bear on it?
+
+**Out of scope:** Whether a perspective's view is right, and how much weight each perspective carries, which the weighing decides.
+
+- **Problems:**
+  - **[Perspectives unrecorded](metric_refinement/measurement-quality/SPECS.md#prob-perspectives-unrecorded):** Which perspectives were considered in specifying a solution or judging a measure, and which that would judge differently were missing, is not recorded, so a measure can reflect one position while appearing neutral.
+- **Ideals:**
+  - **[Whole evidence in context](metric_refinement/measurement-quality/SPECS.md#ideal-whole-evidence):** A judgement rests on as much of the reachable data as is reasonable, from every perspective that would judge differently, with each claim held in the context it was seen from.
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
 ### [Refine metrics toward owner value](metric_refinement/README.md) (`metric-refinement`)
 
 **Purpose:** Refine each metric toward what its intent owner values.
@@ -302,6 +321,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Measure days done in a row](SPECS.md#measure-daily-streak)**: Ensures a person can see how many days in a row they have done a daily practice.
 - **[Measure an outcome reached by a date](SPECS.md#measure-outcome-by-date)**: Ensures a person can see whether a result they named was reached by the date they set.
 - **[Rate a field against its definition](SPECS.md#measure-field-rating)**: Say how well a value meets its field's definition, part by part, and what to ask for each part that fails.
+- **[Measure perspective coverage](SPECS.md#measure-perspective-coverage)**: Ensures a person can see how many of the perspectives that bear on a set of specifications, a metric or a result either contributed to it or were named as missing.
 
 ## Specification files
 

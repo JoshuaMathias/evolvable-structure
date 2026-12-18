@@ -12,7 +12,7 @@
 
 ### measuring
 
-<!-- esoi-base: name=410f0617 vision_statement=b08fdbff opportunities=1cc1ee2c owner=e6545957 implements=4fec6b35 description=c744aba0 advantages=787bc069 disadvantages=f13d96d6 uses_solution_ids=9b20962d -->
+<!-- esoi-base: name=410f0617 vision_statement=b08fdbff opportunities=1cc1ee2c owner=e6545957 implements=4fec6b35 description=c744aba0 advantages=787bc069 disadvantages=f13d96d6 uses_solution_ids=b732b3f2 -->
 
 **Name:** Measuring Solutions
 
@@ -32,6 +32,7 @@
 
 **Uses solution ids:**
 - [metric-refinement](metric_refinement/SPECS.md#metric-refinement) (Refine metrics toward owner value)
+- [apply-philosophy](../../../standards/apply_philosophy/SPECS.md#apply-philosophy) (Apply philosophy)
 
 > Not filled in (add a line such as `**Background:** text` to fill one): Background, Solution coherence, Solution diagram, Artifacts.
 
@@ -107,6 +108,7 @@
 > - [measure-daily-streak](#measure-daily-streak): Record each day as done or not done against the person's definition of done, and count the consecutive days done up to the latest day. No implementation is selected yet.
 > - [measure-outcome-by-date](#measure-outcome-by-date): Record whether the named outcome is reached and when, and answer yes when it was reached on or before the deadline and no when the deadline has passed without it. No implementation is selected yet.
 > - [measure-field-rating](#measure-field-rating): Take the field's definition (its question, its parts, its "What it's not"). For each part, give the likelihood that the value meets it as a probability, calibrated on labelled values. Give a question, in the field's own words, for each part that fails. No implementation is selected yet.
+> - [measure-perspective-coverage](#measure-perspective-coverage): List the perspectives that bear on what is measured: the people served, the people who maintain the work, a critic looking for risk and someone a year from now, and any other that would judge differently. Divide the number that contributed or were named as missing by the number listed. No implementation is selected yet.
 > - [metric-refinement](metric_refinement/SPECS.md#metric-refinement): Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ. Chosen now: [Fit Rated by the Intent Owner](metric_refinement/SPECS.md#metric-refinementowner-rated-fit) (it is the one selected).
 
 ### measure-exploration-yield
@@ -689,3 +691,51 @@
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-perspective-coverage
+
+<!-- esoi-base: name=5bbcf091 approach=35ddeb73 purpose=03947e61 description=71c8454c out_of_scope=1d00fb99 measures_of_success=386393e5 milestones=fec458ff limitations=50855aed knowledge=4a3309dd parameters=8373fc17 inputs=a88d0d75 outputs=398d3bdc application_question=d5655696 problem_ids=6f893b60 ideal_ids=7260319a milestones_sentence=f55c8867 -->
+
+> No implementation is selected yet.
+
+**Name:** Measure perspective coverage
+
+**Approach:** List the perspectives that bear on what is measured: the people served, the people who maintain the work, a critic looking for risk and someone a year from now, and any other that would judge differently. Divide the number that contributed or were named as missing by the number listed.
+
+**Purpose:** Ensures a person can see how many of the perspectives that bear on a set of specifications, a metric or a result either contributed to it or were named as missing.
+
+**Description:** A set of specifications, a metric or a result reflects the positions of those who made it unless the positions that bear on it are looked for. The perspectives that bear on it are listed, and the share that either contributed to it or was named as missing is shown, so a missing position is visible and not a hidden bias. Perspectives become a measure through the interpretive framework that decides what counts as a known difference, so this measure traces to it.
+
+**Out of scope:** Whether a perspective's view is right, and how much weight each perspective carries, which the weighing decides.
+
+**Measures of success:** The share of the perspectives that bear on what is measured that contributed or were named as missing, with the number listed shown beside it.
+
+**Milestones:**
+- form-checked
+  - **Sentence:** The perspectives listed and what counts as contributing or named as missing are written so that two readers mark the same perspectives from one subject.
+- owners-confirm
+  - **Sentence:** Three people who review a subject say the share shows which positions it still lacks.
+
+**Limitations:** It sees whether a perspective was considered or named, not whether the consideration was good, and a perspective no one thought to list is not counted, so it rewards a short list.
+
+**Knowledge:**
+- Perspectives become a measure through the interpretive framework: the weighing solution's Apply philosophy path decides which perspectives and differences count as known and turns them into structure and shares, so this measure traces from a perspective, to the interpretive framework, to this share. The weighing decisions are not changed here. *(assumption; person:Joshua Mathias, 2026-12-18, in chat, decided how perspectives enter ESOI (through metrics, not as a step).)* <!-- k-measure-perspective-coverage-1 -->
+- Review from other perspectives: read the specifications as the people served, the people who maintain the work, a critic looking for risk, and someone a year from now. Add the problems, ideals and cases they would add. Read each solution's implementation list for purpose and specificity: arms that do different jobs mean a mis-defined solution. Check each against its siblings for overlap and for who owns what it excludes. *(assumption; The author's steps (steps.md), step 15; carried here as this measure's guidance and not as a step of its own.)* <!-- k-measure-perspective-coverage-2 -->
+
+**Parameters:** subject (what the perspectives bear on: a set of specifications, a metric or a result), perspectives (the perspectives listed as bearing on it, from the framework's judgement of what counts as known)
+
+**Inputs:** subject (the specifications, metric or result), perspectives_listed (each perspective, with whether it contributed, was named as missing or was neither)
+
+**Outputs:** share (perspectives that contributed or were named as missing divided by perspectives listed), perspectives_missing (each perspective that was neither, with the part of the subject it would judge)
+
+**Application question:** What is being measured, and which perspectives bear on it?
+
+**Problem ids:**
+- [prob-perspectives-unrecorded](metric_refinement/measurement-quality/SPECS.md#prob-perspectives-unrecorded) (Perspectives unrecorded)
+
+**Ideal ids:**
+- [ideal-whole-evidence](metric_refinement/measurement-quality/SPECS.md#ideal-whole-evidence) (Whole evidence in context)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Usage notes, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.

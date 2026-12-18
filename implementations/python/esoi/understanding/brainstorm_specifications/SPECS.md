@@ -58,21 +58,21 @@
 
 ### brainstorm-specifications
 
-<!-- esoi-base: name=c63d1bcd approach=dfe1aa2f purpose=28dacbfe description=e615f338 out_of_scope=76a1378d measures_of_success=23fb8ebd milestones=825a13ad limitations=1ae91b70 knowledge=902301dc parameters=9ce9b6ac inputs=9c0fd831 outputs=0d6f8aff effects=67cd9cad usage_notes=43b18836 application_question=b4669532 problem_ids=29c0f4cd ideal_ids=ba150141 metric_ids=782b00aa implementations=9f001192 selected=77035474 authoritative_metric_id=782b00aa milestones_sentence=688f2e19 -->
+<!-- esoi-base: name=c63d1bcd approach=5de201a1 purpose=ff35af23 description=96632c8c out_of_scope=ed8cb6c4 measures_of_success=625a0ac8 milestones=825a13ad limitations=b2b8e7da knowledge=a812e86c parameters=9ce9b6ac inputs=9c0fd831 outputs=fb89960c effects=6f9286ec usage_notes=b7de163f application_question=6fec501d problem_ids=29c0f4cd ideal_ids=ba150141 metric_ids=782b00aa interface_name=482ae816 implementations=9f001192 selected=77035474 authoritative_metric_id=782b00aa milestones_sentence=688f2e19 -->
 
-> Chosen now: [Propose From the Intent's Context and the Available Solutions](#brainstorm-specificationspropose-from-context) (it is the one selected).
+> Chosen now: [Find, Apply, Then Propose What Is Uncovered](#brainstorm-specificationspropose-from-context) (it is the one selected).
 
 **Name:** Brainstorm specifications
 
-**Approach:** Read the question that the specification type exists to answer from the template data, propose candidate specifications of that type freely and widely from the intent's context and the solutions already available, and leave deciding which belong to the owner or to Write specifications.
+**Approach:** Find what already exists, apply what fits, and propose new candidates only for the rest. (1) Find the existing specifications of the type that could apply: for solutions with Find an applicable solution, foundational and library ones first; for problems or ideals, reusable ones from the library, if any. (2) For solutions only, apply each found candidate with Apply a solution to an intent, which answers its application question with a certainty, binds its parameters and applies its measures, and marks the candidate applies, does not apply, or applies but needs a new one. For each solution, also break its measures of success into potential purpose statements, one for each thing that would show success, covering every part of its approach and every ideal it works toward; find a metric solution for each purpose with Find an applicable solution (a metric is a solution, foundational measures first), apply it, or, when none is found, propose a new metric solution starting from that purpose. (3) Propose new candidates freely and widely for what is still uncovered, using the question the type exists to answer, read from the template data by the type.
 
-**Purpose:** Put in front of whoever decides a set of specifications every candidate worth considering, including those they had not named.
+**Purpose:** Put in front of whoever decides a set of specifications every candidate worth considering, reused where one exists and new where none does, including those they had not named.
 
-**Description:** A set of problems, ideals or solutions decided from what its owner can name at the time omits what the owner has not thought of. Proposing widely from the intent's context and the solutions already available, and leaving the choice to the owner or to Write specifications, brings in what would otherwise be missed. Its definition of best differs from deciding the set: it rewards coverage and surprise, fewer misses of what matters, and not correctness, since a wrong candidate costs a glance and a missed one costs a part of the intent.
+**Description:** A set of problems, ideals or solutions decided from what its owner can name at the time omits what the owner has not thought of, and rebuilds what already exists. Finding the specifications of the type that could already apply, applying the ones that fit, and only then proposing new candidates for what is still uncovered, brings in both what exists and what would otherwise be missed. The choice is left to the owner or to Write specifications. Its definition of best differs from deciding the set: it rewards coverage and surprise, fewer misses of what matters, and not correctness, since a wrong candidate costs a glance and a missed one costs a part of the intent.
 
-**Out of scope:** Deciding which candidates belong, writing them in full, linking them and judging whether they are true; a candidate is a proposal.
+**Out of scope:** Deciding which candidates belong, writing the new ones in full, linking them and judging whether they are true; a candidate is a proposal.
 
-**Measures of success:** How often the final set includes something the brainstorm proposed that the owner had not named, and the share of candidates accepted.
+**Measures of success:** How often the final set includes something the brainstorm proposed that the owner had not named, how much of the set is reused and not rebuilt, how many of each solution's measures of success are covered by an applied or proposed metric solution, the share of the perspectives that bear on the set that contributed or were named as missing, and the share of candidates accepted.
 
 **Milestones:**
 - set-extended-one [metric=metric-brainstorm-specifications@tier-3]
@@ -80,24 +80,27 @@
 - set-extended-thirty [metric=metric-brainstorm-specifications@tier-4]
   - **Sentence:** Thirty sets do the same, with a share of candidates accepted that is above the baseline's.
 
-**Limitations:** A candidate can only draw on the intent's context and the solutions available, so what neither holds is not proposed.
+**Limitations:** A candidate can only draw on the intent's context, the specifications that exist and the solutions available, so what none of them holds is not proposed.
 
 **Knowledge:**
 - Generating candidates is its own solution, not a step of deciding the set, because its definition of best differs: it rewards coverage and surprise, fewer misses of what matters, and not correctness. *(assumption; person:Joshua Mathias, 2026-12-18, in chat, decided by ESOI principles (the sub-intent test).)* <!-- k-brainstorm-specifications-1 -->
 - The specification type is a parameter, set when the solution is placed in the structure. The question the type exists to answer is looked up from the template data by the parameter value and is part of how the solution works, so it is not an input and is never restated. *(assumption; person:Joshua Mathias, 2026-12-18, in chat.)* <!-- k-brainstorm-specifications-2 -->
 - Before writing any separate specification, list the problems, ideals, possible solutions and possible implementations together, plus a "probably won't be done" list that keeps scoped-out ideas visible and movable. *(assumption; The author's steps (steps.md), step 3 (brainstorming everything in one place); free-form brainstorming is part of deciding the set and is carried out by this solution.)* <!-- k-brainstorm-specifications-3 -->
+- Brainstorm specifications contains finding and applying what exists, in this order: find the existing specifications of the type that could apply (for solutions Find an applicable solution, foundational and library first), apply each found solution candidate with Apply a solution to an intent (application question, answer with certainty, parameters bound, measures applied, giving applies, does not apply, or applies but needs a new one), and generate new candidates only for what is still uncovered. Each candidate is marked reused or new, and Write specifications writes only the new ones. *(assumption; person:Joshua Mathias, 2026-12-18, in chat, decided by ESOI principles.)* <!-- k-brainstorm-specifications-4 -->
+- Metrics are found or created from purposes: the solution's measures of success, in plain words, are broken into potential purpose statements, one for each thing that would show success, covering every part of the approach and every ideal the solution works toward. Each purpose is searched with Find an applicable solution, since a metric is a solution and foundational measures come first; a found one is applied with Apply a solution to an intent and its parameters bound, and when none is found a new metric solution is created from the purpose, which then joins the library. *(assumption; person:Joshua Mathias, 2026-12-18, in chat (folding Apply measures into Brainstorm specifications).)* <!-- k-brainstorm-specifications-5 -->
+- Applying measures is a step for the owner: the metric is applications of foundational measuring solutions with this solution's values and cases. The owner gives feedback on the one-liners this solution outputs, including the purposes of the measures, at the end of an iteration of the Specify loop, before anything is written in full, and not as a separate confirmation of the metrics. *(assumption; person:Joshua Mathias, 2026-12-18, in chat (the steps for applying ESOI list only what the owner confirms).)* <!-- k-brainstorm-specifications-6 -->
 
 **Parameters:** specification_type (problems, ideals, solutions or implementations: set when the solution is placed in the structure; the question that type exists to answer is looked up from the template data by it, so it is not an input)
 
 **Inputs:** intent_context (the intent's vision, its background and what is already specified), available_solutions (the solutions already available, each with its purpose, problems and ideals)
 
-**Outputs:** candidates (candidate specifications of the type, each with a name, one sentence and what in the context it draws on)
+**Outputs:** candidates (candidate specifications of the type as one-liners only, each with a name and one sentence, what it draws on, and marked reused, applied or new; for solutions also the one-line purpose of each measure of success), which the owner reviews before anything is written in full
 
-**Effects:** writes_nothing (candidates are proposals and change no specification)
+**Effects:** writes_nothing (candidates are proposals, and an applied candidate is the result of Apply a solution to an intent, which Write specifications keeps)
 
-**Usage notes:** Call it at the start of deciding the set of a type, and again when reuse finds something that may change the set.
+**Usage notes:** Call it at the start of deciding the set of a type, and again when reuse finds something that may change the set. The owner gives feedback on the one-liners (add, cut, merge, reword, including measure purposes) before Write specifications writes full fields for what the owner kept and only for the new ones.
 
-**Application question:** What might belong in this set that has not been named yet?
+**Application question:** What might belong in this set, which of it already exists, and what has not been named yet?
 
 **Problem ids:**
 - [prob-set-decided-from-what-was-named](#prob-set-decided-from-what-was-named) (Set decided from what was named)
@@ -108,39 +111,44 @@
 **Metric ids:**
 - [metric-brainstorm-specifications](#metric-for-brainstorm-specifications)
 
+**Interface name:** BrainstormSpecifications
+
 **Implementations:**
-- [propose-from-context](#brainstorm-specificationspropose-from-context) (Propose From the Intent's Context and the Available Solutions)
+- [propose-from-context](#brainstorm-specificationspropose-from-context) (Find, Apply, Then Propose What Is Uncovered)
 - [decide-among-what-was-named](#brainstorm-specificationsdecide-among-what-was-named) (Decide Among What Was Named)
 
-**Selected:** [propose-from-context](#brainstorm-specificationspropose-from-context) (Propose From the Intent's Context and the Available Solutions)
+**Selected:** [propose-from-context](#brainstorm-specificationspropose-from-context) (Find, Apply, Then Propose What Is Uncovered)
 
 **Authoritative metric id:** [metric-brainstorm-specifications](#metric-for-brainstorm-specifications)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Interface name, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### brainstorm-specifications:propose-from-context
 
-<!-- esoi-base: name=94f369f4 description=e5bab885 advantages=5556d117 disadvantages=b6aed488 artifacts=d116312a solution_id=79552eed uses_solution_ids=289155a5 -->
+<!-- esoi-base: name=737b61b5 description=8c9d08ce advantages=ee018ad8 disadvantages=2cf47092 artifacts=2d736086 solution_id=79552eed uses_solution_ids=cce5d287 -->
 
-**Name:** Propose From the Intent's Context and the Available Solutions
+**Name:** Find, Apply, Then Propose What Is Uncovered
 
-**Description:** The question the type exists to answer is read from the template data by the parameter. The AI reads the intent's vision, its background and what is already specified, and the solutions already available, and proposes many candidate specifications of the type, favouring coverage and surprise over correctness. Each candidate is a name and a sentence with what it draws on, and the choice is left to the owner or to Write specifications.
+**Description:** The AI first finds the existing specifications of the type that could apply: for solutions with Find an applicable solution, foundational and library solutions first, and for problems or ideals the reusable ones from the library, if any. For solutions only, it then applies each found candidate with Apply a solution to an intent and marks it applies, does not apply, or applies but needs a new one. It also breaks each solution's measures of success into purpose statements, finds a metric solution for each purpose with Find an applicable solution, applies it, or proposes a new metric solution from the purpose. Last it reads the question the type exists to answer from the template data by the parameter, reads the intent's vision, background and what is already specified, and proposes many new candidates only for what is still uncovered, favouring coverage and surprise over correctness. Each candidate is a name and a sentence with what it draws on, marked reused or new, and the choice is left to the owner or to Write specifications.
 
-**Advantages:** Because it proposes from the context, it brings in what the owner had not thought of. Because each candidate is short and says what it draws on, discarding one costs a glance.
+**Advantages:** Because existing specifications are found and applied first, structure is reused and not rebuilt. Because new candidates are proposed only for what is uncovered, the list stays short, and each says what it draws on.
 
-**Disadvantages:** It can bury the few that matter among many that do not, and it can only draw on what the context and the available solutions hold.
+**Disadvantages:** It can bury the few new candidates that matter among many, it depends on how well the existing solutions are specified, and it can only draw on what the context, the library and the available solutions hold.
 
 **Artifacts:**
-- in words: the AI reads the question the type exists to answer from the template data by the type, then proposes the candidates
+- [implementations/python/esoi/understanding/brainstorm_specifications/interface.py::TemplateQuestion](interface.py) | reads the question of the type from the template data
+- in words: the AI finds and applies what exists, then proposes the candidates for what is uncovered
 
 **Solution id:** [brainstorm-specifications](#brainstorm-specifications) (Brainstorm specifications)
 
 **Uses solution ids:**
 - [template-sync](../../structure/intent_registry/template_sync/SPECS.md#template-sync) (Follow the specification template)
+- [find-applicable-solution](../find_applicable_solution/SPECS.md#find-applicable-solution) (Find an applicable solution)
+- [apply-solution](../apply_solution/SPECS.md#apply-solution) (Apply a solution to an intent)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
@@ -168,15 +176,17 @@
 
 ### Metric for Brainstorm specifications
 
-<!-- esoi-base: cascading_conditionals=0ec03531 formula=2b312392 solution_ids=79552eed measuring_solution_ids=9b5eb1fc run_policy_ids=a8083038 cascading_conditionals_instruction=33e2e44b cascading_conditionals_pass=6baa81e9 cascading_conditionals_when=c37bc371 parameters=8bd04f86 -->
+<!-- esoi-base: cascading_conditionals=aa35d463 formula=c5ba76b1 solution_ids=79552eed measuring_solution_ids=a563807c run_policy_ids=a8083038 cascading_conditionals_instruction=ea6b03e1 cascading_conditionals_pass=364c505f cascading_conditionals_when=fc4556ba parameters=4ee7ecc5 -->
 
 **Metric id:** metric-brainstorm-specifications · **Measures:** [brainstorm-specifications](#brainstorm-specifications)
 
-**Formula:** [(measure-exploration-yield, 0.5), (measure-success-share, 0.5)]
+**Formula:** [(measure-exploration-yield, 0.25), (measure-perspective-coverage, 0.25), (measure-intent-owner-value-efficiency, 0.25), (measure-success-share, 0.25)]
 
 > **Measured by:**
 >
 > - **Measure exploration yield** ([measure-exploration-yield](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield)): Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
+> - **Measure perspective coverage** ([measure-perspective-coverage](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage)): Ensures a person can see how many of the perspectives that bear on a set of specifications, a metric or a result either contributed to it or were named as missing.
+> - **Intent owner value efficiency** ([measure-intent-owner-value-efficiency](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency)): Ensures an intent owner's contributions fulfill as much of their intent as possible, for the resources they spend, through ESOI's structure.
 > - **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share)): Ensures a person can see how often their tries turn out the way they intended, apart from how many tries they make.
 
 **Cascading conditionals:**
@@ -184,16 +194,20 @@
   - **Instruction:** Before anything is built, the intent owner, or an AI acting as them, reads the implementation's specification and answers how likely it would propose candidates the owner had not named without burying the ones that matter.
   - **Pass:** Every answer is Sound or Full.
   - **When:** Before an implementation is built.
-- form [sample=full | real=no | gate=all-pass | tier=2]
-  - **Instruction:** Every candidate has a name, one sentence and what it draws on, and none is a task where the type is a state; this costs no model call.
-  - **Pass:** Every candidate is formed as asked.
-  - **When:** After the idea stage passes.
-- one-set [sample=sample:1 | real=yes | gate=all-pass | tier=3]
-  - **Instruction:** One set is decided with the candidates in front of the owner, and the final set is compared with what the owner had named.
+- yield [sample=full | real=no | gate=all-pass | tier=2]
+  - **Instruction:** Measure exploration yield on the candidates proposed for the sets already decided by the owner, counting those in the final set that had not been named; this needs no new run of the owner's time and no model call beyond the brainstorm.
   - **Pass:** At least one accepted candidate was not named by the owner.
-  - **When:** After the form stage passes.
-- thirty-sets [sample=sample:30 | real=yes | gate=all-pass | tier=4]
-  - **Instruction:** Thirty sets are decided the same way.
+  - **When:** After the idea stage passes.
+- perspectives [sample=full | real=no | gate=all-pass | tier=3]
+  - **Instruction:** Measure perspective coverage on the sets already decided: the perspectives that bear on each set are listed and the share that contributed to the candidates or were named as missing is shown; this needs no model call beyond the brainstorm.
+  - **Pass:** Every perspective listed either contributed or was named as missing.
+  - **When:** After the yield stage passes.
+- one-set [sample=sample:1 | real=yes | gate=all-pass | tier=4]
+  - **Instruction:** One set is decided with the candidates in front of the owner, each marked reused or new, and the final set is compared with what the owner had named; the share accepted is Measure the share of tries that turned out right.
+  - **Pass:** Every case passes.
+  - **When:** After the perspectives stage passes.
+- value-efficiency [sample=sample:30 | real=yes | gate=all-pass | tier=5]
+  - **Instruction:** Thirty sets are decided the same way, and Intent owner value efficiency compares the owner's attention spent against how much of the intent the final sets fulfil, with and without the brainstorm.
   - **Pass:** The score is above the baseline's.
   - **When:** After the one-set stage passes.
 
@@ -202,6 +216,8 @@
 
 **Measuring solution ids:**
 - [measure-exploration-yield](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield) (Measure exploration yield)
+- [measure-perspective-coverage](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage) (Measure perspective coverage)
+- [measure-intent-owner-value-efficiency](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency) (Intent owner value efficiency)
 - [measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share) (Measure the share of tries that turned out right)
 
 **Run policy ids:**
@@ -212,6 +228,12 @@
 - **Measure exploration yield** ([measure-exploration-yield](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield))
   - **Question:** Which sources explore the solution, and how is the effort spent counted?
   - **Answer:** Alternatives: the candidates proposed for one set. Considered before: what the owner had named. Counted: a candidate that is in the final set and had not been named.
+- **Measure perspective coverage** ([measure-perspective-coverage](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-perspective-coverage))
+  - **Question:** What is being measured, and which perspectives bear on it?
+  - **Answer:** Subject: the set of candidates. Perspectives: those that bear on the set, from the framework's judgement of what counts as known. Counted: a perspective that contributed a candidate or was named as missing.
+- **Intent owner value efficiency** ([measure-intent-owner-value-efficiency](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-owner-value-efficiency))
+  - **Question:** Which resources does the owner spend, and what is the fulfilment of the intent at the start and the end?
+  - **Answer:** Owner: the intent owner. Contribution: the owner's time spent deciding the set. Fulfilment: how much of the intent the final set covers, rated by the owner.
 - **Measure the share of tries that turned out right** ([measure-success-share](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-success-share))
   - **Question:** What counts as a try, and what makes one turn out right?
   - **Answer:** Right outcome: a candidate that the owner or Write specifications accepts into the set. Tries: the candidates proposed.
