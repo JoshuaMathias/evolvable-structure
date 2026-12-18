@@ -1,12 +1,12 @@
-# Fact derivation
+# Derive facts from what is built
 
 **Purpose:** Spare those who specify an intent from restating what is already stated by what is built.
 
-Breadcrumb: [Top](../../../../../../esoi/README.md) > [Structure Tools](../../README.md) > [Intent registry](../README.md) > Fact derivation
+Breadcrumb: [Top](../../../../../../esoi/README.md) > [Structure Tools](../../README.md) > [Hold intent specifications](../README.md) > Derive facts from what is built
 
-Part of [Intent registry](../README.md)
+Part of [Hold intent specifications](../README.md)
 
-## [Fact derivation](README.md) (`specify-from-code`)
+## [Derive facts from what is built](README.md) (`specify-from-code`)
 
 **Approach:** Derive into each specification the facts that what is built already states of itself, and leave every written word untouched.
 
@@ -14,16 +14,21 @@ Part of [Intent registry](../README.md)
 
 **Out of scope:** The meaning of a specification: its problems, ideals, purposes and metrics are written, never derived. It's also not running or changing what it reads.
 
+- **Problems:**
+  - **[Specification restates what is built](SPECS.md#prob-specs-copy-the-code):** A specification repeats facts that what is built already states, such as which implementations exist and where each one is, and the two statements of one fact fall out of step.
+- **Ideals:**
+  - **[Consistent facts](SPECS.md#ideal-single-statement):** A fact has one place where it is first true, and every other statement of it is either derived from that place or a chance to disagree with it. Attention spent restating what is already stated is taken from what only a person can say.
+- **Used by:** [Hold intent specifications](../README.md), [Ensure structure](../../../README.md)
 - **Entry call:** `esoi.run("specify-from-code", '.')`
-- **Selected implementation:** **[Declarations derived into specifications](SPECS.md#specify-from-codedeclarations-and-sync):** What is built declares, in the place where it is defined, which solution it belongs to and which implementation it is. The declarations are read as text, without running what is built; whatever is declared and not yet specified is reported, and one command writes the missing specifications with only what the declarations state. A new solution can be begun with its declarations already in place: one command writes its specification, the skeleton of its code and a place for its evaluation.
-- **Metric:** **[Real measurement](SPECS.md#metric-for-fact-derivation):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Selected implementation:** **[Declarations Derived into Specifications](SPECS.md#specify-from-codedeclarations-and-sync):** What is built declares, in the place where it is defined, which solution it belongs to and which implementation it is. The declarations are read as text, without running what is built; whatever is declared and not yet specified is reported, and one command writes the missing specifications with only what the declarations state. A new solution can be begun with its declarations already in place: one command writes its specification, the skeleton of its code and a place for its evaluation.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-derive-facts-from-what-is-built):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Real measurement](../../../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+    - **[Measure implementations on real cases](../../../optimization/measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: facts stated by what is built, each with the specification before and after the facts are carried over. Pass rule: a fact passes when it is present and true in the specification without a person writing it; a fact a person had to write, or a written word that was changed, fails. Ensures: Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed. Limits: It sees only what is declared in a way it can read, so a fact stated otherwise is not seen. It cannot tell whether a declaration is itself true of what is built. The meaning a person must still write is outside it.
 - Implemented by: [`implementations/python/esoi/__main__.py`](../../../__main__.py), [`implementations/python/esoi/command_table.py`](../../../command_table.py), [`implementations/python/esoi/structure/intent_registry/admit.py`](../admit.py), [`implementations/python/esoi/structure/intent_registry/specify_from_code/declarations.py`](declarations.py), [`implementations/python/esoi/structure/intent_registry/specify_from_code/interface.py`](interface.py), [`implementations/python/esoi/structure/intent_registry/specify_from_code/newsolution.py`](newsolution.py), [`implementations/python/esoi/structure/structure_check/rules/declarations.py`](../../structure_check/rules/declarations.py), [`implementations/python/evaluation/components/per_case.csv`](../../../../evaluation/components/per_case.csv) and 27 more
 
-### Top implementations of Fact derivation
+### Top implementations of Derive facts from what is built
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
@@ -31,18 +36,18 @@ Part of [Intent registry](../README.md)
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** **[Real measurement](SPECS.md#metric-for-fact-derivation)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-derive-facts-from-what-is-built)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Declarations derived into specifications](SPECS.md#specify-from-codedeclarations-and-sync)** | `specify-from-code:declarations-and-sync` | What is built declares, in the place where it is defined, which solution it belongs to and which implementation it is. The declarations are read as text, without running what is built; whatever is declared and not yet specified is reported, and one command writes the missing specifications with only what the declarations state. A new solution can be begun with its declarations already in place: one command writes its specification, the skeleton of its code and a place for its evaluation. | [`interface.py`](interface.py) | selected | none |
+| **[Declarations Derived into Specifications](SPECS.md#specify-from-codedeclarations-and-sync)** | `specify-from-code:declarations-and-sync` | What is built declares, in the place where it is defined, which solution it belongs to and which implementation it is. The declarations are read as text, without running what is built; whatever is declared and not yet specified is reported, and one command writes the missing specifications with only what the declarations state. A new solution can be begun with its declarations already in place: one command writes its specification, the skeleton of its code and a place for its evaluation. | [`interface.py`](interface.py) | selected | none |
 
 ## Metrics
 
-- **[Real measurement](SPECS.md#metric-for-fact-derivation):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `live_declarations`, 14 of 14 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-derive-facts-from-what-is-built):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `live_declarations`, 14 of 14 cases)
 
 ## Problems
 

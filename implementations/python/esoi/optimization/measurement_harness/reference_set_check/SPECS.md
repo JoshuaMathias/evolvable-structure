@@ -8,11 +8,11 @@
 
 ### reference-set-check
 
-<!-- esoi-base: name=07dd924d approach=1fe5db70 purpose=cd0cf394 description=e07ca233 out_of_scope=d66e335a measures_of_success=953c3088 milestones=b706628f limitations=cb97fd02 knowledge=e5ca2615 parameters=87f504c4 inputs=675d6b5a outputs=66b179a7 application_question=ea874b9e problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=76dfcd70 implementations=7b0501a3 authoritative_metric_id=76dfcd70 -->
+<!-- esoi-base: name=5f27ba12 approach=1fe5db70 purpose=cd0cf394 description=e07ca233 out_of_scope=d66e335a measures_of_success=953c3088 milestones=b706628f limitations=cb97fd02 knowledge=e5ca2615 parameters=c98314a7 inputs=e1810fea outputs=657db1f0 application_question=ea874b9e problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=76dfcd70 implementations=7b0501a3 authoritative_metric_id=76dfcd70 -->
 
 > No implementation is selected yet.
 
-**Name:** Reference-set check
+**Name:** Check returned sets against references
 
 **Approach:** Judge each returned set against reader-listed needed items, forbidden items and a size cap, and pass it only when it holds every needed item, no forbidden item and no more than the cap.
 
@@ -31,22 +31,11 @@
 **Knowledge:**
 - The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-reference-set-check-1 -->
 
-**Parameters:**
-- Needed items: For each case, the items the returned set must hold, listed by one reader; a case may need none, and any item returned for it then fails.
-- Forbidden items: For each case, the items that must not be returned, listed by one reader.
-- Second listing: A sample of cases for which a second reader makes the needed and forbidden lists again, to check the first reader's lists.
-- Cap: The most items a returned set may hold, equal to the limit of the step that uses the set.
+**Parameters:** needed_items (For each case, the items the returned set must hold, listed by one reader; a case may need none, and any item returned for it then fails), forbidden_items (For each case, the items that must not be returned, listed by one reader), second_listing (A sample of cases for which a second reader makes the needed and forbidden lists again, to check the first reader's lists), cap (The most items a returned set may hold, equal to the limit of the step that uses the set)
 
-**Inputs:** Returned set: The items the step returned for each case, matched to that case's needed and forbidden lists.
+**Inputs:** returned_set (The items the step returned for each case, matched to that case's needed and forbidden lists)
 
-**Outputs:**
-- Case verdicts: Pass or fail for each case; a case passes only when the returned set holds every needed item, no forbidden item and no more than the cap.
-- Passed share: The share of cases that passed, from 0 to 1, higher is better.
-- Missed items: The needed items not returned, per case, as a list.
-- Forbidden items returned: The forbidden items that were returned, per case, as a list.
-- Share of needed items returned: The share of needed items that were returned, from 0 to 1, higher is better; a diagnostic, not for a Formula.
-- Share of returned items that were needed: The share of returned items that were needed, from 0 to 1, higher is better; a diagnostic, not for a Formula.
-- Lists agreement: 1 minus how often the two readers' lists disagree on the sample listed twice, from 0 to 1, higher is better.
+**Outputs:** case_verdicts (Pass or fail for each case; a case passes only when the returned set holds every needed item, no forbidden item and no more than the cap), passed_share (The share of cases that passed, from 0 to 1, higher is better), missed_items (The needed items not returned, per case, as a list), forbidden_items_returned (The forbidden items that were returned, per case, as a list), share_of_needed_items_returned (The share of needed items that were returned, from 0 to 1, higher is better; a diagnostic, not for a Formula), share_of_returned_items_that_were_needed (The share of returned items that were needed, from 0 to 1, higher is better; a diagnostic, not for a Formula), lists_agreement (1 minus how often the two readers' lists disagree on the sample listed twice, from 0 to 1, higher is better)
 
 **Application question:** Which items must each case's returned set hold, and which must it never hold?
 
@@ -59,12 +48,12 @@
 - [ideal-faithful-measurement](../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
 
 **Metric ids:**
-- [metric-reference-set-check](#metric-for-reference-set-check)
+- [metric-reference-set-check](#metric-for-check-returned-sets-against-references)
 
 **Implementations:**
-- [listed-items](#reference-set-checklisted-items) (Needed and forbidden items listed per case)
+- [listed-items](#reference-set-checklisted-items) (Needed and Forbidden Items Listed per Case)
 
-**Authoritative metric id:** [metric-reference-set-check](#metric-for-reference-set-check)
+**Authoritative metric id:** [metric-reference-set-check](#metric-for-check-returned-sets-against-references)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -74,9 +63,9 @@
 
 ### reference-set-check:listed-items
 
-<!-- esoi-base: name=8b0c1235 description=3c6527ea advantages=1ec355ab disadvantages=88fa3e71 solution_id=86d2c9a8 -->
+<!-- esoi-base: name=62dedfab description=3c6527ea advantages=1ec355ab disadvantages=88fa3e71 solution_id=86d2c9a8 -->
 
-**Name:** Needed and forbidden items listed per case
+**Name:** Needed and Forbidden Items Listed per Case
 
 **Description:** Not yet built. Each case lists its needed and forbidden items, and a returned set passes only when it holds every needed item, no forbidden item and no more than the cap.
 
@@ -84,13 +73,13 @@
 
 **Disadvantages:** A need no one listed is not seen, and listing needs a reader per case.
 
-**Solution id:** [reference-set-check](#reference-set-check) (Reference-set check)
+**Solution id:** [reference-set-check](#reference-set-check) (Check returned sets against references)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Reference-set check
+### Metric for Check returned sets against references
 
 <!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=86d2c9a8 measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
@@ -102,7 +91,7 @@
 
 > **Measured by:**
 >
-> - **Measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Measure measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 **Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -113,13 +102,13 @@
   - **Instruction:** A rater who did not write the method rates it blind on the same scale.
 
 **Solution ids:**
-- [reference-set-check](#reference-set-check) (Reference-set check)
+- [reference-set-check](#reference-set-check) (Check returned sets against references)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measurement quality)
+- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
 
 **Parent metric ids:**
-- [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-measure-rating)
+- [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-rate-a-measures-specification)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

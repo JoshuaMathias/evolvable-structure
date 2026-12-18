@@ -25,7 +25,7 @@
 **Workarounds:** Dashboards, status reports, meetings, and reviewing a sample of the work itself.
 
 **Solution ids:**
-- [review-tracker](#review-tracker) (Review tracker)
+- [review-tracker](#review-tracker) (Review intents with their results)
 
 **Ideal ids:**
 - [ideal-review-by-metric](../../SPECS.md#ideal-review-by-metric) (Optimized human value)
@@ -39,11 +39,11 @@
 
 ### review-tracker
 
-<!-- esoi-base: name=821f9455 approach=eebb3ed1 purpose=8d65c1c5 description=60f83785 out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=0d9b149d knowledge=3bb3daae parameters=9c311e53 inputs=be092d96 outputs=2fc74cab effects=b7c9d98b usage_notes=05cb41dd application_question=8d3a2a5f problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc ideal_ids_limitations=2a93fe08 milestones_sentence=7837a11e -->
+<!-- esoi-base: name=5ac7d3e0 approach=eebb3ed1 purpose=8d65c1c5 description=60f83785 out_of_scope=8ea333e8 measures_of_success=cfb5870e milestones=0d9b149d knowledge=3bb3daae parameters=5270485e inputs=a1fa8012 outputs=f593e252 effects=6a2d37f2 usage_notes=05cb41dd application_question=8d3a2a5f problem_ids=1e2748a9 ideal_ids=a7913531 metric_ids=e224f0fc interface_name=5ee84c19 implementations=ba094735 selected=4e9f6192 authoritative_metric_id=e224f0fc ideal_ids_limitations=2a93fe08 milestones_sentence=7837a11e -->
 
-> Chosen now: [Spreadsheet of the whole network](#review-trackertracker-and-sheet) (it is the one selected and it leads the metric, 10 of 10 cases).
+> Chosen now: [Spreadsheet of the Whole Network](#review-trackertracker-and-sheet) (it is the one selected and it leads the metric, 10 of 10 cases).
 
-**Name:** Review tracker
+**Name:** Review intents with their results
 
 **Approach:** Bring each specification of an intent before its owner beside its latest result, where they already review, and keep what they note with the specification it concerns.
 
@@ -68,13 +68,13 @@
 - Matching by a lasting identifier lets what is shown be generated again without losing what a person added to it, so a reviewer's notes are kept by the specification they concern. *(best guess; Chosen in this library's design; not drawn from a published source)* <!-- k-review-tracker-2 -->
 - People review most readily in a medium they already use and can sort and annotate, so the review is brought to such a medium, not the reviewer to a new one. *(assumption; Chosen by the author, from reviewing with a team; not drawn from a published source)* <!-- k-review-tracker-3 -->
 
-**Parameters:** Which kinds of specification are shown.
+**Parameters:** shown_kinds (Which kinds of specification are shown)
 
-**Inputs:** The specifications of an intent, and its recorded results.
+**Inputs:** specifications (The specifications of an intent), recorded_results (Its recorded results)
 
-**Outputs:** Each specification beside its latest result and whether that result passed, with the reviewer's notes.
+**Outputs:** review_rows (Each specification beside its latest result and whether that result passed, with the reviewer's notes)
 
-**Effects:** Keeps the reviewer's notes; changes no specification.
+**Effects:** keeps_notes (Keeps the reviewer's notes), specifications_unchanged (Changes no specification)
 
 **Usage notes:** Use when an intent owner reviews an intent or its results.
 
@@ -88,17 +88,17 @@
   - **Limitations:** Whether the owner's contributions shift toward the parts of a structure where they yield the most value is outside the measurement, which sees only whether review decisions can be made from what is shown and whether notes are kept.
 
 **Metric ids:**
-- [metric-review-coverage](#metric-for-review-tracker)
+- [metric-review-coverage](#metric-for-review-intents-with-their-results)
 
 **Interface name:** ReviewTracking
 
 **Implementations:**
-- [tracker-and-sheet](#review-trackertracker-and-sheet) (Spreadsheet of the whole network)
-- [pull-request-review](#review-trackerpull-request-review) (Review where changes are proposed)
+- [tracker-and-sheet](#review-trackertracker-and-sheet) (Spreadsheet of the Whole Network)
+- [pull-request-review](#review-trackerpull-request-review) (Pull Request Review)
 
-**Selected:** [tracker-and-sheet](#review-trackertracker-and-sheet) (Spreadsheet of the whole network)
+**Selected:** [tracker-and-sheet](#review-trackertracker-and-sheet) (Spreadsheet of the Whole Network)
 
-**Authoritative metric id:** [metric-review-coverage](#metric-for-review-tracker)
+**Authoritative metric id:** [metric-review-coverage](#metric-for-review-intents-with-their-results)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -108,9 +108,9 @@
 
 ### review-tracker:tracker-and-sheet
 
-<!-- esoi-base: name=4b3fb7fb description=2c2f110f advantages=213e6d62 disadvantages=9970910c artifacts=61edb613 solution_id=c6305e42 -->
+<!-- esoi-base: name=b63fc607 description=2c2f110f advantages=213e6d62 disadvantages=9970910c artifacts=61edb613 solution_id=c6305e42 -->
 
-**Name:** Spreadsheet of the whole network
+**Name:** Spreadsheet of the Whole Network
 
 **Description:** The whole network of an intent is generated as five tables (problems, ideals, solutions, implementations and metrics), one row for each specification with its latest result and whether it passed, and mirrored to a spreadsheet where the reviewer reads, sorts and writes in columns of their own. Rows are matched by the id of the specification, so the reviewer's columns are kept each time the tables are generated, and are stored beside the specifications; every other column is generated again.
 
@@ -124,7 +124,7 @@
 - $ esoi sheet-sync | mirrors the tables to the spreadsheet and brings the reviewer's columns back
 - $ esoi run review_tracker --impl live_tracker | measures this implementation on its solution's metric
 
-**Solution id:** [review-tracker](#review-tracker) (Review tracker)
+**Solution id:** [review-tracker](#review-tracker) (Review intents with their results)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
 
@@ -132,9 +132,9 @@
 
 ### review-tracker:pull-request-review
 
-<!-- esoi-base: name=23be93c7 description=e54a9577 advantages=608aa7ec disadvantages=ac83394f solution_id=c6305e42 baseline=d824a183 -->
+<!-- esoi-base: name=53919744 description=e54a9577 advantages=608aa7ec disadvantages=ac83394f solution_id=c6305e42 baseline=d824a183 -->
 
-**Name:** Review where changes are proposed
+**Name:** Pull Request Review
 
 **Description:** Each change proposed to a system is shown with a generated summary of the specifications and results it changes, and the reviewer responds there.
 
@@ -142,7 +142,7 @@
 
 **Disadvantages:** The reviewer sees only what changed and never the whole network at once, so what has gone unreviewed stays unseen. It requires the reviewer to hold an account where the code is kept.
 
-**Solution id:** [review-tracker](#review-tracker) (Review tracker)
+**Solution id:** [review-tracker](#review-tracker) (Review intents with their results)
 
 **Baseline:** 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
@@ -150,7 +150,7 @@
 
 ## Metrics
 
-### Metric for Review tracker
+### Metric for Review intents with their results
 
 <!-- esoi-base: purpose=86132f8a cascading_conditionals=18d09a4d expiration=c1cd49b7 solution_ids=c6305e42 measuring_solution_ids=554efb0d parameters=483080d6 command=c86e0960 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=52be0e83 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=3d0ec76a cascading_conditionals_when=828adb61 -->
 
@@ -162,7 +162,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of review decisions made from what is shown alone, with the note on each kept, over all decisions evaluated. Where no one reviews (tier 2), a decision is a case: a specification found beside its latest result, or a note found again after what is shown is refreshed.
 
@@ -190,14 +190,14 @@
 **Expiration:** Results expire when how specifications and results are shown changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [review-tracker](#review-tracker) (Review tracker)
+- [review-tracker](#review-tracker) (Review intents with their results)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: review decisions, each made by a simulated or real intent owner from what is shown alone; where no one reviews (the offline tier) a decision is a case: a specification found beside its latest result, or a note found again after what is shown is refreshed. Pass rule: a decision passes when it is made from what is shown alone with the note on each kept; the value is the share of decisions that pass, over all decisions evaluated. Ensures: Ensures an intent owner can make their review decisions from what is shown, every specification beside its latest result, and that every note they make is kept. Limits: It sees whether a decision could be made and a note was kept, not whether the decision was a good one, nor whether the owner's contributions move toward the parts of the structure where they yield the most value. Attention is counted as what is read before the first relevant specification is reached, which is coarser than the effort a reader feels.
 
@@ -207,7 +207,7 @@
 - [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

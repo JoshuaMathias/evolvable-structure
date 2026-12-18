@@ -25,7 +25,7 @@
 **Workarounds:** Memory, personal notes of where things are, asking those who know, and searching anew.
 
 **Solution ids:**
-- [local-application-index](#local-application-index) (Intent orientation)
+- [local-application-index](#local-application-index) (Orient to where intents are specified)
 
 **Ideal ids:**
 - [ideal-found-structure](#ideal-found-structure) (Known structure)
@@ -54,7 +54,7 @@
 - [prob-duplicate-solution](../../SPECS.md#prob-duplicate-solution) (Duplicate solution)
 
 **Solution ids:**
-- [local-application-index](#local-application-index) (Intent orientation)
+- [local-application-index](#local-application-index) (Orient to where intents are specified)
 
 **Parent ideal ids:**
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
@@ -63,11 +63,11 @@
 
 ### local-application-index
 
-<!-- esoi-base: name=7342720a approach=e4840fa9 purpose=b1614836 description=e1e4b97d out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=be849b54 knowledge=9a561310 parameters=903ea500 inputs=c8a5f7a0 outputs=3e008306 effects=89d1b170 usage_notes=d194a6dc application_question=01baf72a problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=e8d9d677 selected=e902e47e authoritative_metric_id=ba94b040 milestones_sentence=e7c6457b -->
+<!-- esoi-base: name=8990fdba approach=e4840fa9 purpose=b1614836 description=e1e4b97d out_of_scope=513f9895 measures_of_success=6ab5d4e1 milestones=be849b54 knowledge=9a561310 parameters=903ea500 inputs=ce2cedc3 outputs=994c6c7c effects=979a4d99 usage_notes=d194a6dc application_question=01baf72a problem_ids=7b095c78 ideal_ids=62a48992 metric_ids=ba94b040 interface_name=4a2b9a1b implementations=e8d9d677 selected=e902e47e authoritative_metric_id=ba94b040 milestones_sentence=e7c6457b -->
 
-> Chosen now: [Index kept by the person](#local-application-indexlive_index) (it is the one selected and the metric determines it best, 10 of 10 cases).
+> Chosen now: [Index Kept by the Person](#local-application-indexlive_index) (it is the one selected and the metric determines it best, 10 of 10 cases).
 
-**Name:** Intent orientation
+**Name:** Orient to where intents are specified
 
 **Approach:** Point whoever begins work, from the place where they begin (a folder, a file or a request), to the intent that work belongs to, what to read first in its specification, and the intents it relates to.
 
@@ -94,11 +94,11 @@
 
 **Parameters:** None.
 
-**Inputs:** Where work is beginning, the name of an intent, or a request for every intent known.
+**Inputs:** work_location (Where work is beginning), intent_name (The name of an intent), all_intents_request (A request for every intent known)
 
-**Outputs:** The intent that the work belongs to, with what to read first and where its specifications are kept; the intents related to it; every intent known; or an indication that the work belongs to no specified intent.
+**Outputs:** owning_intent (The intent that the work belongs to, with what to read first and where its specifications are kept), related_intents (The intents related to it), known_intents (Every intent known), no_intent_indication (An indication that the work belongs to no specified intent)
 
-**Effects:** None; answering changes nothing.
+**Effects:** answering_changes_nothing (Answering changes nothing)
 
 **Usage notes:** Use at the start of work, before anything is searched for.
 
@@ -112,18 +112,18 @@
 - [ideal-found-structure](#ideal-found-structure) (Known structure)
 
 **Metric ids:**
-- [metric-local-index-lookup](#metric-for-intent-orientation)
+- [metric-local-index-lookup](#metric-for-orient-to-where-intents-are-specified)
 
 **Interface name:** LocalApplicationIndexing
 
 **Implementations:**
-- [live_index](#local-application-indexlive_index) (Index kept by the person)
-- [skill_rows](#local-application-indexskill_rows) (Routing written into the guidance)
-- [specs_only](#local-application-indexspecs_only) (Each intent's own specifications only)
+- [live_index](#local-application-indexlive_index) (Index Kept by the Person)
+- [skill_rows](#local-application-indexskill_rows) (Routing Written into the Guidance)
+- [specs_only](#local-application-indexspecs_only) (Each Intent's Own Specifications Only)
 
-**Selected:** [live_index](#local-application-indexlive_index) (Index kept by the person)
+**Selected:** [live_index](#local-application-indexlive_index) (Index Kept by the Person)
 
-**Authoritative metric id:** [metric-local-index-lookup](#metric-for-intent-orientation)
+**Authoritative metric id:** [metric-local-index-lookup](#metric-for-orient-to-where-intents-are-specified)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -133,9 +133,9 @@
 
 ### local-application-index:live_index
 
-<!-- esoi-base: name=3bc44e9e description=c37945fe advantages=55b8d741 disadvantages=4d996ae5 artifacts=2ea7efca solution_id=d1112797 -->
+<!-- esoi-base: name=56b0f7a7 description=c37945fe advantages=55b8d741 disadvantages=4d996ae5 artifacts=2ea7efca solution_id=d1112797 -->
 
-**Name:** Index kept by the person
+**Name:** Index Kept by the Person
 
 **Description:** The person keeps an index of their own, outside every intent: one entry for each intent they work with, holding where it is kept, what to read first, where its specifications are and how it relates to others. A page for reading is generated from the entries, with the person's own notes kept apart from the generated part.
 
@@ -150,15 +150,15 @@
 - $ esoi projects where | answers which intent a path belongs to
 - $ esoi projects check | reports entries that no longer hold
 
-**Solution id:** [local-application-index](#local-application-index) (Intent orientation)
+**Solution id:** [local-application-index](#local-application-index) (Orient to where intents are specified)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
 
 ### local-application-index:skill_rows
 
-<!-- esoi-base: name=8612c962 description=b0787a57 advantages=aee6dc4d disadvantages=56f9bc03 artifacts=02cf5712 solution_id=d1112797 -->
+<!-- esoi-base: name=3b145366 description=b0787a57 advantages=aee6dc4d disadvantages=56f9bc03 artifacts=02cf5712 solution_id=d1112797 -->
 
-**Name:** Routing written into the guidance
+**Name:** Routing Written into the Guidance
 
 **Description:** The guidance that teaches the framework names particular intents itself: what to read first in each and which others it relates to.
 
@@ -169,7 +169,7 @@
 **Artifacts:**
 - [implementations/python/evaluation/components/index_projects/impls/skill_rows.py](../../../evaluation/components/index_projects/impls/skill_rows.py)
 
-**Solution id:** [local-application-index](#local-application-index) (Intent orientation)
+**Solution id:** [local-application-index](#local-application-index) (Orient to where intents are specified)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
 
@@ -177,9 +177,9 @@
 
 ### local-application-index:specs_only
 
-<!-- esoi-base: name=60252cf7 description=6d811ba5 advantages=af48b12f disadvantages=5567aa86 artifacts=ee1619cc solution_id=d1112797 baseline=d824a183 -->
+<!-- esoi-base: name=211483f2 description=6d811ba5 advantages=af48b12f disadvantages=5567aa86 artifacts=ee1619cc solution_id=d1112797 baseline=d824a183 -->
 
-**Name:** Each intent's own specifications only
+**Name:** Each Intent's Own Specifications Only
 
 **Description:** From wherever work begins, the nearest intent that contains it is found and its own specifications are read. Nothing is kept beyond what each intent already holds.
 
@@ -190,7 +190,7 @@
 **Artifacts:**
 - [implementations/python/evaluation/components/index_projects/impls/specs_only.py](../../../evaluation/components/index_projects/impls/specs_only.py)
 
-**Solution id:** [local-application-index](#local-application-index) (Intent orientation)
+**Solution id:** [local-application-index](#local-application-index) (Orient to where intents are specified)
 
 **Baseline:** 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
@@ -198,7 +198,7 @@
 
 ## Metrics
 
-### Metric for Intent orientation
+### Metric for Orient to where intents are specified
 
 <!-- esoi-base: purpose=16a9373d cascading_conditionals=c3e6a8de expiration=43b9367b solution_ids=d1112797 measuring_solution_ids=554efb0d parameters=f1c006e7 command=4b8ff71d parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=bda1388c cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=9a40a394 cascading_conditionals_when=80f13f91 -->
 
@@ -210,7 +210,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of starts of work in which whoever begins is pointed correctly to every intent the work concerns, with less attention spent before the first relevant specification is read than with the best available baseline, over all starts evaluated. Where no one begins work (tier 2), a start is a question of where to begin, and only its answer is judged.
 
@@ -238,14 +238,14 @@
 **Expiration:** Results expire when how an answer is found or the questions change; a tier's result otherwise stands.
 
 **Solution ids:**
-- [local-application-index](#local-application-index) (Intent orientation)
+- [local-application-index](#local-application-index) (Orient to where intents are specified)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: starts of work, each with the intents the work concerns; where no one begins (the offline tier) a start is a question of where to begin and only its answer is judged. Pass rule: a start passes when whoever begins is pointed to every intent the work concerns, with less attention spent before the first relevant specification is read than with the best available baseline. Ensures: Ensures those beginning work are pointed to where an intent is specified and to the intents it relates to, with less attention than finding them anew. Limits: The questions and the simulated starts are constructed, so the metric doesn't see how current a person keeps whatever the implementation asks them to keep, on which its value in use depends. It doesn't see whether being pointed correctly led to the specification being read. Attention is counted as what is read before the first relevant specification is reached, which is coarser than the effort a reader feels.
 
@@ -255,7 +255,7 @@
 - [metric-adoption-effort](../../SPECS.md#metric-for-apply-the-framework)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

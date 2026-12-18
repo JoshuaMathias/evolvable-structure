@@ -25,7 +25,7 @@
 **Workarounds:** A person changing the selection after reviewing results, approval of each release, and thresholds a result must pass before a change is allowed.
 
 **Solution ids:**
-- [promote-the-winner](#promote-the-winner) (Automatic promotion)
+- [promote-the-winner](#promote-the-winner) (Promote the best implementation)
 
 **Ideal ids:**
 - [ideal-metric-chosen-defaults](../SPECS.md#ideal-metric-chosen-defaults) (Humble selection)
@@ -41,11 +41,11 @@
 
 ### promote-the-winner
 
-<!-- esoi-base: name=372f3c68 approach=9c8bb915 purpose=ae927d59 description=3a007725 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=2a29c6b9 inputs=4ef7c784 outputs=3dabbee7 effects=fc4292db usage_notes=189e339b application_question=1042af26 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 -->
+<!-- esoi-base: name=fd3cdfa6 approach=9c8bb915 purpose=ae927d59 description=3a007725 out_of_scope=3ee3664b measures_of_success=1fe872b7 milestones=65435a63 knowledge=3c1b7d97 tags=51a91ab8 parameters=df4a5391 inputs=59062a1c outputs=317157c6 effects=ed4bc88f usage_notes=189e339b application_question=1042af26 problem_ids=643faeaf ideal_ids=5f333583 metric_ids=c7c271f1 interface_name=00cb2f49 implementations=cf30fb10 selected=cf30fb10 authoritative_metric_id=c7c271f1 ideal_ids_limitations=c5cc3798 milestones_sentence=c0d58283 -->
 
-> Chosen now: [Promotion written into the specification](#promote-the-winnermargin-promotion) (it is the one selected and it leads the metric, 17 of 17 cases).
+> Chosen now: [Promotion Written into the Specification](#promote-the-winnermargin-promotion) (it is the one selected and it leads the metric, 17 of 17 cases).
 
-**Name:** Automatic promotion
+**Name:** Promote the best implementation
 
 **Approach:** Select whichever implementation the solution's metric determines best, on current and comparable evidence kept with the change, and prepare the change for a person wherever approval is required.
 
@@ -74,13 +74,13 @@
 
 **Tags:** [{"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters:** A solution, or all solutions when none is named; whether to apply the change or only show it; and each solution's `promotion` setting: empty or `automatic` lets the metric promote alone (the default), `proposal` leaves the change for a person to apply.
+**Parameters:** solution (A solution, or all solutions when none is named), apply_mode (Whether to apply the change or only show it), promotion_setting (Each solution's `promotion` setting: empty or `automatic` lets the metric promote alone (the default), `proposal` leaves the change for a person to apply)
 
-**Inputs:** The determination made for each solution, the kept results behind it, and the solution's specification.
+**Inputs:** determination (The determination made for each solution), kept_results (The kept results behind it), specification (The solution's specification)
 
-**Outputs:** For each solution: the change made, the change prepared for a person, or the reason nothing changes.
+**Outputs:** promotion_outcome (For each solution: the change made, the change prepared for a person, or the reason nothing changes)
 
-**Effects:** Where permitted, changes which implementation the solution selects and the stated reason for the selection, so that what is measured from then on is the implementation now selected.
+**Effects:** changes_selection (Where permitted, changes which implementation the solution selects and the stated reason for the selection, so that what is measured from then on is the implementation now selected)
 
 **Usage notes:** `esoi select --promote` promotes each winner by itself, since selection follows the metric. A solution opts out by setting `promotion` to `proposal`: `--promote` then only shows the change, and `--apply` applies it.
 
@@ -96,16 +96,16 @@
 - [ideal-best-available-implementation](../SPECS.md#ideal-best-available-implementation) (Realized improvement)
 
 **Metric ids:**
-- [metric-promotion-correctness](#metric-for-automatic-promotion)
+- [metric-promotion-correctness](#metric-for-promote-the-best-implementation)
 
 **Interface name:** WinnerPromoting
 
 **Implementations:**
-- [margin-promotion](#promote-the-winnermargin-promotion) (Promotion written into the specification)
+- [margin-promotion](#promote-the-winnermargin-promotion) (Promotion Written into the Specification)
 
-**Selected:** [margin-promotion](#promote-the-winnermargin-promotion) (Promotion written into the specification)
+**Selected:** [margin-promotion](#promote-the-winnermargin-promotion) (Promotion Written into the Specification)
 
-**Authoritative metric id:** [metric-promotion-correctness](#metric-for-automatic-promotion)
+**Authoritative metric id:** [metric-promotion-correctness](#metric-for-promote-the-best-implementation)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -115,9 +115,9 @@
 
 ### promote-the-winner:margin-promotion
 
-<!-- esoi-base: name=e3b814ed description=4289b997 advantages=759892bc disadvantages=4ec8d60e artifacts=0f7a1080 solution_id=541c80e4 uses_solution_ids=7c8f8546 -->
+<!-- esoi-base: name=3a0d0ce3 description=4289b997 advantages=759892bc disadvantages=4ec8d60e artifacts=0f7a1080 solution_id=541c80e4 uses_solution_ids=7c8f8546 -->
 
-**Name:** Promotion written into the specification
+**Name:** Promotion Written into the Specification
 
 **Description:** The determination made for each solution is read, and where another implementation is determined better than the selected one, on the same cases and with current results, the solution's selection, its stated reason and the command that runs its metric are changed together in the specification, with the evidence kept beside them. Each solution states whether its metric may decide alone; where it may not, the identical change is shown for a person to apply with one command. Results that are outdated, unverified or on unlike cases are refused.
 
@@ -130,19 +130,19 @@
 - $ esoi select --promote | shows or applies the change for each solution
 - $ esoi run promote_the_winner --impl live_promote | measures this implementation on its solution's metric
 
-**Solution id:** [promote-the-winner](#promote-the-winner) (Automatic promotion)
+**Solution id:** [promote-the-winner](#promote-the-winner) (Promote the best implementation)
 
 **Uses solution ids:**
-- [leaderboard](../leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-- [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
-- [implementation-selection](../../runtime/implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
+- [leaderboard](../leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
+- [implementation-selection](../../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 
-### Metric for Automatic promotion
+### Metric for Promote the best implementation
 
 <!-- esoi-base: purpose=b3152198 cascading_conditionals=aeb07f84 expiration=4a09166a solution_ids=541c80e4 measuring_solution_ids=554efb0d parameters=d6f63288 command=2c6beaf0 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=71186292 cascading_conditionals_pass=c26efde6 cascading_conditionals_when=6b6f39ab -->
 
@@ -154,7 +154,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of occasions on which the selection ends as it should, over all occasions evaluated: an occasion is a moment when a determination could change a solution's selection, and the selection ends as it should when it is changed to the implementation determined best where the evidence is current and comparable and the change is permitted, prepared for a person where approval is required, and left as it was otherwise.
 
@@ -182,14 +182,14 @@
 **Expiration:** Results expire when how a selection is changed, or what evidence a change requires, changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [promote-the-winner](#promote-the-winner) (Automatic promotion)
+- [promote-the-winner](#promote-the-winner) (Promote the best implementation)
 
 **Measuring solution ids:**
-- [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: occasions when a determination could change a solution's selection: evidence current and comparable, evidence that is not, a change permitted, and approval required. Pass rule: an occasion passes when the selection ends as it should: changed to the implementation determined best where evidence is current and comparable and the change is permitted, prepared for a person where approval is required, and left as it was otherwise. Ensures: Ensures each solution's selection is the implementation its metric determines best, so those who depend on it benefit by default, and that no selection changes on evidence that does not warrant it. Limits: It sees whether a change followed the evidence, not whether the evidence deserved to be followed: a metric that misrepresents the intent owner is promoted just as soundly. A case made for the metric has a right outcome by construction. How long a change left for a person waits is not seen.
 
@@ -199,7 +199,7 @@
 - [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
-- [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

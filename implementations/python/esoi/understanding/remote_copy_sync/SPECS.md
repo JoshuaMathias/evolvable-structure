@@ -25,7 +25,7 @@
 **Workarounds:** Copying text between systems by hand, a copy that people are asked not to edit, and comments carried back by whoever remembers.
 
 **Solution ids:**
-- [remote-copy-sync](#remote-copy-sync) (Remote copy sync)
+- [remote-copy-sync](#remote-copy-sync) (Sync remote copies)
 
 **Ideal ids:**
 - [ideal-specs-edited-where-people-work](../specification_correction/SPECS.md#ideal-specs-edited-where-people-work) (Effortless correction)
@@ -39,11 +39,11 @@
 
 ### remote-copy-sync
 
-<!-- esoi-base: name=a81e8ead approach=e84c1824 purpose=77070e14 description=7af0495d out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=e7a51fbd inputs=0833e3b1 outputs=ea528d6a effects=587d489d usage_notes=d82c1b28 application_question=27b9764f problem_ids=73ea429b ideal_ids=af071723 metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e milestones_sentence=8044610a -->
+<!-- esoi-base: name=e2881532 approach=e84c1824 purpose=77070e14 description=7af0495d out_of_scope=b66993af measures_of_success=5fc50f5c milestones=53ee01ae knowledge=09438018 parameters=69d43f9f inputs=83f38b81 outputs=1832e4b3 effects=1d756bb9 usage_notes=d82c1b28 application_question=27b9764f problem_ids=73ea429b ideal_ids=af071723 metric_ids=1022579e interface_name=b96231a7 implementations=98f24463 selected=dc9996e6 authoritative_metric_id=1022579e milestones_sentence=8044610a -->
 
-> Chosen now: [Two-way sync through an adapter](#remote-copy-syncadapter_sync) (it is the one selected).
+> Chosen now: [Two-Way Sync through an Adapter](#remote-copy-syncadapter_sync) (it is the one selected).
 
-**Name:** Remote copy sync
+**Name:** Sync remote copies
 
 **Approach:** Keep a copy of an intent's specification in the system where people already work, and bring each correction made there to the source of truth, and each change at the source to the copy, with no text lost.
 
@@ -67,13 +67,13 @@
 - Two copies can be reconciled without loss only by comparing each with the state they last agreed on, so that state is remembered from one reconciliation to the next. *(theory; Balasubramaniam and Pierce, What is a File Synchronizer?, 1998)* <!-- k-remote-copy-sync-1 -->
 - Keeping what is particular to an outside system behind one narrow connection lets the same core serve any such system. *(perspective; Ports and adapters: Cockburn, Hexagonal Architecture, 2005)* <!-- k-remote-copy-sync-2 -->
 
-**Parameters:** Which side's text takes effect when both changed the same field, and whether removals carry across.
+**Parameters:** conflict_winner (Which side's text takes effect when both changed the same field), carry_removals (Whether removals carry across)
 
-**Inputs:** An intent's specification, and its copy in the other system.
+**Inputs:** specification (An intent's specification), remote_copy (Its copy in the other system)
 
-**Outputs:** Both brought into step, and a report of each conflict with both texts.
+**Outputs:** synced_copies (Both brought into step), conflict_report (A report of each conflict with both texts)
 
-**Effects:** Changes the specification at the source of truth and the copy in the other system.
+**Effects:** changes_both (Changes the specification at the source of truth and the copy in the other system)
 
 **Usage notes:** Use where people read or correct an intent in a system other than the one that keeps its specification.
 
@@ -87,17 +87,17 @@
 - [ideal-specs-edited-where-people-work](../specification_correction/SPECS.md#ideal-specs-edited-where-people-work) (Effortless correction)
 
 **Metric ids:**
-- [metric-remote-sync-fidelity](#metric-for-remote-copy-sync)
+- [metric-remote-sync-fidelity](#metric-for-sync-remote-copies)
 
 **Interface name:** RemoteCopySyncing
 
 **Implementations:**
-- [adapter_sync](#remote-copy-syncadapter_sync) (Two-way sync through an adapter)
-- [export_only](#remote-copy-syncexport_only) (One-way export)
+- [adapter_sync](#remote-copy-syncadapter_sync) (Two-Way Sync through an Adapter)
+- [export_only](#remote-copy-syncexport_only) (One-Way Export)
 
-**Selected:** [adapter_sync](#remote-copy-syncadapter_sync) (Two-way sync through an adapter)
+**Selected:** [adapter_sync](#remote-copy-syncadapter_sync) (Two-Way Sync through an Adapter)
 
-**Authoritative metric id:** [metric-remote-sync-fidelity](#metric-for-remote-copy-sync)
+**Authoritative metric id:** [metric-remote-sync-fidelity](#metric-for-sync-remote-copies)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -107,9 +107,9 @@
 
 ### remote-copy-sync:adapter_sync
 
-<!-- esoi-base: name=0f669a5b description=cdb6d767 advantages=cbf9a535 disadvantages=f093e7af artifacts=a90f687c solution_id=c1105401 uses_solution_ids=841740c4 -->
+<!-- esoi-base: name=ab4cd3e2 description=cdb6d767 advantages=cbf9a535 disadvantages=f093e7af artifacts=a90f687c solution_id=c1105401 uses_solution_ids=841740c4 -->
 
-**Name:** Two-way sync through an adapter
+**Name:** Two-Way Sync through an Adapter
 
 **Description:** Changes travel both ways between the specifications of one intent and a copy that people edit in another system. Each specification is paired with its copy through a kept map between the two systems' identifiers, which also translates the connections between specifications. Each field is merged against what both sides held at the last sync, by a merge that keeps what either side wrote, so changes to different fields both stay. When both sides changed the same field, one side's text takes effect (the other system's, unless stated otherwise) and the text that yields is kept in a report of conflicts. A specification added on either side is created on the other, and a removal is only reported unless it is asked for. Everything particular to the other system sits behind an adapter that whoever uses that system supplies.
 
@@ -124,10 +124,10 @@
 - [implementations/python/esoi/understanding/remote_copy_sync/remote_adapter.py::FolderAdapter](remote_adapter.py) | the worked example: an adapter whose copy is kept in files
 - [docs/reference/remote-sync.md](../../../../../docs/reference/remote-sync.md) | what an adapter must provide, and how one is named in the configuration
 
-**Solution id:** [remote-copy-sync](#remote-copy-sync) (Remote copy sync)
+**Solution id:** [remote-copy-sync](#remote-copy-sync) (Sync remote copies)
 
 **Uses solution ids:**
-- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
+- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
@@ -135,9 +135,9 @@
 
 ### remote-copy-sync:export_only
 
-<!-- esoi-base: name=d84104b4 description=1a07cbb5 advantages=cc69a520 disadvantages=38e21a4a solution_id=c1105401 baseline=d824a183 -->
+<!-- esoi-base: name=4dd14aad description=1a07cbb5 advantages=cc69a520 disadvantages=38e21a4a solution_id=c1105401 baseline=d824a183 -->
 
-**Name:** One-way export
+**Name:** One-Way Export
 
 **Description:** A copy of the specifications that can only be read is written to the other system at each change. People read and comment there, and a person applies what the comments say to the specifications.
 
@@ -145,7 +145,7 @@
 
 **Disadvantages:** A correction made in the other system reaches the specification only through a person's hand, so corrections are delayed or lost. The copy is out of date between exports.
 
-**Solution id:** [remote-copy-sync](#remote-copy-sync) (Remote copy sync)
+**Solution id:** [remote-copy-sync](#remote-copy-sync) (Sync remote copies)
 
 **Baseline:** 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
@@ -153,7 +153,7 @@
 
 ## Metrics
 
-### Metric for Remote copy sync
+### Metric for Sync remote copies
 
 <!-- esoi-base: purpose=da8dbe2d cascading_conditionals=7b2d0037 expiration=e25bd58f solution_ids=c1105401 measuring_solution_ids=f9af250c parameters=99a8d3c4 command=cd95b00f parent_metric_ids=f8b4b66b run_policy_ids=a8083038 cascading_conditionals_instruction=9adde805 cascading_conditionals_rating=44136fa3 cascading_conditionals_pass=01d8f1f9 cascading_conditionals_when=fbbe038c -->
 
@@ -165,7 +165,7 @@
 
 > **Measured by:**
 >
-> - **Scripted check** ([scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check)): Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+> - **Check promises with scripts** ([scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check)): Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
 
 **Purpose:** The share of situations in which every change reaches the other side whole and no text is lost, over all situations evaluated: a change on one side, changes to different fields on each side, the same field changed on both, a specification added or removed, and the pairing between a specification and its copy lost.
 
@@ -189,24 +189,24 @@
 **Expiration:** Results expire when how a specification is paired with its copy or how fields are merged changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [remote-copy-sync](#remote-copy-sync) (Remote copy sync)
+- [remote-copy-sync](#remote-copy-sync) (Sync remote copies)
 
 **Measuring solution ids:**
-- [scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check) (Scripted check)
+- [scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check) (Check promises with scripts)
 
 **Parameters:**
 
-- **Scripted check** ([scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check))
+- **Check promises with scripts** ([scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check))
   - **Question:** Which written promises must be checked by script?
   - **Answer:** Promises: every change reaches the other side whole and no text is lost, in each situation (a change on one side, changes to different fields on each side, the same field changed on both, a specification added or removed, the pairing between a specification and its copy lost). Scripts: python -m pytest implementations/python/tests/test_remote_sync.py -q, against a stand-in copy until a real system is paired. Ensures: Ensures a correction made in either copy of an intent's specification reaches the other whole, and that no text either side wrote is lost. Limits: Without a real system the copy is a stand-in, so the limits of a real system (how often it may be called, the types of its fields, removals it makes itself) are not seen. It sees that text arrives, not whether people then correct more where they work.
 
 **Command:** python -m pytest implementations/python/tests/test_remote_sync.py -q
 
 **Parent metric ids:**
-- [metric-spec-editability](../specification_correction/SPECS.md#metric-for-specification-correction)
+- [metric-spec-editability](../specification_correction/SPECS.md#metric-for-correct-specifications-in-place)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

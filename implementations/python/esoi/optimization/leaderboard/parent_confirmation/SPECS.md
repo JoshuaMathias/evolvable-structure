@@ -8,11 +8,11 @@
 
 ### parent-confirmation
 
-<!-- esoi-base: name=187d20b6 approach=2a952fa2 purpose=2ea953b9 description=96d6ec31 out_of_scope=0fa7ced2 measures_of_success=a61b4605 milestones=97161cc3 limitations=fd84d493 knowledge=0f1d8c7f parameters=07ef7136 inputs=4b394a6e outputs=2ebd3df1 application_question=e0157d48 problem_ids=9d6cdbbe ideal_ids=92916a86 metric_ids=d92db3c1 interface_name=b62dfae7 implementations=32560a65 selected=32560a65 authoritative_metric_id=d92db3c1 milestones_sentence=71a2776c -->
+<!-- esoi-base: name=b482598b approach=2a952fa2 purpose=2ea953b9 description=96d6ec31 out_of_scope=0fa7ced2 measures_of_success=a61b4605 milestones=97161cc3 limitations=fd84d493 knowledge=0f1d8c7f parameters=4e844b20 inputs=1f3cb895 outputs=d6d0939b application_question=e0157d48 problem_ids=9d6cdbbe ideal_ids=92916a86 metric_ids=d92db3c1 interface_name=b62dfae7 implementations=32560a65 selected=32560a65 authoritative_metric_id=d92db3c1 milestones_sentence=71a2776c -->
 
-> Chosen now: [A stage that requires the parent at the peer floor](#parent-confirmationpeer-floor) (it is the one selected).
+> Chosen now: [A Stage That Requires the Parent at the Peer Floor](#parent-confirmationpeer-floor) (it is the one selected).
 
-**Name:** Parent confirmation
+**Name:** Confirm against the parent metric
 
 **Approach:** Run the parent's metric with each leading implementation of the part in place, and confirm those not significantly below the best at the parent.
 
@@ -35,22 +35,11 @@
 **Knowledge:**
 - The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-parent-confirmation-1 -->
 
-**Parameters:**
-- Parent metric: The metric of the whole the part serves.
-- Setting: The parent setting that puts one implementation of the part in place.
-- Leaders: The implementations run at the parent, being those whose confidence interval on the part's own measure overlaps the interval of the best one.
-- Extra leaders: Whether to run all other implementations at the parent too, chosen when the part's own measure and the parent rank the leaders differently.
+**Parameters:** parent_metric (The metric of the whole the part serves), setting (The parent setting that puts one implementation of the part in place), leaders (The implementations run at the parent, being those whose confidence interval on the part's own measure overlaps the interval of the best one), extra_leaders (Whether to run all other implementations at the parent too, chosen when the part's own measure and the parent rank the leaders differently)
 
-**Inputs:**
-- Part results: Each implementation's results on the part's own measure.
-- Parent results: Each implementation's results at the parent, one set per setting.
+**Inputs:** part_results (Each implementation's results on the part's own measure), parent_results (Each implementation's results at the parent, one set per setting)
 
-**Outputs:**
-- Parent result: Each implementation's result on the parent's metric, used as its result for the part; missing, and never counted as a pass, when it has no parent result.
-- Parent passed share: The share of parent cases the implementation passed, from 0 to 1, higher is better.
-- Confirmed: Whether the implementation meets the peer floor, meaning it is not significantly below the best implementation at the parent (two-sided exact Fisher test).
-- Confirmed reason: Why the implementation misses the peer floor, given only when it does.
-- Rank agreement: 1 minus how often the part's own measure and the parent rank the leaders differently, from 0 to 1, higher is better; one value for the whole set of leaders.
+**Outputs:** parent_result (Each implementation's result on the parent's metric, used as its result for the part; missing, and never counted as a pass, when it has no parent result), parent_passed_share (The share of parent cases the implementation passed, from 0 to 1, higher is better), confirmed (Whether the implementation meets the peer floor, meaning it is not significantly below the best implementation at the parent (two-sided exact Fisher test)), confirmed_reason (Why the implementation misses the peer floor, given only when it does), rank_agreement (1 minus how often the part's own measure and the parent rank the leaders differently, from 0 to 1, higher is better; one value for the whole set of leaders)
 
 **Application question:** Which parent metric and which setting do you want to run each leading implementation of this part under?
 
@@ -63,16 +52,16 @@
 - [ideal-best-available-implementation](../../SPECS.md#ideal-best-available-implementation) (Realized improvement)
 
 **Metric ids:**
-- [metric-parent-confirmation](#metric-for-parent-confirmation)
+- [metric-parent-confirmation](#metric-for-confirm-against-the-parent-metric)
 
 **Interface name:** ParentConfirming
 
 **Implementations:**
-- [peer-floor](#parent-confirmationpeer-floor) (A stage that requires the parent at the peer floor)
+- [peer-floor](#parent-confirmationpeer-floor) (A Stage That Requires the Parent at the Peer Floor)
 
-**Selected:** [peer-floor](#parent-confirmationpeer-floor) (A stage that requires the parent at the peer floor)
+**Selected:** [peer-floor](#parent-confirmationpeer-floor) (A Stage That Requires the Parent at the Peer Floor)
 
-**Authoritative metric id:** [metric-parent-confirmation](#metric-for-parent-confirmation)
+**Authoritative metric id:** [metric-parent-confirmation](#metric-for-confirm-against-the-parent-metric)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -82,9 +71,9 @@
 
 ### parent-confirmation:peer-floor
 
-<!-- esoi-base: name=6dac24d2 description=54f293c4 advantages=952375ed disadvantages=2272fb40 artifacts=7ed050b2 solution_id=9b0c4cba -->
+<!-- esoi-base: name=7478ede9 description=54f293c4 advantages=952375ed disadvantages=2272fb40 artifacts=7ed050b2 solution_id=9b0c4cba -->
 
-**Name:** A stage that requires the parent at the peer floor
+**Name:** A Stage That Requires the Parent at the Peer Floor
 
 **Description:** Holds an arm to the best arm on the parent's metric: an arm meets the stage unless its pooled pass rate on the parent is lower than that of the best arm and a two-sided exact Fisher test calls the difference significant. A stage of the part's cascade names the parent's component with the key that puts the part's implementation in place, as `requires=<component>@<key>:peer`. The parent result is taken as the part's result for the leaders: the decision lists, for the winner, the leader and every contender, the parent row it took (its name and counts), and an arm with no parent-level row is named as missing, is never counted as a pass, and is not selectable once any arm has a parent run (while none has, the requirement is skipped but each leader's missing row is still named).
 
@@ -98,13 +87,13 @@
 - [implementations/python/esoi/optimization/leaderboard/parent_confirmation/peer_floor.py::below_peer](peer_floor.py)
 - [implementations/python/esoi/optimization/leaderboard/parent_confirmation/peer_floor.py::parent_results](peer_floor.py)
 
-**Solution id:** [parent-confirmation](#parent-confirmation) (Parent confirmation)
+**Solution id:** [parent-confirmation](#parent-confirmation) (Confirm against the parent metric)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Parent confirmation
+### Metric for Confirm against the parent metric
 
 <!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=9b0c4cba measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
@@ -116,7 +105,7 @@
 
 > **Measured by:**
 >
-> - **Measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Measure measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 **Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -127,13 +116,13 @@
   - **Instruction:** A rater who did not write the method rates it blind on the same scale.
 
 **Solution ids:**
-- [parent-confirmation](#parent-confirmation) (Parent confirmation)
+- [parent-confirmation](#parent-confirmation) (Confirm against the parent metric)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measurement quality)
+- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
 
 **Parent metric ids:**
-- [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-measure-rating)
+- [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-rate-a-measures-specification)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

@@ -8,38 +8,38 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Measured improvement<br/>(keep-metric-record)"]
-    s1["Cascading comparison<br/>(leaderboard)"]
-    s2["Real measurement<br/>(measurement-harness)"]
-    s3["Automatic promotion<br/>(promote-the-winner)"]
-    s4["Measurement policy<br/>(when-metrics-are-run)"]
-    s5["Parent confirmation<br/>(parent-confirmation)"]
-    s6["Known-worse implementations<br/>(discriminating-cases)"]
-    s7["Labelled-answer check<br/>(labelled-answer-check)"]
-    s8["Pairwise preference<br/>(pairwise-preference)"]
-    s9["Real-use replay<br/>(real-use-replay)"]
-    s10["Reference-set check<br/>(reference-set-check)"]
-    s11["Resource metering<br/>(resource-metering)"]
-    s12["Scripted check<br/>(scripted-check)"]
-    s13["Result freshness<br/>(know-what-a-result-measures)"]
-    s14["Public evidence<br/>(public-evidence)"]
-    s1 -->|"For each solution"| s0
-    s1 -->|"For each solution"| s2
-    s1 -->|"For each solution"| s3
-    s1 -->|"For each solution"| s14
-    s2 -->|"Result, Case outcomes, Passed share, Passed range, Balanced score, Held-out passed share, Kind shares, Repeat agreement, Gate failures"| s0
-    s2 -->|"Result, Case outcomes, Passed share, Passed range, Balanced score, Held-out passed share, Kind shares, Repeat agreement, Gate failures"| s3
-    s4 -->|"May proceed, Reason declined, Stale results, Worth renewing, Continue, Stop reason, Selection confidence"| s0
-    s4 -->|"May proceed, Reason declined, Stale results, Worth renewing, Continue, Stop reason, Selection confidence"| s2
-    s5 -->|"Parent result, Parent passed share, Confirmed, Confirmed reason, Rank agreement"| s1
-    s6 -->|"For each worse implementation, whether the metric rated it lower"| s2
-    s7 -->|"Case answers, Accepted share, Confusions"| s2
-    s8 -->|"Case preferences, Win share, Order agreement"| s2
-    s9 -->|"Verdicts, Tag agreement, Model agreement with a person"| s2
-    s10 -->|"Case verdicts, Passed share, Missed items, Forbidden items returned, Share of needed items returned, Share of returned items that were needed, Lists agreement"| s2
-    s11 -->|"Seconds, Model calls, Money, Time kept, Cost kept, Within bounds share, Cases over a bound, Unstable cases"| s2
-    s12 -->|"Script results, Passed share, Clause coverage, Unscripted clauses, Regressions, Disagreeing scripts"| s2
-    s13 -->|"For each result"| s0
-    s13 -->|"For each result"| s4
-    s14 -->|"Grade, Concerns, Settling measurement, Admitted results, Source weight"| s4
+    s0["Work toward the next milestone<br/>(keep-metric-record)"]
+    s1["Compare implementations by metric<br/>(leaderboard)"]
+    s2["Measure implementations on real cases<br/>(measurement-harness)"]
+    s3["Promote the best implementation<br/>(promote-the-winner)"]
+    s4["Run metrics when they can change a decision<br/>(when-metrics-are-run)"]
+    s5["Confirm against the parent metric<br/>(parent-confirmation)"]
+    s6["Test metrics with known-worse implementations<br/>(discriminating-cases)"]
+    s7["Check answers against labels<br/>(labelled-answer-check)"]
+    s8["Prefer outputs pairwise<br/>(pairwise-preference)"]
+    s9["Replay real use<br/>(real-use-replay)"]
+    s10["Check returned sets against references<br/>(reference-set-check)"]
+    s11["Meter case resources<br/>(resource-metering)"]
+    s12["Check promises with scripts<br/>(scripted-check)"]
+    s13["Check result freshness<br/>(know-what-a-result-measures)"]
+    s14["Grade public evidence<br/>(public-evidence)"]
+    s1 -->|"standings"| s0
+    s1 -->|"standings"| s2
+    s1 -->|"standings"| s3
+    s1 -->|"standings"| s14
+    s2 -->|"result, case_outcomes, passed_share, passed_range, balanced_score, held_out_passed_share, kind_shares, repeat_agreement, gate_failures"| s0
+    s2 -->|"result, case_outcomes, passed_share, passed_range, balanced_score, held_out_passed_share, kind_shares, repeat_agreement, gate_failures"| s3
+    s4 -->|"may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence"| s0
+    s4 -->|"may_proceed, reason_declined, stale_results, worth_renewing, continue, stop_reason, selection_confidence"| s2
+    s5 -->|"parent_result, parent_passed_share, confirmed, confirmed_reason, rank_agreement"| s1
+    s6 -->|"rated_lower"| s2
+    s7 -->|"case_answers, accepted_share, confusions"| s2
+    s8 -->|"case_preferences, win_share, order_agreement"| s2
+    s9 -->|"verdicts, tag_agreement, model_agreement_with_a_person"| s2
+    s10 -->|"case_verdicts, passed_share, missed_items, forbidden_items_returned, share_of_needed_items_returned, share_of_returned_items_that_were_needed, lists_agreement"| s2
+    s11 -->|"seconds, model_calls, money, time_kept, cost_kept, within_bounds_share, cases_over_a_bound, unstable_cases"| s2
+    s12 -->|"script_results, passed_share, clause_coverage, unscripted_clauses, regressions, disagreeing_scripts"| s2
+    s13 -->|"result_status, change_reason, irrelevant_changes"| s0
+    s13 -->|"result_status, change_reason, irrelevant_changes"| s4
+    s14 -->|"grade, concerns, settling_measurement, admitted_results, source_weight"| s4
 ```

@@ -8,7 +8,7 @@
 
 ### reuse-outputs
 
-<!-- esoi-base: name=ab568d79 approach=1de53851 purpose=8cf1c3f1 description=8993df6e out_of_scope=88a9b2ef measures_of_success=bf4a85c7 milestones=951f54b3 parameters=8be1cca1 inputs=8a83d448 outputs=01963146 effects=8f565d95 application_question=3e25fbdf problem_ids=f1570b5f ideal_ids=6170bc12 metric_ids=f8ce03b3 authoritative_metric_id=f8ce03b3 milestones_sentence=2d28ce06 -->
+<!-- esoi-base: name=ab568d79 approach=1de53851 purpose=8cf1c3f1 description=8993df6e out_of_scope=88a9b2ef measures_of_success=bf4a85c7 milestones=951f54b3 parameters=8be1cca1 inputs=8a83d448 outputs=01963146 effects=004df34d application_question=3e25fbdf problem_ids=f1570b5f ideal_ids=6170bc12 metric_ids=f8ce03b3 authoritative_metric_id=f8ce03b3 milestones_sentence=2d28ce06 -->
 
 > No implementation is selected yet.
 
@@ -43,7 +43,7 @@
 - reused (whether the output was kept or newly computed)
 - produced_by (the implementation version that produced it)
 
-**Effects:** When an implementation changes, its kept outputs are marked stale, and their registered dependents are told.
+**Effects:** marks_outputs_stale (When an implementation changes, its kept outputs are marked stale), dependents_told (Their registered dependents are told)
 
 **Application question:** May this solution's outputs be reused, and for how long?
 
@@ -75,8 +75,8 @@
 
 > **Measured by:**
 >
-> - **Scripted check** ([scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check)): Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
-> - **Resource metering** ([resource-metering](../../optimization/measurement_harness/resource_metering/SPECS.md#resource-metering)): Keep every case within the time and money a person will accept, so readers can trust a measurement's cost was checked.
+> - **Check promises with scripts** ([scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check)): Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+> - **Meter case resources** ([resource-metering](../../optimization/measurement_harness/resource_metering/SPECS.md#resource-metering)): Keep every case within the time and money a person will accept, so readers can trust a measurement's cost was checked.
 
 **Cascading conditionals:**
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -102,8 +102,8 @@
 - [reuse-outputs](#reuse-outputs) (Reuse unchanged outputs)
 
 **Measuring solution ids:**
-- [scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check) (Scripted check)
-- [resource-metering](../../optimization/measurement_harness/resource_metering/SPECS.md#resource-metering) (Resource metering)
+- [scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check) (Check promises with scripts)
+- [resource-metering](../../optimization/measurement_harness/resource_metering/SPECS.md#resource-metering) (Meter case resources)
 
 **Parent metric ids:**
 - [metric-contribution-reach](../../SPECS.md#metric-for-operate-esoi)

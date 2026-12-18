@@ -25,7 +25,7 @@
 **Workarounds:** The prompts of a template answered and left unjudged, checks of form, the intent owner reading everything, review by a colleague, and asking a reader to restate what they understood.
 
 **Solution ids:**
-- [specification-writing](#specification-writing) (Specification writing)
+- [specification-writing](#specification-writing) (Write specifications)
 
 **Ideal ids:**
 - [ideal-exact-specification](#ideal-exact-specification) (Exact specification)
@@ -54,7 +54,7 @@
 **Workarounds:** Repeating the correction, guides to style written after the fact, examples of approved work, and memory of what the intent owner prefers.
 
 **Solution ids:**
-- [specification-writing](#specification-writing) (Specification writing)
+- [specification-writing](#specification-writing) (Write specifications)
 
 **Ideal ids:**
 - [ideal-exact-specification](#ideal-exact-specification) (Exact specification)
@@ -83,7 +83,7 @@
 - [prob-owner-corrections-unlearned](#prob-owner-corrections-unlearned) (Corrections repeated)
 
 **Solution ids:**
-- [specification-writing](#specification-writing) (Specification writing)
+- [specification-writing](#specification-writing) (Write specifications)
 
 **Parent ideal ids:**
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
@@ -92,11 +92,11 @@
 
 ### specification-writing
 
-<!-- esoi-base: name=34db89e6 approach=d6baace2 purpose=84e06a5f description=8001a78d out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7dc79f13 knowledge=de58029e tags=ec591713 parameters=0eae91cd inputs=674d34f6 outputs=4202faeb effects=e07d3159 usage_notes=e58530ad application_question=d0245ac4 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=00dabe44 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 milestones_sentence=b058ca2b -->
+<!-- esoi-base: name=7ac888fa approach=d6baace2 purpose=84e06a5f description=8001a78d out_of_scope=e43343a7 measures_of_success=e5208bc5 milestones=7dc79f13 knowledge=de58029e tags=ec591713 parameters=109bbda2 inputs=f58ffe9c outputs=be10ef60 effects=47b5bb2e usage_notes=e58530ad application_question=d0245ac4 problem_ids=d693590e ideal_ids=8f7d156a metric_ids=d7e91467 interface_name=a9ca4842 implementations=00dabe44 selected=58276dcc parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=d7e91467 milestones_sentence=b058ca2b -->
 
-> Chosen now: [Rated writing taught by corrections](#specification-writingrate-and-rewrite) (it is the one selected).
+> Chosen now: [Rated Writing Taught by Corrections](#specification-writingrate-and-rewrite) (it is the one selected).
 
-**Name:** Specification writing
+**Name:** Write specifications
 
 **Approach:** Judge each specification against its intent owner's meaning for precision, efficiency and clarity, rewrite until all three hold, and bring the owner's earlier corrections to each new writing.
 
@@ -128,13 +128,13 @@
 
 **Tags:** [{"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Parameters:** The specification rated, the intent owner's own words where there are any, and who rates, and whether as writer, blind reviewer or intent owner.
+**Parameters:** rated_specification (The specification rated), owner_words (The intent owner's own words where there are any), rater (Who rates, and whether as writer, blind reviewer or intent owner)
 
-**Inputs:** One specification of any type, with the specifications it connects to
+**Inputs:** specification (One specification of any type, with the specifications it connects to)
 
-**Outputs:** For each specification rated, a level and a reason in each area, and whether it passes; for whoever writes next, what the intent owner's corrections teach
+**Outputs:** ratings (For each specification rated, a level and a reason in each area, and whether it passes), owner_lessons (For whoever writes next, what the intent owner's corrections teach)
 
-**Effects:** Each rating is recorded; a person's change over earlier text is retained as a correction.
+**Effects:** records_ratings (Each rating is recorded), retains_corrections (A person's change over earlier text is retained as a correction)
 
 **Usage notes:** Rate when a specification is written or changed, and rewrite before building on one that does not pass.
 
@@ -148,15 +148,15 @@
 - [ideal-exact-specification](#ideal-exact-specification) (Exact specification)
 
 **Metric ids:**
-- [metric-specification-quality](#metric-for-specification-writing)
+- [metric-specification-quality](#metric-for-write-specifications)
 
 **Interface name:** SpecificationWriting
 
 **Implementations:**
-- [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rated writing taught by corrections)
-- [owner-reads-every-spec](#specification-writingowner-reads-every-spec) (Owner reads and teaches)
+- [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rated Writing Taught by Corrections)
+- [owner-reads-every-spec](#specification-writingowner-reads-every-spec) (Owner Reading and Teaching)
 
-**Selected:** [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rated writing taught by corrections)
+**Selected:** [rate-and-rewrite](#specification-writingrate-and-rewrite) (Rated Writing Taught by Corrections)
 
 **Parent problem ids:**
 - [prob-intent-lost-between-person-and-code](../../SPECS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -164,7 +164,7 @@
 **Parent ideal ids:**
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
 
-**Authoritative metric id:** [metric-specification-quality](#metric-for-specification-writing)
+**Authoritative metric id:** [metric-specification-quality](#metric-for-write-specifications)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -174,9 +174,9 @@
 
 ### specification-writing:rate-and-rewrite
 
-<!-- esoi-base: name=a18b237a description=8811a72b advantages=6e2feceb disadvantages=9c782693 artifacts=0542cbe2 solution_id=78c76024 uses_solution_ids=98d5dd60 -->
+<!-- esoi-base: name=84f58e2c description=8811a72b advantages=6e2feceb disadvantages=9c782693 artifacts=0542cbe2 solution_id=78c76024 uses_solution_ids=98d5dd60 -->
 
-**Name:** Rated writing taught by corrections
+**Name:** Rated Writing Taught by Corrections
 
 **Description:** One practice whose three parts run together: guidance, rating and retention. For the field at hand, the writer is shown its prompt, the intent owner's confirmed example, the nearest correction the owner made and the lesson drawn from it. The writer then rates what they wrote in the three areas, each reason quoting the words that hold it at its level, and rewrites until it passes. Each time a person changes a field that already held text, what it said before and after is retained, with nothing asked of them. The same pairs test raters: a rater that does not prefer the owner's text to what it replaced is miscalibrated.
 
@@ -192,21 +192,21 @@
 - [skill/evolvable-structure/principles/specification_lessons.md](../../../../../skill/evolvable-structure/principles/specification_lessons.md) | the lessons drawn from the owner's corrections
 - $ esoi specs corrections | lists the corrections retained, and with --calibrate checks raters against them
 
-**Solution id:** [specification-writing](#specification-writing) (Specification writing)
+**Solution id:** [specification-writing](#specification-writing) (Write specifications)
 
 **Uses solution ids:**
-- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
-- [readable-specs](../readable_specs/SPECS.md#readable-specs) (Readable specifications)
-- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
+- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
+- [readable-specs](../readable_specs/SPECS.md#readable-specs) (Display specifications readably)
+- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### specification-writing:owner-reads-every-spec
 
-<!-- esoi-base: name=50dab593 description=849577a6 advantages=d1030d52 disadvantages=11ac0d49 solution_id=78c76024 -->
+<!-- esoi-base: name=68637ffc description=849577a6 advantages=d1030d52 disadvantages=11ac0d49 solution_id=78c76024 -->
 
-**Name:** Owner reads and teaches
+**Name:** Owner Reading and Teaching
 
 **Description:** The intent owner reads each specification against what they mean, corrects it until precision, efficiency and clarity hold, and tells its writer the reason for each correction, so the writer brings it to the next.
 
@@ -214,13 +214,13 @@
 
 **Disadvantages:** It spends the intent owner's attention on every specification, so it limits how much can be specified, most of all when AI writes more than a person can read. The owner also reads their own meaning into words that would not carry it to another reader, and a reason told to one writer does not reach the next.
 
-**Solution id:** [specification-writing](#specification-writing) (Specification writing)
+**Solution id:** [specification-writing](#specification-writing) (Write specifications)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Specification writing
+### Metric for Write specifications
 
 <!-- esoi-base: purpose=e439558d cascading_conditionals=6a1b5b28 expiration=a42bf60b solution_ids=78c76024 measuring_solution_ids=130eea87 cascading_conditionals_instruction=04487549 cascading_conditionals_rating=a4aeebff cascading_conditionals_pass=b7886a2f cascading_conditionals_when=0953d3a2 parameters=7f610865 -->
 
@@ -232,7 +232,7 @@
 
 > **Measured by:**
 >
-> - **Content representation** ([content-representation](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/SPECS.md#content-representation)): Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
+> - **Measure content representation** ([content-representation](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/SPECS.md#content-representation)): Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
 
 **Purpose [human]:** The weighted average of the three ratings (half precision, half efficiency and clarity).
 
@@ -256,14 +256,14 @@
 **Expiration [human]:** Per specification, when the language of its fields is changed.
 
 **Solution ids:**
-- [specification-writing](#specification-writing) (Specification writing)
+- [specification-writing](#specification-writing) (Write specifications)
 
 **Measuring solution ids:**
-- [content-representation](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/SPECS.md#content-representation) (Content representation)
+- [content-representation](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/SPECS.md#content-representation) (Measure content representation)
 
 **Parameters:**
 
-- **Content representation** ([content-representation](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/SPECS.md#content-representation))
+- **Measure content representation** ([content-representation](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/SPECS.md#content-representation))
   - **Question:** What content do you make, for whom, and what must it convey?
   - **Answer:** Medium: words, as the specification-quality application of the content-representation measure. Owner: the intent owner whose meaning each specification states. Audience: a reader holding only the specification's words. Areas: Precision, Efficiency and Clarity (the last two together are revising), each rated field by field by a rater who did not write the specification, the three combined into one rating whose weights, level steps and pass bar Weighing records. Was the solution Specification quality (measure-specification-quality), now only these parameters. Purpose: Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original. Approach: A specification is judged by what a reader holding only its words can recover of the owner's meaning, field by field. Precision asks whether the words state that meaning and nothing else. Revising asks whether every word earns its place and the field is understood at first read. Padding does not raise the result. Measures of success: Precision: the share of fields whose stated content matches the owner's meaning, as judged by a blind rater. Efficiency: the share of fields in which a blind rater finds every word carrying meaning. Clarity: the share of fields a blind rater understands at first read. Combined rating: the share of specifications that pass. Delegation: the share of rated fields on which a delegate given only the specification acts as the owner would. Limitations: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
 

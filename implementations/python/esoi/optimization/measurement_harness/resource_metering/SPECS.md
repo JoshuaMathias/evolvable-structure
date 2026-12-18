@@ -8,11 +8,11 @@
 
 ### resource-metering
 
-<!-- esoi-base: name=f246c4fc approach=0aa55794 purpose=52f24358 description=2d792e51 out_of_scope=c3e599d3 measures_of_success=36d2a6a1 milestones=d896ed8e limitations=7a0d6fa4 knowledge=53f61299 parameters=771a484c inputs=ff851c75 outputs=1f002c33 application_question=12e03fe0 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=093c6887 interface_name=3ff50978 implementations=4919bc37 selected=4919bc37 authoritative_metric_id=093c6887 -->
+<!-- esoi-base: name=c0b8726c approach=0aa55794 purpose=52f24358 description=2d792e51 out_of_scope=c3e599d3 measures_of_success=36d2a6a1 milestones=d896ed8e limitations=7a0d6fa4 knowledge=53f61299 parameters=8fbf4f93 inputs=07a9c556 outputs=8d46a2c1 application_question=12e03fe0 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=093c6887 interface_name=3ff50978 implementations=4919bc37 selected=4919bc37 authoritative_metric_id=093c6887 -->
 
-> Chosen now: [Call meter and run cost](#resource-meteringcall-meter-and-run-cost) (it is the one selected).
+> Chosen now: [Call Meter and Run Cost](#resource-meteringcall-meter-and-run-cost) (it is the one selected).
 
-**Name:** Resource metering
+**Name:** Meter case resources
 
 **Approach:** Fail any case whose seconds or money pass a bound the owner set in advance. Price money at fixed prices, so a result never depends on a price that moved.
 
@@ -37,24 +37,11 @@
 **Knowledge:**
 - The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-resource-metering-1 -->
 
-**Parameters:**
-- Time bound: The seconds per case beyond which a case fails, in seconds.
-- Cost bound: The dollars per case beyond which a case fails, in US dollars.
-- Prices: The fixed prices chosen before any run, in dollars per million input tokens and per million output tokens of each model, used to turn tokens into money.
+**Parameters:** time_bound (The seconds per case beyond which a case fails, in seconds), cost_bound (The dollars per case beyond which a case fails, in US dollars), prices (The fixed prices chosen before any run, in dollars per million input tokens and per million output tokens of each model, used to turn tokens into money)
 
-**Inputs:**
-- Cases: The cases to run, each run one or more times.
-- Provider report: The tokens in and out, the model used and any cost the provider reports, for each run.
+**Inputs:** cases (The cases to run, each run one or more times), provider_report (The tokens in and out, the model used and any cost the provider reports, for each run)
 
-**Outputs:**
-- Seconds: The seconds each case took, with the machine and its load recorded beside each time.
-- Model calls: The number of model calls each case made.
-- Money: What each case cost at the fixed prices, blank when a price is unknown, never zero.
-- Time kept: How much of the Time bound a case leaves unspent, from 0 to 1, higher is better, 0 at or over the bound.
-- Cost kept: How much of the Cost bound a case leaves unspent, from 0 to 1, higher is better, 0 at or over the bound.
-- Within bounds share: The share of cases within every bound, from 0 to 1, higher is better.
-- Cases over a bound: The ids of the cases that exceed a bound, as a list.
-- Unstable cases: The ids of the cases whose repeated runs fall on both sides of a bound, as a list.
+**Outputs:** seconds (The seconds each case took, with the machine and its load recorded beside each time), model_calls (The number of model calls each case made), money (What each case cost at the fixed prices, blank when a price is unknown, never zero), time_kept (How much of the Time bound a case leaves unspent, from 0 to 1, higher is better, 0 at or over the bound), cost_kept (How much of the Cost bound a case leaves unspent, from 0 to 1, higher is better, 0 at or over the bound), within_bounds_share (The share of cases within every bound, from 0 to 1, higher is better), cases_over_a_bound (The ids of the cases that exceed a bound, as a list), unstable_cases (The ids of the cases whose repeated runs fall on both sides of a bound, as a list)
 
 **Application question:** What is the most seconds and the most dollars one case may cost, and how many runs and which prices should settle it?
 
@@ -67,16 +54,16 @@
 - [ideal-faithful-measurement](../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
 
 **Metric ids:**
-- [metric-resource-metering](#metric-for-resource-metering)
+- [metric-resource-metering](#metric-for-meter-case-resources)
 
 **Interface name:** ResourceMetering
 
 **Implementations:**
-- [call-meter-and-run-cost](#resource-meteringcall-meter-and-run-cost) (Call meter and run cost)
+- [call-meter-and-run-cost](#resource-meteringcall-meter-and-run-cost) (Call Meter and Run Cost)
 
-**Selected:** [call-meter-and-run-cost](#resource-meteringcall-meter-and-run-cost) (Call meter and run cost)
+**Selected:** [call-meter-and-run-cost](#resource-meteringcall-meter-and-run-cost) (Call Meter and Run Cost)
 
-**Authoritative metric id:** [metric-resource-metering](#metric-for-resource-metering)
+**Authoritative metric id:** [metric-resource-metering](#metric-for-meter-case-resources)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -86,9 +73,9 @@
 
 ### resource-metering:call-meter-and-run-cost
 
-<!-- esoi-base: name=62669b08 description=04f14dfa advantages=c963ab43 disadvantages=8c6b1440 artifacts=67fe069b solution_id=525be86f -->
+<!-- esoi-base: name=1248d39f description=04f14dfa advantages=c963ab43 disadvantages=8c6b1440 artifacts=67fe069b solution_id=525be86f -->
 
-**Name:** Call meter and run cost
+**Name:** Call Meter and Run Cost
 
 **Description:** CallMeter counts the model calls, tokens and source reads of a run and replays calls from a cassette (recorded model answers replayed, so a run makes no paid call); run_cost gives the dollar cost to record, from what the provider reported or else tokens times the configured price, and never a zero that reads as free when the cost is unknown.
 
@@ -101,13 +88,13 @@
 - [implementations/python/esoi/optimization/measurement_harness/resource_metering/call_meter.py::CallMeter](call_meter.py)
 - [implementations/python/esoi/optimization/measurement_harness/resource_metering/run_cost.py::run_cost](run_cost.py)
 
-**Solution id:** [resource-metering](#resource-metering) (Resource metering)
+**Solution id:** [resource-metering](#resource-metering) (Meter case resources)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Resource metering
+### Metric for Meter case resources
 
 <!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=525be86f measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
@@ -119,7 +106,7 @@
 
 > **Measured by:**
 >
-> - **Measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Measure measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 **Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -130,13 +117,13 @@
   - **Instruction:** A rater who did not write the method rates it blind on the same scale.
 
 **Solution ids:**
-- [resource-metering](#resource-metering) (Resource metering)
+- [resource-metering](#resource-metering) (Meter case resources)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measurement quality)
+- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
 
 **Parent metric ids:**
-- [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-measure-rating)
+- [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-rate-a-measures-specification)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

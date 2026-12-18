@@ -25,7 +25,7 @@
 **Workarounds:** Teaching in person, articles and talks, worked examples, and imitating an earlier application.
 
 **Solution ids:**
-- [the-standard](#the-standard) (Framework guidance)
+- [the-standard](#the-standard) (Convey framework guidance)
 - [apply-philosophy](../apply_philosophy/SPECS.md#apply-philosophy) (Apply philosophy)
 - [interpret-philosophy](../interpret_philosophy/SPECS.md#interpret-philosophy) (Interpret philosophy)
 - [instruct-as-author](../instruct_as_author/SPECS.md#instruct-as-author) (Instruct as the author)
@@ -42,11 +42,11 @@
 
 ### the-standard
 
-<!-- esoi-base: name=0e706d88 approach=77bf960c purpose=25b10d76 description=9a99cd99 out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=3a15878d inputs=7d209e24 outputs=375f51ab effects=4c5804bb usage_notes=e5bad964 application_question=6cb80fac problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=d3a7055f -->
+<!-- esoi-base: name=66e88335 approach=77bf960c purpose=25b10d76 description=9a99cd99 out_of_scope=02e0fcb1 measures_of_success=46ad6373 milestones=ddb546ba knowledge=5cc02610 tags=ec591713 parameters=e89fb3a3 inputs=4e9a6e9b outputs=88e7eeb2 effects=3c30abc3 usage_notes=e5bad964 application_question=6cb80fac problem_ids=1749fd6d ideal_ids=a351a697 metric_ids=531bb23e interface_name=07c8ba83 implementations=b5d7a2d4 selected=a6d135ff authoritative_metric_id=51b8749b ideal_ids_limitations=1a602929 metric_ids_limitations=32c0c11a milestones_sentence=d3a7055f -->
 
-> Chosen now: [Documentation by reader need](#the-standarddocumentation-folder) (it is the one selected).
+> Chosen now: [Documentation by Reader Need](#the-standarddocumentation-folder) (it is the one selected).
 
-**Name:** Framework guidance
+**Name:** Convey framework guidance
 
 **Approach:** Convey ESOI as its author states it in a form a newcomer can act on alone, and improve that form wherever a newcomer had to ask.
 
@@ -74,13 +74,13 @@
 
 **Tags:** [{"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Parameters:** The intent a newcomer would apply ESOI to, and whether the newcomer is a person or an AI.
+**Parameters:** intent (The intent a newcomer would apply ESOI to), newcomer_kind (Whether the newcomer is a person or an AI)
 
-**Inputs:** The author's words on ESOI, and a newcomer with an intent
+**Inputs:** author_words (The author's words on ESOI), newcomer (A newcomer with an intent)
 
-**Outputs:** The steps and explanations the newcomer reads to apply ESOI to their intent alone.
+**Outputs:** steps_and_explanations (The steps and explanations the newcomer reads to apply ESOI to their intent alone)
 
-**Effects:** The guidance itself changes wherever a newcomer had to ask.
+**Effects:** guidance_changes (The guidance itself changes wherever a newcomer had to ask)
 
 **Usage notes:** Use when beginning to apply ESOI, and return whenever a step is unclear. A question the guidance did not answer is worth reporting, since it improves the guidance.
 
@@ -95,21 +95,21 @@
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
 
 **Metric ids:**
-- [metric-docs-and-templates](#metric-for-framework-guidance)
+- [metric-docs-and-templates](#metric-for-convey-framework-guidance)
 - [metric-adoption-effort](../../SPECS.md#metric-for-apply-the-framework)
   - **Limitations:** It measures the whole path of establishing ESOI as the root structure of an intent, of which guidance is one part, so it can't compare forms of guidance alone.
 
 **Interface name:** TheStandard
 
 **Implementations:**
-- [standard-document](#the-standardstandard-document) (Single reference document)
-- [worked-example-repository](#the-standardworked-example-repository) (Worked example alone)
-- [documentation-folder](#the-standarddocumentation-folder) (Documentation by reader need)
-- [guided-questionnaire](#the-standardguided-questionnaire) (Guided questions)
+- [standard-document](#the-standardstandard-document) (Single Reference Document)
+- [worked-example-repository](#the-standardworked-example-repository) (Worked Example Alone)
+- [documentation-folder](#the-standarddocumentation-folder) (Documentation by Reader Need)
+- [guided-questionnaire](#the-standardguided-questionnaire) (Guided Questions)
 
-**Selected:** [documentation-folder](#the-standarddocumentation-folder) (Documentation by reader need)
+**Selected:** [documentation-folder](#the-standarddocumentation-folder) (Documentation by Reader Need)
 
-**Authoritative metric id:** [metric-docs-and-templates](#metric-for-framework-guidance)
+**Authoritative metric id:** [metric-docs-and-templates](#metric-for-convey-framework-guidance)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -119,9 +119,9 @@
 
 ### the-standard:standard-document
 
-<!-- esoi-base: name=58573e48 description=78f6504e advantages=39a69c7b disadvantages=e4c09f79 artifacts=cb4395ea solution_id=bab5b2e1 -->
+<!-- esoi-base: name=e5974cb4 description=78f6504e advantages=39a69c7b disadvantages=e4c09f79 artifacts=cb4395ea solution_id=bab5b2e1 -->
 
-**Name:** Single reference document
+**Name:** Single Reference Document
 
 **Description:** Guidance is one document that holds everything a newcomer needs: each definition, each principle and the specification template of each type of specification, generated from the author's words whenever they change, and read from start to end before beginning.
 
@@ -133,15 +133,15 @@
 - [implementations/python/esoi/standards/the_standard/interface.py::StandardDocument](interface.py)
 - [docs/reference/templates/repository-standard.md](../../../../../docs/reference/templates/repository-standard.md) | the document
 
-**Solution id:** [the-standard](#the-standard) (Framework guidance)
+**Solution id:** [the-standard](#the-standard) (Convey framework guidance)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
 
 ### the-standard:documentation-folder
 
-<!-- esoi-base: name=fae8f171 description=8aa3263f advantages=a314e4ea disadvantages=7bf23774 artifacts=3d002f05 solution_id=bab5b2e1 uses_solution_ids=d217bfd3 -->
+<!-- esoi-base: name=c65e0bc5 description=8aa3263f advantages=a314e4ea disadvantages=7bf23774 artifacts=3d002f05 solution_id=bab5b2e1 uses_solution_ids=d217bfd3 -->
 
-**Name:** Documentation by reader need
+**Name:** Documentation by Reader Need
 
 **Description:** Guidance is many short pages of four kinds, by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up. The reference holds the definitions, the principles and the specification template of each type of specification, generated from the author's words whenever they change. A newcomer begins from a small worked example written into their own project, and the how-to guides follow the author's steps.
 
@@ -157,20 +157,20 @@
 - $ esoi docs check | verifies that every page sits in its kind and every link resolves
 - $ esoi docs wiki | writes the pages for reading outside the repository
 
-**Solution id:** [the-standard](#the-standard) (Framework guidance)
+**Solution id:** [the-standard](#the-standard) (Convey framework guidance)
 
 **Uses solution ids:**
-- [the-steps](../../ui/the_steps/SPECS.md#the-steps) (Application steps)
-- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
+- [the-steps](../../ui/the_steps/SPECS.md#the-steps) (Follow application steps)
+- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
 - [instruct-as-author](../instruct_as_author/SPECS.md#instruct-as-author) (Instruct as the author)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ### the-standard:guided-questionnaire
 
-<!-- esoi-base: name=1d012d35 description=413d1e17 advantages=d4be4bb7 disadvantages=3b8ba45d solution_id=bab5b2e1 -->
+<!-- esoi-base: name=a83f54f6 description=413d1e17 advantages=d4be4bb7 disadvantages=3b8ba45d solution_id=bab5b2e1 -->
 
-**Name:** Guided questions
+**Name:** Guided Questions
 
 **Description:** Guidance is given as questions: the prompt of each field of the specification templates is asked of a newcomer one at a time, in order, and the specifications are written from the answers.
 
@@ -178,7 +178,7 @@
 
 **Disadvantages:** Answers are given without the understanding that comes from reading why each field exists, so they risk being shallow. It needs something to ask the questions, a tool or an AI, before anything else is in place.
 
-**Solution id:** [the-standard](#the-standard) (Framework guidance)
+**Solution id:** [the-standard](#the-standard) (Convey framework guidance)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids, Baseline.
 
@@ -186,9 +186,9 @@
 
 ### the-standard:worked-example-repository
 
-<!-- esoi-base: name=fa3677e6 description=149fa3d3 advantages=b18ad36d disadvantages=bc6e5c42 solution_id=bab5b2e1 baseline=d824a183 -->
+<!-- esoi-base: name=31320043 description=149fa3d3 advantages=b18ad36d disadvantages=bc6e5c42 solution_id=bab5b2e1 baseline=d824a183 -->
 
-**Name:** Worked example alone
+**Name:** Worked Example Alone
 
 **Description:** Guidance is a small, complete application of ESOI to a simple intent, read and copied in place of explanation: every type of specification filled in, connected and measured.
 
@@ -196,7 +196,7 @@
 
 **Disadvantages:** Readers copy the example's particulars along with its form, and one example teaches little about intents unlike it. It has to be kept true as the framework changes.
 
-**Solution id:** [the-standard](#the-standard) (Framework guidance)
+**Solution id:** [the-standard](#the-standard) (Convey framework guidance)
 
 **Baseline:** 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
@@ -204,7 +204,7 @@
 
 ## Metrics
 
-### Metric for Framework guidance
+### Metric for Convey framework guidance
 
 <!-- esoi-base: purpose=ed7c5169 cascading_conditionals=4071ebc4 expiration=64123734 solution_ids=bab5b2e1 measuring_solution_ids=41a3f478 command=140bedbf parent_metric_ids=954550da cascading_conditionals_instruction=79495ede cascading_conditionals_rating=c51d56e7 cascading_conditionals_pass=0f9182f2 cascading_conditionals_when=20c7fe64 parameters=8f589978 -->
 
@@ -216,7 +216,7 @@
 
 > **Measured by:**
 >
-> - **Intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+> - **Measure intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 **Purpose:** The average rating of how closely each newcomer's application of ESOI matches how its author would apply it, divided by the normalized attention the newcomer spent, over all newcomers evaluated; a question a newcomer had to ask counts as attention.
 
@@ -245,10 +245,10 @@
 **Expiration:** Results expire when the guidance changes what a newcomer reads to begin; a tier's result otherwise stands.
 
 **Solution ids:**
-- [the-standard](#the-standard) (Framework guidance)
+- [the-standard](#the-standard) (Convey framework guidance)
 
 **Measuring solution ids:**
-- [measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Intent fidelity)
+- [measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Measure intent fidelity)
 
 **Command:** none
 
@@ -257,7 +257,7 @@
 
 **Parameters:**
 
-- **Intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity))
+- **Measure intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity))
   - **Question:** Which decisions do delegates make, and what does the owner count as the same decision?
   - **Answer:** Owner: the author of ESOI. Specification: the guidance alone, which is what a newcomer reads to begin. Decisions: each newcomer's application of ESOI to an intent, rated by the author on how closely it matches how the author would apply it, divided by the attention spent, each question asked counting as attention. Baseline: newcomers given the best available baseline guidance. Was the solution Guidance sufficiency (measure-docs-and-templates), now only these parameters. Purpose: Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible. Approach: Have a newcomer apply the standard from its guidance alone, rate how closely the application matches how its author would apply it, and divide the rating by the attention spent, counting each question asked as attention. Measures of success: The average rating divided by attention over newcomers, above that of newcomers given the best available baseline guidance, and a second rater giving the same rating on a sample of applications. Limitations: A simulated newcomer misreads and asks differently from a person. Each rating is the judgement of ESOI's author or of a delegate, so the metric inherits what they notice. Whether an application goes on to benefit its intent is not seen.
 

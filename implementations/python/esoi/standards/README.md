@@ -4,7 +4,9 @@
 
 Breadcrumb: [Top](../../../../esoi/README.md) > ESOI Standards
 
-This sub-intent is an implementation of the solution `design-framework` of its parent intent [`esoi`](../../../../esoi/README.md). Opportunities: The author's philosophy and assumptions, held in the author's own words, could be interpreted into a framework that any AI applies to decisions the author never wrote about, and could be examined, compared with other philosophies and revised as the author's thinking develops. Each judgement derived from them could be traced to the assumption it rests on, and changed where that assumption changes.
+This sub-intent is an implementation of the solution `design-framework` of its parent intent [`esoi`](../../../../esoi/README.md).
+
+Opportunities: The author's philosophy and assumptions, held in the author's own words, could be interpreted into a framework that any AI applies to decisions the author never wrote about, and could be examined, compared with other philosophies and revised as the author's thinking develops. Each judgement derived from them could be traced to the assumption it rests on, and changed where that assumption changes.
 
 ## How the solutions fit together
 
@@ -17,8 +19,19 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 ```mermaid
 flowchart LR
     s0["Instruct as the author<br/>(instruct-as-author)"]
-    s1["Framework guidance<br/>(the-standard)"]
-    s0 -->|"instruction (SKILL.md)"| s1
+    s1["Convey framework guidance<br/>(the-standard)"]
+    s0 -->|"instruction"| s1
+```
+
+## Code view
+
+Each solution as a function call: inputs by position, parameters by name, outputs on the left.
+
+```python
+judgement, assumptions_applied = apply_philosophy(decision, solution, framework=framework)
+instruction = instruct_as_author(author_words, reader=reader)
+interpretive_framework = interpret_philosophy(philosophy, assumptions, holder=holder)
+steps_and_explanations = the_standard(author_words, newcomer, intent=intent, newcomer_kind=newcomer_kind)
 ```
 
 ## Problems and ideals
@@ -39,12 +52,18 @@ flowchart LR
 
 **Out of scope:** Decisions the intent owner has already made.
 
+- **Problems:**
+  - **[Intent lost in translation](../SPECS.md#prob-intent-lost-between-person-and-code):** An intention loses useful context each time it is translated: from consciousness into words, from words into the understanding of those who carry it out, and from their understanding into what is built.
+  - **[Framework bound to its author](the_standard/SPECS.md#prob-others-cannot-adopt):** ESOI is applied as its author intends only by those the author has taught, because what is written about it does not suffice alone.
+- **Ideals:**
+  - **[Understood intent](../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
+- **Used by:** [Design the framework](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric:** **[Intent fidelity](apply_philosophy/SPECS.md#metric-for-apply-philosophy):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+- **Metric:** **[Measure intent fidelity](apply_philosophy/SPECS.md#metric-for-apply-philosophy):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
-    - **[Intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+    - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 ### [Instruct as the author](instruct_as_author/README.md) (`instruct-as-author`)
 
@@ -54,12 +73,18 @@ flowchart LR
 
 **Application question:** What has the author said that everyone applying the framework should follow?
 
+- **Problems:**
+  - **[Intent lost in translation](../SPECS.md#prob-intent-lost-between-person-and-code):** An intention loses useful context each time it is translated: from consciousness into words, from words into the understanding of those who carry it out, and from their understanding into what is built.
+  - **[Framework bound to its author](the_standard/SPECS.md#prob-others-cannot-adopt):** ESOI is applied as its author intends only by those the author has taught, because what is written about it does not suffice alone.
+- **Ideals:**
+  - **[Understood intent](../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
+- **Used by:** [Convey framework guidance](the_standard/README.md), [Design the framework](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[The Author's SKILL.md](instruct_as_author/SPECS.md#instruct-as-authorauthors-skill-file):** One file, SKILL.md of the author's skill folder, written by the author alone and superseding every AI-written instruction. Every other instruction file (principle files, guides, the public copy in this library, copies in projects) is written or improved by AI from it, and AI proposes changes to SKILL.md as exact wording for the author to accept.
-- **Metric:** **[Intent fidelity](instruct_as_author/SPECS.md#metric-for-instruct-as-the-author):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+- **Metric:** **[Measure intent fidelity](instruct_as_author/SPECS.md#metric-for-instruct-as-the-author):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
-    - **[Intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+    - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 ### [Interpret philosophy](interpret_philosophy/README.md) (`interpret-philosophy`)
 
@@ -71,14 +96,20 @@ flowchart LR
 
 **Out of scope:** Choosing which philosophy to hold.
 
+- **Problems:**
+  - **[Intent lost in translation](../SPECS.md#prob-intent-lost-between-person-and-code):** An intention loses useful context each time it is translated: from consciousness into words, from words into the understanding of those who carry it out, and from their understanding into what is built.
+  - **[Framework bound to its author](the_standard/SPECS.md#prob-others-cannot-adopt):** ESOI is applied as its author intends only by those the author has taught, because what is written about it does not suffice alone.
+- **Ideals:**
+  - **[Understood intent](../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
+- **Used by:** [Design the framework](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
-- **Metric:** **[Intent fidelity](interpret_philosophy/SPECS.md#metric-for-interpret-philosophy):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+- **Metric:** **[Measure intent fidelity](interpret_philosophy/SPECS.md#metric-for-interpret-philosophy):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
-    - **[Intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+    - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
-### [Framework guidance](the_standard/README.md) (`the-standard`)
+### [Convey framework guidance](the_standard/README.md) (`the-standard`)
 
 **Purpose:** Enable anyone to apply ESOI without its author.
 
@@ -88,16 +119,23 @@ flowchart LR
 
 **Out of scope:** What ESOI says; its author decides that, and this solution is how it is conveyed. It's also not verification that an application is correct, only the understanding needed to make one.
 
+- **Problems:**
+  - **[Framework bound to its author](the_standard/SPECS.md#prob-others-cannot-adopt):** ESOI is applied as its author intends only by those the author has taught, because what is written about it does not suffice alone.
+- **Ideals:**
+  - **[Rooted intention](../SPECS.md#ideal-adoptable-structure):** An intention is fulfilled through the structure beneath it. A foundation that is ready when an intention forms lets effort go to the intention itself, and where it is shared across intents it brings what was learned under the others.
+  - **[Understood intent](../SPECS.md#ideal-explicit-intent):** An intention is fulfilled only to the degree that it is understood by those who carry it out, and it is understood only where its specification is precise, efficient and clear together.
+- **Uses:** [Follow application steps](../ui/the_steps/README.md), [Distribute guidance](../structure/skill_distribution/README.md), [Instruct as the author](instruct_as_author/README.md)
+- **Used by:** [Design the framework](../README.md)
 - **Entry call:** `esoi.run("the-standard", '.')`
-- **Selected implementation:** **[Documentation by reader need](the_standard/SPECS.md#the-standarddocumentation-folder):** Guidance is many short pages of four kinds, by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up. The reference holds the definitions, the principles and the specification template of each type of specification, generated from the author's words whenever they change. A newcomer begins from a small worked example written into their own project, and the how-to guides follow the author's steps. **Uses:** [Application steps](../ui/the_steps/README.md), [Guidance distribution](../structure/skill_distribution/README.md), [Instruct as the author](instruct_as_author/README.md).
-- **Metric:** **[Application effort](../SPECS.md#metric-for-apply-the-framework):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+- **Selected implementation:** **[Documentation by Reader Need](the_standard/SPECS.md#the-standarddocumentation-folder):** Guidance is many short pages of four kinds, by what a reader needs at the moment: tutorials to learn by doing, how-to guides to complete a task, explanation to understand why, and reference to look up. The reference holds the definitions, the principles and the specification template of each type of specification, generated from the author's words whenever they change. A newcomer begins from a small worked example written into their own project, and the how-to guides follow the author's steps.
+- **Metric:** **[Measure application effort](../SPECS.md#metric-for-apply-the-framework):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
-- **Metric:** **[Intent fidelity](the_standard/SPECS.md#metric-for-framework-guidance):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+    - **[Measure application effort](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+- **Metric:** **[Measure intent fidelity](the_standard/SPECS.md#metric-for-convey-framework-guidance):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+    - **[Measure intent fidelity](../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
       - **Parameters:** Owner: the author of ESOI. Specification: the guidance alone, which is what a newcomer reads to begin. Decisions: each newcomer's application of ESOI to an intent, rated by the author on how closely it matches how the author would apply it, divided by the attention spent, each question asked counting as attention. Baseline: newcomers given the best available baseline guidance. Was the solution Guidance sufficiency (measure-docs-and-templates), now only these parameters. Purpose: Ensures a newcomer can apply ESOI as its author would from the guidance alone, with as little of their attention as possible. Approach: Have a newcomer apply the standard from its guidance alone, rate how closely the application matches how its author would apply it, and divide the rating by the attention spent, counting each question asked as attention. Measures of success: The average rating divided by attention over newcomers, above that of newcomers given the best available baseline guidance, and a second rater giving the same rating on a sample of applications. Limitations: A simulated newcomer misreads and asks differently from a person. Each rating is the judgement of ESOI's author or of a delegate, so the metric inherits what they notice. Whether an application goes on to benefit its intent is not seen.
 
 ## One level below
@@ -107,12 +145,10 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Apply philosophy](apply_philosophy/README.md)** (solution with implementations): Give every decision in the framework a judgement traced to its philosophy.
 - **[Instruct as the author](instruct_as_author/README.md)** (solution with implementations): Give everyone who applies the framework the author's own direction, which no other instruction overrides.
 - **[Interpret philosophy](interpret_philosophy/README.md)** (solution with implementations): Let anyone judge as a philosophy would, without its holder.
-- **[Framework guidance](the_standard/README.md)** (solution with implementations): Enable anyone to apply ESOI without its author.
+- **[Convey framework guidance](the_standard/README.md)** (solution with implementations): Enable anyone to apply ESOI without its author.
 
-## Where to go next
+## Specification files
 
-- Parent intent: [Evolvable Structure that Optimizes Intent (ESOI)](../../../../esoi/README.md)
-- Repository: [top README](../../../../README.md)
 - Specifications beside the code: [implementations/python/esoi/standards/apply_philosophy](apply_philosophy/README.md), [implementations/python/esoi/standards/instruct_as_author](instruct_as_author/README.md), [implementations/python/esoi/standards/interpret_philosophy](interpret_philosophy/README.md), [implementations/python/esoi/standards/the_standard](the_standard/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv)

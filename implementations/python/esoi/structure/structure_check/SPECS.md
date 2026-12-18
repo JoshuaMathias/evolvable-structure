@@ -25,7 +25,7 @@
 **Workarounds:** Writing the rules down, review by someone who knows them, and periodic audits.
 
 **Solution ids:**
-- [structure-check](#structure-check) (Structure check)
+- [structure-check](#structure-check) (Check the structure rules)
 
 **Ideal ids:**
 - [ideal-structural-integrity](#ideal-structural-integrity) (Structural integrity)
@@ -53,7 +53,7 @@
 - [prob-structure-rules-decay](#prob-structure-rules-decay) (Structure rules decay)
 
 **Solution ids:**
-- [structure-check](#structure-check) (Structure check)
+- [structure-check](#structure-check) (Check the structure rules)
 
 **Parent ideal ids:**
 - [ideal-lasting-progress](../../SPECS.md#ideal-lasting-progress) (Lasting progress)
@@ -62,11 +62,11 @@
 
 ### structure-check
 
-<!-- esoi-base: name=081a8322 approach=7605f7ce purpose=2cc91701 description=85200474 out_of_scope=67c41789 measures_of_success=cd64c24b milestones=86100164 knowledge=b483e02c tags=7f0bd032 parameters=2f924404 inputs=619985ba outputs=f7680a9f effects=5f077fb8 usage_notes=2e1423bb application_question=9fb14689 problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f milestones_sentence=12593aae -->
+<!-- esoi-base: name=020a5911 approach=7605f7ce purpose=2cc91701 description=85200474 out_of_scope=67c41789 measures_of_success=cd64c24b milestones=86100164 knowledge=b483e02c tags=7f0bd032 parameters=1c97d26a inputs=c5572986 outputs=3d0000b2 effects=9ee7bb4d usage_notes=2e1423bb application_question=9fb14689 problem_ids=7fe26150 ideal_ids=6f0d89f0 metric_ids=e6f92f59 interface_name=30f7f6a4 implementations=13dee203 selected=bf05a287 authoritative_metric_id=6954269e ideal_ids_limitations=cf3c41de metric_ids_limitations=34edbe1f milestones_sentence=12593aae -->
 
-> Chosen now: [Whole-intent rule runner](#structure-checkrule-script) (it is the one selected and it leads the metric, 76 of 76 cases).
+> Chosen now: [Whole-Intent Rule Runner](#structure-checkrule-script) (it is the one selected and it leads the metric, 76 of 76 cases).
 
-**Name:** Structure check
+**Name:** Check the structure rules
 
 **Approach:** Verify every rule of the structure on each change and report each departure with its place and next action, flagging any accepted exception that no longer applies.
 
@@ -97,13 +97,13 @@
 
 **Tags:** [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
-**Parameters:** Which rules apply, and the settings of each.
+**Parameters:** rules (Which rules apply), rule_settings (The settings of each)
 
-**Inputs:** An intent, whose specifications and built work are checked.
+**Inputs:** intent (An intent, whose specifications and built work are checked)
 
-**Outputs:** Each departure from a rule, with the rule, where it is and what would resolve it
+**Outputs:** departures (Each departure from a rule, with the rule, where it is and what would resolve it)
 
-**Effects:** Holds back a change that breaks a rule, where it is set to.
+**Effects:** holds_back_change (Holds back a change that breaks a rule, where it is set to)
 
 **Usage notes:** Verify on every change, before it is kept, and resolve or justify each departure where it is reported.
 
@@ -124,20 +124,20 @@
   - **Limitations:** Trust in measured evidence as a whole is outside the measurement, which observes only departures from the rules that guard it.
 
 **Metric ids:**
-- [metric-violation-detection](#metric-for-structure-check-violation-detection)
-- [metric-check-dependability](#metric-for-structure-check-check-dependability)
+- [metric-violation-detection](#metric-for-check-the-structure-rules-violation-detection)
+- [metric-check-dependability](#metric-for-check-the-structure-rules-check-dependability)
   - **Limitations:** It measures only the time verification takes from a change; what is found is measured by Departure detection.
 
 **Interface name:** StructureChecking
 
 **Implementations:**
-- [rule-script](#structure-checkrule-script) (Whole-intent rule runner)
-- [linter-plugins](#structure-checklinter-plugins) (Rules inside tools already in use)
-- [prose-rules](#structure-checkprose-rules) (Rules in prose)
+- [rule-script](#structure-checkrule-script) (Whole-Intent Rule Runner)
+- [linter-plugins](#structure-checklinter-plugins) (Rules inside Tools Already in Use)
+- [prose-rules](#structure-checkprose-rules) (Rules in Prose)
 
-**Selected:** [rule-script](#structure-checkrule-script) (Whole-intent rule runner)
+**Selected:** [rule-script](#structure-checkrule-script) (Whole-Intent Rule Runner)
 
-**Authoritative metric id:** [metric-violation-detection](#metric-for-structure-check-violation-detection)
+**Authoritative metric id:** [metric-violation-detection](#metric-for-check-the-structure-rules-violation-detection)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -147,9 +147,9 @@
 
 ### structure-check:rule-script
 
-<!-- esoi-base: name=6892a6d9 description=8f6406d4 advantages=c27dd4cc disadvantages=77b0dde9 artifacts=7647bc60 solution_id=a5ee610b uses_solution_ids=274747d9 -->
+<!-- esoi-base: name=04803cb6 description=8f6406d4 advantages=c27dd4cc disadvantages=77b0dde9 artifacts=7647bc60 solution_id=a5ee610b uses_solution_ids=274747d9 -->
 
-**Name:** Whole-intent rule runner
+**Name:** Whole-Intent Rule Runner
 
 **Description:** One runner applies every rule, each written as an independent numbered rule to a common interface, to the whole of an intent at once: its files, its specifications, its recorded results and its granted exceptions. Each finding is led by its rule and place and states the next action. Rules whose inputs have not changed since the last run are not run again, so the whole check stays quick enough to run on every change. An intent disables rules, sets their limits and adds rules of its own, and an exception that no longer applies is itself reported.
 
@@ -165,26 +165,26 @@
 - The how-to page run-the-check-in-ci | how to run it on every change
 - $ esoi run check_the_structure --impl live_checker | measures this implementation on its solution's metric
 
-**Solution id:** [structure-check](#structure-check) (Structure check)
+**Solution id:** [structure-check](#structure-check) (Check the structure rules)
 
 **Uses solution ids:**
-- [intent-registry](../intent_registry/SPECS.md#intent-registry) (Intent registry)
-- [ownership-map](../ownership_map/SPECS.md#ownership-map) (Purpose map)
-- [template-sync](../intent_registry/template_sync/SPECS.md#template-sync) (Template following)
-- [structure-quality](../structure_quality/SPECS.md#structure-quality) (Division quality)
-- [readable-specs](../../understanding/readable_specs/SPECS.md#readable-specs) (Readable specifications)
-- [specification-correction](../../understanding/specification_correction/SPECS.md#specification-correction) (Specification correction)
-- [review-tracker](../../understanding/review_tracker/SPECS.md#review-tracker) (Review tracker)
-- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-- [implementation-selection](../../runtime/implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
+- [intent-registry](../intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
+- [ownership-map](../ownership_map/SPECS.md#ownership-map) (Map parts to purposes)
+- [template-sync](../intent_registry/template_sync/SPECS.md#template-sync) (Follow the specification template)
+- [structure-quality](../structure_quality/SPECS.md#structure-quality) (Assess how a structure divides work)
+- [readable-specs](../../understanding/readable_specs/SPECS.md#readable-specs) (Display specifications readably)
+- [specification-correction](../../understanding/specification_correction/SPECS.md#specification-correction) (Correct specifications in place)
+- [review-tracker](../../understanding/review_tracker/SPECS.md#review-tracker) (Review intents with their results)
+- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [implementation-selection](../../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ### structure-check:linter-plugins
 
-<!-- esoi-base: name=c53974c7 description=71da8306 advantages=7deea122 disadvantages=f7208cb8 solution_id=a5ee610b -->
+<!-- esoi-base: name=d548e294 description=71da8306 advantages=7deea122 disadvantages=f7208cb8 solution_id=a5ee610b -->
 
-**Name:** Rules inside tools already in use
+**Name:** Rules inside Tools Already in Use
 
 **Description:** Each rule is written as a plugin of a checking tool that those who contribute already run, so departures appear where they already look: beside the line as it is written, and in the verification they already have.
 
@@ -192,7 +192,7 @@
 
 **Disadvantages:** Such tools read one file at a time, so a rule that compares a specification with what is built, or one part with another, cannot be expressed. Each tool reaches only the kind of file it was made for.
 
-**Solution id:** [structure-check](#structure-check) (Structure check)
+**Solution id:** [structure-check](#structure-check) (Check the structure rules)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids, Baseline.
 
@@ -200,9 +200,9 @@
 
 ### structure-check:prose-rules
 
-<!-- esoi-base: name=3d08c9f0 description=402199ef advantages=487eb7c4 disadvantages=cd218f54 solution_id=a5ee610b baseline=d824a183 -->
+<!-- esoi-base: name=77803275 description=402199ef advantages=487eb7c4 disadvantages=cd218f54 solution_id=a5ee610b baseline=d824a183 -->
 
-**Name:** Rules in prose
+**Name:** Rules in Prose
 
 **Description:** The rules are written in a document, and those who contribute are expected to read and follow them, and a reviewer who knows the rules verifies every one of them on each change, by reading.
 
@@ -210,7 +210,7 @@
 
 **Disadvantages:** A rule is followed only by whoever read and remembered it, which an AI that begins without memory has not. A departure is found only when a reviewer notices it, by which time it may have been copied.
 
-**Solution id:** [structure-check](#structure-check) (Structure check)
+**Solution id:** [structure-check](#structure-check) (Check the structure rules)
 
 **Baseline:** 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
@@ -218,7 +218,7 @@
 
 ## Metrics
 
-### Metric for Structure check (violation-detection)
+### Metric for Check the structure rules (violation-detection)
 
 <!-- esoi-base: purpose=801997a9 cascading_conditionals=d6a5905c expiration=79712f6d solution_ids=a5ee610b measuring_solution_ids=554efb0d parameters=a088100d command=eb9687c0 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=a1b96c15 cascading_conditionals_pass=af365341 cascading_conditionals_when=72c04b0a -->
 
@@ -230,7 +230,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of cases judged rightly, over all cases evaluated: a departure reported under the right rule and place, a sound structure passed unreported, an outdated exception reported, and verification finished within the time a change allows.
 
@@ -258,14 +258,14 @@
 **Expiration:** Results expire when a rule is added, removed or changed; a tier's result otherwise stands.
 
 **Solution ids:**
-- [structure-check](#structure-check) (Structure check)
+- [structure-check](#structure-check) (Check the structure rules)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: structures each holding one injected departure from a rule, sound structures, outdated exceptions, and a structure of hundreds of parts timed. Pass rule: a case passes when a departure is reported under the right rule and place, a sound structure is passed unreported, an outdated exception is reported, and verification finishes within the time a change allows. Ensures: Ensures a departure from a structure's rules is noticed when it is made, nothing sound is reported, and verification stays affordable on every change. Limits: At its first tiers it sees only the kinds of departure someone foresaw and injected, so how often real work departs in ways no rule names is not seen. It does not see whether a rule deserves to exist. Whether a report tells its reader what to do next is seen only when people are asked.
 
@@ -275,13 +275,13 @@
 - [metric-evolvability](../../SPECS.md#metric-for-ensure-structure)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations.
 
-### Metric for Structure check (check-dependability)
+### Metric for Check the structure rules (check-dependability)
 
 <!-- esoi-base: purpose=4ccfdaf3 cascading_conditionals=44430ddd expiration=79712f6d solution_ids=a5ee610b measuring_solution_ids=e79d7745 parameters=21d730d9 command=eb9687c0 parent_metric_ids=6954269e run_policy_ids=a8083038 cascading_conditionals_instruction=c9583565 cascading_conditionals_pass=eae26a54 cascading_conditionals_when=9e9e930a -->
 
@@ -293,8 +293,8 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-> - **Resource metering** ([resource-metering](../../optimization/measurement_harness/resource_metering/SPECS.md#resource-metering)): Keep every case within the time and money a person will accept, so readers can trust a measurement's cost was checked.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Meter case resources** ([resource-metering](../../optimization/measurement_harness/resource_metering/SPECS.md#resource-metering)): Keep every case within the time and money a person will accept, so readers can trust a measurement's cost was checked.
 
 **Purpose:** The time verification of a structure of hundreds of parts takes, the longer of a first run and a repeated one.
 
@@ -311,28 +311,28 @@
 **Expiration:** Results expire when a rule is added, removed or changed; a tier's result otherwise stands.
 
 **Solution ids:**
-- [structure-check](#structure-check) (Structure check)
+- [structure-check](#structure-check) (Check the structure rules)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [resource-metering](../../optimization/measurement_harness/resource_metering/SPECS.md#resource-metering) (Resource metering)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [resource-metering](../../optimization/measurement_harness/resource_metering/SPECS.md#resource-metering) (Meter case resources)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: a structure of hundreds of parts, verified on a first run and on a repeated one. Pass rule: the result is the longer of the two times, and the case fails when it exceeds the bound. Ensures: Ensures verifying a structure stays quick enough that it is run on every change. Limits: A sample structure is smaller and simpler than a real one, so verification can take longer in real work. It does not see how often verification is skipped.
-- **Resource metering** ([resource-metering](../../optimization/measurement_harness/resource_metering/SPECS.md#resource-metering))
+- **Meter case resources** ([resource-metering](../../optimization/measurement_harness/resource_metering/SPECS.md#resource-metering))
   - **Question:** What is the most seconds and the most dollars one case may cost, and how many runs and which prices should settle it?
   - **Answer:** The seconds verification takes on a structure of hundreds of parts, first run and repeat, with the bound set at the time beyond which people begin to skip verification on a change; model calls and money are not spent.
 
 **Command:** esoi run check_the_structure --impl live_checker
 
 **Parent metric ids:**
-- [metric-violation-detection](#metric-for-structure-check-violation-detection)
+- [metric-violation-detection](#metric-for-check-the-structure-rules-violation-detection)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

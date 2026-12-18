@@ -68,7 +68,7 @@
 
 > **Measured by:**
 >
-> - **Intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+> - **Measure intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 **Cascading conditionals:**
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -94,7 +94,7 @@
 - [apply-philosophy](#apply-philosophy) (Apply philosophy)
 
 **Measuring solution ids:**
-- [measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Intent fidelity)
+- [measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Measure intent fidelity)
 
 **Parent metric ids:**
 - [metric-adoption-effort](../../SPECS.md#metric-for-apply-the-framework)

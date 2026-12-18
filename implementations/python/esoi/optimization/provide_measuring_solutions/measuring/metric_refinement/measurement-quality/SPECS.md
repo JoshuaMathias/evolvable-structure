@@ -1,20 +1,20 @@
 # Specifications of measurement-quality
 
-**Measurement quality**
+**Measurement Quality**
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
 **Go to**: [Overview of this folder](README.md) · Parent intent: [Measuring Solutions](../../SPECS.md#measuring)
 
 **Sub-intents**:
-- [likelihood_calibration](likelihood_calibration/SPECS.md#likelihood_calibration) (Calibrated likelihood)
+- [likelihood_calibration](likelihood_calibration/SPECS.md#likelihood_calibration) (Calibrated Likelihood)
 
 ## Intent
 
 ### measurement-quality
 
-<!-- esoi-base: name=4f5ab429 vision_statement=885e25cf opportunities=f67bb484 owner=e6545957 background=db6c9c9c solution_coherence=8f7eca83 implements=a6517f66 description=505de1ed -->
+<!-- esoi-base: name=e5b784ed vision_statement=885e25cf opportunities=f67bb484 owner=e6545957 background=db6c9c9c solution_coherence=8f7eca83 implements=a6517f66 description=505de1ed -->
 
-**Name:** Measurement quality
+**Name:** Measurement Quality
 
 **Vision statement [human]:** All metrics reflect the likelihood that the solution measured fulfills its role to bring about the intent's ideals.
 
@@ -26,7 +26,7 @@
 
 **Solution coherence:** Measure rating holds every measure to the vision, and is the intent's authoritative metric; Measure rating makes its result a probability in the statistical sense, with its uncertainty, through the sub-intent Calibrated likelihood. Measure rating rates a measure on levels that Rating scales make a stated degree of that likelihood a rater can check. Rating scales check that two raters reach the same level through the Second reading; Measure rating also puts its own rating to the Second reading, to count how far that rating repeats. Rating scales let one measure serve every intent where a solution plays the same role by calling Metric application, each application saying what each level means for its own role and ideals. Content representation is the first measure built this way. Whether a measure splits is decided only when a role shows a different definition of best. Measurement philosophy decides how strongly each of a solution's measures counts and how certain each stage of its cascade must be, by taking the evidence standard that Epistemology decides from the owner's four values. Weighing takes the priorities that Measurement philosophy decides and turns them into the weights, level meanings and pass bars of metrics. Contextual knowledge stores each knowledge row together with the perspective and context in which it holds.
 
-**Implements:** [metric-refinement:metric-hierarchy](../SPECS.md#metric-refinementmetric-hierarchy) (Metrics as solutions in a hierarchy of their own)
+**Implements:** [metric-refinement:metric-hierarchy](../SPECS.md#metric-refinementmetric-hierarchy) (Metrics as Solutions in a Hierarchy of Their Own)
 
 **Description:** The root intent for metrics: each metric is a solution here, separate from the intent of the solution it serves, refined until its result reflects how likely that solution fulfills its role toward its intent's ideals, and reused through its parameters.
 
@@ -51,9 +51,9 @@
 **Workarounds:** Metric fit asks whether a metric covers its solution's purpose; owner representation compares a metric's order with the owner's.
 
 **Solution ids:**
-- [measure-rating](measure_rating/SPECS.md#measure-rating) (Measure rating)
-- [rating-scales](rating_scales/SPECS.md#rating-scales) (Rating scales)
-- [measurement-philosophy](measurement_philosophy/SPECS.md#measurement-philosophy) (Measurement philosophy)
+- [measure-rating](measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
+- [rating-scales](rating_scales/SPECS.md#rating-scales) (Define rating scales)
+- [measurement-philosophy](measurement_philosophy/SPECS.md#measurement-philosophy) (Set measure priorities from ideals)
 
 **Ideal ids:**
 - [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
@@ -80,8 +80,8 @@
 **Workarounds:** Specification quality exists for specifications; the Super Psychic Academy site, the content-quality skill (piece fit, 0 to 2 per check) and others wrote their own (2026-12-15).
 
 **Solution ids:**
-- [metric-application](metric_application/SPECS.md#metric-application) (Metric application)
-- [content-representation](content_representation/SPECS.md#content-representation) (Content representation)
+- [metric-application](metric_application/SPECS.md#metric-application) (Apply a measure across intents)
+- [content-representation](content_representation/SPECS.md#content-representation) (Measure content representation)
 
 **Ideal ids:**
 - [ideal-defined-once-applied-everywhere](#ideal-defined-once-applied-everywhere) (Defined once, applied everywhere)
@@ -109,9 +109,9 @@
 **Workarounds:** Each area of a scale describes every value in its own terms (rating_scale standard, 2026-12-12).
 
 **Solution ids:**
-- [metric-application](metric_application/SPECS.md#metric-application) (Metric application)
-- [rating-scales](rating_scales/SPECS.md#rating-scales) (Rating scales)
-- [weighing-metric-parts](../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
+- [metric-application](metric_application/SPECS.md#metric-application) (Apply a measure across intents)
+- [rating-scales](rating_scales/SPECS.md#rating-scales) (Define rating scales)
+- [weighing-metric-parts](../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weigh metric parts)
 
 **Ideal ids:**
 - [ideal-checkable-levels](#ideal-checkable-levels) (Checkable levels)
@@ -140,9 +140,9 @@
 **Workarounds:** Metric fit rates whole metrics, on four levels where measurement quality has five; scale form is checked in code.
 
 **Solution ids:**
-- [measure-rating](measure_rating/SPECS.md#measure-rating) (Measure rating)
-- [rating-scales](rating_scales/SPECS.md#rating-scales) (Rating scales)
-- [second-reading](second_reading/SPECS.md#second-reading) (Second reading)
+- [measure-rating](measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
+- [rating-scales](rating_scales/SPECS.md#rating-scales) (Define rating scales)
+- [second-reading](second_reading/SPECS.md#second-reading) (Compare second readings)
 
 **Ideal ids:**
 - [ideal-checkable-levels](#ideal-checkable-levels) (Checkable levels)
@@ -170,7 +170,7 @@
 **Workarounds:** The source field sometimes implies the context (a person's words, a study's population).
 
 **Solution ids:**
-- [contextual-knowledge](contextual_knowledge/SPECS.md#contextual-knowledge) (Contextual knowledge)
+- [contextual-knowledge](contextual_knowledge/SPECS.md#contextual-knowledge) (Hold knowledge in context)
 
 **Ideal ids:**
 - [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
@@ -197,8 +197,8 @@
 **Workarounds:** The research standard asks for public evidence before own runs; metrics ask for cases that mix the kinds that occur.
 
 **Solution ids:**
-- [measure-rating](measure_rating/SPECS.md#measure-rating) (Measure rating)
-- [epistemology](epistemology/SPECS.md#epistemology) (Epistemology)
+- [measure-rating](measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
+- [epistemology](epistemology/SPECS.md#epistemology) (Settle what counts as evidence)
 
 **Ideal ids:**
 - [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
@@ -225,9 +225,9 @@
 **Workarounds:** Alternative exploration in the optimization intent; blind raters; principle 7.
 
 **Solution ids:**
-- [measure-rating](measure_rating/SPECS.md#measure-rating) (Measure rating)
-- [contextual-knowledge](contextual_knowledge/SPECS.md#contextual-knowledge) (Contextual knowledge)
-- [epistemology](epistemology/SPECS.md#epistemology) (Epistemology)
+- [measure-rating](measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
+- [contextual-knowledge](contextual_knowledge/SPECS.md#contextual-knowledge) (Hold knowledge in context)
+- [epistemology](epistemology/SPECS.md#epistemology) (Settle what counts as evidence)
 
 **Ideal ids:**
 - [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
@@ -256,7 +256,7 @@
 **Workarounds:** Each measure states its own number of cases and level of confidence; one common level of confidence for every decision; a principles page saying where each of the owner's values applies.
 
 **Solution ids:**
-- [epistemology](epistemology/SPECS.md#epistemology) (Epistemology)
+- [epistemology](epistemology/SPECS.md#epistemology) (Settle what counts as evidence)
 
 **Ideal ids:**
 - [ideal-whole-evidence](#ideal-whole-evidence) (Whole evidence in context)
@@ -285,8 +285,8 @@
 **Workarounds:** The owner states weights once for each metric; equal weights; one fixed pass threshold for every check.
 
 **Solution ids:**
-- [measurement-philosophy](measurement_philosophy/SPECS.md#measurement-philosophy) (Measurement philosophy)
-- [weighing-metric-parts](../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
+- [measurement-philosophy](measurement_philosophy/SPECS.md#measurement-philosophy) (Set measure priorities from ideals)
+- [weighing-metric-parts](../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weigh metric parts)
 
 **Ideal ids:**
 - [ideal-role-reflected](#ideal-role-reflected) (Role reflected)
@@ -318,14 +318,14 @@
 - [prob-priorities-invented-per-metric](#prob-priorities-invented-per-metric) (Measure priorities invented)
 
 **Solution ids:**
-- [measure-rating](measure_rating/SPECS.md#measure-rating) (Measure rating)
-- [rating-scales](rating_scales/SPECS.md#rating-scales) (Rating scales)
-- [metric-application](metric_application/SPECS.md#metric-application) (Metric application)
-- [content-representation](content_representation/SPECS.md#content-representation) (Content representation)
-- [likelihood-calibration](likelihood_calibration/SPECS.md#likelihood-calibration) (Likelihood calibration)
-- [outcome-observation](likelihood_calibration/SPECS.md#outcome-observation) (Outcome observation)
-- [measurement-philosophy](measurement_philosophy/SPECS.md#measurement-philosophy) (Measurement philosophy)
-- [weighing-metric-parts](../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
+- [measure-rating](measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
+- [rating-scales](rating_scales/SPECS.md#rating-scales) (Define rating scales)
+- [metric-application](metric_application/SPECS.md#metric-application) (Apply a measure across intents)
+- [content-representation](content_representation/SPECS.md#content-representation) (Measure content representation)
+- [likelihood-calibration](likelihood_calibration/SPECS.md#likelihood-calibration) (Calibrate likelihoods)
+- [outcome-observation](likelihood_calibration/SPECS.md#outcome-observation) (Observe outcomes of results)
+- [measurement-philosophy](measurement_philosophy/SPECS.md#measurement-philosophy) (Set measure priorities from ideals)
+- [weighing-metric-parts](../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weigh metric parts)
 
 **Parent ideal ids:**
 - [ideal-faithful-measurement](../../../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
@@ -346,8 +346,8 @@
 - [prob-judgement-defined-per-use](#prob-judgement-defined-per-use) (Judgement defined per use)
 
 **Solution ids:**
-- [metric-application](metric_application/SPECS.md#metric-application) (Metric application)
-- [content-representation](content_representation/SPECS.md#content-representation) (Content representation)
+- [metric-application](metric_application/SPECS.md#metric-application) (Apply a measure across intents)
+- [content-representation](content_representation/SPECS.md#content-representation) (Measure content representation)
 
 **Parent ideal ids:**
 - [ideal-faithful-measurement](../../../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
@@ -369,11 +369,11 @@
 - [prob-measure-quality-unjudged](#prob-measure-quality-unjudged) (Measures not judged as measures)
 
 **Solution ids:**
-- [rating-scales](rating_scales/SPECS.md#rating-scales) (Rating scales)
-- [measure-rating](measure_rating/SPECS.md#measure-rating) (Measure rating)
-- [metric-application](metric_application/SPECS.md#metric-application) (Metric application)
-- [second-reading](second_reading/SPECS.md#second-reading) (Second reading)
-- [weighing-metric-parts](../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
+- [rating-scales](rating_scales/SPECS.md#rating-scales) (Define rating scales)
+- [measure-rating](measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
+- [metric-application](metric_application/SPECS.md#metric-application) (Apply a measure across intents)
+- [second-reading](second_reading/SPECS.md#second-reading) (Compare second readings)
+- [weighing-metric-parts](../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weigh metric parts)
 
 **Parent ideal ids:**
 - [ideal-trustworthy-evidence](../../../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
@@ -397,9 +397,9 @@
 - [prob-evidence-standard-decided-by-no-one](#prob-evidence-standard-decided-by-no-one) (Evidence standard left unsettled)
 
 **Solution ids:**
-- [measure-rating](measure_rating/SPECS.md#measure-rating) (Measure rating)
-- [contextual-knowledge](contextual_knowledge/SPECS.md#contextual-knowledge) (Contextual knowledge)
-- [epistemology](epistemology/SPECS.md#epistemology) (Epistemology)
+- [measure-rating](measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
+- [contextual-knowledge](contextual_knowledge/SPECS.md#contextual-knowledge) (Hold knowledge in context)
+- [epistemology](epistemology/SPECS.md#epistemology) (Settle what counts as evidence)
 
 **Parent ideal ids:**
 - [ideal-trustworthy-evidence](../../../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)

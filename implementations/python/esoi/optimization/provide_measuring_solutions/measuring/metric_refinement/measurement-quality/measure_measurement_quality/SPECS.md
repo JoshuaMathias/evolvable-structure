@@ -2,17 +2,17 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [Measurement quality](../SPECS.md#measurement-quality)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Measurement Quality](../SPECS.md#measurement-quality)
 
 ## Solutions
 
 ### measure-measurement-quality
 
-<!-- esoi-base: name=4f5ab429 approach=01e03725 purpose=7b77cf71 description=661af24c out_of_scope=e3ded93a measures_of_success=0ac3d0cd milestones=5fa7bae5 limitations=61fbd903 application_question=4c33a00d milestones_sentence=8d585e11 -->
+<!-- esoi-base: name=d8fdf12f approach=01e03725 purpose=7b77cf71 description=661af24c out_of_scope=e3ded93a measures_of_success=0ac3d0cd milestones=5fa7bae5 limitations=61fbd903 application_question=4c33a00d milestones_sentence=8d585e11 -->
 
 > No implementation is selected yet.
 
-**Name:** Measurement quality
+**Name:** Measure measurement quality
 
 **Approach:** Rate each measure's validity, reliability and economy, each with a reason, and combine the three ratings into one weighted number that passes or fails.
 

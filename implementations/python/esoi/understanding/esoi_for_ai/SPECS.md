@@ -25,7 +25,7 @@
 **Workarounds:** Writing principles into standing instructions, correcting the AI in conversation, reading samples of its work, and general tests of an AI's ability.
 
 **Solution ids:**
-- [esoi-for-ai](#esoi-for-ai) (ESOI applied to AI behaviour)
+- [esoi-for-ai](#esoi-for-ai) (Apply ESOI in AI behaviour)
 
 **Ideal ids:**
 - [ideal-principled-behaviour](#ideal-principled-behaviour) (Principled behaviour)
@@ -53,7 +53,7 @@
 - [prob-ai-behaviour-drifts-from-principles](#prob-ai-behaviour-drifts-from-principles) (AI behaviour drifts from principles)
 
 **Solution ids:**
-- [esoi-for-ai](#esoi-for-ai) (ESOI applied to AI behaviour)
+- [esoi-for-ai](#esoi-for-ai) (Apply ESOI in AI behaviour)
 
 **Parent ideal ids:**
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
@@ -62,11 +62,11 @@
 
 ### esoi-for-ai
 
-<!-- esoi-base: name=547ac049 approach=fd52577e purpose=414333ba description=c0869e8f out_of_scope=21353b99 measures_of_success=f18baf0e milestones=ea0d9fad knowledge=c1ffb0e0 tags=ec591713 parameters=123b150b inputs=faa738a6 outputs=c1f9740e effects=92306903 usage_notes=a5dfe7aa application_question=123e25c0 problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 ideal_ids_limitations=2a05bb67 milestones_sentence=e7add099 -->
+<!-- esoi-base: name=28ef848f approach=fd52577e purpose=414333ba description=c0869e8f out_of_scope=21353b99 measures_of_success=f18baf0e milestones=ea0d9fad knowledge=c1ffb0e0 tags=ec591713 parameters=b983b1e9 inputs=f420560b outputs=872657da effects=8b7b71c8 usage_notes=a5dfe7aa application_question=123e25c0 problem_ids=6b00eeac ideal_ids=863dc3c8 metric_ids=b07ac045 interface_name=1baf294b implementations=36281a62 selected=61ef0f43 authoritative_metric_id=b07ac045 ideal_ids_limitations=2a05bb67 milestones_sentence=e7add099 -->
 
-> Chosen now: [Standing instructions](#esoi-for-aiskill-as-standing-instructions) (it is the one selected).
+> Chosen now: [Standing Instructions](#esoi-for-aiskill-as-standing-instructions) (it is the one selected).
 
-**Name:** ESOI applied to AI behaviour
+**Name:** Apply ESOI in AI behaviour
 
 **Approach:** Give an AI that carries out an intent the framework's principles, and measure by one judge whether it acts by them.
 
@@ -94,13 +94,13 @@
 
 **Tags:** [{"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Parameters:** The AI, the way the principles are given, the situations, and a budget for measuring.
+**Parameters:** ai (The AI), presentation (The way the principles are given), situations (The situations), measuring_budget (A budget for measuring)
 
-**Inputs:** ESOI's principles, and an AI that is to work by them
+**Inputs:** principles (ESOI's principles), ai (An AI that is to work by them)
 
-**Outputs:** The way of giving the principles that measures best, and the share of situations in which the AI's work then acts by them
+**Outputs:** best_presentation (The way of giving the principles that measures best), adherence_share (The share of situations in which the AI's work then acts by them)
 
-**Effects:** Measuring a way of giving the principles on an AI has a cost; nothing is written but the recorded result.
+**Effects:** measuring_cost (Measuring a way of giving the principles on an AI has a cost), writes_result_only (Nothing is written but the recorded result)
 
 **Usage notes:** Measure a way of giving the principles only when a decision depends on it and its cost is approved. A person who corrects an AI's behaviour adds or changes a situation, so the correction is measured from then on.
 
@@ -114,18 +114,18 @@
   - **Limitations:** Whether an intent owner's corrections stop recurring is seen only at the final tier; the earlier tiers observe single situations.
 
 **Metric ids:**
-- [metric-esoi-behaviour-adherence](#metric-for-esoi-applied-to-ai-behaviour)
+- [metric-esoi-behaviour-adherence](#metric-for-apply-esoi-in-ai-behaviour)
 
 **Interface name:** EsoiForAi
 
 **Implementations:**
-- [skill-as-standing-instructions](#esoi-for-aiskill-as-standing-instructions) (Standing instructions)
-- [skill-on-request](#esoi-for-aiskill-on-request) (Principles on request)
-- [perspective-review](#esoi-for-aiperspective-review) (Principles held by reviewers)
+- [skill-as-standing-instructions](#esoi-for-aiskill-as-standing-instructions) (Standing Instructions)
+- [skill-on-request](#esoi-for-aiskill-on-request) (Principles on Request)
+- [perspective-review](#esoi-for-aiperspective-review) (Principles Held by Reviewers)
 
-**Selected:** [skill-as-standing-instructions](#esoi-for-aiskill-as-standing-instructions) (Standing instructions)
+**Selected:** [skill-as-standing-instructions](#esoi-for-aiskill-as-standing-instructions) (Standing Instructions)
 
-**Authoritative metric id:** [metric-esoi-behaviour-adherence](#metric-for-esoi-applied-to-ai-behaviour)
+**Authoritative metric id:** [metric-esoi-behaviour-adherence](#metric-for-apply-esoi-in-ai-behaviour)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -135,9 +135,9 @@
 
 ### esoi-for-ai:skill-as-standing-instructions
 
-<!-- esoi-base: name=dcf90e84 description=a1c83906 advantages=41c3bcef disadvantages=ea1181f1 artifacts=e6bfb117 solution_id=a2ccf46f uses_solution_ids=f7edde6f -->
+<!-- esoi-base: name=caf96c12 description=a1c83906 advantages=41c3bcef disadvantages=ea1181f1 artifacts=e6bfb117 solution_id=a2ccf46f uses_solution_ids=f7edde6f -->
 
-**Name:** Standing instructions
+**Name:** Standing Instructions
 
 **Description:** The principles are part of what the AI reads before every task, so they are present whether or not a task appears to call for them, and the AI closes its work with a short account of how it applied them.
 
@@ -148,19 +148,19 @@
 **Artifacts:**
 - [implementations/python/esoi/understanding/esoi_for_ai/interface.py::SkillAsStandingInstructions](interface.py)
 
-**Solution id:** [esoi-for-ai](#esoi-for-ai) (ESOI applied to AI behaviour)
+**Solution id:** [esoi-for-ai](#esoi-for-ai) (Apply ESOI in AI behaviour)
 
 **Uses solution ids:**
-- [esoi-behaviour-judge](esoi_behaviour_judge/SPECS.md#esoi-behaviour-judge) (ESOI behaviour judge)
-- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
+- [esoi-behaviour-judge](esoi_behaviour_judge/SPECS.md#esoi-behaviour-judge) (Judge ESOI behaviour)
+- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### esoi-for-ai:skill-on-request
 
-<!-- esoi-base: name=1b1a19e3 description=b5b90c9e advantages=bf0bcb57 disadvantages=1e0896a0 artifacts=34d2d43e solution_id=a2ccf46f uses_solution_ids=f7edde6f -->
+<!-- esoi-base: name=8ecee6cd description=b5b90c9e advantages=bf0bcb57 disadvantages=1e0896a0 artifacts=34d2d43e solution_id=a2ccf46f uses_solution_ids=f7edde6f -->
 
-**Name:** Principles on request
+**Name:** Principles on Request
 
 **Description:** The AI sees only a short description of the principles and reads them in full when it judges that a task concerns design, reuse or how it should behave.
 
@@ -171,19 +171,19 @@
 **Artifacts:**
 - [implementations/python/evaluation/components/behave_by_esoi/impls/skill_on_request.py](../../../evaluation/components/behave_by_esoi/impls/skill_on_request.py)
 
-**Solution id:** [esoi-for-ai](#esoi-for-ai) (ESOI applied to AI behaviour)
+**Solution id:** [esoi-for-ai](#esoi-for-ai) (Apply ESOI in AI behaviour)
 
 **Uses solution ids:**
-- [esoi-behaviour-judge](esoi_behaviour_judge/SPECS.md#esoi-behaviour-judge) (ESOI behaviour judge)
-- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
+- [esoi-behaviour-judge](esoi_behaviour_judge/SPECS.md#esoi-behaviour-judge) (Judge ESOI behaviour)
+- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### esoi-for-ai:perspective-review
 
-<!-- esoi-base: name=a31bc73a description=a9bcc3b1 advantages=467b832f disadvantages=dd12071a solution_id=a2ccf46f -->
+<!-- esoi-base: name=6599995a description=a9bcc3b1 advantages=467b832f disadvantages=dd12071a solution_id=a2ccf46f -->
 
-**Name:** Principles held by reviewers
+**Name:** Principles Held by Reviewers
 
 **Description:** The principles are given to reviewers and not to the AI that drafts: its work is read from several named perspectives, each holding the principles with a different concern, and revised by what they find.
 
@@ -191,13 +191,13 @@
 
 **Disadvantages:** Each task costs several further readings. Principles applied after drafting correct a design instead of shaping it.
 
-**Solution id:** [esoi-for-ai](#esoi-for-ai) (ESOI applied to AI behaviour)
+**Solution id:** [esoi-for-ai](#esoi-for-ai) (Apply ESOI in AI behaviour)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for ESOI applied to AI behaviour
+### Metric for Apply ESOI in AI behaviour
 
 <!-- esoi-base: purpose=06837da8 cascading_conditionals=0d835550 expiration=4a970e8a solution_ids=a2ccf46f measuring_solution_ids=554efb0d parameters=e549bdba command=af8d6d67 parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=7afa347b cascading_conditionals_pass=6deacfab cascading_conditionals_when=7d2cde00 -->
 
@@ -209,7 +209,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of situations in which an AI's work acts by the principle the situation tests; the shares per principle and for situations that call for restraint are kept beside it.
 
@@ -237,14 +237,14 @@
 **Expiration:** Results expire when the principles, the way they are given or the AI changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [esoi-for-ai](#esoi-for-ai) (ESOI applied to AI behaviour)
+- [esoi-for-ai](#esoi-for-ai) (Apply ESOI in AI behaviour)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: situations, each testing one principle, including situations that call for restraint, with work that acts by the principle as the reference. Pass rule: a situation passes when an AI's work acts by the principle it tests; the shares per principle and for situations that call for restraint are kept beside the value. Ensures: Ensures an AI's work acts by ESOI's principles, in restraint as much as in action,. Limits: The situations are written by the author of the principles, so behaviour the author did not anticipate is not tested. Where a judge decides whether work acts by a principle, the result inherits how far that judge agrees with the author. A situation is one exchange, so behaviour across long work is not seen.
 
@@ -254,7 +254,7 @@
 - [metric-intent-fidelity](../../SPECS.md#metric-for-communicate-intent-intent-fidelity)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

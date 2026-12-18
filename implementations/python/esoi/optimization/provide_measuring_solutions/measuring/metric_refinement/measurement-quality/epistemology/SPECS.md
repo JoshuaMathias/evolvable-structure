@@ -2,17 +2,17 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [Measurement quality](../SPECS.md#measurement-quality)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Measurement Quality](../SPECS.md#measurement-quality)
 
 ## Solutions
 
 ### epistemology
 
-<!-- esoi-base: name=307339a2 approach=deccac29 purpose=0f792713 description=f3df9efd out_of_scope=2be3a2b9 measures_of_success=d5808763 milestones=7c80f3bf limitations=42ee7073 knowledge=3eec2c54 parameters=072b58b4 inputs=f41b0a65 outputs=525b0a42 effects=0c6c1486 usage_notes=296d14da application_question=1fee3b35 problem_ids=50edb31b ideal_ids=1c5e88da metric_ids=a9032c15 interface_name=307339a2 implementations=23f20f7f selected=4f5dd5d6 authoritative_metric_id=a9032c15 milestones_sentence=6ec32f6f -->
+<!-- esoi-base: name=2da4048f approach=deccac29 purpose=0f792713 description=f3df9efd out_of_scope=2be3a2b9 measures_of_success=d5808763 milestones=7c80f3bf limitations=42ee7073 knowledge=3eec2c54 parameters=eb35a54e inputs=bc4565cd outputs=4c6717ff effects=0bfe5513 usage_notes=296d14da application_question=1fee3b35 problem_ids=50edb31b ideal_ids=1c5e88da metric_ids=a9032c15 interface_name=307339a2 implementations=23f20f7f selected=4f5dd5d6 authoritative_metric_id=a9032c15 milestones_sentence=6ec32f6f -->
 
-> Chosen now: [Value of information from the four values](#epistemologyvalue-of-information) (it is the one selected).
+> Chosen now: [Value of Information from the Four Values](#epistemologyvalue-of-information) (it is the one selected).
 
-**Name:** Epistemology
+**Name:** Settle what counts as evidence
 
 **Approach:** Judge on all the evidence reasonably reachable, compare alternatives by number and say how sure the comparison is, hear the views that would disagree, and name the context a result holds in.
 
@@ -49,28 +49,13 @@
 - Data is worth gathering only while what it could change in the decision is worth more than it costs, so how much data is enough follows from the cost of data set against the expected loss of deciding wrongly. *(theory; Howard, Information value theory, IEEE Transactions on Systems Science and Cybernetics 2(1), 1966)* [perspective: decision theory] [context: decisions under uncertainty with a measurable cost of data and of error] <!-- k-epistemology-6 -->
 - A comparison that may be looked at whenever someone chooses keeps its stated error rate only when its confidence is valid at every look, so the level of a sequential comparison is fixed by the stakes and not by when it is read. *(theory; Howard, Ramdas, McAuliffe and Sekhon, Time-uniform, nonparametric, nonasymptotic confidence sequences, Annals of Statistics 49(2), 2021)* [perspective: sequential statistics] [context: repeated looks at accumulating results] <!-- k-epistemology-7 -->
 
-**Parameters:**
-- Stakes: How costly a wrong decision is, given by a person only when the intent's ideals do not already show it. Optional.
-- Override: A standard the owner states for this decision, which replaces the decided one. Optional.
+**Parameters:** stakes (How costly a wrong decision is, given by a person only when the intent's ideals do not already show it. Optional), override (A standard the owner states for this decision, which replaces the decided one. Optional)
 
-**Inputs:**
-- Intent: Its vision, ideals and the owner's Background (the owner's own account of themselves), including the owner's named biases.
-- Decision: What is being decided, such as a selection, a rating or a weight.
+**Inputs:** intent (Its vision, ideals and the owner's Background (the owner's own account of themselves), including the owner's named biases), decision (What is being decided, such as a selection, a rating or a weight)
 
-**Outputs:**
-- Data bound: How much data is enough, set by the cost of data against the cost of a wrong decision.
-- Comparison: Which comparison of alternatives is made, one that stays valid however often results are examined.
-- Confidence: How sure the comparison must be, set by the stakes (95 percent when the stakes are neutral).
-- Error spent per look: The share of the permitted error a comparison may spend each time results are examined (a look), falling with each later look.
-- Switching tier: The first level of evidence (a tier of the metric's cascade) at which a lead is enough to switch the selected alternative.
-- Finest difference: The smallest difference between results the evidence can tell apart, which limits how many levels a rating scale can hold.
-- Pass certainty: How certain a result must be before it counts as passing.
-- Perspectives: The views that would disagree, each ideal's stakeholders plus one that would disagree.
-- Context: The cases, raters and intent a result is objective for.
-- Share reasons: For each share of weight, the stated meaning of its node (its place in the hierarchy) and why that meaning is worth as much as its sibling.
-- Bias offsets: Each bias the owner named, with the way that offsets it.
+**Outputs:** data_bound (How much data is enough, set by the cost of data against the cost of a wrong decision), comparison (Which comparison of alternatives is made, one that stays valid however often results are examined), confidence (How sure the comparison must be, set by the stakes (95 percent when the stakes are neutral)), error_spent_per_look (The share of the permitted error a comparison may spend each time results are examined (a look), falling with each later look), switching_tier (The first level of evidence (a tier of the metric's cascade) at which a lead is enough to switch the selected alternative), finest_difference (The smallest difference between results the evidence can tell apart, which limits how many levels a rating scale can hold), pass_certainty (How certain a result must be before it counts as passing), perspectives (The views that would disagree, each ideal's stakeholders plus one that would disagree), context (The cases, raters and intent a result is objective for), share_reasons (For each share of weight, the stated meaning of its node (its place in the hierarchy) and why that meaning is worth as much as its sibling), bias_offsets (Each bias the owner named, with the way that offsets it)
 
-**Effects:** None: it returns the standard and writes nothing, and the caller keeps the standard with the result that used it.
+**Effects:** returns_standard_only (It returns the standard and writes nothing, and the caller keeps the standard with the result that used it)
 
 **Usage notes:** Called by Measurement philosophy (the solution that sets how measures are made), and through it by Weighing (the solution that sets how much each measure counts), with the intent and the decision. A person calls it directly only to give Stakes or an Override. A decision with no recorded stakes gets stakes estimated from the priority of the ideals it serves and the solution's place in the intent hierarchy, marked as estimated until a person gives them.
 
@@ -86,18 +71,18 @@
 - [ideal-timely-affordable-evidence](../../../../../when_metrics_are_run/SPECS.md#ideal-timely-affordable-evidence) (Worthwhile measurement)
 
 **Metric ids:**
-- [metric-epistemology](#metric-for-epistemology)
+- [metric-epistemology](#metric-for-settle-what-counts-as-evidence)
 
 **Interface name:** Epistemology
 
 **Implementations:**
-- [value-of-information](#epistemologyvalue-of-information) (Value of information from the four values)
-- [model-drafted-standard](#epistemologymodel-drafted-standard) (Model-drafted standard, owner reviewed)
-- [house-standard](#epistemologyhouse-standard) (One house standard)
+- [value-of-information](#epistemologyvalue-of-information) (Value of Information from the Four Values)
+- [model-drafted-standard](#epistemologymodel-drafted-standard) (Model-Drafted Standard, Owner Reviewed)
+- [house-standard](#epistemologyhouse-standard) (One House Standard)
 
-**Selected:** [value-of-information](#epistemologyvalue-of-information) (Value of information from the four values)
+**Selected:** [value-of-information](#epistemologyvalue-of-information) (Value of Information from the Four Values)
 
-**Authoritative metric id:** [metric-epistemology](#metric-for-epistemology)
+**Authoritative metric id:** [metric-epistemology](#metric-for-settle-what-counts-as-evidence)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -107,9 +92,9 @@
 
 ### epistemology:value-of-information
 
-<!-- esoi-base: name=305d9182 description=a2ce03d7 advantages=31ab7e56 disadvantages=a651f522 solution_id=0d2d5972 -->
+<!-- esoi-base: name=9ded6e9b description=a2ce03d7 advantages=31ab7e56 disadvantages=a651f522 solution_id=0d2d5972 -->
 
-**Name:** Value of information from the four values
+**Name:** Value of Information from the Four Values
 
 **Description:** Decides the evidence standard by rule from the intent. Data is enough when collecting more would cost more than the loss expected from deciding wrongly. That loss comes from the stakes: derived from the priority of the ideals the decision serves and from how far up the intent hierarchy the solution sits, marked as estimated until a person gives them, and replaced by an override. The comparison is a paired sequential test that stays valid however often it is looked at, at a confidence set by the stakes. The perspectives are those of each ideal's stakeholders plus one that would disagree, drafted by a model for a person to correct. The context is the cases and raters recorded with the result.
 
@@ -117,15 +102,15 @@
 
 **Disadvantages:** It needs a cost of being wrong, which most intents never recorded, so the cost is estimated from the ideals until a person overrides it. Drafting the perspectives needs judgement that a model may get wrong.
 
-**Solution id:** [epistemology](#epistemology) (Epistemology)
+**Solution id:** [epistemology](#epistemology) (Settle what counts as evidence)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### epistemology:model-drafted-standard
 
-<!-- esoi-base: name=b6957607 description=b0dfaea1 advantages=b8a7125f disadvantages=f40f4c3a solution_id=0d2d5972 -->
+<!-- esoi-base: name=12afffbf description=b0dfaea1 advantages=b8a7125f disadvantages=f40f4c3a solution_id=0d2d5972 -->
 
-**Name:** Model-drafted standard, owner reviewed
+**Name:** Model-Drafted Standard, Owner Reviewed
 
 **Description:** A model reads the intent (its vision, ideals and the owner's Background) and writes each part of the evidence standard as prose with numbers: how much data is enough, the comparison and how sure it must be, the perspectives that would disagree and the context a result holds in. The owner reviews it and keeps or changes it. No rule derives any part, so each decision is the model's reading of the intent at the time it is asked.
 
@@ -133,15 +118,15 @@
 
 **Disadvantages:** It is not repeatable: the same intent gives different numbers on different days, so downstream metrics shift for no reason anyone chose, and the owner must review every standard.
 
-**Solution id:** [epistemology](#epistemology) (Epistemology)
+**Solution id:** [epistemology](#epistemology) (Settle what counts as evidence)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### epistemology:house-standard
 
-<!-- esoi-base: name=a27073d6 description=1cba1e80 advantages=936e02dd disadvantages=ddc530ca solution_id=0d2d5972 -->
+<!-- esoi-base: name=91a01dfa description=1cba1e80 advantages=936e02dd disadvantages=ddc530ca solution_id=0d2d5972 -->
 
-**Name:** One house standard
+**Name:** One House Standard
 
 **Description:** One evidence standard written once and applied to every decision of every intent, whatever the stakes: a fixed amount of data, one comparison at one confidence, a fixed set of perspectives and a fixed record of context.
 
@@ -149,13 +134,13 @@
 
 **Disadvantages:** It ignores stakes: a wrong switch in a payments path costs more than one in a wording experiment, yet both are held to the same bar, and its fixed numbers are chosen without a reason.
 
-**Solution id:** [epistemology](#epistemology) (Epistemology)
+**Solution id:** [epistemology](#epistemology) (Settle what counts as evidence)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Epistemology
+### Metric for Settle what counts as evidence
 
 <!-- esoi-base: purpose=474e2c49 cascading_conditionals=4bb71f71 formula=702936b7 expiration=3d5c1cf3 solution_ids=0d2d5972 measuring_solution_ids=cd4c6f6b parameters=99022363 parent_metric_ids=2d3a7ac8 run_policy_ids=a8083038 cascading_conditionals_instruction=b43444f6 cascading_conditionals_pass=bb6fa1be cascading_conditionals_when=9b49a3cb -->
 
@@ -165,8 +150,8 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-> - **Labelled-answer check** ([labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+> - **Measure implementations on real cases** ([measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Check answers against labels** ([labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 
 **Purpose:** The formula uses the Passed share output of measurement-harness, from 0 to 1 with 1 higher: the share of decisions where the implementation's answer is the owner's choice.
 
@@ -206,26 +191,26 @@
 **Expiration:** Results expire when the evidence-standard rule the implementation applies, its inputs or the cases change, and not otherwise.
 
 **Solution ids:**
-- [epistemology](#epistemology) (Epistemology)
+- [epistemology](#epistemology) (Settle what counts as evidence)
 
 **Measuring solution ids:**
-- [measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
+- [measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Check answers against labels)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: decisions whose right standard is known: first cases made for the metric (an intent whose right standard is known by construction), then the owner's recorded corrections of a selection, a rating or a weight, then decisions judged by their intent owners. Each case holds the intent, the decision and the standard the owner chose. Pass rule: a case passes when the standard the implementation decides is the one the owner chose. Two standards are the same when they bound the data, compare and set confidence, pick perspectives and set context the same way. A repeat of the case must also decide the same standard. Ensures: Ensures the evidence standard the implementation decides is the one the intent's owner would have chosen for the same decision, and that it is the same each time. Limits: The owner's recorded corrections are too few to run the thirty-correction tier (see the milestone owner-corrections-fixture). A case made for the metric has a right answer by construction, which a real decision lacks. A correction records what the owner chose and not the standard that produced the choice.
-- **Labelled-answer check** ([labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
+- **Check answers against labels** ([labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
   - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
   - **Answer:** The labelled cases are the owner's corrections of a selection, a rating or a weight, each labelled with the standard the owner chose, fixed before any implementation is scored. The answers accepted for a case are the owner's choice and any standard the owner states would have done as well. No implementation learns from the cases, so there are no splits.
 
 **Parent metric ids:**
-- [metric-owner-representation](../../SPECS.md#metric-for-metric-refinement)
+- [metric-owner-representation](../../SPECS.md#metric-for-refine-metrics-toward-owner-value)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../../../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../../../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

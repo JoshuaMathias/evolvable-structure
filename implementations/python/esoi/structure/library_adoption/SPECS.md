@@ -25,7 +25,7 @@
 **Workarounds:** Copying the foundation's specifications and editing them, and keeping a note of where each one came from.
 
 **Solution ids:**
-- [library-adoption](#library-adoption) (Solution adoption)
+- [library-adoption](#library-adoption) (Adopt solutions defined elsewhere)
 
 **Ideal ids:**
 - [ideal-own-specs-only](#ideal-own-specs-only) (Clear provenance)
@@ -54,7 +54,7 @@
 - [prob-copied-library-solutions](#prob-copied-library-solutions) (Borrowed solutions restated)
 
 **Solution ids:**
-- [library-adoption](#library-adoption) (Solution adoption)
+- [library-adoption](#library-adoption) (Adopt solutions defined elsewhere)
 
 **Parent ideal ids:**
 - [ideal-declared-once](../../SPECS.md#ideal-declared-once) (Leveraged structure)
@@ -63,11 +63,11 @@
 
 ### library-adoption
 
-<!-- esoi-base: name=ca9d4648 approach=16cb4933 purpose=867b48e6 description=c09a4d1d out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=792aa928 tags=6206ffff parameters=40d47df6 inputs=619acb0d outputs=2d00524e effects=872c6502 application_question=fe9eb228 problem_ids=0bc6552b ideal_ids=b86f12a5 metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd milestones_sentence=784ad0a0 -->
+<!-- esoi-base: name=681ae108 approach=16cb4933 purpose=867b48e6 description=c09a4d1d out_of_scope=c634f841 measures_of_success=5df8156d milestones=9c5546d5 knowledge=792aa928 tags=6206ffff parameters=e3999653 inputs=cb0936c5 outputs=f871a42c effects=f0130fbd application_question=fe9eb228 problem_ids=0bc6552b ideal_ids=b86f12a5 metric_ids=aabbaefd interface_name=56dbb8dd implementations=d249c750 selected=d249c750 authoritative_metric_id=aabbaefd milestones_sentence=784ad0a0 -->
 
-> Chosen now: [Reference kept on the specification](#library-adoptionreference-column) (it is the one selected).
+> Chosen now: [Reference Kept on the Specification](#library-adoptionreference-column) (it is the one selected).
 
-**Name:** Solution adoption
+**Name:** Adopt solutions defined elsewhere
 
 **Approach:** Refer to each solution an intent builds on at the intent that defines it, distinguish what is adopted, specialized and the intent's own, and report every reference that fails to resolve and every adopted solution that is restated.
 
@@ -96,13 +96,13 @@
 
 **Tags:** [{"tag": "adoption", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "dependency", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
-**Parameters:** The libraries an intent adopts from, and where each is found.
+**Parameters:** libraries (The libraries an intent adopts from), library_locations (Where each is found)
 
-**Inputs:** The intent's solutions that adopt or specialize another's, and the specifications of the library they refer to.
+**Inputs:** adopting_solutions (The intent's solutions that adopt or specialize another's), library_specifications (The specifications of the library they refer to)
 
-**Outputs:** The references that do not resolve, including an adoption chain that cycles, has a missing link or runs past the depth bound, and for each adopted solution the description of the root row its chain ends at and its page at the source.
+**Outputs:** unresolved_references (The references that do not resolve, including an adoption chain that cycles, has a missing link or runs past the depth bound), root_descriptions (For each adopted solution the description of the root row its chain ends at and its page at the source)
 
-**Effects:** None beyond reading the library's specifications.
+**Effects:** reads_library_only (None beyond reading the library's specifications)
 
 **Application question:** What libraries does your intent build on, and where is each found?
 
@@ -116,16 +116,16 @@
 - [ideal-declared-once](../../SPECS.md#ideal-declared-once) (Leveraged structure)
 
 **Metric ids:**
-- [metric-adoption-clarity](#metric-for-solution-adoption)
+- [metric-adoption-clarity](#metric-for-adopt-solutions-defined-elsewhere)
 
 **Interface name:** LibraryAdopting
 
 **Implementations:**
-- [reference-column](#library-adoptionreference-column) (Reference kept on the specification)
+- [reference-column](#library-adoptionreference-column) (Reference Kept on the Specification)
 
-**Selected:** [reference-column](#library-adoptionreference-column) (Reference kept on the specification)
+**Selected:** [reference-column](#library-adoptionreference-column) (Reference Kept on the Specification)
 
-**Authoritative metric id:** [metric-adoption-clarity](#metric-for-solution-adoption)
+**Authoritative metric id:** [metric-adoption-clarity](#metric-for-adopt-solutions-defined-elsewhere)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -135,9 +135,9 @@
 
 ### library-adoption:reference-column
 
-<!-- esoi-base: name=a22d61d0 description=1cfeb578 advantages=c5104751 disadvantages=c7712b36 artifacts=23a86fd7 solution_id=98c14fb8 uses_solution_ids=841740c4 -->
+<!-- esoi-base: name=ab791595 description=1cfeb578 advantages=c5104751 disadvantages=c7712b36 artifacts=23a86fd7 solution_id=98c14fb8 uses_solution_ids=841740c4 -->
 
-**Name:** Reference kept on the specification
+**Name:** Reference Kept on the Specification
 
 **Description:** Each solution an intent adopts or specializes names the solution it refers to and the library that defines it. The intent states once where each library is found. Adopted solutions are kept apart from the intent's own wherever its solutions are listed, each reference is resolved against the library's specifications, and an adopted solution that restates its source is reported. A library's solution may itself adopt from another library: the reference is followed hop by hop, each read in the configuration of the library it lives in, to the root row that owns the words, and every reader of an adopted solution's words takes them from that root. A chain that cycles, has a missing link or runs past a documented depth bound is reported with the chain named. Where specifications are displayed, an adopted solution links to its page at the source.
 
@@ -150,16 +150,16 @@
 - The how-to page adopt-a-solution-from-a-library | the steps to adopt or specialize a solution
 - The explanation page adopting-solutions-from-a-library | why a reference takes the place of a copy
 
-**Solution id:** [library-adoption](#library-adoption) (Solution adoption)
+**Solution id:** [library-adoption](#library-adoption) (Adopt solutions defined elsewhere)
 
 **Uses solution ids:**
-- [intent-registry](../intent_registry/SPECS.md#intent-registry) (Intent registry)
+- [intent-registry](../intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 
-### Metric for Solution adoption
+### Metric for Adopt solutions defined elsewhere
 
 <!-- esoi-base: purpose=e7f2f3a9 cascading_conditionals=a5cd9898 expiration=67d1a85c solution_ids=98c14fb8 measuring_solution_ids=06a1716c parameters=56c4529f parent_metric_ids=3845908f cascading_conditionals_instruction=fc3cd2c9 cascading_conditionals_pass=784e8ef4 cascading_conditionals_when=abd0da4c -->
 
@@ -171,7 +171,7 @@
 
 > **Measured by:**
 >
-> - **Labelled-answer check** ([labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+> - **Check answers against labels** ([labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 
 **Purpose:** The share of an intent's solutions whose kind a reader names correctly and that are not restated, averaged over all intents evaluated.
 
@@ -199,14 +199,14 @@
 **Expiration:** Results expire when the way an intent refers to a solution defined elsewhere changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [library-adoption](#library-adoption) (Solution adoption)
+- [library-adoption](#library-adoption) (Adopt solutions defined elsewhere)
 
 **Measuring solution ids:**
-- [labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
+- [labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Check answers against labels)
 
 **Parameters:**
 
-- **Labelled-answer check** ([labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
+- **Check answers against labels** ([labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
   - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
   - **Answer:** Each intent's solutions labelled by the intent owner as adopted, specialised or its own, with the names a reader may give for each, and any solution restated from a source marked; fixed before any reader answers, and no implementation learns from them. Ensures: Ensures a reader of an intent knows which solutions it adopts, which it specializes and which are its own, and that each adopted solution is defined only at its source. Limits: Whether two solutions are truly the same is the intent owner's judgement, so a restatement in different words, made without a reference, is not seen. The sample intents cover the kinds of reference foreseen, not what real intents will invent. It does not see whether the library's solution suits the intent that adopts it.
 

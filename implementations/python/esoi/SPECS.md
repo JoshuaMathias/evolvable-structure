@@ -26,8 +26,8 @@
 
 **Solution ids:**
 - [communicate-intent](#communicate-intent) (Communicate intent)
-- [intent-registry](structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
-- [ownership-map](structure/ownership_map/SPECS.md#ownership-map) (Purpose map)
+- [intent-registry](structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
+- [ownership-map](structure/ownership_map/SPECS.md#ownership-map) (Map parts to purposes)
 - [apply-philosophy](standards/apply_philosophy/SPECS.md#apply-philosophy) (Apply philosophy)
 - [design-framework](#design-framework) (Design the framework)
 - [interpret-philosophy](standards/interpret_philosophy/SPECS.md#interpret-philosophy) (Interpret philosophy)
@@ -117,8 +117,8 @@
 **Workarounds [human]:** Brainstorming, debate, seeking alternative perspectives, and comparison on metrics.
 
 **Solution ids:**
-- [measurement-harness](optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [leaderboard](optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
+- [measurement-harness](optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [leaderboard](optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
 - [optimize-intent](#optimize-intent) (Optimize intent)
 
 **Ideal ids:**
@@ -151,9 +151,9 @@
 
 **Solution ids:**
 - [operate-esoi](#operate-esoi) (Operate ESOI)
-- [implementation-selection](runtime/implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
-- [assemble-by-name](runtime/assemble_by_name/SPECS.md#assemble-by-name) (Assembly by interface)
-- [consumer-check](runtime/consumer_check/SPECS.md#consumer-check) (Dependent verification)
+- [implementation-selection](runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
+- [assemble-by-name](runtime/assemble_by_name/SPECS.md#assemble-by-name) (Assemble systems by interface)
+- [consumer-check](runtime/consumer_check/SPECS.md#consumer-check) (Verify dependent systems)
 
 **Ideal ids:**
 - [ideal-effortless-substitution](#ideal-effortless-substitution) (Scaled value)
@@ -183,7 +183,7 @@
 
 **Solution ids:**
 - [optimize-intent](#optimize-intent) (Optimize intent)
-- [structure-check](structure/structure_check/SPECS.md#structure-check) (Structure check)
+- [structure-check](structure/structure_check/SPECS.md#structure-check) (Check the structure rules)
 - [apply-framework](#apply-framework) (Apply the framework)
 
 **Ideal ids:**
@@ -215,9 +215,9 @@
 
 **Solution ids:**
 - [communicate-intent](#communicate-intent) (Communicate intent)
-- [spec-search](understanding/spec_search/SPECS.md#spec-search) (Specification search)
-- [library-adoption](structure/library_adoption/SPECS.md#library-adoption) (Solution adoption)
-- [local-application-index](understanding/local_application_index/SPECS.md#local-application-index) (Intent orientation)
+- [spec-search](understanding/spec_search/SPECS.md#spec-search) (Search specifications)
+- [library-adoption](structure/library_adoption/SPECS.md#library-adoption) (Adopt solutions defined elsewhere)
+- [local-application-index](understanding/local_application_index/SPECS.md#local-application-index) (Orient to where intents are specified)
 - [solution-placement](understanding/solution_placement/SPECS.md#solution-placement) (Place a new solution)
 
 **Ideal ids:**
@@ -249,8 +249,8 @@
 
 **Solution ids:**
 - [communicate-intent](#communicate-intent) (Communicate intent)
-- [solution-relevance](understanding/solution_relevance/SPECS.md#solution-relevance) (Solution relevance)
-- [library-adoption](structure/library_adoption/SPECS.md#library-adoption) (Solution adoption)
+- [solution-relevance](understanding/solution_relevance/SPECS.md#solution-relevance) (Identify relevant solutions)
+- [library-adoption](structure/library_adoption/SPECS.md#library-adoption) (Adopt solutions defined elsewhere)
 
 **Ideal ids:**
 - [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
@@ -281,8 +281,8 @@
 
 **Solution ids:**
 - [operate-esoi](#operate-esoi) (Operate ESOI)
-- [assemble-by-name](runtime/assemble_by_name/SPECS.md#assemble-by-name) (Assembly by interface)
-- [consumer-check](runtime/consumer_check/SPECS.md#consumer-check) (Dependent verification)
+- [assemble-by-name](runtime/assemble_by_name/SPECS.md#assemble-by-name) (Assemble systems by interface)
+- [consumer-check](runtime/consumer_check/SPECS.md#consumer-check) (Verify dependent systems)
 - [ensure-structure](#ensure-structure) (Ensure structure)
 - [reuse-outputs](runtime/reuse_outputs/SPECS.md#reuse-outputs) (Reuse unchanged outputs)
 
@@ -315,7 +315,7 @@
 
 **Solution ids:**
 - [communicate-intent](#communicate-intent) (Communicate intent)
-- [solution-consideration](understanding/solution_consideration/SPECS.md#solution-consideration) (Solution consideration)
+- [solution-consideration](understanding/solution_consideration/SPECS.md#solution-consideration) (Consider existing solutions)
 
 **Ideal ids:**
 - [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
@@ -347,9 +347,9 @@
 
 **Solution ids:**
 - [communicate-intent](#communicate-intent) (Communicate intent)
-- [intent-registry](structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
-- [ownership-map](structure/ownership_map/SPECS.md#ownership-map) (Purpose map)
-- [the-standard](standards/the_standard/SPECS.md#the-standard) (Framework guidance)
+- [intent-registry](structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
+- [ownership-map](structure/ownership_map/SPECS.md#ownership-map) (Map parts to purposes)
+- [the-standard](standards/the_standard/SPECS.md#the-standard) (Convey framework guidance)
 - [apply-philosophy](standards/apply_philosophy/SPECS.md#apply-philosophy) (Apply philosophy)
 - [design-framework](#design-framework) (Design the framework)
 - [interpret-philosophy](standards/interpret_philosophy/SPECS.md#interpret-philosophy) (Interpret philosophy)
@@ -376,7 +376,7 @@
 
 **Solution ids:**
 - [apply-framework](#apply-framework) (Apply the framework)
-- [the-standard](standards/the_standard/SPECS.md#the-standard) (Framework guidance)
+- [the-standard](standards/the_standard/SPECS.md#the-standard) (Convey framework guidance)
 - [start-where-owner-is](ui/start_where_owner_is/SPECS.md#start-where-owner-is) (Start where the owner is)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
@@ -424,8 +424,8 @@
 
 **Solution ids:**
 - [optimize-intent](#optimize-intent) (Optimize intent)
-- [promote-the-winner](optimization/promote_the_winner/SPECS.md#promote-the-winner) (Automatic promotion)
-- [review-tracker](understanding/review_tracker/SPECS.md#review-tracker) (Review tracker)
+- [promote-the-winner](optimization/promote_the_winner/SPECS.md#promote-the-winner) (Promote the best implementation)
+- [review-tracker](understanding/review_tracker/SPECS.md#review-tracker) (Review intents with their results)
 
 **Parent ideal ids:**
 - [ideal-adoptable-structure](#ideal-adoptable-structure) (Rooted intention)
@@ -449,9 +449,9 @@
 
 **Solution ids:**
 - [operate-esoi](#operate-esoi) (Operate ESOI)
-- [assemble-by-name](runtime/assemble_by_name/SPECS.md#assemble-by-name) (Assembly by interface)
-- [implementation-selection](runtime/implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
-- [consumer-check](runtime/consumer_check/SPECS.md#consumer-check) (Dependent verification)
+- [assemble-by-name](runtime/assemble_by_name/SPECS.md#assemble-by-name) (Assemble systems by interface)
+- [implementation-selection](runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
+- [consumer-check](runtime/consumer_check/SPECS.md#consumer-check) (Verify dependent systems)
 
 **Parent ideal ids:**
 - [ideal-adoptable-structure](#ideal-adoptable-structure) (Rooted intention)
@@ -473,7 +473,7 @@
 
 **Solution ids:**
 - [ensure-structure](#ensure-structure) (Ensure structure)
-- [structure-check](structure/structure_check/SPECS.md#structure-check) (Structure check)
+- [structure-check](structure/structure_check/SPECS.md#structure-check) (Check the structure rules)
 - [optimize-intent](#optimize-intent) (Optimize intent)
 
 **Parent ideal ids:**
@@ -499,10 +499,10 @@
 
 **Solution ids:**
 - [communicate-intent](#communicate-intent) (Communicate intent)
-- [library-adoption](structure/library_adoption/SPECS.md#library-adoption) (Solution adoption)
-- [spec-search](understanding/spec_search/SPECS.md#spec-search) (Specification search)
-- [solution-relevance](understanding/solution_relevance/SPECS.md#solution-relevance) (Solution relevance)
-- [solution-consideration](understanding/solution_consideration/SPECS.md#solution-consideration) (Solution consideration)
+- [library-adoption](structure/library_adoption/SPECS.md#library-adoption) (Adopt solutions defined elsewhere)
+- [spec-search](understanding/spec_search/SPECS.md#spec-search) (Search specifications)
+- [solution-relevance](understanding/solution_relevance/SPECS.md#solution-relevance) (Identify relevant solutions)
+- [solution-consideration](understanding/solution_consideration/SPECS.md#solution-consideration) (Consider existing solutions)
 - [ensure-structure](#ensure-structure) (Ensure structure)
 - [reuse-outputs](runtime/reuse_outputs/SPECS.md#reuse-outputs) (Reuse unchanged outputs)
 - [solution-placement](understanding/solution_placement/SPECS.md#solution-placement) (Place a new solution)
@@ -721,7 +721,7 @@
 
 ### optimize-intent
 
-<!-- esoi-base: name=73221520 approach=1fb09786 purpose=9b4a516c description=6b0dfccd out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=a7fde76b knowledge=f50d8cb0 tags=5bcba984 parameters=6e268d11 inputs=96786f52 outputs=bce5ed14 effects=16820d4f application_question=ac7393a8 problem_ids=8db30cca ideal_ids=c43ff6c8 metric_ids=31632b05 interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 milestones_sentence=11e424b3 -->
+<!-- esoi-base: name=73221520 approach=1fb09786 purpose=9b4a516c description=6b0dfccd out_of_scope=f3cb85bb measures_of_success=020ca4fe milestones=a7fde76b knowledge=f50d8cb0 tags=5bcba984 parameters=6e268d11 inputs=96786f52 outputs=bce5ed14 effects=224033b9 application_question=ac7393a8 problem_ids=8db30cca ideal_ids=c43ff6c8 metric_ids=31632b05 interface_name=18cdfeaa implementations=be92e94a selected=be92e94a authoritative_metric_id=31632b05 milestones_sentence=11e424b3 -->
 
 > Chosen now: [Pragmatic Optimization](optimization/SPECS.md#optimization) (it is the one selected).
 
@@ -765,7 +765,7 @@
 
 **Outputs:** best_implementations (The current best implementations of intent solutions.)
 
-**Effects [human]:** Solution owners are informed of implementation gaps. Intent owners are informed where their contribution would be most valuable.
+**Effects:** owners_informed (Solution owners are informed of implementation gaps), intent_owners_informed (Intent owners are informed where their contribution would be most valuable)
 
 **Application question [human]:** What intent do you want to make progress on, and who will own its progress?
 
@@ -795,7 +795,7 @@
 
 ### operate-esoi
 
-<!-- esoi-base: name=195fdbe2 approach=f5d0a861 purpose=7b308d9c description=0bf15a8d out_of_scope=c38d7317 measures_of_success=b897bbdc milestones=42e98a9c knowledge=80a0fe05 tags=c48320b0 parameters=53239f58 inputs=1062ae85 outputs=f9a3db1d effects=16efaf57 problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=01cac221 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d milestones_sentence=a98616e2 -->
+<!-- esoi-base: name=195fdbe2 approach=f5d0a861 purpose=7b308d9c description=0bf15a8d out_of_scope=c38d7317 measures_of_success=b897bbdc milestones=42e98a9c knowledge=80a0fe05 tags=c48320b0 parameters=53239f58 inputs=1062ae85 outputs=f9a3db1d effects=770a1482 problem_ids=c96d5a96 ideal_ids=31cf60cb metric_ids=91b1ec72 interface_name=01cac221 implementations=d92c6a81 selected=d92c6a81 authoritative_metric_id=91b1ec72 metric_ids_limitations=852a942d ideal_ids_limitations=cfc3682d milestones_sentence=a98616e2 -->
 
 > Chosen now: [ESOI Runtime](runtime/SPECS.md#runtime) (it is the one selected).
 
@@ -838,7 +838,7 @@
 
 **Outputs:** outputs (from the implementation selected as best for that context)
 
-**Effects:** The effects of that implementation.
+**Effects:** implementation_effects (The effects of that implementation)
 
 **Problem ids:**
 - [prob-switching-means-editing-code](#prob-switching-means-editing-code) (Contributions stay local)
@@ -922,7 +922,7 @@
 
 **Implementations:**
 - [ui](ui/SPECS.md#ui) (ESOI User Interface)
-- [documents-only](#apply-frameworkdocuments-only) (Documentation applied by hand)
+- [documents-only](#apply-frameworkdocuments-only) (Documentation Applied by Hand)
 
 **Selected:** [ui](ui/SPECS.md#ui) (ESOI User Interface)
 
@@ -936,9 +936,9 @@
 
 ### apply-framework:documents-only
 
-<!-- esoi-base: name=8583ab8a description=f69642c2 advantages=8feb8a38 disadvantages=ba12752c artifacts=68aa3635 solution_id=1c678717 uses_solution_ids=9a2b7a2e -->
+<!-- esoi-base: name=c8c56f07 description=f69642c2 advantages=8feb8a38 disadvantages=ba12752c artifacts=68aa3635 solution_id=1c678717 uses_solution_ids=9a2b7a2e -->
 
-**Name:** Documentation applied by hand
+**Name:** Documentation Applied by Hand
 
 **Description:** The intent owner, or an AI on their behalf, establishes the framework by following its guidance and filling in its specification templates. Only Pragmatic understanding is used as built; the rest of the framework is kept by hand in the intent specification, which is the structure that what is built is placed under, the place where each comparison of alternatives is written down, and the statement of which implementation those who depend on a solution are to use. Specifications are kept wherever the intent already keeps its writing, and no tool is required.
 
@@ -972,7 +972,7 @@
 
 > **Measured by:**
 >
-> - **Application effort** ([measure-adoption-effort](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort)): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
+> - **Measure application effort** ([measure-adoption-effort](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort)): Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 
 **Purpose:** The time and attention an intent owner spends from first stating an intent until ESOI is its root structure and one later change of the intent is carried through, divided by what the same owner spends to bring the same intent to the same state and through the same change with the best available baseline framework, averaged over all intent owners evaluated (below 1 is better). ESOI is the root structure of an intent when four statements hold: The intent is specified so that others can begin to carry it out. Everything built toward it falls under one of its solutions. Each solution has an authoritative metric and a selected implementation. Those who depend on a solution use that selection.
 
@@ -1009,10 +1009,10 @@
 
 **Solution ids:**
 - [apply-framework](#apply-framework) (Apply the framework)
-- [the-standard](standards/the_standard/SPECS.md#the-standard) (Framework guidance)
+- [the-standard](standards/the_standard/SPECS.md#the-standard) (Convey framework guidance)
 
 **Measuring solution ids:**
-- [measure-adoption-effort](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort) (Application effort)
+- [measure-adoption-effort](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-adoption-effort) (Measure application effort)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
@@ -1030,7 +1030,7 @@
 
 > **Measured by:**
 >
-> - **Intent fidelity** ([measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+> - **Measure intent fidelity** ([measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 **Purpose:** The average rate at which delegates' decisions match the intent owner's, divided by the normalized attention the owner and delegates spent to reach understanding, over all intents evaluated.
 
@@ -1066,7 +1066,7 @@
 - [communicate-intent](#communicate-intent) (Communicate intent)
 
 **Measuring solution ids:**
-- [measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Intent fidelity)
+- [measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Measure intent fidelity)
 
 **Parent metric ids:**
 - [metric-adoption-effort](#metric-for-apply-the-framework)
@@ -1087,7 +1087,7 @@
 
 > **Measured by:**
 >
-> - **Evolvability** ([measure-evolvability](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-evolvability)): Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
+> - **Measure evolvability** ([measure-evolvability](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-evolvability)): Ensures a structure retains the benefits of its past as its intent changes, with as little human input as possible.
 
 **Purpose:** The average share of prior benefit retained through a change of intent, divided by the normalized human input the change required, over all changes evaluated.
 
@@ -1123,7 +1123,7 @@
 - [ensure-structure](#ensure-structure) (Ensure structure)
 
 **Measuring solution ids:**
-- [measure-evolvability](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-evolvability) (Evolvability)
+- [measure-evolvability](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-evolvability) (Measure evolvability)
 
 **Parent metric ids:**
 - [metric-adoption-effort](#metric-for-apply-the-framework)
@@ -1204,7 +1204,7 @@
 
 > **Measured by:**
 >
-> - **Contribution reach** ([measure-contribution-reach](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-contribution-reach)): Ensures an improvement to a solution benefits all who depend on it, without them changing.
+> - **Measure contribution reach** ([measure-contribution-reach](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-contribution-reach)): Ensures an improvement to a solution benefits all who depend on it, without them changing.
 
 **Purpose:** The share of a solution's known dependents that benefit from an improvement to it without changing themselves, minus the share that fail because of it, averaged over all improvements evaluated.
 
@@ -1240,7 +1240,7 @@
 - [operate-esoi](#operate-esoi) (Operate ESOI)
 
 **Measuring solution ids:**
-- [measure-contribution-reach](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-contribution-reach) (Contribution reach)
+- [measure-contribution-reach](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-contribution-reach) (Measure contribution reach)
 
 **Parent metric ids:**
 - [metric-adoption-effort](#metric-for-apply-the-framework)
@@ -1261,7 +1261,7 @@
 
 > **Measured by:**
 >
-> - **Scripted check** ([scripted-check](optimization/measurement_harness/scripted_check/SPECS.md#scripted-check)): Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+> - **Check promises with scripts** ([scripted-check](optimization/measurement_harness/scripted_check/SPECS.md#scripted-check)): Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
 
 **Purpose:** The share of intents whose solution coherence and solution diagram state every connection their solutions declare, and no connection they do not.
 
@@ -1277,11 +1277,11 @@
 - [communicate-intent](#communicate-intent) (Communicate intent)
 
 **Measuring solution ids:**
-- [scripted-check](optimization/measurement_harness/scripted_check/SPECS.md#scripted-check) (Scripted check)
+- [scripted-check](optimization/measurement_harness/scripted_check/SPECS.md#scripted-check) (Check promises with scripts)
 
 **Parameters:**
 
-- **Scripted check** ([scripted-check](optimization/measurement_harness/scripted_check/SPECS.md#scripted-check))
+- **Check promises with scripts** ([scripted-check](optimization/measurement_harness/scripted_check/SPECS.md#scripted-check))
   - **Question:** Which written promises must be checked by script?
   - **Answer:** Promises: every connection the solutions of an intent declare is stated in its solution coherence and its solution diagram, and no connection they do not declare is stated. Scripts: python3 -m esoi.structure.structure_check.coherence --gate, run over every intent, where repeated runs must agree. Ensures: Ensures a reader of an intent is told how its solutions truly connect, with every real connection stated and none invented. Limits: A connection exists for it only where a selected implementation declares that it uses another solution, so a flow that is real and undeclared is not seen. A paragraph can state every connection and still not read as one line of thought toward the vision statement; only a rating of that field on Specification quality sees that.
 
@@ -1304,7 +1304,7 @@
 
 > **Measured by:**
 >
-> - **Intent fidelity** ([measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+> - **Measure intent fidelity** ([measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 **Cascading conditionals:**
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -1330,11 +1330,11 @@
 - [design-framework](#design-framework) (Design the framework)
 
 **Measuring solution ids:**
-- [measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Intent fidelity)
+- [measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Measure intent fidelity)
 
 **Parameters:**
 
-- **Intent fidelity** ([measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity))
+- **Measure intent fidelity** ([measure-intent-fidelity](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity))
   - **Question:** Which decisions do delegates make, and what does the owner count as the same decision?
   - **Answer:** Owner: the author. Specification: the root instruction, SKILL.md. Decisions: the decisions AI makes at moments and contexts where ESOI is applied, each rated by the author against what they would have decided.
 

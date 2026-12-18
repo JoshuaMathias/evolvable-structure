@@ -1,12 +1,12 @@
-# Application steps
+# Follow application steps
 
 **Purpose:** Guide anyone applying ESOI to their next step.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI User Interface](../README.md) > Application steps
+Breadcrumb: [Top](../../../../../esoi/README.md) > [ESOI User Interface](../README.md) > Follow application steps
 
 Part of [ESOI User Interface](../README.md)
 
-## [Application steps](README.md) (`the-steps`)
+## [Follow application steps](README.md) (`the-steps`)
 
 **Approach:** State one order of application, sized to the work, that makes the next step evident at every point and marks where a person is needed, from the first step to the return after a change.
 
@@ -14,31 +14,37 @@ Part of [ESOI User Interface](../README.md)
 
 **Out of scope:** What each specification asks for; this solution is only the order in which specifications are written and applied. It's also not a schedule: it says what comes next, not when.
 
+- **Problems:**
+  - **[No order to follow](SPECS.md#prob-no-order-to-follow):** Those who apply ESOI know its parts and not the order in which to apply them, so they begin with what is most familiar and omit what addresses the greatest risks.
+- **Ideals:**
+  - **[Evident next step](SPECS.md#ideal-followable-process):** Work proceeds well when the next step is evident at every point, including the point to return to when something changes. What is evident is done, and what has to be remembered is what gets omitted.
+- **Uses:** [Distribute guidance](../../structure/skill_distribution/README.md)
+- **Used by:** [Convey framework guidance](../../standards/the_standard/README.md), [Apply the framework](../../README.md)
 - **Entry call:** `esoi.run("the-steps", '.')`
-- **Selected implementation:** **[Complete ordered steps](SPECS.md#the-stepsesoi-steps):** Every principle of the framework is carried out by at least one step, in one order from purpose to selection by metric and on to continued improvement. The steps where a person is needed are marked, each step says how to size it to the work, a map names the step to return to for each kind of change, and the steps are applied to themselves. A short first pass takes a newcomer through the whole order once, briefly, and ends in a measured choice. **Uses:** [Guidance distribution](../../structure/skill_distribution/README.md).
-- **Metric:** **[Steps followed](SPECS.md#metric-for-application-steps):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
+- **Selected implementation:** **[Complete Ordered Steps](SPECS.md#the-stepsesoi-steps):** Every principle of the framework is carried out by at least one step, in one order from purpose to selection by metric and on to continued improvement. The steps where a person is needed are marked, each step says how to size it to the work, a map names the step to return to for each kind of change, and the steps are applied to themselves. A short first pass takes a newcomer through the whole order once, briefly, and ends in a measured choice.
+- **Metric:** **[Measure steps followed](SPECS.md#metric-for-follow-application-steps):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Steps followed](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
+    - **[Measure steps followed](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 - Implemented by: [`.claude-plugin/marketplace.json`](../../../../../.claude-plugin/marketplace.json), [`docs/assets/esoi-structure.svg`](../../../../../docs/assets/esoi-structure.svg), [`docs/explanation/a-cascade-runs-one-criterion.md`](../../../../../docs/explanation/a-cascade-runs-one-criterion.md), [`docs/explanation/a-metric-builds-on-its-foundation.md`](../../../../../docs/explanation/a-metric-builds-on-its-foundation.md), [`docs/explanation/a-problem-says-what-is-true.md`](../../../../../docs/explanation/a-problem-says-what-is-true.md), [`docs/explanation/a-solution-holds-alternatives-of-one-job.md`](../../../../../docs/explanation/a-solution-holds-alternatives-of-one-job.md), [`docs/explanation/admitting-a-technology.md`](../../../../../docs/explanation/admitting-a-technology.md), [`docs/explanation/adopting-solutions-from-a-library.md`](../../../../../docs/explanation/adopting-solutions-from-a-library.md) and 186 more
 
-### Top implementations of Application steps
+### Top implementations of Follow application steps
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Steps followed](SPECS.md#metric-for-application-steps)**. Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
+**How it is scored:** **[Measure steps followed](SPECS.md#metric-for-follow-application-steps)**. Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Complete ordered steps](SPECS.md#the-stepsesoi-steps)** | `the-steps:esoi-steps` | Every principle of the framework is carried out by at least one step, in one order from purpose to selection by metric and on to continued improvement. The steps where a person is needed are marked, each step says how to size it to the work, a map names the step to return to for each kind of change, and the steps are applied to themselves. A short first pass takes a newcomer through the whole order once, briefly, and ends in a measured choice. | [`interface.py`](interface.py) | selected | [Guidance distribution](../../structure/skill_distribution/README.md) |
-| **[Project documentation checklist](SPECS.md#the-stepsboard-checklist)** | `the-steps:board-checklist` | A checklist of eighteen short items kept beside the work it documents, from purpose, audience and problems through knowledge and ideals to implementations, better alternatives and continued improvement. | no code yet |  | none |
+| **[Complete Ordered Steps](SPECS.md#the-stepsesoi-steps)** | `the-steps:esoi-steps` | Every principle of the framework is carried out by at least one step, in one order from purpose to selection by metric and on to continued improvement. The steps where a person is needed are marked, each step says how to size it to the work, a map names the step to return to for each kind of change, and the steps are applied to themselves. A short first pass takes a newcomer through the whole order once, briefly, and ends in a measured choice. | [`interface.py`](interface.py) | selected | [Distribute guidance](../../structure/skill_distribution/README.md) |
+| **[Project Documentation Checklist](SPECS.md#the-stepsboard-checklist)** | `the-steps:board-checklist` | A checklist of eighteen short items kept beside the work it documents, from purpose, audience and problems through knowledge and ideals to implementations, better alternatives and continued improvement. | no code yet |  | none |
 
 ## Metrics
 
-- **[Steps followed](SPECS.md#metric-for-application-steps):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
+- **[Measure steps followed](SPECS.md#metric-for-follow-application-steps):** Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 
 ## Problems
 

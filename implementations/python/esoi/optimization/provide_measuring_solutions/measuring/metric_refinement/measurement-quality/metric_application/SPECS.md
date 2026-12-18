@@ -2,17 +2,17 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [Measurement quality](../SPECS.md#measurement-quality)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Measurement Quality](../SPECS.md#measurement-quality)
 
 ## Solutions
 
 ### metric-application
 
-<!-- esoi-base: name=cfc96886 approach=696c4129 purpose=a371d563 description=65b02ce3 out_of_scope=22c8dab6 measures_of_success=28763dd5 milestones=4bfb499e knowledge=0f7c234f parameters=8a940a79 inputs=ef893c78 outputs=c3df3d05 application_question=d4ab2462 problem_ids=079044e6 ideal_ids=de4adef8 metric_ids=6dbdeb0c interface_name=f7d36577 implementations=4855ff6c selected=4855ff6c parent_problem_ids=afa12281 authoritative_metric_id=6dbdeb0c -->
+<!-- esoi-base: name=dd52edcc approach=696c4129 purpose=a371d563 description=65b02ce3 out_of_scope=22c8dab6 measures_of_success=28763dd5 milestones=4bfb499e knowledge=0f7c234f parameters=db79ef2e inputs=48464944 outputs=d57a5d9f application_question=d4ab2462 problem_ids=079044e6 ideal_ids=de4adef8 metric_ids=6dbdeb0c interface_name=f7d36577 implementations=4855ff6c selected=4855ff6c parent_problem_ids=afa12281 authoritative_metric_id=6dbdeb0c -->
 
-> Chosen now: [Scale adaptation in rating_scale.py](#metric-applicationscale-adaptation) (it is the one selected).
+> Chosen now: [Scale Adaptation in rating_scale.py](#metric-applicationscale-adaptation) (it is the one selected).
 
-**Name:** Metric application
+**Name:** Apply a measure across intents
 
 **Approach:** An application names the measure it applies and gives only what differs; the library merges them and reports an area left on the measure's own words.
 
@@ -30,11 +30,11 @@
 
 **Knowledge:** Joshua, 2026-12-15: every application of the metric specifies its own version of meaning for each rating value; interface and application question fields help with this. The skill's metric-refinement:metric-hierarchy: one metric serves many solutions through its parameters.
 
-**Parameters:** The applied measure; object; owner; audience; each area's meaning per value; a tighter pass if wanted.
+**Parameters:** applied_measure (The applied measure), object (Object), owner (Owner), audience (Audience), area_meanings (Each area's meaning per value), tighter_pass (A tighter pass if wanted)
 
-**Inputs:** The application text or CSV.
+**Inputs:** application_text (The application text or CSV)
 
-**Outputs:** A scale that rates on the measure's values with the application's meanings.
+**Outputs:** applied_scale (A scale that rates on the measure's values with the application's meanings)
 
 **Application question:** What will you rate, for whom, and what does each level mean for it?
 
@@ -48,19 +48,19 @@
 - [ideal-role-reflected](../SPECS.md#ideal-role-reflected) (Role reflected)
 
 **Metric ids:**
-- [metric-metric-application](#metric-for-metric-application)
+- [metric-metric-application](#metric-for-apply-a-measure-across-intents)
 
 **Interface name:** rating_scale
 
 **Implementations:**
-- [scale-adaptation](#metric-applicationscale-adaptation) (Scale adaptation in rating_scale.py)
+- [scale-adaptation](#metric-applicationscale-adaptation) (Scale Adaptation in rating_scale.py)
 
-**Selected:** [scale-adaptation](#metric-applicationscale-adaptation) (Scale adaptation in rating_scale.py)
+**Selected:** [scale-adaptation](#metric-applicationscale-adaptation) (Scale Adaptation in rating_scale.py)
 
 **Parent problem ids:**
 - [prob-metric-measures-a-stand-in](../../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-**Authoritative metric id:** [metric-metric-application](#metric-for-metric-application)
+**Authoritative metric id:** [metric-metric-application](#metric-for-apply-a-measure-across-intents)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -70,9 +70,9 @@
 
 ### metric-application:scale-adaptation
 
-<!-- esoi-base: name=ebdedc1a description=09f7773e advantages=46894280 disadvantages=ba1921ba solution_id=18e3400a -->
+<!-- esoi-base: name=c85d21f7 description=09f7773e advantages=46894280 disadvantages=ba1921ba solution_id=18e3400a -->
 
-**Name:** Scale adaptation in rating_scale.py
+**Name:** Scale Adaptation in rating_scale.py
 
 **Description:** A scale text or CSV that starts with a named measure (`writing-quality; ...`, or a `builds on` row) replaces that measure's parts; values fixed, pass only raised; commits 82da7c1, 66e9d3f. Selected because: the only implementation.
 
@@ -80,13 +80,13 @@
 
 **Disadvantages:** The code calls the link builds_on, a word for inheritance, not application; to rename once this intent's solutions are settled.
 
-**Solution id:** [metric-application](#metric-application) (Metric application)
+**Solution id:** [metric-application](#metric-application) (Apply a measure across intents)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Metric application
+### Metric for Apply a measure across intents
 
 <!-- esoi-base: purpose=834e00ad cascading_conditionals=bbb72a52 solution_ids=18e3400a measuring_solution_ids=2e3a8cb2 parameters=0802e848 parent_metric_ids=15b06dda -->
 
@@ -98,7 +98,7 @@
 
 > **Measured by:**
 >
-> - **Rating quality** ([measure-rating-quality](../measure_rating_quality/SPECS.md#measure-rating-quality)): Give people who rely on a rating scale levels they can trust to guide their decisions.
+> - **Rate scale levels** ([measure-rating-quality](../measure_rating_quality/SPECS.md#measure-rating-quality)): Give people who rely on a rating scale levels they can trust to guide their decisions.
 
 **Purpose:** Per application: a level and reason for validity, reliability and economy on the rating-quality scale; the number and whether it passes.
 
@@ -108,19 +108,19 @@
 - agreement [real=yes | sample=sample:1 | gate=all-pass | tier=3 | by=either]
 
 **Solution ids:**
-- [metric-application](#metric-application) (Metric application)
+- [metric-application](#metric-application) (Apply a measure across intents)
 
 **Measuring solution ids:**
-- [measure-rating-quality](../measure_rating_quality/SPECS.md#measure-rating-quality) (Rating quality)
+- [measure-rating-quality](../measure_rating_quality/SPECS.md#measure-rating-quality) (Rate scale levels)
 
 **Parameters:**
 
-- **Rating quality** ([measure-rating-quality](../measure_rating_quality/SPECS.md#measure-rating-quality))
+- **Rate scale levels** ([measure-rating-quality](../measure_rating_quality/SPECS.md#measure-rating-quality))
   - **Question:** Which rating scale do you want rated?
   - **Answer:** object: one application of a measure (its scale text or CSV with the meanings it gives each level)
 
 **Parent metric ids:**
-- [metric-measurement-quality](../measure_rating/SPECS.md#metric-for-measure-rating)
+- [metric-measurement-quality](../measure_rating/SPECS.md#metric-for-rate-a-measures-specification)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

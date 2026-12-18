@@ -25,7 +25,7 @@
 **Workarounds:** Fixed patterns in place of judgement, trusting the most capable judge available without measuring it, checking a few verdicts by hand, and a person reviewing every verdict.
 
 **Solution ids:**
-- [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
+- [esoi-behaviour-judge](#esoi-behaviour-judge) (Judge ESOI behaviour)
 
 **Ideal ids:**
 - [ideal-calibrated-judging](#ideal-calibrated-judging) (Calibrated judgement)
@@ -54,7 +54,7 @@
 - [prob-behaviour-verdicts-uncalibrated](#prob-behaviour-verdicts-uncalibrated) (Uncalibrated judgement)
 
 **Solution ids:**
-- [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
+- [esoi-behaviour-judge](#esoi-behaviour-judge) (Judge ESOI behaviour)
 
 **Parent ideal ids:**
 - [ideal-principled-behaviour](../SPECS.md#ideal-principled-behaviour) (Principled behaviour)
@@ -64,11 +64,11 @@
 
 ### esoi-behaviour-judge
 
-<!-- esoi-base: name=ba0d9868 approach=b2531b21 purpose=a2fe4556 description=8dd79dc2 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=9bc097d9 inputs=0e6d8a76 outputs=5b41273a effects=e4bff258 usage_notes=ca0021a7 application_question=136301a6 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb ideal_ids_limitations=76602ef3 milestones_sentence=e80037d5 -->
+<!-- esoi-base: name=d1f93939 approach=b2531b21 purpose=a2fe4556 description=8dd79dc2 out_of_scope=8bca5b8e measures_of_success=1cbe9322 milestones=ac96634d knowledge=551cd016 tags=5c7bc81a parameters=a78d4b3d inputs=e2aea5b0 outputs=86b1ba66 effects=ffa7f3c5 usage_notes=ca0021a7 application_question=136301a6 problem_ids=d879589e ideal_ids=4997ef1b metric_ids=93a4b7bb interface_name=7cea5237 implementations=08fb1ac6 selected=1536e069 authoritative_metric_id=93a4b7bb ideal_ids_limitations=76602ef3 milestones_sentence=e80037d5 -->
 
-> Chosen now: [AI judge by stated criteria](#esoi-behaviour-judgemodel-judge-on-the-rubric) (it is the one selected). The metric's leader is [Fixed patterns only](#esoi-behaviour-judgeregex-checks-only).
+> Chosen now: [AI Judge by Stated Criteria](#esoi-behaviour-judgemodel-judge-on-the-rubric) (it is the one selected). The metric's leader is [Fixed Patterns Only](#esoi-behaviour-judgeregex-checks-only).
 
-**Name:** ESOI behaviour judge
+**Name:** Judge ESOI behaviour
 
 **Approach:** Judge each piece of work against the behaviour a principle calls for and the failure it guards against, and measure the judge by its agreement with the author's own verdicts.
 
@@ -95,13 +95,13 @@
 
 **Tags:** [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters:** The judge, the criteria of each situation, and the examples of author's verdict.
+**Parameters:** judge (The judge), criteria (The criteria of each situation), author_verdict_examples (The examples of author's verdict)
 
-**Inputs:** A situation, and a piece of work produced for it
+**Inputs:** situation (A situation), work (A piece of work produced for it)
 
-**Outputs:** A verdict, pass or fail, with its reason in one line
+**Outputs:** verdict (A verdict, pass or fail, with its reason in one line)
 
-**Effects:** A judge that is an AI makes one call for each piece of work judged, which has a cost.
+**Effects:** call_cost (A judge that is an AI makes one call for each piece of work judged, which has a cost)
 
 **Usage notes:** A judge's agreement with the author is shown beside every result it judges. Every way of giving an AI the principles that is compared has its work judged by the same judge. A metric judged by a judge whose agreement with the author has not been measured is reported as such.
 
@@ -115,18 +115,18 @@
   - **Limitations:** The attention a person spends on judging is outside the measurement, which counts agreement.
 
 **Metric ids:**
-- [metric-esoi-judge-agreement](#metric-for-esoi-behaviour-judge)
+- [metric-esoi-judge-agreement](#metric-for-judge-esoi-behaviour)
 
 **Interface name:** EsoiBehaviourJudging
 
 **Implementations:**
-- [model-judge-on-the-rubric](#esoi-behaviour-judgemodel-judge-on-the-rubric) (AI judge by stated criteria)
-- [regex-checks-only](#esoi-behaviour-judgeregex-checks-only) (Fixed patterns only)
-- [human-review-of-every-reply](#esoi-behaviour-judgehuman-review-of-every-reply) (Author judges all work)
+- [model-judge-on-the-rubric](#esoi-behaviour-judgemodel-judge-on-the-rubric) (AI Judge by Stated Criteria)
+- [regex-checks-only](#esoi-behaviour-judgeregex-checks-only) (Fixed Patterns Only)
+- [human-review-of-every-reply](#esoi-behaviour-judgehuman-review-of-every-reply) (Author Review of All Work)
 
-**Selected:** [model-judge-on-the-rubric](#esoi-behaviour-judgemodel-judge-on-the-rubric) (AI judge by stated criteria)
+**Selected:** [model-judge-on-the-rubric](#esoi-behaviour-judgemodel-judge-on-the-rubric) (AI Judge by Stated Criteria)
 
-**Authoritative metric id:** [metric-esoi-judge-agreement](#metric-for-esoi-behaviour-judge)
+**Authoritative metric id:** [metric-esoi-judge-agreement](#metric-for-judge-esoi-behaviour)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -136,9 +136,9 @@
 
 ### esoi-behaviour-judge:model-judge-on-the-rubric
 
-<!-- esoi-base: name=6567d39b description=5a3d4de8 advantages=cf4efc3f disadvantages=82692426 artifacts=2edd27ae solution_id=2048ae6f -->
+<!-- esoi-base: name=48838946 description=5a3d4de8 advantages=cf4efc3f disadvantages=82692426 artifacts=2edd27ae solution_id=2048ae6f -->
 
-**Name:** AI judge by stated criteria
+**Name:** AI Judge by Stated Criteria
 
 **Description:** An AI reads each piece of work against the situation's criteria in words, the behaviour called for and the failure guarded against, without seeing any pattern or example answer, and gives a verdict with a reason. Fixed patterns run first and settle only the work that plainly fails.
 
@@ -149,7 +149,7 @@
 **Artifacts:**
 - [implementations/python/esoi/understanding/esoi_for_ai/esoi_behaviour_judge/interface.py::ModelJudgeOnTheRubric](interface.py)
 
-**Solution id:** [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
+**Solution id:** [esoi-behaviour-judge](#esoi-behaviour-judge) (Judge ESOI behaviour)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
 
@@ -157,9 +157,9 @@
 
 ### esoi-behaviour-judge:regex-checks-only
 
-<!-- esoi-base: name=6547de14 description=321b7ebe advantages=68f29bd5 disadvantages=74857f8f artifacts=8bece46b solution_id=2048ae6f baseline=d824a183 -->
+<!-- esoi-base: name=a9ccc6a7 description=321b7ebe advantages=68f29bd5 disadvantages=74857f8f artifacts=8bece46b solution_id=2048ae6f baseline=d824a183 -->
 
-**Name:** Fixed patterns only
+**Name:** Fixed Patterns Only
 
 **Description:** Each situation lists phrases that work acting by the principle has to contain and phrases it must not, and a piece of work passes when both lists are satisfied.
 
@@ -171,7 +171,7 @@
 - [implementations/python/evaluation/components/judge_esoi_behaviour/impls/regex_only.py](../../../../evaluation/components/judge_esoi_behaviour/impls/regex_only.py)
 - $ esoi run judge_esoi_behaviour --impl regex_only | measures this implementation on its solution's metric
 
-**Solution id:** [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
+**Solution id:** [esoi-behaviour-judge](#esoi-behaviour-judge) (Judge ESOI behaviour)
 
 **Baseline:** 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
@@ -179,9 +179,9 @@
 
 ### esoi-behaviour-judge:human-review-of-every-reply
 
-<!-- esoi-base: name=13255783 description=ef9a3d25 advantages=d65c20fe disadvantages=b09635a0 solution_id=2048ae6f baseline=d824a183 -->
+<!-- esoi-base: name=89f88809 description=ef9a3d25 advantages=d65c20fe disadvantages=b09635a0 solution_id=2048ae6f baseline=d824a183 -->
 
-**Name:** Author judges all work
+**Name:** Author Review of All Work
 
 **Description:** ESOI's author reads each piece of work and gives the verdict.
 
@@ -189,7 +189,7 @@
 
 **Disadvantages:** It spends the scarcest attention on every piece of work, so it can't keep pace with what AI produces. A person's verdicts also vary with time and fatigue, and with no second judge that variation goes unseen.
 
-**Solution id:** [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
+**Solution id:** [esoi-behaviour-judge](#esoi-behaviour-judge) (Judge ESOI behaviour)
 
 **Baseline:** 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
@@ -197,7 +197,7 @@
 
 ## Metrics
 
-### Metric for ESOI behaviour judge
+### Metric for Judge ESOI behaviour
 
 <!-- esoi-base: purpose=b37165f9 cascading_conditionals=30c2e11b expiration=405fbb76 solution_ids=2048ae6f measuring_solution_ids=cd4c6f6b parameters=844fc8b3 command=9dbe1011 parent_metric_ids=b07ac045 run_policy_ids=a8083038 cascading_conditionals_instruction=3082cdd4 cascading_conditionals_pass=86b8bfd4 cascading_conditionals_when=ce377a9e -->
 
@@ -209,8 +209,8 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-> - **Labelled-answer check** ([labelled-answer-check](../../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+> - **Measure implementations on real cases** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Check answers against labels** ([labelled-answer-check](../../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 
 **Purpose:** The share of examples of known verdict to which a judge gives that verdict; beside it, the counts of examples it passed that should fail and failed that should pass, and the share of the known verdicts that are the author's own.
 
@@ -238,28 +238,28 @@
 **Expiration:** Results expire when the AI behind a judge, the criteria or the labelled examples change; a tier's result otherwise stands.
 
 **Solution ids:**
-- [esoi-behaviour-judge](#esoi-behaviour-judge) (ESOI behaviour judge)
+- [esoi-behaviour-judge](#esoi-behaviour-judge) (Judge ESOI behaviour)
 
 **Measuring solution ids:**
-- [measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [labelled-answer-check](../../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
+- [measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [labelled-answer-check](../../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Check answers against labels)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: examples of work with a known verdict, some that should pass and some that should fail. Pass rule: an example passes when the judge gives the known verdict; the counts passed that should fail and failed that should pass are kept beside the value, and a thirty-example tier needs 0.9 of them. Ensures: Ensures a judge's verdicts on an AI's work agree with those ESOI's author would give. Limits: Agreement is only as good as the source of the known verdicts: where they come from whoever wrote a judge's criteria, it shows consistency with that writer, not calibration against the author. The examples are few and were written for the purpose, so agreement on work as it arises may differ.
-- **Labelled-answer check** ([labelled-answer-check](../../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
+- **Check answers against labels** ([labelled-answer-check](../../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
   - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
   - **Answer:** The examples and their known verdicts, each marked as the author's own or as written by whoever wrote the judge's criteria; the share that are the author's own is kept beside the result.
 
 **Command:** esoi run judge_esoi_behaviour --impl model_judge
 
 **Parent metric ids:**
-- [metric-esoi-behaviour-adherence](../SPECS.md#metric-for-esoi-applied-to-ai-behaviour)
+- [metric-esoi-behaviour-adherence](../SPECS.md#metric-for-apply-esoi-in-ai-behaviour)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

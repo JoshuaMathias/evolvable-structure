@@ -2,17 +2,17 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [Measurement quality](../SPECS.md#measurement-quality)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Measurement Quality](../SPECS.md#measurement-quality)
 
 ## Solutions
 
 ### measure-rating-quality
 
-<!-- esoi-base: name=330de83a approach=1cdb4113 purpose=e458ce65 description=75cd11fe measures_of_success=0429b94c milestones=2c2f39b5 limitations=a90c6083 application_question=7b0b63e7 milestones_sentence=d2669d6e -->
+<!-- esoi-base: name=0c8132fa approach=1cdb4113 purpose=e458ce65 description=75cd11fe measures_of_success=0429b94c milestones=2c2f39b5 limitations=a90c6083 application_question=7b0b63e7 milestones_sentence=d2669d6e -->
 
 > No implementation is selected yet.
 
-**Name:** Rating quality
+**Name:** Rate scale levels
 
 **Approach:** Improve a scale by rating its levels with a reason for each and checking them against how two raters rate the same items.
 

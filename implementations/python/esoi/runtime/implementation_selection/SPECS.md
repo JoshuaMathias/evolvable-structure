@@ -25,7 +25,7 @@
 **Workarounds:** Repeating the decision in the configuration of each place it is used, comparing the copies, and announcing each change.
 
 **Solution ids:**
-- [implementation-selection](#implementation-selection) (Contextual selection)
+- [implementation-selection](#implementation-selection) (Select implementations by context)
 
 **Ideal ids:**
 - [ideal-metric-chosen-defaults](../../optimization/SPECS.md#ideal-metric-chosen-defaults) (Humble selection)
@@ -36,11 +36,11 @@
 
 ### implementation-selection
 
-<!-- esoi-base: name=c206ae29 approach=a1d9761a purpose=93bd9a69 description=853d1fec out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=576cfd87 knowledge=d562a1b3 tags=51a91ab8 parameters=c3856e56 inputs=088942ea outputs=7fcf888b effects=88c123fa usage_notes=ae0a011f application_question=de8a864b problem_ids=02919e31 ideal_ids=610210ab metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 ideal_ids_limitations=0cc8048c milestones_sentence=1e879837 -->
+<!-- esoi-base: name=a80f0c01 approach=a1d9761a purpose=93bd9a69 description=853d1fec out_of_scope=bf8d7b54 measures_of_success=8371eaac milestones=576cfd87 knowledge=d562a1b3 tags=51a91ab8 parameters=3cfb2468 inputs=8fc88bf3 outputs=cb249815 effects=97e07308 usage_notes=ae0a011f application_question=de8a864b problem_ids=02919e31 ideal_ids=610210ab metric_ids=fb8b3202 interface_name=d3d8c0f3 implementations=452442cb selected=35e2c3de parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=fb8b3202 ideal_ids_limitations=0cc8048c milestones_sentence=1e879837 -->
 
-> Chosen now: [Declarations in code](#implementation-selectiondeclarations) (it is the one selected and it leads the metric, 32 of 32 cases).
+> Chosen now: [Declarations in Code](#implementation-selectiondeclarations) (it is the one selected and it leads the metric, 32 of 32 cases).
 
-**Name:** Contextual selection
+**Name:** Select implementations by context
 
 **Approach:** Resolve each use of a solution to the most specific choice that applies to its context, default to the implementation the solution's metric selected, and refuse a choice that names no known implementation.
 
@@ -75,13 +75,13 @@
 
 **Tags:** [{"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters:** A solution; optionally a choice of implementation for a context, from the narrowest to the widest, with its reason. A choice may name an implementation together with settings for it. A caller may also state the tier of the solution's metric that is sufficient for switching to the best implementation.
+**Parameters:** solution (A solution), context_choice (Optionally a choice of implementation for a context, from the narrowest to the widest, with its reason. A choice may name an implementation together with settings for it), sufficient_tier (A caller may also state the tier of the solution's metric that is sufficient for switching to the best implementation)
 
-**Inputs:** A use of a solution, the context of that use, and the implementation selected in the solution's specification
+**Inputs:** use (A use of a solution), use_context (The context of that use), selected_implementation (The implementation selected in the solution's specification)
 
-**Outputs:** The implementation that serves the use, and the choice that led to it
+**Outputs:** serving_implementation (The implementation that serves the use), leading_choice (The choice that led to it)
 
-**Effects:** None beyond serving the use; nothing is written.
+**Effects:** writes_nothing (None beyond serving the use; nothing is written)
 
 **Usage notes:** Let the solution's metric decide the default, and state any other choice in the narrowest context that needs it, with its reason.
 
@@ -101,16 +101,16 @@
   - **Limitations:** Whether the implementation decided for a context is the best available is seen only where the choice carries a result of the solution's metric for that context.
 
 **Metric ids:**
-- [metric-resolution-correctness](#metric-for-contextual-selection)
+- [metric-resolution-correctness](#metric-for-select-implementations-by-context)
 
 **Interface name:** ImplementationSelecting
 
 **Implementations:**
-- [declarations](#implementation-selectiondeclarations) (Declarations in code)
-- [entry-point-plugins](#implementation-selectionentry-point-plugins) (Installed plugins)
-- [metric-per-context](#implementation-selectionmetric-per-context) (Defaults per context)
+- [declarations](#implementation-selectiondeclarations) (Declarations in Code)
+- [entry-point-plugins](#implementation-selectionentry-point-plugins) (Installed Plugins)
+- [metric-per-context](#implementation-selectionmetric-per-context) (Defaults per Context)
 
-**Selected:** [declarations](#implementation-selectiondeclarations) (Declarations in code)
+**Selected:** [declarations](#implementation-selectiondeclarations) (Declarations in Code)
 
 **Parent problem ids:**
 - [prob-switching-means-editing-code](../../SPECS.md#prob-switching-means-editing-code) (Contributions stay local)
@@ -118,7 +118,7 @@
 **Parent ideal ids:**
 - [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled value)
 
-**Authoritative metric id:** [metric-resolution-correctness](#metric-for-contextual-selection)
+**Authoritative metric id:** [metric-resolution-correctness](#metric-for-select-implementations-by-context)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -128,9 +128,9 @@
 
 ### implementation-selection:declarations
 
-<!-- esoi-base: name=52aa6b2d description=2b7fb588 advantages=70b3514f disadvantages=ff4d1b00 artifacts=285455be solution_id=88d8e555 uses_solution_ids=9ef33d0f -->
+<!-- esoi-base: name=34a62cca description=2b7fb588 advantages=70b3514f disadvantages=ff4d1b00 artifacts=285455be solution_id=88d8e555 uses_solution_ids=9ef33d0f -->
 
-**Name:** Declarations in code
+**Name:** Declarations in Code
 
 **Description:** Each alternative is declared beside its own code, and the interface is declared once with the solution it stands for; a use is a call to that interface. The implementation is composed of two parts. A table of each solution's implementations by name, kept as plain data that the declarations fill, turns a name into its implementation and reads nothing from its surroundings. An ordered set of layers gives the table the name for each use: a name given for the single use, a choice held for a scope of work, a setting of the environment, a setting of the deployment, and last the implementation selected in the solution's specification, read from Intent registry when the use happens. The chosen implementation is loaded only when first used, so what an unused alternative requires is never needed. A name the solution doesn't list is refused with the valid names. A name may carry settings for its implementation, and the same implementation with other settings is then one more alternative, chosen like any other. A system that must hold still pins the selections it runs with, each pin keeping the result from Cascading comparison that justified it, and a newer selection waits until its owner moves the pin.
 
@@ -147,19 +147,19 @@
 - [docs/how-to/](../../../../../docs/how-to) | how an interface and its alternatives are declared (declare-a-solutions-interface), and how a system holds still and moves on its own schedule (pin-selections-for-production)
 - $ esoi run select_an_implementation --impl live_selector | measures this implementation on its solution's metric
 
-**Solution id:** [implementation-selection](#implementation-selection) (Contextual selection)
+**Solution id:** [implementation-selection](#implementation-selection) (Select implementations by context)
 
 **Uses solution ids:**
-- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
-- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
+- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
+- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### implementation-selection:entry-point-plugins
 
-<!-- esoi-base: name=d6ee4272 description=fa087241 advantages=a945841c disadvantages=5015a06a solution_id=88d8e555 -->
+<!-- esoi-base: name=15c82606 description=fa087241 advantages=a945841c disadvantages=5015a06a solution_id=88d8e555 -->
 
-**Name:** Installed plugins
+**Name:** Installed Plugins
 
 **Description:** Each alternative is a separate package that registers itself with the solution when it is installed, so anyone can contribute one with no change to the solution or to the other alternatives. A use is served the choice named for it or for its environment, and otherwise the default in the solution's specification; a name that isn't installed is refused with the names that are.
 
@@ -167,15 +167,15 @@
 
 **Disadvantages:** What can be served depends on what happens to be installed, so one system can behave differently in two environments with no stated choice to explain the difference, and a default that isn't installed can't serve. The solution's specification can't list every alternative, so not all of them are compared on its metric before one is served.
 
-**Solution id:** [implementation-selection](#implementation-selection) (Contextual selection)
+**Solution id:** [implementation-selection](#implementation-selection) (Select implementations by context)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### implementation-selection:metric-per-context
 
-<!-- esoi-base: name=078d4ace description=7f370eff advantages=3ab141ec disadvantages=4a0de4d5 solution_id=88d8e555 -->
+<!-- esoi-base: name=9628888d description=7f370eff advantages=3ab141ec disadvantages=4a0de4d5 solution_id=88d8e555 -->
 
-**Name:** Defaults per context
+**Name:** Defaults per Context
 
 **Description:** The solution's specification holds, beside its default, the implementation that its metric determines best for each context the metric's cases tell apart, and lists the alternatives. Each use states its context, in the words the specification uses for contexts, and is served the implementation determined for that context, or the default where the context has none; a name the specification doesn't list is refused with the valid names. No choice is a setting kept by those who use the solution: every difference between contexts is decided by the metric and held where the default is held.
 
@@ -183,13 +183,13 @@
 
 **Disadvantages:** A context the metric's cases never distinguished can't be given its own choice, so an unusual situation is served the default until cases exist for it. Each use has to state its context in terms the specification knows. A choice can't be tried in one place before it is decided for every use of that context.
 
-**Solution id:** [implementation-selection](#implementation-selection) (Contextual selection)
+**Solution id:** [implementation-selection](#implementation-selection) (Select implementations by context)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Contextual selection
+### Metric for Select implementations by context
 
 <!-- esoi-base: purpose=296947ff cascading_conditionals=3fb7318f expiration=b9d36fbe solution_ids=88d8e555 measuring_solution_ids=554efb0d parameters=86f05a58 command=38a0e364 parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=97f60105 cascading_conditionals_pass=a3d0eb5b cascading_conditionals_when=4153a703 -->
 
@@ -201,7 +201,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of uses that are served by the implementation decided for their context or, where none can be, are refused with the valid choices; over all uses evaluated.
 
@@ -229,14 +229,14 @@
 **Expiration:** Results expire when the way a use is resolved changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [implementation-selection](#implementation-selection) (Contextual selection)
+- [implementation-selection](#implementation-selection) (Select implementations by context)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: uses of a solution in different contexts, each with the implementation decided for its context, and some contexts for which none can be. Pass rule: a use passes when it is served by the implementation decided for its context or, where none can be, is refused with the valid choices. Ensures: Ensures every use of a solution is served by the implementation decided for its context, and never silently by another. Limits: It confirms that what was decided is what served, not that the decision was good. A use that reaches an implementation without going through the solution's interface is not seen. A context that no case or observation covers is not seen. A choice for a context that has no reason, or has outlived its reason, counts as served as decided.
 
@@ -246,7 +246,7 @@
 - [metric-contribution-reach](../../SPECS.md#metric-for-operate-esoi)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

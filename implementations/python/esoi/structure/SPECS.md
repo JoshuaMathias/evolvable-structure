@@ -9,7 +9,7 @@
 
 ### structure
 
-<!-- esoi-base: name=e7e1f186 vision_statement=a38ed4ad opportunities=cecec44a solution_coherence=8a36af11 solution_diagram=ec8d0b3c implements=664cb3d9 description=298be656 advantages=ac512d41 disadvantages=62d9ca2e artifacts=e6f31a83 uses_solution_ids=7213913a -->
+<!-- esoi-base: name=e7e1f186 vision_statement=a38ed4ad opportunities=cecec44a solution_coherence=8a36af11 solution_diagram=e2aa3748 implements=664cb3d9 description=298be656 advantages=ac512d41 disadvantages=62d9ca2e artifacts=e6f31a83 uses_solution_ids=7213913a -->
 
 **Name:** Structure Tools
 
@@ -19,7 +19,7 @@
 
 **Solution coherence:** An intent keeps the benefit of what is built on it when one network says what stays, what may change and what comes next, and when that network is known to be sound after every change. Intent registry holds the network, in which each solution's specification stays stable for those who depend on it, its implementations may change, and its milestones give the next priority. It takes the fields of every specification from the author's templates through Template following, so a refinement of the templates reaches everything written to them. It leaves what is built to state its own facts through Fact derivation, so no one specifies them a second time. Solution adoption lets an intent build on solutions defined under another intent, and it resolves each reference against the specifications that Intent registry holds. Purpose map gives every part of what is built a solution it serves, which it reads from Intent registry, so a change of intent shows the parts it touches. Structure check verifies on every change that the whole is still sound. It reads the network from Intent registry, the fields a specification must have from Template following, and the solution each part serves from Purpose map. It then asks Division quality how well the work is divided and reports where the division is worst, without stopping a change for it. It verifies that the pages people read and correct, and the tables they review, still say what the specifications say, through Readable specifications, Specification correction and Review tracker. It verifies each metric's tiers as Cascading comparison reads them, and each selected implementation as Contextual selection resolves it. Guidance distribution delivers the author's current guidance, whole and safe to share, to every project that adopts the library's standards, so a project benefits from the standards without copying them. Structure weighing keeps all of this worth its cost by weighing each rule that Structure check runs against the mistakes the rule prevents. Because each solution's milestones are held in the network in order, the next highest priority improvement is shown from the network alone, and because each of these solutions has a metric of its own, the structure improves by the same means it gives everything built on it.
 
-**Solution diagram:** flowchart LR; IR["Intent registry"]; TF["Template following"]; FD["Fact derivation"]; SA["Solution adoption"]; PM["Purpose map"]; CK["Structure check"]; DQ["Division quality"]; SW["Structure weighing"]; RS["Readable specifications"]; SC["Specification correction"]; RT["Review tracker"]; CC["Cascading comparison"]; GD["Guidance distribution"]; CS["Contextual selection"]; TF -->|"The fields of each specification template"| IR; FD -->|"The facts that what is built states of itself"| IR; IR -->|"The specifications a reference resolves to"| SA; IR -->|"The solutions a part may serve"| PM; IR -->|"The network to verify"| CK; PM -->|"The solution each part serves"| CK; TF -->|"The fields a specification must have"| CK; DQ -->|"How well the work is divided, and where it is worst"| CK; RS -->|"The pages people read"| CK; SC -->|"The corrections people make on a page"| CK; RT -->|"The tables people review"| CK; CC -->|"The tiers of each metric"| CK; CS -->|"The implementation selected for each solution"| CK; CK -->|"The rules run and the exceptions granted"| SW
+**Solution diagram:** flowchart LR; IR["Hold intent specifications"]; TF["Follow the specification template"]; FD["Derive facts from what is built"]; SA["Adopt solutions defined elsewhere"]; PM["Map parts to purposes"]; CK["Check the structure rules"]; DQ["Assess how a structure divides work"]; SW["Weigh structure against its cost"]; RS["Display specifications readably"]; SC["Correct specifications in place"]; RT["Review intents with their results"]; CC["Compare implementations by metric"]; GD["Distribute guidance"]; CS["Select implementations by context"]; TF -->|"The fields of each specification template"| IR; FD -->|"The facts that what is built states of itself"| IR; IR -->|"The specifications a reference resolves to"| SA; IR -->|"The solutions a part may serve"| PM; IR -->|"The network to verify"| CK; PM -->|"The solution each part serves"| CK; TF -->|"The fields a specification must have"| CK; DQ -->|"How well the work is divided, and where it is worst"| CK; RS -->|"The pages people read"| CK; SC -->|"The corrections people make on a page"| CK; RT -->|"The tables people review"| CK; CC -->|"The tiers of each metric"| CK; CS -->|"The implementation selected for each solution"| CK; CK -->|"The rules run and the exceptions granted"| SW
 
 **Implements:** [ensure-structure](../SPECS.md#ensure-structure) (Ensure structure)
 
@@ -38,11 +38,11 @@
 - [esoi/standards/](../../../../esoi/standards) | the rules, each with the risk it mitigates
 
 **Uses solution ids:**
-- [readable-specs](../understanding/readable_specs/SPECS.md#readable-specs) (Readable specifications)
-- [specification-correction](../understanding/specification_correction/SPECS.md#specification-correction) (Specification correction)
-- [review-tracker](../understanding/review_tracker/SPECS.md#review-tracker) (Review tracker)
-- [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
-- [leaderboard](../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
+- [readable-specs](../understanding/readable_specs/SPECS.md#readable-specs) (Display specifications readably)
+- [specification-correction](../understanding/specification_correction/SPECS.md#specification-correction) (Correct specifications in place)
+- [review-tracker](../understanding/review_tracker/SPECS.md#review-tracker) (Review intents with their results)
+- [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
+- [leaderboard](../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
 
 ## Problems
 
@@ -65,8 +65,8 @@
 **Workarounds:** Asking whoever made a part, periodic clean-up, naming a person responsible for each part, and leaving in place whatever is not understood.
 
 **Solution ids:**
-- [ownership-map](ownership_map/SPECS.md#ownership-map) (Purpose map)
-- [structure-check](structure_check/SPECS.md#structure-check) (Structure check)
+- [ownership-map](ownership_map/SPECS.md#ownership-map) (Map parts to purposes)
+- [structure-check](structure_check/SPECS.md#structure-check) (Check the structure rules)
 
 **Ideal ids:**
 - [ideal-explicit-intent](../SPECS.md#ideal-explicit-intent) (Understood intent)
@@ -96,8 +96,8 @@
 **Workarounds:** Searching for every mention, asking those who built it, and testing everything again after each change.
 
 **Solution ids:**
-- [intent-registry](intent_registry/SPECS.md#intent-registry) (Intent registry)
-- [ownership-map](ownership_map/SPECS.md#ownership-map) (Purpose map)
+- [intent-registry](intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
+- [ownership-map](ownership_map/SPECS.md#ownership-map) (Map parts to purposes)
 
 **Ideal ids:**
 - [ideal-lasting-progress](../SPECS.md#ideal-lasting-progress) (Lasting progress)
@@ -125,7 +125,7 @@
 - [prob-purposeless-oversized-code](#prob-purposeless-oversized-code) (Purpose untraceable)
 
 **Solution ids:**
-- [ownership-map](ownership_map/SPECS.md#ownership-map) (Purpose map)
+- [ownership-map](ownership_map/SPECS.md#ownership-map) (Map parts to purposes)
 
 **Parent ideal ids:**
 - [ideal-explicit-intent](../SPECS.md#ideal-explicit-intent) (Understood intent)

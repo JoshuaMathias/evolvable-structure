@@ -25,7 +25,7 @@
 **Workarounds:** One broad review of everything, reading a solution's summary, asking whoever knows its history, and notes prepared by hand for the few solutions judged most often.
 
 **Solution ids:**
-- [solution-consideration](#solution-consideration) (Solution consideration)
+- [solution-consideration](#solution-consideration) (Consider existing solutions)
 
 **Ideal ids:**
 - [ideal-each-solution-considered](#ideal-each-solution-considered) (Informed judgement)
@@ -54,7 +54,7 @@
 - [prob-solution-misused](../../SPECS.md#prob-solution-misused) (Solution misused)
 
 **Solution ids:**
-- [solution-consideration](#solution-consideration) (Solution consideration)
+- [solution-consideration](#solution-consideration) (Consider existing solutions)
 
 **Parent ideal ids:**
 - [ideal-right-spec-at-the-right-time](../spec_search/SPECS.md#ideal-right-spec-at-the-right-time) (Focused attention)
@@ -63,11 +63,11 @@
 
 ### solution-consideration
 
-<!-- esoi-base: name=e7820e85 approach=4c353aa1 purpose=7f95bd4a description=9a4238f1 out_of_scope=67db7321 measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=66602b59 inputs=2aeca591 outputs=21033ae8 effects=6b393ae8 usage_notes=9807d2cf application_question=cc2befc0 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
+<!-- esoi-base: name=10ef26b7 approach=4c353aa1 purpose=7f95bd4a description=9a4238f1 out_of_scope=67db7321 measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=cffa0a9a inputs=c045eb4a outputs=07d5d323 effects=a1b66ba3 usage_notes=9807d2cf application_question=cc2befc0 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
 
-> Chosen now: [Network by closeness](#solution-considerationnetwork_tiered) (it is the one selected and it leads the metric, 22 of 22 cases).
+> Chosen now: [Network by Closeness](#solution-considerationnetwork_tiered) (it is the one selected and it leads the metric, 22 of 22 cases).
 
-**Name:** Solution consideration
+**Name:** Consider existing solutions
 
 **Approach:** Prepare, for each solution a matter concerns, a briefing of what that solution has specified, measured and learned, placing what decides the judgement first within the attention available, and for each new solution list the existing and the more foundational candidates in order of the similarity of their problems and then their ideals.
 
@@ -96,13 +96,13 @@
 - Showing what is most needed first and deferring the rest keeps attention on what matters, so a briefing is filled in order of closeness and what is cut is named. *(perspective; Progressive disclosure: Nielsen, Nielsen Norman Group, 2006)* <!-- k-solution-consideration-4 -->
 - Given a solution's specification alone, the deciding fact was present in 1 of 22 cases, against 22 of 22 for the briefing formed from the network; so a solution's specification alone does not suffice to judge for it. *(evidence; result:solution_consideration/definition_only@2026-11-08)* <!-- k-solution-consideration-5 -->
 
-**Parameters:** The attention available for a briefing.
+**Parameters:** briefing_attention (The attention available for a briefing)
 
-**Inputs:** A solution, the matter to judge, and the intent's specifications, recorded results and findings awaiting action. For a new solution, its problems and ideals and the ranking the repository adopts.
+**Inputs:** solution (A solution), matter (The matter to judge), intent_knowledge (The intent's specifications, recorded results and findings awaiting action), new_solution_inputs (For a new solution, its problems and ideals and the ranking the repository adopts)
 
-**Outputs:** The briefing, what did not fit in it, the solution's parent and children, and the knowledge offered with it. For a new solution, the ranked candidates, the more foundational solutions that could exist, and the consideration record to write.
+**Outputs:** briefing (The briefing), overflow (What did not fit in it), solution_relations (The solution's parent and children), offered_knowledge (The knowledge offered with it), new_solution_outputs (For a new solution, the ranked candidates, the more foundational solutions that could exist, and the consideration record to write)
 
-**Effects:** None; it reads, and changes nothing.
+**Effects:** reads_only (It reads, and changes nothing)
 
 **Usage notes:** Use before judging any matter that concerns a solution, one solution at a time.
 
@@ -119,20 +119,20 @@
   - **Limitations:** Whether a solution is then leveraged, or kept from a use it was not meant for, is outside the measurement, which sees only whether the judgement was informed.
 
 **Metric ids:**
-- [metric-solution-consideration](#metric-for-solution-consideration)
-- [metric-solution-consideration-fit](#metric-for-solution-consideration-fit)
+- [metric-solution-consideration](#metric-for-consider-existing-solutions)
+- [metric-solution-consideration-fit](#metric-for-consider-existing-solutions-fit)
 
 **Interface name:** consider_solution
 
 **Implementations:**
-- [network_tiered](#solution-considerationnetwork_tiered) (Network by closeness)
-- [definition_only](#solution-considerationdefinition_only) (Specification alone)
-- [all_knowledge](#solution-considerationall_knowledge) (All knowledge included)
-- [no_knowledge](#solution-considerationno_knowledge) (No knowledge included)
+- [network_tiered](#solution-considerationnetwork_tiered) (Network by Closeness)
+- [definition_only](#solution-considerationdefinition_only) (Specification Alone)
+- [all_knowledge](#solution-considerationall_knowledge) (All Knowledge Included)
+- [no_knowledge](#solution-considerationno_knowledge) (No Knowledge Included)
 
-**Selected:** [network_tiered](#solution-considerationnetwork_tiered) (Network by closeness)
+**Selected:** [network_tiered](#solution-considerationnetwork_tiered) (Network by Closeness)
 
-**Authoritative metric id:** [metric-solution-consideration](#metric-for-solution-consideration)
+**Authoritative metric id:** [metric-solution-consideration](#metric-for-consider-existing-solutions)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -142,9 +142,9 @@
 
 ### solution-consideration:network_tiered
 
-<!-- esoi-base: name=7f396d82 description=c2b0b2a7 advantages=0688ce3e disadvantages=36a3afdb artifacts=d0f62e98 solution_id=f0784809 uses_solution_ids=6b704032 -->
+<!-- esoi-base: name=57f9053b description=c2b0b2a7 advantages=0688ce3e disadvantages=36a3afdb artifacts=d0f62e98 solution_id=f0784809 uses_solution_ids=6b704032 -->
 
-**Name:** Network by closeness
+**Name:** Network by Closeness
 
 **Description:** A briefing is assembled from the network of specifications in rings of closeness to the solution: first its definition, its recorded results and which implementation is selected; then its metric, problems, ideals, implementations and the findings awaiting action on it; then its parent in brief, its children and the solutions it depends on by purpose and interface, and the solutions that depend on it by what they rely on. A solution with children adds how they combine. The rings fill the attention allowed in order, and what is cut is named. The solution's knowledge items are offered with the briefing: those that share rare words with the matter, with what is contradicted or expired left out.
 
@@ -155,18 +155,18 @@
 **Artifacts:**
 - [implementations/python/esoi/understanding/solution_consideration/fan_out.py](fan_out.py)
 
-**Solution id:** [solution-consideration](#solution-consideration) (Solution consideration)
+**Solution id:** [solution-consideration](#solution-consideration) (Consider existing solutions)
 
 **Uses solution ids:**
-- [solution-relevance](../solution_relevance/SPECS.md#solution-relevance) (Solution relevance)
+- [solution-relevance](../solution_relevance/SPECS.md#solution-relevance) (Identify relevant solutions)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ### solution-consideration:all_knowledge
 
-<!-- esoi-base: name=351d1c1c description=1e0f1afd advantages=5b54ad2c disadvantages=d73221f5 artifacts=72ca1541 solution_id=f0784809 -->
+<!-- esoi-base: name=c1d8fc0b description=1e0f1afd advantages=5b54ad2c disadvantages=d73221f5 artifacts=72ca1541 solution_id=f0784809 -->
 
-**Name:** All knowledge included
+**Name:** All Knowledge Included
 
 **Description:** A briefing drawn from the solution's network of specifications, with every knowledge item of the solution written into it, those contradicted or expired labelled as such.
 
@@ -177,15 +177,15 @@
 **Artifacts:**
 - [implementations/python/evaluation/components/solution_consideration/impls/all_knowledge.py](../../../evaluation/components/solution_consideration/impls/all_knowledge.py)
 
-**Solution id:** [solution-consideration](#solution-consideration) (Solution consideration)
+**Solution id:** [solution-consideration](#solution-consideration) (Consider existing solutions)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
 
 ### solution-consideration:no_knowledge
 
-<!-- esoi-base: name=c106af2e description=53524cc5 advantages=cc8c164b disadvantages=a4cc96de artifacts=40ef3f94 solution_id=f0784809 -->
+<!-- esoi-base: name=bdba1bb5 description=53524cc5 advantages=cc8c164b disadvantages=a4cc96de artifacts=40ef3f94 solution_id=f0784809 -->
 
-**Name:** No knowledge included
+**Name:** No Knowledge Included
 
 **Description:** A briefing drawn from the solution's network of specifications, with no knowledge item of the solution.
 
@@ -196,7 +196,7 @@
 **Artifacts:**
 - [implementations/python/evaluation/components/solution_consideration/impls/no_knowledge.py](../../../evaluation/components/solution_consideration/impls/no_knowledge.py)
 
-**Solution id:** [solution-consideration](#solution-consideration) (Solution consideration)
+**Solution id:** [solution-consideration](#solution-consideration) (Consider existing solutions)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
 
@@ -204,9 +204,9 @@
 
 ### solution-consideration:definition_only
 
-<!-- esoi-base: name=6c6a40a5 description=ccbd8594 advantages=7734a665 disadvantages=fc683d12 artifacts=b135430d solution_id=f0784809 baseline=d824a183 -->
+<!-- esoi-base: name=f8372634 description=ccbd8594 advantages=7734a665 disadvantages=fc683d12 artifacts=b135430d solution_id=f0784809 baseline=d824a183 -->
 
-**Name:** Specification alone
+**Name:** Specification Alone
 
 **Description:** The solution's own specification and nothing connected to it, cut to the attention allowed.
 
@@ -217,7 +217,7 @@
 **Artifacts:**
 - [implementations/python/evaluation/components/solution_consideration/impls/definition_only.py](../../../evaluation/components/solution_consideration/impls/definition_only.py)
 
-**Solution id:** [solution-consideration](#solution-consideration) (Solution consideration)
+**Solution id:** [solution-consideration](#solution-consideration) (Consider existing solutions)
 
 **Baseline:** 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
@@ -225,7 +225,7 @@
 
 ## Metrics
 
-### Metric for Solution consideration
+### Metric for Consider existing solutions
 
 <!-- esoi-base: purpose=10dbcfc7 cascading_conditionals=a0f15fc3 expiration=e00eb3c9 solution_ids=f0784809 measuring_solution_ids=554efb0d parameters=083a052d command=c227a198 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_instruction=bc062603 cascading_conditionals_pass=67d6bc41 cascading_conditionals_when=4251a02c -->
 
@@ -237,7 +237,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The balanced score of an implementation over all cases: the share of cases in which the briefing holds the facts the supported verdict depends on and leaves out what the case says to leave out (where an AI judges, the share in which the supported verdict is reached), balanced with cost and time by weights fixed before any implementation was scored (accuracy 0.7, cost 0.15, time 0.15).
 
@@ -265,30 +265,30 @@
 **Expiration:** Results expire when the way a briefing is formed changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [solution-consideration](#solution-consideration) (Solution consideration)
+- [solution-consideration](#solution-consideration) (Consider existing solutions)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: cases, each with the facts a supported verdict depends on and what to leave out, and where an AI judges, the supported verdict. Pass rule: a case passes when the briefing holds the facts the verdict depends on and leaves out what the case says to leave out (where an AI judges, when the supported verdict is reached); the result is balanced with cost and time by weights fixed before any implementation was scored (accuracy 0.7, cost 0.15, time 0.15). Ensures: Ensures a judgement about a solution is informed by what that solution has specified, measured and learned, most of all where the deciding fact is held nowhere else. Limits: Where no one judges (tier 2), it sees whether the deciding fact is present, not whether a reader uses it. Most cases are constructed after one real occasion or drawn from ESOI's own specifications, so other intents may differ. The cases on knowledge are few and were written alongside the selection they test.
 
 **Command:** esoi run solution_consideration --impl network_tiered; esoi run solution_consideration --impl definition_only; esoi run solution_consideration --impl all_knowledge; esoi run solution_consideration --impl no_knowledge; esoi run consideration_verdicts --impl network_prompt_model; esoi run consideration_verdicts --impl spec_alone_model
 
 **Parent metric ids:**
-- [metric-spec-search](../spec_search/SPECS.md#metric-for-specification-search)
+- [metric-spec-search](../spec_search/SPECS.md#metric-for-search-specifications)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Measures metric ids.
 
-### Metric for Solution consideration (fit)
+### Metric for Consider existing solutions (fit)
 
 <!-- esoi-base: purpose=ff259f30 cascading_conditionals=2f544929 expiration=dc7d225a solution_ids=05e2b5f9 measuring_solution_ids=4cab97d8 parameters=f7dbb7d5 parent_metric_ids=d7e91467 measures_metric_ids=4a72db84 cascading_conditionals_instruction=132df637 cascading_conditionals_rating=901ce246 cascading_conditionals_pass=5e8bdae7 cascading_conditionals_when=71cb5a39 -->
 
@@ -300,7 +300,7 @@
 
 > **Measured by:**
 >
-> - **Measure rating** ([measure-rating](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
+> - **Rate a measure's specification** ([measure-rating](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating)): Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.
 
 **Purpose:** The intent owner's rating of one metric on one question of validity, a level from 0 to 1. Each metric listed under Measures metric ids is rated on its own.
 
@@ -314,26 +314,26 @@
 **Expiration:** A rating expires when the language of the metric it rates is changed.
 
 **Solution ids:**
-- [solution-consideration](#solution-consideration) (Solution consideration)
-- [solution-relevance](../solution_relevance/SPECS.md#solution-relevance) (Solution relevance)
-- [structure-quality](../../structure/structure_quality/SPECS.md#structure-quality) (Division quality)
+- [solution-consideration](#solution-consideration) (Consider existing solutions)
+- [solution-relevance](../solution_relevance/SPECS.md#solution-relevance) (Identify relevant solutions)
+- [structure-quality](../../structure/structure_quality/SPECS.md#structure-quality) (Assess how a structure divides work)
 
 **Measuring solution ids:**
-- [measure-rating](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating) (Measure rating)
+- [measure-rating](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
 
 **Parameters:**
 
-- **Measure rating** ([measure-rating](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating))
+- **Rate a measure's specification** ([measure-rating](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#measure-rating))
   - **Question:** What measure do you rely on, and what is it meant to measure?
   - **Answer:** Measure: the metric of a solution whose implementations may call an AI, one at a time (the metrics named under Measures metric ids). Role: what its solution needs. Rater: the intent owner. Scale: the metric-fit scale (the measure-rating arm metric-fit), one question of validity, a level from 0 to 1. Was the solution Metric fit (measure-solution-consideration-fit), now only these parameters. Purpose: Ensures the metric of a solution whose implementations may call an AI measures what that solution needs, as its intent owner judges it. Approach: Rate one metric at a time on one question of validity, from the intent owner's judgement of its design and of what its runs have covered, as a level from 0 to 1. Measures of success: The share of the listed metrics rated by their intent owner, and the agreement of a second rater with the owner on the level given to a sample of them. Limitations: It is one judgement at one time, of the metric's design and of what its runs have covered. It runs no case itself, so a fault that shows only when implementations are scored is not seen.
 
 **Parent metric ids:**
-- [metric-specification-quality](../specification_writing/SPECS.md#metric-for-specification-writing)
+- [metric-specification-quality](../specification_writing/SPECS.md#metric-for-write-specifications)
 
 **Measures metric ids:**
-- [metric-solution-consideration](#metric-for-solution-consideration)
-- [metric-solution-relevance](../solution_relevance/SPECS.md#metric-for-solution-relevance)
-- [metric-structure-quality-agreement](../../structure/structure_quality/SPECS.md#metric-for-division-quality)
+- [metric-solution-consideration](#metric-for-consider-existing-solutions)
+- [metric-solution-relevance](../solution_relevance/SPECS.md#metric-for-identify-relevant-solutions)
+- [metric-structure-quality-agreement](../../structure/structure_quality/SPECS.md#metric-for-assess-how-a-structure-divides-work)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

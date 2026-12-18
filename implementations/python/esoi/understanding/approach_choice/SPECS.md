@@ -25,7 +25,7 @@
 **Workarounds:** Star ratings and reviews, testimonials, the reputation of whoever offers an approach, a list of pros and cons, or trying whatever is at hand first.
 
 **Solution ids:**
-- [approach-choice](#approach-choice) (Approach choice)
+- [approach-choice](#approach-choice) (Choose approaches by likelihood)
 
 **Ideal ids:**
 - [ideal-reasoned-approach-choice](#ideal-reasoned-approach-choice) (Reasoned approach choice)
@@ -53,7 +53,7 @@
 - [prob-approaches-chosen-by-impression](#prob-approaches-chosen-by-impression) (Approaches chosen by impression)
 
 **Solution ids:**
-- [approach-choice](#approach-choice) (Approach choice)
+- [approach-choice](#approach-choice) (Choose approaches by likelihood)
 
 **Parent ideal ids:**
 - [ideal-calibrated-likelihood](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#ideal-calibrated-likelihood) (Calibrated likelihood)
@@ -63,11 +63,11 @@
 
 ### approach-choice
 
-<!-- esoi-base: name=6de0fd96 approach=29f4810b purpose=27bf3959 description=41f52852 out_of_scope=2f23c633 measures_of_success=10cea0ce milestones=aac57d78 limitations=485d2fa7 knowledge=55f6f68c parameters=e73894b1 inputs=66d62af8 outputs=150ec18f effects=18a062ba usage_notes=85921bd1 application_question=085b63df problem_ids=e63712f9 ideal_ids=d91731aa metric_ids=05544357 implementations=8047af4f selected=8047af4f parent_problem_ids=aae851f8 authoritative_metric_id=05544357 milestones_sentence=0e6fd1b1 -->
+<!-- esoi-base: name=35a8e0a9 approach=29f4810b purpose=27bf3959 description=41f52852 out_of_scope=2f23c633 measures_of_success=10cea0ce milestones=aac57d78 limitations=485d2fa7 knowledge=55f6f68c parameters=56af4866 inputs=f272cfec outputs=6595bd6c effects=bfef5465 usage_notes=85921bd1 application_question=085b63df problem_ids=e63712f9 ideal_ids=d91731aa metric_ids=05544357 implementations=8047af4f selected=8047af4f parent_problem_ids=aae851f8 authoritative_metric_id=05544357 milestones_sentence=0e6fd1b1 -->
 
-> Chosen now: [Foundation scales and forecast](#approach-choicefoundation-scales) (it is the one selected).
+> Chosen now: [Foundation Scales and Forecast](#approach-choicefoundation-scales) (it is the one selected).
 
-**Name:** Approach choice
+**Name:** Choose approaches by likelihood
 
 **Approach:** Rate each candidate on the three parts with a level and a reason, combine them with approach_forecast into a likelihood with a stated prior, and compare candidates by it; record outcomes as they come and update the prior by calibration.
 
@@ -96,13 +96,13 @@
 - Effectiveness carries 0.5 and perspectives and skill 0.25 each, because "effectiveness matters more" is known and how much more is a known unknown, so Effectiveness is a node of its own beside the other two, which share the rest equally (Weighing's D4, k-weighing-metric-parts-14); in the parent, evidence 0.75 and perspectives 0.25 hold by the two-option convention (k-weighing-metric-parts-18); the levels stand for 1, 3, 5, 7 and 9 in 10; all are stated priors, recalibrated once twenty outcomes are recorded. *(assumption; Claude, 2026-12-16, drafted for the owner to confirm; weights changed from 0.6, 0.2 and 0.2 to 0.5, 0.25 and 0.25 on 2026-12-17 by applying D4)* <!-- k-approach-choice-4 -->
 - The parts, in his words: "approach effectiveness is about scientific perspective/likelihood in general (which then needs to be contextuated to the individual they're applied to), demonstrated ability is about their skill in what they're mentoring, and most students is just a data point that's a straightforward heuristic for human and AI to understand"; the third part is perspectives; "show three parts, one calibrated likelihood". Its object is a solution's Approach ("Approach works cleanly to tie to the solution's Approach field"), and the root measure is not about people, so skill is that of whatever carries the approach and reach (how many it has served) is the data point. *(perspective; Joshua, the intent owner)* <!-- k-approach-choice-5 -->
 
-**Parameters:** The scale to rate on (approach-choice, or an application of it in its own words), and the prior strength of the calibration.
+**Parameters:** rating_scale (The scale to rate on (approach-choice, or an application of it in its own words)), prior_strength (The prior strength of the calibration)
 
-**Inputs:** One candidate approach, the intent it is weighed for (ideals, problems and context), and the public evidence found about it.
+**Inputs:** candidate_approach (One candidate approach), intent (The intent it is weighed for (ideals, problems and context)), public_evidence (The public evidence found about it)
 
-**Outputs:** A level and a reason for each of the three parts, the forecast likelihood with its interval and basis, and the reach shown beside it.
+**Outputs:** part_ratings (A level and a reason for each of the three parts), forecast_likelihood (The forecast likelihood with its interval and basis), reach (The reach shown beside it)
 
-**Effects:** Records the ratings and, later, the outcomes that calibrate them.
+**Effects:** records_ratings (Records the ratings), records_outcomes (Records, later, the outcomes that calibrate them)
 
 **Usage notes:** Rate when a solution or implementation is proposed, before it is built or tried; compare candidates whose forecasts are close or uncertain by creating each, which is where another version is most worth trying (Alternative exploration).
 
@@ -115,17 +115,17 @@
 - [ideal-reasoned-approach-choice](#ideal-reasoned-approach-choice) (Reasoned approach choice)
 
 **Metric ids:**
-- [metric-approach-choice](#metric-for-approach-choice)
+- [metric-approach-choice](#metric-for-choose-approaches-by-likelihood)
 
 **Implementations:**
-- [foundation-scales](#approach-choicefoundation-scales) (Foundation scales and forecast)
+- [foundation-scales](#approach-choicefoundation-scales) (Foundation Scales and Forecast)
 
-**Selected:** [foundation-scales](#approach-choicefoundation-scales) (Foundation scales and forecast)
+**Selected:** [foundation-scales](#approach-choicefoundation-scales) (Foundation Scales and Forecast)
 
 **Parent problem ids:**
 - [prob-best-alternative-unknown](../../SPECS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
-**Authoritative metric id:** [metric-approach-choice](#metric-for-approach-choice)
+**Authoritative metric id:** [metric-approach-choice](#metric-for-choose-approaches-by-likelihood)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -135,9 +135,9 @@
 
 ### approach-choice:foundation-scales
 
-<!-- esoi-base: name=ad941616 description=aff9ff69 advantages=b9390ee3 disadvantages=6db9db3a artifacts=a06ea373 solution_id=496cfc30 uses_solution_ids=6a86dd61 -->
+<!-- esoi-base: name=dba25366 description=aff9ff69 advantages=b9390ee3 disadvantages=6db9db3a artifacts=a06ea373 solution_id=496cfc30 uses_solution_ids=6a86dd61 -->
 
-**Name:** Foundation scales and forecast
+**Name:** Foundation Scales and Forecast
 
 **Description:** Two named scales: the critical-thinking foundation (Evidence, read in the intent's context, and Perspectives; each level a stated likelihood that a judgement holds), and approach-choice, which builds on it for one approach for one intent with three parts (Effectiveness, Perspectives, and the Skill of whatever carries the approach). approach_forecast combines the answers, leaves out n/a parts, maps the number onto the stated priors and updates it as a Beta-binomial on recorded outcomes. An application gives its own object and meanings in a scale file that builds on approach-choice, and may rate only the parts it can.
 
@@ -149,16 +149,16 @@
 - [implementations/python/esoi/optimization/leaderboard/rating_scale.py::approach_forecast](../../optimization/leaderboard/rating_scale.py)
 - [implementations/python/tests/test_approach_scales.py](../../../tests/test_approach_scales.py)
 
-**Solution id:** [approach-choice](#approach-choice) (Approach choice)
+**Solution id:** [approach-choice](#approach-choice) (Choose approaches by likelihood)
 
 **Uses solution ids:**
-- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
+- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 
-### Metric for Approach choice
+### Metric for Choose approaches by likelihood
 
 <!-- esoi-base: purpose=9ec20e7d cascading_conditionals=ae19cc0e expiration=06b6c403 solution_ids=496cfc30 measuring_solution_ids=1b0fa851 cascading_conditionals_instruction=205e06ca cascading_conditionals_pass=9668256d cascading_conditionals_when=149b14c3 parameters=27eed191 -->
 
@@ -170,8 +170,8 @@
 
 > **Measured by:**
 >
-> - **Rating quality** ([measure-rating-quality](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality/SPECS.md#measure-rating-quality)): Give people who rely on a rating scale levels they can trust to guide their decisions.
-> - **Likelihood calibration** ([measure-likelihood-calibration](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#measure-likelihood-calibration)): Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
+> - **Rate scale levels** ([measure-rating-quality](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality/SPECS.md#measure-rating-quality)): Give people who rely on a rating scale levels they can trust to guide their decisions.
+> - **Measure likelihood calibration** ([measure-likelihood-calibration](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#measure-likelihood-calibration)): Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
 
 **Purpose:** Before outcomes, the rating quality of the approach-choice scale and of each application's scale; once outcomes are recorded, calibration: the share fulfilled among approaches forecast at each level, against its stated prior.
 
@@ -196,18 +196,18 @@
 **Expiration:** Per forecast, when its evidence or the intent's context changes; the calibration, when outcomes are added.
 
 **Solution ids:**
-- [approach-choice](#approach-choice) (Approach choice)
+- [approach-choice](#approach-choice) (Choose approaches by likelihood)
 
 **Measuring solution ids:**
-- [measure-rating-quality](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality/SPECS.md#measure-rating-quality) (Rating quality)
-- [measure-likelihood-calibration](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#measure-likelihood-calibration) (Likelihood calibration)
+- [measure-rating-quality](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality/SPECS.md#measure-rating-quality) (Rate scale levels)
+- [measure-likelihood-calibration](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#measure-likelihood-calibration) (Measure likelihood calibration)
 
 **Parameters:**
 
-- **Rating quality** ([measure-rating-quality](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality/SPECS.md#measure-rating-quality))
+- **Rate scale levels** ([measure-rating-quality](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality/SPECS.md#measure-rating-quality))
   - **Question:** Which rating scale do you want rated?
   - **Answer:** Scale: the approach-choice scale and each application's scale. Before outcomes: the reasons behind each forecast of an approach are rated on the scale, and a second rater who did not write them checks the rating. Was the solution Approach choice quality (measure-approach-choice), now only these parameters. Purpose: Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded. Approach: Rate the reasons behind each forecast of an approach on its scale, and once outcomes are recorded compare the share fulfilled among approaches forecast at each level with the prior stated for it. Measures of success: Before outcomes, the agreement of a second rater with the first on the rating of reasons; after outcomes, how close the share fulfilled at each forecast level is to its stated prior. Limitations: Until outcomes are recorded it checks the reasoning, not whether the forecast is right.
-- **Likelihood calibration** ([measure-likelihood-calibration](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#measure-likelihood-calibration))
+- **Measure likelihood calibration** ([measure-likelihood-calibration](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#measure-likelihood-calibration))
   - **Question:** Which outcome shows, later, that the solution fulfilled its role, and how many outcomes are recorded beside the results?
   - **Answer:** Results: the forecasts of approaches, by level. After outcomes are recorded: the share fulfilled among approaches forecast at each level is set against the prior stated for that level.
 

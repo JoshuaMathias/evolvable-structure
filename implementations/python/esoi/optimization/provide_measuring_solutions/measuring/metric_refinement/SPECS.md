@@ -8,11 +8,11 @@
 
 ### metric-refinement
 
-<!-- esoi-base: name=014da1b1 approach=1b2eaa2f purpose=e2ff2caf description=2ef85595 out_of_scope=2e52a72f measures_of_success=ca067e7a milestones=347c94a9 knowledge=c5d3de6d tags=5c7bc81a parameters=cd7c1572 inputs=6c72f4c9 outputs=dcdf5934 effects=d077dc9c usage_notes=4b7703cb application_question=fc868f2e problem_ids=e9fca717 ideal_ids=0bfa9c80 metric_ids=2d3a7ac8 implementations=3aba9753 selected=414b1b60 parent_problem_ids=aae851f8 authoritative_metric_id=2d3a7ac8 ideal_ids_limitations=49536f2a milestones_sentence=1004f7e7 -->
+<!-- esoi-base: name=0495c016 approach=1b2eaa2f purpose=e2ff2caf description=2ef85595 out_of_scope=2e52a72f measures_of_success=ca067e7a milestones=347c94a9 knowledge=c5d3de6d tags=5c7bc81a parameters=d88fc531 inputs=bb9ff0b4 outputs=5179e5f6 effects=44892515 usage_notes=4b7703cb application_question=fc868f2e problem_ids=e9fca717 ideal_ids=0bfa9c80 metric_ids=2d3a7ac8 implementations=3aba9753 selected=414b1b60 parent_problem_ids=aae851f8 authoritative_metric_id=2d3a7ac8 ideal_ids_limitations=49536f2a milestones_sentence=1004f7e7 -->
 
-> Chosen now: [Fit rated by the intent owner](#metric-refinementowner-rated-fit) (it is the one selected).
+> Chosen now: [Fit Rated by the Intent Owner](#metric-refinementowner-rated-fit) (it is the one selected).
 
-**Name:** Metric refinement
+**Name:** Refine metrics toward owner value
 
 **Approach:** Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ.
 
@@ -43,13 +43,13 @@
 
 **Tags:** [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters:** The metric to refine, and the scale on which its intent owner rates it.
+**Parameters:** metric (The metric to refine), rating_scale (The scale on which its intent owner rates it)
 
-**Inputs:** A metric's specification, the specification of the solution it serves, and the implementations it has ordered.
+**Inputs:** metric_specification (A metric's specification), solution_specification (The specification of the solution it serves), ordered_implementations (The implementations it has ordered)
 
-**Outputs:** The intent owner's rating of how well the metric represents what they value, with a reason for each level, and each case where the metric's ordering and the owner's judgement part.
+**Outputs:** owner_rating (The intent owner's rating of how well the metric represents what they value, with a reason for each level), ordering_disagreements (Each case where the metric's ordering and the owner's judgement part)
 
-**Effects:** Keeps each rating with who gave it, a person's apart from an AI's.
+**Effects:** keeps_ratings (Keeps each rating with who gave it, a person's apart from an AI's)
 
 **Usage notes:** `esoi.record_tier_one` keeps an intent owner's rating of a metric. A metric that rates other metrics names them in its `measures_metric_ids`. See docs/explanation/choosing-by-metric.md.
 
@@ -66,18 +66,18 @@
 - [ideal-measure-defined-once](../SPECS.md#ideal-measure-defined-once) (Measure defined once)
 
 **Metric ids:**
-- [metric-owner-representation](#metric-for-metric-refinement)
+- [metric-owner-representation](#metric-for-refine-metrics-toward-owner-value)
 
 **Implementations:**
-- [owner-rated-fit](#metric-refinementowner-rated-fit) (Fit rated by the intent owner)
-- [metric-hierarchy](#metric-refinementmetric-hierarchy) (Metrics as solutions in a hierarchy of their own)
+- [owner-rated-fit](#metric-refinementowner-rated-fit) (Fit Rated by the Intent Owner)
+- [metric-hierarchy](#metric-refinementmetric-hierarchy) (Metrics as Solutions in a Hierarchy of Their Own)
 
-**Selected:** [owner-rated-fit](#metric-refinementowner-rated-fit) (Fit rated by the intent owner)
+**Selected:** [owner-rated-fit](#metric-refinementowner-rated-fit) (Fit Rated by the Intent Owner)
 
 **Parent problem ids:**
 - [prob-best-alternative-unknown](../../../../SPECS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
-**Authoritative metric id:** [metric-owner-representation](#metric-for-metric-refinement)
+**Authoritative metric id:** [metric-owner-representation](#metric-for-refine-metrics-toward-owner-value)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -87,9 +87,9 @@
 
 ### metric-refinement:owner-rated-fit
 
-<!-- esoi-base: name=75d406d8 description=62144618 advantages=d0e09134 disadvantages=a2ae389f artifacts=8668d3c3 solution_id=9b20962d uses_solution_ids=6a86dd61 -->
+<!-- esoi-base: name=a2e9d674 description=62144618 advantages=d0e09134 disadvantages=a2ae389f artifacts=8668d3c3 solution_id=9b20962d uses_solution_ids=6a86dd61 -->
 
-**Name:** Fit rated by the intent owner
+**Name:** Fit Rated by the Intent Owner
 
 **Description:** The intent owner, or an AI acting as them whom a person can override, rates each metric on a scale whose every value is defined: how fully it covers the solution's purpose, how well it resists being satisfied without serving that purpose, and how representative its cases are. Where a solution has alternative metrics, the ratings say which is used. The ratings are held by a metric of the metric, which names the metrics it rates, and rating stops there: that metric has no metric of its own.
 
@@ -100,18 +100,18 @@
 **Artifacts:**
 - `esoi.record_tier_one(config, METRIC, RATED_METRIC, ratings)` | keeps an intent owner's rating of a metric
 
-**Solution id:** [metric-refinement](#metric-refinement) (Metric refinement)
+**Solution id:** [metric-refinement](#metric-refinement) (Refine metrics toward owner value)
 
 **Uses solution ids:**
-- [leaderboard](../../../leaderboard/SPECS.md#leaderboard) (Cascading comparison)
+- [leaderboard](../../../leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### metric-refinement:metric-hierarchy
 
-<!-- esoi-base: name=10217851 description=e69f686c advantages=a393a715 disadvantages=61c29568 solution_id=9b20962d sub_intent=c0607685 -->
+<!-- esoi-base: name=a14efce2 description=e69f686c advantages=a393a715 disadvantages=61c29568 solution_id=9b20962d sub_intent=c0607685 -->
 
-**Name:** Metrics as solutions in a hierarchy of their own
+**Name:** Metrics as Solutions in a Hierarchy of Their Own
 
 **Description:** Each metric is a solution in an intent hierarchy of metrics, separate from the intent of the solution it serves. Its implementations are alternative forms of the metric, such as other weights, other cases or another way of judging, and they are compared by the metric's own metric: how often each orders implementations as the intent owner does when judging them directly. The best form is selected automatically, and one metric serves many solutions through its parameters. The intent owner's rating remains the first tier of each metric's own metric, which is where the hierarchy ends.
 
@@ -119,15 +119,15 @@
 
 **Disadvantages:** It needs the owner's direct judgement of enough pairs of implementations to compare forms of a metric, which few solutions have at first. A second hierarchy is more structure to understand and keep, and a change to a shared metric moves the selection of every solution it serves.
 
-**Solution id:** [metric-refinement](#metric-refinement) (Metric refinement)
+**Solution id:** [metric-refinement](#metric-refinement) (Refine metrics toward owner value)
 
-**Sub intent:** [measurement-quality](measurement-quality/SPECS.md#measurement-quality) (Measurement quality)
+**Sub intent:** [measurement-quality](measurement-quality/SPECS.md#measurement-quality) (Measurement Quality)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Uses solution ids.
 
 ## Metrics
 
-### Metric for Metric refinement
+### Metric for Refine metrics toward owner value
 
 <!-- esoi-base: purpose=73083c49 cascading_conditionals=e741c2ba expiration=347b981a solution_ids=9b20962d measuring_solution_ids=e08f4705 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=4e5a71b1 cascading_conditionals_pass=84a15c0f cascading_conditionals_when=6d052e4a parameters=84d69db7 -->
 
@@ -139,7 +139,7 @@
 
 > **Measured by:**
 >
-> - **Pairwise preference** ([pairwise-preference](../../../measurement_harness/pairwise_preference/SPECS.md#pairwise-preference)): Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
+> - **Prefer outputs pairwise** ([pairwise-preference](../../../measurement_harness/pairwise_preference/SPECS.md#pairwise-preference)): Decide which of two implementations' outputs a reader prefers when outputs have no pass or fail.
 
 **Purpose:** The share of pairs of implementations that a metric orders as its intent owner does when judging the two directly, over all pairs evaluated.
 
@@ -167,20 +167,20 @@
 **Expiration:** Results expire for a metric when its specification changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [metric-refinement](#metric-refinement) (Metric refinement)
+- [metric-refinement](#metric-refinement) (Refine metrics toward owner value)
 
 **Measuring solution ids:**
-- [pairwise-preference](../../../measurement_harness/pairwise_preference/SPECS.md#pairwise-preference) (Pairwise preference)
+- [pairwise-preference](../../../measurement_harness/pairwise_preference/SPECS.md#pairwise-preference) (Prefer outputs pairwise)
 
 **Parent metric ids:**
 - [metric-intent-owner-value-efficiency](../../../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 **Parameters:**
 
-- **Pairwise preference** ([pairwise-preference](../../../measurement_harness/pairwise_preference/SPECS.md#pairwise-preference))
+- **Prefer outputs pairwise** ([pairwise-preference](../../../measurement_harness/pairwise_preference/SPECS.md#pairwise-preference))
   - **Question:** Which criterion, which reader and which sample of cases should decide the preference?
   - **Answer:** Criterion: which implementation the intent owner values more. Cases: pairs of implementations of one solution. Reader: the intent owner, judging each pair directly. Repeat sample: pairs the owner judges again, to count their agreement with themselves. The share of pairs the metric orders as the owner did is the result. Was the solution Owner representation (measure-owner-representation), now only these parameters. Purpose: Ensures a metric orders implementations as its intent owner would, so that what is optimized is what the owner values. Approach: Have the intent owner judge pairs of implementations directly, and count the pairs the metric orders as the owner did. Measures of success: The share of pairs the metric orders as the owner does, over all pairs judged, and the agreement of the owner with themselves when they judge the same pair again. Limitations: The owner's direct judgement is limited by what they can observe of an implementation, so a metric can be right where the owner is mistaken. Direct judgement costs the owner's attention, so only a sample of pairs is ever judged. A value the owner holds goes unseen where no two compared implementations differ in it.
 

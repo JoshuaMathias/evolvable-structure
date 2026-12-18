@@ -36,8 +36,8 @@ What makes a solution its root: what every derived assumption traces to.
 Applies: assumptions.
 What makes a solution its root: the scale every rating uses.
 
-- **Creating root**: [Rating scales](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/rating_scales/SPECS.md#rating-scales) (`rating-scales`): Show readers how likely each rated thing is to fulfill its role, in a form a rater can see and a reader can dispute.
-- **Applying root**: [Content representation](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/SPECS.md#content-representation) (`content-representation`): Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
+- **Creating root**: [Define rating scales](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/rating_scales/SPECS.md#rating-scales) (`rating-scales`): Show readers how likely each rated thing is to fulfill its role, in a form a rater can see and a reader can dispute.
+- **Applying root**: [Measure content representation](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/content_representation/SPECS.md#content-representation) (`content-representation`): Measure how likely a piece of content fulfills its role of conveying its owner's meaning to its audience.
 
 ### 4. Instruction
 
@@ -45,7 +45,7 @@ Applies: quality standard.
 What makes a solution its root: the instruction no other overrides.
 
 - **Creating root**: [Instruct as the author](../implementations/python/esoi/standards/instruct_as_author/SPECS.md#instruct-as-author) (`instruct-as-author`): Give everyone who applies the framework the author's own direction, which no other instruction overrides.
-- **Applying root**: [Framework guidance](../implementations/python/esoi/standards/the_standard/SPECS.md#the-standard) (`the-standard`): Enable anyone to apply ESOI without its author.
+- **Applying root**: [Convey framework guidance](../implementations/python/esoi/standards/the_standard/SPECS.md#the-standard) (`the-standard`): Enable anyone to apply ESOI without its author.
 - Instruct as the author is in ESOI Standards. Design the framework produces SKILL.md through it.
 
 ### 5. Structure
@@ -53,16 +53,16 @@ What makes a solution its root: the instruction no other overrides.
 Applies: instruction.
 What makes a solution its root: the template every intent is shaped by.
 
-- **Creating root**: [Template following](../implementations/python/esoi/structure/intent_registry/template_sync/SPECS.md#template-sync) (`template-sync`): Keep every specification true to the specification templates as their author refines them.
-- **Applying root**: [Intent registry](../implementations/python/esoi/structure/intent_registry/SPECS.md#intent-registry) (`intent-registry`): Hold an intent's specifications as one source of truth for all who work on it.
+- **Creating root**: [Follow the specification template](../implementations/python/esoi/structure/intent_registry/template_sync/SPECS.md#template-sync) (`template-sync`): Keep every specification true to the specification templates as their author refines them.
+- **Applying root**: [Hold intent specifications](../implementations/python/esoi/structure/intent_registry/SPECS.md#intent-registry) (`intent-registry`): Hold an intent's specifications as one source of truth for all who work on it.
 
 ### 6. Specification
 
 Applies: structure.
 What makes a solution its root: what every spec in ESOI's format is written or found through.
 
-- **Creating root**: [Specification writing](../implementations/python/esoi/understanding/specification_writing/SPECS.md#specification-writing) (`specification-writing`): Represent the intent owner's meaning exactly in every specification.
-- **Applying root**: [Specification search](../implementations/python/esoi/understanding/spec_search/SPECS.md#spec-search) (`spec-search`): Bring each reader the specifications that bear on their task.
+- **Creating root**: [Write specifications](../implementations/python/esoi/understanding/specification_writing/SPECS.md#specification-writing) (`specification-writing`): Represent the intent owner's meaning exactly in every specification.
+- **Applying root**: [Search specifications](../implementations/python/esoi/understanding/spec_search/SPECS.md#spec-search) (`spec-search`): Bring each reader the specifications that bear on their task.
 - Specification writing is in Pragmatic Understanding. The solution above ESOI produces ESOI's top intent by applying it.
 
 ### 7. Metric
@@ -70,8 +70,8 @@ What makes a solution its root: what every spec in ESOI's format is written or f
 Applies: specification.
 What makes a solution its root: what every metric is created and run through.
 
-- **Creating root**: [Metric application](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/metric_application/SPECS.md#metric-application) (`metric-application`): Let one measure of a role serve every intent where a solution plays that role, in each one's own terms.
-- **Applying root**: [Cascading comparison](../implementations/python/esoi/optimization/leaderboard/SPECS.md#leaderboard) (`leaderboard`): Determine the best implementation of each solution by its metric.
+- **Creating root**: [Apply a measure across intents](../implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/metric_application/SPECS.md#metric-application) (`metric-application`): Let one measure of a role serve every intent where a solution plays that role, in each one's own terms.
+- **Applying root**: [Compare implementations by metric](../implementations/python/esoi/optimization/leaderboard/SPECS.md#leaderboard) (`leaderboard`): Determine the best implementation of each solution by its metric.
 - Cascading comparison (`leaderboard`) runs each tier through Real measurement (`measurement-harness`).
 
 ### 8. System
@@ -79,8 +79,8 @@ What makes a solution its root: what every metric is created and run through.
 Applies: metric.
 What makes a solution its root: what every call goes through.
 
-- **Creating root**: [Assembly by interface](../implementations/python/esoi/runtime/assemble_by_name/SPECS.md#assemble-by-name) (`assemble-by-name`): Compose any system from parts that depend only on each other's interfaces.
-- **Applying root**: [Contextual selection](../implementations/python/esoi/runtime/implementation_selection/SPECS.md#implementation-selection) (`implementation-selection`): Serve every use of a solution with the implementation decided as best for its context.
+- **Creating root**: [Assemble systems by interface](../implementations/python/esoi/runtime/assemble_by_name/SPECS.md#assemble-by-name) (`assemble-by-name`): Compose any system from parts that depend only on each other's interfaces.
+- **Applying root**: [Select implementations by context](../implementations/python/esoi/runtime/implementation_selection/SPECS.md#implementation-selection) (`implementation-selection`): Serve every use of a solution with the implementation decided as best for its context.
 
 ### 9. Starting point
 

@@ -25,7 +25,7 @@
 **Workarounds:** Reading an overview of everything, asking whoever knows the system, and directing a matter by its kind instead of by what it concerns.
 
 **Solution ids:**
-- [solution-relevance](#solution-relevance) (Solution relevance)
+- [solution-relevance](#solution-relevance) (Identify relevant solutions)
 - [solution-placement](../solution_placement/SPECS.md#solution-placement) (Place a new solution)
 
 **Ideal ids:**
@@ -55,7 +55,7 @@
 - [prob-existing-solution-unused](../../SPECS.md#prob-existing-solution-unused) (Existing solution unused)
 
 **Solution ids:**
-- [solution-relevance](#solution-relevance) (Solution relevance)
+- [solution-relevance](#solution-relevance) (Identify relevant solutions)
 - [solution-placement](../solution_placement/SPECS.md#solution-placement) (Place a new solution)
 
 **Parent ideal ids:**
@@ -65,11 +65,11 @@
 
 ### solution-relevance
 
-<!-- esoi-base: name=f438db13 approach=e5218609 purpose=d67e8734 description=8d4a6018 out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=04407aa6 knowledge=f1d9fbbc parameters=e73afc13 inputs=388a7d45 outputs=05eec952 effects=903ea500 usage_notes=b966bbc0 application_question=dbbbaa78 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e ideal_ids_limitations=6d9028b3 milestones_sentence=b3c37dc1 -->
+<!-- esoi-base: name=f875fff6 approach=e5218609 purpose=d67e8734 description=8d4a6018 out_of_scope=e4671e26 measures_of_success=85fe4677 milestones=04407aa6 knowledge=f1d9fbbc parameters=c7b8834a inputs=0c80b12b outputs=b384175a effects=903ea500 usage_notes=b966bbc0 application_question=dbbbaa78 problem_ids=477ee40b ideal_ids=d485be77 metric_ids=e8207d39 interface_name=74e97341 implementations=b3f2fef7 selected=43e55c70 authoritative_metric_id=0b22358e ideal_ids_limitations=6d9028b3 milestones_sentence=b3c37dc1 -->
 
-> Chosen now: [Word matches weighted by connections](#solution-relevanceindex_with_links) (it is the one selected and it leads the metric, 53 of 86 cases).
+> Chosen now: [Word Matches Weighted by Connections](#solution-relevanceindex_with_links) (it is the one selected and it leads the metric, 53 of 86 cases).
 
-**Name:** Solution relevance
+**Name:** Identify relevant solutions
 
 **Approach:** Compare a matter, in its own words, with what an intent's specifications say, and return the solutions it most concerns, best first, with the level above each.
 
@@ -96,11 +96,11 @@
 - Reading for meaning identified every solution concerned in more cases than matching by words (64 of 86 against 53), at a cost that put its balanced score below the selected implementation's (0.503 against 0.629); so completeness is next sought without a model call for every matter. *(evidence; This library's recorded results for the relevance cases, 2026-11-08, reviewed 2026-12-11)* <!-- k-solution-relevance-4 -->
 - An implementation that returned every solution would be complete on every case, yet its F-score is 0.14 where the selected implementation's is 0.49; so implementations are compared by the balanced score, never by the count of cases on which every solution concerned was returned. *(evidence; Measured on this metric's 106 cases as they stood on 2026-12-14, with a stand-in that returns every solution)* <!-- k-solution-relevance-5 -->
 
-**Parameters:** How many solutions are returned before the level above each is added.
+**Parameters:** result_count (How many solutions are returned before the level above each is added)
 
-**Inputs:** A matter in its own words, and the intent's specifications.
+**Inputs:** matter (A matter in its own words), specifications (The intent's specifications)
 
-**Outputs:** Solutions best first, each with a score and the specifications that brought it.
+**Outputs:** ranked_solutions (Solutions best first, each with a score and the specifications that brought it)
 
 **Effects:** None.
 
@@ -119,20 +119,20 @@
   - **Limitations:** Whether a solution identified is then leveraged is outside the measurement, which sees only whether it was identified.
 
 **Metric ids:**
-- [metric-solution-relevance](#metric-for-solution-relevance)
-- [metric-solution-consideration-fit](../solution_consideration/SPECS.md#metric-for-solution-consideration-fit)
+- [metric-solution-relevance](#metric-for-identify-relevant-solutions)
+- [metric-solution-consideration-fit](../solution_consideration/SPECS.md#metric-for-consider-existing-solutions-fit)
 
 **Interface name:** relevant_solutions
 
 **Implementations:**
-- [index_with_links](#solution-relevanceindex_with_links) (Word matches weighted by connections)
-- [lexical_index](#solution-relevancelexical_index) (Word matches alone)
-- [model_classifier](#solution-relevancemodel_classifier) (AI reads every solution)
-- [lexical_then_model](#solution-relevancelexical_then_model) (Word matches, then an AI)
+- [index_with_links](#solution-relevanceindex_with_links) (Word Matches Weighted by Connections)
+- [lexical_index](#solution-relevancelexical_index) (Word Matches Alone)
+- [model_classifier](#solution-relevancemodel_classifier) (AI Reading of Every Solution)
+- [lexical_then_model](#solution-relevancelexical_then_model) (Word Matches, then an AI)
 
-**Selected:** [index_with_links](#solution-relevanceindex_with_links) (Word matches weighted by connections)
+**Selected:** [index_with_links](#solution-relevanceindex_with_links) (Word Matches Weighted by Connections)
 
-**Authoritative metric id:** [metric-solution-relevance](#metric-for-solution-relevance)
+**Authoritative metric id:** [metric-solution-relevance](#metric-for-identify-relevant-solutions)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -142,9 +142,9 @@
 
 ### solution-relevance:index_with_links
 
-<!-- esoi-base: name=dd8a5cc5 description=1efe847d advantages=19e15d02 disadvantages=6122937f artifacts=4f8ac68d solution_id=6b704032 uses_solution_ids=d96dea04 -->
+<!-- esoi-base: name=e454d56f description=1efe847d advantages=19e15d02 disadvantages=6122937f artifacts=4f8ac68d solution_id=6b704032 uses_solution_ids=d96dea04 -->
 
-**Name:** Word matches weighted by connections
+**Name:** Word Matches Weighted by Connections
 
 **Description:** A matter is matched by its words against every specification, a word counting more the rarer it is and more in a name than in the body. Each match counts toward the solutions that specification names, and counts again at half weight for each solution or implementation it connects to, so a solution approached through several of its specifications rises. Scores are summed per solution, and a solution scoring under a quarter of the best is left out.
 
@@ -155,18 +155,18 @@
 **Artifacts:**
 - [implementations/python/esoi/understanding/solution_relevance/relevance.py](relevance.py)
 
-**Solution id:** [solution-relevance](#solution-relevance) (Solution relevance)
+**Solution id:** [solution-relevance](#solution-relevance) (Identify relevant solutions)
 
 **Uses solution ids:**
-- [spec-search](../spec_search/SPECS.md#spec-search) (Specification search)
+- [spec-search](../spec_search/SPECS.md#spec-search) (Search specifications)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### solution-relevance:lexical_index
 
-<!-- esoi-base: name=7c0d47cd description=4902fd96 advantages=677f23f2 disadvantages=a82f93c9 artifacts=4f8ac68d solution_id=6b704032 uses_solution_ids=d96dea04 -->
+<!-- esoi-base: name=40a6615a description=4902fd96 advantages=677f23f2 disadvantages=a82f93c9 artifacts=4f8ac68d solution_id=6b704032 uses_solution_ids=d96dea04 -->
 
-**Name:** Word matches alone
+**Name:** Word Matches Alone
 
 **Description:** A matter is matched by its words against every specification, a word counting more the rarer it is and more in a name than in the body. Each match counts once toward the solutions that specification names; scores are summed per solution, and a solution scoring under a quarter of the best is left out.
 
@@ -177,18 +177,18 @@
 **Artifacts:**
 - [implementations/python/esoi/understanding/solution_relevance/relevance.py](relevance.py)
 
-**Solution id:** [solution-relevance](#solution-relevance) (Solution relevance)
+**Solution id:** [solution-relevance](#solution-relevance) (Identify relevant solutions)
 
 **Uses solution ids:**
-- [spec-search](../spec_search/SPECS.md#spec-search) (Specification search)
+- [spec-search](../spec_search/SPECS.md#spec-search) (Search specifications)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### solution-relevance:model_classifier
 
-<!-- esoi-base: name=bba7d9fb description=213633bd advantages=b395308d disadvantages=72c71f94 artifacts=16142b95 solution_id=6b704032 uses_solution_ids=d96dea04 -->
+<!-- esoi-base: name=01878809 description=213633bd advantages=b395308d disadvantages=72c71f94 artifacts=16142b95 solution_id=6b704032 uses_solution_ids=d96dea04 -->
 
-**Name:** AI reads every solution
+**Name:** AI Reading of Every Solution
 
 **Description:** An AI of the fast tier reads the matter beside a one-line summary of every solution, taken from the index of specifications that search keeps, and names the solutions it concerns.
 
@@ -199,18 +199,18 @@
 **Artifacts:**
 - [implementations/python/evaluation/components/solution_relevance/impls/model_classifier.py](../../../evaluation/components/solution_relevance/impls/model_classifier.py)
 
-**Solution id:** [solution-relevance](#solution-relevance) (Solution relevance)
+**Solution id:** [solution-relevance](#solution-relevance) (Identify relevant solutions)
 
 **Uses solution ids:**
-- [spec-search](../spec_search/SPECS.md#spec-search) (Specification search)
+- [spec-search](../spec_search/SPECS.md#spec-search) (Search specifications)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### solution-relevance:lexical_then_model
 
-<!-- esoi-base: name=a807d5da description=d4658df8 advantages=7f0069d4 disadvantages=2f9f7508 artifacts=f97e19f3 solution_id=6b704032 uses_solution_ids=d96dea04 -->
+<!-- esoi-base: name=ff86dcfc description=d4658df8 advantages=7f0069d4 disadvantages=2f9f7508 artifacts=f97e19f3 solution_id=6b704032 uses_solution_ids=d96dea04 -->
 
-**Name:** Word matches, then an AI
+**Name:** Word Matches, then an AI
 
 **Description:** Word matching proposes a wider list of candidate solutions, and an AI of the fast tier chooses among those candidates only.
 
@@ -221,16 +221,16 @@
 **Artifacts:**
 - [implementations/python/evaluation/components/solution_relevance/impls/lexical_then_model.py](../../../evaluation/components/solution_relevance/impls/lexical_then_model.py)
 
-**Solution id:** [solution-relevance](#solution-relevance) (Solution relevance)
+**Solution id:** [solution-relevance](#solution-relevance) (Identify relevant solutions)
 
 **Uses solution ids:**
-- [spec-search](../spec_search/SPECS.md#spec-search) (Specification search)
+- [spec-search](../spec_search/SPECS.md#spec-search) (Search specifications)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 
-### Metric for Solution relevance
+### Metric for Identify relevant solutions
 
 <!-- esoi-base: purpose=7b305eff cascading_conditionals=c102641e expiration=7dabd088 solution_ids=6b704032 measuring_solution_ids=cd4c6f6b parameters=03539337 command=e03daa36 parent_metric_ids=19500e18 run_policy_ids=a8083038 cascading_conditionals_instruction=1c3eaa43 cascading_conditionals_pass=9c868d07 cascading_conditionals_when=35c27cb4 -->
 
@@ -242,8 +242,8 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-> - **Labelled-answer check** ([labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Check answers against labels** ([labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 
 **Purpose:** The balanced score of an implementation over all cases: the average over cases of an F-score in which recall weighs four times precision, balanced with cost and time by weights fixed before any implementation was scored (accuracy 0.7, cost 0.15, time 0.15).
 
@@ -275,28 +275,28 @@
 **Expiration:** Results expire when the cases or the way relevance is decided change; a tier's result otherwise stands.
 
 **Solution ids:**
-- [solution-relevance](#solution-relevance) (Solution relevance)
+- [solution-relevance](#solution-relevance) (Identify relevant solutions)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Check answers against labels)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: matters, drawn from requests and from summaries of changes in history, each with the solutions it concerns. Pass rule: the average over cases of an F-score in which recall weighs four times precision, balanced with cost and time by weights fixed before any implementation was scored (accuracy 0.7, cost 0.15, time 0.15). Ensures: Ensures every solution a matter concerns is identified for its own consideration, with few that it does not concern, at a cost every matter can bear. Limits: A case drawn from history takes the summary of a change as the matter, which is shorter and more technical than a person's request, and a change that altered something for an unrelated reason labels a solution it did not concern. The cases labelled by hand are few. The cost of an implementation that calls an AI is an estimate.
-- **Labelled-answer check** ([labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
+- **Check answers against labels** ([labelled-answer-check](../../optimization/measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
   - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
   - **Answer:** The matters and the solutions each concerns, labelled by hand and from history before any implementation is scored; an implementation that learns is scored only on matters it did not learn from.
 
 **Command:** esoi run solution_relevance --impl index_with_links; esoi run solution_relevance --impl lexical_index; esoi run solution_relevance --impl model_classifier; esoi run solution_relevance --impl lexical_then_model
 
 **Parent metric ids:**
-- [metric-spec-search](../spec_search/SPECS.md#metric-for-specification-search)
+- [metric-spec-search](../spec_search/SPECS.md#metric-for-search-specifications)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

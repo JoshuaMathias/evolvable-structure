@@ -8,10 +8,10 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Assembly by interface<br/>(assemble-by-name)"]
-    s1["Dependent verification<br/>(consumer-check)"]
-    s2["Contextual selection<br/>(implementation-selection)"]
-    s0 -->|"The assembled system"| s1
-    s2 -->|"The implementation that serves the use, and the choice that led to it"| s0
-    s2 -->|"The implementation that serves the use, and the choice that led to it"| s1
+    s0["Assemble systems by interface<br/>(assemble-by-name)"]
+    s1["Verify dependent systems<br/>(consumer-check)"]
+    s2["Select implementations by context<br/>(implementation-selection)"]
+    s0 -->|"assembled_system"| s1
+    s2 -->|"serving_implementation, leading_choice"| s0
+    s2 -->|"serving_implementation, leading_choice"| s1
 ```

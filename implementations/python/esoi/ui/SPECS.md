@@ -9,7 +9,7 @@
 
 ### ui
 
-<!-- esoi-base: name=d2f9133a vision_statement=c0f86f4d opportunities=e2978158 solution_coherence=cb780a7b solution_diagram=67aad831 implements=1c678717 description=d874f969 advantages=91c90623 disadvantages=33b65949 artifacts=0dd1f4c8 uses_solution_ids=6e5a79a5 -->
+<!-- esoi-base: name=d2f9133a vision_statement=c0f86f4d opportunities=e2978158 solution_coherence=cb780a7b solution_diagram=5985e39b implements=1c678717 description=d874f969 advantages=91c90623 disadvantages=33b65949 artifacts=0dd1f4c8 uses_solution_ids=6e5a79a5 -->
 
 **Name:** ESOI User Interface
 
@@ -19,7 +19,7 @@
 
 **Solution coherence:** An owner reaches the framework from where they are when the entry fits their present moment and the order of the work follows from it. Start where the owner is gives each owner the best entry, beginning with their whole life and then each new intention underneath the intention it serves. Application steps gives the order of the work, in the author's own steps. Both are made of the framework's own solutions, so the path improves as their metrics improve them.
 
-**Solution diagram:** flowchart LR; SO["Start where the owner is"]; AS["Application steps"]
+**Solution diagram:** flowchart LR; SO["Start where the owner is"]; AS["Follow application steps"]
 
 **Implements:** [apply-framework](../SPECS.md#apply-framework) (Apply the framework)
 
@@ -42,4 +42,4 @@
 - [ensure-structure](../SPECS.md#ensure-structure) (Ensure structure)
 - [optimize-intent](../SPECS.md#optimize-intent) (Optimize intent)
 - [operate-esoi](../SPECS.md#operate-esoi) (Operate ESOI)
-- [skill-distribution](../structure/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
+- [skill-distribution](../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)

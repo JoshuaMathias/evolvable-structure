@@ -8,11 +8,11 @@
 
 ### ownership-map
 
-<!-- esoi-base: name=af922140 approach=73d94c6d purpose=a5be1ece description=2165d197 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=9a6a25a1 knowledge=20a2ccd1 tags=7f0bd032 parameters=27b528ca inputs=0a864f53 outputs=ce806928 effects=903ea500 usage_notes=738526a4 application_question=9ba8c572 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 ideal_ids_limitations=77a57f11 milestones_sentence=e0a81534 -->
+<!-- esoi-base: name=675a75dd approach=73d94c6d purpose=a5be1ece description=2165d197 out_of_scope=25bcd7b2 measures_of_success=998fe460 milestones=9a6a25a1 knowledge=20a2ccd1 tags=7f0bd032 parameters=03fd4fb5 inputs=f32353c0 outputs=894c7629 effects=903ea500 usage_notes=738526a4 application_question=9ba8c572 problem_ids=d205da22 ideal_ids=852df924 metric_ids=bb13f5e4 interface_name=db20f0bd implementations=f2a23e9f selected=53e3914f authoritative_metric_id=bb13f5e4 ideal_ids_limitations=77a57f11 milestones_sentence=e0a81534 -->
 
-> Chosen now: [Written list of groups](#ownership-mapcomponent-rows) (it is the one selected and the metric determines it best, 16 of 16 cases).
+> Chosen now: [Written List of Groups](#ownership-mapcomponent-rows) (it is the one selected and the metric determines it best, 16 of 16 cases).
 
-**Name:** Purpose map
+**Name:** Map parts to purposes
 
 **Approach:** Tie each part of what is built to the solutions it serves, so that every part is traced to a problem and an ideal.
 
@@ -40,11 +40,11 @@
 
 **Tags:** [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
-**Parameters:** Which parts count as built.
+**Parameters:** built_parts (Which parts count as built)
 
-**Inputs:** The parts of what is built, and the groups that state which solutions they serve.
+**Inputs:** parts (The parts of what is built), groups (The groups that state which solutions they serve)
 
-**Outputs:** For each part, its group and the solutions it serves; for each solution, the parts that exist for it.
+**Outputs:** part_ownership (For each part, its group and the solutions it serves), solution_parts (For each solution, the parts that exist for it)
 
 **Effects:** None.
 
@@ -63,17 +63,17 @@
   - **Limitations:** Whether the purpose a part is traced to is understood as its intent owner means it is outside the measurement, which observes that the trace exists.
 
 **Metric ids:**
-- [metric-trace-completeness](#metric-for-purpose-map)
+- [metric-trace-completeness](#metric-for-map-parts-to-purposes)
 
 **Interface name:** OwnershipMapping
 
 **Implementations:**
-- [component-rows](#ownership-mapcomponent-rows) (Written list of groups)
-- [inferred-from-imports](#ownership-mapinferred-from-imports) (Purpose inferred from dependence and declarations)
+- [component-rows](#ownership-mapcomponent-rows) (Written List of Groups)
+- [inferred-from-imports](#ownership-mapinferred-from-imports) (Purpose Inferred from Dependence and Declarations)
 
-**Selected:** [component-rows](#ownership-mapcomponent-rows) (Written list of groups)
+**Selected:** [component-rows](#ownership-mapcomponent-rows) (Written List of Groups)
 
-**Authoritative metric id:** [metric-trace-completeness](#metric-for-purpose-map)
+**Authoritative metric id:** [metric-trace-completeness](#metric-for-map-parts-to-purposes)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -83,9 +83,9 @@
 
 ### ownership-map:component-rows
 
-<!-- esoi-base: name=b746f6f4 description=9332f81c advantages=f419670c disadvantages=f355523d artifacts=b60769ce solution_id=d453eae8 uses_solution_ids=841740c4 -->
+<!-- esoi-base: name=34f3d8c3 description=9332f81c advantages=f419670c disadvantages=f355523d artifacts=b60769ce solution_id=d453eae8 uses_solution_ids=841740c4 -->
 
-**Name:** Written list of groups
+**Name:** Written List of Groups
 
 **Description:** One list names every group of parts as a component: the files it holds, by pattern, and the solutions it serves. On each change every file is matched to exactly one component, and a file matched by none or by two, a component that serves no solution, and a pattern that no file matches are each reported. An index of components is generated from the list for readers.
 
@@ -99,18 +99,18 @@
 - The reference page component-documents | the list of components and the index generated from it
 - $ esoi run own_every_file --impl live_checker | measures this implementation on its solution's metric
 
-**Solution id:** [ownership-map](#ownership-map) (Purpose map)
+**Solution id:** [ownership-map](#ownership-map) (Map parts to purposes)
 
 **Uses solution ids:**
-- [intent-registry](../intent_registry/SPECS.md#intent-registry) (Intent registry)
+- [intent-registry](../intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### ownership-map:inferred-from-imports
 
-<!-- esoi-base: name=341f252f description=f5b4feb3 advantages=10e36a43 disadvantages=8cb04534 solution_id=d453eae8 -->
+<!-- esoi-base: name=eb0d4b52 description=f5b4feb3 advantages=10e36a43 disadvantages=8cb04534 solution_id=d453eae8 -->
 
-**Name:** Purpose inferred from dependence and declarations
+**Name:** Purpose Inferred from Dependence and Declarations
 
 **Description:** The solution each part serves is inferred from what the part declares about itself and from what depends on it, and only the parts that nothing declares or depends on are assigned by hand.
 
@@ -118,13 +118,13 @@
 
 **Disadvantages:** An inference can be wrong without anyone noticing, since no one stated what was meant. Parts that nothing depends on, such as documents and data, still need assigning. A part reached from several solutions has no single evident purpose.
 
-**Solution id:** [ownership-map](#ownership-map) (Purpose map)
+**Solution id:** [ownership-map](#ownership-map) (Map parts to purposes)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Purpose map
+### Metric for Map parts to purposes
 
 <!-- esoi-base: purpose=299a02a5 cascading_conditionals=9cfb2e13 expiration=fdf6e9ea solution_ids=d453eae8 measuring_solution_ids=554efb0d parameters=4d9a12b0 command=a583cd0a parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=193f0e62 cascading_conditionals_pass=8ec5dc8c cascading_conditionals_when=2c3bec19 -->
 
@@ -136,7 +136,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of the parts of what is built that are traced, through a solution they serve, to a problem and an ideal, averaged over all intents evaluated.
 
@@ -164,14 +164,14 @@
 **Expiration:** Results expire when the way a part is given its group changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [ownership-map](#ownership-map) (Purpose map)
+- [ownership-map](#ownership-map) (Map parts to purposes)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: intents with the parts of what is built, some parts traced to a problem and an ideal through a solution they serve and some not. Pass rule: a part passes when it is traced, through a solution it serves, to a problem and an ideal; the value is the share of parts traced, averaged over intents. Ensures: Ensures everything built under an intent is traced to the problem and ideal it serves, so that what serves no solution is evident. Limits: It sees that a part is assigned, not that the assignment is true: a part can be traced to a solution it does not serve. A purpose that was never specified cannot be traced to. It weighs every part equally, however much each matters.
 
@@ -181,7 +181,7 @@
 - [metric-evolvability](../../SPECS.md#metric-for-ensure-structure)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

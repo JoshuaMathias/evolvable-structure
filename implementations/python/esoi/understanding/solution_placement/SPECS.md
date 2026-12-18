@@ -82,7 +82,7 @@
 **Solution id:** [solution-placement](#solution-placement) (Place a new solution)
 
 **Uses solution ids:**
-- [solution-consideration](../solution_consideration/SPECS.md#solution-consideration) (Solution consideration)
+- [solution-consideration](../solution_consideration/SPECS.md#solution-consideration) (Consider existing solutions)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
@@ -98,7 +98,7 @@
 
 > **Measured by:**
 >
-> - **Intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+> - **Measure intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 **Cascading conditionals:**
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -120,14 +120,14 @@
 - [solution-placement](#solution-placement) (Place a new solution)
 
 **Measuring solution ids:**
-- [measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Intent fidelity)
+- [measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity) (Measure intent fidelity)
 
 **Parent metric ids:**
 - [metric-adoption-effort](../../SPECS.md#metric-for-apply-the-framework)
 
 **Parameters:**
 
-- **Intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity))
+- **Measure intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity))
   - **Question:** Which decisions do delegates make, and what does the owner count as the same decision?
   - **Answer:** Owner: the owner of the intent a new solution is proposed for. Specification: the intent's specifications. Decisions: where each new solution is placed, rated by the owner against where they would place it.
 

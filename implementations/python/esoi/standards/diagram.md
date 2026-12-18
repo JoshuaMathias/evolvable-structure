@@ -9,6 +9,6 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 ```mermaid
 flowchart LR
     s0["Instruct as the author<br/>(instruct-as-author)"]
-    s1["Framework guidance<br/>(the-standard)"]
-    s0 -->|"instruction (SKILL.md)"| s1
+    s1["Convey framework guidance<br/>(the-standard)"]
+    s0 -->|"instruction"| s1
 ```

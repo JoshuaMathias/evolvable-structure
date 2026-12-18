@@ -1,6 +1,6 @@
 These are ESOI specifications rendered as a diagram (evolvable structure that optimizes intent). This page is generated from the solutions' outputs and the implementations' `uses_solution_ids` by `esoi diagram`; edit those specifications, not this page.
 
-# Solution diagram: Calibrated likelihood
+# Solution diagram: Calibrated Likelihood
 
 Likelihood calibration makes a metric's result a probability in the statistical sense: it starts from a stated prior (the base rate), updates on the metric's own results and on recorded outcomes, and reports the result with its uncertainty and base rate, so results mean the same chance across metrics. Likelihood calibration calibrates results against what people did with them by reading Outcome observation.
 
@@ -8,7 +8,7 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Likelihood calibration<br/>(likelihood-calibration)"]
-    s1["Outcome observation<br/>(outcome-observation)"]
-    s1 -->|"Outcome class, Share replaced, Amount added"| s0
+    s0["Calibrate likelihoods<br/>(likelihood-calibration)"]
+    s1["Observe outcomes of results<br/>(outcome-observation)"]
+    s1 -->|"outcome_class, share_replaced, amount_added"| s0
 ```

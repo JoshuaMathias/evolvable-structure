@@ -6,7 +6,7 @@
 **Go to**: [Overview of this folder](README.md) · Parent intent: [Pragmatic Optimization](../../SPECS.md#optimization)
 
 **Sub-intents**:
-- [measurement-quality](metric_refinement/measurement-quality/SPECS.md#measurement-quality) (Measurement quality)
+- [measurement-quality](metric_refinement/measurement-quality/SPECS.md#measurement-quality) (Measurement Quality)
 
 ## Intent
 
@@ -31,7 +31,7 @@
 **Disadvantages:** A reader of a solution's intent has to go to another hierarchy to read how its metric measures, and the hierarchy grows with every measure that is not consolidated.
 
 **Uses solution ids:**
-- [metric-refinement](metric_refinement/SPECS.md#metric-refinement) (Metric refinement)
+- [metric-refinement](metric_refinement/SPECS.md#metric-refinement) (Refine metrics toward owner value)
 
 > Not filled in (add a line such as `**Background:** text` to fill one): Background, Solution coherence, Solution diagram, Artifacts.
 
@@ -56,7 +56,7 @@
 **Workarounds:** Consideration of existing solutions before a new one is written.
 
 **Solution ids:**
-- [metric-refinement](metric_refinement/SPECS.md#metric-refinement) (Metric refinement)
+- [metric-refinement](metric_refinement/SPECS.md#metric-refinement) (Refine metrics toward owner value)
 - [provide-measuring-solutions](../SPECS.md#provide-measuring-solutions) (Provide measuring solutions)
 
 **Ideal ids:**
@@ -82,7 +82,7 @@
 - [prob-measure-restated-per-metric](#prob-measure-restated-per-metric) (Measure restated per metric)
 
 **Solution ids:**
-- [metric-refinement](metric_refinement/SPECS.md#metric-refinement) (Metric refinement)
+- [metric-refinement](metric_refinement/SPECS.md#metric-refinement) (Refine metrics toward owner value)
 - [provide-measuring-solutions](../SPECS.md#provide-measuring-solutions) (Provide measuring solutions)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
@@ -101,15 +101,15 @@
 > - [measure-contribution-reach](#measure-contribution-reach): Follow each improvement of a solution to every known dependent, and count the dependents that benefit without changing against those that fail because of it. No implementation is selected yet.
 > - [measure-structure-cost-against-catches](#measure-structure-cost-against-catches): Set the owner's estimate of what prevented mistakes would have cost and what opened opportunities are worth against what the structure added to the changes made over the same period, in one unit of resources. No implementation is selected yet.
 > - [measure-steps-followed](#measure-steps-followed): Have each person apply the standard through its order of steps with one change made partway, and count the steps completed without asking what comes next and without omitting one silently, scoring an incorrect application as zero. No implementation is selected yet.
-> - [metric-refinement](metric_refinement/SPECS.md#metric-refinement): Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ. Chosen now: [Fit rated by the intent owner](metric_refinement/SPECS.md#metric-refinementowner-rated-fit) (it is the one selected).
+> - [metric-refinement](metric_refinement/SPECS.md#metric-refinement): Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ. Chosen now: [Fit Rated by the Intent Owner](metric_refinement/SPECS.md#metric-refinementowner-rated-fit) (it is the one selected).
 
 ### measure-exploration-yield
 
-<!-- esoi-base: name=5cf5ad3c approach=e2d7fb3d purpose=1fee3a04 description=d3610400 measures_of_success=e5e82f81 milestones=9d75cc5d limitations=d3b209ca application_question=9f726247 milestones_sentence=167d5e28 -->
+<!-- esoi-base: name=bacd0fa0 approach=e2d7fb3d purpose=1fee3a04 description=d3610400 measures_of_success=e5e82f81 milestones=9d75cc5d limitations=d3b209ca application_question=9f726247 milestones_sentence=167d5e28 -->
 
 > No implementation is selected yet.
 
-**Name:** Exploration yield
+**Name:** Measure exploration yield
 
 **Approach:** Count the alternatives proposed that were not already among the solution's implementations and that pass the first tier of its metric, and divide by the effort spent exploring.
 
@@ -139,11 +139,11 @@
 
 ### measure-case-discrimination
 
-<!-- esoi-base: name=2bf84e1f approach=690e8749 purpose=3b48ab6f description=f4b18b4e measures_of_success=7df8b8ba milestones=16b67cc6 limitations=463b168a application_question=84bbbb85 milestones_sentence=03976c08 -->
+<!-- esoi-base: name=98b0c2f9 approach=690e8749 purpose=3b48ab6f description=f4b18b4e measures_of_success=7df8b8ba milestones=16b67cc6 limitations=463b168a application_question=84bbbb85 milestones_sentence=03976c08 -->
 
 > No implementation is selected yet.
 
-**Name:** Metric discrimination
+**Name:** Measure metric discrimination
 
 **Approach:** Present each metric with implementations made deliberately worse in ways that matter to the intent owner, and count those it rates below the implementation in use.
 
@@ -173,11 +173,11 @@
 
 ### measure-provenance-completeness
 
-<!-- esoi-base: name=ca97272b approach=9e5a1b8e purpose=540bc802 description=64d82c62 measures_of_success=cc271291 milestones=2f52d08b limitations=84a66e35 application_question=4e2b8f59 milestones_sentence=7d0c11f6 -->
+<!-- esoi-base: name=0d543ea2 approach=9e5a1b8e purpose=540bc802 description=64d82c62 measures_of_success=cc271291 milestones=2f52d08b limitations=84a66e35 application_question=4e2b8f59 milestones_sentence=7d0c11f6 -->
 
 > No implementation is selected yet.
 
-**Name:** Measurement fidelity
+**Name:** Reproduce results from kept records
 
 **Approach:** Produce each result again from what was kept with it, by someone who did not make the first, and compare both with the outcome observed where the implementation is used.
 
@@ -207,11 +207,11 @@
 
 ### measure-adoption-effort
 
-<!-- esoi-base: name=1877c210 approach=a56a49fe purpose=35274c02 description=70252993 measures_of_success=10dcf55e milestones=825e6084 limitations=abb2246e application_question=61ce8017 milestones_sentence=9ff87b1e -->
+<!-- esoi-base: name=f366a368 approach=a56a49fe purpose=35274c02 description=70252993 measures_of_success=10dcf55e milestones=825e6084 limitations=abb2246e application_question=61ce8017 milestones_sentence=9ff87b1e -->
 
 > No implementation is selected yet.
 
-**Name:** Application effort
+**Name:** Measure application effort
 
 **Approach:** Follow each owner from first stating an intent until the structure holds and one later change is carried through, count the time and attention spent, and divide it by what the same intent costs with the best available baseline.
 
@@ -243,11 +243,11 @@
 
 ### measure-intent-fidelity
 
-<!-- esoi-base: name=370e8a11 approach=b33a6cf1 purpose=0f62621b description=bbb6f514 measures_of_success=4332ebfb milestones=9164d55b limitations=e06d34a4 application_question=ac405d0f milestones_sentence=5ef3f74a -->
+<!-- esoi-base: name=f7d298dd approach=b33a6cf1 purpose=0f62621b description=bbb6f514 measures_of_success=4332ebfb milestones=9164d55b limitations=e06d34a4 application_question=ac405d0f milestones_sentence=5ef3f74a -->
 
 > No implementation is selected yet.
 
-**Name:** Intent fidelity
+**Name:** Measure intent fidelity
 
 **Approach:** Have delegates decide from the intent specification alone, have the owner judge each decision against what they would have decided, and divide the match rate by the attention both spent reaching understanding.
 
@@ -279,11 +279,11 @@
 
 ### measure-evolvability
 
-<!-- esoi-base: name=f0a9cac1 approach=060f0456 purpose=6740f3b1 description=6e6c4b38 measures_of_success=02ce7686 milestones=4593d596 limitations=25236b94 application_question=ac8ec5f7 milestones_sentence=71f8afbd -->
+<!-- esoi-base: name=89d5aff4 approach=060f0456 purpose=6740f3b1 description=6e6c4b38 measures_of_success=02ce7686 milestones=4593d596 limitations=25236b94 application_question=ac8ec5f7 milestones_sentence=71f8afbd -->
 
 > No implementation is selected yet.
 
-**Name:** Evolvability
+**Name:** Measure evolvability
 
 **Approach:** Carry each change of an intent through its structure, estimate the share of earlier benefit that remains, and divide it by the human input the change required.
 
@@ -351,11 +351,11 @@
 
 ### measure-contribution-reach
 
-<!-- esoi-base: name=8efa3162 approach=4bad4bf4 purpose=1c8f657b description=594bc0c3 measures_of_success=bf7ded07 milestones=49f6dfe0 limitations=ad6743a4 application_question=af3aa197 milestones_sentence=95e47b23 -->
+<!-- esoi-base: name=958bba50 approach=4bad4bf4 purpose=1c8f657b description=594bc0c3 measures_of_success=bf7ded07 milestones=49f6dfe0 limitations=ad6743a4 application_question=af3aa197 milestones_sentence=95e47b23 -->
 
 > No implementation is selected yet.
 
-**Name:** Contribution reach
+**Name:** Measure contribution reach
 
 **Approach:** Follow each improvement of a solution to every known dependent, and count the dependents that benefit without changing against those that fail because of it.
 
@@ -387,11 +387,11 @@
 
 ### measure-structure-cost-against-catches
 
-<!-- esoi-base: name=78af7e29 approach=95ccc17e purpose=dd6210ab description=095a1ec5 measures_of_success=3928d6ec milestones=e8651f6b limitations=f3048974 application_question=297b672c milestones_sentence=257a2395 -->
+<!-- esoi-base: name=296967c2 approach=95ccc17e purpose=dd6210ab description=095a1ec5 measures_of_success=3928d6ec milestones=e8651f6b limitations=f3048974 application_question=297b672c milestones_sentence=257a2395 -->
 
 > No implementation is selected yet.
 
-**Name:** Structure return for cost
+**Name:** Measure structure return for cost
 
 **Approach:** Set the owner's estimate of what prevented mistakes would have cost and what opened opportunities are worth against what the structure added to the changes made over the same period, in one unit of resources.
 
@@ -421,11 +421,11 @@
 
 ### measure-steps-followed
 
-<!-- esoi-base: name=05b06ef4 approach=4af5c722 purpose=6d2e1104 description=b5a1dbe6 measures_of_success=90d92c97 milestones=86ddb8fa limitations=6d8a4f8f application_question=14318865 milestones_sentence=a22e5a29 -->
+<!-- esoi-base: name=c688c9ff approach=4af5c722 purpose=6d2e1104 description=b5a1dbe6 measures_of_success=90d92c97 milestones=86ddb8fa limitations=6d8a4f8f application_question=14318865 milestones_sentence=a22e5a29 -->
 
 > No implementation is selected yet.
 
-**Name:** Steps followed
+**Name:** Measure steps followed
 
 **Approach:** Have each person apply the standard through its order of steps with one change made partway, and count the steps completed without asking what comes next and without omitting one silently, scoring an incorrect application as zero.
 

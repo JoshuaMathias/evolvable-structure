@@ -25,7 +25,7 @@
 **Workarounds:** Proceeding in whatever order one's own judgement suggests, checklists, methodologies of project management and design, imitating an earlier project, and asking someone experienced what comes next.
 
 **Solution ids:**
-- [the-steps](#the-steps) (Application steps)
+- [the-steps](#the-steps) (Follow application steps)
 - [start-where-owner-is](../start_where_owner_is/SPECS.md#start-where-owner-is) (Start where the owner is)
 
 **Ideal ids:**
@@ -54,7 +54,7 @@
 - [prob-no-order-to-follow](#prob-no-order-to-follow) (No order to follow)
 
 **Solution ids:**
-- [the-steps](#the-steps) (Application steps)
+- [the-steps](#the-steps) (Follow application steps)
 
 **Parent ideal ids:**
 - [ideal-adoptable-structure](../../SPECS.md#ideal-adoptable-structure) (Rooted intention)
@@ -63,11 +63,11 @@
 
 ### the-steps
 
-<!-- esoi-base: name=b3ad61ea approach=c98bc988 purpose=c342a2b5 description=bb772742 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=c5a65c7d parameters=1805c804 inputs=bb3092c5 outputs=91ab4d96 effects=bcb3568c usage_notes=1fc8347a application_question=53a3aced problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e6120f8a selected=bdc9407c authoritative_metric_id=847a20fa milestones_sentence=81ddfc06 -->
+<!-- esoi-base: name=55b86b06 approach=c98bc988 purpose=c342a2b5 description=bb772742 out_of_scope=22f2d60d measures_of_success=c1949ea3 milestones=13bcffd4 knowledge=c5a65c7d parameters=7ebc3661 inputs=90664407 outputs=d6cb1b5b effects=93708b94 usage_notes=1fc8347a application_question=53a3aced problem_ids=ec698463 ideal_ids=c97a8476 metric_ids=847a20fa interface_name=ff63a2fe implementations=e6120f8a selected=bdc9407c authoritative_metric_id=847a20fa milestones_sentence=81ddfc06 -->
 
-> Chosen now: [Complete ordered steps](#the-stepsesoi-steps) (it is the one selected).
+> Chosen now: [Complete Ordered Steps](#the-stepsesoi-steps) (it is the one selected).
 
-**Name:** Application steps
+**Name:** Follow application steps
 
 **Approach:** State one order of application, sized to the work, that makes the next step evident at every point and marks where a person is needed, from the first step to the return after a change.
 
@@ -92,13 +92,13 @@
 - The order grew from a checklist the author used to document projects, which showed that a stated order is followed and that steps for verifying a metric, other perspectives and retirement were missing. *(evidence; The author's project documentation checklist of 2020, kept among the sources of the skill)* <!-- k-the-steps-2 -->
 - Work that begins from its purpose keeps later choices of what and how accountable to that purpose, so the order runs from the purpose of the work, to what would be best, to how it is built. *(perspective; Sinek, Start with Why, 2009)* <!-- k-the-steps-3 -->
 
-**Parameters:** The size of the work, which sets the depth of each step.
+**Parameters:** work_size (The size of the work, which sets the depth of each step)
 
-**Inputs:** An intent, or a change to one
+**Inputs:** intent_or_change (An intent, or a change to one)
 
-**Outputs:** The next step, until the intent is specified, built, measured and its best implementation selected
+**Outputs:** next_step (The next step, until the intent is specified, built, measured and its best implementation selected)
 
-**Effects:** None beyond the specifications written by following it.
+**Effects:** writes_specifications_only (None beyond the specifications written by following it)
 
 **Usage notes:** Follow the order from its first step on new work, and from the step it names on a change. The steps are their author's text: they change at their source and reach others with the rest of the guidance.
 
@@ -111,17 +111,17 @@
 - [ideal-followable-process](#ideal-followable-process) (Evident next step)
 
 **Metric ids:**
-- [metric-steps-followed](#metric-for-application-steps)
+- [metric-steps-followed](#metric-for-follow-application-steps)
 
 **Interface name:** TheSteps
 
 **Implementations:**
-- [esoi-steps](#the-stepsesoi-steps) (Complete ordered steps)
-- [board-checklist](#the-stepsboard-checklist) (Project documentation checklist)
+- [esoi-steps](#the-stepsesoi-steps) (Complete Ordered Steps)
+- [board-checklist](#the-stepsboard-checklist) (Project Documentation Checklist)
 
-**Selected:** [esoi-steps](#the-stepsesoi-steps) (Complete ordered steps)
+**Selected:** [esoi-steps](#the-stepsesoi-steps) (Complete Ordered Steps)
 
-**Authoritative metric id:** [metric-steps-followed](#metric-for-application-steps)
+**Authoritative metric id:** [metric-steps-followed](#metric-for-follow-application-steps)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -131,9 +131,9 @@
 
 ### the-steps:esoi-steps
 
-<!-- esoi-base: name=aa9b9033 description=b2c06faf advantages=c7b95f6c disadvantages=a7b59785 artifacts=49587713 solution_id=3def7e2c uses_solution_ids=d1dcadf0 -->
+<!-- esoi-base: name=fc831a51 description=b2c06faf advantages=c7b95f6c disadvantages=a7b59785 artifacts=49587713 solution_id=3def7e2c uses_solution_ids=d1dcadf0 -->
 
-**Name:** Complete ordered steps
+**Name:** Complete Ordered Steps
 
 **Description:** Every principle of the framework is carried out by at least one step, in one order from purpose to selection by metric and on to continued improvement. The steps where a person is needed are marked, each step says how to size it to the work, a map names the step to return to for each kind of change, and the steps are applied to themselves. A short first pass takes a newcomer through the whole order once, briefly, and ends in a measured choice.
 
@@ -146,10 +146,10 @@
 - [skill/evolvable-structure/steps.md](../../../../../skill/evolvable-structure/steps.md) | the steps, as their author states them
 - [docs/how-to/apply-by-hand.md](../../../../../docs/how-to/apply-by-hand.md) | the first pass of about an hour
 
-**Solution id:** [the-steps](#the-steps) (Application steps)
+**Solution id:** [the-steps](#the-steps) (Follow application steps)
 
 **Uses solution ids:**
-- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
+- [skill-distribution](../../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
@@ -157,9 +157,9 @@
 
 ### the-steps:board-checklist
 
-<!-- esoi-base: name=72e7dbba description=94d94f2a advantages=0a0d75d0 disadvantages=b167df36 solution_id=3def7e2c baseline=d824a183 -->
+<!-- esoi-base: name=19b4723a description=94d94f2a advantages=0a0d75d0 disadvantages=b167df36 solution_id=3def7e2c baseline=d824a183 -->
 
-**Name:** Project documentation checklist
+**Name:** Project Documentation Checklist
 
 **Description:** A checklist of eighteen short items kept beside the work it documents, from purpose, audience and problems through knowledge and ideals to implementations, better alternatives and continued improvement.
 
@@ -167,7 +167,7 @@
 
 **Disadvantages:** It has no item for verifying that a metric tells good from bad before trusting it, for other perspectives, for a baseline, for a recorded selection, or for retiring what no longer serves. Its items weigh the same, so it doesn't say which may be brief for a small task.
 
-**Solution id:** [the-steps](#the-steps) (Application steps)
+**Solution id:** [the-steps](#the-steps) (Follow application steps)
 
 **Baseline:** 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
@@ -175,7 +175,7 @@
 
 ## Metrics
 
-### Metric for Application steps
+### Metric for Follow application steps
 
 <!-- esoi-base: purpose=eb4a4c12 cascading_conditionals=d798e2e6 expiration=f3dd7954 solution_ids=3def7e2c measuring_solution_ids=07820649 parent_metric_ids=51b8749b cascading_conditionals_instruction=e84b9e72 cascading_conditionals_rating=a8799cf2 cascading_conditionals_pass=225f40f9 cascading_conditionals_when=9b4b6df6 -->
 
@@ -187,7 +187,7 @@
 
 > **Measured by:**
 >
-> - **Steps followed** ([measure-steps-followed](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed)): Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
+> - **Measure steps followed** ([measure-steps-followed](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed)): Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
 
 **Purpose:** The average share of an order's steps that those applying ESOI complete without asking what comes next and without omitting one silently, over all trials evaluated. Each trial includes one change made partway, and the step to return to counts among the steps; a trial whose application is not correct counts as zero.
 
@@ -216,13 +216,13 @@
 **Expiration:** Results expire when the steps or their order change; a tier's result otherwise stands.
 
 **Solution ids:**
-- [the-steps](#the-steps) (Application steps)
+- [the-steps](#the-steps) (Follow application steps)
 
 **Measuring solution ids:**
-- [measure-steps-followed](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed) (Steps followed)
+- [measure-steps-followed](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-steps-followed) (Measure steps followed)
 
 **Parent metric ids:**
-- [metric-docs-and-templates](../../standards/the_standard/SPECS.md#metric-for-framework-guidance)
+- [metric-docs-and-templates](../../standards/the_standard/SPECS.md#metric-for-convey-framework-guidance)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

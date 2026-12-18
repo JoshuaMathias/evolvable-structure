@@ -1,12 +1,12 @@
-# Metric application
+# Apply a measure across intents
 
 **Purpose:** Let one measure of a role serve every intent where a solution plays that role, in each one's own terms.
 
-Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../../../README.md) > [Measuring Solutions](../../../README.md) > [Measurement quality](../README.md) > Metric application
+Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../../../README.md) > [Measuring Solutions](../../../README.md) > [Measurement Quality](../README.md) > Apply a measure across intents
 
-Part of [Measurement quality](../README.md)
+Part of [Measurement Quality](../README.md)
 
-## [Metric application](README.md) (`metric-application`)
+## [Apply a measure across intents](README.md) (`metric-application`)
 
 **Approach:** An application names the measure it applies and gives only what differs; the library merges them and reports an area left on the measure's own words.
 
@@ -14,35 +14,44 @@ Part of [Measurement quality](../README.md)
 
 **Out of scope:** Changing the measure itself: a change every application needs is made in the measure.
 
+- **Problems:**
+  - **[Judgement defined per use](../SPECS.md#prob-judgement-defined-per-use):** Each intent writes its own metric for a role another intent already measures (does this content convey what its owner means?), so the same role has levels that mean different likelihoods in each place, and a refinement made in one never reaches the others.
+  - **[Level meaning misfits](../SPECS.md#prob-level-meaning-misfits):** A level does not state a degree of likelihood a rater can check for the role being rated: it was written for another kind of thing, or describes a fault rather than how likely the role is fulfilled, so raters guess what it means.
+  - **[Metric measures a stand-in](../../../../../SPECS.md#prob-metric-measures-a-stand-in):** A metric's result does not move with what its intent owner values, so an implementation can score higher without serving the owner better.
+- **Ideals:**
+  - **[Checkable levels](../SPECS.md#ideal-checkable-levels):** Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.
+  - **[Defined once, applied everywhere](../SPECS.md#ideal-defined-once-applied-everywhere):** A role is measured once and the measure applied wherever a solution plays that role, through its parameters, each application saying what every level means for its own role and ideals.
+  - **[Role reflected](../SPECS.md#ideal-role-reflected):** What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.
+- **Used by:** [Define rating scales](../rating_scales/README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **[Scale adaptation in rating_scale.py](SPECS.md#metric-applicationscale-adaptation):** A scale text or CSV that starts with a named measure (`writing-quality; ...`, or a `builds on` row) replaces that measure's parts; values fixed, pass only raised; commits 82da7c1, 66e9d3f. Selected because: the only implementation.
-- **Metric:** **[Rating quality](SPECS.md#metric-for-metric-application):** Give people who rely on a rating scale levels they can trust to guide their decisions.
+- **Selected implementation:** **[Scale Adaptation in rating_scale.py](SPECS.md#metric-applicationscale-adaptation):** A scale text or CSV that starts with a named measure (`writing-quality; ...`, or a `builds on` row) replaces that measure's parts; values fixed, pass only raised; commits 82da7c1, 66e9d3f. Selected because: the only implementation.
+- **Metric:** **[Rate scale levels](SPECS.md#metric-for-apply-a-measure-across-intents):** Give people who rely on a rating scale levels they can trust to guide their decisions.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Rating quality](../measure_rating_quality/README.md):** Give people who rely on a rating scale levels they can trust to guide their decisions.
+    - **[Rate scale levels](../measure_rating_quality/README.md):** Give people who rely on a rating scale levels they can trust to guide their decisions.
       - **Parameters:** object: one application of a measure (its scale text or CSV with the meanings it gives each level)
 
-### Top implementations of Metric application
+### Top implementations of Apply a measure across intents
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Rating quality](SPECS.md#metric-for-metric-application)**. Give people who rely on a rating scale levels they can trust to guide their decisions.
+**How it is scored:** **[Rate scale levels](SPECS.md#metric-for-apply-a-measure-across-intents)**. Give people who rely on a rating scale levels they can trust to guide their decisions.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Scale adaptation in rating_scale.py](SPECS.md#metric-applicationscale-adaptation)** | `metric-application:scale-adaptation` | A scale text or CSV that starts with a named measure (`writing-quality; ...`, or a `builds on` row) replaces that measure's parts; values fixed, pass only raised; commits 82da7c1, 66e9d3f. Selected because: the only implementation. | no code yet | selected | none |
+| **[Scale Adaptation in rating_scale.py](SPECS.md#metric-applicationscale-adaptation)** | `metric-application:scale-adaptation` | A scale text or CSV that starts with a named measure (`writing-quality; ...`, or a `builds on` row) replaces that measure's parts; values fixed, pass only raised; commits 82da7c1, 66e9d3f. Selected because: the only implementation. | no code yet | selected | none |
 
 ## Metrics
 
-- **[Rating quality](SPECS.md#metric-for-metric-application):** Give people who rely on a rating scale levels they can trust to guide their decisions.
+- **[Rate scale levels](SPECS.md#metric-for-apply-a-measure-across-intents):** Give people who rely on a rating scale levels they can trust to guide their decisions.
 
 ## Where to go next
 
 - Up: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](../../README.md)
-- Intent: [Measurement quality](../README.md)
+- Intent: [Measurement Quality](../README.md)
 - Repository: [top README](../../../../../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

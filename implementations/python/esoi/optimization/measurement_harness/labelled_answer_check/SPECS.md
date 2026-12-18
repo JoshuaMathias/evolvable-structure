@@ -8,11 +8,11 @@
 
 ### labelled-answer-check
 
-<!-- esoi-base: name=5ad4fe25 approach=c42793fb purpose=15a254d1 description=ea6af5a4 out_of_scope=05c13723 measures_of_success=40e93fc7 milestones=75c8d91a limitations=e45a37c3 knowledge=f2fcb33d parameters=f7205ba4 inputs=4b27d0bf outputs=5816b0a7 application_question=247bef62 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=eb8e1cbd implementations=63e2a7e2 authoritative_metric_id=eb8e1cbd -->
+<!-- esoi-base: name=66eafac8 approach=c42793fb purpose=15a254d1 description=ea6af5a4 out_of_scope=05c13723 measures_of_success=40e93fc7 milestones=75c8d91a limitations=e45a37c3 knowledge=f2fcb33d parameters=1410af6f inputs=00dd3f06 outputs=509f08fc application_question=247bef62 problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=eb8e1cbd implementations=63e2a7e2 authoritative_metric_id=eb8e1cbd -->
 
 > No implementation is selected yet.
 
-**Name:** Labelled-answer check
+**Name:** Check answers against labels
 
 **Approach:** Compare each answer with its case's label and accepted answers. For an implementation that learns, score only cases it did not learn from.
 
@@ -31,19 +31,11 @@
 **Knowledge:**
 - The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-labelled-answer-check-1 -->
 
-**Parameters:**
-- Labelled cases: The cases, each with its label, fixed before scoring.
-- Accepted answers: The other answers the labellers accept for each case, fixed before scoring.
-- Parts: How many learn and test parts a learning implementation's cases are divided into.
-- Part assignment: Which cases go in each part.
-- Seed: The fixed number that makes the parts the same each time.
+**Parameters:** labelled_cases (The cases, each with its label, fixed before scoring), accepted_answers (The other answers the labellers accept for each case, fixed before scoring), parts (How many learn and test parts a learning implementation's cases are divided into), part_assignment (Which cases go in each part), seed (The fixed number that makes the parts the same each time)
 
-**Inputs:** Implementation: The implementation whose answers are scored.
+**Inputs:** implementation (The implementation whose answers are scored)
 
-**Outputs:**
-- Case answers: Each case's answer, and whether it was accepted.
-- Accepted share: The share of cases whose answer was accepted (on the test parts only, for an implementation that learns), from 0 to 1, higher is better.
-- Confusions: A table with one cell per pair of labels, counting how often the first label was answered where the second was the case's label. Counts on the diagonal are correct answers; fewer off-diagonal counts is better.
+**Outputs:** case_answers (Each case's answer, and whether it was accepted), accepted_share (The share of cases whose answer was accepted (on the test parts only, for an implementation that learns), from 0 to 1, higher is better), confusions (A table with one cell per pair of labels, counting how often the first label was answered where the second was the case's label. Counts on the diagonal are correct answers; fewer off-diagonal counts is better)
 
 **Application question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
 
@@ -56,12 +48,12 @@
 - [ideal-faithful-measurement](../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
 
 **Metric ids:**
-- [metric-labelled-answer-check](#metric-for-labelled-answer-check)
+- [metric-labelled-answer-check](#metric-for-check-answers-against-labels)
 
 **Implementations:**
-- [labelled-cases](#labelled-answer-checklabelled-cases) (Labelled cases scored against accepted answers)
+- [labelled-cases](#labelled-answer-checklabelled-cases) (Labelled Cases Scored against Accepted Answers)
 
-**Authoritative metric id:** [metric-labelled-answer-check](#metric-for-labelled-answer-check)
+**Authoritative metric id:** [metric-labelled-answer-check](#metric-for-check-answers-against-labels)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -71,9 +63,9 @@
 
 ### labelled-answer-check:labelled-cases
 
-<!-- esoi-base: name=9fcf6ef2 description=dbd4dc67 advantages=cfdf827b disadvantages=fd20edc6 solution_id=06a1716c -->
+<!-- esoi-base: name=97bcdcaf description=dbd4dc67 advantages=cfdf827b disadvantages=fd20edc6 solution_id=06a1716c -->
 
-**Name:** Labelled cases scored against accepted answers
+**Name:** Labelled Cases Scored against Accepted Answers
 
 **Description:** Not yet built. Each answer is scored against its labelled case and the answers accepted for it; for an implementation that learns, labelled cases are split with a fixed seed into learn and test parts.
 
@@ -81,13 +73,13 @@
 
 **Disadvantages:** Labelling cases costs a person's time, and an answer the labellers did not foresee is scored wrong until they accept it.
 
-**Solution id:** [labelled-answer-check](#labelled-answer-check) (Labelled-answer check)
+**Solution id:** [labelled-answer-check](#labelled-answer-check) (Check answers against labels)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Labelled-answer check
+### Metric for Check answers against labels
 
 <!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=06a1716c measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
@@ -99,7 +91,7 @@
 
 > **Measured by:**
 >
-> - **Measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Measure measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 **Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -110,13 +102,13 @@
   - **Instruction:** A rater who did not write the method rates it blind on the same scale.
 
 **Solution ids:**
-- [labelled-answer-check](#labelled-answer-check) (Labelled-answer check)
+- [labelled-answer-check](#labelled-answer-check) (Check answers against labels)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measurement quality)
+- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
 
 **Parent metric ids:**
-- [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-measure-rating)
+- [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-rate-a-measures-specification)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

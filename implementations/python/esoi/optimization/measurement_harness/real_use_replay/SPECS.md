@@ -8,11 +8,11 @@
 
 ### real-use-replay
 
-<!-- esoi-base: name=20652c04 approach=8dc4da10 purpose=58193f50 description=44cdf228 out_of_scope=cccef781 measures_of_success=9fa059b7 milestones=c2bae211 limitations=ac44850a knowledge=3c6c9ec4 parameters=114455d7 inputs=b6b36301 outputs=077b585e application_question=6df7a02b problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=05fa6094 implementations=26314b00 authoritative_metric_id=05fa6094 -->
+<!-- esoi-base: name=7e26ed51 approach=8dc4da10 purpose=58193f50 description=44cdf228 out_of_scope=cccef781 measures_of_success=9fa059b7 milestones=c2bae211 limitations=ac44850a knowledge=3c6c9ec4 parameters=c1782243 inputs=67a8d75e outputs=905aabda application_question=6df7a02b problem_ids=4ac3ed85 ideal_ids=d27fc6ad metric_ids=05fa6094 implementations=26314b00 authoritative_metric_id=05fa6094 -->
 
 > No implementation is selected yet.
 
-**Name:** Real-use replay
+**Name:** Replay real use
 
 **Approach:** Replay tagged real requests inside the deployment, read each result against its tag, and release only ids, tags and verdicts.
 
@@ -31,22 +31,11 @@
 **Knowledge:**
 - The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-real-use-replay-1 -->
 
-**Parameters:**
-- Request store: The deployment's record of real requests, replayed only as its privacy terms allow.
-- Tags: What each request needed, and who gave each tag.
-- Tag check: A sample of tags given again by a second reader.
-- Request state: The state each request saw, if the deployment kept it. A request without it is tagged "state not kept".
-- Reader: A person, or a pinned model whose verdicts a person rechecks on a sample.
+**Parameters:** request_store (The deployment's record of real requests, replayed only as its privacy terms allow), tags (What each request needed, and who gave each tag), tag_check (A sample of tags given again by a second reader), request_state (The state each request saw, if the deployment kept it. A request without it is tagged "state not kept"), reader (A person, or a pinned model whose verdicts a person rechecks on a sample)
 
-**Inputs:**
-- Implementation: The system to run on the requests.
-- Requests: The recorded requests that may be replayed.
-- Tags: What each request needed.
+**Inputs:** implementation (The system to run on the requests), requests (The recorded requests that may be replayed), tags (What each request needed)
 
-**Outputs:**
-- Verdicts: Each request's verdict, by request id. Only ids, tags and verdicts leave the deployment.
-- Tag agreement: 1 minus how often two readers' tags disagree on the sample, from 0 to 1, higher is better.
-- Model agreement with a person: Where a model reads the results, 1 minus how often it disagrees with a person on a sample, from 0 to 1, higher is better.
+**Outputs:** verdicts (Each request's verdict, by request id. Only ids, tags and verdicts leave the deployment), tag_agreement (1 minus how often two readers' tags disagree on the sample, from 0 to 1, higher is better), model_agreement_with_a_person (Where a model reads the results, 1 minus how often it disagrees with a person on a sample, from 0 to 1, higher is better)
 
 **Application question:** Which recorded requests may be replayed?
 
@@ -59,12 +48,12 @@
 - [ideal-faithful-measurement](../../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
 
 **Metric ids:**
-- [metric-real-use-replay](#metric-for-real-use-replay)
+- [metric-real-use-replay](#metric-for-replay-real-use)
 
 **Implementations:**
-- [inside-the-deployment](#real-use-replayinside-the-deployment) (Replay inside the deployment)
+- [inside-the-deployment](#real-use-replayinside-the-deployment) (Deployment Replay)
 
-**Authoritative metric id:** [metric-real-use-replay](#metric-for-real-use-replay)
+**Authoritative metric id:** [metric-real-use-replay](#metric-for-replay-real-use)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -74,9 +63,9 @@
 
 ### real-use-replay:inside-the-deployment
 
-<!-- esoi-base: name=ce1b9c5f description=69d5c5a7 advantages=8dde2c72 disadvantages=b5df8a0d solution_id=8229315c -->
+<!-- esoi-base: name=8661435c description=69d5c5a7 advantages=8dde2c72 disadvantages=b5df8a0d solution_id=8229315c -->
 
-**Name:** Replay inside the deployment
+**Name:** Deployment Replay
 
 **Description:** Not yet built. Recorded requests, tagged with what each needed, are replayed through the implementation inside the deployment and read there; only ids, tags and verdicts leave it.
 
@@ -84,13 +73,13 @@
 
 **Disadvantages:** Only what the deployment recorded is seen, and a request whose state was not kept is judged on the request alone.
 
-**Solution id:** [real-use-replay](#real-use-replay) (Real-use replay)
+**Solution id:** [real-use-replay](#real-use-replay) (Replay real use)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Real-use replay
+### Metric for Replay real use
 
 <!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=8229315c measuring_solution_ids=2b88aaea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
@@ -102,7 +91,7 @@
 
 > **Measured by:**
 >
-> - **Measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Measure measurement quality** ([measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 **Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -113,13 +102,13 @@
   - **Instruction:** A rater who did not write the method rates it blind on the same scale.
 
 **Solution ids:**
-- [real-use-replay](#real-use-replay) (Real-use replay)
+- [real-use-replay](#real-use-replay) (Replay real use)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measurement quality)
+- [measure-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
 
 **Parent metric ids:**
-- [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-measure-rating)
+- [metric-measurement-quality](../../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating/SPECS.md#metric-for-rate-a-measures-specification)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

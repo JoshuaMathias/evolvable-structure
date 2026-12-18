@@ -4,9 +4,9 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Understanding](
 
 | Implementation | Handle | Code | Selected |
 |---|---|---|---|
-| All knowledge included | `solution-consideration:all_knowledge` | [`all_knowledge.py`](all_knowledge.py) |  |
-| Specification alone | `solution-consideration:definition_only` | [`definition_only.py`](definition_only.py) |  |
-| No knowledge included | `solution-consideration:no_knowledge` | [`no_knowledge.py`](no_knowledge.py) |  |
+| All Knowledge Included | `solution-consideration:all_knowledge` | [`all_knowledge.py`](all_knowledge.py) |  |
+| Specification Alone | `solution-consideration:definition_only` | [`definition_only.py`](definition_only.py) |  |
+| No Knowledge Included | `solution-consideration:no_knowledge` | [`no_knowledge.py`](no_knowledge.py) |  |
 
 ## Where to go next
 

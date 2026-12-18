@@ -25,7 +25,7 @@
 **Workarounds:** Contributors proposing what comes to mind, brainstorming, asking for a second opinion, reading what others have published, and trying whatever is newest.
 
 **Solution ids:**
-- [alternative-exploration](#alternative-exploration) (Alternative exploration)
+- [alternative-exploration](#alternative-exploration) (Explore alternatives)
 
 **Ideal ids:**
 - [ideal-metric-chosen-defaults](../SPECS.md#ideal-metric-chosen-defaults) (Humble selection)
@@ -39,11 +39,11 @@
 
 ### alternative-exploration
 
-<!-- esoi-base: name=883439c9 approach=c61ffd3b purpose=aa0dfffc description=a2f57682 out_of_scope=e056fcd2 measures_of_success=8a960405 milestones=6616269a knowledge=1880c82d parameters=f3817021 inputs=6b4b5ac9 outputs=43a080a1 effects=54b89046 usage_notes=914c74ab application_question=daf50465 problem_ids=15ff88ec ideal_ids=161e6357 metric_ids=50d2e734 implementations=eba57543 selected=fad6827e parent_problem_ids=aae851f8 authoritative_metric_id=50d2e734 milestones_sentence=8d96f6b5 -->
+<!-- esoi-base: name=40ce0302 approach=c61ffd3b purpose=aa0dfffc description=a2f57682 out_of_scope=e056fcd2 measures_of_success=8a960405 milestones=6616269a knowledge=1880c82d parameters=26b160d8 inputs=f9f968d9 outputs=7af073d1 effects=d2467104 usage_notes=914c74ab application_question=daf50465 problem_ids=15ff88ec ideal_ids=161e6357 metric_ids=50d2e734 implementations=eba57543 selected=fad6827e parent_problem_ids=aae851f8 authoritative_metric_id=50d2e734 milestones_sentence=8d96f6b5 -->
 
-> Chosen now: [Perspectives taken in turn](#alternative-explorationperspectives-in-turn) (it is the one selected).
+> Chosen now: [Perspectives Taken in Turn](#alternative-explorationperspectives-in-turn) (it is the one selected).
 
-**Name:** Alternative exploration
+**Name:** Explore alternatives
 
 **Approach:** Seek alternatives systematically across diverse perspectives, specify each as an idea to be rated before it is built, and continue only while another alternative is likely to gain more than delaying the decision costs.
 
@@ -68,13 +68,13 @@
 **Knowledge:**
 - We don't know which perspective is best for a particular purpose, and perspectives are implementations, so alternatives are sought from many perspectives and compared by metric. *(assumption; Chosen by the author; principle 7 in the skill)* <!-- k-alternative-exploration-1 -->
 
-**Parameters:** The perspectives to draw from, and the likely gain from a further alternative below which exploration stops.
+**Parameters:** perspectives (The perspectives to draw from), stopping_gain (The likely gain from a further alternative below which exploration stops)
 
-**Inputs:** A solution's specification, its implementations and what is known of their results.
+**Inputs:** solution_specification (A solution's specification), implementations (Its implementations), known_results (What is known of their results)
 
-**Outputs:** Alternatives specified as ideas, each with the perspective it came from, ready to be rated on the solution's metric.
+**Outputs:** alternative_ideas (Alternatives specified as ideas, each with the perspective it came from, ready to be rated on the solution's metric)
 
-**Effects:** Adds each alternative found to the solution's specification as an idea.
+**Effects:** adds_ideas (Adds each alternative found to the solution's specification as an idea)
 
 **Usage notes:** `esoi admit SOLUTION NAME --why TEXT` registers an alternative as an idea of its solution, whichever way it was found.
 
@@ -87,18 +87,18 @@
 - [ideal-metric-chosen-defaults](../SPECS.md#ideal-metric-chosen-defaults) (Humble selection)
 
 **Metric ids:**
-- [metric-exploration-yield](#metric-for-alternative-exploration)
+- [metric-exploration-yield](#metric-for-explore-alternatives)
 
 **Implementations:**
-- [perspectives-in-turn](#alternative-explorationperspectives-in-turn) (Perspectives taken in turn)
-- [prior-work-search](#alternative-explorationprior-work-search) (Search of what others have built)
+- [perspectives-in-turn](#alternative-explorationperspectives-in-turn) (Perspectives Taken in Turn)
+- [prior-work-search](#alternative-explorationprior-work-search) (Search of What Others Have Built)
 
-**Selected:** [perspectives-in-turn](#alternative-explorationperspectives-in-turn) (Perspectives taken in turn)
+**Selected:** [perspectives-in-turn](#alternative-explorationperspectives-in-turn) (Perspectives Taken in Turn)
 
 **Parent problem ids:**
 - [prob-best-alternative-unknown](../../SPECS.md#prob-best-alternative-unknown) (Best alternative unknown)
 
-**Authoritative metric id:** [metric-exploration-yield](#metric-for-alternative-exploration)
+**Authoritative metric id:** [metric-exploration-yield](#metric-for-explore-alternatives)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -108,9 +108,9 @@
 
 ### alternative-exploration:perspectives-in-turn
 
-<!-- esoi-base: name=a6f24e53 description=49c4664a advantages=24a4c957 disadvantages=0f369bc9 solution_id=5ac77110 -->
+<!-- esoi-base: name=3331a547 description=49c4664a advantages=24a4c957 disadvantages=0f369bc9 solution_id=5ac77110 -->
 
-**Name:** Perspectives taken in turn
+**Name:** Perspectives Taken in Turn
 
 **Description:** A set of perspectives chosen for their difference (other fields that solve a like problem, other methods, those who depend on the solution, those who would choose differently) is taken up one at a time, and from each an alternative is proposed and specified as an idea.
 
@@ -118,15 +118,15 @@
 
 **Disadvantages:** The alternatives found are bounded by the perspectives chosen, and choosing them well is itself a judgement. Many of the ideas it yields are implausible, and each still takes a rating to set aside.
 
-**Solution id:** [alternative-exploration](#alternative-exploration) (Alternative exploration)
+**Solution id:** [alternative-exploration](#alternative-exploration) (Explore alternatives)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### alternative-exploration:prior-work-search
 
-<!-- esoi-base: name=18fb53eb description=773f5798 advantages=76518b89 disadvantages=78b1665d solution_id=5ac77110 -->
+<!-- esoi-base: name=434a2ae3 description=773f5798 advantages=76518b89 disadvantages=78b1665d solution_id=5ac77110 -->
 
-**Name:** Search of what others have built
+**Name:** Search of What Others Have Built
 
 **Description:** For the purpose a solution serves, what others have published, built and measured is searched across the fields that meet a like problem, and each distinct way found is specified as an idea with its source.
 
@@ -134,13 +134,13 @@
 
 **Disadvantages:** It finds only what someone has already tried and described, so an alternative no one has built is out of its reach. What it finds is worded in the terms of another field, and recognizing a like problem under other words takes judgement.
 
-**Solution id:** [alternative-exploration](#alternative-exploration) (Alternative exploration)
+**Solution id:** [alternative-exploration](#alternative-exploration) (Explore alternatives)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Alternative exploration
+### Metric for Explore alternatives
 
 <!-- esoi-base: purpose=c586c792 cascading_conditionals=f339bfda expiration=8da02f3d solution_ids=5ac77110 measuring_solution_ids=63ca14df parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=b9be6461 cascading_conditionals_rating=50204f85 cascading_conditionals_pass=17f11b29 cascading_conditionals_when=faeca759 -->
 
@@ -152,7 +152,7 @@
 
 > **Measured by:**
 >
-> - **Exploration yield** ([measure-exploration-yield](../provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield)): Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
+> - **Measure exploration yield** ([measure-exploration-yield](../provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield)): Ensures the effort spent exploring brings a solution promising alternatives that its contributors had not considered.
 
 **Purpose:** The number of alternatives proposed that were not already among the solution's implementations and that pass the first tier of the solution's metric, divided by the effort spent exploring.
 
@@ -183,16 +183,16 @@
 **Expiration:** Results expire when the way of exploring changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [alternative-exploration](#alternative-exploration) (Alternative exploration)
+- [alternative-exploration](#alternative-exploration) (Explore alternatives)
 
 **Measuring solution ids:**
-- [measure-exploration-yield](../provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield) (Exploration yield)
+- [measure-exploration-yield](../provide_measuring_solutions/measuring/SPECS.md#measure-exploration-yield) (Measure exploration yield)
 
 **Parent metric ids:**
 - [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
-- [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

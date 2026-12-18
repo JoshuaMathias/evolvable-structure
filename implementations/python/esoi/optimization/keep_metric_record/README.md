@@ -1,12 +1,12 @@
-# Measured improvement
+# Work toward the next milestone
 
 **Purpose:** Direct each piece of work to its solution's next priority, and show what it changed.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > Measured improvement
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Optimization](../README.md) > Work toward the next milestone
 
 Part of [Pragmatic Optimization](../README.md)
 
-## [Measured improvement](README.md) (`keep-metric-record`)
+## [Work toward the next milestone](README.md) (`keep-metric-record`)
 
 **Approach:** Give each piece of work the next milestone of the solution it serves, read that solution's metric independently before and after the work, and keep both readings beside what the worker reports.
 
@@ -14,16 +14,23 @@ Part of [Pragmatic Optimization](../README.md)
 
 **Out of scope:** The work itself, and the judgement of whether it was good; this solution gives direction and keeps what the metric showed. It's also not a new measurement of the implementation: a reading takes what can be known at once, and a metric that is costly to run stays unread until running it is worthwhile.
 
+- **Problems:**
+  - **[Unaccounted improvement](../SPECS.md#prob-improvement-unaccounted):** Work to improve an implementation begins without knowing which priority it should serve, and ends without knowing what it changed in the metric it was meant to raise.
+- **Ideals:**
+  - **[Trustworthy evidence](../SPECS.md#ideal-trustworthy-evidence):** A decision is only as sound as the evidence beneath it. Evidence is trustworthy when what produced it is known, when it can be produced again, and when it is compared only with what is comparable. A metric remains a limited approximation, so trustworthy evidence states its own uncertainty.
+  - **[Realized improvement](../SPECS.md#ideal-best-available-implementation):** A better alternative has value only once it is in use, and an improvement is real only once the metric shows it.
+- **Uses:** [Search specifications](../../understanding/spec_search/README.md), [Compare implementations by metric](../leaderboard/README.md), [Check result freshness](../when_metrics_are_run/know_what_a_result_measures/README.md), [Measure implementations on real cases](../measurement_harness/README.md), [Run metrics when they can change a decision](../when_metrics_are_run/README.md)
+- **Used by:** [Optimize intent](../../README.md)
 - **Entry call:** `esoi.run("keep-metric-record", '.')`
-- **Selected implementation:** **[Readings taken by a program](SPECS.md#keep-metric-recordlibrary-modules):** A program reads the metric before and after each piece of work and calls no model. Before the work, it finds in the intent specification the solution the request serves and that solution's next milestone, and reads the solution's metric from its latest current result or from an offline run within a time limit. After the work, it reads the metric again, writes both readings to a ledger of its own, and sets them beside what the worker reported. The source of the specification, the means of reading and the ledger are each given to it, so each can be replaced alone. **Uses:** [Specification search](../../understanding/spec_search/README.md), [Cascading comparison](../leaderboard/README.md), [Result freshness](../when_metrics_are_run/know_what_a_result_measures/README.md), [Real measurement](../measurement_harness/README.md), [Measurement policy](../when_metrics_are_run/README.md).
-- **Metric:** **[Real measurement](SPECS.md#metric-for-measured-improvement):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Selected implementation:** **[Readings Taken by a Program](SPECS.md#keep-metric-recordlibrary-modules):** A program reads the metric before and after each piece of work and calls no model. Before the work, it finds in the intent specification the solution the request serves and that solution's next milestone, and reads the solution's metric from its latest current result or from an offline run within a time limit. After the work, it reads the metric again, writes both readings to a ledger of its own, and sets them beside what the worker reported. The source of the specification, the means of reading and the ledger are each given to it, so each can be replaced alone.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-work-toward-the-next-milestone):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Real measurement](../measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+    - **[Measure implementations on real cases](../measurement_harness/README.md):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
       - **Parameters:** Cases: pieces of work, each with the solution and next priority it belongs to and the value its metric truly had before and after. Pass rule: a piece of work passes when it was given the right solution and next priority and the readings kept before and after it are the values the metric truly had. Ensures: Ensures every piece of work is directed to its solution's next priority, and that its effect on the solution's metric is known independently of whoever did the work. Limits: It sees whether the right metric was read rightly, not whether the work was worth doing. A metric too costly to read at once leaves a piece of work with one reading or none, which counts against the share although nothing went wrong. A difference between two readings may have a cause other than the work.
 - Implemented by: [`implementations/python/esoi/optimization/keep_metric_record/interface.py`](interface.py), [`implementations/python/esoi/optimization/keep_metric_record/iteration.py`](iteration.py), [`implementations/python/esoi/optimization/keep_metric_record/metric_meter.py`](metric_meter.py), [`implementations/python/esoi/optimization/keep_metric_record/metric_results.py`](metric_results.py), [`implementations/python/esoi/optimization/keep_metric_record/next_milestone.py`](next_milestone.py), [`implementations/python/esoi/optimization/keep_metric_record/spec_slice.py`](spec_slice.py), [`implementations/python/evaluation/components/keep_metric_record/__init__.py`](../../../evaluation/components/keep_metric_record/__init__.py), [`implementations/python/evaluation/components/keep_metric_record/broken/__init__.py`](../../../evaluation/components/keep_metric_record/broken/__init__.py) and 6 more
 
-### Top implementations of Measured improvement
+### Top implementations of Work toward the next milestone
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
@@ -31,18 +38,18 @@ Part of [Pragmatic Optimization](../README.md)
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** **[Real measurement](SPECS.md#metric-for-measured-improvement)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-work-toward-the-next-milestone)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Readings taken by a program](SPECS.md#keep-metric-recordlibrary-modules)** | `keep-metric-record:library-modules` | A program reads the metric before and after each piece of work and calls no model. Before the work, it finds in the intent specification the solution the request serves and that solution's next milestone, and reads the solution's metric from its latest current result or from an offline run within a time limit. After the work, it reads the metric again, writes both readings to a ledger of its own, and sets them beside what the worker reported. The source of the specification, the means of reading and the ledger are each given to it, so each can be replaced alone. | [`interface.py`](interface.py) | selected | [Specification search](../../understanding/spec_search/README.md), [Cascading comparison](../leaderboard/README.md), [Result freshness](../when_metrics_are_run/know_what_a_result_measures/README.md), [Real measurement](../measurement_harness/README.md), [Measurement policy](../when_metrics_are_run/README.md) |
+| **[Readings Taken by a Program](SPECS.md#keep-metric-recordlibrary-modules)** | `keep-metric-record:library-modules` | A program reads the metric before and after each piece of work and calls no model. Before the work, it finds in the intent specification the solution the request serves and that solution's next milestone, and reads the solution's metric from its latest current result or from an offline run within a time limit. After the work, it reads the metric again, writes both readings to a ledger of its own, and sets them beside what the worker reported. The source of the specification, the means of reading and the ledger are each given to it, so each can be replaced alone. | [`interface.py`](interface.py) | selected | [Search specifications](../../understanding/spec_search/README.md), [Compare implementations by metric](../leaderboard/README.md), [Check result freshness](../when_metrics_are_run/know_what_a_result_measures/README.md), [Measure implementations on real cases](../measurement_harness/README.md), [Run metrics when they can change a decision](../when_metrics_are_run/README.md) |
 
 ## Metrics
 
-- **[Real measurement](SPECS.md#metric-for-measured-improvement):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `live_record`, 67 of 67 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-work-toward-the-next-milestone):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `live_record`, 67 of 67 cases)
 
 ## Where to go next
 

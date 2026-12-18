@@ -9,7 +9,7 @@
 
 ### standards
 
-<!-- esoi-base: name=8499a69f vision_statement=fa8ec2c4 opportunities=bb5cb2de solution_coherence=9855baf9 solution_diagram=6ff73f26 implements=ce7fcfb0 description=07385d35 advantages=c7d0fbad disadvantages=9324103d artifacts=8633fefe uses_solution_ids=a1bf3155 -->
+<!-- esoi-base: name=8499a69f vision_statement=fa8ec2c4 opportunities=bb5cb2de solution_coherence=9855baf9 solution_diagram=4520d861 implements=ce7fcfb0 description=07385d35 advantages=c7d0fbad disadvantages=9324103d artifacts=8633fefe uses_solution_ids=a1bf3155 -->
 
 **Name:** ESOI Standards
 
@@ -19,7 +19,7 @@
 
 **Solution coherence:** The framework is sufficient for AI to embody its philosophy when the philosophy is interpreted into how judgements are made, and each decision is judged that way and traced to what it rests on. Interpret philosophy turns the author's philosophy and assumptions, held here in the author's words, into an interpretive framework. Apply philosophy judges each decision by an interpretive framework and names the assumptions the judgement rests on, so a caller can keep the judgement as its own derived assumption. Instruct as the author holds the root instruction in the author's words only. Framework guidance takes that root instruction from Instruct as the author, and teaches anyone to carry out the author's instructions without the author.
 
-**Solution diagram:** flowchart LR; IP["Interpret philosophy"]; AP["Apply philosophy"]; FG["Framework guidance"]
+**Solution diagram:** flowchart LR; IP["Interpret philosophy"]; AP["Apply philosophy"]; FG["Convey framework guidance"]
 
 **Implements:** [design-framework](../SPECS.md#design-framework) (Design the framework)
 
@@ -34,5 +34,5 @@
 - [implementations/python/esoi/standards/the_standard/](the_standard) | Framework guidance, the standard document and the documentation folder
 
 **Uses solution ids:**
-- [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
-- [skill-distribution](../structure/skill_distribution/SPECS.md#skill-distribution) (Guidance distribution)
+- [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
+- [skill-distribution](../structure/skill_distribution/SPECS.md#skill-distribution) (Distribute guidance)

@@ -1,12 +1,12 @@
-# Approach choice
+# Choose approaches by likelihood
 
 **Purpose:** Choose which solutions an intent has by a stated, comparable likelihood instead of by impression.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../README.md) > Approach choice
+Breadcrumb: [Top](../../../../../esoi/README.md) > [Pragmatic Understanding](../README.md) > Choose approaches by likelihood
 
 Part of [Pragmatic Understanding](../README.md)
 
-## [Approach choice](README.md) (`approach-choice`)
+## [Choose approaches by likelihood](README.md) (`approach-choice`)
 
 **Approach:** Rate each candidate on the three parts with a level and a reason, combine them with approach_forecast into a likelihood with a stated prior, and compare candidates by it; record outcomes as they come and update the prior by calibration.
 
@@ -14,33 +14,40 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Out of scope:** Whether the intent is fulfilled, which its containing solution's metric measures from outcomes; and the people who carry an approach, whose evidence is rated but who are not.
 
+- **Problems:**
+  - **[Approaches chosen by impression](SPECS.md#prob-approaches-chosen-by-impression):** When problems and ideals are turned into solutions, which approaches to have is decided by impression: a candidate seems promising, familiar or well presented, and is adopted, compared or dropped without a stated judgement of how likely it is to work for this intent.
+  - **[Best alternative unknown](../../SPECS.md#prob-best-alternative-unknown):** There may be a better way to achieve an intention, which is not considered or effectively compared with alternatives.
+- **Ideals:**
+  - **[Reasoned approach choice](SPECS.md#ideal-reasoned-approach-choice):** Which solutions an intent has is a judgement, and a judgement is worth what its reasoning is worth. An approach chosen for stated reasons, each a likelihood that outcomes can test, can be trusted as far as those reasons have held before.
+- **Uses:** [Compare implementations by metric](../../optimization/leaderboard/README.md)
+- **Used by:** [Communicate intent](../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **[Foundation scales and forecast](SPECS.md#approach-choicefoundation-scales):** Two named scales: the critical-thinking foundation (Evidence, read in the intent's context, and Perspectives; each level a stated likelihood that a judgement holds), and approach-choice, which builds on it for one approach for one intent with three parts (Effectiveness, Perspectives, and the Skill of whatever carries the approach). approach_forecast combines the answers, leaves out n/a parts, maps the number onto the stated priors and updates it as a Beta-binomial on recorded outcomes. An application gives its own object and meanings in a scale file that builds on approach-choice, and may rate only the parts it can. **Uses:** [Cascading comparison](../../optimization/leaderboard/README.md).
-- **Metric:** **[Rating quality](SPECS.md#metric-for-approach-choice):** Give people who rely on a rating scale levels they can trust to guide their decisions.
+- **Selected implementation:** **[Foundation Scales and Forecast](SPECS.md#approach-choicefoundation-scales):** Two named scales: the critical-thinking foundation (Evidence, read in the intent's context, and Perspectives; each level a stated likelihood that a judgement holds), and approach-choice, which builds on it for one approach for one intent with three parts (Effectiveness, Perspectives, and the Skill of whatever carries the approach). approach_forecast combines the answers, leaves out n/a parts, maps the number onto the stated priors and updates it as a Beta-binomial on recorded outcomes. An application gives its own object and meanings in a scale file that builds on approach-choice, and may rate only the parts it can.
+- **Metric:** **[Rate scale levels](SPECS.md#metric-for-choose-approaches-by-likelihood):** Give people who rely on a rating scale levels they can trust to guide their decisions.
   - **Formula:** No formula is written yet
   - **Measured by:**
-    - **[Rating quality](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality/README.md):** Give people who rely on a rating scale levels they can trust to guide their decisions.
+    - **[Rate scale levels](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measure_rating_quality/README.md):** Give people who rely on a rating scale levels they can trust to guide their decisions.
       - **Parameters:** Scale: the approach-choice scale and each application's scale. Before outcomes: the reasons behind each forecast of an approach are rated on the scale, and a second rater who did not write them checks the rating. Was the solution Approach choice quality (measure-approach-choice), now only these parameters. Purpose: Ensures each forecast of an approach rests on reasons that a rater who did not write them would give, and that forecasts match the outcomes later recorded. Approach: Rate the reasons behind each forecast of an approach on its scale, and once outcomes are recorded compare the share fulfilled among approaches forecast at each level with the prior stated for it. Measures of success: Before outcomes, the agreement of a second rater with the first on the rating of reasons; after outcomes, how close the share fulfilled at each forecast level is to its stated prior. Limitations: Until outcomes are recorded it checks the reasoning, not whether the forecast is right.
-    - **[Likelihood calibration](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#measure-likelihood-calibration):** Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
+    - **[Measure likelihood calibration](../../optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/SPECS.md#measure-likelihood-calibration):** Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
       - **Parameters:** Results: the forecasts of approaches, by level. After outcomes are recorded: the share fulfilled among approaches forecast at each level is set against the prior stated for that level.
 - Implemented by: [`implementations/python/esoi/optimization/leaderboard/rating_scale.py`](../../optimization/leaderboard/rating_scale.py), [`implementations/python/tests/test_approach_scales.py`](../../../tests/test_approach_scales.py)
 
-### Top implementations of Approach choice
+### Top implementations of Choose approaches by likelihood
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Rating quality](SPECS.md#metric-for-approach-choice)**. Give people who rely on a rating scale levels they can trust to guide their decisions.
+**How it is scored:** **[Rate scale levels](SPECS.md#metric-for-choose-approaches-by-likelihood)**. Give people who rely on a rating scale levels they can trust to guide their decisions.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Foundation scales and forecast](SPECS.md#approach-choicefoundation-scales)** | `approach-choice:foundation-scales` | Two named scales: the critical-thinking foundation (Evidence, read in the intent's context, and Perspectives; each level a stated likelihood that a judgement holds), and approach-choice, which builds on it for one approach for one intent with three parts (Effectiveness, Perspectives, and the Skill of whatever carries the approach). approach_forecast combines the answers, leaves out n/a parts, maps the number onto the stated priors and updates it as a Beta-binomial on recorded outcomes. An application gives its own object and meanings in a scale file that builds on approach-choice, and may rate only the parts it can. | [`rating_scale.py`](../../optimization/leaderboard/rating_scale.py) | selected | [Cascading comparison](../../optimization/leaderboard/README.md) |
+| **[Foundation Scales and Forecast](SPECS.md#approach-choicefoundation-scales)** | `approach-choice:foundation-scales` | Two named scales: the critical-thinking foundation (Evidence, read in the intent's context, and Perspectives; each level a stated likelihood that a judgement holds), and approach-choice, which builds on it for one approach for one intent with three parts (Effectiveness, Perspectives, and the Skill of whatever carries the approach). approach_forecast combines the answers, leaves out n/a parts, maps the number onto the stated priors and updates it as a Beta-binomial on recorded outcomes. An application gives its own object and meanings in a scale file that builds on approach-choice, and may rate only the parts it can. | [`rating_scale.py`](../../optimization/leaderboard/rating_scale.py) | selected | [Compare implementations by metric](../../optimization/leaderboard/README.md) |
 
 ## Metrics
 
-- **[Rating quality](SPECS.md#metric-for-approach-choice):** Give people who rely on a rating scale levels they can trust to guide their decisions.
+- **[Rate scale levels](SPECS.md#metric-for-choose-approaches-by-likelihood):** Give people who rely on a rating scale levels they can trust to guide their decisions.
 
 ## Problems
 

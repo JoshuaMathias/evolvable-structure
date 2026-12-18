@@ -14,30 +14,38 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Out of scope:** Ordering the candidates, which Solution consideration does, and moving solutions that already exist.
 
+- **Problems:**
+  - **[Relevant solutions unknown](../solution_relevance/SPECS.md#prob-relevant-solutions-not-named):** A matter (a change, a proposal or a request) concerns some of an intent's solutions, and which ones is not known when work on it begins.
+  - **[Duplicate solution](../../SPECS.md#prob-duplicate-solution):** A new solution is added that duplicates an existing one.
+- **Ideals:**
+  - **[Relevant awareness](../solution_relevance/SPECS.md#ideal-no-solution-skipped):** Awareness of a solution is useful when a matter concerns it, and only then. Awareness that is absent omits what the solution knows, and awareness that is everywhere costs the attention it was meant to save.
+  - **[Leveraged structure](../../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
+- **Uses:** [Consider existing solutions](../solution_consideration/README.md)
+- **Used by:** [Communicate intent](../../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **[Implementing Intent of the Match](SPECS.md#solution-placementimplementing-intent-of-match):** The best-ranked candidate from Solution consideration that has an implementing sub-intent, and shares both a problem and an ideal with the new solution, is proposed as its home; when the candidates share only problems, or none has a sub-intent, no intent is proposed and the new solution stays beside its siblings. **Uses:** [Solution consideration](../solution_consideration/README.md).
-- **Metric:** **[Intent fidelity](SPECS.md#metric-for-place-a-new-solution):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+- **Selected implementation:** **[Implementing Intent of the Match](SPECS.md#solution-placementimplementing-intent-of-match):** The best-ranked candidate from Solution consideration that has an implementing sub-intent, and shares both a problem and an ideal with the new solution, is proposed as its home; when the candidates share only problems, or none has a sub-intent, no intent is proposed and the new solution stays beside its siblings.
+- **Metric:** **[Measure intent fidelity](SPECS.md#metric-for-place-a-new-solution):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**
-    - **[Intent fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+    - **[Measure intent fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
       - **Parameters:** Owner: the owner of the intent a new solution is proposed for. Specification: the intent's specifications. Decisions: where each new solution is placed, rated by the owner against where they would place it.
 
 ### Top implementations of Place a new solution
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Intent fidelity](SPECS.md#metric-for-place-a-new-solution)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+**How it is scored:** **[Measure intent fidelity](SPECS.md#metric-for-place-a-new-solution)**. Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Implementing Intent of the Match](SPECS.md#solution-placementimplementing-intent-of-match)** | `solution-placement:implementing-intent-of-match` | The best-ranked candidate from Solution consideration that has an implementing sub-intent, and shares both a problem and an ideal with the new solution, is proposed as its home; when the candidates share only problems, or none has a sub-intent, no intent is proposed and the new solution stays beside its siblings. | no code yet | selected | [Solution consideration](../solution_consideration/README.md) |
+| **[Implementing Intent of the Match](SPECS.md#solution-placementimplementing-intent-of-match)** | `solution-placement:implementing-intent-of-match` | The best-ranked candidate from Solution consideration that has an implementing sub-intent, and shares both a problem and an ideal with the new solution, is proposed as its home; when the candidates share only problems, or none has a sub-intent, no intent is proposed and the new solution stays beside its siblings. | no code yet | selected | [Consider existing solutions](../solution_consideration/README.md) |
 
 ## Metrics
 
-- **[Intent fidelity](SPECS.md#metric-for-place-a-new-solution):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+- **[Measure intent fidelity](SPECS.md#metric-for-place-a-new-solution):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
 
 ## Where to go next
 

@@ -4,7 +4,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Understanding](
 
 | Implementation | Handle | Code | Selected |
 |---|---|---|---|
-| Fixed patterns only | `esoi-behaviour-judge:regex-checks-only` | [`regex_only.py`](regex_only.py) |  |
+| Fixed Patterns Only | `esoi-behaviour-judge:regex-checks-only` | [`regex_only.py`](regex_only.py) |  |
 
 ## Where to go next
 

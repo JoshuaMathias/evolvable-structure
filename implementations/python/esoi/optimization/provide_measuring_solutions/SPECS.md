@@ -73,7 +73,7 @@
 
 > **Measured by:**
 >
-> - **Scripted check** ([scripted-check](../measurement_harness/scripted_check/SPECS.md#scripted-check)): Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+> - **Check promises with scripts** ([scripted-check](../measurement_harness/scripted_check/SPECS.md#scripted-check)): Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
 
 **Cascading conditionals:**
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -91,11 +91,11 @@
 - [provide-measuring-solutions](#provide-measuring-solutions) (Provide measuring solutions)
 
 **Measuring solution ids:**
-- [scripted-check](../measurement_harness/scripted_check/SPECS.md#scripted-check) (Scripted check)
+- [scripted-check](../measurement_harness/scripted_check/SPECS.md#scripted-check) (Check promises with scripts)
 
 **Parameters:**
 
-- **Scripted check** ([scripted-check](../measurement_harness/scripted_check/SPECS.md#scripted-check))
+- **Check promises with scripts** ([scripted-check](../measurement_harness/scripted_check/SPECS.md#scripted-check))
   - **Question:** Which written promises must be checked by script?
   - **Answer:** Promises: every metric names a measuring solution that exists; every measuring solution is in the measuring hierarchy. Scripts: one script reads every metrics file.
 

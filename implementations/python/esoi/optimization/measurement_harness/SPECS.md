@@ -25,7 +25,7 @@
 **Workarounds:** Tests in a separate environment, trials on a small share of real use, and observing real use after release.
 
 **Solution ids:**
-- [measurement-harness](#measurement-harness) (Real measurement)
+- [measurement-harness](#measurement-harness) (Measure implementations on real cases)
 
 **Ideal ids:**
 - [ideal-faithful-measurement](../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
@@ -39,11 +39,11 @@
 
 ### measurement-harness
 
-<!-- esoi-base: name=56997757 approach=2b8179d1 purpose=3a3812a9 description=564d16af out_of_scope=b06900b7 measures_of_success=ffc988c0 milestones=af0a9909 limitations=759054fe knowledge=5493b786 parameters=7aa5ca69 inputs=82c1c1e3 outputs=e0187da1 effects=1a6eb05e usage_notes=7ab11ead application_question=4ead02c1 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 ideal_ids_limitations=77793832 milestones_sentence=bfaae6e1 -->
+<!-- esoi-base: name=0c32e95e approach=2b8179d1 purpose=3a3812a9 description=564d16af out_of_scope=b06900b7 measures_of_success=ffc988c0 milestones=af0a9909 limitations=759054fe knowledge=5493b786 parameters=e1aa0503 inputs=8ff9ac4b outputs=08ad866c effects=92dccb3a usage_notes=7ab11ead application_question=4ead02c1 problem_ids=a78d7da6 ideal_ids=d27fc6ad metric_ids=c6bc4732 interface_name=6d89a6dd implementations=734ece10 selected=6b0e5d51 authoritative_metric_id=c6bc4732 ideal_ids_limitations=77793832 milestones_sentence=bfaae6e1 -->
 
-> Chosen now: [Cases kept beside the implementation](#measurement-harnesscomponent-harness) (it is the one selected and the metric determines it best, 29 of 29 cases).
+> Chosen now: [Cases Kept beside the Implementation](#measurement-harnesscomponent-harness) (it is the one selected and the metric determines it best, 29 of 29 cases).
 
-**Name:** Real measurement
+**Name:** Measure implementations on real cases
 
 **Approach:** Run every implementation on the same cases, drawn in the shares users meet them and run through the path users take. Fail the run on any must-never-fail case, check against cases held out from tuning, and keep each result with what produced it.
 
@@ -82,36 +82,13 @@
 - People improve a metric through labelling or choosing its cases, and their corrections are kept apart from AI judgements and learned from. *(assumption; Chosen by the author; principles 4 and 10 in the skill)* <!-- k-measurement-harness-4 -->
 - The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] <!-- k-measurement-harness-5 -->
 
-**Parameters:**
-- Cases: The solution's cases (a sample or named cases) and the kinds of case with their real-use shares. A kind that is rare but costly when failed is drawn more often than it occurs and weighted back to its share.
-- Pass rule: What makes one case pass, given by the methods that run and read it.
-- Gates: Cases marked must-never-fail. If one fails, the whole run fails whatever the pass rate, and the implementation is kept out of selection and promotion. A run that did not score every gate case cannot be promoted.
-- Held-out cases: Cases set aside before any implementation is tuned and hidden from whoever tunes it. When the result on them is lower than on the rest by more than the interval of the difference between the two pass rates, the held-out result is used.
-- Repeats: How many times each case is run, for an implementation whose outcome varies.
-- Spend limit: The most calls to a model a run may make.
-- Weights: How much accuracy, cost and time each count in the balanced score, summing to 1. They come from the solution's priorities and are set before any implementation is measured.
-- Cost budget: The dollars per case at which the cost part of the balanced score falls to 0 (the part is 1 minus the share of this budget a case spends, never below 0).
-- Time budget: The seconds per case at which the time part of the balanced score falls to 0 (the part is 1 minus the share of this budget a case spends, never below 0).
-- Implementation: The implementation measured, and whether the result is kept.
+**Parameters:** cases (The solution's cases (a sample or named cases) and the kinds of case with their real-use shares. A kind that is rare but costly when failed is drawn more often than it occurs and weighted back to its share), pass_rule (What makes one case pass, given by the methods that run and read it), gates (Cases marked must-never-fail. If one fails, the whole run fails whatever the pass rate, and the implementation is kept out of selection and promotion. A run that did not score every gate case cannot be promoted), held_out_cases (Cases set aside before any implementation is tuned and hidden from whoever tunes it. When the result on them is lower than on the rest by more than the interval of the difference between the two pass rates, the held-out result is used), repeats (How many times each case is run, for an implementation whose outcome varies), spend_limit (The most calls to a model a run may make), weights (How much accuracy, cost and time each count in the balanced score, summing to 1. They come from the solution's priorities and are set before any implementation is measured), cost_budget (The dollars per case at which the cost part of the balanced score falls to 0 (the part is 1 minus the share of this budget a case spends, never below 0)), time_budget (The seconds per case at which the time part of the balanced score falls to 0 (the part is 1 minus the share of this budget a case spends, never below 0)), implementation (The implementation measured, and whether the result is kept)
 
-**Inputs:**
-- Cases: The cases of a solution's metric, each with a known right outcome.
-- Scorer: The methods that run each case and decide pass or fail.
-- Implementation: The implementation as users use it.
-- Services: The model or network services that the cases call when the implementation runs.
+**Inputs:** cases (The cases of a solution's metric, each with a known right outcome), scorer (The methods that run each case and decide pass or fail), implementation (The implementation as users use it), services (The model or network services that the cases call when the implementation runs)
 
-**Outputs:**
-- Result: One result for each run, kept with what produced it (the implementation, its form and the cases).
-- Case outcomes: Pass or fail for each case.
-- Passed share: The weighted share of cases passed (the mean of each case's graded score when the scorer grades every case), from 0 to 1, higher is better.
-- Passed range: The lower and upper ends of the 95 percent interval of the passed share, each from 0 to 1. It keeps that level however often the run is checked while it is still running.
-- Balanced score: Accuracy, cost and time folded into one number by the Weights, from 0 to 1, higher is better. Given only when the metric states a balance and the cost is known.
-- Held-out passed share: The passed share on the held-out cases alone, from 0 to 1, higher is better.
-- Kind shares: The passed share of each kind of case, each from 0 to 1, higher is better. A diagnostic, not for use in a metric's formula.
-- Repeat agreement: 1 minus how often repeats of a case disagree, from 0 to 1, higher is better. A diagnostic, not for use in a metric's formula.
-- Gate failures: The ids of the gate cases that failed, as a list.
+**Outputs:** result (One result for each run, kept with what produced it (the implementation, its form and the cases)), case_outcomes (Pass or fail for each case), passed_share (The weighted share of cases passed (the mean of each case's graded score when the scorer grades every case), from 0 to 1, higher is better), passed_range (The lower and upper ends of the 95 percent interval of the passed share, each from 0 to 1. It keeps that level however often the run is checked while it is still running), balanced_score (Accuracy, cost and time folded into one number by the Weights, from 0 to 1, higher is better. Given only when the metric states a balance and the cost is known), held_out_passed_share (The passed share on the held-out cases alone, from 0 to 1, higher is better), kind_shares (The passed share of each kind of case, each from 0 to 1, higher is better. A diagnostic, not for use in a metric's formula), repeat_agreement (1 minus how often repeats of a case disagree, from 0 to 1, higher is better. A diagnostic, not for use in a metric's formula), gate_failures (The ids of the gate cases that failed, as a list)
 
-**Effects:** A run that calls a model spends within its limit. A run declared offline is refused any call to a model or connection to a network. Keeping a result adds it to the project's results.
+**Effects:** spends_within_limit (A run that calls a model spends within its limit), offline_refusal (A run declared offline is refused any call to a model or connection to a network), keeps_result (Keeping a result adds it to the project's results)
 
 **Usage notes:** Measure an implementation on all its cases, or on a small sample first, or only on the cases that last failed. A result is kept only when the code measured is committed. If every implementation is out by a gate, the one with the lowest share of breaching cases is used, and its breaches are reported as the first work to do. Mark a case that must never fail as a gate case: when it fails, the run says so and names it, the result records it, the leaderboard shows it, and the implementation cannot be selected or promoted whatever its pass rate. A sampled run scores only the gate cases it draws and says how many (such as 1 of 3), so an implementation is promoted only on a run that scored every gate case.
 
@@ -130,17 +107,17 @@
 - [ideal-faithful-measurement](../SPECS.md#ideal-faithful-measurement) (Faithful measurement)
 
 **Metric ids:**
-- [metric-provenance-completeness](#metric-for-real-measurement)
+- [metric-provenance-completeness](#metric-for-measure-implementations-on-real-cases)
 
 **Interface name:** MeasurementHarnessing
 
 **Implementations:**
-- [component-harness](#measurement-harnesscomponent-harness) (Cases kept beside the implementation)
-- [external-eval-platform](#measurement-harnessexternal-eval-platform) (A service made for evaluation)
+- [component-harness](#measurement-harnesscomponent-harness) (Cases Kept beside the Implementation)
+- [external-eval-platform](#measurement-harnessexternal-eval-platform) (A Service Made for Evaluation)
 
-**Selected:** [component-harness](#measurement-harnesscomponent-harness) (Cases kept beside the implementation)
+**Selected:** [component-harness](#measurement-harnesscomponent-harness) (Cases Kept beside the Implementation)
 
-**Authoritative metric id:** [metric-provenance-completeness](#metric-for-real-measurement)
+**Authoritative metric id:** [metric-provenance-completeness](#metric-for-measure-implementations-on-real-cases)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -150,9 +127,9 @@
 
 ### measurement-harness:component-harness
 
-<!-- esoi-base: name=1d0e6bc1 description=a9501745 advantages=c1356bb6 disadvantages=100b56ed artifacts=c1d90eed solution_id=554efb0d uses_solution_ids=8a5c22f8 -->
+<!-- esoi-base: name=03c6548b description=a9501745 advantages=c1356bb6 disadvantages=100b56ed artifacts=c1d90eed solution_id=554efb0d uses_solution_ids=8a5c22f8 -->
 
-**Name:** Cases kept beside the implementation
+**Name:** Cases Kept beside the Implementation
 
 **Description:** Each solution's metric is kept in the same repository as its implementations: its cases, its scorer, and for each implementation the call by which its dependents use it. Because cases and implementation are versioned together, a result is tied to the exact form of both. What a run spends is counted as it runs and enters the one number by the weights written beforehand. A run declared offline is refused any call to a model or connection to a network, and a model's earlier answers can be replayed, so measuring again need not spend again. People's corrections to cases are kept apart from what AI wrote.
 
@@ -167,26 +144,26 @@
 - $ esoi run | measures one implementation on a solution's cases
 - $ esoi run measure_implementations --impl live_harness | measures this implementation on its solution's metric
 
-**Solution id:** [measurement-harness](#measurement-harness) (Real measurement)
+**Solution id:** [measurement-harness](#measurement-harness) (Measure implementations on real cases)
 
 **Uses solution ids:**
-- [leaderboard](../leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-- [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
-- [discriminating-cases](discriminating_cases/SPECS.md#discriminating-cases) (Known-worse implementations)
-- [scripted-check](scripted_check/SPECS.md#scripted-check) (Scripted check)
-- [resource-metering](resource_metering/SPECS.md#resource-metering) (Resource metering)
-- [reference-set-check](reference_set_check/SPECS.md#reference-set-check) (Reference-set check)
-- [labelled-answer-check](labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
-- [pairwise-preference](pairwise_preference/SPECS.md#pairwise-preference) (Pairwise preference)
-- [real-use-replay](real_use_replay/SPECS.md#real-use-replay) (Real-use replay)
+- [leaderboard](../leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
+- [discriminating-cases](discriminating_cases/SPECS.md#discriminating-cases) (Test metrics with known-worse implementations)
+- [scripted-check](scripted_check/SPECS.md#scripted-check) (Check promises with scripts)
+- [resource-metering](resource_metering/SPECS.md#resource-metering) (Meter case resources)
+- [reference-set-check](reference_set_check/SPECS.md#reference-set-check) (Check returned sets against references)
+- [labelled-answer-check](labelled_answer_check/SPECS.md#labelled-answer-check) (Check answers against labels)
+- [pairwise-preference](pairwise_preference/SPECS.md#pairwise-preference) (Prefer outputs pairwise)
+- [real-use-replay](real_use_replay/SPECS.md#real-use-replay) (Replay real use)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### measurement-harness:external-eval-platform
 
-<!-- esoi-base: name=3b21af61 description=fe0b7537 advantages=f30a2bea disadvantages=23feaf74 solution_id=554efb0d -->
+<!-- esoi-base: name=27dd44a0 description=fe0b7537 advantages=f30a2bea disadvantages=23feaf74 solution_id=554efb0d -->
 
-**Name:** A service made for evaluation
+**Name:** A Service Made for Evaluation
 
 **Description:** A service made for evaluation holds the cases and keeps and displays the results. Each implementation is run from within its project, through the same path its dependents use, and reports each case's outcome to the service. The weights that combine what is valued are fixed in the solution's specification before any run, and each result is stored in the service with the form of the implementation and the cases that produced it.
 
@@ -194,13 +171,13 @@
 
 **Disadvantages:** Results live apart from the implementation they measured, so tying a result to the exact form measured, and acting on it automatically, takes further work. Every run has to carry what produced it into the service, and a run that fails to report leaves no result. The project comes to depend on another party's availability, prices and form of data.
 
-**Solution id:** [measurement-harness](#measurement-harness) (Real measurement)
+**Solution id:** [measurement-harness](#measurement-harness) (Measure implementations on real cases)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Real measurement
+### Metric for Measure implementations on real cases
 
 <!-- esoi-base: purpose=e7dac70f cascading_conditionals=9f040e3b expiration=3d1dc4cb solution_ids=554efb0d measuring_solution_ids=e0b96d9c command=a9ab6b5b parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=47e1c753 cascading_conditionals_pass=e897629d cascading_conditionals_when=021646d5 -->
 
@@ -212,7 +189,7 @@
 
 > **Measured by:**
 >
-> - **Measurement fidelity** ([measure-provenance-completeness](../provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness)): Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
+> - **Reproduce results from kept records** ([measure-provenance-completeness](../provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness)): Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.
 
 **Purpose:** The share of results that are confirmed, over all results evaluated: a result is confirmed when it was produced from the implementation in use, can be produced again from what is kept with it, and agrees with the outcome observed in real use.
 
@@ -240,10 +217,10 @@
 **Expiration:** Results expire when how an implementation is run, or what is kept with a result, changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [measurement-harness](#measurement-harness) (Real measurement)
+- [measurement-harness](#measurement-harness) (Measure implementations on real cases)
 
 **Measuring solution ids:**
-- [measure-provenance-completeness](../provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness) (Measurement fidelity)
+- [measure-provenance-completeness](../provide_measuring_solutions/measuring/SPECS.md#measure-provenance-completeness) (Reproduce results from kept records)
 
 **Command:** esoi run measure_implementations --impl live_harness
 
@@ -251,7 +228,7 @@
 - [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
-- [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

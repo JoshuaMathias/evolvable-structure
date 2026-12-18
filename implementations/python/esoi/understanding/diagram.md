@@ -8,19 +8,19 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["ESOI applied to AI behaviour<br/>(esoi-for-ai)"]
-    s1["Readable specifications<br/>(readable-specs)"]
-    s2["Solution consideration<br/>(solution-consideration)"]
+    s0["Apply ESOI in AI behaviour<br/>(esoi-for-ai)"]
+    s1["Display specifications readably<br/>(readable-specs)"]
+    s2["Consider existing solutions<br/>(solution-consideration)"]
     s3["Place a new solution<br/>(solution-placement)"]
-    s4["Solution relevance<br/>(solution-relevance)"]
-    s5["Specification search<br/>(spec-search)"]
-    s6["Specification correction<br/>(specification-correction)"]
-    s7["Specification writing<br/>(specification-writing)"]
-    s8["ESOI behaviour judge<br/>(esoi-behaviour-judge)"]
-    s1 -->|"A page of each intent that opens with what a reader needs first, and every field of a specification as text a person can read, with lists as lists and connections as links"| s6
-    s1 -->|"A page of each intent that opens with what a reader needs first, and every field of a specification as text a person can read, with lists as lists and connections as links"| s7
-    s2 -->|"The briefing, what did not fit in it, the solution's parent and children, and the knowledge offered with it. For a new solution, the ranked candidates, the more foundational solutions that could exist, and the consideration record to write"| s3
-    s4 -->|"Solutions best first, each with a score and the specifications that brought it"| s2
-    s5 -->|"The specifications that bear on the task, best first, each with what it connects to, and an indication when nothing bears on the task"| s4
-    s8 -->|"A verdict, pass or fail, with its reason in one line"| s0
+    s4["Identify relevant solutions<br/>(solution-relevance)"]
+    s5["Search specifications<br/>(spec-search)"]
+    s6["Correct specifications in place<br/>(specification-correction)"]
+    s7["Write specifications<br/>(specification-writing)"]
+    s8["Judge ESOI behaviour<br/>(esoi-behaviour-judge)"]
+    s1 -->|"intent_page, readable_fields"| s6
+    s1 -->|"intent_page, readable_fields"| s7
+    s2 -->|"briefing, overflow, solution_relations, offered_knowledge, new_solution_outputs"| s3
+    s4 -->|"ranked_solutions"| s2
+    s5 -->|"relevant_specifications, nothing_relevant_indication"| s4
+    s8 -->|"verdict"| s0
 ```

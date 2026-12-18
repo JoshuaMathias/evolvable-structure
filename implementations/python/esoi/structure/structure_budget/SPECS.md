@@ -25,7 +25,7 @@
 **Workarounds:** Keeping conventions light, making structure optional, and granting exceptions case by case.
 
 **Solution ids:**
-- [structure-budget](#structure-budget) (Structure weighing)
+- [structure-budget](#structure-budget) (Weigh structure against its cost)
 
 **Ideal ids:**
 - [ideal-proportionate-structure](#ideal-proportionate-structure) (Proportionate structure)
@@ -54,7 +54,7 @@
 **Workarounds:** Comments beside a rule, asking its author, and periodic review of all rules.
 
 **Solution ids:**
-- [structure-budget](#structure-budget) (Structure weighing)
+- [structure-budget](#structure-budget) (Weigh structure against its cost)
 
 **Ideal ids:**
 - [ideal-rules-earn-their-place](#ideal-rules-earn-their-place) (Justified rules)
@@ -82,7 +82,7 @@
 - [prob-structure-costs-more-than-it-returns](#prob-structure-costs-more-than-it-returns) (Structure costs more than it returns)
 
 **Solution ids:**
-- [structure-budget](#structure-budget) (Structure weighing)
+- [structure-budget](#structure-budget) (Weigh structure against its cost)
 
 **Parent ideal ids:**
 - [ideal-adoptable-structure](../../SPECS.md#ideal-adoptable-structure) (Rooted intention)
@@ -103,7 +103,7 @@
 - [prob-rules-unjustified](#prob-rules-unjustified) (Rules unjustified)
 
 **Solution ids:**
-- [structure-budget](#structure-budget) (Structure weighing)
+- [structure-budget](#structure-budget) (Weigh structure against its cost)
 
 **Parent ideal ids:**
 - [ideal-proportionate-structure](#ideal-proportionate-structure) (Proportionate structure)
@@ -112,11 +112,11 @@
 
 ### structure-budget
 
-<!-- esoi-base: name=c592e751 approach=f5d8ef84 purpose=e37f5baf description=61ced4ab out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=0955471e knowledge=38aa1982 parameters=903ea500 inputs=0c4b1a00 outputs=0a0a8b0c effects=903ea500 application_question=dc7451b9 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba milestones_sentence=936e34fa -->
+<!-- esoi-base: name=b67c5d6f approach=f5d8ef84 purpose=e37f5baf description=61ced4ab out_of_scope=3c0dee40 measures_of_success=9362e9a1 milestones=0955471e knowledge=38aa1982 inputs=806925cd outputs=adb27d35 application_question=dc7451b9 problem_ids=2846c229 ideal_ids=1c76de9e metric_ids=2714b0ba interface_name=9fcbbb79 implementations=3af3e5bd selected=7d26866f authoritative_metric_id=2714b0ba milestones_sentence=936e34fa -->
 
-> Chosen now: [Written weighing rule](#structure-budgetwritten-weighing-rule) (it is the one selected).
+> Chosen now: [Written Weighing Rule](#structure-budgetwritten-weighing-rule) (it is the one selected).
 
-**Name:** Structure weighing
+**Name:** Weigh structure against its cost
 
 **Approach:** Admit each element of structure with the mistake or opportunity that justifies it, weigh what the structure costs each change against what it prevents or opens up, and remove what no longer returns its cost.
 
@@ -146,13 +146,9 @@
 - A warning that fires often without consequence is soon ignored, so rules that prevent no mistake weaken the ones that do. *(evidence; Alert fatigue: Ancker et al., Effects of Workload, Work Complexity, and Repeated Alerts on Alert Fatigue in a Clinical Decision Support System, 2017)* <!-- k-structure-budget-3 -->
 - Structural solutions are applied only where the disadvantages of the particular structure don't outweigh the advantages for its purpose and niche. *(assumption; Chosen by the author; principle 9 in the skill)* <!-- k-structure-budget-4 -->
 
-**Parameters:** None.
+**Inputs:** elements (The elements of a structure), change_costs (What each costs a change), prevented_mistakes (The mistakes each has prevented)
 
-**Inputs:** The elements of a structure, what each costs a change, and the mistakes each has prevented.
-
-**Outputs:** For each element, whether it returns its cost, and the elements that no longer do.
-
-**Effects:** None.
+**Outputs:** cost_returned (For each element, whether it returns its cost), unreturning_elements (The elements that no longer do)
 
 **Application question:** What elements of your structure do you want weighed, and what has each cost and prevented?
 
@@ -165,29 +161,29 @@
 - [ideal-rules-earn-their-place](#ideal-rules-earn-their-place) (Justified rules)
 
 **Metric ids:**
-- [metric-structure-cost-against-catches](#metric-for-structure-weighing)
+- [metric-structure-cost-against-catches](#metric-for-weigh-structure-against-its-cost)
 
 **Interface name:** StructureBudgeting
 
 **Implementations:**
-- [written-weighing-rule](#structure-budgetwritten-weighing-rule) (Written weighing rule)
-- [measured-cost-and-catches](#structure-budgetmeasured-cost-and-catches) (Measured cost and prevention)
+- [written-weighing-rule](#structure-budgetwritten-weighing-rule) (Written Weighing Rule)
+- [measured-cost-and-catches](#structure-budgetmeasured-cost-and-catches) (Measured Cost and Prevention)
 
-**Selected:** [written-weighing-rule](#structure-budgetwritten-weighing-rule) (Written weighing rule)
+**Selected:** [written-weighing-rule](#structure-budgetwritten-weighing-rule) (Written Weighing Rule)
 
-**Authoritative metric id:** [metric-structure-cost-against-catches](#metric-for-structure-weighing)
+**Authoritative metric id:** [metric-structure-cost-against-catches](#metric-for-weigh-structure-against-its-cost)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Tags, Parameters, Effects, Usage notes, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### structure-budget:written-weighing-rule
 
-<!-- esoi-base: name=ee2a5862 description=6681191c advantages=fd663111 disadvantages=061dbd34 artifacts=6aebb3bf solution_id=4df95d9c uses_solution_ids=a5ee610b -->
+<!-- esoi-base: name=2caa5adc description=6681191c advantages=fd663111 disadvantages=061dbd34 artifacts=6aebb3bf solution_id=4df95d9c uses_solution_ids=a5ee610b -->
 
-**Name:** Written weighing rule
+**Name:** Written Weighing Rule
 
 **Description:** A written rule of judgement, applied by whoever proposes an element of structure: before a rule, a specification or a sub-intent is added, its cost to build and to keep is weighed against what it would prevent or open up before the next highest priority milestone, and it is weighed again at each milestone. A count of the rules and exceptions the structure carries, and how that count has moved, informs the judgement.
 
@@ -200,18 +196,18 @@
 - The explanation page when-to-create-a-sub-intent | the written rule of weighing
 - The explanation page extend-before-adding-a-solution | the test a new solution must pass
 
-**Solution id:** [structure-budget](#structure-budget) (Structure weighing)
+**Solution id:** [structure-budget](#structure-budget) (Weigh structure against its cost)
 
 **Uses solution ids:**
-- [structure-check](../structure_check/SPECS.md#structure-check) (Structure check)
+- [structure-check](../structure_check/SPECS.md#structure-check) (Check the structure rules)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### structure-budget:measured-cost-and-catches
 
-<!-- esoi-base: name=c2000625 description=2b6d6797 advantages=0f34fd7c disadvantages=1cc778c5 solution_id=4df95d9c -->
+<!-- esoi-base: name=1886b614 description=2b6d6797 advantages=0f34fd7c disadvantages=1cc778c5 solution_id=4df95d9c -->
 
-**Name:** Measured cost and prevention
+**Name:** Measured Cost and Prevention
 
 **Description:** What the structure adds to each change, in time and in work, is noted as changes are made, together with each mistake an element of structure prevented. Elements that prevented no mistake over a chosen period are proposed for removal, with the evidence, to the intent owner.
 
@@ -219,13 +215,13 @@
 
 **Disadvantages:** It needs a history of what was prevented before it can say anything, and keeping that history itself adds to every change. A rule that deters a mistake from being attempted prevents it invisibly and would look idle. It measures what is countable, which is not all that structure returns.
 
-**Solution id:** [structure-budget](#structure-budget) (Structure weighing)
+**Solution id:** [structure-budget](#structure-budget) (Weigh structure against its cost)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Structure weighing
+### Metric for Weigh structure against its cost
 
 <!-- esoi-base: purpose=c99b9d20 cascading_conditionals=2f788a5b expiration=e30ca70f solution_ids=4df95d9c measuring_solution_ids=aea2e8aa parent_metric_ids=3845908f cascading_conditionals_instruction=da0b4a5f cascading_conditionals_pass=07a95f78 cascading_conditionals_when=cf21df2a -->
 
@@ -237,7 +233,7 @@
 
 > **Measured by:**
 >
-> - **Structure return for cost** ([measure-structure-cost-against-catches](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches)): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
+> - **Measure structure return for cost** ([measure-structure-cost-against-catches](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches)): Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 
 **Purpose:** The intent owner's estimate of what the mistakes a structure prevented would have cost and what the opportunities it opened were worth, divided by what the structure added to the changes made over the same period, both in the same unit of resources, averaged over all intents evaluated.
 
@@ -265,10 +261,10 @@
 **Expiration:** Results expire when elements are added to or removed from the structure measured; a tier's result otherwise stands.
 
 **Solution ids:**
-- [structure-budget](#structure-budget) (Structure weighing)
+- [structure-budget](#structure-budget) (Weigh structure against its cost)
 
 **Measuring solution ids:**
-- [measure-structure-cost-against-catches](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches) (Structure return for cost)
+- [measure-structure-cost-against-catches](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-structure-cost-against-catches) (Measure structure return for cost)
 
 **Parent metric ids:**
 - [metric-evolvability](../../SPECS.md#metric-for-ensure-structure)

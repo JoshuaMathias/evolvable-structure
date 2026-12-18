@@ -25,7 +25,7 @@
 **Workarounds:** Writing both by hand, a comparison that reports where they differ for a person to resolve, and generated documentation kept apart from the specification.
 
 **Solution ids:**
-- [specify-from-code](#specify-from-code) (Fact derivation)
+- [specify-from-code](#specify-from-code) (Derive facts from what is built)
 
 **Ideal ids:**
 - [ideal-single-statement](#ideal-single-statement) (Consistent facts)
@@ -53,7 +53,7 @@
 - [prob-specs-copy-the-code](#prob-specs-copy-the-code) (Specification restates what is built)
 
 **Solution ids:**
-- [specify-from-code](#specify-from-code) (Fact derivation)
+- [specify-from-code](#specify-from-code) (Derive facts from what is built)
 
 **Parent ideal ids:**
 - [ideal-declared-once](../../../SPECS.md#ideal-declared-once) (Leveraged structure)
@@ -62,11 +62,11 @@
 
 ### specify-from-code
 
-<!-- esoi-base: name=93afb09a approach=1b03bc89 purpose=0f3f68eb description=0c3824fb out_of_scope=26c0704b measures_of_success=d1072819 milestones=78bfe03f knowledge=abab9b78 parameters=401ee613 inputs=acc56804 outputs=a1c60b6a effects=bb70d43c usage_notes=02db12f0 application_question=4cf832af problem_ids=ac6f39ab ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be milestones_sentence=036c60cf -->
+<!-- esoi-base: name=51d73482 approach=1b03bc89 purpose=0f3f68eb description=0c3824fb out_of_scope=26c0704b measures_of_success=d1072819 milestones=78bfe03f knowledge=abab9b78 parameters=dc535070 inputs=ccbae17e outputs=669d2602 effects=8f3d29bc usage_notes=02db12f0 application_question=4cf832af problem_ids=ac6f39ab ideal_ids=1ebe22d6 metric_ids=c6ddc9be interface_name=edfe7fa0 implementations=a9bdd71a selected=a9bdd71a authoritative_metric_id=c6ddc9be milestones_sentence=036c60cf -->
 
-> Chosen now: [Declarations derived into specifications](#specify-from-codedeclarations-and-sync) (it is the one selected and it leads the metric, 14 of 14 cases).
+> Chosen now: [Declarations Derived into Specifications](#specify-from-codedeclarations-and-sync) (it is the one selected and it leads the metric, 14 of 14 cases).
 
-**Name:** Fact derivation
+**Name:** Derive facts from what is built
 
 **Approach:** Derive into each specification the facts that what is built already states of itself, and leave every written word untouched.
 
@@ -93,13 +93,13 @@
 - A description kept in the same source as what it describes stays in step with it, where a description kept apart does not. *(perspective; Knuth, Literate Programming, 1984)* <!-- k-specify-from-code-2 -->
 - Where a scalable source of truth could be used, it is used, so that the same thing is not kept in two places. *(assumption; Chosen by the author; principles 9 and 11 in the skill)* <!-- k-specify-from-code-3 -->
 
-**Parameters:** Where the intent's specifications are written.
+**Parameters:** specification_location (Where the intent's specifications are written)
 
-**Inputs:** What is built, and the intent's specifications.
+**Inputs:** built_work (What is built), specifications (The intent's specifications)
 
-**Outputs:** The facts stated by what is built and not yet specified, and the specifications written from them.
+**Outputs:** unspecified_facts (The facts stated by what is built and not yet specified), written_specifications (The specifications written from them)
 
-**Effects:** Writes specifications that were missing; never changes a field that has text.
+**Effects:** writes_missing (Writes specifications that were missing), keeps_existing_text (Never changes a field that has text)
 
 **Usage notes:** Derive after each change to what is built, and write by hand only what cannot be derived.
 
@@ -112,16 +112,16 @@
 - [ideal-single-statement](#ideal-single-statement) (Consistent facts)
 
 **Metric ids:**
-- [metric-declaration-sync](#metric-for-fact-derivation)
+- [metric-declaration-sync](#metric-for-derive-facts-from-what-is-built)
 
 **Interface name:** SpecifyingFromCode
 
 **Implementations:**
-- [declarations-and-sync](#specify-from-codedeclarations-and-sync) (Declarations derived into specifications)
+- [declarations-and-sync](#specify-from-codedeclarations-and-sync) (Declarations Derived into Specifications)
 
-**Selected:** [declarations-and-sync](#specify-from-codedeclarations-and-sync) (Declarations derived into specifications)
+**Selected:** [declarations-and-sync](#specify-from-codedeclarations-and-sync) (Declarations Derived into Specifications)
 
-**Authoritative metric id:** [metric-declaration-sync](#metric-for-fact-derivation)
+**Authoritative metric id:** [metric-declaration-sync](#metric-for-derive-facts-from-what-is-built)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -131,9 +131,9 @@
 
 ### specify-from-code:declarations-and-sync
 
-<!-- esoi-base: name=d70efc57 description=7b451691 advantages=3dbcad72 disadvantages=991d2bec artifacts=d8edaea8 solution_id=65af4ab9 -->
+<!-- esoi-base: name=6f1ea2ca description=7b451691 advantages=3dbcad72 disadvantages=991d2bec artifacts=d8edaea8 solution_id=65af4ab9 -->
 
-**Name:** Declarations derived into specifications
+**Name:** Declarations Derived into Specifications
 
 **Description:** What is built declares, in the place where it is defined, which solution it belongs to and which implementation it is. The declarations are read as text, without running what is built; whatever is declared and not yet specified is reported, and one command writes the missing specifications with only what the declarations state. A new solution can be begun with its declarations already in place: one command writes its specification, the skeleton of its code and a place for its evaluation.
 
@@ -148,13 +148,13 @@
 - The how-to page declare-a-solutions-interface | how what is built declares itself
 - $ esoi run specify_from_code --impl live_declarations | measures this implementation on its solution's metric
 
-**Solution id:** [specify-from-code](#specify-from-code) (Fact derivation)
+**Solution id:** [specify-from-code](#specify-from-code) (Derive facts from what is built)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Fact derivation
+### Metric for Derive facts from what is built
 
 <!-- esoi-base: purpose=6fbd8250 cascading_conditionals=01faa2d0 expiration=18a4e226 solution_ids=65af4ab9 measuring_solution_ids=554efb0d parameters=0713ebbc command=433227f9 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=4ad3b2e7 cascading_conditionals_pass=3ecdf54c cascading_conditionals_when=ff887d70 -->
 
@@ -166,7 +166,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of facts stated by what is built that are present and true in its specification, over all intents evaluated; a fact a person had to write, or a written word that was changed, counts as a failure.
 
@@ -194,14 +194,14 @@
 **Expiration:** Results expire when the way what is built declares itself changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [specify-from-code](#specify-from-code) (Fact derivation)
+- [specify-from-code](#specify-from-code) (Derive facts from what is built)
 
 **Measuring solution ids:**
-- [measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: facts stated by what is built, each with the specification before and after the facts are carried over. Pass rule: a fact passes when it is present and true in the specification without a person writing it; a fact a person had to write, or a written word that was changed, fails. Ensures: Ensures what is built and its specification never disagree on a fact that what is built already states, and that no written word is lost in keeping them agreed. Limits: It sees only what is declared in a way it can read, so a fact stated otherwise is not seen. It cannot tell whether a declaration is itself true of what is built. The meaning a person must still write is outside it.
 
@@ -211,7 +211,7 @@
 - [metric-evolvability](../../../SPECS.md#metric-for-ensure-structure)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

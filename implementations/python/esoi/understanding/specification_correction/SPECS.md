@@ -25,8 +25,8 @@
 **Workarounds:** Asking someone who knows the form to make the change, leaving a comment to be applied later, editing a copy and carrying it back by hand, and correcting the work instead of the specification.
 
 **Solution ids:**
-- [specification-correction](#specification-correction) (Specification correction)
-- [remote-copy-sync](../remote_copy_sync/SPECS.md#remote-copy-sync) (Remote copy sync)
+- [specification-correction](#specification-correction) (Correct specifications in place)
+- [remote-copy-sync](../remote_copy_sync/SPECS.md#remote-copy-sync) (Sync remote copies)
 
 **Ideal ids:**
 - [ideal-specs-edited-where-people-work](#ideal-specs-edited-where-people-work) (Effortless correction)
@@ -55,8 +55,8 @@
 - [prob-remote-copy-drifts](../remote_copy_sync/SPECS.md#prob-remote-copy-drifts) (Copies of a specification drift apart)
 
 **Solution ids:**
-- [specification-correction](#specification-correction) (Specification correction)
-- [remote-copy-sync](../remote_copy_sync/SPECS.md#remote-copy-sync) (Remote copy sync)
+- [specification-correction](#specification-correction) (Correct specifications in place)
+- [remote-copy-sync](../remote_copy_sync/SPECS.md#remote-copy-sync) (Sync remote copies)
 
 **Parent ideal ids:**
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
@@ -65,11 +65,11 @@
 
 ### specification-correction
 
-<!-- esoi-base: name=c854aa61 approach=4e2fb464 purpose=367ec39e description=aeb23aad out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=8afbb588 knowledge=6bd431d4 parameters=f1ce64b9 inputs=53f07abe outputs=67c7346e effects=79dd8b82 usage_notes=e7cb02eb application_question=4922ed9e problem_ids=f646955c ideal_ids=af071723 metric_ids=f8b4b66b interface_name=8403cb56 implementations=1573c289 selected=1573c289 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=f8b4b66b milestones_sentence=6205425d -->
+<!-- esoi-base: name=00371390 approach=4e2fb464 purpose=367ec39e description=aeb23aad out_of_scope=d4d8e3ef measures_of_success=6bc9eab7 milestones=8afbb588 knowledge=6bd431d4 parameters=c6adbf3b inputs=9ba3fce6 outputs=4582fb6b effects=a242d206 usage_notes=e7cb02eb application_question=4922ed9e problem_ids=f646955c ideal_ids=af071723 metric_ids=f8b4b66b interface_name=8403cb56 implementations=1573c289 selected=1573c289 parent_problem_ids=4013cee1 parent_ideal_ids=ade3d4a6 authoritative_metric_id=f8b4b66b milestones_sentence=6205425d -->
 
-> Chosen now: [Field-by-field correction](#specification-correctionspecs_page) (it is the one selected).
+> Chosen now: [Field-by-Field Correction](#specification-correctionspecs_page) (it is the one selected).
 
-**Name:** Specification correction
+**Name:** Correct specifications in place
 
 **Approach:** Write each correction into the one field it changes, wherever the specification is read, marked with who made it and merged with any change made elsewhere in the meantime.
 
@@ -93,13 +93,13 @@
 - Comparing each side with what both last held tells a person's edit from a change made elsewhere, so neither overwrites the other. *(theory; Three-way merge: Khanna, Kunal and Pierce, A Formal Investigation of Diff3, 2007)* <!-- k-specification-correction-1 -->
 - Human corrections are recorded separately from AI's words and learned from, so every correction is marked with who made it and kept with what it replaced. *(assumption; Chosen by the author; principle 10 in the skill)* <!-- k-specification-correction-2 -->
 
-**Parameters:** Who is making the change, and which side to keep where two changes meet in one field.
+**Parameters:** editor (Who is making the change), conflict_side (Which side to keep where two changes meet in one field)
 
-**Inputs:** A person's correction to a specification, made where they read it.
+**Inputs:** correction (A person's correction to a specification, made where they read it)
 
-**Outputs:** The specification with the corrected field alone changed, and a report of corrections not yet applied or in conflict.
+**Outputs:** corrected_specification (The specification with the corrected field alone changed), pending_report (A report of corrections not yet applied or in conflict)
 
-**Effects:** Writes the corrected field into the specification with who made it, and keeps what it replaced when the earlier words were written on the owner's behalf.
+**Effects:** writes_correction (Writes the corrected field into the specification with who made it), keeps_replaced_words (Keeps what it replaced when the earlier words were written on the owner's behalf)
 
 **Usage notes:** Correct where the fault is noticed, at the moment it is noticed.
 
@@ -112,14 +112,14 @@
 - [ideal-specs-edited-where-people-work](#ideal-specs-edited-where-people-work) (Effortless correction)
 
 **Metric ids:**
-- [metric-spec-editability](#metric-for-specification-correction)
+- [metric-spec-editability](#metric-for-correct-specifications-in-place)
 
 **Interface name:** SpecificationCorrecting
 
 **Implementations:**
-- [specs_page](#specification-correctionspecs_page) (Field-by-field correction)
+- [specs_page](#specification-correctionspecs_page) (Field-by-Field Correction)
 
-**Selected:** [specs_page](#specification-correctionspecs_page) (Field-by-field correction)
+**Selected:** [specs_page](#specification-correctionspecs_page) (Field-by-Field Correction)
 
 **Parent problem ids:**
 - [prob-intent-lost-between-person-and-code](../../SPECS.md#prob-intent-lost-between-person-and-code) (Intent lost in translation)
@@ -127,7 +127,7 @@
 **Parent ideal ids:**
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
 
-**Authoritative metric id:** [metric-spec-editability](#metric-for-specification-correction)
+**Authoritative metric id:** [metric-spec-editability](#metric-for-correct-specifications-in-place)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -137,9 +137,9 @@
 
 ### specification-correction:specs_page
 
-<!-- esoi-base: name=5336cdcf description=56ed74fc advantages=2a4b32a7 disadvantages=1467e112 artifacts=ea4b97bb solution_id=ada43266 uses_solution_ids=95cdbfdf -->
+<!-- esoi-base: name=c944072b description=56ed74fc advantages=2a4b32a7 disadvantages=1467e112 artifacts=ea4b97bb solution_id=ada43266 uses_solution_ids=95cdbfdf -->
 
-**Name:** Field-by-field correction
+**Name:** Field-by-Field Correction
 
 **Description:** Each folder that holds specifications gets one page on which every specification is a section named by its id, with its fields in the order of the specification template and every connection a link to the section it names. Fields left empty are visible, so what is missing can be seen and filled. A person edits a field on the page where they read it, and applying the page writes the edit into the specification. Each field is compared with the text the page was generated from, which tells a person's edit, a change made elsewhere and a conflict between the two apart, so neither overwrites the other. A new section becomes a new specification. Where no page is open, one field of a specification is changed by naming its id alone, and an unknown field is refused with the valid ones named. Both ways mark who made the change and verify the specification at once after it.
 
@@ -156,17 +156,17 @@
 - $ esoi specs set | changes one field by id
 - $ esoi specs edit | changes several fields by id from an edited document
 
-**Solution id:** [specification-correction](#specification-correction) (Specification correction)
+**Solution id:** [specification-correction](#specification-correction) (Correct specifications in place)
 
 **Uses solution ids:**
-- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
-- [readable-specs](../readable_specs/SPECS.md#readable-specs) (Readable specifications)
+- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
+- [readable-specs](../readable_specs/SPECS.md#readable-specs) (Display specifications readably)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 
-### Metric for Specification correction
+### Metric for Correct specifications in place
 
 <!-- esoi-base: purpose=7c0bf17e cascading_conditionals=01422fb8 expiration=a289ad77 solution_ids=ada43266 measuring_solution_ids=f9af250c parameters=27ed4339 command=6b937dc5 parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=3031478d cascading_conditionals_pass=43b23061 cascading_conditionals_when=97151f60 -->
 
@@ -178,7 +178,7 @@
 
 > **Measured by:**
 >
-> - **Scripted check** ([scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check)): Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+> - **Check promises with scripts** ([scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check)): Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
 
 **Purpose:** The share of corrections evaluated that take effect at the first attempt, with only what was changed reaching the specification and no other change lost; the steps each took from noticing the fault are kept beside it.
 
@@ -206,14 +206,14 @@
 **Expiration:** Results expire when the way of correcting changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [specification-correction](#specification-correction) (Specification correction)
+- [specification-correction](#specification-correction) (Correct specifications in place)
 
 **Measuring solution ids:**
-- [scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check) (Scripted check)
+- [scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check) (Check promises with scripts)
 
 **Parameters:**
 
-- **Scripted check** ([scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check))
+- **Check promises with scripts** ([scripted-check](../../optimization/measurement_harness/scripted_check/SPECS.md#scripted-check))
   - **Question:** Which written promises must be checked by script?
   - **Answer:** Promises: a correction takes effect at the first attempt, only what was changed reaches the specification, and no other change is lost. Scripts: python -m pytest implementations/python/tests/test_row_edit.py implementations/python/tests/test_spec_pages.py -q; the steps each correction took from noticing the fault are kept beside the result. Ensures: Ensures an intent owner's correction takes effect with as little effort as noticing the fault, changing only what they changed, with nothing lost. Limits: It counts whether a correction took effect and what it cost, not whether the correction improved the specification. A simulated intent owner notices and corrects differently from a person.
 
@@ -223,7 +223,7 @@
 - [metric-intent-fidelity](../../SPECS.md#metric-for-communicate-intent-intent-fidelity)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

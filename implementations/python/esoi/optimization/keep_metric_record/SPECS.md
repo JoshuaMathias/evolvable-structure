@@ -8,11 +8,11 @@
 
 ### keep-metric-record
 
-<!-- esoi-base: name=8e56e1ac approach=88d3e854 purpose=92f8f35f description=3d930e8e out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=ae8a4e84 tags=5c7bc81a parameters=92ce1c4c inputs=dd33bfac outputs=2ffc97f7 effects=235b7bba usage_notes=92bd7184 application_question=8bbd7f82 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f -->
+<!-- esoi-base: name=6c31a664 approach=88d3e854 purpose=92f8f35f description=3d930e8e out_of_scope=d254737d measures_of_success=4f02f581 milestones=c2950ff5 knowledge=ae8a4e84 tags=5c7bc81a parameters=2f762bbc inputs=e517cb86 outputs=6ea8982e effects=b8050926 usage_notes=92bd7184 application_question=8bbd7f82 problem_ids=f4bd6eab ideal_ids=92916a86 metric_ids=c12fd2ba interface_name=1bc9c8ae implementations=976f0c60 selected=976f0c60 authoritative_metric_id=c12fd2ba ideal_ids_limitations=6ae5467c milestones_sentence=8d83373f -->
 
-> Chosen now: [Readings taken by a program](#keep-metric-recordlibrary-modules) (it is the one selected and it leads the metric, 67 of 67 cases).
+> Chosen now: [Readings Taken by a Program](#keep-metric-recordlibrary-modules) (it is the one selected and it leads the metric, 67 of 67 cases).
 
-**Name:** Measured improvement
+**Name:** Work toward the next milestone
 
 **Approach:** Give each piece of work the next milestone of the solution it serves, read that solution's metric independently before and after the work, and keep both readings beside what the worker reports.
 
@@ -41,13 +41,13 @@
 
 **Tags:** [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters:** For one piece of work: the work and the request it serves, the means of reading a metric (its latest current result, or a reading made without spending), and the time a reading may take.
+**Parameters:** work_and_request (For one piece of work: the work and the request it serves), metric_reading_means (The means of reading a metric (its latest current result, or a reading made without spending)), reading_time_limit (The time a reading may take)
 
-**Inputs:** The request for the work, the intent specification, and the results already kept for the solution's metric.
+**Inputs:** work_request (The request for the work), intent_specification (The intent specification), kept_results (The results already kept for the solution's metric)
 
-**Outputs:** Before the work: the solution the request serves, its next milestone and its metric, for the worker's brief. After the work: for each metric, its reading before and after, the difference, what the worker reported, and whether the two disagree.
+**Outputs:** before_work (Before the work: the solution the request serves, its next milestone and its metric, for the worker's brief), after_work (After the work: for each metric, its reading before and after, the difference, what the worker reported, and whether the two disagree)
 
-**Effects:** Keeps the readings of each piece of work. A reading made without spending stays within its time limit.
+**Effects:** keeps_readings (Keeps the readings of each piece of work), time_limited_reading (A reading made without spending stays within its time limit)
 
 **Usage notes:** Create one `MetricIteration` for each piece of work; call `begin` before the first attempt and `finish` after the last. A request that fits no single solution is given no direction, and a metric that cannot be read at once is given no reading. See docs/how-to/measure-before-and-after.md.
 
@@ -62,16 +62,16 @@
   - **Limitations:** Whether an improvement comes into use for those who depend on the solution is outside the measurement, which ends at what the work changed in the metric.
 
 **Metric ids:**
-- [metric-keep-metric-record](#metric-for-measured-improvement)
+- [metric-keep-metric-record](#metric-for-work-toward-the-next-milestone)
 
 **Interface name:** MetricRecordKeeping;MetricMeter;MetricLedger;SliceSource
 
 **Implementations:**
-- [library-modules](#keep-metric-recordlibrary-modules) (Readings taken by a program)
+- [library-modules](#keep-metric-recordlibrary-modules) (Readings Taken by a Program)
 
-**Selected:** [library-modules](#keep-metric-recordlibrary-modules) (Readings taken by a program)
+**Selected:** [library-modules](#keep-metric-recordlibrary-modules) (Readings Taken by a Program)
 
-**Authoritative metric id:** [metric-keep-metric-record](#metric-for-measured-improvement)
+**Authoritative metric id:** [metric-keep-metric-record](#metric-for-work-toward-the-next-milestone)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -81,9 +81,9 @@
 
 ### keep-metric-record:library-modules
 
-<!-- esoi-base: name=91afa695 description=276b5062 advantages=91959ab5 disadvantages=26bc490e artifacts=c1d3d192 solution_id=afdb9271 uses_solution_ids=6db5c83e -->
+<!-- esoi-base: name=314a0f83 description=276b5062 advantages=91959ab5 disadvantages=26bc490e artifacts=c1d3d192 solution_id=afdb9271 uses_solution_ids=6db5c83e -->
 
-**Name:** Readings taken by a program
+**Name:** Readings Taken by a Program
 
 **Description:** A program reads the metric before and after each piece of work and calls no model. Before the work, it finds in the intent specification the solution the request serves and that solution's next milestone, and reads the solution's metric from its latest current result or from an offline run within a time limit. After the work, it reads the metric again, writes both readings to a ledger of its own, and sets them beside what the worker reported. The source of the specification, the means of reading and the ledger are each given to it, so each can be replaced alone.
 
@@ -95,20 +95,20 @@
 - [implementations/python/esoi/optimization/keep_metric_record/interface.py::LibraryModules](interface.py)
 - $ esoi run keep_metric_record --impl live_record | measures this implementation on its solution's metric
 
-**Solution id:** [keep-metric-record](#keep-metric-record) (Measured improvement)
+**Solution id:** [keep-metric-record](#keep-metric-record) (Work toward the next milestone)
 
 **Uses solution ids:**
-- [spec-search](../../understanding/spec_search/SPECS.md#spec-search) (Specification search)
-- [leaderboard](../leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-- [know-what-a-result-measures](../when_metrics_are_run/know_what_a_result_measures/SPECS.md#know-what-a-result-measures) (Result freshness)
-- [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [spec-search](../../understanding/spec_search/SPECS.md#spec-search) (Search specifications)
+- [leaderboard](../leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [know-what-a-result-measures](../when_metrics_are_run/know_what_a_result_measures/SPECS.md#know-what-a-result-measures) (Check result freshness)
+- [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 
-### Metric for Measured improvement
+### Metric for Work toward the next milestone
 
 <!-- esoi-base: purpose=b171bfe9 cascading_conditionals=8d6612c3 expiration=28d5b20d solution_ids=afdb9271 measuring_solution_ids=554efb0d parameters=3c7b4f97 command=97037595 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=f58b7e95 cascading_conditionals_pass=56f2b5d6 cascading_conditionals_when=d569a936 -->
 
@@ -120,7 +120,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of pieces of work that are accounted for, over all work evaluated: a piece of work is accounted for when it was given the right solution and next priority, and the readings kept before and after it are the values the metric truly had.
 
@@ -148,14 +148,14 @@
 **Expiration:** Results expire when how work is directed, or how a metric is read, changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [keep-metric-record](#keep-metric-record) (Measured improvement)
+- [keep-metric-record](#keep-metric-record) (Work toward the next milestone)
 
 **Measuring solution ids:**
-- [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: pieces of work, each with the solution and next priority it belongs to and the value its metric truly had before and after. Pass rule: a piece of work passes when it was given the right solution and next priority and the readings kept before and after it are the values the metric truly had. Ensures: Ensures every piece of work is directed to its solution's next priority, and that its effect on the solution's metric is known independently of whoever did the work. Limits: It sees whether the right metric was read rightly, not whether the work was worth doing. A metric too costly to read at once leaves a piece of work with one reading or none, which counts against the share although nothing went wrong. A difference between two readings may have a cause other than the work.
 
@@ -165,7 +165,7 @@
 - [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
-- [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

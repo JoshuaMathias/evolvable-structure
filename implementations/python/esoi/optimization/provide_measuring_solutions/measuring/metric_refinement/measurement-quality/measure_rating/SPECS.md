@@ -2,17 +2,17 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [Measurement quality](../SPECS.md#measurement-quality)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Measurement Quality](../SPECS.md#measurement-quality)
 
 ## Solutions
 
 ### measure-rating
 
-<!-- esoi-base: name=363f2efc approach=cac26836 purpose=260b2d2b description=24267ce9 out_of_scope=3d5ee508 measures_of_success=0b8e3e14 milestones=2ad96221 knowledge=18ba6ccf parameters=70600a5f inputs=146411ec outputs=5f6c5601 application_question=1f36b7eb problem_ids=265c1877 ideal_ids=ae9eb81c metric_ids=15b06dda interface_name=cde9a222 implementations=32b9f644 selected=678d10ef parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
+<!-- esoi-base: name=2d668707 approach=cac26836 purpose=260b2d2b description=24267ce9 out_of_scope=3d5ee508 measures_of_success=0b8e3e14 milestones=2ad96221 knowledge=18ba6ccf parameters=faf82dec inputs=9dc1fbb5 outputs=f1b4a287 application_question=1f36b7eb problem_ids=265c1877 ideal_ids=ae9eb81c metric_ids=15b06dda interface_name=cde9a222 implementations=32b9f644 selected=678d10ef parent_problem_ids=afa12281 authoritative_metric_id=15b06dda -->
 
-> Chosen now: [measurement-quality scale](#measure-ratingmeasurement-quality-scale) (it is the one selected).
+> Chosen now: [Measurement-Quality Scale](#measure-ratingmeasurement-quality-scale) (it is the one selected).
 
-**Name:** Measure rating
+**Name:** Rate a measure's specification
 
 **Approach:** Rate the measure's specification, and its recorded runs where they exist, on the measurement-quality scale; fix what the reasons name before measuring with it. Alongside the three areas, record the measure's coverage: the reachable data (cases, sources, outcomes, public results) and the share used, and the perspectives considered and those named as missing that would judge differently.
 
@@ -31,11 +31,11 @@
 **Knowledge:**
 - ESOI's specification structure carries Joshua's epistemology (objectivity relative and contextual; as much data as reasonably possible; quantitative comparison of alternatives; alternative perspectives) through the intent as context, knowledge and cascades, the solution and implementation split with one metric, and perspectives as implementations; three gaps were found and specified: knowledge context, data coverage, perspectives considered. *(assumption; person:Joshua, 2026-12-15: "Explain how my epistemology is applied to the ESOI spec structure", then "Specify all three" for the gaps.)* [perspective: Joshua, as ESOI's author] [context: the ESOI library, 2026-12-15] <!-- k-measurement-quality-9 -->
 
-**Parameters:** The measure, what it is meant to measure, and who rates.
+**Parameters:** measure (The measure), intended_measurement (What it is meant to measure), rater (Who rates)
 
-**Inputs:** The measure's specification and recorded runs.
+**Inputs:** measure_specification (The measure's specification), recorded_runs (Recorded runs)
 
-**Outputs:** A level and a reason in each area, the computed number, and whether it passes.
+**Outputs:** area_ratings (A level and a reason in each area), computed_number (The computed number), passes (Whether it passes)
 
 **Application question:** What measure do you rely on, and what is it meant to measure?
 
@@ -51,22 +51,22 @@
 - [ideal-whole-evidence](../SPECS.md#ideal-whole-evidence) (Whole evidence in context)
 
 **Metric ids:**
-- [metric-measurement-quality](#metric-for-measure-rating)
+- [metric-measurement-quality](#metric-for-rate-a-measures-specification)
 
 **Interface name:** MeasureRating
 
 **Implementations:**
-- [measurement-quality-scale](#measure-ratingmeasurement-quality-scale) (measurement-quality scale)
-- [metric-fit](#measure-ratingmetric-fit) (metric-fit scale)
-- [coverage-record](#measure-ratingcoverage-record) (Coverage record beside each rating)
-- [likelihood_calibration](../likelihood_calibration/SPECS.md#likelihood_calibration) (Calibrated likelihood)
+- [measurement-quality-scale](#measure-ratingmeasurement-quality-scale) (Measurement-Quality Scale)
+- [metric-fit](#measure-ratingmetric-fit) (Metric-Fit Scale)
+- [coverage-record](#measure-ratingcoverage-record) (Coverage Record beside Each Rating)
+- [likelihood_calibration](../likelihood_calibration/SPECS.md#likelihood_calibration) (Calibrated Likelihood)
 
-**Selected:** [measurement-quality-scale](#measure-ratingmeasurement-quality-scale) (measurement-quality scale)
+**Selected:** [measurement-quality-scale](#measure-ratingmeasurement-quality-scale) (Measurement-Quality Scale)
 
 **Parent problem ids:**
 - [prob-metric-measures-a-stand-in](../../../../../SPECS.md#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
-**Authoritative metric id:** [metric-measurement-quality](#metric-for-measure-rating)
+**Authoritative metric id:** [metric-measurement-quality](#metric-for-rate-a-measures-specification)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -76,9 +76,9 @@
 
 ### measure-rating:measurement-quality-scale
 
-<!-- esoi-base: name=e4cf33a8 description=10a0a3e0 advantages=ce9b6163 disadvantages=b7afcc87 artifacts=d91f4e56 solution_id=4cab97d8 uses_solution_ids=dfbceb5f -->
+<!-- esoi-base: name=09a1a9b1 description=10a0a3e0 advantages=ce9b6163 disadvantages=b7afcc87 artifacts=d91f4e56 solution_id=4cab97d8 uses_solution_ids=dfbceb5f -->
 
-**Name:** measurement-quality scale
+**Name:** Measurement-Quality Scale
 
 **Description:** The named scale measurement-quality (validity 0.5, reliability 0.25, economy 0.25; five levels; pass and floor Sound). Selected because: the only one with five defined levels in three areas.
 
@@ -89,20 +89,20 @@
 **Artifacts:**
 - `esoi.named_scale('measurement-quality')`
 
-**Solution id:** [measure-rating](#measure-rating) (Measure rating)
+**Solution id:** [measure-rating](#measure-rating) (Rate a measure's specification)
 
 **Uses solution ids:**
-- [rating-scales](../rating_scales/SPECS.md#rating-scales) (Rating scales)
-- [second-reading](../second_reading/SPECS.md#second-reading) (Second reading)
-- [weighing-metric-parts](../../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
+- [rating-scales](../rating_scales/SPECS.md#rating-scales) (Define rating scales)
+- [second-reading](../second_reading/SPECS.md#second-reading) (Compare second readings)
+- [weighing-metric-parts](../../../../../measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weigh metric parts)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### measure-rating:metric-fit
 
-<!-- esoi-base: name=970a9934 description=c9dc18b0 advantages=b4511dde disadvantages=ba11a124 solution_id=4cab97d8 -->
+<!-- esoi-base: name=58d5b03a description=c9dc18b0 advantages=b4511dde disadvantages=ba11a124 solution_id=4cab97d8 -->
 
-**Name:** metric-fit scale
+**Name:** Metric-Fit Scale
 
 **Description:** The existing four-level metric-fit scale for whole metrics, with recorded ratings.
 
@@ -110,15 +110,15 @@
 
 **Disadvantages:** Four levels on one question; not comparable with the five-level scales.
 
-**Solution id:** [measure-rating](#measure-rating) (Measure rating)
+**Solution id:** [measure-rating](#measure-rating) (Rate a measure's specification)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ### measure-rating:coverage-record
 
-<!-- esoi-base: name=f31fd14f description=fa2b56b1 advantages=3f1acf72 disadvantages=0ab7b5ed solution_id=4cab97d8 -->
+<!-- esoi-base: name=ba35c1d3 description=fa2b56b1 advantages=3f1acf72 disadvantages=0ab7b5ed solution_id=4cab97d8 -->
 
-**Name:** Coverage record beside each rating
+**Name:** Coverage Record beside Each Rating
 
 **Description:** With each measure rating, a short record: reachable data listed with the share used, and perspectives considered and named as missing. Not yet built.
 
@@ -126,13 +126,13 @@
 
 **Disadvantages:** Listing what is reachable is itself a judgement; the record can be gamed by listing little.
 
-**Solution id:** [measure-rating](#measure-rating) (Measure rating)
+**Solution id:** [measure-rating](#measure-rating) (Rate a measure's specification)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Measure rating
+### Metric for Rate a measure's specification
 
 <!-- esoi-base: purpose=1cc3cdd7 cascading_conditionals=275d6f14 solution_ids=4cab97d8 measuring_solution_ids=2b88aaea parent_metric_ids=2d3a7ac8 -->
 
@@ -144,7 +144,7 @@
 
 > **Measured by:**
 >
-> - **Measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Measure measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 **Purpose:** Per measure: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -153,13 +153,13 @@
 - review [kind=idea | scale=measurement-quality | tier=2 | by=either]
 
 **Solution ids:**
-- [measure-rating](#measure-rating) (Measure rating)
+- [measure-rating](#measure-rating) (Rate a measure's specification)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measurement quality)
+- [measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
 
 **Parent metric ids:**
-- [metric-owner-representation](../../SPECS.md#metric-for-metric-refinement)
+- [metric-owner-representation](../../SPECS.md#metric-for-refine-metrics-toward-owner-value)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

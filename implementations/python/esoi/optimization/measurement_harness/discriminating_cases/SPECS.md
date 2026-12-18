@@ -8,11 +8,11 @@
 
 ### discriminating-cases
 
-<!-- esoi-base: name=0e079355 approach=4f8a5766 purpose=6d63973f description=bf13481e out_of_scope=e2d4349d measures_of_success=c69433fe milestones=1f0affaf knowledge=d14a647c tags=5c7bc81a parameters=903ea500 inputs=cda40e37 outputs=02162421 effects=903ea500 usage_notes=5f575aec application_question=90a6f383 problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 ideal_ids_limitations=d3a87e4d milestones_sentence=ac72f19e -->
+<!-- esoi-base: name=16173d30 approach=4f8a5766 purpose=6d63973f description=bf13481e out_of_scope=e2d4349d measures_of_success=c69433fe milestones=1f0affaf knowledge=d14a647c tags=5c7bc81a inputs=4219574f outputs=315f258d usage_notes=5f575aec application_question=90a6f383 problem_ids=afa12281 ideal_ids=a7e324b5 metric_ids=5cfe2d79 interface_name=052a618e implementations=6cb03f96 selected=03b34d3d authoritative_metric_id=5cfe2d79 ideal_ids_limitations=d3a87e4d milestones_sentence=ac72f19e -->
 
-> Chosen now: [Naive implementations kept beside the cases](#discriminating-casesbroken-baselines) (it is the one selected).
+> Chosen now: [Naive Implementations Kept beside the Cases](#discriminating-casesbroken-baselines) (it is the one selected).
 
-**Name:** Known-worse implementations
+**Name:** Test metrics with known-worse implementations
 
 **Approach:** Present each metric with implementations made deliberately worse in ways that matter, and rely on it only where it rates each of them lower.
 
@@ -41,13 +41,9 @@
 
 **Tags:** [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters:** None.
+**Inputs:** metric_cases (A metric's cases), worse_implementations (The deliberately worse implementations kept beside them)
 
-**Inputs:** A metric's cases, and the deliberately worse implementations kept beside them.
-
-**Outputs:** For each worse implementation, whether the metric rated it lower.
-
-**Effects:** None.
+**Outputs:** rated_lower (For each worse implementation, whether the metric rated it lower)
 
 **Usage notes:** Write the implementation a hurried first attempt would produce, not an absurd one: a metric shown only absurd faults has been shown little.
 
@@ -61,29 +57,29 @@
   - **Limitations:** Whether what a metric measures is what is truly used is outside the measurement, which shows only that its result can fall.
 
 **Metric ids:**
-- [metric-case-discrimination](#metric-for-known-worse-implementations)
+- [metric-case-discrimination](#metric-for-test-metrics-with-known-worse-implementations)
 
 **Interface name:** DiscriminatingCases
 
 **Implementations:**
-- [broken-baselines](#discriminating-casesbroken-baselines) (Naive implementations kept beside the cases)
-- [mutation-testing](#discriminating-casesmutation-testing) (Small changes made automatically)
+- [broken-baselines](#discriminating-casesbroken-baselines) (Naive Implementations Kept beside the Cases)
+- [mutation-testing](#discriminating-casesmutation-testing) (Automatic Small Changes)
 
-**Selected:** [broken-baselines](#discriminating-casesbroken-baselines) (Naive implementations kept beside the cases)
+**Selected:** [broken-baselines](#discriminating-casesbroken-baselines) (Naive Implementations Kept beside the Cases)
 
-**Authoritative metric id:** [metric-case-discrimination](#metric-for-known-worse-implementations)
+**Authoritative metric id:** [metric-case-discrimination](#metric-for-test-metrics-with-known-worse-implementations)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Parameters, Effects, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
 ### discriminating-cases:broken-baselines
 
-<!-- esoi-base: name=61d91d39 description=dee9b8de advantages=66c4d1b9 disadvantages=70ab9e42 artifacts=a54c1740 solution_id=3cfab6e1 -->
+<!-- esoi-base: name=562674ad description=dee9b8de advantages=66c4d1b9 disadvantages=70ab9e42 artifacts=a54c1740 solution_id=3cfab6e1 -->
 
-**Name:** Naive implementations kept beside the cases
+**Name:** Naive Implementations Kept beside the Cases
 
 **Description:** Beside the cases of each metric, the project keeps a few implementations that are wrong in the ways a first attempt would be, and a test at no cost shows that the metric fails each of them. They are written by whoever knows what the solution must not get wrong, and they stay as a lasting statement of what the metric is relied on to notice.
 
@@ -94,15 +90,15 @@
 **Artifacts:**
 - [implementations/python/esoi/optimization/measurement_harness/discriminating_cases/interface.py::BrokenBaselines](interface.py)
 
-**Solution id:** [discriminating-cases](#discriminating-cases) (Known-worse implementations)
+**Solution id:** [discriminating-cases](#discriminating-cases) (Test metrics with known-worse implementations)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
 ### discriminating-cases:mutation-testing
 
-<!-- esoi-base: name=d5c093af description=db98228e advantages=33c7fdd3 disadvantages=a0fba440 solution_id=3cfab6e1 -->
+<!-- esoi-base: name=a8d355ef description=db98228e advantages=33c7fdd3 disadvantages=a0fba440 solution_id=3cfab6e1 -->
 
-**Name:** Small changes made automatically
+**Name:** Automatic Small Changes
 
 **Description:** The selected implementation is changed automatically, one small change at a time, and the metric is run on each changed form. Changes are drawn from the kinds of mistake that matter for the solution, such as a dropped step or a reversed condition, and a change that leaves behaviour the same is set aside before it counts. The share the metric rates lower is its result, and each one it does not is a gap to examine.
 
@@ -110,13 +106,13 @@
 
 **Disadvantages:** Many small changes leave behaviour the same, so part of what the metric appears to miss is no fault at all and must be sorted out by a person. Running a metric once for every change is slow for a large implementation, and unaffordable for a metric that spends money.
 
-**Solution id:** [discriminating-cases](#discriminating-cases) (Known-worse implementations)
+**Solution id:** [discriminating-cases](#discriminating-cases) (Test metrics with known-worse implementations)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Known-worse implementations
+### Metric for Test metrics with known-worse implementations
 
 <!-- esoi-base: purpose=45a59a7f cascading_conditionals=9ae159ef expiration=4c69ba0d solution_ids=3cfab6e1 measuring_solution_ids=2a39cbde parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=cffcce8a cascading_conditionals_pass=5ea18262 cascading_conditionals_when=e2beb379 -->
 
@@ -128,7 +124,7 @@
 
 > **Measured by:**
 >
-> - **Metric discrimination** ([measure-case-discrimination](../../provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination)): Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
+> - **Measure metric discrimination** ([measure-case-discrimination](../../provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination)): Ensures a metric's result falls when the implementation it measures is worse in a way that matters to the intent owner.
 
 **Purpose:** The average share of implementations known to be worse that a metric rates below the implementation in use, over all metrics relied on through the implementation being compared.
 
@@ -156,16 +152,16 @@
 **Expiration:** Results expire for a metric when its cases or its scoring change; a tier's result otherwise stands.
 
 **Solution ids:**
-- [discriminating-cases](#discriminating-cases) (Known-worse implementations)
+- [discriminating-cases](#discriminating-cases) (Test metrics with known-worse implementations)
 
 **Measuring solution ids:**
-- [measure-case-discrimination](../../provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination) (Metric discrimination)
+- [measure-case-discrimination](../../provide_measuring_solutions/measuring/SPECS.md#measure-case-discrimination) (Measure metric discrimination)
 
 **Parent metric ids:**
 - [metric-intent-owner-value-efficiency](../../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

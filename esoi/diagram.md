@@ -14,9 +14,9 @@ flowchart LR
     s3["Optimize intent<br/>(optimize-intent)"]
     s4["Operate ESOI<br/>(operate-esoi)"]
     s5["Apply the framework<br/>(apply-framework)"]
-    s0 -->|"philosophy assumptions (the philosophy and its assumptions, in the author's words) instruction (SKILL.md)"| s5
+    s0 -->|"philosophy, assumptions, instruction"| s5
     s1 -->|"intent_specification"| s5
-    s2 -->|"esoi_status (the intent's specifications checked against the standards, with everything built tied to a solution) next_priority (the next unmet milestone)"| s5
-    s3 -->|"best_implementations (The current best implementations of intent solutions.)"| s5
-    s4 -->|"outputs (from the implementation selected as best for that context)"| s5
+    s2 -->|"esoi_status, next_priority"| s5
+    s3 -->|"best_implementations"| s5
+    s4 -->|"outputs"| s5
 ```

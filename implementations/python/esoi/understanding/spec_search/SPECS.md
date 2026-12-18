@@ -25,7 +25,7 @@
 **Workarounds:** Reading everything, searching by keyword, asking those who know the intent, and relying on memory.
 
 **Solution ids:**
-- [spec-search](#spec-search) (Specification search)
+- [spec-search](#spec-search) (Search specifications)
 
 **Ideal ids:**
 - [ideal-right-spec-at-the-right-time](#ideal-right-spec-at-the-right-time) (Focused attention)
@@ -53,7 +53,7 @@
 - [prob-intent-specs-not-found-for-new-input](#prob-intent-specs-not-found-for-new-input) (Relevant specifications not found)
 
 **Solution ids:**
-- [spec-search](#spec-search) (Specification search)
+- [spec-search](#spec-search) (Search specifications)
 
 **Parent ideal ids:**
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
@@ -62,11 +62,11 @@
 
 ### spec-search
 
-<!-- esoi-base: name=0876747c approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=32cd6c9d inputs=9edf0e57 outputs=4a681e34 effects=903ea500 usage_notes=f5f1da72 application_question=54cf16a2 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=969b3a17 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=abe31cba -->
+<!-- esoi-base: name=d49afa6f approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=961a60ce inputs=54400378 outputs=ead4fde8 effects=903ea500 usage_notes=f5f1da72 application_question=54cf16a2 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=969b3a17 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=abe31cba -->
 
-> Chosen now: [Staged search with a confidence gate](#spec-searchlexical-vector-gated) (it is the one selected and it leads the metric, 6 of 6 cases).
+> Chosen now: [Staged Search with a Confidence Gate](#spec-searchlexical-vector-gated) (it is the one selected and it leads the metric, 6 of 6 cases).
 
-**Name:** Specification search
+**Name:** Search specifications
 
 **Approach:** Rank an intent's specifications by their bearing on a task, and return the few that rank highest, each with what it connects to, or nothing where none bears.
 
@@ -92,11 +92,11 @@
 - Calling a costly judge only when a cheap one is unsure keeps most of the quality at a fraction of the cost, so judgement of meaning is spent only on tasks the cheaper stages leave in doubt. *(evidence; Model cascades: Chen, Zaharia and Zou, FrugalGPT, 2023)* <!-- k-spec-search-4 -->
 - A specification's meaning depends on the specifications it connects to, so whatever is found brings its connections. *(assumption; Chosen by the author; the specification templates in the skill, each of which names what it connects to)* <!-- k-spec-search-5 -->
 
-**Parameters:** How many specifications are returned, whether what they connect to is brought along and of which kinds, and tags to narrow by.
+**Parameters:** result_count (How many specifications are returned), connections (Whether what they connect to is brought along and of which kinds), tags (Tags to narrow by)
 
-**Inputs:** A task in its own words, the intent's specifications and the ranking the repository adopts (ESOI specifies none, and the search names the missing ranking when there is none); optionally, the intent's own ranking by meaning and judge.
+**Inputs:** task (A task in its own words), specifications (The intent's specifications), adopted_ranking (The ranking the repository adopts (ESOI specifies none, and the search names the missing ranking when there is none)), own_ranking (Optionally, the intent's own ranking by meaning and judge)
 
-**Outputs:** The specifications that bear on the task, best first, each with what it connects to, and an indication when nothing bears on the task.
+**Outputs:** relevant_specifications (The specifications that bear on the task, best first, each with what it connects to), nothing_relevant_indication (An indication when nothing bears on the task)
 
 **Effects:** None.
 
@@ -113,16 +113,16 @@
 - [ideal-declared-once](../../SPECS.md#ideal-declared-once) (Leveraged structure)
 
 **Metric ids:**
-- [metric-spec-search](#metric-for-specification-search)
+- [metric-spec-search](#metric-for-search-specifications)
 
 **Interface name:** search
 
 **Implementations:**
-- [lexical-vector-gated](#spec-searchlexical-vector-gated) (Staged search with a confidence gate)
+- [lexical-vector-gated](#spec-searchlexical-vector-gated) (Staged Search with a Confidence Gate)
 
-**Selected:** [lexical-vector-gated](#spec-searchlexical-vector-gated) (Staged search with a confidence gate)
+**Selected:** [lexical-vector-gated](#spec-searchlexical-vector-gated) (Staged Search with a Confidence Gate)
 
-**Authoritative metric id:** [metric-spec-search](#metric-for-specification-search)
+**Authoritative metric id:** [metric-spec-search](#metric-for-search-specifications)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -132,9 +132,9 @@
 
 ### spec-search:lexical-vector-gated
 
-<!-- esoi-base: name=6d727924 description=4d9aaf21 advantages=ef21b9c2 disadvantages=9f91e77d artifacts=26878b52 solution_id=d96dea04 -->
+<!-- esoi-base: name=d95190b0 description=4d9aaf21 advantages=ef21b9c2 disadvantages=9f91e77d artifacts=26878b52 solution_id=d96dea04 -->
 
-**Name:** Staged search with a confidence gate
+**Name:** Staged Search with a Confidence Gate
 
 **Description:** Relevance is found in stages of rising cost. Specifications are first ranked by the ranking the repository adopts (ESOI specifies none, and with none adopted the search stops and says so), and that ranking is fused with a ranking by meaning when the intent supplies one. A gate then reads how strongly, and how alike, the two rankings point: a clear result or an empty one is returned at once, and any other is put once to a judge the intent supplies, over the best few candidates. Each specification returned brings the specifications it connects to. When no ranking by meaning or judge is supplied, or either fails, the adopted ranking is the answer.
 
@@ -148,13 +148,13 @@
 - $ esoi run spec_search --impl gated | measures this implementation on its solution's metric
 - [implementations/python/esoi/understanding/spec_search/ranking_hook.py](ranking_hook.py) | the hook through which the repository adopts its ranking
 
-**Solution id:** [spec-search](#spec-search) (Specification search)
+**Solution id:** [spec-search](#spec-search) (Search specifications)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Specification search
+### Metric for Search specifications
 
 <!-- esoi-base: purpose=c95cf572 cascading_conditionals=0417d86f expiration=76f84392 solution_ids=d96dea04 measuring_solution_ids=54af77c5 parameters=730b755a command=074631aa parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=5e176465 cascading_conditionals_rating=3c3021d1 cascading_conditionals_pass=c06e91f3 cascading_conditionals_when=37691e97 -->
 
@@ -166,8 +166,8 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-> - **Reference-set check** ([reference-set-check](../../optimization/measurement_harness/reference_set_check/SPECS.md#reference-set-check)): Give owners of a step that returns a set of items a trustworthy yes or no on whether each returned set was right.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Check returned sets against references** ([reference-set-check](../../optimization/measurement_harness/reference_set_check/SPECS.md#reference-set-check)): Give owners of a step that returns a set of items a trustworthy yes or no on whether each returned set was right.
 
 **Purpose:** The average rate at which every specification a task concerns is among the few returned, and nothing is returned for a task that concerns nothing, over all tasks evaluated.
 
@@ -196,18 +196,18 @@
 **Expiration:** Results expire when the ranking, the gate or the labelled tasks change; a tier's result otherwise stands.
 
 **Solution ids:**
-- [spec-search](#spec-search) (Specification search)
+- [spec-search](#spec-search) (Search specifications)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [reference-set-check](../../optimization/measurement_harness/reference_set_check/SPECS.md#reference-set-check) (Reference-set check)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [reference-set-check](../../optimization/measurement_harness/reference_set_check/SPECS.md#reference-set-check) (Check returned sets against references)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: tasks, each with the specifications it concerns, and tasks that concern none. Pass rule: a task passes when every specification it concerns is among the few returned and nothing is returned for a task that concerns nothing; the value is the average over tasks. Ensures: Ensures each reader receives the specifications that bear on their task, and an indication when none do. Limits: Which specifications a task concerns is a labeller's judgement, so the metric inherits what the labeller noticed. With no judgement of meaning supplied, a task that the adopted ranking does not match to what it concerns is expected to be missed, and what an intent's own judgement adds is seen only where that intent measures it.
-- **Reference-set check** ([reference-set-check](../../optimization/measurement_harness/reference_set_check/SPECS.md#reference-set-check))
+- **Check returned sets against references** ([reference-set-check](../../optimization/measurement_harness/reference_set_check/SPECS.md#reference-set-check))
   - **Question:** Which items must each case's returned set hold, and which must it never hold?
   - **Answer:** For each task the specifications it concerns, none forbidden, and the cap of a few returned; a task that concerns nothing needs none, and anything returned for it fails.
 
@@ -217,7 +217,7 @@
 - [metric-adoption-effort](../../SPECS.md#metric-for-apply-the-framework)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

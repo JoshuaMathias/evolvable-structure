@@ -25,8 +25,8 @@
 **Workarounds:** Measuring everything after every change, measuring only before a release, fixed schedules, and asking whoever remembers.
 
 **Solution ids:**
-- [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)
-- [public-evidence](public_evidence/SPECS.md#public-evidence) (Public evidence)
+- [when-metrics-are-run](#when-metrics-are-run) (Run metrics when they can change a decision)
+- [public-evidence](public_evidence/SPECS.md#public-evidence) (Grade public evidence)
 
 **Ideal ids:**
 - [ideal-timely-affordable-evidence](#ideal-timely-affordable-evidence) (Worthwhile measurement)
@@ -54,10 +54,10 @@
 - [prob-metrics-run-at-the-wrong-time](#prob-metrics-run-at-the-wrong-time) (Measurement at the wrong time)
 
 **Solution ids:**
-- [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)
-- [public-evidence](public_evidence/SPECS.md#public-evidence) (Public evidence)
-- [epistemology](../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/epistemology/SPECS.md#epistemology) (Epistemology)
-- [measurement-philosophy](../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#measurement-philosophy) (Measurement philosophy)
+- [when-metrics-are-run](#when-metrics-are-run) (Run metrics when they can change a decision)
+- [public-evidence](public_evidence/SPECS.md#public-evidence) (Grade public evidence)
+- [epistemology](../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/epistemology/SPECS.md#epistemology) (Settle what counts as evidence)
+- [measurement-philosophy](../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#measurement-philosophy) (Set measure priorities from ideals)
 
 **Parent ideal ids:**
 - [ideal-review-by-metric](../../SPECS.md#ideal-review-by-metric) (Optimized human value)
@@ -66,11 +66,11 @@
 
 ### when-metrics-are-run
 
-<!-- esoi-base: name=a84a5bd7 approach=ff9507e4 purpose=2416773e description=fbf05e92 out_of_scope=65b31619 measures_of_success=47ad37f1 milestones=136d3202 limitations=3eb31c37 knowledge=06867d9e tags=5c7bc81a parameters=9469727c inputs=823a55d4 outputs=2663314d effects=59095d96 usage_notes=1a250314 application_question=bace939b problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=2a8c8064 authoritative_metric_id=67538bb8 milestones_sentence=28a9c3b4 -->
+<!-- esoi-base: name=06cde165 approach=ff9507e4 purpose=2416773e description=fbf05e92 out_of_scope=65b31619 measures_of_success=47ad37f1 milestones=136d3202 limitations=3eb31c37 knowledge=06867d9e tags=5c7bc81a parameters=c7cedab4 inputs=e2bcf4c0 outputs=eae4d183 effects=e929d05c usage_notes=1a250314 application_question=bace939b problem_ids=f645e307 ideal_ids=9ec1141a metric_ids=67538bb8 interface_name=875dd501 implementations=19cea44a selected=0dac98b8 governs_metric_ids=2a8c8064 authoritative_metric_id=67538bb8 milestones_sentence=28a9c3b4 -->
 
-> Chosen now: [When a decision depends on it](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
+> Chosen now: [When a Decision Depends on It](#when-metrics-are-runon-a-decision) (it is the one selected and it leads the metric, 27 of 27 cases).
 
-**Name:** Measurement policy
+**Name:** Run metrics when they can change a decision
 
 **Approach:** Order known improvements before measurement. Run a metric only while what may be learned outweighs its cost. Check after each round of cases and stop once the two best are clearly different.
 
@@ -105,27 +105,13 @@
 
 **Tags:** [{"tag": "measurement", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}]
 
-**Parameters:**
-- Tiers (per metric): What are the stages of the metric, from cheapest to most costly?
-- Expiry (per metric): What makes the metric's results expire?
-- Run limit (per metric): What is the most one run of the metric may spend?
-- Spend approver (per metric): Who approves spending on the metric?
-- Measurement policy (project): Where is the written policy of when metrics are run?
-- Spend bound (project, for sequential stopping): What is the most one run may spend? The run stops when it is reached.
-- Interval validity (project, for sequential stopping): Do results and the disagreement rate carry intervals valid at every look (an interval that keeps its 95 percent however often it is checked)?
+**Parameters:** tiers (What are the stages of the metric, from cheapest to most costly? (per metric)), expiry (What makes the metric's results expire? (per metric)), run_limit (What is the most one run of the metric may spend? (per metric)), spend_approver (Who approves spending on the metric? (per metric)), measurement_policy (Where is the written policy of when metrics are run? (project)), spend_bound (What is the most one run may spend? The run stops when it is reached (project, for sequential stopping)), interval_validity (Do results and the disagreement rate carry intervals valid at every look (an interval that keeps its 95 percent however often it is checked)? (project, for sequential stopping))
 
-**Inputs:** The implementation and cases as they are now, the results and runs already kept, and what others have measured. For sequential stopping, also the running results and, where a case is read twice, the running disagreement rate.
+**Inputs:** current_state (The implementation and cases as they are now), kept_runs (The results and runs already kept), others_measurements (What others have measured), sequential_stopping_inputs (For sequential stopping, also the running results and, where a case is read twice, the running disagreement rate)
 
-**Outputs:**
-- May proceed: Whether a proposed run may proceed.
-- Reason declined: Why a proposed run is declined, given only when it is.
-- Stale results: Which of the results already kept no longer describe their implementation.
-- Worth renewing: Which of the stale results are worth renewing.
-- Continue: With sequential stopping, whether to continue the run.
-- Stop reason: With sequential stopping, why the run stopped: the implementations separated, or the spend bound was reached.
-- Selection confidence: With sequential stopping, whether the selection is significant or only a best guess.
+**Outputs:** may_proceed (Whether a proposed run may proceed), reason_declined (Why a proposed run is declined, given only when it is), stale_results (Which of the results already kept no longer describe their implementation), worth_renewing (Which of the stale results are worth renewing), continue (With sequential stopping, whether to continue the run), stop_reason (With sequential stopping, why the run stopped: the implementations separated, or the spend bound was reached), selection_confidence (With sequential stopping, whether the selection is significant or only a best guess)
 
-**Effects:** Declines a run before anything is spent, and stops a run that exceeds its limit. Keeps a log of every run, finished or not.
+**Effects:** declines_run (Declines a run before anything is spent, and stops a run that exceeds its limit), keeps_log (Keeps a log of every run, finished or not)
 
 **Usage notes:** To list the results that no longer describe their implementation, run `esoi run --stale --plan`. To renew those a decision depends on, run `esoi run --stale --for-decision`. A run that may spend money needs an estimate of its cost, a small first sample, a limit on calls, and the approval the project's policy names.
 
@@ -138,55 +124,55 @@
 - [ideal-timely-affordable-evidence](#ideal-timely-affordable-evidence) (Worthwhile measurement)
 
 **Metric ids:**
-- [metric-decisions-backed-by-current-results](#metric-for-measurement-policy)
+- [metric-decisions-backed-by-current-results](#metric-for-run-metrics-when-they-can-change-a-decision)
 
 **Interface name:** WhenMetricsAreRun
 
 **Implementations:**
-- [on-a-decision](#when-metrics-are-runon-a-decision) (When a decision depends on it)
-- [on-drift](#when-metrics-are-runon-drift) (When a sign of change appears)
+- [on-a-decision](#when-metrics-are-runon-a-decision) (When a Decision Depends on It)
+- [on-drift](#when-metrics-are-runon-drift) (When a Sign of Change Appears)
 
-**Selected:** [on-a-decision](#when-metrics-are-runon-a-decision) (When a decision depends on it)
+**Selected:** [on-a-decision](#when-metrics-are-runon-a-decision) (When a Decision Depends on It)
 
 **Governs metric ids:**
-- [metric-esoi-behaviour-adherence](../../understanding/esoi_for_ai/SPECS.md#metric-for-esoi-applied-to-ai-behaviour)
-- [metric-esoi-judge-agreement](../../understanding/esoi_for_ai/esoi_behaviour_judge/SPECS.md#metric-for-esoi-behaviour-judge)
-- [metric-local-index-lookup](../../understanding/local_application_index/SPECS.md#metric-for-intent-orientation)
-- [metric-trace-completeness](../../structure/ownership_map/SPECS.md#metric-for-purpose-map)
-- [metric-template-agreement](../../structure/intent_registry/template_sync/SPECS.md#metric-for-template-following)
-- [metric-provenance-completeness](../measurement_harness/SPECS.md#metric-for-real-measurement)
-- [metric-ranking-correctness](../leaderboard/SPECS.md#metric-for-cascading-comparison)
-- [metric-violation-detection](../../structure/structure_check/SPECS.md#metric-for-structure-check-violation-detection)
-- [metric-review-coverage](../../understanding/review_tracker/SPECS.md#metric-for-review-tracker)
-- [metric-consumer-soundness](../../runtime/consumer_check/SPECS.md#metric-for-dependent-verification)
-- [metric-decisions-backed-by-current-results](#metric-for-measurement-policy)
-- [metric-skill-copy-agreement](../../structure/skill_distribution/SPECS.md#metric-for-guidance-distribution)
-- [metric-spec-completeness](../../structure/intent_registry/SPECS.md#metric-for-intent-registry-spec-completeness)
-- [metric-resolution-correctness](../../runtime/implementation_selection/SPECS.md#metric-for-contextual-selection)
-- [metric-declaration-sync](../../structure/intent_registry/specify_from_code/SPECS.md#metric-for-fact-derivation)
-- [metric-readme-fidelity](../../understanding/readable_specs/SPECS.md#metric-for-readable-specifications-readme-fidelity)
-- [metric-promotion-correctness](../promote_the_winner/SPECS.md#metric-for-automatic-promotion)
-- [metric-check-dependability](../../structure/structure_check/SPECS.md#metric-for-structure-check-check-dependability)
-- [metric-assemble-by-name](../../runtime/assemble_by_name/SPECS.md#metric-for-assembly-by-interface)
-- [metric-keep-metric-record](../keep_metric_record/SPECS.md#metric-for-measured-improvement)
-- [metric-spec-search](../../understanding/spec_search/SPECS.md#metric-for-specification-search)
-- [metric-public-evidence](public_evidence/SPECS.md#metric-for-public-evidence)
-- [metric-readme-glanceability](../../understanding/readable_specs/SPECS.md#metric-for-readable-specifications-readme-glanceability)
-- [metric-navigable-records](../../structure/intent_registry/SPECS.md#metric-for-intent-registry-navigable-records)
-- [metric-staleness-precision](know_what_a_result_measures/SPECS.md#metric-for-result-freshness)
-- [metric-structure-quality-agreement](../../structure/structure_quality/SPECS.md#metric-for-division-quality)
-- [metric-solution-consideration](../../understanding/solution_consideration/SPECS.md#metric-for-solution-consideration)
-- [metric-solution-relevance](../../understanding/solution_relevance/SPECS.md#metric-for-solution-relevance)
-- [metric-spec-editability](../../understanding/specification_correction/SPECS.md#metric-for-specification-correction)
-- [metric-remote-sync-fidelity](../../understanding/remote_copy_sync/SPECS.md#metric-for-remote-copy-sync)
-- [metric-owner-representation](../provide_measuring_solutions/measuring/metric_refinement/SPECS.md#metric-for-metric-refinement)
-- [metric-exploration-yield](../alternative_exploration/SPECS.md#metric-for-alternative-exploration)
-- [metric-case-discrimination](../measurement_harness/discriminating_cases/SPECS.md#metric-for-known-worse-implementations)
-- [metric-weighing](../measurement_harness/weighing/SPECS.md#metric-for-weighing)
-- [metric-epistemology](../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/epistemology/SPECS.md#metric-for-epistemology)
-- [metric-measurement-philosophy](../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#metric-for-measurement-philosophy)
+- [metric-esoi-behaviour-adherence](../../understanding/esoi_for_ai/SPECS.md#metric-for-apply-esoi-in-ai-behaviour)
+- [metric-esoi-judge-agreement](../../understanding/esoi_for_ai/esoi_behaviour_judge/SPECS.md#metric-for-judge-esoi-behaviour)
+- [metric-local-index-lookup](../../understanding/local_application_index/SPECS.md#metric-for-orient-to-where-intents-are-specified)
+- [metric-trace-completeness](../../structure/ownership_map/SPECS.md#metric-for-map-parts-to-purposes)
+- [metric-template-agreement](../../structure/intent_registry/template_sync/SPECS.md#metric-for-follow-the-specification-template)
+- [metric-provenance-completeness](../measurement_harness/SPECS.md#metric-for-measure-implementations-on-real-cases)
+- [metric-ranking-correctness](../leaderboard/SPECS.md#metric-for-compare-implementations-by-metric)
+- [metric-violation-detection](../../structure/structure_check/SPECS.md#metric-for-check-the-structure-rules-violation-detection)
+- [metric-review-coverage](../../understanding/review_tracker/SPECS.md#metric-for-review-intents-with-their-results)
+- [metric-consumer-soundness](../../runtime/consumer_check/SPECS.md#metric-for-verify-dependent-systems)
+- [metric-decisions-backed-by-current-results](#metric-for-run-metrics-when-they-can-change-a-decision)
+- [metric-skill-copy-agreement](../../structure/skill_distribution/SPECS.md#metric-for-distribute-guidance)
+- [metric-spec-completeness](../../structure/intent_registry/SPECS.md#metric-for-hold-intent-specifications-spec-completeness)
+- [metric-resolution-correctness](../../runtime/implementation_selection/SPECS.md#metric-for-select-implementations-by-context)
+- [metric-declaration-sync](../../structure/intent_registry/specify_from_code/SPECS.md#metric-for-derive-facts-from-what-is-built)
+- [metric-readme-fidelity](../../understanding/readable_specs/SPECS.md#metric-for-display-specifications-readably-readme-fidelity)
+- [metric-promotion-correctness](../promote_the_winner/SPECS.md#metric-for-promote-the-best-implementation)
+- [metric-check-dependability](../../structure/structure_check/SPECS.md#metric-for-check-the-structure-rules-check-dependability)
+- [metric-assemble-by-name](../../runtime/assemble_by_name/SPECS.md#metric-for-assemble-systems-by-interface)
+- [metric-keep-metric-record](../keep_metric_record/SPECS.md#metric-for-work-toward-the-next-milestone)
+- [metric-spec-search](../../understanding/spec_search/SPECS.md#metric-for-search-specifications)
+- [metric-public-evidence](public_evidence/SPECS.md#metric-for-grade-public-evidence)
+- [metric-readme-glanceability](../../understanding/readable_specs/SPECS.md#metric-for-display-specifications-readably-readme-glanceability)
+- [metric-navigable-records](../../structure/intent_registry/SPECS.md#metric-for-hold-intent-specifications-navigable-records)
+- [metric-staleness-precision](know_what_a_result_measures/SPECS.md#metric-for-check-result-freshness)
+- [metric-structure-quality-agreement](../../structure/structure_quality/SPECS.md#metric-for-assess-how-a-structure-divides-work)
+- [metric-solution-consideration](../../understanding/solution_consideration/SPECS.md#metric-for-consider-existing-solutions)
+- [metric-solution-relevance](../../understanding/solution_relevance/SPECS.md#metric-for-identify-relevant-solutions)
+- [metric-spec-editability](../../understanding/specification_correction/SPECS.md#metric-for-correct-specifications-in-place)
+- [metric-remote-sync-fidelity](../../understanding/remote_copy_sync/SPECS.md#metric-for-sync-remote-copies)
+- [metric-owner-representation](../provide_measuring_solutions/measuring/metric_refinement/SPECS.md#metric-for-refine-metrics-toward-owner-value)
+- [metric-exploration-yield](../alternative_exploration/SPECS.md#metric-for-explore-alternatives)
+- [metric-case-discrimination](../measurement_harness/discriminating_cases/SPECS.md#metric-for-test-metrics-with-known-worse-implementations)
+- [metric-weighing](../measurement_harness/weighing/SPECS.md#metric-for-weigh-metric-parts)
+- [metric-epistemology](../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/epistemology/SPECS.md#metric-for-settle-what-counts-as-evidence)
+- [metric-measurement-philosophy](../provide_measuring_solutions/measuring/metric_refinement/measurement-quality/measurement_philosophy/SPECS.md#metric-for-set-measure-priorities-from-ideals)
 
-**Authoritative metric id:** [metric-decisions-backed-by-current-results](#metric-for-measurement-policy)
+**Authoritative metric id:** [metric-decisions-backed-by-current-results](#metric-for-run-metrics-when-they-can-change-a-decision)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -196,9 +182,9 @@
 
 ### when-metrics-are-run:on-a-decision
 
-<!-- esoi-base: name=f5b5d185 description=9fef98bf advantages=08608bf8 disadvantages=e6b1b2c1 artifacts=a4ffa314 solution_id=a8083038 uses_solution_ids=40b1c9e1 -->
+<!-- esoi-base: name=73f56a6c description=9fef98bf advantages=08608bf8 disadvantages=e6b1b2c1 artifacts=a4ffa314 solution_id=a8083038 uses_solution_ids=40b1c9e1 -->
 
-**Name:** When a decision depends on it
+**Name:** When a Decision Depends on It
 
 **Description:** A metric is run when a choice depends on its result: a new alternative, a change of selection, a suspected decline, or a release. Between such moments a change to an implementation only informs: the results that no longer describe it are listed, and none is renewed for its own sake. A run that may spend money begins with a small sample inside a limit set beforehand, with the approval the project's policy names, and a run whose outcome is already known is declined with the reason.
 
@@ -211,19 +197,19 @@
 - $ esoi run --stale --plan | lists the results that no longer describe their implementation
 - $ esoi run know_stale_results --impl live_checker | measures this implementation on its solution's metric
 
-**Solution id:** [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)
+**Solution id:** [when-metrics-are-run](#when-metrics-are-run) (Run metrics when they can change a decision)
 
 **Uses solution ids:**
-- [know-what-a-result-measures](know_what_a_result_measures/SPECS.md#know-what-a-result-measures) (Result freshness)
-- [public-evidence](public_evidence/SPECS.md#public-evidence) (Public evidence)
+- [know-what-a-result-measures](know_what_a_result_measures/SPECS.md#know-what-a-result-measures) (Check result freshness)
+- [public-evidence](public_evidence/SPECS.md#public-evidence) (Grade public evidence)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### when-metrics-are-run:on-drift
 
-<!-- esoi-base: name=a47a7cfb description=224149ff advantages=9e3d5f0f disadvantages=2b4eaac7 solution_id=a8083038 -->
+<!-- esoi-base: name=81cb46d3 description=224149ff advantages=9e3d5f0f disadvantages=2b4eaac7 solution_id=a8083038 -->
 
-**Name:** When a sign of change appears
+**Name:** When a Sign of Change Appears
 
 **Description:** A cheap and frequent observation watches for a sign that results may no longer hold, such as an announced change to something relied on or a shift in a quick sample, and the metric is run when the sign appears. Known improvements are made before the run, and the run stays within the limits and approvals set beforehand.
 
@@ -231,13 +217,13 @@
 
 **Disadvantages:** The observation that watches must itself be built, kept and trusted, and a change it was not made to notice passes unseen.
 
-**Solution id:** [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)
+**Solution id:** [when-metrics-are-run](#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Measurement policy
+### Metric for Run metrics when they can change a decision
 
 <!-- esoi-base: purpose=6bd632df cascading_conditionals=9ff03423 expiration=dd5909de solution_ids=a8083038 measuring_solution_ids=554efb0d parameters=450ba192 command=cc609541 parent_metric_ids=31632b05 run_policy_ids=a8083038 cascading_conditionals_instruction=08965205 cascading_conditionals_pass=f726df39 cascading_conditionals_when=6c809deb -->
 
@@ -249,7 +235,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of occasions decided rightly, over all occasions evaluated: an occasion is a moment when a metric could be run or a result relied on, and it is decided rightly when a measurement worth its cost is run, one not worth its cost is declined, and a result that no longer describes its implementation is reported before anything rests on it.
 
@@ -277,14 +263,14 @@
 **Expiration:** Results expire when the policy of when metrics are run changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](#when-metrics-are-run) (Run metrics when they can change a decision)
 
 **Measuring solution ids:**
-- [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: occasions when a metric could be run or a result relied on, each with the decision that is right for it. Pass rule: an occasion passes when a measurement worth its cost is run, one not worth its cost is declined, and a result that no longer describes its implementation is reported before anything rests on it. Ensures: Ensures measurement is run where what it teaches is worth its cost, and that no decision rests on a result that no longer describes what was decided between. Limits: Whether a measurement was worth its cost is known only afterwards, and only for those that were run; the worth of a declined measurement is an estimate. A case made for the metric has a right outcome by construction. Each occasion weighs the same, though one costly mistake can outweigh many small ones.
 
@@ -294,7 +280,7 @@
 - [metric-intent-owner-value-efficiency](../../SPECS.md#metric-for-optimize-intent)
 
 **Run policy ids:**
-- [when-metrics-are-run](#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

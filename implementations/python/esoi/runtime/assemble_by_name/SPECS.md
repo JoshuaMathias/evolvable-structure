@@ -8,11 +8,11 @@
 
 ### assemble-by-name
 
-<!-- esoi-base: name=14d8a463 approach=c14e9fc7 purpose=52e1b46f description=69e9d8bc out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=f3478dbe tags=4999fd2f parameters=e3e23b7c inputs=1c3a7b2d outputs=41e4c47f effects=7bcee313 usage_notes=816e8a45 application_question=c22b26f6 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 -->
+<!-- esoi-base: name=9d9bd01f approach=c14e9fc7 purpose=52e1b46f description=69e9d8bc out_of_scope=149c33d2 measures_of_success=24c82c5c milestones=c51aa893 knowledge=f3478dbe tags=4999fd2f parameters=9f3b00cc inputs=3b535ec1 outputs=4279e5f5 effects=dead5dee usage_notes=816e8a45 application_question=c22b26f6 problem_ids=40b1b61d ideal_ids=73d04e33 metric_ids=089bbfe0 interface_name=a04c6ad1 implementations=5fa2ead3 selected=1ca89e86 parent_problem_ids=6b2c3d7d parent_ideal_ids=31cf60cb authoritative_metric_id=089bbfe0 ideal_ids_limitations=6d1f171f milestones_sentence=9545e247 -->
 
-> Chosen now: [Dependency-ordered assembler](#assemble-by-nameassembler) (it is the one selected and the metric determines it best, 43 of 43 cases).
+> Chosen now: [Dependency-Ordered Assembler](#assemble-by-nameassembler) (it is the one selected and the metric determines it best, 43 of 43 cases).
 
-**Name:** Assembly by interface
+**Name:** Assemble systems by interface
 
 **Approach:** Declare each need as a solution's interface, fill every need with the implementation chosen for the context in the order the needs require, and refuse to start when a need or a requirement of the environment cannot be met.
 
@@ -46,13 +46,13 @@
 
 **Tags:** [{"tag": "selection", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "dependency", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
-**Parameters:** Optionally: the system this one builds on, whose choices it inherits; a pinned selection; and the settings each part is built with.
+**Parameters:** base_system (Optionally: the system this one builds on, whose choices it inherits), pinned_selection (Optionally: a pinned selection), part_settings (Optionally: the settings each part is built with)
 
-**Inputs:** The solutions a system is for, the needs each implementation declares, and the choices that apply to the context
+**Inputs:** solutions (The solutions a system is for), declared_needs (The needs each implementation declares), context_choices (The choices that apply to the context)
 
-**Outputs:** The assembled system: each solution's part with its needs met, the implementation chosen for it and the reason, unchangeable once built
+**Outputs:** assembled_system (The assembled system: each solution's part with its needs met, the implementation chosen for it and the reason, unchangeable once built)
 
-**Effects:** Refuses the start, with the chain that led to it, on a circle of needs, a need nothing meets, or a requirement of the environment that isn't met. Otherwise changes nothing.
+**Effects:** refuses_start (Refuses the start, with the chain that led to it, on a circle of needs, a need nothing meets, or a requirement of the environment that is not met), otherwise_unchanged (Otherwise changes nothing)
 
 **Usage notes:** Assemble once, at start, and reach every solution through its interface from then on. Verify what the parts in use require of the environment before the system is deployed.
 
@@ -70,15 +70,15 @@
   - **Limitations:** Only that each dependency is known and met at start is within the measurement; whether what is depended on is proven for the system that depends on it is not.
 
 **Metric ids:**
-- [metric-assemble-by-name](#metric-for-assembly-by-interface)
+- [metric-assemble-by-name](#metric-for-assemble-systems-by-interface)
 
 **Interface name:** AssemblingByName
 
 **Implementations:**
-- [assembler](#assemble-by-nameassembler) (Dependency-ordered assembler)
-- [injection-container](#assemble-by-nameinjection-container) (Established dependency container)
+- [assembler](#assemble-by-nameassembler) (Dependency-Ordered Assembler)
+- [injection-container](#assemble-by-nameinjection-container) (Established Dependency Container)
 
-**Selected:** [assembler](#assemble-by-nameassembler) (Dependency-ordered assembler)
+**Selected:** [assembler](#assemble-by-nameassembler) (Dependency-Ordered Assembler)
 
 **Parent problem ids:**
 - [prob-switching-means-editing-code](../../SPECS.md#prob-switching-means-editing-code) (Contributions stay local)
@@ -86,7 +86,7 @@
 **Parent ideal ids:**
 - [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled value)
 
-**Authoritative metric id:** [metric-assemble-by-name](#metric-for-assembly-by-interface)
+**Authoritative metric id:** [metric-assemble-by-name](#metric-for-assemble-systems-by-interface)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -96,9 +96,9 @@
 
 ### assemble-by-name:assembler
 
-<!-- esoi-base: name=4cdfc282 description=06365127 advantages=ae4baec4 disadvantages=2f985664 artifacts=92f575ba solution_id=ebae0942 uses_solution_ids=80c4f2f2 -->
+<!-- esoi-base: name=8566815e description=06365127 advantages=ae4baec4 disadvantages=2f985664 artifacts=92f575ba solution_id=ebae0942 uses_solution_ids=80c4f2f2 -->
 
-**Name:** Dependency-ordered assembler
+**Name:** Dependency-Ordered Assembler
 
 **Description:** Each interface is declared once with the solution it stands for, and an implementation states a need by declaring that what it is given is of that interface. One assembler for each system reads the needs from the code and the defaults from the solutions' specifications in Intent registry, obtains the part for each need from Contextual selection, and builds the parts in the order their needs require, handing each its needs. The context it gives Contextual selection is only what the system states at start: its own choices, a pinned selection, and an environment's choice only where the system passes that environment on, so nothing outside what it was given can change what is assembled. It accepts only names the solution's specification lists and loads only code those specifications name from inside the system. A system built on another names it and holds only the choices that differ, each with a reason from its own specifications. What each chosen implementation requires of its environment is declared beside it and, as a step of assembling, is verified or installed on request for exactly the parts in use. A need can be marked to be built when it is first used and not at start. Any solution or intent is reached through its interface.
 
@@ -114,19 +114,19 @@
 - [docs/how-to/](../../../../../docs/how-to) | how a system assembles its parts (assemble-by-name), holds only its differences from the system it builds on (hierarchical-defaults), and declares what a part needs from its environment (declare-environment-needs)
 - $ esoi run assemble_by_name --impl live_assembler | measures this implementation on its solution's metric
 
-**Solution id:** [assemble-by-name](#assemble-by-name) (Assembly by interface)
+**Solution id:** [assemble-by-name](#assemble-by-name) (Assemble systems by interface)
 
 **Uses solution ids:**
-- [implementation-selection](../implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
-- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
+- [implementation-selection](../implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
+- [intent-registry](../../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### assemble-by-name:injection-container
 
-<!-- esoi-base: name=002fc454 description=5a1ef923 advantages=39950e91 disadvantages=16b1fc59 solution_id=ebae0942 -->
+<!-- esoi-base: name=8fbb5787 description=5a1ef923 advantages=39950e91 disadvantages=16b1fc59 solution_id=ebae0942 -->
 
-**Name:** Established dependency container
+**Name:** Established Dependency Container
 
 **Description:** An established, widely used container is given the parts and connects each to what it needs, each need standing for a solution's interface. Which implementation fills a need is given to the container at start, from the choices made for the context, and the container is asked to build every part then, in the order the needs require, so a circle of needs or a need nothing meets refuses the start. A check that runs before the container verifies that everything given to it names an implementation a solution's specification lists, and that what each part requires of its environment is met.
 
@@ -134,13 +134,13 @@
 
 **Disadvantages:** Because the container knows needs by their kind and not by their solution, what is given to it states a second time what the specifications already decide, and stays true to them only through the check that runs before it. The check and the container are two things to keep in step, where one assembler would be one.
 
-**Solution id:** [assemble-by-name](#assemble-by-name) (Assembly by interface)
+**Solution id:** [assemble-by-name](#assemble-by-name) (Assemble systems by interface)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Assembly by interface
+### Metric for Assemble systems by interface
 
 <!-- esoi-base: purpose=2a57940e cascading_conditionals=3fb7318f expiration=fc959ce1 solution_ids=ebae0942 measuring_solution_ids=554efb0d parameters=98a40af9 command=fbe7e356 parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=40ff947c cascading_conditionals_pass=10863706 cascading_conditionals_when=4153a703 -->
 
@@ -152,7 +152,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of assemblies that either build every part with its needs met through interfaces or are refused before anything runs, naming what cannot be met; over all assemblies evaluated.
 
@@ -180,14 +180,14 @@
 **Expiration:** Results expire when the way needs are declared, filled or verified changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [assemble-by-name](#assemble-by-name) (Assembly by interface)
+- [assemble-by-name](#assemble-by-name) (Assemble systems by interface)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: assemblies of parts, each part declaring the needs it has, some with a need that cannot be met. Pass rule: an assembly passes when it builds every part with its needs met through interfaces, or is refused before anything runs with the unmet need named. Ensures: Ensures a system is composed only of parts that meet each other's needs through interfaces, and never starts with a need unmet. Limits: A need that a part uses without declaring is not seen, so a dependency that bypasses an interface is found only by reading the part. Whether a dependency is known to the solution depended on is not yet measured. Whether the implementation that fills a need behaves as its interface promises is outside the measurement. Constructed systems hold the hazards their authors thought of, so one nobody imagined is not seen until a real system meets it.
 
@@ -197,7 +197,7 @@
 - [metric-contribution-reach](../../SPECS.md#metric-for-operate-esoi)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

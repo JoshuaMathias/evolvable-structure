@@ -1,12 +1,12 @@
-# Rating quality
+# Rate scale levels
 
 **Purpose:** Give people who rely on a rating scale levels they can trust to guide their decisions.
 
-Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../../../README.md) > [Measuring Solutions](../../../README.md) > [Measurement quality](../README.md) > Rating quality
+Breadcrumb: [Top](../../../../../../../../../esoi/README.md) > [Pragmatic Optimization](../../../../../README.md) > [Measuring Solutions](../../../README.md) > [Measurement Quality](../README.md) > Rate scale levels
 
-Part of [Measurement quality](../README.md)
+Part of [Measurement Quality](../README.md)
 
-## [Rating quality](README.md) (`measure-rating-quality`)
+## [Rate scale levels](README.md) (`measure-rating-quality`)
 
 **Approach:** Improve a scale by rating its levels with a reason for each and checking them against how two raters rate the same items.
 
@@ -18,7 +18,7 @@ Part of [Measurement quality](../README.md)
 ## Where to go next
 
 - Up: [implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement](../../README.md)
-- Intent: [Measurement quality](../README.md)
+- Intent: [Measurement Quality](../README.md)
 - Repository: [top README](../../../../../../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

@@ -12,7 +12,7 @@
 
 ### optimization
 
-<!-- esoi-base: name=cc035fd4 vision_statement=c8dca057 opportunities=0c47f29a solution_coherence=3bf9d0f2 solution_diagram=2c1d1ba8 implements=990c65f7 description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=0927e4bc uses_solution_ids=8bda1017 -->
+<!-- esoi-base: name=cc035fd4 vision_statement=c8dca057 opportunities=0c47f29a solution_coherence=3bf9d0f2 solution_diagram=5b945409 implements=990c65f7 description=33365f2d advantages=a40f638c disadvantages=9a220102 artifacts=0927e4bc uses_solution_ids=8bda1017 -->
 
 **Name [human]:** Pragmatic Optimization
 
@@ -22,7 +22,7 @@
 
 **Solution coherence:** Eighteen solutions together make improvement by metric continuous. Provide measuring solutions gives every metric a measuring solution to apply with its own parameters, held in one hierarchy apart from the intents of the solutions they measure. In that hierarchy, Metric refinement holds each metric to its intent owner's own judgement, and has Cascading comparison compare alternative forms of a metric by the owner's ratings, as it compares any implementations. Alternative exploration widens what is compared beyond what a solution's contributors already know, and each alternative found enters the comparison as an idea. Real measurement measures every implementation as it is truly used and keeps each result with what produced it. Before anything is spent, Real measurement asks whether the run is worth its cost, which Measurement policy decides. Real measurement also measures the deliberately worse implementations that Known-worse implementations supplies, which shows whether a metric rates a worse implementation lower, and adds each result to the log that Cascading comparison reads. To decide what is worth measuring, Measurement policy learns which results still describe what they measured from Result freshness, and turns for what others have already measured to Public evidence. Public evidence grades what others report and sets each grade beside the standings that Cascading comparison holds. Cascading comparison reads each solution, its implementations and its metric from Intent registry, and determines the best implementation tier by tier, stating how certain its lead is. Automatic promotion makes that implementation its solution's selection, acting only on a lead determined by Cascading comparison and only on results that were produced on the same cases by Real measurement; Contextual selection then serves the selection to all who depend on the solution. Measured improvement finds the solution a request serves through Specification search, directs the work to that solution's next priority, and shows what the work changed in the metric. For each reading, Measured improvement takes the metric's latest result from the log of Cascading comparison when Result freshness judges that result current, and otherwise makes an offline run through Real measurement within the limits of Measurement policy. The metric thereby carries the intent owner's judgement through every step, so implementations keep improving where the owner is not attending. Real measurement settles a case a script can decide with Scripted check, and runs Resource metering to count each case's time, calls and money, Reference-set check to compare a returned set with what was needed, Labelled-answer check to score answers against labelled cases, Pairwise preference where outputs have no pass or fail, and Real-use replay to judge what people really asked. Real measurement folds accuracy, cost and time into one number with weights it takes from Weighing, which turns the priorities that Measurement philosophy decides for each solution's metric into weights, records why, and refuses to decide when its evidence decides nothing. Cascading comparison holds a part to the whole it serves by consulting Parent confirmation.
 
-**Solution diagram:** flowchart LR; MR["Metric refinement"]; AE["Alternative exploration"]; RM["Real measurement"]; DC["Known-worse implementations"]; MP["Measurement policy"]; RC["Result freshness"]; PE["Public evidence"]; CC["Cascading comparison"]; AP["Automatic promotion"]; MI["Measured improvement"]; IR["Intent registry"]; CS["Contextual selection"]; SS["Specification search"]; CC -->|"The comparison of alternative forms of a metric"| MR; MR -->|"The intent owner's ratings of each metric"| CC; IR -->|"Each solution, its implementations and its metric"| CC; DC -->|"Implementations made deliberately worse, to be measured"| RM; MP -->|"Whether a run is worth its cost"| RM; RM -->|"Results kept with what produced them"| CC; RC -->|"Which results still describe what they measured"| MP; PE -->|"Graded evidence that others measured"| MP; CC -->|"The standings of one's own results"| PE; CC -->|"The implementation determined best and how certain its lead is"| AP; RM -->|"The results behind a determination, on the same cases"| AP; SS -->|"The solution a request serves"| MI; CC -->|"The latest result of a solution's metric"| MI; RC -->|"Whether that result is still current"| MI; RM -->|"An offline reading of the metric"| MI; MP -->|"The limits of an offline reading"| MI; SC["Scripted check"]; RMT["Resource metering"]; RSC["Reference-set check"]; LAC["Labelled-answer check"]; PP["Pairwise preference"]; RUR["Real-use replay"]; PC["Parent confirmation"]; SC -->|"Cases settled by a script"| RM; RMT -->|"What each case costs in time and money"| RM; RSC -->|"Whether a returned set holds what was needed"| RM; LAC -->|"Answers scored against labelled cases"| RM; PP -->|"Which of two outputs a reader prefers"| RM; RUR -->|"Verdicts on what people really asked"| RM; PC -->|"The result of the whole a part serves"| CC
+**Solution diagram:** flowchart LR; MR["Refine metrics toward owner value"]; AE["Explore alternatives"]; RM["Measure implementations on real cases"]; DC["Test metrics with known-worse implementations"]; MP["Run metrics when they can change a decision"]; RC["Check result freshness"]; PE["Grade public evidence"]; CC["Compare implementations by metric"]; AP["Promote the best implementation"]; MI["Work toward the next milestone"]; IR["Hold intent specifications"]; CS["Select implementations by context"]; SS["Search specifications"]; CC -->|"The comparison of alternative forms of a metric"| MR; MR -->|"The intent owner's ratings of each metric"| CC; IR -->|"Each solution, its implementations and its metric"| CC; DC -->|"Implementations made deliberately worse, to be measured"| RM; MP -->|"Whether a run is worth its cost"| RM; RM -->|"Results kept with what produced them"| CC; RC -->|"Which results still describe what they measured"| MP; PE -->|"Graded evidence that others measured"| MP; CC -->|"The standings of one's own results"| PE; CC -->|"The implementation determined best and how certain its lead is"| AP; RM -->|"The results behind a determination, on the same cases"| AP; SS -->|"The solution a request serves"| MI; CC -->|"The latest result of a solution's metric"| MI; RC -->|"Whether that result is still current"| MI; RM -->|"An offline reading of the metric"| MI; MP -->|"The limits of an offline reading"| MI; SC["Check promises with scripts"]; RMT["Meter case resources"]; RSC["Check returned sets against references"]; LAC["Check answers against labels"]; PP["Prefer outputs pairwise"]; RUR["Replay real use"]; PC["Confirm against the parent metric"]; SC -->|"Cases settled by a script"| RM; RMT -->|"What each case costs in time and money"| RM; RSC -->|"Whether a returned set holds what was needed"| RM; LAC -->|"Answers scored against labelled cases"| RM; PP -->|"Which of two outputs a reader prefers"| RM; RUR -->|"Verdicts on what people really asked"| RM; PC -->|"The result of the whole a part serves"| CC
 
 **Implements:** [optimize-intent](../SPECS.md#optimize-intent) (Optimize intent)
 
@@ -43,9 +43,9 @@
 - `esoi.run("optimize-intent", ".")` | the call from code that returns the report of each tool
 
 **Uses solution ids:**
-- [intent-registry](../structure/intent_registry/SPECS.md#intent-registry) (Intent registry)
-- [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
-- [spec-search](../understanding/spec_search/SPECS.md#spec-search) (Specification search)
+- [intent-registry](../structure/intent_registry/SPECS.md#intent-registry) (Hold intent specifications)
+- [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
+- [spec-search](../understanding/spec_search/SPECS.md#spec-search) (Search specifications)
 
 ## Problems
 
@@ -68,17 +68,17 @@
 **Workarounds:** Repeating a measurement, keeping a notebook of experiments, tests of statistical significance, and review by a second person.
 
 **Solution ids:**
-- [measurement-harness](measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [leaderboard](leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-- [structure-check](../structure/structure_check/SPECS.md#structure-check) (Structure check)
-- [public-evidence](when_metrics_are_run/public_evidence/SPECS.md#public-evidence) (Public evidence)
-- [scripted-check](measurement_harness/scripted_check/SPECS.md#scripted-check) (Scripted check)
-- [labelled-answer-check](measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
-- [reference-set-check](measurement_harness/reference_set_check/SPECS.md#reference-set-check) (Reference-set check)
-- [resource-metering](measurement_harness/resource_metering/SPECS.md#resource-metering) (Resource metering)
-- [pairwise-preference](measurement_harness/pairwise_preference/SPECS.md#pairwise-preference) (Pairwise preference)
-- [real-use-replay](measurement_harness/real_use_replay/SPECS.md#real-use-replay) (Real-use replay)
-- [second-reading](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/second_reading/SPECS.md#second-reading) (Second reading)
+- [measurement-harness](measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [leaderboard](leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [structure-check](../structure/structure_check/SPECS.md#structure-check) (Check the structure rules)
+- [public-evidence](when_metrics_are_run/public_evidence/SPECS.md#public-evidence) (Grade public evidence)
+- [scripted-check](measurement_harness/scripted_check/SPECS.md#scripted-check) (Check promises with scripts)
+- [labelled-answer-check](measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Check answers against labels)
+- [reference-set-check](measurement_harness/reference_set_check/SPECS.md#reference-set-check) (Check returned sets against references)
+- [resource-metering](measurement_harness/resource_metering/SPECS.md#resource-metering) (Meter case resources)
+- [pairwise-preference](measurement_harness/pairwise_preference/SPECS.md#pairwise-preference) (Prefer outputs pairwise)
+- [real-use-replay](measurement_harness/real_use_replay/SPECS.md#real-use-replay) (Replay real use)
+- [second-reading](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/second_reading/SPECS.md#second-reading) (Compare second readings)
 
 **Ideal ids:**
 - [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
@@ -107,8 +107,8 @@
 **Workarounds:** Labelling results by hand, and repeating every comparison in real operation.
 
 **Solution ids:**
-- [measurement-harness](measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [leaderboard](leaderboard/SPECS.md#leaderboard) (Cascading comparison)
+- [measurement-harness](measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [leaderboard](leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
 
 **Ideal ids:**
 - [ideal-faithful-measurement](#ideal-faithful-measurement) (Faithful measurement)
@@ -138,7 +138,7 @@
 **Workarounds:** Averaging several measurements by hand, and choosing a larger sample.
 
 **Solution ids:**
-- [leaderboard](leaderboard/SPECS.md#leaderboard) (Cascading comparison)
+- [leaderboard](leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
 
 **Ideal ids:**
 - [ideal-trustworthy-evidence](#ideal-trustworthy-evidence) (Trustworthy evidence)
@@ -167,8 +167,8 @@
 **Workarounds:** A fixed margin, a person's approval of each change, and tests of statistical significance.
 
 **Solution ids:**
-- [leaderboard](leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-- [parent-confirmation](leaderboard/parent_confirmation/SPECS.md#parent-confirmation) (Parent confirmation)
+- [leaderboard](leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [parent-confirmation](leaderboard/parent_confirmation/SPECS.md#parent-confirmation) (Confirm against the parent metric)
 
 **Ideal ids:**
 - [ideal-metric-chosen-defaults](#ideal-metric-chosen-defaults) (Humble selection)
@@ -198,18 +198,18 @@
 **Workarounds:** Trials in real conditions, comparing a metric with later outcomes, and review by those who use the result.
 
 **Solution ids:**
-- [metric-refinement](provide_measuring_solutions/measuring/metric_refinement/SPECS.md#metric-refinement) (Metric refinement)
-- [measurement-harness](measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [discriminating-cases](measurement_harness/discriminating_cases/SPECS.md#discriminating-cases) (Known-worse implementations)
-- [structure-check](../structure/structure_check/SPECS.md#structure-check) (Structure check)
-- [scripted-check](measurement_harness/scripted_check/SPECS.md#scripted-check) (Scripted check)
-- [labelled-answer-check](measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
-- [reference-set-check](measurement_harness/reference_set_check/SPECS.md#reference-set-check) (Reference-set check)
-- [resource-metering](measurement_harness/resource_metering/SPECS.md#resource-metering) (Resource metering)
-- [pairwise-preference](measurement_harness/pairwise_preference/SPECS.md#pairwise-preference) (Pairwise preference)
-- [real-use-replay](measurement_harness/real_use_replay/SPECS.md#real-use-replay) (Real-use replay)
-- [parent-confirmation](leaderboard/parent_confirmation/SPECS.md#parent-confirmation) (Parent confirmation)
-- [weighing-metric-parts](measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
+- [metric-refinement](provide_measuring_solutions/measuring/metric_refinement/SPECS.md#metric-refinement) (Refine metrics toward owner value)
+- [measurement-harness](measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [discriminating-cases](measurement_harness/discriminating_cases/SPECS.md#discriminating-cases) (Test metrics with known-worse implementations)
+- [structure-check](../structure/structure_check/SPECS.md#structure-check) (Check the structure rules)
+- [scripted-check](measurement_harness/scripted_check/SPECS.md#scripted-check) (Check promises with scripts)
+- [labelled-answer-check](measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Check answers against labels)
+- [reference-set-check](measurement_harness/reference_set_check/SPECS.md#reference-set-check) (Check returned sets against references)
+- [resource-metering](measurement_harness/resource_metering/SPECS.md#resource-metering) (Meter case resources)
+- [pairwise-preference](measurement_harness/pairwise_preference/SPECS.md#pairwise-preference) (Prefer outputs pairwise)
+- [real-use-replay](measurement_harness/real_use_replay/SPECS.md#real-use-replay) (Replay real use)
+- [parent-confirmation](leaderboard/parent_confirmation/SPECS.md#parent-confirmation) (Confirm against the parent metric)
+- [weighing-metric-parts](measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weigh metric parts)
 - [provide-measuring-solutions](provide_measuring_solutions/SPECS.md#provide-measuring-solutions) (Provide measuring solutions)
 
 **Ideal ids:**
@@ -240,7 +240,7 @@
 **Workarounds:** The worker's own report of what changed, review of completed work, and retrospectives.
 
 **Solution ids:**
-- [keep-metric-record](keep_metric_record/SPECS.md#keep-metric-record) (Measured improvement)
+- [keep-metric-record](keep_metric_record/SPECS.md#keep-metric-record) (Work toward the next milestone)
 
 **Ideal ids:**
 - [ideal-best-available-implementation](#ideal-best-available-implementation) (Realized improvement)
@@ -271,11 +271,11 @@
 - [prob-improvement-unaccounted](#prob-improvement-unaccounted) (Unaccounted improvement)
 
 **Solution ids:**
-- [leaderboard](leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-- [promote-the-winner](promote_the_winner/SPECS.md#promote-the-winner) (Automatic promotion)
-- [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
-- [keep-metric-record](keep_metric_record/SPECS.md#keep-metric-record) (Measured improvement)
-- [parent-confirmation](leaderboard/parent_confirmation/SPECS.md#parent-confirmation) (Parent confirmation)
+- [leaderboard](leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [promote-the-winner](promote_the_winner/SPECS.md#promote-the-winner) (Promote the best implementation)
+- [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
+- [keep-metric-record](keep_metric_record/SPECS.md#keep-metric-record) (Work toward the next milestone)
+- [parent-confirmation](leaderboard/parent_confirmation/SPECS.md#parent-confirmation) (Confirm against the parent metric)
 
 **Parent ideal ids:**
 - [ideal-review-by-metric](../SPECS.md#ideal-review-by-metric) (Optimized human value)
@@ -301,11 +301,11 @@
 - [prob-metric-measures-a-stand-in](#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 **Solution ids:**
-- [leaderboard](leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-- [promote-the-winner](promote_the_winner/SPECS.md#promote-the-winner) (Automatic promotion)
-- [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
-- [alternative-exploration](alternative_exploration/SPECS.md#alternative-exploration) (Alternative exploration)
-- [metric-refinement](provide_measuring_solutions/measuring/metric_refinement/SPECS.md#metric-refinement) (Metric refinement)
+- [leaderboard](leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [promote-the-winner](promote_the_winner/SPECS.md#promote-the-winner) (Promote the best implementation)
+- [implementation-selection](../runtime/implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
+- [alternative-exploration](alternative_exploration/SPECS.md#alternative-exploration) (Explore alternatives)
+- [metric-refinement](provide_measuring_solutions/measuring/metric_refinement/SPECS.md#metric-refinement) (Refine metrics toward owner value)
 
 **Parent ideal ids:**
 - [ideal-review-by-metric](../SPECS.md#ideal-review-by-metric) (Optimized human value)
@@ -330,20 +330,20 @@
 - [prob-improvement-unaccounted](#prob-improvement-unaccounted) (Unaccounted improvement)
 
 **Solution ids:**
-- [keep-metric-record](keep_metric_record/SPECS.md#keep-metric-record) (Measured improvement)
-- [leaderboard](leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-- [measurement-harness](measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [structure-check](../structure/structure_check/SPECS.md#structure-check) (Structure check)
-- [public-evidence](when_metrics_are_run/public_evidence/SPECS.md#public-evidence) (Public evidence)
-- [scripted-check](measurement_harness/scripted_check/SPECS.md#scripted-check) (Scripted check)
-- [labelled-answer-check](measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
-- [reference-set-check](measurement_harness/reference_set_check/SPECS.md#reference-set-check) (Reference-set check)
-- [resource-metering](measurement_harness/resource_metering/SPECS.md#resource-metering) (Resource metering)
-- [pairwise-preference](measurement_harness/pairwise_preference/SPECS.md#pairwise-preference) (Pairwise preference)
-- [real-use-replay](measurement_harness/real_use_replay/SPECS.md#real-use-replay) (Real-use replay)
-- [parent-confirmation](leaderboard/parent_confirmation/SPECS.md#parent-confirmation) (Parent confirmation)
-- [second-reading](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/second_reading/SPECS.md#second-reading) (Second reading)
-- [weighing-metric-parts](measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
+- [keep-metric-record](keep_metric_record/SPECS.md#keep-metric-record) (Work toward the next milestone)
+- [leaderboard](leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [measurement-harness](measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [structure-check](../structure/structure_check/SPECS.md#structure-check) (Check the structure rules)
+- [public-evidence](when_metrics_are_run/public_evidence/SPECS.md#public-evidence) (Grade public evidence)
+- [scripted-check](measurement_harness/scripted_check/SPECS.md#scripted-check) (Check promises with scripts)
+- [labelled-answer-check](measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Check answers against labels)
+- [reference-set-check](measurement_harness/reference_set_check/SPECS.md#reference-set-check) (Check returned sets against references)
+- [resource-metering](measurement_harness/resource_metering/SPECS.md#resource-metering) (Meter case resources)
+- [pairwise-preference](measurement_harness/pairwise_preference/SPECS.md#pairwise-preference) (Prefer outputs pairwise)
+- [real-use-replay](measurement_harness/real_use_replay/SPECS.md#real-use-replay) (Replay real use)
+- [parent-confirmation](leaderboard/parent_confirmation/SPECS.md#parent-confirmation) (Confirm against the parent metric)
+- [second-reading](provide_measuring_solutions/measuring/metric_refinement/measurement-quality/second_reading/SPECS.md#second-reading) (Compare second readings)
+- [weighing-metric-parts](measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weigh metric parts)
 - [provide-measuring-solutions](provide_measuring_solutions/SPECS.md#provide-measuring-solutions) (Provide measuring solutions)
 
 **Parent ideal ids:**
@@ -367,16 +367,16 @@
 - [prob-metric-measures-a-stand-in](#prob-metric-measures-a-stand-in) (Metric measures a stand-in)
 
 **Solution ids:**
-- [measurement-harness](measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [discriminating-cases](measurement_harness/discriminating_cases/SPECS.md#discriminating-cases) (Known-worse implementations)
-- [metric-refinement](provide_measuring_solutions/measuring/metric_refinement/SPECS.md#metric-refinement) (Metric refinement)
-- [scripted-check](measurement_harness/scripted_check/SPECS.md#scripted-check) (Scripted check)
-- [labelled-answer-check](measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
-- [reference-set-check](measurement_harness/reference_set_check/SPECS.md#reference-set-check) (Reference-set check)
-- [resource-metering](measurement_harness/resource_metering/SPECS.md#resource-metering) (Resource metering)
-- [pairwise-preference](measurement_harness/pairwise_preference/SPECS.md#pairwise-preference) (Pairwise preference)
-- [real-use-replay](measurement_harness/real_use_replay/SPECS.md#real-use-replay) (Real-use replay)
-- [weighing-metric-parts](measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weighing)
+- [measurement-harness](measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [discriminating-cases](measurement_harness/discriminating_cases/SPECS.md#discriminating-cases) (Test metrics with known-worse implementations)
+- [metric-refinement](provide_measuring_solutions/measuring/metric_refinement/SPECS.md#metric-refinement) (Refine metrics toward owner value)
+- [scripted-check](measurement_harness/scripted_check/SPECS.md#scripted-check) (Check promises with scripts)
+- [labelled-answer-check](measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Check answers against labels)
+- [reference-set-check](measurement_harness/reference_set_check/SPECS.md#reference-set-check) (Check returned sets against references)
+- [resource-metering](measurement_harness/resource_metering/SPECS.md#resource-metering) (Meter case resources)
+- [pairwise-preference](measurement_harness/pairwise_preference/SPECS.md#pairwise-preference) (Prefer outputs pairwise)
+- [real-use-replay](measurement_harness/real_use_replay/SPECS.md#real-use-replay) (Replay real use)
+- [weighing-metric-parts](measurement_harness/weighing/SPECS.md#weighing-metric-parts) (Weigh metric parts)
 - [provide-measuring-solutions](provide_measuring_solutions/SPECS.md#provide-measuring-solutions) (Provide measuring solutions)
 
 **Parent ideal ids:**

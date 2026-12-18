@@ -8,21 +8,21 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Intent registry<br/>(intent-registry)"]
-    s1["Solution adoption<br/>(library-adoption)"]
-    s2["Purpose map<br/>(ownership-map)"]
-    s3["Structure weighing<br/>(structure-budget)"]
-    s4["Structure check<br/>(structure-check)"]
-    s5["Division quality<br/>(structure-quality)"]
-    s6["Fact derivation<br/>(specify-from-code)"]
-    s7["Template following<br/>(template-sync)"]
-    s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s1
-    s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s2
-    s0 -->|"One connected network of the intent's specifications, read the same way by people and tools"| s4
-    s2 -->|"For each part, its group and the solutions it serves; for each solution, the parts that exist for it"| s4
-    s4 -->|"Each departure from a rule, with the rule, where it is and what would resolve it"| s3
-    s5 -->|"One number from 0 to 1, the score of each quality, the qualities flagged and the worst places of each"| s4
-    s6 -->|"The facts stated by what is built and not yet specified, and the specifications written from them"| s0
-    s7 -->|"The list of fields for each type of specification, and a report where that list no longer matches the author's templates"| s0
-    s7 -->|"The list of fields for each type of specification, and a report where that list no longer matches the author's templates"| s4
+    s0["Hold intent specifications<br/>(intent-registry)"]
+    s1["Adopt solutions defined elsewhere<br/>(library-adoption)"]
+    s2["Map parts to purposes<br/>(ownership-map)"]
+    s3["Weigh structure against its cost<br/>(structure-budget)"]
+    s4["Check the structure rules<br/>(structure-check)"]
+    s5["Assess how a structure divides work<br/>(structure-quality)"]
+    s6["Derive facts from what is built<br/>(specify-from-code)"]
+    s7["Follow the specification template<br/>(template-sync)"]
+    s0 -->|"specification_network"| s1
+    s0 -->|"specification_network"| s2
+    s0 -->|"specification_network"| s4
+    s2 -->|"part_ownership, solution_parts"| s4
+    s4 -->|"departures"| s3
+    s5 -->|"quality_number, quality_scores, flagged_qualities, worst_places"| s4
+    s6 -->|"unspecified_facts, written_specifications"| s0
+    s7 -->|"field_lists, mismatch_report"| s0
+    s7 -->|"field_lists, mismatch_report"| s4
 ```

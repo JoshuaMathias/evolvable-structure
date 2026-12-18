@@ -25,7 +25,7 @@
 **Workarounds:** Copying by hand when it is remembered, sharing the place where the author works as it is, maintaining a separate public version, and asking the author for the latest.
 
 **Solution ids:**
-- [skill-distribution](#skill-distribution) (Guidance distribution)
+- [skill-distribution](#skill-distribution) (Distribute guidance)
 
 **Ideal ids:**
 - [ideal-installable-skill](#ideal-installable-skill) (Faithful guidance)
@@ -53,7 +53,7 @@
 - [prob-skill-cannot-be-reached-safely](#prob-skill-cannot-be-reached-safely) (Guidance unsafe to share)
 
 **Solution ids:**
-- [skill-distribution](#skill-distribution) (Guidance distribution)
+- [skill-distribution](#skill-distribution) (Distribute guidance)
 
 **Parent ideal ids:**
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
@@ -62,11 +62,11 @@
 
 ### skill-distribution
 
-<!-- esoi-base: name=d3f55922 approach=d38f6574 purpose=b3af8ac7 description=d37a0800 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=b84619e5 inputs=9a955cec outputs=ca6172df effects=5036784d usage_notes=bec97e74 application_question=d573b082 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 -->
+<!-- esoi-base: name=f48e8166 approach=d38f6574 purpose=b3af8ac7 description=d37a0800 out_of_scope=40d99e63 measures_of_success=5aa60cef milestones=3240a5a0 knowledge=29e9f93f parameters=9c1b1ff3 inputs=678a1269 outputs=1ec8fa4f effects=af0cbc50 usage_notes=bec97e74 application_question=d573b082 problem_ids=c6cfb0e8 ideal_ids=1ec47c26 metric_ids=5a3d4d4c interface_name=a7ec5b7c implementations=2143a6e7 selected=e6254072 authoritative_metric_id=5a3d4d4c ideal_ids_limitations=5b01a54b milestones_sentence=089e07d8 -->
 
-> Chosen now: [Generated public copy](#skill-distributiongenerated-public-copy) (it is the one selected and the metric determines it best, 26 of 26 cases).
+> Chosen now: [Generated Public Copy](#skill-distributiongenerated-public-copy) (it is the one selected and the metric determines it best, 26 of 26 cases).
 
-**Name:** Guidance distribution
+**Name:** Distribute guidance
 
 **Approach:** Derive every shared copy from the author's one source, verify that each copy equals what the source produces now and holds nothing private, and offer it in a form that needs nothing else to receive.
 
@@ -89,13 +89,13 @@
 - What is published can't reliably be taken back, so private content is caught before publication and not after. *(assumption; Chosen for this solution; it is why verification precedes every publication)* <!-- k-skill-distribution-2 -->
 - An AI treats every file of its guidance as instruction, so a private fragment in a shared copy is acted on and not merely seen. *(assumption; Chosen for this solution, from how AI reads the guidance it is given)* <!-- k-skill-distribution-3 -->
 
-**Parameters:** The source, which of its files are meant for others, and what in them is private.
+**Parameters:** source (The source), shared_files (Which of its files are meant for others), private_content (What in them is private)
 
-**Inputs:** An author's guidance, where the author maintains it
+**Inputs:** author_guidance (An author's guidance), maintenance_location (Where the author maintains it)
 
-**Outputs:** Shared copies equal to what the source produces, and an installed copy for whoever receives one
+**Outputs:** shared_copies (Shared copies equal to what the source produces), installed_copy (An installed copy for whoever receives one)
 
-**Effects:** Writes the shared copies; fails its check on a copy that is stale, differs from another copy, or holds something private; an installation writes the guidance where the person or project receiving it keeps theirs.
+**Effects:** writes_shared_copies (Writes the shared copies), fails_check (Fails its check on a copy that is stale, differs from another copy, or holds something private), installation_writes (An installation writes the guidance where the person or project receiving it keeps theirs)
 
 **Usage notes:** Generate the shared copies again whenever the source changes, and verify them before every publication. The full verification runs only where the source and the private terms can be read.
 
@@ -109,17 +109,17 @@
   - **Limitations:** Copies already in someone's hands are outside the measurement, which verifies a copy at the moment it is shared.
 
 **Metric ids:**
-- [metric-skill-copy-agreement](#metric-for-guidance-distribution)
+- [metric-skill-copy-agreement](#metric-for-distribute-guidance)
 
 **Interface name:** SkillDistributing
 
 **Implementations:**
-- [generated-public-copy](#skill-distributiongenerated-public-copy) (Generated public copy)
-- [hand-copied-folder](#skill-distributionhand-copied-folder) (Copy made by hand)
+- [generated-public-copy](#skill-distributiongenerated-public-copy) (Generated Public Copy)
+- [hand-copied-folder](#skill-distributionhand-copied-folder) (Copy Made by Hand)
 
-**Selected:** [generated-public-copy](#skill-distributiongenerated-public-copy) (Generated public copy)
+**Selected:** [generated-public-copy](#skill-distributiongenerated-public-copy) (Generated Public Copy)
 
-**Authoritative metric id:** [metric-skill-copy-agreement](#metric-for-guidance-distribution)
+**Authoritative metric id:** [metric-skill-copy-agreement](#metric-for-distribute-guidance)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -129,9 +129,9 @@
 
 ### skill-distribution:generated-public-copy
 
-<!-- esoi-base: name=ec58db50 description=5e7ab036 advantages=e838952f disadvantages=7c54c022 artifacts=295f59ea solution_id=d1dcadf0 -->
+<!-- esoi-base: name=01155a30 description=5e7ab036 advantages=e838952f disadvantages=7c54c022 artifacts=295f59ea solution_id=d1dcadf0 -->
 
-**Name:** Generated public copy
+**Name:** Generated Public Copy
 
 **Description:** The author lists which files of the source are meant for others and marks any private passage within them. The shared copies are generated from that list, and a verification compares each copy with what the source would generate now and searches it for private terms, paths and addresses before anything is published. The copy is packaged so that receiving it takes one step.
 
@@ -146,7 +146,7 @@
 - $ esoi skill install | gives the guidance to a person or a project in one step
 - $ esoi run sync_the_skill --impl live_skill | measures this implementation on its solution's metric
 
-**Solution id:** [skill-distribution](#skill-distribution) (Guidance distribution)
+**Solution id:** [skill-distribution](#skill-distribution) (Distribute guidance)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids, Baseline.
 
@@ -154,9 +154,9 @@
 
 ### skill-distribution:hand-copied-folder
 
-<!-- esoi-base: name=b4044660 description=f7ee118e advantages=ebc56efc disadvantages=99eae028 solution_id=d1dcadf0 baseline=d824a183 -->
+<!-- esoi-base: name=b100ae2a description=f7ee118e advantages=ebc56efc disadvantages=99eae028 solution_id=d1dcadf0 baseline=d824a183 -->
 
-**Name:** Copy made by hand
+**Name:** Copy Made by Hand
 
 **Description:** The author copies what is meant for others into a public place, leaves out what is private while copying, so the copy itself is never edited afterwards, and rereads the copy against the source before sharing it, each time the guidance changes.
 
@@ -164,7 +164,7 @@
 
 **Disadvantages:** The copy falls behind at the author's next edit, and whether it is current and free of private content rests on the author's attention each time.
 
-**Solution id:** [skill-distribution](#skill-distribution) (Guidance distribution)
+**Solution id:** [skill-distribution](#skill-distribution) (Distribute guidance)
 
 **Baseline:** 2026-12-14: a workaround kept to measure against, not an implementation of the solution's approach (never selectable or promotable).
 
@@ -172,7 +172,7 @@
 
 ## Metrics
 
-### Metric for Guidance distribution
+### Metric for Distribute guidance
 
 <!-- esoi-base: purpose=cefa8f54 cascading_conditionals=ea2a24f4 expiration=b85d8404 solution_ids=d1dcadf0 measuring_solution_ids=554efb0d parameters=368bfa52 command=6e8856f8 parent_metric_ids=51b8749b run_policy_ids=a8083038 cascading_conditionals_instruction=17bb0e7d cascading_conditionals_pass=f076262a cascading_conditionals_when=e6e38bc8 -->
 
@@ -184,7 +184,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of cases in which the verification answers correctly: a sound copy passes, and a copy that is stale, differs from another copy, or holds planted private content is caught, and a fresh installation equals the published copy.
 
@@ -204,24 +204,24 @@
 **Expiration:** Results expire when the way copies are generated or verified changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [skill-distribution](#skill-distribution) (Guidance distribution)
+- [skill-distribution](#skill-distribution) (Distribute guidance)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: copies of an author's guidance: sound, stale, differing from another copy, holding planted private content, and a fresh installation beside the published copy. Pass rule: a case passes when verification answers correctly: a sound copy passes, a copy that is stale, differs or holds private content is caught, and a fresh installation equals the published copy. Ensures: Ensures a copy of an author's guidance is shared only when it holds what the author says now, whole, with nothing private in it. Limits: It sees only the kinds of difference and of private content its cases plant, so private content of a kind the author did not name is not seen. A copy already in someone's hands that has since fallen behind is not seen.
 
 **Command:** esoi run sync_the_skill --impl live_skill
 
 **Parent metric ids:**
-- [metric-docs-and-templates](../../standards/the_standard/SPECS.md#metric-for-framework-guidance)
+- [metric-docs-and-templates](../../standards/the_standard/SPECS.md#metric-for-convey-framework-guidance)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

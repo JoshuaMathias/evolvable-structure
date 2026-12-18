@@ -4,7 +4,7 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Understanding](
 
 | Implementation | Handle | Code | Selected |
 |---|---|---|---|
-| Principles on request | `esoi-for-ai:skill-on-request` | [`skill_on_request.py`](skill_on_request.py) |  |
+| Principles on Request | `esoi-for-ai:skill-on-request` | [`skill_on_request.py`](skill_on_request.py) |  |
 
 ## Where to go next
 

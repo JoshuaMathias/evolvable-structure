@@ -25,7 +25,7 @@
 **Workarounds:** Copying the templates by hand, a list of fields kept by hand in each tool that needs one, and announcing each change.
 
 **Solution ids:**
-- [template-sync](#template-sync) (Template following)
+- [template-sync](#template-sync) (Follow the specification template)
 
 **Ideal ids:**
 - [ideal-living-template](#ideal-living-template) (Living template)
@@ -54,7 +54,7 @@
 **Workarounds:** Finding and replacing in each intent, a conversion written once for each change, and leaving old specifications as they are.
 
 **Solution ids:**
-- [template-sync](#template-sync) (Template following)
+- [template-sync](#template-sync) (Follow the specification template)
 
 **Ideal ids:**
 - [ideal-living-template](#ideal-living-template) (Living template)
@@ -83,7 +83,7 @@
 - [prob-specs-lag-template-renames](#prob-specs-lag-template-renames) (Specifications stranded by a changed template)
 
 **Solution ids:**
-- [template-sync](#template-sync) (Template following)
+- [template-sync](#template-sync) (Follow the specification template)
 
 **Parent ideal ids:**
 - [ideal-lasting-progress](../../../SPECS.md#ideal-lasting-progress) (Lasting progress)
@@ -92,11 +92,11 @@
 
 ### template-sync
 
-<!-- esoi-base: name=f95b3e7a approach=141d8767 purpose=88b0691a description=d223f165 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=bc6406b0 knowledge=35cc7c71 tags=7f0bd032 parameters=41aad042 inputs=11a73950 outputs=311b94c5 effects=a94731df usage_notes=fe93db4d application_question=4c3ab741 problem_ids=4a24bb52 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 milestones_sentence=a5d89969 -->
+<!-- esoi-base: name=ca2e1da1 approach=141d8767 purpose=88b0691a description=d223f165 out_of_scope=b49702eb measures_of_success=a0c31c05 milestones=bc6406b0 knowledge=35cc7c71 tags=7f0bd032 parameters=d02833fa inputs=0bc0b1af outputs=7864ab9d effects=46ddb2fc usage_notes=fe93db4d application_question=4c3ab741 problem_ids=4a24bb52 ideal_ids=04ee9e23 metric_ids=287cc078 interface_name=2780d2ff implementations=6d1f6316 selected=6d1f6316 authoritative_metric_id=287cc078 milestones_sentence=a5d89969 -->
 
-> Chosen now: [Template parser](#template-synctemplate-parser) (it is the one selected and it leads the metric, 17 of 17 cases).
+> Chosen now: [Template Parser](#template-synctemplate-parser) (it is the one selected and it leads the metric, 17 of 17 cases).
 
-**Name:** Template following
+**Name:** Follow the specification template
 
 **Approach:** Take the fields of every specification from the author's templates themselves, name what each refinement leaves unanswered, and carry existing specifications to the refined templates with their words intact.
 
@@ -128,13 +128,13 @@
 
 **Tags:** [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
-**Parameters:** Where the author's templates are found.
+**Parameters:** template_location (Where the author's templates are found)
 
-**Inputs:** The author's specification templates.
+**Inputs:** templates (The author's specification templates)
 
-**Outputs:** The list of fields for each type of specification, and a report where that list no longer matches the author's templates.
+**Outputs:** field_lists (The list of fields for each type of specification), mismatch_report (A report where that list no longer matches the author's templates)
 
-**Effects:** Specifications written to an earlier form of the templates are carried to the current form, with every word kept.
+**Effects:** carries_specifications (Specifications written to an earlier form of the templates are carried to the current form, with every word kept)
 
 **Usage notes:** Follow the author's templates after each refinement, before specifications are written or verified against them.
 
@@ -148,16 +148,16 @@
 - [ideal-living-template](#ideal-living-template) (Living template)
 
 **Metric ids:**
-- [metric-template-agreement](#metric-for-template-following)
+- [metric-template-agreement](#metric-for-follow-the-specification-template)
 
 **Interface name:** TemplateSyncing
 
 **Implementations:**
-- [template-parser](#template-synctemplate-parser) (Template parser)
+- [template-parser](#template-synctemplate-parser) (Template Parser)
 
-**Selected:** [template-parser](#template-synctemplate-parser) (Template parser)
+**Selected:** [template-parser](#template-synctemplate-parser) (Template Parser)
 
-**Authoritative metric id:** [metric-template-agreement](#metric-for-template-following)
+**Authoritative metric id:** [metric-template-agreement](#metric-for-follow-the-specification-template)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -167,9 +167,9 @@
 
 ### template-sync:template-parser
 
-<!-- esoi-base: name=ae2b902f description=05ad3ef8 advantages=183d3230 disadvantages=c176ee77 artifacts=18aa4766 solution_id=289155a5 -->
+<!-- esoi-base: name=15546bf3 description=05ad3ef8 advantages=183d3230 disadvantages=c176ee77 artifacts=18aa4766 solution_id=289155a5 -->
 
-**Name:** Template parser
+**Name:** Template Parser
 
 **Description:** The templates' author writes them once, as prose for people, and a parser reads the types and fields of specification directly from that text. The list it reads is kept with the library, so every tool takes its fields from it, and a list that no longer matches the author's text is reported as stale. A refinement that renames or adds a field is stated once as data, and one command carries every existing specification across with each word kept, new fields empty, and nothing changed when it runs again.
 
@@ -185,13 +185,13 @@
 - [docs/reference/templates/](../../../../../../docs/reference/templates) | the templates as read from the author's text
 - $ esoi run sync_the_template --impl live_parser | measures this implementation on its solution's metric
 
-**Solution id:** [template-sync](#template-sync) (Template following)
+**Solution id:** [template-sync](#template-sync) (Follow the specification template)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Template following
+### Metric for Follow the specification template
 
 <!-- esoi-base: purpose=4ee262a5 cascading_conditionals=ded6c160 expiration=f0261d15 solution_ids=289155a5 measuring_solution_ids=554efb0d parameters=f689bfb8 command=39f3e0d9 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=826077fc cascading_conditionals_pass=b4dd3374 cascading_conditionals_when=275b2a3a -->
 
@@ -203,7 +203,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of refinements to the templates after which the fields in use equal the author's and every existing word is kept, over all refinements evaluated.
 
@@ -231,14 +231,14 @@
 **Expiration:** Results expire when the shape in which the author writes the templates changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [template-sync](#template-sync) (Template following)
+- [template-sync](#template-sync) (Follow the specification template)
 
 **Measuring solution ids:**
-- [measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: refinements to the specification templates, each applied to specifications that hold written words. Pass rule: a refinement passes when the fields in use equal the author's afterwards and every existing word is kept. Ensures: Ensures every specification follows the specification templates as their author has them now, and that nothing already written is lost when they change. Limits: The refinements evaluated first are those foreseen, so a change of a kind no one imagined is not seen until it happens. The cases tier reads sample templates only, so words kept in existing specifications are observed in constructed specifications from the cases tier on, and in real ones first at the one-refinement tier. It sees that a field follows the templates, not that what is written in it answers the field's prompt.
 
@@ -248,7 +248,7 @@
 - [metric-evolvability](../../../SPECS.md#metric-for-ensure-structure)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

@@ -25,7 +25,7 @@
 **Workarounds:** A note written by hand beside each part, a separate document of reasons, and links kept current from memory.
 
 **Solution ids:**
-- [intent-registry](#intent-registry) (Intent registry)
+- [intent-registry](#intent-registry) (Hold intent specifications)
 
 **Ideal ids:**
 - [ideal-navigable-specs](#ideal-navigable-specs) (Navigable specification)
@@ -54,7 +54,7 @@
 **Workarounds:** Remembering who wrote what, telling each delegate which specifications to leave alone, and reviewing every change.
 
 **Solution ids:**
-- [intent-registry](#intent-registry) (Intent registry)
+- [intent-registry](#intent-registry) (Hold intent specifications)
 
 **Ideal ids:**
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
@@ -82,7 +82,7 @@
 - [prob-spec-far-from-code](#prob-spec-far-from-code) (Reason and result apart)
 
 **Solution ids:**
-- [intent-registry](#intent-registry) (Intent registry)
+- [intent-registry](#intent-registry) (Hold intent specifications)
 
 **Parent ideal ids:**
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
@@ -91,11 +91,11 @@
 
 ### intent-registry
 
-<!-- esoi-base: name=a427f43c approach=ef1b680e purpose=0a35a751 description=a6b7cb01 out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=ac83d4e0 inputs=ea06dab6 outputs=aa62ecf2 effects=a7de967b usage_notes=c00d6536 application_question=2e180c6b problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc -->
+<!-- esoi-base: name=a4ec719f approach=ef1b680e purpose=0a35a751 description=a6b7cb01 out_of_scope=d465f61e measures_of_success=09d9ed0a milestones=02d2f765 knowledge=e39650d1 tags=2cb0e73a parameters=8b3ff609 inputs=d67dea8a outputs=3f950f0c effects=287afa53 usage_notes=c00d6536 application_question=2e180c6b problem_ids=3e2c385b ideal_ids=a7085812 metric_ids=afbdf2e0 interface_name=e4b76294 implementations=4bebbea3 selected=5c2cfa6e authoritative_metric_id=6d4135ee ideal_ids_limitations=10647df9 metric_ids_limitations=2b5d54de milestones_sentence=0582a4fc -->
 
-> Chosen now: [Specifications beside what is built](#intent-registrybeside_code) (it is the one selected and it leads the metric, 23 of 50 cases).
+> Chosen now: [Specifications beside What Is Built](#intent-registrybeside_code) (it is the one selected and it leads the metric, 23 of 50 cases).
 
-**Name:** Intent registry
+**Name:** Hold intent specifications
 
 **Approach:** Keep each specification once in a consistent form, connected in both directions to those it relates to and marked with who chose its words, so that what is stable, what is changeable and what comes next are read from one network.
 
@@ -129,13 +129,13 @@
 
 **Tags:** [{"tag": "root-structure", "risk_ids": ["prob-dependents-unaware-of-change"]}, {"tag": "human-interaction", "risk_ids": ["prob-solution-misused"]}]
 
-**Parameters:** Where the intent keeps its specifications.
+**Parameters:** specification_location (Where the intent keeps its specifications)
 
-**Inputs:** An intent, and its specifications of every type.
+**Inputs:** intent (An intent), specifications (Its specifications of every type)
 
-**Outputs:** One connected network of the intent's specifications, read the same way by people and tools.
+**Outputs:** specification_network (One connected network of the intent's specifications, read the same way by people and tools)
 
-**Effects:** Holds an intent's specifications as one network; a change alters only the field addressed and keeps who made it.
+**Effects:** holds_network (Holds an intent's specifications as one network), field_level_change (A change alters only the field addressed and keeps who made it)
 
 **Usage notes:** Keep each specification beside what it specifies, and change it through the registry so its connections stay whole.
 
@@ -153,20 +153,20 @@
 - [ideal-navigable-specs](#ideal-navigable-specs) (Navigable specification)
 
 **Metric ids:**
-- [metric-navigable-records](#metric-for-intent-registry-navigable-records)
-- [metric-spec-completeness](#metric-for-intent-registry-spec-completeness)
+- [metric-navigable-records](#metric-for-hold-intent-specifications-navigable-records)
+- [metric-spec-completeness](#metric-for-hold-intent-specifications-spec-completeness)
   - **Limitations:** It measures whether the network is whole in its fields and connections, not whether a specification is reached or whose words it holds.
 
 **Interface name:** IntentRegistering
 
 **Implementations:**
-- [esoi_folder](#intent-registryesoi_folder) (Specifications in one central folder)
-- [beside_code](#intent-registrybeside_code) (Specifications beside what is built)
-- [sheet-as-source](#intent-registrysheet-as-source) (Shared sheet as source)
+- [esoi_folder](#intent-registryesoi_folder) (Specifications in One Central Folder)
+- [beside_code](#intent-registrybeside_code) (Specifications beside What Is Built)
+- [sheet-as-source](#intent-registrysheet-as-source) (Shared Sheet as Source)
 
-**Selected:** [beside_code](#intent-registrybeside_code) (Specifications beside what is built)
+**Selected:** [beside_code](#intent-registrybeside_code) (Specifications beside What Is Built)
 
-**Authoritative metric id:** [metric-navigable-records](#metric-for-intent-registry-navigable-records)
+**Authoritative metric id:** [metric-navigable-records](#metric-for-hold-intent-specifications-navigable-records)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -176,9 +176,9 @@
 
 ### intent-registry:esoi_folder
 
-<!-- esoi-base: name=4b34020f description=09c58f67 advantages=5ca516e1 disadvantages=31d12276 artifacts=db2b998c solution_id=841740c4 uses_solution_ids=289155a5 -->
+<!-- esoi-base: name=b30a98bd description=09c58f67 advantages=5ca516e1 disadvantages=31d12276 artifacts=db2b998c solution_id=841740c4 uses_solution_ids=289155a5 -->
 
-**Name:** Specifications in one central folder
+**Name:** Specifications in One Central Folder
 
 **Description:** Every specification of an intent is kept in one folder set apart for the purpose, one table for each type of specification, with a sub-intent as a folder of its own inside it. What is built lives elsewhere and is referred to by its path.
 
@@ -189,18 +189,18 @@
 **Artifacts:**
 - [implementations/python/esoi/structure/intent_registry/interface.py::CsvSpecs](interface.py) | the entry that reads specifications kept in the central folder
 
-**Solution id:** [intent-registry](#intent-registry) (Intent registry)
+**Solution id:** [intent-registry](#intent-registry) (Hold intent specifications)
 
 **Uses solution ids:**
-- [template-sync](template_sync/SPECS.md#template-sync) (Template following)
+- [template-sync](template_sync/SPECS.md#template-sync) (Follow the specification template)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### intent-registry:beside_code
 
-<!-- esoi-base: name=d69481dd description=0913ee0d advantages=78254483 disadvantages=13b140d2 artifacts=ced6cbe9 solution_id=841740c4 uses_solution_ids=3de3f0b5 -->
+<!-- esoi-base: name=97ac788c description=0913ee0d advantages=78254483 disadvantages=13b140d2 artifacts=ced6cbe9 solution_id=841740c4 uses_solution_ids=3de3f0b5 -->
 
-**Name:** Specifications beside what is built
+**Name:** Specifications beside What Is Built
 
 **Description:** Each solution's specifications are kept once, in the folder that holds what is built from them; where a solution's implementations are spread over several folders, in the nearest folder that contains them all. The intent names which folders may hold specifications, and all of them are read as one network. A sub-intent is a folder that carries its own intent beside what it builds, so folders within folders show the hierarchy of intents as the work itself is organized. Each such folder gets a generated page that says what it is for.
 
@@ -214,19 +214,19 @@
 - The reference page specs-beside-code | the standard for this arrangement
 - The how-to page keep-specs-beside-the-code | how to adopt it
 
-**Solution id:** [intent-registry](#intent-registry) (Intent registry)
+**Solution id:** [intent-registry](#intent-registry) (Hold intent specifications)
 
 **Uses solution ids:**
-- [template-sync](template_sync/SPECS.md#template-sync) (Template following)
-- [specify-from-code](specify_from_code/SPECS.md#specify-from-code) (Fact derivation)
+- [template-sync](template_sync/SPECS.md#template-sync) (Follow the specification template)
+- [specify-from-code](specify_from_code/SPECS.md#specify-from-code) (Derive facts from what is built)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### intent-registry:sheet-as-source
 
-<!-- esoi-base: name=fd4e4be4 description=7191c993 advantages=a4edea08 disadvantages=d2353b48 solution_id=841740c4 uses_solution_ids=c1105401 -->
+<!-- esoi-base: name=ea3e2627 description=7191c993 advantages=a4edea08 disadvantages=d2353b48 solution_id=841740c4 uses_solution_ids=c1105401 -->
 
-**Name:** Shared sheet as source
+**Name:** Shared Sheet as Source
 
 **Description:** The specifications are written and kept where people already write together, such as a shared spreadsheet, and the intent reads them from there. Nothing is specified beside what is built: a part leads to its specification only through a link to the shared place.
 
@@ -234,16 +234,16 @@
 
 **Disadvantages:** The source lives apart from what is built, so the two are not changed in the same act and their histories are separate. Reading the intent depends on access to the remote place, which an openly shared project cannot require of everyone.
 
-**Solution id:** [intent-registry](#intent-registry) (Intent registry)
+**Solution id:** [intent-registry](#intent-registry) (Hold intent specifications)
 
 **Uses solution ids:**
-- [remote-copy-sync](../../understanding/remote_copy_sync/SPECS.md#remote-copy-sync) (Remote copy sync)
+- [remote-copy-sync](../../understanding/remote_copy_sync/SPECS.md#remote-copy-sync) (Sync remote copies)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ## Metrics
 
-### Metric for Intent registry (spec-completeness)
+### Metric for Hold intent specifications (spec-completeness)
 
 <!-- esoi-base: purpose=a609fdf8 cascading_conditionals=44430ddd expiration=09776922 solution_ids=841740c4 measuring_solution_ids=554efb0d parameters=c39153d7 command=fd09896f parent_metric_ids=6d4135ee run_policy_ids=a8083038 cascading_conditionals_instruction=3978598f cascading_conditionals_pass=35c7e7ba cascading_conditionals_when=9e9e930a -->
 
@@ -255,7 +255,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of sample networks, each whole or with one known gap, in which exactly the gap present is reported.
 
@@ -272,30 +272,30 @@
 **Expiration:** Results expire when the specification templates change what a whole network requires; a tier's result otherwise stands.
 
 **Solution ids:**
-- [intent-registry](#intent-registry) (Intent registry)
+- [intent-registry](#intent-registry) (Hold intent specifications)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: sample networks of an intent's specifications, each whole or holding exactly one known gap. Pass rule: a network passes when exactly the gap present is reported, and a whole network is reported as whole. Ensures: Ensures a gap in the network an intent registry holds is reported, and a whole network is reported as whole. Limits: It sees that a field is answered and a connection held, not that either is right. A connection that should exist and was never made is not seen. The sample networks hold only the gaps foreseen.
 
 **Command:** esoi run record_intent --impl live_checker
 
 **Parent metric ids:**
-- [metric-navigable-records](#metric-for-intent-registry-navigable-records)
+- [metric-navigable-records](#metric-for-hold-intent-specifications-navigable-records)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations.
 
-### Metric for Intent registry (navigable-records)
+### Metric for Hold intent specifications (navigable-records)
 
 <!-- esoi-base: purpose=9ab19384 cascading_conditionals=9eb4db12 expiration=e590c795 solution_ids=841740c4 measuring_solution_ids=554efb0d parameters=62d19ab9 command=541f4496 parent_metric_ids=3845908f run_policy_ids=a8083038 cascading_conditionals_instruction=5108bc10 cascading_conditionals_pass=c91f3911 cascading_conditionals_when=d77da898 -->
 
@@ -307,7 +307,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of an intent's solutions whose specification is found within the steps allowed, from what is built and from the intent's entry, and is kept in one place only, over all intents evaluated.
 
@@ -335,14 +335,14 @@
 **Expiration:** Results expire when where specifications are kept, or how they connect to what is built, changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [intent-registry](#intent-registry) (Intent registry)
+- [intent-registry](#intent-registry) (Hold intent specifications)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: an intent's solutions with the two places a person starts from, what is built and the intent's entry, and the number of steps allowed. Pass rule: a solution passes when its specification is found within the steps allowed from both starts and is kept in one place only; arrangements compete on the share passed. Ensures: Ensures anyone working on a part of an intent reaches the specification of that part, and from any specification reaches what fulfills it. Limits: At the offline tier it reads only what an arrangement shows, so whether a person finds a specification sooner, and whether they can tell whose words it holds, are seen only in the tiers where readers look. A specification can be reached and still be wrong.
 
@@ -352,7 +352,7 @@
 - [metric-evolvability](../../SPECS.md#metric-for-ensure-structure)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

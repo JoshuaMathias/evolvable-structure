@@ -2,17 +2,17 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [Measurement quality](../SPECS.md#measurement-quality)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Measurement Quality](../SPECS.md#measurement-quality)
 
 ## Solutions
 
 ### measurement-philosophy
 
-<!-- esoi-base: name=2d892954 approach=8429cc4d purpose=146055f5 description=243f80ac out_of_scope=d85eda5a measures_of_success=fba44a05 milestones=0904551b limitations=93ac9e11 knowledge=d249cf1a parameters=88007fe7 inputs=d98f2858 outputs=3c1c0ec7 effects=035caf5a usage_notes=641da216 application_question=0f03fcde problem_ids=8ee73612 ideal_ids=55edc935 metric_ids=c234f9d6 interface_name=2d892954 implementations=6e4d118a selected=5b8874f5 authoritative_metric_id=c234f9d6 milestones_sentence=3efa02f7 -->
+<!-- esoi-base: name=06ade322 approach=8429cc4d purpose=146055f5 description=243f80ac out_of_scope=d85eda5a measures_of_success=fba44a05 milestones=0904551b limitations=93ac9e11 knowledge=d249cf1a parameters=4c3b368a inputs=315e9ace outputs=72c5de1d effects=92d46394 usage_notes=641da216 application_question=0f03fcde problem_ids=8ee73612 ideal_ids=55edc935 metric_ids=c234f9d6 interface_name=2d892954 implementations=6e4d118a selected=5b8874f5 authoritative_metric_id=c234f9d6 milestones_sentence=3efa02f7 -->
 
-> Chosen now: [Ideals-derived priorities with certainty by stage](#measurement-philosophyideals-derived-priorities) (it is the one selected).
+> Chosen now: [Ideals-Derived Priorities with Certainty by Stage](#measurement-philosophyideals-derived-priorities) (it is the one selected).
 
-**Name:** Measurement philosophy
+**Name:** Set measure priorities from ideals
 
 **Approach:** Count each measure as much as the ideals it serves, and raise the certainty each stage requires with the stage's cost, up to a last stage set by the cost of a wrong result.
 
@@ -55,20 +55,13 @@
 - Equal weighting heuristics (tallying, which weighs all cues equally, and 1/N, which allocates resources equally across alternatives) can match or beat more complex methods, and out of sample the naive 1/N portfolio is hard to beat by optimised allocations. *(evidence; Gigerenzer and Gaissmaier, Heuristic decision making, Annual Review of Psychology 62, 2011, pp. 451-482; DeMiguel, Garlappi and Uppal, Optimal versus naive diversification, Review of Financial Studies 22(5), 2009, pp. 1915-1953)* [perspective: heuristics research and portfolio theory] [context: uncertain environments with limited data] <!-- k-measurement-philosophy-8 -->
 - Indifference gives different answers under different partitions of the options (Bertrand's paradox), so the scope of an intent must state and justify its options and their grouping, for example whether precision stands against efficiency and clarity as two groups, and name or remove overlap between options (double counting); this is why equal shares depend on the scope. *(theory; Bertrand, Calcul des probabilites, 1889)* [perspective: probability theory] [context: assigning equal shares over a chosen partition] <!-- k-measurement-philosophy-9 -->
 
-**Parameters:**
-- Override: Priorities the owner states, which replace the decided ones. Optional.
-- Meanings: What each measure and each group of measures represents, stated by the scope of the intent. A group with no stated meaning is invalid, and this solution rejects it.
+**Parameters:** override (Priorities the owner states, which replace the decided ones. Optional), meanings (What each measure and each group of measures represents, stated by the scope of the intent. A group with no stated meaning is invalid, and this solution rejects it)
 
-**Inputs:**
-- Solution: Its ideals, its purpose and its Measures of success text.
-- Decision: What is being decided, such as the weights of a metric's parts or the pass bar of a stage.
-- Evidence standard: What Epistemology decided for this decision: the data bound, comparison, confidence, perspectives and context required. This solution takes it as given and does not ask for it.
+**Inputs:** solution (Its ideals, its purpose and its Measures of success text), decision (What is being decided, such as the weights of a metric's parts or the pass bar of a stage), evidence_standard (What Epistemology decided for this decision: the data bound, comparison, confidence, perspectives and context required. This solution takes it as given and does not ask for it)
 
-**Outputs:**
-- Priorities: The solution's measures in order, each with how strongly it counts (equal shares unless the ideals justify more) and the reason, drawn from its ideals.
-- Required certainty: The certainty each stage of the cascade must reach to pass. It rises with each stage's cost, up to the evidence standard's level at the last stage.
+**Outputs:** priorities (The solution's measures in order, each with how strongly it counts (equal shares unless the ideals justify more) and the reason, drawn from its ideals), required_certainty (The certainty each stage of the cascade must reach to pass. It rises with each stage's cost, up to the evidence standard's level at the last stage)
 
-**Effects:** None: it returns the priorities and the certainty and writes nothing.
+**Effects:** returns_only (It returns the priorities and the certainty and writes nothing)
 
 **Usage notes:** Called by Weighing for each metric with more than one part, and by a metric's cascade for the certainty each stage requires, including a metric with one part. A person calls it directly only to give an Override.
 
@@ -83,18 +76,18 @@
 - [ideal-timely-affordable-evidence](../../../../../when_metrics_are_run/SPECS.md#ideal-timely-affordable-evidence) (Worthwhile measurement)
 
 **Metric ids:**
-- [metric-measurement-philosophy](#metric-for-measurement-philosophy)
+- [metric-measurement-philosophy](#metric-for-set-measure-priorities-from-ideals)
 
 **Interface name:** Measurement philosophy
 
 **Implementations:**
-- [ideals-derived-priorities](#measurement-philosophyideals-derived-priorities) (Ideals-derived priorities with certainty by stage)
-- [owner-ranked-measures](#measurement-philosophyowner-ranked-measures) (Owner-ranked measures)
-- [fitted-from-outcomes](#measurement-philosophyfitted-from-outcomes) (Fitted from outcomes)
+- [ideals-derived-priorities](#measurement-philosophyideals-derived-priorities) (Ideals-Derived Priorities with Certainty by Stage)
+- [owner-ranked-measures](#measurement-philosophyowner-ranked-measures) (Owner-Ranked Measures)
+- [fitted-from-outcomes](#measurement-philosophyfitted-from-outcomes) (Outcome-Fitted Priorities)
 
-**Selected:** [ideals-derived-priorities](#measurement-philosophyideals-derived-priorities) (Ideals-derived priorities with certainty by stage)
+**Selected:** [ideals-derived-priorities](#measurement-philosophyideals-derived-priorities) (Ideals-Derived Priorities with Certainty by Stage)
 
-**Authoritative metric id:** [metric-measurement-philosophy](#metric-for-measurement-philosophy)
+**Authoritative metric id:** [metric-measurement-philosophy](#metric-for-set-measure-priorities-from-ideals)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -104,9 +97,9 @@
 
 ### measurement-philosophy:ideals-derived-priorities
 
-<!-- esoi-base: name=3e540cf4 description=9846a0bc advantages=3ee9ad90 disadvantages=b3487625 solution_id=f7a8c37e uses_solution_ids=0d2d5972 -->
+<!-- esoi-base: name=0144bddc description=9846a0bc advantages=3ee9ad90 disadvantages=b3487625 solution_id=f7a8c37e uses_solution_ids=0d2d5972 -->
 
-**Name:** Ideals-derived priorities with certainty by stage
+**Name:** Ideals-Derived Priorities with Certainty by Stage
 
 **Description:** Each measure of success counts as strongly as the ideals it serves, in proportion to how much of each ideal it covers (read from the problem, ideal and solution links already specified), and a cost counts against the solution. Each stage of the cascade (an ordered check, cheapest first) requires more certainty than the one before, in step with its cost, and the last requires the certainty the evidence standard sets from the cost of a wrong result. When the ideals are too thin to rank the measures, the priorities are flat and the output says so.
 
@@ -114,18 +107,18 @@
 
 **Disadvantages:** It is only as good as the ideal links: a solution with few or unevenly written ideals gets flat or skewed priorities, and it cannot see a measure that serves an ideal nobody linked.
 
-**Solution id:** [measurement-philosophy](#measurement-philosophy) (Measurement philosophy)
+**Solution id:** [measurement-philosophy](#measurement-philosophy) (Set measure priorities from ideals)
 
 **Uses solution ids:**
-- [epistemology](../epistemology/SPECS.md#epistemology) (Epistemology)
+- [epistemology](../epistemology/SPECS.md#epistemology) (Settle what counts as evidence)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ### measurement-philosophy:owner-ranked-measures
 
-<!-- esoi-base: name=137bb12e description=5a341f20 advantages=674dd95b disadvantages=1cd707fe solution_id=f7a8c37e uses_solution_ids=0d2d5972 -->
+<!-- esoi-base: name=6e566b4d description=5a341f20 advantages=674dd95b disadvantages=1cd707fe solution_id=f7a8c37e uses_solution_ids=0d2d5972 -->
 
-**Name:** Owner-ranked measures
+**Name:** Owner-Ranked Measures
 
 **Description:** The owner ranks the solution's measures once, and the ranking is kept as the priorities with the owner's reason for each rank, a cost ranked as counting against the solution. Each stage of the cascade (an ordered check, cheapest first) requires more certainty than the one before, in step with its cost, and the last requires the certainty the evidence standard sets from the cost of a wrong result.
 
@@ -133,18 +126,18 @@
 
 **Disadvantages:** It does not scale across hundreds of solutions, because each needs the owner's attention, and it goes stale when the ideals change until the owner ranks again.
 
-**Solution id:** [measurement-philosophy](#measurement-philosophy) (Measurement philosophy)
+**Solution id:** [measurement-philosophy](#measurement-philosophy) (Set measure priorities from ideals)
 
 **Uses solution ids:**
-- [epistemology](../epistemology/SPECS.md#epistemology) (Epistemology)
+- [epistemology](../epistemology/SPECS.md#epistemology) (Settle what counts as evidence)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ### measurement-philosophy:fitted-from-outcomes
 
-<!-- esoi-base: name=0139378e description=88a9f26a advantages=30423152 disadvantages=d2e75415 solution_id=f7a8c37e uses_solution_ids=0d2d5972 -->
+<!-- esoi-base: name=774c06dd description=88a9f26a advantages=30423152 disadvantages=d2e75415 solution_id=f7a8c37e uses_solution_ids=0d2d5972 -->
 
-**Name:** Fitted from outcomes
+**Name:** Outcome-Fitted Priorities
 
 **Description:** Priorities are fitted from how well each measure predicts a real outcome recorded later, each with its fitted strength and the interval of that strength as its reason. Each stage of the cascade (an ordered check, cheapest first) requires more certainty than the one before, in step with its cost, and the last requires the certainty the evidence standard sets from the cost of a wrong result. Where too few outcomes are recorded it decides no priorities and says so.
 
@@ -152,16 +145,16 @@
 
 **Disadvantages:** It needs recorded outcomes, which most solutions lack, it takes time to wait for them, and a noisy outcome gives noisy priorities.
 
-**Solution id:** [measurement-philosophy](#measurement-philosophy) (Measurement philosophy)
+**Solution id:** [measurement-philosophy](#measurement-philosophy) (Set measure priorities from ideals)
 
 **Uses solution ids:**
-- [epistemology](../epistemology/SPECS.md#epistemology) (Epistemology)
+- [epistemology](../epistemology/SPECS.md#epistemology) (Settle what counts as evidence)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ## Metrics
 
-### Metric for Measurement philosophy
+### Metric for Set measure priorities from ideals
 
 <!-- esoi-base: purpose=ab3d3501 cascading_conditionals=4bb71f71 formula=702936b7 expiration=461cc20d solution_ids=f7a8c37e measuring_solution_ids=cd4c6f6b parameters=ab7c2432 parent_metric_ids=a9032c15 run_policy_ids=a8083038 cascading_conditionals_instruction=86aa58b0 cascading_conditionals_pass=3bd55b86 cascading_conditionals_when=dc578192 -->
 
@@ -171,8 +164,8 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-> - **Labelled-answer check** ([labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+> - **Measure implementations on real cases** ([measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Check answers against labels** ([labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check)): Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 
 **Purpose:** The formula uses the Passed share output of measurement-harness (Real measurement), from 0 to 1 with 1 higher: the share of decisions where the implementation's answer is the owner's choice.
 
@@ -212,26 +205,26 @@
 **Expiration:** Results expire when the rule that decides priorities, the ideals and measures it reads, or the cases change, and not otherwise.
 
 **Solution ids:**
-- [measurement-philosophy](#measurement-philosophy) (Measurement philosophy)
+- [measurement-philosophy](#measurement-philosophy) (Set measure priorities from ideals)
 
 **Measuring solution ids:**
-- [measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness) (Real measurement)
-- [labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Labelled-answer check)
+- [measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
+- [labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check) (Check answers against labels)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../../../../measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: solutions whose measures have a right order. Three sources, in this order. First, cases made for the metric. Second, the owner's recorded corrections of a weight or a ranking. Third, solutions whose owners judge the order. Each case holds the solution, its ideals and measures, and the order the owner chose. The made cases cover four situations. A measure serving two ideals counts more than one serving one. A cost counts against a measure. A solution with thin ideals gets flat priorities, marked as flat. Stage certainty rises with the stage's cost and reaches the evidence standard's at the last stage. Pass rule: a case passes when the priorities the implementation decides put the measures in the owner's order. A thin-ideals case must be reported as flat, not given a guessed order. Every stage's certainty must be at least the previous stage's, and the last must equal the evidence standard's. Ensures: the priorities and stage certainties the implementation decides are the ones the solution's owner would have chosen from the solution's own ideals. Limits: the owner's recorded corrections of a weight are still too few to fill the thirty-correction tier. A case made for the metric has a right order by construction, which a real solution lacks. A correction records the order the owner chose, not the ideals that produced it.
-- **Labelled-answer check** ([labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
+- **Check answers against labels** ([labelled-answer-check](../../../../../measurement_harness/labelled_answer_check/SPECS.md#labelled-answer-check))
   - **Question:** Which labelled cases, accepted answers, parts and seed will this implementation's answers be checked against?
   - **Answer:** The labelled cases are the owner's corrections of a weight or a ranking of measures, each labelled with the order the owner chose, fixed before any implementation is scored. The answers accepted for a case are the owner's order and any order the owner states would have done as well. No implementation learns from the cases, so there are no splits.
 
 **Parent metric ids:**
-- [metric-epistemology](../epistemology/SPECS.md#metric-for-epistemology)
+- [metric-epistemology](../epistemology/SPECS.md#metric-for-settle-what-counts-as-evidence)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../../../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../../../../when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

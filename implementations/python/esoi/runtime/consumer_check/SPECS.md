@@ -25,7 +25,7 @@
 **Workarounds:** Pinned versions, announcements of changes, tests of the agreed interface, and periodic upgrades.
 
 **Solution ids:**
-- [consumer-check](#consumer-check) (Dependent verification)
+- [consumer-check](#consumer-check) (Verify dependent systems)
 - [reuse-outputs](../reuse_outputs/SPECS.md#reuse-outputs) (Reuse unchanged outputs)
 
 **Ideal ids:**
@@ -56,8 +56,8 @@
 - [prob-dependents-unaware-of-change](../../SPECS.md#prob-dependents-unaware-of-change) (Unseen dependencies)
 
 **Solution ids:**
-- [consumer-check](#consumer-check) (Dependent verification)
-- [assemble-by-name](../assemble_by_name/SPECS.md#assemble-by-name) (Assembly by interface)
+- [consumer-check](#consumer-check) (Verify dependent systems)
+- [assemble-by-name](../assemble_by_name/SPECS.md#assemble-by-name) (Assemble systems by interface)
 
 **Parent ideal ids:**
 - [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled value)
@@ -66,11 +66,11 @@
 
 ### consumer-check
 
-<!-- esoi-base: name=e8807bb0 approach=44259ccb purpose=77ef3881 description=928966e3 out_of_scope=1ee74472 measures_of_success=7d50c492 milestones=f4ae29ef knowledge=3889b6c7 tags=6206ffff parameters=12f8790f inputs=a7691089 outputs=7f3b0b7e effects=d11d06b1 usage_notes=c6cf8133 application_question=fa93eb60 problem_ids=d11d776f ideal_ids=bd4ef76c metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 ideal_ids_limitations=73c291a0 milestones_sentence=499fe05b -->
+<!-- esoi-base: name=626a00a3 approach=44259ccb purpose=77ef3881 description=928966e3 out_of_scope=1ee74472 measures_of_success=7d50c492 milestones=f4ae29ef knowledge=3889b6c7 tags=6206ffff parameters=e71b5291 inputs=4179d79d outputs=ae62e427 effects=1257b455 usage_notes=c6cf8133 application_question=fa93eb60 problem_ids=d11d776f ideal_ids=bd4ef76c metric_ids=9c675ef7 interface_name=448921cc implementations=0e9b2eac selected=ea7013f2 parent_problem_ids=c96d5a96 parent_ideal_ids=31cf60cb authoritative_metric_id=9c675ef7 ideal_ids_limitations=73c291a0 milestones_sentence=499fe05b -->
 
-> Chosen now: [Declared list, verified by command](#consumer-checkconsumer-command) (it is the one selected and the metric determines it best, 22 of 22 cases).
+> Chosen now: [Declared List, Verified by Command](#consumer-checkconsumer-command) (it is the one selected and the metric determines it best, 22 of 22 cases).
 
-**Name:** Dependent verification
+**Name:** Verify dependent systems
 
 **Approach:** Verify from the dependent system's side that each point of dependence is known, meets the standard of the solution it serves and is current or knowingly held back, and judge each improvement offered by the dependent system's own metric.
 
@@ -103,13 +103,13 @@
 
 **Tags:** [{"tag": "adoption", "risk_ids": ["prob-duplicate-solution", "prob-existing-solution-unused"]}, {"tag": "dependency", "risk_ids": ["prob-dependents-unaware-of-change"]}]
 
-**Parameters:** The dependent system's list of its points of dependence; whether being behind fails the verification or only informs.
+**Parameters:** points_of_dependence (The dependent system's list of its points of dependence), behind_policy (Whether being behind fails the verification or only informs)
 
-**Inputs:** A dependent system, with its own solutions and results, and the solutions it builds on as they now are
+**Inputs:** dependent_system (A dependent system, with its own solutions and results), solutions_built_on (The solutions it builds on as they now are)
 
-**Outputs:** What is unsound, each with the point of dependence it concerns; how far the dependent system is behind; and for each improvement offered, the advice to take it or keep the difference
+**Outputs:** unsound_points (What is unsound, each with the point of dependence it concerns), distance_behind (How far the dependent system is behind), improvement_advice (For each improvement offered, the advice to take it or keep the difference)
 
-**Effects:** Reads both systems; writes nothing.
+**Effects:** reads_only (Reads both systems; writes nothing)
 
 **Usage notes:** Verify within the dependent system's own tests, so an unsound dependence fails where its owner already looks. Compare selections whenever the system it builds on selects something new.
 
@@ -126,15 +126,15 @@
 - [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled value)
 
 **Metric ids:**
-- [metric-consumer-soundness](#metric-for-dependent-verification)
+- [metric-consumer-soundness](#metric-for-verify-dependent-systems)
 
 **Interface name:** ConsumerChecking
 
 **Implementations:**
-- [consumer-command](#consumer-checkconsumer-command) (Declared list, verified by command)
-- [contract-test-plugin](#consumer-checkcontract-test-plugin) (Shipped cases run as tests)
+- [consumer-command](#consumer-checkconsumer-command) (Declared List, Verified by Command)
+- [contract-test-plugin](#consumer-checkcontract-test-plugin) (Shipped Cases Run as Tests)
 
-**Selected:** [consumer-command](#consumer-checkconsumer-command) (Declared list, verified by command)
+**Selected:** [consumer-command](#consumer-checkconsumer-command) (Declared List, Verified by Command)
 
 **Parent problem ids:**
 - [prob-switching-means-editing-code](../../SPECS.md#prob-switching-means-editing-code) (Contributions stay local)
@@ -143,7 +143,7 @@
 **Parent ideal ids:**
 - [ideal-effortless-substitution](../../SPECS.md#ideal-effortless-substitution) (Scaled value)
 
-**Authoritative metric id:** [metric-consumer-soundness](#metric-for-dependent-verification)
+**Authoritative metric id:** [metric-consumer-soundness](#metric-for-verify-dependent-systems)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -153,9 +153,9 @@
 
 ### consumer-check:consumer-command
 
-<!-- esoi-base: name=e09eda61 description=13c8ff94 advantages=fddc3cf0 disadvantages=4b374ea8 artifacts=eaef648b solution_id=fa09114c uses_solution_ids=ed2c6df7 -->
+<!-- esoi-base: name=8d1f4e40 description=13c8ff94 advantages=fddc3cf0 disadvantages=4b374ea8 artifacts=eaef648b solution_id=fa09114c uses_solution_ids=ed2c6df7 -->
 
-**Name:** Declared list, verified by command
+**Name:** Declared List, Verified by Command
 
 **Description:** The dependent system keeps one list of every point where it touches the solutions it builds on: which solution each serves, how it is chosen, which tests and metric cover it, and what is still missing. One command, run within the dependent system, verifies that list against the solutions as installed: each point names a solution that exists, each implementation the dependent system supplies for one of those solutions offers everything the solution's interface requires and has a current result on that solution's own cases, and how far the installed version of those solutions is behind their latest, counted in changes to the source, is reported. A second command compares what the system it builds on now selects with what the dependent system holds, reads the choices it inherits and the reason for each one it makes differently, ranks the newly selected implementation among the dependent system's results on its own metric, and advises taking it or keeping the difference. Nothing of the dependent system is sent anywhere.
 
@@ -170,21 +170,21 @@
 - [docs/how-to/](../../../../../docs/how-to) | how a dependent system is kept current (keep-a-consumer-current-with-an-ai-agent), and how improvements offered are judged and taken (follow-a-parent-repositorys-selections)
 - $ esoi run check_a_consumer --impl live_consumer_check | measures this implementation on its solution's metric
 
-**Solution id:** [consumer-check](#consumer-check) (Dependent verification)
+**Solution id:** [consumer-check](#consumer-check) (Verify dependent systems)
 
 **Uses solution ids:**
-- [implementation-selection](../implementation_selection/SPECS.md#implementation-selection) (Contextual selection)
-- [assemble-by-name](../assemble_by_name/SPECS.md#assemble-by-name) (Assembly by interface)
-- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Cascading comparison)
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [implementation-selection](../implementation_selection/SPECS.md#implementation-selection) (Select implementations by context)
+- [assemble-by-name](../assemble_by_name/SPECS.md#assemble-by-name) (Assemble systems by interface)
+- [leaderboard](../../optimization/leaderboard/SPECS.md#leaderboard) (Compare implementations by metric)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### consumer-check:contract-test-plugin
 
-<!-- esoi-base: name=36ebc285 description=05aab80e advantages=fb2e0d45 disadvantages=2e32307f solution_id=fa09114c -->
+<!-- esoi-base: name=a832d3b9 description=05aab80e advantages=fb2e0d45 disadvantages=2e32307f solution_id=fa09114c -->
 
-**Name:** Shipped cases run as tests
+**Name:** Shipped Cases Run as Tests
 
 **Description:** The cases of each solution are shipped as tests that a dependent system installs and runs within its own tests. Each implementation it supplies for one of those solutions is registered with those tests, which is how its points of dependence become known, and the same registration states the choices it inherits and the reason for each one it makes differently or holds back. A failing case appears among the dependent system's own failures, and so does any installed case that is older than its source. A newly selected implementation is run on the dependent system's own cases in the same test run.
 
@@ -192,13 +192,13 @@
 
 **Disadvantages:** A point of dependence that isn't an implementation supplied for a solution, such as a call or a setting, has nothing to register and stays unknown. The cases have to run in the dependent system's own language and test tools. Judging each newly selected implementation inside the test run adds the cost of that measurement to every run.
 
-**Solution id:** [consumer-check](#consumer-check) (Dependent verification)
+**Solution id:** [consumer-check](#consumer-check) (Verify dependent systems)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Dependent verification
+### Metric for Verify dependent systems
 
 <!-- esoi-base: purpose=2f36230a cascading_conditionals=3fb7318f expiration=b0bd820a solution_ids=fa09114c measuring_solution_ids=554efb0d parameters=123d4bc6 command=70fa7d9d parent_metric_ids=91b1ec72 run_policy_ids=a8083038 cascading_conditionals_instruction=4e8ff634 cascading_conditionals_pass=c0a8dc2b cascading_conditionals_when=4153a703 -->
 
@@ -210,7 +210,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of points of dependence whose state the implementation reports as it truly is, sound or unsound with what is wrong, counted together over all dependent systems evaluated; a point the implementation never brings to light counts as reported wrongly.
 
@@ -238,14 +238,14 @@
 **Expiration:** Results expire when what is verified at a point of dependence changes; a tier's result otherwise stands.
 
 **Solution ids:**
-- [consumer-check](#consumer-check) (Dependent verification)
+- [consumer-check](#consumer-check) (Verify dependent systems)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: dependent systems, built for the purpose and real ones, each with its points of dependence on another's solutions and the state of each, sound or unsound with what is wrong. Pass rule: a point passes when the implementation reports its state as it truly is; a point it never brings to light fails; the value is the share passed over all systems. Ensures: Ensures what a system built on another's solutions is told about its dependence is true: nothing unsound passes unseen, and nothing sound is called unsound. Limits: A point of dependence that neither the implementation nor an independent inspection brings to light is not counted. A true report that a part meets the cases of the solution it serves doesn't show that those cases represent what the dependent system's own users need. A constructed dependent system is simpler than a real one. Whether each improvement offered was judged rightly by the dependent system's own metric is not seen.
 
@@ -255,7 +255,7 @@
 - [metric-contribution-reach](../../SPECS.md#metric-for-operate-esoi)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

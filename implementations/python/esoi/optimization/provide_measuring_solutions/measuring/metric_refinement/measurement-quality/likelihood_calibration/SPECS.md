@@ -1,17 +1,17 @@
 # Specifications of likelihood_calibration
 
-**Calibrated likelihood**
+**Calibrated Likelihood**
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Parent intent: [Measurement quality](../SPECS.md#measurement-quality)
+**Go to**: [Overview of this folder](README.md) · Parent intent: [Measurement Quality](../SPECS.md#measurement-quality)
 
 ## Intent
 
 ### likelihood_calibration
 
-<!-- esoi-base: name=9a079939 vision_statement=5db2cded opportunities=fdb51ee6 owner=e6545957 solution_coherence=1fc7db97 implements=4cab97d8 description=b620bf93 advantages=03fce2d1 disadvantages=7953b525 uses_solution_ids=85355e49 -->
+<!-- esoi-base: name=587ff16a vision_statement=5db2cded opportunities=fdb51ee6 owner=e6545957 solution_coherence=1fc7db97 implements=4cab97d8 description=b620bf93 advantages=03fce2d1 disadvantages=7953b525 uses_solution_ids=85355e49 -->
 
-**Name:** Calibrated likelihood
+**Name:** Calibrated Likelihood
 
 **Vision statement:** Every metric's result is a probability in the statistical sense, with its uncertainty, so results mean the same chance across metrics.
 
@@ -21,7 +21,7 @@
 
 **Solution coherence:** Likelihood calibration makes a metric's result a probability in the statistical sense: it starts from a stated prior (the base rate), updates on the metric's own results and on recorded outcomes, and reports the result with its uncertainty and base rate, so results mean the same chance across metrics. Likelihood calibration calibrates results against what people did with them by reading Outcome observation.
 
-**Implements:** [measure-rating](../measure_rating/SPECS.md#measure-rating) (Measure rating)
+**Implements:** [measure-rating](../measure_rating/SPECS.md#measure-rating) (Rate a measure's specification)
 
 **Description:** Turns each metric's result into a calibrated probability that the measured solution fulfills its role, with its uncertainty, starting from a stated prior and updating on the metric's own results and on recorded outcomes of use.
 
@@ -30,7 +30,7 @@
 **Disadvantages:** Outcomes arrive late and rarely, so until enough are recorded a result rests on its stated prior.
 
 **Uses solution ids:**
-- [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
+- [likelihood-calibration](#likelihood-calibration) (Calibrate likelihoods)
 
 > Not filled in (add a line such as `**Background:** text` to fill one): Background, Solution diagram, Artifacts.
 
@@ -55,8 +55,8 @@
 **Workarounds:** Bootstrap intervals and weighted kappa for agreement between raters (rating_scale); the parent intent's cascading comparison states how certain a lead is; no metric is calibrated against outcomes.
 
 **Solution ids:**
-- [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
-- [outcome-observation](#outcome-observation) (Outcome observation)
+- [likelihood-calibration](#likelihood-calibration) (Calibrate likelihoods)
+- [outcome-observation](#outcome-observation) (Observe outcomes of results)
 
 **Ideal ids:**
 - [ideal-calibrated-likelihood](#ideal-calibrated-likelihood) (Calibrated likelihood)
@@ -85,8 +85,8 @@
 - [prob-result-not-a-likelihood](#prob-result-not-a-likelihood) (Results that are not likelihoods)
 
 **Solution ids:**
-- [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
-- [outcome-observation](#outcome-observation) (Outcome observation)
+- [likelihood-calibration](#likelihood-calibration) (Calibrate likelihoods)
+- [outcome-observation](#outcome-observation) (Observe outcomes of results)
 
 **Parent ideal ids:**
 - [ideal-trustworthy-evidence](../../../../../SPECS.md#ideal-trustworthy-evidence) (Trustworthy evidence)
@@ -95,17 +95,17 @@
 
 > **Solutions of this intent at a glance** (generated)
 >
-> - [likelihood-calibration](#likelihood-calibration): Record outcomes beside results; map levels or scores to probabilities by calibration against those outcomes (falling back to a stated prior when outcomes are few); report each result with an interval; recalibrate when calibration error grows. Chosen now: [Stated prior, updated on evidence](#likelihood-calibrationprior-and-update) (it is the one selected).
+> - [likelihood-calibration](#likelihood-calibration): Record outcomes beside results; map levels or scores to probabilities by calibration against those outcomes (falling back to a stated prior when outcomes are few); report each result with an interval; recalibrate when calibration error grows. Chosen now: [Stated Prior, Updated on Evidence](#likelihood-calibrationprior-and-update) (it is the one selected).
 > - [measure-likelihood-calibration](#measure-likelihood-calibration): Record outcomes beside results, then report each result's Brier score, calibration error and interval. No implementation is selected yet.
 > - [outcome-observation](#outcome-observation): Link each result to the later actions on it and classify every linked action as kept, edited, undone or asked again. No implementation is selected yet.
 
 ### likelihood-calibration
 
-<!-- esoi-base: name=49c580ed approach=53eaea15 purpose=19e5f52b description=0b90d69a out_of_scope=a6b336b8 measures_of_success=951c4cd4 milestones=204f4c43 knowledge=a4d9c9d0 parameters=0eb516a3 inputs=d7893248 outputs=a0516c89 application_question=d6e8c005 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=60f64720 interface_name=c6f1858c implementations=cd4111f8 selected=9dda9f3b parent_problem_ids=ddb7fa8e authoritative_metric_id=60f64720 -->
+<!-- esoi-base: name=14299b97 approach=53eaea15 purpose=19e5f52b description=0b90d69a out_of_scope=a6b336b8 measures_of_success=951c4cd4 milestones=204f4c43 knowledge=a4d9c9d0 parameters=35cfcaed inputs=3f7dd4bc outputs=99929678 application_question=d6e8c005 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=60f64720 interface_name=c6f1858c implementations=cd4111f8 selected=9dda9f3b parent_problem_ids=ddb7fa8e authoritative_metric_id=60f64720 -->
 
-> Chosen now: [Stated prior, updated on evidence](#likelihood-calibrationprior-and-update) (it is the one selected).
+> Chosen now: [Stated Prior, Updated on Evidence](#likelihood-calibrationprior-and-update) (it is the one selected).
 
-**Name:** Likelihood calibration
+**Name:** Calibrate likelihoods
 
 **Approach:** Record outcomes beside results; map levels or scores to probabilities by calibration against those outcomes (falling back to a stated prior when outcomes are few); report each result with an interval; recalibrate when calibration error grows.
 
@@ -125,11 +125,11 @@
 **Knowledge:**
 - The likelihood a metric reflects must be a likelihood in the scientific and statistical sense: calibrated against outcomes, with uncertainty from sample size and chance, and with base rates, so results mean the same chance across metrics. *(lesson; person:Joshua, 2026-12-15: "I see no problem that covers the likelihood itself from a scientific (and statistical) perspective".)* [perspective: Joshua, as ESOI's author] [context: the ESOI library, 2026-12-15] <!-- k-measurement-quality-8 -->
 
-**Parameters:** The metric; its outcome definition (what counts as the role fulfilled); the prior and its source.
+**Parameters:** metric (The metric), outcome_definition (Its outcome definition (what counts as the role fulfilled)), prior (The prior and its source)
 
-**Inputs:** Recorded results, recorded outcomes, owner judgements, public evidence.
+**Inputs:** recorded_results (Recorded results), recorded_outcomes (Recorded outcomes), owner_judgements (Owner judgements), public_evidence (Public evidence)
 
-**Outputs:** Per result: a probability and its interval; per metric: its calibration error.
+**Outputs:** result_probability (Per result: a probability and its interval), calibration_error (Per metric: its calibration error)
 
 **Application question:** How will you know, later, whether the solution actually fulfilled its role?
 
@@ -141,20 +141,20 @@
 - [ideal-role-reflected](../SPECS.md#ideal-role-reflected) (Role reflected)
 
 **Metric ids:**
-- [metric-likelihood-calibration](#metric-for-likelihood-calibration)
+- [metric-likelihood-calibration](#metric-for-calibrate-likelihoods)
 
 **Interface name:** LikelihoodCalibration
 
 **Implementations:**
-- [outcome-calibration](#likelihood-calibrationoutcome-calibration) (Calibration against recorded outcomes)
-- [prior-and-update](#likelihood-calibrationprior-and-update) (Stated prior, updated on evidence)
+- [outcome-calibration](#likelihood-calibrationoutcome-calibration) (Calibration against Recorded Outcomes)
+- [prior-and-update](#likelihood-calibrationprior-and-update) (Stated Prior, Updated on Evidence)
 
-**Selected:** [prior-and-update](#likelihood-calibrationprior-and-update) (Stated prior, updated on evidence)
+**Selected:** [prior-and-update](#likelihood-calibrationprior-and-update) (Stated Prior, Updated on Evidence)
 
 **Parent problem ids:**
 - [prob-one-run-decides-a-ranking](../../../../../SPECS.md#prob-one-run-decides-a-ranking) (One measurement decides)
 
-**Authoritative metric id:** [metric-likelihood-calibration](#metric-for-likelihood-calibration)
+**Authoritative metric id:** [metric-likelihood-calibration](#metric-for-calibrate-likelihoods)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -162,11 +162,11 @@
 
 ### measure-likelihood-calibration
 
-<!-- esoi-base: name=49c580ed approach=1be7ea91 purpose=225d3823 description=a276e4eb measures_of_success=7c4ab93d milestones=e643c3dd limitations=e8950b9b application_question=68b677ec milestones_sentence=2274610b -->
+<!-- esoi-base: name=f479a0e5 approach=1be7ea91 purpose=225d3823 description=a276e4eb measures_of_success=7c4ab93d milestones=e643c3dd limitations=e8950b9b application_question=68b677ec milestones_sentence=2274610b -->
 
 > No implementation is selected yet.
 
-**Name:** Likelihood calibration
+**Name:** Measure likelihood calibration
 
 **Approach:** Record outcomes beside results, then report each result's Brier score, calibration error and interval.
 
@@ -194,11 +194,11 @@
 
 ### outcome-observation
 
-<!-- esoi-base: name=13e82387 approach=f4cf95f4 purpose=bfa49b72 description=7f0b8d35 out_of_scope=6db0691e measures_of_success=71f7f270 milestones=df8369bd limitations=65fae254 knowledge=ec353d7d parameters=0759b7e9 inputs=4b05118a outputs=5cf80d09 application_question=e15d1af6 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=3fe819ba implementations=d14c45b5 authoritative_metric_id=3fe819ba -->
+<!-- esoi-base: name=57c4d212 approach=f4cf95f4 purpose=bfa49b72 description=7f0b8d35 out_of_scope=6db0691e measures_of_success=71f7f270 milestones=df8369bd limitations=65fae254 knowledge=ec353d7d parameters=86715cbd inputs=e8a42a2d outputs=8d5945e0 application_question=e15d1af6 problem_ids=511123ad ideal_ids=fe66f66c metric_ids=3fe819ba implementations=d14c45b5 authoritative_metric_id=3fe819ba -->
 
 > No implementation is selected yet.
 
-**Name:** Outcome observation
+**Name:** Observe outcomes of results
 
 **Approach:** Link each result to the later actions on it and classify every linked action as kept, edited, undone or asked again.
 
@@ -217,21 +217,11 @@
 **Knowledge:**
 - The solutions that are ways of measuring (a case-set score, a scripted check, a second reading and the like) are named by metrics in measuring_solution_ids, each metric giving its own parameters; they are not themselves things measured, and the ones that hold only for AI systems belong to the library of AI solutions. *(lesson; person:the owner, 2026-12-16: "These sound like about what AHOHS needs to measure as opposed to foundational solutions that metrics might use for measurement")* [perspective: the owner, as ESOI's author] [context: the ESOI library, 2026-12-16] <!-- k-measurement-quality-12 -->
 
-**Parameters:**
-- Result types: The kinds of result whose outcomes are observed.
-- Counted actions: The actions that count for each result type.
-- Edit unit: The unit in which an edit is counted, for both the share removed or replaced and the amount added (words, lines or items).
-- Window: How long after a result its actions are linked to it.
-- Privacy terms: Whether actions may be linked to results, for which people and for how long the link is kept.
+**Parameters:** result_types (The kinds of result whose outcomes are observed), counted_actions (The actions that count for each result type), edit_unit (The unit in which an edit is counted, for both the share removed or replaced and the amount added (words, lines or items)), window (How long after a result its actions are linked to it), privacy_terms (Whether actions may be linked to results, for which people and for how long the link is kept)
 
-**Inputs:**
-- Results: The results that were given to people.
-- Later actions: What those people did with each result afterwards.
+**Inputs:** results (The results that were given to people), later_actions (What those people did with each result afterwards)
 
-**Outputs:**
-- Outcome class: Per result, whether the person kept it, edited it, undid it or asked again.
-- Share replaced: For an edit, the share of the result removed or replaced, counted in the Edit unit, from 0 to 1. Higher means more of the result changed, which is worse.
-- Amount added: For an edit, how much was added, counted in the Edit unit. It is a plain count, not a score from 0 to 1.
+**Outputs:** outcome_class (Per result, whether the person kept it, edited it, undid it or asked again), share_replaced (For an edit, the share of the result removed or replaced, counted in the Edit unit, from 0 to 1. Higher means more of the result changed, which is worse), amount_added (For an edit, how much was added, counted in the Edit unit. It is a plain count, not a score from 0 to 1)
 
 **Application question:** Which later actions of a person show that a result served them?
 
@@ -243,12 +233,12 @@
 - [ideal-role-reflected](../SPECS.md#ideal-role-reflected) (Role reflected)
 
 **Metric ids:**
-- [metric-outcome-observation](#metric-for-outcome-observation)
+- [metric-outcome-observation](#metric-for-observe-outcomes-of-results)
 
 **Implementations:**
-- [linked-actions](#outcome-observationlinked-actions) (Later actions linked to each result)
+- [linked-actions](#outcome-observationlinked-actions) (Later Actions Linked to Each Result)
 
-**Authoritative metric id:** [metric-outcome-observation](#metric-for-outcome-observation)
+**Authoritative metric id:** [metric-outcome-observation](#metric-for-observe-outcomes-of-results)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -258,9 +248,9 @@
 
 ### likelihood-calibration:prior-and-update
 
-<!-- esoi-base: name=38cacfcf description=8224360b advantages=db171f47 disadvantages=49ff537a solution_id=85355e49 uses_solution_ids=60f0b309 -->
+<!-- esoi-base: name=716f690e description=8224360b advantages=db171f47 disadvantages=49ff537a solution_id=85355e49 uses_solution_ids=60f0b309 -->
 
-**Name:** Stated prior, updated on evidence
+**Name:** Stated Prior, Updated on Evidence
 
 **Description:** Each level of a scale states the probability it stands for and where that comes from (a base rate, public evidence, or the owner's judgement), and the probability is updated as results and outcomes are recorded (a Beta-binomial update per level), with an interval. Selected because: it works from the first rating, when outcomes are still few.
 
@@ -268,18 +258,18 @@
 
 **Disadvantages:** Early probabilities are only as good as the prior; needs an outcome definition per metric.
 
-**Solution id:** [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
+**Solution id:** [likelihood-calibration](#likelihood-calibration) (Calibrate likelihoods)
 
 **Uses solution ids:**
-- [outcome-observation](#outcome-observation) (Outcome observation)
+- [outcome-observation](#outcome-observation) (Observe outcomes of results)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ### likelihood-calibration:outcome-calibration
 
-<!-- esoi-base: name=5dd20099 description=1c5e796e advantages=39db0f6d disadvantages=bef503c6 solution_id=85355e49 uses_solution_ids=60f0b309 -->
+<!-- esoi-base: name=f3f9eaf8 description=1c5e796e advantages=39db0f6d disadvantages=bef503c6 solution_id=85355e49 uses_solution_ids=60f0b309 -->
 
-**Name:** Calibration against recorded outcomes
+**Name:** Calibration against Recorded Outcomes
 
 **Description:** Fit the mapping from results to probabilities on recorded outcomes (isotonic or logistic calibration), measured by Brier score and a reliability diagram.
 
@@ -287,18 +277,18 @@
 
 **Disadvantages:** Needs many recorded outcomes per metric, which most solutions do not have yet.
 
-**Solution id:** [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
+**Solution id:** [likelihood-calibration](#likelihood-calibration) (Calibrate likelihoods)
 
 **Uses solution ids:**
-- [outcome-observation](#outcome-observation) (Outcome observation)
+- [outcome-observation](#outcome-observation) (Observe outcomes of results)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ### outcome-observation:linked-actions
 
-<!-- esoi-base: name=e65cb94c description=1f8d7625 advantages=58e82988 disadvantages=d6cbc12a solution_id=60f0b309 -->
+<!-- esoi-base: name=d7b5d123 description=1f8d7625 advantages=58e82988 disadvantages=d6cbc12a solution_id=60f0b309 -->
 
-**Name:** Later actions linked to each result
+**Name:** Later Actions Linked to Each Result
 
 **Description:** Not yet built. Each result is linked to the person's next actions on it within the metric's window and classified as kept, edited, undone or asked again; the outcomes feed likelihood calibration.
 
@@ -306,13 +296,13 @@
 
 **Disadvantages:** It needs the privacy terms under which a person's actions may be linked, and an action outside what is recorded is not seen.
 
-**Solution id:** [outcome-observation](#outcome-observation) (Outcome observation)
+**Solution id:** [outcome-observation](#outcome-observation) (Observe outcomes of results)
 
 > Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Likelihood calibration
+### Metric for Calibrate likelihoods
 
 <!-- esoi-base: purpose=3b8c0bcf cascading_conditionals=a7cc3f8a solution_ids=85355e49 measuring_solution_ids=f918669e parent_metric_ids=15b06dda cascading_conditionals_instruction=839a6d17 -->
 
@@ -324,7 +314,7 @@
 
 > **Measured by:**
 >
-> - **Likelihood calibration** ([measure-likelihood-calibration](#measure-likelihood-calibration)): Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
+> - **Measure likelihood calibration** ([measure-likelihood-calibration](#measure-likelihood-calibration)): Ensures a metric's results are probabilities that match how often the solutions measured fulfill their role, each with its uncertainty.
 
 **Purpose:** Per metric: Brier score and calibration error of its results against recorded outcomes, interval coverage, and the share of results reported with an interval; before outcomes exist, whether every level states its probability and basis.
 
@@ -334,19 +324,19 @@
   - **Instruction:** Once outcomes are recorded beside the results, compute the Brier score and calibration error of the metric's results against them, the coverage of its intervals, and the share of results reported with an interval, and record these with the number of outcomes behind them.
 
 **Solution ids:**
-- [likelihood-calibration](#likelihood-calibration) (Likelihood calibration)
+- [likelihood-calibration](#likelihood-calibration) (Calibrate likelihoods)
 
 **Measuring solution ids:**
-- [measure-likelihood-calibration](#measure-likelihood-calibration) (Likelihood calibration)
+- [measure-likelihood-calibration](#measure-likelihood-calibration) (Measure likelihood calibration)
 
 **Parent metric ids:**
-- [metric-measurement-quality](../measure_rating/SPECS.md#metric-for-measure-rating)
+- [metric-measurement-quality](../measure_rating/SPECS.md#metric-for-rate-a-measures-specification)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Expiration, Parameters, Command, Run policy ids.
 
-### Metric for Outcome observation
+### Metric for Observe outcomes of results
 
 <!-- esoi-base: purpose=c418932b cascading_conditionals=275d6f14 solution_ids=60f0b309 measuring_solution_ids=2b88aaea parameters=51b3ccea parent_metric_ids=15b06dda cascading_conditionals_instruction=276bd423 -->
 
@@ -358,7 +348,7 @@
 
 > **Measured by:**
 >
-> - **Measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+> - **Measure measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality)): Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 **Purpose:** Per method: a level and reason for validity, reliability and economy on the measurement-quality scale; the weighted number and whether it passes.
 
@@ -369,19 +359,19 @@
   - **Instruction:** A rater who did not write the method rates it blind on the same scale.
 
 **Solution ids:**
-- [outcome-observation](#outcome-observation) (Outcome observation)
+- [outcome-observation](#outcome-observation) (Observe outcomes of results)
 
 **Measuring solution ids:**
-- [measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measurement quality)
+- [measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality) (Measure measurement quality)
 
 **Parameters:**
 
-- **Measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality))
+- **Measure measurement quality** ([measure-measurement-quality](../measure_measurement_quality/SPECS.md#measure-measurement-quality))
   - **Question:** Which measure is being rated?
   - **Answer:** object: the Outcome observation method as specified
 
 **Parent metric ids:**
-- [metric-measurement-quality](../measure_rating/SPECS.md#metric-for-measure-rating)
+- [metric-measurement-quality](../measure_rating/SPECS.md#metric-for-rate-a-measures-specification)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

@@ -25,7 +25,7 @@
 **Workarounds:** Summaries written by hand, diagrams drawn apart from the specification, walkthroughs by those who know the intent, and reading everything.
 
 **Solution ids:**
-- [readable-specs](#readable-specs) (Readable specifications)
+- [readable-specs](#readable-specs) (Display specifications readably)
 
 **Ideal ids:**
 - [ideal-glanceable-intent](#ideal-glanceable-intent) (Glanceable intent)
@@ -53,7 +53,7 @@
 - [prob-specs-unreadable-at-a-glance](#prob-specs-unreadable-at-a-glance) (Specifications unreadable at a glance)
 
 **Solution ids:**
-- [readable-specs](#readable-specs) (Readable specifications)
+- [readable-specs](#readable-specs) (Display specifications readably)
 
 **Parent ideal ids:**
 - [ideal-explicit-intent](../../SPECS.md#ideal-explicit-intent) (Understood intent)
@@ -62,11 +62,11 @@
 
 ### readable-specs
 
-<!-- esoi-base: name=78bf1786 approach=988d0dcd purpose=9c54bf6b description=7f090174 out_of_scope=7655b95d measures_of_success=8019a33d milestones=36ce09ed knowledge=2c0c675f parameters=903ea500 inputs=c2ed4051 outputs=653d6b34 effects=84400a4e usage_notes=ed760ffd application_question=8530b0dc problem_ids=cf013b23 ideal_ids=a138da57 metric_ids=4b757344 interface_name=47582fe0 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 milestones_sentence=24a8342d -->
+<!-- esoi-base: name=7f9386af approach=988d0dcd purpose=9c54bf6b description=7f090174 out_of_scope=7655b95d measures_of_success=8019a33d milestones=36ce09ed knowledge=2c0c675f parameters=903ea500 inputs=41c40b0d outputs=2a7d337a effects=311cff84 usage_notes=ed760ffd application_question=8530b0dc problem_ids=cf013b23 ideal_ids=a138da57 metric_ids=4b757344 interface_name=47582fe0 implementations=035ba075 selected=d4c78d5b authoritative_metric_id=b174f121 milestones_sentence=24a8342d -->
 
-> Chosen now: [At a glance, full specification below](#readable-specsat_a_glance) (it is the one selected and the metric determines it best, 2 of 4 cases).
+> Chosen now: [At a Glance, Full Specification below](#readable-specsat_a_glance) (it is the one selected and the metric determines it best, 2 of 4 cases).
 
-**Name:** Readable specifications
+**Name:** Display specifications readably
 
 **Approach:** Generate, from the specifications, pages that give a reader first what they need first, and report any page that differs from its specifications.
 
@@ -95,11 +95,11 @@
 
 **Parameters:** None.
 
-**Inputs:** The specifications of one intent.
+**Inputs:** specifications (The specifications of one intent)
 
-**Outputs:** A page of each intent that opens with what a reader needs first, and every field of a specification as text a person can read, with lists as lists and connections as links
+**Outputs:** intent_page (A page of each intent that opens with what a reader needs first), readable_fields (Every field of a specification as text a person can read, with lists as lists and connections as links)
 
-**Effects:** Writes the pages when they are generated.
+**Effects:** writes_pages (Writes the pages when they are generated)
 
 **Usage notes:** Generate the pages again after specifications change. A generated page is never edited by hand.
 
@@ -112,19 +112,19 @@
 - [ideal-glanceable-intent](#ideal-glanceable-intent) (Glanceable intent)
 
 **Metric ids:**
-- [metric-readme-glanceability](#metric-for-readable-specifications-readme-glanceability)
-- [metric-readme-fidelity](#metric-for-readable-specifications-readme-fidelity)
+- [metric-readme-glanceability](#metric-for-display-specifications-readably-readme-glanceability)
+- [metric-readme-fidelity](#metric-for-display-specifications-readably-readme-fidelity)
 
 **Interface name:** ReadableSpecs
 
 **Implementations:**
-- [full_page](#readable-specsfull_page) (Whole specification in order)
-- [at_a_glance](#readable-specsat_a_glance) (At a glance, full specification below)
-- [links_page](#readable-specslinks_page) (Compact page of links)
+- [full_page](#readable-specsfull_page) (Whole Specification in Order)
+- [at_a_glance](#readable-specsat_a_glance) (At a Glance, Full Specification below)
+- [links_page](#readable-specslinks_page) (Compact Page of Links)
 
-**Selected:** [at_a_glance](#readable-specsat_a_glance) (At a glance, full specification below)
+**Selected:** [at_a_glance](#readable-specsat_a_glance) (At a Glance, Full Specification below)
 
-**Authoritative metric id:** [metric-readme-glanceability](#metric-for-readable-specifications-readme-glanceability)
+**Authoritative metric id:** [metric-readme-glanceability](#metric-for-display-specifications-readably-readme-glanceability)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -134,9 +134,9 @@
 
 ### readable-specs:full_page
 
-<!-- esoi-base: name=827b8905 description=dba2413e advantages=2d9d9e9a disadvantages=5c97b3f2 artifacts=ef3b078f solution_id=67269c86 -->
+<!-- esoi-base: name=e383ae2e description=dba2413e advantages=2d9d9e9a disadvantages=5c97b3f2 artifacts=ef3b078f solution_id=67269c86 -->
 
-**Name:** Whole specification in order
+**Name:** Whole Specification in Order
 
 **Description:** A page wherever an intent's specifications are kept states what the intent is and, in one paragraph, how its solutions fit together, and then gives every problem, ideal, solution, implementation and metric in full, one type after another.
 
@@ -147,15 +147,15 @@
 **Artifacts:**
 - [implementations/python/esoi/understanding/readable_specs/interface.py::FullPageReadme](interface.py)
 
-**Solution id:** [readable-specs](#readable-specs) (Readable specifications)
+**Solution id:** [readable-specs](#readable-specs) (Display specifications readably)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
 ### readable-specs:at_a_glance
 
-<!-- esoi-base: name=7153f4b2 description=7e37e65b advantages=994a68d8 disadvantages=1117a925 artifacts=e6c594fc solution_id=67269c86 -->
+<!-- esoi-base: name=f1258ac3 description=7e37e65b advantages=994a68d8 disadvantages=1117a925 artifacts=e6c594fc solution_id=67269c86 -->
 
-**Name:** At a glance, full specification below
+**Name:** At a Glance, Full Specification below
 
 **Description:** The page opens with the intent's name, vision statement and opportunities, the paragraph on how its solutions fit together, and their diagram. Then come each solution with its selected implementation and how to use it, the problems and ideals in a line each, the metrics with the implementation that leads each, and links to the sub-intents and the parent intent. Below a divider, every specification follows in full.
 
@@ -166,15 +166,15 @@
 **Artifacts:**
 - [implementations/python/esoi/understanding/readable_specs/interface.py::AtAGlanceReadme](interface.py)
 
-**Solution id:** [readable-specs](#readable-specs) (Readable specifications)
+**Solution id:** [readable-specs](#readable-specs) (Display specifications readably)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
 ### readable-specs:links_page
 
-<!-- esoi-base: name=9f9dc4f0 description=b1ff293b advantages=a32e9723 disadvantages=da2ad99e artifacts=26c01643 solution_id=67269c86 -->
+<!-- esoi-base: name=8c83bf97 description=b1ff293b advantages=a32e9723 disadvantages=da2ad99e artifacts=26c01643 solution_id=67269c86 -->
 
-**Name:** Compact page of links
+**Name:** Compact Page of Links
 
 **Description:** The page holds the intent's name, its vision statement and links: to each sub-intent, the parent intent, the top of the repository and each file of specifications with its count.
 
@@ -185,13 +185,13 @@
 **Artifacts:**
 - [implementations/python/esoi/understanding/readable_specs/interface.py::LinksPageReadme](interface.py)
 
-**Solution id:** [readable-specs](#readable-specs) (Readable specifications)
+**Solution id:** [readable-specs](#readable-specs) (Display specifications readably)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Uses solution ids.
 
 ## Metrics
 
-### Metric for Readable specifications (readme-fidelity)
+### Metric for Display specifications readably (readme-fidelity)
 
 <!-- esoi-base: purpose=f1684551 solution_ids=67269c86 measuring_solution_ids=554efb0d parameters=034c7773 command=608424bf parent_metric_ids=087b8f57 run_policy_ids=a8083038 -->
 
@@ -203,37 +203,37 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The share of cases passed: a case passes when a page equals what its specifications generate, or when a page made to differ is reported.
 
 **Cascading conditionals:**
 
 **Solution ids:**
-- [readable-specs](#readable-specs) (Readable specifications)
+- [readable-specs](#readable-specs) (Display specifications readably)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: pages generated from specifications, and pages made to differ from what their specifications generate. Pass rule: a case passes when a page equals what its specifications generate, or a page made to differ is reported. Ensures: Ensures a generated page says exactly what its specifications say, and that a page which differs is reported. Limits: It sees that a page matches its specifications, not that either is right or readable.
 
 **Command:** esoi run readable_specs --impl live_readme
 
 **Parent metric ids:**
-- [metric-check-dependability](../../structure/structure_check/SPECS.md#metric-for-structure-check-check-dependability)
+- [metric-check-dependability](../../structure/structure_check/SPECS.md#metric-for-check-the-structure-rules-check-dependability)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Expiration.
 
-### Metric for Readable specifications (readme-glanceability)
+### Metric for Display specifications readably (readme-glanceability)
 
 <!-- esoi-base: purpose=2bfbf87c cascading_conditionals=9b0e1a89 expiration=7c69d389 solution_ids=67269c86 measuring_solution_ids=554efb0d parameters=8cd8c379 command=088e264f parent_metric_ids=14f44a54 run_policy_ids=a8083038 cascading_conditionals_instruction=9ff54e42 cascading_conditionals_rating=4003109a cascading_conditionals_pass=dbccbaa4 cascading_conditionals_when=064524ee -->
 
@@ -245,7 +245,7 @@
 
 > **Measured by:**
 >
-> - **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+> - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness)): Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 **Purpose:** The average, over all intents evaluated, of how much of what an intent is, how its solutions fit together and where to go next a first-time reader gains from its page at first sight.
 
@@ -275,14 +275,14 @@
 **Expiration:** Results expire when a page's layout or the specification templates change; a tier's result otherwise stands.
 
 **Solution ids:**
-- [readable-specs](#readable-specs) (Readable specifications)
+- [readable-specs](#readable-specs) (Display specifications readably)
 
 **Measuring solution ids:**
-- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Real measurement)
+- [measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness) (Measure implementations on real cases)
 
 **Parameters:**
 
-- **Real measurement** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
+- **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
   - **Answer:** Cases: intents' pages as a first-time reader meets them at first sight, judged first by the properties of a clear page and then by simulated and real readers. Pass rule: the result is how much of what an intent is, how its solutions fit together and where to go next a reader gains; implementations compete and the best is kept. Ensures: Ensures a person who opens an intent understands at a glance what it is, how its solutions fit together and where to go next. Limits: Without a reader, it checks properties that a clear page has, which can't say whether a person finds the page clear. A simulated reader reads differently from a person. What a reader sees at first sight depends on where and how they read, which a count of lines only approximates.
 
@@ -292,7 +292,7 @@
 - [metric-intent-fidelity](../../SPECS.md#metric-for-communicate-intent-intent-fidelity)
 
 **Run policy ids:**
-- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Measurement policy)
+- [when-metrics-are-run](../../optimization/when_metrics_are_run/SPECS.md#when-metrics-are-run) (Run metrics when they can change a decision)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

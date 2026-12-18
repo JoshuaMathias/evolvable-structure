@@ -4,8 +4,8 @@ Breadcrumb: [Top](../../../../../../esoi/README.md) > [Pragmatic Understanding](
 
 | Implementation | Handle | Code | Selected |
 |---|---|---|---|
-| Routing written into the guidance | `local-application-index:skill_rows` | [`skill_rows.py`](skill_rows.py) |  |
-| Each intent's own specifications only | `local-application-index:specs_only` | [`specs_only.py`](specs_only.py) |  |
+| Routing Written into the Guidance | `local-application-index:skill_rows` | [`skill_rows.py`](skill_rows.py) |  |
+| Each Intent's Own Specifications Only | `local-application-index:specs_only` | [`specs_only.py`](specs_only.py) |  |
 
 ## Where to go next
 
