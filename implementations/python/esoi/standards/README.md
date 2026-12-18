@@ -28,7 +28,7 @@ flowchart LR
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
-judgement, assumptions_applied = apply_philosophy(decision, solution, framework=framework)
+judgement, assumptions_applied, upstream = apply_philosophy(decision, solution, framework=framework)
 instruction = instruct_as_author(author_words, reader=reader)
 interpretive_framework = interpret_philosophy(philosophy, assumptions, person_layer, holder=holder)
 steps_and_explanations = the_standard(author_words, newcomer, intent=intent, newcomer_kind=newcomer_kind)
@@ -60,7 +60,7 @@ steps_and_explanations = the_standard(author_words, newcomer, intent=intent, new
 - **Uses:** [Reuse unchanged outputs](../runtime/reuse_outputs/README.md)
 - **Used by:** [Weigh metric parts](../optimization/measurement_harness/weighing/README.md), [Design the framework](../README.md)
 - **Entry call:** `esoi.run("apply-philosophy", ...)`
-- **Selected implementation:** **[Model Judge with the Framework in Its Prompt](apply_philosophy/SPECS.md#apply-philosophymodel-judge):** A cheap pinned model is given the interpretive framework of the call (or one passed in), the solution and the decision, and answers with a judgement and the assumptions it applies, each with how. Assumption ids the framework does not hold are dropped. The judgement is kept under the framework's fingerprint, the decision and the model, so it is not paid for again until an assumption changes.
+- **Selected implementation:** **[Model Judge with the Framework in Its Prompt](apply_philosophy/SPECS.md#apply-philosophymodel-judge):** A cheap pinned model is given the interpretive framework of the call (or one passed in), the solution and the decision, and answers with a judgement and the assumptions it applies, each with how. Assumption ids the framework does not hold are dropped. The judgement is kept under the framework's fingerprint, the decision and the model, so it is not paid for again until an assumption changes. Its upstream operation walks a recorded judgement back through the assumptions applied (with their holders, sources and interpretations) to the framework, and writes the question for the owner, with no model call.
 - **Metric:** **[Measure intent fidelity](apply_philosophy/SPECS.md#metric-for-apply-philosophy):** Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
   - **Formula:** [(measure-intent-fidelity, 1)]
   - **Measured by:**

@@ -71,6 +71,15 @@
       "text": "Diverse coverage of consideration increases the chances of reaching useful understanding."
     },
     {
+      "id": "epistemology-owner-perspective",
+      "kind": "epistemological",
+      "holder": "Joshua",
+      "date": "2026-12-17",
+      "source": "Yes intent owner perspective counts, plus reasoning is related to my assumptions, if AI doubts they can review upstream until understanding the reasoning and if it doesn't match they can ask the user if they want to change any assumptions or anything along the upstream application",
+      "cited": "conversation with Claude Code",
+      "text": "Yes intent owner perspective counts"
+    },
+    {
       "id": "axiology-farthest-future",
       "kind": "axiological",
       "holder": "the author",
@@ -101,6 +110,15 @@
       "source": "author",
       "cited": "esoi_feedback.txt, 2026-12-17, Methodological",
       "text": "Numbers can represent any decision."
+    },
+    {
+      "id": "methodology-metric-probabilities",
+      "kind": "methodological",
+      "holder": "Joshua",
+      "date": "2026-12-17",
+      "source": "the root assumption is not at the word rating, it's all the metric values between 0 and 1, it's a choice on what they're supposed to represent, I suppose the assumption is that it's most useful for metrics to represent probabilities that the ideal is reached, relative to other options",
+      "cited": "conversation with Claude Code",
+      "text": "It is most useful for metrics to represent probabilities that the ideal is reached, relative to other options."
     }
   ],
   "note": "More specific assumptions are judgements of Apply philosophy, held downstream by the solutions that use them."

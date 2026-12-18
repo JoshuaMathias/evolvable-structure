@@ -8,7 +8,7 @@
 
 ### apply-philosophy
 
-<!-- esoi-base: name=e5a9c6b5 approach=97756a1b purpose=081aa56a description=3f8f5509 out_of_scope=2c523186 measures_of_success=25595e77 milestones=2c92d642 limitations=711df911 parameters=383b8017 inputs=ae4dc42d outputs=7910c44e usage_notes=d5a86f0a application_question=a651d3ae problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=f2ad580a interface_name=ba9a62bd implementations=953418de selected=953418de authoritative_metric_id=f2ad580a milestones_sentence=6c2bc83d -->
+<!-- esoi-base: name=e5a9c6b5 approach=97756a1b purpose=081aa56a description=95f238f9 out_of_scope=2c523186 measures_of_success=25595e77 milestones=2c92d642 limitations=711df911 parameters=383b8017 inputs=ae4dc42d outputs=ebfd72a0 usage_notes=8c5744cf application_question=a651d3ae problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=f2ad580a interface_name=ba9a62bd implementations=953418de selected=953418de authoritative_metric_id=f2ad580a milestones_sentence=6c2bc83d -->
 
 > Chosen now: [Model Judge with the Framework in Its Prompt](#apply-philosophymodel-judge) (it is the one selected).
 
@@ -18,7 +18,7 @@
 
 **Purpose:** Give every decision in the framework a judgement traced to its philosophy.
 
-**Description:** A decision made by the philosophy instead of by habit can be traced, questioned and changed where it rests on an assumption that changes. Many judgements are needed once and then reused, such as the assumption that options share weight equally when nothing distinguishes them; these are derived assumptions, and the caller records one in its own knowledge when it relies on it.
+**Description:** A decision made by the philosophy instead of by habit can be traced, questioned and changed where it rests on an assumption that changes. Many judgements are needed once and then reused, such as the assumption that options share weight equally when nothing distinguishes them; these are derived assumptions, and the caller records one in its own knowledge when it relies on it. A judgement can be questioned: the chain from it back to the assumptions applied and the framework is walked, and a mismatch becomes a question to the owner (Joshua, 2026-12-17: "if AI doubts they can review upstream until understanding the reasoning and if it doesn't match they can ask the user if they want to change any assumptions or anything along the upstream application").
 
 **Out of scope:** Decisions the intent owner has already made.
 
@@ -39,8 +39,9 @@
 **Outputs:**
 - judgement (the derived assumption)
 - assumptions_applied (the assumptions it rests on, and how)
+- upstream (from the operation `upstream` on a recorded judgement: the chain application, judgement, assumptions applied with their holder, source and interpretations, and the framework's layers and replaced assumptions; and owner_question, the question naming the assumptions and the application the owner could change)
 
-**Usage notes:** Weighing, the tier 1 and specification-writing briefs and metric formula derivation judge through it or carry the framework it reads. The applicability judge calls it as esoi.run("apply-philosophy", {"decision": ..., "solution": ...}) inside the call's framework.
+**Usage notes:** Weighing, the tier 1 and specification-writing briefs and metric formula derivation judge through it or carry the framework it reads. The applicability judge calls it as esoi.run("apply-philosophy", {"decision": ..., "solution": ...}) inside the call's framework. When an AI doubts a judgement it reviews upstream until it understands the reasoning: `upstream(record)` returns the chain, deterministically and with no model call. If the reasoning still does not match, it asks the person whether they want to change any assumption or anything along the upstream application, using `owner_question`. ESOI only produces the question; the adopter delivers it.
 
 **Application question:** What decision needs a judgement?
 
@@ -71,11 +72,11 @@
 
 ### apply-philosophy:model-judge
 
-<!-- esoi-base: name=a4a310d7 description=a19c37fa advantages=e6093d3f disadvantages=ebd391ee artifacts=8aee2dfe solution_id=9cf2d412 uses_solution_ids=295ee7c7 -->
+<!-- esoi-base: name=a4a310d7 description=4527c011 advantages=e6093d3f disadvantages=ebd391ee artifacts=5e38557d solution_id=9cf2d412 uses_solution_ids=295ee7c7 -->
 
 **Name:** Model Judge with the Framework in Its Prompt
 
-**Description:** A cheap pinned model is given the interpretive framework of the call (or one passed in), the solution and the decision, and answers with a judgement and the assumptions it applies, each with how. Assumption ids the framework does not hold are dropped. The judgement is kept under the framework's fingerprint, the decision and the model, so it is not paid for again until an assumption changes.
+**Description:** A cheap pinned model is given the interpretive framework of the call (or one passed in), the solution and the decision, and answers with a judgement and the assumptions it applies, each with how. Assumption ids the framework does not hold are dropped. The judgement is kept under the framework's fingerprint, the decision and the model, so it is not paid for again until an assumption changes. Its upstream operation walks a recorded judgement back through the assumptions applied (with their holders, sources and interpretations) to the framework, and writes the question for the owner, with no model call.
 
 **Advantages:** Any decision can be judged without writing a rule for it, and every judgement names the assumptions it rests on, so a person can see which one to change.
 
@@ -83,6 +84,7 @@
 
 **Artifacts:**
 - [implementations/python/esoi/standards/apply_philosophy/interface.py::ModelJudge](interface.py)
+- [implementations/python/esoi/standards/apply_philosophy/upstream.py](upstream.py)
 
 **Solution id:** [apply-philosophy](#apply-philosophy) (Apply philosophy)
 

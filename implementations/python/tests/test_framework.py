@@ -44,7 +44,7 @@ def fake(monkeypatch, tmp_path):
 def test_the_authors_framework_is_data_with_every_assumption_sourced():
     found = framework.author_framework()
     assert {a["kind"] for a in found["assumptions"]} == set(framework.KINDS)
-    assert all(a["id"] and a["text"] and a["source"] == "author" for a in found["assumptions"])
+    assert all(a["id"] and a["text"] and a["source"] and a["holder"] for a in found["assumptions"])
     assert all(found["kinds"][k]["judgement_follows"] for k in framework.KINDS)
     assert found["fingerprint"] == framework.author_framework()["fingerprint"]
 
@@ -83,6 +83,28 @@ def test_contextual_selection_reads_the_framework_the_call_carries(fake):
     with call_context.using_framework(None) as held:
         assert selection_cascade.choose("interpret-philosophy", scope="esoi").framework == held["fingerprint"]
     assert declare.framework is call_context.framework
+
+
+def test_upstream_walks_from_the_judgement_to_its_assumptions_and_asks_the_owner(fake):
+    judge = ModelJudge()
+    held = JudgedMerge().interpret(person_layer=PERSON)
+    record = judge.apply("how to share?", "weighing-metric-parts", held)
+    found = judge.upstream(record, "how to share?", "weighing-metric-parts", held)
+    steps = [s["step"] for s in found["upstream"]]
+    assert steps == ["application", "judgement", "assumptions applied", "framework"]
+    applied = found["upstream"][2]["assumptions"][0]
+    assert applied["id"] == "epistemology-unknowns-equal" and applied["holder"] == "the author" and applied["text"]
+    assert found["upstream"][3]["fingerprint"] == held["fingerprint"] and found["upstream"][3]["replaced"]
+    assert "[epistemology-unknowns-equal]" in found["owner_question"] and "how to share?" in found["owner_question"] and chr(0x2014) not in found["owner_question"]
+    assert fake.calls == 2   # one merge and one judgement; the walk calls no model
+
+
+def test_the_owners_words_are_assumptions_with_their_holder_date_and_source():
+    held = {a["id"]: a for a in framework.author_framework()["assumptions"]}
+    for key, kind in (("epistemology-owner-perspective", "epistemological"), ("methodology-metric-probabilities", "methodological")):
+        assert held[key]["kind"] == kind and held[key]["holder"] == "Joshua" and held[key]["date"] == "2026-12-17" and held[key]["cited"] == "conversation with Claude Code"
+    assert held["epistemology-owner-perspective"]["text"] == "Yes intent owner perspective counts"
+    assert held["methodology-metric-probabilities"]["source"].startswith("the root assumption is not at the word rating")
 
 
 def test_apply_philosophy_reuses_until_the_framework_changes(fake):
@@ -139,8 +161,8 @@ def test_the_holders_interpretation_is_part_of_the_framework():
 
 @pytest.mark.skipif(not os.environ.get("ESOI_MODEL_COMMAND"), reason="live proof: needs ESOI_MODEL_COMMAND (a cheap model command)")
 def test_live_a_persons_assumption_changes_a_weighing_decision(tmp_path, monkeypatch):
-    """The model judges only the structure; code shares the weight, so the numbers are exact. The author's framework, as written, counts evidence
-    as knowing a difference but does not count an untested owner's claim, so a person's assumption that the owner's own priority counts changes the result."""
+    """The model judges only the structure; code shares the weight, so the numbers are exact. The author's framework counts evidence and the intent owner's
+    own perspective as knowing a difference, and not anyone else's untested view; a person's assumption that evidence counts more than perspective removes the owner's."""
     import esoi
     monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path))
     parts = ["accuracy", "cost", "time"]
@@ -148,7 +170,6 @@ def test_live_a_persons_assumption_changes_a_weighing_decision(tmp_path, monkeyp
     halved = {"accuracy": 0.5, "cost": 0.25, "time": 0.25}
     claim = "accuracy matters more than cost or time"
     owner, evidence, other = ([{"claim": f"the intent owner states that {claim}" if basis == "owner" else f"a test shows that {claim}" if basis == "evidence" else f"a colleague thinks that {claim}", "basis": basis}] for basis in ("owner", "evidence", "perspective"))
-    counts_owner = {"holder": "Pat", "assumptions": [{"kind": "epistemological", "text": "The intent owner's own stated priority for their own intent counts as knowing a difference, even before it is tested."}]}
     evidence_first = {"holder": "Sam", "assumptions": [{"kind": "epistemological", "text": "Evidence counts more than perspective: what someone only believes or prefers does not make one option count more than another until evidence supports it."}]}
 
     def weigh(layer, known):
@@ -156,6 +177,6 @@ def test_live_a_persons_assumption_changes_a_weighing_decision(tmp_path, monkeyp
             return esoi.run("weighing-metric-parts", {"parts": parts, "evidence": {"known": known}}, arms={"weighing-metric-parts": "framework-judged"})["weights"]
     assert weigh(None, []) == pytest.approx(thirds)                      # the author's D2: no known difference, equal shares
     assert weigh(None, evidence) == pytest.approx(halved)                # D3 with D2: accuracy is its own node beside {cost, time}
-    assert weigh(None, owner) == pytest.approx(thirds)                   # the author's framework does not count an untested claim as knowing
-    assert weigh(counts_owner, owner) == pytest.approx(halved)           # a person's assumption that the owner's priority counts changes the weights
-    assert weigh(evidence_first, other) == pytest.approx(thirds)         # evidence counts more than perspective: a colleague's view is no known difference
+    assert weigh(None, owner) == pytest.approx(halved)                   # the author's framework: the intent owner's perspective counts as knowing
+    assert weigh(None, other) == pytest.approx(thirds)                   # and a colleague's untested view does not
+    assert weigh(evidence_first, owner) == pytest.approx(thirds)         # a person's "evidence counts more than perspective" removes the owner's claim too

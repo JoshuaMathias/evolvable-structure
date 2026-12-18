@@ -5,6 +5,7 @@ from typing import Any, Dict, Mapping, Optional, Protocol, runtime_checkable
 from esoi.runtime.implementation_selection import call_context
 from esoi.runtime.implementation_selection.declare import implementation, solution
 from esoi.runtime.reuse_outputs import reuse
+from esoi.standards.apply_philosophy import upstream
 from esoi.standards.interpret_philosophy import framework as shape, model_call
 
 __all__ = ["ApplyPhilosophy", "SYSTEM"]
@@ -26,6 +27,8 @@ class ApplyPhilosophy(Protocol):
 
     def apply(self, decision: str, solution: str = "", framework: Optional[Mapping[str, Any]] = None, model: str = "") -> Dict[str, Any]: ...
 
+    def upstream(self, record: Mapping[str, Any], decision: str = "", solution: str = "", framework: Optional[Mapping[str, Any]] = None) -> Dict[str, Any]: ...
+
 
 @implementation("apply-philosophy", "model-judge")
 class ModelJudge:
@@ -46,6 +49,10 @@ class ModelJudge:
                           {"framework": held["fingerprint"], "model": model}, reuse.version_of(ModelJudge, SYSTEM),
                           lambda: self.judge(held, decision, solution, model), directory=self.directory)
         return {**kept["outputs"], "reused": kept["reused"], "framework": held["fingerprint"], "model": model}
+
+    def upstream(self, record: Mapping[str, Any], decision: str = "", solution: str = "", framework: Optional[Mapping[str, Any]] = None) -> Dict[str, Any]:
+        """The chain upstream of a recorded judgement (application, judgement, assumptions applied, framework) and a question naming what the owner could change; no model call."""
+        return upstream.review(record, dict(framework) if framework else call_context.framework(), decision, solution)
 
     def judge(self, held: Mapping[str, Any], decision: str, solution: str, model: str) -> Dict[str, Any]:
         user = f"{shape.render(held)}\n\nSolution the decision is for: {solution or '(none named)'}\nDecision: {decision}"
