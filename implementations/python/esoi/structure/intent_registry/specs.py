@@ -128,6 +128,10 @@ TECHNICAL_COLUMNS = {
     "intent.csv": {"implements"},
     "problems.csv": {"name"},   # the short human label every generated page leads with (the sentence is long); S46 informs when it is missing
 }
+#: The applied solutions of an intent (``esoi.structure.library_adoption.applied``): an optional file beside ``solutions.csv``, key ``applied_id``. Every column is an id,
+#: a reference or a value the applying intent chose (a binding, an answer, a certainty), so it holds no field of the template and R7 does not apply to it; rule S70 checks it.
+APPLIED_FILE, APPLIED_KEY = "applied_solutions.csv", "applied_id"
+TECHNICAL_COLUMNS[APPLIED_FILE] = {"kind", "origin", "version_policy", "parameters", "application_answer", "certainty", REVIEW_COLUMN, HUMAN_COLUMN}
 for review_file in REVIEW_FILES:
     TECHNICAL_COLUMNS[review_file] = TECHNICAL_COLUMNS.get(review_file, set()) | {REVIEW_COLUMN, HUMAN_COLUMN}   # marks of who reviewed and who wrote, not specification text
 
@@ -356,6 +360,7 @@ class SpecSet:
     adopted: Set[str]
     index: Dict[str, Dict[str, Dict[str, str]]] = field(default_factory=dict)
     specified: Set[str] = field(default_factory=set)
+    measure_ids: Set[str] = field(default_factory=set)   # applied rows of kind measure (``applied_solutions.csv``): a metric's ``measuring_solution_ids`` may name them
     measuring: Set[str] = field(default_factory=set)   # solutions that carry out a metric (``measuring_solution_ids``): tied to the metric's solution, so they need no problem, ideal or metric of their own
     bad: List[str] = field(default_factory=list)
 
@@ -579,7 +584,7 @@ def check_implementations_and_metrics(rs: SpecSet, require_command: bool) -> Non
         evaluates = ids(row.get("measures_metric_ids", ""))   # a metric's metric (principle 4): the owner rates the metrics it names
         rs.unknown(mid, "solution_ids", ids(row.get("solution_ids", "")), solutions)
         rs.unknown(mid, "measures_metric_ids", evaluates, rs.index["metric"])
-        rs.unknown(mid, "measuring_solution_ids", ids(row.get("measuring_solution_ids", "")), solutions)
+        rs.unknown(mid, "measuring_solution_ids", ids(row.get("measuring_solution_ids", "")), {**solutions, **dict.fromkeys(rs.measure_ids, {})})
         if not ids(row.get("solution_ids", "")) and not evaluates:
             rs.bad.append(f"R3 {mid}: measures no solution")
         if require_command and not rs.skipped("metric", row) and not rs.specification_only("metric", row) \
@@ -639,7 +644,7 @@ def check_specs(struct: Path, template: Template, waived: Optional[Set[str]] = N
                   require_parent: bool = False, tables: Optional[Dict[str, List[Dict[str, str]]]] = None,
                   retired: Optional[Set[str]] = None, scope: str = "the overall network",
                   approved: Optional[Dict[str, Set[str]]] = None, metric_command: str = DEFAULT_METRIC_COMMAND,
-                  adopted: Optional[Set[str]] = None) -> List[str]:
+                  adopted: Optional[Set[str]] = None, measure_ids: Optional[Set[str]] = None) -> List[str]:
     """Problems found in the intent specifications of ``struct``. ``waived`` holds solution ids whose specifications are still
     to be written (each is justified in the registry's waivers); their own template fields, links, implementations
     and metrics are not checked, and nothing else is relaxed. A problem may carry a ``related_problem_ids`` column
@@ -652,8 +657,9 @@ def check_specs(struct: Path, template: Template, waived: Optional[Set[str]] = N
     wherever they appear (``overall_solution_ids`` in the intent layout); ``scope`` names, in a parent-link message, where
     the link should have resolved. ``adopted`` holds the ids of solutions adopted from a library: the library says what they are
     for, so their template fields, problems, ideals and metric are not required here, while their metrics, implementations
-    and every id that points at them are checked like any solution's."""
-    rs = SpecSet(read_tables(struct, tables), {entity: key for entity, (_, key) in FILES.items()}, waived or set(), adopted or set())
+    and every id that points at them are checked like any solution's. ``measure_ids`` holds the ids of the applied rows of kind measure, which a metric's
+    ``measuring_solution_ids`` may name besides a measuring solution."""
+    rs = SpecSet(read_tables(struct, tables), {entity: key for entity, (_, key) in FILES.items()}, waived or set(), adopted or set(), measure_ids=set(measure_ids or ()))
     index_tables(rs, overall)
     commanded = solutions_with_a_command(rs.index["metric"].values(), metric_command)
     rs.specified = {rid for rid in rs.index["solution"] if rid not in commanded}

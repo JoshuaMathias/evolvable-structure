@@ -37,6 +37,7 @@ Steps for a task you already know you want to do.
 - [Declare a solution's interface and call it with one function](how-to/declare-a-solutions-interface.md): kind, entry, example, `run(id, input)`, the outcomes, the opt-in checks.
 - [Assemble the parts of a program by name](how-to/assemble-by-name.md): resolve, build in dependency order, fail early.
 - [Adopt a solution from a library](how-to/adopt-a-solution-from-a-library.md): refer to a library's solution instead of copying its specifications (rule S53).
+- [Apply a solution to an intent](how-to/apply-a-solution-to-an-intent.md): one row per use of a solution, read from its origin, with bindings and a certainty (rule S70).
 - [Declare what an implementation needs from its environment](how-to/declare-environment-needs.md): variables, API keys, packages, binaries, services; generate the `.env` template and install script.
 - [Install only what your solutions need](how-to/install-only-what-you-need.md): the closure, the plan, the resolution ladder, coherence in CI.
 - [Build on another package's defaults and say why you differ](how-to/hierarchical-defaults.md): a parent's defaults, one `explain`, reasons for each override, rule S35.

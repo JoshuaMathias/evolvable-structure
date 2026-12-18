@@ -54,7 +54,7 @@ def spec_links(view: View, registry: Registry, intent: Intent) -> List[str]:
     return out
 
 
-def code_view(registry: Registry, intent: Intent) -> List[str]:
+def code_view(registry: Registry, intent: Intent, view: Optional[View] = None) -> List[str]:
     """``## Code view``: one line for each solution of the intent, ``outputs = solution_id(inputs, parameter=parameter)``, with inputs by position and
     parameters by name, from the names of its interface items (a solution whose interface is free text shows what it can: ``result`` and ``...``)."""
     from esoi.structure.intent_registry import interface_items as items
@@ -66,7 +66,19 @@ def code_view(registry: Registry, intent: Intent) -> List[str]:
         params = [f"{i.name}={i.name}" for i in got["parameters"] or []] if got["parameters"] is not None else ["..."]
         call = f"{r.get('solution_id', '').replace('-', '_')}({', '.join(ins + params)})"
         lines.append(f"{', '.join(outs)} = {call}" if outs else call)
+    lines += applied_lines(registry, intent, view)
     return ["## Code view", "", "Each solution as a function call: inputs by position, parameters by name, outputs on the left.", "", "```python"] + lines + ["```", ""] if lines else []
+
+
+def applied_lines(registry: Registry, intent: Intent, view: Optional[View]) -> List[str]:
+    """The code view lines of the intent's applied solutions (``applied_solutions.csv``, kind solution), each a call of its origin solution with its bindings; none without a configuration."""
+    mine_here = [r for r in registry.applied if r.get("intent_id", intent.intent_id) == intent.intent_id and r.get("kind", "solution") == "solution"]
+    if not mine_here or view is None or view.config is None:
+        return []
+    from esoi.structure.library_adoption import applied, applied_repo
+    from esoi.structure.library_adoption.resolve import Libraries
+    found = applied_repo.resolve_all(Libraries(view.config), registry, {i.intent_id: i for i in view.intents})
+    return applied.code_lines(a for a in found if a.row in mine_here)
 
 
 def navigation(view: View, registry: Registry, intent: Intent) -> List[str]:
@@ -273,7 +285,7 @@ def render_glance(registry: Registry, intent: Intent, view: View) -> str:
     picture = diagram.block(registry, intent)
     if picture:
         lines += ["## Diagram", "", "Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.", ""] + picture + [""]
-    lines += code_view(registry, intent)
+    lines += code_view(registry, intent, view)
     lines += running_experiments(view, intent)
     shorts = short_lists(view, registry, intent)
     if shorts:

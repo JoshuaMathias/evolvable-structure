@@ -112,7 +112,8 @@ def intent_spec_problems(ctx: Context, pending: set, adopted: set) -> List[str]:
     every = {entity: {r.get(key, "") for r in tree[entity]} - {""} for entity, key in KEYS.items()}
     return bad + [f"S26 {line}" for line in check_specs(
         config.structure, ctx.template, pending, overall=every, tables=tree, retired={"overall_solution_ids"}, scope="the intent tree",
-        require_parent=bool(config.option("S26", "require_parent", False)), approved=config.approved_fields, metric_command=config.metric_command, adopted=adopted)]
+        require_parent=bool(config.option("S26", "require_parent", False)), approved=config.approved_fields, metric_command=config.metric_command, adopted=adopted,
+        measure_ids={r.get("applied_id", "") for r in ctx.registry.applied if r.get("kind") == "measure"})]
 
 
 def legacy_spec_problems(ctx: Context, pending: set, adopted: set) -> List[str]:

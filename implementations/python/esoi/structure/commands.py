@@ -123,7 +123,8 @@ def intent_tree_problems(config) -> list:
               "implementation": "implementation_id", "metric": "metric_id"}.items()}
     problems = [line for _, folder in intents.folders(config) for line in check_headers(folder, tpl, approved=config.approved_fields, metric_command=config.metric_command)]
     problems += check_specs(config.structure, tpl, overall=every, tables=tree, retired={"overall_solution_ids"}, scope="the intent tree",
-                             approved=config.approved_fields, metric_command=config.metric_command)
+                             approved=config.approved_fields, metric_command=config.metric_command,
+                             measure_ids={r.get("applied_id", "") for r in loaded.applied if r.get("kind") == "measure"})
     return problems
 
 

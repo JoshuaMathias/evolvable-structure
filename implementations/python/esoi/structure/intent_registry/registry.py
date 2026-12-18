@@ -36,6 +36,7 @@ class Registry:
     specifications: List[Dict[str, str]] = field(default_factory=list)   # solutions with no metric command (derived)
     solution_order: List[str] = field(default_factory=list)   # every solution id in tree order
     legacy_metric_text: List[str] = field(default_factory=list)   # ids of metrics whose own row still holds name/purpose/limitations (``measuring``)
+    applied: List[Dict[str, str]] = field(default_factory=list)   # the applied solutions of every intent (``applied_solutions.csv``, ``esoi.structure.library_adoption.applied``)
     adopted: List[Dict[str, str]] = field(default_factory=list)   # rows whose `adopts` cell references a library's solution (the same row objects as in ``solutions`` or ``specifications``)
 
     def every_solution(self) -> List[Dict[str, str]]:
@@ -127,6 +128,7 @@ def load(config: Config) -> Registry:
         problems=read_rows(config, "problems.csv"),
         ideals=read_rows(config, "ideals.csv"),
         implementations=read_rows(config, "implementations.csv"),
+        applied=read_rows(config, "applied_solutions.csv"),
         waivers=fill_columns("waivers.csv", read_rows(config, "waivers.csv"), missing),
         principles=read_rows(config, "principles.csv"),
         missing=missing)
