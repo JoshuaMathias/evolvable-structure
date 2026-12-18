@@ -70,5 +70,5 @@ class FrameworkJudged:
         held = call_context.framework()
         if held["fingerprint"] == recorded["framework"]:
             return [recorded["judgements"][key]["judgement"] for key in framework_judged.ROOTS]
-        found = framework_judged.derive(judge, recorded["judgements"], framework_judged.ROOTS, ROOT_MODEL, authors=len(held.get("layers", [])) <= 1)
+        found = framework_judged.derive(judge, recorded["judgements"], framework_judged.ROOTS, ROOT_MODEL, replaced=[r["id"] for r in held.get("replaced", [])])
         return [found[key]["judgement"] for key in framework_judged.ROOTS]

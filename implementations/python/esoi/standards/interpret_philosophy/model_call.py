@@ -13,7 +13,8 @@ from typing import Any, Dict, Mapping, Optional
 
 from esoi.understanding.esoi_for_ai.interface import CommandProvider
 
-PINNED_MODEL = "claude-haiku-5-5"   # cheap tier; the judgements are short and the framework carries the weight
+PINNED_MODEL = "claude-haiku-5-5"   # cheap tier for ordinary served judgements
+FOUNDATIONAL_MODEL = "claude-sonnet-5-5"   # a person's layer is merged once and kept, and every judgement after it depends on the merge, so it is not left to the cheapest tier
 COMMAND_ENV = "ESOI_MODEL_COMMAND"
 MODEL_ENV = "ESOI_MODEL"
 

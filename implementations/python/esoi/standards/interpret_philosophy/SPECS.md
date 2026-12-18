@@ -96,15 +96,15 @@
 
 ### interpret-philosophy:judged-merge
 
-<!-- esoi-base: name=d74b4f2b description=07f93cc8 advantages=6592f69d disadvantages=0af51966 artifacts=e6868380 solution_id=696997e1 uses_solution_ids=295ee7c7 -->
+<!-- esoi-base: name=d74b4f2b description=2a7bf062 advantages=6592f69d disadvantages=5c44fed9 artifacts=e6868380 solution_id=696997e1 uses_solution_ids=295ee7c7 -->
 
 **Name:** Judged Merge of a Person's Layer
 
-**Description:** A person's or project's assumptions are laid over the author's. One call to a cheap pinned model reads both lists and names which of the author's assumptions each of the person's contradicts. The author's assumption is kept wherever the person states nothing for it, and is dropped only where the person's contradicts it; every assumption of the person's is added with its source. With no layer it returns the author's framework without a call. The decision is kept under the base framework, the layer and the model, so the same layer is judged once.
+**Description:** A person's or project's assumptions are laid over the author's. One call to claude-sonnet-5-5 (a foundational judgement: a layer is merged once, kept, and every judgement after it depends on it, so the model is a parameter in the cache key and not the cheapest tier) reads both lists and names which of the author's assumptions each of the person's contradicts. The author's assumption is kept wherever the person states nothing for it, and is dropped only where the person's contradicts it; every assumption of the person's is added with its source. With no layer it returns the author's framework without a call. The decision is kept under the base framework, the layer and the model, so the same layer is judged once.
 
 **Advantages:** A person answers a few prompts and still gets a whole framework, since everything they leave unstated keeps the author's assumption. A contradiction is found by meaning, not by matching words.
 
-**Disadvantages:** A model judges the contradictions, so a borderline case can go either way; the merged framework lists which author assumptions were replaced and by what so a person can correct it. It needs a model command.
+**Disadvantages:** A model judges the contradictions (a miss gives a person the wrong weights, so the live test runs the merge repeatedly), so a borderline case can go either way; the merged framework lists which author assumptions were replaced and by what so a person can correct it. It needs a model command.
 
 **Artifacts:**
 - [implementations/python/esoi/standards/interpret_philosophy/interface.py::JudgedMerge](interface.py)

@@ -19,6 +19,8 @@ PERSON = {"holder": "Pat", "assumptions": [{"kind": "epistemological", "text": "
 
 
 class Fake:
+    models = []
+
     """Answers like a model: Interpret's judge says Pat's axiological assumption contradicts the author's farthest-future one; Apply's judge names an assumption."""
 
     def __init__(self):
@@ -26,6 +28,7 @@ class Fake:
 
     def answer(self, messages, model=None, system=None):
         self.calls += 1
+        self.models.append(model)
         text = messages[0]["content"]
         if "Person's assumptions" in text:
             return json.dumps({"contradictions": [{"person": "pat-axiological-2", "author": ["axiology-farthest-future"], "reason": "opposite"}]})
@@ -65,6 +68,7 @@ def test_the_persons_layer_replaces_only_what_it_contradicts(fake):
     assert merged["fingerprint"] != framework.author_framework()["fingerprint"]
     JudgedMerge().interpret(person_layer=PERSON)
     assert fake.calls == 1   # the same layer is judged once: Reuse unchanged outputs
+    assert fake.models[-1] == "claude-sonnet-5-5"   # the merge is foundational: kept, and read by every judgement after it, so not the cheapest tier
 
 
 def test_one_place_caller_then_project_then_author(fake, tmp_path, tmp_path_factory):
@@ -138,6 +142,31 @@ def test_derive_never_regenerates_a_confirmed_judgement_and_passes_it_on():
     found = framework_judged.derive(Judge(), entries, ["D5", "D4"], "m")
     assert found["D4"]["judgement"] == "the owner's" and [d for d, _ in seen if d == "D4"] == []
     assert ("D5", ["D4"]) in seen                                                         # D5 is derived with the owner's D4 as its prior
+
+
+def confirmed_entries():
+    entries = {k: {"decision": k} for k in framework_judged.DEPENDS}
+    entries["D4"] = {"decision": "D4", "judgement": "the owner's", "assumptions_applied": [{"id": "methodology-explicit-structure"}, {"id": "ontology-structure"}],
+                     "confirmed": {"by": "Joshua"}}
+    return entries
+
+
+class Counting:
+    def __init__(self):
+        self.asked = []
+
+    def apply(self, decision, solution, model="", prior=()):
+        self.asked.append(decision)
+        return {"judgement": f"made {decision}", "assumptions_applied": [], "earlier_applied": [], "framework": "f"}
+
+
+def test_a_confirmed_judgement_carries_over_to_a_persons_framework_unless_a_replaced_assumption_was_applied():
+    unrelated, judge = ["epistemology-owner-perspective"], Counting()
+    kept = framework_judged.derive(judge, confirmed_entries(), ["D4"], "m", replaced=unrelated)      # the merge replaced an assumption D4 did not apply
+    assert kept["D4"]["judgement"] == "the owner's" and "rederived_because" not in kept["D4"] and judge.asked == []
+    judge = Counting()
+    again = framework_judged.derive(judge, confirmed_entries(), ["D4"], "m", replaced=["ontology-structure", "axiology-individuation"])   # one D4 applied was replaced
+    assert again["D4"]["judgement"] == "made D4" and again["D4"]["rederived_because"] == ["ontology-structure"] and judge.asked.count("D4") == 1
 
 
 def test_the_owners_correction_is_a_lesson_the_judge_reads_on_later_judgements(fake):

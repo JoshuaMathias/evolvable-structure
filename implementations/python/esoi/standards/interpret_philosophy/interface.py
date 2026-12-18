@@ -64,7 +64,7 @@ class JudgedMerge:
         layer = framework.normalize_layer(person_layer)
         if layer.get("fingerprint"):
             return layer
-        model = model_call.model_of(self.model)
+        model = model_call.model_of(self.model or model_call.FOUNDATIONAL_MODEL)
         inputs = {"base": base["fingerprint"], "layer": layer}
         kept = reuse.call("interpret-philosophy", inputs, {"model": model}, reuse.version_of(JudgedMerge, framework),
                           lambda: self.decide(base, layer, model), directory=self.directory)
