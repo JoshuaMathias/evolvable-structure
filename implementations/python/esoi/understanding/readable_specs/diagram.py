@@ -41,6 +41,10 @@ OUTPUT_NAME = re.compile(r"(?:^|(?<=[.!?] ))([A-Z][A-Za-z0-9 ,'/()-]{0,60}?):(?=
 def output_label(outputs: str) -> str:
     """What an arrow carries: the names of the provider's outputs (the words before each colon of ``Name: description`` lines) so the picture
     stays short and the descriptions stay in the specification; an ``outputs`` cell in another shape is shown whole."""
+    from esoi.structure.intent_registry import interface_items
+    items = interface_items.names(outputs)
+    if items:
+        return clip(", ".join(items))
     text = " ".join(written(outputs).split())
     names = OUTPUT_NAME.findall(text)
     return clip(", ".join(n.strip() for n in names)) if names else clip(text)

@@ -132,7 +132,7 @@ def test_an_implementations_dependencies_are_links_in_the_readme_list_and_in_the
     loaded = registry.load(cfg)
     view = readme_view.view_of(cfg, loaded)
     block = block_of(page(cfg), "### [Greetings sent]")
-    assert "**Uses:** [Greeting function](SPECS.md#greet-a-person), [Project structure](SPECS.md#project-structure)." in block
+    assert "- **Uses:** [Greeting function](SPECS.md#greet-a-person), [Project structure](SPECS.md#project-structure)" in block
     _, specs = spec_page_sync.expected_pages(cfg, loaded)
     spec = specs[cfg.structure]
     section = spec.split("### project-purpose:the-project", 1)[1].split("\n### ", 1)[0]

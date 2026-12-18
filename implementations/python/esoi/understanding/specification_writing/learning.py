@@ -72,7 +72,7 @@ def store_template(config: Config):
 def nearest(config: Config, kind: str, field: str, limit: int = 2) -> List[Dict[str, str]]:
     """The recorded corrections that bear most on a field, newest first within each rank: the same type and field, then the same field of another
     type, then another field of the same type."""
-    rows = list(reversed(store.read(config)))
+    rows = [r for r in reversed(store.read(config)) if r.get("by") != "ai"]   # an AI's own rename is no correction by the owner
     ranked = [r for r in rows if r["kind"] == kind and r["field"] == field] + [r for r in rows if r["field"] == field and r["kind"] != kind] \
         + [r for r in rows if r["kind"] == kind and r["field"] != field]
     return ranked[:limit]
@@ -137,7 +137,7 @@ def writing_lines(config: Config, kind: str, field: str = "") -> List[str]:
 
 def cases(config: Config) -> List[Dict[str, str]]:
     """The labelled cases of the specification-quality metric that the corrections make: for each, the AI's earlier text and the author's text of one field."""
-    return [{"case_id": f"{r['spec_id']}/{r['field']}", **r} for r in store.read(config)]
+    return [{"case_id": f"{r['spec_id']}/{r['field']}", **r} for r in store.read(config) if r.get("by") != "ai"]
 
 
 def score_of(row: Dict[str, str]) -> Optional[float]:

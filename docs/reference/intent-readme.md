@@ -8,14 +8,15 @@ the CSV files, then run the command. A person's own prose about the network stay
 
 | Part | Heading | What it holds |
 |---|---|---|
-| 1 | the intent's name | `**Vision statement:** <the statement>` directly under the title, the breadcrumb line (`Top > Container > ... > this page`, each ancestor linked to its README), and the opportunities (for a sub-intent, the implementation of the parent intent it arises from, linked to the parent) |
+| 1 | the intent's name | `**Vision statement:** <the statement>` directly under the title, the breadcrumb line (`Top > Container > ... > this page`, each ancestor linked to its README), and, for a sub-intent, the implementation of the parent intent it arises from (linked to the parent); the opportunities are a line of their own |
 | 2 | How the solutions fit together | The solution coherence paragraph |
 | 3 | Diagram | The Mermaid diagram of the solutions' connections, the same source as `diagram.md` |
+| 3a | Code view | One line for each solution, `outputs = solution_id(inputs, parameter=parameter)`: inputs by position, parameters by name, from the names of the solution's interface items |
 | 3b | One level below | Each child with a link and its kind, so a reader sees before clicking whether it goes deeper: a sub-intent with its vision statement; a solution with its own page (`solution with implementations`, or `... and parts below it` when it has folders below) with its purpose; a solution with no page of its own with its purpose and a note that its implementations are in this intent's specs |
 | 4 | Solutions at a glance | One row per solution: its one-line entry call (`package.run("id", example)`, or "no entry declared"), its selected implementation and its metrics |
 | 5 | Problems and ideals | One line each: the id and the first sentence; at most 10 of each, with a link to the full list below |
 | 6 | Metrics and their leaders | Each metric with the implementation that leads it in the results log and its score |
-| 7 | Where to go next | Links down to each sub-intent, up to the parent intent and out to the repository's top README, the spec files, and the diagram page |
+| 7 | Specification files | Links to the spec files and the diagram page (the sub-intents are in each solution's block and in One level below; the parent is in the breadcrumb) |
 | 8 | The full spec | After a divider (`---`): the full problem, ideal, solution, implementation and metric tables |
 | 9 | Generated note | The last line of the page: it was generated from the CSV files beside it by `esoi readmes`. It is not at the top because a reader needs the purpose first; rule S8 compares the whole page with its specs, so the note is part of what is checked |
 
@@ -25,7 +26,7 @@ coherence paragraph), generated from the same lines as the diagram in the README
 
 ## Folders beside the code
 
-Where a repository keeps its specs beside the code ([the standard](specs-beside-code.md)), the top intent's page lists the solution folders under "Where to go next" ("Specifications beside the code"), a sub-intent beside its code gets the page above, and every solution folder gets its own generated page, described in the standard. The two kinds of page look different on purpose: an intent page lists its children ("One level below") with their kinds, and a leaf solution page, the bottom of the hierarchy, has no children section at all, only its implementations. It is never announced in words.
+Where a repository keeps its specs beside the code ([the standard](specs-beside-code.md)), the top intent's page lists the solution folders under "Specification files" ("Specifications beside the code"), a sub-intent beside its code gets the page above, and every solution folder gets its own generated page, described in the standard. The two kinds of page look different on purpose: an intent page lists its children ("One level below") with their kinds, and a leaf solution page, the bottom of the hierarchy, has no children section at all, only its implementations. It is never announced in words.
 
 ### Top implementations (standard for every solution page)
 

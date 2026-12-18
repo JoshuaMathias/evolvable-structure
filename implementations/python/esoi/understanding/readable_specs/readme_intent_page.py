@@ -54,6 +54,21 @@ def spec_links(view: View, registry: Registry, intent: Intent) -> List[str]:
     return out
 
 
+def code_view(registry: Registry, intent: Intent) -> List[str]:
+    """``## Code view``: one line for each solution of the intent, ``outputs = solution_id(inputs, parameter=parameter)``, with inputs by position and
+    parameters by name, from the names of its interface items (a solution whose interface is free text shows what it can: ``result`` and ``...``)."""
+    from esoi.structure.intent_registry import interface_items as items
+    lines: List[str] = []
+    for r in mine(registry.every_solution(), intent.intent_id):
+        got = items.cells(r)
+        outs = [i.name for i in got["outputs"] or []] or (["result"] if (r.get("outputs") or "").strip() else [])
+        ins = [i.name for i in got["inputs"]] if got["inputs"] is not None else ["..."]
+        params = [f"{i.name}={i.name}" for i in got["parameters"] or []] if got["parameters"] is not None else ["..."]
+        call = f"{r.get('solution_id', '').replace('-', '_')}({', '.join(ins + params)})"
+        lines.append(f"{', '.join(outs)} = {call}" if outs else call)
+    return ["## Code view", "", "Each solution as a function call: inputs by position, parameters by name, outputs on the left.", "", "```python"] + lines + ["```", ""] if lines else []
+
+
 def navigation(view: View, registry: Registry, intent: Intent) -> List[str]:
     """Where to go next: sub-intents, the parent intent, the repository's top README and the specification files."""
     if view.config is None:
@@ -220,7 +235,7 @@ def render_full(registry: Registry, intent: Intent, view: View) -> str:
     lines = heading(intent, view)
     if not intent.is_top:
         lines += [f"This sub-intent {arising(intent)} of its parent "
-                  f"intent `{intent.parent}`. Opportunities: {one_line(intent.row.get('opportunities', ''))}", ""]
+                  f"intent `{intent.parent}`.", "", f"Opportunities: {one_line(intent.row.get('opportunities', ''))}", ""]
     if intent.row.get("solution_coherence", "").strip():
         lines += ["## How the solutions fit together", "", one_line(intent.row["solution_coherence"]), ""]
     lines += running_experiments(view, intent) + readme_adopted.lines(view, registry, intent)
@@ -250,7 +265,7 @@ def render_glance(registry: Registry, intent: Intent, view: View) -> str:
     lines = heading(intent, view)
     opportunities = one_line(intent.row.get("opportunities", ""))
     if not intent.is_top:
-        lines += [arises(view, intent) + (f" Opportunities: {opportunities}" if opportunities else ""), ""]
+        lines += [arises(view, intent), ""] + ([f"Opportunities: {opportunities}", ""] if opportunities else [])
     elif opportunities:
         lines += [f"Opportunities: {opportunities}", ""]
     if intent.row.get("solution_coherence", "").strip():
@@ -258,6 +273,7 @@ def render_glance(registry: Registry, intent: Intent, view: View) -> str:
     picture = diagram.block(registry, intent)
     if picture:
         lines += ["## Diagram", "", "Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.", ""] + picture + [""]
+    lines += code_view(registry, intent)
     lines += running_experiments(view, intent)
     shorts = short_lists(view, registry, intent)
     if shorts:
@@ -268,9 +284,9 @@ def render_glance(registry: Registry, intent: Intent, view: View) -> str:
     metrics = unattached_metrics(view, registry, intent)
     if metrics:
         lines += ["## Metrics", ""] + metrics + [""]
-    nav = navigation(view, registry, intent)
-    if nav:
-        lines += ["## Where to go next", ""] + nav + [""]
+    files = spec_links(view, registry, intent) if view.config is not None else []
+    if files:
+        lines += ["## Specification files", ""] + files + [""]
     return "\n".join(lines + [NOTE]).rstrip() + "\n"
 
 

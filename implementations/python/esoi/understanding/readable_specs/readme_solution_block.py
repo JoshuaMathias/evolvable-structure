@@ -11,6 +11,7 @@ from typing import Dict, List
 
 from esoi.structure.intent_registry import measuring
 from esoi.structure.intent_registry.registry import Registry
+from esoi.structure.intent_registry.tables import ids
 from esoi.understanding.readable_specs import readme_links, readme_top_implementations
 from esoi.understanding.readable_specs.readme_view import View, entry_call, impl_label, impl_row, one_line
 
@@ -28,8 +29,36 @@ def implementation_line(registry: Registry, view: View, folder: Path, solution: 
     row = impl_row(registry, sid, picked)
     if row is None:
         return f"- **Selected implementation:** {impl_label(registry, sid, picked)}"
-    used = readme_links.uses(view, registry, folder, row)
-    return f"- **Selected implementation:** {readme_links.entry(view, folder, row, 'implementation_id')}" + (f" **Uses:** {used}." if used else "")
+    return f"- **Selected implementation:** {readme_links.entry(view, folder, row, 'implementation_id')}"
+
+
+def connection_lines(registry: Registry, view: View, folder: Path, solution: Dict[str, str]) -> List[str]:
+    """What connects to the solution, so a reader sees its role: its problems and ideals (each a bold linked name with its one-liner), then the
+    solutions it uses (through its implementations) and the solutions that use it, as links."""
+    sid = solution.get("solution_id", "")
+    out: List[str] = []
+    for title, key, rows in (("Problems", "problem_id", registry.problems), ("Ideals", "ideal_id", registry.ideals)):
+        column = "problem_ids" if key == "problem_id" else "ideal_ids"
+        wanted = [i for i in ids(solution.get(column, "")) + ids(solution.get("parent_" + column, "")) ]
+        held = {r.get(key, ""): r for r in rows}
+        found = [held[i] for i in dict.fromkeys(wanted) if i in held]
+        if found:
+            out += [f"- **{title}:**"] + [f"  - {readme_links.entry(view, folder, r, key)}" for r in found]
+    rows = readme_links.links_of(view).rows_of(registry)
+    uses_ids: List[str] = []
+    used_by: List[str] = []
+    for impl in registry.implementations:
+        used = ids(impl.get("uses_solution_ids", ""))
+        if impl.get("solution_id", "") == sid:
+            uses_ids += [u for u in used if u != sid]
+        elif sid in used:
+            used_by.append(impl.get("solution_id", ""))
+    for title, found in (("Uses", uses_ids), ("Used by", used_by)):
+        shown = [readme_links.linked(view, folder, i, readme_links.name_of(rows[i], "solution_id"), "solution") if i in rows else f"`{i}`"
+                 for i in dict.fromkeys(found)]
+        if shown:
+            out.append(f"- **{title}:** " + ", ".join(shown))
+    return out
 
 
 def measuring_lines(registry: Registry, view: View, folder: Path, metric: Dict[str, str]) -> List[str]:
@@ -76,6 +105,7 @@ def block(registry: Registry, view: View, folder: Path, solution: Dict[str, str]
         said = one_line(solution.get(column, ""))
         if said and said.lower().rstrip(".") != "none":
             lines += [f"**{label}:** {said}", ""]
+    lines += connection_lines(registry, view, folder, solution)
     lines += [f"- **Entry call:** {entry_call(view, view.config.package if view.config else '', sid, solution)}", implementation_line(registry, view, folder, solution)]
     for metric in readme_top_implementations.metrics_of(registry, solution):
         lines += metric_lines(registry, view, folder, metric)

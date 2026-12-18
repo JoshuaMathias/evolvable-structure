@@ -19,7 +19,7 @@ def page(cfg, layout=None, which=0):
 def test_the_glance_page_is_one_page_in_the_owners_order_with_no_second_copy_of_the_specifications(cfg):
     text = page(cfg)
     assert text.startswith("# Consistent greetings\n\n**Vision statement:** Every person is greeted by their own name.")
-    for part in ("## How the solutions fit together", "## Diagram", "```mermaid", "## Problems and ideals", "## Solutions", "## Where to go next"):
+    for part in ("## How the solutions fit together", "## Diagram", "```mermaid", "## Problems and ideals", "## Solutions", "## Specification files"):
         assert part in text
     assert text.index("## How the solutions fit together") < text.index("## Diagram") < text.index("## Problems and ideals") < text.index("## Solutions")
     assert "\n---\n" not in text and "The full specifications" not in text and "### Implementations" not in text
@@ -33,13 +33,12 @@ def test_a_solution_row_carries_its_entry_call_or_says_none_is_declared_and_its_
     assert "- **Selected implementation:**" in text
 
 
-def test_the_page_links_the_sub_intent_down_the_parent_up_and_the_repository_readme(cfg):
+def test_the_page_links_the_sub_intent_down_and_the_parent_up(cfg):
     sub = add_sub_intent(cfg)
     top = page(cfg, which=0)
     assert "[Greeting voices](voices/README.md)" in top or "(voices/README.md)" in top
     below = page(cfg, which=1)
     assert "(../README.md)" in below
-    assert "[top README](../../README.md)" in below
 
 
 def test_every_relative_link_of_every_layout_resolves(cfg):

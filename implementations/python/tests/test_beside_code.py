@@ -85,7 +85,7 @@ def test_a_beside_folder_with_an_intent_csv_is_a_sub_intent_of_the_implementatio
     assert lines(after, "S28") == []
     page = readme.pages(after, registry.load(after))
     text = next(t for p, t in page if p == folder / "README.md")
-    assert "This sub-intent arises as the implementation `greet-a-person:live`" in text and "../../README.md" in text
+    assert "This sub-intent arises as the implementation `greet-a-person:live`" in text and "../../esoi/README.md" in text
 
 
 def test_a_solution_folder_gets_a_readme_with_its_solution_implementations_and_links(cfg):
@@ -94,7 +94,7 @@ def test_a_solution_folder_gets_a_readme_with_its_solution_implementations_and_l
     text = dict(readme.pages(after, registry.load(after)))[folder / "README.md"]
     assert text.startswith("# ") and "`speak-a-greeting`" in text and "- **Selected implementation:** " in text and "[By voice](SPECS.md#speak-a-greetingby-voice)" in text
     assert "| `speak-a-greeting:by-voice` |" in text and "## Where to go next" in text
-    assert "- Intent: [" in text and "../../README.md" in text
+    assert "- Intent: [" in text and "../../esoi/README.md" in text
     top = dict(readme.pages(after, registry.load(after)))[after.structure / "README.md"]
     assert "Specifications beside the code:" in top and f"{cfg.package_dir}/voice/README.md" in top
     assert not re.search(r"/home/|\u2014|unconfirmed", text)
