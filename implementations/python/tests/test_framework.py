@@ -3,6 +3,7 @@ Apply philosophy with Reuse unchanged outputs, and Weighing under it. Offline: a
 end runs only when ESOI_MODEL_COMMAND is set."""
 import json
 import os
+from pathlib import Path
 
 import pytest
 
@@ -91,10 +92,10 @@ def test_upstream_walks_from_the_judgement_to_its_assumptions_and_asks_the_owner
     record = judge.apply("how to share?", "weighing-metric-parts", held)
     found = judge.upstream(record, "how to share?", "weighing-metric-parts", held)
     steps = [s["step"] for s in found["upstream"]]
-    assert steps == ["application", "judgement", "assumptions applied", "framework"]
-    applied = found["upstream"][2]["assumptions"][0]
+    assert steps == ["application", "judgement", "earlier judgements", "assumptions applied", "framework"]
+    applied = found["upstream"][3]["assumptions"][0]
     assert applied["id"] == "epistemology-unknowns-equal" and applied["holder"] == "the author" and applied["text"]
-    assert found["upstream"][3]["fingerprint"] == held["fingerprint"] and found["upstream"][3]["replaced"]
+    assert found["upstream"][4]["fingerprint"] == held["fingerprint"] and found["upstream"][4]["replaced"]
     assert "[epistemology-unknowns-equal]" in found["owner_question"] and "how to share?" in found["owner_question"] and chr(0x2014) not in found["owner_question"]
     assert fake.calls == 2   # one merge and one judgement; the walk calls no model
 
@@ -105,6 +106,51 @@ def test_the_owners_words_are_assumptions_with_their_holder_date_and_source():
         assert held[key]["kind"] == kind and held[key]["holder"] == "Joshua" and held[key]["date"] == "2026-12-17" and held[key]["cited"] == "conversation with Claude Code"
     assert held["epistemology-owner-perspective"]["text"] == "Yes intent owner perspective counts"
     assert held["methodology-metric-probabilities"]["source"].startswith("the root assumption is not at the word rating")
+
+
+RECORDED = json.loads((Path(framework_judged.__file__).with_name("derived_judgements.json")).read_text(encoding="utf-8"))
+
+
+def test_the_owners_confirmed_d4_equals_the_structural_arm_for_the_same_case():
+    d4 = RECORDED["judgements"]["D4"]
+    assert d4["confirmed"]["by"] == "Joshua" and len(d4["drafts_corrected"]) == 3
+    assert "A gets 0.5" in d4["judgement"] and "explicit" in d4["judgement"]
+    structure = d4["confirmed"]["structure"]
+    parts = framework_judged.leaves(structure)
+    # the arm, judging the same case (a known "A matters more" and two parts with no known difference) as the confirmed structure, shares exactly as the owner's judgement says
+    arm = framework_judged.weigh(parts, {"known": [{"claim": "A matters more than B or C", "basis": "owner"}]},
+                                 lambda decision, solution: {"judgement": json.dumps(structure), "assumptions_applied": [], "framework": "f"})
+    assert arm["weights"] == pytest.approx({"A": 0.5, "B": 0.25, "C": 0.25})
+    many = ["A"] + [f"P{i}" for i in range(6)]
+    assert framework_judged.share_out(["A", many[1:]])["A"] == pytest.approx(0.5)        # with any number of others, A is 0.5 and the rest split the other half equally
+    assert framework_judged.share_out(["A", many[1:]])["P0"] == pytest.approx(0.5 / 6)
+
+
+def test_derive_never_regenerates_a_confirmed_judgement_and_passes_it_on():
+    seen = []
+
+    class Judge:
+        def apply(self, decision, solution, model="", prior=()):
+            seen.append((decision, [p["id"] for p in prior]))
+            return {"judgement": f"made {decision}", "assumptions_applied": [], "earlier_applied": [], "framework": "f"}
+    entries = {k: {"decision": k} for k in framework_judged.DEPENDS}
+    entries["D4"] = {"decision": "D4", "judgement": "the owner's", "confirmed": {"by": "Joshua"}}
+    found = framework_judged.derive(Judge(), entries, ["D5", "D4"], "m")
+    assert found["D4"]["judgement"] == "the owner's" and [d for d, _ in seen if d == "D4"] == []
+    assert ("D5", ["D4"]) in seen                                                         # D5 is derived with the owner's D4 as its prior
+
+
+def test_the_owners_correction_is_a_lesson_the_judge_reads_on_later_judgements(fake):
+    from esoi.standards.apply_philosophy.interface import lessons
+    assert "never average over invented sizes" in lessons() and "(1 + 1/2 + ... + 1/n)/n" in lessons()
+    seen = []
+    class Spy(Fake):
+        def answer(self, messages, model=None, system=None):
+            seen.append(messages[0]["content"])
+            return super().answer(messages, model, system)
+    fake_provider = Spy()
+    ModelJudge(provider=fake_provider).apply("anything", "s", framework.author_framework())
+    assert "never average over invented sizes" in seen[0]
 
 
 def test_apply_philosophy_reuses_until_the_framework_changes(fake):

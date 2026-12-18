@@ -119,6 +119,15 @@
       "source": "the root assumption is not at the word rating, it's all the metric values between 0 and 1, it's a choice on what they're supposed to represent, I suppose the assumption is that it's most useful for metrics to represent probabilities that the ideal is reached, relative to other options",
       "cited": "conversation with Claude Code",
       "text": "It is most useful for metrics to represent probabilities that the ideal is reached, relative to other options."
+    },
+    {
+      "id": "methodology-explicit-structure",
+      "kind": "methodological",
+      "holder": "Joshua",
+      "date": "2026-12-17",
+      "source": "I decide things through explicit structure, shouldn't each half split always be explicit",
+      "cited": "conversation with Claude Code",
+      "text": "I decide things through explicit structure"
     }
   ],
   "note": "More specific assumptions are judgements of Apply philosophy, held downstream by the solutions that use them."

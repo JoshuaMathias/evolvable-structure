@@ -8,7 +8,7 @@
 
 ### apply-philosophy
 
-<!-- esoi-base: name=e5a9c6b5 approach=97756a1b purpose=081aa56a description=95f238f9 out_of_scope=2c523186 measures_of_success=25595e77 milestones=2c92d642 limitations=711df911 parameters=383b8017 inputs=ae4dc42d outputs=ebfd72a0 usage_notes=8c5744cf application_question=a651d3ae problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=f2ad580a interface_name=ba9a62bd implementations=953418de selected=953418de authoritative_metric_id=f2ad580a milestones_sentence=6c2bc83d -->
+<!-- esoi-base: name=e5a9c6b5 approach=97756a1b purpose=081aa56a description=95f238f9 out_of_scope=2c523186 measures_of_success=25595e77 milestones=2c92d642 limitations=711df911 knowledge=ebc55e5c parameters=383b8017 inputs=ae4dc42d outputs=ebfd72a0 usage_notes=8c5744cf application_question=a651d3ae problem_ids=9658c47c ideal_ids=ade3d4a6 metric_ids=f2ad580a interface_name=ba9a62bd implementations=953418de selected=953418de authoritative_metric_id=f2ad580a milestones_sentence=6c2bc83d -->
 
 > Chosen now: [Model Judge with the Framework in Its Prompt](#apply-philosophymodel-judge) (it is the one selected).
 
@@ -29,6 +29,9 @@
   - **Sentence:** Tier 4 of Intent fidelity on 30 representative decisions, the first being the weighting rules D1 to D7.
 
 **Limitations:** A judgement says only what the framework says, and the framework is only as complete as its assumptions: under the author's framework the first judgements of D1 to D7 leave the size of 'matters more' open and do not state that every rating is a likelihood, so those need assumptions added to the framework (the author's to add). The judge is a model, so a judgement is kept until the framework changes, and a borderline decision can differ between runs before it is kept.
+
+**Knowledge:**
+- When a decision says one option matters more and does not say by how much, never average over invented sizes, splits or placeholders (Bertrand's paradox: the options are the ones the specification's structure names, never invented ones). The known difference is written into the structure as that option beside the rest, and equal sharing applies at each named node, so with one option and a group of the rest the option gets 0.5 and the rest split the other half equally. Every split is explicit in the formula. An average over all equally likely splits would not even give (n+1)/(2n): the expected largest share is (1 + 1/2 + ... + 1/n)/n. *(lesson; person:Joshua, conversation with Claude Code, 2026-12-17: "I decide things through explicit structure, shouldn't each half split always be explicit"; corrected three drafts of the judgement D4 (apply-philosophy:D4 in specification_writing/corrections.csv))* [perspective: Joshua, as ESOI's author] <!-- k-apply-philosophy-lesson-1 -->
 
 **Parameters:** framework (the interpretive framework to apply; ESOI's by default)
 
@@ -66,7 +69,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Effects, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Effects, Parent problem ids, Parent ideal ids, Governs metric ids.
 
 ## Implementations
 
@@ -97,7 +100,7 @@
 
 ### Metric for Apply philosophy
 
-<!-- esoi-base: cascading_conditionals=750b66bd formula=20e8c6a2 expiration=c0f8b451 solution_ids=9cf2d412 measuring_solution_ids=41a3f478 parent_metric_ids=954550da cascading_conditionals_instruction=74be6fd7 cascading_conditionals_pass=bdac303e cascading_conditionals_when=10b6f63c -->
+<!-- esoi-base: limitations=e9bab98a cascading_conditionals=750b66bd formula=20e8c6a2 expiration=c0f8b451 solution_ids=9cf2d412 measuring_solution_ids=41a3f478 parent_metric_ids=954550da cascading_conditionals_instruction=74be6fd7 cascading_conditionals_pass=bdac303e cascading_conditionals_when=10b6f63c -->
 
 **Metric id:** metric-apply-philosophy · **Measures:** [apply-philosophy](#apply-philosophy)
 
@@ -106,6 +109,8 @@
 > **Measured by:**
 >
 > - **Measure intent fidelity** ([measure-intent-fidelity](../../optimization/provide_measuring_solutions/measuring/SPECS.md#measure-intent-fidelity)): Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.
+
+**Limitations:** Recorded fidelity of the model judge against the owner (fidelity.csv beside this solution): on D4 it agreed with the owner in 0 of 3 drafts, each averaging or placing a size the specification never wrote; on D5 and D7 it agreed only after an assumption was added (the owner's perspective counts; metric values are probabilities that the ideal is reached). A judge that needs the answer added to its framework is not yet matching the owner on its own, so the owner's confirmed judgement stands over its draft.
 
 **Cascading conditionals:**
 - idea [kind=idea | scale=specification-quality | tier=1]
@@ -138,4 +143,4 @@
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Purpose:** text` to fill one): Purpose, Limitations, Command, Run policy ids.
+> Not filled in (add a line such as `**Purpose:** text` to fill one): Purpose, Command, Run policy ids.

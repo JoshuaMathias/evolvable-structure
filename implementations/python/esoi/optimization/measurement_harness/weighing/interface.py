@@ -68,9 +68,7 @@ class FrameworkJudged:
         from esoi.runtime.implementation_selection import call_context
         recorded = json.loads(Path(__file__).with_name("derived_judgements.json").read_text(encoding="utf-8"))
         held = call_context.framework()
-        out = []
-        for key in framework_judged.ROOTS:
-            entry = recorded["judgements"][key]
-            out.append(entry["judgement"] if held["fingerprint"] == recorded["framework"]
-                       else judge.apply(entry["decision"], "weighing-metric-parts", model=ROOT_MODEL)["judgement"])
-        return out
+        if held["fingerprint"] == recorded["framework"]:
+            return [recorded["judgements"][key]["judgement"] for key in framework_judged.ROOTS]
+        found = framework_judged.derive(judge, recorded["judgements"], framework_judged.ROOTS, ROOT_MODEL, authors=len(held.get("layers", [])) <= 1)
+        return [found[key]["judgement"] for key in framework_judged.ROOTS]

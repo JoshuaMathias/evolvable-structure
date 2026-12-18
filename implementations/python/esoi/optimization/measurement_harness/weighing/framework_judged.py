@@ -29,6 +29,29 @@ DECISION = ("Decide the structure of these parts of a metric, and nothing else: 
 ROOTS = ("D2", "D3", "D4", "D5")   # the root judgements of derived_judgements.json that bear on a structure: no known difference, groups, "matters more", the owner's perspective
 
 
+# The root judgements build on each other, so they are derived in this order and each is given the judgements it depends on (and records which it applied).
+DEPENDS = {"D1": [], "D2": ["D1"], "D3": ["D2"], "D4": ["D2", "D3"], "D5": ["D4"], "D6": ["D2", "D5"], "D7": ["D1"]}
+
+
+def derive(judge: Any, entries: Mapping[str, Mapping[str, Any]], wanted: Sequence[str], model: str = "", regenerate: Any = None, authors: bool = True) -> Dict[str, Dict[str, Any]]:
+    """Apply philosophy's judgement of each wanted root decision, after the ones it depends on, each shown the judgements it depends on.
+    ``entries`` are the recorded roots (``decision``, and ``judgement`` once recorded). A judgement the owner confirmed (``confirmed``) is never regenerated and
+    is passed on as it stands while the framework is the author's own (``authors``: the owner confirmed it for that framework, so under a person's layer it is derived again like any other); ``regenerate`` names the ones to derive again (all the others stand as recorded), and ``None`` derives every one that is not confirmed."""
+    done: Dict[str, Dict[str, Any]] = {}
+
+    def get(key: str) -> Dict[str, Any]:
+        if key not in done:
+            entry = entries[key]
+            if (authors and entry.get("confirmed")) or (regenerate is not None and key not in regenerate and entry.get("judgement")):
+                done[key] = {"judgement": entry["judgement"], "assumptions_applied": entry.get("assumptions_applied", []), "earlier_applied": entry.get("earlier_applied", []),
+                             "framework": "", "model": "", "confirmed": entry.get("confirmed")}
+            else:
+                prior = [{"id": d, "decision": entries[d]["decision"], "judgement": get(d)["judgement"]} for d in DEPENDS[key]]
+                done[key] = judge.apply(entry["decision"], "weighing-metric-parts", model=model, prior=prior)
+        return done[key]
+    return {key: get(key) for key in wanted}
+
+
 def decision_text(parts: Sequence[str], known: Sequence[Mapping[str, str]], roots: Sequence[str] = ()) -> str:
     stated = "; ".join(f"{k.get('claim', '')} (basis: {k.get('basis', 'perspective')})" for k in known) or "nothing distinguishes the parts"
     derived = ("Judgements already derived from this framework, which this decision follows:\n" + "\n".join(f"- {r}" for r in roots) + "\n\n") if roots else ""

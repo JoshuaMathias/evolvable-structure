@@ -1,205 +1,268 @@
 {
  "about": "D1 to D7: the weighing decisions as Apply philosophy's outputs under the author's framework, recorded 2026-12-17 on claude-sonnet-5-5 (root judgements are kept and read by everything after them). A decision is a neutral question, so the judgement is the framework's and not a restated rule. Regenerate by calling esoi.run(\"apply-philosophy\", {\"decision\": ..., \"solution\": \"weighing-metric-parts\"}); the output changes only when the framework, the model or Apply philosophy's implementation changes.",
- "framework": "78fe44cc0c0f",
+ "framework": "42d699ad2803",
  "model": "claude-sonnet-5-5",
  "recorded": "2026-12-17",
  "judgements": {
   "D1": {
    "decision": "How should the weights of a metric's parts be scaled and related to each other, and what kind of number is a rating?",
-   "judgement": "Treat the weights of a metric's parts as shares of one whole: each weight is a non-negative number, the weights of all parts sum to 1 (equivalently 100 percent), so raising one part's weight necessarily lowers the others'. Parts the evidence has not yet distinguished (known unknowns) start with equal shares, and a default equal share is replaced only when evidence makes an unknown known. Cover all the parts the specification names, so no named part is left out of the whole, and keep the weights for different parts separate and individually adjustable so each part's contribution can be traced. A rating is a number that stands for a probability, between 0 and 1, that the ideal is reached, stated relative to the other options, so that the ratings of the options being compared can be read against one another and checked by anyone. Because likelihood is always present, a rating is never a flat zero or one for a structure that is still connected to the self, and the weighted combination of the parts' ratings (weights times ratings, summed) is itself a probability on the same scale. Where the owner of the intent states a perspective on how much a part matters, that perspective counts as evidence for setting its share. Where the evidence leaves the order between options open, favor the weighting that serves the farthest reasonable future. The framework states nothing further about the specific numeric scale beyond this (for example, the precision or the rule for normalizing across options).",
+   "depends_on": [],
+   "judgement": "Scale the weights of a metric's parts as shares of one whole: each weight is a non-negative number and all of a metric's weights sum to 1, so a part's weight is the fraction of the metric's total weight placed on it. Relate the parts to each other only through these shares, since a finite quantity is shares of one whole and the parts are structures the specification names. Parts whose relative importance is not known are given equal shares, and a default share is replaced only when evidence makes the unknown known (for example, an owner's stated perspective counts as such evidence). Every part keeps a share above zero unless evidence removes it, so that coverage stays diverse. A rating is a probability: a number between 0 and 1 for the likelihood that the ideal is reached by this option, relative to the other options, never an absolute score and never exactly 0 or 1 because likelihood is always present. Ratings of the options for one decision are comparable and are combined with the weights by weighted sum, so the metric is itself a probability. The scheme is explicit in structure (named parts, numeric weights, numeric ratings) so that anyone can check it.",
    "assumptions_applied": [
     {
      "id": "ontology-attention",
-     "how": "Attention is a finite total of which a percentage is on any one thing, so a metric's part weights are shares of one whole that sum to 1."
+     "how": "A finite quantity such as weight is treated like attention, a total of which each part receives a percentage, so weights are shares of one whole summing to 1."
     },
     {
      "id": "ontology-structure",
-     "how": "The parts the specification names are the structures judged among, and under the holder's reading likelihood is always present, so a rating for a connected structure is never an absolute zero or one."
+     "how": "The holder's interpretation that likelihood is always present means a rating is a probability that is never certain, and the metric's parts are named structures related through explicit connections."
     },
     {
      "id": "epistemology-unknowns-equal",
-     "how": "Parts whose importance is unknown get equal shares by default, which is replaced only when evidence makes the unknown known."
-    },
-    {
-     "id": "epistemology-diverse-coverage",
-     "how": "Every named part gets a share in the whole so that the widest coverage of consideration is kept."
+     "how": "Parts whose relative weight is unknown start with equal shares instead of an arbitrary ordering."
     },
     {
      "id": "epistemology-owner-perspective",
-     "how": "The intent owner's stated view of a part's importance counts as evidence that can replace the equal default share."
-    },
-    {
-     "id": "axiology-farthest-future",
-     "how": "When evidence leaves the weighting open, the option serving the farthest reasonable future is chosen."
-    },
-    {
-     "id": "methodology-numbers",
-     "how": "The weights and ratings are expressed as numbers so the decision can be stated and checked by anyone."
-    },
-    {
-     "id": "methodology-metric-probabilities",
-     "how": "A rating is a probability that the ideal is reached, relative to other options, which fixes what kind of number it is."
-    }
-   ]
-  },
-  "D2": {
-   "decision": "Several parts of a metric have no known difference in worth. How should weight be shared among them, and what is the basis?",
-   "judgement": "Share the weight equally among the parts: with n parts of no known difference in worth, each gets 1/n of the metric's whole, so the shares sum to 1. The basis is that an unknown difference is treated as no difference, so equal shares are the default. Each equal share is a provisional probability-like weight (relative to the other parts) that the ideal is reached through that part, and it is a default only: when evidence makes a part's difference known, replace its equal share with an evidence-based one and renormalise so the total stays one whole. Equal weighting also keeps every part in consideration, so coverage stays diverse and no part is dropped for lack of evidence. The framework says nothing that ranks the parts against each other, so no ordering or unequal weighting is justified.",
-   "assumptions_applied": [
-    {
-     "id": "epistemology-unknowns-equal",
-     "how": "Known unknowns are treated equally, so parts with no known difference in worth each get the same share."
-    },
-    {
-     "id": "ontology-attention",
-     "how": "A finite quantity is shares of one whole, like attention divided by percentage across things, so the weights are fractions 1/n that sum to 1."
+     "how": "The owner's stated perspective counts as evidence that can replace a default equal share."
     },
     {
      "id": "epistemology-diverse-coverage",
-     "how": "Equal nonzero shares keep every part in consideration, which widens coverage instead of dropping parts that lack evidence."
-    },
-    {
-     "id": "methodology-metric-probabilities",
-     "how": "Metric weights are read as relative probabilities that the ideal is reached, so equal shares express equal likelihood absent evidence."
+     "how": "Every part keeps a nonzero share so that wide coverage of consideration is retained."
     },
     {
      "id": "methodology-numbers",
-     "how": "The decision is stated as explicit numbers (1/n each, summing to 1) so anyone can check it."
+     "how": "Weights and ratings are both numbers, since numbers can represent any decision."
     },
     {
-     "id": "ontology-structure",
-     "how": "On the holder's interpretation likelihood is always present, so each part keeps a nonzero share rather than zero."
+     "id": "methodology-metric-probabilities",
+     "how": "A rating is a probability that the ideal is reached, relative to other options, so it lies in (0, 1) and the weighted metric is itself a probability."
+    },
+    {
+     "id": "methodology-explicit-structure",
+     "how": "The weights and ratings are stated as explicit named numeric structure that anyone can check."
     }
+   ],
+   "earlier_applied": []
+  },
+  "D2": {
+   "decision": "Several parts of a metric have no known difference in worth. How should weight be shared among them, and what is the basis?",
+   "depends_on": [
+    "D1"
+   ],
+   "judgement": "Share weight equally among the parts whose difference in worth is unknown: with n such parts, each gets weight 1/n of the whole that those parts together hold, and all weights of the metric still sum to 1. The basis is that the parts are known unknowns, and treating known unknowns equally maximizes the likelihood of reaching useful understanding, so no part is favoured without evidence. Each part keeps a share above zero, which keeps coverage diverse. The equal share is a default only: it is replaced for a part when evidence, including the intent owner's stated perspective, makes its relative worth known, and the remaining weight is then re-shared as fractions of one whole. The scheme is stated as named parts with numeric weights so that anyone can check it.",
+   "assumptions_applied": [
+    {
+     "id": "epistemology-unknowns-equal",
+     "how": "Parts with no known difference in worth are known unknowns, so they receive equal weight, which is the stated basis."
+    },
+    {
+     "id": "epistemology-diverse-coverage",
+     "how": "Every part keeps a share above zero so that the widest coverage of consideration is retained."
+    },
+    {
+     "id": "epistemology-owner-perspective",
+     "how": "The owner's stated perspective counts as evidence that can replace the equal default for a part."
+    },
+    {
+     "id": "ontology-attention",
+     "how": "Attention is a finite total of which a percentage falls on each thing, so weight is shares of one whole summing to 1."
+    },
+    {
+     "id": "methodology-numbers",
+     "how": "The sharing is expressed as explicit numbers (1/n each) so it can represent the decision and be checked."
+    },
+    {
+     "id": "methodology-explicit-structure",
+     "how": "Named parts with numeric weights make the structure explicit and checkable."
+    }
+   ],
+   "earlier_applied": [
+    "D1"
    ]
   },
   "D3": {
    "decision": "Parts of a metric may be grouped (for example A with B and C together). What counts as the options among which weight is shared equally, and what do the groups do to the result?",
-   "judgement": "The options among which weight is shared equally are the structures the specification names at each level of the grouping, not the individual parts as a flat list. A group is one structure, so it is one option at its level and takes one equal share of the whole, and that share is then divided equally among its members. For A with B and C together, with D alone, the top level has two options (the A-B-C group and D), each with 1/2; inside the group, A, B and C each get 1/6, and D keeps 1/2. Grouping therefore changes the result: it moves weight from the flat equal split (1/4 each) toward parts that sit alone or in small groups, and away from parts in large groups. Shares always sum to 1, since a finite quantity is shares of one whole. Because the parts are known unknowns, no part is favored within its level, and the grouping is the only thing that differentiates weights. The grouping is the specification's own structure, so it is taken as given and not second-guessed. Each option's weight is a relative probability that the ideal is reached, with every option present at a nonzero likelihood. The result is a set of numbers anyone can recompute from the grouping.",
+   "depends_on": [
+    "D2"
+   ],
+   "judgement": "The options among which weight is shared equally are the nodes of the structure the specification names, taken one level at a time: at each node, its direct children (a part or a named group) are the options and each gets 1/k of that node's weight, where k is the number of children. A group is itself one structure and one option at its parent's level, and inside the group its own members share the group's weight equally in turn. Groups therefore change the result: for A with the group {B, C}, the top node has two options, so A gets 1/2 and the group gets 1/2, and B and C each get 1/4. This differs from flat sharing, where A, B and C would each get 1/3. No grouping is invented: only groups the specification names count as options, and parts are never regrouped or split into placeholder pieces. Every split is written explicitly in the formula (for example weight(A) = 1/2, weight(B) = 1/2 * 1/2, weight(C) = 1/2 * 1/2), the weights at each node sum to the node's whole, and all weights of the metric still sum to 1. When the specification says one option matters more without saying by how much, that option is written beside the rest as a node: it takes 1/2 and the rest as a group split the other 1/2 equally. A default equal share at a node is replaced only when evidence, including the intent owner's stated perspective, makes the relative worth of its children known. Because the grouping is part of the stated structure, the result can be checked by anyone.",
    "assumptions_applied": [
     {
      "id": "ontology-structure",
-     "how": "A group is a structure of relative stability and a connection among parts, so it counts as one option at its level, and the holder's reading means every option keeps a nonzero likelihood."
+     "how": "A group is a structure and the specification's named structure fixes the options, so the options are the children at each node and a group is one option at its parent's level."
     },
     {
      "id": "epistemology-unknowns-equal",
-     "how": "Known unknowns are treated equally, so options at the same level get equal shares and no part is favored beyond what the grouping implies."
+     "how": "Options whose relative worth is unknown (children of the same node) are treated equally, giving each 1/k of the node's weight."
+    },
+    {
+     "id": "epistemology-owner-perspective",
+     "how": "The equal default at a node is replaced when the intent owner states a known difference, which is then written as a node beside the rest."
+    },
+    {
+     "id": "methodology-explicit-structure",
+     "how": "The groups and every split are written explicitly in the formula, so the result follows from the named structure and not from invented splits."
     },
     {
      "id": "methodology-numbers",
-     "how": "The decision is represented as numeric shares summing to 1, so the effect of grouping can be checked by recomputation."
-    },
-    {
-     "id": "methodology-metric-probabilities",
-     "how": "The shares are read as relative probabilities that the ideal is reached, which is why each option gets a nonzero share and the total is 1."
+     "how": "The weights are stated as numbers (for example 1/2, 1/4, 1/4) that sum to 1, so the decision can be checked."
     }
+   ],
+   "earlier_applied": [
+    "D2"
    ]
   },
   "D4": {
    "decision": "The owner says one part (A) matters more than the others but not how much more. How are the weights decided?",
-   "judgement": "Treat the weights as shares of one whole (total 1) and give A the largest share without inventing a precise figure the owner did not state. Because how much more A matters is a known unknown, set it by an equal treatment of the possible magnitudes: take A's weight as the average over a spread of plausible multiples (for example A at 2x, 3x, and 5x the others, each counted equally), then give the remaining share equally to the other parts, which the owner ranked as no different from one another. Record the resulting numbers (A's share and each other part's share) so anyone can check them, and keep them as a default that is replaced as soon as the owner states how much more A matters. Because likelihood is always present, each part keeps a nonzero share, so no part is dropped. With four parts in total, that gives A about 0.43 and each other part about 0.19, and with other part counts the same method applies.",
+   "depends_on": [
+    "D2",
+    "D3"
+   ],
+   "judgement": "A known 'A matters more' is written into the specification's structure as A beside the rest, and equal sharing applies at each named node, so A gets 0.5 and the rest is split equally. Every split is explicit in the metric formula.",
    "assumptions_applied": [
     {
-     "id": "ontology-structure",
-     "how": "The parts are structures judged as shares of one whole, and likelihood is always present, so every part keeps a nonzero weight and A is not given everything."
+     "id": "methodology-explicit-structure",
+     "how": "the owner decides through explicit structure, so each split is written down"
     },
     {
-     "id": "ontology-attention",
-     "how": "A finite quantity such as total weight is shared as percentages of one whole, so A's larger share comes out of the same total as the others."
+     "id": "ontology-structure",
+     "how": "a known difference is a connection, and connections are structures: A stands as its own node"
     },
     {
      "id": "epistemology-unknowns-equal",
-     "how": "How much more A matters is a known unknown, so the candidate magnitudes are treated equally, which fixes A's weight as their average rather than a favoured guess."
+     "how": "the rest have no known difference, so they share equally at their node"
+    }
+   ],
+   "earlier_applied": [
+    "D2",
+    "D3"
+   ],
+   "confirmed": {
+    "by": "Joshua",
+    "date": "2026-12-17",
+    "source": "I decide things through explicit structure, shouldn't each half split always be explicit (and his earlier acceptance of 0.5, 0.25, 0.25 in approach choice)",
+    "via": "conversation with Claude Code",
+    "structure": [
+     "A",
+     [
+      "B",
+      "C"
+     ]
+    ]
+   },
+   "drafts_corrected": [
+    {
+     "by": "ai",
+     "model": "claude-sonnet-5-5",
+     "text": "Treat the weights as shares of one whole (total 1) and give A the largest share without inventing a precise figure the owner did not state. Because how much more A matters is a known unknown, set it by an equal treatment of the possible magnitudes: take A's weight as the average over a spread of plausible multiples (for example A at 2x, 3x, and 5x the others, each counted equally), then give the remaining share equally to the other parts ... With four parts in total, that gives A about 0.43 and each other part about 0.19, and with other part counts the same method applies.",
+     "fault": "averages over an invented set of options (Bertrand's paradox)"
     },
     {
-     "id": "epistemology-diverse-coverage",
-     "how": "A spread of several plausible multiples is considered instead of a single one, which widens coverage before settling the weight."
+     "by": "ai",
+     "model": "claude-sonnet-5-5",
+     "text": "Until then, use a stated placeholder that is the same for every case of this kind, for example A weighted at twice the equal share of a sibling (wA = 2S/(n+1), each other sibling S/(n+1)), recorded as a default and not as the owner's view.",
+     "fault": "an invented placeholder size; the structure is not written"
     },
     {
-     "id": "epistemology-owner-perspective",
-     "how": "The owner's statement that A matters more is counted as evidence, so A is weighted above the others, and a later owner figure replaces the default."
-    },
-    {
-     "id": "methodology-numbers",
-     "how": "The decision is represented as explicit numeric weights summing to 1 so anyone can check them."
+     "by": "ai",
+     "model": "claude-sonnet-5-5",
+     "text": "the candidate sizes of w_A between 1/n and 1 (both ends excluded ...) are treated equally and averaged ... This gives w_A = (n+1)/(2n). The other n-1 parts ... each getting 1/(2n). For example, with n = 3, A gets 2/3 and B and C get 1/6 each.",
+     "fault": "averages over invented sizes, and the arithmetic is wrong too: the average of the largest share over all equally likely splits is (1 + 1/2 + ... + 1/n)/n, not (n+1)/(2n)"
     }
    ]
   },
   "D5": {
    "decision": "The owner's perspective says A matters more, and no test against evidence has been run. Is that a valid way to know it, and how is it recorded?",
-   "judgement": "Yes, it is a valid way to know it, with limits on how far it is trusted. The framework states that the intent owner's perspective counts as knowledge, so the claim that A matters more is admissible without an evidence test. It is knowledge of the owner's intent, not a tested fact, so it is trusted as a default and not as settled. It is recorded as a number in the weighing: A's share of the one whole of weight is set from the owner's perspective, with the other parts sharing the remainder, and the metric expresses the probability that the ideal is reached with A weighted this way, relative to the other options. The record marks the source as 'owner perspective' and the evidence test as 'not run', so that this unknown is treated like any other known unknown and not as a result. Because the evidence test is unrun, the weight is a replaceable default: when a test against evidence is run and makes the unknown known, the evidence replaces the owner-set share. Diverse coverage argues for also considering other weightings of A and the remaining parts, so the owner's share is one option among those considered, not the only one. The framework states nothing further about how large A's share should be.",
+   "depends_on": [
+    "D4"
+   ],
+   "judgement": "Yes, it is a valid way to know it. The framework states that the intent owner's perspective counts as knowledge, and it states no requirement that a test against evidence be run before a claim is trusted. So 'A matters more' is known on the owner's word, and no evidence test is needed to accept it. It is recorded as an assumption attributed to the owner (who, when), stated in the structure as A beside the rest, with equal sharing at each named node: A gets 0.5 and the rest split the other half equally, every split explicit in the metric formula. The size of the difference is not known, so none is invented: no averaging over possible sizes and no placeholder weights. That size stays an unknown treated equally with other unknowns. If evidence later makes it known, the recorded default is replaced by the evidenced value. Because the metric is a probability that the ideal is reached relative to other options, the recorded weights are numbers that anyone can check against the formula.",
    "assumptions_applied": [
     {
      "id": "epistemology-owner-perspective",
-     "how": "It makes the owner's perspective count as knowledge, so the claim that A matters more is valid without an evidence test."
+     "how": "The owner's perspective counts as knowledge, so 'A matters more' is valid without an evidence test."
     },
     {
      "id": "epistemology-unknowns-equal",
-     "how": "The untested status is recorded as a known unknown and treated like the others, so the owner's claim is a replaceable default and not a result."
+     "how": "The unstated size of the difference is a known unknown and is treated equally, so no size is invented and the rest share equally."
     },
     {
-     "id": "epistemology-diverse-coverage",
-     "how": "It widens the weightings considered, so the owner's share for A is one option among several and not the only one."
+     "id": "methodology-explicit-structure",
+     "how": "The claim is recorded as explicit structure, A beside the rest, with each split written in the formula."
     },
     {
      "id": "methodology-numbers",
-     "how": "It lets the decision be recorded as a number, A's share of the one whole of weight."
+     "how": "The decision is represented as numbers (0.5 for A, the other half split equally) so it can be checked."
     },
     {
      "id": "methodology-metric-probabilities",
-     "how": "It makes the recorded metric the probability that the ideal is reached with this weighting, relative to the other options."
+     "how": "The weights feed a metric read as the probability that the ideal is reached relative to other options."
     }
+   ],
+   "earlier_applied": [
+    "D4"
    ]
   },
   "D6": {
    "decision": "A part has a default weight and evidence arrives that settles what was unknown. What happens to the default?",
-   "judgement": "The default is replaced. Once evidence turns an unknown into a known, the part's default weight no longer stands in for it: the evidenced value takes its place as the part's weight. Parts that remain unknown keep the equal default, so they are still treated alike. The weights stay shares of one whole (they sum to 1), so replacing one part's default means the whole is re-shared among all parts, with the settled part carrying its evidenced share and the remaining unknown parts splitting what is left equally. The result is stated as numbers, so anyone can check that the replaced weight matches the evidence and that the shares still total one. The probability that the ideal is reached is still read relative to the other options, and it is never zero, so the replacement shifts weight toward the evidenced part and does not remove the others.",
+   "depends_on": [
+    "D2",
+    "D5"
+   ],
+   "judgement": "The default is replaced for that part by the evidenced value. The framework says to replace a default when evidence makes an unknown known, so the equal share was only a stand-in for what was unknown and does not stay once the part's relative worth is known. The part's weight is then written into the structure as that part beside the rest, with the weight the evidence supports. The weight left over is re-shared as fractions of the one whole: the parts whose worth is still unknown split the remainder equally at their named node, every split explicit in the formula, so all weights still sum to 1. Nothing is averaged over invented sizes and no placeholder is used for what is still unknown. Each part keeps a share above zero, which keeps coverage diverse. The replaced default and the evidence that replaced it are recorded, so the change can be checked against the formula. If the evidence concerns only the part's relative worth and not its size, only what the evidence makes known is replaced, and the size stays an unknown treated equally with the other unknowns.",
    "assumptions_applied": [
     {
      "id": "epistemology-unknowns-equal",
-     "how": "Known unknowns get the same default weight, so the default is only an equal placeholder for what is unknown and has no standing once the unknown is settled."
+     "how": "The default weight was the equal share given to a known unknown, so it is a default for the unknown only and is not kept once the unknown is settled; parts still unknown keep being treated equally."
     },
     {
      "id": "epistemology-diverse-coverage",
-     "how": "Keeping the other unknown parts in play at their equal share preserves the breadth of consideration while one part is updated, instead of letting the settled part crowd them out."
+     "how": "Every part keeps a share above zero after the replacement, so coverage of what is considered stays diverse."
     },
     {
-     "id": "ontology-attention",
-     "how": "A finite quantity is shares of one whole, so changing one part's weight means the whole is re-shared and the weights still sum to one."
+     "id": "methodology-explicit-structure",
+     "how": "The replacement and the re-sharing of the remainder are written as explicit named nodes with numeric weights in the formula."
     },
     {
      "id": "methodology-numbers",
-     "how": "The replacement is expressed as numeric weights, so the change from default to evidenced value can be checked by anyone."
-    },
-    {
-     "id": "methodology-metric-probabilities",
-     "how": "Weights act as probabilities that the ideal is reached relative to other options, so the evidenced weight is read relative to the remaining parts."
+     "how": "The new weights are numbers summing to 1 so that anyone can check the change."
     },
     {
      "id": "ontology-structure",
-     "how": "On the holder's interpretation, likelihood is always present, so the other parts keep a non-zero share after the replacement."
+     "how": "The weights are structure of relative stability, and the evidence updates the structure connected to the self, so the structure is revised rather than the old default left in place."
     }
+   ],
+   "earlier_applied": [
+    "D2",
+    "D5"
    ]
   },
   "D7": {
    "decision": "What does any metric value between 0 and 1 represent, and what do 1 and 0 stand for?",
-   "judgement": "A metric value between 0 and 1 is the probability that the ideal is reached by that option, stated relative to the other options being weighed. A value of 1 stands for certainty that the ideal is reached, and 0 stands for certainty that it is not. Because likelihood is always present, no option sits exactly at 0 or 1 unless the evidence makes the outcome known, and an unknown is not set to 0 but is treated like any other known unknown, equally with the rest, until evidence makes it known. Options are judged among the structures the specification names, and a finite quantity such as the weight shared among parts is read as shares of one whole, so the values across the compared options are read relative to one another and sum to 1 where they divide a single whole. Each value is a number, so anyone can check it against the same evidence.",
+   "depends_on": [
+    "D1"
+   ],
+   "judgement": "A metric value between 0 and 1 is a probability: the likelihood that the ideal is reached by the option being measured, relative to the other options, never an absolute score. Values are comparable across the options of one decision, and a higher value means a greater chance that the ideal is reached. 1 stands for certainty that the ideal is reached and 0 for certainty that it is not, but neither is ever assigned, because likelihood is always present, so every metric value lies strictly between 0 and 1 and 1 and 0 are only the limits the values approach. Because the values are probabilities relative to the other options, they are stated as numbers that anyone can check.",
    "assumptions_applied": [
     {
      "id": "methodology-metric-probabilities",
-     "how": "It fixes the meaning of a metric value as the probability that the ideal is reached, relative to other options, with 1 as the ideal reached and 0 as it not being reached."
-    },
-    {
-     "id": "methodology-numbers",
-     "how": "It permits the decision to be represented as a number between 0 and 1 so that the judgement can be checked by anyone."
+     "how": "Metrics are most useful as probabilities that the ideal is reached, relative to other options, which fixes what a value between 0 and 1 represents."
     },
     {
      "id": "ontology-structure",
-     "how": "In the holder's interpretation, likelihood is always present, so values are probabilities that stay strictly between the extremes unless evidence makes an outcome known."
+     "how": "The holder's interpretation that likelihood is always present means certainty is never reached, so 1 and 0 are limits and not assignable values."
     },
     {
-     "id": "epistemology-unknowns-equal",
-     "how": "It means an unknown is not defaulted to 0 or 1 but treated equally with other unknowns until evidence makes it known."
+     "id": "methodology-numbers",
+     "how": "Numbers can represent any decision, so the metric is stated as a number between 0 and 1."
+    },
+    {
+     "id": "methodology-explicit-structure",
+     "how": "Deciding through explicit structure means the meaning of the scale is stated so that anyone can check it."
     }
+   ],
+   "earlier_applied": [
+    "D1"
    ]
   }
  }

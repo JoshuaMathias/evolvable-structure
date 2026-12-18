@@ -1,0 +1,10 @@
+decision,model,draft,against_owner,note
+D4,claude-sonnet-5-5,draft 1: average over invented multiples (A about 0.43),disagree,owner wrote the structure A beside the rest
+D4,claude-sonnet-5-5,draft 2: twice the equal share placeholder,disagree,owner wrote the structure A beside the rest
+D4,claude-sonnet-5-5,draft 3: (n+1)/(2n) from averaging sizes,disagree,owner wrote the structure A beside the rest
+D5,claude-haiku-5-5,untested owner perspective is not valid,disagree,needed the added assumption epistemology-owner-perspective
+D5,claude-sonnet-5-5,partly valid: does not override the equal default,disagree,needed the added assumption epistemology-owner-perspective
+D5,claude-sonnet-5-5,"valid, recorded as owner perspective (with the assumption)",agree,after the assumption was added
+D7,claude-haiku-5-5,a rating is a share of a whole,disagree,needed the added assumption methodology-metric-probabilities
+D7,claude-sonnet-5-5,a rating is a share of a whole,disagree,needed the added assumption methodology-metric-probabilities
+D7,claude-sonnet-5-5,"a metric value is the probability that the ideal is reached, relative to other options (with the assumption)",agree,after the assumption was added
