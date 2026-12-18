@@ -3,7 +3,7 @@
 Read when you judge evidence, choose between alternatives, rate anything, or write an intent's Background field.
 
 ESOI is its author's epistemology applied to design. Its home is the Background of the Measurement quality intent (the
-root intent for metrics, in the ESOI repository under `optimization/metric_refinement/measurement-quality/`), in Joshua's own
+root intent for metrics, in the ESOI repository under `optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/`), in Joshua's own
 words from his dissertation proposal: objectivity is relative and contextual, and three values (as much data as reasonably
 possible, a quantitative approach to compare alternatives, alternative perspectives) decide how truth is judged; his own
 bias is named and offset by method. Read it there; this page says where ESOI carries each value.

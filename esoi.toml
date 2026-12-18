@@ -52,8 +52,8 @@ accepted_commits = ["e8f20a6568", "8a03b6be0e"]
 [records]
 # This repository keeps each solution's specs beside its code (docs/reference/specs-beside-code.md): the package folder holds the
 # root and the four containers, and each container (understanding, structure, optimization, runtime) is a sub-intent with its own
-# intent.csv whose solutions sit in the folders of their code, up to four levels below the package (container, solution, part of a solution, and a sub-intent that arises there, such as likelihood_calibration under measurement-quality).
-beside_code = ["implementations/python/esoi", "implementations/python/esoi/*", "implementations/python/esoi/*/*", "implementations/python/esoi/*/*/*", "implementations/python/esoi/*/*/*/*"]
+# intent.csv whose solutions sit in the folders of their code, up to six levels below the package (container, solution, part of a solution, and sub-intents that arise there: the measuring hierarchy holds metric refinement, which holds measurement-quality, which holds likelihood_calibration).
+beside_code = ["implementations/python/esoi", "implementations/python/esoi/*", "implementations/python/esoi/*/*", "implementations/python/esoi/*/*/*", "implementations/python/esoi/*/*/*/*", "implementations/python/esoi/*/*/*/*/*", "implementations/python/esoi/*/*/*/*/*/*"]
 # Folders that hold only the code of an arm whose specification belongs to an intent elsewhere (measurement-quality holds second-reading).
 arm_folders = ["implementations/python/esoi/optimization/leaderboard/second_reading"]
 # The version of the intent template this repository's own specs follow (`esoi version --record`).
