@@ -8,7 +8,7 @@
 
 ### start-where-owner-is
 
-<!-- esoi-base: name=07712dec approach=b898c0a6 purpose=04717c5f description=5a7abd9b out_of_scope=dcacf3f9 measures_of_success=a681353c milestones=9eb593f7 parameters=36ec7d7e inputs=28ecc748 outputs=72a01aac application_question=2cc6854d problem_ids=38e35816 ideal_ids=82e33341 metric_ids=234fc041 authoritative_metric_id=234fc041 milestones_sentence=fbfdbb3c -->
+<!-- esoi-base: name=07712dec approach=b898c0a6 purpose=04717c5f description=5a7abd9b out_of_scope=dcacf3f9 measures_of_success=a681353c milestones=9eb593f7 parameters=36ec7d7e inputs=28ecc748 outputs=72a01aac application_question=2cc6854d problem_ids=38e35816 ideal_ids=82e33341 metric_ids=234fc041 implementations=0c74e777 authoritative_metric_id=234fc041 milestones_sentence=fbfdbb3c -->
 
 > No implementation is selected yet.
 
@@ -48,11 +48,32 @@
 **Metric ids:**
 - [metric-start-where-owner-is](#metric-for-start-where-the-owner-is)
 
+**Implementations:**
+- [quest-esoi-integration](#start-where-owner-isquest-esoi-integration) (Quest ESOI Integration)
+
 **Authoritative metric id:** [metric-start-where-owner-is](#metric-for-start-where-the-owner-is)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Interface name, Selected, Parent problem ids, Parent ideal ids, Governs metric ids.
+
+## Implementations
+
+### start-where-owner-is:quest-esoi-integration
+
+<!-- esoi-base: name=f2421023 description=c7a79295 advantages=65e9e59e disadvantages=cd04cad6 solution_id=0070cbff -->
+
+**Name:** Quest ESOI Integration
+
+**Description:** Quest, a product that applies ESOI, is where the owner enters. Life Design comes first, where the owner's top intentions are specified once. Quest creation then starts each new intention underneath the top intention it serves, so the intention has its place before any work begins. Both are interfaces of Quest over the framework's solutions, so each improves as the solutions beneath it improve.
+
+**Advantages:** Because the top intentions are specified once, no later intention restates them, and every new intention inherits the purpose of the one above it. Because each intention starts underneath the intention it serves, work that begins small is already connected to what the owner wants most.
+
+**Disadvantages:** It is a specification only: no measurement of the time and attention an owner spends before an intention has its place has been run for it. An owner who has not yet specified any top intention must start with Life Design, which asks more than a single new intention needs.
+
+**Solution id:** [start-where-owner-is](#start-where-owner-is) (Start where the owner is)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent, Uses solution ids, Baseline.
 
 ## Metrics
 

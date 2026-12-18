@@ -103,6 +103,22 @@ def entries_of(found, template) -> List[Dict[str, str]]:
     return entries
 
 
+def heading_lines(config: Config, found, kind: str, ident: str) -> List[str]:
+    """The heading of an example: ``## <Kind>: <name> (`id`)``; a metric is ``## Metric for <name of the solution it measures> (`id`)`` (never its bare id),
+    with the measuring solutions it applies in a small line beneath."""
+    if kind == "metric":
+        from esoi.structure.intent_registry import intents, measuring
+        from esoi.structure.intent_registry.tables import read_csv
+        from esoi.understanding.specification_correction import spec_page_metric
+        names = {r.get("solution_id", ""): r.get("name", "") for _, folder in intents.folders(config) for r in read_csv(folder / "solutions.csv")}
+        sid = spec_page_metric.measured_by(found.row)
+        if sid and names.get(sid):
+            out = [f"## {spec_page_metric.HEADING_PREFIX}{rf.norm(names[sid])} (`{ident}`)", ""]
+            applied = [rf.norm(names.get(m, "")) or m for m in measuring.measuring_ids(found.row)]
+            return out + ([f"<sub>Applies: {', '.join(applied)}</sub>", ""] if applied else [])
+    return [f"## {TITLES[kind]}: {rf.norm(found.row.get('name', '')) or ident} (`{ident}`)", ""]
+
+
 def section(config: Config, ident: str, template, knowledge) -> List[str]:
     """The page section of one example specification, or no lines when the specification is not there."""
     from esoi.understanding.specification_writing import learning
@@ -111,7 +127,7 @@ def section(config: Config, ident: str, template, knowledge) -> List[str]:
         return []
     lessons = learning.lessons(config)
     kind = "implementation" if found.kind == "intent" and (found.row.get("implements") or "").strip() else found.kind
-    out = [f"## {TITLES[kind]}: {rf.norm(found.row.get('name', '')) or ident} (`{ident}`)", ""]
+    out = heading_lines(config, found, kind, ident)
     for entry in entries_of(found, template):
         column = entry["field_key"]
         if entry["group"] not in ("specify", "interface") or column not in found.header:

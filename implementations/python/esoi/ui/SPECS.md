@@ -9,7 +9,7 @@
 
 ### ui
 
-<!-- esoi-base: name=d2f9133a vision_statement=c0f86f4d opportunities=e2978158 solution_coherence=cb780a7b solution_diagram=5985e39b implements=1c678717 description=d874f969 advantages=91c90623 disadvantages=33b65949 artifacts=0dd1f4c8 uses_solution_ids=6e5a79a5 -->
+<!-- esoi-base: name=d2f9133a vision_statement=c0f86f4d opportunities=e2978158 solution_coherence=d9be7673 solution_diagram=b10f6822 implements=1c678717 description=d874f969 advantages=91c90623 disadvantages=33b65949 artifacts=0dd1f4c8 uses_solution_ids=6e5a79a5 -->
 
 **Name:** ESOI User Interface
 
@@ -17,9 +17,9 @@
 
 **Opportunities:** Each intent owner could meet the framework through the entry that fits where they are now, and a wealth of solutions fitted automatically to that moment could replace one fixed path for everyone. Each integration of the framework into another system, such as Quest or AHOHS, could improve the path for every owner that system serves.
 
-**Solution coherence:** An owner reaches the framework from where they are when the entry fits their present moment and the order of the work follows from it. Start where the owner is gives each owner the best entry, beginning with their whole life and then each new intention underneath the intention it serves. Application steps gives the order of the work, in the author's own steps. Both are made of the framework's own solutions, so the path improves as their metrics improve them.
+**Solution coherence:** An owner reaches the framework from where they are when the entry fits their present moment and the order of the work follows from it. Start where the owner is gives each owner the best entry, beginning with their whole life and then each new intention underneath the intention it serves. Follow application steps gives the order of the work, in the author's own steps. Both are made of the framework's own solutions, so the path improves as their metrics improve them.
 
-**Solution diagram:** flowchart LR; SO["Start where the owner is"]; AS["Follow application steps"]
+**Solution diagram:** flowchart LR; A["Start where the owner is"]; B["Follow application steps"]
 
 **Implements:** [apply-framework](../SPECS.md#apply-framework) (Apply the framework)
 

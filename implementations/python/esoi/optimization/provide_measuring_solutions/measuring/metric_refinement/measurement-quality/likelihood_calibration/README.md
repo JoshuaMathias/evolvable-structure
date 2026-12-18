@@ -10,7 +10,7 @@ Opportunities: What people did with a result (kept it, edited it, undid it, aske
 
 ## How the solutions fit together
 
-Likelihood calibration makes a metric's result a probability in the statistical sense: it starts from a stated prior (the base rate), updates on the metric's own results and on recorded outcomes, and reports the result with its uncertainty and base rate, so results mean the same chance across metrics. Likelihood calibration calibrates results against what people did with them by reading Outcome observation.
+Calibrate likelihoods makes a metric's result a probability in the statistical sense. It starts from a stated prior (the base rate), updates on the metric's own results and on recorded outcomes, and reports the result with its uncertainty and base rate, so results mean the same chance across metrics. Calibrate likelihoods checks results against what people did with them by reading Observe outcomes of results.
 
 ## Diagram
 

@@ -72,7 +72,7 @@ def test_the_shipped_template_marks_one_field_per_type_and_implementation_none()
 def test_lists_show_name_then_one_liner():
     row = {"solution_id": "s1", "name": "Greeter", "approach": "Format the name\n into the greeting.", "purpose": "Other."}
     assert one_liner.line("Greeter", row, "solution") == "Greeter: Format the name into the greeting."
-    assert spec_cell(row, "solution_id") == "Greeter: Format the name into the greeting."
+    assert spec_cell(row, "solution_id") == "**Greeter:** Format the name into the greeting."
     assert list_item({"problem_id": "p1", "name": "Cold greetings", "description": "Greetings feel cold. More text."}, "problem_id") == \
         "- Cold greetings (`p1`): Greetings feel cold. More text."
     assert list_item({"ideal_id": "i1", "principle": "Greet warmly."}, "ideal_id") == "- Greet warmly. (`i1`)"

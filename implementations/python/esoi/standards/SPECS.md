@@ -9,7 +9,7 @@
 
 ### standards
 
-<!-- esoi-base: name=8499a69f vision_statement=fa8ec2c4 opportunities=bb5cb2de solution_coherence=9855baf9 solution_diagram=4520d861 implements=ce7fcfb0 description=07385d35 advantages=c7d0fbad disadvantages=9324103d artifacts=8633fefe uses_solution_ids=a1bf3155 -->
+<!-- esoi-base: name=8499a69f vision_statement=fa8ec2c4 opportunities=bb5cb2de solution_coherence=f9ebc837 solution_diagram=f2cc3e3f implements=ce7fcfb0 description=07385d35 advantages=c7d0fbad disadvantages=9324103d artifacts=8633fefe uses_solution_ids=a1bf3155 -->
 
 **Name:** ESOI Standards
 
@@ -17,9 +17,9 @@
 
 **Opportunities:** The author's philosophy and assumptions, held in the author's own words, could be interpreted into a framework that any AI applies to decisions the author never wrote about, and could be examined, compared with other philosophies and revised as the author's thinking develops. Each judgement derived from them could be traced to the assumption it rests on, and changed where that assumption changes.
 
-**Solution coherence:** The framework is sufficient for AI to embody its philosophy when the philosophy is interpreted into how judgements are made, and each decision is judged that way and traced to what it rests on. Interpret philosophy turns the author's philosophy and assumptions, held here in the author's words, into an interpretive framework. Apply philosophy judges each decision by an interpretive framework and names the assumptions the judgement rests on, so a caller can keep the judgement as its own derived assumption. Instruct as the author holds the root instruction in the author's words only. Framework guidance takes that root instruction from Instruct as the author, and teaches anyone to carry out the author's instructions without the author.
+**Solution coherence:** The framework is sufficient for AI to embody its philosophy when the philosophy is interpreted into how judgements are made, and each decision is judged that way and traced to what it rests on. Interpret philosophy turns the author's philosophy and assumptions, held here in the author's words, into an interpretive framework. Apply philosophy judges each decision by an interpretive framework and names the assumptions the judgement rests on, so a caller can keep the judgement as its own derived assumption. Instruct as the author holds the root instruction in the author's words only. Convey framework guidance takes that root instruction from Instruct as the author, and teaches anyone to carry out the author's instructions without the author.
 
-**Solution diagram:** flowchart LR; IP["Interpret philosophy"]; AP["Apply philosophy"]; FG["Convey framework guidance"]
+**Solution diagram:** flowchart LR; n0["Interpret philosophy"]; n1["Apply philosophy"]; n2["Convey framework guidance"]; n3["Instruct as the author"]; n3 -->|"The root instruction, in the author's words"| n2
 
 **Implements:** [design-framework](../SPECS.md#design-framework) (Design the framework)
 

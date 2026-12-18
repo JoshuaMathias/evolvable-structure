@@ -20,7 +20,8 @@ def set_metric_example(cfg):
 def test_a_metric_is_covered_and_its_cascade_renders_nested(cfg):
     set_metric_example(cfg)
     page = field_examples.render(cfg)
-    assert "## Metric: purpose-met (`purpose-met`)" in page
+    assert "## Metric for Greetings sent (`purpose-met`)" in page   # never the bare id: the solution it measures names it
+    assert "<sub>Applies: Purpose met</sub>" in page
     assert "- **offline** (sample=full, real=no, gate=all-pass)" in page
     assert "  - **Instruction**: Run the free check by hand." in page
 
@@ -31,7 +32,7 @@ def test_the_skill_text_drops_the_page_s_own_title_and_intro_and_covers_every_ki
     assert text.startswith(field_examples.SKILL_INTRO)
     assert "an implementation or a metric" in field_examples.SKILL_INTRO
     assert "# Field examples" not in text[len(field_examples.SKILL_INTRO):]
-    assert "## Metric: purpose-met" in text
+    assert "## Metric for Greetings sent (`purpose-met`)" in text
 
 
 def test_refresh_skill_source_writes_once_and_is_then_current(cfg, tmp_path):

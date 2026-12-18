@@ -34,6 +34,12 @@ Part of [ESOI User Interface](../README.md)
 **How it is scored:** **[Measure application effort](SPECS.md#metric-for-start-where-the-owner-is)**. Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## Implementations
+
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Quest ESOI Integration](SPECS.md#start-where-owner-isquest-esoi-integration)** | `start-where-owner-is:quest-esoi-integration` | Quest, a product that applies ESOI, is where the owner enters. Life Design comes first, where the owner's top intentions are specified once. Quest creation then starts each new intention underneath the top intention it serves, so the intention has its place before any work begins. Both are interfaces of Quest over the framework's solutions, so each improves as the solutions beneath it improve. | no code yet |  | none |
+
 ## Metrics
 
 - **[Measure application effort](SPECS.md#metric-for-start-where-the-owner-is):** Ensures an intent owner can establish ESOI as the root structure of their intent with as little of their own time and attention as possible.
