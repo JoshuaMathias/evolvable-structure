@@ -16,7 +16,7 @@ Copy [solution.md](solution.md). Answer each question for the policy. Where an a
 
 ### Name
 
-_What's a name that describes the type of solution it is?_
+_What's a name that describes the type of solution it is? Use a verb phrase so someone applying this knows what they're doing (not what the author of the solution is doing)._
 
 For this policy: Name the policy after what it governs, for example "when this repository's metrics are run".
 
@@ -30,7 +30,7 @@ _An inspiring sentence and normative principle which clarifies how the solution 
 
 ### Purpose
 
-_An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant. Note: If purpose and approach sound like rephrasings of each other, then the purpose statement should likely be reworded: why did you choose this approach?_
+_An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant. This implicitly clarifies scope relative to other solutions in the same intent. Note: If purpose and approach sound like rephrasings of each other, then the purpose statement should likely be reworded: why did you choose this approach?_
 
 For this policy: Which Metric specifications it governs, and which runs it deliberately leaves out (paid runs, say).
 
@@ -110,7 +110,7 @@ For this policy: What a run produces: a row in the results log carrying the comm
 
 ### Effects
 
-_Effects (other than outputs)_
+_Effects_
 
 For this policy: Spend, and who approves it; any live service a run touches.
 

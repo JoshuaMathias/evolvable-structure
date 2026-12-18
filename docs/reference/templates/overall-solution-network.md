@@ -25,16 +25,16 @@ Write each item as a heading with the id and a short title, then one bullet per 
 ### I1 Short title
 - **What's a combined noun with adjective that represents the ideal's direction of interest?** <!-- Name -->
 - **What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)** <!-- Principle -->
-- **Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience.** <!-- State description -->
+- **Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience. This is embodied writing.** <!-- State description -->
 - **How would you know this ideal is reached? Note: These inform metrics of solutions, but a solution's scope does not necessarily fulfill everything within the scope of the ideal.** <!-- Hints of measurement -->
 - **Opposes:** <!-- problem ids -->
 
 ## The overall solution and its areas
 
 ### S1 Short title
-- **What's a name that describes the type of solution it is?** <!-- Name -->
+- **What's a name that describes the type of solution it is? Use a verb phrase so someone applying this knows what they're doing (not what the author of the solution is doing).** <!-- Name -->
 - **An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.)** <!-- Approach -->
-- **An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant. Note: If purpose and approach sound like rephrasings of each other, then the purpose statement should likely be reworded: why did you choose this approach?** <!-- Purpose -->
+- **An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant. This implicitly clarifies scope relative to other solutions in the same intent. Note: If purpose and approach sound like rephrasings of each other, then the purpose statement should likely be reworded: why did you choose this approach?** <!-- Purpose -->
 - **What is the solution's unique value proposition, which justifies its existence? Cover all of its decision decisions. (Consider how it differs from other solutions or potential solutions, without explicitly stating anything about other solutions)** <!-- Description -->
 - **What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope)** <!-- Out of scope -->
 - **What would indicate the solution is successful? Measure every aspect of the approach, and move towards all ideals this solution's scope can address. Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. It also represents the ideal measurement for this solution, which may or may not match exactly to metric solutions.** <!-- Measures of success -->
@@ -45,7 +45,7 @@ Write each item as a heading with the id and a short title, then one bullet per 
 - **Parameters** <!-- Parameters -->
 - **Inputs** <!-- Inputs -->
 - **Outputs** <!-- Outputs -->
-- **Effects (other than outputs)** <!-- Effects -->
+- **Effects** <!-- Effects -->
 - **Other information on when and how to use the solution** <!-- Usage notes -->
 - **What question would prompt the end user to choose values for the parameters and inputs of the solution's interface? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution:** <!-- Application question -->
 - **Addresses:** <!-- problem ids -->  **Pursues:** <!-- ideal ids -->
@@ -53,7 +53,7 @@ Write each item as a heading with the id and a short title, then one bullet per 
 ## Alternatives (implementations of the overall solution)
 
 ### A1 Short title
-- **What's a name that distinguishes this implementation from other alternatives?** <!-- Name -->
+- **What's a name that distinguishes this implementation from other alternatives? Use a title-case noun phrase that might title a picture of what's implemented. A solution might be "build red house," and an implementation of it might be "my mountain house."** <!-- Name -->
 - **What are the implementation's design choices and unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)** <!-- Description -->
 - **Advantages** <!-- Advantages -->
 - **Disadvantages** <!-- Disadvantages -->

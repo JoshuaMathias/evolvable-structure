@@ -89,7 +89,7 @@ Connects to: Ideals that oppose at least one aspect of the problem Solutions tha
 |---|---|---|
 | `name` | yes | What's a combined noun with adjective that represents the ideal's direction of interest? |
 | `principle` | yes | What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.) |
-| `state_description` | yes | Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience. |
+| `state_description` | yes | Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience. This is embodied writing. |
 | `hints_of_measurement` | yes | How would you know this ideal is reached? Note: These inform metrics of solutions, but a solution's scope does not necessarily fulfill everything within the scope of the ideal. |
 
 What it is not: A practical metric or solution, or technology.
@@ -100,9 +100,9 @@ Connects to: Problems the ideal opposes Solutions that work towards the ideal
 
 | Column | Required | Question |
 |---|---|---|
-| `name` | yes | What's a name that describes the type of solution it is? |
+| `name` | yes | What's a name that describes the type of solution it is? Use a verb phrase so someone applying this knows what they're doing (not what the author of the solution is doing). |
 | `approach` | yes | An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever specifications are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.) |
-| `purpose` | yes | An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant. Note: If purpose and approach sound like rephrasings of each other, then the purpose statement should likely be reworded: why did you choose this approach? |
+| `purpose` | yes | An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant. This implicitly clarifies scope relative to other solutions in the same intent. Note: If purpose and approach sound like rephrasings of each other, then the purpose statement should likely be reworded: why did you choose this approach? |
 | `description` | yes | What is the solution's unique value proposition, which justifies its existence? Cover all of its decision decisions. (Consider how it differs from other solutions or potential solutions, without explicitly stating anything about other solutions) |
 | `out_of_scope` | no | What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope) |
 | `measures_of_success` | yes | What would indicate the solution is successful? Measure every aspect of the approach, and move towards all ideals this solution's scope can address. Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. It also represents the ideal measurement for this solution, which may or may not match exactly to metric solutions. |
@@ -113,7 +113,7 @@ Connects to: Problems the ideal opposes Solutions that work towards the ideal
 | `parameters` | no | Parameters |
 | `inputs` | no | Inputs |
 | `outputs` | no | Outputs |
-| `effects` | no | Effects (other than outputs) |
+| `effects` | no | Effects |
 | `usage_notes` | no | Other information on when and how to use the solution |
 | `application_question` | no | What question would prompt the end user to choose values for the parameters and inputs of the solution's interface? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution: |
 
@@ -123,11 +123,11 @@ What it is not: Fully functional code or solution, but it can be an abstract cla
 
 Connects to: Implementations that build what the solution defines Metrics that define and implement the solution's measures of success *Limitations* edge field (optional): What about the solution's measures of success is not measured by the metric? Problems the solution addresses Ideals the solution works towards *Limitations* edge field (optional): What about the ideal is not within the solution's scope of measurement?
 
-**Implementation**: The built structure which carries out its associated solution; also known as an alternative. Exists to answer: What are alternative implementations of the solution?
+**Implementation**: The built structure which carries out its associated solution. Exists to answer: What are alternative implementations of the solution?
 
 | Column | Required | Question |
 |---|---|---|
-| `name` | yes | What's a name that distinguishes this implementation from other alternatives? |
+| `name` | yes | What's a name that distinguishes this implementation from other alternatives? Use a title-case noun phrase that might title a picture of what's implemented. A solution might be "build red house," and an implementation of it might be "my mountain house." |
 | `description` | yes | What are the implementation's design choices and unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations) |
 | `advantages` | yes | Advantages |
 | `disadvantages` | yes | Disadvantages |
@@ -138,7 +138,7 @@ What it is not: What end users of the relevant solution directly interact with. 
 
 Connects to: The one Solution that it implements
 
-**Metric**: A practical way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose. Exists to answer: What metrics ensure that all decision-making factors are taken into account when choosing the best implementation of the solution? Note: Metrics are carried out by solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions); a metric is a specification that's tied to a particular solution, and the metric's solution may be under a different intent hierarchy or the same intent. This encourages reusability of metrics through the use of parameters and inputs, instead of building a metric from scratch for every solution. Especially for metrics that cost resources to run, it's recommended to define multiple cascading conditionals.
+**Metric**: A way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose. Exists to answer: What metrics ensure that all decision-making factors are taken into account when choosing the best implementation of the solution? Note: Metrics are carried out by solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions); a metric is a specification that's tied to a particular solution, and the metric's solution may be under a different intent hierarchy or the same intent. This encourages reusability of metrics through the use of parameters and inputs, instead of building a metric from scratch for every solution. Especially for metrics that cost resources to run, it's recommended to define multiple cascading conditionals.
 
 | Column | Required | Question |
 |---|---|---|

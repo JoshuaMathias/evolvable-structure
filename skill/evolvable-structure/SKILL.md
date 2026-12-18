@@ -29,8 +29,12 @@ Joshua's exceptional expertise is framed here as evolvable structure. He's had a
 - **Intent:** A conceptualization within consciousness which motivates a future state. Useful context can be lost when translating consciousness into the physical world. Consequently, ESOI specifies intent as Problems, Solutions, Implementations, Ideals, and Metrics. An intent brings insights on risks, uncertainties, and opportunities. Risks are addressed by considering disadvantages of Implementations and Metrics, uncertainties are addressed by Metrics, and opportunities are addressed by Solutions.
     - Note: Downstream automation may create intents without consciousness, but any automated system originated as a conscious intent at some point. Intents of consciousness should be prioritized over non-conscious intents.
 
-Intent specification:
-- **Intent**: In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as a project or organization.
+
+## Templates
+The adjective before every specification template clarifies the role it serves within the specification system.
+
+Intent specification template:
+- Focused **Intent**: In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as a project or organization.
     - Specify:
         - Name: What is a specific phrase which distinguishes the topic of the intent from other intents?
         - Vision Statement (one-liner): What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used.
@@ -43,7 +47,7 @@ Intent specification:
     - What it's not: A general category like "parenting" or "career." An intent is also not an organization itself, rather the container of specification that clarifies why the organization exists (as a solution and implementation within an intent). In this example, different versions of the same organization can be documented as separate alternative implementations.
 
 The five specification templates within an intent (each intent can have multiple of the below items, which relate to each other in a network):
-- **Problem**: A current state, challenge, difficulty, or description of how an ideal is not reached.
+- Motivating **Problem**: A current state, challenge, difficulty, or description of how an ideal is not reached.
     - Exists to answer: What problems motivated the intent to change from the current state, or what problems emerge from the intent's design choices? (Challenges inherent to the intent which motivate solutions, avoiding problems that depend on how a solution is implemented)
     - Specify:
         - Name (optional): What's a phrase that would remind you of this problem?
@@ -57,25 +61,26 @@ The five specification templates within an intent (each intent can have multiple
     - Connects to:
         - **Ideals** that oppose at least one aspect of the problem
         - **Solutions** that would solve at least one aspect of the problem
-- **Ideal**: A definition of the future state implied by the intent, in a particular dimension or aspect. Ideals describe preferences which solutions are expected to apply.
+- Inspiring **Ideal**: A definition of the future state implied by the intent, in a particular dimension or aspect. Ideals describe preferences which solutions are expected to apply.
     - Exists to answer: What ideals represent the intended future state?
     - Specify:
         - Name: What's a combined noun with adjective that represents the ideal's direction of interest?
         - Principle (one-liner): What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command).
-        - State Description: Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience.
+        - State Description: Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience. This is embodied writing.
         - Hints of Measurement: How would you know this ideal is reached?
             - Note: These inform metrics of solutions, but a solution's scope does not necessarily fulfill everything within the scope of the ideal.
     - What it's not: A practical metric or solution, or technology.
     - Connects to:
         - **Problems** the ideal opposes
         - **Solutions** that work towards the ideal
-- **Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent.
+- Strategic **Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent.
     - Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals? 
     - Specify:
-        - Name: What's a name that describes the type of solution it is?
-        - Description: What is the solution's unique value proposition, which justifies its existence? (Consider how it differs from other solutions, without explicitly stating anything about other solutions)
-        - Purpose: An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant.
+        - Name: What's a name that describes the type of solution it is? Use a verb phrase so someone applying this knows what they're doing (not what the author of the solution is doing).
         - Approach (one-liner): An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility).
+        - Purpose: An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant. This implicitly clarifies scope relative to other solutions in the same intent.
+            - Note: If purpose and approach sound like rephrasings of each other, then the purpose statement should likely be reworded: why did you choose this approach?
+        - Description: What is the solution's unique value proposition, which justifies its existence? Cover all of its decision decisions. (Consider how it differs from other solutions or potential solutions, without explicitly stating anything about other solutions)
         - Out of Scope (optional): What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope)
         - Measures of Success: What would indicate the solution is successful? Measure every aspect of the approach, and move towards all ideals this solution's scope can address.
             - Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. It also represents the ideal measurement for this solution, which may or may not match exactly to metric solutions.
@@ -84,6 +89,7 @@ The five specification templates within an intent (each intent can have multiple
             - End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived.
             - Met: Whether the milestone has been reached, and when.
             - Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed.
+        - Limitations (optional): What are inherent limitations of the solution's approach to achieve its purpose?
         - Knowledge (optional): What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations.
         - Tags (optional): What classifications may be necessary to avoid risk?
             - Risk Addressed: Every tag should name what risk it mitigates, which are linked problems, whether from the same intent as the solution or from other intents (such as R1-R4 below which are problems defined for ESOI). Tags are not problems themselves; they help mitigate structural problems such as through tagging topics or types of technology used.
@@ -92,11 +98,11 @@ The five specification templates within an intent (each intent can have multiple
                 - R2 (opportunity): Not leveraging the benefits of an existing solution, such as partial overlap of purpose.
                 - R3 (dependency): Not being aware of solutions that need to change definition or implementation due to something else changing.
                 - R4 (mistake): Using a solution when it should not be for the particular use case.
-    - Interface (optional):
+    - Interface (optional; every field has a list of items with name and value; humans may provide as free text):
         - Parameters
         - Inputs
         - Outputs
-        - Effects (other than outputs)
+        - Effects
         - Other information on when and how to use the solution
     - Application Question (optional): What question would prompt the end user to choose values for the parameters and inputs of the solution's interface? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation, and for technical solutions it translates to a function call. Consider the purpose and approach fields when answering. The below fields are not part of the solution's spec as there can be many answers; instead, end users of solutions may specify them per use of the solution:
         - Application Answer (optional)
@@ -109,10 +115,10 @@ The five specification templates within an intent (each intent can have multiple
         - **Problems** the solution addresses
         - **Ideals** the solution works towards
             - *Limitations* edge field (optional): What about the ideal is not within the solution's scope of measurement?
-- **Implementation**: The built structure which carries out its associated solution; also known as an alternative.
+- Alternative **Implementation**: The built structure which carries out its associated solution.
     - Exists to answer: What are alternative implementations of the solution?
     - Specify:
-        - Name: What's a name that distinguishes this implementation from other alternatives?
+        - Name: What's a name that distinguishes this implementation from other alternatives? Use a title-case noun phrase that might title a picture of what's implemented. A solution might be "build red house," and an implementation of it might be "my mountain house."
         - Description: What are the implementation's design choices and unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)
         - Advantages
         - Disadvantages
@@ -121,17 +127,25 @@ The five specification templates within an intent (each intent can have multiple
         - Dependencies (optional): Solutions that the implementation uses.
             - Note: Ideally the ESOI framework used enables automatic dependency awareness.
     - What it's not: What end users of the relevant solution directly interact with. The solution provides an interface on top of the implementation. A structure solution defines how solutions will define interfaces.
-- **Metric**: A practical way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose.
+    - Connects to:
+        - The one **Solution** that it implements
+- Practical **Metric**: A way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose.
     - Exists to answer: What metrics ensure that all decision-making factors are taken into account when choosing the best implementation of the solution?
-    - Note: Metrics can also be solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions); the name and purpose fields are the same as solution's fields. For metrics that cost resources to run, it's recommended to define cascading conditionals.
+    - Note: Metrics are carried out by solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions); a metric is a specification that's tied to a particular solution, and the metric's solution may be under a different intent hierarchy or the same intent. This encourages reusability of metrics through the use of parameters and inputs, instead of building a metric from scratch for every solution. Especially for metrics that cost resources to run, it's recommended to define multiple cascading conditionals.
     - Specify:
-        - Name: What's a name that clarifies what is being measured?
-        - Purpose (one-liner): A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field)
-        - Record: What is recorded as the metric to compare implementations?
-        - Limitations (optional): What can the metric not see, or what could it reward wrongly?
-        - Cascading Conditionals (optional; for any case where the metric is costly): If specified, this ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional.
-        - Expiration (optional): When do metrics need to be rerun? Never by default, and ESOI projects can have a default which individual metrics can override.
-
+        - Customized field prompts for solutions intended as metrics:
+            - Name: What's a name that clarifies what is being measured?
+            - Purpose (one-liner): A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field)
+            - Limitations (optional): What are inherent limitations of the metric's approach compared to its purpose? What can the metric not see, or what could it reward wrongly?
+        - The solution's metric:
+            - Cascading Conditionals: This ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional.
+                - Formula: What is recorded as the metric to compare implementations? Always between 0 and 1 with 1 higher. Format for a weighted sum: [<solution name>, <weight>), (<solution name>.<output name if multiple outputs>, <weight>), ...) with "-" directly in front of weight if it's intended to have negative impact.
+                    - Note: ESOI provides a weighing measuring solution which standardizes what values within 0 and 1 represent, which ratings and the formula are expected to follow.
+            - Switching tier (optional): What is the first cascading conditional at which it's worth switching to the best implementation before it's compared with the incumbent at the highest tier? Tier 4 by default (only relevant if any implementation has been run on a higher tier)
+            - Expiration (optional): When do metrics need to be rerun? Never by default, and ESOI projects can have a default which individual metrics can override.
+    - Connects to:
+        - The one **Solution** that it measures
+        - The **Solutions** that it sets parameters on (parameters are the solution's answer to the application question of the metric; input to metric is the solution's output)
 Remember: ESOI is applied both to structure and to applications of structure. The structure itself is an implementation of a solution which defines the purpose of the structure.
 
 ## Principles (Ideals)
@@ -162,14 +176,15 @@ The below principles are ordered such that conflict can be effectively resolved 
 10. **Structure that prioritizes long-term outcomes strategically cascades down to all tasks, pragmatically.** This philosophy is how risks are addressed and useful high quality is ensured, through applying structure in the form of common practices and tendencies that work with a vision higher than just finishing the task at hand, while accomplishing the specific task. Examples of this are prioritizing a real system test for a new feature as even more important than unit tests, prioritizing immediate fixes over rescoring of metrics, and prioritizing KPIs over task completion. The real thing, the problem solved in the wild, is what matters. Intent specifications and intent hierarchy are the primary structure that provides this: the perspective of a parent intent's owner can override design choices, ratings, or specifications of a child. Metrics also help hold everything accountable to this philosophy.
     - Note on evaluation: Metrics are applied pragmatically through cascading conditionals. New or proposed alternative implementations are tested first in a way that has almost no cost, such as a unit test or specific type of review. Then after the first metric is passed, the next metric is run only when there is value in doing so (accounted for by "other conditions"). Downstream users of a solution use whatever implementation has the highest metric result on the latest stage of the cascading conditionals which have ever been run (not necessarily the last on the list) and has not expired, unless another implementation had a higher score on an earlier conditional (or version of the conditional) and was not yet tested on the latest conditional, in which case the incumbent is kept until tested on the same measure. End users (usually AIs) calling solutions may specify which metric tier is sufficient for switching to the best implementation (a higher tier's results on the same versions of those implementations can still supersede); this addresses cases where higher tiers are expensive or require waiting and is specified by the caller, but the solution and metric may specify defaults. Metric expiration can be used to reset results on later stage conditionals which are expensive, for improved implementations to be selected quickly with low cost; this is not recommended for high-stakes production systems.
     - By default, cascading conditionals are expected to follow the following standard tiers:
-        - Tier 1: A metric which does not require implementation, such as answering qualitative questions about the implementation's fields and converting the answers into a number through ratings or weights (the meaning of every rating value must be specified), and enables evaluating ideas before implementation. This tier also represents preference of the human or intent owner, which is overridden only through higher tiers. ESOI provides a default for this with wording that can be used by any metric given the implementation's specification:
+        - Tier 1 (Idea Quality): A metric which does not require implementation, such as answering qualitative questions about the implementation's fields and converting the answers into a number through ratings or weights (the meaning of every rating value must be specified), and enables evaluating ideas before implementation. This tier also represents preference of the human or intent owner, which is overridden only through higher tiers. ESOI provides a default for this with wording that can be used by any metric given the implementation's specification:
             - 50% of weight: "How likely would the implementation achieve the purpose of this metric through implementing the solution?"
             - 50% of weight divided by related specification: For each ideal and problem specification connected to the solution, "How likely would the implementation <solve this problem>, <bring about this ideal>?"
-        - Tier 2: A metric on the implementation which can be run with no cost such as a formal review, unit test, syntax check, or policy which the metric represents. "How likely is it that the implementation correctly implements its specification?"
-        - Tier 3: A metric on a real single case or end-to-end testing which avoids mocking anything relevant to the solution's purpose and approach. "How likely is it that the implementation works as intended?"
-        - Tier 4: Evaluation on a diverse set of 30 representative cases (for non-deterministic solutions) OR reasonably sufficient edge case coverage for deterministic solutions. By default when there is only one implementation prioritized, tier 4 metric runs stop on failure cases. "How likely does the implementation correctly handle a diverse set of cases?"
-        - Tiers 5+: Sensible choices in between Tier 4 and the final tier, as needed. Every conditional can optionally specify in what cases it stops running, when the information from the partial run prioritizes immediate improvement or low cost over what would be learned from running the rest of the metric.
-        - Final tier: Representation of the metric that is as objective as possible, within the scope of the solution and the intent/project it's under. By default, the final tier metric doesn't stop at every failure.
+        - Tier 2 (Artifact Review): A metric on the implementation which can be run with no cost such as a formal review, unit test, syntax check, or policy which the metric represents. "How likely is it that the implementation correctly implements its specification?"
+        - Tier 3 (Happy Path): A metric on a real single case or end-to-end testing which avoids mocking anything relevant to the solution's purpose and approach. "How likely is it that the implementation works as intended?"
+        - Tier 4 (Diverse Perspectives): Evaluation on a diverse set of 30 representative cases (for non-deterministic solutions) OR reasonably sufficient edge case coverage for deterministic solutions. By default when there is only one implementation prioritized, tier 4 metric runs stop on failure cases. "How likely does the implementation correctly handle a diverse set of cases?"
+        - Tier 5 (Comprehensive Perspectives): For non-deterministic solutions, 100 cases that represent the full breadth of perspectives and applications of the solution through a documented systematic approach, including at least one per clearly distinct category and then more for more common use cases. Note: Tier 5 may be the final tier in many cases, and 90-100% on Tier 4 is sufficient to move forward; the number of cases and tiers to run on depends on the priority of the solution and the cost per case.
+        - Tiers 6+ (Scaled Robustness): Sensible choices in between Tier 5 and the final tier, as needed, with 300 and 1000 being the default for metrics that merit robust testing (requires some human directive or policy). Every conditional can optionally specify in what cases it stops running, when the information from the partial run prioritizes immediate improvement or low cost over what would be learned from running the rest of the metric.
+        - Final tier (Reality): Representation of the metric that is as objective as possible, within the scope of the solution and the intent/project it's under. By default, the final tier metric doesn't stop at every failure.
         - Tiers are considered "passed" for an implementation when the value of the tier's metric meets the conditional that allows running the next tier. In this way, tiers become practical quality gates.
         - Humans may make corrections to AI judgements, and metrics may be performed by human, AI, or both depending on the expectations for the particular intent and conditional. In general, human input and corrections are recorded separately and learned from for improved metrics or AI judgements.
         - Humans can override these tiers, but they're expected by AI implementing new metrics.

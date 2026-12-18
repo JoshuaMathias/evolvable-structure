@@ -72,9 +72,9 @@ BARE_KEYS = [
 #: Labels that the author writes indented under another field but which are columns of their own (``Formula`` sits under ``Cascading Conditionals``); any other deeper labelled line is guidance for the field above it.
 NESTED_FIELDS = {"formula"}
 PER_USE = re.compile(r"not part of the \w+'s spec", re.I)   # a field's guidance saying its sub-fields are specified per use, not in the specification
-INTERFACE = re.compile(r"^interface\s*(?:\(optional\))?\s*:?\s*$", re.I)
+INTERFACE = re.compile(r"^interface\s*(?:\([^)]*\))?\s*:?\s*$", re.I)   # "Interface (optional; every field has a list of items with name and value; ...):" is the same header
 HEADER = re.compile(r"^(specify|if technology[^:]*|what it'?s not|connects to)\s*:\s*(.*)$", re.I)
-ITEM = re.compile(r"^-\s+\*\*(\w[\w ]*)\*\*\s*:\s*(.*)$")
+ITEM = re.compile(r"^-\s+(?:[A-Z][a-z]+\s+)?\*\*(\w[\w ]*)\*\*\s*:\s*(.*)$")   # "- Motivating **Problem**:": an adjective may precede the bold template name
 LABELLED = re.compile(r"^([A-Z][A-Za-z]*(?: [A-Za-z]+){0,3}):\s*(.*)$")
 GROUP_LINE = re.compile(r"^[^:?]{3,120}:$")   # a field line that ends in a colon and asks nothing: the header of a group of fields
 #: Group headers the template writes under a ``Specify`` list: (regex on the lowercased header, row group). A group that is not listed holds ordinary specify fields.

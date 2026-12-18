@@ -24,7 +24,7 @@ _What foundational assumed truth or value does this ideal establish? This is a d
 
 ## State description
 
-_Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience._
+_Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience. This is embodied writing._
 
 <!-- your answer -->
 

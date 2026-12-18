@@ -12,7 +12,7 @@ Copy this file once per specification. Answer every question; leave none empty. 
 
 ## Name
 
-_What's a name that describes the type of solution it is?_
+_What's a name that describes the type of solution it is? Use a verb phrase so someone applying this knows what they're doing (not what the author of the solution is doing)._
 
 <!-- your answer -->
 
@@ -24,7 +24,7 @@ _An inspiring sentence and normative principle which clarifies how the solution 
 
 ## Purpose
 
-_An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant. Note: If purpose and approach sound like rephrasings of each other, then the purpose statement should likely be reworded: why did you choose this approach?_
+_An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant. This implicitly clarifies scope relative to other solutions in the same intent. Note: If purpose and approach sound like rephrasings of each other, then the purpose statement should likely be reworded: why did you choose this approach?_
 
 <!-- your answer -->
 
@@ -92,7 +92,7 @@ _Outputs_
 
 ### Effects
 
-_Effects (other than outputs)_
+_Effects_
 
 <!-- your answer -->
 

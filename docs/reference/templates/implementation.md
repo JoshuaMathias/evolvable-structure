@@ -2,7 +2,7 @@
 
 # Implementation (template)
 
-> The built structure which carries out its associated solution; also known as an alternative. Exists to answer: What are alternative implementations of the solution?
+> The built structure which carries out its associated solution. Exists to answer: What are alternative implementations of the solution?
 
 Copy this file once per specification. Answer every question; leave none empty. Give the specification a short stable id (a few lowercase words joined by hyphens) so other specifications can link to it.
 
@@ -12,7 +12,7 @@ Copy this file once per specification. Answer every question; leave none empty. 
 
 ## Name
 
-_What's a name that distinguishes this implementation from other alternatives?_
+_What's a name that distinguishes this implementation from other alternatives? Use a title-case noun phrase that might title a picture of what's implemented. A solution might be "build red house," and an implementation of it might be "my mountain house."_
 
 <!-- your answer -->
 
