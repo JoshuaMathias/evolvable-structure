@@ -34,8 +34,10 @@ def project_table(root: Optional[Path]) -> Dict[str, Any]:
 
 def resolve(layer: Optional[Mapping[str, Any]] = None, root: Optional[Path] = None) -> Dict[str, Any]:
     """The framework for a caller's layer, else the project's, else the author's. A layer that already is a resolved framework is used as it is."""
+    import importlib
     from esoi.runtime.implementation_selection import declare
     from esoi.standards.interpret_philosophy import framework as shape
+    importlib.import_module("esoi.standards.interpret_philosophy.interface")   # declared where it lives, so a project that has no specifications of ESOI's own still finds it
     if layer and layer.get("fingerprint"):
         return dict(layer)
     if layer is None:

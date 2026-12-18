@@ -56,7 +56,9 @@ class FrameworkJudged:
         self.command, self.model = command, model
 
     def weigh(self, parts: Sequence[str], evidence: Mapping[str, Any]) -> Dict[str, Any]:
+        import importlib
         from esoi.runtime.implementation_selection import declare
+        importlib.import_module("esoi.standards.apply_philosophy.interface")
         judge = declare.resolve("apply-philosophy", scope="esoi")(command=self.command, model=self.model)
         return framework_judged.weigh(parts, evidence, judge.apply, self.roots(judge))
 
