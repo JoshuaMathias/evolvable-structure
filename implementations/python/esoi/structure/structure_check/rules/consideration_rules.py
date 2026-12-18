@@ -13,8 +13,8 @@ candidate that is one of the solution's implementations. Two failures:
 A waiver excuses one key: the row's id (or the file's path for the missing column).
 
 S69: when ``[consider] solutions`` names a file (this repository: ``esoi/considerations.csv``), every solution, a measuring solution included, has a row there
-recording how it was considered when it was new: the existing solutions and the more foundational ones that could exist, as the ranking the repository
-adopted ordered them (by the similarity of problems and then of ideals; ESOI names no algorithm), and what was decided. A solution with no row is a new one
+recording how it was considered when it was new: the existing solutions and the more foundational ones that could exist, as Find an applicable solution, in
+the implementation the repository adopted, returned them (ESOI specifies its interface and measure, not how candidates are ordered), and what was decided. A solution with no row is a new one
 written without that consideration. A row with ``status`` ``predates`` records only that the solution existed before the file did.
 """
 from __future__ import annotations
@@ -32,8 +32,7 @@ SUMMARIES = {
     "S61": "A knowledge item (knowledge.csv) has a source, a known kind, status and solution; an active item is not past its expiration, and "
            "one sourced on a result is re-confirmed when a newer result of that arm departs from it (waive as the knowledge id).",
     "S69": "Every solution, a measuring solution included, has a consideration record in the file `[consider] solutions` names: the existing solutions and the more "
-           "foundational ones that could exist, ranked by the similarity of their problems and then of their ideals (by the ranking the repository adopted, since ESOI "
-           "names no algorithm), and the decision: a new solution (with why none fits), a measuring solution applied with parameters, or a solution placed beneath "
+           "foundational ones that could exist, found by Find an applicable solution (in the implementation the repository adopted; ESOI specifies only its interface and measure), and the decision: a new solution (with why none fits), a measuring solution applied with parameters, or a solution placed beneath "
            "an existing one (waive as the solution id). Off when no file is named.",
 }
 

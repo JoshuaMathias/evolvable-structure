@@ -6,7 +6,7 @@ stable id (the specification's own id), a tier-0 line (kind, id, name), a tier-1
 and its links to other specifications in both directions. Reading goes by tiers
 (progressive disclosure): tier 0 to scan, tier 1 to decide, tier 2 (the full specification row) only for what was chosen.
 
-``find_specs`` ranks entries with the ranking the repository has adopted (``ranking_hook``; ESOI holds no ranking algorithm) and can pull in the
+``find_specs`` finds entries with the implementation of Find an applicable solution the repository has adopted (``find_applicable``; ESOI specifies only its interface and measure) and can pull in the
 linked specifications of each hit (a problem's solutions, a solution's metrics). That is candidate narrowing and nothing more:
 embeddings, vector stores and model calls are deliberately not here. A system that wants them (an agent runner is
 one) takes the index's entries as its candidate set, adds its own semantic search and a model for the final choice.
@@ -25,7 +25,7 @@ from esoi.structure.intent_registry import one_liner
 from esoi.structure.intent_registry import intents, registry as registry_module
 from esoi.structure.intent_registry.config import Config
 from esoi.structure.intent_registry.tables import SEP
-from esoi.understanding.spec_search import ranking_hook
+from esoi.understanding.find_applicable_solution import find_applicable
 from esoi.structure.intent_registry import milestones
 
 VERSION = 2
@@ -129,7 +129,10 @@ def linked_entries(entries: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         title = clip(first_text(row, TITLE[e["kind"]]), 100)
         summary = clip(first_text(row, SUMMARY[e["kind"]]), SUMMARY_CHARS)
         refs = forward[e["id"]] + [i for i in back[e["id"]] if i not in forward[e["id"]]]
-        out.append({**e, "title": title, "summary": summary, "refs": refs, "digest": digest_of(row)})
+        entry = {**e, "title": title, "summary": summary, "refs": refs, "digest": digest_of(row)}
+        if e["kind"] == "solution":   # what a finder of applicable solutions judges by: purpose and approach in full, and the parameters it would set to adapt the solution
+            entry.update(purpose=squash(row.get("purpose", "")), approach=squash(row.get("approach", "")), parameters=squash(row.get("parameters", "")))
+        out.append(entry)
     return out
 
 
@@ -156,14 +159,14 @@ def line(entry: Dict[str, Any]) -> str:
     return f"{entry['kind']} {entry['id']}: {entry['title']}"
 
 
-def find_specs(index: Dict[str, Any], text: str, k: int = 8, expand: int = 0, ranking: Optional[ranking_hook.Ranking] = None) -> List[Dict[str, Any]]:
-    """The ``k`` entries of ``index`` that the adopted ranking puts first for a new use case or input, best first, each as
-    ``{id, kind, score, matched, via}`` (``via`` is the hit a linked entry came in through, empty for a direct match; ``matched`` is empty, the ranking
-    decides what it compares). ``expand`` adds up to that many linked entries per hit after the direct matches. ESOI ranks nothing itself: with no
-    ranking adopted (``ranking_hook``) this raises ``RankingNotAdopted``."""
+def find_specs(index: Dict[str, Any], text: str, k: int = 8, expand: int = 0, finder: Optional[find_applicable.Finder] = None) -> List[Dict[str, Any]]:
+    """The ``k`` entries of ``index`` that the adopted finder puts first for a new use case or input (its purpose), best first, each as
+    ``{id, kind, score, matched, via}`` (``score`` is the likelihood the entry applies; ``via`` is the hit a linked entry came in through, empty for a direct
+    match; ``matched`` is empty, the finder decides what it compares). ``expand`` adds up to that many linked entries per hit after the direct matches. With no
+    finder adopted (``find_applicable``) this raises ``FinderNotAdopted``."""
     kind_of = {e["id"]: e["kind"] for e in index["entries"]}
     hits = [{"id": i, "kind": kind_of[i], "score": round(score, 3), "matched": [], "via": ""}
-            for i, score in ranking_hook.rank(index["entries"], text, k, ranking)]
+            for i, score in find_applicable.scored(index["entries"], text, k, finder)]
     return with_links(index, hits, k, expand)
 
 

@@ -12,7 +12,7 @@ Part of [Pragmatic Understanding](../README.md)
 
 **Application question:** What matter do you need to judge, what solution does it concern (or is it a new solution), and how much can the briefing hold?
 
-**Out of scope:** Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns. It also holds no ranking algorithm: how candidates are ordered is the adopted ranking's.
+**Out of scope:** Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns. How candidates are found and ordered is Find an applicable solution's, whose implementation the repository adopts.
 
 - **Problems:**
   - **[Uninformed judgement](SPECS.md#prob-solution-skipped-in-a-broad-pass):** A matter that concerns several solutions is judged in one broad pass, from general knowledge, so what each solution has already specified, measured and learned does not inform the judgement.

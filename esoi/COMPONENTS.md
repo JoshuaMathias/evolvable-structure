@@ -70,7 +70,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Glanceable README Cases | `eval-readme-at-a-glance` | evaluation | Cases for the layouts of the README of an intent folder: one case per intent folder, scored by model-free glance checks. | readable-specs |
 | Navigable Specs Cases | `eval-navigable-specs` | evaluation | Cases for the layouts of a repository's specs: one case per solution, scored by model-free navigation checks. | intent-registry |
 | Promotion Cases | `eval-promote-the-winner` | evaluation | Cases for promoting the winner of a solution's metric. | promote-the-winner |
-| Specification Index | `spec_index` | core | The specification index, and the hook through which the repository's adopted ranking ranks it (ESOI holds no ranking). | spec-search |
+| Specification Index | `spec_index` | core | The specification index, and the hook of Find an applicable solution through which the repository's adopted finder finds specifications. | spec-search |
 | Cascade Rules | `rules-cascade` | tools | The rules about cascading conditionals: the list can be read (S32) and the selection follows the cascade (S33). | structure-check, leaderboard |
 | Hierarchy Rule | `rules-hierarchy` | tools | Rule S35: a child that overrides its parent's default cites a spec of its own as the reason. | structure-check, assemble-by-name |
 | Version Stamp | `versioning` | tools | The stamp of the skill and template the library follows, the template version, and recording it in a repository. | template-sync |

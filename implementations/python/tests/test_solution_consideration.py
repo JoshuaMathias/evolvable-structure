@@ -12,7 +12,7 @@ from esoi.structure.intent_registry import config as config_module, registry
 from esoi.structure.intent_registry.tables import read_csv, write_csv
 from esoi.structure.structure_check.rules import consideration_rules
 from esoi.structure.structure_check.rules.base import Context
-from esoi.understanding.spec_search import ranking_hook
+from esoi.understanding.find_applicable_solution import find_applicable
 from esoi.understanding.solution_consideration import fan_out, knowledge, network_specs, solution_prompt
 from esoi.understanding.solution_relevance import relevance, relevance_cases
 from esoi.understanding.spec_search import spec_index
@@ -139,18 +139,18 @@ def test_knowledge_is_offered_beside_the_stable_prompt_not_dumped_into_it(net):
         solution_prompt.prompt(net, "card-builder", knowledge="everything")
 
 
-def test_the_situation_chooses_the_knowledge_through_the_adopted_ranking(net):
+def test_the_situation_chooses_the_knowledge_through_the_adopted_finder(net):
     active, _ = knowledge.items(net, "card-builder")
-    pick = lambda entries, text, k: [("k-cb-1", 3.0), ("k-cb-6", 0.2)]
-    chosen = [i["id"] for i in knowledge.select(active, "Should we adopt the graph tool for building cards?", ranking=pick)]
+    pick = lambda entries, purpose, approach, problems, ideals, count: [("k-cb-1", 3.0), ("k-cb-6", 0.2)]
+    chosen = [i["id"] for i in knowledge.select(active, "Should we adopt the graph tool for building cards?", finder=pick)]
     assert chosen == ["k-cb-1"]
     assert knowledge.select(active, "") == []
 
 
-@pytest.mark.no_ranking
-def test_choosing_knowledge_with_no_ranking_adopted_says_so(net):
+@pytest.mark.no_finder
+def test_choosing_knowledge_with_no_finder_adopted_says_so(net):
     active, _ = knowledge.items(net, "card-builder")
-    with pytest.raises(ranking_hook.RankingNotAdopted):
+    with pytest.raises(find_applicable.FinderNotAdopted):
         knowledge.select(active, "Should we adopt the graph tool for building cards?")
 
 

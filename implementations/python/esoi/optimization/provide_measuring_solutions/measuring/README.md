@@ -23,6 +23,7 @@ measure_intent_owner_value_efficiency()
 measure_contribution_reach()
 measure_structure_cost_against_catches()
 measure_steps_followed()
+likelihood, reason, adapting_parameter = measure_solution_applicability(purpose, candidate, approach, problems, ideals, judges=judges)
 owner_rating, ordering_disagreements = metric_refinement(metric_specification, solution_specification, ordered_implementations, metric=metric, rating_scale=rating_scale)
 ```
 
@@ -158,6 +159,25 @@ owner_rating, ordering_disagreements = metric_refinement(metric_specification, s
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
+### [Measure solution applicability](SPECS.md#measure-solution-applicability) (`measure-solution-applicability`)
+
+**Purpose:** Tell those about to create something whether an existing solution could already do the job.
+
+**Approach:** Judge how likely an existing solution, given a parameter to adapt it to the new context, does the job described, weighing shared problems first and then shared ideals.
+
+**Application question:** What job do you need done, and which existing solution might do it?
+
+**Out of scope:** Whether the job is worth doing.
+
+- **Problems:**
+  - **[Duplicate solution](../../../SPECS.md#prob-duplicate-solution):** A new solution is added that duplicates an existing one.
+  - **[Solution misused](../../../SPECS.md#prob-solution-misused):** A solution is applied to a case it was not meant for.
+- **Ideals:**
+  - **[Leveraged structure](../../../SPECS.md#ideal-declared-once):** Effort that builds on existing structure compounds, and effort that duplicates it divides. This holds wherever the advantages of what exists outweigh its disadvantages for the purpose at hand.
+- **Used by:** [Provide measuring solutions](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
 ### [Refine metrics toward owner value](metric_refinement/README.md) (`metric-refinement`)
 
 **Purpose:** Refine each metric toward what its intent owner values.
@@ -201,6 +221,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Measure contribution reach](SPECS.md#measure-contribution-reach)**: Ensures an improvement to a solution benefits all who depend on it, without them changing.
 - **[Measure structure return for cost](SPECS.md#measure-structure-cost-against-catches)**: Ensures a structure returns more to those who contribute to an intent than it costs them on each change.
 - **[Measure steps followed](SPECS.md#measure-steps-followed)**: Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.
+- **[Measure solution applicability](SPECS.md#measure-solution-applicability)**: Tell those about to create something whether an existing solution could already do the job.
 
 ## Specification files
 

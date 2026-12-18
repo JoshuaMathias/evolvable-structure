@@ -44,7 +44,7 @@ neither met (`[met: DATE]`, see `esoi.structure.intent_registry.fields`) nor arc
 in its text, a percent read as a fraction, and `None` when the text holds none or several.
 
 The choice of specifications is a `Chooser`, a function from the request and the specification index to `Chosen(ids, sure)`. The default,
-`lexical_choice`, takes the best matches of the ranking the repository adopted (`esoi.understanding.spec_search.ranking_hook`) and is never sure, so it gives a slice only when the best
+`lexical_choice`, takes the best matches of the finder the repository adopted (`esoi.understanding.find_applicable_solution.find_applicable`) and is never sure, so it gives a slice only when the best
 matches belong to one solution. Pass `choose=` to use a stronger search of your own, `find_root=` to say which repository applies to
 a folder, and `cache_dir=` to keep the index between calls.
 

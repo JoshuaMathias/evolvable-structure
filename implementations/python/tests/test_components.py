@@ -53,8 +53,8 @@ def test_every_component_has_a_live_implementation_listed_here():
     assert set(COMPONENTS) == set(LIVE) | set(GRADED) | set(LOCAL) | set(LAYOUTS) | set(STALENESS) | set(RECORDED)
 
 
-# Components whose cases need a real ranking of specifications: ESOI ships none (the ranking is adopted from the AI hub of hubs structure), so the
-# cases wait for it and the search says so (RankingNotAdopted) instead of passing on a stand-in.
+# Components whose cases need a real finder of specifications: ESOI ships none (an implementation of Find an applicable solution is adopted from the AI hub of hubs structure), so the
+# cases wait for it and the search says so (FinderNotAdopted) instead of passing on a stand-in.
 NEEDS_ADOPTED_RANKING = {"spec_search", "solution_relevance"}
 
 
@@ -68,7 +68,7 @@ def test_a_component_chosen_by_recorded_runs_loads_its_cases_and_its_free_arms_s
 @pytest.mark.parametrize("component", sorted(LIVE))
 def test_the_live_implementation_passes_every_case(component):
     if component in NEEDS_ADOPTED_RANKING:
-        pytest.skip("its cases need the ranking that is adopted, and ESOI ships none")
+        pytest.skip("its cases need the finder that is adopted, and ESOI ships none")
     results = score_all(component, LIVE[component])
     assert results and all(results), f"{component}: {results.count(False)} of {len(results)} cases fail"
 
@@ -76,7 +76,7 @@ def test_the_live_implementation_passes_every_case(component):
 @pytest.mark.parametrize("component", sorted(LIVE))
 def test_a_deliberately_naive_baseline_fails_the_cases(component):
     if component in NEEDS_ADOPTED_RANKING:
-        pytest.skip("its cases need the ranking that is adopted, and ESOI ships none")
+        pytest.skip("its cases need the finder that is adopted, and ESOI ships none")
     broken = sorted(p.stem for p in (ROOT / "evaluation" / "components" / component / "broken").glob("*.py") if p.name != "__init__.py")
     assert broken, f"{component} has no broken/ baseline"
     for name in broken:

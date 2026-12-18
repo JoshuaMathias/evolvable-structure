@@ -62,7 +62,7 @@
 
 ### spec-search
 
-<!-- esoi-base: name=d49afa6f approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=961a60ce inputs=54400378 outputs=ead4fde8 effects=903ea500 usage_notes=f5f1da72 application_question=54cf16a2 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=969b3a17 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=abe31cba -->
+<!-- esoi-base: name=d49afa6f approach=b80a9a60 purpose=32b4bdc0 description=b4a396bc out_of_scope=a6f30068 measures_of_success=8df78740 milestones=f2cf8ef5 knowledge=e6d222e1 parameters=961a60ce inputs=27be7bdc outputs=ead4fde8 effects=903ea500 usage_notes=f5f1da72 application_question=54cf16a2 problem_ids=ddd843de ideal_ids=bb10f9da metric_ids=19500e18 interface_name=24193290 implementations=969b3a17 selected=969b3a17 authoritative_metric_id=19500e18 milestones_sentence=582a6dd6 -->
 
 > Chosen now: [Staged Search with a Confidence Gate](#spec-searchlexical-vector-gated) (it is the one selected and it leads the metric, 6 of 6 cases).
 
@@ -82,7 +82,7 @@
 - tier-search-relevance [metric=metric-spec-search@tier-2 | met=2026-11-06]
   - **Sentence:** Tier 2 of Search relevance passes: every labelled task over this library's own specifications returns what it concerns, and nothing where it concerns nothing, with no judgement of meaning supplied.
 - tier-passes-real [metric=metric-spec-search@tier-4]
-  - **Sentence:** Tier 4 passes: for all of 30 real tasks worded by those who don't know the specifications, with an intent's own judgement of meaning supplied, more of the specifications bearing on each task are returned than by the adopted ranking alone, the best available baseline.
+  - **Sentence:** Tier 4 passes: for all of 30 real tasks worded by those who don't know the specifications, with an intent's own judgement of meaning supplied, more of the specifications bearing on each task are returned than by the adopted finder alone, the best available baseline.
 - final-tier-people [metric=metric-spec-search@tier-final]
   - **Sentence:** The final tier: all of 7 people, each searching for five tasks from their own work on their own intents, indicate that what bears on each task reached them, and any miss has improved the search and been re-evaluated on the same person if available.
 
@@ -94,7 +94,7 @@
 
 **Parameters:** result_count (How many specifications are returned), connections (Whether what they connect to is brought along and of which kinds), tags (Tags to narrow by)
 
-**Inputs:** task (A task in its own words), specifications (The intent's specifications), adopted_ranking (The ranking the repository adopts (ESOI specifies none, and the search names the missing ranking when there is none)), own_ranking (Optionally, the intent's own ranking by meaning and judge)
+**Inputs:** task (A task in its own words), specifications (The intent's specifications), adopted_finder (The implementation of Find an applicable solution the repository adopts, which the search names as missing when there is none), own_ranking (Optionally, the intent's own ranking by meaning and judge)
 
 **Outputs:** relevant_specifications (The specifications that bear on the task, best first, each with what it connects to), nothing_relevant_indication (An indication when nothing bears on the task)
 
@@ -132,11 +132,11 @@
 
 ### spec-search:lexical-vector-gated
 
-<!-- esoi-base: name=d95190b0 description=4d9aaf21 advantages=ef21b9c2 disadvantages=9f91e77d artifacts=26878b52 solution_id=d96dea04 -->
+<!-- esoi-base: name=d95190b0 description=7b3c0192 advantages=ef21b9c2 disadvantages=9f91e77d artifacts=26878b52 solution_id=d96dea04 -->
 
 **Name:** Staged Search with a Confidence Gate
 
-**Description:** Relevance is found in stages of rising cost. Specifications are first ranked by the ranking the repository adopts (ESOI specifies none, and with none adopted the search stops and says so), and that ranking is fused with a ranking by meaning when the intent supplies one. A gate then reads how strongly, and how alike, the two rankings point: a clear result or an empty one is returned at once, and any other is put once to a judge the intent supplies, over the best few candidates. Each specification returned brings the specifications it connects to. When no ranking by meaning or judge is supplied, or either fails, the adopted ranking is the answer.
+**Description:** Relevance is found in stages of rising cost. Specifications are first found by the implementation of Find an applicable solution the repository adopts (with none adopted the search stops and says so), and what it returns is fused with a ranking by meaning when the intent supplies one. A gate then reads how strongly, and how alike, the two rankings point: a clear result or an empty one is returned at once, and any other is put once to a judge the intent supplies, over the best few candidates. Each specification returned brings the specifications it connects to. When no ranking by meaning or judge is supplied, or either fails, what the adopted finder returned is the answer.
 
 **Advantages:** Most tasks are answered at no cost, since judgement is spent only where the cheaper stages leave doubt and never more than once for a task. Because the ranking by meaning and the judge are supplied by the intent that uses it, the same search serves any intent and holds no model of its own. It can answer that nothing bears on a task.
 
@@ -146,7 +146,7 @@
 - [implementations/python/esoi/understanding/spec_search/spec_search.py](spec_search.py)
 - [docs/how-to/search-specs-and-items.md](../../../../../docs/how-to/search-specs-and-items.md) | how an intent supplies its own ranking by meaning and judge
 - $ esoi run spec_search --impl gated | measures this implementation on its solution's metric
-- [implementations/python/esoi/understanding/spec_search/ranking_hook.py](ranking_hook.py) | the hook through which the repository adopts its ranking
+- implementations/python/esoi/understanding/spec_search/ranking_hook.py | the hook through which the repository adopts its ranking
 
 **Solution id:** [spec-search](#spec-search) (Search specifications)
 
@@ -156,7 +156,7 @@
 
 ### Metric for Search specifications
 
-<!-- esoi-base: purpose=c95cf572 cascading_conditionals=0417d86f expiration=76f84392 solution_ids=d96dea04 measuring_solution_ids=54af77c5 parameters=730b755a command=074631aa parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=5e176465 cascading_conditionals_rating=3c3021d1 cascading_conditionals_pass=c06e91f3 cascading_conditionals_when=37691e97 -->
+<!-- esoi-base: purpose=c95cf572 cascading_conditionals=0417d86f expiration=76f84392 solution_ids=d96dea04 measuring_solution_ids=54af77c5 parameters=a0540d19 command=074631aa parent_metric_ids=954550da run_policy_ids=a8083038 cascading_conditionals_instruction=5e176465 cascading_conditionals_rating=3c3021d1 cascading_conditionals_pass=c06e91f3 cascading_conditionals_when=37691e97 -->
 
 **Metric id:** metric-spec-search · **Measures:** [spec-search](#spec-search)
 
@@ -206,7 +206,7 @@
 
 - **Measure implementations on real cases** ([measurement-harness](../../optimization/measurement_harness/SPECS.md#measurement-harness))
   - **Question:** Which kinds of case does your solution meet in real use, which of them must never fail, and how will you know the right outcome of each?
-  - **Answer:** Cases: tasks, each with the specifications it concerns, and tasks that concern none. Pass rule: a task passes when every specification it concerns is among the few returned and nothing is returned for a task that concerns nothing; the value is the average over tasks. Ensures: Ensures each reader receives the specifications that bear on their task, and an indication when none do. Limits: Which specifications a task concerns is a labeller's judgement, so the metric inherits what the labeller noticed. With no judgement of meaning supplied, a task that the adopted ranking does not match to what it concerns is expected to be missed, and what an intent's own judgement adds is seen only where that intent measures it.
+  - **Answer:** Cases: tasks, each with the specifications it concerns, and tasks that concern none. Pass rule: a task passes when every specification it concerns is among the few returned and nothing is returned for a task that concerns nothing; the value is the average over tasks. Ensures: Ensures each reader receives the specifications that bear on their task, and an indication when none do. Limits: Which specifications a task concerns is a labeller's judgement, so the metric inherits what the labeller noticed. With no judgement of meaning supplied, a task that the adopted finder does not match to what it concerns is expected to be missed, and what an intent's own judgement adds is seen only where that intent measures it.
 - **Check returned sets against references** ([reference-set-check](../../optimization/measurement_harness/reference_set_check/SPECS.md#reference-set-check))
   - **Question:** Which items must each case's returned set hold, and which must it never hold?
   - **Answer:** For each task the specifications it concerns, none forbidden, and the cap of a few returned; a task that concerns nothing needs none, and anything returned for it fails.

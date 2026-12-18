@@ -63,7 +63,7 @@
 
 ### solution-consideration
 
-<!-- esoi-base: name=10ef26b7 approach=4c353aa1 purpose=7f95bd4a description=9a4238f1 out_of_scope=67db7321 measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=cffa0a9a inputs=c045eb4a outputs=07d5d323 effects=a1b66ba3 usage_notes=9807d2cf application_question=cc2befc0 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
+<!-- esoi-base: name=10ef26b7 approach=4c353aa1 purpose=7f95bd4a description=9a4238f1 out_of_scope=ef4b98bb measures_of_success=384c1f25 milestones=95ac2615 knowledge=e08b332a parameters=cffa0a9a inputs=daaf45bf outputs=07d5d323 effects=a1b66ba3 usage_notes=9807d2cf application_question=cc2befc0 problem_ids=099e2742 ideal_ids=ac14523b metric_ids=5b7be2b8 interface_name=ef988755 implementations=16239721 selected=0f08a6b8 authoritative_metric_id=0a12fff7 ideal_ids_limitations=5f6a6478 milestones_sentence=0046a941 -->
 
 > Chosen now: [Network by Closeness](#solution-considerationnetwork_tiered) (it is the one selected and it leads the metric, 22 of 22 cases).
 
@@ -75,7 +75,7 @@
 
 **Description:** A judgement is only as good as what informs it, and what best informs a judgement about a solution is what that solution already knows. Each solution a matter concerns is considered on its own, from a briefing of what it has specified, measured and learned, with what decides the judgement first and whatever did not fit named. A parent is considered as a scope of its own, on how its children combine. A new solution, a measuring solution included, is considered the same way before it is written: the existing solutions and the more foundational ones that could exist, with more dependents than a solution in the intent it would join, are listed in order of the similarity of their problems first and then of their ideals, and the decision is recorded (a new solution, a measure applied with parameters, or a solution placed beneath a match). ESOI specifies no algorithm for that order; the repository adopts a ranking, and with none adopted the consideration says so instead of ordering by words. Because a briefing is drawn from the specifications themselves, it is as current as they are, and every solution has one.
 
-**Out of scope:** Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns. It also holds no ranking algorithm: how candidates are ordered is the adopted ranking's.
+**Out of scope:** Reaching the verdict; this solution prepares what whoever judges reads, and they decide. It's also not the choice of which solutions a matter concerns. How candidates are found and ordered is Find an applicable solution's, whose implementation the repository adopts.
 
 **Measures of success:** The share of judgements that reach the verdict a solution's own specifications, results and knowledge support, for the attention spent.
 
@@ -98,7 +98,7 @@
 
 **Parameters:** briefing_attention (The attention available for a briefing)
 
-**Inputs:** solution (A solution), matter (The matter to judge), intent_knowledge (The intent's specifications, recorded results and findings awaiting action), new_solution_inputs (For a new solution, its problems and ideals and the ranking the repository adopts)
+**Inputs:** solution (A solution), matter (The matter to judge), intent_knowledge (The intent's specifications, recorded results and findings awaiting action), new_solution_inputs (For a new solution, its problems and ideals and the implementation of Find an applicable solution the repository adopts)
 
 **Outputs:** briefing (The briefing), overflow (What did not fit in it), solution_relations (The solution's parent and children), offered_knowledge (The knowledge offered with it), new_solution_outputs (For a new solution, the ranked candidates, the more foundational solutions that could exist, and the consideration record to write)
 

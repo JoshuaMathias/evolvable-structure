@@ -1,7 +1,7 @@
 # One search for specifications and items, written once
 
 A system that picks the specifications (or any other items, such as notes, cards or documents) a request concerns needs
-the same stages every time: score with the adopted ranking, optionally score by meaning, fuse the two lists, decide whether the cheap
+the same stages every time: score with the adopted finder, optionally score by meaning, fuse the two lists, decide whether the cheap
 stages are enough, ask a model only when they are not, and bring each result's linked specifications. None of those stages knows
 what the product is for. When each product writes them itself, the stages drift from the library's index, are measured in
 one place only, and are copied by the next product.
@@ -16,7 +16,7 @@ the two things that are its own:
 | `vector_search(text, k)`: view keys best first, or `(key, cosine)` pairs | an embedding model and a store are a dependency every adopter would otherwise carry |
 | `judge(task, lines, limit)`: the keys it chose, as a list or as the reply text `{"ids": [...]}` | the prompt and the model are the product's; the library only offers the candidate lines and reads the answer |
 
-Everything else is the library's: the hook through which the adopted ranking is called (`ranking_hook`), reciprocal rank
+Everything else is the library's: the hook through which the adopted finder is called (`find_applicable`), reciprocal rank
 fusion, the confidence gate, batching, the rule that a judge which fails keeps the candidates, links and the cue "no solution
 yet".
 

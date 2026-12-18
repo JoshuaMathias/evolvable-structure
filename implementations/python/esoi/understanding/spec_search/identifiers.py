@@ -1,5 +1,5 @@
-"""Splitting a name or a sentence into its words, for exact matching of names and for the keywords of a card. This ranks nothing: ESOI holds no ranking
-(``ranking_hook``), and a word list is only what an exact match of a name against a specification, or a card's keyword field, needs."""
+"""Splitting a name or a sentence into its words, for exact matching of names and for the keywords of a card. This finds nothing: ESOI specifies only the interface of Find an applicable solution
+(``find_applicable``), and a word list is only what an exact match of a name against a specification, or a card's keyword field, needs."""
 from __future__ import annotations
 
 import re

@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 from esoi.structure.intent_registry import intents
 from esoi.structure.intent_registry.tables import SEP, ids, read_csv, write_csv
 from esoi.understanding.solution_consideration import investigations
-from esoi.understanding.spec_search import ranking_hook
+from esoi.understanding.find_applicable_solution import find_applicable
 from esoi.understanding.spec_search.identifiers import tokens
 
 FILE = "knowledge.csv"
@@ -150,15 +150,15 @@ def line(item: Mapping[str, Any]) -> str:
     return f"{item['id']} ({item['kind']}; {item['source_kind']}{grade}){label}: {item['claim']} Source: {item['source']}{where}"
 
 
-def select(found: Sequence[Mapping[str, Any]], task: str, ranking: Any = None) -> List[Mapping[str, Any]]:
-    """The items the adopted ranking puts first for the task, best first, keeping those scoring near the best. ESOI holds no ranking
-    (``spec_search.ranking_hook``): with none adopted this raises ``RankingNotAdopted``. A consumer with its own retriever (cards, vectors) uses that
+def select(found: Sequence[Mapping[str, Any]], task: str, finder: Any = None) -> List[Mapping[str, Any]]:
+    """The items the adopted finder puts first for the task (its purpose), best first, keeping those whose likelihood is near the best's. With no finder
+    adopted (``find_applicable_solution.find_applicable``) this raises ``FinderNotAdopted``. A consumer with its own retriever (cards, vectors) uses that
     instead."""
     if not task.strip() or not found:
         return []
     entries = [{"id": item["id"], "kind": "knowledge", "title": item["claim"][:100], "summary": item["claim"], "refs": list(item["solution_ids"]),
                 "intent": ""} for item in found]
-    ranked = ranking_hook.rank(entries, task, len(entries), ranking)
+    ranked = find_applicable.scored(entries, task, len(entries), finder)
     if not ranked:
         return []
     by_id = {item["id"]: item for item in found}

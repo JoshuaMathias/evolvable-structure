@@ -42,4 +42,4 @@ include = ["esoi*"]
 esoi = ["esoi_selection.json", "data/*.csv", "data/*.md", "data/*.json", "data/skill/**/*"]
 
 [tool.pytest.ini_options]
-markers = ["no_ranking: run with no ranking adopted (ESOI ships none), to test the hook itself"]
+markers = ["no_finder: run with no implementation of Find an applicable solution adopted (ESOI ships none), to test the hook itself"]

@@ -1,7 +1,7 @@
-"""One search over specifications and other items: an adopted ranking, optional semantic, a confidence gate and at most one judging call.
+"""One search over specifications and other items: an adopted finder, optional semantic, a confidence gate and at most one judging call.
 
-``esoi.understanding.spec_search.spec_index`` narrows the repository's specifications with the adopted ranking. A system that also wants a semantic search, a model's final
-choice, or one ranking across several sources (the specifications and its own notes, cards or documents) needs the stages around
+``esoi.understanding.spec_search.spec_index`` narrows the repository's specifications with the adopted finder. A system that also wants a semantic search, a model's final
+choice, or one search across several sources (the specifications and its own notes, cards or documents) needs the stages around
 that narrowing. They hold nothing about any one product, so they are here, and the product supplies only what is its own:
 
   * the VIEWS. A ``View`` is one searchable item read in place: a specification of the specification index (``views_from_index``)
@@ -13,7 +13,7 @@ that narrowing. They hold nothing about any one product, so they are here, and t
     list or as the model's reply text (``parse_ids`` reads ``{"ids": [...]}``). The library calls no model and holds no
     prompt; the caller's judge does both. A judge that raises or returns nothing readable keeps the candidates it was given.
 
-The stages: ranking scores (the ranking the repository adopted, ``ranking_hook``: ESOI holds no ranking algorithm and fails with ``RankingNotAdopted`` when none is adopted, so the stage that callers name lexical is that ranking), semantic scores, reciprocal
+The stages: finder scores (the implementation of Find an applicable solution the repository adopted, ``find_applicable``: it fails with ``FinderNotAdopted`` when none is adopted, so the stage that callers name lexical is that finder), semantic scores, reciprocal
 rank fusion, then by ``strategy``:
 
   * ``gated`` (default). A ``Gate`` answers a clear case from the two searches' agreement and an empty case with nothing,
@@ -37,7 +37,8 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
-from esoi.understanding.spec_search import ranking_hook, spec_index
+from esoi.understanding.find_applicable_solution import find_applicable
+from esoi.understanding.spec_search import spec_index
 from esoi.runtime.implementation_selection.declare import implementation, solution
 
 log = logging.getLogger("esoi.understanding.spec_search.spec_search")
@@ -187,13 +188,13 @@ def views_from_index(index: Mapping[str, Any], tag_table: Optional[TagTable] = N
 
 
 def lexical_scored(views: Sequence[View], text: str, k: int, kinds: Optional[Sequence[str]] = None,
-                   ranking: Optional[ranking_hook.Ranking] = None) -> List[Tuple[str, float]]:
-    """``(key, score)`` of the ``k`` views of the wanted kinds that the adopted ranking puts first for the request (``ranking_hook``; ESOI ranks nothing
-    itself, and with none adopted this raises ``RankingNotAdopted``). The first of the two searches the stages fuse is named lexical for the callers that
-    already pass ``k_lexical`` and ``lexical_top``; here it is whatever ranking the repository adopted."""
+                   finder: Optional[find_applicable.Finder] = None) -> List[Tuple[str, float]]:
+    """``(key, likelihood)`` of the ``k`` views of the wanted kinds that the adopted finder puts first for the request (``find_applicable``; with none adopted
+    this raises ``FinderNotAdopted``). The first of the two searches the stages fuse is named lexical for the callers that
+    already pass ``k_lexical`` and ``lexical_top``; here it is whatever finder the repository adopted."""
     entries = [{"id": v.key, "kind": v.kind, "title": v.title, "summary": v.text, "refs": list(v.links), "intent": v.intent}
                for v in views if kinds is None or v.kind in kinds]
-    return ranking_hook.rank(entries, text, k, ranking)
+    return find_applicable.scored(entries, text, k, finder)
 
 
 def semantic_scored(vector_search: Optional[VectorSearch], text: str, k: int, kind_of: Mapping[str, str],

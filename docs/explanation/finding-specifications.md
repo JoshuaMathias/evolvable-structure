@@ -57,7 +57,7 @@ esoi spec show prob-winner-not-adopted --tier 2                   # one specific
 esoi spec index --out spec_index.json                             # the JSON a consuming system reads
 ```
 
-In code, `esoi.understanding.spec_search.spec_index.build(config)` returns the index and `find_specs(index, text, k, expand)` asks the ranking the repository has adopted for the entries that bear on the text. ESOI holds no ranking algorithm, neither by words nor by meaning: the ranking is adopted with `ranking_hook.adopt(function)` or by naming `module:function` in `ESOI_RANKING`, and with none adopted every search raises `RankingNotAdopted` and says so; nothing falls back to matching words. A ranking compares the request with the specifications by the similarity of problems first and then of ideals, and returns `(id, score)` pairs best first.
+In code, `esoi.understanding.spec_search.spec_index.build(config)` returns the index and `find_specs(index, text, k, expand)` asks the implementation of Find an applicable solution the repository has adopted for the entries that bear on the text (the text is the purpose of the job). ESOI specifies only its interface and its measure (Measure solution applicability over the candidates returned), neither words nor meaning: a finder is adopted with `find_applicable.adopt(function)` or by naming `module:function` in `ESOI_FINDER`, and with none adopted every search raises `FinderNotAdopted` and says so; nothing falls back to matching words. A finder takes the purpose and optionally the approach, problems and ideals, and returns candidates best first, each with its likelihood of applying and the adapting parameter.
 
 ## What the metric does not show
 

@@ -55,7 +55,7 @@ inside it: `esoi_for_ai/esoi_behaviour_judge`,
 |---|---|
 | `docs-and-templates` (Documentation and Templates) | an arm of `the-standard`, with its metric |
 | `structure-rules` (Structure Rules) | `structure-check` holds the rule set, `structure-budget` holds rule admission and pruning; `structure-check` is again named Structure Check |
-| `spec-index` (Specification Index) | the ranking hook (`spec_search/ranking_hook.py`) through which the staged search of `spec-search` calls the ranking the repository adopts; ESOI holds no ranking algorithm, and the index stays in `spec_search/spec_index.py` |
+| `spec-index` (Specification Index) | the hook of Find an applicable solution (`find_applicable_solution/find_applicable.py`) through which the staged search of `spec-search` calls the implementation the repository adopts; ESOI specifies only its interface and measure, and the index stays in `spec_search/spec_index.py` |
 | `runtime-selection` (Selection at Run Time) | `implementation-selection`, with its selector as an arm and its metric merged into resolution correctness |
 
 ## Where things went

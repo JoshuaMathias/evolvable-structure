@@ -101,6 +101,7 @@
 > - [measure-contribution-reach](#measure-contribution-reach): Follow each improvement of a solution to every known dependent, and count the dependents that benefit without changing against those that fail because of it. No implementation is selected yet.
 > - [measure-structure-cost-against-catches](#measure-structure-cost-against-catches): Set the owner's estimate of what prevented mistakes would have cost and what opened opportunities are worth against what the structure added to the changes made over the same period, in one unit of resources. No implementation is selected yet.
 > - [measure-steps-followed](#measure-steps-followed): Have each person apply the standard through its order of steps with one change made partway, and count the steps completed without asking what comes next and without omitting one silently, scoring an incorrect application as zero. No implementation is selected yet.
+> - [measure-solution-applicability](#measure-solution-applicability): Judge how likely an existing solution, given a parameter to adapt it to the new context, does the job described, weighing shared problems first and then shared ideals. No implementation is selected yet.
 > - [metric-refinement](metric_refinement/SPECS.md#metric-refinement): Hold each metric to its intent owner's own judgement of what it should value, compare alternative forms of the metric by that judgement, and refine it wherever its results and that judgement differ. Chosen now: [Fit Rated by the Intent Owner](metric_refinement/SPECS.md#metric-refinementowner-rated-fit) (it is the one selected).
 
 ### measure-exploration-yield
@@ -452,3 +453,44 @@
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Problem ids, Ideal ids, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.
+
+### measure-solution-applicability
+
+<!-- esoi-base: name=8a3a0dc2 approach=d7c550d3 purpose=a6e23fa9 description=96abfbb6 out_of_scope=aa7c4798 measures_of_success=d67ce36e milestones=4f747229 parameters=645dca3c inputs=f7c40cae outputs=7e4e0f4c application_question=d7013141 problem_ids=2f79f6c2 ideal_ids=6170bc12 milestones_sentence=3dee17e1 -->
+
+> No implementation is selected yet.
+
+**Name:** Measure solution applicability
+
+**Approach:** Judge how likely an existing solution, given a parameter to adapt it to the new context, does the job described, weighing shared problems first and then shared ideals.
+
+**Purpose:** Tell those about to create something whether an existing solution could already do the job.
+
+**Description:** The job is described mainly by a purpose, from the drafted fields of a new solution or from any job an implementer faces, such as a function to write, since every implementation is an intent even before it's specified as one. A candidate is applicable when it does the job as it is or with a parameter, so no new solution is needed. The candidate's own problems and ideals, in the intent that created it, are the main evidence beside its purpose; tags and similar words only suggest candidates. Each judgement gives a likelihood with a one-sentence reason and, where a parameter would adapt the candidate, that parameter. AI judges carry it out on enough samples for each tier, and judges that did not see each other's answers are compared to check the judgement itself.
+
+**Out of scope:** Whether the job is worth doing.
+
+**Measures of success:** How often its judgements match what a diverse panel would eventually agree on, and how often a solution it judged applicable turns out to serve the job when used.
+
+**Milestones:**
+- thirty-pairs-second-read
+  - **Sentence:** Tier 4 of Second reading on 30 job and candidate pairs.
+
+**Parameters:** judges (how many independent judges; one by default, two where the judgement itself is being checked)
+
+**Inputs:** purpose (of the job), candidate (an existing solution, with the problems and ideals connected to it in the intent that created it), approach, problems, ideals (optional, of the job)
+
+**Outputs:** likelihood (that the candidate can do the job), reason (one sentence), adapting_parameter (the candidate's parameters, by the names of its interface, and the values that would fit the job, if any would adapt it)
+
+**Application question:** What job do you need done, and which existing solution might do it?
+
+**Problem ids:**
+- [prob-duplicate-solution](../../../SPECS.md#prob-duplicate-solution) (Duplicate solution)
+- [prob-solution-misused](../../../SPECS.md#prob-solution-misused) (Solution misused)
+
+**Ideal ids:**
+- [ideal-declared-once](../../../SPECS.md#ideal-declared-once) (Leveraged structure)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Limitations:** text` to fill one): Limitations, Knowledge, Tags, Effects, Usage notes, Metric ids, Interface name, Implementations, Selected, Parent problem ids, Parent ideal ids, Governs metric ids, Authoritative metric id.

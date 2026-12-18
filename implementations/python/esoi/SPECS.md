@@ -197,7 +197,7 @@
 
 ### prob-duplicate-solution
 
-<!-- esoi-base: name=6578cc69 description=21ec6121 who_has_it=25d4e86e significance=79d18b0b impediment=557fce2a constraints=59aae44f workarounds=3ef0b058 solution_ids=588a6240 ideal_ids=fd2221b5 parent_problem_ids=db1e4c34 -->
+<!-- esoi-base: name=6578cc69 description=21ec6121 who_has_it=25d4e86e significance=79d18b0b impediment=557fce2a constraints=59aae44f workarounds=3ef0b058 solution_ids=6d024086 ideal_ids=fd2221b5 parent_problem_ids=db1e4c34 -->
 
 **Name:** Duplicate solution
 
@@ -219,6 +219,8 @@
 - [library-adoption](structure/library_adoption/SPECS.md#library-adoption) (Adopt solutions defined elsewhere)
 - [local-application-index](understanding/local_application_index/SPECS.md#local-application-index) (Orient to where intents are specified)
 - [solution-placement](understanding/solution_placement/SPECS.md#solution-placement) (Place a new solution)
+- [find-applicable-solution](understanding/find_applicable_solution/SPECS.md#find-applicable-solution) (Find an applicable solution)
+- [measure-solution-applicability](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability) (Measure solution applicability)
 
 **Ideal ids:**
 - [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
@@ -297,7 +299,7 @@
 
 ### prob-solution-misused
 
-<!-- esoi-base: name=ce8f9d74 description=6f07aca0 who_has_it=73a6ba57 significance=7b652d5d impediment=1b710005 constraints=dd4bd152 workarounds=f9d709b5 solution_ids=922a1b58 ideal_ids=157d1866 parent_problem_ids=db1e4c34 -->
+<!-- esoi-base: name=ce8f9d74 description=6f07aca0 who_has_it=73a6ba57 significance=7b652d5d impediment=1b710005 constraints=dd4bd152 workarounds=f9d709b5 solution_ids=7ea81124 ideal_ids=157d1866 parent_problem_ids=db1e4c34 -->
 
 **Name:** Solution misused
 
@@ -316,6 +318,7 @@
 **Solution ids:**
 - [communicate-intent](#communicate-intent) (Communicate intent)
 - [solution-consideration](understanding/solution_consideration/SPECS.md#solution-consideration) (Consider existing solutions)
+- [measure-solution-applicability](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability) (Measure solution applicability)
 
 **Ideal ids:**
 - [ideal-declared-once](#ideal-declared-once) (Leveraged structure)
@@ -481,7 +484,7 @@
 
 ### ideal-declared-once
 
-<!-- esoi-base: name=f64f3fee principle=d837177e state_description=af97a5c1 hints_of_measurement=e82b93d9 problem_ids=d062f01e solution_ids=8d4ee1fa parent_ideal_ids=82e33341 -->
+<!-- esoi-base: name=f64f3fee principle=d837177e state_description=af97a5c1 hints_of_measurement=e82b93d9 problem_ids=84a64ca9 solution_ids=59317f99 parent_ideal_ids=82e33341 -->
 
 **Name:** Leveraged structure
 
@@ -496,6 +499,7 @@
 - [prob-existing-solution-unused](#prob-existing-solution-unused) (Existing solution unused)
 - [prob-solution-misused](#prob-solution-misused) (Solution misused)
 - [prob-copied-library-solutions](structure/library_adoption/SPECS.md#prob-copied-library-solutions) (Borrowed solutions restated)
+- [prob-applicable-solution-unfound](understanding/find_applicable_solution/SPECS.md#prob-applicable-solution-unfound) (Applicable solution unfound)
 
 **Solution ids:**
 - [communicate-intent](#communicate-intent) (Communicate intent)
@@ -506,6 +510,8 @@
 - [ensure-structure](#ensure-structure) (Ensure structure)
 - [reuse-outputs](runtime/reuse_outputs/SPECS.md#reuse-outputs) (Reuse unchanged outputs)
 - [solution-placement](understanding/solution_placement/SPECS.md#solution-placement) (Place a new solution)
+- [find-applicable-solution](understanding/find_applicable_solution/SPECS.md#find-applicable-solution) (Find an applicable solution)
+- [measure-solution-applicability](optimization/provide_measuring_solutions/measuring/SPECS.md#measure-solution-applicability) (Measure solution applicability)
 
 **Parent ideal ids:**
 - [ideal-adoptable-structure](#ideal-adoptable-structure) (Rooted intention)

@@ -13,13 +13,13 @@ TEMPLATE_REPO = {}
 
 
 @pytest.fixture(autouse=True)
-def adopted_ranking(request):
-    """Adopt the test double ranking for every test (ESOI ships none); a test of the hook itself asks for ``no_ranking`` to release it."""
-    from esoi.understanding.spec_search import ranking_hook
-    from ranking_double import ranking
-    ranking_hook.adopt(None if "no_ranking" in request.keywords else ranking)
+def adopted_finder(request):
+    """Adopt the test double finder for every test (ESOI ships none); a test of the hook itself asks for ``no_finder`` to release it."""
+    from esoi.understanding.find_applicable_solution import find_applicable
+    from finder_double import finder
+    find_applicable.adopt(None if "no_finder" in request.keywords else finder)
     yield
-    ranking_hook.adopt(None)
+    find_applicable.adopt(None)
 
 
 def fill_top_intent(root):
